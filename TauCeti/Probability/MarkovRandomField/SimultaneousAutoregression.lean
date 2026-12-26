@@ -8,44 +8,51 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.NoncommRing
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous autoregressions are conditional autoregressions
 
-Let `S` be a finite set of sites. A *simultaneous autoregression* is the solution `x` of
-`x = μ + B (x - μ) + ε`, where `B` has zero diagonal, `I - B` is nonsingular and the noise `ε` has
-independent centred components of variances `v i > 0`. Its covariance matrix is
-`(I - B)⁻¹ Λ (I - B)⁻ᵀ` with `Λ = diag(v)`. A *conditional autoregression* prescribes instead the
-regression coefficients `C i j` (zero diagonal) and the variances `κ i > 0` of each coordinate given
-the others; its covariance matrix is `(I - C)⁻¹ M` with `M = diag(κ)`.
+Let $`S` be a finite set of sites. A _simultaneous autoregression_ is the solution $`x` of
+$`x = \mu + B (x - \mu) + \varepsilon`, where $`B` has zero diagonal, $`I - B` is nonsingular and
+the noise $`\varepsilon` has independent centred components of variances $`v(i) > 0`. Its covariance
+matrix is $`(I - B)^{-1} \Lambda (I - B)^{-T}` with $`\Lambda = \operatorname{diag}(v)`. A
+_conditional autoregression_ prescribes instead the regression coefficients $`C(i, j)` (zero
+diagonal) and the variances $`\kappa i > 0` of each coordinate given the others; its covariance
+matrix is $`(I - C)^{-1} M` with $`M = \operatorname{diag}(\kappa)`.
 
 This file proves the matrix identities that make every simultaneous autoregression a conditional
-autoregression, for exactly one pair `(C, κ)`. The precision matrix, the inverse of the covariance
-matrix, is `M⁻¹ (I - C) = (I - B)ᵀ Λ⁻¹ (I - B)`; its diagonal is `κ⁻¹` and its off-diagonal part is
-`-M⁻¹ C`. The coefficient `C i j` can be nonzero only if `i` and `j` are neighbours for `B`, in
-one direction or the other, or have a common neighbour `l`, with `B l i` and `B l j` nonzero. The
-converse fails, because the three contributions to `C i j` may cancel.
+autoregression, for exactly one pair $`(C, \kappa)`. The precision matrix, the inverse of the
+covariance matrix, is $`M^{-1} (I - C) = (I - B)^T \Lambda^{-1} (I - B)`; its diagonal is
+$`\kappa^{-1}` and its off-diagonal part is $`-M^{-1} C`. The coefficient $`C(i, j)` can be nonzero
+only if $`i` and $`j` are neighbours for $`B`, in one direction or the other, or have a common
+neighbour $`l`, with $`B(l, i)` and $`B(l, j)` nonzero. The converse fails, because the three
+contributions to $`C(i, j)` may cancel.
 
 All statements are algebraic, and no probability law occurs. They hold over any field, except that
-the last one, which asserts `κ i > 0`, is over a linearly ordered field.
+the last one, which asserts $`\kappa i > 0`, is over a linearly ordered field.
 
 ## Main results
 
-* `TauCeti.transpose_one_sub_mul_inv_diagonal_mul_one_sub_apply`: the entries of the precision
-  matrix `(I - B)ᵀ Λ⁻¹ (I - B)` of a simultaneous autoregression.
-* `TauCeti.exists_car_of_precision`: every matrix without zero diagonal entries is
-  `diag(κ)⁻¹ (I - C)` for a `C` with zero diagonal and `κ` the inverses of its diagonal entries.
-* `TauCeti.eq_and_eq_of_inv_one_sub_mul_diagonal_eq`: the covariance matrix `(I - C)⁻¹ M` of a
-  conditional autoregression determines the coefficients `C` and the conditional variances `κ`.
-* `TauCeti.exists_unique_car_of_sar`: every simultaneous autoregression is a conditional
-  autoregression, for a unique pair `(C, κ)`.
+* {forward}`TauCeti.transpose_one_sub_mul_inv_diagonal_mul_one_sub_apply`: the entries of the
+  precision matrix $`(I - B)^T \Lambda^{-1} (I - B)` of a simultaneous autoregression.
+* {forward}`TauCeti.exists_car_of_precision`: every matrix without zero diagonal entries is
+  $`\operatorname{diag}(\kappa)^{-1} (I - C)` for a $`C` with zero diagonal and $`\kappa` the
+  inverses of its diagonal entries.
+* {forward}`TauCeti.eq_and_eq_of_inv_one_sub_mul_diagonal_eq`: the covariance matrix
+  $`(I - C)^{-1} M` of a conditional autoregression determines the coefficients $`C` and the
+  conditional variances $`\kappa`.
+* {forward}`TauCeti.exists_unique_car_of_sar`: every simultaneous autoregression is a conditional
+  autoregression, for a unique pair $`(C, \kappa)`.
 
 ## References
 
-* J. Besag, *Spatial interaction and the statistical analysis of lattice systems*, Journal of the
+* J. Besag, _Spatial interaction and the statistical analysis of lattice systems_, Journal of the
   Royal Statistical Society, Series B 36 (1974), 192–236, (4.12)–(4.13), p. 201.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, p. 37.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics: A Concise Introduction*, CRC Press, 2019,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, p. 37.
+* M. N. M. van Lieshout, _Theory of Spatial Statistics: A Concise Introduction_, CRC Press, 2019,
   Proposition 3.1, pp. 53–54.
 -/
 
@@ -57,9 +64,9 @@ namespace TauCeti
 
 variable {S K : Type*} [Fintype S] [DecidableEq S] [Field K]
 
-/-- The entries of the precision matrix `(I - B)ᵀ diag(v)⁻¹ (I - B)` of a simultaneous
-autoregression with coefficients `B` and nonzero noise variances `v`. The diagonal of `B` is
-arbitrary. -/
+/-- The entries of the precision matrix $`(I - B)^T \operatorname{diag}(v)^{-1} (I - B)` of a
+simultaneous autoregression with coefficients {lean}`B` and nonzero noise variances {lean}`v`. The
+diagonal of {lean}`B` is arbitrary. -/
 theorem transpose_one_sub_mul_inv_diagonal_mul_one_sub_apply (B : Matrix S S K) {v : S → K}
     (hv : ∀ i, v i ≠ 0) (i j : S) :
     ((1 - B)ᵀ * (diagonal v)⁻¹ * (1 - B) : Matrix S S K) i j =
@@ -79,10 +86,11 @@ theorem transpose_one_sub_mul_inv_diagonal_mul_one_sub_apply (B : Matrix S S K) 
   simp only [Matrix.add_apply, Matrix.sub_apply, hsum, hone, diagonal_mul, mul_diagonal,
     transpose_apply, Pi.inv_apply, div_eq_mul_inv, mul_comm (v i)⁻¹]
 
-/-- **A conditional autoregression with a prescribed precision matrix.** Let `P` be a matrix without
-zero diagonal entries, and let `κ i = (P i i)⁻¹`. Then there is a matrix `C` with zero diagonal and
-`diag(κ)⁻¹ (I - C) = P`, and for it `(I - C)⁻¹ diag(κ) = P⁻¹`. For singular `P` both inverses are
-`0` by convention. -/
+/-- *A conditional autoregression with a prescribed precision matrix.* Let {lean}`P` be a matrix
+without zero diagonal entries, and let $`\kappa i = (P i i)^{-1}`. Then there is a matrix $`C` with
+zero diagonal and $`\operatorname{diag}(\kappa)^{-1} (I - C) = P`, and for it
+$`(I - C)^{-1} \operatorname{diag}(\kappa) = P^{-1}`. For singular {lean}`P` both inverses are $`0`
+by convention. -/
 theorem exists_car_of_precision (P : Matrix S S K) (hP : ∀ i, P i i ≠ 0) :
     ∃ C : Matrix S S K, (∀ i, C i i = 0) ∧
       (1 - C)⁻¹ * diagonal (fun i ↦ (P i i)⁻¹) = P⁻¹ ∧
@@ -94,10 +102,10 @@ theorem exists_car_of_precision (P : Matrix S S K) (hP : ∀ i, P i i ≠ 0) :
   · rw [sub_sub_cancel, Matrix.mul_inv_rev, nonsing_inv_mul_cancel_right _ _ hdet]
   · rw [sub_sub_cancel, nonsing_inv_mul_cancel_left _ _ hdet]
 
-/-- **The covariance matrix determines the conditional autoregression.** Let `C` and `C'` have zero
-diagonal, let `I - C` be nonsingular and let `κ` have no zero entry. If
-`(I - C)⁻¹ diag(κ) = (I - C')⁻¹ diag(κ')`, then `C = C'` and `κ = κ'`. Nothing is assumed about
-`I - C'` or `κ'`. -/
+/-- *The covariance matrix determines the conditional autoregression.* Let {lean}`C` and {lean}`C'`
+have zero diagonal, let $`I - C` be nonsingular and let {lean}`κ` have no zero entry. If
+$`(I - C)^{-1} \operatorname{diag}(\kappa) = (I - C')^{-1} \operatorname{diag}(\kappa')`, then
+$`C = C'` and $`\kappa = \kappa'`. Nothing is assumed about $`I - C'` or {lean}`κ'`. -/
 theorem eq_and_eq_of_inv_one_sub_mul_diagonal_eq {C C' : Matrix S S K} {κ κ' : S → K}
     (hC : ∀ i, C i i = 0) (hC' : ∀ i, C' i i = 0) (hdet : (1 - C).det ≠ 0) (hκ : ∀ i, κ i ≠ 0)
     (h : (1 - C)⁻¹ * diagonal κ = (1 - C')⁻¹ * diagonal κ') : C = C' ∧ κ = κ' := by
@@ -117,14 +125,15 @@ theorem eq_and_eq_of_inv_one_sub_mul_diagonal_eq {C C' : Matrix S S K} {κ κ' :
   refine ⟨sub_right_injective (b := (1 : Matrix S S K)) (ext fun i j ↦ ?_), hκκ'⟩
   exact mul_left_cancel₀ (inv_ne_zero (hκ i)) (hκκ' ▸ hentry i j)
 
-/-- **Simultaneous autoregressions are conditional autoregressions.** Let `B` have zero diagonal
-with `I - B` nonsingular, and let `v > 0`. The covariance matrix `(I - B)⁻¹ diag(v) (I - B)⁻ᵀ` of
-the simultaneous autoregression is the covariance matrix `(I - C)⁻¹ diag(κ)` of a conditional
-autoregression with `C` of zero diagonal and `κ > 0`. This pair satisfies
-`diag(κ)⁻¹ (I - C) = (I - B)ᵀ diag(v)⁻¹ (I - B)` and `κ i⁻¹ = v i⁻¹ + ∑ j, B j i ^ 2 / v j`, and if
-`C i j ≠ 0` with `i ≠ j`, then `B i j ≠ 0`, `B j i ≠ 0`, or `B l i * B l j ≠ 0` for some `l`. It is
-the only pair with this covariance matrix and `C` of zero diagonal, among all `κ`, positive or
-not. -/
+/-- *Simultaneous autoregressions are conditional autoregressions.* Let {lean}`B` have zero diagonal
+with $`I - B` nonsingular, and let $`v > 0`. The covariance matrix
+$`(I - B)^{-1} \operatorname{diag}(v) (I - B)^{-T}` of the simultaneous autoregression is the
+covariance matrix $`(I - C)^{-1} \operatorname{diag}(\kappa)` of a conditional autoregression with
+$`C` of zero diagonal and $`\kappa > 0`. This pair satisfies
+$`\operatorname{diag}(\kappa)^{-1} (I - C) = (I - B)^T \operatorname{diag}(v)^{-1} (I - B)` and
+$`\kappa(i)^{-1} = v(i)^{-1} + \sum_j B(j, i)^2 / v(j)`, and if $`C i j \ne 0` with $`i \ne j`, then
+$`B i j \ne 0`, $`B j i \ne 0`, or $`B(l, i) \cdot B(l, j) \ne 0` for some $`l`. It is the only pair
+with this covariance matrix and $`C` of zero diagonal, among all $`\kappa`, positive or not. -/
 theorem exists_unique_car_of_sar [LinearOrder K] [IsStrictOrderedRing K] {B : Matrix S S K}
     (hB : ∀ i, B i i = 0) (hdet : (1 - B).det ≠ 0) {v : S → K} (hv : ∀ i, 0 < v i) :
     ∃ (C : Matrix S S K) (κ : S → K), (∀ i, C i i = 0) ∧ (∀ i, 0 < κ i) ∧

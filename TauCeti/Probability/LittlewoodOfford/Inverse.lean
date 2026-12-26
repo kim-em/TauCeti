@@ -13,92 +13,101 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Combinatorics.Additive.WeakElement
 import TauCeti.NumberTheory.Zsqrtd.GaussianInt
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nets of weight vectors with a large concentration probability
 
-Tao and Vu's inverse Littlewood–Offord theorem (Theorem 3.2 of *Random matrices: the circular
-law*) counts the weight vectors `v` whose random walk `W_x(v) = ∑ᵢ vᵢ xᵢ`, with independent steps
-`xᵢ` of law `ν`, is concentrated: the set of such vectors has a small net. Their proof (§10) first
-truncates the steps to `|x| ≤ T` and rounds the weights to a lattice
-(`TauCeti.Probability.HasControlledSecondMoment.exists_div_le_concentrationProb_cond`), which turns
-a large small ball probability into a large concentration probability
-`P_1(V) = E exp(-π |W_{x(1)}(V)|²)`. Here `W_{x(1)}(V)` is the walk with weights `V` whose steps
-are the lazy symmetrization `x(1)` of the conditioned steps, the difference of two independent
-copies kept with probability `1 / 2` and replaced by `0` otherwise
-(`TauCeti.Probability.concentrationProb`). The proof then describes the structure of the lattice
-vectors `V` with `P_1(V) ≥ q`.
+Tao and Vu's inverse Littlewood–Offord theorem (Theorem 3.2 of *Random matrices: the circular law*)
+counts the weight vectors $`v` whose random walk $`W_x(v) = \sum_i v_i x_i`, with independent steps
+$`x_i` of law $`\nu`, is concentrated: the set of such vectors has a small net. Their proof (§10)
+first truncates the steps to $`|x| \le T` and rounds the weights to a lattice
+({name}`TauCeti.Probability.HasControlledSecondMoment.exists_div_le_concentrationProb_cond`), which
+turns a large small ball probability into a large concentration probability
+$`P_1(V) = E \exp(-\pi |W_{x(1)}(V)|^2)`. Here $`W_{x(1)}(V)` is the walk with weights $`V` whose
+steps are the lazy symmetrization $`x(1)` of the conditioned steps, the difference of two
+independent copies kept with probability $`1 / 2` and replaced by $`0` otherwise
+({name}`TauCeti.Probability.concentrationProb`). The proof then describes the structure of the
+lattice vectors $`V` with $`P_1(V) \ge q`.
 
-This file carries out both steps for a fixed number `n` of weights, under the hypotheses of the
-theorems listed below. Let the steps have a probability law with `κ`-controlled second moment, and
-fix the rank cap `d`, an exponent `0 < ε ≤ 1`, a dimension `k`, a multiplicity `m > 0` with
-`k² ≤ m`, a threshold `l > 0` for weak elements and a dispersion bound `D > 0`, and let
-`q > C (l ^ d) ^ (ε - 1)` and `q > C D ^ (ε - 1)`, where `C ≥ 0` depends only on `d`, `κ` and `ε`.
-For each weight vector `V` with `P_1(V) ≥ q`, the generator selection
-(`TauCeti.Probability.exists_concentrationProb_le_mul_rpow_and_forall_notMem_lt`) finds `r < d`
-generators among the coordinates of `V`, whose symmetric progression `Q` of dimensions `k` has
-dispersion `D(Q) = #Q / #(Q ∩ B(0, 1))` at most `D` by the forward Littlewood–Offord theorem, and
-fewer than `d m` exceptional coordinates; every other coordinate is weak for `Q`. When
-`8 · 24 ^ d · 17² · l ≤ 2 k + 1`, Tao and Vu's Lemma 9.1
-(`TauCeti.exists_finset_isCover_setOf_symmetricGAP_card_div_le`) gives the weak elements of `Q` a
-`24`-net with at most `⌊1 + O_d(l⁴ D / (2 k + 1))⌋` points. A coordinate-wise count
-(`TauCeti.exists_finset_isCover_pi_card_le_sum_choose`) then gives a `24`-net of all such `V`.
+This file carries out both steps for a fixed number $`n` of weights, under the hypotheses of the
+theorems listed below. Let the steps have a probability law with $`\kappa`-controlled second moment,
+and fix the rank cap $`d`, an exponent $`0 < \varepsilon \le 1`, a dimension $`k`, a multiplicity
+$`m > 0` with $`k^2 \le m`, a threshold $`l > 0` for weak elements and a dispersion bound $`D > 0`,
+and let $`q > C (l^d)^{\varepsilon - 1}` and $`q > C D^{\varepsilon - 1}`, where $`C \ge 0` depends
+only on $`d`, $`\kappa` and $`\varepsilon`. For each weight vector $`V` with $`P_1(V) \ge q`, the
+generator selection
+({name}`TauCeti.Probability.exists_concentrationProb_le_mul_rpow_and_forall_notMem_lt`) finds
+$`r < d` generators among the coordinates of $`V`, whose symmetric progression $`Q` of dimensions
+$`k` has dispersion $`D(Q) = \#Q / \#(Q \cap B(0, 1))` at most $`D` by the forward Littlewood–Offord
+theorem, and fewer than $`d m` exceptional coordinates; every other coordinate is weak for $`Q`.
+When $`8 \cdot 24^d \cdot 17^2 \cdot l \le 2 k + 1`, Tao and Vu's Lemma 9.1
+({name}`TauCeti.exists_finset_isCover_setOf_symmetricGAP_card_div_le`) gives the weak elements of
+$`Q` a $`24`-net with at most $`\lfloor1 + O_d(l^4 D / (2 k + 1))\rfloor` points. A coordinate-wise
+count ({name}`TauCeti.exists_finset_isCover_pi_card_le_sum_choose`) then gives a $`24`-net of all
+such $`V`.
 
-Finally, for `T > 0`, `h > 0` and `β > 0` with `T n h ≤ 1 / 2` and `T` large enough, rounding at
-the radius `β / 50` places `25 v / β` within `h ≤ 1` of a lattice vector `V` with a large `P_1(V)`,
-so rescaling a `24`-net of these lattice vectors by `β / 25` gives a `β`-net, with at most as many
-points, of the weight vectors `v` with `‖vᵢ‖ ≤ 1` and `p_{β,x}(v) ≥ p`. These statements hold for
-fixed `n` and arbitrary parameters.
+Finally, for $`T > 0`, $`h > 0` and $`\beta > 0` with $`T n h \le 1 / 2` and $`T` large enough,
+rounding at the radius $`\beta / 50` places $`25 v / \beta` within $`h \le 1` of a lattice vector
+$`V` with a large $`P_1(V)`, so rescaling a $`24`-net of these lattice vectors by $`\beta / 25`
+gives a $`\beta`-net, with at most as many points, of the weight vectors $`v` with $`\|v_i\| \le 1`
+and $`p_{\beta,x}(v) \ge p`. These statements hold for fixed $`n` and arbitrary parameters.
 
-All nets of weight vectors here are for the sup distance on `ι → ℂ`, the product metric of
-Mathlib: every vector is within `β` of a net point in each coordinate. Tao and Vu's nets are
-Euclidean, and a sup-distance `β`-net is only a Euclidean `β √n`-net. Their Euclidean `β`-net
-cannot be recovered by shrinking `β`, since `β` is also the radius in `p_{β,x}(v) ≥ p`.
+All nets of weight vectors here are for the sup distance on $`\iota \to \mathbb{C}`, the product
+metric of Mathlib: every vector is within $`\beta` of a net point in each coordinate. Tao and Vu's
+nets are Euclidean, and a sup-distance $`\beta`-net is only a Euclidean $`\beta \sqrt{n}`-net. Their
+Euclidean $`\beta`-net cannot be recovered by shrinking $`\beta`, since $`\beta` is also the radius
+in $`p_{\beta,x}(v) \ge p`.
 
-Choosing the parameters as powers of `n` gives Theorem 3.2 with the net for the sup distance: for
-`0 < ε ≤ 1`, `δ > 0`, `β ≥ exp (-n ^ (ε / 2))` and `p ≥ n ^ (-A)`, the weight vectors `v` with
-`‖vᵢ‖ ≤ 1` and `p_{β,x}(v) ≥ p` have a `β`-net for the sup distance of at most
-`n ^ ((ε - 1 / 2) n) / p ^ n + exp (δ n)` points for all large `n`. Here the truncation level is
-`T = 2 · 101² κ n ^ (A' + 1)` with `A' = max A 0`, the rank cap is `d = ⌈48 (A' + 1) / ε⌉`, the
-progressions have dimensions `k = ⌊n ^ (1 / 2 - ε / 3)⌋₊` and the threshold for weak elements is
-`l = n ^ (ε / 24)`. The generators and the at most `d k²` exceptional coordinates then contribute
-a factor `exp (O(n ^ (1 - ε / 6)))`, and the Lemma 9.1 bound is
-`1 + O(n ^ (13 ε / 24 - 1 / 2) / p)` per weak coordinate.
+Choosing the parameters as powers of $`n` gives Theorem 3.2 with the net for the sup distance: for
+$`0 < \varepsilon \le 1`, $`\delta > 0`, $`\beta \ge \exp (-n^{\varepsilon / 2})` and
+$`p \ge n^{-A}`, the weight vectors $`v` with $`\|v_i\| \le 1` and $`p_{\beta,x}(v) \ge p` have a
+$`\beta`-net for the sup distance of at most $`n^{(\varepsilon - 1 / 2) n} / p^n + \exp (\delta n)`
+points for all large $`n`. Here the truncation level is $`T = 2 \cdot 101^2 \kappa n^{A' + 1}` with
+{forward_lean}`A' = max A 0`, the rank cap is $`d = \lceil48 (A' + 1) / \varepsilon\rceil`, the
+progressions have dimensions $`k = \lfloor n^{1 / 2 - \varepsilon / 3}\rfloor_+` and the threshold
+for weak elements is $`l = n^{\varepsilon / 24}`. The generators and the at most $`d k^2`
+exceptional coordinates then contribute a factor $`\exp (O(n^{1 - \varepsilon / 6}))`, and the Lemma
+9.1 bound is $`1 + O(n^{13 \varepsilon / 24 - 1 / 2} / p)` per weak coordinate.
 
 ## Main results
 
-* `TauCeti.Probability.exists_finset_isCover_setOf_le_concentrationProb`: for each rank cap `d`,
-  law constant `κ` and exponent `0 < ε ≤ 1` there is a constant `C ≥ 0` such that, for every
-  probability law `ν` with `κ`-controlled second moment and every finite set `G` of possible
-  weights, the weight vectors `V ∈ Gⁿ` with `P_1(V) ≥ q` have a `24`-net of at most
-  `(∑_{r < d} #G ^ r) ∑_{i ≤ d m} (n choose i) #G ^ i a ^ (n - i)` points, provided `m > 0`,
-  `k² ≤ m`, `l > 0`, `D > 0`, `C (l ^ d) ^ (ε - 1) < q`, `C D ^ (ε - 1) < q`,
-  `8 · 24 ^ d · 17² · l ≤ 2 k + 1` and
-  `⌊1 + 2 · 4³ · 21² · 11 ^ d · (2 · 24 ^ d · 17² · l)⁴ D / (2 k + 1)⌋ ≤ a`.
-* `TauCeti.Probability.HasControlledSecondMoment.exists_finset_isCover_setOf_le_smallBallProb`:
-  for steps with `κ`-controlled second moment, `T > 0`, `h > 0`, `β > 0`, `T n h ≤ 1 / 2` and
-  `2 · 101² n κ ≤ p T²`, every `24`-net `T'` of the lattice vectors with coordinates in
-  `G ⊇ h (ℤ + ℤ i) ∩ B(0, 25 / β + h)` and `P_1(V) ≥ p / (2 · 101² exp π)`, for the steps
-  conditioned on `|x| ≤ T`, yields a `β`-net of at most `#T'` points of the weight vectors `v`
-  with `‖vᵢ‖ ≤ 1` and `p_{β,x}(v) ≥ p`.
-* `TauCeti.Probability.eventually_exists_finset_isCover_setOf_le_smallBallProb`: the inverse
-  Littlewood–Offord theorem. For a law constant `κ`, `0 < ε ≤ 1`, `δ > 0` and `A ∈ ℝ`, for all
-  large `n`, every probability law with `κ`-controlled second moment, every
-  `β ≥ exp (-n ^ (ε / 2))` and every `p ≥ n ^ (-A)`, the weight vectors `v` with `‖vᵢ‖ ≤ 1` and
-  `p_{β,x}(v) ≥ p` have a `β`-net for the sup distance on `ι → ℂ` of at most
-  `n ^ ((ε - 1 / 2) n) / p ^ n + exp (δ n)` points.
+* {forward}`TauCeti.Probability.exists_finset_isCover_setOf_le_concentrationProb`: for each rank cap
+  $`d`, law constant $`\kappa` and exponent $`0 < \varepsilon \le 1` there is a constant $`C \ge 0`
+  such that, for every probability law $`\nu` with $`\kappa`-controlled second moment and every
+  finite set $`G` of possible weights, the weight vectors $`V \in G^n` with $`P_1(V) \ge q` have a
+  $`24`-net of at most $`(\sum_{r < d} \#G^r) \sum_{i \le d m} \binom{n}{i} \#G^i a^{n - i}` points,
+  provided $`m > 0`, $`k^2 \le m`, $`l > 0`, $`D > 0`, $`C (l^d)^{\varepsilon - 1} < q`,
+  $`C D^{\varepsilon - 1} < q`, $`8 \cdot 24^d \cdot 17^2 \cdot l \le 2 k + 1` and
+  $`\lfloor1 + 2 \cdot 4^3 \cdot 21^2 \cdot 11^d \cdot (2 \cdot 24^d \cdot 17^2 \cdot l)^4 D / (2 k + 1)\rfloor \le a`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.exists_finset_isCover_setOf_le_smallBallProb`:
+  for steps with $`\kappa`-controlled second moment, $`T > 0`, $`h > 0`, $`\beta > 0`,
+  $`T n h \le 1 / 2` and $`2 \cdot 101^2 n \kappa \le p T^2`, every $`24`-net $`T'` of the lattice
+  vectors with coordinates in $`G \supseteq h (\mathbb{Z} + \mathbb{Z} i) \cap B(0, 25 / \beta + h)`
+  and $`P_1(V) \ge p / (2 \cdot 101^2 \exp \pi)`, for the steps conditioned on $`|x| \le T`, yields
+  a $`\beta`-net of at most $`\#T'` points of the weight vectors $`v` with $`\|v_i\| \le 1` and
+  $`p_{\beta,x}(v) \ge p`.
+* {forward}`TauCeti.Probability.eventually_exists_finset_isCover_setOf_le_smallBallProb`: the
+  inverse Littlewood–Offord theorem. For a law constant $`\kappa`, $`0 < \varepsilon \le 1`,
+  $`\delta > 0` and $`A \in \mathbb{R}`, for all large $`n`, every probability law with
+  $`\kappa`-controlled second moment, every $`\beta \ge \exp (-n^{\varepsilon / 2})` and every
+  $`p \ge n^{-A}`, the weight vectors $`v` with $`\|v_i\| \le 1` and $`p_{\beta,x}(v) \ge p` have a
+  $`\beta`-net for the sup distance on $`\iota \to \mathbb{C}` of at most
+  $`n^{(\varepsilon - 1 / 2) n} / p^n + \exp (\delta n)` points.
 
 ## Implementation notes
 
-Tao and Vu take progressions of dimensions about `n ^ (1 / 2 - ε)`. The lattice weights here
-range over a set of `exp (O(n ^ (ε / 2)))` points when `β` is as small as `exp (-n ^ (ε / 2))`, so
-the dimensions `⌊n ^ (1 / 2 - ε / 3)⌋₊` and the threshold `n ^ (ε / 24)` are chosen to keep the
-exceptional coordinates at `exp (o(n))` while the Lemma 9.1 bound stays below
-`n ^ (ε - 1 / 2) / p`.
+Tao and Vu take progressions of dimensions about $`n^{1 / 2 - \varepsilon}`. The lattice weights
+here range over a set of $`\exp (O(n^{\varepsilon / 2}))` points when $`\beta` is as small as
+$`\exp (-n^{\varepsilon / 2})`, so the dimensions $`\lfloor n^{1 / 2 - \varepsilon / 3}\rfloor_+`
+and the threshold $`n^{\varepsilon / 24}` are chosen to keep the exceptional coordinates at
+$`\exp (o(n))` while the Lemma 9.1 bound stays below $`n^{\varepsilon - 1 / 2} / p`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Theorem 3.2 and its proof in §10, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -111,10 +120,12 @@ universe u
 
 namespace TauCeti.Probability
 
-/-- Lemma 9.1 of Tao and Vu in the plane, for `r ≤ d` generators `w` whose symmetric progression
-`Q` of dimensions `k` has dispersion `D(Q) ≤ D`: if `8 · 24 ^ d · 17² · l ≤ 2 k + 1` and
-`⌊1 + 2 · 4³ · 21² · 11 ^ d · (2 · 24 ^ d · 17² · l)⁴ D / (2 k + 1)⌋ ≤ a`, then the weak elements
-`z`, those with `D(Q + {-k z, …, k z}) ≤ l D(Q)`, have a `24`-net of at most `a` points. -/
+/-- Lemma 9.1 of Tao and Vu in the plane, for $`r \le d` generators {lean}`w` whose symmetric
+progression $`Q` of dimensions {lean}`k` has dispersion $`D(Q) \le D`: if
+$`8 \cdot 24^d \cdot 17^2 \cdot l \le 2 k + 1` and
+$`\lfloor1 + 2 \cdot 4^3 \cdot 21^2 \cdot 11^d \cdot (2 \cdot 24^d \cdot 17^2 \cdot l)^4 D / (2 k + 1)\rfloor \le a`,
+then the weak elements $`z`, those with $`D(Q + \{-k z, \ldots, k z\}) \le l D(Q)`, have a $`24`-net
+of at most {lean}`a` points. -/
 private theorem exists_finset_isCover_weak_card_le {d r : ℕ} (hrd : r ≤ d) (w : Fin r → ℂ)
     (k : ℕ) {l D : ℝ} {a : ℕ} (hl : 0 < l) (hwD : symmetricGAPDispersion w k ≤ D)
     (hlk : 8 * 24 ^ d * 17 ^ 2 * l ≤ 2 * k + 1)
@@ -150,22 +161,23 @@ private theorem exists_finset_isCover_weak_card_le {d r : ℕ} (hrd : r ≤ d) (
       _ = _ := by rw [← mul_div_assoc]
   exact (Nat.le_floor hYa).trans ha
 
-/-- **Nets of lattice weight vectors with a large concentration probability** (Tao–Vu, the
-counting in the proof of Theorem 3.2, §10). Fix a rank cap `d`, a law constant `κ` and an exponent
-`0 < ε ≤ 1`. There is a constant `C ≥ 0` with the following property. Let `ν` be a probability law
-with `κ`-controlled second moment, `G` a finite set of complex numbers, `k` a natural number,
-`m > 0` with `k² ≤ m`, and `l > 0`, `q`, `D > 0` and `a ∈ ℕ` with
-* `C (l ^ d) ^ (ε - 1) < q` and `C D ^ (ε - 1) < q`,
-* `8 · 24 ^ d · 17² · l ≤ 2 k + 1`, and
-* `⌊1 + 2 · 4³ · 21² · 11 ^ d · (2 · 24 ^ d · 17² · l)⁴ D / (2 k + 1)⌋ ≤ a`.
+/-- *Nets of lattice weight vectors with a large concentration probability* (Tao–Vu, the counting in
+the proof of Theorem 3.2, §10). Fix a rank cap {lean}`d`, a law constant {lean}`κ` and an exponent
+$`0 < \varepsilon \le 1`. There is a constant $`C \ge 0` with the following property. Let $`\nu` be
+a probability law with {lean}`κ`-controlled second moment, $`G` a finite set of complex numbers,
+$`k` a natural number, $`m > 0` with $`k^2 \le m`, and $`l > 0`, $`q`, $`D > 0` and
+$`a \in \mathbb{N}` with
+* $`C (l^d)^{\varepsilon - 1} < q` and $`C D^{\varepsilon - 1} < q`,
+* $`8 \cdot 24^d \cdot 17^2 \cdot l \le 2 k + 1`, and
+* $`\lfloor1 + 2 \cdot 4^3 \cdot 21^2 \cdot 11^d \cdot (2 \cdot 24^d \cdot 17^2 \cdot l)^4 D / (2 k + 1)\rfloor \le a`.
 
-Then the weight vectors `V ∈ Gⁿ` with concentration probability `P_1(V) ≥ q` have a `24`-net of
-at most `(∑_{r < d} #G ^ r) ∑_{i ≤ d m} (n choose i) #G ^ i a ^ (n - i)` points, where `n` is the
-number of weights. In this count, `∑_{r < d} #G ^ r` counts lists of fewer than `d` generators
-from `G`, `i ≤ d m` counts the exceptional coordinates, which lie in `G`, and `a` bounds the
-Lemma 9.1 net of the weak elements of the progression spanned by the generators. The floor matters
-when the Lemma 9.1 bound is below `2`: then `a = 1` is allowed, so the factor `a ^ (n - i)` of the
-weak coordinates is `1`. -/
+Then the weight vectors $`V \in G^n` with concentration probability $`P_1(V) \ge q` have a $`24`-net
+of at most $`(\sum_{r < d} \#G^r) \sum_{i \le d m} \binom{n}{i} \#G^i a^{n - i}` points, where $`n`
+is the number of weights. In this count, $`\sum_{r < d} \#G^r` counts lists of fewer than {lean}`d`
+generators from $`G`, $`i \le d m` counts the exceptional coordinates, which lie in $`G`, and $`a`
+bounds the Lemma 9.1 net of the weak elements of the progression spanned by the generators. The
+floor matters when the Lemma 9.1 bound is below $`2`: then $`a = 1` is allowed, so the factor
+$`a^{n - i}` of the weak coordinates is $`1`. -/
 theorem exists_finset_isCover_setOf_le_concentrationProb (d : ℕ) (κ : ℝ) {ε : ℝ} (hε : 0 < ε)
     (hε₁ : ε ≤ 1) :
     ∃ C, 0 ≤ C ∧ ∀ {ι : Type*} [Fintype ι] {ν : MeasureTheory.Measure ℂ}
@@ -217,14 +229,16 @@ theorem exists_finset_isCover_setOf_le_concentrationProb (d : ℕ) (κ : ℝ) {�
     (fun θ _ ↦ hAcard θ) hS
   exact ⟨T, hT, hΘ ▸ hTcard⟩
 
-/-- **From lattice nets to nets of weight vectors** (Tao–Vu, the end of the proof of Theorem 3.2).
-Let the steps have a law `ν` with `κ`-controlled second moment, let `n` be the number of weights,
-and let `T > 0`, `h > 0`, `β > 0` and `p` satisfy `T n h ≤ 1 / 2` and
-`2 · 101² n κ ≤ p T²`. Let `G` contain every point `h g` of the Gaussian lattice `h (ℤ + ℤ i)` with
-`‖h g‖ ≤ 25 / β + h`. If `T'` is a `24`-net of the vectors `V ∈ Gⁿ` whose concentration
-probability for the steps conditioned on `|x| ≤ T` is `P_1(V) ≥ p / (2 · 101² exp π)`, then the
-weight vectors `v` with `‖vᵢ‖ ≤ 1` for every `i` and small ball probability `p_{β,x}(v) ≥ p` have
-a `β`-net of at most `#T'` points, namely the vectors `(β / 25) V'` for `V' ∈ T'`. -/
+/-- *From lattice nets to nets of weight vectors* (Tao–Vu, the end of the proof of Theorem 3.2). Let
+the steps have a law {lean}`ν` with {lean}`κ`-controlled second moment, let $`n` be the number of
+weights, and let $`T > 0`, $`h > 0`, $`\beta > 0` and {lean}`p` satisfy $`T n h \le 1 / 2` and
+$`2 \cdot 101^2 n \kappa \le p T^2`. Let {lean}`G` contain every point $`h g` of the Gaussian
+lattice $`h (\mathbb{Z} + \mathbb{Z} i)` with $`\|h g\| \le 25 / \beta + h`. If {lean}`T'` is a
+$`24`-net of the vectors $`V \in G^n` whose concentration probability for the steps conditioned on
+$`|x| \le T` is $`P_1(V) \ge p / (2 \cdot 101^2 \exp \pi)`, then the weight vectors $`v` with
+$`\|v_i\| \le 1` for every $`i` and small ball probability $`p_{\beta,x}(v) \ge p` have a
+{lean}`β`-net of at most {lean}`#T'` points, namely the vectors $`(\beta / 25) V'` for $`V' \in T'`.
+-/
 theorem HasControlledSecondMoment.exists_finset_isCover_setOf_le_smallBallProb {ι : Type*}
     [Fintype ι] {ν : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure ν] {κ : ℝ}
     (hν : HasControlledSecondMoment ν κ) {T h p : ℝ} {β : ℝ≥0} (hT : 0 < T) (hh : 0 < h)
@@ -289,9 +303,10 @@ section Asymptotic
 
 open Filter
 
-/-- The count of `exists_finset_isCover_setOf_le_concentrationProb` for `n ≥ 1` weights, a weight
-set of `g ≥ 1` points and a Lemma 9.1 bound `a ≥ 1`: lists of fewer than `d` generators number at
-most `d g ^ d`, and the exceptional coordinates contribute at most `(M + 1) (n g) ^ M`. -/
+/-- The count of {name}`exists_finset_isCover_setOf_le_concentrationProb` for $`n \ge 1` weights, a
+weight set of $`g \ge 1` points and a Lemma 9.1 bound $`a \ge 1`: lists of fewer than {lean}`d`
+generators number at most $`d g^d`, and the exceptional coordinates contribute at most
+$`(M + 1) (n g)^M`. -/
 private theorem sum_pow_mul_sum_choose_le {n g a d M : ℕ} (hn : 1 ≤ n) (hg : 1 ≤ g) (ha : 1 ≤ a) :
     (∑ r ∈ range d, g ^ r) * ∑ i ∈ range (M + 1), n.choose i * g ^ i * a ^ (n - i) ≤
       d * (M + 1) * (n * g) ^ M * g ^ d * a ^ n := by
@@ -311,9 +326,10 @@ private theorem sum_pow_mul_sum_choose_le {n g a d M : ℕ} (hn : 1 ≤ n) (hg :
   calc _ ≤ (d * g ^ d) * ((M + 1) * ((n * g) ^ M * a ^ n)) := Nat.mul_le_mul h1 h2
     _ = _ := by ring
 
-/-- For `x ≥ 1`, `c, b ≥ 0` and `ε > 0`, write `E = x ^ (ε / 2)` and `c₅ = c + 2 b / ε + 1`.
-A weight count `0 ≤ g ≤ (c x ^ b exp E)²` satisfies `g ≤ exp (2 c₅ E)` and
-`x g ≤ exp ((2 / ε + 2 c₅) E)`, since `log x ≤ 2 E / ε`. -/
+/-- For $`x \ge 1`, $`c, b \ge 0` and $`\varepsilon > 0`, write $`E = x^{\varepsilon / 2}` and
+$`c_5 = c + 2 b / \varepsilon + 1`. A weight count $`0 \le g \le (c x^b \exp E)^2` satisfies
+$`g \le \exp(2 c_5 E)` and $`x g \le \exp ((2 / \varepsilon + 2 c_5) E)`, since
+$`\log x \le 2 E / \varepsilon`. -/
 private theorem le_exp_and_mul_le_exp {ε c b x g : ℝ} (hε : 0 < ε) (hc : 0 ≤ c) (hb : 0 ≤ b)
     (hx1 : 1 ≤ x) (hg0 : 0 ≤ g) (hg : g ≤ (c * x ^ b * rexp (x ^ (ε / 2))) ^ 2) :
     g ≤ rexp (2 * (c + 2 * b / ε + 1) * x ^ (ε / 2)) ∧
@@ -347,10 +363,10 @@ private theorem le_exp_and_mul_le_exp {ε c b x g : ℝ} (hε : 0 < ε) (hc : 0 
     _ = _ := by rw [← exp_add]; ring_nf
 
 /-- The generators and exceptional coordinates in Tao and Vu's count number
-`exp (O(n ^ (1 - ε / 6)))`: with `k ≤ n ^ (1 / 2 - ε / 3)` and
-`0 ≤ g ≤ (c n ^ b exp (n ^ (ε / 2)))²` weights,
-`d (d k² + 1) (n g) ^ (d k²) g ^ d ≤ exp (c' n ^ (1 - ε / 6))` for a constant `c'` independent of
-`n`, `k` and `g`. -/
+$`\exp (O(n^{1 - \varepsilon / 6}))`: with $`k \le n^{1 / 2 - \varepsilon / 3}` and
+$`0 \le g \le (c n^b \exp (n^{\varepsilon / 2}))^2` weights,
+$`d (d k^2 + 1) (n g)^{d k^2} g^d \le \exp (c' n^{1 - \varepsilon / 6})` for a constant $`c'`
+independent of $`n`, $`k` and $`g`. -/
 private theorem exists_mul_pow_le_exp {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) {c b : ℝ} (hc : 0 ≤ c)
     (hb : 0 ≤ b) (d : ℕ) :
     ∃ c' : ℝ, ∀ {n k : ℕ} {g : ℝ}, 1 ≤ n → (k : ℝ) ≤ (n : ℝ) ^ (1 / 2 - ε / 3) → 0 ≤ g →
@@ -396,10 +412,10 @@ private theorem exists_mul_pow_le_exp {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤
         have h2 := mul_le_mul_of_nonneg_left hdE (by positivity : (0 : ℝ) ≤ 2 * c₅)
         nlinarith
 
-/-- The final case split of Tao and Vu's count: if `J ≤ exp (δ n / 2)`, `0 ≤ X ≤ c n ^ e / p` and
-`exp (δ / 2) (2 / δ + 1) c n ^ e ≤ n ^ s`, then `J (1 + X) ^ n ≤ n ^ (s n) / p ^ n + exp (δ n)`.
-For `X ≤ δ / 2` the factor `(1 + X) ^ n` is at most `exp (δ n / 2)`; otherwise
-`1 + X ≤ (2 / δ + 1) X`. -/
+/-- The final case split of Tao and Vu's count: if $`J \le \exp(\delta(n) / 2)`,
+$`0 \le X \le c n^e / p` and $`\exp (\delta / 2) (2 / \delta + 1) c n^e \le n^s`, then
+$`J (1 + X)^n \le n^{s n} / p^n + \exp (\delta n)`. For $`X \le \delta / 2` the factor $`(1 + X)^n`
+is at most $`\exp(\delta(n) / 2)`; otherwise $`1 + X \le (2 / \delta + 1) X`. -/
 private theorem mul_pow_le_rpow_mul_div_pow_add_exp {n : ℕ} {δ J X p c e s : ℝ} (hδ : 0 < δ)
     (hp : 0 < p) (hJ : J ≤ rexp (δ / 2 * n)) (hX0 : 0 ≤ X)
     (hX : X ≤ c * (n : ℝ) ^ e / p)
@@ -433,11 +449,12 @@ private theorem mul_pow_le_rpow_mul_div_pow_add_exp {n : ℕ} {δ J X p c e s : 
       _ ≤ _ := le_add_of_nonneg_right (exp_pos _).le
 
 
-/-- The forward-theorem conditions of `exists_finset_isCover_setOf_le_concentrationProb` for
-Tao and Vu's parameters: with `l = x ^ (ε / 24)`, `D = (C N₀ + 1)² x ^ (ε / 24) / p` and
-`q = p / N₀`, where `x ≥ C N₀ + 1`, `x ≥ 1`, `p ≥ x ^ (-A')`, the rank cap satisfies
-`d ≥ 48 (A' + 1) / ε` and the forward exponent `0 < ε' ≤ min (1 / 2) (ε / (48 (A' + 1)))`, both
-`C (l ^ d) ^ (ε' - 1) < q` and `C D ^ (ε' - 1) < q` hold. -/
+/-- The forward-theorem conditions of {name}`exists_finset_isCover_setOf_le_concentrationProb` for
+Tao and Vu's parameters: with $`l = x^{\varepsilon / 24}`,
+$`D = (C N_0 + 1)^2 x^{\varepsilon / 24} / p` and $`q = p / N_0`, where $`x \ge C N_0 + 1`,
+$`x \ge 1`, $`p \ge x^{-A'}`, the rank cap satisfies $`d \ge 48 (A' + 1) / \varepsilon` and the
+forward exponent $`0 < \varepsilon' \le \min (1 / 2) (\varepsilon / (48 (A' + 1)))`, both
+$`C (l^d)^{\varepsilon' - 1} < q` and $`C D^{\varepsilon' - 1} < q` hold. -/
 private theorem mul_rpow_lt_div {ε A' ε' C N₀ p x : ℝ} {d : ℕ} (hε : 0 < ε) (hA' : 0 ≤ A')
     (hε'0 : 0 < ε') (hε'h : ε' ≤ 1 / 2) (hε'A : ε' ≤ ε / (48 * (A' + 1)))
     (hd : 48 * (A' + 1) / ε ≤ d) (hC : 0 ≤ C) (hN₀ : 0 < N₀) (hx : 1 ≤ x)
@@ -492,11 +509,12 @@ private theorem mul_rpow_lt_div {ε A' ε' C N₀ p x : ℝ} {d : ℕ} (hε : 0 
       _ < 1 / N₀ * p := by gcongr
       _ = p / N₀ := by ring
 
-/-- The final count in Tao and Vu's Theorem 3.2 for a fixed number `n ≥ 1` of weights: if `s` is
-at most `J ⌊1 + X⌋₊ ^ n`, where `J = d (d k² + 1) (n g) ^ (d k²) g ^ d` counts the generators and
-exceptional coordinates and `X` is the Lemma 9.1 bound, and `J ≤ exp (c' n ^ (1 - ε / 6))`, then
-`s ≤ n ^ ((ε - 1 / 2) n) / p ^ n + exp (δ n)`, given the inequalities between powers of `n` that
-hold for large `n`. -/
+/-- The final count in Tao and Vu's Theorem 3.2 for a fixed number $`n \ge 1` of weights: if
+{lean}`s` is at most $`J \lfloor1 + X\rfloor_+^n`, where $`J = d (d k^2 + 1) (n g)^{d k^2} g^d`
+counts the generators and exceptional coordinates and $`X` is the Lemma 9.1 bound, and
+$`J \le \exp (c' n^{1 - \varepsilon / 6})`, then
+$`s \le n^{(\varepsilon - 1 / 2) n} / p^n + \exp (\delta n)`, given the inequalities between powers
+of {lean}`n` that hold for large {lean}`n`. -/
 private theorem le_rpow_div_pow_add_exp_of_le_mul_floor_pow {ε δ c' c₁ p s g : ℝ}
     {d n k : ℕ} (hδ : 0 < δ) (hp : 0 < p) (hn1 : 1 ≤ n) (hc₁ : 0 ≤ c₁) (hg0 : 0 ≤ g)
     (hJ : (d : ℝ) * (d * k ^ 2 + 1) * (n * g) ^ (d * k ^ 2) * g ^ d ≤
@@ -548,12 +566,12 @@ private theorem le_rpow_div_pow_add_exp_of_le_mul_floor_pow {ε δ c' c₁ p s g
     _ ≤ _ := mul_pow_le_rpow_mul_div_pow_add_exp hδ hp hJδ hX0 hXle hmain
 
 
-/-- The truncation and the lattice in the proof of Tao and Vu's Theorem 3.2: for `n ≥ 1`
-weights, `κ ≥ 1`, `A' ≥ 0`, `p ≥ n ^ (-A')` and `β ≥ exp (-n ^ (ε / 2))`, the truncation level
-`T = 2 · 101² κ n ^ (A' + 1)` and the mesh `h = 1 / (2 T n)` satisfy `κ ≤ T`, `T n h ≤ 1 / 2`
-and `2 · 101² n κ ≤ p T²`, and the points `h g` of the Gaussian lattice with
-`‖h g‖ ≤ 25 / β + h` lie in a set of at most `((200 · 101² κ + 5) n ^ (A' + 2) exp (n ^ (ε / 2)))²`
-points. -/
+/-- The truncation and the lattice in the proof of Tao and Vu's Theorem 3.2: for $`n \ge 1` weights,
+$`\kappa \ge 1`, $`A' \ge 0`, $`p \ge n^{-A'}` and {lean}`β ≥ exp (-n ^ (ε / 2))`, the truncation
+level $`T = 2 \cdot 101^2 \kappa n^{A' + 1}` and the mesh $`h = 1 / (2 T n)` satisfy
+$`\kappa \le T`, $`T n h \le 1 / 2` and $`2 \cdot 101^2 n \kappa \le p T^2`, and the points $`h g`
+of the Gaussian lattice with $`\|h g\| \le 25 / \beta + h` lie in a set of at most
+$`((200 \cdot 101^2 \kappa + 5) n^{A' + 2} \exp (n^{\varepsilon / 2}))^2` points. -/
 private theorem exists_truncation_lattice {κ ε A' p : ℝ} {n : ℕ} {β : ℝ≥0} (hκ : 1 ≤ κ)
     (hA' : 0 ≤ A') (hn1 : 1 ≤ n) (hpA : (n : ℝ) ^ (-A') ≤ p)
     (hβ : rexp (-(n : ℝ) ^ (ε / 2)) ≤ β) :
@@ -604,8 +622,8 @@ private theorem exists_truncation_lattice {κ ε A' p : ℝ} {n : ℕ} {β : ℝ
         rw [hTn]; gcongr
     _ ≤ _ := by linarith
 
-/-- `eventually_exists_finset_isCover_setOf_le_smallBallProb` for a fixed number `n` of weights,
-given the inequalities between powers of `n` that hold for large `n`. -/
+/-- {forward}`eventually_exists_finset_isCover_setOf_le_smallBallProb` for a fixed number {lean}`n`
+of weights, given the inequalities between powers of {lean}`n` that hold for large {lean}`n`. -/
 private theorem exists_finset_isCover_card_le_of_le {ι : Type u} [Fintype ι]
     {ν : MeasureTheory.Measure ℂ} [MeasureTheory.IsProbabilityMeasure ν] {κ : ℝ}
     (hν : HasControlledSecondMoment ν κ) {ε δ A' ε' C c' : ℝ} {d n : ℕ} (hε : 0 < ε)
@@ -684,17 +702,19 @@ private theorem exists_finset_isCover_card_le_of_le {ι : Type u} [Fintype ι]
   exact le_rpow_div_pow_add_exp_of_le_mul_floor_pow hδ hp0 hn1 (by positivity) (by positivity)
     (hc' hn1 hk (by positivity) hGle) hk1 hjunk hmain hSR
 
-/-- **The inverse Littlewood–Offord theorem** (Tao–Vu, Theorem 3.2, with the net for the sup
-distance). Fix a law constant `κ`, exponents `0 < ε ≤ 1` and `δ > 0`, and `A ∈ ℝ`. For all large
-`n` the following holds for `n` weights, every probability law `ν` on `ℂ` with `κ`-controlled
-second moment, every `β ≥ exp (-n ^ (ε / 2))` and every `p ≥ n ^ (-A)`: the weight vectors `v`
-with `‖vᵢ‖ ≤ 1` for every `i` (in particular the unit vectors) and small ball probability
-`p_{β,x}(v) ≥ p` have a `β`-net of at most `n ^ ((ε - 1 / 2) n) / p ^ n + exp (δ n)` points.
-Since `δ > 0` is arbitrary, the second term is Tao and Vu's `exp (o(n))`.
+/-- *The inverse Littlewood–Offord theorem* (Tao–Vu, Theorem 3.2, with the net for the sup
+distance). Fix a law constant {lean}`κ`, exponents $`0 < \varepsilon \le 1` and $`\delta > 0`, and
+$`A \in \mathbb{R}`. For all large $`n` the following holds for $`n` weights, every probability law
+$`\nu` on $`\mathbb{C}` with {lean}`κ`-controlled second moment, every
+$`\beta \ge \exp (-n^{\varepsilon / 2})` and every $`p \ge n^{-A}`: the weight vectors $`v` with
+$`\|v_i\| \le 1` for every $`i` (in particular the unit vectors) and small ball probability
+$`p_{\beta,x}(v) \ge p` have a $`\beta`-net of at most
+$`n^{(\varepsilon - 1 / 2) n} / p^n + \exp (\delta n)` points. Since $`\delta > 0` is arbitrary, the
+second term is Tao and Vu's $`\exp (o(n))`.
 
-The net is for the sup distance on `ι → ℂ` (`IsCover` in the product metric), so every such `v`
-has a net point `s` with `‖vᵢ - sᵢ‖ ≤ β` for every `i`. This is only a Euclidean `β √n`-net,
-weaker than Tao and Vu's Euclidean `β`-net. -/
+The net is for the sup distance on $`\iota \to \mathbb{C}` ({name}`IsCover` in the product metric),
+so every such $`v` has a net point $`s` with $`\|v_i - s_i\| \le \beta` for every $`i`. This is only
+a Euclidean $`\beta \sqrt{n}`-net, weaker than Tao and Vu's Euclidean $`\beta`-net. -/
 theorem eventually_exists_finset_isCover_setOf_le_smallBallProb (κ : ℝ) {ε : ℝ} (hε : 0 < ε)
     (hε₁ : ε ≤ 1) {δ : ℝ} (hδ : 0 < δ) (A : ℝ) :
     ∀ᶠ n : ℕ in atTop, ∀ {ι : Type u} [Fintype ι], Fintype.card ι = n →

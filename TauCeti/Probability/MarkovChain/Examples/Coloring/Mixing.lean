@@ -14,40 +14,47 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Mixture.Basic
 import TauCeti.Probability.Distributions.Uniform.Finite.TotalVariation
 import TauCeti.Probability.Kernel.Invariance
 import TauCeti.Probability.MarkovChain.PathCoupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rapid mixing of the Glauber dynamics for colorings
 
-Let `G` be a simple graph on `n` vertices with maximum degree `Δ`, and let `q > 2Δ`. The Glauber
-dynamics for `q`-colorings (`SimpleGraph.coloringGlauber`) mixes in time of order `n log n`: for
-every stationary law `π`,
+Let $`G` be a simple graph on $`n` vertices with maximum degree $`\Delta`, and let $`q > 2\Delta`.
+The Glauber dynamics for $`q`-colorings ({name}`SimpleGraph.coloringGlauber`) mixes in time of order
+$`n \log n`: for every stationary law $`\pi`,
 
-```text
+```
 d(t) ≤ n * exp (-(q - 2Δ) / ((q - Δ) n) * t),
 ```
 
-and hence `t_mix(ε) ≤ ⌈(q - Δ) / (q - 2Δ) * n * (log n - log ε)⌉` for `ε > 0`. The distance
-`d(t)` is taken over all `q ^ n` starting colorings, proper or not.
+and hence
+$`t_{\mathrm{mix}}(\varepsilon) \le \left\lceil \frac{q - \Delta}{q - 2\Delta} \cdot n \cdot (\log n - \log \varepsilon) \right\rceil`
+for $`\varepsilon > 0`. The distance $`d(t)` is taken over all $`q^n` starting colorings, proper or
+not.
 
 The proof is path coupling for the Hamming distance between colorings. Take two colorings that
-differ only at a vertex `v`, and update both at the same uniformly chosen vertex `w`. If `w = v`,
-both chains draw from the same allowed colors and can be made to agree. If `w ≠ v`, the two sets
-of allowed colors at `w` differ in at most one color each, and only when `w` is a neighbor of `v`;
-coupling the two uniform choices optimally, they then differ with probability at most
-`1 / (q - Δ)`. Hence the expected Hamming distance after one step is at most
-`1 - (q - 2Δ) / ((q - Δ) n)`. Every pair of colorings is joined in Hamming space by a path of
-single-vertex changes, so path coupling (`ProbabilityTheory.Kernel.tvToStationary_le_pow_mul_diam`)
-turns this contraction into the bound on `d(t)`, the diameter of Hamming space being at most `n`.
+differ only at a vertex $`v`, and update both at the same uniformly chosen vertex $`w`. If $`w = v`,
+both chains draw from the same allowed colors and can be made to agree. If $`w \ne v`, the two sets
+of allowed colors at $`w` differ in at most one color each, and only when $`w` is a neighbor of
+$`v`; coupling the two uniform choices optimally, they then differ with probability at most
+$`1 / (q - \Delta)`. Hence the expected Hamming distance after one step is at most
+$`1 - (q - 2\Delta) / ((q - \Delta) n)`. Every pair of colorings is joined in Hamming space by a
+path of single-vertex changes, so path coupling
+({name}`ProbabilityTheory.Kernel.tvToStationary_le_pow_mul_diam`) turns this contraction into the
+bound on $`d(t)`, the diameter of Hamming space being at most $`n`.
 
 ## Main statements
 
-* `SimpleGraph.tvToStationary_coloringGlauber_le`: for `q > 2Δ`, the bound on `d(t)`.
-* `SimpleGraph.mixingTime_coloringGlauber_le`: for `q > 2Δ` and `ε > 0`, the bound on
-  `t_mix(ε)`.
+* {forward}`SimpleGraph.tvToStationary_coloringGlauber_le`: for $`q > 2\Delta`, the bound on
+  $`d(t)`.
+* {forward}`SimpleGraph.mixingTime_coloringGlauber_le`: for $`q > 2\Delta` and $`\varepsilon > 0`,
+  the bound on $`t_{\mathrm{mix}}(\varepsilon)`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Theorem 14.10.
 * M. Jerrum, *A very simple algorithm for estimating the number of k-colorings of a low-degree
   graph*, Random Structures & Algorithms 7 (1995), 157–165.
@@ -62,9 +69,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {q : ℕ}
 
-/-- If two colorings agree off `v` and `w` is a neighbor of `v`, the uniform laws on their allowed
-colors at `w` are at total variation distance at most `1 / (q - Δ)`; if `w` is not a neighbor of
-`v`, the two laws coincide. -/
+/-- If two colorings agree off {lean}`v` and {lean}`w` is a neighbor of {lean}`v`, the uniform laws
+on their allowed colors at {lean}`w` are at total variation distance at most $`1 / (q - \Delta)`; if
+{lean}`w` is not a neighbor of {lean}`v`, the two laws coincide. -/
 private theorem tvDist_uniformOn_allowedColors_div_two_le (hq : G.maxDegree < q)
     {x y : V → Fin q} {v : V} (h : ∀ u, u ≠ v → x u = y u) (w : V) :
     tvDist (uniformOn (G.allowedColors x w : Set (Fin q)))
@@ -99,9 +106,9 @@ private theorem tvDist_uniformOn_allowedColors_div_two_le (hq : G.maxDegree < q)
   · -- No neighbor of `w` is `v`, so the two colorings agree on the neighbors of `w`.
     rw [allowedColors_congr fun u hu ↦ h u fun huv ↦ hadj (huv ▸ hu), tvDist_self, zero_div]
 
-/-- The averaged one-step bound of path coupling: the vertex `v` contributes `0`, each other
-vertex `1`, and each neighbor of `v` a further `1 / (q - Δ)`, so the average is at most
-`1 - (q - 2Δ) / ((q - Δ) n)`. -/
+/-- The averaged one-step bound of path coupling: the vertex {lean}`v` contributes $`0`, each other
+vertex $`1`, and each neighbor of {lean}`v` a further $`1 / (q - \Delta)`, so the average is at most
+$`1 - (q - 2\Delta) / ((q - \Delta) n)`. -/
 private theorem inv_card_mul_sum_le [DecidableEq V] (hq : G.maxDegree < q) (v : V) :
     (Fintype.card V : ℝ)⁻¹ * ∑ w, ((if w = v then (0 : ℝ) else 1) +
       if G.Adj w v then ((q : ℝ) - G.maxDegree)⁻¹ else 0) ≤
@@ -147,8 +154,8 @@ private theorem exists_map_coloringGlauber_eq [Nonempty V] :
     Kernel.IsMarkovKernel.map _ e.measurable, fun x ↦ ?_⟩
   rw [Kernel.map_apply _ e.measurable, Kernel.comap_apply, e.symm_apply_apply]
 
-/-- The law of one step of the dynamics from `z`, in Hamming space, is the uniform mixture over
-the vertices `w` of the laws of `z` recolored at `w` with a uniform allowed color. -/
+/-- The law of one step of the dynamics from {lean}`z`, in Hamming space, is the uniform mixture
+over the vertices $`w` of the laws of {lean}`z` recolored at $`w` with a uniform allowed color. -/
 private theorem map_coloringGlauber_eq_sum (hq : G.maxDegree < q) (z : V → Fin q) :
     (G.coloringGlauber q z).map MeasurableEquiv.toHamming =
       ∑ w, (Fintype.card V : ℝ≥0∞)⁻¹ • (uniformOn (G.allowedColors z w : Set (Fin q))).map
@@ -157,9 +164,10 @@ private theorem map_coloringGlauber_eq_sum (hq : G.maxDegree < q) (z : V → Fin
     Measure.map_finset_sum' .of_discrete, smul_sum]
   simp_rw [Measure.map_map (MeasurableEquiv.measurable _) (measurable_of_countable _)]
 
-/-- If two colorings `x` and `y` agree off `v`, the laws of `x` and `y` recolored at `w` with
-uniform allowed colors are at `W₁`-distance at most `1 + 1 / (q - Δ)` in Hamming space when `w`
-is a neighbor of `v`, and at most `1` otherwise. -/
+/-- If two colorings {lean}`x` and {lean}`y` agree off {lean}`v`, the laws of {lean}`x` and
+{lean}`y` recolored at {lean}`w` with uniform allowed colors are at $`W_1`-distance at most
+$`1 + 1 / (q - \Delta)` in Hamming space when {lean}`w` is a neighbor of {lean}`v`, and at most $`1`
+otherwise. -/
 private theorem wassersteinEDist_map_update_le (hq : G.maxDegree < q) {x y : V → Fin q} {v : V}
     (h : ∀ u, u ≠ v → x u = y u) (w : V) :
     wassersteinEDist 1
@@ -212,9 +220,9 @@ private theorem wassersteinEDist_map_update_le (hq : G.maxDegree < q) {x y : V �
       exact ENNReal.ofReal_le_ofReal
         (hγne.trans_le (tvDist_uniformOn_allowedColors_div_two_le hq h w))
 
-/-- If two colorings `x` and `y` agree off `v`, the laws of `x` and `y` recolored at `w` with
-uniform allowed colors are at `W₁`-distance at most `[w ≠ v] + [w ∼ v] / (q - Δ)` in Hamming
-space: at `w = v` the two laws coincide. -/
+/-- If two colorings {lean}`x` and {lean}`y` agree off {lean}`v`, the laws of {lean}`x` and
+{lean}`y` recolored at {lean}`w` with uniform allowed colors are at $`W_1`-distance at most
+$`[w \ne v] + [w \sim v] / (q - \Delta)` in Hamming space: at $`w = v` the two laws coincide. -/
 private theorem wassersteinEDist_map_update_le_ite (hq : G.maxDegree < q) {x y : V → Fin q}
     {v : V} (h : ∀ u, u ≠ v → x u = y u) (w : V) :
     wassersteinEDist 1
@@ -234,9 +242,9 @@ private theorem wassersteinEDist_map_update_le_ite (hq : G.maxDegree < q) {x y :
     refine (wassersteinEDist_map_update_le hq h w).trans ?_
     rw [ite_eq_right hwv, ENNReal.ofReal_add zero_le_one (by positivity), ENNReal.ofReal_one]
 
-/-- **One step of path coupling for colorings.** If `q > Δ` and two colorings agree off one
-vertex, their laws after one step of the dynamics are at `W₁`-distance at most
-`1 - (q - 2Δ) / ((q - Δ) n)` in Hamming space. -/
+/-- *One step of path coupling for colorings.* If $`q > \Delta` and two colorings agree off one
+vertex, their laws after one step of the dynamics are at $`W_1`-distance at most
+$`1 - (q - 2\Delta) / ((q - \Delta) n)` in Hamming space. -/
 private theorem wassersteinEDist_map_coloringGlauber_le (hq : G.maxDegree < q)
     {x y : V → Fin q} {v : V} (h : ∀ u, u ≠ v → x u = y u) :
     wassersteinEDist 1 ((G.coloringGlauber q x).map MeasurableEquiv.toHamming)
@@ -273,8 +281,9 @@ private theorem wassersteinEDist_map_coloringGlauber_le (hq : G.maxDegree < q)
           mul_sum, ENNReal.ofReal_inv_of_pos hn, ENNReal.ofReal_natCast]
     _ ≤ _ := ENNReal.ofReal_le_ofReal (inv_card_mul_sum_le hq v)
 
-/-- **Path coupling for colorings.** If `q > Δ`, a kernel `η` on Hamming space whose rows are the
-rows of the dynamics contracts `W₁` by the factor `1 - (q - 2Δ) / ((q - Δ) n)`. -/
+/-- *Path coupling for colorings.* If $`q > \Delta`, a kernel {lean}`η` on Hamming space whose rows
+are the rows of the dynamics contracts $`W_1` by the factor $`1 - (q - 2\Delta) / ((q - \Delta) n)`.
+-/
 private theorem wassersteinEDist_le_mul_edist (hq : G.maxDegree < q)
     {η : Kernel (Hamming fun _ : V ↦ Fin q) (Hamming fun _ : V ↦ Fin q)} [IsFiniteKernel η]
     (hη : ∀ x, (G.coloringGlauber q x).map MeasurableEquiv.toHamming =
@@ -296,9 +305,10 @@ private theorem wassersteinEDist_le_mul_edist (hq : G.maxDegree < q)
   rw [← hη, ← hη, edist_dist, hab, ENNReal.ofReal_one, mul_one]
   exact wassersteinEDist_map_coloringGlauber_le hq (by simpa using hv)
 
-/-- **Rapid mixing of the Glauber dynamics for colorings.** If `q > 2Δ`, every stationary
-probability measure `π` of the Glauber dynamics for `q`-colorings satisfies
-`d(t) ≤ n * exp (-(q - 2Δ) / ((q - Δ) n) * t)`, where `n` is the number of vertices. -/
+/-- *Rapid mixing of the Glauber dynamics for colorings.* If $`q > 2\Delta`, every stationary
+probability measure {lean}`π` of the Glauber dynamics for {lean}`q`-colorings satisfies
+$`d(t) \le n \cdot \exp(-(q - 2\Delta) / ((q - \Delta)(n)) \cdot t)`, where $`n` is the number of
+vertices. -/
 theorem tvToStationary_coloringGlauber_le (hq : 2 * G.maxDegree < q) {π : Measure (V → Fin q)}
     [IsProbabilityMeasure π] (hπ : (G.coloringGlauber q).Invariant π) (t : ℕ) :
     (G.coloringGlauber q).tvToStationary π t ≤ Fintype.card V *
@@ -321,9 +331,11 @@ theorem tvToStationary_coloringGlauber_le (hq : 2 * G.maxDegree < q) {π : Measu
         rw [← Real.exp_natCast_mul]
         ring_nf
 
-/-- **Mixing time of the Glauber dynamics for colorings.** If `q > 2Δ` and `ε > 0`, every
-stationary probability measure `π` of the Glauber dynamics for `q`-colorings satisfies
-`t_mix(ε) ≤ ⌈(q - Δ) / (q - 2Δ) * n * (log n - log ε)⌉`, where `n` is the number of vertices. -/
+/-- *Mixing time of the Glauber dynamics for colorings.* If $`q > 2\Delta` and $`\varepsilon > 0`,
+every stationary probability measure {lean}`π` of the Glauber dynamics for {lean}`q`-colorings
+satisfies
+$`t_{\mathrm{mix}}(\varepsilon) \le \left\lceil \frac{q - \Delta}{q - 2\Delta} \cdot n \cdot (\log n - \log \varepsilon) \right\rceil`,
+where $`n` is the number of vertices. -/
 theorem mixingTime_coloringGlauber_le (hq : 2 * G.maxDegree < q) {π : Measure (V → Fin q)}
     [IsProbabilityMeasure π] (hπ : (G.coloringGlauber q).Invariant π) {ε : ℝ} (hε : 0 < ε) :
     (G.coloringGlauber q).mixingTime π ε ≤

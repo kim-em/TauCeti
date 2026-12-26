@@ -9,25 +9,27 @@ public import TauCeti.MeasureTheory.Group.Convolution.Tail
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Power-law tails under integrable perturbations
 
-An integrable absolute moment of positive order `α` makes the corresponding normalized tail
+An integrable absolute moment of positive order $`\alpha` makes the corresponding normalized tail
 vanish. Consequently, adding a random variable with that moment preserves any finite limit of
-`x ^ α * μ.real {ω | x < X ω}`, without an independence assumption. Reflection gives the
-left-tail version. The convolution corollaries express the same fact for measures on the real
-line.
+{lean}`fun (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (X : Ω → ℝ) (α x : ℝ) => x ^ α * μ.real {ω | x < X ω}`,
+without an independence assumption. Reflection gives the left-tail version. The convolution
+corollaries express the same fact for measures on the real line.
 
 These estimates transfer power-law tail constants from a large-jump component to its sum with a
 remainder having sufficiently many moments. In particular, a finite second moment suffices for
 every tail exponent strictly between zero and two.
 
 The argument uses dominated convergence for the moment tail and a sandwich between thresholds
-`c * x`, with `c` tending to one.
+$`c \cdot x`, with $`c` tending to one.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, Chapter 1 (stable tail constants and large-jump decompositions).
 -/
 
@@ -84,7 +86,7 @@ theorem measureReal_add_gt_le [IsFiniteMeasure μ] {X Y : Ω → ℝ} {x y : ℝ
       exact Or.inl hX
   exact (measureReal_mono (μ := μ) hsub).trans (measureReal_union_le _ _)
 
-/-- A finite absolute moment of order `α > 0` makes the normalized absolute tail vanish,
+/-- A finite absolute moment of order $`\alpha > 0` makes the normalized absolute tail vanish,
 also at every fixed positive multiple of the threshold. -/
 theorem tendsto_rpow_mul_measureReal_abs_gt {Y : Ω → ℝ} {α c : ℝ} (hα : 0 < α)
     (hY : Integrable (fun ω ↦ |Y ω| ^ α) μ) (hc : 0 < c) :
@@ -95,8 +97,8 @@ theorem tendsto_rpow_mul_measureReal_abs_gt {Y : Ω → ℝ} {α c : ℝ} (hα :
     simp only [Function.comp_apply, rpow_lt_rpow_iff hx (abs_nonneg _) hα]
   simpa only [zero_div] using ht.rpow_mul_comp_const_mul hc
 
-/-- Adding a perturbation with a finite absolute `α`th moment preserves a finite right-tail
-constant of exponent `α > 0`. The variables may be dependent, and the constant may be zero.
+/-- Adding a perturbation with a finite absolute {lean}`α`th moment preserves a finite right-tail
+constant of exponent $`\alpha > 0`. The variables may be dependent, and the constant may be zero.
 The base measure need only be finite. -/
 theorem tendsto_rpow_mul_measureReal_add_gt [IsFiniteMeasure μ] {X Y : Ω → ℝ} {α C : ℝ}
     (hα : 0 < α) (hX : Tendsto (fun x : ℝ ↦ x ^ α * μ.real {ω | x < X ω}) atTop (𝓝 C))
@@ -145,8 +147,8 @@ theorem tendsto_rpow_mul_measureReal_add_gt [IsFiniteMeasure μ] {X Y : Ω → �
     have hp := mul_le_mul_of_nonneg_left hm (rpow_nonneg hx0.le α)
     exact lt_of_le_of_lt (by linarith) hx
 
-/-- Adding a perturbation with a finite absolute `α`th moment preserves a finite left-tail
-constant of exponent `α > 0`, without requiring independence. -/
+/-- Adding a perturbation with a finite absolute {lean}`α`th moment preserves a finite left-tail
+constant of exponent $`\alpha > 0`, without requiring independence. -/
 theorem tendsto_rpow_mul_measureReal_add_lt_neg [IsFiniteMeasure μ] {X Y : Ω → ℝ} {α C : ℝ}
     (hα : 0 < α) (hX : Tendsto (fun x : ℝ ↦ x ^ α * μ.real {ω | X ω < -x}) atTop (𝓝 C))
     (hY : Integrable (fun ω ↦ |Y ω| ^ α) μ) :
@@ -162,7 +164,7 @@ namespace MeasureTheory.Measure
 
 variable (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν] {α C : ℝ}
 
-/-- Convolution with a finite measure having a finite absolute `α`th moment multiplies a
+/-- Convolution with a finite measure having a finite absolute {lean}`α`th moment multiplies a
 right-tail constant by its total mass. For a probability convolution factor the constant is
 unchanged. -/
 theorem tendsto_rpow_mul_conv_real_Ioi (hα : 0 < α)
@@ -180,7 +182,7 @@ theorem tendsto_rpow_mul_conv_real_Ioi (hα : 0 < α)
         (measureReal_mono (fun y hy ↦ hy.trans_le (le_abs_self y))) (rpow_nonneg hx α)
   simpa only [mul_zero, add_zero] using tendsto_rpow_mul_conv_real_Ioi_of_tendsto hμ hνtail
 
-/-- Convolution with a finite measure having a finite absolute `α`th moment multiplies a
+/-- Convolution with a finite measure having a finite absolute {lean}`α`th moment multiplies a
 left-tail constant by its total mass. Zero tail constants are included. -/
 theorem tendsto_rpow_mul_conv_real_Iio_neg (hα : 0 < α)
     (hμ : Tendsto (fun x : ℝ ↦ x ^ α * μ.real (Iio (-x))) atTop (𝓝 C))

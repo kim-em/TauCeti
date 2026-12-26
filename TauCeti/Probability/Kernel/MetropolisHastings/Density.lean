@@ -7,45 +7,52 @@ module
 
 public import TauCeti.Probability.Kernel.MetropolisHastings
 public import TauCeti.Statistics.Bayes.MetropolisHastings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Metropolis–Hastings acceptance ratio for densities
 
-Let `p : X → ℝ≥0∞` be the density of a target measure and `q x y` the density of the proposal
-from `x` at `y`, both against one reference measure `lam`. The Metropolis–Hastings acceptance
-probability of a move from `x` to `y` is
+Let $`p : X \to \mathbb{R}\ge0\infty` be the density of a target measure and $`q(x, y)` the density
+of the proposal from $`x` at $`y`, both against one reference measure $`lam`. The
+Metropolis–Hastings acceptance probability of a move from $`x` to $`y` is
 
-  `TauCeti.metropolisHastingsAcceptance p q x y = min 1 (p y * q y x / (p x * q x y))`,
+  {forward_lean}`TauCeti.metropolisHastingsAcceptance p q x y = min 1 (p y * q y x / (p x * q x y))`,
 
-computed in `ℝ≥0∞` with its conventions `0 / 0 = 0` and `c / 0 = ∞` for `c ≠ 0`. Whenever
-`p x * q x y` is finite, the accepted flux `p x * q x y` times the acceptance is
-`min (p x * q x y) (p y * q y x)`, which is symmetric in `x` and `y`. With Tonelli's theorem this
-gives detailed balance: if the proposal kernel is `Q x = lam.withDensity (q x)` for an s-finite
-`lam`, then the Metropolis–Hastings kernel `Q.metropolisHastings (metropolisHastingsAcceptance p q)`
-is reversible with respect to `lam.withDensity p`. The target density `p` need not be normalized,
-and the acceptance does not change when `p` is multiplied by a positive finite constant.
+computed in $`\mathbb{R}\ge0\infty` with its conventions $`0 / 0 = 0` and $`c / 0 = \infty` for
+$`c \ne 0`. Whenever $`p(x) \cdot q(x, y)` is finite, the accepted flux $`p(x) \cdot q(x, y)` times
+the acceptance is $`\min(p(x) \cdot q(x, y), p(y) \cdot q(y, x))`, which is symmetric in $`x` and
+$`y`. With Tonelli's theorem this gives detailed balance: if the proposal kernel is $`Q(x)` equal to
+$`lam` with density $`q(x)` (via {name}`MeasureTheory.Measure.withDensity`) for an s-finite $`lam`,
+then the Metropolis–Hastings kernel of $`Q` with the acceptance probability of $`p` and $`q` is
+reversible with respect to $`lam` with density $`p` (via {name}`MeasureTheory.Measure.withDensity`).
+The target density $`p` need not be normalized, and the acceptance does not change when $`p` is
+multiplied by a positive finite constant.
 
 On a finite state space with the counting measure, positive weights and a substochastic proposal
-matrix, this kernel is the finite Metropolis–Hastings kernel `TauCeti.metropolisHastingsKernel`:
-the two acceptance functions differ only where no mass is proposed.
+matrix, this kernel is the finite Metropolis–Hastings kernel
+{name}`TauCeti.metropolisHastingsKernel`: the two acceptance functions differ only where no mass is
+proposed.
 
 ## Main definitions
 
-* `TauCeti.metropolisHastingsAcceptance p q x y`: the acceptance probability of a move from `x`
-  to `y`.
+* {forward_lean}`TauCeti.metropolisHastingsAcceptance p q x y`: the acceptance probability of a move
+  from $`x` to $`y`.
 
 ## Main statements
 
-* `TauCeti.mul_mul_metropolisHastingsAcceptance_eq_min`: the accepted flux is
-  `min (p x * q x y) (p y * q y x)`.
-* `ProbabilityTheory.Kernel.isReversible_metropolisHastings_metropolisHastingsAcceptance`:
-  reversibility of the Metropolis–Hastings kernel with respect to `lam.withDensity p`.
-* `TauCeti.metropolisHastings_metropolisHastingsAcceptance_eq_metropolisHastingsKernel`: the
-  comparison with the finite Metropolis–Hastings kernel.
+* {forward}`TauCeti.mul_mul_metropolisHastingsAcceptance_eq_min`: the accepted flux is
+  $`\min(p(x) \cdot q(x, y), p(y) \cdot q(y, x))`.
+* {forward}`ProbabilityTheory.Kernel.isReversible_metropolisHastings_metropolisHastingsAcceptance`:
+  reversibility of the Metropolis–Hastings kernel with respect to $`lam` with density $`p` (via
+  {name}`MeasureTheory.Measure.withDensity`).
+* {forward}`TauCeti.metropolisHastings_metropolisHastingsAcceptance_eq_metropolisHastingsKernel`:
+  the comparison with the finite Metropolis–Hastings kernel.
 
 ## References
 
-* L. Tierney, *A note on Metropolis-Hastings kernels for general state spaces*,
+* L. Tierney, _A note on Metropolis-Hastings kernels for general state spaces_,
   Ann. Appl. Probab. 8 (1998), §2, special case 1.
 -/
 
@@ -58,10 +65,11 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- The **Metropolis–Hastings acceptance probability** `min 1 (p y * q y x / (p x * q x y))` of a
-move from `x` to `y`, for a target density `p` and proposal densities `q x` against a common
-reference measure. It is computed in `ℝ≥0∞`: it is `0` when `p x * q x y = 0 = p y * q y x`, and
-`1` when `p x * q x y = 0 ≠ p y * q y x`. -/
+/-- The *Metropolis–Hastings acceptance probability* {lean}`min 1 (p y * q y x / (p x * q x y))` of
+a move from {lean}`x` to {lean}`y`, for a target density {lean}`p` and proposal densities
+{lean}`q x` against a common reference measure. It is computed in $`\mathbb{R}\ge0\infty`: it is
+$`0` when $`p(x) \cdot q(x, y) = 0 = p(y) \cdot q(y, x)`, and $`1` when
+$`p(x) \cdot q(x, y) = 0 \ne p(y) \cdot q(y, x)`. -/
 noncomputable def metropolisHastingsAcceptance (p : X → ℝ≥0∞) (q : X → X → ℝ≥0∞) (x y : X) :
     ℝ≥0∞ :=
   min 1 (p y * q y x / (p x * q x y))
@@ -69,13 +77,13 @@ noncomputable def metropolisHastingsAcceptance (p : X → ℝ≥0∞) (q : X →
 theorem metropolisHastingsAcceptance_def (p : X → ℝ≥0∞) (q : X → X → ℝ≥0∞) (x y : X) :
     metropolisHastingsAcceptance p q x y = min 1 (p y * q y x / (p x * q x y)) := (rfl)
 
-/-- The acceptance probability is at most `1`. -/
+/-- The acceptance probability is at most $`1`. -/
 theorem metropolisHastingsAcceptance_le_one (p : X → ℝ≥0∞) (q : X → X → ℝ≥0∞) (x y : X) :
     metropolisHastingsAcceptance p q x y ≤ 1 :=
   min_le_left _ _
 
-/-- The accepted flux `p x * q x y` times the acceptance probability is
-`min (p x * q x y) (p y * q y x)`, provided `p x * q x y` is finite. -/
+/-- The accepted flux {lean}`p x * q x y` times the acceptance probability is
+{lean}`min (p x * q x y) (p y * q y x)`, provided {lean}`p x * q x y` is finite. -/
 theorem mul_mul_metropolisHastingsAcceptance_eq_min {p : X → ℝ≥0∞} {q : X → X → ℝ≥0∞} {x y : X}
     (h : p x * q x y ≠ ∞) :
     p x * q x y * metropolisHastingsAcceptance p q x y = min (p x * q x y) (p y * q y x) := by
@@ -84,7 +92,7 @@ theorem mul_mul_metropolisHastingsAcceptance_eq_min {p : X → ℝ≥0∞} {q : 
   · rw [metropolisHastingsAcceptance_def, mul_min, mul_one, ENNReal.mul_div_cancel h0 h]
 
 /-- The acceptance probability does not change when the target density is multiplied by a
-positive finite constant: no normalization of `p` is needed. -/
+positive finite constant: no normalization of {lean}`p` is needed. -/
 @[simp]
 theorem metropolisHastingsAcceptance_smul {c : ℝ≥0∞} (hc : c ≠ 0) (hc' : c ≠ ∞)
     (p : X → ℝ≥0∞) (q : X → X → ℝ≥0∞) :
@@ -93,8 +101,8 @@ theorem metropolisHastingsAcceptance_smul {c : ℝ≥0∞} (hc : c ≠ 0) (hc' :
   simp only [metropolisHastingsAcceptance_def, Pi.smul_apply, smul_eq_mul, mul_assoc,
     ENNReal.mul_div_mul_left _ _ hc hc']
 
-/-- For a symmetric proposal density, with `q x y` positive and finite, the acceptance probability
-is `min 1 (p y / p x)`. -/
+/-- For a symmetric proposal density, with {lean}`q x y` positive and finite, the acceptance
+probability is {lean}`min 1 (p y / p x)`. -/
 theorem metropolisHastingsAcceptance_of_eq {p : X → ℝ≥0∞} {q : X → X → ℝ≥0∞} {x y : X}
     (hq : q y x = q x y) (hq₀ : q x y ≠ 0) (hq_top : q x y ≠ ∞) :
     metropolisHastingsAcceptance p q x y = min 1 (p y / p x) := by
@@ -121,8 +129,9 @@ open TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The flow of the accepted part of the Metropolis–Hastings kernel from `A` to `B`, against
-`lam.withDensity p`, is the double integral of `min (p x * q x y) (p y * q y x)` over `A × B`. -/
+/-- The flow of the accepted part of the Metropolis–Hastings kernel from {lean}`A` to {lean}`B`,
+against {lean}`lam.withDensity p`, is the double integral of
+$`\min(p(x) \cdot q(x, y), p(y) \cdot q(y, x))` over $`A \times B`. -/
 private theorem setLIntegral_withDensity_metropolisHastingsAcceptance {lam : Measure X}
     {p : X → ℝ≥0∞} {q : X → X → ℝ≥0∞} {Q : Kernel X X} [IsSFiniteKernel Q]
     (hQ : ∀ x, Q x = lam.withDensity (q x)) (hp : Measurable p)
@@ -140,12 +149,13 @@ private theorem setLIntegral_withDensity_metropolisHastingsAcceptance {lam : Mea
   refine lintegral_congr fun y ↦ ?_
   rw [Pi.mul_apply, ← mul_assoc, mul_mul_metropolisHastingsAcceptance_eq_min (hpq x y)]
 
-/-- **Detailed balance of the Metropolis–Hastings kernel for densities.** Let `lam` be an s-finite
-measure, `p` a measurable target density and `q` jointly measurable proposal densities with
-`p x * q x y` finite for all `x`, `y` (for instance, `p` and `q` with finite values), and let `Q`
-be an s-finite kernel with `Q x = lam.withDensity (q x)`. Then the Metropolis–Hastings kernel of
-`Q` with the acceptance probability `metropolisHastingsAcceptance p q` is reversible with respect
-to `lam.withDensity p`. The density `p` need not be normalized. -/
+/-- *Detailed balance of the Metropolis–Hastings kernel for densities.* Let {lean}`lam` be an
+s-finite measure, {lean}`p` a measurable target density and {lean}`q` jointly measurable proposal
+densities with $`p(x) \cdot q(x, y)` finite for all $`x`, $`y` (for instance, {lean}`p` and
+{lean}`q` with finite values), and let {lean}`Q` be an s-finite kernel with
+{lean}`∀ x, Q x = lam.withDensity (q x)`. Then the Metropolis–Hastings kernel of {lean}`Q` with the
+acceptance probability {lean}`metropolisHastingsAcceptance p q` is reversible with respect to
+{lean}`lam.withDensity p`. The density {lean}`p` need not be normalized. -/
 theorem isReversible_metropolisHastings_metropolisHastingsAcceptance {lam : Measure X}
     [SFinite lam] {p : X → ℝ≥0∞} {q : X → X → ℝ≥0∞} {Q : Kernel X X} [IsSFiniteKernel Q]
     (hQ : ∀ x, Q x = lam.withDensity (q x)) (hp : Measurable p)
@@ -170,10 +180,12 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- On a finite state space, for positive weights `π` and a nonnegative proposal matrix `q`, the
-accepted flux of the acceptance probability for the densities `ofReal ∘ π` and `ofReal ∘ q`
-against the counting measure is the accepted flux of the finite Metropolis acceptance
-`TauCeti.metropolisAcceptance π q`. The two acceptances differ only where `q x y = 0`. -/
+/-- On a finite state space, for positive weights {lean}`π` and a nonnegative proposal matrix
+{lean}`q`, the accepted flux of the acceptance probability for the densities
+{lean}`fun x ↦ ENNReal.ofReal (π x)` and {lean}`fun x y ↦ ENNReal.ofReal (q x y)` against the
+counting measure is the accepted flux of the finite Metropolis acceptance
+{lean}`TauCeti.metropolisAcceptance π q`. The two acceptances differ only where {lean}`q x y = 0`.
+-/
 private theorem ofReal_mul_metropolisHastingsAcceptance {π : ι → ℝ} {q : Matrix ι ι ℝ}
     (hπ : ∀ x, 0 < π x) (hq : ∀ x y, 0 ≤ q x y) (x y : ι) :
     ENNReal.ofReal (q x y) * metropolisHastingsAcceptance (fun x ↦ ENNReal.ofReal (π x))
@@ -188,11 +200,13 @@ private theorem ofReal_mul_metropolisHastingsAcceptance {π : ι → ℝ} {q : M
 
 variable [Fintype ι] [DecidableEq ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
-/-- **The finite Metropolis–Hastings kernel.** On a finite state space, let `π` be positive weights
-and `q` a nonnegative proposal matrix whose rows sum to at most `1`, and let `Q` be a kernel with
-`Q x = count.withDensity (fun y ↦ ofReal (q x y))`. Then the Metropolis–Hastings kernel of `Q`
-with the acceptance `metropolisHastingsAcceptance` of the densities `ofReal ∘ π` and `ofReal ∘ q`
-is the finite Metropolis–Hastings kernel `TauCeti.metropolisHastingsKernel π q`. -/
+/-- *The finite Metropolis–Hastings kernel.* On a finite state space, let {lean}`π` be positive
+weights and {lean}`q` a nonnegative proposal matrix whose rows sum to at most $`1`, and let
+{lean}`Q` be a kernel with
+{lean}`∀ x, Q x = Measure.count.withDensity (fun y ↦ ENNReal.ofReal (q x y))`. Then the
+Metropolis–Hastings kernel of {lean}`Q` with the acceptance {name}`metropolisHastingsAcceptance` of
+the densities {lean}`fun x ↦ ENNReal.ofReal (π x)` and {lean}`fun x y ↦ ENNReal.ofReal (q x y)` is
+the finite Metropolis–Hastings kernel {lean}`TauCeti.metropolisHastingsKernel π q`. -/
 theorem metropolisHastings_metropolisHastingsAcceptance_eq_metropolisHastingsKernel
     {π : ι → ℝ} {q : Matrix ι ι ℝ} {Q : Kernel ι ι} [IsSFiniteKernel Q]
     (hQ : ∀ x, Q x = Measure.count.withDensity fun y ↦ ENNReal.ofReal (q x y))

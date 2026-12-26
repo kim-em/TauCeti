@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Probability.Moments.CenteredTruncation
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second moments of the bounded parts in the Hartman–Wintner law
 
-Let `X k` be identically distributed real random variables with finite variance `σ² > 0` and
-truncate `X k` at levels `r k → ∞` with `TauCeti.Probability.centeredTruncation`. The
-Hartman–Wintner law uses the levels `r k = η * √(k / log (log k))` for a fixed `η > 0`: it splits
-`X k - E[X k]` into the bounded part `Y k`, the centered truncation, which is bounded by
-`2 * r k` (`TauCeti.Probability.norm_centeredTruncation_le`), and a residual whose partial sums
-are almost surely `o(√(n * log (log n)))`.
-Let `B n = ∑ k < n, E[Y k ^ 2]` be the sum of the second moments of the bounded parts; the
-`Y k` are centered, so when the `X k` are moreover independent, `B n` is the variance of the
-partial sum `∑ k < n, Y k`, through which Kolmogorov's exponential bounds and his law of the
-iterated logarithm act on the bounded parts. Identical distribution alone suffices for
-`TauCeti.Probability.tendsto_sum_integral_centeredTruncation_sq_div_of_identDistrib`, which gives
-`B n / n → σ²`. This file converts that into the two comparisons the law needs for independent
-`X k`:
+Let $`X(k)` be identically distributed real random variables with finite variance $`\sigma^2 > 0`
+and truncate $`X(k)` at levels $`r k \to \infty` with
+{name}`TauCeti.Probability.centeredTruncation`. The Hartman–Wintner law uses the levels
+$`r(k) = \eta \cdot \sqrt{k / \log(\log(k))}` for a fixed $`\eta > 0`: it splits $`X(k) - E[X(k)]`
+into the bounded part $`Y(k)`, the centered truncation, which is bounded by $`2 \cdot r(k)`
+({name}`TauCeti.Probability.norm_centeredTruncation_le`), and a residual whose partial sums are
+almost surely $`o(\sqrt{n \cdot \log(\log(n))})`. Let $`B(n) = \sum_{k < n} E[Y(k)^2]` be the sum of
+the second moments of the bounded parts; the $`Y(k)` are centered, so when the $`X(k)` are moreover
+independent, $`B(n)` is the variance of the partial sum $`\sum_{k < n} Y(k)`, through which
+Kolmogorov's exponential bounds and his law of the iterated logarithm act on the bounded parts.
+Identical distribution alone suffices for
+{name}`TauCeti.Probability.tendsto_sum_integral_centeredTruncation_sq_div_of_identDistrib`, which
+gives $`B n / n \to \sigma^2`. This file converts that into the two comparisons the law needs for
+independent $`X(k)`:
 
-* a summand bound of order `√(n / log (log n))`, such as `2 * η * √(n / log (log n))`, is
-  compared with the scale `√(B (n + 1) / log (log (B (n + 1))))` that Kolmogorov's law of the
-  iterated logarithm requires the bounds to be negligible against: their ratio tends to
-  `2 * η / σ`, which is small for small `η`;
-* the normalisation `√(2 * B n * log (log (B n)))` of Kolmogorov's law for the `Y k` is
-  asymptotic to `σ * √(2 * n * log (log n))`, the normalisation of the Hartman–Wintner law.
+* a summand bound of order $`\sqrt{n / \log(\log(n))}`, such as
+  $`2 \cdot \eta \cdot \sqrt{n / \log(\log(n))}`, is compared with the scale
+  $`\sqrt{B(n + 1) / \log(\log(B(n + 1)))}` that Kolmogorov's law of the iterated logarithm requires
+  the bounds to be negligible against: their ratio tends to $`2 \cdot \eta / \sigma`, which is small
+  for small $`\eta`;
+* the normalisation $`\sqrt{2 \cdot B(n) \cdot \log(\log(B(n)))}` of Kolmogorov's law for the
+  $`Y(k)` is asymptotic to $`\sigma \cdot \sqrt{2 \cdot n \cdot \log(\log(n))}`, the normalisation
+  of the Hartman–Wintner law.
 
 ## Main results
 
-* `TauCeti.Probability.tendsto_sqrt_div_log_log_div_sqrt_sum_integral_centeredTruncation_sq`:
-  `√(n / log (log n)) / √(B (n + 1) / log (log (B (n + 1)))) → 1 / σ`;
-* `TauCeti.Probability.tendsto_sqrt_sum_integral_centeredTruncation_sq_mul_log_log_div`:
-  `√(2 * B n * log (log (B n))) / √(2 * n * log (log n)) → σ`.
+* {forward}`TauCeti.Probability.tendsto_sqrt_div_log_log_div_sqrt_sum_integral_centeredTruncation_sq`:
+  $`\sqrt{n / \log(\log(n))} / \sqrt{B(n + 1) / \log(\log(B(n + 1)))} \to 1 / \sigma`;
+* {forward}`TauCeti.Probability.tendsto_sqrt_sum_integral_centeredTruncation_sq_mul_log_log_div`:
+  $`\sqrt{2 \cdot B(n) \cdot \log(\log(B(n)))} / \sqrt{2 \cdot n \cdot \log(\log(n))} \to \sigma`.
 
 ## References
 
-* P. Hartman and A. Wintner, *On the law of the iterated logarithm*, American Journal of
+* P. Hartman and A. Wintner, _On the law of the iterated logarithm_, American Journal of
   Mathematics 63 (1941).
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), Theorem 8.5.2.
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), Theorem 8.5.2.
 -/
 
 public section
@@ -56,13 +62,13 @@ namespace TauCeti.Probability
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}
   [IsFiniteMeasure Q] {X : ℕ → Ω → ℝ} {Y : Ω' → ℝ} {r : ℕ → ℝ≥0}
 
-/-- Let `X k` be identically distributed with a square-integrable `Y` of positive variance `σ²`,
-truncate `X k` at levels `r k → ∞`, and let `B n = ∑ k < n, E[Y k ^ 2]` be the sum of the second
-moments of the centered truncations `Y k`. Then
-`√(n / log (log n)) / √(B (n + 1) / log (log (B (n + 1)))) → 1 / σ`. When the `X k` are also
-independent, `B n` is the variance of `∑ k < n, Y k`, and this compares a summand bound of order
-`√(n / log (log n))` with the scale `√(B / log (log B))` of Kolmogorov's law of the iterated
-logarithm. -/
+/-- Let $`X(k)` be identically distributed with a square-integrable {lean}`Y` of positive variance
+$`\sigma^2`, truncate $`X(k)` at levels $`r k \to \infty`, and let $`B(n) = \sum_{k < n} E[Y(k)^2]`
+be the sum of the second moments of the centered truncations $`Y(k)`. Then
+$`\sqrt{n / \log(\log(n))} / \sqrt{B(n + 1) / \log(\log(B(n + 1)))} \to 1 / \sigma`. When the
+$`X(k)` are also independent, $`B(n)` is the variance of $`\sum_{k < n} Y(k)`, and this compares a
+summand bound of order {forward_lean}`√(n / log (log n))` with the scale
+{forward_lean}`√(B / log (log B))` of Kolmogorov's law of the iterated logarithm. -/
 theorem tendsto_sqrt_div_log_log_div_sqrt_sum_integral_centeredTruncation_sq
     (hident : ∀ k, IdentDistrib (X k) Y P Q) (hY : MemLp Y 2 Q) (hr : Tendsto r atTop atTop)
     (hvar : 0 < Var[Y; Q]) :
@@ -91,12 +97,13 @@ theorem tendsto_sqrt_div_log_log_div_sqrt_sum_integral_centeredTruncation_sq
   rw [inv_div]
   exact sqrt_div (div_nonneg (Nat.cast_nonneg n) hn.le) _
 
-/-- Let `X k` be identically distributed with a square-integrable `Y` of positive variance `σ²`,
-truncate `X k` at levels `r k → ∞`, and let `B n = ∑ k < n, E[Y k ^ 2]` be the sum of the second
-moments of the centered truncations `Y k`. Then `√(2 * B n * log (log (B n)))` is asymptotic to
-`σ * √(2 * n * log (log n))`. When the `X k` are also independent, `B n` is the variance of
-`∑ k < n, Y k` and this is the normalisation of Kolmogorov's law of the iterated logarithm for the
-`Y k`. -/
+/-- Let $`X(k)` be identically distributed with a square-integrable {lean}`Y` of positive variance
+$`\sigma^2`, truncate $`X(k)` at levels $`r k \to \infty`, and let $`B(n) = \sum_{k < n} E[Y(k)^2]`
+be the sum of the second moments of the centered truncations $`Y(k)`. Then
+$`\sqrt{2 \cdot B(n) \cdot \log(\log(B(n)))}` is asymptotic to
+{forward_lean}`σ * √(2 * n * log (log n))`. When the $`X(k)` are also independent, $`B(n)` is the
+variance of $`\sum_{k < n} Y(k)` and this is the normalisation of Kolmogorov's law of the iterated
+logarithm for the $`Y(k)`. -/
 theorem tendsto_sqrt_sum_integral_centeredTruncation_sq_mul_log_log_div
     (hident : ∀ k, IdentDistrib (X k) Y P Q) (hY : MemLp Y 2 Q) (hr : Tendsto r atTop atTop)
     (hvar : 0 < Var[Y; Q]) :

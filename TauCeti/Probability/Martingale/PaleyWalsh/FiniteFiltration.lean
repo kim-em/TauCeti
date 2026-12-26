@@ -16,6 +16,9 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.DyadicLevel
 import TauCeti.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite fair-bit filtrations
@@ -25,25 +28,26 @@ No infinite fair-bit sequence is required on the original probability space. Its
 sigma-algebras through the horizon are dyadic levels. In particular these results apply on
 the finite uniform Boolean cube, where finite-dimensional interpolation of martingale
 transforms can be used. Conditional averaging uses
-`TauCeti.condExp_comap_bitPrefix_succ_ae_eq` for each of the finitely many splits.
+{name}`TauCeti.condExp_comap_bitPrefix_succ_ae_eq` for each of the finitely many splits.
 
-`TauCeti.BinaryFiltrationThrough` describes an integer-indexed filtration that reveals
-finitely many independent fair bits, one per positive time, and then stays flat, with
-levels agreeing with the bit-prefix sigma-algebras up to null sets. Equivalently
-(`TauCeti.binaryFiltrationThrough_iff`), at most `b.toNat` bits have uniform joint law and,
-up to null sets, generate each level `j` from the bits with index less than `j`. Paley–Walsh
-filtrations and stopped binary filtrations are examples, and the notion passes to earlier
-horizons. Each level through the horizon is a dyadic level
-(`TauCeti.BinaryFiltrationThrough.dyadicLevel`), so adapted processes lie in every `Lᵖ` there.
-The levels up to time zero are trivial up to null sets: conditioning on them is integration
-(`TauCeti.BinaryFiltrationThrough.condExp_ae_eq_integral`), functions measurable for them are
-almost everywhere constant (`TauCeti.BinaryFiltrationThrough.ae_eq_integral_of_stronglyMeasurable`),
-and a martingale on a cover does not move up to time zero
-(`TauCeti.BinaryFiltrationThrough.ae_eq_of_nonpos`).
+{forward}`TauCeti.BinaryFiltrationThrough` describes an integer-indexed filtration that reveals
+finitely many independent fair bits, one per positive time, and then stays flat, with levels
+agreeing with the bit-prefix sigma-algebras up to null sets. Equivalently
+({forward}`TauCeti.binaryFiltrationThrough_iff`), at most {name}`Int.toNat` of $`b` bits have
+uniform joint law and, up to null sets, generate each level $`j` from the bits with index less than
+$`j`. Paley–Walsh filtrations and stopped binary filtrations are examples, and the notion passes to
+earlier horizons. Each level through the horizon is a dyadic level
+({forward}`TauCeti.BinaryFiltrationThrough.dyadicLevel`), so adapted processes lie in every $`L^p`
+there. The levels up to time zero are trivial up to null sets: conditioning on them is integration
+({forward}`TauCeti.BinaryFiltrationThrough.condExp_ae_eq_integral`), functions measurable for them
+are almost everywhere constant
+({forward}`TauCeti.BinaryFiltrationThrough.ae_eq_integral_of_stronglyMeasurable`), and a martingale
+on a cover does not move up to time zero
+({forward}`TauCeti.BinaryFiltrationThrough.ae_eq_of_nonpos`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§3.1, 3.5, 3.6 and 4.2.
 -/
 
@@ -184,10 +188,10 @@ namespace TauCeti
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
 
 /-- A filtration reveals finitely many independent fair bits, one per positive time, and
-stays flat after the last split, through time `b`. Its levels agree with the corresponding
+stays flat after the last split, through time {lean}`b`. Its levels agree with the corresponding
 prefix sigma-algebras up to null sets. Bits after the last split need only be measurable,
-with no independence or fairness requirement. The number of splits is at most `b.toNat`,
-so negative horizons have no splits. `TauCeti.binaryFiltrationThrough_iff` restates this
+with no independence or fairness requirement. The number of splits is at most {lean}`b.toNat`,
+so negative horizons have no splits. {forward}`TauCeti.binaryFiltrationThrough_iff` restates this
 with finitely many bits of uniform joint law. -/
 def BinaryFiltrationThrough (μ : Measure Ω) (F : Filtration ℤ m) (b : ℤ) : Prop :=
   ∃ (N : ℕ) (r : ℕ → Ω → Bool), N ≤ b.toNat ∧ (∀ i, Measurable (r i)) ∧
@@ -200,9 +204,9 @@ def BinaryFiltrationThrough (μ : Measure Ω) (F : Filtration ℤ m) (b : ℤ) :
         (bitPrefix r (min j.toNat N)) inferInstance] s →
         ∃ A, MeasurableSet[F j] A ∧ s =ᵐ[μ] A)
 
-/-- A finite binary filtration is given equivalently by at most `b.toNat` measurable bits
-with uniform joint law, such that up to null sets each level `F j` through `b` is generated
-by the bits with index less than `j`. -/
+/-- A finite binary filtration is given equivalently by at most {lean}`b.toNat` measurable bits
+with uniform joint law, such that up to null sets each level $`F(j)` through {lean}`b` is generated
+by the bits with index less than $`j`. -/
 theorem binaryFiltrationThrough_iff {F : Filtration ℤ m} {b : ℤ} :
     BinaryFiltrationThrough μ F b ↔
       ∃ (N : ℕ) (r : Fin N → Ω → Bool), N ≤ b.toNat ∧ (∀ i, Measurable (r i)) ∧
@@ -246,8 +250,8 @@ namespace BinaryFiltrationThrough
 
 variable {F : Filtration ℤ m} {b : ℤ}
 
-/-- Elimination for finite binary filtrations: they provide at most `b.toNat` independent
-fair bits whose prefixes generate each level through `b` up to null sets. -/
+/-- Elimination for finite binary filtrations: they provide at most {lean}`b.toNat` independent
+fair bits whose prefixes generate each level through {lean}`b` up to null sets. -/
 theorem exists_independent_bits (hF : BinaryFiltrationThrough μ F b) :
     ∃ (N : ℕ) (r : ℕ → Ω → Bool), N ≤ b.toNat ∧ (∀ i, Measurable (r i)) ∧
       iIndepFun (fun i : Fin N ↦ r i) μ ∧
@@ -260,7 +264,7 @@ theorem exists_independent_bits (hF : BinaryFiltrationThrough μ F b) :
           ∃ A, MeasurableSet[F j] A ∧ s =ᵐ[μ] A) :=
   hF
 
-/-- A finite binary filtration through `b` is one through every earlier horizon. -/
+/-- A finite binary filtration through {lean}`b` is one through every earlier horizon. -/
 theorem mono (hF : BinaryFiltrationThrough μ F b) {c : ℤ} (hc : c ≤ b) :
     BinaryFiltrationThrough μ F c := by
   obtain ⟨N, r, -, hr, hind, hfair, hlevel⟩ := hF
@@ -286,8 +290,8 @@ theorem dyadicLevel (hF : BinaryFiltrationThrough μ F b) {j : ℤ} (hj : j ≤ 
   exact dyadicLevel_of_exists_ae_eq_bitPrefix hind hfair (min_le_right _ _) (hlevel j hj).1
     (hlevel j hj).2
 
-/-- A process adapted to a finite binary filtration lies in every `Lᵖ`, including `L∞`, at every
-time through the horizon, since those levels are dyadic levels. -/
+/-- A process adapted to a finite binary filtration lies in every $`L^p`, including $`L^\infty`, at
+every time through the horizon, since those levels are dyadic levels. -/
 theorem memLp_of_stronglyAdapted {E : Type*} [NormedAddCommGroup E]
     (hF : BinaryFiltrationThrough μ F b) {g : ℤ → Ω → E} (hg : StronglyAdapted F g) {j : ℤ}
     (hj : j ≤ b) (p : ℝ≥0∞) : MemLp (g j) p μ :=

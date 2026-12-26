@@ -11,33 +11,35 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential subordination for finite-range Hilbert-valued martingales
 
-For two Hilbert-valued martingales with finite ranges through time `n`, domination of the
-initial norm and jump norms gives the terminal `Lᵖ` bound with coefficient
-`max p (Real.conjExponent p) - 1`, for every real `p > 1`. The Hilbert spaces may differ.
-The measure may be infinite, with no sigma-finiteness assumption on the conditioning levels.
+For two Hilbert-valued martingales with finite ranges through time $`n`, domination of the initial
+norm and jump norms gives the terminal $`L^p` bound with coefficient
+{forward_lean}`max p (Real.conjExponent p) - 1`, for every real $`p > 1`. The Hilbert spaces may
+differ. The measure may be infinite, with no sigma-finiteness assumption on the conditioning levels.
 No range or subordination hypothesis is imposed after the terminal time.
 
-The central analytic input is `TauCeti.burkholderU_add_le`. Its supporting vectors are
+The central analytic input is {name}`TauCeti.burkholderU_add_le`. Its supporting vectors are
 measurable functions of the preceding finite-range states. The two affine errors vanish by
-`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero`; finite-range integrability and
-Hölder's inequality justify splitting their integrals.
-`MeasureTheory.Martingale.integral_burkholderU_le_initial_of_subordinate_increments`
-compares the terminal expected Burkholder function with its initial expectation. Initial
-norm domination makes this an integrable majorant with nonpositive integral for the terminal
-norm bound. Finally,
-`TauCeti.rpow_sub_mul_rpow_le_burkholderU` and
-`MeasureTheory.MemLp.eLpNorm_le_mul_of_ae_le_majorant_of_integral_nonpos` give the norm bound.
+{name (scope := "TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField")}`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero`;
+finite-range integrability and Hölder's inequality justify splitting their integrals.
+{forward}`MeasureTheory.Martingale.integral_burkholderU_le_initial_of_subordinate_increments`
+compares the terminal expected Burkholder function with its initial expectation. Initial norm
+domination makes this an integrable majorant with nonpositive integral for the terminal norm bound.
+Finally, {name}`TauCeti.rpow_sub_mul_rpow_le_burkholderU` and
+{name}`MeasureTheory.MemLp.eLpNorm_le_mul_of_ae_le_majorant_of_integral_nonpos` give the norm bound.
 The coefficient's optimality is not asserted here.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–353.
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), pp. 75–94.
 * The Tau Ceti contributors, [Earlier simple-martingale formalization][earlier], source of
   the integrated affine support argument, adapted here to ordinary paths and finite-horizon
@@ -124,9 +126,9 @@ private theorem integral_burkholderU_le_of_subordinate_increment
     simp only [hfω, hgω, Pi.zero_apply, sub_zero] at hω
     exact burkholderU_nonpos hp (norm_nonneg _) (norm_nonneg _) hω
 
-/-- Along finite-range Hilbert-valued martingales with subordinate jumps through `n`,
-the expected radial Burkholder function at `n` is at most its initial expectation.
-The exponent satisfies `p > 1`; only the ranges through `n` are constrained. No
+/-- Along finite-range Hilbert-valued martingales with subordinate jumps through {lean}`n`,
+the expected radial Burkholder function at {lean}`n` is at most its initial expectation.
+The exponent satisfies $`p > 1`; only the ranges through {lean}`n` are constrained. No
 sigma-finiteness assumption is needed on the ambient or conditioning measures. -/
 theorem integral_burkholderU_le_initial_of_subordinate_increments
     (hf : Martingale f F μ) (hg : Martingale g F μ)
@@ -143,9 +145,9 @@ theorem integral_burkholderU_le_initial_of_subordinate_increments
         (hsub j (by omega))
   exact hanti (by simp) (by simp) (Nat.zero_le n)
 
-/-- Domination of the initial norm and of jump norms through `n` implies the terminal
-`Lᵖ` comparison with coefficient `max p (Real.conjExponent p) - 1`, for finite-range
-Hilbert-valued martingales at every real `p > 1`. The measure may be infinite and the
+/-- Domination of the initial norm and of jump norms through {lean}`n` implies the terminal
+$`L^p` comparison with coefficient {lean}`max p (Real.conjExponent p) - 1`, for finite-range
+Hilbert-valued martingales at every real $`p > 1`. The measure may be infinite and the
 Hilbert spaces may differ. The conditioning measures need not be sigma-finite.
 Optimality of the coefficient is not part of this statement. -/
 theorem eLpNorm_le_of_finite_range_differential_subordination

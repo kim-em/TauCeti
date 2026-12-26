@@ -13,71 +13,93 @@ import TauCeti.MeasureTheory.Function.Lp.Order
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.Superlevel
 import TauCeti.Order.Filter.PosPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Doob's event-refined `Lᵖ` and strong `Lᵖ` maximal inequalities
+# Doob's event-refined $`L^p` and strong $`L^p` maximal inequalities
 
-`TauCeti.Probability.Martingale.MaximalInequality.Basic` and
-`TauCeti.Probability.Martingale.MaximalInequality.Event` establish Doob's weak, event-refined, and
-positive-part `L¹` maximal inequalities together with almost sure finiteness of the running
-supremum. This file upgrades the theory to `Lᵖ`:
+{module}`TauCeti.Probability.Martingale.MaximalInequality.Basic` and
+{module}`TauCeti.Probability.Martingale.MaximalInequality.Event` establish Doob's weak,
+event-refined, and positive-part $`L^1` maximal inequalities together with almost sure finiteness of
+the running supremum. This file upgrades the theory to $`L^p`:
 
-* **Event-refined `Lᵖ` maximal inequalities (`1 ≤ p < ∞`)**: on the closed crossing event
-  `A_ε = {ε ≤ ⨆ t ≤ T, ofReal (f_t)}`,
-  `ε ^ p μ(A_ε) ≤ ∫⁻_{A_ε} ofReal (f_T) ^ p ∂μ` holds unconditionally, and
-  `ε ^ p μ(A_ε) ≤ ofReal (∫_{A_ε} (f⁺)_T ^ p ∂μ)` holds (both on `A_ε` and on finite crossing
-  events `{∃ t ∈ F, ε ≤ f_t}`) assuming `Lᵖ` integrability only at the terminal time `T`.
-  Specializing to `M.norm` gives the Banach-valued martingale inequality
-  `ε ^ p μ({ε ≤ ⨆ t ≤ T, ‖M_t‖ₑ}) ≤ ∫⁻_{...} ‖M_T‖ₑ ^ p ∂μ` (and the Bochner `setIntegral` form
-  under `MemLp (M T) (ofReal p) μ`).
-* **Doob's strong `Lᵖ` maximal inequalities (`1 < p < ∞`)**: combining the `L¹` superlevel bound
-  with `TauCeti.eLpNorm_le_of_mul_meas_ofReal_lt_le_setLIntegral` yields the sharp constant
-  `p / (p - 1)` for discrete `partialSups` over `[LinearOrder ι] [LocallyFiniteOrderBot ι]`,
-  countable time sets, and right-continuous processes over `t ≤ T`, for both signed submartingales
-  and Banach-valued martingales. In the `eLpNorm` and `lintegral` formulations no `MemLp`
-  hypothesis is needed; when `(f⁺)_T` (or `f_T`) lies in `Lᵖ`, the running supremum of the positive
-  part `(⨆ t ≤ T, ofReal (f t ω)).toReal` belongs to `Lᵖ` and its `p`-th moment is bounded by
-  `(p / (p - 1)) ^ p` times the terminal `p`-th moment (matching `(f_T) ^ p`, and in discrete time
-  `partialSups f n`, under terminal nonnegativity `0 ≤ᵐ[μ] f_T` or `0 ≤ᵐ[μ] f_n`).
-* **Uniform `Lᵖ` path convergence**: terminal `Lᵖ` convergence (`1 < p < ∞`) of right-continuous
-  Banach-valued martingales implies `Lᵖ` convergence of the uniform path error over `t ≤ T`.
+* *Event-refined $`L^p` maximal inequalities ($`1 \le p < \infty`)*: on the closed crossing event
+  $`A_{\varepsilon} = \{\varepsilon \le \sup_{t \le T} \operatorname{ofReal}(f_t)\}`,
+  $`\varepsilon^p \mu(A_{\varepsilon}) \le \int^-_{A_{\varepsilon}} \operatorname{ofReal}(f_T)^p \, d\mu`
+  holds unconditionally, and
+  $`\varepsilon^p \mu(A_{\varepsilon}) \le \operatorname{ofReal}\left(\int_{A_{\varepsilon}} (f^+)_T^p \, d\mu\right)`
+  holds (both on $`A_{\varepsilon}` and on finite crossing events
+  $`\{\exists t \in F, \varepsilon \le f_t\}`) assuming $`L^p` integrability only at the terminal
+  time $`T`. Specializing via {name}`MeasureTheory.Martingale.norm` gives the Banach-valued
+  martingale inequality
+  $`\varepsilon^p \mu(\{\varepsilon \le \sup_{t \le T} \|M_t\|_e\}) \le \int^-_{\ldots} \|M_T\|_e^p \, d\mu`
+  (and the Bochner set-integral form under $`M_T \in L^p(\mu)`).
+* *Doob's strong $`L^p` maximal inequalities ($`1 < p < \infty`)*: combining the $`L^1` superlevel
+  bound with {name}`TauCeti.eLpNorm_le_of_mul_meas_ofReal_lt_le_setLIntegral` yields the sharp
+  constant $`p / (p - 1)` for discrete {name}`partialSups` over index types $`\iota` with
+  {name}`LinearOrder` and {name}`LocallyFiniteOrderBot` instances, countable time sets, and
+  right-continuous processes over $`t \le T`, for both signed submartingales and Banach-valued
+  martingales. In the {name}`MeasureTheory.eLpNorm` and
+  {forward_lean (ns := MeasureTheory.Submartingale)}`lintegral` formulations no
+  {name}`MeasureTheory.MemLp` hypothesis is needed; when $`(f^+)_T` (or $`f_T`) lies in $`L^p`, the
+  running supremum of the positive part
+  $`\operatorname{toReal}\left(\sup_{t \le T} \operatorname{ofReal}(f(t, \omega))\right)` belongs to
+  $`L^p` and its $`p`-th moment is bounded by $`(p / (p - 1))^p` times the terminal $`p`-th moment
+  (matching $`(f_T)^p`, and in discrete time $`\operatorname{partialSups}(f, n)`, under terminal
+  nonnegativity $`0 \le f_T` $`\mu`-almost everywhere or $`0 \le f_n` $`\mu`-almost everywhere).
+* *Uniform $`L^p` path convergence*: terminal $`L^p` convergence ($`1 < p < \infty`) of
+  right-continuous Banach-valued martingales implies $`L^p` convergence of the uniform path error
+  over $`t \le T`.
 
 ## Main declarations
 
-In `MeasureTheory.Submartingale`:
-* `rpow_mul_measure_exists_mem_le_le_setIntegral_posPart`,
-  `rpow_mul_measure_exists_mem_le_le_setIntegral`,
-  `rpow_mul_measure_le_iSup_le_setIntegral_posPart`,
-  `rpow_mul_measure_le_iSup_le_setIntegral`, `rpow_mul_measure_le_iSup_le_setLIntegral`:
-  event-refined `Lᵖ` maximal inequalities (`1 ≤ p < ∞`).
-* `eLpNorm_partialSups_posPart_le`, `eLpNorm_partialSups_le`,
-  `integral_rpow_partialSups_posPart_le`, `integral_rpow_partialSups_le`: discrete-time Doob `Lᵖ`
-  maximal inequalities (`1 < p < ∞`).
-* `eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart`, `eLpNorm_biSup_ofReal_le`: countable-time Doob
-  `Lᵖ` maximal inequalities (`1 < p < ∞`).
-* `eLpNorm_iSup_ofReal_le_mul_eLpNorm_posPart`, `eLpNorm_iSup_ofReal_le`,
-  `lintegral_iSup_ofReal_rpow_le`, `memLp_toReal_iSup_ofReal_posPart`, `memLp_toReal_iSup_ofReal`,
-  `integral_toReal_iSup_ofReal_rpow_le_mul_integral_posPart_rpow`,
-  `integral_toReal_iSup_ofReal_rpow_le`: continuous-time Doob `Lᵖ` maximal inequalities
-  (`1 < p < ∞`).
+In {name}`MeasureTheory.Submartingale`:
+* {forward (full := MeasureTheory.Submartingale.rpow_mul_measure_exists_mem_le_le_setIntegral_posPart)}`rpow_mul_measure_exists_mem_le_le_setIntegral_posPart`,
+  {forward (full := MeasureTheory.Submartingale.rpow_mul_measure_exists_mem_le_le_setIntegral)}`rpow_mul_measure_exists_mem_le_le_setIntegral`,
+  {forward (full := MeasureTheory.Submartingale.rpow_mul_measure_le_iSup_le_setIntegral_posPart)}`rpow_mul_measure_le_iSup_le_setIntegral_posPart`,
+  {forward (full := MeasureTheory.Submartingale.rpow_mul_measure_le_iSup_le_setIntegral)}`rpow_mul_measure_le_iSup_le_setIntegral`,
+  {forward (full := MeasureTheory.Submartingale.rpow_mul_measure_le_iSup_le_setLIntegral)}`rpow_mul_measure_le_iSup_le_setLIntegral`:
+  event-refined $`L^p` maximal inequalities ($`1 \le p < \infty`).
+* {forward (full := MeasureTheory.Submartingale.eLpNorm_partialSups_posPart_le)}`eLpNorm_partialSups_posPart_le`,
+  {forward (full := MeasureTheory.Submartingale.eLpNorm_partialSups_le)}`eLpNorm_partialSups_le`,
+  {forward (full := MeasureTheory.Submartingale.integral_rpow_partialSups_posPart_le)}`integral_rpow_partialSups_posPart_le`,
+  {forward (full := MeasureTheory.Submartingale.integral_rpow_partialSups_le)}`integral_rpow_partialSups_le`:
+  discrete-time Doob $`L^p` maximal inequalities ($`1 < p < \infty`).
+* {forward (full := MeasureTheory.Submartingale.eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart)}`eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart`,
+  {forward (full := MeasureTheory.Submartingale.eLpNorm_biSup_ofReal_le)}`eLpNorm_biSup_ofReal_le`:
+  countable-time Doob $`L^p` maximal inequalities ($`1 < p < \infty`).
+* {forward (full := MeasureTheory.Submartingale.eLpNorm_iSup_ofReal_le_mul_eLpNorm_posPart)}`eLpNorm_iSup_ofReal_le_mul_eLpNorm_posPart`,
+  {forward (full := MeasureTheory.Submartingale.eLpNorm_iSup_ofReal_le)}`eLpNorm_iSup_ofReal_le`,
+  {forward (full := MeasureTheory.Submartingale.lintegral_iSup_ofReal_rpow_le)}`lintegral_iSup_ofReal_rpow_le`,
+  {forward (full := MeasureTheory.Submartingale.memLp_toReal_iSup_ofReal_posPart)}`memLp_toReal_iSup_ofReal_posPart`,
+  {forward (full := MeasureTheory.Submartingale.memLp_toReal_iSup_ofReal)}`memLp_toReal_iSup_ofReal`,
+  {forward (full := MeasureTheory.Submartingale.integral_toReal_iSup_ofReal_rpow_le_mul_integral_posPart_rpow)}`integral_toReal_iSup_ofReal_rpow_le_mul_integral_posPart_rpow`,
+  {forward (full := MeasureTheory.Submartingale.integral_toReal_iSup_ofReal_rpow_le)}`integral_toReal_iSup_ofReal_rpow_le`:
+  continuous-time Doob $`L^p` maximal inequalities ($`1 < p < \infty`).
 
-In `MeasureTheory.Martingale`:
-* `rpow_mul_measure_le_iSup_eNorm_le_setLIntegral`,
-  `rpow_mul_measure_le_iSup_eNorm_le_setIntegral`: event-refined `Lᵖ` maximal inequalities for
-  Banach-valued martingales (`1 ≤ p < ∞`).
-* `eLpNorm_partialSups_norm_le`, `integral_rpow_partialSups_norm_le`, `eLpNorm_biSup_eNorm_le`,
-  `lintegral_iSup_eNorm_rpow_le`, `eLpNorm_iSup_eNorm_le`, `memLp_toReal_iSup_eNorm`,
-  `integral_toReal_iSup_eNorm_rpow_le`: Doob's `Lᵖ` maximal inequalities for Banach-valued
-  martingales (`1 < p < ∞`).
-* `tendsto_eLpNorm_iSup_eNorm_sub`: terminal `Lᵖ` convergence implies `Lᵖ` running-supremum
-  convergence over `t ≤ T`.
+In {name}`MeasureTheory.Martingale`:
+* {forward (full := MeasureTheory.Martingale.rpow_mul_measure_le_iSup_eNorm_le_setLIntegral)}`rpow_mul_measure_le_iSup_eNorm_le_setLIntegral`,
+  {forward (full := MeasureTheory.Martingale.rpow_mul_measure_le_iSup_eNorm_le_setIntegral)}`rpow_mul_measure_le_iSup_eNorm_le_setIntegral`:
+  event-refined $`L^p` maximal inequalities for Banach-valued martingales ($`1 \le p < \infty`).
+* {forward (full := MeasureTheory.Martingale.eLpNorm_partialSups_norm_le)}`eLpNorm_partialSups_norm_le`,
+  {forward (full := MeasureTheory.Martingale.integral_rpow_partialSups_norm_le)}`integral_rpow_partialSups_norm_le`,
+  {forward (full := MeasureTheory.Martingale.eLpNorm_biSup_eNorm_le)}`eLpNorm_biSup_eNorm_le`,
+  {forward (full := MeasureTheory.Martingale.lintegral_iSup_eNorm_rpow_le)}`lintegral_iSup_eNorm_rpow_le`,
+  {forward (full := MeasureTheory.Martingale.eLpNorm_iSup_eNorm_le)}`eLpNorm_iSup_eNorm_le`,
+  {forward (full := MeasureTheory.Martingale.memLp_toReal_iSup_eNorm)}`memLp_toReal_iSup_eNorm`,
+  {forward (full := MeasureTheory.Martingale.integral_toReal_iSup_eNorm_rpow_le)}`integral_toReal_iSup_eNorm_rpow_le`:
+  Doob's $`L^p` maximal inequalities for Banach-valued martingales ($`1 < p < \infty`).
+* {forward (full := MeasureTheory.Martingale.tendsto_eLpNorm_iSup_eNorm_sub)}`tendsto_eLpNorm_iSup_eNorm_sub`:
+  terminal $`L^p` convergence implies $`L^p` running-supremum convergence over $`t \le T`.
 
 ## References
 
-* J. L. Doob, *Stochastic Processes*, Wiley, 1953, Chapter VII, Theorem 3.4.
-* D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, third edition, Springer, 1999,
+* J. L. Doob, _Stochastic Processes_, Wiley, 1953, Chapter VII, Theorem 3.4.
+* D. Revuz, M. Yor, _Continuous Martingales and Brownian Motion_, third edition, Springer, 1999,
   Theorem II.1.7.
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition, Springer,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition, Springer,
   1991, Theorem 1.3.8.
 -/
 
@@ -92,15 +114,16 @@ namespace MeasureTheory.Submartingale
 
 variable {Ω ι : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-! ### Event-refined `Lᵖ` maximal inequalities (`1 ≤ p < ∞`) -/
+/-! ### Event-refined $`L^p` maximal inequalities ($`1 \le p < \infty`) -/
 
 section EventRefinedLp
 
 variable [LinearOrder ι] [IsFiniteMeasure μ] {ℱ : Filtration ι m0} {f : ι → Ω → ℝ}
 
 omit [IsFiniteMeasure μ] in
-/-- Stopping `(f⁺)` at `T` and raising to `p ≥ 1` produces a pointwise nonnegative submartingale on
-the whole index type `ι`, requiring `MemLp` only at the terminal time `T`. -/
+/-- Stopping $`(f^+)` at {lean}`T` and raising to $`p \ge 1` produces a pointwise nonnegative
+submartingale on the whole index type {lean}`ι`, requiring {name}`MemLp` only at the terminal time
+{lean}`T`. -/
 private lemma submartingale_posPart_min_rpow
     (hf : Submartingale f ℱ μ) {T : ι} {p : ℝ} (hp : 1 ≤ p)
     (hT : MemLp ((f⁺) T) (ENNReal.ofReal p) μ) :
@@ -120,9 +143,10 @@ private lemma submartingale_posPart_min_rpow
       hp_enn (by simpa only [hmax] using hT)
   exact ht_mem.integrable_rpow hp0
 
-/-- **Event-refined `Lᵖ` Doob inequality on a finite set (positive-part Bochner form).** For
-`1 ≤ p < ∞`, terminal `Lᵖ` integrability of `(f⁺) T` suffices to control `ε ^ p` times the measure
-of the finite crossing event by the restricted `p`-th moment of `(f⁺) T`. -/
+/-- *Event-refined $`L^p` Doob inequality on a finite set (positive-part Bochner form).* For
+$`1 \le p < \infty`, terminal $`L^p` integrability of $`(f^+) T` suffices to control
+$`\varepsilon^p` times the measure of the finite crossing event by the restricted {lean}`p`-th
+moment of $`(f^+) T`. -/
 theorem rpow_mul_measure_exists_mem_le_le_setIntegral_posPart
     (hf : Submartingale f ℱ μ) (ε : ℝ≥0) {F : Finset ι} {T : ι} (hF : ∀ t ∈ F, t ≤ T)
     {p : ℝ} (hp : 1 ≤ p) (hT : MemLp ((f⁺) T) (ENNReal.ofReal p) μ) :
@@ -147,8 +171,8 @@ theorem rpow_mul_measure_exists_mem_le_le_setIntegral_posPart
   rw [hset, min_self] at hmax
   simpa only [ENNReal.coe_rpow_of_nonneg _ hp0.le] using hmax
 
-/-- **Event-refined `Lᵖ` Doob inequality on a finite set.** Requires `0 ≤ᵐ[μ] f T` and `MemLp`
-only at the terminal time `T`. -/
+/-- *Event-refined $`L^p` Doob inequality on a finite set.* Requires {lean}`0 ≤ᵐ[μ] f T` and
+{name}`MemLp` only at the terminal time {lean}`T`. -/
 theorem rpow_mul_measure_exists_mem_le_le_setIntegral
     (hf : Submartingale f ℱ μ) (ε : ℝ≥0) {F : Finset ι} {T : ι} (hF : ∀ t ∈ F, t ≤ T)
     (hposT : 0 ≤ᵐ[μ] f T) {p : ℝ} (hp : 1 ≤ p) (hT : MemLp (f T) (ENNReal.ofReal p) μ) :
@@ -169,8 +193,8 @@ section ContinuousTimeEventLp
 
 variable [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
 
-/-- **Closed-level event-refined `Lᵖ` Doob inequality (positive-part Bochner form).** Requires
-`MemLp` only at the terminal time `T`. -/
+/-- *Closed-level event-refined $`L^p` Doob inequality (positive-part Bochner form).* Requires
+{name}`MemLp` only at the terminal time {lean}`T`. -/
 theorem rpow_mul_measure_le_iSup_le_setIntegral_posPart
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -210,8 +234,8 @@ theorem rpow_mul_measure_le_iSup_le_setIntegral_posPart
   rw [hset, min_self] at hmax
   simpa only [ENNReal.coe_rpow_of_nonneg _ hp0.le] using hmax
 
-/-- **Closed-level event-refined `Lᵖ` Doob inequality (Bochner form).** Requires nonnegativity and
-`MemLp` only at the terminal time `T`. -/
+/-- *Closed-level event-refined $`L^p` Doob inequality (Bochner form).* Requires nonnegativity and
+{name}`MemLp` only at the terminal time {lean}`T`. -/
 theorem rpow_mul_measure_le_iSup_le_setIntegral
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -230,8 +254,9 @@ theorem rpow_mul_measure_le_iSup_le_setIntegral
   rw [← hcongr]
   exact hf.rpow_mul_measure_le_iSup_le_setIntegral_posPart hcont ε hp (hT.ae_eq hae.symm)
 
-/-- **Unconditional closed-level event-refined `Lᵖ` Doob inequality (lower-integral form).** Holds
-for every `1 ≤ p < ∞` and `ε : ℝ≥0` with no sign or `MemLp` hypothesis on `f`. -/
+/-- *Unconditional closed-level event-refined $`L^p` Doob inequality (lower-integral form).* Holds
+for every $`1 \le p < \infty` and $`\varepsilon : \mathbb{R}\ge0` with no sign or {name}`MemLp`
+hypothesis on {lean}`f`. -/
 theorem rpow_mul_measure_le_iSup_le_setLIntegral
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -288,14 +313,15 @@ end ContinuousTimeEventLp
 
 end EventRefinedLp
 
-/-! ### Doob's strong `Lᵖ` maximal inequalities (`1 < p < ∞`) -/
+/-! ### Doob's strong $`L^p` maximal inequalities ($`1 < p < \infty`) -/
 
 section StrongLp
 
 variable [LinearOrder ι] [IsFiniteMeasure μ] {ℱ : Filtration ι m0} {f : ι → Ω → ℝ}
 
-/-- **Doob's `Lᵖ` maximal inequality on a countable set (positive-part form).** For `1 < p < ∞` in
-`ℝ≥0∞`, no sign or `MemLp` assumption on `f` is needed. -/
+/-- *Doob's $`L^p` maximal inequality on a countable set (positive-part form).* For
+$`1 < p < \infty` in $`\mathbb{R}\ge0\infty`, no sign or {name}`MemLp` assumption on {lean}`f` is
+needed. -/
 theorem eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart
     (hf : Submartingale f ℱ μ) {S : Set ι} (hS : S.Countable) {T : ι} (hST : ∀ t ∈ S, t ≤ T)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
@@ -323,8 +349,9 @@ theorem eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart
     (Eventually.of_forall fun _ ↦ posPart_nonneg _)]
   exact lintegral_congr fun ω ↦ (Real.eNorm_eq_ofReal (posPart_nonneg (f T ω))).symm
 
-/-- **Doob's `Lᵖ` maximal inequality on a countable set.** Holds for any real submartingale `f` and
-`1 < p < ∞` with no sign or `MemLp` hypothesis, since `‖(f⁺) T ω‖ ≤ ‖f T ω‖` pointwise. -/
+/-- *Doob's $`L^p` maximal inequality on a countable set.* Holds for any real submartingale
+{lean}`f` and $`1 < p < \infty` with no sign or {name}`MemLp` hypothesis, since
+$`\|(f^+) T \omega\| \le \|f T \omega\|` pointwise. -/
 theorem eLpNorm_biSup_ofReal_le
     (hf : Submartingale f ℱ μ) {S : Set ι} (hS : S.Countable) {T : ι} (hST : ∀ t ∈ S, t ≤ T)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
@@ -345,8 +372,8 @@ section DiscreteTimeLp
 variable [LinearOrder ι] [LocallyFiniteOrderBot ι] [IsFiniteMeasure μ]
   {ℱ : Filtration ι m0} {f : ι → Ω → ℝ}
 
-/-- **Doob's discrete-time `Lᵖ` maximal inequality (positive-part form).** No `MemLp` assumption is
-needed. -/
+/-- *Doob's discrete-time $`L^p` maximal inequality (positive-part form).* No {name}`MemLp`
+assumption is needed. -/
 theorem eLpNorm_partialSups_posPart_le
     (hf : Submartingale f ℱ μ) (n : ι) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     eLpNorm (partialSups (f⁺) n) p μ ≤ p / (p - 1) * eLpNorm ((f⁺) n) p μ := by
@@ -373,8 +400,8 @@ theorem eLpNorm_partialSups_posPart_le
         hf.eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart
           (Set.finite_Iic n).countable (fun _ hk ↦ hk) hp hp_top
 
-/-- **Doob's discrete-time `Lᵖ` maximal inequality.** Requires nonnegativity only at the terminal
-index `n` (`0 ≤ᵐ[μ] f n`) and no `MemLp` hypothesis. -/
+/-- *Doob's discrete-time $`L^p` maximal inequality.* Requires nonnegativity only at the terminal
+index {lean}`n` ({lean}`0 ≤ᵐ[μ] f n`) and no {name}`MemLp` hypothesis. -/
 theorem eLpNorm_partialSups_le
     (hf : Submartingale f ℱ μ) {n : ι} (hposn : 0 ≤ᵐ[μ] f n)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
@@ -383,8 +410,8 @@ theorem eLpNorm_partialSups_le
     eLpNorm_congr_ae hposn.posPart_eq.symm]
   exact hf.eLpNorm_partialSups_posPart_le n hp hp_top
 
-/-- **Doob's discrete-time `Lᵖ` maximal inequality (positive-part Bochner moment form).** Requires
-`MemLp` of `(f⁺) n` only at the terminal index `n`. -/
+/-- *Doob's discrete-time $`L^p` maximal inequality (positive-part Bochner moment form).* Requires
+{name}`MemLp` of $`(f^+) n` only at the terminal index {lean}`n`. -/
 theorem integral_rpow_partialSups_posPart_le
     (hf : Submartingale f ℱ μ) (n : ι) {p : ℝ} (hp : 1 < p)
     (hn : MemLp ((f⁺) n) (ENNReal.ofReal p) μ) :
@@ -398,10 +425,10 @@ theorem integral_rpow_partialSups_posPart_le
     (Eventually.of_forall fun ω ↦ (posPart_nonneg (f n ω)).trans (le_partialSups (f⁺) n ω))
     (Eventually.of_forall fun _ ↦ posPart_nonneg _) hn hbound
 
-/-- **Doob's discrete-time `Lᵖ` maximal inequality (Bochner moment form).** Directly generalizes
-`MeasureTheory.Submartingale.integral_sq_partialSups_le` from `p = 2` (constant `4`) to all
-`1 < p < ∞` (constant `(p / (p - 1)) ^ p`), requiring nonnegativity and `MemLp` only at the
-terminal index `n`. -/
+/-- *Doob's discrete-time $`L^p` maximal inequality (Bochner moment form).* Directly generalizes
+{name (scope := "TauCeti.Probability.Martingale.MaximalInequality.L2")}`MeasureTheory.Submartingale.integral_sq_partialSups_le`
+from $`p = 2` (constant $`4`) to all $`1 < p < \infty` (constant $`(p / (p - 1))^p`), requiring
+nonnegativity and {name}`MemLp` only at the terminal index {lean}`n`. -/
 theorem integral_rpow_partialSups_le
     (hf : Submartingale f ℱ μ) {n : ι} (hposn : 0 ≤ᵐ[μ] f n)
     {p : ℝ} (hp : 1 < p) (hn : MemLp (f n) (ENNReal.ofReal p) μ) :
@@ -417,8 +444,8 @@ section ContinuousTimeStrongLp
 variable [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
   [IsFiniteMeasure μ] {ℱ : Filtration ι m0} {f : ι → Ω → ℝ}
 
-/-- Because `⨆ t ≤ T, ENNReal.ofReal (f t ω)` is almost surely finite, its `eLpNorm` agrees with
-that of its `toReal` projection. -/
+/-- Because {lean}`fun ω => ⨆ t ≤ T, ENNReal.ofReal (f t ω)` is almost surely finite, its
+{name}`eLpNorm` agrees with that of its {name}`ENNReal.toReal` projection. -/
 private lemma eLpNorm_toReal_iSup_ofReal_eq
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) (p : ℝ≥0∞) :
@@ -432,8 +459,9 @@ private lemma eLpNorm_toReal_iSup_ofReal_eq
     filter_upwards [hf.ae_iSup_ofReal_lt_top hcont] with ω hω
     simp [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hω.ne]
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality (positive-part `eLpNorm` form).** Holds for
-all `1 < p < ∞` in `ℝ≥0∞` with no sign or `MemLp` assumption on `f`. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality (positive-part {name}`eLpNorm` form).* Holds
+for all $`1 < p < \infty` in $`\mathbb{R}\ge0\infty` with no sign or {name}`MemLp` assumption on
+{lean}`f`. -/
 theorem eLpNorm_iSup_ofReal_le_mul_eLpNorm_posPart
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -444,9 +472,9 @@ theorem eLpNorm_iSup_ofReal_le_mul_eLpNorm_posPart
   rw [eLpNorm_congr_ae hae]
   exact hf.eLpNorm_biSup_ofReal_le_mul_eLpNorm_posPart hSc (fun _ hs ↦ hST hs) hp hp_top
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality (`eLpNorm` form).** Holds for any real
-submartingale `f` and `1 < p < ∞` with no sign or `MemLp` hypothesis, since
-`‖(f⁺) T ω‖ ≤ ‖f T ω‖` pointwise. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality ({name}`eLpNorm` form).* Holds for any real
+submartingale {lean}`f` and $`1 < p < \infty` with no sign or {name}`MemLp` hypothesis, since
+$`\|(f^+) T \omega\| \le \|f T \omega\|` pointwise. -/
 theorem eLpNorm_iSup_ofReal_le
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -461,8 +489,8 @@ theorem eLpNorm_iSup_ofReal_le
   rw [Real.norm_of_nonneg (posPart_nonneg _), Real.norm_eq_abs, posPart_def]
   exact max_le (le_abs_self _) (abs_nonneg _)
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality (lower-integral form).** Holds for all
-`1 < p < ∞` with no sign or `MemLp` assumption on `f`. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality (lower-integral form).* Holds for all
+$`1 < p < \infty` with no sign or {name}`MemLp` assumption on {lean}`f`. -/
 theorem lintegral_iSup_ofReal_rpow_le
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -490,8 +518,9 @@ theorem lintegral_iSup_ofReal_rpow_le
   simp only [Pi.posPart_apply]
   rw [Real.eNorm_eq_ofReal (posPart_nonneg (f T ω)), ENNReal.ofReal_posPart]
 
-/-- **The running supremum of the positive part `(⨆ t ≤ T, ofReal (f t ω)).toReal` belongs to
-`Lᵖ`** (`1 < p < ∞`) whenever `(f⁺) T ∈ Lᵖ`. -/
+/-- *The running supremum of the positive part
+$`\operatorname{toReal}\left(\sup_{t \le T} \operatorname{ofReal}(f(t, \omega))\right)` belongs to
+$`L^p`* ($`1 < p < \infty`) whenever $`(f^+) T \in L^p`. -/
 theorem memLp_toReal_iSup_ofReal_posPart
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -504,8 +533,9 @@ theorem memLp_toReal_iSup_ofReal_posPart
   exact (hf.eLpNorm_iSup_ofReal_le_mul_eLpNorm_posPart hcont hp hp_top).trans_lt
     (ENNReal.mul_lt_top hc_lt hT.eLpNorm_lt_top)
 
-/-- **The running supremum of the positive part `(⨆ t ≤ T, ofReal (f t ω)).toReal` belongs to
-`Lᵖ`** (`1 < p < ∞`) whenever `f T ∈ Lᵖ` (with no sign assumption on `f`). -/
+/-- *The running supremum of the positive part
+$`\operatorname{toReal}\left(\sup_{t \le T} \operatorname{ofReal}(f(t, \omega))\right)` belongs to
+$`L^p`* ($`1 < p < \infty`) whenever $`f T \in L^p` (with no sign assumption on {lean}`f`). -/
 theorem memLp_toReal_iSup_ofReal
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -513,9 +543,10 @@ theorem memLp_toReal_iSup_ofReal
     MemLp (fun ω ↦ (⨆ t ≤ T, ENNReal.ofReal (f t ω)).toReal) p μ :=
   hf.memLp_toReal_iSup_ofReal_posPart hcont hp hp_top hT.posPart
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality (positive-part Bochner moment form).** For
-`1 < p < ∞` and `(f⁺) T ∈ Lᵖ`, the `p`-th moment of `(⨆ t ≤ T, ofReal (f t ω)).toReal` is at most
-`(p / (p - 1)) ^ p` times the `p`-th moment of `(f⁺) T`. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality (positive-part Bochner moment form).* For
+$`1 < p < \infty` and $`(f^+) T \in L^p`, the {lean}`p`-th moment of
+$`\operatorname{toReal}\left(\sup_{t \le T} \operatorname{ofReal}(f(t, \omega))\right)` is at most
+$`(p / (p - 1))^p` times the {lean}`p`-th moment of $`(f^+) T`. -/
 theorem integral_toReal_iSup_ofReal_rpow_le_mul_integral_posPart_rpow
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -533,8 +564,8 @@ theorem integral_toReal_iSup_ofReal_rpow_le_mul_integral_posPart_rpow
     (Eventually.of_forall fun _ ↦ ENNReal.toReal_nonneg)
     (Eventually.of_forall fun _ ↦ posPart_nonneg _) hT hbound
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality (Bochner moment form).** Requires
-nonnegativity and `MemLp` only at the terminal time `T`. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality (Bochner moment form).* Requires
+nonnegativity and {name}`MemLp` only at the terminal time {lean}`T`. -/
 theorem integral_toReal_iSup_ofReal_rpow_le
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t)
@@ -560,17 +591,19 @@ section DiscreteTime
 variable [LinearOrder ι] [LocallyFiniteOrderBot ι] [IsFiniteMeasure μ]
   {ℱ : Filtration ι mΩ} {X : ι → Ω → E}
 
-/-- **Doob's discrete-time `Lᵖ` maximal inequality for Banach-valued martingales (`eLpNorm` form).**
-No `MemLp` assumption is needed. -/
+/-- *Doob's discrete-time $`L^p` maximal inequality for Banach-valued martingales ({name}`eLpNorm`
+form).* No {name}`MemLp` assumption is needed. -/
 theorem eLpNorm_partialSups_norm_le
     (hX : Martingale X ℱ μ) (n : ι) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     eLpNorm (partialSups (fun k ω ↦ ‖X k ω‖) n) p μ ≤ p / (p - 1) * eLpNorm (X n) p μ := by
   rw [← eLpNorm_norm (X n) ((hX.stronglyAdapted n).mono (ℱ.le n)).aestronglyMeasurable]
   exact hX.norm.eLpNorm_partialSups_le (Eventually.of_forall fun _ ↦ norm_nonneg _) hp hp_top
 
-/-- **Doob's discrete-time `Lᵖ` maximal inequality for Banach-valued martingales (Bochner moment
-form).** Directly generalizes `MeasureTheory.Martingale.integral_sq_partialSups_norm_le` from
-`p = 2` to all `1 < p < ∞`, requiring `MemLp` only at the terminal index `n`. -/
+/-- *Doob's discrete-time $`L^p` maximal inequality for Banach-valued martingales (Bochner moment
+form).* Directly generalizes
+{name (scope := "TauCeti.Probability.Martingale.MaximalInequality.L2")}`MeasureTheory.Martingale.integral_sq_partialSups_norm_le`
+from $`p = 2` to all $`1 < p < \infty`, requiring {name}`MemLp` only at the terminal index
+{lean}`n`. -/
 theorem integral_rpow_partialSups_norm_le
     (hX : Martingale X ℱ μ) (n : ι) {p : ℝ} (hp : 1 < p)
     (hn : MemLp (X n) (ENNReal.ofReal p) μ) :
@@ -584,7 +617,7 @@ section CountableTime
 
 variable [LinearOrder ι] [IsFiniteMeasure μ] {ℱ : Filtration ι mΩ} {M : ι → Ω → E}
 
-/-- **Doob's `Lᵖ` maximal inequality on a countable set for Banach-valued martingales.** -/
+/-- *Doob's $`L^p` maximal inequality on a countable set for Banach-valued martingales.* -/
 theorem eLpNorm_biSup_eNorm_le
     (hM : Martingale M ℱ μ) {S : Set ι} (hS : S.Countable) {T : ι} (hST : ∀ t ∈ S, t ≤ T)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
@@ -600,8 +633,9 @@ section ContinuousTime
 variable [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
   [IsFiniteMeasure μ] {ℱ : Filtration ι mΩ} {M : ι → Ω → E}
 
-/-- **Unconditional event-refined `Lᵖ` Doob inequality for Banach-valued martingales
-(lower-integral form).** Holds for all `1 ≤ p < ∞` and `ε : ℝ≥0` with no `MemLp` hypothesis. -/
+/-- *Unconditional event-refined $`L^p` Doob inequality for Banach-valued martingales
+(lower-integral form).* Holds for all $`1 \le p < \infty` and $`\varepsilon : \mathbb{R}\ge0` with
+no {name}`MemLp` hypothesis. -/
 theorem rpow_mul_measure_le_iSup_eNorm_le_setLIntegral
     (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -612,8 +646,8 @@ theorem rpow_mul_measure_le_iSup_eNorm_le_setLIntegral
   exact hM.norm.rpow_mul_measure_le_iSup_le_setLIntegral
     (hcont.mono fun _ hω t ht ↦ (hω t ht).norm) ε hp
 
-/-- **Event-refined `Lᵖ` Doob inequality for Banach-valued martingales (Bochner form).** Requires
-`MemLp` only at the terminal time `T`. -/
+/-- *Event-refined $`L^p` Doob inequality for Banach-valued martingales (Bochner form).* Requires
+{name}`MemLp` only at the terminal time {lean}`T`. -/
 theorem rpow_mul_measure_le_iSup_eNorm_le_setIntegral
     (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -625,8 +659,8 @@ theorem rpow_mul_measure_le_iSup_eNorm_le_setIntegral
     (hcont.mono fun _ hω t ht ↦ (hω t ht).norm) (Eventually.of_forall fun _ ↦ norm_nonneg _)
     ε hp hT.norm
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality for Banach-valued martingales (lower-integral
-form).** Holds for all `1 < p < ∞` with no `MemLp` hypothesis. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality for Banach-valued martingales (lower-integral
+form).* Holds for all $`1 < p < \infty` with no {name}`MemLp` hypothesis. -/
 theorem lintegral_iSup_eNorm_rpow_le
     (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -636,8 +670,9 @@ theorem lintegral_iSup_eNorm_rpow_le
   simp_rw [← ofReal_norm]
   exact hM.norm.lintegral_iSup_ofReal_rpow_le (hcont.mono fun _ hω t ht ↦ (hω t ht).norm) hp
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality for Banach-valued martingales (`eLpNorm`
-form).** Holds for all `1 < p < ∞` in `ℝ≥0∞` with no `MemLp` hypothesis. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality for Banach-valued martingales ({name}`eLpNorm`
+form).* Holds for all $`1 < p < \infty` in $`\mathbb{R}\ge0\infty` with no {name}`MemLp` hypothesis.
+-/
 theorem eLpNorm_iSup_eNorm_le
     (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -647,8 +682,8 @@ theorem eLpNorm_iSup_eNorm_le
   rw [← eLpNorm_norm (M T) ((hM.stronglyAdapted T).mono (ℱ.le T)).aestronglyMeasurable]
   exact hM.norm.eLpNorm_iSup_ofReal_le (hcont.mono fun _ hω t ht ↦ (hω t ht).norm) hp hp_top
 
-/-- **The real running norm supremum of a right-continuous martingale belongs to `Lᵖ`**
-(`1 < p < ∞`) whenever `M T ∈ Lᵖ`. -/
+/-- *The real running norm supremum of a right-continuous martingale belongs to $`L^p`*
+($`1 < p < \infty`) whenever $`M T \in L^p`. -/
 theorem memLp_toReal_iSup_eNorm
     (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -658,8 +693,8 @@ theorem memLp_toReal_iSup_eNorm
   exact hM.norm.memLp_toReal_iSup_ofReal (hcont.mono fun _ hω t ht ↦ (hω t ht).norm) hp hp_top
     hT.norm
 
-/-- **Doob's continuous-time `Lᵖ` maximal inequality for Banach-valued martingales (Bochner moment
-form).** Requires `MemLp` only at the terminal time `T`. -/
+/-- *Doob's continuous-time $`L^p` maximal inequality for Banach-valued martingales (Bochner moment
+form).* Requires {name}`MemLp` only at the terminal time {lean}`T`. -/
 theorem integral_toReal_iSup_eNorm_rpow_le
     (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -671,9 +706,10 @@ theorem integral_toReal_iSup_eNorm_rpow_le
     (hcont.mono fun _ hω t ht ↦ (hω t ht).norm) (Eventually.of_forall fun _ ↦ norm_nonneg _)
     hp hT.norm
 
-/-- **Uniform `Lᵖ` path convergence from terminal `Lᵖ` convergence (`1 < p < ∞`).** For
-right-continuous Banach-valued martingales before `T`, convergence of `M n T → Y T` in `Lᵖ` implies
-`Lᵖ` convergence of the uniform running error `⨆ t ≤ T, ‖M n t ω - Y t ω‖ₑ` to `0`. -/
+/-- *Uniform $`L^p` path convergence from terminal $`L^p` convergence ($`1 < p < \infty`).* For
+right-continuous Banach-valued martingales before {lean}`T`, convergence of $`M n T \to Y T` in
+$`L^p` implies $`L^p` convergence of the uniform running error
+{lean}`fun n ω => ⨆ t ≤ T, ‖M n t ω - Y t ω‖ₑ` to $`0`. -/
 theorem tendsto_eLpNorm_iSup_eNorm_sub {α : Type*} {Y : ι → Ω → E}
     (hY : Martingale Y ℱ μ) {M : α → ι → Ω → E} (hM : ∀ n, Martingale (M n) ℱ μ)
     {T : ι} {l : Filter α}

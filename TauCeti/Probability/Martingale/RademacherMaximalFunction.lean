@@ -10,71 +10,77 @@ public import TauCeti.Probability.Martingale.MaximalInequality.Lp
 import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.PartialSups
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rademacher maximal function of a discrete path
 
-For a sequence of functions `f : ℕ → Ω → E` and a horizon `N`, the Rademacher maximal function
-`R_N f (ω) = TauCeti.rademacherMaximalNorm 𝕜 (f₀(ω), …, f_N(ω))`
-is the largest quadratic Rademacher average `(𝔼_ε ‖∑ j ≤ N, εⱼ aⱼ fⱼ(ω)‖²)^(1/2)` over scalar
-coefficients with `∑ j, ‖aⱼ‖² ≤ 1`. It was introduced by Hytönen, McIntosh and Portal and studied
-further by Kemppainen. A Banach space has the Rademacher maximal function (RMF) property when this
-function is bounded on `Lᵖ` martingales, `‖sup_N R_N f‖_p ≤ C sup_N ‖f_N‖_p`, that is, when Doob's
-maximal inequality continues to hold with `R_N f` in place of the running maximum
-`f_N★ = max_(j ≤ N) ‖fⱼ‖`.
+For a sequence of functions $`f : \mathbb{N} \to \Omega \to E` and a horizon $`N`, the Rademacher
+maximal function $`R_N f(\omega)` = {forward}`TauCeti.rademacherMaximalNorm` over 𝕜 of
+$`(f_0(\omega), \ldots, f_N(\omega))` is the largest quadratic Rademacher average
+$`\left(\mathbb{E}_\varepsilon \left\|\sum_{j \le N} \varepsilon_j a_j f_j(\omega)\right\|^2\right)^{1/2}`
+over scalar coefficients with $`\sum_j \|a_j\|^2 \le 1`. It was introduced by Hytönen, McIntosh and
+Portal and studied further by Kemppainen. A Banach space has the Rademacher maximal function (RMF)
+property when this function is bounded on $`L^p` martingales,
+$`\|\sup_N R_N f\|_p \le C \sup_N \|f_N\|_p`, that is, when Doob's maximal inequality continues to
+hold with $`R_N f` in place of the running maximum $`f_N^\star = \max_{j \le N} \|f_j\|`.
 
-This file records the measure-theoretic facts used in the theory of the Rademacher maximal
-function property. The function `R_N f` is strongly measurable whenever `f₀, …, f_N` are, so it is
-strongly adapted to any filtration to which `f` is. It is monotone in the horizon and dominates the
-running maximum, pointwise and hence in every `eLpNorm`. In an inner product space it equals the
-running maximum, so Doob's maximal inequality bounds its `Lᵖ` norm by `p / (p - 1)` times that of
-the terminal value of a martingale with values in a complete inner product space on a finite
-measure space, for `1 < p < ∞`. If two paths are within `δ` of each other in `Lᵖ` up to time `N`,
-then the `Lᵖ` norm of the Rademacher maximal function of the first exceeds that of the second by
-at most `(N + 1) δ`. Hence a bound `‖R_N g‖_p ≤ C ‖g N‖_p` with `C < ∞` passes to `Lᵖ` limits of
-paths up to the horizon `N`.
+This file records the measure-theoretic facts used in the theory of the Rademacher maximal function
+property. The function $`R_N f` is strongly measurable whenever $`f_0, \ldots, f_N` are, so it is
+strongly adapted to any filtration to which $`f` is. It is monotone in the horizon and dominates the
+running maximum, pointwise and hence in every {name (full := MeasureTheory.eLpNorm)}`eLpNorm`. In an
+inner product space it equals the running maximum, so Doob's maximal inequality bounds its $`L^p`
+norm by $`p / (p - 1)` times that of the terminal value of a martingale with values in a complete
+inner product space on a finite measure space, for $`1 < p < \infty`. If two paths are within
+$`\delta` of each other in $`L^p` up to time $`N`, then the $`L^p` norm of the Rademacher maximal
+function of the first exceeds that of the second by at most $`(N + 1) \delta`. Hence a bound
+$`\|R_N g\|_p \le C \|g N\|_p` with $`C < \infty` passes to $`L^p` limits of paths up to the horizon
+$`N`.
 
-The predicate `TauCeti.RMFBound 𝕜 X p C` records the RMF property of `X` with exponent `p` and
-constant `C`, tested on martingales on finite probability spaces. For a positive exponent its
-constant is at least `1` on a nontrivial space, and for `1 < p` complete inner product spaces
-satisfy it with Doob's constant `p / (p - 1)`. The extension to general filtrations, to all
-horizons and to two-sided paths is in
-`TauCeti.Probability.Martingale.RademacherMaximalFunction.OnCover`.
+The predicate {forward}`TauCeti.RMFBound` with field 𝕜, space $`X`, exponent $`p` and constant $`C`
+records the RMF property of $`X` with exponent $`p` and constant $`C`, tested on martingales on
+finite probability spaces. For a positive exponent its constant is at least $`1` on a nontrivial
+space, and for $`1 < p` complete inner product spaces satisfy it with Doob's constant
+$`p / (p - 1)`. The extension to general filtrations, to all horizons and to two-sided paths is in
+{module -checked}`TauCeti.Probability.Martingale.RademacherMaximalFunction.OnCover`.
 
 ## Main declarations
 
-* `TauCeti.rademacherMaximalFunction`: the Rademacher maximal function `R_N f`.
-* `TauCeti.rademacherMaximalFunction_congr`: `R_N f (ω)` depends only on `f₀(ω), …, f_N(ω)`.
-* `TauCeti.rademacherMaximalFunction_monotone`: `R_N f` increases with the horizon `N`.
-* `TauCeti.partialSups_norm_le_rademacherMaximalFunction` and
-  `TauCeti.eLpNorm_partialSups_norm_le_eLpNorm_rademacherMaximalFunction`: domination of the
-  running maximum.
-* `TauCeti.rademacherMaximalFunction_eq_partialSups_norm`: in an inner product space `R_N f` is
+* {forward}`TauCeti.rademacherMaximalFunction`: the Rademacher maximal function $`R_N f`.
+* {forward}`TauCeti.rademacherMaximalFunction_congr`: $`R_N f (\omega)` depends only on
+  $`f_0(\omega), \ldots, f_N(\omega)`.
+* {forward}`TauCeti.rademacherMaximalFunction_monotone`: $`R_N f` increases with the horizon $`N`.
+* {forward}`TauCeti.partialSups_norm_le_rademacherMaximalFunction` and
+  {forward}`TauCeti.eLpNorm_partialSups_norm_le_eLpNorm_rademacherMaximalFunction`: domination of
   the running maximum.
-* `TauCeti.stronglyMeasurable_rademacherMaximalFunction`,
-  `TauCeti.aestronglyMeasurable_rademacherMaximalFunction` and
-  `MeasureTheory.StronglyAdapted.rademacherMaximalFunction`: measurability.
-* `TauCeti.memLp_rademacherMaximalFunction`: the Rademacher maximal function of a path in `Lᵖ` is
-  in `Lᵖ`.
-* `TauCeti.eLpNorm_rademacherMaximalFunction_le_add`: perturbing the path by at most `δ` in `Lᵖ`
-  up to the horizon `N` raises the `Lᵖ` norm of its Rademacher maximal function by at most
-  `(N + 1) δ`.
-* `TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_approx`: a bound
-  `‖R_N g‖_p ≤ C ‖g N‖_p` passes to `Lᵖ` limits of paths up to the horizon `N`.
-* `MeasureTheory.Martingale.eLpNorm_rademacherMaximalFunction_le`: Doob's inequality for the
-  Rademacher maximal function of a martingale with values in a complete inner product space on a
+* {forward}`TauCeti.rademacherMaximalFunction_eq_partialSups_norm`: in an inner product space
+  $`R_N f` is the running maximum.
+* {forward}`TauCeti.stronglyMeasurable_rademacherMaximalFunction`,
+  {forward}`TauCeti.aestronglyMeasurable_rademacherMaximalFunction` and
+  {forward}`MeasureTheory.StronglyAdapted.rademacherMaximalFunction`: measurability.
+* {forward}`TauCeti.memLp_rademacherMaximalFunction`: the Rademacher maximal function of a path in
+  $`L^p` is in $`L^p`.
+* {forward}`TauCeti.eLpNorm_rademacherMaximalFunction_le_add`: perturbing the path by at most
+  $`\delta` in $`L^p` up to the horizon $`N` raises the $`L^p` norm of its Rademacher maximal
+  function by at most $`(N + 1) \delta`.
+* {forward}`TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_approx`: a bound
+  $`\|R_N g\|_p \le C \|g N\|_p` passes to $`L^p` limits of paths up to the horizon $`N`.
+* {forward}`MeasureTheory.Martingale.eLpNorm_rademacherMaximalFunction_le`: Doob's inequality for
+  the Rademacher maximal function of a martingale with values in a complete inner product space on a
   finite measure space.
-* `TauCeti.RMFBound`: the RMF property with exponent `p` and constant `C`.
-* `TauCeti.RMFBound.one_le`, `TauCeti.rmfBound_of_innerProductSpace`: for a positive exponent
-  the constant is at least `1`, and complete inner product spaces have the RMF property with
-  constant `p / (p - 1)` for `1 < p`.
+* {forward}`TauCeti.RMFBound`: the RMF property with exponent $`p` and constant $`C`.
+* {forward}`TauCeti.RMFBound.one_le`, {forward}`TauCeti.rmfBound_of_innerProductSpace`: for a
+  positive exponent the constant is at least $`1`, and complete inner product spaces have the RMF
+  property with constant $`p / (p - 1)` for $`1 < p`.
 
 ## References
 
-* T. Hytönen, A. McIntosh and P. Portal, *Kato's square root problem in Banach spaces*,
+* T. Hytönen, A. McIntosh and P. Portal, _Kato's square root problem in Banach spaces_,
   J. Funct. Anal. 254 (2008), 675–726.
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer, 2016,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer, 2016,
   §3.6.b.
 -/
 
@@ -94,13 +100,15 @@ section NormedSpace
 variable {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 variable (𝕜) in
-/-- The Rademacher maximal function `R_N f (ω)` of the path `f₀(ω), …, f_N(ω)`: the Rademacher
-maximal norm of the family `(f j ω)` indexed by `j ≤ N`. -/
+/-- The Rademacher maximal function $`R_N f (\omega)` of the path
+$`f_0(\omega), \ldots, f_N(\omega)`: the Rademacher maximal norm of the family $`(f j \omega)`
+indexed by $`j \le N`. -/
 def rademacherMaximalFunction (f : ℕ → Ω → E) (N : ℕ) (ω : Ω) : ℝ :=
   rademacherMaximalNorm 𝕜 fun j : Fin (N + 1) ↦ f j ω
 
 variable (𝕜) in
-/-- The Rademacher maximal function is the Rademacher maximal norm of the path up to time `N`. -/
+/-- The Rademacher maximal function is the Rademacher maximal norm of the path up to time {lean}`N`.
+-/
 theorem rademacherMaximalFunction_def (f : ℕ → Ω → E) (N : ℕ) (ω : Ω) :
     rademacherMaximalFunction 𝕜 f N ω = rademacherMaximalNorm 𝕜 fun j : Fin (N + 1) ↦ f j ω :=
   (rfl)
@@ -110,15 +118,16 @@ theorem rademacherMaximalFunction_nonneg (f : ℕ → Ω → E) (N : ℕ) (ω : 
     0 ≤ rademacherMaximalFunction 𝕜 f N ω :=
   rademacherMaximalNorm_nonneg _
 
-/-- The Rademacher maximal function of a path at `ω` depends only on the values of the path at
-`ω` up to time `N`: paths agreeing there, possibly at points of different spaces, have the same
-Rademacher maximal function. -/
+/-- The Rademacher maximal function of a path at {lean}`ω` depends only on the values of the path at
+{lean}`ω` up to time {lean}`N`: paths agreeing there, possibly at points of different spaces, have
+the same Rademacher maximal function. -/
 theorem rademacherMaximalFunction_congr {Ω' : Type*} {f : ℕ → Ω → E} {g : ℕ → Ω' → E} {N : ℕ}
     {ω : Ω} {ω' : Ω'} (h : ∀ j ≤ N, f j ω = g j ω') :
     rademacherMaximalFunction 𝕜 f N ω = rademacherMaximalFunction 𝕜 g N ω' :=
   congrArg (rademacherMaximalNorm 𝕜) (funext fun j ↦ h j (Nat.le_of_lt_succ j.isLt))
 
-/-- Every value of the path up to time `N` has norm at most the Rademacher maximal function. -/
+/-- Every value of the path up to time {lean}`N` has norm at most the Rademacher maximal function.
+-/
 theorem norm_le_rademacherMaximalFunction (f : ℕ → Ω → E) {j N : ℕ} (hj : j ≤ N) (ω : Ω) :
     ‖f j ω‖ ≤ rademacherMaximalFunction 𝕜 f N ω :=
   norm_le_rademacherMaximalNorm (fun i : Fin (N + 1) ↦ f i ω) ⟨j, Nat.lt_succ_of_le hj⟩
@@ -129,12 +138,13 @@ theorem rademacherMaximalFunction_monotone (f : ℕ → Ω → E) (ω : Ω) :
   (Fin.castLE_injective (Nat.succ_le_succ hMN)).rademacherMaximalNorm_comp_le
     (fun j : Fin (_ + 1) ↦ f j ω)
 
-/-- The running maximum `max_(j ≤ N) ‖fⱼ‖` is at most the Rademacher maximal function. -/
+/-- The running maximum $`\max_{j \le N} \|f_j\|` is at most the Rademacher maximal function. -/
 theorem partialSups_norm_le_rademacherMaximalFunction (f : ℕ → Ω → E) (N : ℕ) :
     partialSups (fun j ω ↦ ‖f j ω‖) N ≤ rademacherMaximalFunction 𝕜 f N :=
   partialSups_le _ _ _ fun _ hj ω ↦ norm_le_rademacherMaximalFunction f hj ω
 
-/-- The `eLpNorm` of the running maximum is at most that of the Rademacher maximal function. -/
+/-- The {name}`eLpNorm` of the running maximum is at most that of the Rademacher maximal function.
+-/
 theorem eLpNorm_partialSups_norm_le_eLpNorm_rademacherMaximalFunction [MeasurableSpace Ω]
     {μ : Measure Ω} {f : ℕ → Ω → E} {N : ℕ} (hf : ∀ j ≤ N, AEStronglyMeasurable (f j) μ)
     (p : ℝ≥0∞) :
@@ -150,7 +160,7 @@ theorem eLpNorm_partialSups_norm_le_eLpNorm_rademacherMaximalFunction [Measurabl
 end NormedSpace
 
 /-- In an inner product space the Rademacher maximal function is the running maximum
-`max_(j ≤ N) ‖fⱼ‖`. -/
+$`\max_{j \le N} \|f_j\|`. -/
 theorem rademacherMaximalFunction_eq_partialSups_norm {𝕜 H : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup H] [InnerProductSpace 𝕜 H] (f : ℕ → Ω → H) (N : ℕ) :
     rademacherMaximalFunction 𝕜 f N = partialSups (fun j ω ↦ ‖f j ω‖) N := by
@@ -186,7 +196,7 @@ theorem aestronglyMeasurable_rademacherMaximalFunction
 
 end SeminormedAddCommGroup
 
-/-- The Rademacher maximal function of a path in `Lᵖ` is in `Lᵖ`. -/
+/-- The Rademacher maximal function of a path in $`L^p` is in $`L^p`. -/
 theorem memLp_rademacherMaximalFunction {𝕜 E : Type*} [NormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] {f : ℕ → Ω → E} {N : ℕ} {p : ℝ≥0∞} (hf : ∀ j ≤ N, MemLp (f j) p μ) :
     MemLp (rademacherMaximalFunction 𝕜 f N) p μ := by
@@ -198,9 +208,9 @@ theorem memLp_rademacherMaximalFunction {𝕜 E : Type*} [NormedField 𝕜] [Nor
     Real.norm_of_nonneg (Finset.sum_nonneg fun j _ ↦ norm_nonneg _)]
   exact rademacherMaximalNorm_le_sum_norm _
 
-/-- If two paths are within `δ` of each other in `Lᵖ` up to time `N`, `1 ≤ p`, then the `Lᵖ`
-norm of the Rademacher maximal function of the first is at most that of the second plus
-`(N + 1) δ`. -/
+/-- If two paths are within {lean}`δ` of each other in $`L^p` up to time {lean}`N`, $`1 \le p`, then
+the $`L^p` norm of the Rademacher maximal function of the first is at most that of the second plus
+$`(N + 1) \delta`. -/
 theorem eLpNorm_rademacherMaximalFunction_le_add {𝕜 E : Type*} [NormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {f g : ℕ → Ω → E} {N : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hf : ∀ j ≤ N, AEStronglyMeasurable (f j) μ) (hg : ∀ j ≤ N, AEStronglyMeasurable (g j) μ)
@@ -235,9 +245,9 @@ theorem eLpNorm_rademacherMaximalFunction_le_add {𝕜 E : Type*} [NormedField �
         push_cast
         ring
 
-/-- **Approximation preserves a Rademacher maximal bound.** Let `1 ≤ p` and `C < ∞`. If a path
-`f` can be approximated in `Lᵖ` up to time `N`, within every `δ > 0`, by paths `g` with
-`‖R_N g‖_p ≤ C ‖g N‖_p`, then `‖R_N f‖_p ≤ C ‖f N‖_p`. -/
+/-- *Approximation preserves a Rademacher maximal bound.* Let $`1 \le p` and $`C < \infty`. If a
+path {lean}`f` can be approximated in $`L^p` up to time {lean}`N`, within every $`\delta > 0`, by
+paths $`g` with $`\|R_N g\|_p \le C \|g N\|_p`, then $`\|R_N f\|_p \le C \|f N\|_p`. -/
 theorem eLpNorm_rademacherMaximalFunction_le_of_forall_approx {𝕜 E : Type*} [NormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {f : ℕ → Ω → E} {N : ℕ} {p C : ℝ≥0∞}
     (hp : 1 ≤ p) (hC : C ≠ ∞) (hf : ∀ j ≤ N, AEStronglyMeasurable (f j) μ)
@@ -285,10 +295,10 @@ theorem StronglyAdapted.rademacherMaximalFunction {𝕜 E : Type*} [NormedField 
     (hf : StronglyAdapted ℱ f) : StronglyAdapted ℱ (TauCeti.rademacherMaximalFunction 𝕜 f) :=
   fun _ ↦ stronglyMeasurable_rademacherMaximalFunction fun j hj ↦ (hf j).mono (ℱ.mono hj)
 
-/-- **Doob's inequality for the Rademacher maximal function in an inner product space.** For a
+/-- *Doob's inequality for the Rademacher maximal function in an inner product space.* For a
 martingale with values in a complete inner product space on a finite measure space and
-`1 < p < ∞`, the `Lᵖ` norm of the Rademacher maximal function up to time `N` is at most
-`p / (p - 1)` times the `Lᵖ` norm of the value at time `N`. -/
+$`1 < p < \infty`, the $`L^p` norm of the Rademacher maximal function up to time {lean}`N` is at
+most $`p / (p - 1)` times the $`L^p` norm of the value at time {lean}`N`. -/
 theorem Martingale.eLpNorm_rademacherMaximalFunction_le {𝕜 H : Type*} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [NormedSpace ℝ H] [CompleteSpace H]
     [IsFiniteMeasure μ] {ℱ : Filtration ℕ m}
@@ -308,15 +318,16 @@ section RMF
 variable (𝕜 X : Type*) [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedSpace 𝕜 X]
 
-/-- `X` has the *Rademacher maximal function property* (RMF) over `𝕜` with exponent `p` and
-constant `C`: for every martingale `f` on a finite probability space and every horizon `N`,
-`‖R_N f‖_{Lᵖ} ≤ C ‖f N‖_{Lᵖ}`, where `R_N f` is `TauCeti.rademacherMaximalFunction`.
+/-- {lean}`X` has the _Rademacher maximal function property_ (RMF) over {lean}`𝕜` with exponent
+{lean}`p` and constant {lean}`C`: for every martingale $`f` on a finite probability space and every
+horizon $`N`, $`\|R_N f\|_{L^p} \le C \|f N\|_{L^p}`, where $`R_N f` is
+{name}`TauCeti.rademacherMaximalFunction`.
 
-The exponent is meant to be at least `1` and `X` complete. For `p ≤ 0` both sides are
-`eLpNorm _ 0 _ = 0`, so the predicate holds trivially. For an incomplete `X`, `Martingale` uses
-Mathlib's conditional expectation, which degenerates there (its `L¹` part is `0`), so the
-predicate tests a different class of sequences and is only a junk value. Theorems about it
-assume what they need. -/
+The exponent is meant to be at least $`1` and {lean}`X` complete. For $`p \le 0` both sides are
+$`\operatorname{eLpNorm}(\_, 0, \_) = 0`, so the predicate holds trivially. For an incomplete
+{lean}`X`, {name}`Martingale` uses Mathlib's conditional expectation, which degenerates there (its
+$`L^1` part is $`0`), so the predicate tests a different class of sequences and is only a junk
+value. Theorems about it assume what they need. -/
 def RMFBound (p : ℝ) (C : ℝ≥0) : Prop :=
   ∀ (S : Type) [Fintype S] [a : MeasurableSpace S] (ν : Measure S) [IsProbabilityMeasure ν]
     (F : Filtration ℕ a) (f : ℕ → S → X), Martingale f F ν → ∀ N : ℕ,
@@ -324,7 +335,7 @@ def RMFBound (p : ℝ) (C : ℝ≥0) : Prop :=
 
 variable {𝕜 X} {p : ℝ} {C : ℝ≥0}
 
-/-- Characterization of `TauCeti.RMFBound` by its defining inequality. -/
+/-- Characterization of {name}`TauCeti.RMFBound` by its defining inequality. -/
 theorem rmfBound_iff : RMFBound 𝕜 X p C ↔
     ∀ (S : Type) [Fintype S] [a : MeasurableSpace S] (ν : Measure S) [IsProbabilityMeasure ν]
       (F : Filtration ℕ a) (f : ℕ → S → X), Martingale f F ν → ∀ N : ℕ,
@@ -344,7 +355,7 @@ theorem RMFBound.eLpNorm_le (h : RMFBound 𝕜 X p C) {S : Type} [Finite S] [a :
 theorem RMFBound.mono (h : RMFBound 𝕜 X p C) {D : ℝ≥0} (hCD : C ≤ D) : RMFBound 𝕜 X p D :=
   fun S _ _ ν _ F f hf N ↦ (h S ν F f hf N).trans (mul_le_mul' (by exact_mod_cast hCD) le_rfl)
 
-/-- An RMF bound of a nontrivial space with positive exponent has constant at least `1`, as the
+/-- An RMF bound of a nontrivial space with positive exponent has constant at least $`1`, as the
 constant martingales show. -/
 theorem RMFBound.one_le [Nontrivial X] (h : RMFBound 𝕜 X p C) (hp : 0 < p) : 1 ≤ C := by
   obtain ⟨x, hx⟩ := exists_ne (0 : X)
@@ -359,9 +370,9 @@ theorem RMFBound.one_le [Nontrivial X] (h : RMFBound 𝕜 X p C) (hp : 0 < p) : 
     simpa [eLpNorm_const _ hp' (NeZero.ne _)] using this
   exact_mod_cast ENNReal.one_le_of_le_mul_left (by simpa using hx) eNorm_ne_top hb
 
-/-- **Inner product spaces have the RMF property.** For `1 < p`, a complete inner product space
-over `𝕜` has the RMF property with exponent `p` and Doob's constant `p / (p - 1)`, since there the
-Rademacher maximal function is the running maximum. -/
+/-- *Inner product spaces have the RMF property.* For $`1 < p`, a complete inner product space over
+{lean}`𝕜` has the RMF property with exponent {lean}`p` and Doob's constant $`p / (p - 1)`, since
+there the Rademacher maximal function is the running maximum. -/
 theorem rmfBound_of_innerProductSpace {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [NormedSpace ℝ H] [CompleteSpace H] (hp : 1 < p) :
     RMFBound 𝕜 H p (p / (p - 1)).toNNReal := by

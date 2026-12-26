@@ -9,6 +9,8 @@ public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Process.LocalProperty
 import TauCeti.Probability.Process.LocalProperty
 
+set_option doc.verso true
+
 /-!
 # Dominated local martingales
 
@@ -18,13 +20,13 @@ bounds on finite initial intervals give a martingale under a finite measure.
 These criteria justify removing localization in bounded conditional-expectation arguments.
 
 We retain Mathlib's native convention: the localized stages stop the process multiplied by
-`1_{0 < τ_n}`. Strong adaptation of the original process is a separate hypothesis: native
+$`1_{0 < \tau_n}`. Strong adaptation of the original process is a separate hypothesis: native
 locality alone can hide nonmeasurable changes on null sets. No path regularity or usual
 conditions on the filtration are needed.
 
 ## References
 
-* Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, Chapter 1, §5.
+* Karatzas and Shreve, _Brownian Motion and Stochastic Calculus_, Chapter 1, §5.
 -/
 
 public section
@@ -41,8 +43,8 @@ variable {ι Ω E : Type*} [LinearOrder ι] [OrderBot ι]
   {X : ι → Ω → E}
 
 /-- A strongly adapted local martingale whose paths on each initial interval admit an
-integrable dominator is a true martingale. The dominator for horizon `t` bounds `‖X s ω‖`
-almost surely for all `s ≤ t` simultaneously. -/
+integrable dominator is a true martingale. The dominator for horizon $`t` bounds $`\|X s \omega\|`
+almost surely for all $`s \le t` simultaneously. -/
 theorem StronglyAdapted.martingale_of_locally_martingale_of_dominated [SigmaFiniteFiltration P F]
     (hX : StronglyAdapted F X) (hlocal : Locally (fun Y ↦ Martingale Y F P) F X P)
     (hbound : ∀ t, ∃ b : Ω → ℝ, Integrable b P ∧

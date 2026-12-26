@@ -10,25 +10,28 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import TauCeti.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # A Hilbert-sum realization of the martingale square function
 
-`hilbertSquareFunctionLift f N` puts the initial value of `f` in coordinate zero and each of
-its first `N` differences in its own coordinate, when that difference becomes known. It is
-constant after time `N`. Its extended terminal norm is the square function `jumpNorm f N 2`, and its
-initial norm and successive jump norms agree with those of `f` through time `N`.
+{forward}`MeasureTheory.hilbertSquareFunctionLift` applied to $`f` and $`N` puts the initial value
+of $`f` in coordinate zero and each of its first $`N` differences in its own coordinate, when that
+difference becomes known. It is constant after time $`N`. Its extended terminal norm is the square
+function $`\operatorname{jumpNorm}(f, N, 2)`, and its initial norm and successive jump norms agree
+with those of $`f` through time $`N`.
 
 The lift preserves the martingale property on a sigma-finite filtration. If the original
-fibre is a Hilbert space, so is the finite `PiLp 2` target. Applying a differential
+fibre is a Hilbert space, so is the finite {lean}`PiLp 2` target. Applying a differential
 subordination estimate to the original martingale and its lift, in both orders, therefore
 gives the two square-function estimates with the same constant. The construction and its
 norm identities themselves work in arbitrary seminormed spaces.
 
 ## References
 
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), Theorem 3.1, pp. 87–88.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.5.
 -/
 

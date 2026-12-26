@@ -11,6 +11,8 @@ public import TauCeti.Probability.Process.Filtration.Comp
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Probability.Independence.DisjointBlocks
 
+set_option doc.verso true
+
 /-!
 # Zigzag-concave functions along Paley–Walsh paths
 
@@ -25,7 +27,7 @@ or complex, and the transform coefficient may depend on all preceding bits.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 329–336.
 -/
 
@@ -136,8 +138,8 @@ theorem supermartingale_paleyWalshProcess (hU : ZigzagConcave 𝕂 U)
 
 /-- The expected value of a zigzag-concave function along a Paley–Walsh path and its
 predictable unimodular transform is bounded by the value at the initial pair. Only the
-first `n` bits must be measurable, independent and fair, and only the coefficients before
-`n` must be unimodular. -/
+first {lean}`n` bits must be measurable, independent and fair, and only the coefficients before
+{lean}`n` must be unimodular. -/
 theorem integral_paleyWalshProcess_le (hU : ZigzagConcave 𝕂 U) {n : ℕ}
     (hr : ∀ i : Fin n, Measurable (r i)) (hind : iIndepFun (fun i : Fin n ↦ r i) μ)
     (hfair : ∀ (i : Fin n) b, μ (r i ⁻¹' {b}) = 2⁻¹) (x y : E)
@@ -165,11 +167,11 @@ theorem integral_paleyWalshProcess_le (hU : ZigzagConcave 𝕂 U) {n : ℕ}
     simpa only [Nat.cast_add, Nat.cast_one, paleyWalshProcess_natCast_add_one, hX, hY,
       Function.comp_apply] using hle
 
-/-- A zigzag-concave majorant of the power difference gives the corresponding `Lᵖ`
+/-- A zigzag-concave majorant of the power difference gives the corresponding $`L^p`
 bound for every finite zero-start Paley–Walsh transform. Predictable unimodular
 coefficients are allowed, and the majorant needs no regularity. The majorant must be
-nonpositive at the origin, and the exponent `p` must be finite (including zero). Only
-the first `n` bits and coefficients are constrained. -/
+nonpositive at the origin, and the exponent {lean}`p` must be finite (including zero). Only
+the first {lean}`n` bits and coefficients are constrained. -/
 theorem eLpNorm_paleyWalshProcess_le (hU : ZigzagConcave 𝕂 U) {n : ℕ}
     {p : ℝ≥0∞} (hptop : p ≠ ∞) (C : ℝ≥0)
     (hmajorant : ∀ x y, ‖y‖ ^ p.toReal - (C : ℝ) ^ p.toReal * ‖x‖ ^ p.toReal ≤ U x y)

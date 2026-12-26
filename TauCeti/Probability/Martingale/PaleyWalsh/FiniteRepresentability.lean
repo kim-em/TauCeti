@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Lp
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 
+set_option doc.verso true
+
 /-!
 # Transfer of Paley–Walsh bounds under finite representability
 
@@ -23,7 +25,7 @@ phases and contractions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 307–309.
 -/
 
@@ -54,8 +56,8 @@ private theorem exists_finiteDimensional_amplitudes
   intro k hk e
   simp [hk]
 
-/-- A fixed finite Paley–Walsh transform estimate in `F` holds with the same constant in
-every space finitely representable in `F`. This allows any scalar coefficients, any joint
+/-- A fixed finite Paley–Walsh transform estimate in {lean}`F` holds with the same constant in
+every space finitely representable in {lean}`F`. This allows any scalar coefficients, any joint
 law of the bits with a.e. measurable terminal prefix, and every extended exponent. -/
 theorem FinitelyRepresentable.paleyWalshProcess_transform_bound
     (h : FinitelyRepresentable 𝕜 E F) (n : ℕ)

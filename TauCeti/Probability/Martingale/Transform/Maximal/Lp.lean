@@ -8,47 +8,57 @@ module
 public import TauCeti.Probability.Martingale.Transform.GoodLambda
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.MeasureTheory.Integral.LayerCake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds for maximal martingale transforms with a predictable majorant
+# $`L^p` bounds for maximal martingale transforms with a predictable majorant
 
-Let `f` be a martingale on a cover (`TauCeti.MartingaleOnCover`) of a filtration `ℱ` indexed by
-`ℤ`, with values in a Banach space `E`, and let `g` be a martingale transform of `f` on a window
-`[a, b]`: `g` is adapted, `‖g a‖ ≤ L ‖f a‖`, and `g j - g (j - 1) = v j (f j - f (j - 1))` with
-`‖v j (f j - f (j - 1))‖ ≤ L ‖f j - f (j - 1)‖` for `a < j ≤ b`. Let `w j` be an
-`ℱ (j - 1)`-measurable majorant of `‖f j - f (j - 1)‖`. Write
+Let $`f` be a martingale on a cover ({name}`TauCeti.MartingaleOnCover`) of a filtration
+$`\mathcal{F}` indexed by $`\mathbb{Z}`, with values in a Banach space $`E`, and let $`g` be a
+martingale transform of $`f` on a window $`[a, b]`: $`g` is adapted, $`\|g a\| \le L \|f a\|`, and
+$`g(j) - g(j - 1) = v(j)(f(j) - f(j - 1))` with
+$`\|v j (f j - f (j - 1))\| \le L \|f j - f (j - 1)\|` for $`a < j \le b`. Let $`w(j)` be an
+$`\mathcal{F} (j - 1)`-measurable majorant of $`\|f j - f (j - 1)\|`. Write
 
-`M = max_{a ≤ j ≤ b} ‖g j‖` and `B = max (max_{a ≤ j ≤ b} ‖f j‖) (max_{a < j ≤ b} w j)`.
+$`M = \max_{a \le j \le b} \|g j\|` and
+$`B = \max (\max_{a \le j \le b} \|f j\|) (\max_{a < j \le b} w j)`.
 
-This file integrates Burkholder's good-λ inequality `TauCeti.StartedDistributionBound.goodLambda`
-into `Lᵖ` bounds of `M` by `B`:
+This file integrates Burkholder's good-λ inequality
+{name}`TauCeti.StartedDistributionBound.goodLambda` into $`L^p` bounds of $`M` by $`B`:
 
-* `TauCeti.StartedDistributionBound.eLpNorm_iSup_le`: if the coefficients satisfy a started
-  distribution bound with constants `α` and `η ≠ 0`, `1 + δ (3 α + L) ≤ θ` and `η θ ^ p < 1`, then
-  `‖M‖_p ≤ (1 - η θ ^ p) ^ (-1 / p) (θ / δ) ‖B‖_p` for `0 < p < ∞`. No finiteness of `‖M‖_p` is
-  assumed: on a finite window `M` is almost everywhere at most a multiple of `B`, so `‖M‖_p` is
-  finite whenever `‖B‖_p` is.
-* `TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`: **the maximal transform estimate with a
-  predictable majorant.** On a σ-finite filtration, if the transforms of finite tests `u` satisfy
-  the weak-type bound `‖∑_{a' < j ≤ b'} v j (u j - u (j - 1))‖_{q, ∞} ≤ K ‖u★‖_q` from `H^q` to
-  `L^{q, ∞}` on every window `a' ≤ b'`, `0 < q < ∞`, then for `0 < p < ∞`
-  `‖M‖_p ≤ 2 ^ (1 / p) (1 + p / q) (3 · 2 ^ (1 / q) e K + L) ‖B‖_p`.
-* `TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le_of_le`: when `L ≤ 2 ^ (1 / q) K`, the bound
-  that `TauCeti.exists_normalized_coefficients` gives vector by vector for normalized coefficients,
-  this is `‖M‖_p ≤ 2 ^ (1 / p + 1 / q) (3 e + 1) (1 + p / q) K ‖B‖_p`.
+* {forward}`TauCeti.StartedDistributionBound.eLpNorm_iSup_le`: if the coefficients satisfy a started
+  distribution bound with constants $`\alpha` and $`\eta \ne 0`,
+  $`1 + \delta (3 \alpha + L) \le \theta` and $`\eta \theta^p < 1`, then
+  $`\|M\|_p \le (1 - \eta \theta^p)^{-1 / p} (\theta / \delta) \|B\|_p` for $`0 < p < \infty`. No
+  finiteness of $`\|M\|_p` is assumed: on a finite window $`M` is almost everywhere at most a
+  multiple of $`B`, so $`\|M\|_p` is finite whenever $`\|B\|_p` is.
+* {forward}`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`: *the maximal transform estimate
+  with a predictable majorant.* On a σ-finite filtration, if the transforms of finite tests $`u`
+  satisfy the weak-type bound
+  $`\left\|\sum_{a' < j \le b'} v(j)(u(j) - u(j - 1))\right\|_{q, \infty} \le K \|u^\star\|_q` from
+  $`H^q` to $`L^{q, \infty}` on every window $`a' \le b'`, $`0 < q < \infty`, then for
+  $`0 < p < \infty` $`\|M\|_p \le 2^{1 / p} (1 + p / q) (3 \cdot 2^{1 / q} e K + L) \|B\|_p`.
+* {forward}`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le_of_le`: when $`L \le 2^{1 / q} K`,
+  the bound that
+  {name (scope := "TauCeti.Probability.Martingale.Transform.Normalization")}`TauCeti.exists_normalized_coefficients`
+  gives vector by vector for normalized coefficients, this is
+  $`\|M\|_p \le 2^{1 / p + 1 / q} (3 e + 1) (1 + p / q) K \|B\|_p`.
 
 ## Implementation notes
 
-For `K > 0` take `θ = 1 + q / p`, `α = 2 ^ (1 / q) K θ ^ (p / q)` and `δ = (θ - 1) / (3 α + L)`.
-The weak-type bound gives a started distribution bound with `η = (K / α) ^ q`
-(`TauCeti.startedDistributionBound_of_eLorentzNorm_le`), so that `η θ ^ p = 1 / 2`, and
-`TauCeti.eLpNorm_le_of_goodLambda` gives the constant `2 ^ (1 / p) θ / δ`. Since
-`θ ^ (p / q) ≤ e` by `Real.add_one_le_exp`, this is at most the stated constant. A general `K`
-is the limit of bounds `K' > K`; if `L = 0` then `g` vanishes almost everywhere on the window.
+For $`K > 0` take $`\theta = 1 + q / p`, $`\alpha = 2^{1 / q} K \theta^{p / q}` and
+$`\delta = (\theta - 1) / (3 \alpha + L)`. The weak-type bound gives a started distribution bound
+with $`\eta = (K / \alpha)^q` ({name}`TauCeti.startedDistributionBound_of_eLorentzNorm_le`), so that
+$`\eta \theta^p = 1 / 2`, and {name}`TauCeti.eLpNorm_le_of_goodLambda` gives the constant
+$`2^{1 / p} \theta / \delta`. Since $`\theta^{p / q} \le e` by {name}`Real.add_one_le_exp`, this is
+at most the stated constant. A general $`K` is the limit of bounds $`K' > K`; if $`L = 0` then $`g`
+vanishes almost everywhere on the window.
 
 ## References
 
-* D. L. Burkholder, *Distribution function inequalities for martingales*, Ann. Probab. 1 (1973),
+* D. L. Burkholder, _Distribution function inequalities for martingales_, Ann. Probab. 1 (1973),
   19–42.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I: Martingales
   and Littlewood–Paley Theory*, Springer, 2016, Section 3.5.c, pp. 229–235.
@@ -68,8 +78,8 @@ variable {Ω 𝕜 E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
 section Pointwise
 
 omit [NormedSpace ℝ E] in
-/-- On a finite window, the maximal function of a transform with coefficients bounded by `L` is at
-most `L (2 (b - a) + 1)` times the maximal function of the martingale. -/
+/-- On a finite window, the maximal function of a transform with coefficients bounded by {lean}`L`
+is at most $`L (2 (b - a) + 1)` times the maximal function of the martingale. -/
 private theorem ae_iSup_enorm_le_mul {L : ℝ≥0} {a b : ℤ} {f : ℤ → Ω → E} {g : ℤ → Ω → Y}
     (hga : ∀ᵐ ω ∂μ, ‖g a ω‖ ≤ L * ‖f a ω‖)
     (hgv : ∀ j ∈ Ioc a b, ∀ᵐ ω ∂μ, g j ω - g (j - 1) ω = v j ω (f j ω - f (j - 1) ω))
@@ -115,7 +125,7 @@ private theorem ae_iSup_enorm_le_mul {L : ℝ≥0} {a b : ℤ} {f : ℤ → Ω �
 
 end Pointwise
 
-/-- The maximal function of `g` on `[a, b]`, as an extended real, is measurable. -/
+/-- The maximal function of {lean}`g` on $`[a, b]`, as an extended real, is measurable. -/
 theorem measurable_iSup_enorm {a b : ℤ} {g : ℤ → Ω → Y}
     (hg : ∀ j ∈ Icc a b, StronglyMeasurable[ℱ j] (g j)) :
     Measurable fun ω ↦ ⨆ j ∈ Icc a b, ‖g j ω‖ₑ :=
@@ -123,8 +133,8 @@ theorem measurable_iSup_enorm {a b : ℤ} {g : ℤ → Ω → Y}
     ((hg j hj).mono (ℱ.le j)).eNorm
 
 omit [NormedSpace ℝ E] in
-/-- On a finite window, `‖M‖_p ≤ L (2 (b - a) + 1) ‖B‖_p`. In particular `‖M‖_p` is finite when
-`‖B‖_p` is, and vanishes when `L = 0`. -/
+/-- On a finite window, $`\|M\|_p \le L (2 (b - a) + 1) \|B\|_p`. In particular $`\|M\|_p` is finite
+when $`\|B\|_p` is, and vanishes when $`L = 0`. -/
 private theorem eLpNorm_iSup_enorm_le_mul {p : ℝ≥0∞} {L : ℝ≥0} {a b : ℤ} {f : ℤ → Ω → E}
     {g : ℤ → Ω → Y} (hg : ∀ j ∈ Icc a b, StronglyMeasurable[ℱ j] (g j))
     (hga : ∀ᵐ ω ∂μ, ‖g a ω‖ ≤ L * ‖f a ω‖)
@@ -137,14 +147,16 @@ private theorem eLpNorm_iSup_enorm_le_mul {p : ℝ≥0∞} {L : ℝ≥0} {a b : 
     (ae_iSup_enorm_le_mul hga hgv hvL).mono fun ω hω ↦ by
       simpa only [eNorm_eq_self] using hω.trans (by gcongr; exact le_max_left _ _)
 
-/-- **Burkholder's good-λ inequality, integrated.** Let `f` be a martingale on a cover and let `g`
-be strongly adapted on `[a, b]` with increments `g j - g (j - 1) = v j (f j - f (j - 1))` for
-`a < j ≤ b`, where `‖v j (f j - f (j - 1))‖ ≤ L ‖f j - f (j - 1)‖` and `‖g a‖ ≤ L ‖f a‖`. Let `w j`
-be `ℱ (j - 1)`-measurable with `‖f j - f (j - 1)‖ ≤ w j`. If the coefficients satisfy a started
-distribution bound with constants `α` and `η ≠ 0`, `1 + δ (3 α + L) ≤ θ` and `η θ ^ p < 1` for some
-`0 < p < ∞`, then the maximal function `M = max_{a ≤ j ≤ b} ‖g j‖` and
-`B = max (max_{a ≤ j ≤ b} ‖f j‖) (max_{a < j ≤ b} w j)` satisfy
-`‖M‖_p ≤ (1 - η θ ^ p) ^ (-1 / p) (θ / δ) ‖B‖_p`. -/
+/-- *Burkholder's good-λ inequality, integrated.* Let {lean}`f` be a martingale on a cover and let
+{lean}`g` be strongly adapted on $`[a, b]` with increments
+$`g(j) - g(j - 1) = v(j)(f(j) - f(j - 1))` for $`a < j \le b`, where
+$`\|v j (f j - f (j - 1))\| \le L \|f j - f (j - 1)\|` and $`\|g a\| \le L \|f a\|`. Let $`w(j)` be
+$`\mathcal{F} (j - 1)`-measurable with $`\|f j - f (j - 1)\| \le w j`. If the coefficients satisfy a
+started distribution bound with constants {lean}`α` and $`\eta \ne 0`,
+$`1 + \delta (3 \alpha + L) \le \theta` and $`\eta \theta^p < 1` for some $`0 < p < \infty`, then
+the maximal function $`M = \max_{a \le j \le b} \|g j\|` and
+$`B = \max (\max_{a \le j \le b} \|f j\|) (\max_{a < j \le b} w j)` satisfy
+$`\|M\|_p \le (1 - \eta \theta^p)^{-1 / p} (\theta / \delta) \|B\|_p`. -/
 theorem StartedDistributionBound.eLpNorm_iSup_le [CompleteSpace E] {η : ℝ≥0∞} {α δ θ L : ℝ≥0}
     (hd : StartedDistributionBound μ ℱ v α η) (hη : η ≠ 0) (hscale : 1 + δ * (3 * α + L) ≤ θ)
     {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞) (hηθ : η * (θ : ℝ≥0∞) ^ p.toReal < 1) {a b : ℤ}
@@ -180,10 +192,11 @@ theorem StartedDistributionBound.eLpNorm_iSup_le [CompleteSpace E] {η : ℝ≥0
     ENNReal.coe_ne_top (fun t _ ↦ hd.goodLambda hη hscale hf hg hga hgv hvL hw hfw) hηθ ?_
   exact (hMB.trans_lt (ENNReal.mul_ne_top (by finiteness) hBp).lt_top).ne
 
-/-- **The parameters of the good-λ method.** For `0 < p, q < ∞`, `K ≠ 0` and `L`, the choice
-`θ = 1 + q / p`, `α = 2 ^ (1 / q) K θ ^ (p / q)` and `δ = (θ - 1) / (3 α + L)` satisfies
-`1 + δ (3 α + L) ≤ θ` and `(K / α) ^ q θ ^ p = 1 / 2`, and, since `θ ^ (p / q) ≤ e`,
-`2 ^ (1 / p) θ / δ ≤ 2 ^ (1 / p) (1 + p / q) (3 · 2 ^ (1 / q) e K + L)`. -/
+/-- *The parameters of the good-λ method.* For $`0 < p, q < \infty`, $`K \ne 0` and {lean}`L`, the
+choice $`\theta = 1 + q / p`, $`\alpha = 2^{1 / q} K \theta^{p / q}` and
+$`\delta = (\theta - 1) / (3 \alpha + L)` satisfies $`1 + \delta (3 \alpha + L) \le \theta` and
+$`(K / \alpha)^q \theta^p = 1 / 2`, and, since $`\theta^{p / q} \le e`,
+$`2^{1 / p} \theta / \delta \le 2^{1 / p} (1 + p / q) (3 \cdot 2^{1 / q} e K + L)`. -/
 private theorem exists_goodLambda_parameters {P Q : ℝ} (hP : 0 < P) (hQ : 0 < Q) {K : ℝ≥0}
     (hK₀ : K ≠ 0) (L : ℝ≥0) :
     ∃ α δ θ : ℝ≥0, α ≠ 0 ∧ 1 + δ * (3 * α + L) ≤ θ ∧
@@ -231,19 +244,20 @@ private theorem exists_goodLambda_parameters {P Q : ℝ} (hP : 0 < P) (hQ : 0 < 
         push_cast [hθδ, ← mul_assoc]
         exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- **The maximal transform estimate with a predictable majorant.** Let `ℱ` be σ-finite and
-`0 < q < ∞`, and suppose that on every window `a' ≤ b'` the transforms
-`∑_{a' < j ≤ b'} v j (u j - u (j - 1))` of all martingales on a cover `u` that vanish up to time
-`a'`, are constant from time `b'` on and have `u b' ∈ L^q` satisfy the weak-type bound
-`‖∑_{a' < j ≤ b'} v j (u j - u (j - 1))‖_{q, ∞} ≤ K ‖u★‖_q` from `H^q` to `L^{q, ∞}`, where `u★`
-is the running maximum up to time `b'`. Let `f` be a martingale on a cover and let `g` be
-strongly adapted on `[a, b]` with increments `g j - g (j - 1) = v j (f j - f (j - 1))` for
-`a < j ≤ b`, where
-`‖v j (f j - f (j - 1))‖ ≤ L ‖f j - f (j - 1)‖` and `‖g a‖ ≤ L ‖f a‖`, and let `w j` be
-`ℱ (j - 1)`-measurable with `‖f j - f (j - 1)‖ ≤ w j`. Then for `0 < p < ∞` the maximal function
-`M = max_{a ≤ j ≤ b} ‖g j‖` and `B = max (max_{a ≤ j ≤ b} ‖f j‖) (max_{a < j ≤ b} w j)` satisfy
+/-- *The maximal transform estimate with a predictable majorant.* Let {lean}`ℱ` be σ-finite and
+$`0 < q < \infty`, and suppose that on every window $`a' \le b'` the transforms
+$`\sum_{a' < j \le b'} v j (u j - u (j - 1))` of all martingales on a cover $`u` that vanish up to
+time $`a'`, are constant from time $`b'` on and have $`u b' \in L^q` satisfy the weak-type bound
+$`\left\|\sum_{a' < j \le b'} v(j)(u(j) - u(j - 1))\right\|_{q, \infty} \le K \|u^\star\|_q` from
+$`H^q` to $`L^{q, \infty}`, where $`u^\star` is the running maximum up to time $`b'`. Let {lean}`f`
+be a martingale on a cover and let {lean}`g` be strongly adapted on $`[a, b]` with increments
+$`g(j) - g(j - 1) = v(j)(f(j) - f(j - 1))` for $`a < j \le b`, where
+$`\|v j (f j - f (j - 1))\| \le L \|f j - f (j - 1)\|` and $`\|g a\| \le L \|f a\|`, and let $`w(j)`
+be $`\mathcal{F} (j - 1)`-measurable with $`\|f j - f (j - 1)\| \le w j`. Then for $`0 < p < \infty`
+the maximal function $`M = \max_{a \le j \le b} \|g j\|` and
+$`B = \max (\max_{a \le j \le b} \|f j\|) (\max_{a < j \le b} w j)` satisfy
 
-`‖M‖_p ≤ 2 ^ (1 / p) (1 + p / q) (3 · 2 ^ (1 / q) e K + L) ‖B‖_p`. -/
+$`\|M\|_p \le 2^{1 / p} (1 + p / q) (3 \cdot 2^{1 / q} e K + L) \|B\|_p`. -/
 theorem MartingaleOnCover.eLpNorm_iSup_transform_le [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] {q p : ℝ≥0∞} (hq₀ : q ≠ 0) (hq : q ≠ ∞) (hp₀ : p ≠ 0)
     (hp : p ≠ ∞) {K L : ℝ≥0}
@@ -298,13 +312,14 @@ theorem MartingaleOnCover.eLpNorm_iSup_transform_le [CompleteSpace E]
     fun_prop
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall hbound)
 
-/-- **The maximal transform estimate with normalized coefficients.** Under the hypotheses of
-`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`, including its weak-type bound on every
-window `a' ≤ b'`, if moreover the coefficient bound satisfies
-`L ≤ 2 ^ (1 / q) K`, the bound that `TauCeti.exists_normalized_coefficients` gives vector by vector
-for normalized coefficients, then
+/-- *The maximal transform estimate with normalized coefficients.* Under the hypotheses of
+{name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`, including its weak-type bound on every
+window $`a' \le b'`, if moreover the coefficient bound satisfies $`L \le 2^{1 / q} K`, the bound
+that
+{name (scope := "TauCeti.Probability.Martingale.Transform.Normalization")}`TauCeti.exists_normalized_coefficients`
+gives vector by vector for normalized coefficients, then
 
-`‖M‖_p ≤ 2 ^ (1 / p + 1 / q) (3 e + 1) (1 + p / q) K ‖B‖_p`. -/
+$`\|M\|_p \le 2^{1 / p + 1 / q} (3 e + 1) (1 + p / q) K \|B\|_p`. -/
 theorem MartingaleOnCover.eLpNorm_iSup_transform_le_of_le [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] {q p : ℝ≥0∞} (hq₀ : q ≠ 0) (hq : q ≠ ∞) (hp₀ : p ≠ 0)
     (hp : p ≠ ∞) {K L : ℝ≥0}

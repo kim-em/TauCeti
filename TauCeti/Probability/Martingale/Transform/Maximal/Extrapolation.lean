@@ -12,53 +12,59 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 import TauCeti.Probability.Martingale.Davis.TwoSided
 import TauCeti.Probability.Martingale.MaximalInequality.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extrapolation of maximal martingale transforms
 
-Let `f` be a martingale on a cover (`TauCeti.MartingaleOnCover`) of a σ-finite filtration `ℱ`
-indexed by `ℤ`, with values in a real Banach space `E`, which is almost everywhere constant up to
-time `a` and from time `b ≥ a` on. For operator fields `z` and `v` whose orbits are bounded by
-`L`, the martingale transform `T_n f = z (f a) + ∑_{a < j ≤ n} v j (f j - f (j - 1))`
-(`TauCeti.martingaleTransform`) has the maximal function `T★f = max_{a ≤ n ≤ b} ‖T_n f‖`.
+Let $`f` be a martingale on a cover ({name}`TauCeti.MartingaleOnCover`) of a σ-finite filtration
+$`\mathcal{F}` indexed by $`\mathbb{Z}`, with values in a real Banach space $`E`, which is almost
+everywhere constant up to time $`a` and from time $`b \ge a` on. For operator fields $`z` and $`v`
+whose orbits are bounded by $`L`, the martingale transform
+$`T_n f = z(f(a)) + \sum_{a < j \le n} v(j)(f(j) - f(j - 1))` ({name}`TauCeti.martingaleTransform`)
+has the maximal function $`T^\star f = \max_{a \le n \le b} \|T_n f\|`.
 
 Suppose that on every window the transforms of martingales vanishing at its start satisfy the
-weak-type bound `‖T u‖_{q, ∞} ≤ K ‖u★‖_q` from `H^q` to `L^{q, ∞}` for one exponent
-`0 < q < ∞`. This single bound controls `T★` from `Hᵖ` to `Lᵖ` at **every** finite exponent
-`p ≥ 1`, including the Hardy endpoint `p = 1`:
+weak-type bound $`\|T u\|_{q, \infty} \le K \|u^\star\|_q` from $`H^q` to $`L^{q, \infty}` for one
+exponent $`0 < q < \infty`. This single bound controls $`T^\star` from $`H^p` to $`L^p` at *every*
+finite exponent $`p \ge 1`, including the Hardy endpoint $`p = 1`:
 
-* `TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le`: for `1 ≤ p < ∞`,
-  `‖T★f‖_p ≤ (C (p + 2) + L (p + 1)) ‖f★‖_p` with
-  `C = 2 ^ (1 / p) (1 + p / q) (3 · 2 ^ (1 / q) e K + L)` the constant of the maximal transform
+* {forward}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le`: for
+  $`1 \le p < \infty`, $`\|T^\star f\|_p \le (C (p + 2) + L (p + 1)) \|f^\star\|_p` with
+  $`C = 2^{1 / p} (1 + p / q) (3 \cdot 2^{1 / q} e K + L)` the constant of the maximal transform
   estimate with a predictable majorant.
-* `TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le`: if moreover
-  `1 ≤ q` and the coefficients obey `L ≤ 2 ^ (1 / q) K`, the bound that coefficient normalization
-  (`TauCeti.exists_normalized_coefficients`) gives from a weak-type bound, then
-  `‖T★f‖_p ≤ 113 p (1 + p / q) K ‖f★‖_p`.
+* {forward}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le`: if moreover
+  $`1 \le q` and the coefficients obey $`L \le 2^{1 / q} K`, the bound that coefficient
+  normalization
+  ({name (scope := "TauCeti.Probability.Martingale.Transform.Normalization")}`TauCeti.exists_normalized_coefficients`)
+  gives from a weak-type bound, then $`\|T^\star f\|_p \le 113 p (1 + p / q) K \|f^\star\|_p`.
 
-Here `f★ = max_{a ≤ j ≤ b} ‖f j‖`. Combined with Doob's inequality, under the hypotheses of the
-normalized bound, `1 ≤ q < ∞` and `L ≤ 2 ^ (1 / q) K`, the terminal transform satisfies
-`‖T_b f‖_p ≤ 113 p (1 + p / q) p' K ‖f_b‖_p` for `1 < p < ∞`, where `p' = p / (p - 1)`
-(`TauCeti.MartingaleOnCover.eLpNorm_martingaleTransform_le`).
+Here $`f^\star = \max_{a \le j \le b} \|f(j)\|`. Combined with Doob's inequality, under the
+hypotheses of the normalized bound, $`1 \le q < \infty` and $`L \le 2^{1 / q} K`, the terminal
+transform satisfies $`\|T_b f\|_p \le 113 p (1 + p / q) p' K \|f_b\|_p` for $`1 < p < \infty`, where
+$`p' = p / (p - 1)` ({forward}`TauCeti.MartingaleOnCover.eLpNorm_martingaleTransform_le`).
 
 ## Implementation notes
 
-Split `f = g + h` by the Davis decomposition of the window
-(`TauCeti.MartingaleOnCover.exists_davis_decomposition_Icc`). The jumps of `g` have a predictable
-majorant `w`, and `‖max (g★, w★)‖_p ≤ (p + 2) ‖f★‖_p`, so the maximal transform estimate with a
-predictable majorant (`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`) bounds `T★g` by
-`C (p + 2) ‖f★‖_p`. The part `h` has variation, including its starting value `f a`, of `Lᵖ` norm
-at most `(p + 1) ‖f★‖_p`, so the variation estimate
-(`TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_add_le`) bounds the transform of `h` by
-`L (p + 1) ‖f★‖_p`. In the normalized case `2 ^ (1 / p + 1 / q) (3 e + 1) ≤ 37` and
-`2 ^ (1 / q) ≤ 1 + 1 / q ≤ 1 + p / q`, so the constant is at most
-`(37 (p + 2) + p + 1) (1 + p / q) ≤ 113 p (1 + p / q)`.
+Split $`f = g + h` by the Davis decomposition of the window
+({name}`TauCeti.MartingaleOnCover.exists_davis_decomposition_Icc`). The jumps of $`g` have a
+predictable majorant $`w`, and $`\|\max(g^\star, w^\star)\|_p \le (p + 2) \|f^\star\|_p`, so the
+maximal transform estimate with a predictable majorant
+({name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`) bounds $`T^\star g` by
+$`C (p + 2) \|f^\star\|_p`. The part $`h` has variation, including its starting value $`f(a)`, of
+$`L^p` norm at most $`(p + 1) \|f^\star\|_p`, so the variation estimate
+({name}`TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_add_le`) bounds the transform of $`h` by
+$`L (p + 1) \|f^\star\|_p`. In the normalized case $`2^{1 / p + 1 / q} (3 e + 1) \le 37` and
+$`2^{1 / q} \le 1 + 1 / q \le 1 + p / q`, so the constant is at most
+$`(37 (p + 2) + p + 1) (1 + p / q) \le 113 p (1 + p / q)`.
 
 ## References
 
-* B. Davis, *On the integrability of the martingale square function*, Israel J. Math. 8 (1970),
+* B. Davis, _On the integrability of the martingale square function_, Israel J. Math. 8 (1970),
   187–190.
-* D. L. Burkholder, *Distribution function inequalities for martingales*, Ann. Probab. 1 (1973),
+* D. L. Burkholder, _Distribution function inequalities for martingales_, Ann. Probab. 1 (1973),
   19–42.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I: Martingales
   and Littlewood–Paley Theory*, Springer, 2016, Theorem 3.5.4 and its proof, pp. 223–234.
@@ -76,10 +82,11 @@ variable {Ω 𝕜 E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [Norme
   [NormedSpace 𝕜 Y] {ℱ : Filtration ℤ m} {z : Ω → E →L[𝕜] Y} {v : ℤ → Ω → E →L[𝕜] Y}
   {a b : ℤ}
 
-/-- **The good part of the Davis decomposition.** Under the weak-type bound of
-`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`, the transform over `[a, b]` of a martingale
-on a cover `g` vanishing at time `a`, whose jumps have the predictable majorant `w`, is bounded in
-`Lᵖ` by the constant of that estimate times the `Lᵖ` norm of `max (g★, w★)`. -/
+/-- *The good part of the Davis decomposition.* Under the weak-type bound of
+{name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_transform_le`, the transform over $`[a, b]` of a
+martingale on a cover {lean}`g` vanishing at time {lean}`a`, whose jumps have the predictable
+majorant {lean}`w`, is bounded in $`L^p` by the constant of that estimate times the $`L^p` norm of
+$`\max(g^\star, w^\star)`. -/
 private theorem eLpNorm_iSup_eNorm_martingaleTransform_le_of_majorant [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] {q p : ℝ≥0∞} (hq₀ : q ≠ 0) (hq : q ≠ ∞) (hp₀ : p ≠ 0)
     (hp : p ≠ ∞) {K L : ℝ≥0}
@@ -118,19 +125,20 @@ private theorem eLpNorm_iSup_eNorm_martingaleTransform_le_of_majorant [CompleteS
         ((hgm (j - 1)).mono (ℱ.le _)).aestronglyMeasurable
     exact hd.ae_norm_clm_apply_le_of_forall (c := fun _ ↦ (L : ℝ)) (hvL j hj)
 
-/-- **Extrapolation of maximal martingale transforms.** Let `ℱ` be σ-finite and `0 < q < ∞`, and
-suppose that on every window `a' ≤ b'` the transforms `∑_{a' < j ≤ b'} v j (u j - u (j - 1))` of
-all martingales on a cover `u` that vanish up to time `a'`, are constant from time `b'` on and
-have `u b' ∈ L^q` satisfy the weak-type bound `‖∑_{a' < j ≤ b'} v j (u j - u (j - 1))‖_{q, ∞} ≤
-K ‖u★‖_q` from `H^q` to `L^{q, ∞}`. Let the orbits of `z` be almost everywhere strongly
-measurable, those of `v j` strongly `ℱ j`-measurable, and all of them bounded by `L ‖x‖` almost
-everywhere. Let `f` be a martingale on a cover that is almost everywhere constant up to time `a`
-and from time `b ≥ a` on. Then for `1 ≤ p < ∞` the maximal function of the transform
-`T_n f = z (f a) + ∑_{a < j ≤ n} v j (f j - f (j - 1))` over `[a, b]` satisfies
+/-- *Extrapolation of maximal martingale transforms.* Let {lean}`ℱ` be σ-finite and
+$`0 < q < \infty`, and suppose that on every window $`a' \le b'` the transforms
+$`\sum_{a' < j \le b'} v j (u j - u (j - 1))` of all martingales on a cover $`u` that vanish up to
+time $`a'`, are constant from time $`b'` on and have $`u b' \in L^q` satisfy the weak-type bound
+$`\left\|\sum_{a' < j \le b'} v(j)(u(j) - u(j - 1))\right\|_{q, \infty} \le K \|u^\star\|_q` from
+$`H^q` to $`L^{q, \infty}`. Let the orbits of {lean}`z` be almost everywhere strongly measurable,
+those of $`v(j)` strongly $`\mathcal{F} j`-measurable, and all of them bounded by $`L \|x\|` almost
+everywhere. Let {lean}`f` be a martingale on a cover that is almost everywhere constant up to time
+{lean}`a` and from time $`b \ge a` on. Then for $`1 \le p < \infty` the maximal function of the
+transform $`T_n f = z(f(a)) + \sum_{a < j \le n} v(j)(f(j) - f(j - 1))` over $`[a, b]` satisfies
 
-`‖max_{a ≤ n ≤ b} ‖T_n f‖‖_p ≤ (C (p + 2) + L (p + 1)) ‖max_{a ≤ j ≤ b} ‖f j‖‖_p`,
+$`\|\max_{a \le n \le b} \|T_n f\|\|_p \le (C (p + 2) + L (p + 1)) \|\max_{a \le j \le b} \|f j\|\|_p`,
 
-where `C = 2 ^ (1 / p) (1 + p / q) (3 · 2 ^ (1 / q) e K + L)`. -/
+where $`C = 2^{1 / p} (1 + p / q) (3 \cdot 2^{1 / q} e K + L)`. -/
 theorem MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] {q p : ℝ≥0∞} (hq₀ : q ≠ 0) (hq : q ≠ ∞) (hp : 1 ≤ p)
     (hp_top : p ≠ ∞) {K L : ℝ≥0}
@@ -188,10 +196,10 @@ theorem MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le [CompleteSpa
         simp [ENNReal.ofReal_mul, ENNReal.ofReal_add, hC, hp_top]
         ring
 
-/-- The numerical estimate behind the normalized extrapolation constant: for `1 ≤ p`, `1 ≤ q` and
-`L ≤ 2 ^ (1 / q) K`, the constant of
-`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le` is at most
-`113 p (1 + p / q) K`. -/
+/-- The numerical estimate behind the normalized extrapolation constant: for $`1 \le p`, $`1 \le q`
+and $`L \le 2^{1 / q} K`, the constant of
+{name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le` is at most
+$`113 p (1 + p / q) K`. -/
 private theorem extrapolation_constant_le {p q K L : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hK : 0 ≤ K)
     (hL : 0 ≤ L) (hLK : L ≤ 2 ^ q⁻¹ * K) :
     2 ^ p⁻¹ * (1 + p / q) * (3 * 2 ^ q⁻¹ * Real.exp 1 * K + L) * (p + 2) + L * (p + 1) ≤
@@ -231,13 +239,14 @@ private theorem extrapolation_constant_le {p q K L : ℝ} (hp : 1 ≤ p) (hq : 1
         gcongr
     _ ≤ 113 * p * (1 + p / q) * K := by nlinarith [mul_nonneg hr hK]
 
-/-- **Extrapolation of maximal martingale transforms, normalized coefficients.** Under the
-hypotheses of `TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le` with
-`1 ≤ q < ∞`, if the coefficient bound satisfies `L ≤ 2 ^ (1 / q) K`, the bound that
-`TauCeti.exists_normalized_coefficients` gives vector by vector for normalized coefficients, then
-for `1 ≤ p < ∞`
+/-- *Extrapolation of maximal martingale transforms, normalized coefficients.* Under the hypotheses
+of {name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le` with
+$`1 \le q < \infty`, if the coefficient bound satisfies $`L \le 2^{1 / q} K`, the bound that
+{name (scope := "TauCeti.Probability.Martingale.Transform.Normalization")}`TauCeti.exists_normalized_coefficients`
+gives vector by vector for normalized coefficients, then for $`1 \le p < \infty`
 
-`‖max_{a ≤ n ≤ b} ‖T_n f‖‖_p ≤ 113 p (1 + p / q) K ‖max_{a ≤ j ≤ b} ‖f j‖‖_p`. -/
+$`\|\max_{a \le n \le b} \|T_n f\|\|_p \le 113 p (1 + p / q) K \|\max_{a \le j \le b} \|f j\|\|_p`.
+-/
 theorem MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] {q p : ℝ≥0∞} (hq₁ : 1 ≤ q) (hq : q ≠ ∞) (hp : 1 ≤ p)
     (hp_top : p ≠ ∞) {K L : ℝ≥0}
@@ -261,17 +270,18 @@ theorem MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le [Compl
   exact extrapolation_constant_le (by simpa using ENNReal.toReal_mono hp_top hp)
     (by simpa using ENNReal.toReal_mono hq hq₁) K.coe_nonneg L.coe_nonneg hLK
 
-/-- **Extrapolation of the terminal transform.** Let `g` be a martingale on a cover of a σ-finite
-filtration indexed by `ℤ` that is almost everywhere constant up to time `a` and from time `b ≥ a`
-on, and let `z` and `v j`, `a < j ≤ b`, be random operator coefficients whose orbits are
-controlled: each orbit `ω ↦ z ω x` is almost everywhere strongly measurable, each orbit
-`ω ↦ v j ω x` is strongly `ℱ j`-measurable, and each of these orbits is almost everywhere bounded
-by `L ‖x‖`. If the transforms by `v` of test martingales satisfy the weak-type
-bound from `H^r` to `L^{r, ∞}` with a constant `K`, where `1 ≤ r < ∞` and `L ≤ 2 ^ (1 / r) K`,
-then for `1 < p < ∞` the transform `T_b g = z (g a) + ∑_{a < j ≤ b} v j (g j - g (j - 1))`
-satisfies `‖T_b g‖_p ≤ 113 p (1 + p / r) p' K ‖g_b‖_p`, where `p' = p / (p - 1)`. This combines
-`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le` with Doob's
-inequality `TauCeti.MartingaleOnCover.eLpNorm_biSup_eNorm_le`. -/
+/-- *Extrapolation of the terminal transform.* Let {lean}`g` be a martingale on a cover of a
+σ-finite filtration indexed by $`\mathbb{Z}` that is almost everywhere constant up to time {lean}`a`
+and from time $`b \ge a` on, and let {lean}`z` and $`v(j)`, $`a < j \le b`, be random operator
+coefficients whose orbits are controlled: each orbit $`\omega \mapsto z \omega x` is almost
+everywhere strongly measurable, each orbit $`\omega \mapsto v j \omega x` is strongly
+$`\mathcal{F} j`-measurable, and each of these orbits is almost everywhere bounded by $`L \|x\|`. If
+the transforms by {lean}`v` of test martingales satisfy the weak-type bound from $`H^r` to
+$`L^{r, \infty}` with a constant {lean}`K`, where $`1 \le r < \infty` and $`L \le 2^{1 / r} K`, then
+for $`1 < p < \infty` the transform $`T_b g = z(g(a)) + \sum_{a < j \le b} v(j)(g(j) - g(j - 1))`
+satisfies $`\|T_b g\|_p \le 113 p (1 + p / r) p' K \|g_b\|_p`, where $`p' = p / (p - 1)`. This
+combines {name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le` with
+Doob's inequality {name}`TauCeti.MartingaleOnCover.eLpNorm_biSup_eNorm_le`. -/
 theorem MartingaleOnCover.eLpNorm_martingaleTransform_le [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] {g : ℤ → Ω → E} (hg : MartingaleOnCover g ℱ μ) {L : ℝ≥0}
     {r : ℝ} (hr : 1 ≤ r) {K : ℝ≥0} (hLK : (L : ℝ) ≤ 2 ^ r⁻¹ * K)

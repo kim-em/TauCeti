@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.MeasureTheory.Function.Lp.FiniteFamily
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 
+set_option doc.verso true
+
 /-!
 # Paley–Walsh transform bounds in Bochner spaces
 
@@ -24,7 +26,7 @@ original finite test.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294.
 -/
 
@@ -39,8 +41,9 @@ variable {Ω α E 𝕜 : Type*} [MeasurableSpace α] {ν : Measure α}
   [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [Fact (1 ≤ p)] in
-/-- For each time `j` and sample point `ω`, evaluation of an Lᵖ-valued Paley–Walsh path
-agrees a.e. with the path of evaluated amplitudes. The null set may depend on `j` and `ω`. -/
+/-- For each time {lean}`j` and sample point {lean}`ω`, evaluation of an Lᵖ-valued Paley–Walsh path
+agrees a.e. with the path of evaluated amplitudes. The null set may depend on {lean}`j` and
+{lean}`ω`. -/
 theorem coeFn_paleyWalshProcess (r : ℕ → Ω → Bool) (x : Lp E p ν)
     (v : (n : ℕ) → (Fin n → Bool) → Lp E p ν) (j : ℤ) (ω : Ω) :
     ⇑(paleyWalshProcess r x v j ω) =ᵐ[ν]

@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.PatternRace.Correlation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conway's reply in Penney's game
 
-Two players choose binary words of the same length and watch fair coin tosses; the word that
-appears first wins. Against the word `A = a₁ a₂ … a_m`, Conway's reply is the word
-`conwayReply A = ā₂ a₁ a₂ … a_{m-1}`, which starts with the letter other than `a₂` and continues
-with all letters of `A` but the last.
+Two players choose binary words of the same length and watch fair coin tosses; the word that appears
+first wins. Against the word $`A = a_1 a_2 \ldots a_m`, Conway's reply is the word
+$`\operatorname{conwayReply}(A) = \bar{a}_2 a_1 a_2 \ldots a_{m-1}`, which starts with the letter
+other than $`a_2` and continues with all letters of $`A` but the last.
 
-This file proves the combinatorial inequality behind the second player's advantage: for a fair
-coin, the correlations of `A` and `B = conwayReply A` satisfy
-`AA + BA − BB − AB ≥ 2 ^ (m − 3)` when `m ≥ 3`. Since by Conway's formula the odds that `B`
-comes before `A` are `AA − AB` to `BB − BA`, this inequality is what makes `B` come first with
-probability greater than `1/2`.
+This file proves the combinatorial inequality behind the second player's advantage: for a fair coin,
+the correlations of $`A` and
+{forward_lean (ns := TauCeti.Probability.PatternRace)}`B = conwayReply A` satisfy
+$`AA + BA - BB - AB \ge 2^{m-3}` when $`m \ge 3`. Since by Conway's formula the odds that $`B`
+comes before $`A` are $`AA - AB` to $`BB - BA`, this inequality is what makes $`B` come first with
+probability greater than $`1/2`.
 
-The fair coin is the uniform law `uniformOn Set.univ` on `Bool`, under which every word `w` has
-fair payoff `2 ^ w.length`.
+The fair coin is the uniform law {lean}`ProbabilityTheory.uniformOn (Set.univ : Set Bool)` on
+{name}`Bool`, under which every word $`w` has fair payoff $`2^{\operatorname{length}(w)}`.
 
 ## Main definitions
 
-* `TauCeti.Probability.PatternRace.conwayReply`: Conway's reply to a binary word.
+* {forward}`TauCeti.Probability.PatternRace.conwayReply`: Conway's reply to a binary word.
 
 ## Main statements
 
-* `TauCeti.Probability.PatternRace.conwayReply_margin`: for a binary word `A` of length `m ≥ 3`
-  and `B = conwayReply A`, the fair-coin correlations satisfy `AA + BA − BB − AB ≥ 2 ^ (m − 3)`.
+* {forward}`TauCeti.Probability.PatternRace.conwayReply_margin`: for a binary word $`A` of length
+  $`m \ge 3` and {forward_lean (ns := TauCeti.Probability.PatternRace)}`B = conwayReply A`, the
+  fair-coin correlations satisfy $`AA + BA - BB - AB \ge 2^{m-3}`.
 
 ## References
 
-* J. B. Miller, *Penney's game odds from no-arbitrage*, arXiv:1904.09888v3 (31 May 2026),
+* J. B. Miller, _Penney's game odds from no-arbitrage_, arXiv:1904.09888v3 (31 May 2026),
   https://arxiv.org/abs/1904.09888v3, §1 and §2 (Penney's game and Conway's reply; p. 9 gives the
-  case `m = 3`).
+  case $`m = 3`).
 -/
 
 public section
@@ -48,18 +53,19 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability.PatternRace
 
-/-- Conway's reply to the binary word `a₁ a₂ … a_m`: the word `ā₂ a₁ a₂ … a_{m-1}`, which starts
-with the letter other than `a₂` and continues with all letters of the word but the last. For a
-word of length at most one, `a₂` is read as `false`. -/
+/-- Conway's reply to the binary word $`a_1 a_2 \ldots a_m`: the word
+$`\bar{a}_2 a_1 a_2 \ldots a_{m-1}`, which starts with the letter other than $`a_2` and continues
+with all letters of the word but the last. For a word of length at most one, $`a_2` is read as
+{name}`false`. -/
 def conwayReply (A : List Bool) : List Bool :=
   (!(A.getD 1 false)) :: A.dropLast
 
-/-- Unfolding lemma for `conwayReply`. -/
+/-- Unfolding lemma for {name}`conwayReply`. -/
 theorem conwayReply_def (A : List Bool) :
     conwayReply A = (!(A.getD 1 false)) :: A.dropLast :=
   (rfl)
 
-/-- Conway's reply to `a :: b :: w` is `(!b) :: a :: (b :: w).dropLast`. -/
+/-- Conway's reply to $`a :: b :: w` is {lean}`(!b) :: a :: (b :: w).dropLast`. -/
 @[simp]
 theorem conwayReply_cons_cons (a b : Bool) (w : List Bool) :
     conwayReply (a :: b :: w) = (!b) :: a :: (b :: w).dropLast := by
@@ -78,14 +84,14 @@ theorem conwayReply_ne_self {A : List Bool} (hA : 2 ≤ A.length) : conwayReply 
   match A, hA with
   | a :: b :: w, _ => cases a <;> cases b <;> simp
 
-/-- Conway's reply to `(a :: b :: T) ++ [z]` is `(!b) :: a :: b :: T`. -/
+/-- Conway's reply to $`(a :: b :: T) ++ [z]` is {lean}`(!b) :: a :: b :: T`. -/
 private theorem conwayReply_cons_cons_append_singleton (a b z : Bool) (T : List Bool) :
     conwayReply ((a :: b :: T) ++ [z]) = (!b) :: a :: b :: T := by
   rw [conwayReply_def, List.dropLast_concat]
   simp
 
-/-- First half of the margin: for `A = a b … z` of length `m = T.length + 3` and
-`B = conwayReply A`, `AB + 3 · 2 ^ (m - 2) ≤ AA`. -/
+/-- First half of the margin: for $`A = a b \ldots z` of length $`m =` {lean}`T.length + 3` and
+{forward_lean}`B = conwayReply A`, $`AB + 3 \cdot 2^{m-2} \le AA`. -/
 private theorem correlation_conwayReply_right_add_le (a b z : Bool) (T : List Bool) :
     correlation (uniformOn Set.univ) ((a :: b :: T) ++ [z]) (conwayReply ((a :: b :: T) ++ [z])) +
         3 * 2 ^ (T.length + 1) ≤
@@ -129,9 +135,9 @@ private theorem correlation_conwayReply_right_add_le (a b z : Bool) (T : List Bo
   simp only [pow_succ] at hY hAA ⊢
   linarith
 
-/-- The self-correlation of `B = conwayReply A` for `A = a b … z` of length `m = n + 3`, with
-`n = T.length`: the term of length `m` is `2 ^ m`, and the terms of lengths `m - 1` and `m - 2`
-vanish, since they would force `a = b` and `b = !b`. -/
+/-- The self-correlation of {forward_lean}`B = conwayReply A` for $`A = a b \ldots z` of length
+$`m = n + 3`, with $`n =` {lean}`T.length`: the term of length $`m` is $`2^m`, and the terms of
+lengths $`m - 1` and $`m - 2` vanish, since they would force $`a = b` and {lean}`b = !b`. -/
 private theorem correlation_conwayReply_self_eq (a b : Bool) (T : List Bool) :
     correlation (uniformOn Set.univ) ((!b) :: a :: b :: T) ((!b) :: a :: b :: T) =
       correlation (uniformOn Set.univ) ((!b) :: a :: b :: T)
@@ -153,9 +159,9 @@ private theorem correlation_conwayReply_self_eq (a b : Bool) (T : List Bool) :
   rw [h1, h2, h3]
   simp [hB1, hB2, hBlen]
 
-/-- The correlation of `B = conwayReply A` with `A = a b … z` of length `m = n + 3`, with
-`n = T.length`: the term of length `m` vanishes, that of length `m - 1` is `2 ^ (m - 1)`, and the
-others contain those of the first `n - 1` letters of `A`. -/
+/-- The correlation of {forward_lean}`B = conwayReply A` with $`A = a b \ldots z` of length
+$`m = n + 3`, with $`n =` {lean}`T.length`: the term of length $`m` vanishes, that of length
+$`m - 1` is $`2^{m - 1}`, and the others contain those of the first $`n - 1` letters of $`A`. -/
 private theorem correlation_conwayReply_left_ge (a b z : Bool) (T : List Bool) :
     correlation (uniformOn Set.univ) ((!b) :: a :: b :: T) ((a :: b :: T).take (T.length - 1)) +
         2 ^ (T.length + 2) ≤
@@ -183,8 +189,8 @@ private theorem correlation_conwayReply_left_ge (a b z : Bool) (T : List Bool) :
   gcongr
   exact monotone_correlation_take (uniformOn Set.univ) B A' (by omega)
 
-/-- Second half of the margin: for `A = a b … z` of length `m = T.length + 3` and
-`B = conwayReply A`, `BB ≤ BA + 2 ^ (m - 1) + 2 ^ (m - 3)`. -/
+/-- Second half of the margin: for $`A = a b \ldots z` of length $`m =` {lean}`T.length + 3` and
+{forward_lean}`B = conwayReply A`, $`BB \le BA + 2^{m-1} + 2^{m-3}`. -/
 private theorem correlation_conwayReply_self_le (a b z : Bool) (T : List Bool) :
     correlation (uniformOn Set.univ) (conwayReply ((a :: b :: T) ++ [z]))
         (conwayReply ((a :: b :: T) ++ [z])) ≤
@@ -216,8 +222,9 @@ private theorem correlation_conwayReply_self_le (a b z : Bool) (T : List Bool) :
   simp only [pow_succ] at hBA ⊢
   linarith
 
-/-- **The margin of Conway's reply.** For a binary word `A` of length `m ≥ 3` and its Conway reply
-`B = conwayReply A`, the fair-coin correlations satisfy `AA + BA − BB − AB ≥ 2 ^ (m − 3)`. -/
+/-- *The margin of Conway's reply.* For a binary word {lean}`A` of length $`m \ge 3` and its Conway
+reply {forward_lean}`B = conwayReply A`, the fair-coin correlations satisfy
+$`AA + BA - BB - AB \ge 2^{m-3}`. -/
 theorem conwayReply_margin (A : List Bool) (hA : 3 ≤ A.length) :
     (2 : ℝ) ^ (A.length - 3) ≤
       correlation (uniformOn Set.univ) A A + correlation (uniformOn Set.univ) (conwayReply A) A -

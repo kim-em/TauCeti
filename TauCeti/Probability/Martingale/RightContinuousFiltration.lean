@@ -11,6 +11,8 @@ import TauCeti.Probability.Process.Stopping
 import TauCeti.Probability.Martingale.Convergence
 import Mathlib.Topology.Order.IsLUB
 
+set_option doc.verso true
+
 /-!
 # Martingales on the right-continuous hull of a filtration
 
@@ -33,7 +35,7 @@ alone permits passing a conditional expectation through a limit.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991,
   Chapter 1, §1.3 (Continuous-Time Martingales); see §1.2 (Stopping Times) for the
   right-continuous filtration hull.
 -/

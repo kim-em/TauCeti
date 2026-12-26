@@ -10,6 +10,8 @@ public import TauCeti.Probability.IdentDistrib.Conditional
 public import TauCeti.Logic.Equiv.BitFlip
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Conditional symmetry of Paley–Walsh increments
 
@@ -20,7 +22,7 @@ transforms to be tested as conditionally exchangeable martingale pairs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, pp. 324–328.
 -/
 

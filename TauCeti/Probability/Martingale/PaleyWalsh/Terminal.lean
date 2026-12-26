@@ -8,15 +8,17 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.InitialValue
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
 
+set_option doc.verso true
+
 /-!
 # Terminal-denominator tests for Paley–Walsh transforms
 
-A deterministic scalar transform of the differences of a Paley–Walsh path can be measured
-against either the sum of its differences or its full terminal value, including an arbitrary
-initial value. The two uniform tests have exactly the same admissible constants when
-`1 ≤ p ≤ ∞` and the finite prefix laws of the bits are shift-invariant. Independent fair bits
-satisfy this law condition. The allowed coefficient set can be any set containing ±1,
-including the unit sphere and closed unit disk.
+A deterministic scalar transform of the differences of a Paley–Walsh path can be measured against
+either the sum of its differences or its full terminal value, including an arbitrary initial value.
+The two uniform tests have exactly the same admissible constants when $`1 \le p \le \infty` and the
+finite prefix laws of the bits are shift-invariant. Independent fair bits satisfy this law
+condition. The allowed coefficient set can be any set containing ±1, including the unit sphere and
+closed unit disk.
 
 Together with the initial-value reduction, this identifies the difference-only,
 terminal-denominator and initial-value transform tests. No completeness or integrability
@@ -38,12 +40,12 @@ namespace TauCeti
 variable {Ω E 𝕂 : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {r : ℕ → Ω → Bool}
   [RCLike 𝕂] [SeminormedAddCommGroup E] [NormedSpace 𝕂 E]
 
-/-- A uniform deterministic scalar-transform bound for zero-start Paley–Walsh paths is
-equivalent to the same bound measured against the full terminal value of a path with an
-arbitrary initial value. The numerator transforms only the differences. The finite prefix
-laws must be shift-invariant, as they are for independent fair bits. The coefficient set `S`
-must contain ±1. The phase test is the specialization `S = {a : 𝕂 | ‖a‖ = 1}`; the closed-unit-disk
-test is the specialization `S = {a : 𝕂 | ‖a‖ ≤ 1}`. -/
+/-- A uniform deterministic scalar-transform bound for zero-start Paley–Walsh paths is equivalent to
+the same bound measured against the full terminal value of a path with an arbitrary initial value.
+The numerator transforms only the differences. The finite prefix laws must be shift-invariant, as
+they are for independent fair bits. The coefficient set {lean}`S` must contain ±1. The phase test is
+the specialization {lean}`S = {a : 𝕂 | ‖a‖ = 1}`; the closed-unit-disk test is the specialization
+{lean}`S = {a : 𝕂 | ‖a‖ ≤ 1}`. -/
 theorem paleyWalshProcess_transform_bound_zero_start_iff_terminal_denominator
     (hlaw : ∀ n, IdentDistrib (bitPrefix (fun k ↦ r (k + 1)) n) (bitPrefix r n) μ μ)
     (S : Set 𝕂) (hpos : (1 : 𝕂) ∈ S) (hneg : (-1 : 𝕂) ∈ S)

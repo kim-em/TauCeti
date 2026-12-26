@@ -9,6 +9,8 @@ public import TauCeti.Probability.MarkovChain.Equilibrium
 public import TauCeti.Probability.MarkovChain.Invariant
 public import TauCeti.Probability.MarkovChain.Pointwise
 
+set_option doc.verso true
+
 /-!
 # The convergence theorem for irreducible aperiodic chains
 
@@ -16,23 +18,24 @@ A positive recurrent state supplies an invariant probability by normalizing its 
 occupation measure over one return cycle. For an irreducible aperiodic chain, this probability
 attracts every initial probability in total variation.
 
-The singleton limit has a uniform expression in all recurrence regimes: the mass at `y`
-converges to `(κ.meanReturnTime y)⁻¹.toReal`. The inverse is taken before conversion to a real
-number, so infinite mean gives zero. This includes both null recurrence and transience,
-without asserting total-variation convergence to the zero measure in those cases. In particular,
-an irreducible aperiodic chain with no invariant probability has all its time-`n` masses tending
-to zero.
+The singleton limit has a uniform expression in all recurrence regimes: the mass at $`y` converges
+to $`\operatorname{toReal}\left((\kappa.\operatorname{meanReturnTime}(y))^{-1}\right)`. The inverse
+is taken before conversion to a real number, so infinite mean gives zero. This includes both null
+recurrence and transience, without asserting total-variation convergence to the zero measure in
+those cases. In particular, an irreducible aperiodic chain with no invariant probability has all its
+time-$`n` masses tending to zero.
 
 Both conclusions transfer to arbitrary realizations through their path laws. No topology on
 the sample space or separate choice of a stationary distribution is needed.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), Theorem 1.8.3.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), Theorem 1.8.3.
 
 The proofs combine the return-cycle construction and Kac formula in
-`MarkovChain.Invariant` with the independent-square coupling and infinite-mean decay in
-`MarkovChain.Equilibrium` and `MarkovChain.Pointwise`.
+{module}`TauCeti.Probability.MarkovChain.Invariant` with the independent-square coupling and
+infinite-mean decay in {module}`TauCeti.Probability.MarkovChain.Equilibrium` and
+{module}`TauCeti.Probability.MarkovChain.Pointwise`.
 -/
 
 public section
@@ -45,7 +48,7 @@ namespace ProbabilityTheory.Kernel
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   {κ : Kernel α α} [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
 
-/-- **Convergence to equilibrium from positive recurrence.** The normalized return-cycle
+/-- *Convergence to equilibrium from positive recurrence.* The normalized return-cycle
 occupation measure at any positive recurrent state attracts every initial probability in
 an irreducible aperiodic chain. -/
 theorem IsPositiveRecurrent.tendsto_tvDist_pow_comp {x : α}
@@ -56,7 +59,7 @@ theorem IsPositiveRecurrent.tendsto_tvDist_pow_comp {x : α}
   let := hx.isProbabilityMeasure_inv_meanReturnTime_smul_cycleOccupation
   exact hx.invariant_inv_meanReturnTime_smul_cycleOccupation.tendsto_tvDist_pow_comp hκ ν
 
-/-- **The singleton convergence theorem.** For an irreducible aperiodic chain, the mass of a
+/-- *The singleton convergence theorem.* For an irreducible aperiodic chain, the mass of a
 state converges to the reciprocal of its extended mean positive return time, from every
 initial probability. Infinite return-time mean gives limit zero. -/
 theorem tendsto_pow_comp_real_singleton_of_isAperiodic
@@ -88,10 +91,10 @@ theorem tendsto_pow_comp_real_singleton_of_isAperiodic
       congrArg ENNReal.toReal (hπ.apply_singleton_eq_inv_meanReturnTime y)
     simpa only [sub_add_cancel, zero_add, hmass] using hlim.add_const (π.real {y})
 
-/-- **Vanishing of the transition masses without an invariant probability.** For an irreducible
-aperiodic chain with no invariant probability, the time-`n` mass of every state tends to zero,
+/-- *Vanishing of the transition masses without an invariant probability.* For an irreducible
+aperiodic chain with no invariant probability, the time-$`n` mass of every state tends to zero,
 from every initial probability. This covers both the null recurrent and the transient case. It
-is a pointwise statement: the time-`n` laws are probability measures, so they stay at total
+is a pointwise statement: the time-$`n` laws are probability measures, so they stay at total
 variation distance one from the zero measure. -/
 theorem tendsto_pow_comp_apply_singleton_of_not_exists_invariant
     (κ : Kernel α α) [IsMarkovKernel κ] [IsIrreducible Measure.count κ] (hκ : κ.IsAperiodic)
@@ -124,7 +127,7 @@ theorem tendsto_tvDist_map_of_isPositiveRecurrent
       ((κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x)) atTop (𝓝 0) := by
   simpa only [(hX.eval_markovChainLaw ν κ _).map_eq] using hx.tendsto_tvDist_pow_comp hκ ν
 
-/-- On any realization of an irreducible aperiodic chain, the probability of occupying `y`
+/-- On any realization of an irreducible aperiodic chain, the probability of occupying {lean}`y`
 converges to the reciprocal extended mean return time. This remains valid when that mean is
 infinite, with zero limit. -/
 theorem tendsto_measureReal_apply_eq_of_isAperiodic

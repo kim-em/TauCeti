@@ -9,37 +9,40 @@ public import TauCeti.Probability.Percolation.Basic
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.MeasureTheory.MeasurableSpace.SimpleGraph
 import TauCeti.Probability.Percolation.TranslationInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero–one law for an infinite open cluster
 
-In Bernoulli bond percolation on `ℤ^d`, the event that some open cluster is infinite has
-probability `0` or `1`. Opening or closing finitely many edges does not create or destroy an
+In Bernoulli bond percolation on $`\mathbb{Z}^d`, the event that some open cluster is infinite has
+probability $`0` or $`1`. Opening or closing finitely many edges does not create or destroy an
 infinite cluster: an infinite cluster that loses finitely many edges splits into finitely many
-pieces, one of which is infinite (`SimpleGraph.exists_supp_infinite_of_finite_edgeSet_sdiff`). The
-event is therefore a tail event of the independent edge variables, and Kolmogorov's zero–one law
-for Bernoulli random sets (`ProbabilityTheory.setBernoulli_eq_zero_or_one`) applies.
+pieces, one of which is infinite ({name}`SimpleGraph.exists_supp_infinite_of_finite_edgeSet_sdiff`).
+The event is therefore a tail event of the independent edge variables, and Kolmogorov's zero–one law
+for Bernoulli random sets ({name}`ProbabilityTheory.setBernoulli_eq_zero_or_one`) applies.
 
-Which of the two values occurs is decided by the percolation probability `θ(p)`: the event
+Which of the two values occurs is decided by the percolation probability $`\theta(p)`: the event
 contains the event that the open cluster of the origin is infinite, and it is the countable union
-over the points `x` of the events that the open cluster of `x` is infinite, each of which has
-probability `θ(p)` by translation invariance. So an infinite open cluster exists almost surely
-when `θ(p) > 0`, and almost never when `θ(p) = 0`.
+over the points $`x` of the events that the open cluster of $`x` is infinite, each of which has
+probability $`\theta(p)` by translation invariance. So an infinite open cluster exists almost surely
+when $`\theta(p) > 0`, and almost never when $`\theta(p) = 0`.
 
 ## Main results
 
-* `TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_zero_or_one` — the probability that some
-  open cluster is infinite is `0` or `1`;
-* `TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_zero_iff` — it is `0` exactly when
-  `θ(p) = 0`;
-* `TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_one_iff` — it is `1` exactly when
-  `θ(p) > 0`.
+* {forward}`TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_zero_or_one` — the probability
+  that some open cluster is infinite is $`0` or $`1`;
+* {forward}`TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_zero_iff` — it is $`0` exactly
+  when $`\theta(p) = 0`;
+* {forward}`TauCeti.bondPercolation_setOf_exists_supp_infinite_eq_one_iff` — it is $`1` exactly when
+  $`\theta(p) > 0`.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, p. 90 and
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, p. 90 and
   Exercise 5.8.
-* H. Duminil-Copin, *Introduction to Bernoulli percolation*, lecture notes, IHÉS, 2018, Lemma 2.8
+* H. Duminil-Copin, _Introduction to Bernoulli percolation_, lecture notes, IHÉS, 2018, Lemma 2.8
   and Corollary 2.9.
 -/
 
@@ -49,8 +52,8 @@ open MeasureTheory Measure ProbabilityTheory SimpleGraph unitInterval
 
 namespace TauCeti
 
-/-- **The zero–one law for an infinite open cluster.** In Bernoulli bond percolation on `ℤ^d`, the
-probability that some open cluster is infinite is `0` or `1`. -/
+/-- *The zero–one law for an infinite open cluster.* In Bernoulli bond percolation on
+$`\mathbb{Z}^d`, the probability that some open cluster is infinite is $`0` or $`1`. -/
 theorem bondPercolation_setOf_exists_supp_infinite_eq_zero_or_one (d : ℕ) (p : I) :
     bondPercolation d p {G | ∃ u, (G.connectedComponentMk u).supp.Infinite} = 0 ∨
       bondPercolation d p {G | ∃ u, (G.connectedComponentMk u).supp.Infinite} = 1 := by
@@ -63,7 +66,7 @@ theorem bondPercolation_setOf_exists_supp_infinite_eq_zero_or_one (d : ℕ) (p :
   exact Set.mem_symmDiff.2 (Or.inl ⟨he.1.1, fun het => he.1.2 (he.2 het)⟩)
 
 /-- The probability that some open cluster is infinite vanishes exactly when the percolation
-probability does: an infinite open cluster almost never exists iff `θ(p) = 0`. -/
+probability does: an infinite open cluster almost never exists iff $`\theta(p) = 0`. -/
 theorem bondPercolation_setOf_exists_supp_infinite_eq_zero_iff (d : ℕ) (p : I) :
     bondPercolation d p {G | ∃ u, (G.connectedComponentMk u).supp.Infinite} = 0 ↔
       percolationProb d p = 0 := by
@@ -74,7 +77,7 @@ theorem bondPercolation_setOf_exists_supp_infinite_eq_zero_iff (d : ℕ) (p : I)
     percolationProb_def, measureReal_eq_zero_iff, h]
 
 /-- An infinite open cluster exists almost surely exactly when the percolation probability is
-positive: the probability that some open cluster is infinite is `1` iff `θ(p) > 0`. -/
+positive: the probability that some open cluster is infinite is $`1` iff $`\theta(p) > 0`. -/
 theorem bondPercolation_setOf_exists_supp_infinite_eq_one_iff (d : ℕ) (p : I) :
     bondPercolation d p {G | ∃ u, (G.connectedComponentMk u).supp.Infinite} = 1 ↔
       0 < percolationProb d p := by

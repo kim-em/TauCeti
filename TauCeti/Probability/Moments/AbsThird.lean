@@ -9,26 +9,29 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second and first absolute moments against the third
 
-For a real random variable `X` with a finite third moment on a probability space,
+For a real random variable $`X` with a finite third moment on a probability space,
 
-    E[X²] · E|X| ≤ E|X|³.
+    E\[X²\] · E|X| ≤ E|X|³.
 
-It is a consequence of Lyapunov's inequality `‖X‖_p ≤ ‖X‖_q` for `p ≤ q`, but has a direct
-proof: with `m = E|X|`,
+It is a consequence of Lyapunov's inequality $`\|X\|_p \le \|X\|_q` for $`p \le q`, but has a direct
+proof: with $`m = E|X|`,
 
-    E|X|³ - E[X²] · m = E[(|X| - m)² (|X| + m)] ≥ 0,
+    E|X|³ - E\[X²\] · m = E\[(|X| - m)² (|X| + m)\] ≥ 0,
 
-since `E[m² (|X| - m)] = 0`. In Stein's method it turns a bound of the form
-`2 E[X²] E|X| + E|X|³` on a single summand into `3 E|X|³`.
+since $`E[m^2 (|X| - m)] = 0`. In Stein's method it turns a bound of the form
+$`2 E[X^2] E|X| + E|X|^3` on a single summand into $`3 E|X|^3`.
 
 ## Main results
 
-* `MeasureTheory.MemLp.integral_sq_mul_integral_abs_le_integral_abs_pow_three`:
-  `E[X²] · E|X| ≤ E|X|³`.
+* {forward}`MeasureTheory.MemLp.integral_sq_mul_integral_abs_le_integral_abs_pow_three`:
+  $`E[X^2] \cdot E|X| \le E|X|^3`.
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace MeasureTheory.MemLp
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 /-- For a real random variable with a finite third moment on a probability space,
-`E[X²] · E|X| ≤ E|X|³`. -/
+$`E[X^2] \cdot E|X| \le E|X|^3`. -/
 theorem integral_sq_mul_integral_abs_le_integral_abs_pow_three {X : Ω → ℝ} (hX : MemLp X 3 μ) :
     (∫ ω, X ω ^ 2 ∂μ) * ∫ ω, |X ω| ∂μ ≤ ∫ ω, |X ω| ^ 3 ∂μ := by
   set m := ∫ ω, |X ω| ∂μ

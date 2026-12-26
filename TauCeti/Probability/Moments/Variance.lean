@@ -27,19 +27,23 @@ import TauCeti.MeasureTheory.Measure.Bool
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.ConditionalProbability
 import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean squared distance between two independent copies and nonzero-variance bounds
 
-Let `f` be a square-integrable function, with values in a real Hilbert space, on a finite measure
-space `(α, μ)`. Then
+Let $`f` be a square-integrable function, with values in a real Hilbert space, on a finite measure
+space $`(\alpha, \mu)`. Then
 
-`∫∫ ‖f x - f y‖² dμ(x) dμ(y) = 2 (μ(α) ∫ ‖f‖² dμ - ‖∫ f dμ‖²)`.
+$`\iint \|f(x) - f(y)\|^2 \, d\mu(x) \, d\mu(y) = 2 \left(\mu(\alpha) \int \|f\|^2 \, d\mu - \left\|\int f \, d\mu\right\|^2\right)`.
 
-For a probability measure the right-hand side is twice the variance `∫ ‖f‖² dμ - ‖∫ f dμ‖²` of
-`f`, the trace of its covariance: the mean squared distance between two independent samples of `f`
-is twice its variance. Expanding `‖u - v‖² = ‖u‖² + ‖v‖² - 2 ⟪u, v⟫`, the cross term integrates
-to `‖∫ f dμ‖²` because the two coordinates are integrated separately.
+For a probability measure the right-hand side is twice the variance
+$`\int \|f\|^2 \, d\mu - \left\|\int f \, d\mu\right\|^2` of $`f`, the trace of its covariance: the
+mean squared distance between two independent samples of $`f` is twice its variance. Expanding
+$`\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2 \langle u, v\rangle`, the cross term integrates to
+$`\left\|\int f \, d\mu\right\|^2` because the two coordinates are integrated separately.
 
 This identity is what turns the strong-convexity remainder of an interaction energy along a
 transport plan, an integral over pairs of transported pairs, into the variance of the
@@ -50,99 +54,106 @@ variance of a square-integrable function arbitrarily little: the variances under
 measures converge to the variance. Truncating a square-integrable law to growing balls is the
 typical instance.
 
-The file also records two consequences of nonzero variance `Var[X; μ] ≠ 0` on a finite measure
-space: strict positivity of the integral (expectation on a probability space) of an almost
-everywhere strongly measurable, almost everywhere nonnegative real function, and nondegeneracy
-`μ {ω | X ω = 0} < μ univ` of a real-valued function. For a family of square-integrable real
-functions on finite measure spaces, the deviation of each from its own integral (its mean when the
-measure is a probability measure) tends to zero in measure when the variances tend to zero
-(Chebyshev), and almost everywhere on a fixed finite measure space when the variances are summable
-(Borel--Cantelli); the integrals themselves may vary and need not converge.
+The file also records two consequences of nonzero variance $`\operatorname{Var}[X; \mu] \ne 0` on a
+finite measure space: strict positivity of the integral (expectation on a probability space) of an
+almost everywhere strongly measurable, almost everywhere nonnegative real function, and
+nondegeneracy $`\mu\{\omega \mid X(\omega) = 0\} < \mu(\operatorname{univ})` of a real-valued
+function. For a family of square-integrable real functions on finite measure spaces, the deviation
+of each from its own integral (its mean when the measure is a probability measure) tends to zero in
+measure when the variances tend to zero (Chebyshev), and almost everywhere on a fixed finite measure
+space when the variances are summable (Borel--Cantelli); the integrals themselves may vary and need
+not converge.
 
-On a probability space, the standardized variable `(X - E[X]) / √Var[X]` has mean `0`, and second
-moment `1` when the variance is nonzero: these are the normalizations under which central and
-local limit theorems are stated. Its mean absolute deviation `E|X - E[X]|` is at most its standard
-deviation `√Var[X]`.
+On a probability space, the standardized variable $`(X - E[X]) / \sqrt{V}ar[X]` has mean $`0`, and
+second moment $`1` when the variance is nonzero: these are the normalizations under which central
+and local limit theorems are stated. Its mean absolute deviation $`E|X - E[X]|` is at most its
+standard deviation $`\sqrt{V}ar[X]`.
 
 ## Main statements
 
-* `MeasureTheory.MemLp.integrable_norm_sub_sq_prod`: for `f ∈ L²(μ)` and a finite measure `μ`,
-  the function `(x, y) ↦ ‖f x - f y‖²` is integrable for `μ ⊗ μ`.
-* `TauCeti.integral_norm_sub_sq_prod`: the identity above.
-* `MeasureTheory.MemLp.tendsto_integral_norm_sub_integral_sq_cond`: for events `A i` of masses
-  tending to one, the variances of `f` under the conditional measures `μ[|A i]` tend to its
-  variance.
-* `MeasureTheory.MeasurePreserving.evariance_fun_comp`: the variance is invariant under
+* {forward}`MeasureTheory.MemLp.integrable_norm_sub_sq_prod`: for $`f \in L^2(\mu)` and a finite
+  measure $`\mu`, the function $`(x, y) \mapsto \|f(x) - f(y)\|^2` is integrable for
+  $`\mu \otimes \mu`.
+* {forward}`TauCeti.integral_norm_sub_sq_prod`: the identity above.
+* {forward}`MeasureTheory.MemLp.tendsto_integral_norm_sub_integral_sq_cond`: for events $`A(i)` of
+  masses tending to one, the variances of $`f` under the conditional measures $`\mu[|A i]` tend to
+  its variance.
+* {forward}`MeasureTheory.MeasurePreserving.evariance_fun_comp`: the variance is invariant under
   composition with a measure-preserving measurable embedding.
-* `ProbabilityTheory.variance_eq_norm_sub_const_sq`: for `f ∈ L²(μ)` on a finite measure space,
-  `Var[f; μ] = ‖f - ∫ f dμ‖²`.
-* `MeasureTheory.Measure.norm_starProjection_meanZeroL2_sq_eq_variance`: on a probability space,
-  the squared `L²` norm of the projection onto `L²₀(P)` equals the variance.
-* `ProbabilityTheory.tendsto_variance_of_tendsto_eLpNorm_sub`: variance is continuous under
+* {forward}`ProbabilityTheory.variance_eq_norm_sub_const_sq`: for $`f \in L^2(\mu)` on a finite
+  measure space, $`\operatorname{Var}[f; \mu] = \left\|f - \int f \, d\mu\right\|^2`.
+* {forward}`MeasureTheory.Measure.norm_starProjection_meanZeroL2_sq_eq_variance`: on a probability
+  space, the squared $`L^2` norm of the projection onto $`L^2_0(P)` equals the variance.
+* {forward}`ProbabilityTheory.tendsto_variance_of_tendsto_eLpNorm_sub`: variance is continuous under
   L² convergence on a finite measure space.
-* `ProbabilityTheory.integral_sub_sq_eq_variance_add`: the bias–variance decomposition
-  `E (X - c)² = Var X + (E X - c)²` on a probability space.
-* `TauCeti.variance_eq_integral_sq_add`: the variance of a square-integrable function under a
-  finite measure of mass `m` is `∫ X² + (m - 2) (∫ X)²`.
-* `TauCeti.variance_fintype`: on a finite space with measurable singletons, the variance under a
-  finite measure is `∑ x, μ {x} (X x - ∫ X dμ)²`.
-* `TauCeti.sum_measureReal_mul_sub_integral`: on a finite space with measurable singletons, a
-  function centred at its integral under a probability measure has `∑ x, μ {x} (X x - ∫ X dμ) = 0`.
-* `TauCeti.variance_le_mul_variance_of_measureReal_le`: on a finite space, `μ {x} ≤ c ν {x}` for
-  every state bounds the variance under a probability measure `μ` by `c` times that under `ν`.
-* `TauCeti.variance_indicator_one`: the indicator of a measurable set `s` has variance
-  `μ s (1 - μ s)` under a probability measure.
-* `TauCeti.exists_variance_ne_zero_of_forall_measureReal_singleton_lt_one`: on a finite
+* {forward}`ProbabilityTheory.integral_sub_sq_eq_variance_add`: the bias–variance decomposition
+  $`E(X - c)^2 = \operatorname{Var}(X) + (E(X) - c)^2` on a probability space.
+* {forward}`TauCeti.variance_eq_integral_sq_add`: the variance of a square-integrable function under
+  a finite measure of mass $`m` is $`\int X^2 + (m - 2) \left(\int X\right)^2`.
+* {forward}`TauCeti.variance_fintype`: on a finite space with measurable singletons, the variance
+  under a finite measure is $`\sum_x \mu\{x\} \left(X(x) - \int X \, d\mu\right)^2`.
+* {forward}`TauCeti.sum_measureReal_mul_sub_integral`: on a finite space with measurable singletons,
+  a function centred at its integral under a probability measure has
+  $`\sum_x \mu\{x\} \left(X(x) - \int X \, d\mu\right) = 0`.
+* {forward}`TauCeti.variance_le_mul_variance_of_measureReal_le`: on a finite space,
+  $`\mu\{x\} \le c \, \nu\{x\}` for every state bounds the variance under a probability measure
+  $`\mu` by $`c` times that under $`\nu`.
+* {forward}`TauCeti.variance_indicator_one`: the indicator of a measurable set $`s` has variance
+  $`\mu(s) (1 - \mu(s))` under a probability measure.
+* {forward}`TauCeti.exists_variance_ne_zero_of_forall_measureReal_singleton_lt_one`: on a finite
   probability space with measurable singletons and no atom of full mass, some real function has
   nonzero variance.
-* `MeasureTheory.Measure.variance_bool`: under a probability measure `π` on `Bool`, the variance
-  of `f` is `π {false} π {true} (f false - f true)²`.
-* `TauCeti.integral_eq_zero_of_evariance_ne_top` and `TauCeti.lintegral_enorm_sq_le_evariance`:
-  under a measure of infinite mass, a function of finite extended variance has integral `0`, and
-  the lower integral of `‖X‖ₑ ^ 2` is at most the extended variance of `X`.
-* `TauCeti.memLp_two_of_evariance_ne_top`: under any measure, an almost everywhere strongly
+* {forward}`MeasureTheory.Measure.variance_bool`: under a probability measure $`\pi` on
+  {name}`Bool`, the variance of $`f` is
+  $`\pi\{\mathrm{false}\} \, \pi\{\mathrm{true}\} \, (f(\mathrm{false}) - f(\mathrm{true}))^2`.
+* {forward}`TauCeti.integral_eq_zero_of_evariance_ne_top` and
+  {forward}`TauCeti.lintegral_enorm_sq_le_evariance`: under a measure of infinite mass, a function
+  of finite extended variance has integral $`0`, and the lower integral of $`\|X\|_e^2` is at most
+  the extended variance of $`X`.
+* {forward}`TauCeti.memLp_two_of_evariance_ne_top`: under any measure, an almost everywhere strongly
   measurable function of finite extended variance is square-integrable.
-* `TauCeti.Probability.evariance_prod_eq`: the law of total variance on the product of a finite
-  measure and a probability measure, for any almost everywhere strongly measurable function.
-* `TauCeti.Probability.lintegral_enorm_sq_prod_le_lintegral_evariance`: if the second factor of a
-  product has infinite mass, the second moment of any function on the product is at most the lower
-  integral of the extended variances of its sections in the second coordinate.
-* `TauCeti.Probability.memLp_two_prod_of_lintegral_evariance_ne_top`: an almost everywhere strongly
-  measurable function on a product of two s-finite measures is square-integrable if the lower
-  integrals of the extended variances of its sections in both coordinates are finite.
-* `TauCeti.Probability.memLp_two_prod_of_evariance_ne_top`: an almost everywhere strongly measurable
-  function on the product of any measure and an s-finite measure is square-integrable if the lower
-  integral of the extended variances of its sections in the second coordinate is finite and the
-  extended variance of their integrals is finite.
-* `MeasureTheory.Integrable.evariance_integral_prod_le`: for a function integrable on the product
-  of two s-finite measures, the extended variance of its integral over the second factor is at
-  most the mass of that factor times the lower integral of the extended variances of its sections
+* {forward}`TauCeti.Probability.evariance_prod_eq`: the law of total variance on the product of a
+  finite measure and a probability measure, for any almost everywhere strongly measurable function.
+* {forward}`TauCeti.Probability.lintegral_enorm_sq_prod_le_lintegral_evariance`: if the second
+  factor of a product has infinite mass, the second moment of any function on the product is at most
+  the lower integral of the extended variances of its sections in the second coordinate.
+* {forward}`TauCeti.Probability.memLp_two_prod_of_lintegral_evariance_ne_top`: an almost everywhere
+  strongly measurable function on a product of two s-finite measures is square-integrable if the
+  lower integrals of the extended variances of its sections in both coordinates are finite.
+* {forward}`TauCeti.Probability.memLp_two_prod_of_evariance_ne_top`: an almost everywhere strongly
+  measurable function on the product of any measure and an s-finite measure is square-integrable if
+  the lower integral of the extended variances of its sections in the second coordinate is finite
+  and the extended variance of their integrals is finite.
+* {forward}`MeasureTheory.Integrable.evariance_integral_prod_le`: for a function integrable on the
+  product of two s-finite measures, the extended variance of its integral over the second factor is
+  at most the mass of that factor times the lower integral of the extended variances of its sections
   in the first coordinate.
-* `TauCeti.Probability.evariance_prod_le`: the two-factor Efron–Stein bound for a function that is
-  almost everywhere strongly measurable on the product of an s-finite measure and a probability
-  measure.
-* `TauCeti.Probability.variance_weighted_coordinate_sum`,
-  `TauCeti.Probability.variance_weighted_coordinate_sum_of_covariance_eq_zero` and
-  `TauCeti.Probability.measure_weighted_coordinate_sum_sub_integral_ge`: variance and Chebyshev
-  bounds for weighted sums of square-integrable variables that are pairwise independent or
+* {forward}`TauCeti.Probability.evariance_prod_le`: the two-factor Efron–Stein bound for a function
+  that is almost everywhere strongly measurable on the product of an s-finite measure and a
+  probability measure.
+* {forward}`TauCeti.Probability.variance_weighted_coordinate_sum`,
+  {forward}`TauCeti.Probability.variance_weighted_coordinate_sum_of_covariance_eq_zero` and
+  {forward}`TauCeti.Probability.measure_weighted_coordinate_sum_sub_integral_ge`: variance and
+  Chebyshev bounds for weighted sums of square-integrable variables that are pairwise independent or
   pairwise uncorrelated.
-* `TauCeti.Probability.tendsto_measure_abs_sub_integral_ge_of_tendsto_variance`: vanishing
+* {forward}`TauCeti.Probability.tendsto_measure_abs_sub_integral_ge_of_tendsto_variance`: vanishing
   variances imply that the deviations of square-integrable functions from their own integrals
   (their means when each measure is a probability measure) tend to zero in measure, including on
   varying finite measure spaces.
-* `TauCeti.Probability.ae_tendsto_sub_integral_of_summable_variance`: on a finite measure space,
-  summable variances imply that the deviations of square-integrable functions from their own
+* {forward}`TauCeti.Probability.ae_tendsto_sub_integral_of_summable_variance`: on a finite measure
+  space, summable variances imply that the deviations of square-integrable functions from their own
   integrals (their means when the measure is a probability measure) tend to zero almost everywhere.
-* `MeasureTheory.AEStronglyMeasurable.integral_pos_of_nonneg_ae_of_variance_ne_zero`: on a finite
-  measure space, an almost everywhere strongly measurable, almost everywhere nonnegative real
+* {forward}`MeasureTheory.AEStronglyMeasurable.integral_pos_of_nonneg_ae_of_variance_ne_zero`: on a
+  finite measure space, an almost everywhere strongly measurable, almost everywhere nonnegative real
   function with nonzero variance has strictly positive integral.
-* `TauCeti.measure_setOf_eq_zero_lt_measure_univ_of_variance_ne_zero`: on a finite measure space,
-  a real-valued function with nonzero variance satisfies `μ {ω | X ω = 0} < μ univ`.
-* `TauCeti.integral_sub_integral_div_sqrt_variance` and
-  `TauCeti.integral_sub_integral_div_sqrt_variance_sq`: the standardized variable
-  `(X - E[X]) / √Var[X]` has mean `0` and, when the variance is nonzero, second moment `1`.
-* `TauCeti.integral_abs_sub_integral_le_sqrt_variance`: the mean absolute deviation is at most
-  the standard deviation, `E|X - E[X]| ≤ √Var[X]`.
+* {forward}`TauCeti.measure_setOf_eq_zero_lt_measure_univ_of_variance_ne_zero`: on a finite measure
+  space, a real-valued function with nonzero variance satisfies
+  $`\mu\{\omega \mid X(\omega) = 0\} < \mu(\operatorname{univ})`.
+* {forward}`TauCeti.integral_sub_integral_div_sqrt_variance` and
+  {forward}`TauCeti.integral_sub_integral_div_sqrt_variance_sq`: the standardized variable
+  $`(X - E[X]) / \sqrt{V}ar[X]` has mean $`0` and, when the variance is nonzero, second moment $`1`.
+* {forward}`TauCeti.integral_abs_sub_integral_le_sqrt_variance`: the mean absolute deviation is at
+  most the standard deviation, $`E|X - E[X]| \le \sqrt{V}ar[X]`.
 -/
 
 public section
@@ -174,8 +185,8 @@ end MeasureTheory.AEStronglyMeasurable
 
 namespace ProbabilityTheory
 
-/-- For `f ∈ L²(μ)` on a finite measure space, the variance of `f` equals
-`‖f - Lp.const 2 μ (∫ x, f x ∂μ)‖ ^ 2`. -/
+/-- For $`f \in L^2(\mu)` on a finite measure space, the variance of {lean}`f` equals
+{lean}`‖f - Lp.const 2 μ (∫ x, f x ∂μ)‖ ^ 2`. -/
 theorem variance_eq_norm_sub_const_sq {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] (f : Lp ℝ 2 μ) :
     variance (f : α → ℝ) μ = ‖f - Lp.const 2 μ (∫ x, f x ∂μ)‖ ^ 2 := by
@@ -185,7 +196,7 @@ theorem variance_eq_norm_sub_const_sq {α : Type*} [MeasurableSpace α] {μ : Me
   filter_upwards [Lp.coeFn_sub_const f (∫ x, f x ∂μ)] with x hx
   rw [hx, Real.norm_eq_abs, sq_abs]
 
-/-- On a probability space, the squared `L²` norm of the projection onto `L²₀(P)` is the
+/-- On a probability space, the squared $`L^2` norm of the projection onto $`L^2_0(P)` is the
 variance. -/
 theorem _root_.MeasureTheory.Measure.norm_starProjection_meanZeroL2_sq_eq_variance
     {X : Type*} [MeasurableSpace X] {P : Measure X} [IsProbabilityMeasure P] (f : Lp ℝ 2 P) :
@@ -220,9 +231,9 @@ theorem tendsto_variance_of_tendsto_eLpNorm_sub {α ι : Type*} [MeasurableSpace
       integral_congr_ae hu.coeFn_toLp]
   simpa only [← hvar] using (hLp.sub hconst).norm.pow 2
 
-/-- **The bias–variance decomposition.** On a probability space, the mean square deviation of a
-square-integrable real random variable `X` from a constant `c` is the variance of `X` plus the
-square of the bias `E X - c`. -/
+/-- *The bias–variance decomposition.* On a probability space, the mean square deviation of a
+square-integrable real random variable {lean}`X` from a constant {lean}`c` is the variance of
+{lean}`X` plus the square of the bias $`E(X) - c`. -/
 theorem integral_sub_sq_eq_variance_add {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ) (c : ℝ) :
     ∫ ω, (X ω - c) ^ 2 ∂μ = variance X μ + (μ[X] - c) ^ 2 := by
@@ -236,8 +247,8 @@ namespace MeasureTheory.MemLp
 
 variable {α E : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
 
-/-- For a square-integrable function `f` on a finite measure space, `(x, y) ↦ ‖f x - f y‖²` is
-integrable for the product of the measure with itself. -/
+/-- For a square-integrable function {lean}`f` on a finite measure space,
+$`(x, y) \mapsto \|f(x) - f(y)\|^2` is integrable for the product of the measure with itself. -/
 theorem integrable_norm_sub_sq_prod [IsFiniteMeasure μ] {f : α → E} (hf : MemLp f 2 μ) :
     Integrable (fun z : α × α ↦ ‖f z.1 - f z.2‖ ^ 2) (μ.prod μ) :=
   (memLp_two_iff_integrable_sq_norm
@@ -271,11 +282,12 @@ theorem MemLp.integral_norm_sub_integral_sq [IsProbabilityMeasure μ] {f : α �
   simp only [Measure.restrict_univ, sub_zero, average_eq_integral, probReal_univ, one_mul] at h
   linarith
 
-/-- **Variances under conditioning on events of mass tending to one.** Let `f` be a
+/-- *Variances under conditioning on events of mass tending to one.* Let {lean}`f` be a
 square-integrable function with values in a real Hilbert space on a probability space. Along any
-filter, if events `A i` have masses tending to one, then the variances
-`∫ ‖f - ∫ f dμ[|A i]‖² dμ[|A i]` of `f` under the conditional measures `μ[|A i]` tend to the
-variance `∫ ‖f - ∫ f dμ‖² dμ` of `f`. -/
+filter, if events $`A(i)` have masses tending to one, then the variances
+$`\int \left\|f - \int f \, d\mu[|A i]\right\|^2 \, d\mu[|A i]` of {lean}`f` under the conditional
+measures $`\mu[|A i]` tend to the variance $`\int \left\|f - \int f \, d\mu\right\|^2 \, d\mu` of
+{lean}`f`. -/
 theorem MemLp.tendsto_integral_norm_sub_integral_sq_cond [IsProbabilityMeasure μ]
     {ι : Type*} {l : Filter ι} {f : α → E} (hf : MemLp f 2 μ) {A : ι → Set α}
     (hmass : Tendsto (fun i ↦ μ.real (A i)) l (𝓝 1)) :
@@ -338,10 +350,10 @@ section InnerProductSpace
 variable {α E : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **The mean squared distance between two independent copies.** For a square-integrable function
-`f` with values in a real Hilbert space and a finite measure `μ`,
-`∫∫ ‖f x - f y‖² dμ(x) dμ(y) = 2 (μ(α) ∫ ‖f‖² dμ - ‖∫ f dμ‖²)`. For a probability measure this is
-twice the variance of `f`. -/
+/-- *The mean squared distance between two independent copies.* For a square-integrable function
+{lean}`f` with values in a real Hilbert space and a finite measure {lean}`μ`,
+$`\iint \|f(x) - f(y)\|^2 \, d\mu(x) \, d\mu(y) = 2 \left(\mu(\alpha) \int \|f\|^2 \, d\mu - \left\|\int f \, d\mu\right\|^2\right)`.
+For a probability measure this is twice the variance of {lean}`f`. -/
 theorem integral_norm_sub_sq_prod [IsFiniteMeasure μ] {f : α → E} (hf : MemLp f 2 μ) :
     ∫ z, ‖f z.1 - f z.2‖ ^ 2 ∂μ.prod μ =
       2 * (μ.real univ * ∫ x, ‖f x‖ ^ 2 ∂μ - ‖∫ x, f x ∂μ‖ ^ 2) := by
@@ -373,8 +385,8 @@ theorem integral_norm_sub_sq_prod [IsFiniteMeasure μ] {f : α → E} (hf : MemL
 end InnerProductSpace
 
 /-- Mathlib's variance of a square-integrable observable under a finite measure, expanded in terms
-of the total mass: it is the integral of the square plus the mass minus `2`, times the square of
-the integral. For a probability measure this is `variance_eq_sub`. -/
+of the total mass: it is the integral of the square plus the mass minus $`2`, times the square of
+the integral. For a probability measure this is {name}`variance_eq_sub`. -/
 theorem variance_eq_integral_sq_add {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω}
     [IsFiniteMeasure ν] {X : Ω → ℝ} (hX : MemLp X 2 ν) :
     variance X ν = ν[X ^ 2] + (ν.real Set.univ - 2) * ν[X] ^ 2 := by
@@ -400,9 +412,10 @@ theorem sum_measureReal_mul_sub_integral {Ω : Type*} [Fintype Ω] [MeasurableSp
     Finset.coe_univ, probReal_univ, one_mul, integral_fintype Integrable.of_finite, smul_eq_mul,
     sub_self]
 
-/-- On a finite space with measurable singletons, if `μ {x} ≤ c ν {x}` for every state, then the
-variance under the probability measure `μ` is at most `c` times the variance under the finite
-measure `ν`: both are bounded by the mean square deviation from `∫ X dν`. -/
+/-- On a finite space with measurable singletons, if $`\mu\{x\} \le c \, \nu\{x\}` for every state,
+then the variance under the probability measure {lean}`μ` is at most {lean}`c` times the variance
+under the finite measure {lean}`ν`: both are bounded by the mean square deviation from
+$`\int X \, d\nu`. -/
 theorem variance_le_mul_variance_of_measureReal_le {Ω : Type*} [Finite Ω] [MeasurableSpace Ω]
     [MeasurableSingletonClass Ω] {μ ν : Measure Ω} [IsProbabilityMeasure μ] [IsFiniteMeasure ν]
     {c : ℝ} (h : ∀ x, μ.real {x} ≤ c * ν.real {x}) (X : Ω → ℝ) :
@@ -420,8 +433,8 @@ theorem variance_le_mul_variance_of_measureReal_le {Ω : Type*} [Finite Ω] [Mea
         rw [variance_fintype, ← hm, integral_fintype Integrable.of_finite]
         simp only [smul_eq_mul]
 
-/-- The indicator of a measurable set `s` has variance `μ s (1 - μ s)` under a probability
-measure `μ`. -/
+/-- The indicator of a measurable set {lean}`s` has variance $`\mu(s) (1 - \mu(s))` under a
+probability measure {lean}`μ`. -/
 theorem variance_indicator_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {s : Set Ω} (hs : MeasurableSet s) :
     variance (s.indicator 1) μ = μ.real s * (1 - μ.real s) := by
@@ -434,8 +447,8 @@ theorem variance_indicator_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure �
   ring
 
 /-- On a finite probability space with measurable singletons and no atom of full mass, some real
-function has nonzero variance: the indicator of a state of mass `p ∈ (0, 1)` has variance
-`p (1 - p)`. -/
+function has nonzero variance: the indicator of a state of mass $`p \in (0, 1)` has variance
+$`p(1 - p)`. -/
 theorem exists_variance_ne_zero_of_forall_measureReal_singleton_lt_one {Ω : Type*} [Finite Ω]
     [MeasurableSpace Ω] [MeasurableSingletonClass Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (h : ∀ x, μ.real {x} < 1) : ∃ f : Ω → ℝ, variance f μ ≠ 0 := by
@@ -451,9 +464,9 @@ section EVarianceNeTop
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
 
 /-- Under a measure of infinite total mass, an observable of finite extended variance has integral
-`0`. Otherwise the observable would be integrable with a nonzero integral `m`, and by Markov's and
-Chebyshev's inequalities the sets where `|X| ≥ |m| / 2` and where `|X - m| ≥ |m| / 2` would have
-finite measure, although they cover the space. -/
+$`0`. Otherwise the observable would be integrable with a nonzero integral $`m`, and by Markov's and
+Chebyshev's inequalities the sets where $`|X| \ge |m| / 2` and where $`|X - m| \ge |m| / 2` would
+have finite measure, although they cover the space. -/
 theorem integral_eq_zero_of_evariance_ne_top (hμ : μ Set.univ = ∞) (hX : evariance X μ ≠ ∞) :
     μ[X] = 0 := by
   by_contra hm
@@ -474,8 +487,9 @@ theorem integral_eq_zero_of_evariance_ne_top (hμ : μ Set.univ = ∞) (hX : eva
   exact (meas_ge_le_evariance_div_sq hint.aestronglyMeasurable (NNReal.coe_pos.mp hc).ne').trans_lt
     (ENNReal.div_lt_top hX (pow_ne_zero 2 (ENNReal.coe_ne_zero.mpr (NNReal.coe_pos.mp hc).ne')))
 
-/-- Under a measure of infinite total mass, the second moment `∫⁻ ‖X‖ₑ ^ 2` of any observable is
-at most its extended variance: when the latter is finite, the integral of `X` vanishes. -/
+/-- Under a measure of infinite total mass, the second moment $`\int^{-} \|X\|_e^2` of any
+observable is at most its extended variance: when the latter is finite, the integral of {lean}`X`
+vanishes. -/
 theorem lintegral_enorm_sq_le_evariance (hμ : μ Set.univ = ∞) :
     ∫⁻ ω, ‖X ω‖ₑ ^ 2 ∂μ ≤ evariance X μ := by
   by_cases hX : evariance X μ = ∞
@@ -484,7 +498,7 @@ theorem lintegral_enorm_sq_le_evariance (hμ : μ Set.univ = ∞) :
 
 /-- An almost everywhere strongly measurable observable of finite extended variance is
 square-integrable, under any measure. For a finite measure this is Mathlib's
-`evariance_lt_top_iff_memLp`; under a measure of infinite mass the integral of the observable
+{name}`evariance_lt_top_iff_memLp`; under a measure of infinite mass the integral of the observable
 vanishes, so its extended variance is its second moment. -/
 theorem memLp_two_of_evariance_ne_top (hXm : AEStronglyMeasurable X μ)
     (hX : evariance X μ ≠ ∞) : MemLp X 2 μ := by
@@ -501,8 +515,8 @@ section VarianceNeZero
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 /-- An almost everywhere strongly measurable, almost everywhere nonnegative real function on a
-finite measure space with nonzero variance has strictly positive integral (expectation when `μ`
-is a probability measure). -/
+finite measure space with nonzero variance has strictly positive integral (expectation when
+{lean}`μ` is a probability measure). -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.integral_pos_of_nonneg_ae_of_variance_ne_zero
     [IsFiniteMeasure μ] {X : Ω → ℝ}
     (hX : AEStronglyMeasurable X μ) (h0 : 0 ≤ᵐ[μ] X) (hvar : Var[X; μ] ≠ 0) :
@@ -535,8 +549,8 @@ theorem measure_setOf_eq_zero_lt_measure_univ_of_variance_ne_zero [IsFiniteMeasu
       simp [h0, hint]
     simp [variance, hev]
 
-/-- The standardized variable `(X - E[X]) / √Var[X]` of an integrable real random variable has
-mean `0`. When the variance vanishes the quotient is `0` by Lean's conventions, so no
+/-- The standardized variable $`(X - E[X]) / \sqrt{V}ar[X]` of an integrable real random variable
+has mean $`0`. When the variance vanishes the quotient is $`0` by Lean's conventions, so no
 nondegeneracy hypothesis is needed. -/
 theorem integral_sub_integral_div_sqrt_variance [IsProbabilityMeasure μ] {X : Ω → ℝ}
     (hX : Integrable X μ) :
@@ -544,8 +558,8 @@ theorem integral_sub_integral_div_sqrt_variance [IsProbabilityMeasure μ] {X : �
   rw [integral_div, integral_sub hX (integrable_const _)]
   simp
 
-/-- The standardized variable `(X - E[X]) / √Var[X]` of a real random variable with nonzero
-variance has second moment `1`. -/
+/-- The standardized variable $`(X - E[X]) / \sqrt{V}ar[X]` of a real random variable with nonzero
+variance has second moment $`1`. -/
 theorem integral_sub_integral_div_sqrt_variance_sq {X : Ω → ℝ} (hX : AEMeasurable X μ)
     (hvar : Var[X; μ] ≠ 0) :
     μ[(fun ω ↦ (X ω - μ[X]) / √Var[X; μ]) ^ 2] = 1 := by
@@ -555,7 +569,7 @@ theorem integral_sub_integral_div_sqrt_variance_sq {X : Ω → ℝ} (hX : AEMeas
 end VarianceNeZero
 
 /-- The mean absolute deviation of a square-integrable real random variable is at most its
-standard deviation: `E|X - E[X]| ≤ √Var[X]`. -/
+standard deviation: $`E|X - E[X]| \le \sqrt{V}ar[X]`. -/
 theorem integral_abs_sub_integral_le_sqrt_variance {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ) :
     ∫ ω, |X ω - μ[X]| ∂μ ≤ √Var[X; μ] := by
@@ -574,8 +588,8 @@ namespace MeasureTheory.Measure
 
 variable (π : Measure Bool)
 
-/-- The variance of a function on `Bool` under a probability measure is
-`π {false} π {true} (f false - f true)²`. -/
+/-- The variance of a function on {name}`Bool` under a probability measure is
+$`\pi\{\mathrm{false}\} \, \pi\{\mathrm{true}\} \, (f(\mathrm{false}) - f(\mathrm{true}))^2`. -/
 theorem variance_bool [IsProbabilityMeasure π] (f : Bool → ℝ) :
     Var[f; π] = π.real {false} * π.real {true} * (f false - f true) ^ 2 := by
   rw [TauCeti.variance_fintype, integral_fintype Integrable.of_finite]
@@ -638,7 +652,7 @@ theorem measure_weighted_coordinate_sum_sub_integral_ge {Ω ι : Type*} [Measura
     (memLp_finsetSum s fun i hi ↦ (hX i hi).const_mul (a i)) hε
   rwa [variance_weighted_coordinate_sum_of_covariance_eq_zero a hX hcov] at h
 
-/-- **Chebyshev convergence in measure from vanishing variances.** If square-integrable real-valued
+/-- *Chebyshev convergence in measure from vanishing variances.* If square-integrable real-valued
 functions on possibly varying finite measure spaces have variances tending to zero along a filter,
 then their deviations from their own integrals (their means when each measure is a probability
 measure) converge to zero in measure. -/
@@ -654,10 +668,10 @@ theorem tendsto_measure_abs_sub_integral_ge_of_tendsto_variance {ι : Type*} {l 
     (by simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal hreal)
     (fun _ ↦ bot_le) (fun i ↦ meas_ge_le_variance_div_sq (hX i) hε)
 
-/-- **Borel--Cantelli almost-everywhere convergence from summable variances.** On a finite measure
+/-- *Borel--Cantelli almost-everywhere convergence from summable variances.* On a finite measure
 space, if a sequence of square-integrable real-valued functions has summable variances, then its
-deviations from its own integrals (its means when `P` is a probability measure) converge almost
-everywhere to zero. -/
+deviations from its own integrals (its means when {lean}`P` is a probability measure) converge
+almost everywhere to zero. -/
 theorem ae_tendsto_sub_integral_of_summable_variance {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsFiniteMeasure P] {X : ℕ → Ω → ℝ}
     (hX : ∀ n, MemLp (X n) 2 P) (hvar : Summable fun n ↦ Var[X n; P]) :
@@ -692,9 +706,9 @@ theorem aemeasurable_evariance_prod_right [SFinite π] (hF : AEStronglyMeasurabl
   filter_upwards [Measure.ae_ae_of_ae_prod hF.ae_eq_mk] with a ha
   exact (evariance_congr ha).symm
 
-/-- If the second factor has infinite mass, then the second moment `∫⁻ ‖F‖ₑ ^ 2` of any function
-on the product is at most the lower integral of the extended variances of its sections in the
-second coordinate: by Tonelli's inequality and `lintegral_enorm_sq_le_evariance`. -/
+/-- If the second factor has infinite mass, then the second moment $`\int^{-} \|F\|_e^2` of any
+function on the product is at most the lower integral of the extended variances of its sections in
+the second coordinate: by Tonelli's inequality and {name}`lintegral_enorm_sq_le_evariance`. -/
 theorem lintegral_enorm_sq_prod_le_lintegral_evariance (hπ : π Set.univ = ∞) :
     ∫⁻ p, ‖F p‖ₑ ^ 2 ∂(ν.prod π) ≤ ∫⁻ a, evariance (fun w => F (a, w)) π ∂ν :=
   (lintegral_prod_le _).trans (lintegral_mono fun _ => lintegral_enorm_sq_le_evariance hπ)
@@ -710,9 +724,9 @@ theorem ae_memLp_two_prod_right_of_lintegral_evariance_ne_top [SFinite π]
     with a ha hma
   exact memLp_two_of_evariance_ne_top hma ha.ne
 
-/-- If `F` is almost everywhere strongly measurable on the product of two s-finite measures, and
-the lower integrals of the extended variances of its sections in either coordinate are both finite,
-then `F` is square-integrable. -/
+/-- If {lean}`F` is almost everywhere strongly measurable on the product of two s-finite measures,
+and the lower integrals of the extended variances of its sections in either coordinate are both
+finite, then {lean}`F` is square-integrable. -/
 theorem memLp_two_prod_of_lintegral_evariance_ne_top [SFinite ν] [SFinite π]
     (hF : AEStronglyMeasurable F (ν.prod π))
     (h₁ : ∫⁻ a, evariance (fun w => F (a, w)) π ∂ν ≠ ∞)
@@ -776,11 +790,11 @@ theorem memLp_two_prod_of_evariance_ne_top [SFinite π]
   ring
 
 /-- The law of total variance on the product of a finite measure and a probability measure: the
-extended variance of `F` is the lower integral against the first factor of the extended variances
-of its sections in the second coordinate plus the extended variance, under the first factor, of
-its averages over the second coordinate. The observable `F` need only be almost everywhere strongly
-measurable with respect to the product measure; when it is not square-integrable, both sides are
-infinite. -/
+extended variance of {lean}`F` is the lower integral against the first factor of the extended
+variances of its sections in the second coordinate plus the extended variance, under the first
+factor, of its averages over the second coordinate. The observable {lean}`F` need only be almost
+everywhere strongly measurable with respect to the product measure; when it is not
+square-integrable, both sides are infinite. -/
 theorem evariance_prod_eq [IsFiniteMeasure ν] [IsProbabilityMeasure π]
     (hF : AEStronglyMeasurable F (ν.prod π)) :
     evariance F (ν.prod π) = ∫⁻ a, evariance (fun w => F (a, w)) π ∂ν +
@@ -829,13 +843,13 @@ end ProdSections
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {ν : Measure α} {π : Measure β}
   [SFinite ν] [SFinite π] {F : α × β → ℝ}
 
-/-- Jensen's inequality for the variance of an integral: for `F` integrable on the product of two
-s-finite measures, the extended variance of its integral over the second coordinate is at most the
-mass of the second factor times the lower integral over the second coordinate of the extended
+/-- Jensen's inequality for the variance of an integral: for {lean}`F` integrable on the product of
+two s-finite measures, the extended variance of its integral over the second coordinate is at most
+the mass of the second factor times the lower integral over the second coordinate of the extended
 variances of its sections in the first coordinate. For a probability measure on the second factor
 this bounds the extended variance of the average by the lower integral of the extended variances of
-the sections. The proof applies Minkowski's integral inequality in `L²` to the sections centered in
-the first coordinate. -/
+the sections. The proof applies Minkowski's integral inequality in $`L^2` to the sections centered
+in the first coordinate. -/
 theorem _root_.MeasureTheory.Integrable.evariance_integral_prod_le
     (hint : Integrable F (ν.prod π)) :
     evariance (fun a => ∫ w, F (a, w) ∂π) ν ≤
@@ -868,8 +882,8 @@ theorem _root_.MeasureTheory.Integrable.evariance_integral_prod_le
 
 omit [SFinite π] in
 /-- The two-factor Efron--Stein inequality on the product of an s-finite measure and a probability
-measure. The function `F` need only be almost everywhere strongly measurable with respect to the
-product measure; when it is not square-integrable, both sides are infinite. -/
+measure. The function {lean}`F` need only be almost everywhere strongly measurable with respect to
+the product measure; when it is not square-integrable, both sides are infinite. -/
 theorem evariance_prod_le [IsProbabilityMeasure π] (hF : AEStronglyMeasurable F (ν.prod π)) :
     evariance F (ν.prod π) ≤ ∫⁻ a, evariance (fun w => F (a, w)) π ∂ν +
       ∫⁻ w, evariance (fun a => F (a, w)) ν ∂π := by
@@ -901,8 +915,8 @@ theorem evariance_prod_le [IsProbabilityMeasure π] (hF : AEStronglyMeasurable F
   by_contra h
   exact hL (memLp_two_prod_of_lintegral_evariance_ne_top hF (h ∘ .inl) (h ∘ .inr))
 
-/-- The variance of `f` in coordinate `i`, with the other coordinates frozen at `x`, is a
-measurable function of `x`. -/
+/-- The variance of {lean}`f` in coordinate {lean}`i`, with the other coordinates frozen at $`x`, is
+a measurable function of $`x`. -/
 theorem measurable_evariance_update {ι : Type*} [DecidableEq ι] {α : ι → Type*}
     [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i)) (i : ι) [SFinite (μ i)]
     {f : (∀ i, α i) → ℝ} (hf : Measurable f) :

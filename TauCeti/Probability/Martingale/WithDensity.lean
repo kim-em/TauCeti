@@ -8,14 +8,16 @@ module
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.WithDensity
 public import TauCeti.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # Martingales under a change of measure
 
-Let `Q = μ.withDensity w` be finite, and write `Z_t = E_μ[w.toReal | ℱ_t]` for its
-conditional density. An adapted process `X`, integrable at each time under `Q`, is a
-`Q`-martingale exactly when `Z X` is a `μ`-martingale. This is the measure-theoretic
-step in transferring martingale representations: one first represents the weighted
-process under the original measure, then transforms its integrand.
+Let $`Q` = {name}`MeasureTheory.Measure.withDensity` applied to $`\mu` and $`w` be finite, and write
+$`Z_t = E_\mu[\operatorname{toReal}(w) \mid \mathcal{F}_t]` for its conditional density. An adapted
+process $`X`, integrable at each time under $`Q`, is a $`Q`-martingale exactly when $`Z X` is a
+$`\mu`-martingale. This is the measure-theoretic step in transferring martingale representations:
+one first represents the weighted process under the original measure, then transforms its integrand.
 
 The change-of-measure criterion permits vanishing densities; equivalence of the measures
 is unnecessary. It makes no assertion about stochastic integrals, path regularity or
@@ -24,19 +26,19 @@ density, allowing a continuous density martingale to be used without identifying
 representative pointwise with conditional expectations. Neither form upgrades
 fixed-time agreement to indistinguishability.
 
-When `μ` is finite and the measures are equivalent, `1 / Z_t` is a `Q`-martingale closed
-by the reciprocal terminal density `1 / w.toReal`. No deterministic density bounds are
-needed. The result uses fixed-time identities only: a continuous version of `Z` would
-still need a separate nonattainment-of-zero argument before taking its reciprocal in
-a stochastic product formula.
+When $`\mu` is finite and the measures are equivalent, $`1 / Z_t` is a $`Q`-martingale closed by the
+reciprocal terminal density $`1 / \operatorname{toReal}(w)`. No deterministic density bounds are
+needed. The result uses fixed-time identities only: a continuous version of $`Z` would still need a
+separate nonattainment-of-zero argument before taking its reciprocal in a stochastic product
+formula.
 
 The criterion uses the conditional-density set-integral identity from
-`MeasureTheory.AEStronglyMeasurable.setIntegral_condExp_toReal_smul` and the native
+{name}`MeasureTheory.AEStronglyMeasurable.setIntegral_condExp_toReal_smul` and the native
 conditional-expectation characterization of martingales.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.5.
 -/
 
@@ -71,7 +73,7 @@ theorem StronglyAdapted.martingale_withDensity_iff (hX : StronglyAdapted ℱ X)
       (ℱ.mono hst A hA)]
 
 /-- The martingale change-of-measure criterion with any strongly adapted version
-`Z` of the conditional density, such as a selected continuous density process.
+{lean}`Z` of the conditional density, such as a selected continuous density process.
 Only fixed-time almost-sure agreement is required. -/
 theorem StronglyAdapted.martingale_withDensity_iff_of_ae_eq_condExp
     (hX : StronglyAdapted ℱ X) (hw : AEMeasurable w μ)

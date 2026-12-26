@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic martingales of integrable functions need not have integrable maximal function
 
-For a generating filtration and `1 ≤ p < ∞`, the martingale Hardy space `Hᵖ` consists of the
-terminal values `f ∈ Lᵖ` whose maximal function `f★ = supₙ ‖Eₙ f‖` also lies in `Lᵖ`. For
-`1 < p < ∞`, Doob's inequality makes `Hᵖ` equal to `Lᵖ`. This file shows that at `p = 1` the
-inclusion `H¹ ⊆ L¹` is strict, already for the dyadic filtration of the unit interval and with
-values in any nonzero real Banach space.
+For a generating filtration and $`1 \le p < \infty`, the martingale Hardy space $`H^p` consists of
+the terminal values $`f \in L^p` whose maximal function $`f^\star = \sup_n \|E_n f\|` also lies in
+$`L^p`. For $`1 < p < \infty`, Doob's inequality makes $`H^p` equal to $`L^p`. This file shows that
+at $`p = 1` the inclusion $`H^1 \subseteq L^1` is strict, already for the dyadic filtration of the
+unit interval and with values in any nonzero real Banach space.
 
-The proof bounds `∫ f★` from below by the norms of the integrals of `f` over the cells
-`[0, 2⁻ᵏ)`. At step `2 ^ k` of `TauCeti.unitInterval.dyadicFiltration` the cell `[0, 2⁻ᵏ)` is an
-atom, so on it `E_{2ᵏ} f` is the average of `f` over that cell. Its right halves `[2⁻ᵏ⁻¹, 2⁻ᵏ)`
-are pairwise disjoint and have half its measure. Summing over `k` gives
+The proof bounds $`\int f^\star` from below by the norms of the integrals of $`f` over the cells
+$`[0, 2^{-k})`. At step $`2^k` of {name}`TauCeti.unitInterval.dyadicFiltration` the cell
+$`[0, 2^{-k})` is an atom, so on it $`E_{2^k} f` is the average of $`f` over that cell. Its right
+halves $`[2^{-k-1}, 2^{-k})` are pairwise disjoint and have half its measure. Summing over $`k`
+gives
 
-`∑ₖ ‖∫_{[0, 2⁻ᵏ)} f‖ ≤ 2 ∫ f★`
+$`\sum_k \left\|\int_{[0, 2^{-k})} f\right\| \le 2 \int f^\star`
 
-(`TauCeti.unitInterval.tsum_enorm_setIntegral_dyadicCell_two_pow_le`). The nonnegative function
-`∑ₘ 2⁻ᵐ |[0, 2^(-2ᵐ))|⁻¹ 𝟙_[0, 2^(-2ᵐ))` has integral `∑ₘ 2⁻ᵐ = 2`. Each of its summands
-contributes `2⁻ᵐ` to the integral over each of the `2ᵐ + 1` cells `[0, 2⁻ᵏ)` with `k ≤ 2ᵐ`. So
-the left side above is infinite, and so is `∫ f★`.
+({forward}`TauCeti.unitInterval.tsum_enorm_setIntegral_dyadicCell_two_pow_le`). The nonnegative
+function $`\sum_m 2^{-m} \left|[0, 2^{-2^m})\right|^{-1} \mathbb{1}_{[0, 2^{-2^m})}` has integral
+$`\sum_m 2^{-m} = 2`. Each of its summands contributes $`2^{-m}` to the integral over each of the
+$`2^m + 1` cells $`[0, 2^{-k})` with $`k \le 2^m`. So the left side above is infinite, and so is
+$`\int f^\star`.
 
 ## Main results
 
-* `TauCeti.unitInterval.tsum_enorm_setIntegral_dyadicCell_two_pow_le`: the integral of the dyadic
-  maximal function bounds the integrals over the cells `[0, 2⁻ᵏ)`.
-* `TauCeti.unitInterval.exists_integrable_lintegral_iSup_enorm_condExp_eq_top`: an integrable
-  function whose dyadic martingale has non-integrable maximal function.
+* {forward}`TauCeti.unitInterval.tsum_enorm_setIntegral_dyadicCell_two_pow_le`: the integral of the
+  dyadic maximal function bounds the integrals over the cells $`[0, 2^{-k})`.
+* {forward}`TauCeti.unitInterval.exists_integrable_lintegral_iSup_enorm_condExp_eq_top`: an
+  integrable function whose dyadic martingale has non-integrable maximal function.
 
 ## References
 
@@ -50,9 +55,10 @@ namespace TauCeti.unitInterval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **The dyadic maximal function controls the integrals over the cells `[0, 2⁻ᵏ)`.** For an
-integrable `f` on the unit interval, the integrals of `f` over the cells `[0, 2⁻ᵏ)` satisfy
-`∑ₖ ‖∫_{[0, 2⁻ᵏ)} f‖ ≤ 2 ∫ supₙ ‖Eₙ f‖`, where `Eₙ` is conditioning on the dyadic filtration. -/
+/-- *The dyadic maximal function controls the integrals over the cells $`[0, 2^{-k})`.* For an
+integrable {lean}`f` on the unit interval, the integrals of {lean}`f` over the cells $`[0, 2^{-k})`
+satisfy $`\sum_k \left\|\int_{[0, 2^{-k})} f\right\| \le 2 \int \sup_n \|E_n f\|`, where $`E_n` is
+conditioning on the dyadic filtration. -/
 theorem tsum_enorm_setIntegral_dyadicCell_two_pow_le {f : I → E} (hf : Integrable f) :
     ∑' k, ‖∫ x in dyadicCell (2 ^ k), f x‖ₑ ≤
       2 * ∫⁻ x, ⨆ n, ‖volume[f | dyadicFiltration n] x‖ₑ := by
@@ -85,8 +91,9 @@ theorem tsum_enorm_setIntegral_dyadicCell_two_pow_le {f : I → E} (hf : Integra
     _ ≤ 2 * ∫⁻ x, ⨆ n, ‖volume[f | dyadicFiltration n] x‖ₑ := by
         exact mul_le_mul_right (setLIntegral_le_lintegral _ _) 2
 
-/-- A nonnegative function on the unit interval with finite integral whose integrals over the
-cells `[0, 2⁻ᵏ)` have infinite sum: `F = ∑ₘ 2⁻ᵐ |C (2ᵐ)|⁻¹ 𝟙_{C (2ᵐ)}`, where `C k = [0, 2⁻ᵏ)`. -/
+/-- A nonnegative function on the unit interval with finite integral whose integrals over the cells
+$`[0, 2^{-k})` have infinite sum: $`F = \sum_m 2^{-m} \left|C(2^m)\right|^{-1} \mathbb{1}_{C(2^m)}`,
+where $`C k = [0, 2^{-k})`. -/
 private theorem exists_lintegral_ne_top_tsum_setLIntegral_dyadicCell_two_pow_eq_top :
     ∃ F : I → ℝ≥0∞, Measurable F ∧ ∫⁻ x, F x ≠ ∞ ∧
       ∑' k, ∫⁻ x in dyadicCell (2 ^ k), F x = ∞ := by
@@ -127,9 +134,9 @@ private theorem exists_lintegral_ne_top_tsum_setLIntegral_dyadicCell_two_pow_eq_
       ite_eq_left_iff.2 fun h => absurd (Finset.mem_range.1 hk).le h]
   simp [← mul_pow, ENNReal.mul_inv_cancel]
 
-/-- **`H¹` is strictly smaller than `L¹`.** In every nonzero real Banach space `E` there is an
-integrable `f : I → E` whose dyadic martingale `Eₙ f` has non-integrable maximal function
-`supₙ ‖Eₙ f‖`. -/
+/-- *$`H^1` is strictly smaller than $`L^1`.* In every nonzero real Banach space {lean}`E` there is
+an integrable $`f : I \to E` whose dyadic martingale $`E_n f` has non-integrable maximal function
+$`\sup_n \|E_n f\|`. -/
 theorem exists_integrable_lintegral_iSup_enorm_condExp_eq_top [Nontrivial E] :
     ∃ f : I → E, Integrable f ∧ ∫⁻ x, ⨆ n, ‖volume[f | dyadicFiltration n] x‖ₑ = ∞ := by
   obtain ⟨F, hFm, hFint, hsum⟩ :=

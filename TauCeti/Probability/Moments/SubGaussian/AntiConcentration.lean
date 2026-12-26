@@ -10,27 +10,30 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Probability.Moments.PaleyZygmund
 import TauCeti.Probability.Moments.SubGaussian.Basic
 import TauCeti.Probability.Moments.SubGaussian.ExponentialMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anti-concentration of sub-Gaussian random variables
 
-A sub-Gaussian random variable `X` with variance proxy `c` and second moment `E X² ≥ 1` is not
-concentrated near any point: for every `v` and every radius `|r| ≤ 1`,
+A sub-Gaussian random variable $`X` with variance proxy $`c` and second moment $`E X^2 \ge 1` is not
+concentrated near any point: for every $`v` and every radius $`|r| \le 1`,
 
-`P(|X - v| ≤ r) ≤ 1 - (1 - r²)² / (256 √2 c²)`
+$`P(|X - v| \le r) \le 1 - (1 - r^2)^2 / (256 \sqrt{2} c^2)`
 
-(`ProbabilityTheory.HasSubgaussianMGF.measureReal_abs_sub_le_le_one_sub_div`). It combines the
-fourth-moment bound `E X⁴ ≤ 32 √2 c²`
-(`ProbabilityTheory.HasSubgaussianMGF.integral_pow_four_le`) with the Paley–Zygmund
-anti-concentration bound `MeasureTheory.MemLp.measureReal_abs_sub_le_le_one_sub_div`. With the
-radius `r = 1 / 2` it shows that the law of `2 X` gives mass at most `1 - 9 / (4096 √2 c²)` to
-every open interval of length `2`
-(`ProbabilityTheory.HasSubgaussianMGF.measureReal_map_two_mul_ball_le`). This is the hypothesis on
-the entries of small-ball estimates through the least common denominator.
+({forward}`ProbabilityTheory.HasSubgaussianMGF.measureReal_abs_sub_le_le_one_sub_div`). It combines
+the fourth-moment bound $`E X^4 \le 32 \sqrt{2} c^2`
+({name}`ProbabilityTheory.HasSubgaussianMGF.integral_pow_four_le`) with the Paley–Zygmund
+anti-concentration bound {name}`MeasureTheory.MemLp.measureReal_abs_sub_le_le_one_sub_div`. With the
+radius $`r = 1 / 2` it shows that the law of $`2 X` gives mass at most
+$`1 - 9 / (4096 \sqrt{2} c^2)` to every open interval of length $`2`
+({forward}`ProbabilityTheory.HasSubgaussianMGF.measureReal_map_two_mul_ball_le`). This is the
+hypothesis on the entries of small-ball estimates through the least common denominator.
 
 ## References
 
-* M. Rudelson and R. Vershynin, *The smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _The smallest singular value of a random rectangular matrix_,
   Communications on Pure and Applied Mathematics 62 (2009), Lemma 3.2 of the preprint
   arXiv:0802.3956v4.
 -/
@@ -45,9 +48,10 @@ namespace ProbabilityTheory.HasSubgaussianMGF
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℝ}
   {c : ℝ≥0}
 
-/-- **Anti-concentration of sub-Gaussian variables.** A sub-Gaussian random variable with
-variance proxy `c` and second moment at least `1` puts mass at most
-`1 - (1 - r²)² / (256 √2 c²)` in every closed interval `[v - r, v + r]` of radius `|r| ≤ 1`. -/
+/-- *Anti-concentration of sub-Gaussian variables.* A sub-Gaussian random variable with variance
+proxy {lean}`c` and second moment at least $`1` puts mass at most
+$`1 - (1 - r^2)^2 / (256 \sqrt{2} c^2)` in every closed interval $`[v - r, v + r]` of radius
+$`|r| \le 1`. -/
 theorem measureReal_abs_sub_le_le_one_sub_div (h : HasSubgaussianMGF X c μ)
     (hvar : 1 ≤ ∫ ω, X ω ^ 2 ∂μ) (v : ℝ) {r : ℝ} (hr : |r| ≤ 1) :
     μ.real {ω | |X ω - v| ≤ r} ≤ 1 - (1 - r ^ 2) ^ 2 / (256 * √2 * (c : ℝ) ^ 2) := by
@@ -55,9 +59,9 @@ theorem measureReal_abs_sub_le_le_one_sub_div (h : HasSubgaussianMGF X c μ)
     h.integral_pow_four_le v hr
   rwa [(by ring : 8 * (32 * √2 * (c : ℝ) ^ 2) = 256 * √2 * (c : ℝ) ^ 2)] at h4
 
-/-- **Concentration of the law of `2 X`.** For a sub-Gaussian random variable `X` with variance
-proxy `c` and second moment at least `1`, the law of `2 X` gives mass at most
-`1 - 9 / (4096 √2 c²)` to every open interval of length `2`. -/
+/-- *Concentration of the law of $`2 X`.* For a sub-Gaussian random variable {lean}`X` with variance
+proxy {lean}`c` and second moment at least $`1`, the law of $`2 X` gives mass at most
+$`1 - 9 / (4096 \sqrt{2} c^2)` to every open interval of length $`2`. -/
 theorem measureReal_map_two_mul_ball_le (h : HasSubgaussianMGF X c μ)
     {ν : Measure ℝ} (hν : HasLaw X ν μ) (hvar : 1 ≤ ∫ ω, X ω ^ 2 ∂μ) (v : ℝ) :
     (ν.map (2 * ·)).real (ball v 1) ≤ 1 - 9 / (4096 * √2 * (c : ℝ) ^ 2) := by

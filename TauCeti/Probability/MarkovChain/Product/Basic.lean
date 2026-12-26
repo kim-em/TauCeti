@@ -11,23 +11,28 @@ public import TauCeti.Probability.Kernel.Composition.ParallelComp
 public import TauCeti.Probability.Process.MarkovChain
 import TauCeti.Probability.MarkovChain.MarkovProperty
 
+set_option doc.verso true
+
 /-!
 # Independent product chains
 
-The independent product of two chains uses Mathlib's parallel composition `κ ∥ₖ η`.
-Pushing its path law from any initial measure `ρ` forward along either coordinate projection yields
-the coordinate chain started from the corresponding marginal of `ρ`, and for a product initial law
-its path law is obtained by pairing independent coordinate paths. Products of aperiodic
-kernels are aperiodic; if both factors are also irreducible, the product is irreducible. The key
-point is that aperiodicity synchronizes the positive transition times of the two coordinates.
-Irreducibility alone does not do so (two deterministic two-cycles give a reducible product).
+The independent product of two chains uses Mathlib's parallel composition
+{forward_lean (ns := ProbabilityTheory)}`κ ∥ₖ η`. Pushing its path law from any initial measure
+$`\rho` forward along either coordinate projection yields the coordinate chain started from the
+corresponding marginal of $`\rho`, and for a product initial law its path law is obtained by pairing
+independent coordinate paths. Products of aperiodic kernels are aperiodic; if both factors are also
+irreducible, the product is irreducible. The key point is that aperiodicity synchronizes the
+positive transition times of the two coordinates. Irreducibility alone does not do so (two
+deterministic two-cycles give a reducible product).
 
-Together with `Kernel.Invariant.parallelComp`, these results provide the independent product
-chain used in meeting-time coupling arguments for convergence to equilibrium.
+Together with
+{name (full := ProbabilityTheory.Kernel.Invariant.parallelComp)}`Kernel.Invariant.parallelComp`,
+these results provide the independent product chain used in meeting-time coupling arguments for
+convergence to equilibrium.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8.
 -/
 
 public section
@@ -87,9 +92,9 @@ open TauCeti.Probability
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
-/-- The first coordinate of a chain driven by `κ ∥ₖ η` from any initial joint measure `ρ` has path
-law `markovChainLaw ρ.fst κ`. Neither finiteness nor independence of `ρ` nor countability is
-required. -/
+/-- The first coordinate of a chain driven by {lean}`κ ∥ₖ η` from any initial joint measure
+{lean}`ρ` has path law {lean}`markovChainLaw ρ.fst κ`. Neither finiteness nor independence of
+{lean}`ρ` nor countability is required. -/
 @[simp]
 theorem markovChainLaw_parallelComp_map_fst (ρ : Measure (α × β))
     (κ : Kernel α α) (η : Kernel β β) [IsMarkovKernel κ] [IsMarkovKernel η] :
@@ -97,9 +102,9 @@ theorem markovChainLaw_parallelComp_map_fst (ρ : Measure (α × β))
   markovChainLaw_map_comp ρ (κ ∥ₖ η) κ measurable_fst fun p => by
     simp [Kernel.parallelComp_apply]
 
-/-- The second coordinate of a chain driven by `κ ∥ₖ η` from any initial joint measure `ρ` has path
-law `markovChainLaw ρ.snd η`. Neither finiteness nor independence of `ρ` nor countability is
-required. -/
+/-- The second coordinate of a chain driven by {lean}`κ ∥ₖ η` from any initial joint measure
+{lean}`ρ` has path law {lean}`markovChainLaw ρ.snd η`. Neither finiteness nor independence of
+{lean}`ρ` nor countability is required. -/
 @[simp]
 theorem markovChainLaw_parallelComp_map_snd (ρ : Measure (α × β))
     (κ : Kernel α α) (η : Kernel β β) [IsMarkovKernel κ] [IsMarkovKernel η] :

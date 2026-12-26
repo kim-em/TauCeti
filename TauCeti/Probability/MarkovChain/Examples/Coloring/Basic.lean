@@ -12,51 +12,55 @@ public import TauCeti.Probability.Kernel.Glauber
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Degeneracy
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glauber dynamics for graph colorings
 
-Let `G` be a simple graph on a finite vertex type `V`. A `q`-coloring is any map
-`x : V → Fin q`; it is proper when adjacent vertices get different colors. The colors allowed at
-a vertex `w` of `x` are those carried by no neighbor of `w` (`SimpleGraph.allowedColors`, from
-`TauCeti.Combinatorics.SimpleGraph.Coloring.AllowedColors`).
+Let $`G` be a simple graph on a finite vertex type $`V`. A $`q`-coloring is any map
+{forward_lean (ns := SimpleGraph)}`(x : V → Fin q)`; it is proper when adjacent vertices get
+different colors. The colors allowed at a vertex $`w` of $`x` are those carried by no neighbor of
+$`w` ({name}`SimpleGraph.allowedColors`, from
+{module}`TauCeti.Combinatorics.SimpleGraph.Coloring.AllowedColors`).
 
-The **Glauber dynamics for colorings** (`SimpleGraph.coloringGlauber`) runs on all colorings,
-proper or not. From `x` it chooses a vertex `w` uniformly and recolors it with a uniformly chosen
-allowed color, keeping `x` when no color is allowed. With at least one vertex it is a Markov
+The *Glauber dynamics for colorings* ({forward}`SimpleGraph.coloringGlauber`) runs on all colorings,
+proper or not. From $`x` it chooses a vertex $`w` uniformly and recolors it with a uniformly chosen
+allowed color, keeping $`x` when no color is allowed. With at least one vertex it is a Markov
 kernel, and with more colors than the maximum degree the fallback never occurs.
 
-The chain never leaves the proper colorings: the allowed colors at `w` of a proper coloring are
-exactly the colors that keep it proper when given to `w`. On a proper coloring the chain is
-therefore the Glauber dynamics `MeasureTheory.Measure.glauber` of the uniform law on the proper
-colorings, since conditioning that law on the colorings that agree with `x` off `w` gives the
-uniform law on those obtained by recoloring `w` with an allowed color. As the Glauber dynamics
+The chain never leaves the proper colorings: the allowed colors at $`w` of a proper coloring are
+exactly the colors that keep it proper when given to $`w`. On a proper coloring the chain is
+therefore the Glauber dynamics {name}`MeasureTheory.Measure.glauber` of the uniform law on the
+proper colorings, since conditioning that law on the colorings that agree with $`x` off $`w` gives
+the uniform law on those obtained by recoloring $`w` with an allowed color. As the Glauber dynamics
 satisfies detailed balance for its target, the coloring dynamics satisfies detailed balance with
-respect to the uniform law on the proper colorings, which is therefore stationary; with more
-colors than the maximum degree, proper colorings exist and this law is a probability measure. Its
-mixing
-time is bounded in `TauCeti.Probability.MarkovChain.Examples.Coloring.Mixing`.
+respect to the uniform law on the proper colorings, which is therefore stationary; with more colors
+than the maximum degree, proper colorings exist and this law is a probability measure. Its mixing
+time is bounded in {module -checked}`TauCeti.Probability.MarkovChain.Examples.Coloring.Mixing`.
 
 ## Main definitions
 
-* `SimpleGraph.coloringGlauber`: the Glauber dynamics for `q`-colorings.
+* {forward}`SimpleGraph.coloringGlauber`: the Glauber dynamics for $`q`-colorings.
 
 ## Main statements
 
-* `SimpleGraph.isMarkovKernel_coloringGlauber`: with at least one vertex, the dynamics is a
+* {forward}`SimpleGraph.isMarkovKernel_coloringGlauber`: with at least one vertex, the dynamics is a
   Markov kernel.
-* `SimpleGraph.ae_coloringGlauber_ne_of_adj`: from a proper coloring, the next coloring is almost
-  surely proper.
-* `SimpleGraph.coloringGlauber_apply_eq_glauber`: on a proper coloring, the dynamics agrees with
-  the Glauber dynamics of the uniform law on the proper colorings.
-* `SimpleGraph.isReversible_coloringGlauber`, `SimpleGraph.invariant_coloringGlauber`: the
-  uniform law on the proper colorings satisfies detailed balance, and is stationary.
-* `SimpleGraph.isProbabilityMeasure_uniformOn_of_maxDegree_lt`: with more colors than the maximum
-  degree, the uniform law on the proper colorings is a probability measure.
+* {forward}`SimpleGraph.ae_coloringGlauber_ne_of_adj`: from a proper coloring, the next coloring is
+  almost surely proper.
+* {forward}`SimpleGraph.coloringGlauber_apply_eq_glauber`: on a proper coloring, the dynamics agrees
+  with the Glauber dynamics of the uniform law on the proper colorings.
+* {forward}`SimpleGraph.isReversible_coloringGlauber`,
+  {forward}`SimpleGraph.invariant_coloringGlauber`: the uniform law on the proper colorings
+  satisfies detailed balance, and is stationary.
+* {forward}`SimpleGraph.isProbabilityMeasure_uniformOn_of_maxDegree_lt`: with more colors than the
+  maximum degree, the uniform law on the proper colorings is a probability measure.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 3.3.1.
 -/
 
@@ -80,9 +84,9 @@ theorem isProbabilityMeasure_uniformOn_of_maxDegree_lt [MeasurableSpace (V → F
 variable [DecidableEq V]
 
 variable (G q) in
-/-- The **Glauber dynamics for `q`-colorings** of `G`, on all colorings: a uniformly chosen
-vertex `w` is recolored with a uniformly chosen color allowed at `w`, and the coloring is kept
-when no color is allowed. -/
+/-- The *Glauber dynamics for {lean}`q`-colorings* of {lean}`G`, on all colorings: a uniformly
+chosen vertex $`w` is recolored with a uniformly chosen color allowed at $`w`, and the coloring is
+kept when no color is allowed. -/
 noncomputable def coloringGlauber [MeasurableSpace (V → Fin q)]
     [MeasurableSingletonClass (V → Fin q)] : Kernel (V → Fin q) (V → Fin q) :=
   Kernel.ofFunOfCountable fun x ↦ (Fintype.card V : ℝ≥0∞)⁻¹ • ∑ w,
@@ -92,9 +96,9 @@ noncomputable def coloringGlauber [MeasurableSpace (V → Fin q)]
 
 variable [MeasurableSpace (V → Fin q)] [MeasurableSingletonClass (V → Fin q)]
 
-/-- The row of the coloring dynamics at `x` averages over the vertices `w` the law of `x`
-recolored at `w` with a uniform allowed color, with the point mass at `x` when no color is
-allowed. -/
+/-- The row of the coloring dynamics at {lean}`x` averages over the vertices $`w` the law of
+{lean}`x` recolored at $`w` with a uniform allowed color, with the point mass at {lean}`x` when no
+color is allowed. -/
 theorem coloringGlauber_apply (x : V → Fin q) :
     G.coloringGlauber q x = (Fintype.card V : ℝ≥0∞)⁻¹ • ∑ w,
       if (G.allowedColors x w).Nonempty then

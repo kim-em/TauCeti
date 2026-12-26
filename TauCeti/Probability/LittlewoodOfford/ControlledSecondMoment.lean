@@ -12,75 +12,83 @@ public import Mathlib.Probability.ConditionalProbability
 import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Measure.Restrict.Exhaustion
 import TauCeti.Probability.Moments.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Controlled second moments of complex random variables
 
-Tao and Vu prove their polynomial lower bound for the least singular value of `M + N`, with `M`
-deterministic of polynomial norm and `N` a matrix of i.i.d. copies of a complex random variable
-`x`, under a quantitative form of "finite nonzero variance". For `κ ≥ 1`, the variable `x` has
-*`κ`-controlled second moment* if `E|x|² ≤ κ` and
+Tao and Vu prove their polynomial lower bound for the least singular value of $`M + N`, with $`M`
+deterministic of polynomial norm and $`N` a matrix of i.i.d. copies of a complex random variable
+$`x`, under a quantitative form of "finite nonzero variance". For $`\kappa \ge 1`, the variable $`x`
+has _$`\kappa`-controlled second moment_ if $`E|x|^2 \le \kappa` and
 
-  `E[Re(z x - w)² 1_{|x| ≤ κ}] ≥ Re(z)² / κ` for all complex `z` and `w`.
+  $`E[\operatorname{Re}(z x - w)^2 1_{|x| \le \kappa}] \ge \operatorname{Re}(z)^2 / \kappa` for all
+  complex $`z` and $`w`.
 
-The lower bound asks for variance in the real direction inside the event `|x| ≤ κ`, uniformly
-over affine maps `x ↦ z x - w`. This is the standing hypothesis of their inverse
+The lower bound asks for variance in the real direction inside the event $`|x| \le \kappa`,
+uniformly over affine maps $`x \mapsto z x - w`. This is the standing hypothesis of their inverse
 Littlewood–Offord theorem.
 
 The condition is not invariant under rotation: a variable supported on the imaginary axis has no
 variance in the real direction. Up to a phase, however, it holds for every variable of finite
-nonzero variance (`TauCeti.Probability.exists_hasControlledSecondMoment_map_mul`). Since
+nonzero variance ({forward}`TauCeti.Probability.exists_hasControlledSecondMoment_map_mul`). Since
 multiplying all entries by the same phase does not change the singular values, this reduces the
 least singular value bound to variables with controlled second moment.
 
-Tao and Vu also truncate the entries at a large level `T`, replacing the law of `x` by its
-conditioning on the disc `|x| ≤ T`. The conditioned law keeps a controlled second moment
-(`TauCeti.Probability.HasControlledSecondMoment.cond`), with constant `2 κ` once `κ ≤ T`
-(`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`). The constant does
-not depend on `T`, so results proved for laws with controlled second moment and bounded support
-apply to the truncated entries uniformly in the truncation level, while Chebyshev's inequality
-`P(|x| > T) ≤ κ / T²` bounds the cost of the truncation.
+Tao and Vu also truncate the entries at a large level $`T`, replacing the law of $`x` by its
+conditioning on the disc $`|x| \le T`. The conditioned law keeps a controlled second moment
+({forward}`TauCeti.Probability.HasControlledSecondMoment.cond`), with constant $`2 \kappa` once
+$`\kappa \le T` ({forward}`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`). The
+constant does not depend on $`T`, so results proved for laws with controlled second moment and
+bounded support apply to the truncated entries uniformly in the truncation level, while Chebyshev's
+inequality $`P(|x| > T) \le \kappa / T^2` bounds the cost of the truncation.
 
 ## Main definitions
 
-* `TauCeti.Probability.HasControlledSecondMoment ν κ`: the law `ν` on `ℂ` has `κ`-controlled
-  second moment.
+* {forward_lean}`TauCeti.Probability.HasControlledSecondMoment ν κ`: the law $`\nu` on $`\mathbb{C}`
+  has $`\kappa`-controlled second moment.
 
 ## Main results
 
-* `TauCeti.Probability.exists_hasControlledSecondMoment_map_mul`: if a probability measure `ν`
-  on `ℂ` has finite second moment and is not a point mass, then for some `θ : ℝ` and some `κ`,
-  the law of `exp(i θ) x` has `κ`-controlled second moment.
-* `TauCeti.Probability.setIntegral_closedBall_re_mul_sub_sq_mono`: the truncated integral
-  `E[Re(z x - w)² 1_{|x| ≤ r}]` grows with the radius `r`.
-* `TauCeti.Probability.HasControlledSecondMoment.inv_pow_three_le_measureReal_closedBall`: a
-  law with `κ`-controlled second moment gives the disc `|x| ≤ κ` mass at least `κ⁻³`.
-* `TauCeti.Probability.HasControlledSecondMoment.isFiniteMeasure`: a law with controlled second
-  moment is a finite measure.
-* `TauCeti.Probability.HasControlledSecondMoment.mono`: a law with `κ`-controlled second moment
-  has `κ'`-controlled second moment for every `κ' ≥ κ`.
-* `TauCeti.Probability.HasControlledSecondMoment.measure_compl_closedBall_le`: Chebyshev's
-  inequality `P(|x| > T) ≤ κ / T²` for `T > 0`.
-* `TauCeti.Probability.HasControlledSecondMoment.cond`: conditioning a probability law with
-  `κ`-controlled second moment on a set `S` containing the disc `|x| ≤ κ` gives a law with
-  `κ / P(S)`-controlled second moment.
-* `TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`: conditioning on the disc
-  `|x| ≤ T` with `κ ≤ T` gives a law with `2 κ`-controlled second moment.
-* `TauCeti.Probability.HasControlledSecondMoment.isProbabilityMeasure_cond_closedBall`: for
-  `κ ≤ T` the disc `|x| ≤ T` has positive mass, so the conditioned law is a probability law.
+* {forward}`TauCeti.Probability.exists_hasControlledSecondMoment_map_mul`: if a probability measure
+  $`\nu` on $`\mathbb{C}` has finite second moment and is not a point mass, then for some
+  $`\theta : \mathbb{R}` and some $`\kappa`, the law of $`\exp(i \theta) x` has $`\kappa`-controlled
+  second moment.
+* {forward}`TauCeti.Probability.setIntegral_closedBall_re_mul_sub_sq_mono`: the truncated integral
+  $`E[\operatorname{Re}(z x - w)^2 1_{|x| \le r}]` grows with the radius $`r`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.inv_pow_three_le_measureReal_closedBall`:
+  a law with $`\kappa`-controlled second moment gives the disc $`|x| \le \kappa` mass at least
+  $`\kappa^{-3}`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.isFiniteMeasure`: a law with controlled
+  second moment is a finite measure.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.mono`: a law with $`\kappa`-controlled
+  second moment has $`\kappa'`-controlled second moment for every $`\kappa' \ge \kappa`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.measure_compl_closedBall_le`: Chebyshev's
+  inequality $`P(|x| > T) \le \kappa / T^2` for $`T > 0`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.cond`: conditioning a probability law with
+  $`\kappa`-controlled second moment on a set $`S` containing the disc $`|x| \le \kappa` gives a law
+  with $`\kappa / P(S)`-controlled second moment.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`: conditioning on the disc
+  $`|x| \le T` with $`\kappa \le T` gives a law with $`2 \kappa`-controlled second moment.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.isProbabilityMeasure_cond_closedBall`: for
+  $`\kappa \le T` the disc $`|x| \le T` has positive mass, so the conditioned law is a probability
+  law.
 
 ## Implementation notes
 
-Tao and Vu rotate by a phase after replacing the variable by its conditioning on `|x| ≤ κ`. Here
-the radius is fixed first: on a closed disc where `ν` is not almost surely constant, with centred
-second moments `S = ∫ ‖x - m‖²` and `T = ∫ (x - m)²`, the phase `exp(i θ)` with
-`exp(2 i θ) T = ‖T‖` gives `E[Re(z exp(i θ) x - w)² 1_{|x| ≤ r}] ≥ Re(z)² S / 2`, because
-`‖T‖ ≤ S`. The truncated integral only grows with the radius, so any
-`κ ≥ max(1, E|x|², r, 2 / S)` works.
+Tao and Vu rotate by a phase after replacing the variable by its conditioning on $`|x| \le \kappa`.
+Here the radius is fixed first: on a closed disc where $`\nu` is not almost surely constant, with
+centred second moments $`S = \int \|x - m\|^2` and $`T = \int (x - m)^2`, the phase
+$`\exp(i \theta)` with $`\exp(2 i \theta) T = \|T\|` gives
+$`E[\operatorname{Re}(z \exp(i \theta) x - w)^2 1_{|x| \le r}] \ge \operatorname{Re}(z)^2 S / 2`,
+because $`\|T\| \le S`. The truncated integral only grows with the radius, so any
+$`\kappa \ge \max(1, E|x|^2, r, 2 / S)` works.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Definition 2.2, Lemma 2.4 and the truncations opening §10 and §11,
   https://arxiv.org/abs/0708.2895.
 -/
@@ -92,20 +100,22 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- A law `ν` on `ℂ` has **`κ`-controlled second moment** (Tao–Vu, Definition 2.2) if `κ ≥ 1`,
-`E|x|² ≤ κ`, and `E[Re(z x - w)² 1_{|x| ≤ κ}] ≥ Re(z)² / κ` for all `z w : ℂ`. -/
+/-- A law {lean}`ν` on $`\mathbb{C}` has *{lean}`κ`-controlled second moment* (Tao–Vu, Definition
+2.2) if $`\kappa \ge 1`, $`E|x|^2 \le \kappa`, and
+$`E[\operatorname{Re}(z x - w)^2 1_{|x| \le \kappa}] \ge \operatorname{Re}(z)^2 / \kappa` for all
+$`z w : \mathbb{C}`. -/
 structure HasControlledSecondMoment (ν : Measure ℂ) (κ : ℝ) : Prop where
-  /-- The constant is at least `1`. -/
+  /-- The constant is at least $`1`. -/
   one_le : 1 ≤ κ
-  /-- The second moment `E|x|²` is at most `κ`. -/
+  /-- The second moment $`E|x|^2` is at most {lean}`κ`. -/
   lintegral_enorm_sq_le : ∫⁻ x, ‖x‖ₑ ^ 2 ∂ν ≤ ENNReal.ofReal κ
-  /-- The variance in the real direction inside the disc `|x| ≤ κ`, uniformly over affine
-  maps `x ↦ z x - w`. -/
+  /-- The variance in the real direction inside the disc $`|x| \le \kappa`, uniformly over affine
+  maps $`x \mapsto z x - w`. -/
   sq_re_div_le_setIntegral (z w : ℂ) :
     z.re ^ 2 / κ ≤ ∫ x in closedBall 0 κ, (z * x - w).re ^ 2 ∂ν
 
-/-- The truncated integral `E[Re(z x - w)² 1_{|x| ≤ r}]` of Definition 2.2 grows with the radius
-`r`. -/
+/-- The truncated integral $`E[\operatorname{Re}(z x - w)^2 1_{|x| \le r}]` of Definition 2.2 grows
+with the radius {lean}`r`. -/
 theorem setIntegral_closedBall_re_mul_sub_sq_mono {ν : Measure ℂ} [IsFiniteMeasureOnCompacts ν]
     (z w : ℂ) {r r' : ℝ} (hr : r ≤ r') :
     ∫ x in closedBall 0 r, (z * x - w).re ^ 2 ∂ν ≤ ∫ x in closedBall 0 r', (z * x - w).re ^ 2 ∂ν :=
@@ -161,7 +171,8 @@ theorem mono (h : HasControlledSecondMoment ν κ) {κ' : ℝ} (hκ : κ ≤ κ'
         _ ≤ ∫ x in closedBall 0 κ', (z * x - w).re ^ 2 ∂ν :=
           setIntegral_closedBall_re_mul_sub_sq_mono z w hκ }
 
-/-- A law with `κ`-controlled second moment gives the disc `|x| ≤ κ` mass at least `κ⁻³`. -/
+/-- A law with {lean}`κ`-controlled second moment gives the disc $`|x| \le \kappa` mass at least
+$`\kappa^{-3}`. -/
 theorem inv_pow_three_le_measureReal_closedBall (h : HasControlledSecondMoment ν κ) :
     (κ ^ 3)⁻¹ ≤ ν.real (closedBall 0 κ) := by
   have hκ := h.pos
@@ -181,8 +192,8 @@ theorem inv_pow_three_le_measureReal_closedBall (h : HasControlledSecondMoment �
     _ ≤ ν.real (closedBall 0 κ) * κ ^ 2 / κ ^ 2 := by gcongr; exact h1.trans h2
     _ = ν.real (closedBall 0 κ) := by field_simp
 
-/-- **Chebyshev's inequality** for a law with `κ`-controlled second moment: for `T > 0`, the
-complement of the disc `|x| ≤ T` has mass at most `κ / T²`. -/
+/-- *Chebyshev's inequality* for a law with {lean}`κ`-controlled second moment: for $`T > 0`, the
+complement of the disc $`|x| \le T` has mass at most $`\kappa / T^2`. -/
 theorem measure_compl_closedBall_le (h : HasControlledSecondMoment ν κ) {T : ℝ} (hT : 0 < T) :
     ν (closedBall 0 T)ᶜ ≤ ENNReal.ofReal (κ / T ^ 2) := by
   have hsub : (closedBall (0 : ℂ) T)ᶜ ⊆ {x | ENNReal.ofReal (T ^ 2) ≤ ‖x‖ₑ ^ 2} := fun x hx ↦ by
@@ -195,17 +206,17 @@ theorem measure_compl_closedBall_le (h : HasControlledSecondMoment ν κ) {T : �
     _ ≤ ENNReal.ofReal κ / ENNReal.ofReal (T ^ 2) := by gcongr; exact h.lintegral_enorm_sq_le
     _ = ENNReal.ofReal (κ / T ^ 2) := (ENNReal.ofReal_div_of_pos (by positivity)).symm
 
-/-- A set containing the disc `|x| ≤ κ` has positive mass under a law with `κ`-controlled second
-moment. -/
+/-- A set containing the disc $`|x| \le \kappa` has positive mass under a law with
+{lean}`κ`-controlled second moment. -/
 private theorem measureReal_pos_of_closedBall_subset (h : HasControlledSecondMoment ν κ)
     {S : Set ℂ} (hS : closedBall 0 κ ⊆ S) : 0 < ν.real S :=
   have := h.isFiniteMeasure
   (inv_pos.2 (pow_pos h.pos 3)).trans_le
     (h.inv_pow_three_le_measureReal_closedBall.trans (measureReal_mono hS))
 
-/-- Conditioning on a set `S` containing the disc `|x| ≤ κ` keeps the lower bound of
-Definition 2.2 on every larger disc `|x| ≤ κ'`, with constant `κ'`: on the disc `|x| ≤ κ` the
-conditional law is `P(S)⁻¹ ν`, and `P(S)⁻¹ ≥ 1`. -/
+/-- Conditioning on a set {lean}`S` containing the disc $`|x| \le \kappa` keeps the lower bound of
+Definition 2.2 on every larger disc $`|x| \le \kappa'`, with constant {lean}`κ'`: on the disc
+$`|x| \le \kappa` the conditional law is $`P(S)^{-1} \nu`, and $`P(S)^{-1} \ge 1`. -/
 private theorem sq_re_div_le_setIntegral_cond [IsProbabilityMeasure ν]
     (h : HasControlledSecondMoment ν κ) {S : Set ℂ} (hS : closedBall 0 κ ⊆ S) {κ' : ℝ}
     (hκ' : κ ≤ κ') (z w : ℂ) :
@@ -222,9 +233,9 @@ private theorem sq_re_div_le_setIntegral_cond [IsProbabilityMeasure ν]
     _ ≤ ∫ x in closedBall 0 κ', (z * x - w).re ^ 2 ∂ν[|S] :=
         setIntegral_closedBall_re_mul_sub_sq_mono z w hκ'
 
-/-- **Conditioning keeps a controlled second moment.** If a probability law `ν` has `κ`-controlled
-second moment, then its conditioning `ν[|S]` on any set `S` containing the disc `|x| ≤ κ` has
-`κ / P(S)`-controlled second moment. -/
+/-- *Conditioning keeps a controlled second moment.* If a probability law {lean}`ν` has
+{lean}`κ`-controlled second moment, then its conditioning $`\nu[|S]` on any set {lean}`S` containing
+the disc $`|x| \le \kappa` has $`\kappa / P(S)`-controlled second moment. -/
 theorem cond [IsProbabilityMeasure ν] (h : HasControlledSecondMoment ν κ) {S : Set ℂ}
     (hS : closedBall 0 κ ⊆ S) : HasControlledSecondMoment ν[|S] (κ / ν.real S) := by
   have hκ := h.pos
@@ -242,9 +253,10 @@ theorem cond [IsProbabilityMeasure ν] (h : HasControlledSecondMoment ν κ) {S 
     _ = ENNReal.ofReal (κ / ν.real S) := by
         rw [← ENNReal.ofReal_mul (inv_nonneg.2 hpos.le), inv_mul_eq_div]
 
-/-- **Truncation keeps a controlled second moment, uniformly in the truncation level.** If a
-probability law `ν` has `κ`-controlled second moment and `κ ≤ T`, then its conditioning
-`ν[|closedBall 0 T]` on the disc `|x| ≤ T` has `2 κ`-controlled second moment. -/
+/-- *Truncation keeps a controlled second moment, uniformly in the truncation level.* If a
+probability law {lean}`ν` has {lean}`κ`-controlled second moment and $`\kappa \le T`, then its
+conditioning {lean}`ν[|closedBall 0 T]` on the disc $`|x| \le T` has $`2 \kappa`-controlled second
+moment. -/
 theorem cond_closedBall [IsProbabilityMeasure ν] (h : HasControlledSecondMoment ν κ) {T : ℝ}
     (hκT : κ ≤ T) : HasControlledSecondMoment ν[|closedBall 0 T] (2 * κ) := by
   have hκ := h.pos
@@ -277,8 +289,9 @@ theorem cond_closedBall [IsProbabilityMeasure ν] (h : HasControlledSecondMoment
     rw [div_le_iff₀ (by linarith)]
     nlinarith
 
-/-- A law with `κ`-controlled second moment gives positive mass to the disc `|x| ≤ T` once
-`κ ≤ T`, so its conditioning `ν[|closedBall 0 T]` on that disc is a probability law. -/
+/-- A law with {lean}`κ`-controlled second moment gives positive mass to the disc $`|x| \le T` once
+$`\kappa \le T`, so its conditioning {lean}`ν[|closedBall 0 T]` on that disc is a probability law.
+-/
 theorem isProbabilityMeasure_cond_closedBall (h : HasControlledSecondMoment ν κ) {T : ℝ}
     (hκT : κ ≤ T) : IsProbabilityMeasure ν[|closedBall 0 T] := by
   have := h.isFiniteMeasure
@@ -291,9 +304,10 @@ theorem isProbabilityMeasure_cond_closedBall (h : HasControlledSecondMoment ν �
 
 end HasControlledSecondMoment
 
-/-- **Controlled second moment up to a phase** (Tao–Vu, Lemma 2.4). If a probability measure `ν`
-on `ℂ` has finite second moment and is not a point mass, then for some phase `θ` and some `κ`,
-the law of `exp(i θ) x` under `x ∼ ν` has `κ`-controlled second moment. -/
+/-- *Controlled second moment up to a phase* (Tao–Vu, Lemma 2.4). If a probability measure {lean}`ν`
+on $`\mathbb{C}` has finite second moment and is not a point mass, then for some phase $`\theta` and
+some $`\kappa`, the law of $`\exp(i \theta) x` under $`x \sim \nu` has $`\kappa`-controlled second
+moment. -/
 theorem exists_hasControlledSecondMoment_map_mul {ν : Measure ℂ} [IsProbabilityMeasure ν]
     (hν2 : MemLp id 2 ν) (hν : ∀ c, ν ≠ Measure.dirac c) :
     ∃ θ : ℝ, ∃ κ, HasControlledSecondMoment (ν.map (cexp (θ * I) * ·)) κ := by

@@ -12,37 +12,41 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parseval's identity for Hilbert-valued martingale differences
 
-Let `H` be a Hilbert space over `𝕜 = ℝ` or `ℂ`, let `F` be a filtration indexed by `ℤ`, and let
-`f : ℤ → Ω → H` be a process such that each level `f (j - 1)` is a relative conditional
-expectation of the next level `f j` with respect to `F (j - 1)`
-(`TauCeti.IsRelativeCondExp`). The ambient measure may be infinite, and the levels need not be
-integrable. This is the martingale property of `f`, tested on consecutive levels.
+Let $`H` be a Hilbert space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, let $`F` be a
+filtration indexed by $`\mathbb{Z}`, and let $`f : \mathbb{Z} \to \Omega \to H` be a process such
+that each level $`f(j - 1)` is a relative conditional expectation of the next level $`f(j)` with
+respect to $`F(j - 1)` ({name}`TauCeti.IsRelativeCondExp`). The ambient measure may be infinite, and
+the levels need not be integrable. This is the martingale property of $`f`, tested on consecutive
+levels.
 
-If moreover each `f j` is σ-integrable with respect to `F (j - 1)`, then
-`∫ ⟪f i - f (i - 1), f j - f (j - 1)⟫ = 0` for `i ≠ j`
-(`TauCeti.integral_inner_sub_sub_eq_zero`). Whenever these pairings are integrable, for instance
-when the levels are square integrable, this says that the differences `f j - f (j - 1)` are
-pairwise orthogonal. It holds because the integral of the pairing of each difference with any
-`F (j - 1)`-measurable function vanishes, and the earlier differences are such functions.
+If moreover each $`f(j)` is σ-integrable with respect to $`F(j - 1)`, then
+$`\int \langle f(i) - f(i - 1), f(j) - f(j - 1) \rangle = 0` for $`i \ne j`
+({forward}`TauCeti.integral_inner_sub_sub_eq_zero`). Whenever these pairings are integrable, for
+instance when the levels are square integrable, this says that the differences $`f(j) - f(j - 1)`
+are pairwise orthogonal. It holds because the integral of the pairing of each difference with any
+$`F(j - 1)`-measurable function vanishes, and the earlier differences are such functions.
 
-If the filtration is σ-finite, the levels are square integrable, and the levels converge in `L²`
-to `l` as `j → -∞` and to `u` as `j → +∞`, then Parseval's identity
-`‖u‖₂² = ‖l‖₂² + ∑ⱼ ‖f j - f (j - 1)‖₂²` holds
-(`TauCeti.eLpNorm_sq_eq_eLpNorm_sq_add_tsum_eLpNorm_sub_sq`). It follows in `L²` from the
+If the filtration is σ-finite, the levels are square integrable, and the levels converge in $`L^2`
+to $`l` as $`j \to -\infty` and to $`u` as $`j \to +\infty`, then Parseval's identity
+$`\|u\|_2^2 = \|l\|_2^2 + \sum_j \|f(j) - f(j - 1)\|_2^2` holds
+({forward}`TauCeti.eLpNorm_sq_eq_eLpNorm_sq_add_tsum_eLpNorm_sub_sq`). It follows in $`L^2` from the
 Pythagorean identity along a sequence whose increments are orthogonal to its past
-(`TauCeti.hasSum_norm_sub_sq_of_inner_sub_eq_zero`).
+({name}`TauCeti.hasSum_norm_sub_sq_of_inner_sub_eq_zero`).
 
-The terminal form `TauCeti.MartingaleOnCover.eLpNorm_sq_eq_add_tsum` sums only jumps up to a
-fixed integer time and requires square integrability only at that time. It applies without a
+The terminal form {forward}`TauCeti.MartingaleOnCover.eLpNorm_sq_eq_add_tsum` sums only jumps up to
+a fixed integer time and requires square integrability only at that time. It applies without a
 forward limit and is used to compare differentially subordinate Hilbert-valued paths.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.1 and §3.5.
 -/
 
@@ -57,12 +61,12 @@ variable {Ω 𝕜 H : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [RCLike
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [NormedSpace ℝ H] [IsScalarTower ℝ 𝕜 H]
   [CompleteSpace H] {F : Filtration ℤ m0} {f : ℤ → Ω → H}
 
-/-- **Orthogonality of martingale differences.** If each level `f (j - 1)` of a process indexed by
-`ℤ` is a relative conditional expectation of the next level `f j` with respect to `F (j - 1)`, and
-`f j` is σ-integrable with respect to `F (j - 1)`, then
-`∫ ⟪f i - f (i - 1), f j - f (j - 1)⟫ = 0` for `i ≠ j`. When the pairing is integrable, for
-instance when the levels are square integrable, this says that distinct differences are
-orthogonal; otherwise the integral is `0` by the convention for non-integrable functions. -/
+/-- *Orthogonality of martingale differences.* If each level {lean}`f (j - 1)` of a process indexed
+by $`\mathbb{Z}` is a relative conditional expectation of the next level {lean}`f j` with respect to
+{lean}`F (j - 1)`, and {lean}`f j` is σ-integrable with respect to {lean}`F (j - 1)`, then
+$`\int \langle f(i) - f(i - 1), f(j) - f(j - 1) \rangle = 0` for $`i \ne j`. When the pairing is
+integrable, for instance when the levels are square integrable, this says that distinct differences
+are orthogonal; otherwise the integral is $`0` by the convention for non-integrable functions. -/
 theorem integral_inner_sub_sub_eq_zero
     (hf : ∀ j, IsRelativeCondExp (F.le (j - 1)) μ (f j) (f (j - 1)))
     (hσ : ∀ j, SigmaIntegrable (F (j - 1)) (f j) μ) {i j : ℤ} (hij : i ≠ j) :
@@ -84,12 +88,13 @@ theorem integral_inner_sub_sub_eq_zero
 
 variable (𝕜) in
 include 𝕜 in
-/-- **Parseval's identity for martingale differences.** Let `F` be a σ-finite filtration indexed by
-`ℤ` and let `f` be a process of square integrable levels such that each level `f (j - 1)` is a
-relative conditional expectation of the next level `f j` with respect to `F (j - 1)`. If the levels
-converge in `L²` to `l` as `j → -∞` and to `u` as `j → +∞`, then
-`‖u‖₂² = ‖l‖₂² + ∑ⱼ ‖f j - f (j - 1)‖₂²`. The scalar field `𝕜` of the Hilbert space `H` does not
-appear in the statement and is given explicitly. -/
+/-- *Parseval's identity for martingale differences.* Let {lean}`F` be a σ-finite filtration indexed
+by $`\mathbb{Z}` and let {lean}`f` be a process of square integrable levels such that each level
+$`f(j - 1)` is a relative conditional expectation of the next level $`f(j)` with respect to
+$`F(j - 1)`. If the levels converge in $`L^2` to {lean}`l` as $`j \to -\infty` and to {lean}`u` as
+$`j \to +\infty`, then $`\|u\|_2^2 = \|l\|_2^2 + \sum_j \|f(j) - f(j - 1)\|_2^2`. The scalar field
+{lean}`𝕜` of the Hilbert space {lean}`H` does not appear in the statement and is given explicitly.
+-/
 theorem eLpNorm_sq_eq_eLpNorm_sq_add_tsum_eLpNorm_sub_sq [SigmaFiniteFiltration μ F]
     (hf : ∀ j, IsRelativeCondExp (F.le (j - 1)) μ (f j) (f (j - 1)))
     (hL : ∀ j, MemLp (f j) 2 μ) {l u : Ω → H}
@@ -140,8 +145,8 @@ namespace TauCeti.MartingaleOnCover
 variable {Ω H : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- The squared terminal `L²` seminorm of an integer-indexed Hilbert-valued martingale on a
-cover is the squared seminorm of its backward `L²` limit plus the sum of the squared seminorms
+/-- The squared terminal $`L^2` seminorm of an integer-indexed Hilbert-valued martingale on a
+cover is the squared seminorm of its backward $`L^2` limit plus the sum of the squared seminorms
 of its jumps through the terminal time. Only the terminal value is assumed square integrable. -/
 theorem eLpNorm_sq_eq_add_tsum {ℱ : Filtration ℤ m} [SigmaFiniteFiltration μ ℱ]
     {f : ℤ → Ω → H} (hf : MartingaleOnCover f ℱ μ) {n : ℤ} (hf₂ : MemLp (f n) 2 μ)

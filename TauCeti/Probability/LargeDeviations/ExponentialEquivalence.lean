@@ -11,51 +11,55 @@ import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Data.EReal.Operations
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.LargestTerm
 import TauCeti.Probability.LargeDeviations.RateFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentially equivalent families
 
-Two families of random variables `Z i` and `Z' i` on measure spaces `(Ω i, P i)`, with values in
-a pseudo-emetric space, are *exponentially equivalent* at inverse speed `ε` if the probability
-that they are more than `δ` apart decays faster than every exponential:
-`limsup ε i * log (P i {ENNReal.ofReal δ < edist (Z i) (Z' i)}) = ⊥` for each real `δ > 0`.
+Two families of random variables $`Z(i)` and $`Z'(i)` on measure spaces $`(\Omega i, P i)`, with
+values in a pseudo-emetric space, are _exponentially equivalent_ at inverse speed $`\varepsilon` if
+the probability that they are more than $`\delta` apart decays faster than every exponential:
+$`\limsup_{i \to l} \varepsilon(i) \log P_i\{\delta < \operatorname{edist}(Z(i), Z'(i))\} = -\infty`
+for each real $`\delta > 0`.
 The relation is symmetric, reflexive at an eventually positive inverse speed and transitive at an
 eventually bounded inverse speed; so it is an equivalence relation at an eventually positive and
 eventually bounded inverse speed. Exponential equivalence itself forces an eventually positive
-inverse speed. At an inverse speed tending to `0`, exponentially equivalent
-families satisfy the same large deviation principles with good rate functions: the lower bound on
-open sets transfers without goodness, and the upper bound on closed sets transfers for a good rate
-function. This allows a principle to be transferred to truncated, rounded or slightly perturbed
-random variables.
+inverse speed. At an inverse speed tending to $`0`, exponentially equivalent families satisfy the
+same large deviation principles with good rate functions: the lower bound on open sets transfers
+without goodness, and the upper bound on closed sets transfers for a good rate function. This allows
+a principle to be transferred to truncated, rounded or slightly perturbed random variables.
 
 ## Main definitions
 
-* `TauCeti.Probability.ExponentiallyEquivalent l ε P Z Z'`: exponential equivalence of the
-  families `Z` and `Z'`.
+* {forward}`TauCeti.Probability.ExponentiallyEquivalent` applied to l, ε, P, Z and Z': exponential
+  equivalence of the families $`Z` and $`Z'`.
 
 ## Main results
 
-* `TauCeti.Probability.ExponentiallyEquivalent.refl`,
-  `TauCeti.Probability.ExponentiallyEquivalent.symm` and
-  `TauCeti.Probability.ExponentiallyEquivalent.trans`: exponential equivalence is reflexive at an
-  eventually positive inverse speed, symmetric, and transitive at an eventually bounded inverse
-  speed.
-* `TauCeti.Probability.ExponentiallyEquivalent.eventually_pos`: the inverse speed of an exponential
-  equivalence is eventually positive.
-* `TauCeti.Probability.ExponentiallyEquivalent.congr`: exponential equivalence passes to almost
-  surely equal versions of the random variables.
-* `TauCeti.Probability.ExponentiallyEquivalent.le_liminf_coe_mul_log_map_of_isOpen`: at an inverse
-  speed tending to `0`, the large deviation lower bound on open sets passes to exponentially
-  equivalent families, for any rate function.
-* `TauCeti.Probability.ExponentiallyEquivalent.limsup_coe_mul_log_map_le_of_isClosed`: at an inverse
-  speed tending to `0`, the large deviation upper bound on closed sets passes to exponentially
-  equivalent families, for a good rate function.
-* `TauCeti.Probability.HasLDP.of_exponentiallyEquivalent`: at an inverse speed tending to `0`, a
-  large deviation principle with a good rate function passes to exponentially equivalent families.
+* {forward}`TauCeti.Probability.ExponentiallyEquivalent.refl`,
+  {forward}`TauCeti.Probability.ExponentiallyEquivalent.symm` and
+  {forward}`TauCeti.Probability.ExponentiallyEquivalent.trans`: exponential equivalence is reflexive
+  at an eventually positive inverse speed, symmetric, and transitive at an eventually bounded
+  inverse speed.
+* {forward}`TauCeti.Probability.ExponentiallyEquivalent.eventually_pos`: the inverse speed of an
+  exponential equivalence is eventually positive.
+* {forward}`TauCeti.Probability.ExponentiallyEquivalent.congr`: exponential equivalence passes to
+  almost surely equal versions of the random variables.
+* {forward}`TauCeti.Probability.ExponentiallyEquivalent.le_liminf_coe_mul_log_map_of_isOpen`: at an
+  inverse speed tending to $`0`, the large deviation lower bound on open sets passes to
+  exponentially equivalent families, for any rate function.
+* {forward}`TauCeti.Probability.ExponentiallyEquivalent.limsup_coe_mul_log_map_le_of_isClosed`: at
+  an inverse speed tending to $`0`, the large deviation upper bound on closed sets passes to
+  exponentially equivalent families, for a good rate function.
+* {forward}`TauCeti.Probability.HasLDP.of_exponentiallyEquivalent`: at an inverse speed tending to
+  $`0`, a large deviation principle with a good rate function passes to exponentially equivalent
+  families.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), Definition 4.2.10 and Theorem 4.2.13.
 -/
 
@@ -68,11 +72,12 @@ namespace TauCeti.Probability
 
 variable {ι X : Type*} [PseudoEMetricSpace X] {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
 
-/-- The families `Z i` and `Z' i` of random variables on `(Ω i, P i)` are *exponentially
-equivalent* at inverse speed `ε` along `l`: for every `δ > 0`, the probability that `Z i` and `Z' i`
-are more than `δ` apart has limsup rate `⊥`. This relation is symmetric; it is reflexive at an
-eventually positive inverse speed and transitive at an eventually bounded inverse speed, see
-`ExponentiallyEquivalent.refl` and `ExponentiallyEquivalent.trans`. -/
+/-- The families $`Z(i)` and $`Z'(i)` of random variables on $`(\Omega i, P i)` are *exponentially
+equivalent* at inverse speed {lean}`ε` along {lean}`l`: for every $`\delta > 0`, the probability
+that $`Z(i)` and $`Z'(i)` are more than $`\delta` apart has limsup rate {lean}`(⊥ : EReal)`. This
+relation is symmetric; it is reflexive at an eventually positive inverse speed and transitive at an
+eventually bounded inverse speed, see {forward}`ExponentiallyEquivalent.refl` and
+{forward}`ExponentiallyEquivalent.trans`. -/
 def ExponentiallyEquivalent (l : Filter ι) (ε : ι → ℝ≥0) (P : ∀ i, Measure (Ω i))
     (Z Z' : ∀ i, Ω i → X) : Prop :=
   ∀ δ : ℝ, 0 < δ → limsup (fun i => ((ε i : ℝ) : EReal) *
@@ -80,7 +85,7 @@ def ExponentiallyEquivalent (l : Filter ι) (ε : ι → ℝ≥0) (P : ∀ i, Me
 
 variable {l : Filter ι} {ε : ι → ℝ≥0} {P : ∀ i, Measure (Ω i)} {Z Z' : ∀ i, Ω i → X}
 
-/-- Unfolding of `ExponentiallyEquivalent`. -/
+/-- Unfolding of {name}`ExponentiallyEquivalent`. -/
 theorem exponentiallyEquivalent_iff : ExponentiallyEquivalent l ε P Z Z' ↔
     ∀ δ : ℝ, 0 < δ → limsup (fun i => ((ε i : ℝ) : EReal) *
       ENNReal.log (P i {ω | ENNReal.ofReal δ < edist (Z i ω) (Z' i ω)})) l = ⊥ :=
@@ -93,14 +98,15 @@ theorem ExponentiallyEquivalent.symm (h : ExponentiallyEquivalent l ε P Z Z') :
   simpa only [edist_comm] using h δ hδ
 
 /-- Exponential equivalence forces the inverse speed to be eventually positive: at a zero inverse
-speed the probability that the two families are apart would have rate `0` instead of `⊥`. -/
+speed the probability that the two families are apart would have rate $`0` instead of
+{lean}`(⊥ : EReal)`. -/
 theorem ExponentiallyEquivalent.eventually_pos (h : ExponentiallyEquivalent l ε P Z Z') :
     ∀ᶠ i in l, 0 < ε i :=
   ENNReal.eventually_pos_of_limsup_coe_mul_log_lt_zero ((h 1 one_pos).trans_lt EReal.bot_lt_zero)
 
-/-- Exponential equivalence depends on the random variables only almost surely and eventually
-along `l`: it passes to families `W` and `W'` with `Z i = W i` and `Z' i = W' i` almost everywhere
-for eventually all `i`. -/
+/-- Exponential equivalence depends on the random variables only almost surely and eventually along
+{lean}`l`: it passes to families {lean}`W` and {lean}`W'` with $`Z(i) = W(i)` and $`Z'(i) = W'(i)`
+almost everywhere for eventually all $`i`. -/
 theorem ExponentiallyEquivalent.congr {W W' : ∀ i, Ω i → X}
     (h : ExponentiallyEquivalent l ε P Z Z') (hW : ∀ᶠ i in l, Z i =ᵐ[P i] W i)
     (hW' : ∀ᶠ i in l, Z' i =ᵐ[P i] W' i) : ExponentiallyEquivalent l ε P W W' := by
@@ -130,7 +136,7 @@ theorem ExponentiallyEquivalent.trans {Z'' : ∀ i, Ω i → X} (h : Exponential
   exact le_bot_iff.1 ((ENNReal.limsup_coe_mul_log_mono (.of_forall hsub)).trans_eq
     (ENNReal.limsup_coe_mul_log_add_eq_bot hε (h _ (half_pos hδ)) (h' _ (half_pos hδ))))
 
-/-- Random variables that, eventually along `l`, are almost surely within every positive
+/-- Random variables that, eventually along {lean}`l`, are almost surely within every positive
 distance of each other are exponentially equivalent at an eventually positive inverse speed. -/
 theorem ExponentiallyEquivalent.of_eventually_ae_edist_le
     (h : ∀ δ : ℝ, 0 < δ → ∀ᶠ i in l, ∀ᵐ ω ∂(P i), edist (Z i ω) (Z' i ω) ≤ ENNReal.ofReal δ)
@@ -197,9 +203,10 @@ private theorem ExponentiallyEquivalent.neg_le_liminf_coe_mul_log_map
         (fun i => P i {ω | ENNReal.ofReal ρ < edist (Z i ω) (Z' i ω)}) hε
       rwa [he _ hρ, max_bot_right] at this
 
-/-- **Transfer of the lower bound.** At an inverse speed tending to `0`, the large deviation lower
-bound on open sets passes from the laws of `Z i` to the laws of every exponentially equivalent
-family `Z' i`, with the same function `I`. No goodness or semicontinuity of `I` is needed. -/
+/-- *Transfer of the lower bound.* At an inverse speed tending to $`0`, the large deviation lower
+bound on open sets passes from the laws of $`Z(i)` to the laws of every exponentially equivalent
+family $`Z'(i)`, with the same function {lean}`I`. No goodness or semicontinuity of {lean}`I` is
+needed. -/
 theorem ExponentiallyEquivalent.le_liminf_coe_mul_log_map_of_isOpen
     (he : ExponentiallyEquivalent l ε P Z Z')
     (hZ : ∀ᶠ i in l, AEMeasurable (Z i) (P i))
@@ -213,9 +220,9 @@ theorem ExponentiallyEquivalent.le_liminf_coe_mul_log_map_of_isOpen
   TauCeti.EReal.neg_coe_ennreal_biInf_le_iff.2 fun _ hx =>
     he.neg_le_liminf_coe_mul_log_map hZ hZ' hε hlower hG hx
 
-/-- **Transfer of the upper bound.** At an inverse speed tending to `0`, the large deviation upper
-bound on closed sets passes from the laws of `Z i` to the laws of every exponentially equivalent
-family `Z' i`, with the same good rate function `I`. -/
+/-- *Transfer of the upper bound.* At an inverse speed tending to $`0`, the large deviation upper
+bound on closed sets passes from the laws of $`Z(i)` to the laws of every exponentially equivalent
+family $`Z'(i)`, with the same good rate function {lean}`I`. -/
 theorem ExponentiallyEquivalent.limsup_coe_mul_log_map_le_of_isClosed
     (he : ExponentiallyEquivalent l ε P Z Z') (hZ : ∀ᶠ i in l, AEMeasurable (Z i) (P i))
     (hZ' : ∀ᶠ i in l, AEMeasurable (Z' i) (P i)) (hε : Tendsto ε l (𝓝 0))
@@ -249,9 +256,9 @@ theorem ExponentiallyEquivalent.limsup_coe_mul_log_map_le_of_isClosed
     _ ≤ -((⨅ x ∈ cthickening δ F, I x : ℝ≥0∞) : EReal) := hupper _ isClosed_cthickening
     _ < c := hδc
 
-/-- **Exponential equivalence.** If the laws of `Z i` satisfy a large deviation principle with a
-good rate function at an inverse speed tending to `0`, then so do the laws of every exponentially
-equivalent family `Z' i`, with the same rate function. -/
+/-- *Exponential equivalence.* If the laws of $`Z(i)` satisfy a large deviation principle with a
+good rate function at an inverse speed tending to $`0`, then so do the laws of every exponentially
+equivalent family $`Z'(i)`, with the same rate function. -/
 theorem HasLDP.of_exponentiallyEquivalent (h : HasLDP l ε (fun i => (P i).map (Z i)) I)
     (hI : IsGoodRateFunction I) (hZ : ∀ᶠ i in l, AEMeasurable (Z i) (P i))
     (hZ' : ∀ᶠ i in l, AEMeasurable (Z' i) (P i)) (he : ExponentiallyEquivalent l ε P Z Z')

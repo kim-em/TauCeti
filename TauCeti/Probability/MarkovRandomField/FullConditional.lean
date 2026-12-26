@@ -9,49 +9,59 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.MeasureTheory.Integral.Lebesgue.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full conditionals and the positivity condition
 
-The sites form a type `S` and the state space at site `i` is a measurable space `E i` with a
-reference measure `ρ i`; a configuration is `x : ∀ i, E i`, and a law is given by a density
-`π : (∀ i, E i) → ℝ≥0`, not necessarily normalized. Following Besag, full conditionals are
-computed pointwise from the density:
+The sites form a type $`S` and the state space at site $`i` is a measurable space $`E(i)` with a
+reference measure $`\rho i`; a configuration is $`x \in \prod_{i} E(i)`, and a law is given by a
+density $`\pi : \prod_{i} E(i) \to \mathbb{R}_{\ge 0}`, not necessarily normalized. Following Besag,
+full conditionals are computed pointwise from the density:
 
-* `TauCeti.siteNormalizer ρ π i x = ∫⁻ z, π (x with x_i := z) ∂ρ i`;
-* `TauCeti.fullConditional ρ π i x y = π (x with x_i := y) / siteNormalizer ρ π i x`,
+* {forward}`TauCeti.siteNormalizer`:
+  $`\operatorname{siteNormalizer}(\rho, \pi, i, x) = \int \pi(x \text{ with } x_i := z) \, d\rho_i(z)`;
+* {forward}`TauCeti.fullConditional`:
+  $`\operatorname{fullConditional}(\rho, \pi, i, x, y) = \pi(x \text{ with } x_i := y) / \operatorname{siteNormalizer}(\rho, \pi, i, x)`,
 
-both in `ℝ≥0∞` and independent of `x i`. Where the normalizer is `0` or `∞` the full conditional
-is the junk value of the division. `TauCeti.marginalMass π i a` is the total mass `∑'` of the
-configurations with `x i = a`, and
-`TauCeti.SatisfiesPositivity π` says that every configuration whose coordinates all have
-positive marginal mass has positive mass (Besag, §2, p. 195; Gaetan and Guyon, (2.9), p. 66).
+both in $`\mathbb{R}\ge0\infty` and independent of $`x(i)`. Where the normalizer is $`0` or
+$`\infty` the full conditional is the junk value of the division.
+{forward_lean}`TauCeti.marginalMass π i a` is the total mass {name}`tsum` of the configurations with
+$`x(i) = a`, and {forward_lean}`TauCeti.SatisfiesPositivity π` says that every configuration whose
+coordinates all have positive marginal mass has positive mass (Besag, §2, p. 195; Gaetan and Guyon,
+(2.9), p. 66).
 
 ## Main results
 
-* `TauCeti.lintegral_fullConditional`: where the normalizer is nonzero and finite, the full
-  conditional is a probability density with respect to `ρ i`.
-* `TauCeti.fullConditional_div_fullConditional`: where the normalizer is nonzero and finite,
-  ratios of full conditionals are ratios of the density.
-* `TauCeti.fullConditional_smul`: full conditionals do not change when the density is multiplied
-  by a nonzero constant.
-* `TauCeti.satisfiesPositivity_of_ne_zero`: a positive density satisfies the positivity
+* {forward}`TauCeti.lintegral_fullConditional`: where the normalizer is nonzero and finite, the full
+  conditional is a probability density with respect to $`\rho i`.
+* {forward}`TauCeti.fullConditional_div_fullConditional`: where the normalizer is nonzero and
+  finite, ratios of full conditionals are ratios of the density.
+* {forward}`TauCeti.fullConditional_smul`: full conditionals do not change when the density is
+  multiplied by a nonzero constant.
+* {forward}`TauCeti.satisfiesPositivity_of_ne_zero`: a positive density satisfies the positivity
   condition.
-* `TauCeti.mul_eq_mul_of_fullConditional_eq`: two densities with the same full conditional at
-  `(i, x)`, the normalizer of the first being nonzero and finite there, are proportional on the
-  configurations that differ from `x` only at `i`.
-* `TauCeti.apply_update_ne_zero_of_fullConditional_eq`: equal full conditionals on two fibres
-  transport nonvanishing density at a common site value, assuming the first normalizer is finite.
+* {forward}`TauCeti.mul_eq_mul_of_fullConditional_eq`: two densities with the same full conditional
+  at $`(i, x)`, the normalizer of the first being nonzero and finite there, are proportional on the
+  configurations that differ from $`x` only at $`i`.
+* {forward}`TauCeti.apply_update_ne_zero_of_fullConditional_eq`: equal full conditionals on two
+  fibres transport nonvanishing density at a common site value, assuming the first normalizer is
+  finite.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010.
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010.
 
-The definitions follow `MSSS/Lattice/MarkovField.lean` of https://github.com/bjbraams/lean-MSSS
-(`fullConditional`, `marginal`, `SatisfiesPositivity`), recast for densities against a product
-of reference measures with values in `ℝ≥0∞`.
+The definitions follow
+[MSSS/Lattice/MarkovField.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Lattice/MarkovField.lean)
+of https://github.com/bjbraams/lean-MSSS
+({forward (full := TauCeti.fullConditional)}`fullConditional`, marginal,
+{forward (full := TauCeti.SatisfiesPositivity)}`SatisfiesPositivity`), recast for densities against
+a product of reference measures with values in $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -69,15 +79,16 @@ section FullConditional
 
 variable [DecidableEq S] [∀ i, MeasurableSpace (E i)]
 
-/-- The normalizer `∫ π(x with x_i := z) dρ_i(z)` of the full conditional at site `i` and
-configuration `x`; it does not depend on `x i`. -/
+/-- The normalizer $`\int \pi(x \text{ with } x_i := z) \, d\rho_i(z)` of the full conditional at
+site {lean}`i` and configuration {lean}`x`; it does not depend on {lean}`x i`. -/
 def siteNormalizer (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0) (i : S) (x : ∀ i, E i) :
     ℝ≥0∞ :=
   ∫⁻ z, (π (Function.update x i z) : ℝ≥0∞) ∂ρ i
 
-/-- The full conditional density `π_i(y ∣ x_{-i}) = π(x with x_i := y) / siteNormalizer ρ π i x`
-with respect to `ρ i`. Where the normalizer is `0` or `∞` it is the junk value of the division
-in `ℝ≥0∞`. -/
+/-- The full conditional density
+$`\pi_i(y \mid x_{-i}) = \pi(x \text{ with } x_i := y) / \operatorname{siteNormalizer}(\rho, \pi, i, x)`
+with respect to {lean}`ρ i`. Where the normalizer is $`0` or $`\infty` it is the junk value of the
+division in $`\mathbb{R}\ge0\infty`. -/
 def fullConditional (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0) (i : S) (x : ∀ i, E i)
     (y : E i) : ℝ≥0∞ :=
   π (Function.update x i y) / siteNormalizer ρ π i x
@@ -94,20 +105,21 @@ theorem fullConditional_def (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → �
     fullConditional ρ π i x y = π (Function.update x i y) / siteNormalizer ρ π i x :=
   (rfl)
 
-/-- The normalizer at site `i` does not depend on the coordinate at `i`. -/
+/-- The normalizer at site {lean}`i` does not depend on the coordinate at {lean}`i`. -/
 @[simp]
 theorem siteNormalizer_update (a : E i) :
     siteNormalizer ρ π i (Function.update x i a) = siteNormalizer ρ π i x := by
   simp [siteNormalizer_def]
 
-/-- The full conditional at site `i` does not depend on the coordinate at `i`. -/
+/-- The full conditional at site {lean}`i` does not depend on the coordinate at {lean}`i`. -/
 @[simp]
 theorem fullConditional_update (a : E i) :
     fullConditional ρ π i (Function.update x i a) = fullConditional ρ π i x := by
   funext y
   simp [fullConditional_def]
 
-/-- With counting measures the normalizer is the sum of `π` over the values at site `i`. -/
+/-- With counting measures the normalizer is the sum of {lean}`π` over the values at site {lean}`i`.
+-/
 theorem siteNormalizer_count [∀ i, MeasurableSingletonClass (E i)] :
     siteNormalizer (fun _ ↦ Measure.count) π i x =
       ∑' z : E i, (π (Function.update x i z) : ℝ≥0∞) :=
@@ -167,7 +179,7 @@ theorem fullConditional_congr {x' : ∀ i, E i}
   funext y
   rw [fullConditional_def, fullConditional_def, siteNormalizer_congr h, h y]
 
-/-- Where the normalizer is nonzero and finite, the full conditional integrates to `1`. -/
+/-- Where the normalizer is nonzero and finite, the full conditional integrates to $`1`. -/
 theorem lintegral_fullConditional (h0 : siteNormalizer ρ π i x ≠ 0)
     (htop : siteNormalizer ρ π i x ≠ ∞) :
     ∫⁻ y, fullConditional ρ π i x y ∂ρ i = 1 := by
@@ -176,7 +188,7 @@ theorem lintegral_fullConditional (h0 : siteNormalizer ρ π i x ≠ 0)
     ENNReal.mul_inv_cancel h0 htop]
 
 /-- Where the normalizer is nonzero and finite, the full conditional is the density of a
-probability measure with respect to `ρ i`. -/
+probability measure with respect to {lean}`ρ i`. -/
 theorem isProbabilityMeasure_withDensity_fullConditional (h0 : siteNormalizer ρ π i x ≠ 0)
     (htop : siteNormalizer ρ π i x ≠ ∞) :
     IsProbabilityMeasure ((ρ i).withDensity (fullConditional ρ π i x)) :=
@@ -199,10 +211,11 @@ theorem fullConditional_smul {c : ℝ≥0} (hc : c ≠ 0) :
     ENNReal.coe_mul]
   exact ENNReal.mul_div_mul_left _ _ (ENNReal.coe_ne_zero.mpr hc) ENNReal.coe_ne_top
 
-/-- **Equal full conditionals give proportional densities on a fibre.** If `π` and `π'` have the
-same full conditional at site `i` and configuration `x`, and the normalizer of `π` there is
-nonzero and finite, then `π' (x with x_i := a) * π x = π (x with x_i := a) * π' x` for every
-`a`. -/
+/-- *Equal full conditionals give proportional densities on a fibre.* If {lean}`π` and {lean}`π'`
+have the same full conditional at site {lean}`i` and configuration {lean}`x`, and the normalizer of
+{lean}`π` there is nonzero and finite, then
+$`\pi'(x \text{ with } x_i := a) \cdot \pi(x) = \pi(x \text{ with } x_i := a) \cdot \pi'(x)` for
+every {lean}`a`. -/
 theorem mul_eq_mul_of_fullConditional_eq (h0 : siteNormalizer ρ π i x ≠ 0)
     (htop : siteNormalizer ρ π i x ≠ ∞) (h : fullConditional ρ π i x = fullConditional ρ π' i x)
     (a : E i) : π' (Function.update x i a) * π x = π (Function.update x i a) * π' x := by
@@ -237,9 +250,9 @@ theorem mul_eq_mul_of_fullConditional_eq (h0 : siteNormalizer ρ π i x ≠ 0)
   simp only [div_eq_mul_inv]
   ring
 
-/-- If `π` on the fibre through `x` and `π'` on the fibre through `x'` have the same full
-conditional at site `i`, and the first normalizer is finite, then nonvanishing of `π` at a site
-value `y` implies nonvanishing of `π'` at the same site value. -/
+/-- If {lean}`π` on the fibre through {lean}`x` and {lean}`π'` on the fibre through {lean}`x'` have
+the same full conditional at site {lean}`i`, and the first normalizer is finite, then nonvanishing
+of {lean}`π` at a site value {lean}`y` implies nonvanishing of {lean}`π'` at the same site value. -/
 theorem apply_update_ne_zero_of_fullConditional_eq {x' : ∀ i, E i}
     (htop : siteNormalizer ρ π i x ≠ ∞)
     (h : fullConditional ρ π i x = fullConditional ρ π' i x') {y : E i}
@@ -254,12 +267,12 @@ end FullConditional
 
 section Positivity
 
-/-- The marginal mass `π(x_i = a) = ∑' x with x i = a, π x` of a law. -/
+/-- The marginal mass $`\pi(x_i = a) = \sum'_{x,\ x(i) = a} \pi(x)` of a law. -/
 def marginalMass (π : (∀ i, E i) → ℝ≥0) (i : S) (a : E i) : ℝ≥0∞ :=
   ∑' x : {x : ∀ i, E i // x i = a}, (π x : ℝ≥0∞)
 
-/-- The **positivity condition**: every configuration whose coordinates all have positive
-marginal mass has positive mass, that is, the support of `π` is the product of the supports of
+/-- The *positivity condition*: every configuration whose coordinates all have positive
+marginal mass has positive mass, that is, the support of {lean}`π` is the product of the supports of
 its marginals. -/
 def SatisfiesPositivity (π : (∀ i, E i) → ℝ≥0) : Prop :=
   ∀ x, (∀ i, marginalMass π i (x i) ≠ 0) → π x ≠ 0
@@ -283,8 +296,8 @@ theorem marginalMass_ne_zero {x : ∀ i, E i} (hx : π x ≠ 0) (i : S) :
     marginalMass π i (x i) ≠ 0 :=
   ((ENNReal.coe_ne_zero.mpr hx).bot_lt.trans_le (coe_le_marginalMass x i)).ne'
 
-/-- The marginal mass `π(x_i = a)` vanishes exactly when every configuration `x` with
-`x i = a` has mass zero. -/
+/-- The marginal mass $`\pi(x_i = a)` vanishes exactly when every configuration $`x` with
+$`x(i) = a` has mass zero. -/
 theorem marginalMass_eq_zero_iff {i : S} {a : E i} :
     marginalMass π i a = 0 ↔ ∀ x : ∀ i, E i, x i = a → π x = 0 := by
   simp [marginalMass_def]

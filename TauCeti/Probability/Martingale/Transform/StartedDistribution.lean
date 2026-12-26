@@ -10,49 +10,55 @@ import TauCeti.MeasureTheory.Measure.Restrict.Exhaustion
 public import TauCeti.Probability.Martingale.OnCover
 public import TauCeti.Probability.Process.RunningMax
 import TauCeti.Probability.Martingale.OnCover.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing a weak bound for martingale transforms
 
-Let `ℱ` be a σ-finite filtration indexed by `ℤ`, let `v j : Ω → E →L[𝕜] Y` be operator-valued
-coefficients, and let `0 < q < ∞`. Suppose the martingale transforms
-`∑_{a < j ≤ b} v j (g j - g (j - 1))` of finite tests `g`, martingales on a cover
-(`TauCeti.MartingaleOnCover`) that vanish up to time `a`, are constant from time `b` on and have
-`g b ∈ L^q`, satisfy the weak-type bound from `H^q` to `L^{q, ∞}`
+Let $`\mathcal{F}` be a σ-finite filtration indexed by $`\mathbb{Z}`, let $`v j`, functions on
+$`\Omega` with values in the continuous $`\Bbbk`-linear maps from $`E` to $`Y`, be operator-valued
+coefficients, and let $`0 < q < \infty`. Suppose the martingale transforms
+$`\sum_{a < j \le b} v j (g j - g (j - 1))` of finite tests $`g`, martingales on a cover
+({name}`TauCeti.MartingaleOnCover`) that vanish up to time $`a`, are constant from time $`b` on and
+have $`g b \in L^q`, satisfy the weak-type bound from $`H^q` to $`L^{q, \infty}`
 
-`‖∑_{a < j ≤ b} v j (g j - g (j - 1))‖_{q, ∞} ≤ K ‖g★‖_q`,
+$`\|\sum_{a < j \le b} v j (g j - g (j - 1))\|_{q, \infty} \le K \|g^{\star}\|_q`,
 
-where `g★ = sup_{j ≤ b} ‖g j‖` is the running maximum (`TauCeti.runningMax`) and `‖·‖_{q, ∞}` is
-the weak `L^q` gauge `TauCeti.eLorentzNorm · q ∞`.
+where $`g^{\star} = \sup_{j \le b} \|g j\|` is the running maximum ({name}`TauCeti.runningMax`) and
+$`\|\cdot\|_{q, \infty}` is the weak $`L^q` gauge {name}`TauCeti.eLorentzNorm` with exponents $`q`
+and $`\infty`.
 
-Then, for every martingale on a cover `f`, all times `k ≤ b`, every `ℱ k`-measurable set `A` and
-every `α ≠ 0`, the transform of the differences of `f` on `(k, b]` exceeds `α ‖f b - f k‖_∞` on at
-most the fraction `(K / α) ^ q` of `A`
-(`TauCeti.MartingaleOnCover.measure_inter_lt_eNorm_sum_le`):
+Then, for every martingale on a cover $`f`, all times $`k \le b`, every $`\mathcal{F} k`-measurable
+set $`A` and every $`\alpha \ne 0`, the transform of the differences of $`f` on $`(k, b]` exceeds
+$`\alpha \|f b - f k\|_{\infty}` on at most the fraction $`(K / \alpha)^q` of $`A`
+({forward}`TauCeti.MartingaleOnCover.measure_inter_lt_eNorm_sum_le`):
 
-`μ (A ∩ {α ‖f b - f k‖_∞ < ‖∑_{k < j ≤ b} v j (f j - f (j - 1))‖}) ≤ (K / α) ^ q μ(A)`.
+$`\mu(A \cap \{\alpha \|f b - f k\|_{\infty} < \|\sum_{k < j \le b} v j (f j - f (j - 1))\|\}) \le (K / \alpha)^q \mu(A)`.
 
-For `A` of finite measure this is the defining inequality of a **started distribution bound**
-with constants `α` and `η = (K / α) ^ q` (`TauCeti.StartedDistributionBound`,
-`TauCeti.startedDistributionBound_of_eLorentzNorm_le`). This is the form in which a weak-type bound
-for a martingale transform enters Burkholder's good-λ method, which compares the maximal function
-of the transform with that of the martingale.
+For $`A` of finite measure this is the defining inequality of a *started distribution bound* with
+constants $`\alpha` and $`\eta = (K / \alpha)^q` ({forward}`TauCeti.StartedDistributionBound`,
+{forward}`TauCeti.startedDistributionBound_of_eLorentzNorm_le`). This is the form in which a
+weak-type bound for a martingale transform enters Burkholder's good-λ method, which compares the
+maximal function of the transform with that of the martingale.
 
 ## Implementation notes
 
-The proof tests the weak bound on the martingale started at time `k` on `A` and stopped at
-time `b`, namely `1_A (f (min n b) - f (min n k))`, a difference of two stopped processes. Its
-transform is `1_A` times the transform of `f` on `(k, b]`, and by conditional contraction its
-running maximum is at most `‖f b - f k‖_∞` on `A` and vanishes off `A`. Chebyshev's inequality for
-weak `L^q` then gives the bound for `A` of finite measure, and an exhaustion of `A` by
-`ℱ k`-measurable sets of finite measure removes that restriction. No measurability of the
-coefficients is needed: the identity between the two transforms holds pointwise.
+The proof tests the weak bound on the martingale started at time $`k` on $`A` and stopped at time
+$`b`, namely $`1_A (f(\min(n, b)) - f(\min(n, k)))`, a difference of two stopped processes. Its
+transform is $`1_A` times the transform of $`f` on $`(k, b]`, and by conditional contraction its
+running maximum is at most $`\|f b - f k\|_{\infty}` on $`A` and vanishes off $`A`. Chebyshev's
+inequality for weak $`L^q` then gives the bound for $`A` of finite measure, and an exhaustion of
+$`A` by $`\mathcal{F} k`-measurable sets of finite measure removes that restriction. No
+measurability of the coefficients is needed: the identity between the two transforms holds
+pointwise.
 
 ## References
 
-* D. L. Burkholder, *Distribution function inequalities for martingales*, Ann. Probab. 1 (1973),
+* D. L. Burkholder, _Distribution function inequalities for martingales_, Ann. Probab. 1 (1973),
   19–42.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.5, pp. 229–235.
 -/
 
@@ -72,11 +78,11 @@ section StartedDistributionBound
 omit [CompleteSpace E]
 
 variable (μ ℱ) in
-/-- The coefficients `v` satisfy a **started distribution bound** with constants `α` and `η` if,
-for every martingale on a cover `f`, all times `k ≤ b` and every `ℱ k`-measurable set `A` of
-finite measure, the points of `A` at which the transform of the differences of `f` on `(k, b]`,
-`∑_{k < j ≤ b} v j (f j - f (j - 1))`, exceeds `α ‖f b - f k‖_∞` form a set of measure at most
-`η μ(A)`. -/
+/-- The coefficients {lean}`v` satisfy a *started distribution bound* with constants {lean}`α` and
+{lean}`η` if, for every martingale on a cover $`f`, all times $`k \le b` and every
+$`\mathcal{F} k`-measurable set $`A` of finite measure, the points of $`A` at which the transform of
+the differences of $`f` on $`(k, b]`, $`\sum_{k < j \le b} v j (f j - f (j - 1))`, exceeds
+$`\alpha \|f b - f k\|_{\infty}` form a set of measure at most $`\eta \mu(A)`. -/
 def StartedDistributionBound (v : ℤ → Ω → E →L[𝕜] Y) (α η : ℝ≥0∞) : Prop :=
   ∀ ⦃k b : ℤ⦄, k ≤ b → ∀ ⦃f : ℤ → Ω → E⦄, MartingaleOnCover f ℱ μ →
     ∀ ⦃A : Set Ω⦄, MeasurableSet[ℱ k] A → μ A < ∞ →
@@ -106,8 +112,8 @@ end StartedDistributionBound
 namespace MartingaleOnCover
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
-/-- The transform on `(k, b]` of `f` started at time `k` on `A` and stopped at time `b` is `1_A`
-times the transform of `f` on `(k, b]`. -/
+/-- The transform on $`(k, b]` of {lean}`f` started at time {lean}`k` on {lean}`A` and stopped at
+time {lean}`b` is $`1_A` times the transform of {lean}`f` on $`(k, b]`. -/
 theorem sum_indicator_sub_min (v : ℤ → Ω → E →L[𝕜] Y) (f : ℤ → Ω → E) (k b : ℤ)
     (A : Set Ω) :
     (fun ω ↦ ∑ j ∈ Ioc k b, v j ω (A.indicator (f (min j b) - f (min j k)) ω -
@@ -125,8 +131,9 @@ theorem sum_indicator_sub_min (v : ℤ → Ω → E →L[𝕜] Y) (f : ℤ → �
 
 variable [SigmaFiniteFiltration μ ℱ]
 
-/-- On a σ-finite filtration, every level of `f` started at time `k` on `A` and stopped at time
-`b` is almost everywhere bounded by `‖f b - f k‖_∞`, by conditional contraction at `p = ∞`. -/
+/-- On a σ-finite filtration, every level of {lean}`f` started at time {lean}`k` on {lean}`A` and
+stopped at time {lean}`b` is almost everywhere bounded by $`\|f b - f k\|_{\infty}`, by conditional
+contraction at $`p = \infty`. -/
 private theorem ae_eNorm_indicator_sub_min_le {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ)
     {k b : ℤ} (hkb : k ≤ b) {A : Set Ω} (hA : MeasurableSet[ℱ k] A) :
     ∀ᵐ ω ∂μ, ∀ n, ‖A.indicator (f (min n b) - f (min n k)) ω‖ₑ ≤ eLpNorm (f b - f k) ∞ μ := by
@@ -138,9 +145,10 @@ private theorem ae_eNorm_indicator_sub_min_le {f : ℤ → Ω → E} (hf : Marti
       (hf.indicator_sub_min hkb hA).eLpNorm_le (min_le_right n b) (p := ∞) le_top
   exact hle.trans (eLpNorm_indicator_le _ (ℱ.le k _ hA).nullMeasurableSet)
 
-/-- On a σ-finite filtration, the running maximum up to time `b` of `f` started at time `k` on `A`
-and stopped at time `b` has `L^q` norm at most `‖f b - f k‖_∞ μ(A) ^ (1 / q)`: it is at most
-`‖f b - f k‖_∞` on `A` and vanishes off `A`. -/
+/-- On a σ-finite filtration, the running maximum up to time {lean}`b` of {lean}`f` started at time
+{lean}`k` on {lean}`A` and stopped at time {lean}`b` has $`L^q` norm at most
+$`\|f b - f k\|_{\infty} \mu(A)^{1 / q}`: it is at most $`\|f b - f k\|_{\infty}` on {lean}`A` and
+vanishes off {lean}`A`. -/
 private theorem eLpNorm_runningMax_indicator_sub_min_le {f : ℤ → Ω → E}
     (hf : MartingaleOnCover f ℱ μ) {k b : ℤ} (hkb : k ≤ b) {A : Set Ω}
     (hA : MeasurableSet[ℱ k] A) {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞) :
@@ -160,7 +168,7 @@ private theorem eLpNorm_runningMax_indicator_sub_min_le {f : ℤ → Ω → E}
     _ = M * μ A ^ (1 / q.toReal) := by
           rw [eLpNorm_indicator_const (ℱ.le k _ hA).nullMeasurableSet hq0 hq, eNorm_eq_self]
 
-/-- The localized estimate for a set `A` of finite measure. -/
+/-- The localized estimate for a set {lean}`A` of finite measure. -/
 private theorem measure_inter_lt_eNorm_sum_le_of_lt_top {v : ℤ → Ω → E →L[𝕜] Y}
     {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞) {K : ℝ≥0∞}
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃g : ℤ → Ω → E⦄, MartingaleOnCover g ℱ μ →
@@ -223,13 +231,15 @@ private theorem measure_inter_lt_eNorm_sum_le_of_lt_top {v : ℤ → Ω → E �
     _ = (K / α) ^ q.toReal * μ A := by
         rw [ENNReal.mul_rpow_of_nonneg _ _ hq'.le, one_div, ENNReal.rpow_inv_rpow hq'.ne']
 
-/-- **Localizing a weak bound for martingale transforms.** Let `0 < q < ∞` and suppose that the
-transforms `∑_{a < j ≤ b} v j (g j - g (j - 1))` of all martingales on a cover `g` that vanish up to
-time `a`, are constant from time `b` on and have `g b ∈ L^q` satisfy the weak-type bound
-`‖∑_{a < j ≤ b} v j (g j - g (j - 1))‖_{q, ∞} ≤ K ‖g★‖_q`, where `g★` is the running maximum up to
-time `b`. Then for every martingale on a cover `f`, all times `k ≤ b`, every `ℱ k`-measurable set
-`A` and every `α ≠ 0`, the transform of the differences of `f` on `(k, b]` exceeds
-`α ‖f b - f k‖_∞` on a part of `A` of measure at most `(K / α) ^ q μ(A)`. -/
+/-- *Localizing a weak bound for martingale transforms.* Let $`0 < q < \infty` and suppose that the
+transforms $`\sum_{a < j \le b} v j (g j - g (j - 1))` of all martingales on a cover $`g` that
+vanish up to time $`a`, are constant from time {lean}`b` on and have $`g b \in L^q` satisfy the
+weak-type bound $`\|\sum_{a < j \le b} v j (g j - g (j - 1))\|_{q, \infty} \le K \|g^{\star}\|_q`,
+where $`g^{\star}` is the running maximum up to time {lean}`b`. Then for every martingale on a cover
+{lean}`f`, all times $`k \le b`, every {lean}`ℱ k`-measurable set {lean}`A` and every
+$`\alpha \ne 0`, the transform of the differences of {lean}`f` on $`(k, b]` exceeds
+$`\alpha \|f b - f k\|_{\infty}` on a part of {lean}`A` of measure at most $`(K / \alpha)^q \mu(A)`.
+-/
 theorem measure_inter_lt_eNorm_sum_le {v : ℤ → Ω → E →L[𝕜] Y} {q : ℝ≥0∞} (hq0 : q ≠ 0)
     (hq : q ≠ ∞) {K : ℝ≥0∞}
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃g : ℤ → Ω → E⦄, MartingaleOnCover g ℱ μ →
@@ -246,11 +256,13 @@ theorem measure_inter_lt_eNorm_sum_le {v : ℤ → Ω → E →L[𝕜] Y} {q : �
 
 end MartingaleOnCover
 
-/-- **A weak bound gives a started distribution bound.** Let `ℱ` be σ-finite, let `0 < q < ∞` and
-suppose that the transforms `∑_{a < j ≤ b} v j (g j - g (j - 1))` of all martingales on a cover `g`
-that vanish up to time `a`, are constant from time `b` on and have `g b ∈ L^q` satisfy the weak-type
-bound `‖∑_{a < j ≤ b} v j (g j - g (j - 1))‖_{q, ∞} ≤ K ‖g★‖_q`. Then for every `α ≠ 0` the
-coefficients `v` satisfy a started distribution bound with constants `α` and `(K / α) ^ q`. -/
+/-- *A weak bound gives a started distribution bound.* Let {lean}`ℱ` be σ-finite, let
+$`0 < q < \infty` and suppose that the transforms $`\sum_{a < j \le b} v j (g j - g (j - 1))` of all
+martingales on a cover $`g` that vanish up to time $`a`, are constant from time {lean}`b` on and
+have $`g b \in L^q` satisfy the weak-type bound
+$`\|\sum_{a < j \le b} v j (g j - g (j - 1))\|_{q, \infty} \le K \|g^{\star}\|_q`. Then for every
+$`\alpha \ne 0` the coefficients {lean}`v` satisfy a started distribution bound with constants
+{lean}`α` and $`(K / \alpha)^q`. -/
 theorem startedDistributionBound_of_eLorentzNorm_le [SigmaFiniteFiltration μ ℱ]
     {v : ℤ → Ω → E →L[𝕜] Y} {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞) {K : ℝ≥0∞}
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃g : ℤ → Ω → E⦄, MartingaleOnCover g ℱ μ →

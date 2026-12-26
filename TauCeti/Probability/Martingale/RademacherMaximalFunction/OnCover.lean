@@ -10,54 +10,57 @@ public import TauCeti.Probability.Martingale.RademacherMaximalFunction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.OnCover.SimpleApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The RMF property on general filtrations
 
-The predicate `TauCeti.RMFBound` tests the Rademacher maximal function `R_N f` only on martingales
-on finite probability spaces. This file shows that the same constant works for every martingale
-on a cover (`TauCeti.MartingaleOnCover`) indexed by `ℕ` whose levels up to the horizon lie in
-`Lᵖ`, `1 ≤ p < ∞`, on any measure space whose initial filtration level is σ-finite. The measure
-may be infinite and the terminal value need not be integrable.
+The predicate {name}`TauCeti.RMFBound` tests the Rademacher maximal function $`R_N f` only on
+martingales on finite probability spaces. This file shows that the same constant works for every
+martingale on a cover ({name}`TauCeti.MartingaleOnCover`) indexed by $`\mathbb{N}` whose levels up
+to the horizon lie in $`L^p`, $`1 \le p < \infty`, on any measure space whose initial filtration
+level is σ-finite. The measure may be infinite and the terminal value need not be integrable.
 
-Taking increasing horizons gives the formulation by the supremum over all times: for a
-martingale on a cover with levels in `Lᵖ`, `‖sup_N R_N f‖_p ≤ C sup_N ‖f_N‖_p`. For a two-sided
-path indexed by `ℤ`, taking increasing windows `[a, a + N]` gives the same bound for the supremum
-of the Rademacher maximal functions of all windows. Conversely, the two-sided bound for all
+Taking increasing horizons gives the formulation by the supremum over all times: for a martingale on
+a cover with levels in $`L^p`, $`\|\sup_N R_N f\|_p \le C \sup_N \|f_N\|_p`. For a two-sided path
+indexed by $`\mathbb{Z}`, taking increasing windows $`[a, a + N]` gives the same bound for the
+supremum of the Rademacher maximal functions of all windows. Conversely, the two-sided bound for all
 martingales on a cover restricts to the finite tests, so the two formulations of the RMF property
 have the same admissible constants.
 
 The proof of the extension has two steps, as for martingale type and cotype in
-`TauCeti.Probability.Martingale.TypeCotype.OnCover`.
+{module -checked}`TauCeti.Probability.Martingale.TypeCotype.OnCover`.
 
-* A martingale for a finite nonzero measure whose levels up to time `n` take finitely many values
-  factors, up to time `n`, through a martingale on a finite probability space
-  (`MeasureTheory.Martingale.exists_fin_probability_factor_of_finite_range`). The `Lᵖ` norms of
-  the terminal value and of the Rademacher maximal function change by the same constant factor.
-* A martingale on a cover with `Lᵖ` levels is approximated within `δ` in `Lᵖ` up to time `n` by a
-  finitely-valued martingale for the measure restricted to a set of finite measure
-  (`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt`). The `Lᵖ` norms of the
-  Rademacher maximal functions of the two processes differ by at most `(n + 1) δ`
-  (`TauCeti.eLpNorm_rademacherMaximalFunction_le_add`). Letting `δ → 0` gives the bound
-  (`TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_approx`).
+* A martingale for a finite nonzero measure whose levels up to time $`n` take finitely many values
+  factors, up to time $`n`, through a martingale on a finite probability space
+  ({name}`MeasureTheory.Martingale.exists_fin_probability_factor_of_finite_range`). The $`L^p` norms
+  of the terminal value and of the Rademacher maximal function change by the same constant factor.
+* A martingale on a cover with $`L^p` levels is approximated within $`\delta` in $`L^p` up to time
+  $`n` by a finitely-valued martingale for the measure restricted to a set of finite measure
+  ({name}`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt`). The $`L^p` norms of
+  the Rademacher maximal functions of the two processes differ by at most $`(n + 1) \delta`
+  ({name}`TauCeti.eLpNorm_rademacherMaximalFunction_le_add`). Letting $`\delta \to 0` gives the
+  bound ({name}`TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_approx`).
 
 ## Main results
 
-* `TauCeti.RMFBound.eLpNorm_le_of_finite_range`: an RMF bound tested on finite probability spaces
-  holds with the same constant for finitely-valued martingales on finite measure spaces.
-* `TauCeti.RMFBound.eLpNorm_le_of_martingaleOnCover`: an RMF bound tested on finite probability
-  spaces holds with the same constant for martingales on a cover with `Lᵖ` levels.
-* `TauCeti.RMFBound.eLpNorm_iSup_le_of_martingaleOnCover`: the bound for the supremum over all
-  horizons.
-* `TauCeti.RMFBound.eLpNorm_iSup_window_le_of_martingaleOnCover`: the bound for the supremum over
-  all windows of a two-sided path.
-* `TauCeti.rmfBound_iff_forall_martingaleOnCover_int`: the finite tests and the two-sided paths
-  have the same admissible constants.
+* {forward}`TauCeti.RMFBound.eLpNorm_le_of_finite_range`: an RMF bound tested on finite probability
+  spaces holds with the same constant for finitely-valued martingales on finite measure spaces.
+* {forward}`TauCeti.RMFBound.eLpNorm_le_of_martingaleOnCover`: an RMF bound tested on finite
+  probability spaces holds with the same constant for martingales on a cover with $`L^p` levels.
+* {forward}`TauCeti.RMFBound.eLpNorm_iSup_le_of_martingaleOnCover`: the bound for the supremum over
+  all horizons.
+* {forward}`TauCeti.RMFBound.eLpNorm_iSup_window_le_of_martingaleOnCover`: the bound for the
+  supremum over all windows of a two-sided path.
+* {forward}`TauCeti.rmfBound_iff_forall_martingaleOnCover_int`: the finite tests and the two-sided
+  paths have the same admissible constants.
 
 ## References
 
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.6, pp. 249–253.
 -/
 
@@ -99,9 +102,9 @@ theorem RMFBound.eLpNorm_le_of_finite_range (h : RMFBound 𝕜 X p C) [IsFiniteM
 
 variable {ℱ : Filtration ℕ m} {f : ℕ → Ω → X}
 
-/-- **The RMF property on general filtrations.** An RMF bound with exponent `p ≥ 1` and constant
-`C`, tested on finite probability spaces, holds for every martingale on a cover whose levels up to
-time `n` lie in `Lᵖ`, on a filtration whose initial level is σ-finite. -/
+/-- *The RMF property on general filtrations.* An RMF bound with exponent $`p \ge 1` and constant
+{lean}`C`, tested on finite probability spaces, holds for every martingale on a cover whose levels
+up to time {lean}`n` lie in $`L^p`, on a filtration whose initial level is σ-finite. -/
 theorem RMFBound.eLpNorm_le_of_martingaleOnCover (h : RMFBound 𝕜 X p C) (hp : 1 ≤ p)
     [SigmaFinite (μ.trim (ℱ.le 0))] (hf : MartingaleOnCover f ℱ μ) {n : ℕ}
     (hL : ∀ j ≤ n, MemLp (f j) (.ofReal p) μ) :
@@ -130,10 +133,10 @@ theorem RMFBound.eLpNorm_le_of_martingaleOnCover (h : RMFBound 𝕜 X p C) (hp :
   rw [← hRs, ← hgn]
   exact h.eLpNorm_le_of_finite_range hg fun j _ ↦ (hgfin j).1
 
-/-- **The RMF property over all horizons.** An RMF bound with exponent `p ≥ 1` and constant `C`
-bounds the `Lᵖ` norm of the supremum over all horizons of the Rademacher maximal function of a
-martingale on a cover with levels in `Lᵖ` by `C sup_N ‖f N‖_p`, on a filtration whose initial
-level is σ-finite. -/
+/-- *The RMF property over all horizons.* An RMF bound with exponent $`p \ge 1` and constant
+{lean}`C` bounds the $`L^p` norm of the supremum over all horizons of the Rademacher maximal
+function of a martingale on a cover with levels in $`L^p` by $`C \sup_N \|f N\|_p`, on a filtration
+whose initial level is σ-finite. -/
 theorem RMFBound.eLpNorm_iSup_le_of_martingaleOnCover (h : RMFBound 𝕜 X p C) (hp : 1 ≤ p)
     [SigmaFinite (μ.trim (ℱ.le 0))] (hf : MartingaleOnCover f ℱ μ)
     (hL : ∀ j, MemLp (f j) (.ofReal p) μ) :
@@ -168,10 +171,10 @@ private theorem rademacherMaximalFunction_window_succ_le (f : ℤ → Ω → X) 
   rw [rademacherMaximalFunction_def, rademacherMaximalFunction_def, ← hx]
   exact (Fin.succ_injective _).rademacherMaximalNorm_comp_le _
 
-/-- **The RMF property on two-sided paths.** An RMF bound with exponent `p ≥ 1` and constant `C`
-bounds the `Lᵖ` norm of the supremum of the Rademacher maximal functions over all windows
-`[a, a + N]` of a martingale on a cover indexed by `ℤ` with levels in `Lᵖ` by
-`C sup_n ‖f n‖_p`, on a σ-finite filtration. -/
+/-- *The RMF property on two-sided paths.* An RMF bound with exponent $`p \ge 1` and constant
+{lean}`C` bounds the $`L^p` norm of the supremum of the Rademacher maximal functions over all
+windows $`[a, a + N]` of a martingale on a cover indexed by $`\mathbb{Z}` with levels in $`L^p` by
+$`C \sup_n \|f n\|_p`, on a σ-finite filtration. -/
 theorem RMFBound.eLpNorm_iSup_window_le_of_martingaleOnCover (h : RMFBound 𝕜 X p C) (hp : 1 ≤ p)
     {ℱ : Filtration ℤ m} [SigmaFiniteFiltration μ ℱ] {f : ℤ → Ω → X}
     (hf : MartingaleOnCover f ℱ μ) (hL : ∀ n, MemLp (f n) (.ofReal p) μ) :
@@ -201,8 +204,8 @@ theorem RMFBound.eLpNorm_iSup_window_le_of_martingaleOnCover (h : RMFBound 𝕜 
     (.of_forall fun ω k l hkl ↦ hanti ω (neg_le_neg (Nat.cast_le.2 hkl)))]
   exact iSup_le fun k ↦ hWa _
 
-/-- The admissible constants of an RMF bound with exponent `p ≥ 1` are the same on finite
-probability spaces as for the windows of all two-sided martingales on a cover with `Lᵖ` levels, on
+/-- The admissible constants of an RMF bound with exponent $`p \ge 1` are the same on finite
+probability spaces as for the windows of all two-sided martingales on a cover with $`L^p` levels, on
 σ-finite filtrations. -/
 theorem rmfBound_iff_forall_martingaleOnCover_int (hp : 1 ≤ p) :
     RMFBound 𝕜 X p C ↔

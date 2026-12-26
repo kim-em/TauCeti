@@ -12,61 +12,68 @@ import TauCeti.Probability.Martingale.OnCover.Stopping
 import TauCeti.Probability.Martingale.OnCover.TwoSidedStopping
 import TauCeti.Probability.Martingale.Transform.Normalization
 import TauCeti.Probability.Martingale.Transform.WeakOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak `L¹` bounds for martingale transforms on windows of `ℤ`
+# Weak $`L^1` bounds for martingale transforms on windows of $`\mathbb{Z}`
 
-Let `ℱ` be a filtration indexed by `ℤ` with σ-finite levels, let `z : Ω → E →L[ℝ] Y` be the
-coefficient field of the initial value and let `v j : Ω → E →L[ℝ] Y` be predictable coefficient
-fields: every orbit `ω ↦ v j ω x` is strongly `ℱ (j - 1)`-measurable. A *finite test* on the
-window `[a, b]` is a martingale on a cover (`TauCeti.MartingaleOnCover`) that is constant up to
-time `a` and from time `b` on. Its transform is
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{Z}` with σ-finite levels, let $`z`,
+assigning to each $`\omega \in \Omega` a continuous $`\mathbb{R}`-linear map from $`E` to $`Y`, be
+the coefficient field of the initial value and let $`v j`, assigning to each $`\omega \in \Omega` a
+continuous $`\mathbb{R}`-linear map from $`E` to $`Y`, be predictable coefficient fields: every
+orbit $`\omega \mapsto v j \omega x` is strongly $`\mathcal{F} (j - 1)`-measurable. A _finite test_
+on the window $`[a, b]` is a martingale on a cover ({name}`TauCeti.MartingaleOnCover`) that is
+constant up to time $`a` and from time $`b` on. Its transform is
 
-`T g = z (g a) + ∑_{a < j ≤ b} v j (g j - g (j - 1))`.
+$`T g = z(g(a)) + \sum_{a < j \le b} v(j)(g(j) - g(j - 1))`.
 
-**Theorem** (`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le`). If, for some `1 ≤ q < ∞`,
-the transform satisfies the weak-type bound `‖T g‖_{q, ∞} ≤ K ‖g b‖_q` on every finite test `g`
-with `g b ∈ Lᵠ`, then it satisfies the weak-type `(1, 1)` bound
+*Theorem* ({forward}`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le`). If, for some
+$`1 \le q < \infty`, the transform satisfies the weak-type bound
+$`\|T g\|_{q, \infty} \le K \|g b\|_q` on every finite test $`g` with $`g(b) \in L^q`, then it
+satisfies the weak-type $`(1, 1)` bound
 
-`‖T f‖_{1, ∞} ≤ 34 K ‖f b‖₁`
+$`\|T f\|_{1, \infty} \le 34 K \|f(b)\|_1`
 
-for every martingale on a cover `f` that is almost everywhere constant up to time `a` and has
-`f b ∈ L¹`. This is the
-weak `(1, 1)` estimate for the terminal transform that Hytönen, van Neerven, Veraar and Weis
+for every martingale on a cover $`f` that is almost everywhere constant up to time $`a` and has
+$`f b \in L^1`. This is the
+weak $`(1, 1)` estimate for the terminal transform that Hytönen, van Neerven, Veraar and Weis
 deduce from Gundy's decomposition. No bound on the coefficients is assumed, and no separability of
-`E`: the coefficients enter through the transform alone.
+$`E`: the coefficients enter through the transform alone.
 
-For arbitrary exponents `p` and `r`, an `L^{p,r}` bound `‖T g‖_{p,r} ≤ K ‖g b‖_p` on the finite
-tests `g` on `[a, b]` extends with the same constant to every martingale on a cover that is almost
-everywhere constant up to time `a`
-(`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le_of_ae_eq`).
+For arbitrary exponents $`p` and $`r`, an $`L^{p,r}` bound $`\|T g\|_{p,r} \le K \|g b\|_p` on the
+finite tests $`g` on $`[a, b]` extends with the same constant to every martingale on a cover that is
+almost everywhere constant up to time $`a`
+({forward}`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le_of_ae_eq`).
 
 ## Implementation notes
 
 The coefficients are first replaced by the normalized fields of
-`TauCeti.exists_normalized_coefficients`, which define the same transform of every martingale on a
-cover. Testing the weak bound on the finite tests with the single difference `d • x` revealed at
-time `j`, where `d` is a real `ℱ j`-measurable function with `|d| ≤ 1` and `E[d | ℱ (j - 1)] = 0`,
-bounds the normalized field by `‖v' j x‖ ≤ 2 ^ (1 / q) K ‖x‖` almost everywhere, for every vector
-`x`.
+{name}`TauCeti.exists_normalized_coefficients`, which define the same transform of every martingale
+on a cover. Testing the weak bound on the finite tests with the single difference $`d \cdot x`
+revealed at time $`j`, where $`d` is a real $`\mathcal{F} j`-measurable function with $`|d| \le 1`
+and $`E[d | \mathcal{F} (j - 1)] = 0`, bounds the normalized field by
+$`\|v' j x\| \le 2^{1 / q} K \|x\|` almost everywhere, for every vector $`x`.
 
-The window is then shifted to the filtration `k ↦ ℱ (a + k)` indexed by `ℕ`, and the transform
-is bounded by the `ℕ`-indexed estimate `MeasureTheory.Martingale.eLorentzNorm_transform_le`, with
-constant `18 K + 8 · 2 ^ (1 / q) K ≤ 34 K`. That estimate applies its weak `(q, q)` hypothesis
-to the good part of the Gundy decomposition of `f`, whose initial value `1_{‖f a‖ < t} f a` must
-be measurable for the tail σ-algebra `⨅ j, ℱ j`. As `f` is almost everywhere constant before `a`,
-the backward limit `limUnder atBot (f · ω)`, which is tail-measurable, is a version of `f a`;
-replacing `f` up to time `a` by it
-(`TauCeti.MartingaleOnCover.exists_ae_eq_stronglyMeasurable_iInf`) changes neither the transform
-nor `‖f b‖₁`. A martingale
-indexed by `ℕ` with tail-measurable initial value extends, constant before `a` and after `b`, to a
-finite test on `ℤ`, so the hypothesis on finite tests suffices.
+The window is then shifted to the filtration $`k \mapsto \mathcal{F} (a + k)` indexed by
+$`\mathbb{N}`, and the transform is bounded by the $`\mathbb{N}`-indexed estimate
+{name}`MeasureTheory.Martingale.eLorentzNorm_transform_le`, with constant
+$`18 K + 8 \cdot 2^{1 / q} K \le 34 K`. That estimate applies its weak $`(q, q)` hypothesis to the
+good part of the Gundy decomposition of $`f`, whose initial value $`1_{\|f a\| < t} f a` must be
+measurable for the tail σ-algebra $`\inf_{j} \mathcal{F}(j)`. As $`f` is almost everywhere constant
+before $`a`, the backward limit $`\lim_{j \to -\infty} f(j, \omega)`, which is tail-measurable, is a
+version of $`f(a)`; replacing $`f` up to time $`a` by it
+({name}`TauCeti.MartingaleOnCover.exists_ae_eq_stronglyMeasurable_iInf`) changes neither the
+transform nor $`\|f(b)\|_1`. A martingale indexed by $`\mathbb{N}` with tail-measurable initial
+value extends, constant before $`a` and after $`b`, to a finite test on $`\mathbb{Z}`, so the
+hypothesis on finite tests suffices.
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Springer (2016), Section 3.5.c, pp. 229–235.
-* R. F. Gundy, *A decomposition for `L¹`-bounded martingales*, Ann. Math. Statist. 39 (1968),
+* R. F. Gundy, _A decomposition for $`L^1`-bounded martingales_, Ann. Math. Statist. 39 (1968),
   134–138.
 -/
 
@@ -82,8 +89,9 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filt
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 omit [CompleteSpace E] in
-/-- The transform of a process `F'` indexed by `ℕ`, shifted to start at time `a`, is the transform
-of any process `F` indexed by `ℤ` that agrees with it on the window `[a, a + n]`. -/
+/-- The transform of a process {lean}`F'` indexed by $`\mathbb{N}`, shifted to start at time
+{lean}`a`, is the transform of any process {lean}`F` indexed by $`\mathbb{Z}` that agrees with it on
+the window $`[a, a + n]`. -/
 private theorem transform_shift_eq (z : Ω → E →L[ℝ] Y) (v : ℤ → Ω → E →L[ℝ] Y) {a : ℤ} {n : ℕ}
     {F : ℤ → Ω → E} {F' : ℕ → Ω → E} (hF : ∀ k ≤ n, F' k = F (a + k)) (ω : Ω) :
     z ω (F' 0 ω) + ∑ k ∈ range n, v (a + ((k + 1 : ℕ) : ℤ)) ω (F' (k + 1) ω - F' k ω) =
@@ -108,10 +116,11 @@ private theorem transform_ae_eq {z : Ω → E →L[ℝ] Y} {v v' : ℤ → Ω �
 
 variable [SigmaFiniteFiltration μ ℱ]
 
-/-- The weak `(q, q)` bound on finite tests gives the weak `(q, q)` bound for the transform by
-`v'` of every martingale `g` for the shifted filtration `k ↦ ℱ (a + k)` with tail-measurable
-initial value, when `v'` agrees with `v` on martingale differences. The extension of `g` to a
-finite test on `[a, b]` (`TauCeti.martingaleOnCover_extend`) has the same transform. -/
+/-- The weak $`(q, q)` bound on finite tests gives the weak $`(q, q)` bound for the transform by
+{lean}`v'` of every martingale {lean}`g` for the shifted filtration $`k \mapsto \mathcal{F} (a + k)`
+with tail-measurable initial value, when {lean}`v'` agrees with {lean}`v` on martingale differences.
+The extension of {lean}`g` to a finite test on $`[a, b]` ({name}`TauCeti.martingaleOnCover_extend`)
+has the same transform. -/
 private theorem eLorentzNorm_shift_transform_le {z : Ω → E →L[ℝ] Y} {v v' : ℤ → Ω → E →L[ℝ] Y}
     (hv'v : ∀ f : ℤ → Ω → E, MartingaleOnCover f ℱ μ → ∀ j,
       (fun ω ↦ v' j ω (f j ω - f (j - 1) ω)) =ᵐ[μ] fun ω ↦ v j ω (f j ω - f (j - 1) ω))
@@ -152,10 +161,10 @@ private theorem eLorentzNorm_shift_transform_le {z : Ω → E →L[ℝ] Y} {v v'
     _ ≤ K * eLpNorm (G b) (ENNReal.ofReal q) μ := hK hab hG hGa hGb' (hGb ▸ hgn)
     _ = K * eLpNorm (g n) (ENNReal.ofReal q) μ := by rw [hGb]
 
-/-- For arbitrary exponents `p` and `r`, an `L^{p,r}` bound `‖T g‖_{p,r} ≤ K ‖g b‖_p` for the
-transform on the finite tests `g` on the window `[a, b]` extends with the same constant `K` to
-every martingale on a cover `f` that is almost everywhere constant up to time `a`, with
-`f b ∈ Lᵖ`. -/
+/-- For arbitrary exponents {lean}`p` and {lean}`r`, an $`L^{p,r}` bound
+$`\|T g\|_{p,r} \le K \|g b\|_p` for the transform on the finite tests $`g` on the window $`[a, b]`
+extends with the same constant {lean}`K` to every martingale on a cover {lean}`f` that is almost
+everywhere constant up to time {lean}`a`, with $`f b \in L^p`. -/
 theorem eLorentzNorm_transform_le_of_ae_eq {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ)
     {a b : ℤ} (hab : a ≤ b) (hfa : ∀ j ≤ a, f j =ᵐ[μ] f a) {p r : ℝ≥0∞} (hfb : MemLp (f b) p μ)
     {z : Ω → E →L[ℝ] Y} {v : ℤ → Ω → E →L[ℝ] Y} {K : ℝ≥0}
@@ -181,18 +190,19 @@ theorem eLorentzNorm_transform_le_of_ae_eq {f : ℤ → Ω → E} (hf : Martinga
     _ ≤ K * eLpNorm (G b) p μ := hK hG hGa hGb (hfb.ae_eq (hfG b hab le_rfl))
     _ = K * eLpNorm (f b) p μ := by rw [eLpNorm_congr_ae (hfG b hab le_rfl)]
 
-/-- **Weak `L¹` bound for martingale transforms on a window of `ℤ`.** Let `ℱ` be a filtration
-indexed by `ℤ` with σ-finite levels, let `z` be a coefficient field with a.e. strongly measurable
-orbits and `v` predictable coefficient fields, and let `1 ≤ q < ∞`. Suppose that on every finite
-test `g` on a window `[a', b']`, a martingale on a cover constant up to time `a'` and from time
-`b'` on with `g b' ∈ Lᵠ`, the transform satisfies
+/-- *Weak $`L^1` bound for martingale transforms on a window of $`\mathbb{Z}`.* Let {lean}`ℱ` be a
+filtration indexed by $`\mathbb{Z}` with σ-finite levels, let {lean}`z` be a coefficient field with
+a.e. strongly measurable orbits and {lean}`v` predictable coefficient fields, and let
+$`1 \le q < \infty`. Suppose that on every finite test $`g` on a window $`[a', b']`, a martingale on
+a cover constant up to time $`a'` and from time $`b'` on with $`g(b') \in L^q`, the transform
+satisfies
 
-`‖z (g a') + ∑_{a' < j ≤ b'} v j (g j - g (j - 1))‖_{q, ∞} ≤ K ‖g b'‖_q`.
+$`\|z(g(a')) + \sum_{a' < j \le b'} v(j)(g(j) - g(j - 1))\|_{q, \infty} \le K \|g(b')\|_q`.
 
-Then every martingale on a cover `f` almost everywhere constant up to time `a ≤ b`, with
-`f b ∈ L¹`, satisfies
+Then every martingale on a cover {lean}`f` almost everywhere constant up to time $`a \le b`, with
+$`f b \in L^1`, satisfies
 
-`‖z (f a) + ∑_{a < j ≤ b} v j (f j - f (j - 1))‖_{1, ∞} ≤ 34 K ‖f b‖₁`. -/
+$`\|z(f(a)) + \sum_{a < j \le b} v(j)(f(j) - f(j - 1))\|_{1, \infty} \le 34 K \|f(b)\|_1`. -/
 theorem eLorentzNorm_transform_le {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ) {a b : ℤ}
     (hab : a ≤ b) (hfa : ∀ j ≤ a, f j =ᵐ[μ] f a) (hfb : Integrable (f b) μ)
     {z : Ω → E →L[ℝ] Y} (hz : ∀ x, AEStronglyMeasurable (fun ω ↦ z ω x) μ)

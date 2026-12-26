@@ -10,52 +10,61 @@ public import TauCeti.Probability.Moments.Poisson.MGF
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Log.Bennett
 import TauCeti.Probability.Moments.Poisson.Chernoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative Chernoff tails under a Poisson moment bound
 
-Let `S` be a real random variable with the upper (lower) Poisson moment bound with parameter `m`,
-`TauCeti.Probability.HasPoissonUpperMGF S m μ` (`TauCeti.Probability.HasPoissonLowerMGF S m μ`):
-`E exp (t S) ≤ exp (m (e^t - 1))` for every `t ≥ 0` (every `t ≤ 0`). This holds for sums of
-independent `[0, 1]`-valued variables with mean sum `m`, and for sums under the
-Panconesi-Srinivasan condition. This file turns these bounds into the multiplicative Chernoff
-tail bounds, with explicit constants and nothing else assumed about `S` or `μ`:
+Let $`S` be a real random variable with the upper (lower) Poisson moment bound with parameter $`m`,
+{forward_lean}`TauCeti.Probability.HasPoissonUpperMGF S m μ`
+({forward_lean}`TauCeti.Probability.HasPoissonLowerMGF S m μ`):
+$`E(\exp(t S)) \le \exp(m (e^t - 1))` for every $`t \ge 0` (every $`t \le 0`). This holds for sums
+of independent $`[0, 1]`-valued variables with mean sum $`m`, and for sums under the
+Panconesi-Srinivasan condition. This file turns these bounds into the multiplicative Chernoff tail
+bounds, with explicit constants and nothing else assumed about $`S` or $`\mu`:
 
-* for `δ ≥ 0`, `P(S ≥ (1 + δ) m) ≤ exp (-m klFun (1 + δ)) = (e^δ / (1 + δ)^(1 + δ))^m`, which is
-  at most `exp (-δ² m / (2 + δ))`, and at most `exp (-δ² m / 3)` when `δ ≤ 1`;
-* for `R ≥ 6 m`, `P(S ≥ R) ≤ 2^(-R)`;
-* for `0 ≤ δ ≤ 1`, `P(S ≤ (1 - δ) m) ≤ exp (-m klFun (1 - δ)) = (e^(-δ) / (1 - δ)^(1 - δ))^m`;
-* for every `δ ≥ 0`, `P(S ≤ (1 - δ) m) ≤ exp (-δ² m / 2)`.
+* for $`\delta \ge 0`,
+  $`P(S \ge (1 + \delta) m) \le \exp(-m \operatorname{klFun}(1 + \delta)) = (e^{\delta} / (1 + \delta)^{1 + \delta})^m`,
+  which is at most $`\exp (-\delta^2 m / (2 + \delta))`, and at most $`\exp(-\delta^2(m) / 3)` when
+  $`\delta \le 1`;
+* for $`R \ge 6 m`, $`P(S \ge R) \le 2^{-R}`;
+* for $`0 \le \delta \le 1`,
+  $`P(S \le (1 - \delta) m) \le \exp(-m \operatorname{klFun}(1 - \delta)) = (e^{-\delta} / (1 - \delta)^{1 - \delta})^m`;
+* for every $`\delta \ge 0`, $`P(S \le (1 - \delta) m) \le \exp(-\delta^2 m / 2)`.
 
-Here `InformationTheory.klFun x = x log x + 1 - x`. Either predicate forces `μ` to be a finite
-measure of mass at most `1`, so no probability hypothesis is needed, and the bounds also hold,
-trivially, for `m < 0`. The lower predicate also forces `S ≥ 0` almost surely: `P(S ≤ c) = 0` for
-every `c < 0`.
+Here $`\operatorname{klFun}(x) = x \log x + 1 - x` ({name}`InformationTheory.klFun`). Either
+predicate forces $`\mu` to be a finite measure of mass at most $`1`, so no probability hypothesis is
+needed, and the bounds also hold, trivially, for $`m < 0`. The lower predicate also forces
+$`S \ge 0` almost surely: $`P(S \le c) = 0` for every $`c < 0`.
 
 The exact forms come from Chernoff's method at the optimal parameter
-(`TauCeti.Probability.measureReal_ge_le_rpow_mul_exp_of_mgf_le` and
-`TauCeti.Probability.measureReal_le_le_rpow_mul_exp_of_mgf_le`); the quadratic forms come from the
-comparison `u² / (2 (1 + u / 3)) ≤ klFun (1 + u)` for `u ≥ -1` (`Real.sq_div_le_bennettH`).
+({name}`TauCeti.Probability.measureReal_ge_le_rpow_mul_exp_of_mgf_le` and
+{name}`TauCeti.Probability.measureReal_le_le_rpow_mul_exp_of_mgf_le`); the quadratic forms come from
+the comparison $`u^2 / (2 (1 + u / 3)) \le \operatorname{klFun}(1 + u)` for $`u \ge -1`
+({name}`Real.sq_div_le_bennettH`).
 
 ## Main statements
 
-* `TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_exp_neg_mul_klFun`,
-  `TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_two_add` and
-  `TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_three`:
+* {forward}`TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_exp_neg_mul_klFun`,
+  {forward}`TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_two_add` and
+  {forward}`TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_three`:
   the multiplicative upper tail.
-* `TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_two_rpow_neg`: the far upper tail.
-* `TauCeti.Probability.HasPoissonLowerMGF.measureReal_le_le_exp_neg_mul_klFun`: the
+* {forward}`TauCeti.Probability.HasPoissonUpperMGF.measureReal_ge_le_two_rpow_neg`: the far upper
+  tail.
+* {forward}`TauCeti.Probability.HasPoissonLowerMGF.measureReal_le_le_exp_neg_mul_klFun`: the
   multiplicative lower tail.
-* `TauCeti.Probability.HasPoissonLowerMGF.measureReal_le_le_exp_neg_sq_mul_div_two`: the quadratic
-  lower tail.
+* {forward}`TauCeti.Probability.HasPoissonLowerMGF.measureReal_le_le_exp_neg_sq_mul_div_two`: the
+  quadratic lower tail.
 
 ## References
 
-* M. Mitzenmacher and E. Upfal, *Probability and Computing*, 2nd ed., Cambridge University Press
+* M. Mitzenmacher and E. Upfal, _Probability and Computing_, 2nd ed., Cambridge University Press
   (2017), Chapter 4, Theorems 4.4 and 4.5.
-* M. Goemans, *Chernoff bounds, and some applications*, MIT 18.310 lecture notes (2015),
+* M. Goemans, _Chernoff bounds, and some applications_, MIT 18.310 lecture notes (2015),
   Theorem 4.
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press (2018), Section 2.3,
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press (2018), Section 2.3,
   Exercise 2.3.2.
 -/
 
@@ -68,17 +77,18 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {S : Ω → ℝ} {m δ : ℝ}
 
-/-- Under a finite measure of mass at most `1`, every probability is at most `exp (-x)` for
-`x ≤ 0`; this covers the cases of the tail bounds whose right-hand side is at least `1`. -/
+/-- Under a finite measure of mass at most $`1`, every probability is at most {lean}`exp (-x)` for
+$`x \le 0`; this covers the cases of the tail bounds whose right-hand side is at least $`1`. -/
 private theorem measureReal_le_exp_neg_of_nonpos [IsFiniteMeasure μ] (hμ : μ.real Set.univ ≤ 1)
     (s : Set Ω) {x : ℝ} (hx : x ≤ 0) : μ.real s ≤ exp (-x) :=
   (measureReal_mono (Set.subset_univ s)).trans (hμ.trans (one_le_exp (neg_nonneg.2 hx)))
 
 /-! ### Upper tails -/
 
-/-- **Multiplicative Chernoff bound, exact form.** If `S` has the upper Poisson moment bound with
-parameter `m` and `δ ≥ 0`, then `P(S ≥ (1 + δ) m) ≤ exp (-m klFun (1 + δ))`, that is,
-`(e^δ / (1 + δ)^(1 + δ))^m`. -/
+/-- *Multiplicative Chernoff bound, exact form.* If {lean}`S` has the upper Poisson moment bound
+with parameter {lean}`m` and $`\delta \ge 0`, then
+$`P(S \ge (1 + \delta) m) \le \exp(-m \operatorname{klFun}(1 + \delta))`, that is,
+$`(e^{\delta} / (1 + \delta)^{1 + \delta})^m`. -/
 theorem HasPoissonUpperMGF.measureReal_ge_le_exp_neg_mul_klFun (h : HasPoissonUpperMGF S m μ)
     (hδ : 0 ≤ δ) : μ.real {ω | (1 + δ) * m ≤ S ω} ≤ exp (-(m * klFun (1 + δ))) := by
   have := h.isFiniteMeasure
@@ -90,8 +100,9 @@ theorem HasPoissonUpperMGF.measureReal_ge_le_exp_neg_mul_klFun (h : HasPoissonUp
   rwa [rpow_mul_exp_eq_exp_neg_mul_bennettH hm (by positivity), bennettH_eq_klFun,
     show ((1 + δ) * m - m) / m = δ by field_simp; ring] at key
 
-/-- **Multiplicative Chernoff bound.** If `S` has the upper Poisson moment bound with parameter
-`m` and `δ ≥ 0`, then `P(S ≥ (1 + δ) m) ≤ exp (-δ² m / (2 + δ))`. -/
+/-- *Multiplicative Chernoff bound.* If {lean}`S` has the upper Poisson moment bound with parameter
+{lean}`m` and $`\delta \ge 0`, then
+$`P(S \ge (1 + \delta) m) \le \exp (-\delta^2 m / (2 + \delta))`. -/
 theorem HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_two_add
     (h : HasPoissonUpperMGF S m μ) (hδ : 0 ≤ δ) :
     μ.real {ω | (1 + δ) * m ≤ S ω} ≤ exp (-(δ ^ 2 * m / (2 + δ))) := by
@@ -109,8 +120,10 @@ theorem HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_two_add
   rw [mul_div_right_comm, mul_comm m]
   exact mul_le_mul_of_nonneg_right (hcmp.trans hB) hm.le
 
-/-- **Multiplicative Chernoff bound for `δ ≤ 1`.** If `S` has the upper Poisson moment bound with
-parameter `m` and `0 ≤ δ ≤ 1`, then `P(S ≥ (1 + δ) m) ≤ exp (-δ² m / 3)`. -/
+/-- *Multiplicative Chernoff bound for $`\delta \le 1`.* If {lean}`S` has the upper Poisson moment
+bound with parameter {lean}`m` and $`0 \le \delta \le 1`, then
+$`P(S \ge (1 + \delta) m) \le \exp(-\delta^2 m / 3)`.
+-/
 theorem HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_three
     (h : HasPoissonUpperMGF S m μ) (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1) :
     μ.real {ω | (1 + δ) * m ≤ S ω} ≤ exp (-(δ ^ 2 * m / 3)) := by
@@ -123,8 +136,8 @@ theorem HasPoissonUpperMGF.measureReal_ge_le_exp_neg_sq_mul_div_three
     (exp_le_exp.2 (neg_le_neg ?_))
   exact div_le_div_of_nonneg_left (by positivity) (by linarith) (by linarith)
 
-/-- If `S` has the upper Poisson moment bound with a parameter `m ≤ 0`, then `S` exceeds no
-positive level: `P(S ≥ R) = 0` for `R > 0`. -/
+/-- If {lean}`S` has the upper Poisson moment bound with a parameter $`m \le 0`, then {lean}`S`
+exceeds no positive level: $`P(S \ge R) = 0` for $`R > 0`. -/
 theorem HasPoissonUpperMGF.measureReal_ge_eq_zero (h : HasPoissonUpperMGF S m μ) (hm : m ≤ 0)
     {R : ℝ} (hR : 0 < R) : μ.real {ω | R ≤ S ω} = 0 := by
   have := h.isFiniteMeasure
@@ -133,8 +146,8 @@ theorem HasPoissonUpperMGF.measureReal_ge_eq_zero (h : HasPoissonUpperMGF S m μ
   simpa [zero_rpow hR.ne'] using measureReal_ge_le_rpow_mul_exp_of_mgf_le le_rfl hR.le
     (fun _ ↦ h₀.integrable_exp_mul) fun _ ↦ h₀.mgf_le
 
-/-- **The far upper tail.** If `S` has the upper Poisson moment bound with parameter `m` and
-`R ≥ 6 m`, then `P(S ≥ R) ≤ 2^(-R)`. -/
+/-- *The far upper tail.* If {lean}`S` has the upper Poisson moment bound with parameter {lean}`m`
+and $`R \ge 6 m`, then $`P(S \ge R) \le 2^{-R}`. -/
 theorem HasPoissonUpperMGF.measureReal_ge_le_two_rpow_neg (h : HasPoissonUpperMGF S m μ)
     {R : ℝ} (hR : 6 * m ≤ R) : μ.real {ω | R ≤ S ω} ≤ (2 : ℝ) ^ (-R) := by
   have := h.isFiniteMeasure
@@ -166,7 +179,7 @@ theorem HasPoissonUpperMGF.measureReal_ge_le_two_rpow_neg (h : HasPoissonUpperMG
 /-! ### Lower tails -/
 
 /-- A variable with the lower Poisson moment bound is almost surely nonnegative, in the form
-`P(S ≤ c) = 0` for every `c < 0`. -/
+$`P(S \le c) = 0` for every $`c < 0`. -/
 theorem HasPoissonLowerMGF.measureReal_le_eq_zero (h : HasPoissonLowerMGF S m μ) {c : ℝ}
     (hc : c < 0) : μ.real {ω | S ω ≤ c} = 0 := by
   have := h.isFiniteMeasure
@@ -184,10 +197,11 @@ theorem HasPoissonLowerMGF.measureReal_le_eq_zero (h : HasPoissonLowerMGF S m μ
   rw [zero_mul] at hlim
   exact le_antisymm (ge_of_tendsto hlim (eventually_atBot.2 ⟨0, key⟩)) measureReal_nonneg
 
-/-- **Multiplicative Chernoff bound for the lower tail, exact form.** If `S` has the lower Poisson
-moment bound with parameter `m` and `0 ≤ δ ≤ 1`, then
-`P(S ≤ (1 - δ) m) ≤ exp (-m klFun (1 - δ))`, that is, `(e^(-δ) / (1 - δ)^(1 - δ))^m`; at `δ = 1`
-this is `P(S ≤ 0) ≤ e^(-m)`. -/
+/-- *Multiplicative Chernoff bound for the lower tail, exact form.* If {lean}`S` has the lower
+Poisson moment bound with parameter {lean}`m` and $`0 \le \delta \le 1`, then
+$`P(S \le (1 - \delta) m) \le \exp(-m \operatorname{klFun}(1 - \delta))`, that is,
+$`(e^{-\delta} / (1 - \delta)^{1 - \delta})^m`; at $`\delta = 1` this is $`P(S \le 0) \le e^{-m}`.
+-/
 theorem HasPoissonLowerMGF.measureReal_le_le_exp_neg_mul_klFun (h : HasPoissonLowerMGF S m μ)
     (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1) :
     μ.real {ω | S ω ≤ (1 - δ) * m} ≤ exp (-(m * klFun (1 - δ))) := by
@@ -202,8 +216,8 @@ theorem HasPoissonLowerMGF.measureReal_le_le_exp_neg_mul_klFun (h : HasPoissonLo
     bennettH_eq_klFun, show ((1 - δ) * m - m) / m = -δ by field_simp; ring, ← sub_eq_add_neg]
     at key
 
-/-- **The quadratic lower tail.** If `S` has the lower Poisson moment bound with parameter `m`,
-then `P(S ≤ (1 - δ) m) ≤ exp (-δ² m / 2)` for every `δ ≥ 0`. -/
+/-- *The quadratic lower tail.* If {lean}`S` has the lower Poisson moment bound with parameter
+{lean}`m`, then $`P(S \le (1 - \delta) m) \le \exp(-\delta^2 m / 2)` for every $`\delta \ge 0`. -/
 theorem HasPoissonLowerMGF.measureReal_le_le_exp_neg_sq_mul_div_two
     (h : HasPoissonLowerMGF S m μ) (hδ : 0 ≤ δ) :
     μ.real {ω | S ω ≤ (1 - δ) * m} ≤ exp (-(δ ^ 2 * m / 2)) := by

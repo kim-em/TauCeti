@@ -12,6 +12,8 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.UniformInteg
 public import TauCeti.Probability.Process.StoppingApproximation
 import TauCeti.Probability.Process.Progressive
 
+set_option doc.verso true
+
 /-!
 # Stopping right-continuous martingales on raw filtrations
 
@@ -38,7 +40,7 @@ stopping times may have arbitrary range.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §3.
 -/
 
@@ -120,8 +122,8 @@ theorem Martingale.stoppedProcess_indicator_of_ae_isRightContinuous
   simpa only [compl_ofPred, not_le, WithTop.coe_zero] using (hτ 0).compl
 
 /-- For a strongly progressive martingale with almost surely right-continuous paths and a
-bounded stopping time τ ≤ T of arbitrary range, `stoppedValue M τ` equals M T conditioned on
-`hτ.measurableSpace` almost everywhere. No completion of the filtration is needed. -/
+bounded stopping time τ ≤ T of arbitrary range, {lean}`stoppedValue M τ` equals M T conditioned on
+{lean}`hτ.measurableSpace` almost everywhere. No completion of the filtration is needed. -/
 theorem Martingale.stoppedValue_ae_eq_condExp_of_le_const_of_ae_isRightContinuous
     (hM : Martingale M ℱ μ) (hprog : IsStronglyProgressive ℱ M)
     (hcont : ∀ᵐ ω ∂μ, IsRightContinuous (fun t ↦ M t ω))
@@ -210,7 +212,7 @@ theorem Martingale.integral_stoppedProcess_eq_of_ae_isRightContinuous (hM : Mart
     stoppedProcess_eq_of_le (by simp)
   simpa only [Measure.restrict_univ, h0] using heq
 
-/-- Stopping an almost surely right-continuous martingale with `M 0 =ᵐ[μ] 0` preserves zero
+/-- Stopping an almost surely right-continuous martingale with {lean}`M 0 =ᵐ[μ] 0` preserves zero
 expectation at every deterministic horizon. -/
 theorem Martingale.integral_stoppedProcess_eq_zero_of_ae_isRightContinuous (hM : Martingale M ℱ μ)
     (hcont : ∀ᵐ ω ∂μ, IsRightContinuous (M · ω)) (hM0 : M 0 =ᵐ[μ] 0) (hτ : IsStoppingTime ℱ τ)
@@ -226,8 +228,8 @@ theorem Martingale.integral_stoppedProcess_eq_of_ae_continuous (hM : Martingale 
   hM.integral_stoppedProcess_eq_of_ae_isRightContinuous
     (hcont.mono fun _ ↦ Continuous.isRightContinuous) hτ T
 
-/-- Stopping an almost surely continuous martingale with `M 0 =ᵐ[μ] 0` preserves zero expectation
-at every deterministic horizon. -/
+/-- Stopping an almost surely continuous martingale with {lean}`M 0 =ᵐ[μ] 0` preserves zero
+expectation at every deterministic horizon. -/
 theorem Martingale.integral_stoppedProcess_eq_zero_of_ae_continuous (hM : Martingale M ℱ μ)
     (hcont : ∀ᵐ ω ∂μ, Continuous (M · ω)) (hM0 : M 0 =ᵐ[μ] 0) (hτ : IsStoppingTime ℱ τ)
     (T : ℝ≥0) : ∫ ω, stoppedProcess M τ T ω ∂μ = 0 :=

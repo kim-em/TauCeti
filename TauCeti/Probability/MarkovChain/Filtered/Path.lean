@@ -8,26 +8,31 @@ module
 public import TauCeti.Probability.MarkovChain.Filtered.Basic
 import TauCeti.Probability.Kernel.Condexp
 import TauCeti.Probability.Process.Filtration.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Future-path laws relative to a filtration
 
-For a chain satisfying `IsMarkovChain ℱ X κ μ`, on any measurable state space, the conditional law
-of the entire future `processShift X n`, given `ℱ n`, is the chain started at `X n`.
-The future includes the current state as coordinate zero. We give the restricted
-pushforward law, its marginal for the single state `k` steps later (in particular the `t`-step
-law of a chain started at a fixed state), an event identity, and conditional-expectation
-identities for integrable path tests and indicators.
+For a chain $`X` satisfying {name}`TauCeti.Probability.IsMarkovChain` for a filtration
+$`\mathcal{F}`, a Markov kernel $`\kappa` and a measure $`\mu`, on any measurable state space,
+the conditional law of the entire future
+{forward_lean (ns := TauCeti.Probability.IsMarkovChain)}`processShift X n`,
+given $`\mathcal{F} n`, is the chain started at $`X_n`. The future includes the current state as
+coordinate zero. We give the restricted pushforward law, its marginal for the single state $`k`
+steps later (in particular the $`t`-step law of a chain started at a fixed state), an event
+identity, and conditional-expectation identities for integrable path tests and indicators.
 
 Unlike a statement about the natural history alone, these results retain the
 specified filtration. They therefore apply when its additional information is
 compatible with the one-step Markov hypothesis, not to arbitrary enlargements.
 The measure on the sample space need not be a probability measure: its finiteness follows from
-`IsMarkovChain ℱ X κ μ` (`TauCeti.Probability.IsMarkovChain.isFiniteMeasure`).
+the Markov chain hypothesis ({name}`TauCeti.Probability.IsMarkovChain.isFiniteMeasure`).
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1 and §1.4.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1 and §1.4.
 -/
 
 public section
@@ -40,7 +45,7 @@ variable {Ω S : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace S]
   {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → S} {κ : Kernel S S} {μ : Measure Ω}
   [IsMarkovKernel κ]
 
-/-- On an event known at time `n`, the future has the Markov-chain law whose initial
+/-- On an event known at time {lean}`n`, the future has the Markov-chain law whose initial
 measure is the restricted law of the current state. No normalization of that event
 is required, so the formula also covers null events. -/
 theorem map_processShift_restrict (h : IsMarkovChain ℱ X κ μ) (n : ℕ)
@@ -71,9 +76,9 @@ theorem map_processShift_restrict (h : IsMarkovChain ℱ X κ μ) (n : ℕ)
     simp only [Y, processShift_apply]
   simpa only [hp, Y, Nat.add_zero] using hlaw.map_eq
 
-/-- On an event known at time `n`, the restricted law of the state `k` steps later is the
-`k`-step kernel applied to the restricted law of the current state. As in
-`map_processShift_restrict`, the event need not be normalized. -/
+/-- On an event known at time {lean}`n`, the restricted law of the state {lean}`k` steps later is
+the {lean}`k`-step kernel applied to the restricted law of the current state. As in
+{name}`map_processShift_restrict`, the event need not be normalized. -/
 theorem map_restrict_add (h : IsMarkovChain ℱ X κ μ) (n k : ℕ)
     {A : Set Ω} (hA : MeasurableSet[ℱ n] A) :
     (μ.restrict A).map (X (n + k)) = (κ ^ k) ∘ₘ (μ.restrict A).map (X n) := by
@@ -82,8 +87,8 @@ theorem map_restrict_add (h : IsMarkovChain ℱ X κ μ) (n k : ℕ)
     Measure.map_map (measurable_pi_apply k) hshift]
   simp only [Function.comp_def, processShift_apply]
 
-/-- Under a probability measure, a chain started almost surely at the state `x` has the `t`-step
-law `(κ ^ t) x` at time `t`. -/
+/-- Under a probability measure, a chain started almost surely at the state {lean}`x` has the
+{lean}`t`-step law $`(\kappa^t) x` at time {lean}`t`. -/
 theorem map_eq_pow_apply [IsProbabilityMeasure μ] (h : IsMarkovChain ℱ X κ μ) {x : S}
     (h₀ : ∀ᵐ ω ∂μ, X 0 ω = x) (t : ℕ) :
     μ.map (X t) = (κ ^ t) x := by
@@ -92,7 +97,7 @@ theorem map_eq_pow_apply [IsProbabilityMeasure μ] (h : IsMarkovChain ℱ X κ �
   simpa only [Measure.restrict_univ, zero_add, h0, Measure.dirac_bind (Kernel.measurable _)]
     using h.map_restrict_add 0 t MeasurableSet.univ
 
-/-- The joint event identity for information available at time `n` and a measurable
+/-- The joint event identity for information available at time {lean}`n` and a measurable
 future-path event. The path-law kernel is evaluated at the current state. -/
 theorem measure_inter_processShift_preimage (h : IsMarkovChain ℱ X κ μ) (n : ℕ)
     {A : Set Ω} (hA : MeasurableSet[ℱ n] A)

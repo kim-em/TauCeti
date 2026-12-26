@@ -14,43 +14,53 @@ import Mathlib.Data.Finset.Piecewise
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Data.Finset.Basic
 import TauCeti.Data.Finset.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical potential of a density
 
-Let `π : (∀ i, E i) → ℝ≥0` be a density on the configurations of finitely many sites `S`, and fix
-a reference configuration `a`. For `B ⊆ S` write `x^B` for the configuration equal to `x` on `B`
-and to `a` off `B`. The **canonical potential** of `π` relative to `a` is the Möbius transform of
-`B ↦ log π(x^B)` on the Boolean lattice of subsets of `S`,
-`V_A(x) = ∑_{B ⊆ A} (-1)^{|A| - |B|} log π(x^B)` (`TauCeti.canonicalPotential`).
+Let $`\pi : (\forall i, E(i)) \to \mathbb{R}_{\ge 0}` be a density on the configurations of finitely
+many sites $`S`, and fix a reference configuration $`a`. For $`B \subseteq S` write $`x^B` for the
+configuration equal to $`x` on $`B` and to $`a` off $`B`. The *canonical potential* of $`\pi`
+relative to $`a` is the Möbius transform of $`B \mapsto \log \pi(x^B)` on the Boolean lattice of
+subsets of $`S`, $`V_A(x) = \sum_{B \subseteq A} (-1)^{|A| - |B|} \log \pi(x^B)`
+({forward}`TauCeti.canonicalPotential`).
 
 ## Main results
 
-* `TauCeti.canonicalPotential_spec`: **Möbius inversion**: for every density `π` (with
-  `Real.log 0 = 0` where `π` vanishes), `log π x = ∑_A V_A(x)`; each `V_A` depends only on the
-  coordinates in `A`; and `V_A(x) = 0` when `x` agrees with `a` at some site of `A`.
-* `TauCeti.canonicalPotential_eq_sum_log_sub_log`: a signed sum of differences of logarithms
-  on single-site fibres, for arbitrary densities.
-* `TauCeti.eq_canonicalPotential`: **uniqueness**: a family of functions `V_A` with these three
-  properties is the canonical potential.
+* {forward}`TauCeti.canonicalPotential_spec`: *Möbius inversion*: for every density $`\pi` (with
+  {lean}`Real.log 0 = 0` where $`\pi` vanishes), $`\log \pi x = \sum_A V_A(x)`; each $`V_A` depends
+  only on the coordinates in $`A`; and $`V_A(x) = 0` when $`x` agrees with $`a` at some site of
+  $`A`.
+* {forward}`TauCeti.canonicalPotential_eq_sum_log_sub_log`: a signed sum of differences of
+  logarithms on single-site fibres, for arbitrary densities.
+* {forward}`TauCeti.eq_canonicalPotential`: *uniqueness*: a family of functions $`V_A` with these
+  three properties is the canonical potential.
 
-The three properties are also stated separately: `TauCeti.sum_canonicalPotential`,
-`TauCeti.dependsOn_canonicalPotential` and `TauCeti.canonicalPotential_eq_zero`. The potentials
-of singletons and pairs are explicit differences of `log π` (`TauCeti.canonicalPotential_singleton`,
-`TauCeti.canonicalPotential_pair`).
+The three properties are also stated separately: {forward}`TauCeti.sum_canonicalPotential`,
+{forward}`TauCeti.dependsOn_canonicalPotential` and {forward}`TauCeti.canonicalPotential_eq_zero`.
+The potentials of singletons and pairs are explicit differences of $`\log \pi`
+({forward}`TauCeti.canonicalPotential_singleton`, {forward}`TauCeti.canonicalPotential_pair`).
 
 ## References
 
-* M. N. M. van Lieshout, *Theory of Spatial Statistics: A Concise Introduction*, CRC Press,
+* M. N. M. van Lieshout, _Theory of Spatial Statistics: A Concise Introduction_, CRC Press,
   2019, Theorems 3.2 and 3.3, p. 56.
-* J. Besag, *Spatial interaction and the statistical analysis of lattice systems*, J. Roy.
+* J. Besag, _Spatial interaction and the statistical analysis of lattice systems_, J. Roy.
   Statist. Soc. Ser. B 36 (1974), (3.3), p. 197.
 * The definition, the Möbius identity, the locality, and the singleton and pair formulas of the
   canonical potential are adapted from the lean-MSSS project
-  (`https://github.com/bjbraams/lean-MSSS`, file
-  `MSSS/Lattice/MarkovField.lean`, `canonicalPotential`, `sum_canonicalPotential`,
-  `canonicalPotential_congr`, `canonicalPotential_singleton`, `canonicalPotential_pair`), with real
-  densities replaced by `ℝ≥0`-valued ones.
+  ([https://github.com/bjbraams/lean-MSSS][leanMSSS], file MSSS/Lattice/MarkovField.lean,
+  {forward (full := TauCeti.canonicalPotential)}`canonicalPotential`,
+  {forward (full := TauCeti.sum_canonicalPotential)}`sum_canonicalPotential`,
+  {forward (full := TauCeti.canonicalPotential_congr)}`canonicalPotential_congr`,
+  {forward (full := TauCeti.canonicalPotential_singleton)}`canonicalPotential_singleton`,
+  {forward (full := TauCeti.canonicalPotential_pair)}`canonicalPotential_pair`), with real densities
+  replaced by $`\mathbb{R}\ge0`-valued ones.
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -64,9 +74,9 @@ namespace TauCeti
 
 variable {S : Type*} [DecidableEq S] {E : S → Type*}
 
-/-- The **canonical potential** of `π` relative to the reference configuration `a`,
-`V_A(x) = ∑_{B ⊆ A} (-1)^{|A| - |B|} log π(x^B)`, where `x^B` agrees with `x` on `B` and with `a`
-off `B`. Where `π` vanishes, `Real.log 0 = 0` is used. -/
+/-- The *canonical potential* of {lean}`π` relative to the reference configuration {lean}`a`,
+$`V_A(x) = \sum_{B \subseteq A} (-1)^{|A| - |B|} \log \pi(x^B)`, where $`x^B` agrees with {lean}`x`
+on $`B` and with {lean}`a` off $`B`. Where {lean}`π` vanishes, {lean}`Real.log 0 = 0` is used. -/
 def canonicalPotential (π : (∀ i, E i) → ℝ≥0) (a : ∀ i, E i) (A : Finset S) (x : ∀ i, E i) :
     ℝ :=
   ∑ B ∈ A.powerset, (-1) ^ (A.card - B.card) *
@@ -78,10 +88,10 @@ theorem canonicalPotential_def (π : (∀ i, E i) → ℝ≥0) (a : ∀ i, E i) 
       Real.log (π fun j ↦ if j ∈ B then x j else a j) :=
   (rfl)
 
-/-- The canonical potential of a set `A ∋ i` as a signed sum of differences of logarithms
-at site `i`:
-`V_A(x) = ∑_{B ⊆ A ∖ {i}} (-1)^{|A ∖ {i}| - |B|} (log π(x^B with x_i) - log π(x^B with a_i))`,
-where `x^B` agrees with `x` on `B` and with `a` off `B`. -/
+/-- The canonical potential of a set $`A \ni i` as a signed sum of differences of logarithms at site
+{lean}`i`:
+$`V_A(x) = \sum_{B \subseteq A \setminus \{i\}} (-1)^{|A \setminus \{i\}| - |B|} \left(\log \pi(x^B \text{ with } x_i) - \log \pi(x^B \text{ with } a_i)\right)`,
+where $`x^B` agrees with {lean}`x` on $`B` and with {lean}`a` off $`B`. -/
 theorem canonicalPotential_eq_sum_log_sub_log (π : (∀ i, E i) → ℝ≥0) (a : ∀ i, E i)
     {A : Finset S} {i : S} (hi : i ∈ A) (x : ∀ i, E i) :
     canonicalPotential π a A x = ∑ B ∈ (A.erase i).powerset, (-1) ^ ((A.erase i).card - B.card) *
@@ -102,21 +112,22 @@ theorem canonicalPotential_eq_sum_log_sub_log (π : (∀ i, E i) → ℝ≥0) (a
       have hiB : i ∉ B := fun h ↦ notMem_erase i A (mem_powerset.1 hB h)
       rw [← B.piecewise_insert x a i, B.update_piecewise_self_of_notMem x a hiB]
 
-/-- The canonical potential of the empty set is `log π(a)`. -/
+/-- The canonical potential of the empty set is $`\log \pi(a)`. -/
 @[simp]
 theorem canonicalPotential_empty (π : (∀ i, E i) → ℝ≥0) (a x : ∀ i, E i) :
     canonicalPotential π a ∅ x = Real.log (π a) := by
   simp [canonicalPotential_def]
 
-/-- The canonical potential of a singleton `{i}` is the change of `log π` when the reference
-configuration is updated at `i` to `x i`. -/
+/-- The canonical potential of a singleton {lean}`({i} : Finset S)` is the change of $`\log \pi`
+when the reference configuration is updated at {lean}`i` to {lean}`x i`. -/
 theorem canonicalPotential_singleton (π : (∀ i, E i) → ℝ≥0) (a x : ∀ i, E i) (i : S) :
     canonicalPotential π a {i} x =
       Real.log (π (Function.update a i (x i))) - Real.log (π a) := by
   simp [canonicalPotential_eq_sum_log_sub_log π a (mem_singleton_self i)]
 
-/-- The canonical potential of a pair `{i, j}` is the mixed second difference of `log π` at the
-reference configuration: the change at `i` after updating `j`, minus the change at `i` alone. -/
+/-- The canonical potential of a pair {lean}`({i, j} : Finset S)` is the mixed second difference of
+$`\log \pi` at the reference configuration: the change at {lean}`i` after updating {lean}`j`, minus
+the change at {lean}`i` alone. -/
 theorem canonicalPotential_pair (π : (∀ i, E i) → ℝ≥0) (a x : ∀ i, E i) {i j : S}
     (hij : i ≠ j) :
     canonicalPotential π a {i, j} x =
@@ -134,7 +145,7 @@ theorem canonicalPotential_pair (π : (∀ i, E i) → ℝ≥0) (a x : ∀ i, E 
     one_mul, neg_sub, tsub_self, pow_zero, hu]
   ring
 
-/-- The canonical potential `V_A` depends only on the coordinates in `A`. -/
+/-- The canonical potential $`V_A` depends only on the coordinates in {lean}`A`. -/
 theorem dependsOn_canonicalPotential (π : (∀ i, E i) → ℝ≥0) (a : ∀ i, E i) (A : Finset S) :
     DependsOn (canonicalPotential π a A) (A : Set S) := by
   intro x y hxy
@@ -144,17 +155,17 @@ theorem dependsOn_canonicalPotential (π : (∀ i, E i) → ℝ≥0) (a : ∀ i,
   · exact hxy j (mem_powerset.1 hB hj)
   · rfl
 
-/-- The canonical potential `V_A(x)` vanishes when `x` agrees with the reference configuration `a`
-at some site of `A`: the terms of `B` and of `B ∪ {i}` cancel, since `x^B = x^{B ∪ {i}}` when
-`x_i = a_i`. -/
+/-- The canonical potential $`V_A(x)` vanishes when {lean}`x` agrees with the reference
+configuration {lean}`a` at some site of {lean}`A`: the terms of $`B` and of $`B \cup \{i\}` cancel,
+since $`x^B = x^{B \cup \{i\}}` when $`x_i = a_i`. -/
 theorem canonicalPotential_eq_zero (π : (∀ i, E i) → ℝ≥0) {a : ∀ i, E i} {A : Finset S}
     {x : ∀ i, E i} (h : ∃ i ∈ A, x i = a i) : canonicalPotential π a A x = 0 := by
   obtain ⟨i, hi, hxi⟩ := h
   rw [canonicalPotential_eq_sum_log_sub_log π a hi]
   simp only [hxi, sub_self, mul_zero, sum_const_zero]
 
-/-- **Möbius inversion**: the canonical potentials relative to any reference configuration add
-up to `log π`. -/
+/-- *Möbius inversion*: the canonical potentials relative to any reference configuration add
+up to $`\log \pi`. -/
 theorem sum_canonicalPotential [Fintype S] (π : (∀ i, E i) → ℝ≥0) (a x : ∀ i, E i) :
     ∑ A : Finset S, canonicalPotential π a A x = Real.log (π x) := by
   rw [← powerset_univ]
@@ -163,10 +174,10 @@ theorem sum_canonicalPotential [Fintype S] (π : (∀ i, E i) → ℝ≥0) (a x 
   simp_rw [← sum_mul, sum_Icc_neg_one_pow_card_sub_card_left]
   simp
 
-/-- **The canonical potential.** For every density `π` and reference configuration `a`, `log π`
-is the sum of the canonical potentials `V_A`; each `V_A` depends only on the coordinates in `A`;
-and `V_A(x) = 0` when `x` agrees with `a` at some site of `A` (which forces `A` to be
-nonempty). -/
+/-- *The canonical potential.* For every density {lean}`π` and reference configuration {lean}`a`,
+$`\log \pi` is the sum of the canonical potentials $`V_A`; each $`V_A` depends only on the
+coordinates in $`A`; and $`V_A(x) = 0` when $`x` agrees with {lean}`a` at some site of $`A` (which
+forces $`A` to be nonempty). -/
 theorem canonicalPotential_spec [Fintype S] (π : (∀ i, E i) → ℝ≥0) (a : ∀ i, E i) :
     (∀ x, Real.log (π x) = ∑ A : Finset S, canonicalPotential π a A x) ∧
       (∀ A : Finset S, DependsOn (canonicalPotential π a A) (A : Set S)) ∧
@@ -174,10 +185,10 @@ theorem canonicalPotential_spec [Fintype S] (π : (∀ i, E i) → ℝ≥0) (a :
   ⟨fun x ↦ (sum_canonicalPotential π a x).symm, dependsOn_canonicalPotential π a,
     fun _ _ ↦ canonicalPotential_eq_zero π⟩
 
-/-- **Uniqueness of the canonical potential.** A family of functions `V_A` whose sum is `log π`,
-such that each `V_A` depends only on the coordinates in `A` and vanishes at every `x` agreeing with
-the reference configuration `a` at some site of `A`, is the canonical potential of `π` relative to
-`a`. -/
+/-- *Uniqueness of the canonical potential.* A family of functions $`V_A` whose sum is $`\log \pi`,
+such that each $`V_A` depends only on the coordinates in $`A` and vanishes at every $`x` agreeing
+with the reference configuration {lean}`a` at some site of $`A`, is the canonical potential of
+{lean}`π` relative to {lean}`a`. -/
 theorem eq_canonicalPotential [Fintype S] (π : (∀ i, E i) → ℝ≥0) (a : ∀ i, E i)
     (V : Finset S → (∀ i, E i) → ℝ) (hsum : ∀ x, Real.log (π x) = ∑ A : Finset S, V A x)
     (hloc : ∀ A : Finset S, DependsOn (V A) (A : Set S))

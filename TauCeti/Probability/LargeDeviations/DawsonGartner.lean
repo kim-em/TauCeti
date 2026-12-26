@@ -10,42 +10,47 @@ import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Data.EReal.Operations
 import TauCeti.Probability.LargeDeviations.RateFunction
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dawson–Gärtner theorem for sequence spaces
 
-Let `S i`, `i ∈ ℕ`, be topological spaces and let `μ` be a family of measures on the product
-`∀ i, S i`, indexed along a filter. Suppose that for every `k` the laws of the first `k`
-coordinates `x ↦ (x 0, …, x (k - 1))` satisfy a large deviation principle with a good rate
-function `I k`. Then `μ` satisfies a large deviation principle with the good rate function
+Let $`S_i`, $`i \in \mathbb{N}`, be topological spaces and let $`\mu` be a family of measures on the
+product $`\prod_{i} S_i`, indexed along a filter. Suppose that for every $`k` the laws of the first
+$`k` coordinates $`x \mapsto (x 0, \ldots, x (k - 1))` satisfy a large deviation principle with a
+good rate function $`I_k`. Then $`\mu` satisfies a large deviation principle with the good rate
+function
 
-`J x = ⨆ k, I k (x 0, …, x (k - 1))`.
+$`J(x) = \sup_k I_k(x(0), \ldots, x(k - 1))`.
 
 This is the Dawson–Gärtner theorem for the projective system of finite products. The coordinate
 spaces are regular Hausdorff and second countable with their Borel σ-algebras, so that the rates
-are compatible: by the contraction principle and uniqueness of the rate function, `I k` is the
-contraction of `I l` along the restriction for `k ≤ l`. The measures need not be probability
+are compatible: by the contraction principle and uniqueness of the rate function, $`I_k` is the
+contraction of $`I_l` along the restriction for $`k \le l`. The measures need not be probability
 measures, and the inverse speed and the filter are arbitrary.
 
-The proof follows Kallenberg. The sublevel sets of `J` are closed subsets of products of compact
-sets, hence compact. An open set contains a cylinder over an open set of finitely many
-coordinates around each of its points, which gives the lower bound. A closed set `F` lies in the
-cylinder over the closure `C k` of its `k`-th projection for every `k`, which gives the upper
-bound with `m = ⨆ k, ⨅ y ∈ C k, I k y`. Compatibility lifts a point of `C k` of rate at most
-`m < ∞` to a sequence of rate at most `m`, and compactness of the sublevel set of `J` gives a
-point of `F` of rate at most `m`.
+The proof follows Kallenberg. The sublevel sets of $`J` are closed subsets of products of compact
+sets, hence compact. An open set contains a cylinder over an open set of finitely many coordinates
+around each of its points, which gives the lower bound. A closed set $`F` lies in the cylinder over
+the closure $`C_k` of its $`k`-th projection for every $`k`, which gives the upper bound with
+$`m = \sup_k \inf_{y \in C_k} I_k(y)`. Compatibility lifts a point of $`C_k` of rate at most
+$`m < \infty` to a sequence of rate at most $`m`, and compactness of the sublevel set of $`J` gives
+a point of $`F` of rate at most $`m`.
 
 ## Main results
 
-* `TauCeti.Probability.isGoodRateFunction_iSup_restrict`: the rate `x ↦ ⨆ k, I k (x 0, …)` of
-  good rate functions `I k` on the finite products is good.
-* `TauCeti.Probability.hasLDP_pi`: the Dawson–Gärtner theorem.
+* {forward}`TauCeti.Probability.isGoodRateFunction_iSup_restrict`: the rate
+  $`x \mapsto \sup_k I_k(x(0), \ldots)` of good rate functions $`I_k` on the finite products is
+  good.
+* {forward}`TauCeti.Probability.hasLDP_pi`: the Dawson–Gärtner theorem.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Theorem 24.12,
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Theorem 24.12,
   pp. 544–545.
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer,
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer,
   1998, Theorem 4.6.1, p. 162.
 -/
 
@@ -58,23 +63,24 @@ namespace TauCeti.Probability
 
 variable {S : ℕ → Type*}
 
-/-- The first `k` coordinates of a sequence. -/
+/-- The first {lean}`k` coordinates of a sequence. -/
 private def restrictFin (k : ℕ) (x : ∀ i, S i) : ∀ i : Fin k, S i := fun i ↦ x i
 
-/-- The first `k` coordinates of a tuple of length `l ≥ k`. -/
+/-- The first {lean}`k` coordinates of a tuple of length $`l \ge k`. -/
 private def restrictFinLE {k l : ℕ} (h : k ≤ l) (z : ∀ i : Fin l, S i) : ∀ i : Fin k, S i :=
   fun i ↦ z (Fin.castLE h i)
 
-/-- Restricting the first `l` coordinates to the first `k`, by definition of the two maps. -/
+/-- Restricting the first {lean}`l` coordinates to the first {lean}`k`, by definition of the two
+maps. -/
 private theorem restrictFinLE_restrictFin {k l : ℕ} (h : k ≤ l) (x : ∀ i, S i) :
     restrictFinLE h (restrictFin l x) = restrictFin k x := rfl
 
 variable {I : ∀ k, (∀ i : Fin k, S i) → ℝ≥0∞}
 
-/-- **Lifting along compatible rates.** If every point of rate at most `m` at level `k` lifts to
-level `k + 1` with rate at most `m`, and the rates increase along restrictions, then every point
-`y` of rate at most `m` at level `k` is the restriction of a sequence all of whose restrictions
-have rate at most `m`. -/
+/-- *Lifting along compatible rates.* If every point of rate at most {lean}`m` at level {lean}`k`
+lifts to level $`k + 1` with rate at most {lean}`m`, and the rates increase along restrictions, then
+every point {lean}`y` of rate at most {lean}`m` at level {lean}`k` is the restriction of a sequence
+all of whose restrictions have rate at most {lean}`m`. -/
 private theorem exists_restrictFin_eq {m : ℝ≥0∞}
     (hlift : ∀ k (y : ∀ i : Fin k, S i), I k y ≤ m →
       ∃ z : ∀ i : Fin (k + 1), S i, restrictFinLE k.le_succ z = y ∧ I (k + 1) z ≤ m)
@@ -125,9 +131,9 @@ private theorem continuous_restrictFinLE {k l : ℕ} (h : k ≤ l) :
     Continuous (restrictFinLE (S := S) h) :=
   continuous_pi fun i ↦ continuous_apply (Fin.castLE h i)
 
-/-- **The projective limit of good rate functions is good**: if every `I k` is a good rate
-function on the product of the first `k` coordinate spaces, then so is
-`x ↦ ⨆ k, I k (x 0, …, x (k - 1))` on the sequence space. -/
+/-- *The projective limit of good rate functions is good*: if every $`I_k` is a good rate
+function on the product of the first $`k` coordinate spaces, then so is
+$`x \mapsto \sup_k I_k(x(0), \ldots, x(k - 1))` on the sequence space. -/
 theorem isGoodRateFunction_iSup_restrict (hI : ∀ k, IsGoodRateFunction (I k)) :
     IsGoodRateFunction fun x : ∀ i, S i ↦ ⨆ k, I k fun i ↦ x i := by
   have hlsc : LowerSemicontinuous fun x : ∀ i, S i ↦ ⨆ k, I k fun i ↦ x i :=
@@ -152,9 +158,9 @@ private theorem restrictFin_preimage_closure_succ_subset (F : Set (∀ i, S i)) 
   rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
   exact ⟨y, hy, rfl⟩
 
-/-- **Infima over closed sets.** If the rates are compatible along the restrictions, the infimum
-of `J x = ⨆ k, I k (x 0, …, x (k - 1))` over a closed set `F` is at most the supremum over `k` of
-the infima of `I k` over the closures of the projections of `F`. -/
+/-- *Infima over closed sets.* If the rates are compatible along the restrictions, the infimum of
+$`J(x) = \sup_k I_k(x(0), \ldots, x(k - 1))` over a closed set {lean}`F` is at most the supremum
+over $`k` of the infima of $`I_k` over the closures of the projections of {lean}`F`. -/
 private theorem biInf_le_iSup_biInf_closure [∀ i, T1Space (S i)]
     (hI : ∀ k, IsGoodRateFunction (I k))
     (hcompat : ∀ k l (h : k ≤ l), contractedRate (restrictFinLE h) (I l) = I k)
@@ -200,9 +206,9 @@ private theorem biInf_le_iSup_biInf_closure [∀ i, T1Space (S i)]
 variable [∀ i, T3Space (S i)] [∀ i, SecondCountableTopology (S i)] [∀ i, MeasurableSpace (S i)]
   [∀ i, BorelSpace (S i)] {ι : Type*} {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure (∀ i, S i)}
 
-/-- **Compatibility of the rates**: along a nontrivial filter, the rate `I k` of the first `k`
-coordinates is the contraction of the rate `I l` along the restriction, for `k ≤ l`, by the
-contraction principle and uniqueness of the rate function. -/
+/-- *Compatibility of the rates*: along a nontrivial filter, the rate {lean}`I k` of the first
+{lean}`k` coordinates is the contraction of the rate $`I_l` along the restriction, for $`k \le l`,
+by the contraction principle and uniqueness of the rate function. -/
 private theorem contractedRate_restrictFinLE [l.NeBot] (hI : ∀ k, IsGoodRateFunction (I k))
     (h : ∀ k, HasLDP l ε (fun n ↦ (μ n).map (restrictFin k)) (I k)) (k k' : ℕ) (hk : k ≤ k') :
     contractedRate (restrictFinLE hk) (I k') = I k := by
@@ -254,10 +260,11 @@ private theorem upper_bound_iSup_restrict (hI : ∀ k, IsGoodRateFunction (I k))
   exact hM.trans <| iSup_le fun k ↦ EReal.coe_ennreal_le_coe_ennreal_iff.1 <|
     (hle' k).trans_eq (EReal.coe_toENNReal h0).symm
 
-/-- **The Dawson–Gärtner theorem for sequence spaces.** Let `S i` be regular Hausdorff second
-countable Borel spaces. If for every `k` the laws of the first `k` coordinates satisfy a large
-deviation principle with a good rate function `I k`, then `x ↦ ⨆ k, I k (x 0, …, x (k - 1))` is
-a good rate function, and `μ` satisfies a large deviation principle with it. -/
+/-- *The Dawson–Gärtner theorem for sequence spaces.* Let $`S_i` be regular Hausdorff second
+countable Borel spaces. If for every $`k` the laws of the first $`k` coordinates satisfy a large
+deviation principle with a good rate function $`I_k`, then
+$`x \mapsto \sup_k I_k(x(0), \ldots, x(k - 1))` is a good rate function, and {lean}`μ` satisfies a
+large deviation principle with it. -/
 theorem hasLDP_pi (hI : ∀ k, IsGoodRateFunction (I k))
     (h : ∀ k, HasLDP l ε (fun n ↦ (μ n).map fun (x : ∀ i, S i) (i : Fin k) ↦ x i) (I k)) :
     IsGoodRateFunction (fun (x : ∀ i, S i) ↦ ⨆ k, I k (fun i ↦ x i)) ∧

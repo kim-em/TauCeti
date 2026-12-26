@@ -10,56 +10,64 @@ import TauCeti.Analysis.Convex.Cone.InfDist
 import TauCeti.Analysis.InnerProductSpace.Projection.SupSpan
 import TauCeti.Analysis.Normed.Module.SupSpan
 import TauCeti.MeasureTheory.Constructions.Pi.Cond
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances of random vectors to subspaces by truncation
 
-Let `μ` be a law on `ℂ` and `S` a measurable set such that, under the conditional law `μ[|S]`,
-deviations from the mean are almost surely bounded by `b` and have second moment at least
-`σ ^ 2`; no moment of `μ` itself is assumed. For a random vector with i.i.d. coordinates of law
-`μ`, the distance to a fixed subspace `H` is at least `(1 - ε) σ √d`, where
-`d = codim H - (M + 1)` with natural subtraction, outside an event of probability at most
-`(card ι).choose (M + 1) * μ Sᶜ ^ (M + 1)`, the binomial bound on the probability that more than
-`M` coordinates lie outside `S`, plus `2 exp (-c min (ε² d / K²) (ε d / K))`, with
-`K = (b / σ) ^ 2` and `c = 1 / 150528`. For fixed `0 < ε < 1` and fixed `b / σ` the second term
-is exponentially small in `d`. When `d` is at least a fixed positive fraction of `codim H`, the
-threshold is a fixed fraction of `σ √(codim H)`. For coordinates with finite variance one takes
-for `S` a large ball, so that `μ Sᶜ` is small and the conditional variance is close to the
-variance.
+Let $`\mu` be a law on $`\mathbb{C}` and $`S` a measurable set such that, under the conditional law
+$`\mu[|S]`, deviations from the mean are almost surely bounded by $`b` and have second moment at
+least $`\sigma^2`; no moment of $`\mu` itself is assumed. For a random vector with i.i.d.
+coordinates of law $`\mu`, the distance to a fixed subspace $`H` is at least
+$`(1 - \varepsilon) \sigma \sqrt{d}`, where $`d = \operatorname{codim} H - (M + 1)` with natural
+subtraction, outside an event of probability at most
+$`\binom{\operatorname{card} \iota}{M + 1} \cdot \mu(S^c)^{M + 1}`, the binomial bound on the
+probability that more than $`M` coordinates lie outside $`S`, plus
+$`2 \exp(-c \min(\varepsilon^2 d / K^2, \varepsilon d / K))`, with $`K = (b / \sigma)^2` and
+$`c = 1 / 150528`. For fixed $`0 < \varepsilon < 1` and fixed $`b / \sigma` the second term is
+exponentially small in $`d`. When $`d` is at least a fixed positive fraction of
+$`\operatorname{codim} H`, the threshold is a fixed fraction of
+$`\sigma \sqrt{\operatorname{codim} H}`. For coordinates with finite variance one takes for $`S` a
+large ball, so that $`\mu S^c` is small and the conditional variance is close to the variance.
 
-The argument conditions on the set `T` of coordinates outside `S`: given `T`, the other
-coordinates are i.i.d. with the conditional law `μ[|S]`, and the distance to `H` is at least the
-distance to the larger subspace spanned by `H`, the coordinate vectors in `T` and the constant
+The argument conditions on the set $`T` of coordinates outside $`S`: given $`T`, the other
+coordinates are i.i.d. with the conditional law $`\mu[|S]`, and the distance to $`H` is at least the
+distance to the larger subspace spanned by $`H`, the coordinate vectors in $`T` and the constant
 vector of the conditional mean. The sub-Gaussian concentration of distances to subspaces,
-in the form `ProbabilityTheory.measureReal_pi_infDist_sub_const_lt_le` for bounded i.i.d.
+in the form {name}`ProbabilityTheory.measureReal_pi_infDist_sub_const_lt_le` for bounded i.i.d.
 coordinates, applies to the centred coordinates.
 
-A deterministic shift costs at most one dimension. For `a ≠ 0` the distance from `u + a • x` to a
-subspace `U` is `‖a‖` times the distance from `x + a⁻¹ • u` to `U`, which is at least `‖a‖`
-times the distance from `x` to the span of `U` and `a⁻¹ • u`. For every `a`, `‖a‖` times this
-last distance is at most the distance from `u + a • x` to `U`
-(`Submodule.norm_mul_infDist_sup_span_singleton_le_infDist_add_smul`).
+A deterministic shift costs at most one dimension. For $`a \ne 0` the distance from $`u + a \cdot x`
+to a subspace $`U` is $`\|a\|` times the distance from $`x + a^{-1} \cdot u` to $`U`, which is at
+least $`\|a\|` times the distance from $`x` to the span of $`U` and $`a^{-1} \cdot u`. For every
+$`a`, $`\|a\|` times this last distance is at most the distance from $`u + a \cdot x` to $`U`
+({name}`Submodule.norm_mul_infDist_sup_span_singleton_le_infDist_add_smul`).
 
 ## Main results
 
-* `ProbabilityTheory.measure_pi_infDist_lt_le`: for i.i.d. coordinates of an arbitrary law `μ`,
-  the distance to `H` falls below `(1 - ε) σ √d`, with `d = codim H - (M + 1)`, with
-  probability at most the binomial bound `(card ι).choose (M + 1) * μ Sᶜ ^ (M + 1)` for more
-  than `M` coordinates outside `S` plus `2 exp (-c min (ε² d / K²) (ε d / K))`, where `b` and
-  `σ` describe the conditional law `μ[|S]`. For fixed `0 < ε < 1` and fixed `b / σ` the second
-  term is exponentially small in `d`.
-* `ProbabilityTheory.measureReal_pi_infDist_lt_le`: the same bound for the real-valued measure.
-* `ProbabilityTheory.HasLaw.measureReal_infDist_add_smul_lt_le_of_pi`: for a fixed subspace `U`
-  and any `d' ≤ codim U - 1`, the probability that the distance from `u + a • Y` to `U` is
-  strictly less than `‖a‖ (1 - ε) σ √(d' - (M + 1))` is at most the bound above with
-  `d' - (M + 1)` in place of `d`. Here `Y` has i.i.d. coordinates of law `μ`, the shift `u` and
-  the scalar `a` are deterministic, and both subtractions are natural subtractions.
+* {forward}`ProbabilityTheory.measure_pi_infDist_lt_le`: for i.i.d. coordinates of an arbitrary law
+  $`\mu`, the distance to $`H` falls below $`(1 - \varepsilon) \sigma \sqrt{d}`, with
+  $`d = \operatorname{codim} H - (M + 1)`, with probability at most the binomial bound
+  $`\binom{\operatorname{card} \iota}{M + 1} \cdot \mu(S^c)^{M + 1}` for more than $`M` coordinates
+  outside $`S` plus $`2 \exp(-c \min(\varepsilon^2 d / K^2, \varepsilon d / K))`, where $`b` and
+  $`\sigma` describe the conditional law $`\mu[|S]`. For fixed $`0 < \varepsilon < 1` and fixed
+  $`b / \sigma` the second term is exponentially small in $`d`.
+* {forward}`ProbabilityTheory.measureReal_pi_infDist_lt_le`: the same bound for the real-valued
+  measure.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_infDist_add_smul_lt_le_of_pi`: for a fixed subspace
+  $`U` and any $`d' \le \operatorname{codim} U - 1`, the probability that the distance from
+  $`u + a \cdot Y` to $`U` is strictly less than
+  $`\|a\| (1 - \varepsilon) \sigma \sqrt{d' - (M + 1)}` is at most the bound above with
+  $`d' - (M + 1)` in place of $`d`. Here $`Y` has i.i.d. coordinates of law $`\mu`, the shift $`u`
+  and the scalar $`a` are deterministic, and both subtractions are natural subtractions.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Communications in Contemporary
+* T. Tao and V. Vu, _Random matrices: the circular law_, Communications in Contemporary
   Mathematics 10 (2008), Proposition 5.1.
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probability Surveys 9 (2012),
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probability Surveys 9 (2012),
   Lemma 4.13.
 -/
 
@@ -74,14 +82,16 @@ namespace ProbabilityTheory
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Distance of a vector with i.i.d. coordinates to a subspace, by truncation.** Let `μ` be a
-law on `ℂ` and `S` a measurable set such that, under the conditional law `μ[|S]`, deviations from
-the mean are almost surely bounded by `b` and have second moment at least `σ ^ 2`. For a vector
-with i.i.d. coordinates of law `μ`, the distance to a subspace `H` falls below `(1 - ε) σ √d`,
-where `d = codim H - (M + 1)`, with probability at most
-`(card ι).choose (M + 1) * μ Sᶜ ^ (M + 1)`, which bounds the probability that more than `M`
-coordinates lie outside `S`, plus `2 exp (-c min (ε² d / K²) (ε d / K))`, where
-`K = (b / σ) ^ 2` and `c = 1 / 150528`. -/
+/-- *Distance of a vector with i.i.d. coordinates to a subspace, by truncation.* Let {lean}`μ` be a
+law on $`\mathbb{C}` and {lean}`S` a measurable set such that, under the conditional law $`\mu[|S]`,
+deviations from the mean are almost surely bounded by {lean}`b` and have second moment at least
+$`\sigma^2`. For a vector with i.i.d. coordinates of law {lean}`μ`, the distance to a subspace
+{lean}`H` falls below $`(1 - \varepsilon) \sigma \sqrt{d}`, where
+$`d = \operatorname{codim} H - (M + 1)`, with probability at most
+$`\binom{\operatorname{card} \iota}{M + 1} \cdot \mu(S^c)^{M + 1}`, which bounds the probability
+that more than {lean}`M` coordinates lie outside {lean}`S`, plus
+$`2 \exp(-c \min(\varepsilon^2 d / K^2, \varepsilon d / K))`, where $`K = (b / \sigma)^2` and
+$`c = 1 / 150528`. -/
 theorem measure_pi_infDist_lt_le {μ : Measure ℂ} [IsProbabilityMeasure μ] {S : Set ℂ}
     (hS : MeasurableSet S) {b σ : ℝ≥0} (hb : ∀ᵐ w ∂μ[|S], ‖w - ∫ v, v ∂μ[|S]‖ ≤ b)
     (hvar : (σ : ℝ) ^ 2 ≤ ∫ w, ‖w - ∫ v, v ∂μ[|S]‖ ^ 2 ∂μ[|S])
@@ -144,8 +154,8 @@ theorem measure_pi_infDist_lt_le {μ : Measure ℂ} [IsProbabilityMeasure μ] {S
     exact ENNReal.ofReal_le_ofReal
       (measureReal_pi_infDist_sub_const_lt_le hb hvar (W T) hd ε)
 
-/-- **Distance of a vector with i.i.d. coordinates to a subspace, by truncation**, for the
-real-valued measure. This is `ProbabilityTheory.measure_pi_infDist_lt_le` with both sides
+/-- *Distance of a vector with i.i.d. coordinates to a subspace, by truncation*, for the
+real-valued measure. This is {name}`ProbabilityTheory.measure_pi_infDist_lt_le` with both sides
 converted to real numbers. -/
 theorem measureReal_pi_infDist_lt_le {μ : Measure ℂ} [IsProbabilityMeasure μ] {S : Set ℂ}
     (hS : MeasurableSet S) {b σ : ℝ≥0} (hb : ∀ᵐ w ∂μ[|S], ‖w - ∫ v, v ∂μ[|S]‖ ≤ b)
@@ -169,14 +179,15 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {μ : Measure ℂ} [
   {S : Set ℂ} {b σ : ℝ≥0}
 
 open Submodule WithLp in
-/-- **Distance of a shifted vector with i.i.d. coordinates to a subspace.** Let `Y` have i.i.d.
-coordinates of law `μ`, and let `S` be a measurable set such that, under `μ[|S]`, deviations from
-the mean are almost surely bounded by `b` and have second moment at least `σ ^ 2`. For a fixed
-subspace `U`, a shift `u` and a scalar `a`, and any `d` at most `codim U - 1`, the distance from
-`u + a • Y` to `U` falls below `‖a‖ (1 - ε) σ √(d - (M + 1))` with probability at most
-`(card ι).choose (M + 1) * μ Sᶜ ^ (M + 1) + 2 exp (-c min (ε² d' / K²) (ε d' / K))`, where
-`d' = d - (M + 1)`, `K = (b / σ) ^ 2` and `c = 1 / 150528`. Both `codim U - 1` and `d'` use
-natural subtraction. -/
+/-- *Distance of a shifted vector with i.i.d. coordinates to a subspace.* Let {lean}`Y` have i.i.d.
+coordinates of law {lean}`μ`, and let {lean}`S` be a measurable set such that, under $`\mu[|S]`,
+deviations from the mean are almost surely bounded by {lean}`b` and have second moment at least
+$`\sigma^2`. For a fixed subspace {lean}`U`, a shift {lean}`u` and a scalar {lean}`a`, and any
+{lean}`d` at most $`\operatorname{codim} U - 1`, the distance from $`u + a \cdot Y` to {lean}`U`
+falls below $`\|a\| (1 - \varepsilon) \sigma \sqrt{d - (M + 1)}` with probability at most
+$`\binom{\operatorname{card} \iota}{M + 1} \cdot \mu(S^c)^{M + 1} + 2 \exp(-c \min(\varepsilon^2 d' / K^2, \varepsilon d' / K))`,
+where $`d' = d - (M + 1)`, $`K = (b / \sigma)^2` and $`c = 1 / 150528`. Both
+$`\operatorname{codim} U - 1` and $`d'` use natural subtraction. -/
 theorem measureReal_infDist_add_smul_lt_le_of_pi {Y : Ω → ι → ℂ}
     (hY : HasLaw Y (Measure.pi fun _ ↦ μ) P) (hS : MeasurableSet S)
     (hb : ∀ᵐ w ∂μ[|S], ‖w - ∫ v, v ∂μ[|S]‖ ≤ b)

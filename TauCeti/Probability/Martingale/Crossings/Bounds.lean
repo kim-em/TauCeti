@@ -10,20 +10,27 @@ import TauCeti.Probability.Martingale.Reverse
 import TauCeti.Probability.Martingale.Crossings.Pathwise
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossings: uniform upcrossing bound for reverse martingales
 
-The L¹-uniform upcrossing bound used in the reverse-martingale antitone-limit argument. Built on
-top of `Pathwise.lean` and `Reverse.lean`.
+The L¹-uniform upcrossing bound used in the reverse-martingale antitone-limit argument. Built on top
+of {module}`TauCeti.Probability.Martingale.Crossings.Pathwise` and
+{module}`TauCeti.Probability.Martingale.Reverse`.
 
 ## Main results
 
-- `exists_lintegral_upcrossings_condExp_le`: a uniform crossing bound for the antitone
-  conditional-expectation sequence `n ↦ μ[f | 𝔽 n]`, for integrable `f`.
+- {forward (full := MeasureTheory.exists_lintegral_upcrossings_condExp_le)}`exists_lintegral_upcrossings_condExp_le`:
+  a uniform crossing bound for the antitone conditional-expectation sequence
+  $`n \mapsto \mu[f | \mathbb{F} n]`, for integrable $`f`.
 
-Adapted from `cameronfreer/exchangeability` (`Probability/Martingale/Crossings/Bounds.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`). Written Mathlib-shaped for eventual upstreaming.
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+({module}`TauCeti.Probability.Martingale.Crossings.Bounds`, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
+Written Mathlib-shaped for eventual upstreaming.
 -/
 
 public section
@@ -39,13 +46,13 @@ namespace MeasureTheory
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 variable {𝔽 : ℕ → MeasurableSpace Ω}
 
-/-- Surrogate bound (kept private): uniform (in `N`) bound on upcrossings for the reversed
+/-- Surrogate bound (kept private): uniform (in $`N`) bound on upcrossings for the reversed
 conditional-expectation process.
 
-For an integrable `f` and the process obtained by reversing an antitone filtration, the expected
-number of upcrossings is uniformly bounded, independent of the time horizon `N`, by Doob's
-upcrossing inequality. The public `exists_lintegral_upcrossings_condExp_le` transfers this
-surrogate bound to the genuine antitone sequence `n ↦ μ[f | 𝔽 n]`. -/
+For an integrable {lean}`f` and the process obtained by reversing an antitone filtration, the
+expected number of upcrossings is uniformly bounded, independent of the time horizon $`N`, by Doob's
+upcrossing inequality. The public {forward}`exists_lintegral_upcrossings_condExp_le` transfers this
+surrogate bound to the genuine antitone sequence $`n \mapsto \mu[f | \mathbb{F} n]`. -/
 private lemma lintegral_upcrossings_condExp_rev_bdd [IsFiniteMeasure μ]
     (h_antitone : Antitone 𝔽) (h_le : ∀ n, 𝔽 n ≤ (inferInstance : MeasurableSpace Ω))
     (f : Ω → ℝ) (hf : Integrable f μ) (a b : ℝ) (hab : a < b) :
@@ -84,8 +91,9 @@ private lemma lintegral_upcrossings_condExp_rev_bdd [IsFiniteMeasure μ]
         gcongr
     _ = C := rfl
 
-/-- Pathwise comparison: the upcrossings of `n ↦ μ[f | 𝔽 n]` on `[a, b]` before time `N` are
-bounded by the total upcrossings on `[-b, -a]` of the negated finite-horizon reverse process. -/
+/-- Pathwise comparison: the upcrossings of $`n \mapsto \mu[f | \mathbb{F} n]` on $`[a, b]` before
+time {lean}`N` are bounded by the total upcrossings on $`[-b, -a]` of the negated finite-horizon
+reverse process. -/
 private lemma upcrossingsBefore_condExp_le_upcrossings_neg_condExp_rev
     (f : Ω → ℝ) {a b : ℝ} (hab : a < b) (N : ℕ) (ω : Ω) :
     ↑(upcrossingsBefore a b (fun n => μ[f | 𝔽 n]) N ω)
@@ -115,8 +123,8 @@ private lemma upcrossingsBefore_condExp_le_upcrossings_neg_condExp_rev
           (-(fun n => μ[f | 𝔽 (N - n)])) M ω : ℝ≥0∞)) (N + 1)
 
 /-- Finite-horizon integral step: negating commutes a.e. with the reverse conditional-expectation
-process (via `condExp_neg`), so the upcrossing integrals of the negated process and of the reverse
-process of `-f` agree. -/
+process (via {name}`condExp_neg`), so the upcrossing integrals of the negated process and of the
+reverse process of $`-f` agree. -/
 private lemma lintegral_upcrossings_neg_condExp_rev_eq (f : Ω → ℝ) (a b : ℝ) (N : ℕ) :
     ∫⁻ ω, upcrossings (-b) (-a)
         (-(fun n => μ[f | 𝔽 (N - n)])) ω ∂μ
@@ -136,9 +144,9 @@ private lemma lintegral_upcrossings_neg_condExp_rev_eq (f : Ω → ℝ) (a b : �
   refine iSup_congr fun M => ?_
   rw [upcrossingsBefore_congr (fun k _ => hω k)]
 
-/-- Upgrade a uniform-in-`N` bound on the per-horizon `upcrossingsBefore` integrals to a bound on
-the total `upcrossings` integral, by monotone convergence in the horizon `N`. The adapted process
-`g` supplies the measurability of each `upcrossingsBefore` count. -/
+/-- Upgrade a uniform-in-$`N` bound on the per-horizon {name}`upcrossingsBefore` integrals to a
+bound on the total {name}`upcrossings` integral, by monotone convergence in the horizon $`N`. The
+adapted process {lean}`g` supplies the measurability of each {name}`upcrossingsBefore` count. -/
 private lemma lintegral_upcrossings_le_of_forall_lintegral_upcrossingsBefore_le
     {g : ℕ → Ω → ℝ} {a b : ℝ} {C : ℝ≥0∞} {ℱ : Filtration ℕ (inferInstance : MeasurableSpace Ω)}
     (h_adapted : StronglyAdapted ℱ g) (hab : a < b)
@@ -162,10 +170,10 @@ private lemma lintegral_upcrossings_le_of_forall_lintegral_upcrossingsBefore_le
 
 /-- Uniform crossing bound for the antitone conditional-expectation sequence.
 
-For an antitone filtration `𝔽` and integrable `f`, the expected number of upcrossings of the
-conditional-expectation process `n ↦ μ[f | 𝔽 n]` on any interval `[a, b]` is finite — the L¹
-reverse-martingale upcrossing bound. This is the crossing bound consumed by the antitone-limit
-(Lévy downward) argument. -/
+For an antitone filtration {lean}`𝔽` and integrable {lean}`f`, the expected number of upcrossings of
+the conditional-expectation process $`n \mapsto \mu[f | \mathbb{F} n]` on any interval $`[a, b]` is
+finite — the L¹ reverse-martingale upcrossing bound. This is the crossing bound consumed by the
+antitone-limit (Lévy downward) argument. -/
 theorem exists_lintegral_upcrossings_condExp_le [IsFiniteMeasure μ] (h_antitone : Antitone 𝔽)
     (h_le : ∀ n, 𝔽 n ≤ (inferInstance : MeasurableSpace Ω)) (f : Ω → ℝ) (hf : Integrable f μ)
     (a b : ℝ) (hab : a < b) :

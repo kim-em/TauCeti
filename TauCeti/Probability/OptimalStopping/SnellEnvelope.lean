@@ -8,50 +8,53 @@ module
 public import Mathlib.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.OptionalSampling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Snell envelope of a finite-horizon reward
 
-Let `𝓕` be a filtration indexed by `ℕ` on a measure space, `Z : ℕ → Ω → ℝ` a reward
-process and `N : ℕ` a horizon. The *Snell envelope* `U` of `Z` with horizon `N` is defined by
-backward induction: `U n = Z N` for `n ≥ N` and, for `n < N`,
-`U n = max (Z n) (μ[U (n + 1) | 𝓕 n])`.
-In optimal stopping, `U n` is the best conditional expected reward, given the information at time
-`n`, of a stopping time taking values in `[n, N]`. This file sets up the recursion and proves the
-structural characterization on which that optimality rests: the envelope is the least
-supermartingale dominating the reward up to the horizon. Conditional optional sampling then gives
-an upper bound for the expected reward of every admissible stopping time.
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{N}` on a measure space,
+$`Z : \mathbb{N} \to \Omega \to \mathbb{R}` a reward process and $`N : \mathbb{N}` a horizon. The
+_Snell envelope_ $`U` of $`Z` with horizon $`N` is defined by backward induction: $`U(n) = Z(N)` for
+$`n \ge N` and, for $`n < N`, $`U n = \max (Z n) (\mu[U (n + 1) | \mathcal{F} n])`. In optimal
+stopping, $`U(n)` is the best conditional expected reward, given the information at time $`n`, of a
+stopping time taking values in $`[n, N]`. This file sets up the recursion and proves the structural
+characterization on which that optimality rests: the envelope is the least supermartingale
+dominating the reward up to the horizon. Conditional optional sampling then gives an upper bound for
+the expected reward of every admissible stopping time.
 
 ## Main definitions
 
-* `TauCeti.snellEnvelope μ 𝓕 Z N`: the Snell envelope of `Z` with horizon `N`.
+* {forward_lean}`TauCeti.snellEnvelope μ 𝓕 Z N`: the Snell envelope of $`Z` with horizon $`N`.
 
 ## Main results
 
-* `TauCeti.le_snellEnvelope`: the envelope dominates the reward up to the horizon.
-* `TauCeti.supermartingale_snellEnvelope`: if `Z n` is `𝓕 n`-strongly measurable and integrable
-  for every `n ≤ N` and `𝓕` is σ-finite for `μ`, the envelope is a supermartingale.
-* `TauCeti.snellEnvelope_le_of_supermartingale`: if `Z n` is integrable for every `n ≤ N`, every
-  supermartingale dominating `Z` almost everywhere up to the horizon dominates the envelope almost
-  everywhere up to the horizon. Together with the two previous results, the envelope is the least
-  supermartingale dominating the reward up to the horizon.
-* `MeasureTheory.Integrable.snellEnvelope_ae_eq_condExp_of_le_condExp`: if the reward lies below
-  the conditional expectation of its terminal value up to the horizon, the envelope is that
-  conditional
-  expectation, so stopping at the horizon is optimal.
-* `TauCeti.condExp_stoppedValue_le_snellEnvelope`: under the supermartingale hypotheses, the
-  conditional expectation of the reward at a stopping time almost surely in `[n, N]`, given
-  `𝓕 n`, is bounded above by the envelope at `n`, by
-  `MeasureTheory.Supermartingale.condExp_stoppedValue_ae_le`.
+* {forward}`TauCeti.le_snellEnvelope`: the envelope dominates the reward up to the horizon.
+* {forward}`TauCeti.supermartingale_snellEnvelope`: if $`Z(n)` is $`\mathcal{F} n`-strongly
+  measurable and integrable for every $`n \le N` and $`\mathcal{F}` is σ-finite for $`\mu`, the
+  envelope is a supermartingale.
+* {forward}`TauCeti.snellEnvelope_le_of_supermartingale`: if $`Z(n)` is integrable for every
+  $`n \le N`, every supermartingale dominating $`Z` almost everywhere up to the horizon dominates
+  the envelope almost everywhere up to the horizon. Together with the two previous results, the
+  envelope is the least supermartingale dominating the reward up to the horizon.
+* {forward}`MeasureTheory.Integrable.snellEnvelope_ae_eq_condExp_of_le_condExp`: if the reward lies
+  below the conditional expectation of its terminal value up to the horizon, the envelope is that
+  conditional expectation, so stopping at the horizon is optimal.
+* {forward}`TauCeti.condExp_stoppedValue_le_snellEnvelope`: under the supermartingale hypotheses,
+  the conditional expectation of the reward at a stopping time almost surely in $`[n, N]`, given
+  $`\mathcal{F} n`, is bounded above by the envelope at $`n`, by
+  {name}`MeasureTheory.Supermartingale.condExp_stoppedValue_ae_le`.
 
-The envelope is extended beyond the horizon by the constant process `Z N`, so that it is a process
-indexed by all of `ℕ`, as Mathlib's supermartingales are.
+The envelope is extended beyond the horizon by the constant process $`Z(N)`, so that it is a process
+indexed by all of $`\mathbb{N}`, as Mathlib's supermartingales are.
 
 ## References
 
-* N. H. Bingham, *M3A22 Mathematical Finance*, Lecture 13, Imperial College London (2016), §7,
+* N. H. Bingham, _M3A22 Mathematical Finance_, Lecture 13, Imperial College London (2016), §7,
   the Theorem on p. 2 (on a finite sample space).
-* T. S. Ferguson, *Optimal Stopping and Applications*, Chapter 3, §3.2, Theorem 2, p. 3.5.
+* T. S. Ferguson, _Optimal Stopping and Applications_, Chapter 3, §3.2, Theorem 2, p. 3.5.
 -/
 
 public section
@@ -63,9 +66,10 @@ namespace TauCeti
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {𝓕 : Filtration ℕ m0}
   {Z : ℕ → Ω → ℝ} {N n : ℕ}
 
-/-- The Snell envelope of the reward process `Z` with horizon `N`, defined by backward induction:
-it is `Z N` at every time `n ≥ N`, and at a time `n < N` it is the pointwise maximum of the reward
-`Z n` and the conditional expectation given `𝓕 n` of the envelope at time `n + 1`. -/
+/-- The Snell envelope of the reward process {lean}`Z` with horizon {lean}`N`, defined by backward
+induction: it is {lean}`Z N` at every time $`n \ge N`, and at a time $`n < N` it is the pointwise
+maximum of the reward {lean}`Z n` and the conditional expectation given {lean}`𝓕 n` of the envelope
+at time $`n + 1`. -/
 noncomputable def snellEnvelope (μ : Measure Ω) (𝓕 : Filtration ℕ m0) (Z : ℕ → Ω → ℝ) (N : ℕ)
     (n : ℕ) : Ω → ℝ :=
   if n < N then Z n ⊔ μ[snellEnvelope μ 𝓕 Z N (n + 1) | 𝓕 n] else Z N
@@ -77,7 +81,7 @@ theorem snellEnvelope_of_lt (h : n < N) :
     snellEnvelope μ 𝓕 Z N n = Z n ⊔ μ[snellEnvelope μ 𝓕 Z N (n + 1) | 𝓕 n] := by
   rw [snellEnvelope, ite_eq_left h]
 
-/-- The pointwise form of `TauCeti.snellEnvelope_of_lt`. -/
+/-- The pointwise form of {name}`TauCeti.snellEnvelope_of_lt`. -/
 theorem snellEnvelope_apply_of_lt (h : n < N) (ω : Ω) :
     snellEnvelope μ 𝓕 Z N n ω = max (Z n ω) (μ[snellEnvelope μ 𝓕 Z N (n + 1) | 𝓕 n] ω) := by
   rw [snellEnvelope_of_lt h, Pi.sup_apply]
@@ -126,8 +130,8 @@ theorem integrable_snellEnvelope (hint : ∀ n ≤ N, Integrable (Z n) μ) (n : 
       exact (hint k hk.le).sup integrable_condExp
     · simpa using hint N le_rfl
 
-/-- The Snell envelope of a reward `Z` with `Z n` strongly measurable for `𝓕 n` for every `n` up
-to the horizon is strongly adapted to `𝓕`. -/
+/-- The Snell envelope of a reward {lean}`Z` with $`Z(n)` strongly measurable for $`\mathcal{F} n`
+for every $`n` up to the horizon is strongly adapted to {lean}`𝓕`. -/
 theorem stronglyAdapted_snellEnvelope (hZ : ∀ n ≤ N, StronglyMeasurable[𝓕 n] (Z n)) :
     StronglyAdapted 𝓕 (snellEnvelope μ 𝓕 Z N) := by
   intro n
@@ -137,9 +141,9 @@ theorem stronglyAdapted_snellEnvelope (hZ : ∀ n ≤ N, StronglyMeasurable[𝓕
   · rw [snellEnvelope_of_le h]
     exact (hZ N le_rfl).mono (𝓕.mono h)
 
-/-- **The Snell envelope is a supermartingale.** If `Z n` is `𝓕 n`-strongly measurable and
-integrable for every `n` up to the horizon and `𝓕` is σ-finite for `μ`, the Snell envelope of `Z`
-is a supermartingale. -/
+/-- *The Snell envelope is a supermartingale.* If $`Z(n)` is $`\mathcal{F} n`-strongly measurable
+and integrable for every $`n` up to the horizon and {lean}`𝓕` is σ-finite for {lean}`μ`, the Snell
+envelope of {lean}`Z` is a supermartingale. -/
 theorem supermartingale_snellEnvelope [SigmaFiniteFiltration μ 𝓕]
     (hZ : ∀ n ≤ N, StronglyMeasurable[𝓕 n] (Z n)) (hint : ∀ n ≤ N, Integrable (Z n) μ) :
     Supermartingale (snellEnvelope μ 𝓕 Z N) 𝓕 μ := by
@@ -155,9 +159,9 @@ theorem supermartingale_snellEnvelope [SigmaFiniteFiltration μ 𝓕]
         condExp_of_stronglyMeasurable (𝓕.le k) ((hZ N le_rfl).mono (𝓕.mono h)) (hint N le_rfl)]
   exact supermartingale_nat_of_condExp_succ_le hadp hU hsucc
 
-/-- **Minimality of the Snell envelope.** If `Z n` is integrable for every `n` up to the horizon,
-every supermartingale that dominates `Z` almost everywhere up to the horizon dominates the Snell
-envelope of `Z` almost everywhere up to the horizon. -/
+/-- *Minimality of the Snell envelope.* If {lean}`Z n` is integrable for every {lean}`n` up to the
+horizon, every supermartingale that dominates {lean}`Z` almost everywhere up to the horizon
+dominates the Snell envelope of {lean}`Z` almost everywhere up to the horizon. -/
 theorem snellEnvelope_le_of_supermartingale {V : ℕ → Ω → ℝ}
     (hint : ∀ n ≤ N, Integrable (Z n) μ) (hV : Supermartingale V 𝓕 μ)
     (hZV : ∀ n ≤ N, Z n ≤ᵐ[μ] V n) (hn : n ≤ N) :
@@ -172,10 +176,10 @@ theorem snellEnvelope_le_of_supermartingale {V : ℕ → Ω → ℝ}
     exact sup_le hZω hcondω
   · simpa using hZV N le_rfl
 
-/-- For a stopping time `τ` taking values almost surely in `[n, N]`, the conditional expected
-stopped reward given `𝓕 n` is almost surely at most the Snell envelope at `n`. The reward is assumed
-strongly adapted and integrable up to `N`, and the filtration is σ-finite for `μ`.
-See Bingham, *M3A22 Mathematical Finance*, Lecture 13, §7. -/
+/-- For a stopping time {lean}`τ` taking values almost surely in $`[n, N]`, the conditional expected
+stopped reward given {lean}`𝓕 n` is almost surely at most the Snell envelope at {lean}`n`. The
+reward is assumed strongly adapted and integrable up to {lean}`N`, and the filtration is σ-finite
+for {lean}`μ`. See Bingham, _M3A22 Mathematical Finance_, Lecture 13, §7. -/
 theorem condExp_stoppedValue_le_snellEnvelope [SigmaFiniteFiltration μ 𝓕]
     (hZ : ∀ k ≤ N, StronglyMeasurable[𝓕 k] (Z k)) (hint : ∀ k ≤ N, Integrable (Z k) μ)
     {τ : Ω → WithTop ℕ} (hτ : IsStoppingTime 𝓕 τ)

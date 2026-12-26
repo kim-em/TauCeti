@@ -8,18 +8,20 @@ module
 public import TauCeti.Probability.Martingale.Transform.OperatorField.Basic
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.Partition
 
+set_option doc.verso true
+
 /-!
 # Predictable adjoints on finitely generated levels
 
-Let `μ` be a finite measure. On a finite window of a filtration whose conditioning levels
-are each generated up to null sets by finitely many disjoint cells, for instance dyadic
-levels (`TauCeti.DyadicLevel`), an operator-valued martingale transform admits
-coefficients that are strongly predictable in operator norm.
-The new coefficients retain the separate orbitwise bounds of the original coefficients
-and preserve every truncation through the horizon for every process whose levels up to the
-truncation time are almost everywhere strongly measurable.
-In particular the Banach adjoints of the new coefficients are strongly predictable,
-even when the original coefficients are only predictable on each fixed vector.
+Let $`\mu` be a finite measure. On a finite window of a filtration whose conditioning levels are
+each generated up to null sets by finitely many disjoint cells, for instance dyadic levels
+({name (scope := "TauCeti.MeasureTheory.Measure.DyadicLevel")}`TauCeti.DyadicLevel`), an
+operator-valued martingale transform admits coefficients that are strongly predictable in operator
+norm. The new coefficients retain the separate orbitwise bounds of the original coefficients and
+preserve every truncation through the horizon for every process whose levels up to the truncation
+time are almost everywhere strongly measurable. In particular the Banach adjoints of the new
+coefficients are strongly predictable, even when the original coefficients are only predictable on
+each fixed vector.
 
 Only the conditioning levels used in the window need be finitely generated. They need not split
 at every step, and the sample space and Banach fibres need not be finite or separable.
@@ -27,12 +29,12 @@ The initial coefficient is included. This replacement permits applying transform
 estimates to the adjoint without adding an adjoint-measurability assumption to finite
 binary tests.
 
-The construction reuses `TauCeti.exists_stronglyMeasurable_clm_ae_apply_eq`, which
-averages each orbit over the conditioning cells, and `TauCeti.martingaleTransform_ae_eq`.
+The construction reuses {name}`TauCeti.exists_stronglyMeasurable_clm_ae_apply_eq`, which
+averages each orbit over the conditioning cells, and {name}`TauCeti.martingaleTransform_ae_eq`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 3.5.4 and §3.5.a.
 -/
 
@@ -56,7 +58,7 @@ variable {Ω 𝕜 E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
 /-- On conditioning levels generated up to null sets by finitely many disjoint cells,
 for a finite measure, replace orbitwise predictable coefficients by
 operator-norm predictable coefficients with predictable Banach adjoints, vanishing outside the
-window `(a, b]`. The original bounds hold everywhere for the replacements, and every truncation
+window $`(a, b]`. The original bounds hold everywhere for the replacements, and every truncation
 through the horizon is unchanged almost everywhere for every process whose levels up to the
 truncation time are almost everywhere strongly measurable. No completeness of the input fibre or
 measurability of the original adjoints is required. -/

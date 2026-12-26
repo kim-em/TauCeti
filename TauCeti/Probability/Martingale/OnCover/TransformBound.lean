@@ -8,24 +8,27 @@ module
 public import TauCeti.Probability.Martingale.OnCover.OneSplitApproximation
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Basic.ENNReal.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transferring finite one-split transform bounds
 
-A uniform scalar-transform estimate on finite one-split martingales extends, with the same
-constant, to martingales on a cover with terminal value in `Lᵖ`, for `1 ≤ p < ∞`, whose initial
-conditioning level is σ-finite. The finite tests use arbitrary atom masses and multipliers
-that are constant after the initial step.
-Their initial multiplier may be constant separately on each initial atom.
+A uniform scalar-transform estimate on finite one-split martingales extends, with the same constant,
+to martingales on a cover with terminal value in $`L^p`, for $`1 \le p < \infty`, whose initial
+conditioning level is σ-finite. The finite tests use arbitrary atom masses and multipliers that are
+constant after the initial step. Their initial multiplier may be constant separately on each initial
+atom.
 
-`TauCeti.MartingaleOnCover.eLpNorm_scalarTransform_le_of_oneSplit` performs this passage for
-`1 ≤ p < ∞`, including the initial value and predictable scalar coefficients. It uses joint
-approximation of the path and its transform, so the estimate retains its constant in the limit.
-This separates the analytic limit passage from the finite probability estimates.
+{forward}`TauCeti.MartingaleOnCover.eLpNorm_scalarTransform_le_of_oneSplit` performs this passage
+for $`1 \le p < \infty`, including the initial value and predictable scalar coefficients. It uses
+joint approximation of the path and its transform, so the estimate retains its constant in the
+limit. This separates the analytic limit passage from the finite probability estimates.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §§3.6 and 4.2.
 -/
 
@@ -40,12 +43,12 @@ variable {Ω E 𝕜 : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- A common terminal `Lᵖ` bound for finite one-split martingales, with arbitrary atom masses,
-passes to every martingale on a cover whose terminal value `f n` lies in `Lᵖ`, for `1 ≤ p < ∞`,
-and every predictable multiplier bounded by `B`.
-The finite paths are extended by zero off a measurable set of finite measure; constancy and
-the terminal integral identities express their martingale property on each partition atom.
-In addition, the initial conditioning level of the original filtration must be σ-finite. -/
+/-- A common terminal $`L^p` bound for finite one-split martingales, with arbitrary atom masses,
+passes to every martingale on a cover whose terminal value {lean}`f n` lies in $`L^p`, for
+$`1 \le p < \infty`, and every predictable multiplier bounded by {lean}`B`. The finite paths are
+extended by zero off a measurable set of finite measure; constancy and the terminal integral
+identities express their martingale property on each partition atom. In addition, the initial
+conditioning level of the original filtration must be σ-finite. -/
 theorem eLpNorm_scalarTransform_le_of_oneSplit
     {ℱ : Filtration ℕ m} {f : ℕ → Ω → E} (hf : MartingaleOnCover f ℱ μ)
     [SigmaFinite (μ.trim (ℱ.le 0))] {n : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)

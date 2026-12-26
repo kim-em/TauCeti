@@ -9,21 +9,23 @@ public import TauCeti.Probability.Martingale.PaleyWalsh.Cube
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 import TauCeti.Probability.Independence.FairBits
 
+set_option doc.verso true
+
 /-!
 # Absorbing the initial value of a Paley–Walsh process
 
-An independent first sign turns a Paley–Walsh process with initial value `x` into a
-zero-start process. Its first amplitude is `x`; subsequent amplitudes multiply the
+An independent first sign turns a Paley–Walsh process with initial value $`x` into a
+zero-start process. Its first amplitude is $`x`; subsequent amplitudes multiply the
 original amplitudes by the first sign. The resulting terminal value is the original
 terminal value, evaluated on the remaining bits, times the first sign.
 
 For a sequence of independent fair bits, this operation preserves every terminal Lᵖ
-seminorm, comparing the symmetrized path at time `n + 1` with the original at time `n`,
+seminorm, comparing the symmetrized path at time $`n + 1` with the original at time $`n`,
 including after deterministic scalar multiplication of the initial value and the differences.
-More generally, norm preservation only needs a.e. measurability of the length-`n + 1` prefix
-and identical laws for the original and shifted length-`n` prefixes. Consequently a common
-bound by `C` times the untransformed terminal Lᵖ seminorm for transforms on zero-start
-paths also holds for transforms that include the initial value, with exactly the same `C`.
+More generally, norm preservation only needs a.e. measurability of the length-$`n + 1` prefix
+and identical laws for the original and shifted length-$`n` prefixes. Consequently a common
+bound by $`C` times the untransformed terminal Lᵖ seminorm for transforms on zero-start
+paths also holds for transforms that include the initial value, with exactly the same $`C`.
 The deterministic coefficients may lie in any fixed set, including the unit sphere or closed
 unit disk, and the bound equivalence only requires shift-invariance of the finite prefix laws.
 
@@ -53,7 +55,7 @@ section Amplitudes
 variable {F : Type*} [Neg F]
 
 /-- Amplitudes of the zero-start path obtained by inserting a first sign before a path
-with initial value `x`. The later amplitudes are multiplied by that first sign. -/
+with initial value {lean}`x`. The later amplitudes are multiplied by that first sign. -/
 def paleyWalshSymmetrizedAmplitudes (x : F) (v : (n : ℕ) → (Fin n → Bool) → F) :
     (n : ℕ) → (Fin n → Bool) → F
   | 0, _ => x
@@ -89,7 +91,7 @@ theorem paleyWalshIncrement_symmetrized_succ [InvolutiveNeg E] (x : E)
   cases r 0 ω <;> cases r (n + 1) ω <;> simp
 
 omit [MeasurableSpace Ω] in
-/-- The symmetrized zero-start path at time `n + 1` is the tail path at time `n`,
+/-- The symmetrized zero-start path at time $`n + 1` is the tail path at time {lean}`n`,
 multiplied by the first sign. -/
 @[simp high]
 theorem paleyWalshProcess_symmetrized [AddCommGroup E] (x : E)
@@ -103,10 +105,10 @@ theorem paleyWalshProcess_symmetrized [AddCommGroup E] (x : E)
   cases h : r 0 ω <;> simp [paleyWalshIncrement_apply, h, Finset.sum_neg_distrib, add_comm]
 
 /-- Inserting the first sign and absorbing the initial value preserves the terminal
-Lᵖ seminorm when the length-`n + 1` prefix is a.e. measurable and its shifted length-`n`
+Lᵖ seminorm when the length-$`n + 1` prefix is a.e. measurable and its shifted length-{lean}`n`
 prefix has the same law as the original prefix, possibly on a different measure space.
 In particular this holds for independent fair bits, comparing the symmetrized process at
-time `n + 1` with the original at time `n`. -/
+time $`n + 1` with the original at time {lean}`n`. -/
 theorem eLpNorm_paleyWalshProcess_symmetrized [SeminormedAddCommGroup E]
     {Ω' : Type*} [MeasurableSpace Ω'] {ν : Measure Ω'} {s : ℕ → Ω' → Bool}
     (x : E) (v : (n : ℕ) → (Fin n → Bool) → E) (n : ℕ) (p : ℝ≥0∞)
@@ -126,7 +128,7 @@ theorem eLpNorm_paleyWalshProcess_symmetrized [SeminormedAddCommGroup E]
     _ = _ := eLpNorm_paleyWalshProcess_eq_of_identDistrib_bitPrefix x v n p (by simpa using hlaw)
 
 /-- Predictable coefficients after inserting a first sign: the new first coefficient is
-`c₀`, and later coefficients use the tail bits, ignoring the inserted sign. -/
+{lean}`c₀`, and later coefficients use the tail bits, ignoring the inserted sign. -/
 def paleyWalshPrependCoeff {𝕂 : Type*} (c₀ : 𝕂)
     (c : (k : ℕ) → (Fin k → Bool) → 𝕂) : (k : ℕ) → (Fin k → Bool) → 𝕂
   | 0, _ => c₀
@@ -258,12 +260,12 @@ theorem paleyWalshProcess_transform_bound_symmetrized_iff
     eLpNorm_paleyWalshProcess_symmetrized _ _ n p hr hlaw]
 
 /-- If finite prefix laws are shift-invariant, the transformed terminal Lᵖ seminorm is at
-most `C` times the untransformed terminal Lᵖ seminorm for all zero-start Paley–Walsh paths
+most {lean}`C` times the untransformed terminal Lᵖ seminorm for all zero-start Paley–Walsh paths
 if and only if the same bound holds for transforms that also act on the initial value.
-The deterministic coefficients lie in a fixed set `S`, which may be the unit sphere or
-closed unit disk. The comparison uses the symmetrized path at time `n + 1` and the original
-at time `n`. The coefficient of the initial value is `c 0`, and the coefficient of
-difference `k` is `c (k + 1)`. -/
+The deterministic coefficients lie in a fixed set {lean}`S`, which may be the unit sphere or
+closed unit disk. The comparison uses the symmetrized path at time $`n + 1` and the original
+at time $`n`. The coefficient of the initial value is $`c(0)`, and the coefficient of
+difference $`k` is $`c(k + 1)`. -/
 theorem paleyWalshProcess_transform_bound_zero_start_iff_with_initial_value
     (hlaw : ∀ n, IdentDistrib (bitPrefix (fun k ↦ r (k + 1)) n) (bitPrefix r n) μ μ)
     (S : Set 𝕂)

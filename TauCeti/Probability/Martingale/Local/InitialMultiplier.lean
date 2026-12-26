@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Basic
 public import TauCeti.Probability.Process.LocalProperty
 import TauCeti.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Initial-measurable multipliers of local martingales
 
@@ -17,15 +19,16 @@ without any moment assumption on the scalar or on the initial value of the proce
 random initial capital in exponential-process constructions and initial-measurable factors in
 localized stochastic identities.
 
-The localizers are the original localizers, cut off at time zero where the multiplier exceeds
-an increasing deterministic bound. Each new stopped stage is a bounded initial-measurable
-multiple of an original stopped martingale. The positive-localizing-time indicator in Mathlib's
-`Locally` is essential: stopping at zero alone would not remove the unbounded initial value.
-No path regularity or usual conditions on the filtration are required.
+The localizers are the original localizers, cut off at time zero where the multiplier exceeds an
+increasing deterministic bound. Each new stopped stage is a bounded initial-measurable multiple of
+an original stopped martingale. The positive-localizing-time indicator in Mathlib's
+{name (full := ProbabilityTheory.Locally)}`Locally` is essential: stopping at zero alone would not
+remove the unbounded initial value. No path regularity or usual conditions on the filtration are
+required.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, §5, for localization of martingales.
 -/
 

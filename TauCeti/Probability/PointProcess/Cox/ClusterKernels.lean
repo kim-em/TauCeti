@@ -6,43 +6,48 @@ Authors: Bastiaan J Braams
 module
 
 public import TauCeti.Analysis.PDE.HeatKernel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thomas and Matérn cluster kernels
 
-A Neyman–Scott process places around each point `c` of a Poisson process of parents a Poisson
-number of offspring, scattered with a density `k(· - c)`. Its second product density involves the
-self-convolution `∫ k(x - z) k(y - z) dz` of the kernel. This file computes it for the two
-classical kernels on `ℝᵈ` (as `EuclideanSpace ℝ (Fin d)`):
+A Neyman–Scott process places around each point $`c` of a Poisson process of parents a Poisson
+number of offspring, scattered with a density $`k(\cdot - c)`. Its second product density involves
+the self-convolution $`\int k(x - z)\, k(y - z)\, dz` of the kernel. This file computes it for the
+two classical kernels on $`\mathbb{R}^d` (as {forward_lean}`EuclideanSpace ℝ (Fin d)`):
 
-* the **Thomas kernel** `thomasKernel d σ`, the density `(2πσ²)^(-d/2) exp(-‖x‖²/(2σ²))` of the
-  normal law `N(0, σ² I_d)`, whose self-convolution is the density of `N(0, 2σ² I_d)`;
-* the **Matérn cluster kernel** `maternClusterKernel d R`, the uniform density on the ball of
-  radius `R`, whose self-convolution at `(x, y)` is the volume of the lens
-  `B(x, R) ∩ B(y, R)` divided by `|B(0, R)|²`.
+* the *Thomas kernel* {forward_lean (ns := TauCeti.Probability)}`thomasKernel d σ`, the density
+  $`(2\pi\sigma^2)^{-d/2} \exp(-\|x\|^2/(2\sigma^2))` of the normal law $`N(0, \sigma^2 I_d)`, whose
+  self-convolution is the density of $`N(0, 2\sigma^2 I_d)`;
+* the *Matérn cluster kernel* {forward_lean (ns := TauCeti.Probability)}`maternClusterKernel d R`,
+  the uniform density on the ball of radius $`R`, whose self-convolution at $`(x, y)` is the volume
+  of the lens $`B(x, R) \cap B(y, R)` divided by $`|B(0, R)|^2`.
 
-Both kernels are measurable, and have total mass `1` when `σ ≠ 0`, respectively `R > 0`. The
-Thomas kernel is the heat kernel at time `σ² / 2`, so its convolution is the semigroup identity
-`TauCeti.heatKernel_convolution_heatKernel`.
+Both kernels are measurable, and have total mass $`1` when $`\sigma \ne 0`, respectively $`R > 0`.
+The Thomas kernel is the heat kernel at time $`\sigma^2 / 2`, so its convolution is the semigroup
+identity {name}`TauCeti.heatKernel_convolution_heatKernel`.
 
-Both convolution identities hold for all parameters. For `σ = 0` the Thomas kernel is `0` for
-`d ≥ 1` and `1` for `d = 0`, by the conventions `0 ^ t = 0` for `t ≠ 0` and `t / 0 = 0`; for
-`R ≤ 0` the ball is empty and both sides of the Matérn identity are `0`.
+Both convolution identities hold for all parameters. For $`\sigma = 0` the Thomas kernel is $`0` for
+$`d \ge 1` and $`1` for $`d = 0`, by the conventions $`0^t = 0` for $`t \ne 0` and $`t / 0 = 0`; for
+$`R \le 0` the ball is empty and both sides of the Matérn identity are $`0`.
 
 ## Main definitions
 
-* `TauCeti.Probability.thomasKernel d σ`: the Thomas kernel.
-* `TauCeti.Probability.maternClusterKernel d R`: the Matérn cluster kernel.
+* {forward_lean}`TauCeti.Probability.thomasKernel d σ`: the Thomas kernel.
+* {forward_lean}`TauCeti.Probability.maternClusterKernel d R`: the Matérn cluster kernel.
 
 ## Main results
 
-* `TauCeti.Probability.lintegral_thomasKernel`, `TauCeti.Probability.lintegral_maternClusterKernel`:
-  the kernels have total mass `1` for `σ ≠ 0`, respectively `R > 0`.
-* `TauCeti.Probability.thomasKernel_eq_heatKernel`: the Thomas kernel is the heat kernel at time
-  `σ² / 2`.
-* `TauCeti.Probability.lintegral_thomasKernel_mul`: the convolution of two Thomas kernels.
-* `TauCeti.Probability.lintegral_maternClusterKernel_mul`: the convolution of two Matérn cluster
-  kernels.
+* {forward}`TauCeti.Probability.lintegral_thomasKernel`,
+  {forward}`TauCeti.Probability.lintegral_maternClusterKernel`: the kernels have total mass $`1` for
+  $`\sigma \ne 0`, respectively $`R > 0`.
+* {forward}`TauCeti.Probability.thomasKernel_eq_heatKernel`: the Thomas kernel is the heat kernel at
+  time $`\sigma^2 / 2`.
+* {forward}`TauCeti.Probability.lintegral_thomasKernel_mul`: the convolution of two Thomas kernels.
+* {forward}`TauCeti.Probability.lintegral_maternClusterKernel_mul`: the convolution of two Matérn
+  cluster kernels.
 
 ## References
 
@@ -59,8 +64,8 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The **Thomas kernel**, the density `(2πσ²)^(-d/2) exp(-‖x‖²/(2σ²))` of the normal law
-`N(0, σ² I_d)` on `ℝᵈ`. -/
+/-- The *Thomas kernel*, the density $`(2\pi\sigma^2)^{-d/2} \exp(-\|x\|^2/(2\sigma^2))` of the
+normal law $`N(0, \sigma^2 I_d)` on $`\mathbb{R}^d`. -/
 noncomputable def thomasKernel (d : ℕ) (σ : ℝ) (x : EuclideanSpace ℝ (Fin d)) : ℝ≥0∞ :=
   ENNReal.ofReal ((2 * π * σ ^ 2) ^ (-(d : ℝ) / 2) * exp (-‖x‖ ^ 2 / (2 * σ ^ 2)))
 
@@ -70,7 +75,9 @@ theorem thomasKernel_def (d : ℕ) (σ : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
       ENNReal.ofReal ((2 * π * σ ^ 2) ^ (-(d : ℝ) / 2) * exp (-‖x‖ ^ 2 / (2 * σ ^ 2))) :=
   (rfl)
 
-/-- The Thomas kernel is the heat kernel `(4πt)^(-d/2) exp(-‖x‖²/(4t))` at time `t = σ² / 2`. -/
+/-- The Thomas kernel is the heat kernel $`(4\pi t)^{-d/2} \exp(-\|x\|^2/(4t))` at time
+$`t = \sigma^2 / 2`.
+-/
 theorem thomasKernel_eq_heatKernel (d : ℕ) (σ : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
     thomasKernel d σ x = ENNReal.ofReal (heatKernel (σ ^ 2 / 2) x) := by
   rw [thomasKernel_def, heatKernel_apply, finrank_euclideanSpace_fin]
@@ -82,14 +89,15 @@ theorem measurable_thomasKernel (d : ℕ) (σ : ℝ) : Measurable (thomasKernel 
   simp only [funext (thomasKernel_def d σ)]
   fun_prop
 
-/-- **The Thomas kernel is a probability density**: its total mass is `1` for `σ ≠ 0`. -/
+/-- *The Thomas kernel is a probability density*: its total mass is $`1` for $`\sigma \ne 0`. -/
 theorem lintegral_thomasKernel {d : ℕ} {σ : ℝ} (hσ : σ ≠ 0) : ∫⁻ z, thomasKernel d σ z = 1 := by
   have ht : 0 < σ ^ 2 / 2 := by positivity
   simp_rw [thomasKernel_eq_heatKernel]
   rw [← ofReal_integral_eq_lintegral_ofReal (integrable_heatKernel ht)
     (ae_of_all _ fun z ↦ (heatKernel_pos ht z).le), integral_heatKernel ht, ENNReal.ofReal_one]
 
-/-- The **Matérn cluster kernel**, the uniform density on the ball of radius `R` in `ℝᵈ`. -/
+/-- The *Matérn cluster kernel*, the uniform density on the ball of radius {lean}`R` in
+$`\mathbb{R}^d`. -/
 noncomputable def maternClusterKernel (d : ℕ) (R : ℝ) (x : EuclideanSpace ℝ (Fin d)) : ℝ≥0∞ :=
   (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) R))⁻¹ *
     (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) R).indicator 1 x
@@ -106,7 +114,7 @@ theorem measurable_maternClusterKernel (d : ℕ) (R : ℝ) : Measurable (maternC
   simp only [funext (maternClusterKernel_def d R)]
   exact (measurable_one.indicator measurableSet_ball).const_mul _
 
-/-- **The Matérn cluster kernel is a probability density**: its total mass is `1` for `R > 0`. -/
+/-- *The Matérn cluster kernel is a probability density*: its total mass is $`1` for $`R > 0`. -/
 theorem lintegral_maternClusterKernel {d : ℕ} {R : ℝ} (hR : 0 < R) :
     ∫⁻ z, maternClusterKernel d R z = 1 := by
   simp_rw [maternClusterKernel_def]
@@ -114,9 +122,9 @@ theorem lintegral_maternClusterKernel {d : ℕ} {R : ℝ} (hR : 0 < R) :
     lintegral_indicator_one measurableSet_ball,
     ENNReal.inv_mul_cancel (Metric.measure_ball_pos volume _ hR).ne' measure_ball_lt_top.ne]
 
-/-- **Convolution of Thomas kernels**: `∫ k(x - z) k(y - z) dz` is the density of
-`N(0, 2σ² I_d)` at `x - y`, `(4πσ²)^(-d/2) exp(-‖x - y‖²/(4σ²))`. For `σ = 0` both sides are
-`0` if `d ≥ 1` and `1` if `d = 0`. -/
+/-- *Convolution of Thomas kernels*: $`\int k(x - z)\, k(y - z)\, dz` is the density of
+$`N(0, 2\sigma^2 I_d)` at $`x - y`, $`(4\pi\sigma^2)^{-d/2} \exp(-\|x - y\|^2/(4\sigma^2))`. For
+$`\sigma = 0` both sides are $`0` if $`d \ge 1` and $`1` if $`d = 0`. -/
 theorem lintegral_thomasKernel_mul {d : ℕ} (σ : ℝ) (x y : EuclideanSpace ℝ (Fin d)) :
     ∫⁻ z, thomasKernel d σ (x - z) * thomasKernel d σ (y - z) =
       ENNReal.ofReal ((4 * π * σ ^ 2) ^ (-(d : ℝ) / 2) * exp (-‖x - y‖ ^ 2 / (4 * σ ^ 2))) := by
@@ -146,8 +154,8 @@ theorem lintegral_thomasKernel_mul {d : ℕ} (σ : ℝ) (x y : EuclideanSpace �
     (ae_of_all _ fun z ↦ (mul_pos (heatKernel_pos ht _) (heatKernel_pos ht _)).le), hconv,
     heatKernel_apply, finrank_euclideanSpace_fin]
 
-/-- **Convolution of Matérn cluster kernels**: `∫ k(x - z) k(y - z) dz` is the volume of the lens
-`B(x, R) ∩ B(y, R)` divided by `|B(0, R)|²`. -/
+/-- *Convolution of Matérn cluster kernels*: $`\int k(x - z)\, k(y - z)\, dz` is the volume of the
+lens $`B(x, R) \cap B(y, R)` divided by $`|B(0, R)|^2`. -/
 theorem lintegral_maternClusterKernel_mul {d : ℕ} (R : ℝ) (x y : EuclideanSpace ℝ (Fin d)) :
     ∫⁻ z, maternClusterKernel d R (x - z) * maternClusterKernel d R (y - z) =
       volume (Metric.ball x R ∩ Metric.ball y R) /

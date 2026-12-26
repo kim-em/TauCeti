@@ -7,38 +7,44 @@ module
 
 public import TauCeti.MeasureTheory.Integral.Entropy.Finite.LpNorm
 public import TauCeti.Probability.MarkovChain.LogSobolev.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivative of `‖g‖_q` along the generator of a reversible chain
+# The derivative of $`\|g\|_q` along the generator of a reversible chain
 
 This file contains the differential inequality at the heart of Gross's theorem: a logarithmic
-Sobolev inequality makes the derivative of the `L^{q(t)}` norms of a solution of the backward
-equation nonpositive at each time when `q (t) = 1 + e ^ (4 c t)`. Integrating this pointwise sign
+Sobolev inequality makes the derivative of the $`L^{q(t)}` norms of a solution of the backward
+equation nonpositive at each time when $`q (t) = 1 + e^{4 c t}`. Integrating this pointwise sign
 is what makes those norms nonincreasing; that step is not carried out here.
 
-For a kernel `κ` on a finite state space, a probability measure `π`, a constant
-`c ≤ α = Kernel.logSobolevConstant κ π`, a nonnegative function `g` and `q ≥ 1`, the logarithmic
-Sobolev inequality applied to `g ^ (q / 2)` and the Stroock–Varopoulos inequality give
-`4 c (q - 1) / q² · Ent_π(g ^ q) ≤ E(g, g ^ (q - 1))`
-(`ProbabilityTheory.Kernel.mul_entropy_rpow_le_dirichletBilinForm`).
+For a kernel $`\kappa` on a finite state space, a probability measure $`\pi`, a constant
+$`c \le \alpha`, where $`\alpha` is
+{name (full := ProbabilityTheory.Kernel.logSobolevConstant)}`Kernel.logSobolevConstant` of $`\kappa`
+and $`\pi`, a nonnegative function $`g` and $`q \ge 1`, the logarithmic Sobolev inequality applied
+to $`g^{q / 2}` and the Stroock–Varopoulos inequality give
+$`\frac{4 c (q - 1)}{q^2} \cdot \operatorname{Ent}_\pi(g^q) \le E(g, g^{q - 1})`
+({forward}`ProbabilityTheory.Kernel.mul_entropy_rpow_le_dirichletBilinForm`).
 
-If `κ` is a Markov kernel reversible for `π`, and `g s` is a positive path whose derivative at
-`t` is the generator applied to it, `(P - 1) g t`, then the derivative of `N(s) = ‖g s‖_{q s}` at
-`t` is `N ^ (1 - q) (q′ / q² · Ent_π(g ^ q) - E(g, g ^ (q - 1)))`
-(`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal`). At `q = 2` this is
-`N⁻¹ (q′ / 4 · Ent_π(g²) - E(g))`
-(`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal_of_eq_two`), which for `q′ = 4 c`
-and `‖g‖₂ = 1` is `c Ent_π(g²) - E(g)`. When `q′ = 4 c (q - 1)`, as for `q (s) = 1 + e ^ (4 c s)`,
-and `c ≤ α`, the derivative is nonpositive
-(`ProbabilityTheory.Kernel.IsReversible.exists_hasDerivAt_lpNorm_ofReal_nonpos`).
+If $`\kappa` is a Markov kernel reversible for $`\pi`, and $`g(s)` is a positive path whose
+derivative at $`t` is the generator applied to it, $`(P - 1)\, g(t)`, then the derivative of
+$`N(s) = \|g s\|_{q s}` at $`t` is
+$`N^{1 - q} \left(\frac{q'}{q^2} \cdot \operatorname{Ent}_\pi(g^q) - E(g, g^{q - 1})\right)`
+({forward}`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal`). At $`q = 2` this is
+$`N^{-1} \left(\frac{q'}{4} \cdot \operatorname{Ent}_\pi(g^2) - E(g)\right)`
+({forward}`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal_of_eq_two`), which for
+$`q' = 4 c` and $`\|g\|_2 = 1` is $`c \operatorname{Ent}_\pi(g^2) - E(g)`. When $`q' = 4 c (q - 1)`,
+as for $`q (s) = 1 + e^{4 c s}`, and $`c \le \alpha`, the derivative is nonpositive
+({forward}`ProbabilityTheory.Kernel.IsReversible.exists_hasDerivAt_lpNorm_ofReal_nonpos`).
 
 ## References
 
-* L. Gross, *Logarithmic Sobolev inequalities*, American Journal of Mathematics 97 (1975),
+* L. Gross, _Logarithmic Sobolev inequalities_, American Journal of Mathematics 97 (1975),
   1061–1083.
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 8,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 8,
   Section 4, Theorem 24 and its proof.
-* P. Diaconis and L. Saloff-Coste, *Logarithmic Sobolev inequalities for finite Markov chains*,
+* P. Diaconis and L. Saloff-Coste, _Logarithmic Sobolev inequalities for finite Markov chains_,
   Annals of Applied Probability 6 (1996), 695–750.
 -/
 
@@ -52,10 +58,10 @@ namespace ProbabilityTheory.Kernel
 variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
   {κ : Kernel S S} {π : Measure S}
 
-/-- **A logarithmic Sobolev inequality for powers.** For a probability measure `π`, a constant
-`c` at most the logarithmic Sobolev constant, a nonnegative function `g` and `q ≥ 1`,
-`4 c (q - 1) / q² · Ent_π(g ^ q) ≤ E(g, g ^ (q - 1))`. This combines the logarithmic Sobolev
-inequality for `g ^ (q / 2)` with the Stroock–Varopoulos inequality. -/
+/-- *A logarithmic Sobolev inequality for powers.* For a probability measure {lean}`π`, a constant
+{lean}`c` at most the logarithmic Sobolev constant, a nonnegative function {lean}`g` and $`q \ge 1`,
+$`\frac{4 c (q - 1)}{q^2} \cdot \operatorname{Ent}_\pi(g^q) \le E(g, g^{q - 1})`. This combines the
+logarithmic Sobolev inequality for $`g^{q / 2}` with the Stroock–Varopoulos inequality. -/
 theorem mul_entropy_rpow_le_dirichletBilinForm [IsProbabilityMeasure π] {c q : ℝ}
     (hc : c ≤ κ.logSobolevConstant π) {g : S → ℝ} (hg : 0 ≤ g) (hq : 1 ≤ q) :
     4 * c * (q - 1) / q ^ 2 * π.entropy (fun x => g x ^ q) ≤
@@ -77,12 +83,13 @@ theorem mul_entropy_rpow_le_dirichletBilinForm [IsProbabilityMeasure π] {c q : 
 
 variable [IsMarkovKernel κ]
 
-/-- **The derivative of `‖g‖_q` along the generator.** Let `κ` be a Markov kernel reversible for
-a finite measure `π`, and `g s` a path of functions whose derivative at `t` is
-`(P - 1) g t`, with `P` the transition matrix, and `q s` a path of exponents with derivative `q′`
-at `t`. If `g t` is positive and `q t > 0`, then `N(s) = ‖g s‖_{q s}` has derivative
-`N(t) ^ (1 - q) (q′ / q² · Ent_π(g ^ q) - E(g, g ^ (q - 1)))` at `t`, where `g = g t` and
-`q = q t`. -/
+/-- *The derivative of $`\|g\|_q` along the generator.* Let {lean}`κ` be a Markov kernel reversible
+for a finite measure {lean}`π`, and $`g(s)` a path of functions whose derivative at {lean}`t` is
+$`(P - 1)\, g(t)`, with $`P` the transition matrix, and $`q(s)` a path of exponents with derivative
+$`q'` at {lean}`t`. If {lean}`g t` is positive and {lean}`q t > 0`, then $`N(s) = \|g s\|_{q s}` has
+derivative
+$`N(t)^{1 - q} \left(\frac{q'}{q^2} \cdot \operatorname{Ent}_\pi(g^q) - E(g, g^{q - 1})\right)` at
+{lean}`t`, where $`g = g(t)` and $`q = q(t)`. -/
 theorem IsReversible.hasDerivAt_lpNorm_ofReal [IsFiniteMeasure π] (hrev : κ.IsReversible π)
     {g : ℝ → S → ℝ} {q : ℝ → ℝ} {q' t : ℝ}
     (hg : ∀ x, HasDerivAt (fun s => g s x) ((κ.transitionMatrix *ᵥ g t) x - g t x) t)
@@ -100,10 +107,11 @@ theorem IsReversible.hasDerivAt_lpNorm_ofReal [IsFiniteMeasure π] (hrev : κ.Is
   rw [dirichletBilinForm_comm, hrev.dirichletBilinForm_eq_sum_sub_sum_mulVec, hsum]
   ring
 
-/-- **The derivative of `‖g‖_q` along the generator at `q = 2`.** Under the hypotheses of
-`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal`, if `q t = 2` then
-`N(s) = ‖g s‖_{q s}` has derivative `N(t)⁻¹ (q′ / 4 · Ent_π(g²) - E(g))` at `t`, where
-`g = g t`. -/
+/-- *The derivative of $`\|g\|_q` along the generator at $`q = 2`.* Under the hypotheses of
+{name}`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal`, if {lean}`q t = 2` then
+$`N(s) = \|g s\|_{q s}` has derivative
+$`N(t)^{-1} \left(\frac{q'}{4} \cdot \operatorname{Ent}_\pi(g^2) - E(g)\right)` at {lean}`t`, where
+$`g = g(t)`. -/
 theorem IsReversible.hasDerivAt_lpNorm_ofReal_of_eq_two [IsFiniteMeasure π]
     (hrev : κ.IsReversible π) {g : ℝ → S → ℝ} {q : ℝ → ℝ} {q' t : ℝ}
     (hg : ∀ x, HasDerivAt (fun s => g s x) ((κ.transitionMatrix *ᵥ g t) x - g t x) t)
@@ -115,11 +123,12 @@ theorem IsReversible.hasDerivAt_lpNorm_ofReal_of_eq_two [IsFiniteMeasure π]
   simp only [hq2, ENNReal.ofReal_ofNat, Real.rpow_two]
   norm_num [Real.rpow_neg_one, dirichletBilinForm_self]
 
-/-- **Nonpositive derivative of `‖g‖_q` along the generator.** Let `κ` be a Markov kernel
-reversible for a probability measure `π`, `c` at most its logarithmic Sobolev constant, and `g s`,
-`q s` paths as in `ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal`, with
-`q t ≥ 1` and `q′ = 4 c (q t - 1)`, as for `q (s) = 1 + e ^ (4 c s)`. Then `s ↦ ‖g s‖_{q s}` has a
-nonpositive derivative at `t`. -/
+/-- *Nonpositive derivative of $`\|g\|_q` along the generator.* Let {lean}`κ` be a Markov kernel
+reversible for a probability measure {lean}`π`, {lean}`c` at most its logarithmic Sobolev constant,
+and $`g(s)`, $`q(s)` paths as in
+{name}`ProbabilityTheory.Kernel.IsReversible.hasDerivAt_lpNorm_ofReal`, with {lean}`q t ≥ 1` and
+$`q' = 4 c (q(t) - 1)`, as for $`q (s) = 1 + e^{4 c s}`. Then $`s \mapsto \|g s\|_{q s}` has a
+nonpositive derivative at {lean}`t`. -/
 theorem IsReversible.exists_hasDerivAt_lpNorm_ofReal_nonpos [IsProbabilityMeasure π]
     (hrev : κ.IsReversible π) {c : ℝ} (hc : c ≤ κ.logSobolevConstant π) {g : ℝ → S → ℝ}
     {q : ℝ → ℝ} {q' t : ℝ}

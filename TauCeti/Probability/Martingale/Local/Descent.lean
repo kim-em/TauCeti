@@ -11,15 +11,17 @@ public import TauCeti.Probability.Martingale.Local.Centering
 public import TauCeti.Probability.Martingale.Local.Dominated
 public import TauCeti.Probability.Process.CountableLevelLocalizer
 
+set_option doc.verso true
+
 /-!
 # Descent of continuous local martingales to smaller filtrations
 
-On a finite measure space, an `ℝ≥0`-indexed process strongly adapted to a smaller filtration
-with almost surely continuous paths remains a native local martingale there if it is a native
-local martingale in a larger filtration on the same measure space. Neither filtration needs
-completeness or right continuity. The conclusion supplies
-actual stopping times of the smaller filtration, not just martingale versions of stopped paths.
-This allows constructions made with extra information to be used on the original filtration.
+On a finite measure space, an $`\mathbb{R}\ge0`-indexed process strongly adapted to a smaller
+filtration with almost surely continuous paths remains a native local martingale there if it is a
+native local martingale in a larger filtration on the same measure space. Neither filtration needs
+completeness or right continuity. The conclusion supplies actual stopping times of the smaller
+filtration, not just martingale versions of stopped paths. This allows constructions made with extra
+information to be used on the original filtration.
 
 Centering at the initial value preserves native locality without any initial moment assumption.
 Countable-range level localizers constructed in the smaller filtration bound the centered
@@ -27,12 +29,12 @@ stopped stages. Countable-range stopping preserves native local martingales; bou
 makes these stages true martingales in the larger filtration, and their adaptedness gives the
 smaller-filtration martingale identities. The centering dictionary then restores the initial value.
 A second theorem allows the larger filtration to live on the completed ambient space, using
-`ProbabilityTheory.Locally.martingale_completion_iff` to transfer the resulting raw localizers
+{name}`ProbabilityTheory.Locally.martingale_completion_iff` to transfer the resulting raw localizers
 back unchanged.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §5.
 -/
 
@@ -47,7 +49,7 @@ variable {Ω E : Type*} {m : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasu
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {ℱ 𝒢 : Filtration ℝ≥0 m} {X : ℝ≥0 → Ω → E}
 
-/-- On a finite measure space, an `ℝ≥0`-indexed process strongly adapted to a smaller
+/-- On a finite measure space, an $`\mathbb{R}\ge0`-indexed process strongly adapted to a smaller
 filtration with almost surely continuous paths is a native local martingale there whenever
 it is one in a larger filtration on the same measure space. No usual conditions or
 integrability of the initial value are assumed. -/
@@ -90,10 +92,11 @@ theorem StronglyAdapted.locally_martingale_of_le (hX : StronglyAdapted ℱ X)
   exact ((hZF n).martingale_iff_setIntegral_eq (fun t ↦ hm.integrable t)).2
     (fun s t hst B hB ↦ hm.setIntegral_eq hst (hFG s _ hB))
 
-/-- On a finite measure space, an `ℝ≥0`-indexed process strongly adapted to `ℱ` with
-`P`-almost surely continuous paths is a native local martingale for `(ℱ, P)` if it is a
-native local martingale for a larger filtration `𝒢` on `(NullMeasurableSpace Ω P, P.completion)`.
-The resulting localizing times are stopping times of the original raw filtration `ℱ`. -/
+/-- On a finite measure space, an $`\mathbb{R}\ge0`-indexed process strongly adapted to {lean}`ℱ`
+with {lean}`P`-almost surely continuous paths is a native local martingale for $`(\mathcal{F}, P)`
+if it is a native local martingale for a larger filtration {lean}`𝒢` on
+{lean}`(NullMeasurableSpace Ω P, P.completion)`. The resulting localizing times are stopping times
+of the original raw filtration {lean}`ℱ`. -/
 theorem StronglyAdapted.locally_martingale_of_le_completion (hX : StronglyAdapted ℱ X)
     (hc : ∀ᵐ ω ∂P, Continuous (X · ω))
     {𝒢 : Filtration ℝ≥0 (inferInstance : MeasurableSpace (NullMeasurableSpace Ω P))}

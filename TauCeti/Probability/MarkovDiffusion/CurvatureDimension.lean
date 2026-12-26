@@ -6,55 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.MarkovDiffusion.DiffusionTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The iterated carré du champ and the curvature-dimension condition
 
-On a diffusion triple, the *iterated carré du champ* is
-`Γ₂(f, g) = ½ (L Γ(f, g) - Γ(f, Lg) - Γ(Lf, g))`, and the *Hessian* of `f` is the bilinear
-expression `H(f)(g, h) = ½ (Γ(g, Γ(f, h)) + Γ(h, Γ(f, g)) - Γ(f, Γ(g, h)))`. The
-*curvature-dimension condition* `CD(ρ, n)`, for `ρ ∈ ℝ` and a dimension `1 ≤ n ≤ ∞`, is the
-inequality `Γ₂(f, f) ≥ ρ Γ(f, f) + (Lf)² / n`, with the second term absent when `n = ∞`. It is the
-Bakry–Émery lower bound on the Ricci curvature and upper bound on the dimension of the triple,
-from which gradient bounds for the Markov semigroup and the Poincaré and logarithmic Sobolev
-inequalities follow.
+On a diffusion triple, the _iterated carré du champ_ is
+$`\Gamma_2(f, g) = \frac{1}{2} (L \Gamma(f, g) - \Gamma(f, Lg) - \Gamma(Lf, g))`, and the _Hessian_
+of $`f` is the bilinear expression
+$`H(f)(g, h) = \frac{1}{2} (\Gamma(g, \Gamma(f, h)) + \Gamma(h, \Gamma(f, g)) - \Gamma(f, \Gamma(g, h)))`.
+The _curvature-dimension condition_ $`\operatorname{CD}(\rho, n)`, for $`\rho \in \mathbb{R}` and a
+dimension $`1 \le n \le \infty`, is the inequality
+$`\Gamma_2(f, f) \ge \rho \Gamma(f, f) + (Lf)^2 / n`, with the second term absent when
+$`n = \infty`. It is the Bakry–Émery lower bound on the Ricci curvature and upper bound on the
+dimension of the triple, from which gradient bounds for the Markov semigroup and the Poincaré and
+logarithmic Sobolev inequalities follow.
 
-This file develops the algebra of `Γ₂` and `H` on the test algebra `A₀`, which is stable under
-`Γ` and `L`:
+This file develops the algebra of {forward (full := TauCeti.DiffusionTriple.Γ₂)}`Γ₂` and $`H` on the
+test algebra $`A_0`, which is stable under $`\Gamma` and $`L`:
 
-* `Γ₂` is symmetric and bilinear;
-* `H(f)` is symmetric, and a first-order operator in each argument: it satisfies the Leibniz rule
-  `H(f)(gk, h) = g H(f)(k, h) + k H(f)(g, h)`;
-* the product rule `Γ₂(fg, h) = f Γ₂(g, h) + g Γ₂(f, h) + 2 H(h)(f, g)`;
-* the integrated identity `∫ Γ₂(f, g) dμ = ∫ Lf Lg dμ`, from the invariance of `μ` and
-  integration by parts;
-* `CD(ρ, n)` is monotone in `ρ` and `n`, and its integrated form is
-  `ρ ∫ Γ(f, f) dμ + (1 / n) ∫ (Lf)² dμ ≤ ∫ (Lf)² dμ`.
+* {forward (full := TauCeti.DiffusionTriple.Γ₂)}`Γ₂` is symmetric and bilinear;
+* $`H(f)` is symmetric, and a first-order operator in each argument: it satisfies the Leibniz rule
+  $`H(f)(gk, h) = g H(f)(k, h) + k H(f)(g, h)`;
+* the product rule $`\Gamma_2(fg, h) = f \Gamma_2(g, h) + g \Gamma_2(f, h) + 2 H(h)(f, g)`;
+* the integrated identity $`\int \Gamma_2(f, g) \, d\mu = \int Lf \, Lg \, d\mu`, from the
+  invariance of $`\mu` and integration by parts;
+* $`\operatorname{CD}(\rho, n)` is monotone in $`\rho` and $`n`, and its integrated form is
+  $`\rho \int \Gamma(f, f) \, d\mu + (1 / n) \int (Lf)^2 \, d\mu \le \int (Lf)^2 \, d\mu`.
 
-As `Γ` and `L` are total functions on `E → ℝ`, an identity such as
-`Γ(fg, h) = f Γ(g, h) + g Γ(f, h)`, which holds almost everywhere, can be fed back into `Γ` or `L`
-only because both depend just on the almost everywhere class of their arguments in `A₀`
-(`TauCeti.DiffusionTriple.L_congr_ae`, `TauCeti.DiffusionTriple.Γ_congr_ae_right`).
+As $`\Gamma` and $`L` are total functions on $`E \to \mathbb{R}`, an identity such as
+$`\Gamma(fg, h) = f \Gamma(g, h) + g \Gamma(f, h)`, which holds almost everywhere, can be fed back
+into $`\Gamma` or $`L` only because both depend just on the almost everywhere class of their
+arguments in $`A_0` ({name}`TauCeti.DiffusionTriple.L_congr_ae`,
+{name}`TauCeti.DiffusionTriple.Γ_congr_ae_right`).
 
 ## Main definitions
 
-* `TauCeti.DiffusionTriple.Γ₂`: the iterated carré du champ.
-* `TauCeti.DiffusionTriple.hessian`: the Hessian `H(f)(g, h)`.
-* `TauCeti.DiffusionTriple.CD`: the curvature-dimension condition `CD(ρ, n)` on `A₀`.
+* {forward}`TauCeti.DiffusionTriple.Γ₂`: the iterated carré du champ.
+* {forward}`TauCeti.DiffusionTriple.hessian`: the Hessian $`H(f)(g, h)`.
+* {forward}`TauCeti.DiffusionTriple.CD`: the curvature-dimension condition
+  $`\operatorname{CD}(\rho, n)` on $`A_0`.
 
 ## Main statements
 
-* `TauCeti.DiffusionTriple.Γ₂_mul_left`, `TauCeti.DiffusionTriple.Γ₂_mul_right`: the product
-  rule for `Γ₂`.
-* `TauCeti.DiffusionTriple.hessian_mul_left`, `TauCeti.DiffusionTriple.hessian_mul_right`: the
-  Leibniz rule for the Hessian.
-* `TauCeti.DiffusionTriple.integral_Γ₂`: `∫ Γ₂(f, g) dμ = ∫ Lf Lg dμ`.
-* `TauCeti.DiffusionTriple.CD.mono`: monotonicity of `CD(ρ, n)`.
-* `TauCeti.DiffusionTriple.CD.integral_le`: the integrated curvature-dimension inequality.
+* {forward}`TauCeti.DiffusionTriple.Γ₂_mul_left`, {forward}`TauCeti.DiffusionTriple.Γ₂_mul_right`:
+  the product rule for {forward (full := TauCeti.DiffusionTriple.Γ₂)}`Γ₂`.
+* {forward}`TauCeti.DiffusionTriple.hessian_mul_left`,
+  {forward}`TauCeti.DiffusionTriple.hessian_mul_right`: the Leibniz rule for the Hessian.
+* {forward}`TauCeti.DiffusionTriple.integral_Γ₂`:
+  $`\int \Gamma_2(f, g) \, d\mu = \int Lf \, Lg \, d\mu`.
+* {forward}`TauCeti.DiffusionTriple.CD.mono`: monotonicity of $`\operatorname{CD}(\rho, n)`.
+* {forward}`TauCeti.DiffusionTriple.CD.integral_le`: the integrated curvature-dimension inequality.
 
 ## References
 
-* D. Bakry, I. Gentil and M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
+* D. Bakry, I. Gentil and M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
   Grundlehren der mathematischen Wissenschaften 348, Springer, 2014: Definitions 3.3.12 and
   3.3.14, formulas (3.3.3), (3.3.4) and (3.3.8).
 -/
@@ -74,16 +82,18 @@ variable {E : Type*} [MeasurableSpace E] {T : DiffusionTriple E} {f g h k : E �
 
 /-! ### The iterated carré du champ -/
 
-/-- The iterated carré du champ `Γ₂(f, g) = ½ (L Γ(f, g) - Γ(f, Lg) - Γ(Lf, g))`
-(Bakry–Gentil–Ledoux, Definition 3.3.12). Like `Γ` and `L`, it is meaningful for `f, g ∈ A₀`. -/
+/-- The iterated carré du champ
+$`\Gamma_2(f, g) = \frac{1}{2} (L \Gamma(f, g) - \Gamma(f, Lg) - \Gamma(Lf, g))`
+(Bakry–Gentil–Ledoux, Definition 3.3.12). Like {name}`Γ` and {name}`L`, it is meaningful for
+$`f, g \in A_0`. -/
 def Γ₂ (T : DiffusionTriple E) (f g : E → ℝ) : E → ℝ :=
   fun x ↦ (T.L (T.Γ f g) x - T.Γ f (T.L g) x - T.Γ (T.L f) g x) / 2
 
-/-- The defining formula of `Γ₂`. -/
+/-- The defining formula of {name}`Γ₂`. -/
 theorem Γ₂_apply (f g : E → ℝ) (x : E) :
     T.Γ₂ f g x = (T.L (T.Γ f g) x - T.Γ f (T.L g) x - T.Γ (T.L f) g x) / 2 := (rfl)
 
-/-- `Γ₂` maps `A₀ × A₀` into `A₀`. -/
+/-- {name}`Γ₂` maps $`A_0 \times A_0` into {name}`A₀`. -/
 theorem Γ₂_mem (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) : T.Γ₂ f g ∈ T.A₀ := by
   have e : T.Γ₂ f g = (2⁻¹ : ℝ) • (T.L (T.Γ f g) - T.Γ f (T.L g) - T.Γ (T.L f) g) := by
     ext x
@@ -93,14 +103,14 @@ theorem Γ₂_mem (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) : T.Γ₂ f g ∈ T.A�
   exact SMulMemClass.smul_mem _ (sub_mem (sub_mem (T.L_mem _ (T.Γ_mem f hf g hg))
     (T.Γ_mem f hf _ (T.L_mem g hg))) (T.Γ_mem _ (T.L_mem f hf) g hg))
 
-/-- `Γ₂` is symmetric on `A₀`. -/
+/-- {name}`Γ₂` is symmetric on {name}`A₀`. -/
 theorem Γ₂_comm (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) : T.Γ₂ f g =ᵐ[T.μ] T.Γ₂ g f := by
   filter_upwards [L_congr_ae (T.Γ_mem f hf g hg) (T.Γ_mem g hg f hf) (T.Γ_comm f hf g hg),
     T.Γ_comm f hf _ (T.L_mem g hg), T.Γ_comm _ (T.L_mem f hf) g hg] with x h₁ h₂ h₃
   simp only [Γ₂_apply, h₁, h₂, h₃]
   ring
 
-/-- `Γ₂` is additive in its first argument. -/
+/-- {name}`Γ₂` is additive in its first argument. -/
 theorem Γ₂_add_left (hf : f ∈ T.A₀) (hh : h ∈ T.A₀) (hg : g ∈ T.A₀) :
     T.Γ₂ (f + h) g =ᵐ[T.μ] T.Γ₂ f g + T.Γ₂ h g := by
   have hΓf := T.Γ_mem f hf g hg
@@ -115,7 +125,7 @@ theorem Γ₂_add_left (hf : f ∈ T.A₀) (hh : h ∈ T.A₀) (hg : g ∈ T.A�
   simp only [Γ₂_apply, h₁, h₂, h₃, h₄, h₅]
   ring
 
-/-- `Γ₂` is homogeneous in its first argument. -/
+/-- {name}`Γ₂` is homogeneous in its first argument. -/
 theorem Γ₂_smul_left (c : ℝ) (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) :
     T.Γ₂ (c • f) g =ᵐ[T.μ] c • T.Γ₂ f g := by
   have hΓ := T.Γ_mem f hf g hg
@@ -129,7 +139,7 @@ theorem Γ₂_smul_left (c : ℝ) (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) :
   simp only [Γ₂_apply, h₁, h₂, h₃, h₄, h₅]
   ring
 
-/-- `Γ₂` is additive in its second argument. -/
+/-- {name}`Γ₂` is additive in its second argument. -/
 theorem Γ₂_add_right (hg : g ∈ T.A₀) (hf : f ∈ T.A₀) (hh : h ∈ T.A₀) :
     T.Γ₂ g (f + h) =ᵐ[T.μ] T.Γ₂ g f + T.Γ₂ g h := by
   filter_upwards [Γ₂_comm hg (add_mem hf hh), Γ₂_add_left hf hh hg, Γ₂_comm hf hg,
@@ -137,7 +147,7 @@ theorem Γ₂_add_right (hg : g ∈ T.A₀) (hf : f ∈ T.A₀) (hh : h ∈ T.A�
   simp only [Pi.add_apply] at h₂ ⊢
   rw [h₁, h₂, h₃, h₄]
 
-/-- `Γ₂` is homogeneous in its second argument. -/
+/-- {name}`Γ₂` is homogeneous in its second argument. -/
 theorem Γ₂_smul_right (c : ℝ) (hg : g ∈ T.A₀) (hf : f ∈ T.A₀) :
     T.Γ₂ g (c • f) =ᵐ[T.μ] c • T.Γ₂ g f := by
   filter_upwards [Γ₂_comm hg (SMulMemClass.smul_mem c hf), Γ₂_smul_left c hf hg,
@@ -147,9 +157,10 @@ theorem Γ₂_smul_right (c : ℝ) (hg : g ∈ T.A₀) (hf : f ∈ T.A₀) :
 
 /-! ### The Hessian -/
 
-/-- The Hessian `H(f)(g, h) = ½ (Γ(g, Γ(f, h)) + Γ(h, Γ(f, g)) - Γ(f, Γ(g, h)))`
-(Bakry–Gentil–Ledoux, (3.3.3)–(3.3.4)). For `L = Δ` on `ℝᵈ`, where `Γ(f, g) = ∇f · ∇g`, it is
-`∇²f(∇g, ∇h)`. -/
+/-- The Hessian
+$`H(f)(g, h) = \frac{1}{2} (\Gamma(g, \Gamma(f, h)) + \Gamma(h, \Gamma(f, g)) - \Gamma(f, \Gamma(g, h)))`
+(Bakry–Gentil–Ledoux, (3.3.3)–(3.3.4)). For $`L = \Delta` on $`\mathbb{R}^d`, where
+$`\Gamma(f, g) = \nabla f \cdot \nabla g`, it is $`\nabla^2 f(\nabla g, \nabla h)`. -/
 def hessian (T : DiffusionTriple E) (f g h : E → ℝ) : E → ℝ :=
   fun x ↦ (T.Γ g (T.Γ f h) x + T.Γ h (T.Γ f g) x - T.Γ f (T.Γ g h) x) / 2
 
@@ -157,7 +168,7 @@ def hessian (T : DiffusionTriple E) (f g h : E → ℝ) : E → ℝ :=
 theorem hessian_apply (f g h : E → ℝ) (x : E) :
     T.hessian f g h x = (T.Γ g (T.Γ f h) x + T.Γ h (T.Γ f g) x - T.Γ f (T.Γ g h) x) / 2 := (rfl)
 
-/-- The Hessian of an element of `A₀` maps `A₀ × A₀` into `A₀`. -/
+/-- The Hessian of an element of {name}`A₀` maps $`A_0 \times A_0` into {name}`A₀`. -/
 theorem hessian_mem (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) :
     T.hessian f g h ∈ T.A₀ := by
   have e : T.hessian f g h =
@@ -169,7 +180,7 @@ theorem hessian_mem (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) 
   exact SMulMemClass.smul_mem _ (sub_mem (add_mem (T.Γ_mem g hg _ (T.Γ_mem f hf h hh))
     (T.Γ_mem h hh _ (T.Γ_mem f hf g hg))) (T.Γ_mem f hf _ (T.Γ_mem g hg h hh)))
 
-/-- The Hessian is symmetric: `H(f)(g, h) = H(f)(h, g)`. -/
+/-- The Hessian is symmetric: $`H(f)(g, h) = H(f)(h, g)`. -/
 theorem hessian_comm (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) :
     T.hessian f g h =ᵐ[T.μ] T.hessian f h g := by
   filter_upwards [Γ_congr_ae_right hf (T.Γ_mem g hg h hh) (T.Γ_mem h hh g hg)
@@ -177,9 +188,9 @@ theorem hessian_comm (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀)
   simp only [hessian_apply, hx]
   ring
 
-/-- The Leibniz rule for the Hessian, `H(h)(fg, k) = f H(h)(g, k) + g H(h)(f, k)`
+/-- The Leibniz rule for the Hessian, $`H(h)(fg, k) = f H(h)(g, k) + g H(h)(f, k)`
 (Bakry–Gentil–Ledoux, §3.3): the Hessian is a first-order operator in its first argument, and
-by `hessian_comm` in its second. -/
+by {name}`hessian_comm` in its second. -/
 theorem hessian_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) (hk : k ∈ T.A₀) :
     T.hessian h (f * g) k =ᵐ[T.μ] f * T.hessian h g k + g * T.hessian h f k := by
   have hhf := T.Γ_mem h hh f hf
@@ -203,7 +214,7 @@ theorem hessian_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A
   ring
 
 /-- The Leibniz rule for the Hessian in its second argument,
-`H(h)(k, fg) = f H(h)(k, g) + g H(h)(k, f)`. -/
+$`H(h)(k, fg) = f H(h)(k, g) + g H(h)(k, f)`. -/
 theorem hessian_mul_right (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) (hk : k ∈ T.A₀) :
     T.hessian h k (f * g) =ᵐ[T.μ] f * T.hessian h k g + g * T.hessian h k f := by
   filter_upwards [hessian_comm hh hk (mul_mem hf hg), hessian_mul_left hf hg hh hk,
@@ -211,10 +222,11 @@ theorem hessian_mul_right (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.
   simp only [Pi.add_apply, Pi.mul_apply] at h₂ ⊢
   rw [h₁, h₂, h₃, h₄]
 
-/-! ### The product rule for `Γ₂` -/
+/-! ### The product rule for {forward}`Γ₂` -/
 
-/-- `L Γ(fg, h) = f L Γ(g, h) + g L Γ(f, h) + Γ(g, h) Lf + Γ(f, h) Lg + 2 Γ(f, Γ(g, h))
-+ 2 Γ(g, Γ(f, h))`, by the Leibniz rule for `Γ` and the fundamental identity. -/
+/-- $`L \Gamma(fg, h) = f L \Gamma(g, h) + g L \Gamma(f, h) + \Gamma(g, h) Lf + \Gamma(f, h) Lg
+  + 2 \Gamma(f, \Gamma(g, h)) + 2 \Gamma(g, \Gamma(f, h))`,
+by the Leibniz rule for {name}`Γ` and the fundamental identity. -/
 private theorem L_Γ_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) :
     ∀ᵐ x ∂T.μ, T.L (T.Γ (f * g) h) x =
       f x * T.L (T.Γ g h) x + g x * T.L (T.Γ f h) x + T.Γ g h x * T.L f x +
@@ -228,8 +240,9 @@ private theorem L_Γ_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h �
   rw [h₁, h₂, h₃, h₄]
   ring
 
-/-- `Γ(L(fg), h) = f Γ(Lg, h) + g Γ(Lf, h) + Lg Γ(f, h) + Lf Γ(g, h) + 2 Γ(Γ(f, g), h)`, by the
-fundamental identity and the Leibniz rule for `Γ`. -/
+/-- $`\Gamma(L(fg), h) = f \Gamma(Lg, h) + g \Gamma(Lf, h) + Lg \, \Gamma(f, h) + Lf \, \Gamma(g, h)
+  + 2 \Gamma(\Gamma(f, g), h)`,
+by the fundamental identity and the Leibniz rule for {name}`Γ`. -/
 private theorem Γ_L_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) :
     ∀ᵐ x ∂T.μ, T.Γ (T.L (f * g)) h x =
       f x * T.Γ (T.L g) h x + g x * T.Γ (T.L f) h x + T.L g x * T.Γ f h x +
@@ -248,7 +261,7 @@ private theorem Γ_L_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h �
   rw [h₁, h₂, h₃, h₄, h₅, h₆]
   ring
 
-/-- The product rule `Γ₂(fg, h) = f Γ₂(g, h) + g Γ₂(f, h) + 2 H(h)(f, g)`
+/-- The product rule $`\Gamma_2(fg, h) = f \Gamma_2(g, h) + g \Gamma_2(f, h) + 2 H(h)(f, g)`
 (Bakry–Gentil–Ledoux, (3.3.3)–(3.3.4)). -/
 theorem Γ₂_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A₀) :
     T.Γ₂ (f * g) h =ᵐ[T.μ] f * T.Γ₂ g h + g * T.Γ₂ f h + (2 : ℝ) • T.hessian h f g := by
@@ -262,7 +275,8 @@ theorem Γ₂_mul_left (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) (hh : h ∈ T.A�
     h₁, h₂, h₃, h₄, h₅, h₆]
   ring
 
-/-- The product rule in the second argument, `Γ₂(h, fg) = f Γ₂(h, g) + g Γ₂(h, f) + 2 H(h)(f, g)`.
+/-- The product rule in the second argument,
+$`\Gamma_2(h, fg) = f \Gamma_2(h, g) + g \Gamma_2(h, f) + 2 H(h)(f, g)`.
 -/
 theorem Γ₂_mul_right (hh : h ∈ T.A₀) (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) :
     T.Γ₂ h (f * g) =ᵐ[T.μ] f * T.Γ₂ h g + g * T.Γ₂ h f + (2 : ℝ) • T.hessian h f g := by
@@ -273,9 +287,9 @@ theorem Γ₂_mul_right (hh : h ∈ T.A₀) (hf : f ∈ T.A₀) (hg : g ∈ T.A�
 
 /-! ### The integrated identity -/
 
-/-- The integrated identity `∫ Γ₂(f, g) dμ = ∫ Lf Lg dμ` (Bakry–Gentil–Ledoux, (3.3.8)): the
-term `L Γ(f, g)` integrates to zero by invariance of `μ`, and the other two terms by integration
-by parts. -/
+/-- The integrated identity $`\int \Gamma_2(f, g) \, d\mu = \int Lf \, Lg \, d\mu`
+(Bakry–Gentil–Ledoux, (3.3.8)): the term $`L \Gamma(f, g)` integrates to zero by invariance of
+{name}`μ`, and the other two terms by integration by parts. -/
 theorem integral_Γ₂ (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) :
     ∫ x, T.Γ₂ f g x ∂T.μ = ∫ x, T.L f x * T.L g x ∂T.μ := by
   have hLf := T.L_mem f hf
@@ -293,20 +307,22 @@ theorem integral_Γ₂ (hf : f ∈ T.A₀) (hg : g ∈ T.A₀) :
 
 /-! ### The curvature-dimension condition -/
 
-/-- The curvature-dimension condition `CD(ρ, n)` on the test algebra
-(Bakry–Gentil–Ledoux, Definition 3.3.14): for every `f ∈ A₀`,
-`Γ₂(f, f) ≥ ρ Γ(f, f) + (Lf)² / n` almost everywhere. The dimension `n` ranges over `[1, ∞]`,
-and the term `(Lf)² / n` is `(n⁻¹).toReal * (Lf)²`, which vanishes for `n = ∞`. -/
+/-- The curvature-dimension condition $`\operatorname{CD}(\rho, n)` on the test algebra
+(Bakry–Gentil–Ledoux, Definition 3.3.14): for every $`f \in A_0`,
+$`\Gamma_2(f, f) \ge \rho \Gamma(f, f) + (Lf)^2 / n` almost everywhere. The dimension {lean}`n`
+ranges over $`[1, \infty]`, and the term $`(Lf)^2 / n` is
+$`\operatorname{toReal}(n^{-1}) \cdot (Lf)^2`, which vanishes for $`n = \infty`. -/
 structure CD (T : DiffusionTriple E) (ρ : ℝ) (n : ℝ≥0∞) : Prop where
-  /-- The dimension is at least `1`. -/
+  /-- The dimension is at least $`1`. -/
   one_le : 1 ≤ n
-  /-- The curvature-dimension inequality `ρ Γ(f, f) + (Lf)² / n ≤ Γ₂(f, f)`. -/
+  /-- The curvature-dimension inequality $`\rho \Gamma(f, f) + (Lf)^2 / n \le \Gamma_2(f, f)`. -/
   ae_le_Γ₂ : ∀ f ∈ T.A₀,
     (fun x ↦ ρ * T.Γ f f x + (n⁻¹).toReal * T.L f x ^ 2) ≤ᵐ[T.μ] T.Γ₂ f f
 
 variable {ρ ρ' : ℝ} {n n' : ℝ≥0∞}
 
-/-- `CD(ρ, n)` implies `CD(ρ', n')` for `ρ' ≤ ρ` and `n ≤ n'`. -/
+/-- $`\operatorname{CD}(\rho, n)` implies $`\operatorname{CD}(\rho', n')` for $`\rho' \le \rho` and
+$`n \le n'`. -/
 theorem CD.mono (h : T.CD ρ n) (hρ : ρ' ≤ ρ) (hn : n ≤ n') : T.CD ρ' n' where
   one_le := h.one_le.trans hn
   ae_le_Γ₂ f hf := by
@@ -319,8 +335,9 @@ theorem CD.mono (h : T.CD ρ n) (hρ : ρ' ≤ ρ) (hn : n ≤ n') : T.CD ρ' n'
     have := mul_le_mul_of_nonneg_right hρ h₂
     linarith
 
-/-- The integrated curvature-dimension inequality: under `CD(ρ, n)`,
-`ρ ∫ Γ(f, f) dμ + (1 / n) ∫ (Lf)² dμ ≤ ∫ (Lf)² dμ` for `f ∈ A₀`. -/
+/-- The integrated curvature-dimension inequality: under $`\operatorname{CD}(\rho, n)`,
+$`\rho \int \Gamma(f, f) \, d\mu + (1 / n) \int (Lf)^2 \, d\mu \le \int (Lf)^2 \, d\mu` for
+$`f \in A_0`. -/
 theorem CD.integral_le (h : T.CD ρ n) (hf : f ∈ T.A₀) :
     ρ * ∫ x, T.Γ f f x ∂T.μ + (n⁻¹).toReal * ∫ x, T.L f x ^ 2 ∂T.μ ≤
       ∫ x, T.L f x ^ 2 ∂T.μ := by

@@ -13,53 +13,58 @@ import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.Difference.Series
 import TauCeti.Probability.Martingale.Transform.Maximal.Extrapolation
 import TauCeti.Probability.Martingale.TypeCotype.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the outer exponent of martingale type and cotype
 
-A martingale cotype bound of a Banach space `X` at one outer exponent `r ≥ 1` gives a bound at
-every outer exponent `1 < p < ∞`, and so does a martingale type bound at one outer exponent
-`1 < r < ∞`, with a factor that depends only on the exponents:
+A martingale cotype bound of a Banach space $`X` at one outer exponent $`r \ge 1` gives a bound at
+every outer exponent $`1 < p < \infty`, and so does a martingale type bound at one outer exponent
+$`1 < r < \infty`, with a factor that depends only on the exponents:
 
-* `TauCeti.MartingaleCotypeBound.change_outer_exponent`: if `X` has martingale cotype `s ≥ 1`
-  with outer exponent `r ≥ 1` and constant `C`, then for every `1 < p < ∞` it has martingale
-  cotype `s` with outer exponent `p` and constant `113 p (1 + p / r) p' C`, where
-  `p' = p / (p - 1)`.
-* `TauCeti.MartingaleTypeBound.change_outer_exponent`: if `X` has martingale type `s ≥ 1` with
-  outer exponent `1 < r < ∞` and constant `C`, then for every `1 < p < ∞` it has martingale type
-  `s` with outer exponent `p` and constant `226 p (1 + p / r) p' max (r, r') C`.
+* {forward}`TauCeti.MartingaleCotypeBound.change_outer_exponent`: if $`X` has martingale cotype
+  $`s \ge 1` with outer exponent $`r \ge 1` and constant $`C`, then for every $`1 < p < \infty` it
+  has martingale cotype $`s` with outer exponent $`p` and constant
+  $`113\, p\, (1 + p / r)\, p'\, C`, where $`p' = p / (p - 1)`.
+* {forward}`TauCeti.MartingaleTypeBound.change_outer_exponent`: if $`X` has martingale type
+  $`s \ge 1` with outer exponent $`1 < r < \infty` and constant $`C`, then for every
+  $`1 < p < \infty` it has martingale type $`s` with outer exponent $`p` and constant
+  $`226\, p\, (1 + p / r)\, p' \max(r, r')\, C`.
 
-In particular, for `s > 1` the best constants at an outer exponent `1 < r < ∞` are comparable to
-those at the defining exponent `r = s`, with factors depending only on the two exponents and not
+In particular, for $`s > 1` the best constants at an outer exponent $`1 < r < \infty` are comparable
+to those at the defining exponent $`r = s`, with factors depending only on the two exponents and not
 on the space.
 
-Both proofs realize the inequality as a martingale transform with deterministic coefficients
-into, or out of, the sequence space `ℓˢ(ℤ; X)`, and apply the extrapolation theorem
-for maximal martingale transforms,
-`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le`: for `r ≥ 1`, a
-single weak-type bound with constant `K` from `H^r` to `L^{r, ∞}` for coefficients of norm at most
-`L ≤ 2 ^ (1 / r) K` controls the maximal transform from `Hᵖ` to `Lᵖ` with constant
-`113 p (1 + p / r) K`. Here the coefficients have norm at most `1` and `K ≥ 1`. Doob's inequality
-then compares the Hardy norm with the `Lᵖ` norm of the terminal value, at the cost of `p'`
-(`TauCeti.MartingaleOnCover.eLpNorm_martingaleTransform_le`).
+Both proofs realize the inequality as a martingale transform with deterministic coefficients into,
+or out of, the sequence space $`\ell^s(\mathbb{Z}; X)`, and apply the extrapolation theorem for
+maximal martingale transforms,
+{name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le`: for $`r \ge 1`, a
+single weak-type bound with constant $`K` from $`H^r` to $`L^{r, \infty}` for coefficients of norm
+at most $`L \le 2^{1 / r} K` controls the maximal transform from $`H^p` to $`L^p` with constant
+$`113\, p\, (1 + p / r)\, K`. Here the coefficients have norm at most $`1` and $`K \ge 1`. Doob's
+inequality then compares the Hardy norm with the $`L^p` norm of the terminal value, at the cost of
+$`p'` ({name}`TauCeti.MartingaleOnCover.eLpNorm_martingaleTransform_le`).
 
-* *Cotype.* The coordinate insertions `x ↦ eⱼ ⊗ x` send a martingale `f` to the transform
-  `(f₀, f₁ - f₀, …, f_N - f_{N - 1})` in `ℓˢ(ℤ; X)`, whose norm is the jump norm
-  `TauCeti.jumpNorm f N s`. A cotype bound with outer exponent `r` is the strong `Lʳ` bound for
-  this transform.
-* *Type.* The coordinate evaluations send an `ℓˢ(ℤ; X)`-valued martingale `u` to the transform
-  `u₀(0) + ∑_{1 ≤ j ≤ N} (uⱼ - uⱼ₋₁)(j)`. For a test martingale, which starts at `0`, this is the
-  sum of the diagonal differences, the synthesis of the conditional differences of the
-  coordinates of the terminal value. A type bound controls this synthesis through the
-  conditional difference projection on `Lʳ(ℓˢ)`
-  (`TauCeti.MartingaleTypeBound.eLpNorm_condExp_add_sum_condExp_sub_le` and its version below the
-  diagonal), with constant `2 max (r, r') C`. Conversely, the martingale with terminal value
-  `e₀ ⊗ f₀ + ∑_{1 ≤ j ≤ N} eⱼ ⊗ (fⱼ - fⱼ₋₁)`, built from the initial value and the differences
-  of `f`, has norm `jumpNorm f N s`, and its transform is `f₀ + ∑_{1 ≤ j ≤ N} (fⱼ - fⱼ₋₁) = f_N`.
+* _Cotype._ The coordinate insertions $`x \mapsto e_j \otimes x` send a martingale $`f` to the
+  transform $`(f_0, f_1 - f_0, \ldots, f_N - f_{N - 1})` in $`\ell^s(\mathbb{Z}; X)`, whose norm is
+  the jump norm {name}`TauCeti.jumpNorm` of $`f`, $`N` and $`s`. A cotype bound with outer exponent
+  $`r` is the strong $`L^r` bound for this transform.
+* _Type._ The coordinate evaluations send an $`\ell^s(\mathbb{Z}; X)`-valued martingale $`u` to the
+  transform $`u_0(0) + \sum_{1 \le j \le N} (u_j - u_{j-1})(j)`. For a test martingale, which starts
+  at $`0`, this is the sum of the diagonal differences, the synthesis of the conditional differences
+  of the coordinates of the terminal value. A type bound controls this synthesis through the
+  conditional difference projection on $`L^r(\mathcal{l}^s)`
+  ({name}`TauCeti.MartingaleTypeBound.eLpNorm_condExp_add_sum_condExp_sub_le` and its version below
+  the diagonal), with constant $`2 \max(r, r')\, C`. Conversely, the martingale with terminal value
+  $`e_0 \otimes f_0 + \sum_{1 \le j \le N} e_j \otimes (f_j - f_{j-1})`, built from the initial
+  value and the differences of $`f`, has norm $`\operatorname{jumpNorm}(f, N, s)`, and its transform
+  is $`f_0 + \sum_{1 \le j \le N} (f_j - f_{j-1}) = f_N`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.5, pp. 238–244 (martingale type and cotype), and Theorem 3.5.4
   (extrapolation of martingale transforms).
 -/
@@ -73,15 +78,18 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The exponent `s` is at least `1` when the `ℓˢ` exponent `ENNReal.ofReal s` is. -/
+/-- The exponent {lean}`s` is at least $`1` when the $`\mathcal{l}^s` exponent
+{lean}`ENNReal.ofReal s` is. -/
 private theorem one_le_of_fact (s : ℝ) [Fact (1 ≤ ENNReal.ofReal s)] : 1 ≤ s :=
   ENNReal.one_le_ofReal.mp Fact.out
 
-/-- The exponent `s` is positive when the `ℓˢ` exponent `ENNReal.ofReal s` is at least `1`. -/
+/-- The exponent {lean}`s` is positive when the $`\mathcal{l}^s` exponent {lean}`ENNReal.ofReal s`
+is at least $`1`. -/
 private theorem pos_of_fact (s : ℝ) [Fact (1 ≤ ENNReal.ofReal s)] : 0 < s :=
   zero_lt_one.trans_le (one_le_of_fact s)
 
-/-- `(ENNReal.ofReal s).toReal = s` when the `ℓˢ` exponent `ENNReal.ofReal s` is at least `1`. -/
+/-- {lean}`(ENNReal.ofReal s).toReal = s` when the $`\mathcal{l}^s` exponent
+{lean}`ENNReal.ofReal s` is at least $`1`. -/
 private theorem toReal_ofReal_of_fact (s : ℝ) [Fact (1 ≤ ENNReal.ofReal s)] :
     (ENNReal.ofReal s).toReal = s :=
   ENNReal.toReal_ofReal (pos_of_fact s).le
@@ -91,7 +99,8 @@ section Auxiliary
 variable {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] {s : ℝ}
   [Fact (1 ≤ ENNReal.ofReal s)]
 
-/-- `lp.enorm_sum_single_of_injOn` for the exponent `ENNReal.ofReal s`, stated in `s`. -/
+/-- {name}`lp.enorm_sum_single_of_injOn` for the exponent {lean}`ENNReal.ofReal s`, stated in
+{lean}`s`. -/
 private theorem lp.enorm_sum_single_of_injOn_ofReal [DecidableEq ι] {κ : Type*} {t : Finset κ}
     {g : κ → ι} (hg : Set.InjOn g t) (v : ∀ i, E (g i)) :
     ‖∑ i ∈ t, lp.single (.ofReal s) (g i) (v i)‖ₑ ^ s = ∑ i ∈ t, ‖v i‖ₑ ^ s := by
@@ -100,8 +109,8 @@ private theorem lp.enorm_sum_single_of_injOn_ofReal [DecidableEq ι] {κ : Type*
 
 end Auxiliary
 
-/-- The factor `2 (x / y) ^ (1 / y)` of the conditional difference projection is at most `2 x`
-for `1 ≤ y ≤ x`, by `Real.rpow_le_self_of_one_le`. -/
+/-- The factor $`2 (x / y)^{1 / y}` of the conditional difference projection is at most
+{lean}`2 * x` for $`1 \le y \le x`, by {name}`Real.rpow_le_self_of_one_le`. -/
 private theorem two_mul_ofReal_div_rpow_le {x y : ℝ} (hy : 1 ≤ y) (hyx : y ≤ x) :
     2 * (ENNReal.ofReal x / ENNReal.ofReal y) ^ (1 / y) ≤ ENNReal.ofReal (2 * x) := by
   have hy₀ : 0 < y := zero_lt_one.trans_le hy
@@ -112,8 +121,8 @@ private theorem two_mul_ofReal_div_rpow_le {x y : ℝ} (hy : 1 ≤ y) (hyx : y �
   exact (Real.rpow_le_self_of_one_le ((one_le_div hy₀).2 hyx)
     ((div_le_one hy₀).2 hy)).trans (div_le_self (hy₀.le.trans hyx) hy)
 
-/-- The coefficient normalization `1 ≤ 2 ^ (1 / r) K` for coefficients of norm at most `1` and
-`K ≥ 1`. -/
+/-- The coefficient normalization $`1 \le 2^{1 / r} K` for coefficients of norm at most $`1` and
+$`K \ge 1`. -/
 private theorem one_le_two_rpow_inv_mul {r : ℝ} (hr : 0 ≤ r) {K : ℝ≥0} (hK : 1 ≤ K) :
     ((1 : ℝ≥0) : ℝ) ≤ 2 ^ r⁻¹ * K := by
   rw [NNReal.coe_one]
@@ -125,10 +134,11 @@ section Bridge
 variable [CompleteSpace X] {s r : ℝ} {C : ℝ≥0} {S : Type} [Finite S] {mS : MeasurableSpace S}
   {ν : Measure S} [IsProbabilityMeasure ν]
 
-/-- **Cotype as a transform bound.** If `X` has martingale cotype `s` with outer exponent `r` and
-constant `C`, then on every finite probability space the transform of a test martingale `u`
-on a window `[a, b]` by the coordinate insertions into `ℓˢ(ℤ; X)` satisfies the weak-type bound
-`‖∑_{a < j ≤ b} eⱼ ⊗ (uⱼ - uⱼ₋₁)‖_{r, ∞} ≤ C ‖u★‖_r`. -/
+/-- *Cotype as a transform bound.* If {lean}`X` has martingale cotype {lean}`s` with outer exponent
+{lean}`r` and constant {lean}`C`, then on every finite probability space the transform of a test
+martingale {lean}`u` on a window $`[a, b]` by the coordinate insertions into
+$`\ell^s(\mathbb{Z}; X)` satisfies the weak-type bound
+$`\left\|\sum_{a < j \le b} e_j \otimes (u_j - u_{j-1})\right\|_{r, \infty} \le C \|u^\star\|_r`. -/
 private theorem MartingaleCotypeBound.eLorentzNorm_sum_single_le [Fact (1 ≤ ENNReal.ofReal s)]
     (h : MartingaleCotypeBound X s r C) {ℱ : Filtration ℤ mS} {a b : ℤ}
     (hab : a ≤ b) {u : ℤ → S → X} (hu : MartingaleOnCover u ℱ ν) :
@@ -170,9 +180,9 @@ private theorem MartingaleCotypeBound.eLorentzNorm_sum_single_le [Fact (1 ≤ EN
         gcongr
         exact eLpNorm_le_eLpNorm_runningMax le_rfl (hum _).aestronglyMeasurable
 
-/-- A type bound with inner exponent `s ≥ 1` and outer exponent `r > 1` controls the synthesis of
-conditional differences in `Lʳ(ℓˢ)` with the constant `2 max (r, r') C`, in both ranges of the
-conditional difference projection. -/
+/-- A type bound with inner exponent $`s \ge 1` and outer exponent $`r > 1` controls the synthesis
+of conditional differences in $`L^r(\mathcal{l}^s)` with the constant $`2 \max(r, r')\, C`, in both
+ranges of the conditional difference projection. -/
 private theorem MartingaleTypeBound.eLpNorm_condExp_add_sum_condExp_sub_le_max
     (h : MartingaleTypeBound X s r C) (hs : 1 ≤ s) (hr : 1 < r) {F : Filtration ℕ mS}
     {v : ℕ → S → X} (hv : ∀ j, AEStronglyMeasurable (v j) ν) (n : ℕ) :
@@ -199,8 +209,8 @@ private theorem MartingaleTypeBound.eLpNorm_condExp_add_sum_condExp_sub_le_max
       (ENNReal.ofReal_le_ofReal (by gcongr; exact le_max_right _ _))
 
 omit [NormedSpace ℝ X] [CompleteSpace X] [Finite S] [IsProbabilityMeasure ν] in
-/-- The `ℓˢ` norm of coordinates `a + 1, a + 2, …` of `x ∈ ℓˢ(ℤ; X)`, preceded by `0`, is at most
-the norm of `x`. -/
+/-- The $`\mathcal{l}^s` norm of coordinates $`a + 1, a + 2, \ldots` of
+$`x \in \ell^s(\mathbb{Z}; X)`, preceded by $`0`, is at most the norm of {lean}`x`. -/
 private theorem tsum_enorm_rpow_rpow_le [Fact (1 ≤ ENNReal.ofReal s)] {v : ℕ → X}
     (x : lp (fun _ : ℤ ↦ X) (.ofReal s)) (a : ℤ) (hv0 : v 0 = 0)
     (hv : ∀ k, v (k + 1) = x (a + (k + 1 : ℕ))) :
@@ -214,10 +224,12 @@ private theorem tsum_enorm_rpow_rpow_le [Fact (1 ≤ ENNReal.ofReal s)] {v : ℕ
     ENNReal.zero_rpow_of_pos hs, zero_add]
   simpa only [hv] using h
 
-/-- **Type as a transform bound.** If `X` has martingale type `s` with outer exponent `r > 1` and
-constant `C`, then on every finite probability space the transform of an `ℓˢ(ℤ; X)`-valued test
-martingale `u` on a window `[a, b]` by the coordinate evaluations satisfies the weak-type bound
-`‖∑_{a < j ≤ b} (uⱼ - uⱼ₋₁)(j)‖_{r, ∞} ≤ 2 max (r, r') C ‖u★‖_r`. -/
+/-- *Type as a transform bound.* If {lean}`X` has martingale type {lean}`s` with outer exponent
+$`r > 1` and constant {lean}`C`, then on every finite probability space the transform of an
+$`\ell^s(\mathbb{Z}; X)`-valued test martingale {lean}`u` on a window $`[a, b]` by the coordinate
+evaluations satisfies the weak-type bound
+$`\left\|\sum_{a < j \le b} (u_j - u_{j-1})(j)\right\|_{r, \infty} \le 2 \max(r, r')\, C \|u^\star\|_r`.
+-/
 private theorem MartingaleTypeBound.eLorentzNorm_sum_evalCLM_le [Fact (1 ≤ ENNReal.ofReal s)]
     (h : MartingaleTypeBound X s r C) (hr : 1 < r) {ℱ : Filtration ℤ mS}
     {a b : ℤ} (hab : a ≤ b) {u : ℤ → S → lp (fun _ : ℤ ↦ X) (.ofReal s)}
@@ -284,8 +296,9 @@ section Window
 variable {S : Type} {mS : MeasurableSpace S} {ν : Measure S}
 
 omit [NormedSpace ℝ X] in
-/-- The jump norm of `f` up to time `n` is the norm in `ℓˢ(ℤ; X)` of the sequence
-`(f₀, f₁ - f₀, …, f_n - f_{n - 1})` placed at the coordinates `0, 1, …, n`. -/
+/-- The jump norm of {lean}`f` up to time {lean}`n` is the norm in $`\ell^s(\mathbb{Z}; X)` of the
+sequence $`(f_0, f_1 - f_0, \ldots, f_n - f_{n - 1})` placed at the coordinates $`0, 1, \ldots, n`.
+-/
 private theorem jumpNorm_eq_enorm_single_add_sum {s : ℝ} [Fact (1 ≤ ENNReal.ofReal s)]
     (f : ℕ → S → X) (n : ℕ) (ω : S) :
     jumpNorm f n s ω = ‖lp.single (.ofReal s) 0 (f 0 ω) + ∑ k ∈ range n,
@@ -301,8 +314,8 @@ private theorem jumpNorm_eq_enorm_single_add_sum {s : ℝ} [Fact (1 ≤ ENNReal.
 
 end Window
 
-/-- The `ℓˢ(ℤ; X)`-valued sequence whose value at time `m` has `f₀` at coordinate `0` and
-`f_{k + 1} - f_k` at coordinate `k + 1` for `k < m`. -/
+/-- The $`\ell^s(\mathbb{Z}; X)`-valued sequence whose value at time {lean}`m` has $`f_0` at
+coordinate $`0` and $`f_{k + 1} - f_k` at coordinate $`k + 1` for $`k < m`. -/
 private noncomputable def diffSeq {S : Type} (f : ℕ → S → X) (s : ℝ) (m : ℕ) (ω : S) :
     lp (fun _ : ℤ ↦ X) (.ofReal s) :=
   lp.single _ 0 (f 0 ω) + ∑ k ∈ range m, lp.single _ ((k : ℤ) + 1) (f (k + 1) ω - f k ω)
@@ -312,8 +325,8 @@ section Construction
 variable {S : Type} {mS : MeasurableSpace S} {ν : Measure S} {F : Filtration ℕ mS}
   {f : ℕ → S → X} {s : ℝ} [Fact (1 ≤ ENNReal.ofReal s)]
 
-/-- The transform of the stopped martingale by the coordinate insertions into `ℓˢ(ℤ; X)` has at
-time `n` the jump norm of `f` as its norm. -/
+/-- The transform of the stopped martingale by the coordinate insertions into
+$`\ell^s(\mathbb{Z}; X)` has at time {lean}`n` the jump norm of {lean}`f` as its norm. -/
 private theorem enorm_martingaleTransform_single (n : ℕ) (ω : S) :
     ‖martingaleTransform (fun _ ↦ lp.singleContinuousLinearMap ℝ (fun _ : ℤ ↦ X) (.ofReal s) 0)
       (fun j _ ↦ lp.singleContinuousLinearMap ℝ (fun _ : ℤ ↦ X) (.ofReal s) j) 0
@@ -328,8 +341,8 @@ private theorem enorm_martingaleTransform_single (n : ℕ) (ω : S) :
   rw [hk₁, hk₀]
   simp
 
-/-- `TauCeti.diffSeq` of a martingale is a martingale: it is the constant `e₀ ⊗ f₀` plus the
-partial sums of the martingale differences `eₖ₊₁ ⊗ (f_{k + 1} - f_k)`. -/
+/-- {name}`TauCeti.diffSeq` of a martingale is a martingale: it is the constant $`e_0 \otimes f_0`
+plus the partial sums of the martingale differences $`e_{k+1} \otimes (f_{k + 1} - f_k)`. -/
 private theorem martingale_diffSeq [CompleteSpace X] [SigmaFiniteFiltration ν F]
     (hf : Martingale f F ν) : Martingale (diffSeq f s) F ν := by
   set ι := lp.singleContinuousLinearMap ℝ (fun _ : ℤ ↦ X) (.ofReal s) with hι
@@ -354,8 +367,8 @@ private theorem martingale_diffSeq [CompleteSpace X] [SigmaFiniteFiltration ν F
   rw [hsum]
   exact hc.add hd
 
-/-- The transform of the stopped `TauCeti.diffSeq` by the coordinate evaluations recovers `f n`
-at time `n`. -/
+/-- The transform of the stopped {name}`TauCeti.diffSeq` by the coordinate evaluations recovers
+{lean}`f n` at time {lean}`n`. -/
 private theorem martingaleTransform_evalCLM_diffSeq (n : ℕ) (ω : S) :
     martingaleTransform (fun _ ↦ lp.evalCLM ℝ (fun _ : ℤ ↦ X) (.ofReal s) 0)
       (fun j _ ↦ lp.evalCLM ℝ (fun _ : ℤ ↦ X) (.ofReal s) j) 0
@@ -373,10 +386,10 @@ private theorem martingaleTransform_evalCLM_diffSeq (n : ℕ) (ω : S) :
 
 end Construction
 
-/-- **Changing the outer exponent of martingale cotype.** If a Banach space `X` has martingale
-cotype `s ≥ 1` with outer exponent `r ≥ 1` and constant `C`, then for every `1 < p < ∞` it has
-martingale cotype `s` with outer exponent `p` and constant `113 p (1 + p / r) p' C`, where
-`p' = p / (p - 1)`. -/
+/-- *Changing the outer exponent of martingale cotype.* If a Banach space {lean}`X` has martingale
+cotype $`s \ge 1` with outer exponent $`r \ge 1` and constant {lean}`C`, then for every
+$`1 < p < \infty` it has martingale cotype {lean}`s` with outer exponent {lean}`p` and constant
+$`113\, p\, (1 + p / r)\, p'\, C`, where $`p' = p / (p - 1)`. -/
 theorem MartingaleCotypeBound.change_outer_exponent [CompleteSpace X] {s r : ℝ} {C : ℝ≥0}
     (h : MartingaleCotypeBound X s r C) (hs : 1 ≤ s) (hr : 1 ≤ r) {p : ℝ} (hp : 1 < p) :
     MartingaleCotypeBound X s p ((113 * p * (1 + p / r) * (p / (p - 1))).toNNReal * C) := by
@@ -414,10 +427,10 @@ theorem MartingaleCotypeBound.change_outer_exponent [CompleteSpace X] {s r : ℝ
           eLpNorm (f n) (.ofReal p) ν := by
         simp only [Int.toNat_natCast, min_self, ENNReal.coe_mul, ENNReal.ofNNReal_toNNReal]
 
-/-- **Changing the outer exponent of martingale type.** If a Banach space `X` has martingale type
-`s ≥ 1` with outer exponent `1 < r < ∞` and constant `C`, then for every `1 < p < ∞` it has
-martingale type `s` with outer exponent `p` and constant `226 p (1 + p / r) p' max (r, r') C`,
-where `p' = p / (p - 1)` and `r' = r / (r - 1)`. -/
+/-- *Changing the outer exponent of martingale type.* If a Banach space {lean}`X` has martingale
+type $`s \ge 1` with outer exponent $`1 < r < \infty` and constant {lean}`C`, then for every
+$`1 < p < \infty` it has martingale type {lean}`s` with outer exponent {lean}`p` and constant
+$`226\, p\, (1 + p / r)\, p' \max(r, r')\, C`, where $`p' = p / (p - 1)` and $`r' = r / (r - 1)`. -/
 theorem MartingaleTypeBound.change_outer_exponent [CompleteSpace X] {s r : ℝ} {C : ℝ≥0}
     (h : MartingaleTypeBound X s r C) (hs : 1 ≤ s) (hr : 1 < r) {p : ℝ} (hp : 1 < p) :
     MartingaleTypeBound X s p

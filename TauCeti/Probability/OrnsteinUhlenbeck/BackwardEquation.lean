@@ -16,40 +16,46 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Half
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The backward equation of the Ornstein–Uhlenbeck semigroup
 
-Let `f` be a `C²` function on `EuclideanSpace ℝ ι` whose second derivative grows at most
-polynomially, `‖D²f(x)‖ ≤ C (1 + ‖x‖) ^ m`. This file proves Kolmogorov's backward equation for
-the Ornstein–Uhlenbeck semigroup: at every time `t ≥ 0` the function `t ↦ P_t f x` has derivative
-`P_t (L f) x` within `[0, ∞)` (a two-sided derivative for `t > 0`, a right derivative at `t = 0`),
-where `L f = Δ f - ⟪x, ∇ f⟫` is the Ornstein–Uhlenbeck generator. Since `P_0` is the identity,
-the right derivative at `t = 0` is `L f x`.
+Let $`f` be a $`C^2` function on {forward_lean}`EuclideanSpace ℝ ι` whose second derivative grows at
+most polynomially, $`\|D^2f(x)\| \le C (1 + \|x\|)^m`. This file proves Kolmogorov's backward
+equation for the Ornstein–Uhlenbeck semigroup: at every time $`t \ge 0` the function
+$`t \mapsto P_t f x` has derivative $`P_t (L f) x` within $`[0, \infty)` (a two-sided derivative for
+$`t > 0`, a right derivative at $`t = 0`), where $`L f = \Delta f - \langle x, \nabla f \rangle` is
+the Ornstein–Uhlenbeck generator. Since $`P_0` is the identity, the right derivative at $`t = 0` is
+$`L f x`.
 
-For `t > 0` write `P_s f x = ∫ f (ρ_s x + σ_s z) dγ(z)` with `ρ_s = e^(-s)` and
-`σ_s = √(1 - e^(-2s))`, and differentiate under the integral sign: the derivative is
-`∫ Df(ρ x + σ z) (-ρ x + (ρ² / σ) z) dγ(z)`. In terms of `y = ρ x + σ z`, whose law is
-`ouKernel t x = N(ρ x, σ² I)`, it is `-ρ E[Df(y) x] + (ρ² / σ²) E[Df(y) (y - ρ x)]`, and
-Stein's identity `E[Df(y) (y - ρ x)] = σ² E[Δ f(y)]` makes it `ρ² E[Δ f(y)] - ρ E[Df(y) x]`, which
-is `E[L f(y)]` because `ρ² + σ² = 1`. The derivative at `t = 0` from the right follows from the
-derivative for `t > 0` and the continuity of `t ↦ P_t f x` and `t ↦ P_t (L f) x`
-(`TauCeti.Probability.continuous_ouSemigroup_apply`).
+For $`t > 0` write $`P_s f x = \int f(\rho_s x + \sigma_s z) \, d\gamma(z)` with $`\rho_s = e^{-s}`
+and $`\sigma_s = \sqrt{1 - e^{-2s}}`, and differentiate under the integral sign: the derivative is
+$`\int Df(\rho x + \sigma z)(-\rho x + (\rho^2 / \sigma) z) \, d\gamma(z)`. In terms of
+$`y = \rho x + \sigma z`, whose law is $`\operatorname{ouKernel}(t, x) = N(\rho(x), \sigma^2(I))`,
+it is $`-\rho E[Df(y) x] + (\rho^2 / \sigma^2) E[Df(y)(y - \rho x)]`, and Stein's identity
+$`E[Df(y)(y - \rho x)] = \sigma^2 E[\Delta f(y)]` makes it
+$`\rho^2 E[\Delta f(y)] - \rho E[Df(y) x]`, which is $`E[L f(y)]` because $`\rho^2 + \sigma^2 = 1`.
+The derivative at $`t = 0` from the right follows from the derivative for $`t > 0` and the
+continuity of $`t \mapsto P_t f x` and $`t \mapsto P_t (L f) x`
+({name}`TauCeti.Probability.continuous_ouSemigroup_apply`).
 
-For `t < 0` the backward equation fails: there `P_t f x = f (e^(-t) • x)`.
+For $`t < 0` the backward equation fails: there $`P_t f x = f (e^{-t} \cdot x)`.
 
 ## Main statements
 
-* `TauCeti.Probability.hasDerivAt_ouSemigroup`: for `t > 0`, `t ↦ P_t f x` has derivative
-  `P_t (L f) x`.
-* `TauCeti.Probability.hasDerivWithinAt_ouSemigroup`: for `t ≥ 0`, the same derivative within
-  `[0, ∞)`; at `t = 0` it is the right derivative `P_0 (L f) x = L f x`.
+* {forward}`TauCeti.Probability.hasDerivAt_ouSemigroup`: for $`t > 0`, $`t \mapsto P_t f x` has
+  derivative $`P_t (L f) x`.
+* {forward}`TauCeti.Probability.hasDerivWithinAt_ouSemigroup`: for $`t \ge 0`, the same derivative
+  within $`[0, \infty)`; at $`t = 0` it is the right derivative $`P_0 (L f) x = L f x`.
 
 ## References
 
-* R. van Handel, *Probability in High Dimension*, APC 550 lecture notes, Princeton University
+* R. van Handel, _Probability in High Dimension_, APC 550 lecture notes, Princeton University
   (2016), Lemma 2.22 and its proof, and Example 8.13.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press (2014),
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press (2014),
   Propositions 11.26 and 11.27.
 -/
 
@@ -61,8 +67,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The velocity of the Mehler path `s ↦ e^(-s) • x + σ_s • z`, `σ_s = √(1 - e^(-2s))`, at a time
-`s > 0`. -/
+/-- The velocity of the Mehler path $`s \mapsto e^{-s} \cdot x + \sigma_s \cdot z`,
+$`\sigma_s = \sqrt{1 - e^{-2s}}`, at a time $`s > 0`. -/
 private theorem hasDerivAt_mehlerPath {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x z : E) {s : ℝ} (hs : 0 < s) :
     HasDerivAt (fun s ↦ Real.exp (-s) • x + √(1 - Real.exp (-2 * s)) • z)
@@ -76,8 +82,9 @@ private theorem hasDerivAt_mehlerPath {E : Type*} [NormedAddCommGroup E] [Normed
     field_simp
   exact (hρ.smul_const x).add (hσ.smul_const z)
 
-/-- For `s > t / 2 > 0` the velocity of the Mehler path is at most `(‖x‖ + κ⁻¹) (1 + ‖z‖)`, where
-`κ = σ_(t / 2) = √(1 - e^(-t))` bounds the noise level `σ_s` from below. -/
+/-- For $`s > t / 2 > 0` the velocity of the Mehler path is at most
+$`(\|x\| + \kappa^{-1}) (1 + \|z\|)`, where $`\kappa = \sigma_{t / 2} = \sqrt{1 - e^{-t}}` bounds
+the noise level $`\sigma_s` from below. -/
 private theorem norm_mehlerVelocity_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x z : E) {t s : ℝ} (ht : 0 < t) (hs : t / 2 < s) :
     ‖(-Real.exp (-s)) • x + (Real.exp (-2 * s) / √(1 - Real.exp (-2 * s))) • z‖ ≤
@@ -100,7 +107,8 @@ private theorem norm_mehlerVelocity_le {E : Type*} [NormedAddCommGroup E] [Norme
   nlinarith [norm_nonneg x, norm_nonneg z, inv_pos.2 hκ]
 
 /-- Differentiation in time under the integral sign of Mehler's form
-`P_s f x = ∫ f (e^(-s) • x + σ_s • z) dγ(z)`, `σ_s = √(1 - e^(-2s))`, at a time `t > 0`. -/
+$`P_s f x = \int f(e^{-s} \cdot x + \sigma_s \cdot z) \, d\gamma(z)`,
+$`\sigma_s = \sqrt{1 - e^{-2s}}`, at a time $`t > 0`. -/
 private theorem hasDerivAt_integral_mehler {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     (hf' : Continuous (fderiv ℝ f)) {C : ℝ} {m : ℕ}
     (hf₁ : ∀ y, ‖fderiv ℝ f y‖ ≤ C * (1 + ‖y‖) ^ m) {t : ℝ} (ht : 0 < t)
@@ -147,9 +155,10 @@ private theorem hasDerivAt_integral_mehler {f : EuclideanSpace ℝ ι → ℝ} (
           · exact norm_mehlerVelocity_le x z ht hs
       _ = _ := by rw [mul_pow]; ring
 
-/-- The derivative of Mehler's form at a time `t > 0`, written as an integral against
-`ouKernel t x = N(e^(-t) • x, σ_t² I)`, is `P_t (L f) x`: Stein's identity
-`E[Df(y) (y - e^(-t) • x)] = σ_t² E[Δ f(y)]` and `e^(-2t) + σ_t² = 1`. -/
+/-- The derivative of Mehler's form at a time $`t > 0`, written as an integral against
+$`\operatorname{ouKernel}(t, x) = N(e^{-t} \cdot x, \sigma_t^2(I))`, is $`P_t (L f) x`: Stein's
+identity $`E[Df(y)(y - e^{-t} \cdot x)] = \sigma_t^2 E[\Delta f(y)]` and
+$`e^{-2t} + \sigma_t^2 = 1`. -/
 private theorem integral_ouKernel_fderiv_eq_ouSemigroup_ouGenerator {f : EuclideanSpace ℝ ι → ℝ}
     (hf : ContDiff ℝ 2 f) {C₁ C₂ : ℝ} {m₁ m₂ : ℕ}
     (hf₁ : ∀ y, ‖fderiv ℝ f y‖ ≤ C₁ * (1 + ‖y‖) ^ m₁)
@@ -206,7 +215,7 @@ private theorem integral_ouKernel_fderiv_eq_ouSemigroup_ouGenerator {f : Euclide
   field_simp
   ring
 
-/-- At a time `t > 0` the derivative of Mehler's form is `P_t (L f) x`. -/
+/-- At a time $`t > 0` the derivative of Mehler's form is $`P_t (L f) x`. -/
 private theorem integral_fderiv_mehler_eq_ouSemigroup_ouGenerator {f : EuclideanSpace ℝ ι → ℝ}
     (hf : ContDiff ℝ 2 f) {C₁ C₂ : ℝ} {m₁ m₂ : ℕ}
     (hf₁ : ∀ y, ‖fderiv ℝ f y‖ ≤ C₁ * (1 + ‖y‖) ^ m₁)
@@ -239,9 +248,9 @@ private theorem integral_fderiv_mehler_eq_ouSemigroup_ouGenerator {f : Euclidean
   set H := fun y ↦ -ρ * fderiv ℝ f y x + e / v * fderiv ℝ f y (y - ρ • x)
   exact (integral_ouKernel_eq_integral_stdGaussian t H x).symm
 
-/-- **The backward equation of the Ornstein–Uhlenbeck semigroup at positive times.** If `f` is
-`C²` and `‖D²f(y)‖ ≤ C (1 + ‖y‖) ^ m` for every `y`, then for `t > 0` the function `s ↦ P_s f x`
-has derivative `P_t (L f) x` at `t`. -/
+/-- *The backward equation of the Ornstein–Uhlenbeck semigroup at positive times.* If {lean}`f` is
+$`C^2` and $`\|D^2f(y)\| \le C (1 + \|y\|)^m` for every $`y`, then for $`t > 0` the function
+$`s \mapsto P_s f x` has derivative $`P_t (L f) x` at {lean}`t`. -/
 theorem hasDerivAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f) {C : ℝ}
     {m : ℕ} (hf₂ : ∀ y, ‖iteratedFDeriv ℝ 2 f y‖ ≤ C * (1 + ‖y‖) ^ m) {t : ℝ} (ht : 0 < t)
     (x : EuclideanSpace ℝ ι) :
@@ -253,10 +262,10 @@ theorem hasDerivAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDif
   exact hasDerivAt_integral_mehler (hf.differentiable two_ne_zero)
     (hf.continuous_fderiv two_ne_zero) hf₁ ht x
 
-/-- **The backward equation of the Ornstein–Uhlenbeck semigroup.** If `f` is `C²` and
-`‖D²f(y)‖ ≤ C (1 + ‖y‖) ^ m` for every `y`, then for `t ≥ 0` the function `s ↦ P_s f x` has
-derivative `P_t (L f) x` at `t` within `[0, ∞)`. For `t > 0` this is the two-sided derivative,
-and at `t = 0` it is the right derivative `L f x`. -/
+/-- *The backward equation of the Ornstein–Uhlenbeck semigroup.* If {lean}`f` is $`C^2` and
+$`\|D^2f(y)\| \le C (1 + \|y\|)^m` for every $`y`, then for $`t \ge 0` the function
+$`s \mapsto P_s f x` has derivative $`P_t (L f) x` at {lean}`t` within $`[0, \infty)`. For $`t > 0`
+this is the two-sided derivative, and at $`t = 0` it is the right derivative $`L f x`. -/
 theorem hasDerivWithinAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f)
     {C : ℝ} {m : ℕ} (hf₂ : ∀ y, ‖iteratedFDeriv ℝ 2 f y‖ ≤ C * (1 + ‖y‖) ^ m) {t : ℝ}
     (ht : 0 ≤ t) (x : EuclideanSpace ℝ ι) :

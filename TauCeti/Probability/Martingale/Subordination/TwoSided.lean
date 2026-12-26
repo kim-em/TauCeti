@@ -9,6 +9,9 @@ public import TauCeti.Probability.Martingale.Subordination.Basic
 public import TauCeti.Probability.Martingale.Subordination.Truncation
 import TauCeti.Probability.Process.Filtration.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer-time Hilbert-space differential subordination
@@ -16,7 +19,7 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 If the backward Lᵖ limits of two Hilbert-valued martingales have ordered norms and
 each jump of the second path is dominated by the corresponding jump of the first,
 their terminal Lᵖ seminorms compare with coefficient
-`max p (Real.conjExponent p) - 1`. The measure may be infinite and the Hilbert spaces
+{forward_lean}`max p (Real.conjExponent p) - 1`. The measure may be infinite and the Hilbert spaces
 may differ. Neither terminal value is assumed to belong to Lᵖ.
 
 At a lower cutoff, clip the second path's initial value to the ball with radius
@@ -26,9 +29,9 @@ backward convergence makes their terminal clipping error tend to zero.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–347, with the corrected jump comparison in the authors' errata.
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), pp. 75–94.
 -/
 
@@ -67,9 +70,9 @@ theorem eLpNorm_subordinationCutoff_le
     simpa only [id_eq, succ_eq_add_one, max_eq_right haj, max_eq_right hajs,
       add_sub_cancel_right] using hω
 
-/-- **Integer-time differential subordination.** Ordered norms of the backward Lᵖ
-limits and domination of every jump through `n` imply the terminal estimate with
-coefficient `max p (Real.conjExponent p) - 1`. No terminal Lᵖ membership,
+/-- *Integer-time differential subordination.* Ordered norms of the backward Lᵖ
+limits and domination of every jump through {lean}`n` imply the terminal estimate with
+coefficient {lean}`max p (Real.conjExponent p) - 1`. No terminal Lᵖ membership,
 finite lower cutoff, global integrability or sigma-finiteness of the tail is needed
 when the backward limits and their Lᵖ convergence are supplied. -/
 theorem eLpNorm_le_of_differential_subordination_int

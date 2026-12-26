@@ -16,47 +16,54 @@ import TauCeti.LinearAlgebra.Matrix.Stochastic
 import TauCeti.Probability.Kernel.Matrix.Spectral
 import TauCeti.Probability.MarkovChain.Primitive
 import TauCeti.Probability.MarkovChain.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute spectral gap of a finite Markov chain
 
-For a kernel `κ` on a finite state space, let `P` be its transition matrix, viewed as a complex
-matrix. Write `λ⋆` for the largest modulus of a complex eigenvalue of `P` other than `1`, with
-`λ⋆ = 0` when there is no such eigenvalue. The *absolute spectral gap* is `γ⋆ = 1 - λ⋆`, and its
-inverse is the relaxation time of the chain, which controls the rate of convergence to
-equilibrium.
+For a kernel $`\kappa` on a finite state space, let $`P` be its transition matrix, viewed as a
+complex matrix. Write $`\lambda_\star` for the largest modulus of a complex eigenvalue of $`P` other
+than $`1`, with $`\lambda_\star = 0` when there is no such eigenvalue. The _absolute spectral gap_
+is $`\gamma_\star = 1 - \lambda_\star`, and its inverse is the relaxation time of the chain, which
+controls the rate of convergence to equilibrium.
 
-For a Markov kernel every eigenvalue has modulus at most `1`
-(`ProbabilityTheory.Kernel.norm_le_one_of_mem_spectrum`), so `0 ≤ γ⋆ ≤ 1`, and an eigenfunction
-for an eigenvalue other than `1` has mean zero under every stationary law
-(`ProbabilityTheory.Kernel.Invariant.integral_eq_zero_of_mulVec_eq_smul`). On a single state the
-only eigenvalue is `1` and `γ⋆ = 1`.
+For a Markov kernel every eigenvalue has modulus at most $`1`
+({name}`ProbabilityTheory.Kernel.norm_le_one_of_mem_spectrum`), so $`0 \le \gamma_\star \le 1`, and
+an eigenfunction for an eigenvalue other than $`1` has mean zero under every stationary law
+({name}`ProbabilityTheory.Kernel.Invariant.integral_eq_zero_of_mulVec_eq_smul`). On a single state
+the only eigenvalue is $`1` and $`\gamma_\star = 1`.
 
-For an irreducible chain, `γ⋆ > 0` exactly when the chain is aperiodic. If `κ` has period `m`,
-every state `y` is reached from a fixed state in a number of steps that is well defined modulo
-`m`, and raising an `m`-th root of unity `ζ` to that number gives an eigenfunction for `ζ`; for
-`m ≥ 2` a primitive root gives an eigenvalue of modulus `1` other than `1`. Conversely, an
-aperiodic irreducible chain has a power with positive entries, so its transition matrix is
-primitive, and by the Perron–Frobenius theorem for primitive matrices its only eigenvalue of
-modulus `1` is `1`.
+For an irreducible chain, $`\gamma_\star > 0` exactly when the chain is aperiodic. If $`\kappa` has
+period $`m`, every state $`y` is reached from a fixed state in a number of steps that is well
+defined modulo $`m`, and raising an $`m`-th root of unity $`\zeta` to that number gives an
+eigenfunction for $`\zeta`; for $`m \ge 2` a primitive root gives an eigenvalue of modulus $`1`
+other than $`1`. Conversely, an aperiodic irreducible chain has a power with positive entries, so
+its transition matrix is primitive, and by the Perron–Frobenius theorem for primitive matrices its
+only eigenvalue of modulus $`1` is $`1`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.absSpectralGap`: the absolute spectral gap `γ⋆`.
-* `ProbabilityTheory.Kernel.norm_le_one_sub_absSpectralGap`: every eigenvalue other than `1` has
-  modulus at most `1 - γ⋆`, and `exists_norm_eq_one_sub_absSpectralGap` attains this bound; for a
-  real eigenvalue this is `abs_le_one_sub_absSpectralGap`.
-* `ProbabilityTheory.Kernel.absSpectralGap_nonneg`, `absSpectralGap_le_one`: `0 ≤ γ⋆ ≤ 1`.
-* `ProbabilityTheory.Kernel.mem_spectrum_of_pow_period_eq_one`: for an irreducible chain, every
-  root of unity whose order divides the period is an eigenvalue.
-* `ProbabilityTheory.Kernel.IsAperiodic.eq_one_of_mem_spectrum_of_norm_eq_one`: for an irreducible
-  aperiodic chain, `1` is the only eigenvalue of modulus `1`.
-* `ProbabilityTheory.Kernel.absSpectralGap_pos_iff`: an irreducible chain has `γ⋆ > 0` exactly
-  when it is aperiodic.
+* {forward}`ProbabilityTheory.Kernel.absSpectralGap`: the absolute spectral gap $`\gamma_\star`.
+* {forward}`ProbabilityTheory.Kernel.norm_le_one_sub_absSpectralGap`: every eigenvalue other than
+  $`1` has modulus at most $`1 - \gamma_\star`, and
+  {forward (full := ProbabilityTheory.Kernel.exists_norm_eq_one_sub_absSpectralGap)}`exists_norm_eq_one_sub_absSpectralGap`
+  attains this bound; for a real eigenvalue this is
+  {forward (full := ProbabilityTheory.Kernel.abs_le_one_sub_absSpectralGap)}`abs_le_one_sub_absSpectralGap`.
+* {forward}`ProbabilityTheory.Kernel.absSpectralGap_nonneg`,
+  {forward (full := ProbabilityTheory.Kernel.absSpectralGap_le_one)}`absSpectralGap_le_one`:
+  $`0 \le \gamma_\star \le 1`.
+* {forward}`ProbabilityTheory.Kernel.mem_spectrum_of_pow_period_eq_one`: for an irreducible chain,
+  every root of unity whose order divides the period is an eigenvalue.
+* {forward}`ProbabilityTheory.Kernel.IsAperiodic.eq_one_of_mem_spectrum_of_norm_eq_one`: for an
+  irreducible aperiodic chain, $`1` is the only eigenvalue of modulus $`1`.
+* {forward}`ProbabilityTheory.Kernel.absSpectralGap_pos_iff`: an irreducible chain has
+  $`\gamma_\star > 0` exactly when it is aperiodic.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 12.1 (Lemma 12.1, Lemma 12.3 and
   Exercise 12.1).
 -/
@@ -73,9 +80,9 @@ namespace ProbabilityTheory.Kernel
 variable {S : Type*} [Fintype S] [DecidableEq S] [MeasurableSpace S] {κ : Kernel S S}
 
 variable (κ) in
-/-- The absolute spectral gap `γ⋆ = 1 - λ⋆` of a kernel on a finite state space, where `λ⋆` is the
-largest modulus of a complex eigenvalue other than `1` of its transition matrix, and `λ⋆ = 0` when
-there is no such eigenvalue. -/
+/-- The absolute spectral gap $`\gamma_\star = 1 - \lambda_\star` of a kernel on a finite state
+space, where $`\lambda_\star` is the largest modulus of a complex eigenvalue other than $`1` of its
+transition matrix, and $`\lambda_\star = 0` when there is no such eigenvalue. -/
 def absSpectralGap : ℝ :=
   1 - sSup (norm '' (spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)) \ {1}))
 
@@ -86,22 +93,22 @@ theorem absSpectralGap_def :
       1 - sSup (norm '' (spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)) \ {1})) :=
   (rfl)
 
-/-- Every complex eigenvalue of the transition matrix other than `1` has modulus at most
-`1 - γ⋆`. -/
+/-- Every complex eigenvalue of the transition matrix other than $`1` has modulus at most
+$`1 - \gamma_\star`. -/
 theorem norm_le_one_sub_absSpectralGap {z : ℂ}
     (hz : z ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ))) (hz1 : z ≠ 1) :
     ‖z‖ ≤ 1 - κ.absSpectralGap := by
   rw [absSpectralGap_def, sub_sub_cancel]
   exact le_csSup (((Matrix.finite_spectrum _).sdiff).image _).bddAbove ⟨z, ⟨hz, hz1⟩, rfl⟩
 
-/-- Every real eigenvalue `r ≠ 1` of the transition matrix has `|r| ≤ 1 - γ⋆`. -/
+/-- Every real eigenvalue $`r \ne 1` of the transition matrix has $`|r| \le 1 - \gamma_\star`. -/
 theorem abs_le_one_sub_absSpectralGap {r : ℝ} (hr : r ∈ spectrum ℝ κ.transitionMatrix)
     (hr1 : r ≠ 1) : |r| ≤ 1 - κ.absSpectralGap := by
   simpa using norm_le_one_sub_absSpectralGap (Matrix.algebraMap_mem_spectrum_map_iff.2 hr)
     (by simpa using hr1)
 
-/-- If the transition matrix has a complex eigenvalue other than `1`, one of them has modulus
-exactly `1 - γ⋆`. -/
+/-- If the transition matrix has a complex eigenvalue other than $`1`, one of them has modulus
+exactly $`1 - \gamma_\star`. -/
 theorem exists_norm_eq_one_sub_absSpectralGap
     (h : ∃ z ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)), z ≠ 1) :
     ∃ z ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)), z ≠ 1 ∧
@@ -112,13 +119,14 @@ theorem exists_norm_eq_one_sub_absSpectralGap
     ⟨_, z, ⟨hz, hz1⟩, rfl⟩ (((Matrix.finite_spectrum _).sdiff).image _)
   exact ⟨w, hw, hw1, by rw [absSpectralGap_def, sub_sub_cancel, hmax]⟩
 
-/-- If `1` is the only possible complex eigenvalue of the transition matrix, then `γ⋆ = 1`. -/
+/-- If $`1` is the only possible complex eigenvalue of the transition matrix, then
+$`\gamma_\star = 1`. -/
 theorem absSpectralGap_eq_one_of_subset
     (h : spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)) ⊆ {1}) :
     κ.absSpectralGap = 1 := by
   rw [absSpectralGap_def, Set.sdiff_eq_empty.2 h, Set.image_empty, Real.sSup_empty, sub_zero]
 
-/-- The absolute spectral gap is at most `1`. -/
+/-- The absolute spectral gap is at most $`1`. -/
 theorem absSpectralGap_le_one : κ.absSpectralGap ≤ 1 := by
   rw [absSpectralGap_def, sub_le_self_iff]
   exact Real.sSup_nonneg fun _ ⟨z, _, hz⟩ ↦ hz ▸ norm_nonneg z
@@ -132,7 +140,7 @@ theorem absSpectralGap_nonneg : 0 ≤ κ.absSpectralGap := by
   rw [absSpectralGap_def, sub_nonneg]
   exact Real.sSup_le (fun _ ⟨z, ⟨hz, _⟩, h⟩ ↦ h ▸ norm_le_one_of_mem_spectrum hz) zero_le_one
 
-/-- On a single state the only eigenvalue of a Markov kernel is `1`, so `γ⋆ = 1`. -/
+/-- On a single state the only eigenvalue of a Markov kernel is $`1`, so $`\gamma_\star = 1`. -/
 @[simp]
 theorem absSpectralGap_of_subsingleton [Subsingleton S] : κ.absSpectralGap = 1 :=
   absSpectralGap_eq_one_of_subset fun z hz ↦ by
@@ -146,8 +154,8 @@ section Irreducible
 
 variable [MeasurableSingletonClass S] [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
 
-/-- For an irreducible Markov kernel, every complex number `ζ` with `ζ ^ m = 1`, where `m` is the
-period, is an eigenvalue of the transition matrix. -/
+/-- For an irreducible Markov kernel, every complex number {lean}`ζ` with $`\zeta^m = 1`, where $`m`
+is the period, is an eigenvalue of the transition matrix. -/
 theorem mem_spectrum_of_pow_period_eq_one (x : S) {ζ : ℂ} (hζ : ζ ^ κ.period x = 1) :
     ζ ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)) := by
   -- An eigenvector is `y ↦ ζ ^ n y`, where `n y` is some number of steps in which the chain
@@ -175,8 +183,8 @@ theorem mem_spectrum_of_pow_period_eq_one (x : S) {ζ : ℂ} (hζ : ζ ^ κ.peri
     _ = ζ * ζ ^ n y := by
         rw [← Finset.sum_mul, ← map_sum, sum_transitionMatrix_apply, map_one, one_mul, pow_succ']
 
-/-- For an irreducible aperiodic Markov kernel, `1` is the only complex eigenvalue of the transition
-matrix of modulus `1`. -/
+/-- For an irreducible aperiodic Markov kernel, $`1` is the only complex eigenvalue of the
+transition matrix of modulus $`1`. -/
 theorem IsAperiodic.eq_one_of_mem_spectrum_of_norm_eq_one (hκ : κ.IsAperiodic) {z : ℂ}
     (hz : z ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ))) (hz1 : ‖z‖ = 1) : z = 1 := by
   obtain ⟨v, hv, hzv⟩ := Matrix.mem_spectrum_iff_exists_mulVec_eq_smul.1 hz
@@ -185,8 +193,8 @@ theorem IsAperiodic.eq_one_of_mem_spectrum_of_norm_eq_one (hκ : κ.IsAperiodic)
   exact_mod_cast hκ.isPrimitive_transitionMatrix.eq_of_norm_eq_of_mulVec_eq_smul
     (v := fun _ ↦ 1) (fun _ ↦ one_pos) (by simp) hv hzv hz1
 
-/-- **Positivity of the absolute spectral gap.** An irreducible Markov kernel on a finite state
-space has `γ⋆ > 0` exactly when it is aperiodic. -/
+/-- *Positivity of the absolute spectral gap.* An irreducible Markov kernel on a finite state
+space has $`\gamma_\star > 0` exactly when it is aperiodic. -/
 theorem absSpectralGap_pos_iff : 0 < κ.absSpectralGap ↔ κ.IsAperiodic := by
   refine ⟨fun h ↦ ?_, fun hκ ↦ ?_⟩
   · -- A state of period `m ≥ 2` makes a primitive `m`-th root of unity an eigenvalue.

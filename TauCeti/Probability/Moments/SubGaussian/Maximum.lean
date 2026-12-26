@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Probability.Moments.SubGaussian
 import TauCeti.Probability.Moments.SubGamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The expected maximum of finitely many sub-Gaussian variables
 
-If `Y_j`, for `j` in a nonempty finite set `s` of `N` indices, each have a sub-Gaussian moment
-generating function with variance proxy `c`, then, with no independence assumed,
+If $`Y_j`, for $`j` in a nonempty finite set $`s` of $`N` indices, each have a sub-Gaussian moment
+generating function with variance proxy $`c`, then, with no independence assumed,
 
-`𝔼 max_{j ∈ s} Y_j ≤ √(2 c log N)`
+$`\mathbb{E} \max_{j \in s} Y_j \le \sqrt{2 c \log N}`
 
-(`TauCeti.integral_sup'_le_of_hasSubgaussianMGF`), and the two-sided form
-`𝔼 max_{j ∈ s} |Y_j| ≤ √(2 c log (2N))` (`TauCeti.integral_sup'_abs_le_of_hasSubgaussianMGF`).
-These are the finite maximal inequalities behind chaining bounds: Dudley's entropy bound for the
-supremum of a Gaussian or sub-Gaussian process applies them at each scale of a chain of nets.
+({forward}`TauCeti.integral_sup'_le_of_hasSubgaussianMGF`), and the two-sided form
+$`\mathbb{E} \max_{j \in s} |Y_j| \le \sqrt{2 c \log(2N)}`
+({forward}`TauCeti.integral_sup'_abs_le_of_hasSubgaussianMGF`). These are the finite maximal
+inequalities behind chaining bounds: Dudley's entropy bound for the supremum of a Gaussian or
+sub-Gaussian process applies them at each scale of a chain of nets.
 
-The one-sided bound is the case of scale parameter `0` of the expected maximum of sub-gamma
-variables, `TauCeti.HasSubgammaMGF.integral_sup'_le`, since a sub-Gaussian variable is sub-gamma
-with scale `0` (`ProbabilityTheory.HasSubgaussianMGF.hasSubgammaMGF`). The two-sided bound applies
-it to the `2N` variables `Y_j` and `-Y_j`.
+The one-sided bound is the case of scale parameter $`0` of the expected maximum of sub-gamma
+variables, {name}`TauCeti.HasSubgammaMGF.integral_sup'_le`, since a sub-Gaussian variable is
+sub-gamma with scale $`0` ({name}`ProbabilityTheory.HasSubgaussianMGF.hasSubgammaMGF`). The
+two-sided bound applies it to the $`2N` variables $`Y_j` and $`-Y_j`.
 
-The bounds are stated for a zero or probability measure. For the zero measure both sides of each
-are trivial; for a measure of total mass strictly between `0` and `1` the first bound can fail:
-`Y = 1` under `μ = δ₀ / 2` has a sub-Gaussian moment generating function with proxy `2`, and
-`𝔼 Y = 1 / 2 > 0 = √(2 · 2 · log 1)`.
+The bounds are stated for a zero or probability measure. For the zero measure both sides of each are
+trivial; for a measure of total mass strictly between $`0` and $`1` the first bound can fail:
+$`Y = 1` under $`\mu = \delta_0 / 2` has a sub-Gaussian moment generating function with proxy $`2`,
+and $`\mathbb{E} Y = 1 / 2 > 0 = \sqrt{2 \cdot 2 \cdot \log 1}`.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Theorem 2.5.
-* A. W. van der Vaart and J. A. Wellner, *Weak Convergence and Empirical Processes*,
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Theorem 2.5.
+* A. W. van der Vaart and J. A. Wellner, _Weak Convergence and Empirical Processes_,
   Lemma 2.2.2.
 -/
 
@@ -48,18 +52,19 @@ namespace TauCeti
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {s : Finset ι}
   {Y : ι → Ω → ℝ} {c : ℝ≥0}
 
-/-- **Maximal inequality** for finitely many sub-Gaussian variables: if `Y_j` has a sub-Gaussian
-moment generating function with variance proxy `c` for each `j` in a nonempty finite set `s` of
-`N` indices, then `𝔼 max_{j ∈ s} Y_j ≤ √(2 c log N)`. No independence is assumed. -/
+/-- *Maximal inequality* for finitely many sub-Gaussian variables: if $`Y_j` has a sub-Gaussian
+moment generating function with variance proxy {lean}`c` for each $`j` in a nonempty finite set
+{lean}`s` of $`N` indices, then $`\mathbb{E} \max_{j \in s} Y_j \le \sqrt{2 c \log N}`. No
+independence is assumed. -/
 theorem integral_sup'_le_of_hasSubgaussianMGF [IsZeroOrProbabilityMeasure μ] (hs : s.Nonempty)
     (hY : ∀ j ∈ s, HasSubgaussianMGF (Y j) c μ) :
     ∫ ω, (s.sup' hs fun j ↦ Y j ω) ∂μ ≤ √(2 * c * Real.log s.card) :=
   (HasSubgammaMGF.integral_sup'_le hs fun j hj ↦ (hY j hj).hasSubgammaMGF).trans_eq (by simp)
 
-/-- **Maximal inequality** for the absolute values of finitely many sub-Gaussian variables: if
-`Y_j` has a sub-Gaussian moment generating function with variance proxy `c` for each `j` in a
-nonempty finite set `s` of `N` indices, then `𝔼 max_{j ∈ s} |Y_j| ≤ √(2 c log (2N))`. No
-independence is assumed. -/
+/-- *Maximal inequality* for the absolute values of finitely many sub-Gaussian variables: if $`Y_j`
+has a sub-Gaussian moment generating function with variance proxy {lean}`c` for each $`j` in a
+nonempty finite set {lean}`s` of $`N` indices, then
+$`\mathbb{E} \max_{j \in s} |Y_j| \le \sqrt{2 c \log(2N)}`. No independence is assumed. -/
 theorem integral_sup'_abs_le_of_hasSubgaussianMGF [IsZeroOrProbabilityMeasure μ]
     (hs : s.Nonempty) (hY : ∀ j ∈ s, HasSubgaussianMGF (Y j) c μ) :
     ∫ ω, (s.sup' hs fun j ↦ |Y j ω|) ∂μ ≤ √(2 * c * Real.log (2 * s.card)) := by

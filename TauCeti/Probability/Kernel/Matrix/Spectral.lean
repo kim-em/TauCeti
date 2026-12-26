@@ -15,46 +15,59 @@ import TauCeti.Analysis.Matrix.Stochastic
 import TauCeti.LinearAlgebra.Matrix.DetailedBalance
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral decomposition of a reversible transition matrix
 
-Let `κ` be a Markov kernel on a finite state space, reversible with respect to a probability
-measure `π`, with real transition matrix `P x y = κ x {y}`. Detailed balance
-`π {x} · P x y = π {y} · P y x` makes `P` self-adjoint for the weighted inner product
-`⟨f, g⟩_π = Σ_x f x · g x · π {x}` (`Kernel.IsReversible.sum_transitionMatrix_mulVec_mul`).
-Reversibility also makes the symmetrized matrix `A x y = √(π {x}) · P x y / √(π {y})`
-(`Kernel.symmetrizedTransitionMatrix`) symmetric
-(`Kernel.IsReversible.isSymm_symmetrizedTransitionMatrix`); this holds also where `π` has zeros,
-since then both entries are `0`. It is the product `D P D'` of the diagonal matrices `D` of the
-square roots of the masses and `D'` of their inverses
-(`Kernel.symmetrizedTransitionMatrix_eq_diagonal_mul_mul_diagonal`); when every state has positive
-mass, `D' = D⁻¹`, so `A` and `P` have the same characteristic polynomial
-(`Kernel.charpoly_symmetrizedTransitionMatrix`). The matrix `A` intertwines the powers of `P` with
-multiplication by `√π`, `A ^ k (√π · v) = √π · (P ^ k v)`
-(`Kernel.IsReversible.symmetrizedTransitionMatrix_pow_mulVec_sqrt_mul`), so `⟨v, P ^ k v⟩_π` is
-the quadratic form of `A ^ k` at `√π · v`. The spectral theorem for `A` gives an orthonormal basis
-of eigenvectors that contains `√π`, with eigenvalue `1`, for every reversing probability measure
-(`Kernel.IsReversible.exists_eigenvectors_symmetrizedTransitionMatrix`).
+Let $`\kappa` be a Markov kernel on a finite state space, reversible with respect to a probability
+measure $`\pi`, with real transition matrix $`P(x, y) = \kappa(x, \{y\})`. Detailed balance
+$`\pi(\{x\}) \cdot P(x, y) = \pi(\{y\}) \cdot P(y, x)` makes $`P` self-adjoint for the weighted
+inner product $`\langle f, g\rangle_{\pi} = \sum_x f(x) \cdot g(x) \cdot \pi(\{x\})`
+({forward (full := ProbabilityTheory.Kernel.IsReversible.sum_transitionMatrix_mulVec_mul)}`Kernel.IsReversible.sum_transitionMatrix_mulVec_mul`).
+Reversibility also makes the symmetrized matrix
+$`A(x, y) = \sqrt{\pi(\{x\})} \cdot P(x, y) / \sqrt{\pi(\{y\})}`
+({forward (full := ProbabilityTheory.Kernel.symmetrizedTransitionMatrix)}`Kernel.symmetrizedTransitionMatrix`)
+symmetric
+({forward (full := ProbabilityTheory.Kernel.IsReversible.isSymm_symmetrizedTransitionMatrix)}`Kernel.IsReversible.isSymm_symmetrizedTransitionMatrix`);
+this holds also where $`\pi` has zeros, since then both entries are $`0`. It is the product
+$`D P D'` of the diagonal matrices $`D` of the square roots of the masses and $`D'` of their
+inverses
+({forward (full := ProbabilityTheory.Kernel.symmetrizedTransitionMatrix_eq_diagonal_mul_mul_diagonal)}`Kernel.symmetrizedTransitionMatrix_eq_diagonal_mul_mul_diagonal`);
+when every state has positive mass, $`D' = D^{-1}`, so $`A` and $`P` have the same characteristic
+polynomial
+({forward (full := ProbabilityTheory.Kernel.charpoly_symmetrizedTransitionMatrix)}`Kernel.charpoly_symmetrizedTransitionMatrix`).
+The matrix $`A` intertwines the powers of $`P` with multiplication by $`\sqrt{\pi}`,
+$`A^k (\sqrt{\pi} \cdot v) = \sqrt{\pi} \cdot (P^k v)`
+({forward (full := ProbabilityTheory.Kernel.IsReversible.symmetrizedTransitionMatrix_pow_mulVec_sqrt_mul)}`Kernel.IsReversible.symmetrizedTransitionMatrix_pow_mulVec_sqrt_mul`),
+so $`\langle v, P^k v\rangle_{\pi}` is the quadratic form of $`A^k` at $`\sqrt{\pi} \cdot v`. The
+spectral theorem for $`A` gives an orthonormal basis of eigenvectors that contains $`\sqrt{\pi}`,
+with eigenvalue $`1`, for every reversing probability measure
+({forward (full := ProbabilityTheory.Kernel.IsReversible.exists_eigenvectors_symmetrizedTransitionMatrix)}`Kernel.IsReversible.exists_eigenvectors_symmetrizedTransitionMatrix`).
 
-When every state has positive mass, the spectral theorem for `A` gives the spectral decomposition
-of the chain (`Kernel.exists_orthonormal_eigenbasis`): real eigenfunctions `f j` of `P`, indexed
-by the states, orthonormal for `⟨·, ·⟩_π`, with eigenvalues `l j ∈ [-1, 1]`, such that
+When every state has positive mass, the spectral theorem for $`A` gives the spectral decomposition
+of the chain
+({forward (full := ProbabilityTheory.Kernel.exists_orthonormal_eigenbasis)}`Kernel.exists_orthonormal_eigenbasis`):
+real eigenfunctions $`f(j)` of $`P`, indexed by the states, orthonormal for
+$`\langle\cdot, \cdot\rangle_{\pi}`, with eigenvalues $`l j \in [-1, 1]`, such that
 
-  `κ^t(x, {y}) = π {y} · Σ_j (l j)^t · f j x · f j y`
+  $`\kappa^t(x, \{y\}) = \pi(\{y\}) \cdot \sum_j l(j)^t \cdot f(j, x) \cdot f(j, y)`
 
-for all times `t`. One of the eigenfunctions is the constant function `1`, with eigenvalue `1`.
+for all times $`t`. One of the eigenfunctions is the constant function $`1`, with eigenvalue $`1`.
 This expansion is the source of the spectral bounds on the distance to stationarity and the
-mixing time of reversible chains: the term of index `j` is governed by `(l j)^t`, so it decays
-when `|l j| < 1`.
+mixing time of reversible chains: the term of index $`j` is governed by $`(l j)^t`, so it decays
+when $`|l(j)| < 1`.
 
 Without reversibility, every complex eigenvalue of the transition matrix of a Markov kernel has
-modulus at most `1` (`Kernel.norm_le_one_of_mem_spectrum`), by the Perron–Frobenius comparison
-with the positive eigenvector `1`.
+modulus at most $`1`
+({forward (full := ProbabilityTheory.Kernel.norm_le_one_of_mem_spectrum)}`Kernel.norm_le_one_of_mem_spectrum`),
+by the Perron–Frobenius comparison with the positive eigenvector $`1`.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, American
   Mathematical Society, 2017, Lemma 12.2 and its proof.
 -/
 
@@ -69,12 +82,13 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- The symmetrized transition matrix `A x y = √(π {x}) · P x y / √(π {y})` of a kernel `κ` and a
-measure `π`, defined entrywise. It is symmetric when `κ` is reversible for `π`
-(`Kernel.IsReversible.isSymm_symmetrizedTransitionMatrix`). When every state has positive finite
-mass, `A = D P D⁻¹` is the transition matrix conjugated by the invertible diagonal matrix `D` of
-the square roots of the masses. Otherwise `D` is singular, and the entries of `A` in the rows and
-columns of the states with real mass `0` are `0`, by division by zero. -/
+/-- The symmetrized transition matrix
+$`A(x, y) = \sqrt{\pi(\{x\})} \cdot P(x, y) / \sqrt{\pi(\{y\})}` of a kernel {lean}`κ` and a measure
+{lean}`π`, defined entrywise. It is symmetric when {lean}`κ` is reversible for {lean}`π`
+({forward}`Kernel.IsReversible.isSymm_symmetrizedTransitionMatrix`). When every state has positive
+finite mass, $`A = D P D^{-1}` is the transition matrix conjugated by the invertible diagonal matrix
+$`D` of the square roots of the masses. Otherwise $`D` is singular, and the entries of $`A` in the
+rows and columns of the states with real mass $`0` are $`0`, by division by zero. -/
 def symmetrizedTransitionMatrix (κ : Kernel S S) (π : Measure S) : Matrix S S ℝ :=
   Matrix.of fun x y => √(π.real {x}) * κ.transitionMatrix x y / √(π.real {y})
 
@@ -84,8 +98,9 @@ theorem symmetrizedTransitionMatrix_apply (κ : Kernel S S) (π : Measure S) (x 
     κ.symmetrizedTransitionMatrix π x y =
       √(π.real {x}) * κ.transitionMatrix x y / √(π.real {y}) := (rfl)
 
-/-- The symmetrized transition matrix acts on `g` as the transition matrix acts on `g / √π`,
-multiplied by `√π`: `(A g) x = √(π {x}) · (P (g / √π)) x`. -/
+/-- The symmetrized transition matrix acts on {lean}`g` as the transition matrix acts on
+$`g / \sqrt{\pi}`, multiplied by $`\sqrt{\pi}`:
+$`(A g)(x) = \sqrt{\pi(\{x\})} \cdot (P (g / \sqrt{\pi}))(x)`. -/
 theorem symmetrizedTransitionMatrix_mulVec_apply [Fintype S] (κ : Kernel S S) (π : Measure S)
     (g : S → ℝ) (x : S) :
     (κ.symmetrizedTransitionMatrix π *ᵥ g) x =
@@ -93,8 +108,8 @@ theorem symmetrizedTransitionMatrix_mulVec_apply [Fintype S] (κ : Kernel S S) (
   simp only [Matrix.mulVec, dotProduct, symmetrizedTransitionMatrix_apply, Finset.mul_sum]
   exact Finset.sum_congr rfl fun y _ => by ring
 
-/-- The symmetrized transition matrix of a kernel reversible for `π` is symmetric, also at the
-states where `π` vanishes. -/
+/-- The symmetrized transition matrix of a kernel reversible for {lean}`π` is symmetric, also at the
+states where {lean}`π` vanishes. -/
 theorem IsReversible.isSymm_symmetrizedTransitionMatrix [MeasurableSingletonClass S]
     {κ : Kernel S S} {π : Measure S} (h : κ.IsReversible π) :
     (κ.symmetrizedTransitionMatrix π).IsSymm := by
@@ -109,8 +124,8 @@ theorem IsReversible.isSymm_symmetrizedTransitionMatrix [MeasurableSingletonClas
     - κ.transitionMatrix x y * Real.mul_self_sqrt (measureReal_nonneg (s := {x}))
     - h.measureReal_mul_transitionMatrix x y
 
-/-- The symmetrized transition matrix of a kernel reversible for `π` is Hermitian, also at the
-states where `π` vanishes. -/
+/-- The symmetrized transition matrix of a kernel reversible for {lean}`π` is Hermitian, also at the
+states where {lean}`π` vanishes. -/
 theorem IsReversible.isHermitian_symmetrizedTransitionMatrix [MeasurableSingletonClass S]
     {κ : Kernel S S} {π : Measure S} (h : κ.IsReversible π) :
     (κ.symmetrizedTransitionMatrix π).IsHermitian :=
@@ -118,9 +133,9 @@ theorem IsReversible.isHermitian_symmetrizedTransitionMatrix [MeasurableSingleto
 
 variable [Fintype S]
 
-/-- The symmetrized transition matrix is `D P D⁻¹`, where `D` is the diagonal matrix of the
-square roots `√(π {x})` of the masses and `D⁻¹` the diagonal matrix of their inverses. When some
-state has real mass `0`, the second factor is not the inverse of the first. -/
+/-- The symmetrized transition matrix is $`D P D^{-1}`, where $`D` is the diagonal matrix of the
+square roots $`\sqrt{\pi(\{x\})}` of the masses and $`D^{-1}` the diagonal matrix of their inverses.
+When some state has real mass $`0`, the second factor is not the inverse of the first. -/
 theorem symmetrizedTransitionMatrix_eq_diagonal_mul_mul_diagonal [DecidableEq S] (κ : Kernel S S)
     (π : Measure S) :
     κ.symmetrizedTransitionMatrix π =
@@ -143,18 +158,20 @@ theorem charpoly_symmetrizedTransitionMatrix [DecidableEq S] (κ : Kernel S S) {
 
 variable [MeasurableSingletonClass S]
 
-/-- The transition matrix of a kernel reversible for `π` is self-adjoint for the weighted inner
-product `⟨f, g⟩_π = Σ_x f x · g x · π {x}`: `⟨P f, g⟩_π = ⟨f, P g⟩_π`. -/
+/-- The transition matrix of a kernel reversible for {lean}`π` is self-adjoint for the weighted
+inner product $`\langle f, g\rangle_{\pi} = \sum_x f(x) \cdot g(x) \cdot \pi(\{x\})`:
+$`\langle P f, g\rangle_{\pi} = \langle f, P g\rangle_{\pi}`. -/
 theorem IsReversible.sum_transitionMatrix_mulVec_mul {κ : Kernel S S} {π : Measure S}
     (h : κ.IsReversible π) (f g : S → ℝ) :
     ∑ x, (κ.transitionMatrix *ᵥ f) x * g x * π.real {x} =
       ∑ x, f x * (κ.transitionMatrix *ᵥ g) x * π.real {x} :=
   (Matrix.hasDetailedBalance_iff.mpr h.measureReal_mul_transitionMatrix).sum_mulVec_mul_mul f g
 
-/-- The symmetrized transition matrix of a kernel reversible for `π` intertwines the
-transition matrix with multiplication by `√π`: `A (√π · v) = √π · (P v)`. Where `π {y} = 0`,
-detailed balance forces `P x y = 0` for the states `x` charged by `π`, so the division by
-`√(π {y})` in `A` loses nothing. -/
+/-- The symmetrized transition matrix of a kernel reversible for {lean}`π` intertwines the
+transition matrix with multiplication by $`\sqrt{\pi}`:
+$`A (\sqrt{\pi} \cdot v) = \sqrt{\pi} \cdot (P v)`. Where $`\pi(\{y\}) = 0`, detailed balance forces
+$`P(x, y) = 0` for the states $`x` charged by {lean}`π`, so the division by $`\sqrt{\pi(\{y\})}` in
+$`A` loses nothing. -/
 theorem IsReversible.symmetrizedTransitionMatrix_mulVec_sqrt_mul {κ : Kernel S S} {π : Measure S}
     (h : κ.IsReversible π) (v : S → ℝ) :
     κ.symmetrizedTransitionMatrix π *ᵥ (fun x => √(π.real {x}) * v x) =
@@ -175,8 +192,9 @@ theorem IsReversible.symmetrizedTransitionMatrix_mulVec_sqrt_mul {κ : Kernel S 
     rw [hP, zero_mul, zero_mul]
   · rw [mul_div_cancel_left₀ _ hy]
 
-/-- The powers of the symmetrized transition matrix of a kernel reversible for `π` intertwine the
-powers of the transition matrix with multiplication by `√π`: `A ^ k (√π · v) = √π · (P ^ k v)`. -/
+/-- The powers of the symmetrized transition matrix of a kernel reversible for {lean}`π` intertwine
+the powers of the transition matrix with multiplication by $`\sqrt{\pi}`:
+$`A^k (\sqrt{\pi} \cdot v) = \sqrt{\pi} \cdot (P^k v)`. -/
 theorem IsReversible.symmetrizedTransitionMatrix_pow_mulVec_sqrt_mul [DecidableEq S]
     {κ : Kernel S S} {π : Measure S} (h : κ.IsReversible π) (k : ℕ) (v : S → ℝ) :
     (κ.symmetrizedTransitionMatrix π ^ k) *ᵥ (fun x => √(π.real {x}) * v x) =
@@ -187,10 +205,11 @@ theorem IsReversible.symmetrizedTransitionMatrix_pow_mulVec_sqrt_mul [DecidableE
     rw [pow_succ', ← Matrix.mulVec_mulVec, ih, h.symmetrizedTransitionMatrix_mulVec_sqrt_mul,
       pow_succ', Matrix.mulVec_mulVec]
 
-/-- The spectral theorem for the symmetrized transition matrix `A` of a Markov kernel reversible
-for a probability measure `π`, in coordinates: an orthonormal basis `φ` of eigenvectors of `A`,
-which is complete (`Σ_j φ j z · φ j y = [z = y]`) and contains the unit eigenvector `√π` with
-eigenvalue `1`. The measure `π` may vanish at some states. -/
+/-- The spectral theorem for the symmetrized transition matrix $`A` of a Markov kernel reversible
+for a probability measure {lean}`π`, in coordinates: an orthonormal basis $`\varphi` of eigenvectors
+of $`A`, which is complete ($`\Sigma_j \varphi j z \cdot \varphi j y = [z = y]`) and contains the
+unit eigenvector $`\sqrt{\pi}` with eigenvalue $`1`. The measure {lean}`π` may vanish at some
+states. -/
 theorem IsReversible.exists_eigenvectors_symmetrizedTransitionMatrix [DecidableEq S]
     {κ : Kernel S S} [IsMarkovKernel κ] {π : Measure S} [IsProbabilityMeasure π]
     (hrev : κ.IsReversible π) :
@@ -225,12 +244,13 @@ theorem IsReversible.exists_eigenvectors_symmetrizedTransitionMatrix [DecidableE
       one_mul] at h
     simpa [PiLp.single_apply, eq_comm, mul_comm] using h
 
-/-- **Spectral decomposition of a reversible chain.** Let `κ` be a Markov kernel on a finite state
-space, reversible with respect to a probability measure `π` that charges every state. Then there
-are real eigenfunctions `f j` of the transition matrix `P`, indexed by the states and orthonormal
-for `⟨f, g⟩_π = Σ_x f x · g x · π {x}`, whose eigenvalues `l j` lie in `[-1, 1]`, such that
-`κ^t(x, {y}) = π {y} · Σ_j (l j)^t · f j x · f j y` for every time `t`. One of them, `f j₀`, is
-the constant function `1`, with `l j₀ = 1`. -/
+/-- *Spectral decomposition of a reversible chain.* Let {lean}`κ` be a Markov kernel on a finite
+state space, reversible with respect to a probability measure {lean}`π` that charges every state.
+Then there are real eigenfunctions $`f(j)` of the transition matrix $`P`, indexed by the states and
+orthonormal for $`\langle f, g\rangle_{\pi} = \sum_x f(x) \cdot g(x) \cdot \pi(\{x\})`, whose
+eigenvalues $`l(j)` lie in $`[-1, 1]`, such that
+$`\kappa^t(x, \{y\}) = \pi(\{y\}) \cdot \sum_j l(j)^t \cdot f(j, x) \cdot f(j, y)` for every time
+$`t`. One of them, $`f j_0`, is the constant function $`1`, with $`l j_0 = 1`. -/
 theorem exists_orthonormal_eigenbasis [DecidableEq S] (κ : Kernel S S) [IsMarkovKernel κ]
     (π : Measure S) [IsProbabilityMeasure π] (hrev : κ.IsReversible π)
     (hpos : ∀ x, 0 < π {x}) :
@@ -286,7 +306,7 @@ theorem exists_orthonormal_eigenbasis [DecidableEq S] (κ : Kernel S S) [IsMarko
     simp [hf, hφj₀, ha x]
 
 /-- Every complex eigenvalue of the transition matrix of a Markov kernel has modulus at most
-`1`. -/
+$`1`. -/
 theorem norm_le_one_of_mem_spectrum [DecidableEq S] {κ : Kernel S S} [IsMarkovKernel κ] {z : ℂ}
     (hz : z ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ))) : ‖z‖ ≤ 1 := by
   obtain ⟨v, hv, hzv⟩ := Matrix.mem_spectrum_iff_exists_mulVec_eq_smul.1 hz

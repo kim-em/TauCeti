@@ -9,15 +9,19 @@ public import Mathlib.Probability.Kernel.Disintegration.Unique
 public import Mathlib.Probability.Kernel.Composition.WithDensity
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disintegration with a sigma-finite first marginal
 
-A joint measure whose first marginal is sigma-finite admits a Markov disintegration when its
-second space is nonempty standard Borel. This extends Mathlib's finite-measure `Measure.condKernel`:
-weight the first marginal by a strictly positive integrable function, disintegrate the resulting
-finite joint measure, and remove the weight. The conditional kernel is unique only almost
-everywhere for the first marginal; no choice of weight or values on null sets changes it there.
+A joint measure whose first marginal is sigma-finite admits a Markov disintegration when its second
+space is nonempty standard Borel. This extends Mathlib's finite-measure
+{name (full := MeasureTheory.Measure.condKernel)}`Measure.condKernel`: weight the first marginal by
+a strictly positive integrable function, disintegrate the resulting finite joint measure, and remove
+the weight. The conditional kernel is unique only almost everywhere for the first marginal; no
+choice of weight or values on null sets changes it there.
 
 This is the disintegration needed for Campbell measures and Palm kernels, whose intensity
 marginals need not have finite total mass. The conditioning space has no topological or
@@ -25,11 +29,12 @@ standard-Borel assumption.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Chapter 13.
 
-The finite disintegration and its uniqueness are Mathlib's `Measure.condKernel` and
-`ProbabilityTheory.eq_condKernel_of_measure_eq_compProd`.
+The finite disintegration and its uniqueness are Mathlib's
+{name (full := MeasureTheory.Measure.condKernel)}`Measure.condKernel` and
+{name}`ProbabilityTheory.eq_condKernel_of_measure_eq_compProd`.
 -/
 
 public section
@@ -78,9 +83,10 @@ theorem exists_isMarkovKernel_compProd_eq (ρ : Measure (α × β)) [SigmaFinite
   exact ⟨σ.condKernel, inferInstance,
     (withDensity_fst_compProd_eq_iff ρ σ.condKernel hg hpos).1 (σ.disintegrate σ.condKernel)⟩
 
-/-- A chosen Markov disintegration of a joint measure with sigma-finite first marginal.
-It is characterized up to first-marginal-almost-everywhere equality by
-`compProd_fst_sigmaFiniteCondKernel` and `eq_sigmaFiniteCondKernel_of_measure_eq_compProd`. -/
+/-- A chosen Markov disintegration of a joint measure with sigma-finite first marginal. It is
+characterized up to first-marginal-almost-everywhere equality by
+{forward}`compProd_fst_sigmaFiniteCondKernel` and
+{forward}`eq_sigmaFiniteCondKernel_of_measure_eq_compProd`. -/
 def sigmaFiniteCondKernel (ρ : Measure (α × β)) [SigmaFinite ρ.fst] : Kernel α β :=
   (exists_isMarkovKernel_compProd_eq ρ).choose
 

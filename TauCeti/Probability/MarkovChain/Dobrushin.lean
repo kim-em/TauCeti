@@ -8,30 +8,41 @@ module
 public import TauCeti.Probability.MarkovChain.Mixing
 import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
 import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dobrushin coefficient of a Markov kernel
 
-`Kernel.dobrushinCoeff` is the one-step instance of `Kernel.tvBetweenStarts`, a conditional
-supremum that is zero for unbounded row distances.
-`Kernel.tvBetweenStarts_one_eq_zero_iff` characterizes finite kernels with identical rows.
-`Kernel.dobrushinCoeff_le_one_sub_sum_iInf` bounds the coefficient by
-one minus the sum of the common singleton masses on a finite state space.
-`Kernel.dobrushinCoeff_eq_iSup` gives the supremum directly in terms of the one-step rows.
-`Kernel.dobrushinCoeff_comp_le` bounds the coefficient of `η ∘ₖ κ` by the product of their
-coefficients when `κ` is Markov and `η` is finite, on a finite state space with measurable
-singletons. `Kernel.dobrushinCoeff_list_prod_le` extends the bound to lists of Markov kernels.
+{name (full := ProbabilityTheory.Kernel.dobrushinCoeff)}`Kernel.dobrushinCoeff` is the one-step
+instance of {name (full := ProbabilityTheory.Kernel.tvBetweenStarts)}`Kernel.tvBetweenStarts`, a
+conditional supremum that is zero for unbounded row distances.
+{name (full := ProbabilityTheory.Kernel.tvBetweenStarts_one_eq_zero_iff)}`Kernel.tvBetweenStarts_one_eq_zero_iff`
+characterizes finite kernels with identical rows.
+{forward (full := ProbabilityTheory.Kernel.dobrushinCoeff_le_one_sub_sum_iInf)}`Kernel.dobrushinCoeff_le_one_sub_sum_iInf`
+bounds the coefficient by one minus the sum of the common singleton masses on a finite state space.
+{forward (full := ProbabilityTheory.Kernel.dobrushinCoeff_eq_iSup)}`Kernel.dobrushinCoeff_eq_iSup`
+gives the supremum directly in terms of the one-step rows.
+{name (full := ProbabilityTheory.Kernel.dobrushinCoeff_comp_le)}`Kernel.dobrushinCoeff_comp_le`
+bounds the coefficient of {forward_lean (ns := ProbabilityTheory)}`η ∘ₖ κ` by the product of their
+coefficients when $`\kappa` is Markov and $`\eta` is finite, on a finite state space with measurable
+singletons.
+{forward (full := ProbabilityTheory.Kernel.dobrushinCoeff_list_prod_le)}`Kernel.dobrushinCoeff_list_prod_le`
+extends the bound to lists of Markov kernels.
 
-**Doeblin's bound** `Kernel.tvToStationary_le_of_minorization`: on a finite state space, if every
-row of `κ ^ N` dominates `ε π` for an invariant probability measure `π`, then the distance to
-stationarity after `n` steps is at most `(1 - ε) ^ (n / N)`. By the bound on the coefficient of
-`κ ^ N` above, the distance between starts after `N` steps is at most `1 - ε`, and it is
-submultiplicative. `Kernel.tendsto_tvToStationary_of_minorization` deduces convergence to
-stationarity, uniformly in the initial state, when `0 < ε`.
+*Doeblin's bound*
+{forward (full := ProbabilityTheory.Kernel.tvToStationary_le_of_minorization)}`Kernel.tvToStationary_le_of_minorization`:
+on a finite state space, if every row of $`\kappa^N` dominates $`\varepsilon \pi` for an invariant
+probability measure $`\pi`, then the distance to stationarity after $`n` steps is at most
+$`(1 - \varepsilon)^{n / N}`. By the bound on the coefficient of $`\kappa^N` above, the distance
+between starts after $`N` steps is at most $`1 - \varepsilon`, and it is submultiplicative.
+{forward (full := ProbabilityTheory.Kernel.tendsto_tvToStationary_of_minorization)}`Kernel.tendsto_tvToStationary_of_minorization`
+deduces convergence to stationarity, uniformly in the initial state, when $`0 < \varepsilon`.
 
 ## References
 
-* G. Winkler, *Image Analysis, Random Fields and Markov Chain Monte Carlo Methods*, 2nd ed.,
+* G. Winkler, _Image Analysis, Random Fields and Markov Chain Monte Carlo Methods_, 2nd ed.,
   Springer, 2003, Lemma 4.3.1, p. 84, and Theorem 4.3.1, p. 85.
 -/
 
@@ -101,8 +112,9 @@ section Doeblin
 variable [Finite α] [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ]
   {π : Measure α} [IsProbabilityMeasure π] {N : ℕ} {ε : ℝ}
 
-/-- Under the minorization `ε π ≤ (κ ^ N) x` of every row, the distance between starts after
-`N` steps is at most `1 - ε`: all rows share the common part `ε π`. -/
+/-- Under the minorization $`\varepsilon \pi \le (\kappa^N) x` of every row, the distance between
+starts after {lean}`N` steps is at most $`1 - \varepsilon`: all rows share the common part
+$`\varepsilon \pi`. -/
 theorem tvBetweenStarts_le_one_sub_of_minorization
     (hmin : ∀ x y, ε * π.real {y} ≤ ((κ ^ N) x).real {y}) : κ.tvBetweenStarts N ≤ 1 - ε := by
   have := Fintype.ofFinite α
@@ -115,11 +127,11 @@ theorem tvBetweenStarts_le_one_sub_of_minorization
   rw [tvBetweenStarts_eq_dobrushinCoeff_pow]
   linarith [(κ ^ N).dobrushinCoeff_le_one_sub_sum_iInf fun x ↦ prob_le_one]
 
-/-- **Doeblin's bound** (Winkler, Lemma 4.3.1 and Theorem 4.3.1). Let `π` be an invariant
-probability measure of a Markov kernel `κ` on a finite state space. If every row of `κ ^ N`
-dominates `ε π`, then the distance to stationarity after `n` steps is at most
-`(1 - ε) ^ (n / N)`. For `N = 0` (where `n / 0 = 0`) and for `ε ≤ 0` the bound is at least `1`,
-and the minorization forces `ε ≤ 1`. -/
+/-- *Doeblin's bound* (Winkler, Lemma 4.3.1 and Theorem 4.3.1). Let {lean}`π` be an invariant
+probability measure of a Markov kernel {lean}`κ` on a finite state space. If every row of
+$`\kappa^N` dominates $`\varepsilon \pi`, then the distance to stationarity after {lean}`n` steps is
+at most $`(1 - \varepsilon)^{n / N}`. For $`N = 0` (where $`n / 0 = 0`) and for $`\varepsilon \le 0`
+the bound is at least $`1`, and the minorization forces $`\varepsilon \le 1`. -/
 theorem tvToStationary_le_of_minorization (hπ : κ.Invariant π)
     (hmin : ∀ x y, ε * π.real {y} ≤ ((κ ^ N) x).real {y}) (n : ℕ) :
     κ.tvToStationary π n ≤ (1 - ε) ^ (n / N) :=
@@ -129,10 +141,10 @@ theorem tvToStationary_le_of_minorization (hπ : κ.Invariant π)
     _ ≤ (1 - ε) ^ (n / N) := pow_le_pow_left₀ tvBetweenStarts_nonneg
           (tvBetweenStarts_le_one_sub_of_minorization hmin) _
 
-/-- **Convergence under a minorization.** Let `π` be an invariant probability measure of a Markov
-kernel `κ` on a finite state space. If for some `N` and `0 < ε` every row of `κ ^ N` dominates
-`ε π`, then the distance to stationarity tends to zero: the laws of the chain converge to `π` in
-total variation, uniformly in the initial state. -/
+/-- *Convergence under a minorization.* Let {lean}`π` be an invariant probability measure of a
+Markov kernel {lean}`κ` on a finite state space. If for some {lean}`N` and $`0 < \varepsilon` every
+row of $`\kappa^N` dominates $`\varepsilon \pi`, then the distance to stationarity tends to zero:
+the laws of the chain converge to {lean}`π` in total variation, uniformly in the initial state. -/
 theorem tendsto_tvToStationary_of_minorization (hπ : κ.Invariant π) (hε : 0 < ε)
     (hmin : ∀ x y, ε * π.real {y} ≤ ((κ ^ N) x).real {y}) :
     Tendsto (κ.tvToStationary π) atTop (𝓝 0) := by

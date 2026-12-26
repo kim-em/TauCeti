@@ -19,71 +19,86 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Topology.Instances.EReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cramér rate: logarithmic moment generating functions and their Legendre transforms
 
-For a measure `ν` on a real inner product space `E`, the logarithmic moment generating function
-`ν.logMGF t = log ∫ exp ⟪t, x⟫ dν(x)` takes values in `EReal`: it is `⊤` where the exponential
-moment is infinite, so it never takes the junk value of Mathlib's real `cgf`. The Legendre
-transform `TauCeti.Probability.legendreRate Λ x = sup_t (⟪t, x⟫ - Λ t)` of `Λ : E → EReal` is
-Tau Ceti's `fenchelConjugate` for the inner product pairing, truncated below at `0` into `ℝ≥0∞`;
-the truncation is invisible when `Λ 0 ≤ 0`, in particular for `Λ = ν.logMGF` with `ν univ ≤ 1`.
-The law of the mean of `n + 1` independent observations from `ν` is `ν.sampleMeanLaw n`.
+For a measure $`\nu` on a real inner product space $`E`, the logarithmic moment generating function
+$`\operatorname{logMGF}(\nu, t) = \log \int \exp \langle t, x \rangle \, d\nu(x)` takes values in
+{name}`EReal`: it is {lean}`(⊤ : EReal)` where the exponential moment is infinite, so it never takes
+the junk value of Mathlib's real {name}`ProbabilityTheory.cgf`. The Legendre transform
+$`\operatorname{legendreRate}(\Lambda, x) = \sup_t (\langle t, x \rangle - \Lambda(t))` of
+{forward_lean (ns := TauCeti.Probability)}`(Λ : E → EReal)` is Tau Ceti's
+{name}`TauCeti.fenchelConjugate` for the inner product pairing, truncated below at $`0` into
+$`\mathbb{R}\ge0\infty`; the truncation is invisible when $`\Lambda 0 \le 0`, in particular for
+$`\Lambda` equal to $`\nu`'s {forward}`MeasureTheory.Measure.logMGF` with
+$`\nu(\operatorname{univ}) \le 1`. The law of the mean of $`n + 1` independent observations from
+$`\nu` is $`\nu`'s {forward}`MeasureTheory.Measure.sampleMeanLaw` at $`n`.
 
-The Legendre transform of any `Λ` is lower semicontinuous with a convex epigraph, and in finite
-dimension it is a good rate function as soon as `Λ` is finite near `0`; `ν.logMGF` has a convex
-epigraph by Hölder's inequality. For an integrable probability law the transform of `ν.logMGF`
-vanishes at the mean, by Jensen's inequality. A bound on `⟪t, v⟫` throughout the effective
-domain of `Λ` controls how much its transform can increase under translation by `v`,
-subject to the truncation at zero.
+The Legendre transform of any $`\Lambda` is lower semicontinuous with a convex epigraph, and in
+finite dimension it is a good rate function as soon as $`\Lambda` is finite near $`0`; $`\nu`'s
+{forward}`MeasureTheory.Measure.logMGF` has a convex epigraph by Hölder's inequality. For an
+integrable probability law the transform of $`\nu`'s {forward}`MeasureTheory.Measure.logMGF`
+vanishes at the mean, by Jensen's inequality. A bound on $`\langle t, v \rangle` throughout the
+effective domain of $`\Lambda` controls how much its transform can increase under translation by
+$`v`, subject to the truncation at zero.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.logMGF ν t`: the extended-real logarithmic moment generating function.
-* `TauCeti.Probability.legendreRate Λ x`: the Legendre transform, truncated at `0`.
-* `MeasureTheory.Measure.sampleMeanLaw ν n`: the law of the mean of `n + 1` observations.
+* $`\operatorname{logMGF}(\nu, t)`: the extended-real logarithmic moment generating function.
+* $`\operatorname{legendreRate}(\Lambda, x)`: the Legendre transform, truncated at $`0`.
+* $`\operatorname{sampleMeanLaw}(\nu, n)`: the law of the mean of $`n + 1` observations.
 
 ## Main results
 
-* `TauCeti.Probability.lowerSemicontinuous_legendreRate`,
-  `TauCeti.Probability.convex_epigraph_legendreRate`, `TauCeti.Probability.coe_legendreRate`:
-  the Legendre transform is lower semicontinuous with a convex epigraph, and equals the
-  untruncated conjugate when `Λ 0 ≤ 0`.
-* `TauCeti.Probability.legendreRate_le_iff`, `TauCeti.Probability.coe_legendreRate_le_iff`,
-  `TauCeti.Probability.legendreRate_eq_zero_iff`: upper bounds on the Legendre transform, and its
-  zeros, through the terms `⟪t, x⟫ - Λ t`.
-* `TauCeti.Probability.coe_legendreRate_add_le_of_forall_inner_le`: if `⟪t, v⟫ ≤ r` whenever
-  `Λ t ≠ ⊤`, then `legendreRate Λ y + r` bounds the rate at `y + v` whenever the bound is
+* {forward}`TauCeti.Probability.lowerSemicontinuous_legendreRate`,
+  {forward}`TauCeti.Probability.convex_epigraph_legendreRate`,
+  {forward}`TauCeti.Probability.coe_legendreRate`: the Legendre transform is lower semicontinuous
+  with a convex epigraph, and equals the untruncated conjugate when $`\Lambda 0 \le 0`.
+* {forward}`TauCeti.Probability.legendreRate_le_iff`,
+  {forward}`TauCeti.Probability.coe_legendreRate_le_iff`,
+  {forward}`TauCeti.Probability.legendreRate_eq_zero_iff`: upper bounds on the Legendre transform,
+  and its zeros, through the terms $`\langle t, x \rangle - \Lambda(t)`.
+* {forward}`TauCeti.Probability.coe_legendreRate_add_le_of_forall_inner_le`: if
+  $`\langle t, v \rangle \le r` whenever $`\Lambda t \ne \top`, then
+  $`\operatorname{legendreRate}(\Lambda, y) + r` bounds the rate at $`y + v` whenever the bound is
   nonnegative.
-* `TauCeti.Probability.isGoodRateFunction_legendreRate`: in finite dimension, if `0` is an
-  interior point of `{t | Λ t < ⊤}`, then `legendreRate Λ` is a good rate function.
-* `MeasureTheory.Measure.convex_epigraph_logMGF`: `ν.logMGF` has a convex epigraph.
-* `TauCeti.Probability.convex_epigraph_inv_mul_log_lintegral_exp`: each normalized logarithmic
-  moment generating function has a convex real epigraph.
-* `MeasureTheory.Measure.lowerSemicontinuous_legendreRate_logMGF`,
-  `MeasureTheory.Measure.isGoodRateFunction_legendreRate_logMGF`: these facts for the Cramér rate
-  `legendreRate ν.logMGF`.
-* `MeasureTheory.Measure.logMGF_lt_top_iff`, `MeasureTheory.Measure.logMGF_eq_cgf`: `ν.logMGF t < ⊤`
-  exactly when `exp ⟪t, ·⟫` is integrable; for a nonzero measure it is then Mathlib's real `cgf`.
-* `MeasureTheory.Measure.inner_integral_le_logMGF`,
-  `MeasureTheory.Measure.legendreRate_logMGF_integral`: Jensen's inequality
-  `⟪t, m⟫ ≤ ν.logMGF t` at the mean `m` of an integrable probability law, so that its Cramér
-  rate vanishes at `m`.
-* `MeasureTheory.Measure.logMGF_sampleMeanLaw_smul`: the logarithmic moment generating
+* {forward}`TauCeti.Probability.isGoodRateFunction_legendreRate`: in finite dimension, if $`0` is an
+  interior point of $`\{t \mid \Lambda(t) < \top\}`, then $`\operatorname{legendreRate}(\Lambda)` is
+  a good rate function.
+* {forward}`MeasureTheory.Measure.convex_epigraph_logMGF`: $`\nu`'s
+  {forward}`MeasureTheory.Measure.logMGF` has a convex epigraph.
+* {forward}`TauCeti.Probability.convex_epigraph_inv_mul_log_lintegral_exp`: each normalized
+  logarithmic moment generating function has a convex real epigraph.
+* {forward}`MeasureTheory.Measure.lowerSemicontinuous_legendreRate_logMGF`,
+  {forward}`MeasureTheory.Measure.isGoodRateFunction_legendreRate_logMGF`: these facts for the
+  Cramér rate $`\operatorname{legendreRate}(\operatorname{logMGF}(\nu))`.
+* {forward}`MeasureTheory.Measure.logMGF_lt_top_iff`,
+  {forward}`MeasureTheory.Measure.logMGF_eq_cgf`: $`\operatorname{logMGF}(\nu, t) < \top` exactly
+  when $`\exp \langle t, \cdot \rangle` is integrable; for a nonzero measure it is then Mathlib's
+  real {name}`ProbabilityTheory.cgf`.
+* {forward}`MeasureTheory.Measure.inner_integral_le_logMGF`,
+  {forward}`MeasureTheory.Measure.legendreRate_logMGF_integral`: Jensen's inequality
+  $`\langle t, m \rangle \le \operatorname{logMGF}(\nu, t)` at the mean $`m` of an integrable
+  probability law, so that its Cramér rate vanishes at $`m`.
+* {forward}`MeasureTheory.Measure.logMGF_sampleMeanLaw_smul`: the logarithmic moment generating
   function of a sample mean at a scaled argument.
 
 ## References
 
-* A. Dembo and O. Zeitouni, *Large Deviations Techniques and Applications*, second edition,
+* A. Dembo and O. Zeitouni, _Large Deviations Techniques and Applications_, second edition,
   Springer, 1998, Lemmas 2.2.5, 2.2.20 and 2.2.31, and (2.2.11)–(2.2.12).
-* O. Kallenberg, *Foundations of Modern Probability*, third edition, Springer, 2021,
+* O. Kallenberg, _Foundations of Modern Probability_, third edition, Springer, 2021,
   Theorem 24.3.
 
-The goodness argument follows `CKMA.isGoodRateFunction_cramerRate` in lean-CKMA
-(<https://github.com/bjbraams/lean-CKMA>), file
-`CKMA/Probability/LargeDeviations/Cramer.lean`, which treats the real line and random variables;
-it is adapted here, with AI assistance (Claude), to laws on inner product spaces.
+The goodness argument follows the source's proof that the Cramér rate is a good rate function in
+lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`), file
+[CKMA/Probability/LargeDeviations/Cramer.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Probability/LargeDeviations/Cramer.lean),
+which treats the real line and random variables; it is adapted here, with AI assistance (Claude), to
+laws on inner product spaces.
 -/
 
 public section
@@ -101,9 +116,10 @@ section Seminormed
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The Legendre transform `x ↦ sup_t (⟪t, x⟫ - Λ t)` of `Λ : E → EReal`, Tau Ceti's
-`fenchelConjugate` for the inner product pairing, truncated below at `0` into `ℝ≥0∞`. The
-truncation is invisible when `Λ 0 ≤ 0` (`TauCeti.Probability.coe_legendreRate`). -/
+/-- The Legendre transform $`x \mapsto \sup_t (\langle t, x \rangle - \Lambda(t))` of
+{lean}`Λ : E → EReal`, Tau Ceti's {name}`fenchelConjugate` for the inner product pairing, truncated
+below at $`0` into $`\mathbb{R}\ge0\infty`. The truncation is invisible when {lean}`Λ 0 ≤ 0`
+({forward}`TauCeti.Probability.coe_legendreRate`). -/
 def legendreRate (Λ : E → EReal) (x : E) : ℝ≥0∞ :=
   (fenchelConjugate (innerₗ E) Λ x).toENNReal
 
@@ -117,7 +133,7 @@ theorem coe_legendreRate_eq_max (Λ : E → EReal) (x : E) :
     (legendreRate Λ x : EReal) = max 0 (fenchelConjugate (innerₗ E) Λ x) :=
   EReal.coe_toENNReal_eq_max
 
-/-- If `Λ 0 ≤ 0`, the conjugate of `Λ` is nonnegative, so the Legendre transform is the
+/-- If {lean}`Λ 0 ≤ 0`, the conjugate of {lean}`Λ` is nonnegative, so the Legendre transform is the
 untruncated conjugate. -/
 theorem coe_legendreRate {Λ : E → EReal} (hΛ : Λ 0 ≤ 0) (x : E) :
     (legendreRate Λ x : EReal) = fenchelConjugate (innerₗ E) Λ x := by
@@ -126,19 +142,21 @@ theorem coe_legendreRate {Λ : E → EReal} (hΛ : Λ 0 ≤ 0) (x : E) :
   rw [map_zero, LinearMap.zero_apply, EReal.coe_zero, zero_sub]
   exact EReal.le_neg.2 (by simpa using hΛ)
 
-/-- An extended real `a` bounds the Legendre transform at `x` exactly when it is nonnegative and
-bounds `⟪t, x⟫ - Λ t` for every `t`. -/
+/-- An extended real {lean}`a` bounds the Legendre transform at {lean}`x` exactly when it is
+nonnegative and bounds $`\langle t, x \rangle - \Lambda(t)` for every $`t`. -/
 theorem coe_legendreRate_le_iff {Λ : E → EReal} {x : E} {a : EReal} :
     (legendreRate Λ x : EReal) ≤ a ↔ 0 ≤ a ∧ ∀ t, (⟪t, x⟫ : EReal) - Λ t ≤ a := by
   simp only [coe_legendreRate_eq_max, max_le_iff, fenchelConjugate_le_iff, innerₗ_apply_apply]
 
-/-- The Legendre transform at `x` bounds `⟪t, x⟫ - Λ t` from above, for every `t`. -/
+/-- The Legendre transform at {lean}`x` bounds {lean}`⟪t, x⟫ - Λ t` from above, for every {lean}`t`.
+-/
 theorem sub_le_coe_legendreRate (Λ : E → EReal) (t x : E) :
     (⟪t, x⟫ : EReal) - Λ t ≤ legendreRate Λ x :=
   (coe_legendreRate_le_iff.1 le_rfl).2 t
 
-/-- If `⟪t, v⟫ ≤ r` throughout the effective domain of `Λ`, then `legendreRate Λ y + r`
-bounds the rate at `y + v` whenever this bound is nonnegative. -/
+/-- If $`\langle t, v \rangle \le r` throughout the effective domain of {lean}`Λ`, then
+$`\operatorname{legendreRate}(\Lambda, y) + r` bounds the rate at $`y + v` whenever this bound is
+nonnegative. -/
 theorem coe_legendreRate_add_le_of_forall_inner_le {Λ : E → EReal} {v : E} {r : ℝ} (y : E)
     (hr : 0 ≤ (legendreRate Λ y : EReal) + r) (h : ∀ t, Λ t ≠ ⊤ → ⟪t, v⟫ ≤ r) :
     (legendreRate Λ (y + v) : EReal) ≤ (legendreRate Λ y : EReal) + r := by
@@ -148,14 +166,15 @@ theorem coe_legendreRate_add_le_of_forall_inner_le {Λ : E → EReal} {v : E} {r
   rw [inner_add_right, EReal.coe_add, sub_eq_add_neg, add_right_comm, ← sub_eq_add_neg]
   exact add_le_add (sub_le_coe_legendreRate Λ t y) (EReal.coe_le_coe_iff.2 (h t ht))
 
-/-- An extended nonnegative real `α` bounds the Legendre transform at `x` exactly when it
-bounds `⟪t, x⟫ - Λ t` for every `t`. -/
+/-- An extended nonnegative real {lean}`α` bounds the Legendre transform at {lean}`x` exactly when
+it bounds $`\langle t, x \rangle - \Lambda(t)` for every $`t`. -/
 theorem legendreRate_le_iff {Λ : E → EReal} {x : E} {α : ℝ≥0∞} :
     legendreRate Λ x ≤ α ↔ ∀ t, (⟪t, x⟫ : EReal) - Λ t ≤ α := by
   rw [← EReal.coe_ennreal_le_coe_ennreal_iff, coe_legendreRate_le_iff,
     and_iff_right (EReal.coe_ennreal_nonneg α)]
 
-/-- The Legendre transform vanishes at `x` exactly when `⟪t, x⟫ ≤ Λ t` for every `t`. -/
+/-- The Legendre transform vanishes at {lean}`x` exactly when $`\langle t, x \rangle \le \Lambda(t)`
+for every $`t`. -/
 theorem legendreRate_eq_zero_iff {Λ : E → EReal} {x : E} :
     legendreRate Λ x = 0 ↔ ∀ t, (⟪t, x⟫ : EReal) ≤ Λ t := by
   simp only [← nonpos_iff_eq_zero, legendreRate_le_iff, EReal.coe_ennreal_zero, EReal.sub_nonpos]
@@ -177,8 +196,8 @@ theorem convex_epigraph_legendreRate (Λ : E → EReal) :
   exact (convex_halfSpace_ge (LinearMap.snd ℝ E ℝ).isLinear 0).inter
     (convex_epigraph_fenchelConjugate _ _)
 
-/-- If `Λ t ≤ r` and the Legendre transform at `x` is at most `α < ∞`, then
-`⟪t, x⟫ ≤ r + α`. -/
+/-- If {lean}`Λ t ≤ r` and the Legendre transform at {lean}`x` is at most $`\alpha < \infty`, then
+$`\langle t, x \rangle \le r + \alpha`. -/
 theorem inner_le_add_of_legendreRate_le {Λ : E → EReal} {t x : E} {r : ℝ} (hΛ : Λ t ≤ r)
     {α : ℝ≥0∞} (hα : α ≠ ∞) (hx : legendreRate Λ x ≤ α) : ⟪t, x⟫ ≤ r + α.toReal := by
   have h : ((⟪t, x⟫ - r : ℝ) : EReal) ≤ (α.toReal : EReal) :=
@@ -192,8 +211,8 @@ theorem inner_le_add_of_legendreRate_le {Λ : E → EReal} {t x : E} {r : ℝ} (
 
 end Seminormed
 
-/-- **Goodness of the Legendre transform.** In finite dimension, if `0` is an interior point
-of `{t | Λ t < ⊤}`, then `legendreRate Λ` is a good rate function. -/
+/-- *Goodness of the Legendre transform.* In finite dimension, if $`0` is an interior point
+of {lean}`{t | Λ t < ⊤}`, then {lean}`legendreRate Λ` is a good rate function. -/
 theorem isGoodRateFunction_legendreRate {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {Λ : E → EReal}
     (h0 : (0 : E) ∈ interior {t | Λ t < ⊤}) : IsGoodRateFunction (legendreRate Λ) := by
@@ -220,8 +239,9 @@ section Seminormed
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {ν : Measure E}
 
-/-- The logarithmic moment generating function `t ↦ log ∫ exp ⟪t, x⟫ dν(x)` with values in
-`EReal`: it is `⊤` where the exponential moment is infinite. -/
+/-- The logarithmic moment generating function
+$`t \mapsto \log \int \exp \langle t, x \rangle \, d\nu(x)` with values in {name}`EReal`: it is
+{lean}`(⊤ : EReal)` where the exponential moment is infinite. -/
 def logMGF (ν : Measure E) (t : E) : EReal :=
   ENNReal.log (∫⁻ x, ENNReal.ofReal (Real.exp ⟪t, x⟫) ∂ν)
 
@@ -230,20 +250,20 @@ theorem logMGF_def (ν : Measure E) (t : E) :
     ν.logMGF t = ENNReal.log (∫⁻ x, ENNReal.ofReal (Real.exp ⟪t, x⟫) ∂ν) :=
   (rfl)
 
-/-- At `t = 0` the logarithmic moment generating function is the logarithm of the total mass;
+/-- At $`t = 0` the logarithmic moment generating function is the logarithm of the total mass;
 it vanishes for a probability law. -/
 @[simp]
 theorem logMGF_zero (ν : Measure E) : ν.logMGF 0 = ENNReal.log (ν univ) := by
   simp [logMGF_def]
 
-/-- The logarithmic moment generating function is at most `r` exactly when the exponential
-moment is at most `exp r`. -/
+/-- The logarithmic moment generating function is at most {lean}`r` exactly when the exponential
+moment is at most $`\exp r`. -/
 theorem logMGF_le_coe_iff (t : E) (r : ℝ) :
     ν.logMGF t ≤ r ↔ ∫⁻ x, ENNReal.ofReal (Real.exp ⟪t, x⟫) ∂ν ≤ ENNReal.ofReal (Real.exp r) := by
   rw [logMGF_def, ← EReal.exp_coe, ← ENNReal.log_le_log_iff, EReal.log_exp]
 
-/-- The logarithmic moment generating function is at least `r` exactly when the exponential
-moment is at least `exp r`. -/
+/-- The logarithmic moment generating function is at least {lean}`r` exactly when the exponential
+moment is at least $`\exp r`. -/
 theorem coe_le_logMGF_iff (t : E) (r : ℝ) :
     r ≤ ν.logMGF t ↔ ENNReal.ofReal (Real.exp r) ≤ ∫⁻ x, ENNReal.ofReal (Real.exp ⟪t, x⟫) ∂ν := by
   rw [logMGF_def, ← EReal.exp_coe, ← ENNReal.log_le_log_iff, EReal.log_exp]
@@ -251,7 +271,7 @@ theorem coe_le_logMGF_iff (t : E) (r : ℝ) :
 variable [OpensMeasurableSpace E]
 
 /-- For a nonzero measure the logarithmic moment generating function never takes the value
-`⊥`, since the exponential moment is positive. -/
+{lean}`(⊥ : EReal)`, since the exponential moment is positive. -/
 theorem logMGF_ne_bot [NeZero ν] (t : E) : ν.logMGF t ≠ ⊥ := by
   rw [logMGF_def, Ne, ENNReal.log_eq_bot_iff, lintegral_eq_zero_iff (by fun_prop)]
   intro h
@@ -260,23 +280,24 @@ theorem logMGF_ne_bot [NeZero ν] (t : E) : ν.logMGF t ≠ ⊥ := by
     exact (Real.exp_pos _).not_ge hx
   exact NeZero.ne ν (ae_eq_bot.1 (Filter.eventually_false_iff_eq_bot.1 hfalse))
 
-/-- The logarithmic moment generating function is less than `⊤` at `t` exactly when
-`exp ⟪t, ·⟫` is integrable. -/
+/-- The logarithmic moment generating function is less than {lean}`(⊤ : EReal)` at {lean}`t` exactly
+when $`\exp \langle t, \cdot \rangle` is integrable. -/
 theorem logMGF_lt_top_iff {t : E} :
     ν.logMGF t < ⊤ ↔ Integrable (fun x ↦ Real.exp ⟪t, x⟫) ν := by
   rw [Integrable, and_iff_right (by fun_prop),
     hasFiniteIntegral_iff_ofReal (ae_of_all _ fun _ ↦ (Real.exp_pos _).le), lt_top_iff_ne_top,
     lt_top_iff_ne_top, logMGF_def, Ne, ENNReal.log_eq_top_iff]
 
-/-- The logarithmic moment generating function is `⊤` at `t` exactly when `exp ⟪t, ·⟫` is not
-integrable. -/
+/-- The logarithmic moment generating function is {lean}`(⊤ : EReal)` at {lean}`t` exactly when
+$`\exp \langle t, \cdot \rangle` is not integrable. -/
 theorem logMGF_eq_top_iff {t : E} :
     ν.logMGF t = ⊤ ↔ ¬Integrable (fun x ↦ Real.exp ⟪t, x⟫) ν := by
   rw [← logMGF_lt_top_iff, lt_top_iff_ne_top, not_not]
 
 omit [OpensMeasurableSpace E] in
-/-- Where `exp ⟪t, ·⟫` is integrable for a nonzero measure, the logarithmic moment generating
-function is Mathlib's real cumulant generating function of `⟪t, ·⟫` at `1`. -/
+/-- Where $`\exp \langle t, \cdot \rangle` is integrable for a nonzero measure, the logarithmic
+moment generating function is Mathlib's real cumulant generating function of
+$`\langle t, \cdot \rangle` at $`1`. -/
 theorem logMGF_eq_cgf [NeZero ν] {t : E} (ht : Integrable (fun x ↦ Real.exp ⟪t, x⟫) ν) :
     ν.logMGF t = ProbabilityTheory.cgf (fun x ↦ ⟪t, x⟫) ν 1 := by
   have ht' : Integrable (fun x ↦ Real.exp (1 * ⟪t, x⟫)) ν := by simpa using ht
@@ -286,8 +307,9 @@ theorem logMGF_eq_cgf [NeZero ν] {t : E} (ht : Integrable (fun x ↦ Real.exp �
     ProbabilityTheory.mgf]
   simp only [one_mul]
 
-/-- On the real line, where `exp (t * ·)` is integrable for a nonzero measure, the logarithmic
-moment generating function is Mathlib's cumulant generating function `cgf id μ t`. -/
+/-- On the real line, where $`\exp (t \cdot \cdot)` is integrable for a nonzero measure, the
+logarithmic moment generating function is Mathlib's cumulant generating function
+{lean}`ProbabilityTheory.cgf id μ t`. -/
 theorem logMGF_eq_cgf_id {μ : Measure ℝ} [NeZero μ] {t : ℝ}
     (ht : Integrable (fun x ↦ Real.exp (t * x)) μ) :
     μ.logMGF t = ProbabilityTheory.cgf id μ t := by
@@ -296,7 +318,7 @@ theorem logMGF_eq_cgf_id {μ : Measure ℝ} [NeZero μ] {t : ℝ}
 
 variable (ν) in
 /-- The logarithmic moment generating function has a convex real epigraph
-`{p : E × ℝ | ν.logMGF p.1 ≤ p.2}` for any measure `ν`. -/
+{lean}`{p : E × ℝ | ν.logMGF p.1 ≤ p.2}` for any measure {lean}`ν`. -/
 theorem convex_epigraph_logMGF :
     Convex ℝ {p : E × ℝ | ν.logMGF p.1 ≤ p.2} := by
   refine TauCeti.convex_epigraph_iff.2 fun t s r u ht hs a b ha hb hab ↦ ?_
@@ -313,9 +335,9 @@ theorem convex_epigraph_logMGF :
     _ = ENNReal.ofReal (Real.exp (a * r + b * u)) := by
         rw [hpow _ ha, hpow _ hb, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
 
-/-- For `c ≥ 0`, the normalized logarithmic moment generating function
-`t ↦ c⁻¹ log ∫ exp (c ⟪t, x⟫) dν(x)` of any measure `ν` has a convex real epigraph. For `c = 0`
-this is the zero function, since `c⁻¹ = 0`. -/
+/-- For $`c \ge 0`, the normalized logarithmic moment generating function
+$`t \mapsto c^{-1} \log \int \exp (c \langle t, x \rangle) \, d\nu(x)` of any measure {lean}`ν` has
+a convex real epigraph. For $`c = 0` this is the zero function, since $`c^{-1} = 0`. -/
 theorem _root_.TauCeti.Probability.convex_epigraph_inv_mul_log_lintegral_exp
     {c : ℝ} (hc : 0 ≤ c) (ν : Measure E) :
     Convex ℝ {p : E × ℝ | ((c⁻¹ : ℝ) : EReal) *
@@ -331,9 +353,9 @@ theorem _root_.TauCeti.Probability.convex_epigraph_inv_mul_log_lintegral_exp
   rw [EReal.coe_mul, EReal.le_coe_mul_iff_coe_inv_mul_le hc]
 
 variable (ν) in
-/-- **The Cramér rate is a convex rate function.** For a measure of total mass at most `1`,
-the Legendre transform of `ν.logMGF` is lower semicontinuous with a convex real epigraph, it
-equals the untruncated Fenchel conjugate of `ν.logMGF`, and `ν.logMGF` has a convex real
+/-- *The Cramér rate is a convex rate function.* For a measure of total mass at most $`1`,
+the Legendre transform of {lean}`ν.logMGF` is lower semicontinuous with a convex real epigraph, it
+equals the untruncated Fenchel conjugate of {lean}`ν.logMGF`, and {lean}`ν.logMGF` has a convex real
 epigraph. -/
 theorem lowerSemicontinuous_legendreRate_logMGF (hν : ν univ ≤ 1) :
     LowerSemicontinuous (legendreRate ν.logMGF) ∧
@@ -350,8 +372,8 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
 
-/-- **The Cramér rate is good** in finite dimension when the exponential moments are finite near
-`0`. -/
+/-- *The Cramér rate is good* in finite dimension when the exponential moments are finite near
+$`0`. -/
 theorem isGoodRateFunction_legendreRate_logMGF [FiniteDimensional ℝ E] (ν : Measure E)
     (h0 : (0 : E) ∈ interior {t | ν.logMGF t < ⊤}) :
     IsGoodRateFunction (legendreRate ν.logMGF) :=
@@ -359,8 +381,8 @@ theorem isGoodRateFunction_legendreRate_logMGF [FiniteDimensional ℝ E] (ν : M
 
 variable [CompleteSpace E] {ν : Measure E} [IsProbabilityMeasure ν]
 
-/-- **Jensen's inequality** for the logarithmic moment generating function: for an integrable
-probability law with mean `m`, `⟪t, m⟫ ≤ ν.logMGF t`. -/
+/-- *Jensen's inequality* for the logarithmic moment generating function: for an integrable
+probability law with mean $`m`, $`\langle t, m \rangle \le \operatorname{logMGF}(\nu, t)`. -/
 theorem inner_integral_le_logMGF (hν : Integrable id ν) (t : E) :
     (⟪t, ∫ x, x ∂ν⟫ : EReal) ≤ ν.logMGF t := by
   rw [coe_le_logMGF_iff]
@@ -380,7 +402,7 @@ theorem inner_integral_le_logMGF (hν : Integrable id ν) (t : E) :
   exact ENNReal.ofReal_le_ofReal hJ
 
 variable (ν) in
-/-- **The Cramér rate vanishes at the mean** of an integrable probability law. -/
+/-- *The Cramér rate vanishes at the mean* of an integrable probability law. -/
 theorem legendreRate_logMGF_integral (hν : Integrable id ν) :
     legendreRate ν.logMGF (∫ x, x ∂ν) = 0 :=
   legendreRate_eq_zero_iff.2 (inner_integral_le_logMGF hν)
@@ -393,7 +415,7 @@ section SampleMean
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
 
-/-- The law of the sample mean of `n + 1` independent observations from `ν`. -/
+/-- The law of the sample mean of $`n + 1` independent observations from {lean}`ν`. -/
 def sampleMeanLaw (ν : Measure E) (n : ℕ) : Measure E :=
   (Measure.pi fun _ : Fin (n + 1) ↦ ν).map fun x ↦ ((n + 1 : ℕ) : ℝ)⁻¹ • ∑ i, x i
 
@@ -419,7 +441,7 @@ theorem sampleMeanLaw_zero (ν : Measure E) : ν.sampleMeanLaw 0 = ν := by
 
 variable [OpensMeasurableSpace E] [MeasurableAdd₂ E] [MeasurableConstSMul ℝ E]
 
-/-- The exponential moment of a sample mean at `(n + 1) • t` is the `(n + 1)`-st power
+/-- The exponential moment of a sample mean at $`(n + 1) \cdot t` is the $`(n + 1)`-st power
 of that of one observation, including infinite exponential moments. -/
 theorem lintegral_exp_inner_sampleMeanLaw_smul (ν : Measure E) [IsProbabilityMeasure ν]
     (n : ℕ) (t : E) :
@@ -439,8 +461,8 @@ theorem lintegral_exp_inner_sampleMeanLaw_smul (ν : Measure E) [IsProbabilityMe
   simp only [fun i ↦ (measurePreserving_eval (fun _ : Fin (n + 1) ↦ ν) i).lintegral_comp
     hmeas, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-/-- The logarithmic moment generating function of a sample mean at `(n + 1) • t` is
-`n + 1` times that of one observation, including infinite exponential moments. -/
+/-- The logarithmic moment generating function of a sample mean at $`(n + 1) \cdot t` is
+$`n + 1` times that of one observation, including infinite exponential moments. -/
 @[simp]
 theorem logMGF_sampleMeanLaw_smul (ν : Measure E) [IsProbabilityMeasure ν] (n : ℕ) (t : E) :
     (ν.sampleMeanLaw n).logMGF ((n + 1 : ℝ) • t) = (n + 1 : ℕ) * ν.logMGF t := by

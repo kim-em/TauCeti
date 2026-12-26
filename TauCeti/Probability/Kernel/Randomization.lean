@@ -13,76 +13,84 @@ public import Mathlib.Probability.HasLaw
 import Mathlib.Probability.Kernel.CondDistrib
 import Mathlib.Probability.Kernel.CompProdEqIff
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Randomizing probability measures and kernels by uniform variables
 
 A probability measure on a standard Borel space is the law of a measurable function of a single
 uniform variable, and the function can be chosen to depend measurably on the measure. Packaging
-that choice once gives a **coding map**
+that choice once gives a *coding map*
 
-```text
-unitIntervalCoding α : ProbabilityMeasure α → I → α
-```
+$$`\operatorname{unitIntervalCoding}\ \alpha : \operatorname{ProbabilityMeasure}(\alpha) \to I \to \alpha`
 
-which is jointly measurable and satisfies `volume.map (unitIntervalCoding α P) = P` for every `P`.
-Feeding it independent uniform variables therefore realizes any product `P^{⊗ι}` as the law of a
-coordinatewise transform of uniform noise, which is `map_infinitePi_volume_unitIntervalCoding`.
+which is jointly measurable and satisfies
+{forward_lean (ns := TauCeti.Probability)}`volume.map (unitIntervalCoding α P) = P` for every $`P`.
+Feeding it independent uniform variables therefore realizes any product $`P^{\otimes\iota}` as the
+law of a coordinatewise transform of uniform noise, which is
+{forward (full := TauCeti.Probability.map_infinitePi_volume_unitIntervalCoding)}`map_infinitePi_volume_unitIntervalCoding`.
 
-This is the "isolation of randomness" step: a random probability measure `ν` and an independent
-uniform sequence `ϑ` together generate a sample from `ν`, with all the randomness of the sample
-carried by `ϑ`. It is what turns a conditional-distribution statement into a *functional*
-representation.
+This is the "isolation of randomness" step: a random probability measure $`\nu` and an independent
+uniform sequence $`\vartheta` together generate a sample from $`\nu`, with all the randomness of the
+sample carried by $`\vartheta`. It is what turns a conditional-distribution statement into a
+_functional_ representation.
 
-The conditional form starts from a Markov kernel `κ : Kernel β α`. Mathlib provides a jointly
-measurable realization `f : β → I → α` of each conditional law `κ b`; this file proves that the
-skew map `(b, u) ↦ (b, f b u)` sends `μ.prod volume` to the composition-product `μ ⊗ₘ κ`.
-Applying this to the conditional kernel of a joint law gives a functional representation of the
-pair by its first coordinate and a fresh independent uniform variable. This is the conditional
-randomization step used when a probabilistic representation is converted into latent variables.
+The conditional form starts from a Markov kernel $`\kappa` from $`\beta` to $`\alpha` (a
+{name (full := ProbabilityTheory.Kernel)}`Kernel`). Mathlib provides a jointly
+measurable realization $`f : \beta \to I \to \alpha` of each conditional law $`\kappa b`; this file
+proves that the skew map $`(b, u) \mapsto (b, f b u)` sends $`\mu \otimes \operatorname{volume}` to
+the composition-product $`\mu \otimes_m \kappa`. Applying this to the conditional kernel of a joint
+law gives a functional representation of the pair by its first coordinate and a fresh independent
+uniform variable. This is the conditional randomization step used when a probabilistic
+representation is converted into latent variables.
 
 ## Main definitions
 
-* `TauCeti.Probability.unitIntervalCoding` — the coding map above.
+* {forward}`TauCeti.Probability.unitIntervalCoding` — the coding map above.
 
 ## Main results
 
-* `TauCeti.Probability.map_volume_unitIntervalCoding` — the coding map transports the uniform law
-  on `I` to its parameter.
-* `TauCeti.Probability.map_infinitePi_volume_unitIntervalCoding` — applying it coordinatewise to
-  i.i.d. uniform noise produces the `ι`-fold power of the parameter for an arbitrary index type.
-* `TauCeti.Probability.exists_kernel_of_ae_condExpKernel` — parametrizes conditional laws given
-  an arbitrary sub-σ-algebra by a Markov kernel on the unit interval.
-* `TauCeti.Probability.exists_coding_of_ae_condExpKernel` — samples those conditional laws using
-  a second independent uniform variable.
-* `TauCeti.Probability.exists_measurable_map_prod_volume_eq_compProd` — a Markov kernel and
+* {forward}`TauCeti.Probability.map_volume_unitIntervalCoding` — the coding map transports the
+  uniform law on $`I` to its parameter.
+* {forward}`TauCeti.Probability.map_infinitePi_volume_unitIntervalCoding` — applying it
+  coordinatewise to i.i.d. uniform noise produces the $`\iota`-fold power of the parameter for an
+  arbitrary index type.
+* {forward}`TauCeti.Probability.exists_kernel_of_ae_condExpKernel` — parametrizes conditional laws
+  given an arbitrary sub-σ-algebra by a Markov kernel on the unit interval.
+* {forward}`TauCeti.Probability.exists_coding_of_ae_condExpKernel` — samples those conditional laws
+  using a second independent uniform variable.
+* {forward}`TauCeti.Probability.exists_measurable_map_prod_volume_eq_compProd` — a Markov kernel and
   a base measure are jointly realized from the base point and independent uniform noise.
-* `TauCeti.Probability.exists_measurable_map_prod_volume_eq` — every finite joint law has
+* {forward}`TauCeti.Probability.exists_measurable_map_prod_volume_eq` — every finite joint law has
   such a conditional functional representation.
-* `TauCeti.Probability.exists_measurable_map_prod_volume_eq_map_prodMk` — the random-variable form,
-  using fresh uniform noise on the original probability space.
-* `TauCeti.Probability.measurable_pi_uncurry_prod` — coordinatewise coding of a parameter and a
-  family of noises is jointly measurable.
-* `TauCeti.Probability.map_prod_infinitePi_eq_of_ae_map_eq` — coordinatewise realizations fed by
-  independent noises have a joint law determined by their almost-everywhere fibre laws.
-* `TauCeti.Probability.ae_map_eq_of_map_prod_eq` — conversely, realizations with the same joint
-  law with the base point have almost everywhere equal fibre laws.
+* {forward}`TauCeti.Probability.exists_measurable_map_prod_volume_eq_map_prodMk` — the
+  random-variable form, using fresh uniform noise on the original probability space.
+* {forward}`TauCeti.Probability.measurable_pi_uncurry_prod` — coordinatewise coding of a parameter
+  and a family of noises is jointly measurable.
+* {forward}`TauCeti.Probability.map_prod_infinitePi_eq_of_ae_map_eq` — coordinatewise realizations
+  fed by independent noises have a joint law determined by their almost-everywhere fibre laws.
+* {forward}`TauCeti.Probability.ae_map_eq_of_map_prod_eq` — conversely, realizations with the same
+  joint law with the base point have almost everywhere equal fibre laws.
 
 ## Implementation
 
-Mathlib's `ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval` supplies the coding for
-an arbitrary Markov kernel into a standard Borel space; the content here is applying it to the
+Mathlib's {name}`ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval` supplies the coding
+for an arbitrary Markov kernel into a standard Borel space; the content here is applying it to the
 tautological kernel, so that the parameter space is the space of probability measures itself and no
-further choice has to be threaded through downstream statements. `unitIntervalCoding` is therefore
-a choice: it has no properties beyond the two recorded below, and consumers should use those rather
+further choice has to be threaded through downstream statements.
+{forward (full := TauCeti.Probability.unitIntervalCoding)}`unitIntervalCoding` is therefore a
+choice: it has no properties beyond the two recorded below, and consumers should use those rather
 than unfold it. The conditional results apply Mathlib's general kernel realization to an arbitrary
-Markov kernel, identify the resulting skew-product law by the product-measure integral formula,
-and use Mathlib's `Measure.condKernel` disintegration for the joint-law forms.
+Markov kernel, identify the resulting skew-product law by the product-measure integral formula, and
+use Mathlib's {name (full := MeasureTheory.Measure.condKernel)}`Measure.condKernel` disintegration
+for the joint-law forms.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Theorem 8.5, for disintegration.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Theorem 8.5, for disintegration.
 -/
 
 public section
@@ -99,9 +107,9 @@ variable {α : Type*} [MeasurableSpace α]
 
 variable (α)
 
-/-- **The coding map of a standard Borel space.** A jointly measurable
-`ProbabilityMeasure α → I → α` transporting the uniform law on the unit interval to its parameter,
-`map_volume_unitIntervalCoding`.
+/-- *The coding map of a standard Borel space.* A jointly measurable
+{lean}`ProbabilityMeasure α → I → α` transporting the uniform law on the unit interval to its
+parameter, {forward}`map_volume_unitIntervalCoding`.
 
 This is a choice among the maps with that property; the two lemmas below are its entire
 specification. -/
@@ -124,7 +132,7 @@ theorem measurable_unitIntervalCoding (P : ProbabilityMeasure α) :
     Measurable (unitIntervalCoding α P) :=
   (measurable_uncurry_unitIntervalCoding α).of_uncurry_left
 
-/-- **The defining property of the coding map:** it transports the uniform law on `I` to its
+/-- *The defining property of the coding map:* it transports the uniform law on $`I` to its
 parameter. -/
 @[simp]
 theorem map_volume_unitIntervalCoding (P : ProbabilityMeasure α) :
@@ -134,14 +142,15 @@ theorem map_volume_unitIntervalCoding (P : ProbabilityMeasure α) :
       (Kernel.exists_measurable_map_eq_unitInterval (samplingKernel α)).choose_spec.2 P
     _ = (P : Measure α) := samplingKernel_apply P
 
-/-- The coordinatewise coding of an `ι`-indexed uniform family is measurable. -/
+/-- The coordinatewise coding of an {lean}`ι`-indexed uniform family is measurable. -/
 theorem measurable_pi_unitIntervalCoding {ι : Type*} (P : ProbabilityMeasure α) :
     Measurable fun u : ι → I => fun i => unitIntervalCoding α P (u i) :=
   Measurable.of_eval fun i =>
     (measurable_unitIntervalCoding P).comp (measurable_pi_apply i)
 
-/-- **Coding a product law by i.i.d. uniform noise.** Applying the coding map coordinatewise to an
-i.i.d. uniform family produces the `ι`-fold power of the parameter, for an arbitrary index type. -/
+/-- *Coding a product law by i.i.d. uniform noise.* Applying the coding map coordinatewise to an
+i.i.d. uniform family produces the {lean}`ι`-fold power of the parameter, for an arbitrary index
+type. -/
 @[simp]
 theorem map_infinitePi_volume_unitIntervalCoding {ι : Type*} (P : ProbabilityMeasure α) :
     (Measure.infinitePi fun _ : ι => (volume : Measure I)).map
@@ -156,8 +165,8 @@ section Conditional
 variable {β : Type*} [MeasurableSpace β]
 
 omit [StandardBorelSpace α] [Nonempty α] in
-/-- Pairing the base point with independent noise of law `ρ` and applying a measurable map `f`
-gives, at `b`, the image of `ρ` under `f (b, ·)`. -/
+/-- Pairing the base point with independent noise of law {lean}`ρ` and applying a measurable map
+{lean}`f` gives, at {lean}`b`, the image of {lean}`ρ` under $`f (b, \cdot)`. -/
 theorem _root_.ProbabilityTheory.Kernel.map_id_prod_const_apply
     {ξ : Type*} [MeasurableSpace ξ] (ρ : Measure ξ) [SFinite ρ] (f : β × ξ → α)
     (hf : Measurable f) (b : β) :
@@ -180,8 +189,8 @@ theorem _root_.ProbabilityTheory.Kernel.isSFiniteKernel_of_map_eq
   exact hκ ▸ inferInstance
 
 omit [StandardBorelSpace α] [Nonempty α] in
-/-- A jointly measurable fibrewise realization of a kernel turns independent noise with law `ρ`
-into the corresponding composition-product with any s-finite base measure. -/
+/-- A jointly measurable fibrewise realization of a kernel turns independent noise with law
+{lean}`ρ` into the corresponding composition-product with any s-finite base measure. -/
 theorem _root_.ProbabilityTheory.Kernel.map_prod_eq_compProd_of_map
     {ξ : Type*} [MeasurableSpace ξ]
     {μ : Measure β} [SFinite μ] (κ : Kernel β α)
@@ -198,7 +207,7 @@ theorem _root_.ProbabilityTheory.Kernel.map_prod_eq_compProd_of_map
   rfl
 
 omit [StandardBorelSpace α] [Nonempty α] in
-/-- A measurable update driven by independent noise with law `ρ` realizes the
+/-- A measurable update driven by independent noise with law {lean}`ρ` realizes the
 composition-product of the parameter's law and the update kernel. -/
 theorem _root_.ProbabilityTheory.IndepFun.map_prodMk_eq_compProd_of_map
     {Ω ξ : Type*} [MeasurableSpace Ω] [MeasurableSpace ξ]
@@ -219,7 +228,7 @@ theorem _root_.ProbabilityTheory.IndepFun.map_prodMk_eq_compProd_of_map
     _ = _ := κ.map_prod_eq_compProd_of_map ρ f hf hmap
 
 omit [StandardBorelSpace α] [Nonempty α] in
-/-- **Separate randomizations realize a product kernel.** If `f b` and `g b` realize two kernels
+/-- *Separate randomizations realize a product kernel.* If $`f(b)` and $`g(b)` realize two kernels
 from independent noise variables, then applying them to the two coordinates of the product noise
 realizes the product kernel. The base point is retained in the output. -/
 theorem _root_.ProbabilityTheory.Kernel.map_prod_prod_eq_compProd_prod_of_map
@@ -247,7 +256,7 @@ theorem _root_.ProbabilityTheory.Kernel.map_prod_prod_eq_compProd_prod_of_map
   exact (κ ×ₖ η).map_prod_eq_compProd_of_map
     (ρ₁.prod ρ₂) F hF hF_map
 
-/-- **Coordinatewise coding is jointly measurable.** Applying jointly measurable maps `f i`
+/-- *Coordinatewise coding is jointly measurable.* Applying jointly measurable maps $`f_i`
 coordinatewise to a parameter and a family of noises is measurable in the parameter and the noises
 together. -/
 theorem measurable_pi_uncurry_prod {ι : Type*} {ξ γ : ι → Type*} [∀ i, MeasurableSpace (ξ i)]
@@ -257,11 +266,11 @@ theorem measurable_pi_uncurry_prod {ι : Type*} {ξ γ : ι → Type*} [∀ i, M
   Measurable.of_eval fun i =>
     (hf i).comp (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
 
-/-- **Coordinatewise randomizations are determined by their fibre laws.** Feed a countable family
-of independent noises, the `i`-th with law `P i`, into jointly measurable realizations `f i b`
-of the base point `b`. If, for each `i` and almost every `b`, the realization `g i b` has the same
-law as `f i b`, then the two families of realizations have the same joint law with the base point,
-although they may differ pathwise. -/
+/-- *Coordinatewise randomizations are determined by their fibre laws.* Feed a countable family of
+independent noises, the $`i`-th with law $`P(i)`, into jointly measurable realizations $`f(i, b)` of
+the base point $`b`. If, for each $`i` and almost every $`b`, the realization $`g(i, b)` has the
+same law as $`f(i, b)`, then the two families of realizations have the same joint law with the base
+point, although they may differ pathwise. -/
 theorem map_prod_infinitePi_eq_of_ae_map_eq {ι : Type*} [Countable ι]
     {ξ γ : ι → Type*} [∀ i, MeasurableSpace (ξ i)] [∀ i, MeasurableSpace (γ i)]
     {μ : Measure β} [SFinite μ] (P : ∀ i, Measure (ξ i)) [∀ i, IsProbabilityMeasure (P i)]
@@ -294,11 +303,11 @@ theorem map_prod_infinitePi_eq_of_ae_map_eq {ι : Type*} [Countable ι]
     Measure.infinitePi_map_pi (μ := P) fun i => (hg i).of_uncurry_left]
   simp_rw [hb]
 
-/-- **Randomizations with the same joint law have almost everywhere equal fibre laws.** If two
-jointly measurable realizations `f b` and `g b` of the base point `b`, fed with the same noise of
-law `ρ`, have the same joint law with the base point, then for almost every `b` the realizations
-`f b` and `g b` have the same law. This is the converse of
-`map_prod_infinitePi_eq_of_ae_map_eq` for a single noise. -/
+/-- *Randomizations with the same joint law have almost everywhere equal fibre laws.* If two jointly
+measurable realizations $`f(b)` and $`g(b)` of the base point $`b`, fed with the same noise of law
+{lean}`ρ`, have the same joint law with the base point, then for almost every $`b` the realizations
+$`f(b)` and $`g(b)` have the same law. This is the converse of
+{name}`map_prod_infinitePi_eq_of_ae_map_eq` for a single noise. -/
 theorem ae_map_eq_of_map_prod_eq {ξ γ : Type*} [MeasurableSpace ξ] [MeasurableSpace γ]
     [MeasurableSpace.CountableOrCountablyGenerated β γ] {μ : Measure β} [IsFiniteMeasure μ]
     (ρ : Measure ξ) [IsFiniteMeasure ρ] {f g : β → ξ → γ} (hf : Measurable (Function.uncurry f))
@@ -320,7 +329,7 @@ theorem ae_map_eq_of_map_prod_eq {ξ γ : Type*} [MeasurableSpace ξ] [Measurabl
   exact Kernel.ae_eq_of_compProd_eq hfg
 
 omit [Nonempty α] in
-/-- **Conditional randomization of a Markov kernel.** There is a jointly measurable function of
+/-- *Conditional randomization of a Markov kernel.* There is a jointly measurable function of
 the kernel parameter and one uniform variable whose skew-product law over any s-finite base
 measure is the corresponding composition-product. -/
 theorem exists_measurable_map_prod_volume_eq_compProd (κ : Kernel β α)
@@ -336,9 +345,9 @@ theorem exists_measurable_map_prod_volume_eq_compProd (κ : Kernel β α)
     obtain ⟨f, hf, hmap⟩ := Kernel.exists_measurable_map_eq_unitInterval κ
     exact ⟨f, hf, κ.map_prod_eq_compProd_of_map volume f hf hmap⟩
 
-/-- **Conditional randomization of a joint law.** Every finite measure on `β × α` is obtained by
-first drawing its first marginal and then applying a jointly measurable function to that point
-and a fresh independent uniform variable. -/
+/-- *Conditional randomization of a joint law.* Every finite measure on $`\beta \times \alpha` is
+obtained by first drawing its first marginal and then applying a jointly measurable function to that
+point and a fresh independent uniform variable. -/
 theorem exists_measurable_map_prod_volume_eq (ρ : Measure (β × α))
     [IsFiniteMeasure ρ] :
     ∃ f : β → I → α, Measurable (Function.uncurry f) ∧
@@ -347,9 +356,9 @@ theorem exists_measurable_map_prod_volume_eq (ρ : Measure (β × α))
     exists_measurable_map_prod_volume_eq_compProd ρ.condKernel (μ := ρ.fst)
   exact ⟨f, hf, hcode.trans (Measure.disintegrate ρ ρ.condKernel)⟩
 
-/-- **Conditional randomization of a pair of random variables.** The joint law of `X` and `Y` is
-generated by first drawing the law of `X`, then applying a jointly measurable function of that
-value and fresh independent uniform noise. -/
+/-- *Conditional randomization of a pair of random variables.* The joint law of {lean}`X` and
+{lean}`Y` is generated by first drawing the law of {lean}`X`, then applying a jointly measurable
+function of that value and fresh independent uniform noise. -/
 theorem exists_measurable_map_map_prod_volume_eq_map_prodMk
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (X : Ω → β) (Y : Ω → α) (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
@@ -364,9 +373,9 @@ theorem exists_measurable_map_map_prod_volume_eq_map_prodMk
   rw [Measure.map_apply_of_aemeasurable (hX.prodMk hY) hs,
     compProd_map_condDistrib hX hY, Measure.map_apply_of_aemeasurable (hX.prodMk hY) hs]
 
-/-- **Functional representation with fresh independent noise.** A pair `(X, Y)` on a finite
-measure space has the same law as `(X, f(X, U))`, where `U` is an independent uniform variable
-and `f` is jointly measurable. -/
+/-- *Functional representation with fresh independent noise.* A pair $`(X, Y)` on a finite
+measure space has the same law as $`(X, f(X, U))`, where $`U` is an independent uniform variable
+and $`f` is jointly measurable. -/
 theorem exists_measurable_map_prod_volume_eq_map_prodMk
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (X : Ω → β) (Y : Ω → α) (hX : Measurable X) (hY : AEMeasurable Y μ) :
@@ -401,7 +410,7 @@ variable {β : Type*} [mβ : MeasurableSpace β] [StandardBorelSpace β]
   {ρ : @Measure β mβ} [IsProbabilityMeasure ρ] {P : @Measure β mβ → Prop}
   {m : MeasurableSpace β}
 
-/-- **Conditional laws given a sub-σ-algebra, sampled by a uniform variable.** Drawing the
+/-- *Conditional laws given a sub-σ-algebra, sampled by a uniform variable.* Drawing the
 conditioning variable through the canonical uniform coding presents the conditional laws as a
 Markov kernel from the unit interval whose composition with the uniform law is the original law.
 Any supplied almost-sure property of the conditional laws holds for almost every component. -/
@@ -436,7 +445,7 @@ theorem exists_kernel_of_ae_condExpKernel
   rw [lintegral_trim hm (K.measurable_coe hs)]
   exact hpres.lintegral_comp ((K.measurable_coe hs).mono hm le_rfl)
 
-/-- **A probability law is sampled by two independent uniform variables**, the first selecting a
+/-- *A probability law is sampled by two independent uniform variables*, the first selecting a
 conditional law given a sub-σ-algebra and the second sampling from it. The coding is jointly
 measurable, and one almost-sure set of first variables works for the supplied property. -/
 theorem exists_coding_of_ae_condExpKernel

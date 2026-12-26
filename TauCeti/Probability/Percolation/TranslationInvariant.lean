@@ -8,15 +8,18 @@ module
 public import TauCeti.Probability.Percolation.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.SimpleGraph
 import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation invariance of bond percolation
 
-Using `SimpleGraph.map_comap_map_fromEdgeSet_setBernoulli`,
-`TauCeti.bondPercolation_map_comap_addRight` shows that translations of `ℤ^d` preserve
-the bond percolation law. Then
-`TauCeti.bondPercolation_real_setOf_supp_infinite_eq_percolationProb` identifies the probability
-of an infinite open cluster at any vertex with `TauCeti.percolationProb`.
+Using {name}`SimpleGraph.map_comap_map_fromEdgeSet_setBernoulli`,
+{forward}`TauCeti.bondPercolation_map_comap_addRight` shows that translations of $`\mathbb{Z}^d`
+preserve the bond percolation law. Then
+{forward}`TauCeti.bondPercolation_real_setOf_supp_infinite_eq_percolationProb` identifies the
+probability of an infinite open cluster at any vertex with {name}`TauCeti.percolationProb`.
 -/
 
 public section
@@ -25,7 +28,8 @@ open MeasureTheory Measure ProbabilityTheory SimpleGraph unitInterval
 
 namespace TauCeti
 
-/-- Pulling back Bernoulli bond percolation on `ℤ^d` along translation by `x` preserves its law. -/
+/-- Pulling back Bernoulli bond percolation on $`\mathbb{Z}^d` along translation by {lean}`x`
+preserves its law. -/
 theorem bondPercolation_map_comap_addRight {d : ℕ} (p : I) (x : Fin d → ℤ) :
     (bondPercolation d p).map (SimpleGraph.comap (Equiv.addRight x)) = bondPercolation d p := by
   have hG : (latticeGraph d).comap (Equiv.addRight x) = latticeGraph d := by
@@ -37,8 +41,8 @@ theorem bondPercolation_map_comap_addRight {d : ℕ} (p : I) (x : Fin d → ℤ)
       map_comap_map_fromEdgeSet_setBernoulli (latticeGraph d) (Equiv.addRight x).toEmbedding p
     _ = _ := by rw [hG]
 
-/-- In Bernoulli bond percolation on `ℤ^d`, the probability that the open cluster of `x` is
-infinite is the percolation probability, defined using the cluster of the origin. -/
+/-- In Bernoulli bond percolation on $`\mathbb{Z}^d`, the probability that the open cluster of
+{lean}`x` is infinite is the percolation probability, defined using the cluster of the origin. -/
 theorem bondPercolation_real_setOf_supp_infinite_eq_percolationProb {d : ℕ} (p : I)
     (x : Fin d → ℤ) :
     (bondPercolation d p).real {G | (G.connectedComponentMk x).supp.Infinite} =

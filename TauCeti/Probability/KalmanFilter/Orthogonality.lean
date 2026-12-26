@@ -8,65 +8,74 @@ module
 public import Mathlib.Probability.Moments.Covariance
 public import TauCeti.Probability.KalmanFilter.Recursion
 public import TauCeti.Probability.Moments.CrossCovariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonality principle of the Kalman filter
 
-The second-order linear state-space model is the model `x(k+1) = A(k) x(k) + w(k)`,
-`y(k) = C(k) x(k) + v(k)` in which the initial state `x 0`, the process noises `w k` and the
-observation noises `v k` are square integrable, with the means `m₀`, `0`, `0` and the covariances
-`P₀`, `Q k`, `R k` of a `TauCeti.StateSpaceModel`, and are pairwise uncorrelated. No
-distributional assumption is made. Covariances of random vectors are stated through the scalar
-covariances `cov[⟪a, X⟫, ⟪b, Y⟫]` of their inner products with fixed vectors.
+The second-order linear state-space model is the model $`x(k+1) = A(k) x(k) + w(k)`,
+$`y(k) = C(k) x(k) + v(k)` in which the initial state $`x(0)`, the process noises $`w(k)` and the
+observation noises $`v(k)` are square integrable, with the means $`m_0`, $`0`, $`0` and the
+covariances $`P_0`,
+{forward_lean (ns := TauCeti.StateSpaceModel.IsSecondOrderModel.IsErrorSpec)}`Q k`,
+{forward_lean (ns := TauCeti.StateSpaceModel.IsSecondOrderModel.IsErrorSpec)}`R k` of a
+{name}`TauCeti.StateSpaceModel`, and are pairwise uncorrelated. No distributional assumption is
+made. Covariances of random vectors are stated through the scalar covariances
+$`\operatorname{cov}[\langle a, X\rangle, \langle b, Y\rangle]` of their inner products with fixed
+vectors.
 
 In this model, with positive definite observation-noise covariances, the Kalman filter computes
-the linear least-squares estimates of the state: the filtering error `x k - x̂(k|k)` has mean
-zero, is uncorrelated with every observation `y i`, `i ≤ k`, and has covariance `P(k|k)`, and
-the prediction error `x (k + 1) - x̂(k+1|k)` has mean zero, is uncorrelated with the same
-observations and has covariance `P(k+1|k)`. This orthogonality principle is what the optimality
+the linear least-squares estimates of the state: the filtering error $`x(k) - \hat{x}(k|k)` has mean
+zero, is uncorrelated with every observation $`y(i)`, $`i \le k`, and has covariance $`P(k|k)`, and
+the prediction error $`x(k + 1) - \hat{x}(k+1|k)` has mean zero, is uncorrelated with the same
+observations and has covariance $`P(k+1|k)`. This orthogonality principle is what the optimality
 of the filtered mean among affine estimators and, in the Gaussian model, the conditional laws of
 the state rest on.
 
 ## Main definitions
 
-* `TauCeti.StateSpaceModel.IsSecondOrderModel M P x y w v`: the random sequences `x`, `y`, `w`,
-  `v` on `(Ω, P)` form a second-order model with the data of `M`.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel` of $`M`, $`P`, $`x`, $`y`, $`w`, $`v`: the
+  random sequences $`x`, $`y`, $`w`, $`v` on $`(\Omega, P)` form a second-order model with the data
+  of $`M`.
 
 ## Main results
 
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.posSemidef_P₀`,
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.posSemidef_Q` and
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.posSemidef_R`: the covariances of a second-order
-  model are positive semidefinite (in particular symmetric).
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.filtError_orthogonal`: the filtering error has mean
-  zero, is uncorrelated with the observations up to time `k`, and has covariance `P(k|k)`.
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.predError_orthogonal`: the same for the prediction
-  error `x (k + 1) - x̂(k+1|k)`, with covariance `P(k+1|k)`.
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.integral_predError`,
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_predError_self` and
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_predError_obs`: the same for the
-  prediction error `x k - x̂(k|k-1)` at every time `k`, including `k = 0`.
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.memLp_state`,
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_state_w`,
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_obs_v` and their companions: the state
-  and the observations are square integrable and uncorrelated with the later noises.
-* `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_filtError_w`,
-  `TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_predError_v` and their companions: the
-  filtering and prediction errors are uncorrelated with the later noises.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.posSemidef_P₀`,
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.posSemidef_Q` and
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.posSemidef_R`: the covariances of a
+  second-order model are positive semidefinite (in particular symmetric).
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.filtError_orthogonal`: the filtering error
+  has mean zero, is uncorrelated with the observations up to time $`k`, and has covariance
+  $`P(k|k)`.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.predError_orthogonal`: the same for the
+  prediction error $`x(k + 1) - \hat{x}(k+1|k)`, with covariance $`P(k+1|k)`.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.integral_predError`,
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_predError_self` and
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_predError_obs`: the same for the
+  prediction error $`x(k) - \hat{x}(k|k-1)` at every time $`k`, including $`k = 0`.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.memLp_state`,
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_state_w`,
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_obs_v` and their companions: the
+  state and the observations are square integrable and uncorrelated with the later noises.
+* {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_filtError_w`,
+  {forward}`TauCeti.StateSpaceModel.IsSecondOrderModel.hasCrossCov_predError_v` and their
+  companions: the filtering and prediction errors are uncorrelated with the later noises.
 
 ## Implementation notes
 
-The proof never looks at how the means depend on the observations. The errors themselves follow
-a recursion driven by the noises: if `ε` is the prediction error at time `k` and `K` the Kalman
-gain, the filtering error is `(1 - K C) ε - K v k` and the next prediction error is
-`A (x k - x̂(k|k)) + w k`. Carrying along the cross-covariances of the error with the state, the
-past observations and the future noises, the identity `K S = P Cᵀ`, valid when the innovation
-covariance `S` is invertible, makes every cross-covariance with an observation vanish, and the
-covariance of the filtering error is the Joseph form of the Kalman gain.
+The proof never looks at how the means depend on the observations. The errors themselves follow a
+recursion driven by the noises: if $`\varepsilon` is the prediction error at time $`k` and $`K` the
+Kalman gain, the filtering error is $`(1 - K C) \varepsilon - K v k` and the next prediction error
+is $`A(x(k) - \hat{x}(k|k)) + w(k)`. Carrying along the cross-covariances of the error with the
+state, the past observations and the future noises, the identity $`K S = P C^T`, valid when the
+innovation covariance $`S` is invertible, makes every cross-covariance with an observation vanish,
+and the covariance of the filtering error is the Joseph form of the Kalman gain.
 
 ## References
 
-* Brian D. O. Anderson and John B. Moore, *Optimal Filtering*, Prentice-Hall, 1979: §3.2 for the
+* Brian D. O. Anderson and John B. Moore, _Optimal Filtering_, Prentice-Hall, 1979: §3.2 for the
   second-order model, and §5.4 for the derivation of the filter as a linear minimum variance
   estimator, which is the projection theorem of §5.2, Theorem 2.5, applied recursively.
 -/
@@ -86,13 +95,14 @@ namespace StateSpaceModel
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- The random sequences `x`, `y`, `w`, `v` on `(Ω, P)` form a **second-order linear
-state-space model** with the data of `M`: the state follows `x (k + 1) = A k (x k) + w k` and is
-observed as `y k = C k (x k) + v k` at every outcome; the initial state `x 0`, the process noises
-`w k` and the observation noises `v k` are square integrable with means `m₀`, `0`, `0` and
-covariances `P₀`, `Q k`, `R k`; and these primitive variables are pairwise uncorrelated (the
-noises with themselves at distinct times). Covariances are stated through the inner products
-with fixed vectors. No distributional assumption is made. -/
+/-- The random sequences {lean}`x`, {lean}`y`, {lean}`w`, {lean}`v` on $`(\Omega, P)` form a
+*second-order linear state-space model* with the data of {lean}`M`: the state follows
+$`x(k + 1) = A(k)(x(k)) + w(k)` and is observed as $`y(k) = C(k)(x(k)) + v(k)` at every outcome; the
+initial state {lean}`x 0`, the process noises $`w(k)` and the observation noises $`v(k)` are square
+integrable with means {name}`m₀`, $`0`, $`0` and covariances {name}`P₀`, {forward_lean}`Q k`,
+{forward_lean}`R k`; and these primitive variables are pairwise uncorrelated (the noises with
+themselves at distinct times). Covariances are stated through the inner products with fixed vectors.
+No distributional assumption is made. -/
 structure IsSecondOrderModel (M : StateSpaceModel ι κ) (P : Measure Ω)
     (x : ℕ → Ω → EuclideanSpace ℝ ι) (y : ℕ → Ω → EuclideanSpace ℝ κ)
     (w : ℕ → Ω → EuclideanSpace ℝ ι) (v : ℕ → Ω → EuclideanSpace ℝ κ) : Prop where
@@ -129,17 +139,19 @@ variable {M : StateSpaceModel ι κ} {x : ℕ → Ω → EuclideanSpace ℝ ι}
 
 /-! ### The covariances of the model are positive semidefinite -/
 
-/-- The initial covariance `P₀` of a second-order model is positive semidefinite. -/
+/-- The initial covariance {name}`P₀` of a second-order model is positive semidefinite. -/
 theorem posSemidef_P₀ (h : M.IsSecondOrderModel P x y w v) :
     M.P₀.PosSemidef :=
   (hasCrossCov_iff.mpr h.cov_init).posSemidef
 
-/-- The process-noise covariances `Q k` of a second-order model are positive semidefinite. -/
+/-- The process-noise covariances {forward_lean}`Q k` of a second-order model are positive
+semidefinite. -/
 theorem posSemidef_Q (h : M.IsSecondOrderModel P x y w v) (k : ℕ) :
     (M.Q k).PosSemidef :=
   (hasCrossCov_iff.mpr (h.cov_w k)).posSemidef
 
-/-- The observation-noise covariances `R k` of a second-order model are positive semidefinite. -/
+/-- The observation-noise covariances {forward_lean}`R k` of a second-order model are positive
+semidefinite. -/
 theorem posSemidef_R (h : M.IsSecondOrderModel P x y w v) (k : ℕ) :
     (M.R k).PosSemidef :=
   (hasCrossCov_iff.mpr (h.cov_v k)).posSemidef
@@ -175,7 +187,7 @@ theorem hasCrossCov_v_v {j k : ℕ} (hjk : j ≠ k) : HasCrossCov P (v j) (v k) 
   hasCrossCov_zero_iff.mpr (h.cov_v_v j k hjk)
 
 /-- The filtering error is the corrected prediction error:
-`x k - x̂(k|k) = (1 - K C) (x k - x̂(k|k-1)) - K v k`. -/
+$`x(k) - \hat{x}(k|k) = (1 - K C)(x(k) - \hat{x}(k|k-1)) - K v(k)`. -/
 private theorem filtError_eq (k : ℕ) (ω : Ω) :
     x k ω - M.filtMean (fun j ↦ y j ω) k =
       (1 - M.gain k * M.C k).toEuclideanLin (x k ω - M.predMean (fun j ↦ y j ω) k) -
@@ -188,7 +200,7 @@ private theorem filtError_eq (k : ℕ) (ω : Ω) :
   abel
 
 /-- The next prediction error is the propagated filtering error:
-`x (k + 1) - x̂(k+1|k) = A (x k - x̂(k|k)) + w k`. -/
+$`x(k + 1) - \hat{x}(k+1|k) = A(x(k) - \hat{x}(k|k)) + w(k)`. -/
 private theorem predError_succ_eq (k : ℕ) (ω : Ω) :
     x (k + 1) ω - M.predMean (fun j ↦ y j ω) (k + 1) =
       (M.A k).toEuclideanLin (x k ω - M.filtMean (fun j ↦ y j ω) k) + w k ω := by
@@ -197,7 +209,7 @@ private theorem predError_succ_eq (k : ℕ) (ω : Ω) :
 
 variable [IsFiniteMeasure P]
 
-/-- The state `x i` is uncorrelated with the process noises from time `i` on. -/
+/-- The state {lean}`x i` is uncorrelated with the process noises from time {lean}`i` on. -/
 theorem hasCrossCov_state_w {i j : ℕ} (hij : i ≤ j) : HasCrossCov P (x i) (w j) 0 := by
   induction i with
   | zero => exact hasCrossCov_zero_iff.mpr (h.cov_init_w j)
@@ -215,13 +227,13 @@ theorem hasCrossCov_state_v (i j : ℕ) : HasCrossCov P (x i) (v j) 0 := by
     simpa using HasCrossCov.map_add_left (M.A i) (h.memLp_state i) (h.memLp_w i) (h.memLp_v j)
       ih (h.hasCrossCov_w_v i j)
 
-/-- The observation `y i` is uncorrelated with the process noises from time `i` on. -/
+/-- The observation {lean}`y i` is uncorrelated with the process noises from time {lean}`i` on. -/
 theorem hasCrossCov_obs_w {i j : ℕ} (hij : i ≤ j) : HasCrossCov P (y i) (w j) 0 := by
   rw [funext (h.obs i)]
   simpa using HasCrossCov.map_add_left (M.C i) (h.memLp_state i) (h.memLp_v i) (h.memLp_w j)
     (h.hasCrossCov_state_w hij) (h.hasCrossCov_w_v j i).symm
 
-/-- The observation `y i` is uncorrelated with the observation noises after time `i`. -/
+/-- The observation {lean}`y i` is uncorrelated with the observation noises after time {lean}`i`. -/
 theorem hasCrossCov_obs_v {i j : ℕ} (hij : i < j) : HasCrossCov P (y i) (v j) 0 := by
   rw [funext (h.obs i)]
   simpa using HasCrossCov.map_add_left (M.C i) (h.memLp_state i) (h.memLp_v i) (h.memLp_v j)
@@ -233,11 +245,13 @@ omit h [IsFiniteMeasure P]
 
 variable [IsProbabilityMeasure P]
 
-/-- The second-order description of an estimation error `e` of the state `x k` with covariance
-`S`: `e` is square integrable with mean zero, has covariance `S` and cross-covariance `S` with the
-state `x k`, and is uncorrelated with the observations before time `nObs`, the process noises from
-time `nW` on and the observation noises from time `nV` on. The prediction error at time `k`
-satisfies it with `nObs = nW = nV = k`, the filtering error with `nObs = nV = k + 1`, `nW = k`. -/
+/-- The second-order description of an estimation error {lean}`e` of the state {lean}`x k` with
+covariance {lean}`S`: {lean}`e` is square integrable with mean zero, has covariance {lean}`S` and
+cross-covariance {lean}`S` with the state {lean}`x k`, and is uncorrelated with the observations
+before time {lean}`nObs`, the process noises from time {lean}`nW` on and the observation noises from
+time {lean}`nV` on. The prediction error at time {lean}`k` satisfies it with {lean}`nObs = k`,
+{lean}`nW = k`, {lean}`nV = k`, the filtering error with {lean}`nObs = k + 1`, {lean}`nV = k + 1`,
+{lean}`nW = k`. -/
 private structure IsErrorSpec (P : Measure Ω) (x : ℕ → Ω → EuclideanSpace ℝ ι)
     (y : ℕ → Ω → EuclideanSpace ℝ κ) (w : ℕ → Ω → EuclideanSpace ℝ ι)
     (v : ℕ → Ω → EuclideanSpace ℝ κ) (e : Ω → EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ)
@@ -250,7 +264,7 @@ private structure IsErrorSpec (P : Measure Ω) (x : ℕ → Ω → EuclideanSpac
   cov_w : ∀ j, nW ≤ j → HasCrossCov P e (w j) 0
   cov_v : ∀ j, nV ≤ j → HasCrossCov P e (v j) 0
 
-/-- At time `0` the prediction error is `x 0 - m₀`. -/
+/-- At time $`0` the prediction error is $`x 0 - m_0`. -/
 private theorem isErrorSpec_zero (h : M.IsSecondOrderModel P x y w v) :
     IsErrorSpec P x y w v (fun ω ↦ x 0 ω - M.m₀) M.P₀ 0 0 0 0 := by
   have hx := h.memLp_init
@@ -262,9 +276,10 @@ private theorem isErrorSpec_zero (h : M.IsSecondOrderModel P x y w v) :
   · simp [integral_sub hxi (integrable_const _), h.integral_init]
   · exact (h0.sub_const_left hxi _).sub_const_right hxi _
 
-/-- The correction step: if `ε` is a prediction error at time `k` with covariance `Pk` and the
-observation noise `R k` is positive definite, then `(1 - K C) ε - K v k`, with `K` the Kalman gain
-of `Pk`, is a filtering error at time `k` with covariance the measurement update of `Pk`. -/
+/-- The correction step: if {lean}`ε` is a prediction error at time {lean}`k` with covariance
+{lean}`Pk` and the observation noise {forward_lean}`R k` is positive definite, then
+$`(1 - K C) \varepsilon - K v k`, with $`K` the Kalman gain of {lean}`Pk`, is a filtering error at
+time {lean}`k` with covariance the measurement update of {lean}`Pk`. -/
 private theorem IsErrorSpec.correct (h : M.IsSecondOrderModel P x y w v) {k : ℕ}
     {ε : Ω → EuclideanSpace ℝ ι} {Pk : Matrix ι ι ℝ} (hε : IsErrorSpec P x y w v ε Pk k k k k)
     (hR : (M.R k).PosDef) :
@@ -316,8 +331,9 @@ private theorem IsErrorSpec.correct (h : M.IsSecondOrderModel P x y w v) {k : �
   · simpa using HasCrossCov.map_sub_map_left G K hε2 hv (h.memLp_v j) (hε.cov_v j (by omega))
       (h.hasCrossCov_v_v (by omega : k ≠ j))
 
-/-- The prediction step: if `f` is a filtering error at time `k` with covariance `Pf`, then
-`A k f + w k` is a prediction error at time `k + 1` with covariance the time update of `Pf`. -/
+/-- The prediction step: if {lean}`f` is a filtering error at time {lean}`k` with covariance
+{lean}`Pf`, then $`A(k) f + w(k)` is a prediction error at time $`k + 1` with covariance the time
+update of {lean}`Pf`. -/
 private theorem IsErrorSpec.predict (h : M.IsSecondOrderModel P x y w v) {k : ℕ}
     {f : Ω → EuclideanSpace ℝ ι} {Pf : Matrix ι ι ℝ}
     (hf : IsErrorSpec P x y w v f Pf k (k + 1) k (k + 1)) :
@@ -352,9 +368,9 @@ private theorem IsErrorSpec.predict (h : M.IsSecondOrderModel P x y w v) {k : �
   · simpa using HasCrossCov.map_add_left (M.A k) hf2 hw (h.memLp_v j) (hf.cov_v j hj)
       (h.hasCrossCov_w_v k j)
 
-/-- The correction step on the actual errors: if the prediction error at time `k` satisfies the
-second-order description with covariance `P(k|k-1)` and `R k` is positive definite, then the
-filtering error at time `k` satisfies it with covariance `P(k|k)`. -/
+/-- The correction step on the actual errors: if the prediction error at time {lean}`k` satisfies
+the second-order description with covariance $`P(k|k-1)` and {forward_lean}`R k` is positive
+definite, then the filtering error at time {lean}`k` satisfies it with covariance $`P(k|k)`. -/
 private theorem IsErrorSpec.filtError (h : M.IsSecondOrderModel P x y w v) {k : ℕ}
     (hp : IsErrorSpec P x y w v (fun ω ↦ x k ω - M.predMean (fun j ↦ y j ω) k) (M.predCov k)
       k k k k)
@@ -366,8 +382,8 @@ private theorem IsErrorSpec.filtError (h : M.IsSecondOrderModel P x y w v) {k : 
   simp_rw [← h.filtError_eq k] at hf
   exact hf
 
-/-- The prediction error at time `k` satisfies the second-order description with covariance
-`P(k|k-1)`. -/
+/-- The prediction error at time {lean}`k` satisfies the second-order description with covariance
+$`P(k|k-1)`. -/
 private theorem isErrorSpec_predError (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ j < k, (M.R j).PosDef) :
     IsErrorSpec P x y w v (fun ω ↦ x k ω - M.predMean (fun j ↦ y j ω) k) (M.predCov k)
@@ -378,8 +394,8 @@ private theorem isErrorSpec_predError (h : M.IsSecondOrderModel P x y w v) (k : 
     rw [funext (h.predError_succ_eq k), predCov_succ, riccatiMap_def, ← filtCov_def]
     exact ((ih fun j hj ↦ hR j (by omega)).filtError h (hR k (by omega))).predict h
 
-/-- The filtering error at time `k` satisfies the second-order description with covariance
-`P(k|k)`. -/
+/-- The filtering error at time {lean}`k` satisfies the second-order description with covariance
+$`P(k|k)`. -/
 private theorem isErrorSpec_filtError (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     IsErrorSpec P x y w v (fun ω ↦ x k ω - M.filtMean (fun j ↦ y j ω) k) (M.filtCov k)
@@ -388,10 +404,10 @@ private theorem isErrorSpec_filtError (h : M.IsSecondOrderModel P x y w v) (k : 
 
 /-! ### The orthogonality principle -/
 
-/-- **The orthogonality principle for the filtered mean.** In a second-order model on a
-probability space whose observation-noise covariances up to time `k` are positive definite, the
-filtering error `x k - x̂(k|k)` has mean zero, is uncorrelated with every observation `y i` with
-`i ≤ k`, and has covariance `P(k|k)`. -/
+/-- *The orthogonality principle for the filtered mean.* In a second-order model on a probability
+space whose observation-noise covariances up to time {lean}`k` are positive definite, the filtering
+error $`x(k) - \hat{x}(k|k)` has mean zero, is uncorrelated with every observation $`y(i)` with
+$`i \le k`, and has covariance $`P(k|k)`. -/
 theorem filtError_orthogonal (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     ∫ ω, (x k ω - M.filtMean (fun j ↦ y j ω) k) ∂P = 0 ∧
@@ -405,10 +421,10 @@ theorem filtError_orthogonal (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
   exact ⟨he.integral_eq_zero, fun i hi ↦ hasCrossCov_zero_iff.mp (he.cov_obs i (by omega)),
     hasCrossCov_iff.mp he.cov_self⟩
 
-/-- **The orthogonality principle for the predicted mean.** In a second-order model on a
-probability space whose observation-noise covariances up to time `k` are positive definite, the
-prediction error `x (k + 1) - x̂(k+1|k)` has mean zero, is uncorrelated with every observation
-`y i` with `i ≤ k`, and has covariance `P(k+1|k)`. -/
+/-- *The orthogonality principle for the predicted mean.* In a second-order model on a probability
+space whose observation-noise covariances up to time {lean}`k` are positive definite, the prediction
+error $`x(k + 1) - \hat{x}(k+1|k)` has mean zero, is uncorrelated with every observation $`y(i)`
+with $`i \le k`, and has covariance $`P(k+1|k)`. -/
 theorem predError_orthogonal (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ j ≤ k, (M.R j).PosDef) :
     ∫ ω, (x (k + 1) ω - M.predMean (fun j ↦ y j ω) (k + 1)) ∂P = 0 ∧
@@ -425,29 +441,29 @@ theorem predError_orthogonal (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
 
 /-! ### The prediction error at every time
 
-The orthogonality principle for the predicted mean is stated at the times `k + 1`, after an
-observation. The following statements include the time `0`, where the prediction error is
-`x 0 - m₀`. -/
+The orthogonality principle for the predicted mean is stated at the times $`k + 1`, after an
+observation. The following statements include the time $`0`, where the prediction error is
+$`x 0 - m_0`. -/
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the prediction error `x k - x̂(k|k-1)` has mean zero. -/
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`k` are positive definite, the prediction error $`x(k) - \hat{x}(k|k-1)` has mean zero. -/
 theorem integral_predError (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ i < k, (M.R i).PosDef) :
     ∫ ω, (x k ω - M.predMean (fun i ↦ y i ω) k) ∂P = 0 :=
   (h.isErrorSpec_predError k hR).integral_eq_zero
 
 /-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the prediction error `x k - x̂(k|k-1)` has covariance
-`P(k|k-1)`. -/
+time {lean}`k` are positive definite, the prediction error $`x(k) - \hat{x}(k|k-1)` has covariance
+$`P(k|k-1)`. -/
 theorem hasCrossCov_predError_self (h : M.IsSecondOrderModel P x y w v) (k : ℕ)
     (hR : ∀ i < k, (M.R i).PosDef) :
     HasCrossCov P (fun ω ↦ x k ω - M.predMean (fun i ↦ y i ω) k)
       (fun ω ↦ x k ω - M.predMean (fun i ↦ y i ω) k) (M.predCov k) :=
   (h.isErrorSpec_predError k hR).cov_self
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the prediction error `x k - x̂(k|k-1)` is uncorrelated with the
-observations before time `k`. -/
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`k` are positive definite, the prediction error $`x(k) - \hat{x}(k|k-1)` is uncorrelated with
+the observations before time {lean}`k`. -/
 theorem hasCrossCov_predError_obs (h : M.IsSecondOrderModel P x y w v) {i k : ℕ} (hik : i < k)
     (hR : ∀ j < k, (M.R j).PosDef) :
     HasCrossCov P (fun ω ↦ x k ω - M.predMean (fun j ↦ y j ω) k) (y i) 0 :=
@@ -455,33 +471,33 @@ theorem hasCrossCov_predError_obs (h : M.IsSecondOrderModel P x y w v) {i k : �
 
 /-! ### The errors against the later noises -/
 
-/-- In a second-order model on a probability space whose observation-noise covariances up to
-time `k` are positive definite, the filtering error `x k - x̂(k|k)` is uncorrelated with the
-process noises from time `k` on. -/
+/-- In a second-order model on a probability space whose observation-noise covariances up to time
+{lean}`k` are positive definite, the filtering error $`x(k) - \hat{x}(k|k)` is uncorrelated with the
+process noises from time {lean}`k` on. -/
 theorem hasCrossCov_filtError_w (h : M.IsSecondOrderModel P x y w v) {k j : ℕ} (hkj : k ≤ j)
     (hR : ∀ i ≤ k, (M.R i).PosDef) :
     HasCrossCov P (fun ω ↦ x k ω - M.filtMean (fun i ↦ y i ω) k) (w j) 0 :=
   (h.isErrorSpec_filtError k hR).cov_w j hkj
 
-/-- In a second-order model on a probability space whose observation-noise covariances up to
-time `k` are positive definite, the filtering error `x k - x̂(k|k)` is uncorrelated with the
-observation noises after time `k`. -/
+/-- In a second-order model on a probability space whose observation-noise covariances up to time
+{lean}`k` are positive definite, the filtering error $`x(k) - \hat{x}(k|k)` is uncorrelated with the
+observation noises after time {lean}`k`. -/
 theorem hasCrossCov_filtError_v (h : M.IsSecondOrderModel P x y w v) {k j : ℕ} (hkj : k < j)
     (hR : ∀ i ≤ k, (M.R i).PosDef) :
     HasCrossCov P (fun ω ↦ x k ω - M.filtMean (fun i ↦ y i ω) k) (v j) 0 :=
   (h.isErrorSpec_filtError k hR).cov_v j hkj
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the prediction error `x k - x̂(k|k-1)` is uncorrelated with the
-process noises from time `k` on. -/
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`k` are positive definite, the prediction error $`x(k) - \hat{x}(k|k-1)` is uncorrelated with
+the process noises from time {lean}`k` on. -/
 theorem hasCrossCov_predError_w (h : M.IsSecondOrderModel P x y w v) {k j : ℕ} (hkj : k ≤ j)
     (hR : ∀ i < k, (M.R i).PosDef) :
     HasCrossCov P (fun ω ↦ x k ω - M.predMean (fun i ↦ y i ω) k) (w j) 0 :=
   (h.isErrorSpec_predError k hR).cov_w j hkj
 
-/-- In a second-order model on a probability space whose observation-noise covariances before
-time `k` are positive definite, the prediction error `x k - x̂(k|k-1)` is uncorrelated with the
-observation noises from time `k` on. -/
+/-- In a second-order model on a probability space whose observation-noise covariances before time
+{lean}`k` are positive definite, the prediction error $`x(k) - \hat{x}(k|k-1)` is uncorrelated with
+the observation noises from time {lean}`k` on. -/
 theorem hasCrossCov_predError_v (h : M.IsSecondOrderModel P x y w v) {k j : ℕ} (hkj : k ≤ j)
     (hR : ∀ i < k, (M.R i).PosDef) :
     HasCrossCov P (fun ω ↦ x k ω - M.predMean (fun i ↦ y i ω) k) (v j) 0 :=

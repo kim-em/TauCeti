@@ -9,11 +9,13 @@ public import TauCeti.Probability.Martingale.TreeAverage.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.Reflexive.SeparatedHulls
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 
+set_option doc.verso true
+
 /-!
 # Bounded binary martingales from separated convex hulls
 
-If the initial and tail convex hulls of a sequence stay at least `δ` apart, averages of
-consecutive equal-size blocks form binary martingales whose jumps have norm at least `δ / 2`.
+If the initial and tail convex hulls of a sequence stay at least $`\delta` apart, averages of
+consecutive equal-size blocks form binary martingales whose jumps have norm at least $`\delta / 2`.
 Unit-ball sequences give martingales bounded by one, at every prescribed finite depth.
 In particular, every nonreflexive real or complex Banach space admits such martingales with a
 single positive jump bound independent of depth. Convex hulls and averages use real scalars,
@@ -21,7 +23,7 @@ also in the complex case.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 306–307.
 -/
 
@@ -58,8 +60,8 @@ private theorem dist_children_ge {x : ℕ → E} {δ : ℝ}
     dsimp [k]
     exact lt_of_lt_of_le (Nat.sub_lt hk (by omega)) hi.1
 
-/-- Separation of the initial and tail convex hulls by `δ` forces every binary-tree
-average jump to have norm at least `δ / 2`, at every leaf and every time before the depth. -/
+/-- Separation of the initial and tail convex hulls by {lean}`δ` forces every binary-tree
+average jump to have norm at least $`\delta / 2`, at every leaf and every time before the depth. -/
 theorem le_norm_treeAverage_succ_sub_of_separated_convexHulls {x : ℕ → E} {δ : ℝ}
     (hsep : ∀ k a, a ∈ convexHull ℝ (x '' Iic k) →
       ∀ b, b ∈ convexHull ℝ (x '' Ioi k) → δ ≤ dist a b)

@@ -11,46 +11,52 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Data.Nat.Choose.Multinomial
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and moment-generating functions of sums under a product measure
 
-The multinomial expansion and finite-product integration express every natural moment of a sum
-of coordinate statistics in terms of their individual moments. The finite index set
-`Finset.piAntidiag Finset.univ n` consists exactly of the exponent vectors with total degree `n`.
+The multinomial expansion and finite-product integration express every natural moment of a sum of
+coordinate statistics in terms of their individual moments. The finite index set
+{name}`Finset.piAntidiag` applied to {name}`Finset.univ` and $`n` consists exactly of the exponent
+vectors with total degree $`n`.
 
-A statistic of the form `x ↦ ∑ j, f j (x j)` under a finite product measure `Measure.pi μ` has
-exponential `∏ j, exp (t * f j (x j))`, so Fubini's theorem turns its moment-generating function
-into the product of the coordinate ones. For a product of *nonzero* measures each factor is
+A statistic of the form $`x \mapsto \sum_j f_j(x_j)` under a finite product measure
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` of $`\mu`
+has exponential $`\prod_j \exp(t \cdot f_j(x_j))`, so Fubini's theorem turns its moment-generating
+function into the product of the coordinate ones. For a product of _nonzero_ measures each factor is
 positive exactly on its exponential-integrability domain, so the domain of the sum is then the
 intersection of the domains of the coordinates. That step genuinely needs the coordinates to be
 nonzero: under the zero measure, for instance, the moment-generating function vanishes everywhere
-while the integrability domain is all of `ℝ`.
+while the integrability domain is all of $`\mathbb{R}`.
 
 These are the facts that turn a quadratic statistic of a Gaussian vector, written in
 eigen-coordinates, into a product of one-dimensional moment-generating functions.
 
 The variance of a sum of coordinates is simpler still: the coordinates are independent, so their
-variances add (`ProbabilityTheory.variance_sum_pi`), and Chebyshev's inequality bounds the
-probability that the sum deviates from its mean by at least `t` by the sum of the variances over
-`t²`. For the average of `n` independent copies of
-one square integrable statistic this gives variance `Var[f] / n`, and Chebyshev's inequality turns
-that into the **weak law of large numbers** with an explicit rate: the average deviates from the
-mean by at least `t` with probability at most `Var[f] / (n t²)`.
+variances add ({name}`ProbabilityTheory.variance_sum_pi`), and Chebyshev's inequality bounds the
+probability that the sum deviates from its mean by at least $`t` by the sum of the variances over
+$`t^2`. For the average of $`n` independent copies of one square integrable statistic this gives
+variance $`\operatorname{Var}[f] / n`, and Chebyshev's inequality turns that into the *weak law of
+large numbers* with an explicit rate: the average deviates from the mean by at least $`t` with
+probability at most $`\operatorname{Var}[f] / (n t^2)`.
 
 ## Main results
 
-* `TauCeti.integral_pow_sum_pi` — the multinomial formula for natural moments of coordinate sums;
-* `TauCeti.mgf_sum_pi` — the moment-generating function of a sum of coordinate
+* {forward}`TauCeti.integral_pow_sum_pi` — the multinomial formula for natural moments of coordinate
+  sums;
+* {forward}`TauCeti.mgf_sum_pi` — the moment-generating function of a sum of coordinate
   statistics factors over the coordinates, for every argument;
-* `TauCeti.integrableExpSet_sum_pi` — for a product of nonzero σ-finite measures, its
+* {forward}`TauCeti.integrableExpSet_sum_pi` — for a product of nonzero σ-finite measures, its
   exponential-integrability domain is the intersection of the coordinate domains;
-* `TauCeti.meas_ge_le_sum_variance_div_sq_pi` — Chebyshev's inequality for a sum of
+* {forward}`TauCeti.meas_ge_le_sum_variance_div_sq_pi` — Chebyshev's inequality for a sum of
   square-integrable coordinate statistics, with the sum of their variances;
-* `TauCeti.meas_ge_le_variance_div_card_mul_sq_pi` — the weak law of large numbers in Chebyshev's
-  form, for the average of independent copies of a square-integrable statistic;
-* `TauCeti.measureReal_pi_deviation_le` — its specialization to a statistic with values in
-  `[a, b]`, whose variance is at most `((b - a) / 2) ^ 2`.
+* {forward}`TauCeti.meas_ge_le_variance_div_card_mul_sq_pi` — the weak law of large numbers in
+  Chebyshev's form, for the average of independent copies of a square-integrable statistic;
+* {forward}`TauCeti.measureReal_pi_deviation_le` — its specialization to a statistic with values in
+  $`[a, b]`, whose variance is at most $`((b - a) / 2)^2`.
 -/
 
 public section
@@ -64,7 +70,7 @@ variable {ι : Type*} [Fintype ι] {E : ι → Type*} [∀ i, MeasurableSpace (E
 
 /-- The natural moment of a sum of coordinate statistics under a finite product measure is the
 multinomial sum of products of their moments. Integrability of the coordinate powers through
-order `n` suffices; the measures need not be probability measures. -/
+order {lean}`n` suffices; the measures need not be probability measures. -/
 theorem integral_pow_sum_pi [DecidableEq ι] {𝕜 : Type*} [RCLike 𝕜]
     (f : ∀ i, E i → 𝕜) (n : ℕ)
     (hf : ∀ i m, m ≤ n → Integrable (fun x ↦ f i x ^ m) (μ i)) :
@@ -99,7 +105,7 @@ theorem mgf_sum_pi [∀ i, SigmaFinite (μ i)] (f : ∀ i, E i → ℝ) (t : ℝ
   exact integral_fintype_prod_eq_prod fun j (u : E j) ↦ Real.exp (t * f j u)
 
 /-- Under a product of nonzero σ-finite measures, a sum of coordinate statistics has finite
-exponential moments of order `t` exactly when every coordinate does. -/
+exponential moments of order $`t` exactly when every coordinate does. -/
 theorem integrableExpSet_sum_pi [∀ i, SigmaFinite (μ i)] [∀ i, NeZero (μ i)]
     (f : ∀ i, E i → ℝ) :
     integrableExpSet (fun x ↦ ∑ j, f j (x j)) (Measure.pi μ) =
@@ -113,9 +119,10 @@ theorem integrableExpSet_sum_pi [∀ i, SigmaFinite (μ i)] [∀ i, NeZero (μ i
 
 section WeakLaw
 
-/-- **Chebyshev's inequality for a sum of independent coordinates.** Under a finite product of
-probability measures, a sum `∑ j, f j (x j)` of square-integrable coordinate statistics deviates
-from its mean `∑ j, ∫ f j dμ j` by at least `t` with probability at most `(∑ j, Var[f j]) / t²`. -/
+/-- *Chebyshev's inequality for a sum of independent coordinates.* Under a finite product of
+probability measures, a sum $`\sum_j f_j(x_j)` of square-integrable coordinate statistics deviates
+from its mean $`\sum_j \int f_j \, d\mu_j` by at least {lean}`t` with probability at most
+$`\left(\sum_j \operatorname{Var}[f_j]\right) / t^2`. -/
 theorem meas_ge_le_sum_variance_div_sq_pi [∀ i, IsProbabilityMeasure (μ i)] {f : ∀ i, E i → ℝ}
     (hf : ∀ i, MemLp (f i) 2 (μ i)) {t : ℝ} (ht : 0 < t) :
     Measure.pi μ {x | t ≤ |∑ j, f j (x j) - ∑ j, ∫ a, f j a ∂μ j|} ≤
@@ -136,9 +143,10 @@ theorem meas_ge_le_sum_variance_div_sq_pi [∀ i, IsProbabilityMeasure (μ i)] {
 
 variable {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} [IsProbabilityMeasure ν]
 
-/-- **The weak law of large numbers, in Chebyshev's form.** Under the product of `|ι|` copies of a
-probability measure `ν`, the average of a square-integrable statistic `f` over the coordinates
-deviates from its mean `∫ f dν` by at least `t` with probability at most `Var[f] / (|ι| t²)`. -/
+/-- *The weak law of large numbers, in Chebyshev's form.* Under the product of $`|\iota|` copies of
+a probability measure {lean}`ν`, the average of a square-integrable statistic {lean}`f` over the
+coordinates deviates from its mean $`\int f \, d\nu` by at least {lean}`t` with probability at most
+$`\operatorname{Var}[f] / (|\iota| t^2)`. -/
 theorem meas_ge_le_variance_div_card_mul_sq_pi [Nonempty ι] {f : Ω → ℝ} (hf : MemLp f 2 ν)
     {t : ℝ} (ht : 0 < t) :
     (Measure.pi fun _ : ι => ν) {x | t ≤ |(∑ j, f (x j)) / Fintype.card ι - ∫ a, f a ∂ν|} ≤
@@ -158,11 +166,11 @@ theorem meas_ge_le_variance_div_card_mul_sq_pi [Nonempty ι] {f : Ω → ℝ} (h
   simp_rw [hmean, hvar, ← div_eq_mul_inv] at h
   exact h
 
-/-- **Weak law of large numbers for a bounded statistic.** For an almost everywhere measurable
-`f : Ω → ℝ` with values almost everywhere in `[a, b]`, the average of `f` over the `|ι|`
-coordinates of the product measure deviates from its mean by at least `δ` with probability at most
-`((b - a) / 2)² / (|ι| δ²)`: by Popoviciu's inequality the variance of `f` is at most
-`((b - a) / 2)²`. -/
+/-- *Weak law of large numbers for a bounded statistic.* For an almost everywhere measurable
+$`f : \Omega \to \mathbb{R}` with values almost everywhere in $`[a, b]`, the average of {lean}`f`
+over the $`|\iota|` coordinates of the product measure deviates from its mean by at least {lean}`δ`
+with probability at most $`((b - a) / 2)^2 / (|\iota| \delta^2)`: by Popoviciu's inequality the
+variance of {lean}`f` is at most $`((b - a) / 2)^2`. -/
 theorem measureReal_pi_deviation_le [Nonempty ι] {f : Ω → ℝ} (hfm : AEMeasurable f ν)
     {a b : ℝ} (hf : ∀ᵐ x ∂ν, f x ∈ Set.Icc a b) {δ : ℝ} (hδ : 0 < δ) :
     (Measure.pi fun _ : ι => ν).real

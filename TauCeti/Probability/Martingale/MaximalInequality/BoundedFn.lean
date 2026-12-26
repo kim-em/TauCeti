@@ -8,43 +8,52 @@ module
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.BoundedFn
 public import TauCeti.Probability.Martingale.MaximalInequality.Family
 import TauCeti.Probability.Martingale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Doob's inequality in the Bochner spaces `Lᵖ(Ω; ℓ^∞)`
+# Doob's inequality in the Bochner spaces $`L^p(\Omega; \ell^{\infty})`
 
-Let `f` be a process with values in `ℓ^∞(T) = TauCeti.BoundedFn T`, for an arbitrary coordinate
-set `T`, on a σ-finite filtration indexed by a countable linear order. Suppose that each
-coordinate process `j ↦ |f j · t|` is dominated by its value at time `n` in set integrals over the
-sets measurable at time `j`, as it is when the coordinates are nonnegative submartingales or
-martingales. The coordinatewise running maximum `ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)` need not be
-strongly measurable, but it is when almost every path has a totally bounded past
-(`TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_of_totallyBounded`). Under that condition it
-satisfies Doob's inequality in the Bochner space `Lᵖ(Ω; ℓ^∞(T))`:
+Let $`f` be a process with values in $`\ell^{\infty}(T)` = {name}`TauCeti.BoundedFn` $`T`, for an
+arbitrary coordinate set $`T`, on a σ-finite filtration indexed by a countable linear order. Suppose
+that each coordinate process $`j \mapsto |f j \cdot t|` is dominated by its value at time $`n` in
+set integrals over the sets measurable at time $`j`, as it is when the coordinates are nonnegative
+submartingales or martingales. The coordinatewise running maximum
+$`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)` need not be strongly measurable, but
+it is when almost every path has a totally bounded past
+({name}`TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_of_totallyBounded`). Under that condition it
+satisfies Doob's inequality in the Bochner space $`L^p(\Omega; \ell^{\infty}(T))`:
 
-`‖(⨆ j ≤ n, |f j · t|)ₜ‖_{Lᵖ(ℓ^∞)} ≤ p / (p - 1) ‖f n‖_{Lᵖ(ℓ^∞)}` for `1 < p < ∞`,
+$`\|(\sup_{j \le n} |f(j, \cdot, t)|)_t\|_{L^p(\ell^{\infty})} \le p / (p - 1) \, \|f(n)\|_{L^p(\ell^{\infty})}`
+for $`1 < p < \infty`,
 
-with constant one for `p = ∞`. In particular the coordinatewise running maximum lies in the
-Bochner space `Lᵖ(Ω; ℓ^∞(T))` whenever the terminal value does, for `1 < p ≤ ∞`. The constants
-do not depend on `T`, on the filtration or on the length of the past before `n`. This is the
-`q = ∞` endpoint of Doob's inequality for sequences, in the Bochner form.
+with constant one for $`p = \infty`. In particular the coordinatewise running maximum lies in the
+Bochner space $`L^p(\Omega; \ell^{\infty}(T))` whenever the terminal value does, for
+$`1 < p \le \infty`. The constants do not depend on $`T`, on the filtration or on the length of the
+past before $`n`. This is the $`q = \infty` endpoint of Doob's inequality for sequences, in the
+Bochner form.
 
-The `Lᵖ` seminorm of the coordinatewise running maximum is that of the scalar running maximum
-`ω ↦ ⨆ j ≤ n, ‖f j ω‖`. Countably many coordinates `T₀ ⊆ T` compute the norms of all the levels
-almost everywhere (`TauCeti.BoundedFn.exists_countable_ae_eNorm_eq_iSup`), so the scalar running
-maximum is the supremum over `t ∈ T₀` of the running maxima of the coordinates, and Doob's
-inequality for countable families (`TauCeti.eLpNorm_iSup_biSup_le`) applies.
+The $`L^p` seminorm of the coordinatewise running maximum is that of the scalar running maximum
+$`\omega \mapsto \sup_{j \le n} \|f(j, \omega)\|`. Countably many coordinates $`T_0 \subseteq T`
+compute the norms of all the levels almost everywhere
+({name}`TauCeti.BoundedFn.exists_countable_ae_eNorm_eq_iSup`), so the scalar running maximum is the
+supremum over $`t \in T_0` of the running maxima of the coordinates, and Doob's inequality for
+countable families ({name}`TauCeti.eLpNorm_iSup_biSup_le`) applies.
 
 ## Main results
 
-* `TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le`: Doob's inequality with constant `p / (p - 1)` for
-  the coordinatewise running maximum in `Lᵖ(Ω; ℓ^∞(T))`, `1 < p < ∞`.
-* `TauCeti.BoundedFn.eLpNorm_top_iSupAbs_Iic_le`: the same estimate with constant one at `p = ∞`.
-* `TauCeti.BoundedFn.memLp_iSupAbs_Iic`: the coordinatewise running maximum lies in
-  `Lᵖ(Ω; ℓ^∞(T))` whenever the terminal value does, `1 < p ≤ ∞`.
-* `TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le_of_submartingale`,
-  `TauCeti.BoundedFn.eLpNorm_top_iSupAbs_Iic_le_of_submartingale` and
-  `TauCeti.BoundedFn.memLp_iSupAbs_Iic_of_submartingale`: the three results when the coordinates
-  are nonnegative submartingales.
+* {forward}`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le`: Doob's inequality with constant
+  $`p / (p - 1)` for the coordinatewise running maximum in $`L^p(\Omega; \ell^{\infty}(T))`,
+  $`1 < p < \infty`.
+* {forward}`TauCeti.BoundedFn.eLpNorm_top_iSupAbs_Iic_le`: the same estimate with constant one at
+  $`p = \infty`.
+* {forward}`TauCeti.BoundedFn.memLp_iSupAbs_Iic`: the coordinatewise running maximum lies in
+  $`L^p(\Omega; \ell^{\infty}(T))` whenever the terminal value does, $`1 < p \le \infty`.
+* {forward}`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le_of_submartingale`,
+  {forward}`TauCeti.BoundedFn.eLpNorm_top_iSupAbs_Iic_le_of_submartingale` and
+  {forward}`TauCeti.BoundedFn.memLp_iSupAbs_Iic_of_submartingale`: the three results when the
+  coordinates are nonnegative submartingales.
 
 ## References
 
@@ -62,11 +71,11 @@ namespace TauCeti.BoundedFn
 variable {Ω ι T : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι] [Countable ι]
   {ℱ : Filtration ι m0} {f : ι → Ω → BoundedFn T} {n : ι}
 
-/-- **Reduction to countably many coordinates.** If the levels up to time `n` are almost
+/-- *Reduction to countably many coordinates.* If the levels up to time {lean}`n` are almost
 everywhere strongly measurable and almost every path has a totally bounded past, then for some
-countable set `T₀` of coordinates the `Lᵖ` seminorms of the coordinatewise running maximum and of
-the value at time `n` are those of the suprema over `t ∈ T₀` of the running maxima and of the
-values at `n` of the coordinates. -/
+countable set $`T_0` of coordinates the $`L^p` seminorms of the coordinatewise running maximum and
+of the value at time {lean}`n` are those of the suprema over $`t \in T_0` of the running maxima and
+of the values at {lean}`n` of the coordinates. -/
 private theorem exists_countable_eLpNorm_iSupAbs_Iic_eq
     (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (htb : ∀ᵐ ω ∂μ, TotallyBounded (range fun j : Iic n ↦ f j ω)) :
@@ -89,13 +98,14 @@ private theorem exists_countable_eLpNorm_iSupAbs_Iic_eq
 
 variable [SigmaFiniteFiltration μ ℱ]
 
-/-- **Doob's `Lᵖ` inequality in `Lᵖ(Ω; ℓ^∞)`.** On a σ-finite filtration indexed by a countable
-linear order, let `f` be a process with values in `ℓ^∞(T)` whose levels up to time `n` are almost
-everywhere strongly measurable, whose coordinates `j ↦ ‖f j · t‖ₑ` are measurable at each time
-`j ≤ n` and dominated by their values at `n` in set integrals over the sets measurable at time
-`j`, and whose past is totally bounded on almost every path. For `1 < p < ∞`, the coordinatewise
-running maximum `ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)` has `Lᵖ(Ω; ℓ^∞(T))` norm at most `p / (p - 1)`
-times that of `f n`. -/
+/-- *Doob's $`L^p` inequality in $`L^p(\Omega; \ell^{\infty})`.* On a σ-finite filtration indexed by
+a countable linear order, let {lean}`f` be a process with values in $`\mathcal{l}^{\infty}(T)` whose
+levels up to time {lean}`n` are almost everywhere strongly measurable, whose coordinates
+$`j \mapsto \|f(j, \cdot, t)\|_{e}` are measurable at each time $`j \le n` and dominated by their
+values at {lean}`n` in set integrals over the sets measurable at time $`j`, and whose past is
+totally bounded on almost every path. For $`1 < p < \infty`, the coordinatewise running maximum
+$`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)` has $`L^p(\Omega; \ell^{\infty}(T))`
+norm at most $`p / (p - 1)` times that of {lean}`f n`. -/
 theorem eLpNorm_iSupAbs_Iic_le (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (hmeas : ∀ t, ∀ j ≤ n, Measurable[ℱ j] fun ω ↦ ‖f j ω t‖ₑ)
     (hsub : ∀ t, ∀ j ≤ n, ∀ s, MeasurableSet[ℱ j] s →
@@ -109,9 +119,10 @@ theorem eLpNorm_iSupAbs_Iic_le (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
   exact eLpNorm_iSup_biSup_le (X := fun (t : T₀) j ω ↦ ‖f j ω t‖ₑ) (fun t ↦ hmeas t)
     (fun t ↦ hsub t) hp
 
-/-- **Doob's `L^∞` inequality in `L^∞(Ω; ℓ^∞)`.** In the setting of
-`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le`, the coordinatewise running maximum
-`ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)` has `L^∞(Ω; ℓ^∞(T))` norm at most that of `f n`. -/
+/-- *Doob's $`L^{\infty}` inequality in $`L^{\infty}(\Omega; \ell^{\infty})`.* In the setting of
+{name}`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le`, the coordinatewise running maximum
+$`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)` has
+$`L^{\infty}(\Omega; \ell^{\infty}(T))` norm at most that of {lean}`f n`. -/
 theorem eLpNorm_top_iSupAbs_Iic_le (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (hmeas : ∀ t, ∀ j ≤ n, Measurable[ℱ j] fun ω ↦ ‖f j ω t‖ₑ)
     (hsub : ∀ t, ∀ j ≤ n, ∀ s, MeasurableSet[ℱ j] s →
@@ -124,10 +135,10 @@ theorem eLpNorm_top_iSupAbs_Iic_le (hf : ∀ j ≤ n, AEStronglyMeasurable (f j)
   exact eLpNorm_top_iSup_biSup_le (X := fun (t : T₀) j ω ↦ ‖f j ω t‖ₑ) (fun t ↦ hmeas t)
     (fun t ↦ hsub t)
 
-/-- **The coordinatewise running maximum lies in `Lᵖ(Ω; ℓ^∞)`.** In the setting of
-`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le`, if `f n` lies in the Bochner space `Lᵖ(Ω; ℓ^∞(T))`
-for some `1 < p ≤ ∞`, then so does the coordinatewise running maximum
-`ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)`. -/
+/-- *The coordinatewise running maximum lies in $`L^p(\Omega; \ell^{\infty})`.* In the setting of
+{name}`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le`, if {lean}`f n` lies in the Bochner space
+$`L^p(\Omega; \ell^{\infty}(T))` for some $`1 < p \le \infty`, then so does the coordinatewise
+running maximum $`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)`. -/
 theorem memLp_iSupAbs_Iic (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (hmeas : ∀ t, ∀ j ≤ n, Measurable[ℱ j] fun ω ↦ ‖f j ω t‖ₑ)
     (hsub : ∀ t, ∀ j ≤ n, ∀ s, MeasurableSet[ℱ j] s →
@@ -143,12 +154,13 @@ theorem memLp_iSupAbs_Iic (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     exact (eLpNorm_iSupAbs_Iic_le hf hmeas hsub htb hp').trans_lt
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfn)
 
-/-- **Doob's `Lᵖ` inequality in `Lᵖ(Ω; ℓ^∞)` for submartingale coordinates.** On a σ-finite
-filtration indexed by a countable linear order, let `f` be a process with values in `ℓ^∞(T)`
-whose levels up to time `n` are almost everywhere strongly measurable, whose coordinates are
-nonnegative submartingales, and whose past is totally bounded on almost every path. For
-`1 < p < ∞`, the coordinatewise running maximum `ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)` has
-`Lᵖ(Ω; ℓ^∞(T))` norm at most `p / (p - 1)` times that of `f n`. -/
+/-- *Doob's $`L^p` inequality in $`L^p(\Omega; \ell^{\infty})` for submartingale coordinates.* On a
+σ-finite filtration indexed by a countable linear order, let {lean}`f` be a process with values in
+$`\mathcal{l}^{\infty}(T)` whose levels up to time {lean}`n` are almost everywhere strongly
+measurable, whose coordinates are nonnegative submartingales, and whose past is totally bounded on
+almost every path. For $`1 < p < \infty`, the coordinatewise running maximum
+$`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)` has $`L^p(\Omega; \ell^{\infty}(T))`
+norm at most $`p / (p - 1)` times that of {lean}`f n`. -/
 theorem eLpNorm_iSupAbs_Iic_le_of_submartingale (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (hu : ∀ t, Submartingale (fun j ω ↦ f j ω t) ℱ μ)
     (hnn : ∀ t, ∀ j ≤ n, 0 ≤ᵐ[μ] fun ω ↦ f j ω t)
@@ -159,9 +171,10 @@ theorem eLpNorm_iSupAbs_Iic_le_of_submartingale (hf : ∀ j ≤ n, AEStronglyMea
     (fun t j _ ↦ measurable_eNorm.comp ((hu t).stronglyAdapted j).measurable)
     (fun t j hj _ hs ↦ (hu t).setLIntegral_eNorm_le hj (hnn t j hj) hs) htb hp
 
-/-- **Doob's `L^∞` inequality in `L^∞(Ω; ℓ^∞)` for submartingale coordinates.** In the setting of
-`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le_of_submartingale`, the coordinatewise running maximum
-`ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)` has `L^∞(Ω; ℓ^∞(T))` norm at most that of `f n`. -/
+/-- *Doob's $`L^{\infty}` inequality in $`L^{\infty}(\Omega; \ell^{\infty})` for submartingale
+coordinates.* In the setting of {name}`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le_of_submartingale`,
+the coordinatewise running maximum $`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)`
+has $`L^{\infty}(\Omega; \ell^{\infty}(T))` norm at most that of {lean}`f n`. -/
 theorem eLpNorm_top_iSupAbs_Iic_le_of_submartingale
     (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (hu : ∀ t, Submartingale (fun j ω ↦ f j ω t) ℱ μ)
@@ -172,10 +185,11 @@ theorem eLpNorm_top_iSupAbs_Iic_le_of_submartingale
     (fun t j _ ↦ measurable_eNorm.comp ((hu t).stronglyAdapted j).measurable)
     (fun t j hj _ hs ↦ (hu t).setLIntegral_eNorm_le hj (hnn t j hj) hs) htb
 
-/-- **The coordinatewise running maximum lies in `Lᵖ(Ω; ℓ^∞)` for submartingale coordinates.**
-In the setting of `TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le_of_submartingale`, if `f n` lies in
-the Bochner space `Lᵖ(Ω; ℓ^∞(T))` for some `1 < p ≤ ∞`, then so does the coordinatewise running
-maximum `ω ↦ (t ↦ ⨆ j ≤ n, |f j ω t|)`. -/
+/-- *The coordinatewise running maximum lies in $`L^p(\Omega; \ell^{\infty})` for submartingale
+coordinates.* In the setting of {name}`TauCeti.BoundedFn.eLpNorm_iSupAbs_Iic_le_of_submartingale`,
+if {lean}`f n` lies in the Bochner space $`L^p(\Omega; \ell^{\infty}(T))` for some
+$`1 < p \le \infty`, then so does the coordinatewise running maximum
+$`\omega \mapsto (t \mapsto \sup_{j \le n} |f(j, \omega, t)|)`. -/
 theorem memLp_iSupAbs_Iic_of_submartingale (hf : ∀ j ≤ n, AEStronglyMeasurable (f j) μ)
     (hu : ∀ t, Submartingale (fun j ω ↦ f j ω t) ℱ μ)
     (hnn : ∀ t, ∀ j ≤ n, 0 ≤ᵐ[μ] fun ω ↦ f j ω t)

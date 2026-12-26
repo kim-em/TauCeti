@@ -7,50 +7,56 @@ module
 
 public import TauCeti.Probability.Martingale.Difference.Series
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale difference arrays
 
-A martingale difference array on a measure space `(Ω, μ)` is a doubly indexed family of real
-functions `X n j`, where row `n` has the finitely many entries `X n 0, …, X n (k n - 1)` and carries
-its own filtration `ℱ n`. Entry `j` of row `n` is `ℱ n (j + 1)`-measurable, integrable, and has
-conditional mean `0` given `ℱ n j`. Nothing relates the filtrations of different rows. This is the
-setting of the central limit theorems for martingales, whose conclusions concern the row sums
-`∑ j ∈ range (k n), X n j`.
+A martingale difference array on a measure space $`(\Omega, \mu)` is a doubly indexed family of real
+functions $`X(n, j)`, where row $`n` has the finitely many entries
+$`X(n, 0), \ldots, X(n, k(n) - 1)` and carries its own filtration $`\mathcal{F} n`. Entry $`j` of
+row $`n` is $`\mathcal{F} n (j + 1)`-measurable, integrable, and has conditional mean $`0` given
+$`\mathcal{F} n j`. Nothing relates the filtrations of different rows. This is the setting of the
+central limit theorems for martingales, whose conclusions concern the row sums
+$`\sum_{j \in \operatorname{range}(k(n))} X(n, j)`.
 
 This file defines the predicate and proves its basic stability and orthogonality properties: the
-partial sums of a row form a martingale for the row's filtration, a martingale difference array
-for `ℱ` stays one for any smaller filtration to which its entries are still adapted, multiplying
-each entry by a factor measurable for the previous σ-algebra preserves the property as long as
-the products stay integrable (in particular, stopping each row at a predictable time does), and
-square-integrable entries of one row are orthogonal. It also builds the array of a single martingale
-difference sequence scaled by a constant in each row, as in the central limit theorem.
+partial sums of a row form a martingale for the row's filtration, a martingale difference array for
+$`\mathcal{F}` stays one for any smaller filtration to which its entries are still adapted,
+multiplying each entry by a factor measurable for the previous σ-algebra preserves the property as
+long as the products stay integrable (in particular, stopping each row at a predictable time does),
+and square-integrable entries of one row are orthogonal. It also builds the array of a single
+martingale difference sequence scaled by a constant in each row, as in the central limit theorem.
 
 ## Main definitions
 
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray μ ℱ k X`: `X` is a martingale difference array
-  with row lengths `k` for the row filtrations `ℱ`.
+* {forward_lean}`TauCeti.MeasureTheory.IsMartingaleDiffArray μ ℱ k X`: $`X` is a martingale
+  difference array with row lengths $`k` for the row filtrations $`\mathcal{F}`.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray.martingale_sum_range`: the partial sums of row `n`,
-  frozen after time `k n`, form a martingale for `ℱ n`.
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray.of_filtration_le`: passing to a smaller
+* {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.martingale_sum_range`: the partial sums of
+  row $`n`, frozen after time $`k(n)`, form a martingale for $`\mathcal{F} n`.
+* {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.of_filtration_le`: passing to a smaller
   filtration for which the entries are still adapted.
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray.mul_left`,
-  `TauCeti.MeasureTheory.IsMartingaleDiffArray.indicator`: multiplying entry `j` by an
-  `ℱ n j`-measurable factor, provided the products stay integrable; for instance by the indicator
-  of the event `{j < τ n}` of a predictable time `τ n`, which needs no integrability hypothesis.
-* `TauCeti.MeasureTheory.IsMartingaleDiffArray.integral_sq_sum_range`: the second moment of a
-  partial row sum of square-integrable entries is the sum of their second moments.
-* `TauCeti.MeasureTheory.isMartingaleDiffArray_const_mul`: a martingale difference sequence,
-  scaled by a constant in each row and cut to the row lengths, is a martingale difference array.
+* {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.mul_left`,
+  {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.indicator`: multiplying entry $`j` by an
+  $`\mathcal{F} n j`-measurable factor, provided the products stay integrable; for instance by the
+  indicator of the event $`\{j < \tau(n)\}` of a predictable time $`\tau n`, which needs no
+  integrability hypothesis.
+* {forward}`TauCeti.MeasureTheory.IsMartingaleDiffArray.integral_sq_sum_range`: the second moment of
+  a partial row sum of square-integrable entries is the sum of their second moments.
+* {forward}`TauCeti.MeasureTheory.isMartingaleDiffArray_const_mul`: a martingale difference
+  sequence, scaled by a constant in each row and cut to the row lengths, is a martingale difference
+  array.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, §8.2 (martingale difference
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, §8.2 (martingale difference
   arrays, p. 397).
-* D. L. McLeish, *Dependent central limit theorems and invariance principles*, Ann. Probab. 2
+* D. L. McLeish, _Dependent central limit theorems and invariance principles_, Ann. Probab. 2
   (1974).
 -/
 
@@ -65,24 +71,27 @@ namespace MeasureTheory
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ 𝒢 : ℕ → Filtration ℕ m₀}
   {k : ℕ → ℕ} {X : ℕ → ℕ → Ω → ℝ}
 
-/-- `X` is a **martingale difference array** with row lengths `k` for the row filtrations `ℱ`:
-for every row `n` and every index `j < k n`, the entry `X n j` is `ℱ n (j + 1)`-measurable,
-integrable, and its conditional expectation given `ℱ n j` vanishes almost everywhere. Entries with
-`j ≥ k n` are not constrained, and the filtrations of different rows are unrelated. -/
+/-- {lean}`X` is a *martingale difference array* with row lengths {lean}`k` for the row filtrations
+{lean}`ℱ`: for every row $`n` and every index $`j < k(n)`, the entry $`X(n, j)` is
+$`\mathcal{F} n (j + 1)`-measurable, integrable, and its conditional expectation given
+$`\mathcal{F} n j` vanishes almost everywhere. Entries with $`j \ge k n` are not constrained, and
+the filtrations of different rows are unrelated. -/
 structure IsMartingaleDiffArray (μ : Measure Ω) (ℱ : ℕ → Filtration ℕ m₀) (k : ℕ → ℕ)
     (X : ℕ → ℕ → Ω → ℝ) : Prop where
-  /-- Entry `j` of row `n` is measurable for the next σ-algebra `ℱ n (j + 1)`. -/
+  /-- Entry {lean}`j` of row {lean}`n` is measurable for the next σ-algebra {lean}`ℱ n (j + 1)`. -/
   stronglyMeasurable ⦃n j : ℕ⦄ : j < k n → StronglyMeasurable[ℱ n (j + 1)] (X n j)
   /-- Every entry is integrable. -/
   integrable ⦃n j : ℕ⦄ : j < k n → Integrable (X n j) μ
-  /-- Entry `j` of row `n` has conditional mean `0` given the previous σ-algebra `ℱ n j`. -/
+  /-- Entry {lean}`j` of row {lean}`n` has conditional mean $`0` given the previous σ-algebra
+  {lean}`ℱ n j`. -/
   condExp_eq_zero ⦃n j : ℕ⦄ : j < k n → μ[X n j | ℱ n j] =ᵐ[μ] 0
 
 namespace IsMartingaleDiffArray
 
 /-! ### Measurability -/
 
-/-- Entry `j` of row `n` is measurable for every later σ-algebra `ℱ n i`, `j < i`. -/
+/-- Entry {lean}`j` of row {lean}`n` is measurable for every later σ-algebra {lean}`ℱ n i`,
+$`j < i`. -/
 theorem measurable_of_lt (hX : IsMartingaleDiffArray μ ℱ k X) {n i j : ℕ} (hj : j < k n)
     (hji : j < i) : Measurable[ℱ n i] (X n j) :=
   ((hX.stronglyMeasurable hj).mono ((ℱ n).mono hji)).measurable
@@ -92,16 +101,16 @@ theorem measurable (hX : IsMartingaleDiffArray μ ℱ k X) {n j : ℕ} (hj : j <
     Measurable (X n j) :=
   ((hX.stronglyMeasurable hj).mono ((ℱ n).le _)).measurable
 
-/-- The row sums `∑_{j < k n} X n j` of a martingale difference array are measurable. -/
+/-- The row sums $`\sum_{j < k n} X n j` of a martingale difference array are measurable. -/
 theorem measurable_sum_range (hX : IsMartingaleDiffArray μ ℱ k X) (n : ℕ) :
     Measurable fun ω ↦ ∑ j ∈ range (k n), X n j ω :=
   Finset.measurable_sum _ fun _ hj ↦ hX.measurable (mem_range.1 hj)
 
 /-! ### Truncated rows
 
-Replacing the entries of row `n` with index at least `c ≤ k n` by `0` gives a martingale difference
-sequence indexed by all of `ℕ`, to which the results of
-`TauCeti.Probability.Martingale.Difference.Series` apply. -/
+Replacing the entries of row $`n` with index at least $`c \le k n` by $`0` gives a martingale
+difference sequence indexed by all of $`\mathbb{N}`, to which the results of
+{module}`TauCeti.Probability.Martingale.Difference.Series` apply. -/
 
 private lemma stronglyMeasurable_truncate (hX : IsMartingaleDiffArray μ ℱ k X) {n c : ℕ}
     (hc : c ≤ k n) (j : ℕ) :
@@ -129,8 +138,9 @@ private lemma sum_range_truncate_apply (n c i : ℕ) (ω : Ω) :
   ext j
   simp [lt_min_iff]
 
-/-- **Martingale property of the row sums.** The partial sums `∑_{j < min i (k n)} X n j` of row
-`n`, which are constant from time `k n` on, form a martingale for the row filtration `ℱ n`. -/
+/-- *Martingale property of the row sums.* The partial sums $`\sum_{j < \min(i, k(n))} X(n, j)` of
+row {lean}`n`, which are constant from time {lean}`k n` on, form a martingale for the row filtration
+{lean}`ℱ n`. -/
 theorem martingale_sum_range [IsFiniteMeasure μ] (hX : IsMartingaleDiffArray μ ℱ k X) (n : ℕ) :
     Martingale (fun i ω ↦ ∑ j ∈ range (min i (k n)), X n j ω) (ℱ n) μ := by
   have h := _root_.TauCeti.MeasureTheory.martingale_sum_range
@@ -140,8 +150,8 @@ theorem martingale_sum_range [IsFiniteMeasure μ] (hX : IsMartingaleDiffArray μ
     (hX.condExp_truncate (n := n) le_rfl)
   simpa only [sum_range_truncate_apply] using h
 
-/-- **Orthogonality of martingale differences.** For square-integrable entries, the second moment
-of a partial row sum `∑_{j < i} X n j`, `i ≤ k n`, is the sum of the second moments of its
+/-- *Orthogonality of martingale differences.* For square-integrable entries, the second moment
+of a partial row sum $`\sum_{j < i} X n j`, {lean}`i ≤ k n`, is the sum of the second moments of its
 terms. -/
 theorem integral_sq_sum_range [IsFiniteMeasure μ] (hX : IsMartingaleDiffArray μ ℱ k X)
     {n i : ℕ} (hi : i ≤ k n) (hL2 : ∀ j < i, MemLp (X n j) 2 μ) :
@@ -155,9 +165,9 @@ theorem integral_sq_sum_range [IsFiniteMeasure μ] (hX : IsMartingaleDiffArray �
 
 /-! ### Changing the filtration and the entries -/
 
-/-- A martingale difference array for `ℱ` is one for any smaller filtration `𝒢 ≤ ℱ` for which
-its entries are still adapted, for instance the filtration generated by the earlier entries of
-each row. -/
+/-- A martingale difference array for {lean}`ℱ` is one for any smaller filtration
+$`\mathcal{G} \le \mathcal{F}` for which its entries are still adapted, for instance the filtration
+generated by the earlier entries of each row. -/
 theorem of_filtration_le (hX : IsMartingaleDiffArray μ ℱ k X) (h𝒢 : ∀ n, 𝒢 n ≤ ℱ n)
     (hX𝒢 : ∀ ⦃n j : ℕ⦄, j < k n → StronglyMeasurable[𝒢 n (j + 1)] (X n j)) :
     IsMartingaleDiffArray μ 𝒢 k X where
@@ -175,9 +185,9 @@ theorem of_filtration_le (hX : IsMartingaleDiffArray μ ℱ k X) (h𝒢 : ∀ n,
         hσ (sigmaFiniteTrim_mono ((ℱ n).le j) (h𝒢 n j))
       rw [condExp_of_not_sigmaFinite _ hσ𝒢]
 
-/-- Multiplying entry `j` of row `n` by an `ℱ n j`-measurable factor `H n j` keeps a martingale
-difference array one, provided the products stay integrable (for instance when the factors are
-bounded). This covers martingale transforms. -/
+/-- Multiplying entry $`j` of row $`n` by an $`\mathcal{F} n j`-measurable factor $`H(n, j)` keeps a
+martingale difference array one, provided the products stay integrable (for instance when the
+factors are bounded). This covers martingale transforms. -/
 theorem mul_left (hX : IsMartingaleDiffArray μ ℱ k X) {H : ℕ → ℕ → Ω → ℝ}
     (hH : ∀ ⦃n j : ℕ⦄, j < k n → StronglyMeasurable[ℱ n j] (H n j))
     (hHX : ∀ ⦃n j : ℕ⦄, j < k n → Integrable (H n j * X n j) μ) :
@@ -190,10 +200,11 @@ theorem mul_left (hX : IsMartingaleDiffArray μ ℱ k X) {H : ℕ → ℕ → Ω
       (hH hj).aestronglyMeasurable (by simpa only [smul_eq_mul] using hHX hj) (hX.integrable hj)
       (hX.condExp_eq_zero hj)
 
-/-- **Stopping at a predictable time.** Keeping entry `j` of row `n` only on an event `A n j`
-of the previous σ-algebra `ℱ n j`, and replacing it by `0` elsewhere, keeps a martingale difference
-array one. With `A n j = {j < τ n}` for a random index `τ n` whose events `{j < τ n}` lie in
-`ℱ n j`, this stops each row at the predictable time `τ n`. -/
+/-- *Stopping at a predictable time.* Keeping entry $`j` of row $`n` only on an event $`A(n, j)` of
+the previous σ-algebra $`\mathcal{F} n j`, and replacing it by $`0` elsewhere, keeps a martingale
+difference array one. With $`A(n, j) = \{j < \tau(n)\}` for a random index $`\tau n` whose events
+$`\{j < \tau(n)\}` lie in $`\mathcal{F} n j`, this stops each row at the predictable time $`\tau n`.
+-/
 theorem indicator (hX : IsMartingaleDiffArray μ ℱ k X) {A : ℕ → ℕ → Set Ω}
     (hA : ∀ ⦃n j : ℕ⦄, j < k n → MeasurableSet[ℱ n j] (A n j)) :
     IsMartingaleDiffArray μ ℱ k fun n j ↦ (A n j).indicator (X n j) where
@@ -209,10 +220,10 @@ end IsMartingaleDiffArray
 
 /-! ### Arrays built from a single sequence -/
 
-/-- A sequence `Y` of martingale differences for a filtration `ℱ` gives a martingale difference
-array for the constant row filtration `ℱ`: row `n` consists of the first `k n` terms, each
-multiplied by the constant `c n`. With `c n = (√n)⁻¹` and `k n = n` this is the normalization of
-the central limit theorem. -/
+/-- A sequence {lean}`Y` of martingale differences for a filtration {lean}`ℱ` gives a martingale
+difference array for the constant row filtration {lean}`ℱ`: row $`n` consists of the first $`k(n)`
+terms, each multiplied by the constant $`c(n)`. With $`c n = (\sqrt{n})^{-1}` and $`k(n) = n` this
+is the normalization of the central limit theorem. -/
 theorem isMartingaleDiffArray_const_mul {ℱ : Filtration ℕ m₀} {Y : ℕ → Ω → ℝ}
     (hY : ∀ j, StronglyMeasurable[ℱ (j + 1)] (Y j)) (hint : ∀ j, Integrable (Y j) μ)
     (hc : ∀ j, μ[Y j | ℱ j] =ᵐ[μ] 0) (k : ℕ → ℕ) (c : ℕ → ℝ) :

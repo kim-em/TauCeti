@@ -9,23 +9,26 @@ public import Mathlib.Probability.Martingale.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.CountablyValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fibres of `Lᵖ`-valued martingales on finite spaces
+# Fibres of $`L^p`-valued martingales on finite spaces
 
-Let `f` be a martingale on a finite measure space `S` with values in the Bochner space
-`Lᵖ(T; E)`. Evaluating the representatives of the values `f i ω` at a point `t ∈ T` gives an
-`E`-valued process `ω ↦ f i ω t` on `S` for each `t`. For almost every `t` this process is again
-a martingale (`MeasureTheory.Martingale.ae_martingale_coeFn`).
+Let $`f` be a martingale on a finite measure space $`S` with values in the Bochner space
+$`L^p(T; E)`. Evaluating the representatives of the values $`f i \omega` at a point $`t \in T` gives
+an $`E`-valued process $`\omega \mapsto f i \omega t` on $`S` for each $`t`. For almost every $`t`
+this process is again a martingale ({forward}`MeasureTheory.Martingale.ae_martingale_coeFn`).
 
-Since `S` is finite, every value `f i ω` is one of finitely many elements of `Lᵖ(T; E)`, so the
-integrals of `f i` over the conditioning sets are finite linear combinations of these elements.
-The representative of such a combination is almost everywhere the same combination of the
-representatives (`MeasureTheory.SimpleFunc.coeFn_integral_Lp`). Countably many indices and
-finitely many sets give a single exceptional null set in `T`.
+Since $`S` is finite, every value $`f i \omega` is one of finitely many elements of $`L^p(T; E)`, so
+the integrals of $`f(i)` over the conditioning sets are finite linear combinations of these
+elements. The representative of such a combination is almost everywhere the same combination of the
+representatives ({name}`MeasureTheory.SimpleFunc.coeFn_integral_Lp`). Countably many indices and
+finitely many sets give a single exceptional null set in $`T`.
 
-This reduces inequalities for martingales with values in `Lᵖ(T; E)` on finite probability spaces,
-such as martingale type and cotype bounds, to the same inequalities in `E`.
+This reduces inequalities for martingales with values in $`L^p(T; E)` on finite probability spaces,
+such as martingale type and cotype bounds, to the same inequalities in $`E`.
 -/
 
 public section
@@ -38,9 +41,10 @@ variable {S T E ι : Type*} [Finite S] {mS : MeasurableSpace S} [MeasurableSpace
   {μ : Measure T} {ν : Measure S} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Fibres of an `Lᵖ`-valued martingale.** For a martingale `f` with values in `Lᵖ(T; E)` on a
-finite space with a finite measure, indexed by a countable set, evaluating the representatives at
-`t` gives an `E`-valued martingale `fun i ω ↦ f i ω t` for almost every `t`. -/
+/-- *Fibres of an $`L^p`-valued martingale.* For a martingale {lean}`f` with values in $`L^p(T; E)`
+on a finite space with a finite measure, indexed by a countable set, evaluating the representatives
+at $`t` gives an {lean}`E`-valued martingale $`(i, \omega) \mapsto f(i)(\omega)(t)` for almost every
+$`t`. -/
 theorem Martingale.ae_martingale_coeFn [IsFiniteMeasure ν] [Preorder ι] [Countable ι]
     {ℱ : Filtration ι mS} {f : ι → S → Lp E p μ} (hf : Martingale f ℱ ν) :
     ∀ᵐ t ∂μ, Martingale (fun i ω ↦ (f i ω : T → E) t) ℱ ν := by

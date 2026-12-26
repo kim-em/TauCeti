@@ -14,34 +14,40 @@ import TauCeti.MeasureTheory.Integral.Bochner.Fintype
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.Real
 import TauCeti.MeasureTheory.Measure.SqrtWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of the eigenvalues of two reversible chains
 
-Let `κ` be a Markov kernel on a finite state space, reversible for a finite measure `π` that
-charges every state, with eigenvalues `λ_0 ≥ λ_1 ≥ ⋯` (`Kernel.transitionEigenvalues`, one per
-state). By the min–max theorem of Courant and Fischer, `1 - λ_k` is the least, over the subspaces
-`V` of functions of dimension `k + 1`, of the largest Rayleigh quotient `E(f) / ‖f‖²_π` over the
-nonzero `f ∈ V`, where `E` is the Dirichlet form of `(κ, π)` and `‖f‖²_π = Σ_x f(x)² π(x)`. The
-two halves of this description are `Kernel.IsReversible.exists_submodule_forall_dirichletForm_le`,
-a subspace of dimension `k + 1` on which `E(f) ≤ (1 - λ_k) ‖f‖²_π`, and
-`Kernel.IsReversible.exists_ne_zero_mul_le_dirichletForm`, which finds in every subspace of
-dimension at least `k + 1` a nonzero `f` with `(1 - λ_k) ‖f‖²_π ≤ E(f)`.
+Let $`\kappa` be a Markov kernel on a finite state space, reversible for a finite measure $`\pi`
+that charges every state, with eigenvalues $`\lambda_0 \ge \lambda_1 \ge \cdots`
+({name (full := ProbabilityTheory.Kernel.transitionEigenvalues)}`Kernel.transitionEigenvalues`, one
+per state). By the min–max theorem of Courant and Fischer, $`1 - \lambda_k` is the least, over the
+subspaces $`V` of functions of dimension $`k + 1`, of the largest Rayleigh quotient
+$`E(f) / \|f\|^2_\pi` over the nonzero $`f \in V`, where $`E` is the Dirichlet form of
+$`(\kappa, \pi)` and $`\|f\|^2_\pi = \sum_x f(x)^2 \pi(x)`. The two halves of this description are
+{forward (full := ProbabilityTheory.Kernel.IsReversible.exists_submodule_forall_dirichletForm_le)}`Kernel.IsReversible.exists_submodule_forall_dirichletForm_le`,
+a subspace of dimension $`k + 1` on which $`E(f) \le (1 - \lambda_k) \|f\|^2_\pi`, and
+{forward (full := ProbabilityTheory.Kernel.IsReversible.exists_ne_zero_mul_le_dirichletForm)}`Kernel.IsReversible.exists_ne_zero_mul_le_dirichletForm`,
+which finds in every subspace of dimension at least $`k + 1` a nonzero $`f` with
+$`(1 - \lambda_k) \|f\|^2_\pi \le E(f)`.
 
-Since the subspaces do not depend on the chain, a comparison `E' ≤ a E` of the Dirichlet forms of
+Since the subspaces do not depend on the chain, a comparison $`E' \le a E` of the Dirichlet forms of
 two such chains compares their eigenvalues one by one
-(`Kernel.one_sub_transitionEigenvalues_le`):
+({forward (full := ProbabilityTheory.Kernel.one_sub_transitionEigenvalues_le)}`Kernel.one_sub_transitionEigenvalues_le`):
 
-  `1 - λ'_k ≤ (max_x π(x) / π'(x)) · a · (1 - λ_k)` for every `k`.
+  $`1 - \lambda'_k \le (\max_x \pi(x) / \pi'(x)) \cdot a \cdot (1 - \lambda_k)` for every $`k`.
 
-At `k = 1`, `1 - λ_1` and `1 - λ'_1` are the spectral gaps of the two chains; the bounds for the
-other `k` feed estimates that use the whole spectrum.
+At $`k = 1`, $`1 - \lambda_1` and $`1 - \lambda'_1` are the spectral gaps of the two chains; the
+bounds for the other $`k` feed estimates that use the whole spectrum.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov Chains and Random Walks on Graphs*, 2002,
+* D. Aldous and J. A. Fill, _Reversible Markov Chains and Random Walks on Graphs_, 2002,
   Chapter 8, (8.18), (8.22) and Corollary 8.4.
-* P. Diaconis and L. Saloff-Coste, *Comparison theorems for reversible Markov chains*,
+* P. Diaconis and L. Saloff-Coste, _Comparison theorems for reversible Markov chains_,
   Ann. Appl. Probab. 3 (1993), 696–730.
 -/
 
@@ -58,8 +64,8 @@ variable {S : Type*} [MeasurableSpace S] {κ : Kernel S S} {π : Measure S}
 
 variable [Fintype S] [MeasurableSingletonClass S] [IsFiniteMeasure π] [DecidableEq S]
 
-/-- The quadratic form of the symmetrized transition matrix at `√π · f` is
-`‖f‖²_π - E(f)`. -/
+/-- The quadratic form of the symmetrized transition matrix at $`\sqrt{\pi} \cdot f` is
+$`\|f\|^2_\pi - E(f)`. -/
 private theorem inner_toEuclideanLin_sqrtWeight [IsMarkovKernel κ] (hrev : κ.IsReversible π)
     (hpos : ∀ x, 0 < π.real {x}) (f : S → ℝ) :
     ⟪Matrix.toEuclideanLin (κ.symmetrizedTransitionMatrix π) (π.sqrtWeight hpos f),
@@ -72,8 +78,8 @@ private theorem inner_toEuclideanLin_sqrtWeight [IsMarkovKernel κ] (hrev : κ.I
   refine Finset.sum_congr rfl fun x _ => ?_
   linear_combination (f x * (κ.transitionMatrix *ᵥ f) x) * Real.mul_self_sqrt (hpos x).le
 
-/-- The `k`-th eigenvalue of a reversible chain is the `k`-th sorted eigenvalue of its symmetrized
-transition matrix, as the eigenvalue of the associated Euclidean operator. -/
+/-- The {lean}`k`-th eigenvalue of a reversible chain is the {lean}`k`-th sorted eigenvalue of its
+symmetrized transition matrix, as the eigenvalue of the associated Euclidean operator. -/
 private theorem getElem_transitionEigenvalues (hrev : κ.IsReversible π) (hpos : ∀ x, 0 < π {x})
     {k : ℕ} (hk : k < κ.transitionEigenvalues.length) :
     κ.transitionEigenvalues[k] =
@@ -83,10 +89,10 @@ private theorem getElem_transitionEigenvalues (hrev : κ.IsReversible π) (hpos 
   simp only [List.getElem_of_eq (hrev.transitionEigenvalues_eq_ofFn hpos), List.getElem_ofFn,
     Matrix.IsHermitian.eigenvalues₀_eq_eigenvalues]
 
-/-- **Courant–Fischer for a reversible chain, lower half.** For a Markov kernel reversible for a
-finite measure `π` charging every state, there is a subspace of functions of dimension `k + 1` on
-which `E(f) ≤ (1 - λ_k) ‖f‖²_π`, where `λ_k` is the `k`-th largest eigenvalue: the span of the
-eigenfunctions of `λ_0, …, λ_k`. -/
+/-- *Courant–Fischer for a reversible chain, lower half.* For a Markov kernel reversible for a
+finite measure {lean}`π` charging every state, there is a subspace of functions of dimension
+$`k + 1` on which $`E(f) \le (1 - \lambda_k) \|f\|^2_\pi`, where $`\lambda_k` is the {lean}`k`-th
+largest eigenvalue: the span of the eigenfunctions of $`\lambda_0, \ldots, \lambda_k`. -/
 theorem IsReversible.exists_submodule_forall_dirichletForm_le [IsMarkovKernel κ]
     (hrev : κ.IsReversible π) (hpos : ∀ x, 0 < π {x}) {k : ℕ}
     (hk : k < κ.transitionEigenvalues.length) :
@@ -108,10 +114,10 @@ theorem IsReversible.exists_submodule_forall_dirichletForm_le [IsMarkovKernel κ
     rw [getElem_transitionEigenvalues hrev hpos]
     linarith
 
-/-- **Courant–Fischer for a reversible chain, upper half.** For a Markov kernel reversible for a
-finite measure `π` charging every state, every subspace of functions of dimension at least
-`k + 1` contains a nonzero `f` with `(1 - λ_k) ‖f‖²_π ≤ E(f)`, where `λ_k` is the `k`-th largest
-eigenvalue. -/
+/-- *Courant–Fischer for a reversible chain, upper half.* For a Markov kernel reversible for a
+finite measure {lean}`π` charging every state, every subspace of functions of dimension at least
+$`k + 1` contains a nonzero $`f` with $`(1 - \lambda_k) \|f\|^2_\pi \le E(f)`, where $`\lambda_k` is
+the {lean}`k`-th largest eigenvalue. -/
 theorem IsReversible.exists_ne_zero_mul_le_dirichletForm [IsMarkovKernel κ]
     (hrev : κ.IsReversible π) (hpos : ∀ x, 0 < π {x}) {k : ℕ}
     (hk : k < κ.transitionEigenvalues.length) (V : Submodule ℝ (S → ℝ))
@@ -133,11 +139,12 @@ theorem IsReversible.exists_ne_zero_mul_le_dirichletForm [IsMarkovKernel κ]
   rw [getElem_transitionEigenvalues hrev hpos, ← hn]
   linarith
 
-/-- **Comparison of eigenvalues.** Let `κ` and `κ'` be Markov kernels reversible for finite
-measures `π` and `π'` that charge every state, with eigenvalues `λ_0 ≥ λ_1 ≥ ⋯` and
-`λ'_0 ≥ λ'_1 ≥ ⋯`, one per state (`Kernel.IsReversible.length_transitionEigenvalues`). If the
-Dirichlet forms satisfy `E'(f) ≤ a E(f)` for every `f`, then for every `k`,
-`1 - λ'_k ≤ (max_x π(x) / π'(x)) · a · (1 - λ_k)`. -/
+/-- *Comparison of eigenvalues.* Let {lean}`κ` and {lean}`κ'` be Markov kernels reversible for
+finite measures {lean}`π` and {lean}`π'` that charge every state, with eigenvalues
+$`\lambda_0 \ge \lambda_1 \ge \cdots` and $`\lambda'_0 \ge \lambda'_1 \ge \cdots`, one per state
+({name}`Kernel.IsReversible.length_transitionEigenvalues`). If the Dirichlet forms satisfy
+$`E'(f) \le a E(f)` for every $`f`, then for every {lean}`k`,
+$`1 - \lambda'_k \le (\max_x \pi(x) / \pi'(x)) \cdot a \cdot (1 - \lambda_k)`. -/
 theorem one_sub_transitionEigenvalues_le [IsMarkovKernel κ] (hrev : κ.IsReversible π)
     (hpos : ∀ x, 0 < π {x}) {κ' : Kernel S S} [IsMarkovKernel κ'] {π' : Measure S}
     [IsFiniteMeasure π'] (hrev' : κ'.IsReversible π') (hpos' : ∀ x, 0 < π' {x}) {a : ℝ}

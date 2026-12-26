@@ -11,32 +11,36 @@ import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.Probability.Martingale.TypeCotype.CotypeTop
 import TauCeti.Probability.Martingale.TypeCotype.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale type and cotype bounds for difference matrices
 
-Let `ν` be a probability measure on a finite discrete space `K` with a filtration `F`.
-The conditional-difference matrices are defined in
-`TauCeti.Probability.Martingale.Difference.Matrix`, and their relation to martingale increments
-is developed in `TauCeti.Probability.Martingale.Difference.Conditional`.
+Let $`\nu` be a probability measure on a finite discrete space $`K` with a filtration $`F`. The
+conditional-difference matrices are defined in
+{module}`TauCeti.Probability.Martingale.Difference.Matrix`, and their relation to martingale
+increments is developed in {module}`TauCeti.Probability.Martingale.Difference.Conditional`.
 
 Two operators assembled from these matrices are bounded by martingale type and cotype:
 
-* the synthesis map `(u₀, …, uₙ) ↦ E₀ u₀ + ∑_{j ≥ 1} (E_j - E_{j-1}) u_j`, from
-  `L^q(ν ⊗ count; X)` to `L^q(ν; X)`, has norm at most twice the type constant of `X`
-  (`TauCeti.MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le`);
-* the difference map `u ↦ (E₀ u, E₁ u - E₀ u, …, Eₙ u - E_{n-1} u)`, from `L^q(ν; X)` to
-  `L^q(ν ⊗ count; X)`, has norm at most the cotype constant of `X`
-  (`TauCeti.MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le`).
+* the synthesis map $`(u_0, \ldots, u_n) \mapsto E_0 u_0 + \sum_{j \ge 1} (E_j - E_{j-1}) u_j`, from
+  $`L^q(\nu \otimes \operatorname{count}; X)` to $`L^q(\nu; X)`, has norm at most twice the type
+  constant of $`X` ({forward}`TauCeti.MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le`);
+* the difference map $`u \mapsto (E_0 u, E_1 u - E_0 u, \ldots, E_n u - E_{n-1} u)`, from
+  $`L^q(\nu; X)` to $`L^q(\nu \otimes \operatorname{count}; X)`, has norm at most the cotype
+  constant of $`X` ({forward}`TauCeti.MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le`).
 
-For any process `f` and positive `q`, the `Lᵠ` norm of its jump norm is the `L^q(ν ⊗ count)`
-seminorm of its differences (`TauCeti.eLpNorm_jumpNorm_eq_eLpNorm_jumpDiff`); this identity
-requires no martingale or probability-measure assumption. The matrix bounds allow martingale
-type and cotype bounds to pass to interpolation spaces of couples whose endpoints carry them.
+For any process $`f` and positive $`q`, the $`L^q` norm of its jump norm is the
+$`L^q(\nu \otimes \operatorname{count})` seminorm of its differences
+({forward}`TauCeti.eLpNorm_jumpNorm_eq_eLpNorm_jumpDiff`); this identity requires no martingale or
+probability-measure assumption. The matrix bounds allow martingale type and cotype bounds to pass to
+interpolation spaces of couples whose endpoints carry them.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.5, pp. 238–244.
 -/
 
@@ -55,8 +59,9 @@ variable {K : Type*} {mK : MeasurableSpace K} {ν : Measure K}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
-/-- The `Lᵠ` seminorm of the jump norm of `f` up to time `n` is the `Lᵠ` seminorm of the
-differences of `f` on `K × {0, …, n}`, with the counting measure in the time variable. -/
+/-- The $`L^q` seminorm of the jump norm of {lean}`f` up to time {lean}`n` is the $`L^q` seminorm of
+the differences of {lean}`f` on $`K \times \{0, \ldots, n\}`, with the counting measure in the time
+variable. -/
 theorem eLpNorm_jumpNorm_eq_eLpNorm_jumpDiff [DiscreteMeasurableSpace K] [Finite K]
     (f : ℕ → K → E) (n : ℕ) {q : ℝ} (hq : 0 < q) :
     eLpNorm (jumpNorm f n q) (.ofReal q) ν =
@@ -70,14 +75,15 @@ theorem eLpNorm_jumpNorm_eq_eLpNorm_jumpDiff [DiscreteMeasurableSpace K] [Finite
 
 end General
 
-/-! The type and cotype bounds quantify over martingales on spaces in `Type`, so the two matrix
-bounds below are stated for `K : Type`. -/
+/-! The type and cotype bounds quantify over martingales on spaces in {lean}`Type`, so the two
+matrix bounds below are stated for $`K` in {lean}`Type`. -/
 
 variable {K : Type} {mK : MeasurableSpace K} {ν : Measure K} {F : Filtration ℕ mK}
 
-/-- **The synthesis matrix under a type bound.** If `X` has martingale type `q` with outer
-exponent `q` and constant `C`, the matrix of `(u₀, …, uₙ) ↦ E₀ u₀ + ∑_{j ≥ 1} (E_j - E_{j-1}) u_j`
-maps `L^q(ν ⊗ count; X)` to `L^q(ν; X)` with constant `2 C`. -/
+/-- *The synthesis matrix under a type bound.* If {lean}`X` has martingale type {lean}`q` with outer
+exponent {lean}`q` and constant {lean}`C`, the matrix of
+$`(u_0, \ldots, u_n) \mapsto E_0 u_0 + \sum_{j \ge 1} (E_j - E_{j-1}) u_j` maps
+$`L^q(\nu \otimes \operatorname{count}; X)` to $`L^q(\nu; X)` with constant {lean}`2 * C`. -/
 theorem MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le [DiscreteMeasurableSpace K] [Fintype K]
     [IsProbabilityMeasure ν] {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [CompleteSpace X] {q : ℝ} (hq : 1 ≤ q) {C : ℝ≥0} (h : MartingaleTypeBound X q q C) (n : ℕ)
@@ -118,9 +124,10 @@ theorem MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le [DiscreteMeasurableSpa
   push_cast
   ring
 
-/-- **The difference matrix under a cotype bound.** If `X` has martingale cotype `q` with outer
-exponent `q` and constant `C`, the matrix of `u ↦ (E₀ u, E₁ u - E₀ u, …, Eₙ u - E_{n-1} u)` maps
-`L^q(ν; X)` to `L^q(ν ⊗ count; X)` with constant `C`. -/
+/-- *The difference matrix under a cotype bound.* If {lean}`X` has martingale cotype {lean}`q` with
+outer exponent {lean}`q` and constant {lean}`C`, the matrix of
+$`u \mapsto (E_0 u, E_1 u - E_0 u, \ldots, E_n u - E_{n-1} u)` maps $`L^q(\nu; X)` to
+$`L^q(\nu \otimes \operatorname{count}; X)` with constant {lean}`C`. -/
 theorem MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le [DiscreteMeasurableSpace K]
     [Fintype K]
     [IsProbabilityMeasure ν] {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

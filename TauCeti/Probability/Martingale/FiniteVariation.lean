@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Function.DeLaValleePoussin
 import TauCeti.Probability.Process.Indistinguishable
 import TauCeti.Topology.Instances.NNReal.UniformGrid
 
+set_option doc.verso true
+
 /-!
 # Bounded continuous martingales of finite variation
 
@@ -29,7 +31,7 @@ fixed-time equality to indistinguishability on the original filtration.
 
 ## References
 
-* D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, third edition,
+* D. Revuz and M. Yor, _Continuous Martingales and Brownian Motion_, third edition,
   Chapter IV, §1.
 -/
 

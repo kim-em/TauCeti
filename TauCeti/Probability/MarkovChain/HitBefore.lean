@@ -9,47 +9,54 @@ public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.Process.HittingTime.Basic
 public import TauCeti.Probability.Process.PathLaw.Filtration
 public import TauCeti.Probability.Process.PathLaw.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-step analysis of hitting probabilities
 
-For sets `A` and `B` of states, let `τ_A` and `τ_B` be the first entrance times of `A` and `B` by
-the coordinate process on path space, counting time zero. The probability
-`h x = ℙ_x(τ_A < τ_B)` that the chain started at `x` enters `A` strictly before it enters `B` is
-the basic hitting probability of potential theory: on a finite state space it solves the discrete
-Dirichlet problem with boundary values `1` on `A \ B` and `0` on `B`. This file proves the two
-facts behind that description.
+For sets $`A` and $`B` of states, let $`\tau_A` and $`\tau_B` be the first entrance times of $`A`
+and $`B` by the coordinate process on path space, counting time zero. The probability
+$`h x = \mathbb{P}_x(\tau_A < \tau_B)` that the chain started at $`x` enters $`A` strictly before it
+enters $`B` is the basic hitting probability of potential theory: on a finite state space it solves
+the discrete Dirichlet problem with boundary values $`1` on $`A \setminus B` and $`0` on $`B`. This
+file proves the two facts behind that description.
 
-* **Boundary values.** `h x = 1` when `x ∈ A` and `x ∉ B`, and `h x = 0` when `x ∈ B`. An event
-  `τ_A < τ_B` fails when both times are infinite.
-* **First-step analysis.** Off `A ∪ B` the function `h` is harmonic for the chain:
-  `h x = ∫ h dκ x`. Both entrance times of a path from `x ∉ A ∪ B` are one more than those of the
-  path shifted by one step, including the value `⊤`, so the event is the shifted event, and the
-  Markov property at time `1` averages `h` over the first step.
+* *Boundary values.* $`h(x) = 1` when $`x \in A` and $`x \notin B`, and $`h(x) = 0` when $`x \in B`.
+  An event $`\tau_A < \tau_B` fails when both times are infinite.
+* *First-step analysis.* Off $`A \cup B` the function $`h` is harmonic for the chain:
+  $`h(x) = \int h \, d\kappa(x)`. Both entrance times of a path from $`x \notin A \cup B` are one
+  more than those of the path shifted by one step, including the value {lean}`(⊤ : ℕ∞)`, so the
+  event is the shifted event, and the Markov property at time $`1` averages $`h` over the first
+  step.
 
-The pathwise identities behind the first step are stated for the coordinate process: entrance
-after time `m + 1` is entrance after time `m` by the shifted path, delayed by one step
-(`TauCeti.Probability.hittingAfter_coord_succ`), and a process that is outside `s` at time `m`
-enters `s` after time `m` exactly when it does so after time `m + 1`
-(`MeasureTheory.hittingAfter_succ_of_notMem`).
+The pathwise identities behind the first step are stated for the coordinate process: entrance after
+time $`m + 1` is entrance after time $`m` by the shifted path, delayed by one step
+({name}`TauCeti.Probability.hittingAfter_coord_succ`), and a process that is outside $`s` at time
+$`m` enters $`s` after time $`m` exactly when it does so after time $`m + 1`
+({name}`MeasureTheory.hittingAfter_succ_of_notMem`).
 
 ## Main results
 
-* `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_of_notMem`: first-step analysis,
-  `ℙ_x(τ_A < τ_B) = ∫ ℙ_y(τ_A < τ_B) dκ x` for `x ∉ A ∪ B`.
-* `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_hittingAfter_one`: the same
-  first-step analysis when `B` is only visited after time zero, `ℙ_x(τ_A < τ_B⁺) =
-  ∫ ℙ_y(τ_A < τ_B) dκ x` for `x ∉ A`; for `B = {x}` this is the escape probability from `x`.
-* `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_eq_one_of_mem_of_notMem` and
-  `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_eq_zero_of_mem`: the boundary values.
+* {forward}`TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_of_notMem`: first-step
+  analysis, $`\mathbb{P}_x(\tau_A < \tau_B) = \int \mathbb{P}_y(\tau_A < \tau_B) \, d\kappa(x)` for
+  $`x \notin A \cup B`.
+* {forward}`TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_hittingAfter_one`: the same
+  first-step analysis when $`B` is only visited after time zero,
+  $`\mathbb{P}_x(\tau_A < \tau_B^+) = \int \mathbb{P}_y(\tau_A < \tau_B) \, d\kappa(x)` for
+  $`x \notin A`; for $`B = \{x\}` this is the escape probability from $`x`.
+* {forward}`TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_eq_one_of_mem_of_notMem` and
+  {forward}`TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_eq_zero_of_mem`: the boundary
+  values.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Proposition 9.1 and its proof, (9.3)–(9.4).
-* R. Lyons and Y. Peres, *Probability on trees and networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on trees and networks_, Cambridge University Press, 2016,
   §2.1, (2.2).
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.3.2.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.3.2.
 -/
 
 public section
@@ -63,9 +70,9 @@ variable {α : Type*} [MeasurableSpace α] (κ : Kernel α α) [IsMarkovKernel �
 
 variable {κ} {A B : Set α}
 
-/-- **First step from time one.** The probability that, after time one, the chain started at `x`
-enters `A` strictly before `B` is the probability of entering `A` strictly before `B` from time
-zero, averaged over the first step. -/
+/-- *First step from time one.* The probability that, after time one, the chain started at {lean}`x`
+enters {lean}`A` strictly before {lean}`B` is the probability of entering {lean}`A` strictly before
+{lean}`B` from time zero, averaged over the first step. -/
 theorem markovChainLaw_dirac_hittingAfter_one_lt (hA : MeasurableSet A) (hB : MeasurableSet B)
     (x : α) :
     markovChainLaw (Measure.dirac x) κ
@@ -83,10 +90,11 @@ theorem markovChainLaw_dirac_hittingAfter_one_lt (hA : MeasurableSet A) (hB : Me
 
 variable {x : α}
 
-/-- **First-step analysis of escape probabilities.** For a state `x` outside `A`, the probability
-that the chain started at `x` enters `A` strictly before it visits `B` after time zero is the
-probability of entering `A` strictly before `B`, averaged over the first step. For `B = {x}` this
-is the probability of reaching `A` before returning to `x`. -/
+/-- *First-step analysis of escape probabilities.* For a state {lean}`x` outside {lean}`A`, the
+probability that the chain started at {lean}`x` enters {lean}`A` strictly before it visits {lean}`B`
+after time zero is the probability of entering {lean}`A` strictly before {lean}`B`, averaged over
+the first step. For {lean}`B = {x}` this is the probability of reaching {lean}`A` before returning
+to {lean}`x`. -/
 theorem markovChainLaw_dirac_hittingAfter_lt_hittingAfter_one (hA : MeasurableSet A)
     (hB : MeasurableSet B) (hxA : x ∉ A) :
     markovChainLaw (Measure.dirac x) κ
@@ -99,10 +107,10 @@ theorem markovChainLaw_dirac_hittingAfter_lt_hittingAfter_one (hA : MeasurableSe
   rw [hittingAfter_succ_of_notMem (u := fun n (ω : ℕ → α) ↦ ω n) (s := A)
     ((not_congr hω).2 hxA)]
 
-/-- **First-step analysis of hitting probabilities.** For a state `x` outside `A` and `B`, the
-probability that the chain started at `x` enters `A` strictly before `B` is the average of the
-same probability over the first step: the hitting probability is harmonic for the chain off
-`A ∪ B`. -/
+/-- *First-step analysis of hitting probabilities.* For a state {lean}`x` outside {lean}`A` and
+{lean}`B`, the probability that the chain started at {lean}`x` enters {lean}`A` strictly before
+{lean}`B` is the average of the same probability over the first step: the hitting probability is
+harmonic for the chain off $`A \cup B`. -/
 theorem markovChainLaw_dirac_hittingAfter_lt_of_notMem (hA : MeasurableSet A)
     (hB : MeasurableSet B) (hxA : x ∉ A) (hxB : x ∉ B) :
     markovChainLaw (Measure.dirac x) κ
@@ -117,8 +125,8 @@ theorem markovChainLaw_dirac_hittingAfter_lt_of_notMem (hA : MeasurableSet A)
 
 variable [MeasurableSingletonClass α]
 
-/-- Started in `A` outside `B`, the chain enters `A` strictly before `B` with probability one: it
-enters `A` at time zero and `B` only later, if at all. -/
+/-- Started in {lean}`A` outside {lean}`B`, the chain enters {lean}`A` strictly before {lean}`B`
+with probability one: it enters {lean}`A` at time zero and {lean}`B` only later, if at all. -/
 theorem markovChainLaw_dirac_hittingAfter_lt_eq_one_of_mem_of_notMem (hxA : x ∈ A)
     (hxB : x ∉ B) :
     markovChainLaw (Measure.dirac x) κ
@@ -132,8 +140,8 @@ theorem markovChainLaw_dirac_hittingAfter_lt_eq_one_of_mem_of_notMem (hxA : x �
   obtain rfl : j = 0 := by simpa using hj
   exact hxB (hω ▸ hjB)
 
-/-- Started in `B`, the chain never enters `A` strictly before `B`, since it enters `B` at time
-zero. -/
+/-- Started in {lean}`B`, the chain never enters {lean}`A` strictly before {lean}`B`, since it
+enters {lean}`B` at time zero. -/
 theorem markovChainLaw_dirac_hittingAfter_lt_eq_zero_of_mem (hxB : x ∈ B) :
     markovChainLaw (Measure.dirac x) κ
         {ω | Function.hittingAfter ω A 0 < Function.hittingAfter ω B 0} = 0 := by

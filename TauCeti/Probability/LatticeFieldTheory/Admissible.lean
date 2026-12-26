@@ -13,37 +13,51 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible single-site measures
 
-A lattice scalar field on a finite set `V` is a random configuration `φ : V → ℝ` whose law is a
-product `ρ^{⊗V}` of copies of a probability measure `ρ` on `ℝ`, the *single-site measure*,
-reweighted by `exp (∑ J_{xy} φ_x φ_y)`. The reweighting factor grows like `exp (C ∑ φ_x²)`, so
-the reweighted measure is finite for every coupling `J` exactly when `exp (c φ²)` is
-`ρ`-integrable for every real `c`. This file calls such a measure *admissible* and develops the
-facts about admissibility that the finite-volume Gibbs measures of φ⁴ and Ising systems rely on.
+A lattice scalar field on a finite set $`V` is a random configuration $`\varphi : V \to \mathbb{R}`
+whose law is a product $`\rho^{\otimes V}` of copies of a probability measure $`\rho` on
+$`\mathbb{R}`, the _single-site measure_, reweighted by
+$`\exp\left(\sum J_{xy} \varphi_x \varphi_y\right)`. The reweighting factor grows like
+$`\exp\left(C \sum \varphi_x^2\right)`, so the reweighted measure is finite for every coupling $`J`
+exactly when $`\exp(c(\varphi^2))` is $`\rho`-integrable for every real $`c`. This file calls such a
+measure _admissible_ and develops the facts about admissibility that the finite-volume Gibbs
+measures of φ⁴ and Ising systems rely on.
 
 ## Main declarations
 
-* `TauCeti.LatticeFieldTheory.IsAdmissible ρ`: `φ ↦ exp (c * φ ^ 2)` is `ρ`-integrable for every
-  real `c`. It is the statement that Mathlib's `ProbabilityTheory.integrableExpSet` of `φ ↦ φ ^ 2`
-  is all of `ℝ` (`isAdmissible_iff_integrableExpSet`).
-* Integrability: an admissible measure is finite and integrates `exp (f φ)` for every
-  a.e.-measurable `f` bounded above a.e. by a quadratic (`IsAdmissible.integrable_exp_of_ae_le`),
-  in particular `exp (c φ² + h φ)`. It also integrates every power and every polynomial, and every
-  a.e.-strongly measurable function dominated a.e. by `C exp (c φ²)`
-  (`IsAdmissible.integrable_of_ae_norm_le`).
-* Closure properties: admissibility passes to images under `φ ↦ s φ` and `φ ↦ φ + a`, to sums,
-  finite scalar multiples and smaller measures (hence to finite convex combinations), and to tilts
-  by functions bounded above by a quadratic, in particular by `φ ↦ a φ² + h φ`.
-* Product formula: `∫ exp (c ∑_x φ_x²) d ρ^{⊗V} = (∫ exp (c φ²) dρ)^{|V|}`
-  (`integral_exp_mul_sum_sq`), and the integrand is integrable for admissible `ρ`.
+* {forward_lean}`TauCeti.LatticeFieldTheory.IsAdmissible ρ`:
+  $`\varphi \mapsto \exp (c \cdot \varphi^2)` is $`\rho`-integrable for every real $`c`. It is the
+  statement that Mathlib's {name}`ProbabilityTheory.integrableExpSet` of
+  $`\varphi \mapsto \varphi^2` is all of $`\mathbb{R}`
+  ({forward (full := TauCeti.LatticeFieldTheory.isAdmissible_iff_integrableExpSet)}`isAdmissible_iff_integrableExpSet`).
+* Integrability: an admissible measure is finite and integrates $`\exp(f(\varphi))` for every
+  a.e.-measurable $`f` bounded above a.e. by a quadratic
+  ({forward (full := TauCeti.LatticeFieldTheory.IsAdmissible.integrable_exp_of_ae_le)}`IsAdmissible.integrable_exp_of_ae_le`),
+  in particular $`\exp(c(\varphi^2) + h(\varphi))`. It also integrates every power and every
+  polynomial, and every a.e.-strongly measurable function dominated a.e. by $`C \exp(c \varphi^2)`
+  ({forward (full := TauCeti.LatticeFieldTheory.IsAdmissible.integrable_of_ae_norm_le)}`IsAdmissible.integrable_of_ae_norm_le`).
+* Closure properties: admissibility passes to images under $`\varphi \mapsto s \varphi` and
+  $`\varphi \mapsto \varphi + a`, to sums, finite scalar multiples and smaller measures (hence to
+  finite convex combinations), and to tilts by functions bounded above by a quadratic, in particular
+  by $`\varphi \mapsto a \varphi^2 + h \varphi`.
+* Product formula:
+  $`\int \exp\left(c \sum_x \varphi_x^2\right) \, d\rho^{\otimes V} = \left(\int \exp(c \varphi^2) \, d\rho\right)^{|V|}`
+  ({forward (full := TauCeti.LatticeFieldTheory.integral_exp_mul_sum_sq)}`integral_exp_mul_sum_sq`),
+  and the integrand is integrable for admissible $`\rho`.
 * Criteria: a finite measure carried by a bounded set is admissible, as is a measure with
-  `∫ exp (|φ|^α) dρ < ∞` for some `α > 2`, and a locally finite measure with a density bounded
-  near infinity by `C exp (-ψ φ)` where `ψ φ / φ² → ∞`.
-* Non-example: a nondegenerate Gaussian `ProbabilityTheory.gaussianReal μ v` is not admissible
-  (`not_isAdmissible_gaussianReal`), although it integrates `exp (c φ²)` for small `c > 0`.
+  $`\int \exp(|\varphi|^{\alpha}) \, d\rho < \infty` for some $`\alpha > 2`, and a locally finite
+  measure with a density bounded near infinity by $`C \exp(-\psi \varphi)` where
+  $`\psi \varphi / \varphi^2 \to \infty`.
+* Non-example: a nondegenerate Gaussian {forward_lean}`ProbabilityTheory.gaussianReal μ v` is not
+  admissible
+  ({forward (full := TauCeti.LatticeFieldTheory.not_isAdmissible_gaussianReal)}`not_isAdmissible_gaussianReal`),
+  although it integrates $`\exp(c(\varphi^2))` for small $`c > 0`.
 
 ## References
 
@@ -60,21 +74,22 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti.LatticeFieldTheory
 
-/-- A single-site measure `ρ` on `ℝ` is *admissible* when `φ ↦ exp (c * φ ^ 2)` is `ρ`-integrable
-for every real `c`. This makes the finite-volume Gibbs measure with single-site measure `ρ` exist
-for every pair coupling. -/
+/-- A single-site measure {lean}`ρ` on $`\mathbb{R}` is _admissible_ when
+$`\varphi \mapsto \exp (c \cdot \varphi^2)` is {lean}`ρ`-integrable for every real $`c`. This makes
+the finite-volume Gibbs measure with single-site measure {lean}`ρ` exist for every pair coupling. -/
 def IsAdmissible (ρ : Measure ℝ) : Prop :=
   ∀ c : ℝ, Integrable (fun φ : ℝ ↦ Real.exp (c * φ ^ 2)) ρ
 
 variable {ρ ν : Measure ℝ}
 
-/-- The definition of admissibility, as an `Iff` for establishing and using it: `ρ` is admissible
-exactly when `exp (c φ²)` is `ρ`-integrable for every real `c`. -/
+/-- The definition of admissibility, as an {name}`Iff` for establishing and using it: {lean}`ρ` is
+admissible exactly when $`\exp(c(\varphi^2))` is {lean}`ρ`-integrable for every real $`c`. -/
 theorem isAdmissible_iff :
     IsAdmissible ρ ↔ ∀ c : ℝ, Integrable (fun φ : ℝ ↦ Real.exp (c * φ ^ 2)) ρ :=
   Iff.rfl
 
-/-- Admissibility says that the exponential moments of `φ ↦ φ ^ 2` exist for every parameter. -/
+/-- Admissibility says that the exponential moments of $`\varphi \mapsto \varphi^2` exist for every
+parameter. -/
 theorem isAdmissible_iff_integrableExpSet :
     IsAdmissible ρ ↔ integrableExpSet (fun φ : ℝ ↦ φ ^ 2) ρ = Set.univ := by
   simp [IsAdmissible, Set.eq_univ_iff_forall, integrableExpSet]
@@ -91,27 +106,27 @@ theorem integrable_exp_mul_sq (hρ : IsAdmissible ρ) (c : ℝ) :
     Integrable (fun φ : ℝ ↦ Real.exp (c * φ ^ 2)) ρ :=
   hρ c
 
-/-- An admissible measure is finite: take `c = 0`. -/
+/-- An admissible measure is finite: take $`c = 0`. -/
 theorem isFiniteMeasure (hρ : IsAdmissible ρ) : IsFiniteMeasure ρ := by
   have h := hρ 0
   simp only [zero_mul, Real.exp_zero] at h
   exact (integrable_const_iff.mp h).resolve_left one_ne_zero
 
 /-- An admissible measure integrates every a.e.-strongly measurable function dominated a.e. by
-`C * exp (c * φ ^ 2)`. -/
+$`C \cdot \exp (c \cdot \varphi^2)`. -/
 theorem integrable_of_ae_norm_le {E : Type*} [NormedAddCommGroup E] (hρ : IsAdmissible ρ)
     {F : ℝ → E} (hF : AEStronglyMeasurable F ρ) (C c : ℝ)
     (hFC : ∀ᵐ φ ∂ρ, ‖F φ‖ ≤ C * Real.exp (c * φ ^ 2)) : Integrable F ρ :=
   ((hρ c).const_mul C).mono' hF hFC
 
-/-- An admissible measure integrates `exp (f φ)` for every a.e.-measurable `f` bounded above a.e.
-by a quadratic `a φ² + b`. -/
+/-- An admissible measure integrates $`\exp(f(\varphi))` for every a.e.-measurable {lean}`f` bounded
+above a.e. by a quadratic $`a \varphi^2 + b`. -/
 theorem integrable_exp_of_ae_le (hρ : IsAdmissible ρ) {f : ℝ → ℝ} (hf : AEMeasurable f ρ)
     (a b : ℝ) (hfab : ∀ᵐ φ ∂ρ, f φ ≤ a * φ ^ 2 + b) : Integrable (fun φ ↦ Real.exp (f φ)) ρ :=
   integrable_exp_of_ae_le_add hf (hρ a) b hfab
 
-/-- An admissible measure integrates `exp (c φ² + h φ)` for all real `c` and `h`, since
-`h φ ≤ φ² + h² / 4`. -/
+/-- An admissible measure integrates $`\exp(c(\varphi^2) + h(\varphi))` for all real {lean}`c` and
+{lean}`h`, since $`h \varphi \le \varphi^2 + h^2 / 4`. -/
 theorem integrable_exp_quadratic (hρ : IsAdmissible ρ) (c h : ℝ) :
     Integrable (fun φ : ℝ ↦ Real.exp (c * φ ^ 2 + h * φ)) ρ :=
   hρ.integrable_exp_of_ae_le (by fun_prop) (c + 1) (h ^ 2 / 4)
@@ -134,7 +149,7 @@ theorem integrable_polynomial_eval (hρ : IsAdmissible ρ) (p : Polynomial ℝ) 
   simp_rw [Polynomial.eval_eq_sum_range]
   exact integrable_finsetSum _ fun i _ ↦ (hρ.integrable_pow i).const_mul _
 
-/-- Admissibility passes to the image under `φ ↦ s φ`. -/
+/-- Admissibility passes to the image under $`\varphi \mapsto s \varphi`. -/
 theorem map_const_mul (hρ : IsAdmissible ρ) (s : ℝ) : IsAdmissible (ρ.map (s * ·)) := by
   intro c
   rw [integrable_map_measure (by fun_prop) (by fun_prop)]
@@ -142,7 +157,8 @@ theorem map_const_mul (hρ : IsAdmissible ρ) (s : ℝ) : IsAdmissible (ρ.map (
   rw [Function.comp_apply]
   ring_nf
 
-/-- Admissibility passes to the image under `φ ↦ φ + a`, since `(φ + a)² ≤ 2 φ² + 2 a²`. -/
+/-- Admissibility passes to the image under $`\varphi \mapsto \varphi + a`, since
+$`(\varphi + a)^2 \le 2 \varphi^2 + 2 a^2`. -/
 theorem map_add_const (hρ : IsAdmissible ρ) (a : ℝ) : IsAdmissible (ρ.map (· + a)) := by
   intro c
   rw [integrable_map_measure (by fun_prop) (by fun_prop)]
@@ -158,8 +174,8 @@ theorem mono (hρ : IsAdmissible ρ) (hνρ : ν ≤ ρ) : IsAdmissible ν :=
 theorem smul (hρ : IsAdmissible ρ) {r : ℝ≥0∞} (hr : r ≠ ∞) : IsAdmissible (r • ρ) :=
   fun c ↦ (hρ c).smul_measure hr
 
-/-- Admissibility passes to tilts `ρ.tilted f` by functions bounded above a.e. by a quadratic
-`a φ² + b`. -/
+/-- Admissibility passes to tilts {lean}`ρ.tilted f` by functions bounded above a.e. by a quadratic
+$`a \varphi^2 + b`. -/
 theorem tilted_of_ae_le (hρ : IsAdmissible ρ) {f : ℝ → ℝ} (a b : ℝ)
     (hfab : ∀ᵐ φ ∂ρ, f φ ≤ a * φ ^ 2 + b) : IsAdmissible (ρ.tilted f) := by
   by_cases hf : AEMeasurable f ρ
@@ -173,15 +189,16 @@ theorem tilted_of_ae_le (hρ : IsAdmissible ρ) {f : ℝ → ℝ} (a b : ℝ)
   rw [integrable_tilted_iff (by simpa using hexp 0)]
   exact hexp c
 
-/-- Admissibility passes to the tilt by `φ ↦ a φ² + h φ`, the measure proportional to
-`exp (a φ² + h φ) ρ`. -/
+/-- Admissibility passes to the tilt by $`\varphi \mapsto a \varphi^2 + h \varphi`, the measure
+proportional to $`\exp(a(\varphi^2) + h(\varphi), \rho)`. -/
 theorem tilted_quadratic (hρ : IsAdmissible ρ) (a h : ℝ) :
     IsAdmissible (ρ.tilted fun φ ↦ a * φ ^ 2 + h * φ) :=
   hρ.tilted_of_ae_le (a + 1) (h ^ 2 / 4)
     (ae_of_all _ fun φ ↦ by nlinarith [sq_nonneg (φ - h / 2)])
 
-/-- For an admissible single-site measure `ρ` and a finite set `V`, the function
-`φ ↦ exp (c ∑_x φ_x²)` is integrable for the product measure `ρ^{⊗V}`. -/
+/-- For an admissible single-site measure {lean}`ρ` and a finite set {lean}`V`, the function
+$`\varphi \mapsto \exp\left(c \sum_x \varphi_x^2\right)` is integrable for the product measure
+$`\rho^{\otimes V}`. -/
 theorem integrable_exp_mul_sum_sq (hρ : IsAdmissible ρ) {V : Type*} [Fintype V] (c : ℝ) :
     Integrable (fun φ : V → ℝ ↦ Real.exp (c * ∑ x, φ x ^ 2)) (Measure.pi fun _ : V ↦ ρ) := by
   have := hρ.isFiniteMeasure
@@ -200,14 +217,16 @@ theorem IsAdmissible.add (hρ : IsAdmissible ρ) (hν : IsAdmissible ν) : IsAdm
   isAdmissible_add_iff.mpr ⟨hρ, hν⟩
 
 /-- A finite sum of measures is admissible exactly when every summand is. With
-`IsAdmissible.smul`, finite convex combinations of admissible measures are admissible. -/
+{name}`IsAdmissible.smul`, finite convex combinations of admissible measures are admissible. -/
 @[simp]
 theorem isAdmissible_finsetSum_iff {ι : Type*} (s : Finset ι) {ρ : ι → Measure ℝ} :
     IsAdmissible (∑ i ∈ s, ρ i) ↔ ∀ i ∈ s, IsAdmissible (ρ i) := by
   simp only [IsAdmissible, integrable_finsetSum_measure]
   exact forall_comm.trans (forall_congr' fun _ ↦ forall_comm)
 
-/-- The product formula: `∫ exp (c ∑_x φ_x²) d ρ^{⊗V} = (∫ exp (c φ²) dρ)^{|V|}`. -/
+/-- The product formula:
+$`\int \exp\left(c \sum_x \varphi_x^2\right) \, d\rho^{\otimes V} = \left(\int \exp(c \varphi^2) \, d\rho\right)^{|V|}`.
+-/
 theorem integral_exp_mul_sum_sq {V : Type*} [Fintype V] [SigmaFinite ρ] (c : ℝ) :
     ∫ φ : V → ℝ, Real.exp (c * ∑ x, φ x ^ 2) ∂(Measure.pi fun _ ↦ ρ) =
       (∫ φ, Real.exp (c * φ ^ 2) ∂ρ) ^ Fintype.card V := by
@@ -225,8 +244,10 @@ theorem isAdmissible_of_ae_abs_le [IsFiniteMeasure ρ] {R : ℝ} (h : ∀ᵐ φ 
 theorem isAdmissible_dirac (a : ℝ) : IsAdmissible (Measure.dirac a) :=
   isAdmissible_of_ae_abs_le (R := |a|) (by simp [ae_dirac_eq])
 
-/-- A measure with `∫ exp (|φ| ^ α) dρ < ∞` for some `α > 2` is admissible, because
-`c φ² ≤ |φ| ^ α + K` for a constant `K` depending on `c` and `α`. -/
+/-- A measure with $`\int \exp(|\varphi|^{\alpha}) \, d\rho < \infty` for some $`\alpha > 2` is
+admissible, because $`c \varphi^2 \le |\varphi|^{\alpha} + K` for a constant $`K` depending on
+{lean}`c` and {lean}`α`.
+-/
 theorem isAdmissible_of_integrable_exp_abs_rpow {α : ℝ} (hα : 2 < α)
     (h : Integrable (fun φ : ℝ ↦ Real.exp (|φ| ^ α)) ρ) : IsAdmissible ρ := by
   intro c
@@ -251,8 +272,9 @@ theorem isAdmissible_of_integrable_exp_abs_rpow {α : ℝ} (hα : 2 < α)
       nlinarith [mul_le_mul_of_nonneg_right hpow (sq_nonneg φ), mul_nonneg hM (sq_nonneg R)]
   exact integrable_exp_of_ae_le_add (by fun_prop) h (M * R ^ 2) (ae_of_all _ hbound)
 
-/-- A measure `volume.withDensity g`, finite on compact sets, whose density is bounded near
-infinity by `C * exp (-ψ φ)` with `ψ φ / φ² → ∞`, is admissible. -/
+/-- A measure {lean}`volume.withDensity g`, finite on compact sets, whose density is bounded near
+infinity by $`C \cdot \exp(-\psi(\varphi))` with $`\psi \varphi / \varphi^2 \to \infty`, is
+admissible. -/
 theorem isAdmissible_withDensity {g : ℝ → ℝ≥0∞} (hg : AEMeasurable g)
     [IsFiniteMeasureOnCompacts (volume.withDensity g)] {ψ : ℝ → ℝ} {C : ℝ≥0∞} (hC : C ≠ ∞)
     (hgψ : ∀ᶠ φ in cocompact ℝ, g φ ≤ C * ENNReal.ofReal (Real.exp (-ψ φ)))
@@ -291,8 +313,8 @@ theorem isAdmissible_withDensity {g : ℝ → ℝ≥0∞} (hg : AEMeasurable g)
     _ = C * ∫⁻ φ, ENNReal.ofReal (Real.exp (-1 * φ ^ 2)) := lintegral_const_mul _ (by fun_prop)
     _ < ∞ := ENNReal.mul_lt_top hC.lt_top (integrable_exp_neg_mul_sq one_pos).lintegral_lt_top
 
-/-- A Gaussian measure on `ℝ` with nonzero variance is not admissible: against
-`gaussianReal μ v`, the function `exp (φ² / (2 v))` is not integrable. -/
+/-- A Gaussian measure on $`\mathbb{R}` with nonzero variance is not admissible: against
+{lean}`gaussianReal μ v`, the function $`\exp (\varphi^2 / (2 v))` is not integrable. -/
 theorem not_isAdmissible_gaussianReal (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     ¬ IsAdmissible (gaussianReal μ v) := by
   intro h

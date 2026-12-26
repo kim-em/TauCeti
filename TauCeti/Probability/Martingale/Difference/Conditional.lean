@@ -8,12 +8,15 @@ module
 public import TauCeti.Probability.Martingale.Difference.Basic
 public import TauCeti.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # Conditional differences
 
-The conditional differences of a function include its initial conditional expectation.
-For a martingale, the conditional differences of `f n` agree almost everywhere with
-`jumpDiff f j` simultaneously for `j ≤ n`, including the initial value at `j = 0`.
+The conditional differences of a function include its initial conditional expectation. For a
+martingale, the conditional differences of $`f(n)` agree almost everywhere with
+$`\operatorname{jumpDiff}(f, j)` simultaneously for $`j \le n`, including the initial value at
+$`j = 0`.
 -/
 
 public section
@@ -25,8 +28,9 @@ namespace TauCeti
 variable {K : Type*} {mK : MeasurableSpace K} {ν : Measure K}
   {F : Filtration ℕ mK}
 
-/-- The `j`-th conditional difference of a function `g`: `E₀ g` for `j = 0` and
-`E_j g - E_{j-1} g` for `j ≥ 1`, where `E_j` is the conditional expectation given `F j`. -/
+/-- The {lean}`j`-th conditional difference of a function {lean}`g`: $`E_0 g` for $`j = 0` and
+$`E_j g - E_{j-1} g` for $`j \ge 1`, where $`E_j` is the conditional expectation given {lean}`F j`.
+-/
 noncomputable def condDiff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ν : Measure K) (F : Filtration ℕ mK) (g : K → E) (j : ℕ) (x : K) : E :=
   ν[g | F j] x - if j = 0 then 0 else ν[g | F (j - 1)] x
@@ -35,23 +39,24 @@ section condDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Unfolding lemma for `TauCeti.condDiff`. -/
+/-- Unfolding lemma for {name}`TauCeti.condDiff`. -/
 theorem condDiff_def (g : K → E) (j : ℕ) (x : K) :
     condDiff ν F g j x = ν[g | F j] x - if j = 0 then 0 else ν[g | F (j - 1)] x :=
   (rfl)
 
-/-- The initial conditional difference is `E₀ g`. -/
+/-- The initial conditional difference is $`E_0 g`. -/
 @[simp]
 theorem condDiff_zero (g : K → E) (x : K) : condDiff ν F g 0 x = ν[g | F 0] x := by
   simp [condDiff_def]
 
-/-- The conditional difference of index `j + 1` is `E_{j+1} g - E_j g`. -/
+/-- The conditional difference of index $`j + 1` is $`E_{j+1} g - E_j g`. -/
 @[simp]
 theorem condDiff_succ (g : K → E) (j : ℕ) (x : K) :
     condDiff ν F g (j + 1) x = ν[g | F (j + 1)] x - ν[g | F j] x := by
   simp [condDiff_def]
 
-/-- The conditional differences of `g` are the differences of the martingale `j ↦ E_j g`. -/
+/-- The conditional differences of {lean}`g` are the differences of the martingale
+$`j \mapsto E_j g`. -/
 theorem condDiff_eq_jumpDiff (g : K → E) (j : ℕ) (x : K) :
     condDiff ν F g j x = jumpDiff (fun i ↦ ν[g | F i]) j x := by
   cases j <;> simp
@@ -60,8 +65,9 @@ end condDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For a martingale, the conditional differences of `f n` agree almost everywhere with
-`jumpDiff f j` simultaneously for `j ≤ n`, including the initial value at `j = 0`. -/
+/-- For a martingale, the conditional differences of {lean}`f n` agree almost everywhere with
+$`\operatorname{jumpDiff}(f, j)` simultaneously for $`j \le n`, including the initial value at
+$`j = 0`. -/
 theorem _root_.MeasureTheory.Martingale.ae_condDiff_eq_jumpDiff {f : ℕ → K → E}
     (hf : Martingale f F ν) {n : ℕ} :
     ∀ᵐ x ∂ν, ∀ j ≤ n, condDiff ν F (f n) j x = jumpDiff f j x := by

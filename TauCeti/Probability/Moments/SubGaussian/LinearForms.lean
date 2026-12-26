@@ -8,34 +8,37 @@ module
 public import TauCeti.Probability.Moments.SubGaussian.Vector
 import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.Probability.Moments.Sample.Mean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear forms of independent sub-Gaussian coordinates
 
-For independent random variables `Xᵢ` with variance proxies `Kᵢ` and a deterministic vector `w`,
-the dot product `X ⬝ᵥ w` has variance proxy `∑ᵢ ‖wᵢ‖₊² Kᵢ`. Consequently a random vector of
-`EuclideanSpace ℝ ι` with independent coordinates of proxy `c` is a sub-Gaussian vector with
-proxy `c`, and the dot products of independent real coordinates, or of the split real and
-imaginary parts of independent directionally sub-Gaussian complex coordinates, satisfy the
-exponential moment bound `exp (K r² ‖w‖² / 2)`.
+For independent random variables $`X_i` with variance proxies $`K_i` and a deterministic vector
+$`w`, the dot product $`X \cdot w` has variance proxy $`\sum_i \|w_i\|_+^2 K_i`. Consequently a
+random vector of {forward_lean}`EuclideanSpace ℝ ι` with independent coordinates of proxy $`c` is a
+sub-Gaussian vector with proxy $`c`, and the dot products of independent real coordinates, or of the
+split real and imaginary parts of independent directionally sub-Gaussian complex coordinates,
+satisfy the exponential moment bound $`\exp(K r^2 \|w\|^2 / 2)`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.hasSubgaussianMGF_dotProduct`: the variance proxy of a dot product
-  of independent sub-Gaussian coordinates.
-* `ProbabilityTheory.iIndepFun.isSubgaussianVector`: independent coordinates of proxy `c` form a
-  sub-Gaussian vector (`TauCeti.IsSubgaussianVector`) with proxy `c`.
-* `ProbabilityTheory.iIndepFun.integral_exp_mul_dotProduct_le`,
-  `ProbabilityTheory.iIndepFun.integral_exp_mul_sum_elim_re_im_dotProduct_le`: exponential moment
-  bounds for the real and the split complex dot products.
-* `ProbabilityTheory.iIndepFun.hasSubgaussianMGF_matrix_dotProduct`,
-  `ProbabilityTheory.iIndepFun.integral_matrix_dotProduct_sq`: for a random matrix with
+* {forward}`ProbabilityTheory.iIndepFun.hasSubgaussianMGF_dotProduct`: the variance proxy of a dot
+  product of independent sub-Gaussian coordinates.
+* {forward}`ProbabilityTheory.iIndepFun.isSubgaussianVector`: independent coordinates of proxy $`c`
+  form a sub-Gaussian vector ({name}`TauCeti.IsSubgaussianVector`) with proxy $`c`.
+* {forward}`ProbabilityTheory.iIndepFun.integral_exp_mul_dotProduct_le`,
+  {forward}`ProbabilityTheory.iIndepFun.integral_exp_mul_sum_elim_re_im_dotProduct_le`: exponential
+  moment bounds for the real and the split complex dot products.
+* {forward}`ProbabilityTheory.iIndepFun.hasSubgaussianMGF_matrix_dotProduct`,
+  {forward}`ProbabilityTheory.iIndepFun.integral_matrix_dotProduct_sq`: for a random matrix with
   independent entries, the variance proxy of a unit linear form of a row and the second moment
   of a linear form of a row.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §2.6 and §3.4.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §2.6 and §3.4.
 -/
 
 public section
@@ -47,8 +50,8 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
 
-/-- The dot product of independent sub-Gaussian random variables with a deterministic vector `w`
-is sub-Gaussian with variance proxy `∑ i, ‖w i‖₊ ^ 2 * K i`. -/
+/-- The dot product of independent sub-Gaussian random variables with a deterministic vector
+{lean}`w` is sub-Gaussian with variance proxy {lean}`∑ i, ‖w i‖₊ ^ 2 * K i`. -/
 theorem hasSubgaussianMGF_dotProduct {X : ι → Ω → ℝ} (hindep : iIndepFun X P) {K : ι → ℝ≥0}
     (hX : ∀ i, HasSubgaussianMGF (X i) (K i) P) (w : ι → ℝ) :
     HasSubgaussianMGF (fun ω ↦ (fun i ↦ X i ω) ⬝ᵥ w) (∑ i, ‖w i‖₊ ^ 2 * K i) P := by
@@ -58,10 +61,11 @@ theorem hasSubgaussianMGF_dotProduct {X : ι → Ω → ℝ} (hindep : iIndepFun
       fun i _ ↦ Real.nnNorm_sq (w i) ▸ (hX i).const_mul (w i)
   simpa only [dotProduct, mul_comm] using hsum
 
-/-- A random vector of `EuclideanSpace ℝ ι` with independent coordinates, each with variance
-proxy `c`, is a sub-Gaussian vector (`TauCeti.IsSubgaussianVector`) with proxy `c`: the form
-`⟪u, x⟫` has proxy `∑ i, ‖u i‖₊ ^ 2 * c = c * ‖u‖₊ ^ 2`. In particular every unit direction has
-the same proxy `c` as the coordinates, so the coordinate bound passes to all linear forms. -/
+/-- A random vector of {lean}`EuclideanSpace ℝ ι` with independent coordinates, each with variance
+proxy {lean}`c`, is a sub-Gaussian vector ({name}`TauCeti.IsSubgaussianVector`) with proxy
+{lean}`c`: the form $`\langle u, x \rangle` has proxy {lean}`∑ i, ‖u i‖₊ ^ 2 * c = c * ‖u‖₊ ^ 2`. In
+particular every unit direction has the same proxy {lean}`c` as the coordinates, so the coordinate
+bound passes to all linear forms. -/
 theorem isSubgaussianVector {x : Ω → EuclideanSpace ℝ ι} {c : ℝ≥0}
     (hindep : iIndepFun (fun i ω ↦ x ω i) P) (hx : ∀ i, HasSubgaussianMGF (fun ω ↦ x ω i) c P) :
     TauCeti.IsSubgaussianVector x c P := by
@@ -73,8 +77,8 @@ theorem isSubgaussianVector {x : Ω → EuclideanSpace ℝ ι} {c : ℝ≥0}
   refine (hindep.hasSubgaussianMGF_dotProduct hx u).congr (ae_of_all _ fun ω ↦ ?_)
   simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
 
-/-- Exponential moment bound for the dot product of independent `K`-sub-Gaussian random variables
-with a deterministic vector `w`. -/
+/-- Exponential moment bound for the dot product of independent {lean}`K`-sub-Gaussian random
+variables with a deterministic vector {lean}`w`. -/
 theorem integral_exp_mul_dotProduct_le {X : ι → Ω → ℝ} (hindep : iIndepFun X P) {K : ℝ≥0}
     (hX : ∀ i, HasSubgaussianMGF (X i) K P) (w : ι → ℝ) (r : ℝ) :
     Integrable (fun ω ↦ exp (r * ((fun i ↦ X i ω) ⬝ᵥ w))) P ∧
@@ -85,7 +89,7 @@ theorem integral_exp_mul_dotProduct_le {X : ι → Ω → ℝ} (hindep : iIndepF
   simp only [NNReal.coe_sum, NNReal.coe_mul, Real.coe_nnNorm_sq, ← Finset.sum_mul]; ring
 
 /-- Exponential moment bound for the split-coordinate dot product of independent directionally
-`K`-sub-Gaussian complex random variables with `w : ι ⊕ ι → ℝ`. -/
+{lean}`K`-sub-Gaussian complex random variables with $`w : \iota \oplus \iota \to \mathbb{R}`. -/
 theorem integral_exp_mul_sum_elim_re_im_dotProduct_le {Z : ι → Ω → ℂ} (hindep : iIndepFun Z P)
     {K : ℝ≥0}
     (hZ : ∀ i (u : ℂ), HasSubgaussianMGF (fun ω ↦ (star u * Z i ω).re) (‖u‖₊ ^ 2 * K) P)
@@ -112,8 +116,8 @@ theorem integral_exp_mul_sum_elim_re_im_dotProduct_le {Z : ι → Ω → ℂ} (h
   simp only [Complex.sq_norm, Complex.normSq_apply, u, Fintype.sum_sum_type, ← sq,
     Finset.sum_add_distrib, ← Finset.sum_mul]; ring
 
-/-- If the entries of a random matrix are independent and those of row `i` have variance proxy
-`c`, then every unit linear form of row `i` has variance proxy `c`. -/
+/-- If the entries of a random matrix are independent and those of row {lean}`i` have variance proxy
+{lean}`c`, then every unit linear form of row {lean}`i` has variance proxy {lean}`c`. -/
 theorem hasSubgaussianMGF_matrix_dotProduct
     {m n : Type*} [Fintype n] {A : Ω → Matrix m n ℝ}
     (hindep : iIndepFun (fun ij : m × n ↦ fun ω ↦ A ω ij.1 ij.2) P) (i : m)
@@ -128,9 +132,9 @@ theorem hasSubgaussianMGF_matrix_dotProduct
     (hindep.precomp (g := fun j : n ↦ (i, j)) fun _ _ h ↦ congrArg Prod.snd h)
       |>.hasSubgaussianMGF_dotProduct hsub x
 
-/-- If the entries of a random matrix are independent and those of row `i` are centered and
-square-integrable, then the second moment of a linear form `A_i ⬝ᵥ x` of row `i` is
-`∑ j, x j ^ 2 * E[A_ij²]`. -/
+/-- If the entries of a random matrix are independent and those of row {lean}`i` are centered and
+square-integrable, then the second moment of a linear form $`A_i \cdot x` of row {lean}`i` is
+$`\sum_j x(j)^2 \cdot E[A_{ij}^2]`. -/
 theorem integral_matrix_dotProduct_sq
     {m n : Type*} [Fintype n] {A : Ω → Matrix m n ℝ}
     (hindep : iIndepFun (fun ij : m × n ↦ fun ω ↦ A ω ij.1 ij.2) P) (i : m)

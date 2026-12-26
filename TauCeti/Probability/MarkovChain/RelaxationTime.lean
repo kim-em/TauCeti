@@ -17,72 +17,84 @@ import TauCeti.Probability.Kernel.Matrix.Spectral
 import TauCeti.Probability.Kernel.Reachability
 import TauCeti.Probability.MarkovChain.FundamentalMatrix
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relaxation time and spectral bounds on mixing
 
-For a Markov kernel `κ` on a finite state space with transition matrix `P`, the absolute spectral
-gap `γ⋆ = Kernel.absSpectralGap κ` is `1 - λ⋆`, where `λ⋆` is the largest modulus of a complex
-eigenvalue of `P` other than `1`, and its inverse `t_rel = γ⋆⁻¹` is the *relaxation time*. This
-file bounds the distance to stationarity `d(t) = Kernel.tvToStationary κ π t` and the mixing
-time `t_mix(ε) = Kernel.mixingTime κ π ε` by the relaxation time, from both sides:
+For a Markov kernel $`\kappa` on a finite state space with transition matrix $`P`, the absolute
+spectral gap $`\gamma_\star =`
+{name (full := ProbabilityTheory.Kernel.absSpectralGap)}`Kernel.absSpectralGap` $`\kappa` is
+$`1 - \lambda_\star`, where $`\lambda_\star` is the largest modulus of a complex eigenvalue of $`P`
+other than $`1`, and its inverse $`t_{\mathrm{rel}} = \gamma_\star^{-1}` is the _relaxation time_.
+This file bounds the distance to stationarity $`d(t) =`
+{name (full := ProbabilityTheory.Kernel.tvToStationary)}`Kernel.tvToStationary` $`\kappa`, $`\pi`,
+$`t` and the mixing time $`t_{\mathrm{mix}}(\varepsilon) =`
+{name (full := ProbabilityTheory.Kernel.mixingTime)}`Kernel.mixingTime` $`\kappa`, $`\pi`,
+$`\varepsilon` by the relaxation time, from both sides:
 
-  `⌈(t_rel - 1) log (1 / (2 ε))⌉₊ ≤ t_mix(ε) ≤ ⌈t_rel (log (1 / π_min) / 2 + log (1 / (2 ε)))⌉₊`,
+  $`\lceil (t_{\mathrm{rel}} - 1) \log(1 / (2 \varepsilon)) \rceil_+ \le t_{\mathrm{mix}}(\varepsilon) \le \lceil t_{\mathrm{rel}} (\log(1 / \pi_{\min}) / 2 + \log(1 / (2 \varepsilon))) \rceil_+`,
 
-where `π_min = ⨅ x, π {x}` is the least stationary mass of a state.
+where $`\pi_{\min} = \inf_x \pi(\{x\})` is the least stationary mass of a state.
 
 The lower bound holds for every finite invariant measure: an eigenfunction for an eigenvalue
-`z ≠ 1` has `π`-mean zero, so `z ^ t` times it is a combination of the differences
-`κ^t(x, {y}) - π {y}`, and `‖z‖ ^ t ≤ 2 d(t)`.
+$`z \ne 1` has $`\pi`-mean zero, so $`z^t` times it is a combination of the differences
+$`\kappa^t(x, \{y\}) - \pi(\{y\})`, and $`\|z\|^t \le 2 d(t)`.
 
-The upper bound needs `κ` irreducible and reversible with respect to `π`. Then `P` has a spectral
-decomposition `κ^t(x, {y}) = π {y} Σ_j (l j) ^ t f j x f j y` in real eigenfunctions orthonormal
-for `⟨g, h⟩_π = Σ_x g x h x π {x}` (`Kernel.exists_orthonormal_eigenbasis`), one of which is the
-constant `1` with `l = 1`, while irreducibility makes every other eigenvalue different from `1`
-and hence of modulus at most `1 - γ⋆`. This gives the pointwise bound
-`|κ^t(x, {y}) / π {y} - 1| ≤ (1 - γ⋆) ^ t / √(π {x} π {y})`. Together with the bound of the squared
-total variation distance by the chi-squared distance `κ^(2t)(x, {x}) / π {x} - 1`, which holds for
-every reversible chain with a positive stationary law, it gives `d(t) ≤ (1 - γ⋆) ^ t / (2 √π_min)`
-and the upper bound on the mixing time.
+The upper bound needs $`\kappa` irreducible and reversible with respect to $`\pi`. Then $`P` has a
+spectral decomposition $`\kappa^t(x, \{y\}) = \pi(\{y\}) \sum_j l_j^t f_j(x) f_j(y)` in real
+eigenfunctions orthonormal for $`\langle g, h \rangle_\pi = \sum_x g(x) h(x) \pi(\{x\})`
+({name (full := ProbabilityTheory.Kernel.exists_orthonormal_eigenbasis)}`Kernel.exists_orthonormal_eigenbasis`),
+one of which is the constant $`1` with $`l = 1`, while irreducibility makes every other eigenvalue
+different from $`1` and hence of modulus at most $`1 - \gamma_\star`. This gives the pointwise bound
+$`|\kappa^t(x, \{y\}) / \pi(\{y\}) - 1| \le (1 - \gamma_\star)^t / \sqrt{\pi(\{x\}) \pi(\{y\})}`.
+Together with the bound of the squared total variation distance by the chi-squared distance
+$`\kappa^{2t}(x, \{x\}) / \pi(\{x\}) - 1`, which holds for every reversible chain with a positive
+stationary law, it gives $`d(t) \le (1 - \gamma_\star)^t / (2 \sqrt{\pi_{\min}})` and the upper
+bound on the mixing time.
 
-The same expansion shows that the variance of `P ^ t g` decays at least like `(1 - γ⋆) ^ (2 t)`,
-with equality for an eigenfunction of an eigenvalue of modulus `1 - γ⋆`; that every complex
-eigenvalue of a chain reversible for a law charging every state is real; and, comparing with the
-variational spectral gap `γ = Kernel.spectralGap κ π`, that `1 - γ` is the largest eigenvalue
-other than `1`. Since the eigenvalues `(1 + r) / 2` of the lazy chain are nonnegative, its
-absolute spectral gap is `γ / 2`.
+The same expansion shows that the variance of $`P^t g` decays at least like
+$`(1 - \gamma_\star)^{2t}`, with equality for an eigenfunction of an eigenvalue of modulus
+$`1 - \gamma_\star`; that every complex eigenvalue of a chain reversible for a law charging every
+state is real; and, comparing with the variational spectral gap $`\gamma =`
+{name (full := ProbabilityTheory.Kernel.spectralGap)}`Kernel.spectralGap` $`\kappa`, $`\pi`, that
+$`1 - \gamma` is the largest eigenvalue other than $`1`. Since the eigenvalues $`(1 + r) / 2` of the
+lazy chain are nonnegative, its absolute spectral gap is $`\gamma / 2`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.Invariant.norm_pow_le_two_mul_tvToStationary`: `‖z‖ ^ t ≤ 2 d(t)` for
-  every complex eigenvalue `z ≠ 1`.
-* `ProbabilityTheory.Kernel.Invariant.one_sub_absSpectralGap_pow_le_two_mul_tvToStationary`:
-  `(1 - γ⋆) ^ t ≤ 2 d(t)` for `t ≠ 0`, and also for `t = 0` when `γ⋆ < 1`.
-* `ProbabilityTheory.Kernel.Invariant.ceil_inv_absSpectralGap_sub_one_mul_log_le_mixingTime`: the
-  spectral lower bound on the mixing time.
-* `ProbabilityTheory.Kernel.IsReversible.tvDist_pow_apply_sq_le`: the squared total variation
-  distance is at most the chi-squared distance `κ^(2t)(x, {x}) / π {x} - 1`.
-* `ProbabilityTheory.Kernel.IsReversible.abs_measureReal_pow_apply_div_sub_one_le`: the pointwise
-  spectral bound.
-* `ProbabilityTheory.Kernel.IsReversible.tvToStationary_le_one_sub_absSpectralGap_pow_div`:
-  `d(t) ≤ (1 - γ⋆) ^ t / (2 √π_min)`.
-* `ProbabilityTheory.Kernel.IsReversible.mixingTime_le_ceil_inv_absSpectralGap_mul` and
-  `ProbabilityTheory.Kernel.IsReversible.mixingTime_le_floor_inv_absSpectralGap_mul_log`: the
-  spectral upper bounds on the mixing time, the second in the form
-  `⌊t_rel log (1 / (ε π_min))⌋₊`.
-* `ProbabilityTheory.Kernel.IsReversible.variance_pow_mulVec_le` and
-  `ProbabilityTheory.Kernel.IsReversible.exists_variance_pow_mulVec_eq`: the variance contraction
-  `Var_π (P ^ t g) ≤ (1 - γ⋆) ^ (2 t) Var_π g` and its sharpness.
-* `ProbabilityTheory.Kernel.IsReversible.spectrum_map_algebraMap_eq_image`: the complex spectrum of
-  a chain reversible for a law charging every state is real.
-* `ProbabilityTheory.Kernel.IsReversible.isGreatest_spectrum_diff_one`: `1 - γ` is the largest
-  real eigenvalue other than `1`.
-* `ProbabilityTheory.Kernel.IsReversible.absSpectralGap_lazyKernel`: the lazy chain has absolute
-  spectral gap `γ / 2`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.norm_pow_le_two_mul_tvToStationary`:
+  $`\|z\|^t \le 2 d(t)` for every complex eigenvalue $`z \ne 1`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.one_sub_absSpectralGap_pow_le_two_mul_tvToStationary`:
+  $`(1 - \gamma_\star)^t \le 2 d(t)` for $`t \ne 0`, and also for $`t = 0` when $`\gamma_\star < 1`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.ceil_inv_absSpectralGap_sub_one_mul_log_le_mixingTime`:
+  the spectral lower bound on the mixing time.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.tvDist_pow_apply_sq_le`: the squared total
+  variation distance is at most the chi-squared distance $`\kappa^{2t}(x, \{x\}) / \pi(\{x\}) - 1`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.abs_measureReal_pow_apply_div_sub_one_le`: the
+  pointwise spectral bound.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.tvToStationary_le_one_sub_absSpectralGap_pow_div`:
+  $`d(t) \le (1 - \gamma_\star)^t / (2 \sqrt{\pi_{\min}})`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.mixingTime_le_ceil_inv_absSpectralGap_mul` and
+  {forward}`ProbabilityTheory.Kernel.IsReversible.mixingTime_le_floor_inv_absSpectralGap_mul_log`:
+  the spectral upper bounds on the mixing time, the second in the form
+  $`\lfloor t_{\mathrm{rel}} \log(1 / (\varepsilon \pi_{\min})) \rfloor_+`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.variance_pow_mulVec_le` and
+  {forward}`ProbabilityTheory.Kernel.IsReversible.exists_variance_pow_mulVec_eq`: the variance
+  contraction $`\operatorname{Var}_\pi(P^t g) \le (1 - \gamma_\star)^{2t} \operatorname{Var}_\pi(g)`
+  and its sharpness.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.spectrum_map_algebraMap_eq_image`: the complex
+  spectrum of a chain reversible for a law charging every state is real.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.isGreatest_spectrum_diff_one`: $`1 - \gamma` is
+  the largest real eigenvalue other than $`1`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.absSpectralGap_lazyKernel`: the lazy chain has
+  absolute spectral gap $`\gamma / 2`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Lemma 12.2, (12.8), (12.13), (12.15),
   Theorems 12.4 and 12.5, Lemma 12.18, Lemma 13.7, Remark 13.8 and Exercises 12.3 and 12.4.
 -/
@@ -103,9 +115,9 @@ variable {S : Type*} [Fintype S] [DecidableEq S] [MeasurableSpace S] [Measurable
 
 section LowerBound
 
-/-- Every complex eigenvalue `z ≠ 1` of the transition matrix of a finite kernel with a finite
-invariant measure `π` satisfies `‖z‖ ^ t ≤ 2 d(t)`, where `d(t) = κ.tvToStationary π t` is the
-distance to `π` after `t` steps. -/
+/-- Every complex eigenvalue $`z \ne 1` of the transition matrix of a finite kernel with a finite
+invariant measure {lean}`π` satisfies $`\|z\|^t \le 2 d(t)`, where $`d(t) =`
+{lean}`κ.tvToStationary π t` is the distance to {lean}`π` after {lean}`t` steps. -/
 theorem Invariant.norm_pow_le_two_mul_tvToStationary [IsFiniteKernel κ] [IsFiniteMeasure π]
     (hπ : κ.Invariant π) {z : ℂ}
     (hz : z ∈ spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ))) (hz1 : z ≠ 1) (t : ℕ) :
@@ -139,10 +151,11 @@ theorem Invariant.norm_pow_le_two_mul_tvToStationary [IsFiniteKernel κ] [IsFini
   linarith [le_of_mul_le_mul_right key hvx,
     tvDist_pow_apply_div_two_le_tvToStationary κ (π := π) (t := t) x]
 
-/-- For a finite kernel with a finite invariant measure `π`, `(1 - γ⋆) ^ t ≤ 2 d(t)`, where
-`1 - γ⋆` is the largest modulus of a complex eigenvalue of the transition matrix other than `1`.
-This holds for every `t ≠ 0`, and also for `t = 0` when `γ⋆ < 1`. Some condition is needed: for
-the Markov kernel on a single state and its invariant law, `γ⋆ = 1` and `d(0) = 0`. -/
+/-- For a finite kernel with a finite invariant measure {lean}`π`,
+$`(1 - \gamma_\star)^t \le 2 d(t)`, where $`1 - \gamma_\star` is the largest modulus of a complex
+eigenvalue of the transition matrix other than $`1`. This holds for every $`t \ne 0`, and also for
+$`t = 0` when $`\gamma_\star < 1`. Some condition is needed: for the Markov kernel on a single state
+and its invariant law, $`\gamma_\star = 1` and $`d(0) = 0`. -/
 theorem Invariant.one_sub_absSpectralGap_pow_le_two_mul_tvToStationary [IsFiniteKernel κ]
     [IsFiniteMeasure π] (hπ : κ.Invariant π) {t : ℕ} (ht : t ≠ 0 ∨ κ.absSpectralGap < 1) :
     (1 - κ.absSpectralGap) ^ t ≤ 2 * κ.tvToStationary π t := by
@@ -155,9 +168,10 @@ theorem Invariant.one_sub_absSpectralGap_pow_le_two_mul_tvToStationary [IsFinite
     rw [hγ, sub_self, zero_pow (ht.resolve_right hγ.not_lt)]
     exact mul_nonneg zero_le_two tvToStationary_nonneg
 
-/-- **Spectral lower bound on the mixing time.** For a finite kernel with a finite invariant
-measure `π` and a positive absolute spectral gap `γ⋆`, every accuracy `ε` satisfies
-`⌈(t_rel - 1) log (1 / (2 ε))⌉₊ ≤ t_mix(ε)`, where `t_rel = γ⋆⁻¹` is the relaxation time. -/
+/-- *Spectral lower bound on the mixing time.* For a finite kernel with a finite invariant measure
+{lean}`π` and a positive absolute spectral gap $`\gamma_\star`, every accuracy {lean}`ε` satisfies
+$`\lceil (t_{\mathrm{rel}} - 1) \log(1 / (2 \varepsilon)) \rceil_+ \le t_{\mathrm{mix}}(\varepsilon)`,
+where $`t_{\mathrm{rel}} = \gamma_\star^{-1}` is the relaxation time. -/
 theorem Invariant.ceil_inv_absSpectralGap_sub_one_mul_log_le_mixingTime [IsFiniteKernel κ]
     [IsFiniteMeasure π] (hπ : κ.Invariant π) (hγ : 0 < κ.absSpectralGap) (ε : ℝ) :
     (⌈(κ.absSpectralGap⁻¹ - 1) * Real.log (1 / (2 * ε))⌉₊ : ℕ∞) ≤ κ.mixingTime π ε := by
@@ -194,10 +208,11 @@ end LowerBound
 /-! ### The chi-squared bound for reversible chains -/
 
 omit [Fintype S] [DecidableEq S] in
-/-- For a Markov kernel reversible with respect to a probability measure `π` that charges every
-state, the squared total variation distance after `t` steps from `x` is at most
-`κ^(2t)(x, {x}) / π {x} - 1`. The right side is the chi-squared distance
-`Σ_y (κ^t(x, {y}) - π {y}) ^ 2 / π {y}` from `κ^t(x, ·)` to `π`. -/
+/-- For a Markov kernel reversible with respect to a probability measure {lean}`π` that charges
+every state, the squared total variation distance after {lean}`t` steps from {lean}`x` is at most
+$`\kappa^{2t}(x, \{x\}) / \pi(\{x\}) - 1`. The right side is the chi-squared distance
+$`\sum_y (\kappa^t(x, \{y\}) - \pi(\{y\}))^2 / \pi(\{y\})` from $`\kappa^t(x, \cdot)` to {lean}`π`.
+-/
 theorem IsReversible.tvDist_pow_apply_sq_le [Finite S] [IsMarkovKernel κ]
     [IsProbabilityMeasure π] (hrev : κ.IsReversible π) (hpos : ∀ x, 0 < π {x}) (x : S) (t : ℕ) :
     tvDist ((κ ^ t) x) π ^ 2 ≤ ((κ ^ (2 * t)) x).real {x} / π.real {x} - 1 := by
@@ -228,17 +243,18 @@ theorem IsReversible.tvDist_pow_apply_sq_le [Finite S] [IsMarkovKernel κ]
 
 /-! ### Expansions in an eigenbasis
 
-The results below use the spectral decomposition `Kernel.exists_orthonormal_eigenbasis` of a
-reversible chain whose reversing law `π` charges every state: eigenfunctions `f j` of the transition
-matrix `P`, orthonormal for `⟨g, h⟩_π = Σ_x g x h x π {x}`, with eigenvalues `l j`, such that
-`κ^t(x, {y}) = π {y} Σ_j (l j) ^ t f j x f j y`, and `f j₀ = 1`, `l j₀ = 1` for some `j₀`. -/
+The results below use the spectral decomposition {name}`Kernel.exists_orthonormal_eigenbasis` of a
+reversible chain whose reversing law $`\pi` charges every state: eigenfunctions $`f_j` of the
+transition matrix $`P`, orthonormal for $`\langle g, h \rangle_\pi = \sum_x g(x) h(x) \pi(\{x\})`,
+with eigenvalues $`l_j`, such that $`\kappa^t(x, \{y\}) = \pi(\{y\}) \sum_j l_j^t f_j(x) f_j(y)`,
+and $`f j_0 = 1`, $`l j_0 = 1` for some $`j_0`. -/
 
 section Eigenbasis
 
 variable {l : S → ℝ} {f : S → S → ℝ}
 
-/-- The completeness relation `Σ_j f j x f j y = [x = y] / π {x}`, which is the spectral
-decomposition at time `0`. -/
+/-- The completeness relation $`\sum_j f_j(x) f_j(y) = [x = y] / \pi(\{x\})`, which is the spectral
+decomposition at time $`0`. -/
 private theorem sum_mul_eq_ite_of_pow_apply (hp : ∀ x, 0 < π.real {x})
     (hdec : ∀ (t : ℕ) (x y : S),
       ((κ ^ t) x).real {y} = π.real {y} * ∑ j, l j ^ t * f j x * f j y)
@@ -285,7 +301,7 @@ private theorem sum_sum_mul_mul_sum_mul
     _ = ∑ j, a j * b j := by simp [horth]
 
 /-- The variance of a combination of the eigenfunctions is the sum of the squares of its
-coefficients off the constant eigenfunction `f j₀ = 1`. -/
+coefficients off the constant eigenfunction {lean}`f j₀ = 1`. -/
 private theorem variance_sum_mul [IsProbabilityMeasure π]
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0) {j₀ : S}
     (hf₀ : f j₀ = 1) (a : S → ℝ) :
@@ -309,7 +325,7 @@ private theorem variance_sum_mul [IsProbabilityMeasure π]
         simp only [sq]
         ring
 
-/-- A nonconstant eigenfunction `f i` has variance `1`. -/
+/-- A nonconstant eigenfunction {lean}`f i` has variance $`1`. -/
 private theorem variance_eigenfunction [IsProbabilityMeasure π]
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0) {j₀ i : S}
     (hf₀ : f j₀ = 1) (hi : i ≠ j₀) : Var[f i; π] = 1 := by
@@ -335,7 +351,7 @@ private theorem transitionMatrix_pow_mulVec_sum_mul
   simp [Matrix.mulVec_smul, Matrix.pow_mulVec_eq_pow_smul (heig _) t, mul_left_comm, mul_assoc]
 
 omit [MeasurableSingletonClass S] in
-/-- An eigenvalue `l j` lies in the real spectrum of the transition matrix. -/
+/-- An eigenvalue {lean}`l j` lies in the real spectrum of the transition matrix. -/
 private theorem eigenvalue_mem_spectrum
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0)
     (heig : ∀ j, κ.transitionMatrix *ᵥ f j = l j • f j) (j : S) :
@@ -343,8 +359,8 @@ private theorem eigenvalue_mem_spectrum
   Matrix.mem_spectrum_iff_exists_mulVec_eq_smul.2
     ⟨f j, fun h => by simpa [h] using horth j j, heig j⟩
 
-/-- For an irreducible chain, a nonconstant eigenfunction `f j` has an eigenvalue other than `1`,
-since the only functions fixed by `P` are the constants. -/
+/-- For an irreducible chain, a nonconstant eigenfunction {lean}`f j` has an eigenvalue other than
+$`1`, since the only functions fixed by $`P` are the constants. -/
 private theorem eigenvalue_ne_one [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
     [IsProbabilityMeasure π]
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0)
@@ -356,7 +372,7 @@ private theorem eigenvalue_ne_one [IsMarkovKernel κ] [IsIrreducible Measure.cou
   simpa [hc, h0] using horth j j
 
 /-- For an irreducible chain, a nonconstant eigenfunction has an eigenvalue of modulus at most
-`1 - γ⋆`. -/
+$`1 - \gamma_\star`. -/
 private theorem abs_eigenvalue_le [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
     [IsProbabilityMeasure π]
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0)
@@ -365,9 +381,9 @@ private theorem abs_eigenvalue_le [IsMarkovKernel κ] [IsIrreducible Measure.cou
   abs_le_one_sub_absSpectralGap (eigenvalue_mem_spectrum horth heig j)
     (eigenvalue_ne_one horth heig hf₀ hj)
 
-/-- Every complex eigenvalue of the transition matrix of a reversible chain is one of the `l j`:
-the coefficients `Σ_x π {x} f j x v x` of an eigenvector `v` for `z` satisfy
-`z c j = l j c j`, by detailed balance, and they determine `v` by completeness. -/
+/-- Every complex eigenvalue of the transition matrix of a reversible chain is one of the $`l_j`:
+the coefficients $`\sum_x \pi(\{x\}) f_j(x) v(x)` of an eigenvector $`v` for {lean}`z` satisfy
+$`z c_j = l_j c_j`, by detailed balance, and they determine $`v` by completeness. -/
 private theorem exists_eq_of_mem_spectrum (hrev : κ.IsReversible π) (hp : ∀ x, 0 < π.real {x})
     (hcompl : ∀ x y, ∑ j, f j x * f j y = if x = y then (π.real {x})⁻¹ else 0)
     (heig : ∀ j, κ.transitionMatrix *ᵥ f j = l j • f j) {z : ℂ}
@@ -417,7 +433,7 @@ private theorem exists_eq_of_mem_spectrum (hrev : κ.IsReversible π) (hp : ∀ 
     _ = 0 := by simp only [hc, zero_mul, Finset.sum_const_zero]
 
 /-- For an invariant law, the Dirichlet form of a combination of the eigenfunctions is
-`Σ_{j ≠ j₀} (1 - l j) (a j) ^ 2`. -/
+$`\Sigma_{j \ne j_0} (1 - l j) (a j)^2`. -/
 private theorem dirichletForm_sum_mul [IsMarkovKernel κ] [IsProbabilityMeasure π]
     (hπ : κ.Invariant π)
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0)
@@ -432,8 +448,8 @@ private theorem dirichletForm_sum_mul [IsMarkovKernel κ] [IsProbabilityMeasure 
   simp only [one_mul, sub_self, zero_add]
   exact Finset.sum_congr rfl fun j _ => by ring
 
-/-- In an eigenbasis of a chain with invariant law `π`, the spectral gap is `1 - l j₁`, where
-`l j₁` is the largest eigenvalue of a nonconstant eigenfunction. -/
+/-- In an eigenbasis of a chain with invariant law {lean}`π`, the spectral gap is {lean}`1 - l j₁`,
+where {lean}`l j₁` is the largest eigenvalue of a nonconstant eigenfunction. -/
 private theorem spectralGap_eq_one_sub [IsMarkovKernel κ] [IsProbabilityMeasure π]
     (hπ : κ.Invariant π) (hp : ∀ x, 0 < π.real {x})
     (horth : ∀ i j, ∑ x, f i x * f j x * π.real {x} = if i = j then 1 else 0)
@@ -487,8 +503,10 @@ theorem IsReversible.spectrum_map_algebraMap_eq_image (hrev : κ.IsReversible π
 
 variable [IsIrreducible Measure.count κ]
 
-/-- **Variance contraction.** For an irreducible Markov kernel reversible with respect to a
-probability measure `π`, `Var_π (P ^ t g) ≤ (1 - γ⋆) ^ (2 t) Var_π g` for every function `g`. -/
+/-- *Variance contraction.* For an irreducible Markov kernel reversible with respect to a
+probability measure {lean}`π`,
+$`\operatorname{Var}_\pi(P^t g) \le (1 - \gamma_\star)^{2t} \operatorname{Var}_\pi(g)` for every
+function {lean}`g`. -/
 theorem IsReversible.variance_pow_mulVec_le (hrev : κ.IsReversible π) (g : S → ℝ) (t : ℕ) :
     Var[(κ.transitionMatrix ^ t) *ᵥ g; π] ≤ (1 - κ.absSpectralGap) ^ (2 * t) * Var[g; π] := by
   have hpos := hrev.invariant.apply_singleton_pos
@@ -503,9 +521,10 @@ theorem IsReversible.variance_pow_mulVec_le (hrev : κ.IsReversible π) (g : S �
     (pow_le_pow_left₀ (abs_nonneg _)
       (abs_eigenvalue_le horth heig hf₀ (Finset.ne_of_mem_erase hj)) t) 2) (sq_nonneg _)
 
-/-- The variance contraction `Kernel.IsReversible.variance_pow_mulVec_le` is sharp: on at least
-two states, an eigenfunction for an eigenvalue of modulus `1 - γ⋆` has nonzero variance and
-`Var_π (P ^ t g) = (1 - γ⋆) ^ (2 t) Var_π g` for every `t`. -/
+/-- The variance contraction {name}`Kernel.IsReversible.variance_pow_mulVec_le` is sharp: on at
+least two states, an eigenfunction for an eigenvalue of modulus $`1 - \gamma_\star` has nonzero
+variance and $`\operatorname{Var}_\pi(P^t g) = (1 - \gamma_\star)^{2t} \operatorname{Var}_\pi(g)`
+for every $`t`. -/
 theorem IsReversible.exists_variance_pow_mulVec_eq [Nontrivial S] (hrev : κ.IsReversible π) :
     ∃ g : S → ℝ, Var[g; π] ≠ 0 ∧ ∀ t : ℕ,
       Var[(κ.transitionMatrix ^ t) *ᵥ g; π] = (1 - κ.absSpectralGap) ^ (2 * t) * Var[g; π] := by
@@ -526,9 +545,9 @@ theorem IsReversible.exists_variance_pow_mulVec_eq [Nontrivial S] (hrev : κ.IsR
   rw [Matrix.pow_mulVec_eq_pow_smul (heig j₁) t, variance_smul, hvar₁, ← hnorm, pow_mul',
     ← abs_pow, sq_abs]
 
-/-- **Pointwise spectral bound.** For an irreducible Markov kernel reversible with respect to a
-probability measure `π`, the `t`-step transition probabilities satisfy
-`|κ^t(x, {y}) / π {y} - 1| ≤ (1 - γ⋆) ^ t / √(π {x} π {y})`. -/
+/-- *Pointwise spectral bound.* For an irreducible Markov kernel reversible with respect to a
+probability measure {lean}`π`, the {lean}`t`-step transition probabilities satisfy
+$`|\kappa^t(x, \{y\}) / \pi(\{y\}) - 1| \le (1 - \gamma_\star)^t / \sqrt{\pi(\{x\}) \pi(\{y\})}`. -/
 theorem IsReversible.abs_measureReal_pow_apply_div_sub_one_le (hrev : κ.IsReversible π) (t : ℕ)
     (x y : S) :
     |((κ ^ t) x).real {y} / π.real {y} - 1| ≤
@@ -564,9 +583,10 @@ theorem IsReversible.abs_measureReal_pow_apply_div_sub_one_le (hrev : κ.IsRever
         rw [hsq, hsq, Real.sqrt_inv, Real.sqrt_inv, Real.sqrt_mul (hp x).le, div_eq_mul_inv,
           mul_inv]
 
-/-- **Spectral upper bound on the distance to stationarity.** For an irreducible Markov kernel
-reversible with respect to a probability measure `π`,
-`d(t) ≤ (1 - γ⋆) ^ t / (2 √π_min)`, where `π_min = ⨅ x, π {x}` is the least mass of a state. -/
+/-- *Spectral upper bound on the distance to stationarity.* For an irreducible Markov kernel
+reversible with respect to a probability measure {lean}`π`,
+$`d(t) \le (1 - \gamma_\star)^t / (2 \sqrt{\pi_{\min}})`, where $`\pi_{\min} = \inf_x \pi(\{x\})` is
+the least mass of a state. -/
 theorem IsReversible.tvToStationary_le_one_sub_absSpectralGap_pow_div (hrev : κ.IsReversible π)
     (t : ℕ) : κ.tvToStationary π t ≤ (1 - κ.absSpectralGap) ^ t / (2 * √(⨅ x, π.real {x})) := by
   have : Nonempty S := nonempty_of_isProbabilityMeasure π
@@ -590,10 +610,12 @@ theorem IsReversible.tvToStationary_le_one_sub_absSpectralGap_pow_div (hrev : κ
         exact div_le_div_of_nonneg_left hlamt (by positivity)
           (by gcongr; exact ciInf_le (Set.finite_range _).bddBelow x)
 
-/-- **Spectral upper bound on the mixing time.** For an irreducible Markov kernel reversible with
-respect to a probability measure `π` with a positive absolute spectral gap `γ⋆`, and `ε > 0`,
-`t_mix(ε) ≤ ⌈t_rel (log (1 / π_min) / 2 + log (1 / (2 ε)))⌉₊`, where `t_rel = γ⋆⁻¹` is the
-relaxation time and `π_min = ⨅ x, π {x}`. -/
+/-- *Spectral upper bound on the mixing time.* For an irreducible Markov kernel reversible with
+respect to a probability measure {lean}`π` with a positive absolute spectral gap $`\gamma_\star`,
+and $`\varepsilon > 0`,
+$`t_{\mathrm{mix}}(\varepsilon) \le \lceil t_{\mathrm{rel}} (\log(1 / \pi_{\min}) / 2 + \log(1 / (2 \varepsilon))) \rceil_+`,
+where $`t_{\mathrm{rel}} = \gamma_\star^{-1}` is the relaxation time and
+$`\pi_{\min} = \inf_x \pi(\{x\})`. -/
 theorem IsReversible.mixingTime_le_ceil_inv_absSpectralGap_mul (hrev : κ.IsReversible π)
     (hγ : 0 < κ.absSpectralGap) {ε : ℝ} (hε : 0 < ε) :
     κ.mixingTime π ε ≤
@@ -626,15 +648,18 @@ theorem IsReversible.mixingTime_le_ceil_inv_absSpectralGap_mul (hrev : κ.IsReve
     _ = ε := by
         field_simp [(Real.sqrt_pos.2 hm).ne']
 
-/-- For `ε > 0`, the spectral upper bound on the mixing time also gives
-`t_mix(ε) ≤ ⌊t_rel log (1 / (ε π_min))⌋₊`, where `t_rel = γ⋆⁻¹`, `π_min = ⨅ x, π {x}` and `⌊·⌋₊` is
-the natural floor, which is `0` on negative reals. When `ε π_min ≤ 1`, in particular for `ε ≤ 1`
-since `π_min ≤ 1`, the logarithm is nonnegative, the floor is at most the real number, and this is
-the bound `t_mix(ε) ≤ t_rel log (1 / (ε π_min))` of the book of Levin and Peres. When
-`ε π_min > 1` the logarithm is negative, the floor is `0`, the real bound can fail (on one state
-the mixing time is `0` and the logarithm is negative), and the statement says only that the mixing
-time is `0`. Separately, `ProbabilityTheory.Kernel.mixingTime_eq_zero_of_one_le` gives mixing time
-`0` for every `ε ≥ 1`. -/
+/-- For $`\varepsilon > 0`, the spectral upper bound on the mixing time also gives
+$`t_{\mathrm{mix}}(\varepsilon) \le \lfloor t_{\mathrm{rel}} \log(1 / (\varepsilon \pi_{\min})) \rfloor_+`,
+where $`t_{\mathrm{rel}} = \gamma_\star^{-1}`, $`\pi_{\min} = \inf_x \pi(\{x\})` and
+$`\lfloor \cdot \rfloor_+` is the natural floor, which is $`0` on negative reals. When
+$`\varepsilon \pi_{\min} \le 1`, in particular for $`\varepsilon \le 1` since $`\pi_{\min} \le 1`,
+the logarithm is nonnegative, the floor is at most the real number, and this is the bound
+$`t_{\mathrm{mix}}(\varepsilon) \le t_{\mathrm{rel}} \log(1 / (\varepsilon \pi_{\min}))` of the book
+of Levin and Peres. When $`\varepsilon \pi_{\min} > 1` the logarithm is negative, the floor is $`0`,
+the real bound can fail (on one state the mixing time is $`0` and the logarithm is negative), and
+the statement says only that the mixing time is $`0`. Separately,
+{name}`ProbabilityTheory.Kernel.mixingTime_eq_zero_of_one_le` gives mixing time $`0` for every
+$`\varepsilon \ge 1`. -/
 theorem IsReversible.mixingTime_le_floor_inv_absSpectralGap_mul_log (hrev : κ.IsReversible π)
     (hγ : 0 < κ.absSpectralGap) {ε : ℝ} (hε : 0 < ε) :
     κ.mixingTime π ε ≤ ⌊κ.absSpectralGap⁻¹ * Real.log (ε * ⨅ x, π.real {x})⁻¹⌋₊ := by
@@ -678,9 +703,11 @@ theorem IsReversible.mixingTime_le_floor_inv_absSpectralGap_mul_log (hrev : κ.I
     positivity
   · exact (Nat.ceil_lt_add_one h.le).le.trans hkey
 
-/-- For an irreducible Markov kernel reversible with respect to a probability measure `π`, on at
-least two states, `1 - γ` is the greatest real eigenvalue of the transition matrix other than `1`,
-where `γ = Kernel.spectralGap κ π` is the spectral gap. -/
+/-- For an irreducible Markov kernel reversible with respect to a probability measure {lean}`π`, on
+at least two states, $`1 - \gamma` is the greatest real eigenvalue of the transition matrix other
+than $`1`, where $`\gamma =`
+{name (full := ProbabilityTheory.Kernel.spectralGap)}`Kernel.spectralGap` $`\kappa`, $`\pi` is the
+spectral gap. -/
 theorem IsReversible.isGreatest_spectrum_diff_one [Nontrivial S] (hrev : κ.IsReversible π) :
     IsGreatest (spectrum ℝ κ.transitionMatrix \ {1}) (1 - κ.spectralGap π) := by
   have hpos := hrev.invariant.apply_singleton_pos
@@ -703,9 +730,10 @@ theorem IsReversible.isGreatest_spectrum_diff_one [Nontrivial S] (hrev : κ.IsRe
   subst hi
   exact hmax' i fun h => hr1 (Set.mem_singleton_iff.2 (by rw [h, hl₀]))
 
-/-- For an irreducible Markov kernel reversible with respect to a probability measure `π`, on at
-least two states, the lazy chain has absolute spectral gap `γ / 2`, where
-`γ = Kernel.spectralGap κ π`: its eigenvalues `(1 + r) / 2` are nonnegative. -/
+/-- For an irreducible Markov kernel reversible with respect to a probability measure {lean}`π`, on
+at least two states, the lazy chain has absolute spectral gap $`\gamma / 2`, where $`\gamma =`
+{name (full := ProbabilityTheory.Kernel.spectralGap)}`Kernel.spectralGap` $`\kappa`, $`\pi`: its
+eigenvalues $`(1 + r) / 2` are nonnegative. -/
 theorem IsReversible.absSpectralGap_lazyKernel [Nontrivial S] (hrev : κ.IsReversible π) :
     (lazyKernel κ).absSpectralGap = κ.spectralGap π / 2 := by
   have hpos := hrev.invariant.apply_singleton_pos

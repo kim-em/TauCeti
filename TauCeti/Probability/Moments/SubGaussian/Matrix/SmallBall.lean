@@ -11,6 +11,8 @@ import TauCeti.Probability.Moments.SubGaussian.SquaredSum
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Probability.Independence.Matrix
 
+set_option doc.verso true
+
 /-!
 # Lower tails in a fixed matrix direction
 
@@ -23,7 +25,7 @@ these hypotheses in every unit direction, even when the coordinate laws differ.
 
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), Corollary 2.7.
-* R. Vershynin, *High-Dimensional Probability* (2018), §4.6.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §4.6.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n]
 
 /-- For independent rows, the image of a fixed vector has an exponential lower tail if the
 row evaluations have a common sub-Gaussian variance proxy and their average second moment
-is bounded below by `v`. The bound also holds for an empty row index. -/
+is bounded below by {lean}`v`. The bound also holds for an empty row index. -/
 theorem measureReal_norm_toEuclideanLin_lt_le_of_rows [DecidableEq n]
     (hind : iIndepFun (fun i ω ↦ (A ω).row i) P) (x : EuclideanSpace ℝ n)
     (hsub : ∀ i, HasSubgaussianMGF (fun ω ↦ A ω i ⬝ᵥ x) c P)
@@ -92,7 +94,7 @@ theorem measureReal_norm_toEuclideanLin_lt_le_of_rows [DecidableEq n]
   exact (measureReal_mono hsubsets (measure_ne_top _ _)).trans
     (htail.trans_eq (by rw [hrate]; congr 2; ring))
 
-/-- Independent sub-Gaussian entries with second moments at least `v` give an exponential
+/-- Independent sub-Gaussian entries with second moments at least {lean}`v` give an exponential
 lower tail for the Euclidean image norm in any fixed unit direction. The coordinate laws
 may vary by entry. -/
 theorem measureReal_norm_toEuclideanLin_lt_le [DecidableEq n]

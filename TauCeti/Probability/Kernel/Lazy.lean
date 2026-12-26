@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Probability.Kernel.Matrix.Transition
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lazy version of a kernel
 
-`Kernel.lazyKernel κ` stays at the current state with weight `1 / 2` and otherwise moves
-according to `κ`: its row at `x` is `2⁻¹ • (δ_x + κ x)`. Holding in place removes periodicity
-and, for a reversible chain on a finite state space, moves every eigenvalue `l` of the transition
-matrix to `(1 + l) / 2 ≥ 0`, which is why many mixing bounds are stated for lazy chains.
+{forward}`ProbabilityTheory.Kernel.lazyKernel` of $`\kappa` stays at the current state with weight
+$`1 / 2` and otherwise moves according to $`\kappa`: its row at $`x` is
+$`2^{-1} \cdot (\delta_x + \kappa x)`. Holding in place removes periodicity and,
+for a reversible chain on a finite state space, moves every eigenvalue $`l` of the transition
+matrix to $`(1 + l) / 2 \ge 0`, which is why many mixing bounds are stated for lazy chains.
 
-The lazy kernel of a Markov kernel is Markov, it has the same finite invariant measures as `κ`,
-and it satisfies detailed balance with respect to exactly the same measures as `κ`, since between
-disjoint sets it carries half the flux of `κ`. On a finite state space its real transition matrix
-is `(1 + P) / 2`.
+The lazy kernel of a Markov kernel is Markov, it has the same finite invariant measures as
+$`\kappa`, and it satisfies detailed balance with respect to exactly the same measures as $`\kappa`,
+since between disjoint sets it carries half the flux of $`\kappa`. On a finite state space its real
+transition matrix is $`(1 + P) / 2`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.lazyKernel`: the lazy version of a kernel.
-* `ProbabilityTheory.Kernel.invariant_lazyKernel_iff`: a finite measure is invariant for the lazy
-  kernel exactly when it is invariant for `κ`.
-* `ProbabilityTheory.Kernel.isReversible_lazyKernel_iff`: the lazy kernel is reversible for `π`
-  exactly when `κ` is.
-* `ProbabilityTheory.Kernel.transitionMatrix_lazyKernel`: the real transition matrix of the lazy
-  kernel is `2⁻¹ • (1 + P)`.
+* {forward}`ProbabilityTheory.Kernel.lazyKernel`: the lazy version of a kernel.
+* {forward}`ProbabilityTheory.Kernel.invariant_lazyKernel_iff`: a finite measure is invariant for
+  the lazy kernel exactly when it is invariant for $`\kappa`.
+* {forward}`ProbabilityTheory.Kernel.isReversible_lazyKernel_iff`: the lazy kernel is reversible for
+  $`\pi` exactly when $`\kappa` is.
+* {forward}`ProbabilityTheory.Kernel.transitionMatrix_lazyKernel`: the real transition matrix of the
+  lazy kernel is $`2^{-1} \cdot (1 + P)`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 1.3 and Exercise 12.3.
 -/
 
@@ -48,15 +52,15 @@ namespace ProbabilityTheory.Kernel
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The lazy version of a kernel: from `x` it stays at `x` with weight `1 / 2` and otherwise
-moves according to `κ x`, so that its row at `x` is `2⁻¹ • (δ_x + κ x)`. -/
+/-- The lazy version of a kernel: from $`x` it stays at $`x` with weight $`1 / 2` and otherwise
+moves according to $`\kappa x`, so that its row at $`x` is $`2^{-1} \cdot (\delta_x + \kappa x)`. -/
 def lazyKernel (κ : Kernel α α) : Kernel α α where
   toFun x := (2⁻¹ : ℝ≥0∞) • (Measure.dirac x + κ x)
   measurable' := Measure.measurable_of_measurable_coe _ fun s hs => by
     simp only [smul_apply, add_apply, smul_eq_mul]
     exact (((Kernel.id : Kernel α α).measurable_coe hs).add (κ.measurable_coe hs)).const_mul _
 
-/-- The row of the lazy kernel at `x` is `2⁻¹ • (δ_x + κ x)`. -/
+/-- The row of the lazy kernel at {lean}`x` is $`2^{-1} \cdot (\delta_x + \kappa x)`. -/
 @[simp]
 theorem lazyKernel_apply (κ : Kernel α α) (x : α) :
     lazyKernel κ x = (2⁻¹ : ℝ≥0∞) • (Measure.dirac x + κ x) := (rfl)
@@ -66,35 +70,35 @@ instance isMarkovKernel_lazyKernel (κ : Kernel α α) [IsMarkovKernel κ] :
     IsMarkovKernel (lazyKernel κ) :=
   ⟨fun x => ⟨by simp [ENNReal.inv_two_add_inv_two]⟩⟩
 
-/-- Away from its starting point, the lazy kernel moves with half the weight of `κ`. -/
+/-- Away from its starting point, the lazy kernel moves with half the weight of {lean}`κ`. -/
 theorem lazyKernel_apply_of_notMem (κ : Kernel α α) {x : α} {s : Set α} (hs : MeasurableSet s)
     (hx : x ∉ s) : lazyKernel κ x s = 2⁻¹ * κ x s := by
   simp [Measure.dirac_apply' x hs, hx]
 
-/-- On a set containing its starting point, the lazy kernel adds the holding weight `1 / 2` to half
-the weight of `κ`. In particular the holding probability `lazyKernel κ x {x}` is
-`2⁻¹ * (1 + κ x {x})`. -/
+/-- On a set containing its starting point, the lazy kernel adds the holding weight $`1 / 2` to half
+the weight of {lean}`κ`. In particular the holding probability {lean}`lazyKernel κ x {x}` is
+{lean}`2⁻¹ * (1 + κ x {x})`. -/
 theorem lazyKernel_apply_of_mem (κ : Kernel α α) {x : α} {s : Set α} (hx : x ∈ s) :
     lazyKernel κ x s = 2⁻¹ * (1 + κ x s) := by
   simp [Measure.dirac_apply_of_mem hx, mul_add]
 
 /-- The lazy kernel stays in every set containing its starting point, in particular at the
-starting point itself, with probability at least `1 / 2`. -/
+starting point itself, with probability at least $`1 / 2`. -/
 theorem inv_two_le_lazyKernel_apply_of_mem (κ : Kernel α α) {x : α} {s : Set α} (hx : x ∈ s) :
     2⁻¹ ≤ lazyKernel κ x s := by
   rw [lazyKernel_apply_of_mem κ hx]
   exact le_mul_of_one_le_right' le_self_add
 
-/-- A finite measure is invariant for the lazy version of `κ` exactly when it is invariant
-for `κ`. -/
+/-- A finite measure is invariant for the lazy version of {lean}`κ` exactly when it is invariant
+for {lean}`κ`. -/
 @[simp]
 theorem invariant_lazyKernel_iff {κ : Kernel α α} {μ : Measure α} [IsFiniteMeasure μ] :
     (lazyKernel κ).Invariant μ ↔ κ.Invariant μ :=
   invariant_iff_of_apply_eq_smul_dirac_add_smul ENNReal.inv_two_add_inv_two (by simp)
     fun x => by rw [lazyKernel_apply, smul_add]
 
-/-- The lazy version of `κ` satisfies detailed balance with respect to `π` exactly when `κ`
-does, for every measure `π` and every kernel `κ`. -/
+/-- The lazy version of {lean}`κ` satisfies detailed balance with respect to {lean}`π` exactly when
+{lean}`κ` does, for every measure {lean}`π` and every kernel {lean}`κ`. -/
 @[simp]
 theorem isReversible_lazyKernel_iff {κ : Kernel α α} {π : Measure α} :
     (lazyKernel κ).IsReversible π ↔ κ.IsReversible π := by
@@ -110,7 +114,7 @@ theorem isReversible_lazyKernel_iff {κ : Kernel α α} {π : Measure α} :
 
 variable {S : Type*} [MeasurableSpace S] [MeasurableSingletonClass S]
 
-/-- The real transition matrix of the lazy version of a finite kernel is `(1 + P) / 2`, on every
+/-- The real transition matrix of the lazy version of a finite kernel is $`(1 + P) / 2`, on every
 state space with measurable singletons. -/
 @[simp]
 theorem transitionMatrix_lazyKernel [DecidableEq S] (κ : Kernel S S) [IsFiniteKernel κ] :

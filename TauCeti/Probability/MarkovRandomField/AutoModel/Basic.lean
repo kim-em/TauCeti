@@ -10,51 +10,60 @@ public import Mathlib.MeasureTheory.Measure.Count
 public import TauCeti.Probability.MarkovRandomField.FullConditional
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auto-models
 
-For finitely many sites `S` with state spaces `E i`, Besag's *auto-model* with site parameters
-`α i`, pair parameters `β i j` and functions `B i`, `C i : E i → ℝ` has the unnormalized density
-`exp (autoModel α β B C x)` with exponent
-`∑_i (α_i B_i(x_i) + C_i(x_i)) + ½ ∑_{i ≠ j} β_{ij} B_i(x_i) B_j(x_j)`.
-Each unordered pair has weight `(β_{ij} + β_{ji}) / 2`. For symmetric `β`, the pair term is
-`∑_{i<j} β_{ij} B_i(x_i) B_j(x_j)` after choosing any linear order on the sites.
+For finitely many sites $`S` with state spaces $`E(i)`, Besag's _auto-model_ with site parameters
+$`\alpha i`, pair parameters $`\beta i j` and functions $`B(i)`, $`C i : E i \to \mathbb{R}` has the
+unnormalized density $`\exp(\operatorname{autoModel}(\alpha, \beta, B, C, x))` with exponent
+$`\sum_i (\alpha_i B_i(x_i) + C_i(x_i)) + \frac{1}{2} \sum_{i \ne j} \beta_{ij} B_i(x_i) B_j(x_j)`.
+Each unordered pair has weight $`(\beta_{ij} + \beta_{ji}) / 2`. For symmetric $`\beta`, the pair
+term is $`\sum_{i<j} \beta_{ij} B_i(x_i) B_j(x_j)` after choosing any linear order on the sites.
 
-Changing the configuration at one site `i` changes the exponent through the terms that involve
-`x_i` only. So, for symmetric `β`, the full conditional at `i` of this density, with respect to
-any reference measure `ρ i`, is the one-parameter exponential family
-`exp (η_i B_i(y) + C_i(y)) / ∫ exp (η_i B_i(z) + C_i(z)) dρ_i(z)` with natural parameter
-`η_i = α_i + ∑_{j ≠ i} β_{ij} B_j(x_j)`. For the *auto-logistic model*, with states `{0, 1}`,
-`B_i(x) = x`, `C_i = 0` and the counting measure, this gives
-`π_i(1 ∣ x_{-i}) = e^{η_i} / (1 + e^{η_i})`.
+Changing the configuration at one site $`i` changes the exponent through the terms that involve
+$`x_i` only. So, for symmetric $`\beta`, the full conditional at $`i` of this density, with respect
+to any reference measure $`\rho i`, is the one-parameter exponential family
+$`\exp(\eta_i B_i(y) + C_i(y)) / \int \exp(\eta_i B_i(z) + C_i(z)) \, d\rho_i(z)` with natural
+parameter $`\eta_i = \alpha_i + \sum_{j \ne i} \beta_{ij} B_j(x_j)`. For the _auto-logistic model_,
+with states $`\{0, 1\}`, $`B_i(x) = x`, $`C_i = 0` and the counting measure, this gives
+$`\pi_i(1 \mid x_{-i}) = e^{\eta_i} / (1 + e^{\eta_i})`.
 
 ## Main definitions
 
-* `TauCeti.autoModel α β B C x`: the exponent of the auto-model.
+* {forward}`TauCeti.autoModel`: the exponent
+  $`\operatorname{autoModel}(\alpha, \beta, B, C, x)` of the auto-model.
 
 ## Main results
 
-* `TauCeti.autoModel_update_sub`: the change of the exponent when the configuration changes at
-  one site, for every `β`; the pair `{i, j}` enters with the weight `(β i j + β j i) / 2`.
-* `TauCeti.fullConditional_autoModel`: the full conditionals of an auto-model with symmetric
-  `β` are exponential families.
-* `TauCeti.fullConditional_autoLogistic`: the full conditionals of the auto-logistic model.
+* {forward}`TauCeti.autoModel_update_sub`: the change of the exponent when the configuration changes
+  at one site, for every $`\beta`; the pair $`\{i, j\}` enters with the weight
+  $`(\beta i j + \beta j i) / 2`.
+* {forward}`TauCeti.fullConditional_autoModel`: the full conditionals of an auto-model with
+  symmetric $`\beta` are exponential families.
+* {forward}`TauCeti.fullConditional_autoLogistic`: the full conditionals of the auto-logistic model.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236: (4.2)–(4.4), p. 200, and (4.7)–(4.8), p. 201.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010: Theorem 2.2(2),
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010: Theorem 2.2(2),
   p. 67, Corollary 2.3, p. 68, and p. 69.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics: A Concise Introduction*, CRC Press,
+* M. N. M. van Lieshout, _Theory of Spatial Statistics: A Concise Introduction_, CRC Press,
   2019: Example 3.3, p. 51.
 
-The definition and the proofs are adapted from B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), file `MSSS/Lattice/MarkovField.lean` (`autoModel`,
-`autoModel_update_sub`, `fullConditional_autoModelDensity`, `fullConditional_autoLogistic`),
-with AI assistance, recast for densities against a product of reference measures with values
-in `ℝ≥0∞`.
+The definition and the proofs are adapted from B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), file MSSS/Lattice/MarkovField.lean
+({forward (full := TauCeti.autoModel)}`autoModel`,
+{forward (full := TauCeti.autoModel_update_sub)}`autoModel_update_sub`, the source's
+full-conditional lemma for the auto-model density,
+{forward (full := TauCeti.fullConditional_autoLogistic)}`fullConditional_autoLogistic`), with AI
+assistance, recast for densities against a product of reference measures with values in
+$`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -66,9 +75,11 @@ namespace TauCeti
 
 variable {S : Type*} [Fintype S] [DecidableEq S] {E : S → Type*}
 
-/-- The exponent `∑_i (α_i B_i(x_i) + C_i(x_i)) + ½ ∑_{i ≠ j} β_{ij} B_i(x_i) B_j(x_j)` of an
-auto-model. Each unordered pair has weight `(β_{ij} + β_{ji}) / 2`; for symmetric `β`, the pair
-term is `∑_{i<j} β_{ij} B_i(x_i) B_j(x_j)` after choosing any linear order on the sites. -/
+/-- The exponent
+$`\sum_i (\alpha_i B_i(x_i) + C_i(x_i)) + \frac{1}{2} \sum_{i \ne j} \beta_{ij} B_i(x_i) B_j(x_j)`
+of an auto-model. Each unordered pair has weight $`(\beta_{ij} + \beta_{ji}) / 2`; for symmetric
+{lean}`β`, the pair term is $`\sum_{i<j} \beta_{ij} B_i(x_i) B_j(x_j)` after choosing any linear
+order on the sites. -/
 noncomputable def autoModel (α : S → ℝ) (β : S → S → ℝ) (B C : ∀ i, E i → ℝ) (x : ∀ i, E i) : ℝ :=
   ∑ i, (α i * B i (x i) + C i (x i)) +
     2⁻¹ * ∑ i, ∑ j ∈ univ.erase i, β i j * B i (x i) * B j (x j)
@@ -79,9 +90,10 @@ theorem autoModel_def (α : S → ℝ) (β : S → S → ℝ) (B C : ∀ i, E i 
       2⁻¹ * ∑ i, ∑ j ∈ univ.erase i, β i j * B i (x i) * B j (x j) :=
   (rfl)
 
-/-- **The exponent of an auto-model along one site.** Changing the configuration at the site
-`i` from `z` to `y` changes the exponent by
-`(α_i + ∑_{j ≠ i} ((β_{ij} + β_{ji}) / 2) B_j(x_j)) (B_i(y) - B_i(z)) + (C_i(y) - C_i(z))`. -/
+/-- *The exponent of an auto-model along one site.* Changing the configuration at the site {lean}`i`
+from {lean}`z` to {lean}`y` changes the exponent by
+$`(\alpha_i + \sum_{j \ne i} ((\beta_{ij} + \beta_{ji}) / 2) B_j(x_j)) (B_i(y) - B_i(z)) + (C_i(y) - C_i(z))`.
+-/
 theorem autoModel_update_sub (α : S → ℝ) (β : S → S → ℝ) (B C : ∀ i, E i → ℝ) (i : S)
     (x : ∀ i, E i) (y z : E i) :
     autoModel α β B C (Function.update x i y) - autoModel α β B C (Function.update x i z) =
@@ -106,12 +118,13 @@ theorem autoModel_update_sub (α : S → ℝ) (β : S → S → ℝ) (B C : ∀ 
 
 variable [∀ i, MeasurableSpace (E i)]
 
-/-- **The full conditionals of an auto-model** (Gaetan–Guyon, Theorem 2.2(2)). For symmetric
-`β`, the full conditional at the site `i` of the density `exp (autoModel α β B C)` is
-`exp (η_i B_i(y) + C_i(y)) / ∫ exp (η_i B_i(z) + C_i(z)) dρ_i(z)` with
-`η_i = α_i + ∑_{j ≠ i} β_{ij} B_j(x_j)`, for every reference measure `ρ i` and every
-configuration `x`. Where the site integral is `0` or `∞`, both sides are the same junk value of
-the division in `ℝ≥0∞`. -/
+/-- *The full conditionals of an auto-model* (Gaetan–Guyon, Theorem 2.2(2)). For symmetric
+{lean}`β`, the full conditional at the site {lean}`i` of the density
+$`\exp(\operatorname{autoModel}(\alpha, \beta, B, C))` is
+$`\exp(\eta_i B_i(y) + C_i(y)) / \int \exp(\eta_i B_i(z) + C_i(z)) \, d\rho_i(z)` with
+$`\eta_i = \alpha_i + \sum_{j \ne i} \beta_{ij} B_j(x_j)`, for every reference measure {lean}`ρ i`
+and every configuration {lean}`x`. Where the site integral is $`0` or $`\infty`, both sides are the
+same junk value of the division in $`\mathbb{R}\ge0\infty`. -/
 theorem fullConditional_autoModel (ρ : ∀ i, Measure (E i)) (α : S → ℝ) {β : S → S → ℝ}
     (hβ : ∀ i j, β i j = β j i) (B C : ∀ i, E i → ℝ) (i : S) (x : ∀ i, E i) (y : E i) :
     fullConditional ρ (fun x ↦ (Real.exp (autoModel α β B C x)).toNNReal) i x y =
@@ -143,10 +156,10 @@ theorem fullConditional_autoModel (ρ : ∀ i, Measure (E i)) (α : S → ℝ) {
   simp only [fullConditional_def, siteNormalizer_def, π', Function.update_self,
     ENNReal.ofNNReal_toNNReal]
 
-/-- **The auto-logistic model** (Besag, (4.7)–(4.8)). On `{0, 1}^S`, with `true` for `1`, and
-for symmetric `β`, the full conditional at `1` of the density
-`exp (∑_i α_i x_i + ∑_{i<j} β_{ij} x_i x_j)` with respect to the counting measures is
-`e^η / (1 + e^η)` with `η = α_i + ∑_{j ≠ i} β_{ij} x_j`. -/
+/-- *The auto-logistic model* (Besag, (4.7)–(4.8)). On $`\{0, 1\}^S`, with {name}`true` for $`1`,
+and for symmetric {lean}`β`, the full conditional at $`1` of the density
+$`\exp(\sum_i \alpha_i x_i + \sum_{i<j} \beta_{ij} x_i x_j)` with respect to the counting measures
+is $`e^{\eta} / (1 + e^{\eta})` with $`\eta = \alpha_i + \sum_{j \ne i} \beta_{ij} x_j`. -/
 theorem fullConditional_autoLogistic (α : S → ℝ) {β : S → S → ℝ} (hβ : ∀ i j, β i j = β j i)
     (i : S) (x : S → Bool) :
     fullConditional (E := fun _ ↦ Bool) (fun _ ↦ Measure.count)

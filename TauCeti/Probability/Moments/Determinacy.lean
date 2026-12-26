@@ -10,74 +10,84 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Analysis.Analytic.Order
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment determinacy of finite measures with finite exponential moments
 
-A finite measure on `ℝ` whose exponential moments are finite in a neighbourhood of the origin is
-determined, among finite measures that also have finite exponential moments near the origin, by
-its sequence of polynomial moments `∫ xⁿ dμ`.  This is the analytic engine behind
-completeness of polynomials in weighted `L²` spaces: the `ae_eq_zero_of_forall_moment_eq_zero`
-lemmas of `TauCeti.Probability.Moments.VanishingMoments` rest on the fact that "vanishing moments"
-pins a distribution down, which for finite measures is exactly the determinacy result proved here.
+A finite measure on $`\mathbb{R}` whose exponential moments are finite in a neighbourhood of the
+origin is determined, among finite measures that also have finite exponential moments near the
+origin, by its sequence of polynomial moments $`\int x^n \, d\mu`. This is the analytic engine
+behind completeness of polynomials in weighted $`L^2` spaces: the
+{name (scope := "TauCeti.Probability.Moments.VanishingMoments")}`TauCeti.ae_eq_zero_of_forall_moment_eq_zero`
+lemmas of {module -checked}`TauCeti.Probability.Moments.VanishingMoments` rest on the fact that
+"vanishing moments" pins a distribution down, which for finite measures is exactly the determinacy
+result proved here.
 
 The mechanism: the (complex) moment-generating function is analytic on a strip around the
-imaginary axis, and its Taylor coefficients at `0` are the moments, so matching moments force the
+imaginary axis, and its Taylor coefficients at $`0` are the moments, so matching moments force the
 two functions to agree, hence the characteristic functions agree and the measures coincide.  The
-proof stays inside Mathlib's `ProbabilityTheory.complexMGF` /
-`MeasureTheory.charFun` API:
+proof stays inside Mathlib's {name}`ProbabilityTheory.complexMGF` /
+{name}`MeasureTheory.charFun` API:
 
-* `ProbabilityTheory.analyticAt_complexMGF` and `analyticOnNhd_complexMGF` supply the analyticity
-  on the strip `{z | z.re ∈ interior (integrableExpSet id μ)}`;
-* `ProbabilityTheory.iteratedDeriv_complexMGF` identifies the `n`-th derivative at `0` with the
-  `n`-th complex moment;
-* the identity principle (`analyticOrderAt_eq_top`,
-  `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) propagates equality from `0` to the whole
-  strip, in particular to the imaginary axis;
-* `ProbabilityTheory.complexMGF_id_mul_I` turns the imaginary-axis values into `charFun`, and
-  `MeasureTheory.Measure.ext_of_charFun` concludes.
+* {name}`ProbabilityTheory.analyticAt_complexMGF` and
+  {name (full := ProbabilityTheory.analyticOnNhd_complexMGF)}`analyticOnNhd_complexMGF` supply the
+  analyticity on the strip
+  $`\{z \mid \operatorname{Re}(z) \in \operatorname{interior}(\operatorname{integrableExpSet}(\operatorname{id}, \mu))\}`;
+* {name}`ProbabilityTheory.iteratedDeriv_complexMGF` identifies the $`n`-th derivative at $`0` with
+  the $`n`-th complex moment;
+* the identity principle ({name}`analyticOrderAt_eq_top`,
+  {name}`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`) propagates equality from $`0` to the
+  whole strip, in particular to the imaginary axis;
+* {name}`ProbabilityTheory.complexMGF_id_mul_I` turns the imaginary-axis values into
+  {name}`MeasureTheory.charFun`, and {name}`MeasureTheory.Measure.ext_of_charFun` concludes.
 
 Both routes share one strip-propagation core, adapted from Mathlib's
-`ProbabilityTheory.eqOn_complexMGF_of_mgf'` (`Mathlib/Probability/Moments/ComplexMGF.lean`): it
-reuses the same analyticity strip and the same
-`convex_integrableExpSet.interior.…linear_preimage Complex.reLm |>.isPreconnected`
-identity-principle idiom.  That file's `## TODO` note ("once we know that equal `mgf` implies equal
-distributions …")
-records the determinacy fact as an open gap in Mathlib; the results here complete it for finite
-measures, both via the polynomial-moment route and directly from the moment-generating function.
+{name}`ProbabilityTheory.eqOn_complexMGF_of_mgf'`
+({module}`Mathlib.Probability.Moments.ComplexMGF`): it reuses the same analyticity strip and the
+same identity-principle idiom, getting preconnectedness of the strip from
+{name}`ProbabilityTheory.convex_integrableExpSet` via {name}`Convex.interior`,
+{name}`Convex.linear_preimage` along {name}`Complex.reLm` and {name}`Convex.isPreconnected`. That
+file's TODO section ("once we know that equal
+{name}`ProbabilityTheory.mgf` implies equal distributions …") records the determinacy fact as an
+open gap in Mathlib; the results here complete it for finite measures, both via the
+polynomial-moment route and directly from the moment-generating function.
 
-This file also records determinacy directly from the moment-generating function: a measure on `ℝ`
-with finite exponential moments near `0` is determined among finite measures by the values its
-moment-generating function takes on an arbitrarily small neighbourhood of the origin.
+This file also records determinacy directly from the moment-generating function: a measure on
+$`\mathbb{R}` with finite exponential moments near $`0` is determined among finite measures by the
+values its moment-generating function takes on an arbitrarily small neighbourhood of the origin.
 
 ## Main declarations
 
-* `TauCeti.charFun_eq_of_forall_integral_pow_eq`: matching moments (and finite exponential moments
-  near `0`) give equal characteristic functions.
-* `TauCeti.Measure.ext_of_forall_integral_pow_eq`: matching moments determine a finite measure on
-  `ℝ` with exponential moments near `0`, among such measures.
-* `TauCeti.Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp`: the same conclusion from
-  the exponential-moment hypothesis `∃ a > 0, Integrable (fun x => exp (a * |x|)) μ`,
-  which already puts `0` in the interior of the integrability strip.  This is the form the
-  completeness argument consumes: the hypothesis holds for Gaussian decay and automatically for
-  compactly supported measures.
-* `TauCeti.charFun_eq_of_mgf_eq` and `TauCeti.Measure.ext_of_mgf`: the same two conclusions from an
-  equality of moment-generating functions near `0` instead of an equality of moments.
-* `MeasureTheory.Measure.IsMomentDeterminate`: a measure on `ℝ` with finite moments that is the
-  only measure with these moments. This is the hypothesis on the limit in the method of moments.
-  `MeasureTheory.Measure.isMomentDeterminate_iff` unfolds it, and
-  `MeasureTheory.Measure.IsMomentDeterminate.isFiniteMeasure` records that such a measure is
-  finite.
-* `MeasureTheory.Measure.IsMomentDeterminate.of_integrable_exp_mul_abs` and
-  `MeasureTheory.Measure.IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`: a finite
-  exponential moment `∫ e^{a|x|} dμ` for some `a > 0`, in particular compact support, makes a
-  measure moment-determinate among *all* measures with finite moments, not only among those with
-  exponential moments. The exponential moment passes to every measure with the same moments by
-  `TauCeti.integrable_exp_mul_abs_of_integral_pow_le`.
+* {forward}`TauCeti.charFun_eq_of_forall_integral_pow_eq`: matching moments (and finite exponential
+  moments near $`0`) give equal characteristic functions.
+* {forward}`TauCeti.Measure.ext_of_forall_integral_pow_eq`: matching moments determine a finite
+  measure on $`\mathbb{R}` with exponential moments near $`0`, among such measures.
+* {forward}`TauCeti.Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp`: the same
+  conclusion from the exponential-moment hypothesis
+  $`\exists a > 0, \operatorname{Integrable}(x \mapsto \exp(a |x|), \mu)`, which already puts $`0`
+  in the interior of the integrability strip. This is the form the completeness argument consumes:
+  the hypothesis holds for Gaussian decay and automatically for compactly supported measures.
+* {forward}`TauCeti.charFun_eq_of_mgf_eq` and {forward}`TauCeti.Measure.ext_of_mgf`: the same two
+  conclusions from an equality of moment-generating functions near $`0` instead of an equality of
+  moments.
+* {forward}`MeasureTheory.Measure.IsMomentDeterminate`: a measure on $`\mathbb{R}` with finite
+  moments that is the only measure with these moments. This is the hypothesis on the limit in the
+  method of moments. {forward}`MeasureTheory.Measure.isMomentDeterminate_iff` unfolds it, and
+  {forward}`MeasureTheory.Measure.IsMomentDeterminate.isFiniteMeasure` records that such a measure
+  is finite.
+* {forward}`MeasureTheory.Measure.IsMomentDeterminate.of_integrable_exp_mul_abs` and
+  {forward}`MeasureTheory.Measure.IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`: a
+  finite exponential moment $`\int e^{a|x|} \, d\mu` for some $`a > 0`, in particular compact
+  support, makes a measure moment-determinate among _all_ measures with finite moments, not only
+  among those with exponential moments. The exponential moment passes to every measure with the same
+  moments by {name}`TauCeti.integrable_exp_mul_abs_of_integral_pow_le`.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley (1995), Theorem 30.1.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley (1995), Theorem 30.1.
 -/
 
 public section
@@ -91,8 +101,8 @@ variable {μ ν : Measure ℝ}
 
 /-! ### The shared strip-propagation core -/
 
-/-- **The identity principle on the strip shared by two measures with exponential moments near
-`0`.** Complex moment-generating functions that agree frequently near `0` agree on the whole
+/-- *The identity principle on the strip shared by two measures with exponential moments near
+$`0`.* Complex moment-generating functions that agree frequently near $`0` agree on the whole
 shared strip, in particular on the imaginary axis, where they are the characteristic functions. -/
 private theorem charFun_eq_of_frequently_complexMGF_eq
     (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ))
@@ -123,10 +133,10 @@ private theorem charFun_eq_of_frequently_complexMGF_eq
 
 /-! ### Determinacy from the moment-generating function -/
 
-/-- **Determinacy at the level of characteristic functions, from the moment-generating function.**
-Two measures on `ℝ`, one with finite exponential moments near `0` and the other finite, whose
-moment-generating functions agree on a neighbourhood of `0`, have the same characteristic
-function. -/
+/-- *Determinacy at the level of characteristic functions, from the moment-generating function.* Two
+measures on $`\mathbb{R}`, one with finite exponential moments near $`0` and the other finite, whose
+moment-generating functions agree on a neighbourhood of $`0`, have the same characteristic function.
+-/
 theorem charFun_eq_of_mgf_eq [IsFiniteMeasure ν]
     (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ)) (hmgf : mgf id μ =ᶠ[𝓝 0] mgf id ν) :
     charFun μ = charFun ν := by
@@ -158,13 +168,13 @@ theorem charFun_eq_of_mgf_eq [IsFiniteMeasure ν]
   filter_upwards [hmgf.filter_mono nhdsWithin_le_nhds] with x hx
   rw [complexMGF_ofReal, complexMGF_ofReal, hx]
 
-/-- **A finite measure on `ℝ` with finite exponential moments near `0` is determined by its
-moment-generating function near `0`.** This is the determinacy statement recorded as a `TODO` in
-Mathlib's `Mathlib/Probability/Moments/ComplexMGF.lean`.
+/-- *A finite measure on $`\mathbb{R}` with finite exponential moments near $`0` is determined by
+its moment-generating function near $`0`.* This is the determinacy statement recorded as a TODO in
+Mathlib's {module}`Mathlib.Probability.Moments.ComplexMGF`.
 
 The strip hypothesis is asked of one measure only: matching the moment-generating functions near
-`0` matches the two total masses, and forces the second measure to have the exponential moments of
-the first at every rate near `0`. -/
+$`0` matches the two total masses, and forces the second measure to have the exponential moments of
+the first at every rate near $`0`. -/
 theorem Measure.ext_of_mgf [IsFiniteMeasure ν]
     (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ)) (hmgf : mgf id μ =ᶠ[𝓝 0] mgf id ν) :
     μ = ν := by
@@ -173,9 +183,9 @@ theorem Measure.ext_of_mgf [IsFiniteMeasure ν]
 
 /-! ### Determinacy from the moments -/
 
-/-- The `n`-th derivative at `0` of the complex moment-generating function of `μ` is the `n`-th
-complex moment `↑(∫ xⁿ dμ)`.  Immediate from `iteratedDeriv_complexMGF` at `z = 0`, where the
-exponential factor is `1`. -/
+/-- The {lean}`n`-th derivative at $`0` of the complex moment-generating function of {lean}`μ` is
+the {lean}`n`-th complex moment $`\uparrow\left(\int x^n \, d\mu\right)`. Immediate from
+{name}`iteratedDeriv_complexMGF` at $`z = 0`, where the exponential factor is $`1`. -/
 private lemma iteratedDeriv_complexMGF_id_zero
     (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ)) (n : ℕ) :
     iteratedDeriv n (complexMGF id μ) 0 = ((∫ x, x ^ n ∂μ : ℝ) : ℂ) := by
@@ -189,9 +199,9 @@ private lemma iteratedDeriv_complexMGF_id_zero
   simp only [id_eq, hpow]
   exact integral_ofReal
 
-/-- **Equal polynomial moments make the moment-generating functions agree near `0`.** If both
-measures have `0` in the interior of their exponential-moment set and all moments `∫ xⁿ` agree,
-then their complex moment-generating functions coincide on a neighbourhood of `0`. -/
+/-- *Equal polynomial moments make the moment-generating functions agree near $`0`.* If both
+measures have $`0` in the interior of their exponential-moment set and all moments $`\int x^n`
+agree, then their complex moment-generating functions coincide on a neighbourhood of $`0`. -/
 private theorem complexMGF_eventuallyEq_of_forall_integral_pow_eq
     (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ))
     (hν : (0 : ℝ) ∈ interior (integrableExpSet id ν))
@@ -211,9 +221,9 @@ private theorem complexMGF_eventuallyEq_of_forall_integral_pow_eq
       (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hsub).mpr fun i _ => hiter i
   filter_upwards [analyticOrderAt_eq_top.mp hord] with z hz using sub_eq_zero.mp hz
 
-/-- **Moment determinacy at the level of characteristic functions.** If two measures on `ℝ` have
-finite exponential moments near `0` (so their complex moment-generating functions are analytic on a
-strip about the imaginary axis) and agree on every polynomial moment `∫ xⁿ`, then their
+/-- *Moment determinacy at the level of characteristic functions.* If two measures on $`\mathbb{R}`
+have finite exponential moments near $`0` (so their complex moment-generating functions are analytic
+on a strip about the imaginary axis) and agree on every polynomial moment $`\int x^n`, then their
 characteristic functions coincide. -/
 theorem charFun_eq_of_forall_integral_pow_eq (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ))
     (hν : (0 : ℝ) ∈ interior (integrableExpSet id ν)) (hmom : ∀ n, ∫ x, x ^ n ∂μ = ∫ x, x ^ n ∂ν) :
@@ -223,10 +233,10 @@ theorem charFun_eq_of_forall_integral_pow_eq (hμ : (0 : ℝ) ∈ interior (inte
   exact charFun_eq_of_frequently_complexMGF_eq hμ hν
     (hEqNear.filter_mono nhdsWithin_le_nhds).frequently
 
-/-- **Moment determinacy for finite measures on `ℝ`.** A finite measure on `ℝ` with finite
-exponential moments near `0` is determined by its polynomial moments `∫ xⁿ`, among finite measures
-that also have exponential moments near `0` (the hypothesis `hν`).  Combines
-`charFun_eq_of_forall_integral_pow_eq` with `MeasureTheory.Measure.ext_of_charFun`.
+/-- *Moment determinacy for finite measures on $`\mathbb{R}`.* A finite measure on $`\mathbb{R}`
+with finite exponential moments near $`0` is determined by its polynomial moments $`\int x^n`, among
+finite measures that also have exponential moments near $`0` (the hypothesis {lean}`hν`). Combines
+{name}`charFun_eq_of_forall_integral_pow_eq` with {name}`MeasureTheory.Measure.ext_of_charFun`.
 Finiteness follows from the exponential-moment hypothesis at zero. -/
 theorem Measure.ext_of_forall_integral_pow_eq
     (hμ : (0 : ℝ) ∈ interior (integrableExpSet id μ))
@@ -236,9 +246,10 @@ theorem Measure.ext_of_forall_integral_pow_eq
   have := zero_mem_integrableExpSet_iff.1 (interior_subset hν)
   exact Measure.ext_of_charFun (charFun_eq_of_forall_integral_pow_eq hμ hν hmom)
 
-/-- If `∫ e^{a|x|} dμ` is finite for a single `a > 0`, then `0` lies in the interior of the
-integrability set `integrableExpSet id μ`: for `|t| ≤ a` the exponential `e^{tx}` is dominated by
-`e^{a|x|}`, so the open interval `(-a, a)` is contained in `integrableExpSet id μ`. -/
+/-- If $`\int e^{a|x|} \, d\mu` is finite for a single $`a > 0`, then $`0` lies in the interior of
+the integrability set {lean}`integrableExpSet id μ`: for $`|t| \le a` the exponential $`e^{tx}` is
+dominated by $`e^{a|x|}`, so the open interval $`(-a, a)` is contained in
+{lean}`integrableExpSet id μ`. -/
 private lemma zero_mem_interior_integrableExpSet_id_of_exists_integrable_exp
     (h : ∃ a : ℝ, 0 < a ∧ Integrable (fun x => Real.exp (a * |x|)) μ) :
     (0 : ℝ) ∈ interior (integrableExpSet id μ) := by
@@ -255,11 +266,11 @@ private lemma zero_mem_interior_integrableExpSet_id_of_exists_integrable_exp
     _ = |t| * |x| := abs_mul t x
     _ ≤ a * |x| := mul_le_mul_of_nonneg_right (abs_lt.mpr ht).le (abs_nonneg x)
 
-/-- **Moment determinacy, exponential-moment form.** A finite measure on `ℝ` for which some
-exponential moment `∫ e^{a|x|} dμ` with `a > 0` is finite is determined by its polynomial moments,
-among finite measures for which such an exponential moment is also finite (the hypothesis `hν`).
-This is the form the completeness argument consumes: the hypothesis holds for Gaussian decay and
-automatically for compactly supported measures. -/
+/-- *Moment determinacy, exponential-moment form.* A finite measure on $`\mathbb{R}` for which some
+exponential moment $`\int e^{a|x|} \, d\mu` with $`a > 0` is finite is determined by its polynomial
+moments, among finite measures for which such an exponential moment is also finite (the hypothesis
+{lean}`hν`). This is the form the completeness argument consumes: the hypothesis holds for Gaussian
+decay and automatically for compactly supported measures. -/
 theorem Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp
     (hμ : ∃ a : ℝ, 0 < a ∧ Integrable (fun x => Real.exp (a * |x|)) μ)
     (hν : ∃ a : ℝ, 0 < a ∧ Integrable (fun x => Real.exp (a * |x|)) ν)
@@ -275,23 +286,24 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- A measure `μ` on `ℝ` is *moment-determinate* if all of its polynomial moments `∫ xⁿ dμ` are
-finite and `μ` is the only measure on `ℝ` with these moments: every measure `ν` with finite
-moments `∫ xⁿ dν = ∫ xⁿ dμ` is `μ`. Taking `n = 0` shows that such `ν` are finite.
+/-- A measure {lean}`μ` on $`\mathbb{R}` is _moment-determinate_ if all of its polynomial moments
+$`\int x^n \, d\mu` are finite and {lean}`μ` is the only measure on $`\mathbb{R}` with these
+moments: every measure $`\nu` with finite moments $`\int x^n \, d\nu = \int x^n \, d\mu` is
+{lean}`μ`. Taking $`n = 0` shows that such $`\nu` are finite.
 
-This is the hypothesis on the limit in the method of moments. It holds when `μ` has a finite
-exponential moment `∫ e^{a|x|} dμ` for some `a > 0`
-(`IsMomentDeterminate.of_integrable_exp_mul_abs`), in particular for compactly supported and
-Gaussian laws, and it fails for the log-normal law. -/
+This is the hypothesis on the limit in the method of moments. It holds when {lean}`μ` has a finite
+exponential moment $`\int e^{a|x|} \, d\mu` for some $`a > 0`
+({forward}`IsMomentDeterminate.of_integrable_exp_mul_abs`), in particular for compactly supported
+and Gaussian laws, and it fails for the log-normal law. -/
 structure IsMomentDeterminate (μ : Measure ℝ) : Prop where
-  /-- Every polynomial moment of `μ` is finite. -/
+  /-- Every polynomial moment of {lean}`μ` is finite. -/
   integrable_pow (n : ℕ) : Integrable (fun x : ℝ ↦ x ^ n) μ
-  /-- A measure whose polynomial moments are finite and equal to those of `μ` is `μ`. -/
+  /-- A measure whose polynomial moments are finite and equal to those of {lean}`μ` is {lean}`μ`. -/
   eq_of_forall_integral_pow_eq {ν : Measure ℝ} (hν : ∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) ν)
     (h : ∀ n : ℕ, ∫ x, x ^ n ∂ν = ∫ x, x ^ n ∂μ) : ν = μ
 
-/-- Moment determinacy unfolded: all moments of `μ` are finite, and every measure with finite
-moments equal to those of `μ` is `μ`. -/
+/-- Moment determinacy unfolded: all moments of {lean}`μ` are finite, and every measure with finite
+moments equal to those of {lean}`μ` is {lean}`μ`. -/
 theorem isMomentDeterminate_iff {μ : Measure ℝ} :
     μ.IsMomentDeterminate ↔ (∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) μ) ∧
       ∀ ν : Measure ℝ, (∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) ν) →
@@ -300,13 +312,13 @@ theorem isMomentDeterminate_iff {μ : Measure ℝ} :
 
 namespace IsMomentDeterminate
 
-/-- A moment-determinate measure is finite: its moment of order `0` is finite. -/
+/-- A moment-determinate measure is finite: its moment of order $`0` is finite. -/
 theorem isFiniteMeasure {μ : Measure ℝ} (h : μ.IsMomentDeterminate) : IsFiniteMeasure μ := by
   simpa [integrable_const_iff] using h.integrable_pow 0
 
-/-- **A finite exponential moment gives moment determinacy** (Billingsley, *Probability and
-Measure*, Theorem 30.1). If `∫ e^{a|x|} dμ` is finite for some `a > 0`, then `μ` is determined by
-its moments among all measures with finite moments. -/
+/-- *A finite exponential moment gives moment determinacy* (Billingsley, *Probability and Measure*,
+Theorem 30.1). If $`\int e^{a|x|} \, d\mu` is finite for some $`a > 0`, then {lean}`μ` is determined
+by its moments among all measures with finite moments. -/
 theorem of_integrable_exp_mul_abs {μ : Measure ℝ} {a : ℝ} (ha : 0 < a)
     (h : Integrable (fun x ↦ Real.exp (a * |x|)) μ) : μ.IsMomentDeterminate where
   integrable_pow n := by
@@ -317,7 +329,7 @@ theorem of_integrable_exp_mul_abs {μ : Measure ℝ} {a : ℝ} (ha : 0 < a)
       ⟨a, ha, TauCeti.integrable_exp_mul_abs_of_integral_pow_le h (fun n ↦ hν (2 * n))
         fun n ↦ (hmom (2 * n)).le⟩ fun n ↦ (hmom n).symm).symm
 
-/-- **Compactly supported finite measures are moment-determinate.** A finite measure on `ℝ`
+/-- *Compactly supported finite measures are moment-determinate.* A finite measure on $`\mathbb{R}`
 that is concentrated on a compact set is determined by its moments among all measures with
 finite moments. -/
 theorem of_isCompact_of_measure_compl_eq_zero {μ : Measure ℝ} [IsFiniteMeasure μ] {K : Set ℝ}

@@ -7,33 +7,36 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Marginal
 public import TauCeti.Probability.MarkovRandomField.HammersleyClifford
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block conditionals of a Markov random field
 
-For a density `π : (∀ i, E i) → ℝ≥0` against a product of reference measures `ρ i` and a finite
-set `A` of sites, the conditional density of the coordinates in `A` given the others is computed
-pointwise from the density, as for a single site:
+For a density $`\pi : (\forall i, E(i)) \to \mathbb{R}_{\ge 0}` against a product of reference
+measures $`\rho i` and a finite set $`A` of sites, the conditional density of the coordinates in
+$`A` given the others is computed pointwise from the density, as for a single site:
 
-* `TauCeti.blockNormalizer ρ π A x = ∫⁻ w, π (w on A, x off A) ∂Measure.pi (ρ on A)`;
-* `TauCeti.setConditional ρ π A x z = π (z on A, x off A) / blockNormalizer ρ π A x`,
+* $`\operatorname{blockNormalizer}(\rho, \pi, A, x) = \int^{-} \pi(w \text{ on } A, x \text{ off } A) \, d(\operatorname{Measure.pi}(\rho \text{ on } A))(w)`;
+* $`\operatorname{setConditional}(\rho, \pi, A, x, z) = \pi(z \text{ on } A, x \text{ off } A) / \operatorname{blockNormalizer}(\rho, \pi, A, x)`,
 
-both in `ℝ≥0∞`. Where the block normalizer is `0` or `∞` the block conditional is the junk value
-of the division.
+both in $`\mathbb{R}\ge0\infty`. Where the block normalizer is $`0` or $`\infty` the block
+conditional is the junk value of the division.
 
 ## Main results
 
-* `TauCeti.setConditional_smul`: block conditionals do not change when the density is multiplied
-  by a nonzero constant.
-* `TauCeti.lintegral_setConditional`: where the block normalizer is nonzero and finite, the
-  block conditional integrates to `1` over the block.
-* `TauCeti.setConditional_singleton`: the block conditional of the block `{i}` is the full
-  conditional at `i`.
-* `TauCeti.setConditional_finset_prod_eq_of_eqOn_boundary`: for a finite product of clique
-  factors, the block conditionals of `A` at `x` and at `x'` agree when `x` and `x'` agree at the
-  sites outside `A` adjacent to `A` and no factor of a clique disjoint from `A` vanishes at `x`
-  or `x'`. The set of sites may be infinite, and no normalizer needs to be nonzero or finite.
-* `TauCeti.setConditional_eq_of_eqOn_boundary`: the same for an everywhere positive Markov
+* {forward}`TauCeti.setConditional_smul`: block conditionals do not change when the density is
+  multiplied by a nonzero constant.
+* {forward}`TauCeti.lintegral_setConditional`: where the block normalizer is nonzero and finite, the
+  block conditional integrates to $`1` over the block.
+* {forward}`TauCeti.setConditional_singleton`: the block conditional of the block $`\{i\}` is the
+  full conditional at $`i`.
+* {forward}`TauCeti.setConditional_finset_prod_eq_of_eqOn_boundary`: for a finite product of clique
+  factors, the block conditionals of $`A` at $`x` and at $`x'` agree when $`x` and $`x'` agree at
+  the sites outside $`A` adjacent to $`A` and no factor of a clique disjoint from $`A` vanishes at
+  $`x` or $`x'`. The set of sites may be infinite, and no normalizer needs to be nonzero or finite.
+* {forward}`TauCeti.setConditional_eq_of_eqOn_boundary`: the same for an everywhere positive Markov
   random field with nonzero finite site normalizers on finitely many sites, by the
   Hammersley–Clifford theorem.
 
@@ -45,13 +48,15 @@ a finite positive constant comes out of a lower integral.
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236: the corollary after the proof of the
   Hammersley–Clifford theorem, p. 198.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010: Definition 2.2,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010: Definition 2.2,
   p. 65.
 
-The definition of the block conditional and the splitting of the clique product follow
-B. Braams, `lean-MSSS`, `MSSS/Lattice/MarkovField.lean` (<https://github.com/bjbraams/lean-MSSS>;
-`setConditional`, `setConditional_eq_of_eqOn_boundary`), recast for densities against a product
-of reference measures with values in `ℝ≥0∞`.
+The definition of the block conditional and the splitting of the clique product follow B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS), MSSS/Lattice/MarkovField.lean
+({url}`https://github.com/bjbraams/lean-MSSS`;
+{forward (full := TauCeti.setConditional)}`setConditional`,
+{forward (full := TauCeti.setConditional_eq_of_eqOn_boundary)}`setConditional_eq_of_eqOn_boundary`),
+recast for densities against a product of reference measures with values in $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -65,15 +70,18 @@ namespace TauCeti
 
 variable {S : Type*} [DecidableEq S] {E : S → Type*} [∀ i, MeasurableSpace (E i)]
 
-/-- The normalizer `∫ π(w on A, x off A) d(⨂_{j ∈ A} ρ_j)(w)` of the conditional density of the
-coordinates in `A` given the others; it does not depend on the coordinates of `x` in `A`. -/
+/-- The normalizer
+$`\int \pi(w \text{ on } A, x \text{ off } A) \, d\Big(\bigotimes_{j \in A} \rho_j\Big)(w)` of the
+conditional density of the coordinates in {lean}`A` given the others; it does not depend on the
+coordinates of {lean}`x` in {lean}`A`. -/
 def blockNormalizer (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0)
     (A : Finset S) (x : ∀ i, E i) : ℝ≥0∞ :=
   ∫⁻ w, (π fun j ↦ if h : j ∈ A then w ⟨j, h⟩ else x j : ℝ≥0∞) ∂Measure.pi fun j : A ↦ ρ j
 
-/-- The conditional density `π_A(z_A ∣ x_{S ∖ A}) = π(z on A, x off A) / blockNormalizer ρ π A x`
-of the block `A`, with respect to the product of the `ρ j`, `j ∈ A`. Where the block normalizer
-is `0` or `∞` it is the junk value of the division in `ℝ≥0∞`. -/
+/-- The conditional density
+$`\pi_A(z_A \mid x_{S \setminus A}) = \pi(z \text{ on } A, x \text{ off } A) / \operatorname{blockNormalizer}(\rho, \pi, A, x)`
+of the block {lean}`A`, with respect to the product of the $`\rho j`, $`j \in A`. Where the block
+normalizer is $`0` or $`\infty` it is the junk value of the division in $`\mathbb{R}\ge0\infty`. -/
 def setConditional (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0)
     (A : Finset S) (x z : ∀ i, E i) : ℝ≥0∞ :=
   π (fun j ↦ if j ∈ A then z j else x j) / blockNormalizer ρ π A x
@@ -81,14 +89,14 @@ def setConditional (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0)
 variable {ρ : ∀ i, Measure (E i)} {π π' : (∀ i, E i) → ℝ≥0}
   {A : Finset S} {x x' : ∀ i, E i}
 
-/-- The block normalizer is the lower integral of the density over the coordinates in `A`. -/
+/-- The block normalizer is the lower integral of the density over the coordinates in {lean}`A`. -/
 theorem blockNormalizer_def (ρ : ∀ i, Measure (E i))
     (π : (∀ i, E i) → ℝ≥0) (A : Finset S) (x : ∀ i, E i) :
     blockNormalizer ρ π A x =
       ∫⁻ w, (π fun j ↦ if h : j ∈ A then w ⟨j, h⟩ else x j : ℝ≥0∞) ∂Measure.pi fun j : A ↦ ρ j :=
   (rfl)
 
-/-- The block normalizer is the marginal integral over the coordinates in `A`. -/
+/-- The block normalizer is the marginal integral over the coordinates in {lean}`A`. -/
 theorem blockNormalizer_eq_lmarginal :
     blockNormalizer ρ π A x = (∫⋯∫⁻_A, (fun y ↦ (π y : ℝ≥0∞)) ∂ρ) x :=
   (rfl)
@@ -100,7 +108,7 @@ theorem setConditional_def (ρ : ∀ i, Measure (E i))
       π (fun j ↦ if j ∈ A then z j else x j) / blockNormalizer ρ π A x :=
   (rfl)
 
-/-- Densities agreeing on two fibres over the block `A` have equal block normalizers on those
+/-- Densities agreeing on two fibres over the block {lean}`A` have equal block normalizers on those
 fibres. -/
 theorem blockNormalizer_congr
     (h : ∀ w : ∀ j : A, E j, π (fun j ↦ if h : j ∈ A then w ⟨j, h⟩ else x j) =
@@ -108,7 +116,7 @@ theorem blockNormalizer_congr
     blockNormalizer ρ π A x = blockNormalizer ρ π' A x' := by
   simp only [blockNormalizer_def, h]
 
-/-- Densities agreeing on two fibres over the block `A` have equal block conditionals on those
+/-- Densities agreeing on two fibres over the block {lean}`A` have equal block conditionals on those
 fibres, including at zero or infinite block normalizers. -/
 theorem setConditional_congr
     (h : ∀ w : ∀ j : A, E j, π (fun j ↦ if h : j ∈ A then w ⟨j, h⟩ else x j) =
@@ -152,7 +160,7 @@ theorem setConditional_smul {c : ℝ≥0} (hc : c ≠ 0) :
     ENNReal.coe_mul]
   exact ENNReal.mul_div_mul_left _ _ (ENNReal.coe_ne_zero.mpr hc) ENNReal.coe_ne_top
 
-/-- The block normalizer of the block `{i}` is the site normalizer at `i`. -/
+/-- The block normalizer of the block $`\{i\}` is the site normalizer at {lean}`i`. -/
 @[simp]
 theorem blockNormalizer_singleton (ρ : ∀ i, Measure (E i))
     (π : (∀ i, E i) → ℝ≥0) (i : S) (x : ∀ i, E i) :
@@ -160,7 +168,7 @@ theorem blockNormalizer_singleton (ρ : ∀ i, Measure (E i))
   rw [blockNormalizer_eq_lmarginal, siteNormalizer_def]
   exact congrFun (lmarginal_singleton (μ := ρ) (fun y ↦ (π y : ℝ≥0∞)) i) x
 
-/-- The block conditional of the block `{i}` is the full conditional at `i`. -/
+/-- The block conditional of the block $`\{i\}` is the full conditional at {lean}`i`. -/
 @[simp]
 theorem setConditional_singleton (ρ : ∀ i, Measure (E i))
     (π : (∀ i, E i) → ℝ≥0) (i : S) (x z : ∀ i, E i) :
@@ -170,7 +178,7 @@ theorem setConditional_singleton (ρ : ∀ i, Measure (E i))
   exact congrArg (fun y ↦ (π y : ℝ≥0∞) / siteNormalizer ρ π i x)
     (piecewise_singleton z x i)
 
-/-- Where the block normalizer is nonzero and finite, the block conditional integrates to `1`
+/-- Where the block normalizer is nonzero and finite, the block conditional integrates to $`1`
 over the coordinates in the block. -/
 theorem lintegral_setConditional (h0 : blockNormalizer ρ π A x ≠ 0)
     (htop : blockNormalizer ρ π A x ≠ ∞) :
@@ -187,11 +195,11 @@ theorem lintegral_setConditional (h0 : blockNormalizer ρ π A x ≠ 0)
   exact congrArg (fun v ↦ (π (Function.updateFinset x A v) : ℝ≥0∞))
     (Function.restrict_updateFinset x w)
 
-/-- **Block form of the Markov property for a clique factorization.** Let `π` be a finite product
-of functions `ψ_C` of the coordinates in cliques `C` of `G`. If `x` and `x'` agree at the sites
-outside `A` adjacent to `A`, and no factor of a clique disjoint from `A` vanishes at `x` or at
-`x'`, the block conditionals of `A` at `x` and at `x'` agree, also where the block normalizer is
-zero or infinite. -/
+/-- *Block form of the Markov property for a clique factorization.* Let $`\pi` be a finite product
+of functions $`\psi_C` of the coordinates in cliques $`C` of {lean}`G`. If {lean}`x` and {lean}`x'`
+agree at the sites outside {lean}`A` adjacent to {lean}`A`, and no factor of a clique disjoint from
+{lean}`A` vanishes at {lean}`x` or at {lean}`x'`, the block conditionals of {lean}`A` at {lean}`x`
+and at {lean}`x'` agree, also where the block normalizer is zero or infinite. -/
 theorem setConditional_finset_prod_eq_of_eqOn_boundary (ρ : ∀ i, Measure (E i))
     (G : SimpleGraph S) (Q : Finset (Finset S)) (ψ : Finset S → (∀ i, E i) → ℝ≥0)
     (hQ : ∀ C ∈ Q, G.IsClique (C : Set S)) (hψ : ∀ C ∈ Q, DependsOn (ψ C) (C : Set S))
@@ -225,11 +233,11 @@ theorem setConditional_finset_prod_eq_of_eqOn_boundary (ρ : ∀ i, Measure (E i
   · rw [dite_eq_right hjA, dite_eq_right hjA]
     exact h j hjA ⟨i, hiA, hQ C hCQ (mem_coe.2 hiC) hj fun hij ↦ hjA (hij ▸ hiA)⟩
 
-/-- **Block form of the Markov property.** For an everywhere positive Markov random field with
-nonzero finite site normalizers on finitely many sites, the conditional density of a block `A`
-given the rest depends only on the coordinates at the sites outside `A` adjacent to `A`: if `x`
-and `x'` agree there, the block conditionals at `x` and at `x'` agree, also where the block
-normalizer is infinite. -/
+/-- *Block form of the Markov property.* For an everywhere positive Markov random field with nonzero
+finite site normalizers on finitely many sites, the conditional density of a block {lean}`A` given
+the rest depends only on the coordinates at the sites outside {lean}`A` adjacent to {lean}`A`: if
+{lean}`x` and {lean}`x'` agree there, the block conditionals at {lean}`x` and at {lean}`x'` agree,
+also where the block normalizer is infinite. -/
 theorem setConditional_eq_of_eqOn_boundary [Finite S] (ρ : ∀ i, Measure (E i))
     (G : SimpleGraph S) {π : (∀ i, E i) → ℝ≥0} (hπ : ∀ x, π x ≠ 0)
     (hZ : ∀ i x, siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞)

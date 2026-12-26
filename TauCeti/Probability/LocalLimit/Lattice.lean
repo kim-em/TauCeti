@@ -21,67 +21,74 @@ import TauCeti.Probability.Independence.IntInversion
 import TauCeti.Probability.LocalLimit.Analytic
 import TauCeti.Probability.LocalLimit.CharFun
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gnedenko's local limit theorem for integer laws
 
-Let `X 0, X 1, …` be independent identically distributed integer random variables whose common
-law has maximal span one, with mean `m` and variance `σ²` (positive when finite, since such a law
-is not a point mass), and let
-`Sₙ = X 0 + ⋯ + X (n - 1)`. Then the local probabilities of `Sₙ` are uniformly close to the normal
-density: uniformly in the integer `k`,
+Let $`X 0, X 1, \ldots` be independent identically distributed integer random variables whose common
+law has maximal span one, with mean $`m` and variance $`\sigma^2` (positive when finite, since such
+a law is not a point mass), and let $`S_n = X 0 + \cdots + X (n - 1)`. Then the local probabilities
+of $`S_n` are uniformly close to the normal density: uniformly in the integer $`k`,
 
-`√n · P(Sₙ = k) - (2πσ²)^(-1/2) exp (-(k - n m)² / (2 n σ²)) → 0`.
+$`\sqrt{n} \cdot P(S_n = k) - (2\pi\sigma^2)^{-1/2} \exp(-(k - n m)^2 / (2 n \sigma^2)) \to 0`.
 
-The central limit theorem only compares the distribution functions of `(Sₙ - n m) / √n` with the
-normal one; the local theorem compares individual probabilities, at the scale `1 / √n` of the
-spacing of the lattice `(ℤ - n m) / √n`. The span hypothesis cannot be dropped: a law carried by
-a coset `b + hℤ` with `h ≥ 2` puts no mass on most integers. For a square integrable law it is
-exactly what the theorem needs: the uniform approximation of `√n · P(Sₙ = k)` by the normal density
-holds if and only if the law has maximal span one.
+The central limit theorem only compares the distribution functions of $`(S_n - n m) / \sqrt{n}` with
+the normal one; the local theorem compares individual probabilities, at the scale $`1 / \sqrt{n}` of
+the spacing of the lattice $`(\mathbb{Z} - n m) / \sqrt{n}`. The span hypothesis cannot be dropped:
+a law carried by a coset $`b + h\mathbb{Z}` with $`h \ge 2` puts no mass on most integers. For a
+square integrable law it is exactly what the theorem needs: the uniform approximation of
+$`\sqrt{n} \cdot P(S_n = k)` by the normal density holds if and only if the law has maximal span
+one.
 
 ## Proof
 
-Consider first a finite second moment. Write `φ` for the characteristic function of `X 0` on the
-line and `χ(t) = exp (-i t m) φ(t)` for that of `X 0 - m`. Inversion on the integers and the
-substitution `t = u / √n` give, with `x = (k - n m) / √n`,
+Consider first a finite second moment. Write $`\varphi` for the characteristic function of $`X(0)`
+on the line and $`\chi(t) = \exp(-i t m) \varphi(t)` for that of $`X(0) - m`. Inversion on the
+integers and the substitution $`t = u / \sqrt{n}` give, with $`x = (k - n m) / \sqrt{n}`,
 
-`√n · P(Sₙ = k) = (2π)⁻¹ ∫_{|u| ≤ π√n} exp (-i u x) χ(u / √n)ⁿ du`,
+$`\sqrt{n} \cdot P(S_n = k) = (2\pi)^{-1} \int_{|u| \le \pi\sqrt{n}} \exp(-i u x) \chi(u / \sqrt{n})^n \, du`,
 
-and Fourier inversion for the Gaussian writes the normal density at `x` as
-`(2π)⁻¹ ∫ exp (-i u x) exp (-σ² u² / 2) du`. The difference is therefore bounded, independently
-of `k`, by `(2π)⁻¹ ∫ |1_{|u| ≤ π√n} χ(u / √n)ⁿ - exp (-σ² u² / 2)| du`, and this integral tends
-to `0`:
+and Fourier inversion for the Gaussian writes the normal density at $`x` as
+$`(2\pi)^{-1} \int \exp(-i u x) \exp(-\sigma^2 u^2 / 2) \, du`. The difference is therefore bounded,
+independently of $`k`, by
+$`(2\pi)^{-1} \int \left|1_{|u| \le \pi\sqrt{n}} \chi(u / \sqrt{n})^n - \exp(-\sigma^2 u^2 / 2)\right| du`,
+and this integral tends to $`0`:
 
-* on the window `|u| ≤ δ √n` the integrand tends to `0` pointwise, by the central limit theorem
-  for characteristic functions, and is dominated by `exp (-σ² u² / 4) + exp (-σ² u² / 2)`, by the
-  bound `|χ(v)| ≤ exp (-σ² v² / 4)` for small `|v|` that comes from the Taylor expansion of `χ`;
-* on `δ √n < |u| ≤ π √n` the span hypothesis bounds `|χ|` by some `η < 1`, so this piece is at
-  most `2π √n ηⁿ` plus a Gaussian tail.
+* on the window $`|u| \le \delta \sqrt{n}` the integrand tends to $`0` pointwise, by the central
+  limit theorem for characteristic functions, and is dominated by
+  $`\exp(-\sigma^2(u^2) / 4) + \exp(-\sigma^2(u^2) / 2)`, by the bound
+  $`|\chi(v)| \le \exp (-\sigma^2 v^2 / 4)` for small $`|v|` that comes from the Taylor expansion of
+  $`\chi`;
+* on $`\delta \sqrt{n} < |u| \le \pi \sqrt{n}` the span hypothesis bounds $`|\chi|` by some
+  $`\eta < 1`, so this piece is at most $`2\pi \sqrt{n} \eta^n` plus a Gaussian tail.
 
-No moment hypothesis is needed. If `X 0` is not square integrable, its variance is `0` by
-Mathlib's convention, the normal density with variance `0` is the zero function, and the theorem
-says that `√n · P(Sₙ = k) → 0` uniformly in `k`. Inversion gives
-`√n · P(Sₙ = k) ≤ (2π)⁻¹ √n ∫_{-π}^{π} |φ(t)|ⁿ dt`. With an infinite second moment,
-`(1 - |φ(t)|²) / t² → ∞` as `t → 0`, so for every `M` there is `δ > 0` with
-`|φ(t)|ⁿ ≤ exp (-n M t² / 2)` for `|t| < δ`, while `|φ| ≤ η < 1` on `δ ≤ |t| ≤ π`. Hence the
-bound is at most `(2π)⁻¹ √(2π / M) + √n ηⁿ`, which is eventually as small as we like.
+No moment hypothesis is needed. If $`X(0)` is not square integrable, its variance is $`0` by
+Mathlib's convention, the normal density with variance $`0` is the zero function, and the theorem
+says that $`\sqrt{n} \cdot P(S_n = k) \to 0` uniformly in $`k`. Inversion gives
+$`\sqrt{n} \cdot P(S_n = k) \le (2\pi)^{-1} \sqrt{n} \int_{-\pi}^{\pi} |\varphi(t)|^n \, dt`. With
+an infinite second moment, $`(1 - |\varphi(t)|^2) / t^2 \to \infty` as $`t \to 0`, so for every $`M`
+there is $`\delta > 0` with $`|\varphi(t)|^n \le \exp(-n M t^2 / 2)` for $`|t| < \delta`, while
+$`|\varphi| \le \eta < 1` on $`\delta \le |t| \le \pi`. Hence the bound is at most
+$`(2\pi)^{-1} \sqrt{2\pi / M} + \sqrt{n} \eta^n`, which is eventually as small as we like.
 
 ## Main results
 
-* `TauCeti.Probability.localLimit_lattice`: Gnedenko's local limit theorem for independent
+* {forward}`TauCeti.Probability.localLimit_lattice`: Gnedenko's local limit theorem for independent
   identically distributed integer summands of maximal span one.
-* `TauCeti.Probability.localLimit_lattice_of_memLp`: its case of a finite second moment.
-* `TauCeti.Probability.localLimit_lattice_of_not_memLp`: its case of an infinite second moment,
-  `√n · P(Sₙ = k) → 0` uniformly in `k`.
-* `TauCeti.Probability.hasMaximalSpanOne_of_localLimit_lattice`: conversely, for identically
-  distributed square integrable integer summands, the conclusion of the theorem forces maximal
-  span one.
+* {forward}`TauCeti.Probability.localLimit_lattice_of_memLp`: its case of a finite second moment.
+* {forward}`TauCeti.Probability.localLimit_lattice_of_not_memLp`: its case of an infinite second
+  moment, $`\sqrt{n} \cdot P(S_n = k) \to 0` uniformly in $`k`.
+* {forward}`TauCeti.Probability.hasMaximalSpanOne_of_localLimit_lattice`: conversely, for
+  identically distributed square integrable integer summands, the conclusion of the theorem forces
+  maximal span one.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Theorem 3.5.3 (p. 162) and its
-  proof (pp. 163–164), in the case of span `1` and a finite second moment.
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Theorem 3.5.3 (p. 162) and its
+  proof (pp. 163–164), in the case of span $`1` and a finite second moment.
 * B. V. Gnedenko and A. N. Kolmogorov, *Limit Distributions for Sums of Independent Random
   Variables*, 1954.
 -/
@@ -97,9 +104,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- Inversion on the integers after the substitution `t = u / √n`: if the characteristic function
-of `X 0` is `exp (i t m) χ(t)`, then
-`√n · P(Sₙ = k) = (2π)⁻¹ ∫_{-π√n}^{π√n} exp (-i u x) χ(u / √n)ⁿ du` with `x = (k - n m) / √n`. -/
+/-- Inversion on the integers after the substitution $`t = u / \sqrt{n}`: if the characteristic
+function of {lean}`X 0` is $`\exp(i t m) \chi(t)`, then
+$`\sqrt{n} \cdot P(S_n = k) = (2\pi)^{-1} \int_{-\pi\sqrt{n}}^{\pi\sqrt{n}} \exp(-i u x) \chi(u / \sqrt{n})^n \, du`
+with $`x = (k - n m) / \sqrt{n}`. -/
 private theorem sqrt_mul_measureReal_sum_eq_integral [IsFiniteMeasure P] {X : ℕ → Ω → ℤ}
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {m : ℝ} {χ : ℝ → ℂ}
     (hφ : ∀ t, charFun ((P.map (X 0)).map (Int.cast : ℤ → ℝ)) t = cexp (t * m * I) * χ t)
@@ -128,8 +136,9 @@ private theorem sqrt_mul_measureReal_sum_eq_integral [IsFiniteMeasure P] {X : �
   rw [hint, hsub, hφn, real_smul]
   ring
 
-/-- The error of the local approximation at `k` is bounded, independently of `k`, by
-`(2π)⁻¹ ∫ ‖1_{|u| ≤ π√n} χ(u / √n)ⁿ - charFun (gaussianReal 0 v) u‖ du`. -/
+/-- The error of the local approximation at {lean}`k` is bounded, independently of {lean}`k`, by
+$`(2\pi)^{-1} \int \left\|1_{|u| \le \pi\sqrt{n}} \chi(u / \sqrt{n})^n - \operatorname{charFun}(\operatorname{gaussianReal}(0, v))(u)\right\| du`.
+-/
 private theorem abs_sqrt_mul_measureReal_sum_sub_gaussianPDFReal_le [IsFiniteMeasure P]
     {X : ℕ → Ω → ℤ} (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P)
     {m : ℝ} {χ : ℝ → ℂ} (hχ : Continuous χ)
@@ -160,11 +169,13 @@ private theorem abs_sqrt_mul_measureReal_sum_sub_gaussianPDFReal_le [IsFiniteMea
   simp only [Set.indicator_mul_right _ (fun u : ℝ ↦ cexp (-(u * x * I))), ← mul_sub, norm_mul]
   simp [Complex.norm_exp]
 
-/-- **Gnedenko's local limit theorem for integer laws with a finite variance.** Let `X 0, X 1, …`
-be independent, identically distributed and integer valued, with the law of `X 0` of maximal span
-one and `X 0` square integrable, of mean `m` and variance `σ²`. Then, uniformly in `k : ℤ`,
-`√n · P(X 0 + ⋯ + X (n - 1) = k) - (2πσ²)^(-1/2) exp (-(k - n m)² / (2 n σ²)) → 0`; the second
-term is the normal density with mean `0` and variance `σ²` at `(k - n m) / √n`. -/
+/-- *Gnedenko's local limit theorem for integer laws with a finite variance.* Let
+$`X 0, X 1, \ldots` be independent, identically distributed and integer valued, with the law of
+{lean}`X 0` of maximal span one and {lean}`X 0` square integrable, of mean $`m` and variance
+$`\sigma^2`. Then, uniformly in $`k : \mathbb{Z}`,
+$`\sqrt{n} \cdot P(X(0) + \cdots + X(n - 1) = k) - (2\pi\sigma^2)^{-1/2} \exp(-(k - n m)^2 / (2 n \sigma^2)) \to 0`;
+the second term is the normal density with mean $`0` and variance $`\sigma^2` at
+$`(k - n m) / \sqrt{n}`. -/
 theorem localLimit_lattice_of_memLp [IsProbabilityMeasure P] (X : ℕ → Ω → ℤ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P)
     (hspan : (P.map (X 0)).HasMaximalSpanOne) (hX : MemLp (fun ω ↦ (X 0 ω : ℝ)) 2 P) :
@@ -214,10 +225,10 @@ theorem localLimit_lattice_of_memLp [IsProbabilityMeasure P] (X : ℕ → Ω →
     eventually_ne_atTop 0] with n hn hn₀ k
   exact (abs_sqrt_mul_measureReal_sum_sub_gaussianPDFReal_le hindep hident hχ hφ hv hn₀ k).trans hn
 
-/-- **Gnedenko's local limit theorem for integer laws with an infinite second moment.** Let
-`X 0, X 1, …` be independent, identically distributed and integer valued, with the law of `X 0` of
-maximal span one and `X 0` not square integrable. Then `√n · P(X 0 + ⋯ + X (n - 1) = k) → 0`
-uniformly in `k : ℤ`. -/
+/-- *Gnedenko's local limit theorem for integer laws with an infinite second moment.* Let
+$`X 0, X 1, \ldots` be independent, identically distributed and integer valued, with the law of
+{lean}`X 0` of maximal span one and {lean}`X 0` not square integrable. Then
+$`\sqrt{n} \cdot P(X 0 + \cdots + X (n - 1) = k) \to 0` uniformly in $`k : \mathbb{Z}`. -/
 theorem localLimit_lattice_of_not_memLp [IsProbabilityMeasure P] (X : ℕ → Ω → ℤ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P)
     (hspan : (P.map (X 0)).HasMaximalSpanOne) (hX : ¬MemLp (fun ω ↦ (X 0 ω : ℝ)) 2 P) :
@@ -253,13 +264,14 @@ theorem localLimit_lattice_of_not_memLp [IsProbabilityMeasure P] (X : ℕ → Ω
         rw [inv_two_pi_mul_sqrt_mul_sqrt_eq hε hn]
         linarith
 
-/-- **Gnedenko's local limit theorem for integer laws.** Let `X 0, X 1, …` be independent,
-identically distributed and integer valued, with the law of `X 0` of maximal span one, mean `m`
-and variance `σ²`. Then, uniformly in `k : ℤ`,
-`√n · P(X 0 + ⋯ + X (n - 1) = k) - (2πσ²)^(-1/2) exp (-(k - n m)² / (2 n σ²)) → 0`; the second
-term is the normal density with mean `0` and variance `σ²` at `(k - n m) / √n`. No moment is
-assumed: if `X 0` is not square integrable, then `σ² = 0` by convention, the normal term is `0`,
-and the statement says that `√n · P(X 0 + ⋯ + X (n - 1) = k) → 0` uniformly in `k`. -/
+/-- *Gnedenko's local limit theorem for integer laws.* Let $`X 0, X 1, \ldots` be independent,
+identically distributed and integer valued, with the law of {lean}`X 0` of maximal span one, mean
+$`m` and variance $`\sigma^2`. Then, uniformly in $`k : \mathbb{Z}`,
+$`\sqrt{n} \cdot P(X(0) + \cdots + X(n - 1) = k) - (2\pi\sigma^2)^{-1/2} \exp(-(k - n m)^2 / (2 n \sigma^2)) \to 0`;
+the second term is the normal density with mean $`0` and variance $`\sigma^2` at
+$`(k - n m) / \sqrt{n}`. No moment is assumed: if {lean}`X 0` is not square integrable, then
+$`\sigma^2 = 0` by convention, the normal term is $`0`, and the statement says that
+$`\sqrt{n} \cdot P(X 0 + \cdots + X (n - 1) = k) \to 0` uniformly in $`k`. -/
 theorem localLimit_lattice [IsProbabilityMeasure P] (X : ℕ → Ω → ℤ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P)
     (hspan : (P.map (X 0)).HasMaximalSpanOne) :
@@ -279,8 +291,8 @@ theorem localLimit_lattice [IsProbabilityMeasure P] (X : ℕ → Ω → ℤ)
 
 /-! ### The span hypothesis is necessary -/
 
-/-- If the law of `X 0` is carried by the coset `b + hℤ`, then `Sₙ` lies in `n b + hℤ` almost
-surely, so `P(Sₙ = k) = 0` for every `k` outside it. -/
+/-- If the law of {lean}`X 0` is carried by the coset $`b + h\mathbb{Z}`, then $`S_n` lies in
+$`n b + h\mathbb{Z}` almost surely, so $`P(S_n = k) = 0` for every {lean}`k` outside it. -/
 private theorem measureReal_sum_eq_zero_of_not_dvd {X : ℕ → Ω → ℤ}
     (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {b k : ℤ} {h n : ℕ}
     (hb : P.map (X 0) {k : ℤ | ¬ (h : ℤ) ∣ k - b} = 0) (hk : ¬ (h : ℤ) ∣ k - n * b) :
@@ -293,8 +305,8 @@ private theorem measureReal_sum_eq_zero_of_not_dvd {X : ℕ → Ω → ℤ}
     simp [Finset.sum_sub_distrib]]
   exact Finset.dvd_sum fun i _ ↦ hω' i
 
-/-- If `X 0` is square integrable with variance `0`, then it is almost surely a constant `c`, and
-`Sₙ = n c` almost surely. -/
+/-- If {lean}`X 0` is square integrable with variance $`0`, then it is almost surely a constant
+$`c`, and $`S_n = n c` almost surely. -/
 private theorem exists_measureReal_sum_eq_one_of_variance_eq_zero [IsProbabilityMeasure P]
     {X : ℕ → Ω → ℤ} (hident : ∀ i, IdentDistrib (X i) (X 0) P P)
     (hX : MemLp (fun ω ↦ (X 0 ω : ℝ)) 2 P) (hV : Var[fun ω ↦ (X 0 ω : ℝ); P] = 0) :
@@ -308,11 +320,11 @@ private theorem exists_measureReal_sum_eq_one_of_variance_eq_zero [IsProbability
   rw [Set.mem_ofPred_eq]
   exact fun hall ↦ hω (by simp [hall])
 
-/-- **The span hypothesis of the lattice local limit theorem is necessary.** Let `X 0, X 1, …` be
-identically distributed, integer valued and square integrable, with mean `m` and variance `σ²`.
-If, uniformly in `k : ℤ`,
-`√n · P(X 0 + ⋯ + X (n - 1) = k) - (2πσ²)^(-1/2) exp (-(k - n m)² / (2 n σ²)) → 0`,
-then the law of `X 0` has maximal span one. Independence is not needed. -/
+/-- *The span hypothesis of the lattice local limit theorem is necessary.* Let $`X 0, X 1, \ldots`
+be identically distributed, integer valued and square integrable, with mean $`m` and variance
+$`\sigma^2`. If, uniformly in $`k : \mathbb{Z}`,
+$`\sqrt{n} \cdot P(X(0) + \cdots + X(n - 1) = k) - (2\pi\sigma^2)^{-1/2} \exp(-(k - n m)^2 / (2 n \sigma^2)) \to 0`,
+then the law of {lean}`X 0` has maximal span one. Independence is not needed. -/
 theorem hasMaximalSpanOne_of_localLimit_lattice [IsProbabilityMeasure P] (X : ℕ → Ω → ℤ)
     (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (hX : MemLp (fun ω ↦ (X 0 ω : ℝ)) 2 P)
     (hlim : ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ k : ℤ,

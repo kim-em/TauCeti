@@ -16,50 +16,55 @@ import TauCeti.LinearAlgebra.Matrix.Stochastic
 import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
 import TauCeti.Probability.MarkovChain.FundamentalMatrix
 import TauCeti.Probability.MarkovChain.RelaxationTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spectral radius of `P - Π` and the Gelfand limit of the mixing distance
+# The spectral radius of $`P - \Pi` and the Gelfand limit of the mixing distance
 
-Let `κ` be a Markov kernel on a finite state space with transition matrix `P`, and let `π` be a
-probability measure with stationary matrix `Π`, every row of which is the mass vector of `π`.
-Write `λ⋆ = 1 - γ⋆` for the largest modulus of a complex eigenvalue of `P` other than `1`
-(`ProbabilityTheory.Kernel.absSpectralGap`).
+Let $`\kappa` be a Markov kernel on a finite state space with transition matrix $`P`, and let $`\pi`
+be a probability measure with stationary matrix $`\Pi`, every row of which is the mass vector of
+$`\pi`. Write $`\lambda_\star = 1 - \gamma_\star` for the largest modulus of a complex eigenvalue of
+$`P` other than $`1` ({name}`ProbabilityTheory.Kernel.absSpectralGap`).
 
-If `κ` is irreducible, the complex eigenvalues of `P - Π` are `0` together with the eigenvalues of
-`P` other than `1`, for every probability measure `π`, invariant or not. Since `P` fixes the
-constant function `1` and `Π` is the rank-one matrix `1 mᵀ`, where `m` is the mass vector of `π`,
-the characteristic polynomials satisfy `(X - 1) χ_{P - Π} = X χ_P` (Brauer's theorem, a case of
-the rank-one identity `Matrix.charpoly_add_vecMulVec_of_mulVec_eq_smul`). So `0` is an eigenvalue
-of `P - Π`, and `P - Π` and `P` have the same eigenvalues outside `{0, 1}`. The value `1` is
-excluded because `1 - P + Π` is invertible
-(`ProbabilityTheory.Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`). Hence the
-spectral radius of `P - Π` is `λ⋆`.
+If $`\kappa` is irreducible, the complex eigenvalues of $`P - \Pi` are $`0` together with the
+eigenvalues of $`P` other than $`1`, for every probability measure $`\pi`, invariant or not. Since
+$`P` fixes the constant function $`1` and $`\Pi` is the rank-one matrix $`1 m^T`, where $`m` is the
+mass vector of $`\pi`, the characteristic polynomials satisfy $`(X - 1) \chi_{P - \Pi} = X \chi_P`
+(Brauer's theorem, a case of the rank-one identity
+{name}`Matrix.charpoly_add_vecMulVec_of_mulVec_eq_smul`). So $`0` is an eigenvalue of $`P - \Pi`,
+and $`P - \Pi` and $`P` have the same eigenvalues outside $`\{0, 1\}`. The value $`1` is excluded
+because $`1 - P + \Pi` is invertible
+({name}`ProbabilityTheory.Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`). Hence the
+spectral radius of $`P - \Pi` is $`\lambda_\star`.
 
-The distance to `π` is half the `L∞` operator norm (the largest absolute row sum) of
-`P ^ t - Π`, which for `t ≥ 1` is `(P - Π) ^ t` when `π` is invariant. Gelfand's formula then
-shows that `d(t) ^ (1 / t)` tends to the spectral radius of `P - Π`, that is to `λ⋆`. The lower
-half of this limit is also the elementary bound `λ⋆ ^ t ≤ 2 d(t)` for `t ≠ 0`
-(`ProbabilityTheory.Kernel.Invariant.one_sub_absSpectralGap_pow_le_two_mul_tvToStationary`).
+The distance to $`\pi` is half the $`L^\infty` operator norm (the largest absolute row sum) of
+$`P^t - \Pi`, which for $`t \ge 1` is $`(P - \Pi)^t` when $`\pi` is invariant. Gelfand's formula
+then shows that $`d(t)^{1 / t}` tends to the spectral radius of $`P - \Pi`, that is to
+$`\lambda_\star`. The lower half of this limit is also the elementary bound
+$`\lambda_\star^t \le 2 d(t)` for $`t \ne 0`
+({name}`ProbabilityTheory.Kernel.Invariant.one_sub_absSpectralGap_pow_le_two_mul_tvToStationary`).
 
-Irreducibility cannot be dropped: for the identity kernel on two states and the uniform law `π`,
-`λ⋆ = 0` while `d(t) = 1 / 2` for every `t`
-(`TauCeti.Examples.GelfandLimit.not_tendsto_tvToStationary_rpow`).
+Irreducibility cannot be dropped: for the identity kernel on two states and the uniform law $`\pi`,
+$`\lambda_\star = 0` while $`d(t) = 1 / 2` for every $`t`
+({name (scope := "TauCeti.Examples.Probability.MarkovChain.SpectralRadius")}`TauCeti.Examples.GelfandLimit.not_tendsto_tvToStationary_rpow`).
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.spectrum_transitionMatrix_sub_stationaryMatrix`: for an irreducible
-  chain and a probability measure `π`, the complex spectrum of `P - Π` is
-  `{0} ∪ (spectrum P \ {1})`.
-* `ProbabilityTheory.Kernel.spectralRadius_transitionMatrix_sub_stationaryMatrix`: the spectral
-  radius of `P - Π` is `1 - γ⋆`.
-* `ProbabilityTheory.Kernel.tvToStationary_eq_linfty_opNorm_div_two`: `d(t) = ‖P ^ t - Π‖ / 2`
-  for the `L∞` operator norm.
-* `ProbabilityTheory.Kernel.Invariant.tendsto_tvToStationary_rpow`: for an irreducible chain,
-  `d(t) ^ (1 / t) → 1 - γ⋆` as `t → ∞`.
+* {forward}`ProbabilityTheory.Kernel.spectrum_transitionMatrix_sub_stationaryMatrix`: for an
+  irreducible chain and a probability measure $`\pi`, the complex spectrum of $`P - \Pi` is
+  $`\{0\} \cup (\operatorname{spectrum}(P) \setminus \{1\})`.
+* {forward}`ProbabilityTheory.Kernel.spectralRadius_transitionMatrix_sub_stationaryMatrix`: the
+  spectral radius of $`P - \Pi` is $`1 - \gamma_\star`.
+* {forward}`ProbabilityTheory.Kernel.tvToStationary_eq_linfty_opNorm_div_two`:
+  $`d(t) = \|P^t - \Pi\| / 2` for the $`L^\infty` operator norm.
+* {forward}`ProbabilityTheory.Kernel.Invariant.tendsto_tvToStationary_rpow`: for an irreducible
+  chain, $`d(t)^{1 / t} \to 1 - \gamma_\star` as $`t \to \infty`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Corollary 12.7 (stated there for
   reversible aperiodic chains; the argument here needs only irreducibility).
 -/
@@ -76,7 +81,7 @@ namespace ProbabilityTheory.Kernel
 variable {S : Type*} [Fintype S] [DecidableEq S] [MeasurableSpace S] [MeasurableSingletonClass S]
   {κ : Kernel S S} {π : Measure S}
 
-/-! ### The spectrum of `P - Π` -/
+/-! ### The spectrum of $`P - \Pi` -/
 
 section Spectrum
 
@@ -86,9 +91,9 @@ variable [IsProbabilityMeasure π]
 
 omit [IsIrreducible Measure.count κ] in
 open Polynomial in
-/-- **Brauer's identity** `(X - 1) χ_{P - Π} = X χ_P`. The stationary matrix `Π` is the rank-one
-matrix `1 mᵀ` built on the eigenvector `1` of `P`, where `m` is the mass vector of `π`, so
-subtracting it moves the eigenvalue `1` of that eigenvector to `1 - π(S) = 0`. -/
+/-- *Brauer's identity* $`(X - 1) \chi_{P - \Pi} = X \chi_P`. The stationary matrix $`\Pi` is the
+rank-one matrix $`1 m^T` built on the eigenvector $`1` of $`P`, where $`m` is the mass vector of
+{lean}`π`, so subtracting it moves the eigenvalue $`1` of that eigenvector to $`1 - \pi(S) = 0`. -/
 private theorem charpoly_transitionMatrix_sub_stationaryMatrix :
     (X - 1) * ((κ.transitionMatrix - π.stationaryMatrix).map (algebraMap ℝ ℂ)).charpoly =
       X * (κ.transitionMatrix.map (algebraMap ℝ ℂ)).charpoly := by
@@ -105,9 +110,9 @@ private theorem charpoly_transitionMatrix_sub_stationaryMatrix :
   rwa [hdot, add_neg_cancel, C_0, sub_zero, C_1, ← hrank] at h
 
 open Polynomial in
-/-- **The spectrum of `P - Π`.** For an irreducible Markov kernel and a probability measure `π`,
-the complex eigenvalues of `P - Π` are `0` and the complex eigenvalues of `P` other than `1`. The
-measure `π` need not be invariant. -/
+/-- *The spectrum of $`P - \Pi`.* For an irreducible Markov kernel and a probability measure
+{lean}`π`, the complex eigenvalues of $`P - \Pi` are $`0` and the complex eigenvalues of $`P` other
+than $`1`. The measure {lean}`π` need not be invariant. -/
 theorem spectrum_transitionMatrix_sub_stationaryMatrix :
     spectrum ℂ ((κ.transitionMatrix - π.stationaryMatrix).map (algebraMap ℝ ℂ)) =
       insert 0 (spectrum ℂ (κ.transitionMatrix.map (algebraMap ℝ ℂ)) \ {1}) := by
@@ -131,9 +136,10 @@ theorem spectrum_transitionMatrix_sub_stationaryMatrix :
   rw [← mul_eq_zero_iff_left (sub_ne_zero.2 hz1), h, mul_eq_zero_iff_left hz]
   simp [hz, hz1]
 
-/-- **The spectral radius of `P - Π`.** For an irreducible Markov kernel and a probability measure
-`π`, the spectral radius of `P - Π` is `λ⋆ = 1 - γ⋆`, the largest modulus of a complex eigenvalue
-of `P` other than `1`. The measure `π` need not be invariant. -/
+/-- *The spectral radius of $`P - \Pi`.* For an irreducible Markov kernel and a probability measure
+{lean}`π`, the spectral radius of $`P - \Pi` is $`\lambda_\star = 1 - \gamma_\star`, the largest
+modulus of a complex eigenvalue of $`P` other than $`1`. The measure {lean}`π` need not be
+invariant. -/
 theorem spectralRadius_transitionMatrix_sub_stationaryMatrix :
     spectralRadius ℂ ((κ.transitionMatrix - π.stationaryMatrix).map (algebraMap ℝ ℂ)) =
       ENNReal.ofReal (1 - κ.absSpectralGap) := by
@@ -159,8 +165,9 @@ section Gelfand
 
 open scoped Matrix.Norms.Operator
 
-/-- The worst-case distance `κ.tvToStationary π t` to a finite measure `π` after `t` steps is half
-the `L∞` operator norm (the largest absolute row sum) of `P ^ t - Π`. -/
+/-- The worst-case distance {lean}`κ.tvToStationary π t` to a finite measure {lean}`π` after
+{lean}`t` steps is half the $`L^\infty` operator norm (the largest absolute row sum) of
+$`P^t - \Pi`. -/
 theorem tvToStationary_eq_linfty_opNorm_div_two (κ : Kernel S S) [IsFiniteKernel κ] (π : Measure S)
     [IsFiniteMeasure π] (t : ℕ) :
     κ.tvToStationary π t = ‖κ.transitionMatrix ^ t - π.stationaryMatrix‖ / 2 := by
@@ -181,10 +188,10 @@ theorem tvToStationary_eq_linfty_opNorm_div_two (κ : Kernel S S) [IsFiniteKerne
     rw [← hrow]
     linarith [tvDist_pow_apply_div_two_le_tvToStationary κ (π := π) (t := t) x]
 
-/-- **The Gelfand limit of the distance to stationarity.** For an irreducible Markov kernel on a
-finite state space with an invariant probability measure `π`, the `t`-th root of the distance to
-stationarity `d(t)` tends to `λ⋆ = 1 - γ⋆`, the largest modulus of a complex eigenvalue of the
-transition matrix other than `1`. -/
+/-- *The Gelfand limit of the distance to stationarity.* For an irreducible Markov kernel on a
+finite state space with an invariant probability measure {lean}`π`, the $`t`-th root of the distance
+to stationarity $`d(t)` tends to $`\lambda_\star = 1 - \gamma_\star`, the largest modulus of a
+complex eigenvalue of the transition matrix other than $`1`. -/
 theorem Invariant.tendsto_tvToStationary_rpow [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
     [IsProbabilityMeasure π] (hπ : κ.Invariant π) :
     Tendsto (fun t : ℕ ↦ κ.tvToStationary π t ^ (1 / t : ℝ)) atTop

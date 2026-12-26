@@ -7,36 +7,48 @@ module
 
 public import Mathlib.Probability.Kernel.Invariance
 public import Mathlib.Probability.Kernel.Posterior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Posterior kernels at atoms, from densities, and under invariance
 
 Bayes' formula determines the posterior at every observation of positive marginal mass: the
-posterior mass of a measurable set `s` of parameters at an atom `x` of the observations is
-`∫⁻ ω in s, κ ω {x} ∂μ / (κ ∘ₘ μ) {x}`, and in particular that of each parameter atom is the joint
-mass divided by the marginal mass. Neither the parameter space nor the observation space needs to
-be countable. In particular, the formula evaluates reverse transition probabilities of a
-Markov chain at atoms of its marginal law. At an observation atom of positive marginal mass,
-the whole posterior law is the prior weighted by the likelihood of that observation and
-normalized by its marginal mass (`posterior_apply_of_ne_zero`). On a discrete observation space,
-a posterior is therefore identified at every observation of positive probability, rather than
-only almost everywhere, once the prior weighted by the likelihood is recognized as a multiple of
-a probability measure (`ProbabilityTheory.posterior_apply_eq_of_withDensity_eq_smul`); this is
-how conjugate updates for discrete data are computed.
+posterior mass of a measurable set $`s` of parameters at an atom $`x` of the observations is
+$`\int^-_{s} \kappa(\omega)(\{x\}) \, d\mu / (\kappa \circ_m \mu)(\{x\})`, and in particular that of
+each parameter atom is the joint mass divided by the marginal mass. Neither the parameter space nor
+the observation space needs to be countable. In particular, the formula evaluates reverse transition
+probabilities of a Markov chain at atoms of its marginal law. At an observation atom of positive
+marginal mass, the whole posterior law is the prior weighted by the likelihood of that observation
+and normalized by its marginal mass
+({forward (full := ProbabilityTheory.posterior_apply_of_ne_zero)}`posterior_apply_of_ne_zero`). On a
+discrete observation space, a posterior is therefore identified at every observation of positive
+probability, rather than only almost everywhere, once the prior weighted by the likelihood is
+recognized as a multiple of a probability measure
+({forward}`ProbabilityTheory.posterior_apply_eq_of_withDensity_eq_smul`); this is how conjugate
+updates for discrete data are computed.
 
-When prior and likelihood have densities, `ProbabilityTheory.ae_eq_posterior_of_mul_eq_mul`
+When prior and likelihood have densities, {forward}`ProbabilityTheory.ae_eq_posterior_of_mul_eq_mul`
 identifies the posterior with a Markov kernel whose density is proportional to prior times
 likelihood. The two joint laws of parameter and observation agree on rectangles by Tonelli's
-theorem, and Mathlib's `ae_eq_posterior_of_compProd_eq` concludes. Conjugate updates are
-instances of this.
+theorem, and Mathlib's
+{name (full := ProbabilityTheory.ae_eq_posterior_of_compProd_eq)}`ae_eq_posterior_of_compProd_eq`
+concludes. Conjugate updates are instances of this.
 
-Bayes' formula at parameter atoms (`posterior_apply_singleton_eq_div`) uses Mathlib's joint-law
-identity `compProd_posterior_eq_map_swap`, while `posterior_apply_of_ne_zero` is read off from
-Mathlib's `Measure.condKernel_apply_of_ne_zero`.
-For a finite kernel preserving a finite measure, `Kernel.Invariant.compProd_posterior_eq_map_swap`
+Bayes' formula at parameter atoms
+({forward (full := ProbabilityTheory.posterior_apply_singleton_eq_div)}`posterior_apply_singleton_eq_div`)
+uses Mathlib's joint-law identity
+{forward (full := ProbabilityTheory.Kernel.Invariant.compProd_posterior_eq_map_swap)}`compProd_posterior_eq_map_swap`,
+while {forward (full := ProbabilityTheory.posterior_apply_of_ne_zero)}`posterior_apply_of_ne_zero`
+is read off from Mathlib's
+{name (full := MeasureTheory.Measure.condKernel_apply_of_ne_zero)}`Measure.condKernel_apply_of_ne_zero`.
+For a finite kernel preserving a finite measure,
+{forward (full := ProbabilityTheory.Kernel.Invariant.compProd_posterior_eq_map_swap)}`Kernel.Invariant.compProd_posterior_eq_map_swap`
 specializes the joint-law identity to the invariant measure. For a Markov kernel,
-`Kernel.Invariant.posterior` shows that the posterior preserves the same measure, using
-Mathlib's `posterior_comp_self`.
+{forward (full := ProbabilityTheory.Kernel.Invariant.posterior)}`Kernel.Invariant.posterior` shows
+that the posterior preserves the same measure, using Mathlib's
+{name (full := ProbabilityTheory.posterior_comp_self)}`posterior_comp_self`.
 -/
 
 public section
@@ -50,10 +62,11 @@ variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
   [StandardBorelSpace Ω] [Nonempty Ω]
   {κ : Kernel Ω X} [IsFiniteKernel κ] {μ : Measure Ω} [IsFiniteMeasure μ]
 
-/-- **Bayes' formula at an atom of the observation space.** At an observation `x` with nonzero
-marginal mass, the posterior mass of a measurable set `s` of parameters is the joint mass of
-`s × {x}`, `∫⁻ ω in s, κ ω {x} ∂μ`, divided by the marginal mass of `x`. At a zero-mass
-observation the joint-law identity does not determine the posterior, so that case is excluded. -/
+/-- *Bayes' formula at an atom of the observation space.* At an observation {lean}`x` with nonzero
+marginal mass, the posterior mass of a measurable set {lean}`s` of parameters is the joint mass of
+{lean}`(s ×ˢ {x} : Set (Ω × X))`, {lean}`∫⁻ ω in s, κ ω {x} ∂μ`, divided by the marginal mass of
+{lean}`x`. At a zero-mass observation the joint-law identity does not determine the posterior, so
+that case is excluded. -/
 theorem posterior_apply_eq_setLIntegral_div [MeasurableSingletonClass X] {x : X}
     (hx : (κ ∘ₘ μ) {x} ≠ 0) {s : Set Ω} (hs : MeasurableSet s) :
     (κ†μ) x s = (∫⁻ ω in s, κ ω {x} ∂μ) / (κ ∘ₘ μ) {x} := by
@@ -65,7 +78,7 @@ theorem posterior_apply_eq_setLIntegral_div [MeasurableSingletonClass X] {x : X}
     Measure.compProd_apply_prod hs (measurableSet_singleton x), lintegral_singleton,
     mul_comm] using h
 
-/-- **Bayes' formula at atoms.** At an observation with nonzero marginal mass, the posterior
+/-- *Bayes' formula at atoms.* At an observation with nonzero marginal mass, the posterior
 mass of a parameter atom is its joint mass with the observation divided by the marginal mass.
 At a zero-mass observation the joint-law identity does not determine the posterior, so that
 case is excluded. -/
@@ -75,7 +88,7 @@ theorem posterior_apply_singleton_eq_div [MeasurableSingletonClass X] {x : X}
   rw [posterior_apply_eq_setLIntegral_div hx (measurableSet_singleton ω), lintegral_singleton,
     mul_comm]
 
-/-- **Bayes' formula at an observation atom.** At an observation with nonzero marginal mass, the
+/-- *Bayes' formula at an observation atom.* At an observation with nonzero marginal mass, the
 posterior is the prior weighted by the likelihood of that observation and normalized by its
 marginal mass. -/
 theorem posterior_apply_of_ne_zero [MeasurableSingletonClass X] {x : X}
@@ -89,9 +102,9 @@ theorem posterior_apply_of_ne_zero [MeasurableSingletonClass X] {x : X}
     Measure.map_apply measurable_swap ((measurableSet_singleton x).prod hs),
     Set.preimage_swap_prod, Measure.compProd_apply_prod hs (measurableSet_singleton x)]
 
-/-- **Conjugate updates at an atom.** If the prior weighted by the likelihood of the observation
-`x` is a nonzero multiple of a probability measure `ν`, then the posterior at `x` is `ν`. The
-multiple is then the marginal mass of `{x}`. -/
+/-- *Conjugate updates at an atom.* If the prior weighted by the likelihood of the observation
+{lean}`x` is a nonzero multiple of a probability measure {lean}`ν`, then the posterior at {lean}`x`
+is {lean}`ν`. The multiple is then the marginal mass of {lean}`({x} : Set X)`. -/
 theorem posterior_apply_eq_of_withDensity_eq_smul [MeasurableSingletonClass X] {x : X}
     {ν : Measure Ω} [IsProbabilityMeasure ν] {c : ℝ≥0∞} (hc : c ≠ 0)
     (h : (μ.withDensity fun ω ↦ κ ω {x}) = c • ν) :
@@ -104,11 +117,12 @@ theorem posterior_apply_eq_of_withDensity_eq_smul [MeasurableSingletonClass X] {
     smul_apply, smul_eq_mul, mul_comm,
     ENNReal.mul_div_cancel_right hc (hmass ▸ measure_ne_top _ _)]
 
-/-- **Bayes' formula from densities.** Let the prior `μ` have density `p` with respect to `ν`,
-each likelihood `κ θ` have density `L θ` with respect to `ρ`, and a Markov kernel `η` have density
-`f x` with respect to `ν` at each observation `x`. If, at every observation `x`, prior times
-likelihood is `ν`-almost everywhere a multiple `q x` of `f x`, then `η` is the posterior `κ†μ`
-for almost every observation under the marginal law `κ ∘ₘ μ`. -/
+/-- *Bayes' formula from densities.* Let the prior {lean}`μ` have density {lean}`p` with respect to
+{lean}`ν`, each likelihood $`\kappa \theta` have density $`L \theta` with respect to {lean}`ρ`, and
+a Markov kernel {lean}`η` have density $`f(x)` with respect to {lean}`ν` at each observation $`x`.
+If, at every observation $`x`, prior times likelihood is {lean}`ν`-almost everywhere a multiple
+$`q(x)` of $`f(x)`, then {lean}`η` is the posterior {lean}`κ†μ` for almost every observation under
+the marginal law {lean}`κ ∘ₘ μ`. -/
 theorem ae_eq_posterior_of_mul_eq_mul {η : Kernel X Ω} [IsMarkovKernel η]
     {ν : Measure Ω} [SFinite ν] {ρ : Measure X} [SFinite ρ]
     {p : Ω → ℝ≥0∞} {L : Ω → X → ℝ≥0∞} {f : X → Ω → ℝ≥0∞} {q : X → ℝ≥0∞}
@@ -164,8 +178,8 @@ namespace ProbabilityTheory.Kernel
 variable {E : Type*} [MeasurableSpace E] {κ : Kernel E E} {π : Measure E}
   [IsFiniteMeasure π]
 
-/-- The two-time law of the posterior of a finite kernel under an invariant finite measure
-`π` is the coordinate swap of the original two-time law, with `π` again the initial law. -/
+/-- The two-time law of the posterior of a finite kernel under an invariant finite measure {lean}`π`
+is the coordinate swap of the original two-time law, with {lean}`π` again the initial law. -/
 theorem Invariant.compProd_posterior_eq_map_swap [StandardBorelSpace E] [Nonempty E]
     [IsFiniteKernel κ] (h : κ.Invariant π) :
     π ⊗ₘ κ†π = (π ⊗ₘ κ).map Prod.swap := by
@@ -173,8 +187,8 @@ theorem Invariant.compProd_posterior_eq_map_swap [StandardBorelSpace E] [Nonempt
     ProbabilityTheory.compProd_posterior_eq_map_swap
   rwa [h.def] at hj
 
-/-- If a Markov kernel preserves the finite measure `π`, its posterior under `π` also
-preserves `π`. -/
+/-- If a Markov kernel preserves the finite measure {lean}`π`, its posterior under {lean}`π` also
+preserves {lean}`π`. -/
 theorem Invariant.posterior [StandardBorelSpace E] [Nonempty E] [IsMarkovKernel κ]
     (h : κ.Invariant π) : (κ†π).Invariant π := by
   have hp : κ†π ∘ₘ κ ∘ₘ π = π := posterior_comp_self

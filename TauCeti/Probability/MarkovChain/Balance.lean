@@ -9,53 +9,72 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import TauCeti.LinearAlgebra.Matrix.Metzler
 import TauCeti.Algebra.BigOperators.Finset.Erase
 import TauCeti.Topology.Algebra.InfiniteSum.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balance equations for jump rates
 
-Jump rates on a type `S` are a function `q : S → S → ℝ≥0∞`; only the off-diagonal entries
-`q i j` (`j ≠ i`) are rates of jumps from `i` to `j`, and `outRate` and `IsBalanced` ignore the
-diagonal (`outRate_congr`, `isBalanced_congr`). Weights `π : S → ℝ≥0∞` are not normalised.
-Nothing is assumed about summability or finiteness: zero and infinite rates and weights are
-allowed, and sums are `tsum`s in `ℝ≥0∞`.
+Jump rates on a type $`S` are a function $`q : S \to S \to \mathbb{R}\ge0\infty`; only the
+off-diagonal entries $`q(i, j)` ($`j \ne i`) are rates of jumps from $`i` to $`j`, and
+{forward (full := TauCeti.Probability.outRate)}`outRate` and
+{forward (full := TauCeti.Probability.IsBalanced)}`IsBalanced` ignore the diagonal
+({forward (full := TauCeti.Probability.outRate_congr)}`outRate_congr`,
+{forward (full := TauCeti.Probability.isBalanced_congr)}`isBalanced_congr`). Weights
+$`\pi : S \to \mathbb{R}\ge0\infty` are not normalised. Nothing is assumed about summability or
+finiteness: zero and infinite rates and weights are allowed, and sums are {name}`tsum`s in
+$`\mathbb{R}\ge0\infty`.
 
-* `TauCeti.Probability.outRate q i` is the total rate `∑_{j ≠ i} q i j` of leaving `i`.
-* `TauCeti.Probability.IsBalanced q π` says that the flow `∑_{i ≠ j} π i * q i j` into every
-  state `j` equals the flow `π j * outRate q j` out of it (Kelly's equilibrium equations).
-* `TauCeti.Probability.reverseRate q π j k = π k * q k j / π j` are the reversed rates.
-* `TauCeti.Probability.truncate q A` keeps the rates between states of `A`.
+* {forward}`TauCeti.Probability.outRate` of $`q` at $`i` is the total rate $`\sum_{j \ne i} q i j`
+  of leaving $`i`.
+* {forward}`TauCeti.Probability.IsBalanced` of $`q` and $`\pi` says that the flow
+  $`\sum_{i \ne j} \pi(i) \cdot q(i, j)` into every state $`j` equals the flow
+  $`\pi(j) \cdot \operatorname{outRate}(q, j)` out of it
+  (Kelly's equilibrium equations).
+* {forward_lean}`TauCeti.Probability.reverseRate q π j k = π k * q k j / π j` are the reversed
+  rates.
+* {forward_lean}`TauCeti.Probability.truncate q A` keeps the rates between states of $`A`.
 
-These are the equilibrium equations of a continuous-time chain with jump rates `q`; no process
+These are the equilibrium equations of a continuous-time chain with jump rates $`q`; no process
 is constructed here, and for unbounded rates balance need not describe one.
 
 ## Main results
 
-* `TauCeti.Probability.isBalanced_of_reversed`: **Kelly's reversal lemma.** If rates `q'` have
-  the out-rates of `q` and `π j * q j k = π k * q' k j` for `j ≠ k`, then `π` is balanced for
-  `q` and for `q'`. Detailed balance (`isBalanced_of_detailedBalance`) is the case `q' = q`.
-* `TauCeti.Probability.isBalanced_iff_outRate_reverseRate_eq_outRate`: for weights that are
-  neither `0` nor `⊤`, `π` is balanced exactly when the reversed rates have the out-rates of `q`
-  (state by state: `outRate_reverseRate_eq_outRate_iff`); then `π` is balanced for the reversed
-  rates (`isBalanced_reverseRate`, which needs only finite weights, because balance stops all flow
-  into a state of weight `0`: `IsBalanced.mul_eq_zero_of_eq_zero`), and reversing twice gives
-  back `q` (`reverseRate_reverseRate`).
-* `TauCeti.Probability.IsBalanced.subtype`: balanced weights restrict to a set of states that no
-  rate enters or leaves.
-* `TauCeti.Probability.isBalanced_ofReal_iff_vecMul_eq_zero`: on a finite state space, for a
-  Q-matrix `Q` and a nonnegative row vector `p`, balance of `p` for the rates `Q i j` (`i ≠ j`)
-  is stationarity `p ᵥ* Q = 0`.
-* `TauCeti.Probability.isBalanced_truncate_iff`: for balanced weights with finite outflows on
-  `A`, the restriction of `π` to `A` is balanced for the truncated rates if and only if the
-  partial balance equations across the boundary of `A` hold. Detailed balance gives them
-  (`partialBalance_of_detailedBalance`), and in that case the truncation is balanced with no
-  finiteness assumption (`isBalanced_truncate_of_detailedBalance`).
+* {forward}`TauCeti.Probability.isBalanced_of_reversed`: *Kelly's reversal lemma.* If rates $`q'`
+  have the out-rates of $`q` and $`\pi(j) \cdot q(j, k) = \pi(k) \cdot q'(k, j)` for $`j \ne k`,
+  then $`\pi` is balanced for $`q` and for $`q'`. Detailed balance
+  ({forward (full := TauCeti.Probability.isBalanced_of_detailedBalance)}`isBalanced_of_detailedBalance`)
+  is the case $`q' = q`.
+* {forward}`TauCeti.Probability.isBalanced_iff_outRate_reverseRate_eq_outRate`: for weights that are
+  neither $`0` nor $`\top`, $`\pi` is balanced exactly when the reversed rates have the out-rates of
+  $`q` (state by state:
+  {forward (full := TauCeti.Probability.outRate_reverseRate_eq_outRate_iff)}`outRate_reverseRate_eq_outRate_iff`);
+  then $`\pi` is balanced for the reversed rates
+  ({forward (full := TauCeti.Probability.isBalanced_reverseRate)}`isBalanced_reverseRate`, which
+  needs only finite weights, because balance stops all flow into a state of weight $`0`:
+  {forward (full := TauCeti.Probability.IsBalanced.mul_eq_zero_of_eq_zero)}`IsBalanced.mul_eq_zero_of_eq_zero`),
+  and reversing twice gives back $`q`
+  ({forward (full := TauCeti.Probability.reverseRate_reverseRate)}`reverseRate_reverseRate`).
+* {forward}`TauCeti.Probability.IsBalanced.subtype`: balanced weights restrict to a set of states
+  that no rate enters or leaves.
+* {forward}`TauCeti.Probability.isBalanced_ofReal_iff_vecMul_eq_zero`: on a finite state space, for
+  a Q-matrix $`Q` and a nonnegative row vector $`p`, balance of $`p` for the rates $`Q(i, j)`
+  ($`i \ne j`) is stationarity $`p Q = 0`.
+* {forward}`TauCeti.Probability.isBalanced_truncate_iff`: for balanced weights with finite outflows
+  on $`A`, the restriction of $`\pi` to $`A` is balanced for the truncated rates if and only if the
+  partial balance equations across the boundary of $`A` hold. Detailed balance gives them
+  ({forward (full := TauCeti.Probability.partialBalance_of_detailedBalance)}`partialBalance_of_detailedBalance`),
+  and in that case the truncation is balanced with no finiteness assumption
+  ({forward (full := TauCeti.Probability.isBalanced_truncate_of_detailedBalance)}`isBalanced_truncate_of_detailedBalance`).
 
-`Matrix.reversedRate` is the real-matrix counterpart of `reverseRate` for finite state spaces,
-with the diagonal chosen to make the rows sum to zero.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.RateReversal")}`Matrix.reversedRate` is the
+real-matrix counterpart of {forward (full := TauCeti.Probability.reverseRate)}`reverseRate` for
+finite state spaces, with the diagonal chosen to make the rows sum to zero.
 
 ## References
 
-* F. P. Kelly, *Reversibility and Stochastic Networks*, Wiley, 1979: the equilibrium equations,
+* F. P. Kelly, _Reversibility and Stochastic Networks_, Wiley, 1979: the equilibrium equations,
   p. 29 and p. 41; Theorem 1.12, p. 28; Theorem 1.13 and (1.27)–(1.28), pp. 30–31;
   Exercise 1.6.2 and (1.24), p. 27.
 -/
@@ -73,10 +92,10 @@ section Rates
 
 variable {q q' : S → S → ℝ≥0∞} {π : S → ℝ≥0∞}
 
-/-- The **reversed rates** of `q` with respect to the weights `π`:
-`reverseRate q π j k = π k * q k j / π j` (Kelly, Theorem 1.12). Division is that of `ℝ≥0∞`,
-so at a state of weight `0` or `⊤` the values are degenerate, and the lemmas below cancel a
-weight against this division only where it is neither. -/
+/-- The *reversed rates* of {lean}`q` with respect to the weights {lean}`π`:
+{forward_lean}`reverseRate q π j k = π k * q k j / π j` (Kelly, Theorem 1.12). Division is that of
+$`\mathbb{R}\ge0\infty`, so at a state of weight $`0` or $`\top` the values are degenerate, and the
+lemmas below cancel a weight against this division only where it is neither. -/
 noncomputable def reverseRate (q : S → S → ℝ≥0∞) (π : S → ℝ≥0∞) : S → S → ℝ≥0∞ :=
   fun j k ↦ π k * q k j / π j
 
@@ -84,8 +103,8 @@ theorem reverseRate_apply (q : S → S → ℝ≥0∞) (π : S → ℝ≥0∞) (
     reverseRate q π j k = π k * q k j / π j := by
   rw [reverseRate]
 
-/-- The flow `π j * reverseRate q π j k` of the reversed rates is the flow `π k * q k j` of the
-original rates in the opposite direction. -/
+/-- The flow {lean}`π j * reverseRate q π j k` of the reversed rates is the flow {lean}`π k * q k j`
+of the original rates in the opposite direction. -/
 theorem mul_reverseRate {j : S} (h₀ : π j ≠ 0) (h : π j ≠ ⊤) (k : S) :
     π j * reverseRate q π j k = π k * q k j := by
   rw [reverseRate_apply, ENNReal.mul_div_cancel h₀ h]
@@ -98,8 +117,8 @@ theorem reverseRate_reverseRate {j k : S} (hj₀ : π j ≠ 0) (hj : π j ≠ �
 
 variable [DecidableEq S]
 
-/-- The **total rate out of** `i`: the sum of the rates `q i j` over the states `j ≠ i`. The
-diagonal rate `q i i` is not read. -/
+/-- The *total rate out of* {lean}`i`: the sum of the rates $`q(i, j)` over the states $`j \ne i`.
+The diagonal rate {lean}`q i i` is not read. -/
 noncomputable def outRate (q : S → S → ℝ≥0∞) (i : S) : ℝ≥0∞ :=
   ∑' j, if j = i then 0 else q i j
 
@@ -107,16 +126,17 @@ theorem outRate_def (q : S → S → ℝ≥0∞) (i : S) :
     outRate q i = ∑' j, if j = i then 0 else q i j := by
   rw [outRate]
 
-/-- The out-rate at `i` depends only on the rates `q i j` with `j ≠ i`. -/
+/-- The out-rate at {lean}`i` depends only on the rates $`q(i, j)` with $`j \ne i`. -/
 theorem outRate_congr {i : S} (h : ∀ j, j ≠ i → q i j = q' i j) : outRate q i = outRate q' i := by
   rw [outRate_def, outRate_def]
   refine tsum_congr fun j ↦ ?_
   split_ifs with hj
   exacts [rfl, h j hj]
 
-/-- **Global balance** of the weights `π` for the rates `q`: at every state `j`, the flow
-`∑_{i ≠ j} π i * q i j` into `j` equals the flow `π j * outRate q j` out of `j`. The weights need
-not be normalised, finite or positive. -/
+/-- *Global balance* of the weights {lean}`π` for the rates {lean}`q`: at every state $`j`, the flow
+$`\sum_{i \ne j} \pi(i) \cdot q(i, j)` into $`j` equals the flow
+$`\pi(j) \cdot \operatorname{outRate}(q, j)` out of $`j`. The weights need not be normalised, finite
+or positive. -/
 def IsBalanced (q : S → S → ℝ≥0∞) (π : S → ℝ≥0∞) : Prop :=
   ∀ j, (∑' i, if i = j then 0 else π i * q i j) = π j * outRate q j
 
@@ -142,7 +162,8 @@ theorem IsBalanced.const_mul (hbal : IsBalanced q π) (c : ℝ≥0∞) :
   intro j
   simp_rw [mul_assoc, ← hbal j, ← ENNReal.tsum_mul_left, mul_ite, mul_zero]
 
-/-- At a state `i` of weight `0`, balance forces every flow `π j * q j i` into `i` to vanish. -/
+/-- At a state {lean}`i` of weight $`0`, balance forces every flow {lean}`π j * q j i` into
+{lean}`i` to vanish. -/
 theorem IsBalanced.mul_eq_zero_of_eq_zero (hbal : IsBalanced q π) {i : S} (hi : π i = 0)
     (j : S) : π j * q j i = 0 := by
   obtain rfl | hji := eq_or_ne j i
@@ -151,9 +172,9 @@ theorem IsBalanced.mul_eq_zero_of_eq_zero (hbal : IsBalanced q π) {i : S} (hi :
     have hflow := tsum_eq_zero_iff.1 ((hbal i).trans (by rw [hi, zero_mul])) j
     simpa only [hji, ↓reduceIte] using hflow
 
-/-- **Balance on a closed class.** If no rate of `q` leads into or out of the states satisfying
-`p`, then weights balanced for `q` restrict to weights balanced for the rates between the states
-satisfying `p`. -/
+/-- *Balance on a closed class.* If no rate of {lean}`q` leads into or out of the states satisfying
+{lean}`p`, then weights balanced for {lean}`q` restrict to weights balanced for the rates between
+the states satisfying {lean}`p`. -/
 theorem IsBalanced.subtype (hbal : IsBalanced q π) {p : S → Prop}
     (hout : ∀ i j, p i → ¬p j → q i j = 0) (hin : ∀ i j, ¬p i → p j → q i j = 0) :
     IsBalanced (fun i j : Subtype p ↦ q i j) fun i ↦ π i := by
@@ -174,9 +195,10 @@ theorem IsBalanced.subtype (hbal : IsBalanced q π) {p : S → Prop}
     exact (tsum_congr fun k ↦ by simp [Subtype.ext_iff]).trans h
   rw [hflowIn, hflowOut, hbal j]
 
-/-- **Kelly's reversal lemma.** If the rates `q'` have the out-rates of `q` and
-`π j * q j k = π k * q' k j` for all `j ≠ k`, then `π` is balanced for both `q` and `q'`. No
-positivity, finiteness or summability of the weights or the rates is needed. -/
+/-- *Kelly's reversal lemma.* If the rates {lean}`q'` have the out-rates of {lean}`q` and
+$`\pi(j) \cdot q(j, k) = \pi(k) \cdot q'(k, j)` for all $`j \ne k`, then {lean}`π` is balanced for
+both {lean}`q` and {lean}`q'`. No positivity, finiteness or summability of the weights or the rates
+is needed. -/
 theorem isBalanced_of_reversed (hout : ∀ j, outRate q' j = outRate q j)
     (hrev : ∀ j k, j ≠ k → π j * q j k = π k * q' k j) :
     IsBalanced q π ∧ IsBalanced q' π := by
@@ -193,33 +215,36 @@ theorem isBalanced_of_reversed (hout : ∀ j, outRate q' j = outRate q j)
     rw [ENNReal.tsum_mul_left, ← hout', outRate_def]
   exact ⟨key hout hrev, key (fun j ↦ (hout j).symm) fun j k hjk ↦ (hrev k j hjk.symm).symm⟩
 
-/-- Weights in **detailed balance**, `π j * q j k = π k * q k j` for `j ≠ k`, are balanced. -/
+/-- Weights in *detailed balance*, $`\pi(j) \cdot q(j, k) = \pi(k) \cdot q(k, j)` for $`j \ne k`,
+are balanced. -/
 theorem isBalanced_of_detailedBalance (h : ∀ j k, j ≠ k → π j * q j k = π k * q k j) :
     IsBalanced q π :=
   (isBalanced_of_reversed (q' := q) (fun _ ↦ rfl) h).1
 
-/-- The out-rate of the reversed rates at `j` is the flow into `j` divided by `π j`. -/
+/-- The out-rate of the reversed rates at {lean}`j` is the flow into {lean}`j` divided by
+{lean}`π j`. -/
 theorem outRate_reverseRate (q : S → S → ℝ≥0∞) (π : S → ℝ≥0∞) (j : S) :
     outRate (reverseRate q π) j = (∑' k, if k = j then 0 else π k * q k j) / π j := by
   simp_rw [outRate_def, reverseRate_apply, div_eq_mul_inv, ← ENNReal.tsum_mul_right]
   exact tsum_congr fun k ↦ by rw [ite_mul, zero_mul]
 
-/-- At a state `j` of weight neither `0` nor `⊤`, the reversed rates have the out-rate of `q` at
-`j` if and only if `π` satisfies the balance equation of `q` at `j`. -/
+/-- At a state {lean}`j` of weight neither $`0` nor $`\top`, the reversed rates have the out-rate of
+{lean}`q` at {lean}`j` if and only if {lean}`π` satisfies the balance equation of {lean}`q` at
+{lean}`j`. -/
 theorem outRate_reverseRate_eq_outRate_iff {j : S} (h₀ : π j ≠ 0) (h : π j ≠ ⊤) :
     outRate (reverseRate q π) j = outRate q j ↔
       (∑' i, if i = j then 0 else π i * q i j) = π j * outRate q j := by
   rw [outRate_reverseRate, eq_comm, ENNReal.eq_div_iff h₀ h, eq_comm]
 
-/-- **The converse of Kelly's lemma.** For weights that are neither `0` nor `⊤`, `π` is balanced
-for `q` if and only if the reversed rates have the out-rates of `q`. -/
+/-- *The converse of Kelly's lemma.* For weights that are neither $`0` nor $`\top`, {lean}`π` is
+balanced for {lean}`q` if and only if the reversed rates have the out-rates of {lean}`q`. -/
 theorem isBalanced_iff_outRate_reverseRate_eq_outRate (h₀ : ∀ j, π j ≠ 0) (h : ∀ j, π j ≠ ⊤) :
     IsBalanced q π ↔ ∀ j, outRate (reverseRate q π) j = outRate q j :=
   isBalanced_iff.trans <| forall_congr' fun j ↦
     (outRate_reverseRate_eq_outRate_iff (h₀ j) (h j)).symm
 
-/-- Finite weights balanced for `q` are balanced for the reversed rates. States of weight `0` are
-allowed: balance forces the flow into them to vanish. -/
+/-- Finite weights balanced for {lean}`q` are balanced for the reversed rates. States of weight $`0`
+are allowed: balance forces the flow into them to vanish. -/
 theorem isBalanced_reverseRate (h : ∀ j, π j ≠ ⊤) (hbal : IsBalanced q π) :
     IsBalanced (reverseRate q π) π := by
   intro j
@@ -246,8 +271,8 @@ section QMatrix
 
 variable [Fintype S] [DecidableEq S]
 
-/-- For a Metzler matrix `B`, the out-rate of the rates `ENNReal.ofReal (B i j)` at `i` is the
-real sum `∑_{j ≠ i} B i j`. -/
+/-- For a Metzler matrix {lean}`B`, the out-rate of the rates {name}`ENNReal.ofReal` of $`B(i, j)`
+at {lean}`i` is the real sum $`\sum_{j \ne i} B i j`. -/
 theorem outRate_ofReal {B : Matrix S S ℝ} (hB : B.IsMetzler) (i : S) :
     outRate (fun i j ↦ ENNReal.ofReal (B i j)) i =
       ENNReal.ofReal (∑ j, if j = i then 0 else B i j) := by
@@ -257,9 +282,9 @@ theorem outRate_ofReal {B : Matrix S S ℝ} (hB : B.IsMetzler) (i : S) :
   rw [outRate_def, tsum_fintype, ENNReal.ofReal_sum_of_nonneg fun j _ ↦ hB' j]
   simp_rw [apply_ite ENNReal.ofReal, ENNReal.ofReal_zero]
 
-/-- **Balance for a Q-matrix.** On a finite state space, for a Q-matrix `Q` and a nonnegative row
-vector `p`, the weights `ENNReal.ofReal (p i)` are balanced for the rates
-`ENNReal.ofReal (Q i j)` if and only if `p ᵥ* Q = 0`. -/
+/-- *Balance for a Q-matrix.* On a finite state space, for a Q-matrix {lean}`Q` and a nonnegative
+row vector {lean}`p`, the weights {name}`ENNReal.ofReal` of $`p(i)` are balanced for the rates
+{name}`ENNReal.ofReal` of $`Q(i, j)` if and only if {lean}`p ᵥ* Q = 0`. -/
 theorem isBalanced_ofReal_iff_vecMul_eq_zero {Q : Matrix S S ℝ} (hQ : Q.IsQMatrix)
     {p : S → ℝ} (hp : ∀ i, 0 ≤ p i) :
     IsBalanced (fun i j ↦ ENNReal.ofReal (Q i j)) (fun i ↦ ENNReal.ofReal (p i)) ↔
@@ -294,8 +319,8 @@ section Truncate
 
 variable {q : S → S → ℝ≥0∞} {π : S → ℝ≥0∞} {A : Set S}
 
-/-- The **truncation** of the rates `q` to a set `A` of states: the rate `q i j` when both `i` and
-`j` lie in `A`, and `0` otherwise. -/
+/-- The *truncation* of the rates {lean}`q` to a set {lean}`A` of states: the rate $`q(i, j)` when
+both $`i` and $`j` lie in {lean}`A`, and $`0` otherwise. -/
 noncomputable def truncate (q : S → S → ℝ≥0∞) (A : Set S) : S → S → ℝ≥0∞ :=
   fun i ↦ A.indicator (fun i ↦ A.indicator (q i)) i
 
@@ -314,12 +339,12 @@ theorem truncate_apply_of_right_notMem (i : S) {j : S} (hj : j ∉ A) : truncate
   · rw [truncate, Set.indicator_of_mem hi, Set.indicator_of_notMem hj]
   · exact truncate_apply_of_left_notMem hi j
 
-/-- The truncated rates out of a state `i ∈ A` are the rates of `q` into `A`. -/
+/-- The truncated rates out of a state $`i \in A` are the rates of {lean}`q` into {lean}`A`. -/
 theorem truncate_apply_eq_indicator {i : S} (hi : i ∈ A) : truncate q A i = A.indicator (q i) := by
   rw [truncate, Set.indicator_of_mem hi]
 
-/-- For `j ∈ A`, the flow of the truncated rates from the restricted weights into `j` is the flow
-of `q` from the states of `A`. -/
+/-- For $`j \in A`, the flow of the truncated rates from the restricted weights into {lean}`j` is
+the flow of {lean}`q` from the states of {lean}`A`. -/
 private theorem indicator_mul_truncate {j : S} (hj : j ∈ A) (i : S) :
     A.indicator π i * truncate q A i j = A.indicator (fun i ↦ π i * q i j) i := by
   by_cases hi : i ∈ A
@@ -328,10 +353,11 @@ private theorem indicator_mul_truncate {j : S} (hj : j ∈ A) (i : S) :
 
 variable [DecidableEq S]
 
-/-- **Truncation and partial balance.** Let `π` be balanced for `q`, and let the outflow
-`π j * outRate q j` be finite at every `j ∈ A`. Then the restriction of `π` to `A` is balanced
-for the rates truncated to `A` if and only if, at every `j ∈ A`, the flow from `j` out of `A`
-equals the flow from outside `A` into `j` (the partial balance equations). -/
+/-- *Truncation and partial balance.* Let {lean}`π` be balanced for {lean}`q`, and let the outflow
+$`\pi(j) \cdot \operatorname{outRate}(q, j)` be finite at every $`j \in A`. Then the restriction of
+{lean}`π` to {lean}`A` is balanced for the rates truncated to {lean}`A` if and only if, at every
+$`j \in A`, the flow from $`j` out of {lean}`A` equals the flow from outside {lean}`A` into $`j`
+(the partial balance equations). -/
 theorem isBalanced_truncate_iff (hbal : IsBalanced q π)
     (hfin : ∀ j ∈ A, π j * outRate q j ≠ ⊤) :
     IsBalanced (truncate q A) (A.indicator π) ↔
@@ -363,9 +389,9 @@ theorem isBalanced_truncate_iff (hbal : IsBalanced q π)
       rw [truncate_apply_of_right_notMem i hj, mul_zero, ite_self]
 
 omit [DecidableEq S] in
-/-- Weights in detailed balance satisfy the partial balance equations across the boundary of any
-set `A` of states, term by term. They hold at every state `j`, not only at `j ∈ A`: the term
-`k = j` is the same on both sides. -/
+/-- Weights in detailed balance satisfy the partial balance equations across the boundary of any set
+{lean}`A` of states, term by term. They hold at every state {lean}`j`, not only at $`j \in A`: the
+term $`k = j` is the same on both sides. -/
 theorem partialBalance_of_detailedBalance (h : ∀ j k, j ≠ k → π j * q j k = π k * q k j)
     (A : Set S) (j : S) :
     π j * ∑' k, Aᶜ.indicator (q j) k = ∑' k, Aᶜ.indicator (fun k ↦ π k * q k j) k := by
@@ -378,8 +404,8 @@ theorem partialBalance_of_detailedBalance (h : ∀ j k, j ≠ k → π j * q j k
     · rw [h j k hjk]
   · rw [Set.indicator_of_notMem hk, Set.indicator_of_notMem hk, mul_zero]
 
-/-- The restriction of weights in detailed balance to a set `A` is balanced for the rates
-truncated to `A`. Unlike `isBalanced_truncate_iff`, no finiteness is needed. -/
+/-- The restriction of weights in detailed balance to a set {lean}`A` is balanced for the rates
+truncated to {lean}`A`. Unlike {name}`isBalanced_truncate_iff`, no finiteness is needed. -/
 theorem isBalanced_truncate_of_detailedBalance
     (h : ∀ j k, j ≠ k → π j * q j k = π k * q k j) :
     IsBalanced (truncate q A) (A.indicator π) := by

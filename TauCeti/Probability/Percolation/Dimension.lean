@@ -9,28 +9,32 @@ public import TauCeti.Probability.Percolation.Basic
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.MeasureTheory.MeasurableSpace.SimpleGraph
 import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of dimensions in bond percolation
 
-Extending points by zero along an injection of the coordinates embeds `ℤ^d` into `ℤ^{d'}` as an
-induced subgraph of the lattice (`TauCeti.latticeGraph_comap_extend`). Pulling Bernoulli bond
-percolation on `ℤ^{d'}` back along this embedding gives Bernoulli bond percolation on `ℤ^d`, since
-the lattice edges of the copy of `ℤ^d` are sampled independently with the same parameter. An open
-walk in the copy is an open walk in `ℤ^{d'}`, so an infinite open cluster of the origin in the copy
-gives one in `ℤ^{d'}`. Hence the percolation probability is nondecreasing in the dimension, and
-the critical probability is nonincreasing in it.
+Extending points by zero along an injection of the coordinates embeds $`\mathbb{Z}^d` into
+$`\mathbb{Z}^{d'}` as an induced subgraph of the lattice
+({name}`TauCeti.latticeGraph_comap_extend`). Pulling Bernoulli bond percolation on
+$`\mathbb{Z}^{d'}` back along this embedding gives Bernoulli bond percolation on $`\mathbb{Z}^d`,
+since the lattice edges of the copy of $`\mathbb{Z}^d` are sampled independently with the same
+parameter. An open walk in the copy is an open walk in $`\mathbb{Z}^{d'}`, so an infinite open
+cluster of the origin in the copy gives one in $`\mathbb{Z}^{d'}`. Hence the percolation probability
+is nondecreasing in the dimension, and the critical probability is nonincreasing in it.
 
 ## Main results
 
-* `TauCeti.bondPercolation_map_comap_extend` — the restriction of bond percolation on `ℤ^{d'}` to
-  a copy of `ℤ^d` is bond percolation on `ℤ^d`;
-* `TauCeti.percolationProb_le_of_le` — `θ_d(p) ≤ θ_{d'}(p)` when `d ≤ d'`;
-* `TauCeti.criticalProb_antitone` — `p_c(d') ≤ p_c(d)` when `d ≤ d'`.
+* {forward}`TauCeti.bondPercolation_map_comap_extend` — the restriction of bond percolation on
+  $`\mathbb{Z}^{d'}` to a copy of $`\mathbb{Z}^d` is bond percolation on $`\mathbb{Z}^d`;
+* {forward}`TauCeti.percolationProb_le_of_le` — $`\theta_d(p) \le \theta_{d'}(p)` when $`d \le d'`;
+* {forward}`TauCeti.criticalProb_antitone` — $`p_c(d') \le p_c(d)` when $`d \le d'`.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, Section 3.2,
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, Section 3.2,
   inequality (3.6), p. 41.
 -/
 
@@ -42,9 +46,9 @@ namespace TauCeti
 
 variable {d d' : ℕ}
 
-/-- Pulling Bernoulli bond percolation on `ℤ^{d'}` back to the copy of `ℤ^d` obtained by
-extending points by zero along an injection `s` of the coordinates gives Bernoulli bond
-percolation on `ℤ^d`. -/
+/-- Pulling Bernoulli bond percolation on $`\mathbb{Z}^{d'}` back to the copy of $`\mathbb{Z}^d`
+obtained by extending points by zero along an injection {lean}`s` of the coordinates gives Bernoulli
+bond percolation on $`\mathbb{Z}^d`. -/
 theorem bondPercolation_map_comap_extend {s : Fin d → Fin d'} (hs : Function.Injective s)
     (p : I) :
     (bondPercolation d' p).map (SimpleGraph.comap fun x : Fin d → ℤ => Function.extend s x 0) =
@@ -53,8 +57,8 @@ theorem bondPercolation_map_comap_extend {s : Fin d → Fin d'} (hs : Function.I
   exact map_comap_map_fromEdgeSet_setBernoulli (latticeGraph d')
     ⟨_, Function.extend_injective hs 0⟩ p
 
-/-- **Comparison of dimensions.** The percolation probability is nondecreasing in the dimension:
-if `d ≤ d'` then `θ_d(p) ≤ θ_{d'}(p)`. -/
+/-- *Comparison of dimensions.* The percolation probability is nondecreasing in the dimension:
+if $`d \le d'` then $`\theta_d(p) \le \theta_{d'}(p)`. -/
 theorem percolationProb_le_of_le (h : d ≤ d') (p : I) :
     percolationProb d p ≤ percolationProb d' p := by
   let f : (Fin d → ℤ) → Fin d' → ℤ := fun x => Function.extend (Fin.castLE h) x 0
@@ -68,8 +72,8 @@ theorem percolationProb_le_of_le (h : d ≤ d') (p : I) :
   have := ConnectedComponent.infinite_supp_map (φ := Hom.comap f G) hf hG
   rwa [ConnectedComponent.map_mk, Hom.comap_apply, hf0] at this
 
-/-- **Comparison of critical probabilities.** The critical probability is nonincreasing in the
-dimension: if `d ≤ d'` then `p_c(d') ≤ p_c(d)`. -/
+/-- *Comparison of critical probabilities.* The critical probability is nonincreasing in the
+dimension: if $`d \le d'` then $`p_c(d') \le p_c(d)`. -/
 theorem criticalProb_antitone : Antitone criticalProb := fun _ _ h =>
   criticalProb_le fun p hp => le_criticalProb <|
     le_antisymm (hp ▸ percolationProb_le_of_le h p) (percolationProb_nonneg _ p)

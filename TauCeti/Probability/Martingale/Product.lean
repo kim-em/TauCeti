@@ -8,27 +8,31 @@ module
 public import Mathlib.Probability.ConditionalExpectation
 public import Mathlib.Probability.Independence.Integration
 public import Mathlib.Probability.Martingale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of independent factors of mean one
 
-Let `ℱ` be a filtration indexed by `ℕ` and let each real factor `X s` be `ℱ (s + 1)`-measurable,
-integrable, of mean one, and independent of `ℱ s`. Then the partial products
-`∏_{s < t} X s` form a martingale: the factor `X t` added at time `t + 1` has conditional
-expectation `E[X t] = 1` given `ℱ t`, and the product up to time `t` can be pulled out of the
-conditional expectation. This is the multiplicative counterpart of the martingale of partial sums
-of martingale differences. Normalised exponentials `exp (r Y s) / E[exp (r Y s)]` of independent
-increments are the main example: their products are the exponential martingales of random walks.
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{N}` and let each real factor $`X(s)` be
+$`\mathcal{F} (s + 1)`-measurable, integrable, of mean one, and independent of $`\mathcal{F} s`.
+Then the partial products $`\prod_{s < t} X s` form a martingale: the factor $`X(t)` added at time
+$`t + 1` has conditional expectation $`E[X(t)] = 1` given $`\mathcal{F} t`, and the product up to
+time $`t` can be pulled out of the conditional expectation. This is the multiplicative counterpart
+of the martingale of partial sums of martingale differences. Normalised exponentials
+$`\exp(r(Y, s)) / E[\exp(r(Y, s))]` of independent increments are the main example: their products
+are the exponential martingales of random walks.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.stronglyAdapted_prod_range`: the partial products are adapted.
-* `TauCeti.MeasureTheory.integrable_prod_range`: the partial products are integrable.
-* `TauCeti.MeasureTheory.martingale_prod_range`: the partial products form a martingale.
+* {forward}`TauCeti.MeasureTheory.stronglyAdapted_prod_range`: the partial products are adapted.
+* {forward}`TauCeti.MeasureTheory.integrable_prod_range`: the partial products are integrable.
+* {forward}`TauCeti.MeasureTheory.martingale_prod_range`: the partial products form a martingale.
 
 ## References
 
-* D. Williams, *Probability with Martingales*, Cambridge University Press, 1991, §10.4,
+* D. Williams, _Probability with Martingales_, Cambridge University Press, 1991, §10.4,
   example (b): products of independent nonnegative random variables of mean one.
 -/
 
@@ -43,14 +47,15 @@ namespace MeasureTheory
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ m₀}
   {X : ℕ → Ω → ℝ}
 
-/-- If each factor is `ℱ (s + 1)`-measurable, the partial products are adapted to `ℱ`. -/
+/-- If each factor is $`\mathcal{F} (s + 1)`-measurable, the partial products are adapted to
+{lean}`ℱ`. -/
 theorem stronglyAdapted_prod_range (hX : ∀ s, StronglyMeasurable[ℱ (s + 1)] (X s)) :
     StronglyAdapted ℱ fun t ω ↦ ∏ s ∈ range t, X s ω := fun _ ↦
   Finset.stronglyMeasurable_fun_prod _ fun s hs ↦
     (hX s).mono (ℱ.mono (Nat.succ_le_of_lt (mem_range.1 hs)))
 
-/-- If each factor is `ℱ (s + 1)`-measurable and independent of `ℱ s`, the next factor is
-independent of the product of the earlier ones. -/
+/-- If each factor is $`\mathcal{F} (s + 1)`-measurable and independent of $`\mathcal{F} s`, the
+next factor is independent of the product of the earlier ones. -/
 theorem indepFun_prod_range (hX : ∀ s, StronglyMeasurable[ℱ (s + 1)] (X s))
     (hind : ∀ s, Indep (.comap (X s) inferInstance) (ℱ s) μ) (t : ℕ) :
     IndepFun (fun ω ↦ ∏ s ∈ range t, X s ω) (X t) μ := by
@@ -69,8 +74,9 @@ theorem integrable_prod_range [IsFiniteMeasure μ] (hX : ∀ s, StronglyMeasurab
     exact ((indepFun_prod_range hX hind t).integrable_mul ih (hint t)).congr
       (ae_of_all _ fun ω ↦ by simp [prod_range_succ])
 
-/-- **Product martingale.** If each factor `X s` is `ℱ (s + 1)`-measurable, integrable, of mean
-one and independent of `ℱ s`, the partial products `∏_{s < t} X s` form a martingale. -/
+/-- *Product martingale.* If each factor $`X(s)` is $`\mathcal{F} (s + 1)`-measurable, integrable,
+of mean one and independent of $`\mathcal{F} s`, the partial products $`\prod_{s < t} X s` form a
+martingale. -/
 theorem martingale_prod_range [IsFiniteMeasure μ] (hX : ∀ s, StronglyMeasurable[ℱ (s + 1)] (X s))
     (hind : ∀ s, Indep (.comap (X s) inferInstance) (ℱ s) μ) (hint : ∀ s, Integrable (X s) μ)
     (hmean : ∀ s, μ[X s] = 1) :

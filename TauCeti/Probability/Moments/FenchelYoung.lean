@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Matrix.CovariancePseudoInverse
 public import TauCeti.Probability.Moments.Covariance.Basic
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic Fenchel–Young inequality in mean
 
-For a positive-semidefinite matrix `A` with pseudoinverse `A⁺`, the quadratic Fenchel–Young
-inequality `⟪u, y⟫ ≤ (⟪A y, y⟫ + ⟪A⁺ u, u⟫) / 2` holds for every `y` and every `u` in the range
-of `A`. This file takes it in mean, for a centred random vector `u = X - 𝔼 X` and a random vector
-`y = Y` with finite second moments, when the covariance matrix of `X` has the form `A * T * A`.
+For a positive-semidefinite matrix $`A` with pseudoinverse $`A^+`, the quadratic Fenchel–Young
+inequality $`\langle u, y \rangle \le (\langle A y, y \rangle + \langle A^+ u, u \rangle) / 2` holds
+for every $`y` and every $`u` in the range of $`A`. This file takes it in mean, for a centred random
+vector $`u = X - \mathbb{E} X` and a random vector $`y = Y` with finite second moments, when the
+covariance matrix of $`X` has the form $`A \cdot T \cdot A`.
 
-The hypothesis on the covariance forces the centred variable into the range of `A` almost surely,
-which is what allows `A` to be singular: the mean of `‖(1 - A * A⁺) (X - 𝔼 X)‖ ^ 2` is a trace
-against the covariance that vanishes.
+The hypothesis on the covariance forces the centred variable into the range of $`A` almost surely,
+which is what allows $`A` to be singular: the mean of $`\|(1 - A A^+)(X - \mathbb{E} X)\|^2` is a
+trace against the covariance that vanishes.
 
 ## Main statements
 
-* `TauCeti.ae_sub_integral_mem_range_toEuclideanLin`: if the covariance matrix of `X` has the
-  form `A * T`, the centred variable lies almost surely in the range of `A`.
-* `TauCeti.integral_inner_sub_integral_le`: the quadratic Fenchel–Young inequality in mean, for a
-  random vector whose covariance has the form `A * T * A`.
+* {forward}`TauCeti.ae_sub_integral_mem_range_toEuclideanLin`: if the covariance matrix of $`X` has
+  the form $`A \cdot T`, the centred variable lies almost surely in the range of $`A`.
+* {forward}`TauCeti.integral_inner_sub_integral_le`: the quadratic Fenchel–Young inequality in mean,
+  for a random vector whose covariance has the form $`A \cdot T \cdot A`.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X Y : Ω → EuclideanSpace ℝ ι}
 
-/-- **The centred variable lies in the range of the covariance.** If the covariance matrix of a
-square-integrable random vector `X` has the form `A * T` for a positive-semidefinite matrix `A`,
-then `X - 𝔼 X` lies almost surely in the range of `A`. -/
+/-- *The centred variable lies in the range of the covariance.* If the covariance matrix of a
+square-integrable random vector {lean}`X` has the form $`A \cdot T` for a positive-semidefinite
+matrix {lean}`A`, then $`X - \mathbb{E} X` lies almost surely in the range of {lean}`A`. -/
 theorem ae_sub_integral_mem_range_toEuclideanLin (hX : MemLp X 2 P) {A T : Matrix ι ι ℝ}
     (hA : A.PosSemidef) (hcov : covMatrix (P.map X) = A * T) :
     ∀ᵐ ω ∂P, X ω - ∫ ω', X ω' ∂P ∈ LinearMap.range A.toEuclideanLin := by
@@ -77,10 +81,11 @@ theorem ae_sub_integral_mem_range_toEuclideanLin (hX : MemLp X 2 P) {A T : Matri
   rw [hR, sub_eq_zero] at this
   exact ⟨_, this.symm⟩
 
-/-- **The quadratic Fenchel–Young inequality in mean.** Let `X` and `Y` be square-integrable
-random vectors, where the law of `X` has covariance matrix `A * T * A` for a positive-semidefinite
-matrix `A`. Then the correlation of the centred variable `X - 𝔼 X` with `Y` is at most
-`(𝔼 ⟪A Y, Y⟫ + tr (A * T)) / 2`. -/
+/-- *The quadratic Fenchel–Young inequality in mean.* Let {lean}`X` and {lean}`Y` be
+square-integrable random vectors, where the law of {lean}`X` has covariance matrix
+$`A \cdot T \cdot A` for a positive-semidefinite matrix {lean}`A`. Then the correlation of the
+centred variable $`X - \mathbb{E} X` with {lean}`Y` is at most
+$`(\mathbb{E} \langle A Y, Y \rangle + \operatorname{tr}(A T)) / 2`. -/
 theorem integral_inner_sub_integral_le (hX : MemLp X 2 P) (hY : MemLp Y 2 P)
     {A T : Matrix ι ι ℝ} (hA : A.PosSemidef) (hcov : covMatrix (P.map X) = A * T * A) :
     ∫ ω, ⟪X ω - ∫ ω', X ω' ∂P, Y ω⟫ ∂P ≤

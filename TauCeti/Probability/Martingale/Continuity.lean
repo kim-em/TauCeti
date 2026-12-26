@@ -9,6 +9,8 @@ public import Mathlib.Probability.Martingale.Basic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.UniformIntegrable
 import Mathlib.Topology.Sequences
 
+set_option doc.verso true
+
 /-!
 # Lᵖ continuity of martingales
 
@@ -22,7 +24,7 @@ is assumed only outside one common null set, and only on the declared time domai
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §3.
 -/
 

@@ -8,10 +8,12 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.FiniteFiltration
 public import TauCeti.Probability.Martingale.TypeCotype
 
+set_option doc.verso true
+
 /-!
 # Jump norms of finite Paley–Walsh paths
 
-The jump norm of a stopped zero-start Paley–Walsh path is exactly the finite `ℓˢ` norm
+The jump norm of a stopped zero-start Paley–Walsh path is exactly the finite $`\mathcal{l}^s` norm
 of its predictable amplitudes along the path. In particular deterministic amplitudes give
 a constant jump norm, allowing martingale type and cotype tests to recover Rademacher
 moment estimates with the same constant.
@@ -24,7 +26,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The jump norm of a stopped Paley–Walsh path starting at zero is the finite `ℓˢ`
+/-- The jump norm of a stopped Paley–Walsh path starting at zero is the finite $`\mathcal{l}^s`
 norm of its predictable amplitudes along that path. -/
 theorem jumpNorm_paleyWalshProcess_min
     {Ω E : Type*} [SeminormedAddCommGroup E] (r : ℕ → Ω → Bool)

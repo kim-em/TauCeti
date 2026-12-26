@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Order.Interval.Finset.Nat
 public import TauCeti.Probability.Kernel.PMF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # History-dependent randomized policies
 
-`TauCeti.HistoryPolicy S A` specifies an initial action kernel and an action kernel after
-each finite history. At time `n + 1`, the history contains the state-action pairs at times
-`0, …, n`, together with the current state. Both kernels are Markov kernels, so their rows
-are probability measures.
+{forward}`TauCeti.HistoryPolicy` for $`S` and $`A` specifies an initial action kernel and an action
+kernel after each finite history. At time $`n + 1`, the history contains the state-action pairs at
+times $`0, \ldots, n`, together with the current state. Both kernels are Markov kernels, so their
+rows are probability measures.
 
-`HistoryPolicy.ofMarkov` embeds time-dependent PMF policies, and `HistoryPolicy.ofStationary`
+{forward (full := TauCeti.HistoryPolicy.ofMarkov)}`HistoryPolicy.ofMarkov` embeds time-dependent PMF
+policies, and {forward (full := TauCeti.HistoryPolicy.ofStationary)}`HistoryPolicy.ofStationary`
 embeds stationary PMF policies. Only the state space needs to be countable with measurable
-singletons: `Kernel.comap` pulls the state-indexed PMF kernel back along the current-state
-projection.
-The action space can be any measurable space.
+singletons: {name (full := ProbabilityTheory.Kernel.comap)}`Kernel.comap` pulls the state-indexed
+PMF kernel back along the current-state projection. The action space can be any measurable space.
 
-The policy conventions follow M. L. Puterman, *Markov Decision Processes* (1994), §§2.1.6
-and 5.3. The constructions reuse Tau Ceti's `Kernel.ofPMF` and Mathlib's `Kernel.comap`.
+The policy conventions follow M. L. Puterman, _Markov Decision Processes_ (1994), §§2.1.6 and 5.3.
+The constructions reuse Tau Ceti's {name (full := ProbabilityTheory.Kernel.ofPMF)}`Kernel.ofPMF` and
+Mathlib's {name (full := ProbabilityTheory.Kernel.comap)}`Kernel.comap`.
 -/
 
 public section
@@ -38,8 +42,8 @@ variable (S A : Type*) [MeasurableSpace S] [MeasurableSpace A]
 
 /-- A randomized policy whose action may depend measurably on the entire finite history.
 
-The initial kernel uses the initial state. The kernel `next n` chooses the action at time
-`n + 1`, given the state-action pairs through time `n` and the current state. -/
+The initial kernel uses the initial state. The kernel $`\operatorname{next}(n)` chooses the action
+at time $`n + 1`, given the state-action pairs through time $`n` and the current state. -/
 structure HistoryPolicy where
   /-- The initial action distribution, given the initial state. -/
   first : Kernel S A
@@ -70,7 +74,7 @@ variable [Countable S] [MeasurableSingletonClass S]
 
 /-- A time-dependent Markov PMF policy viewed as a history-dependent policy.
 
-The action at time `n + 1` uses only the current state, so the historical coordinates need
+The action at time $`n + 1` uses only the current state, so the historical coordinates need
 no countability or measurable-singleton assumptions. -/
 def ofMarkov (π : ℕ → S → PMF A) : HistoryPolicy S A where
   first := Kernel.ofPMF (π 0)

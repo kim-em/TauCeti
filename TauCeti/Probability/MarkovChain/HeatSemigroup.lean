@@ -19,59 +19,65 @@ import TauCeti.Analysis.Matrix.Exponential.Uniformization
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The heat semigroup of a finite Markov chain
 
-For a kernel `κ` on a finite state space with real transition matrix `P`, the heat semigroup is
-the family of matrices `H_t = exp (t (P - 1))`, `t ∈ ℝ`. For a Markov kernel and `t ≥ 0` it is the
-transition matrix at time `t` of the continuous-time chain that jumps at the times of a Poisson
-process of rate `1` and moves by `κ` at each jump, and `H_t f` is the expected value of `f` at
-time `t`. The generator
-`P - 1` is Metzler for every kernel, and a Q-matrix for a Markov kernel.
+For a kernel $`\kappa` on a finite state space with real transition matrix $`P`, the heat semigroup
+is the family of matrices $`H_t = \exp (t (P - 1))`, $`t \in \mathbb{R}`. For a Markov kernel and
+$`t \ge 0` it is the transition matrix at time $`t` of the continuous-time chain that jumps at the
+times of a Poisson process of rate $`1` and moves by $`\kappa` at each jump, and $`H_t f` is the
+expected value of $`f` at time $`t`. The generator $`P - 1` is Metzler for every kernel, and a
+Q-matrix for a Markov kernel.
 
-Since `H_t = e^(-t) exp (t P)`, the entries of `H_t` are nonnegative for `t ≥ 0`, and since
-`(P - 1) 1 = 0`, the rows of `H_t` sum to `1` for a Markov kernel. An invariant mass
-vector of `P` is invariant under `H_t`, and detailed balance passes from `P` to `H_t`, so that
-`H_t` is self-adjoint for the weighted pairing `⟨f, g⟩_π = Σ_x f x g x π {x}` of a reversible
-measure.
+Since $`H_t = e^{-t} \exp(t P)`, the entries of $`H_t` are nonnegative for $`t \ge 0`, and since
+$`(P - 1) 1 = 0`, the rows of $`H_t` sum to $`1` for a Markov kernel. An invariant mass vector of
+$`P` is invariant under $`H_t`, and detailed balance passes from $`P` to $`H_t`, so that $`H_t` is
+self-adjoint for the weighted pairing $`\langle f, g\rangle_{\pi} = \sum_x f(x) g(x) \pi(\{x\})` of
+a reversible measure.
 
-The function `t ↦ H_t f` solves the backward equation `d/dt H_t f = (P - 1) H_t f`. For a Markov
-kernel with a finite invariant measure `π`, this and `E(g) = ⟨g, g⟩_π - ⟨g, P g⟩_π` give
-`d/dt ‖H_t f‖₂² = -2 E(H_t f)`, where `‖g‖₂² = Σ_x π {x} g x ^ 2` and `E` is the Dirichlet form.
-The `L²(π)` norm of `H_t f` therefore does not increase with `t`. These are the inputs of the
-semigroup proof of Gross's equivalence between the logarithmic Sobolev inequality and
-hypercontractivity of `H_t`.
+The function $`t \mapsto H_t f` solves the backward equation $`d/dt H_t f = (P - 1) H_t f`. For a
+Markov kernel with a finite invariant measure $`\pi`, this and
+$`E(g) = \langle g, g\rangle_{\pi} - \langle g, P g\rangle_{\pi}` give
+$`\frac{d}{dt} \|H_t f\|_2^2 = -2 E(H_t f)`, where $`\|g\|_2^2 = \sum_x \pi(\{x\}) g(x)^2` and $`E`
+is the Dirichlet form. The $`L^2(\pi)` norm of $`H_t f` therefore does not increase with $`t`. These
+are the inputs of the semigroup proof of Gross's equivalence between the logarithmic Sobolev
+inequality and hypercontractivity of $`H_t`.
 
-For the chain that redraws from a probability `π` at every step, `P` is the idempotent matrix
-`Π` all of whose rows are `π`, and `H_t = e^(-t) 1 + (1 - e^(-t)) Π`. On a single state the heat
-semigroup of a Markov kernel is the identity.
+For the chain that redraws from a probability $`\pi` at every step, $`P` is the idempotent matrix
+$`\Pi` all of whose rows are $`\pi`, and $`H_t = e^{-t} 1 + (1 - e^{-t}) \Pi`. On a single state the
+heat semigroup of a Markov kernel is the identity.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.heatSemigroup`: the matrix `H_t = exp (t (P - 1))`.
-* `ProbabilityTheory.Kernel.heatSemigroup_add`: the semigroup law `H_(s+t) = H_s H_t`.
-* `ProbabilityTheory.Kernel.heatSemigroup_eq_smul_exp`: `H_t = e^(-t) exp (t P)`.
-* `ProbabilityTheory.Kernel.heatSemigroup_apply_nonneg`,
-  `ProbabilityTheory.Kernel.heatSemigroup_mem_rowStochastic`: for `t ≥ 0`, `H_t` has nonnegative
-  entries, and it is row-stochastic for a Markov kernel.
-* `ProbabilityTheory.Kernel.abs_heatSemigroup_mulVec_le`: `|H_t f| ≤ H_t |f|` for `t ≥ 0`.
-* `ProbabilityTheory.Kernel.Invariant.vecMul_heatSemigroup`: an invariant finite measure is
-  invariant under `H_t`.
-* `ProbabilityTheory.Kernel.IsReversible.sum_heatSemigroup_mulVec_mul`: for a reversible
-  measure, `⟨H_t f, g⟩_π = ⟨f, H_t g⟩_π`.
-* `ProbabilityTheory.Kernel.hasDerivAt_heatSemigroup_mulVec`: the backward equation.
-* `ProbabilityTheory.Kernel.Invariant.hasDerivAt_sum_measureReal_mul_heatSemigroup_mulVec_sq`:
-  `d/dt ‖H_t f‖₂² = -2 E(H_t f)`.
-* `ProbabilityTheory.Kernel.Invariant.sum_measureReal_mul_heatSemigroup_mulVec_sq_le`:
-  `‖H_t f‖₂ ≤ ‖f‖₂` for `t ≥ 0`.
-* `ProbabilityTheory.Kernel.heatSemigroup_const`: the heat semigroup of the redrawing chain.
+* {forward}`ProbabilityTheory.Kernel.heatSemigroup`: the matrix $`H_t = \exp (t (P - 1))`.
+* {forward}`ProbabilityTheory.Kernel.heatSemigroup_add`: the semigroup law $`H_{s+t} = H_s H_t`.
+* {forward}`ProbabilityTheory.Kernel.heatSemigroup_eq_smul_exp`: $`H_t = e^{-t} \exp(t P)`.
+* {forward}`ProbabilityTheory.Kernel.heatSemigroup_apply_nonneg`,
+  {forward}`ProbabilityTheory.Kernel.heatSemigroup_mem_rowStochastic`: for $`t \ge 0`, $`H_t` has
+  nonnegative entries, and it is row-stochastic for a Markov kernel.
+* {forward}`ProbabilityTheory.Kernel.abs_heatSemigroup_mulVec_le`: $`|H_t f| \le H_t |f|` for
+  $`t \ge 0`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.vecMul_heatSemigroup`: an invariant finite measure is
+  invariant under $`H_t`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.sum_heatSemigroup_mulVec_mul`: for a reversible
+  measure, $`\langle H_t f, g\rangle_{\pi} = \langle f, H_t g\rangle_{\pi}`.
+* {forward}`ProbabilityTheory.Kernel.hasDerivAt_heatSemigroup_mulVec`: the backward equation.
+* {forward}`ProbabilityTheory.Kernel.Invariant.hasDerivAt_sum_measureReal_mul_heatSemigroup_mulVec_sq`:
+  $`\frac{d}{dt} \|H_t f\|_2^2 = -2 E(H_t f)`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.sum_measureReal_mul_heatSemigroup_mulVec_sq_le`:
+  $`\|H_t f\|_2 \le \|f\|_2` for $`t \ge 0`.
+* {forward}`ProbabilityTheory.Kernel.heatSemigroup_const`: the heat semigroup of the redrawing
+  chain.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 8,
-  Section 4, for the continuous-time chain `exp (t (P - 1))` in the logarithmic Sobolev theory.
-* P. Diaconis and L. Saloff-Coste, *Logarithmic Sobolev inequalities for finite Markov chains*,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 8,
+  Section 4, for the continuous-time chain $`\exp(t(P - 1))` in the logarithmic Sobolev theory.
+* P. Diaconis and L. Saloff-Coste, _Logarithmic Sobolev inequalities for finite Markov chains_,
   Annals of Applied Probability 6 (1996), 695–750.
 -/
 
@@ -86,32 +92,32 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [Fintype S] [DecidableEq S] [MeasurableSpace S]
 
-/-- The heat semigroup `H_t = exp (t (P - 1))` of a kernel on a finite state space, where `P` is
-the real transition matrix `κ.transitionMatrix`. For a Markov kernel and `t ≥ 0` it is the
-transition matrix at time `t` of the continuous-time chain that moves by `κ` at the jump times of
-a Poisson process of rate `1`. -/
+/-- The heat semigroup $`H_t = \exp (t (P - 1))` of a kernel on a finite state space, where $`P` is
+the real transition matrix {lean}`κ.transitionMatrix`. For a Markov kernel and $`t \ge 0` it is the
+transition matrix at time {lean}`t` of the continuous-time chain that moves by {lean}`κ` at the jump
+times of a Poisson process of rate $`1`. -/
 def heatSemigroup (κ : Kernel S S) (t : ℝ) : Matrix S S ℝ :=
   exp (t • (κ.transitionMatrix - 1))
 
-/-- The heat semigroup is the matrix exponential of `t (P - 1)`. -/
+/-- The heat semigroup is the matrix exponential of $`t(P - 1)`. -/
 theorem heatSemigroup_def (κ : Kernel S S) (t : ℝ) :
     κ.heatSemigroup t = exp (t • (κ.transitionMatrix - 1)) := (rfl)
 
 variable (κ : Kernel S S)
 
-/-- At time `0` the heat semigroup is the identity matrix. -/
+/-- At time $`0` the heat semigroup is the identity matrix. -/
 @[simp]
 theorem heatSemigroup_zero : κ.heatSemigroup 0 = 1 := by
   rw [heatSemigroup_def, zero_smul, exp_zero]
 
 open scoped Matrix.Norms.Operator in
-/-- The semigroup law `H_(s+t) = H_s H_t`. -/
+/-- The semigroup law $`H_{s+t} = H_s H_t`. -/
 theorem heatSemigroup_add (s t : ℝ) :
     κ.heatSemigroup (s + t) = κ.heatSemigroup s * κ.heatSemigroup t := by
   simp only [heatSemigroup_def]
   exact exp_add_smul (κ.transitionMatrix - 1) s t
 
-/-- The heat semigroup commutes with the transition matrix: `P H_t = H_t P`. -/
+/-- The heat semigroup commutes with the transition matrix: $`P H_t = H_t P`. -/
 theorem commute_transitionMatrix_heatSemigroup (t : ℝ) :
     Commute κ.transitionMatrix (κ.heatSemigroup t) := by
   have h : (κ.transitionMatrix - 1) * κ.transitionMatrix =
@@ -119,27 +125,27 @@ theorem commute_transitionMatrix_heatSemigroup (t : ℝ) :
     rw [sub_mul, mul_sub, one_mul, mul_one]
   exact (exp_smul_mul_eq_mul_exp_smul_of_mul_eq_mul h t).symm
 
-/-- **Uniformization of the heat semigroup.** `H_t = e^(-t) exp (t P)`: the continuous-time chain
-makes a Poisson number of steps of the chain `P`. -/
+/-- *Uniformization of the heat semigroup.* $`H_t = e^{-t} \exp(t P)`: the continuous-time chain
+makes a Poisson number of steps of the chain $`P`. -/
 theorem heatSemigroup_eq_smul_exp (t : ℝ) :
     κ.heatSemigroup t = Real.exp (-t) • exp (t • κ.transitionMatrix) := by
   have h := exp_smul_eq_smul_exp_smul_uniformized (κ.transitionMatrix - 1) one_ne_zero t
   rwa [one_mul, uniformized_sub_one_one] at h
 
 omit [Fintype S] in
-/-- The generator `P - 1` of the heat semigroup is a Metzler matrix: its off-diagonal entries are
+/-- The generator $`P - 1` of the heat semigroup is a Metzler matrix: its off-diagonal entries are
 transition probabilities. -/
 theorem isMetzler_transitionMatrix_sub_one : (κ.transitionMatrix - 1).IsMetzler :=
   isMetzler_iff.mpr fun x y hxy => by
     rw [Matrix.sub_apply, one_apply_ne hxy, sub_zero]
     exact κ.transitionMatrix_nonneg x y
 
-/-- For `t ≥ 0` the entries of the heat semigroup are nonnegative, for every kernel. -/
+/-- For $`t \ge 0` the entries of the heat semigroup are nonnegative, for every kernel. -/
 theorem heatSemigroup_apply_nonneg {t : ℝ} (ht : 0 ≤ t) (x y : S) :
     0 ≤ κ.heatSemigroup t x y :=
   (κ.isMetzler_transitionMatrix_sub_one.smul ht).exp_apply_nonneg x y
 
-/-- For `t ≥ 0` the heat semigroup does not increase absolute values: `|H_t f| ≤ H_t |f|`. -/
+/-- For $`t \ge 0` the heat semigroup does not increase absolute values: $`|H_t f| \le H_t |f|`. -/
 theorem abs_heatSemigroup_mulVec_le {t : ℝ} (ht : 0 ≤ t) (f : S → ℝ) :
     |κ.heatSemigroup t *ᵥ f| ≤ κ.heatSemigroup t *ᵥ |f| := by
   have h : (κ.heatSemigroup t).map abs = κ.heatSemigroup t := by
@@ -151,13 +157,13 @@ section Markov
 
 variable [MeasurableSingletonClass S] [IsMarkovKernel κ]
 
-/-- The generator `P - 1` of the heat semigroup of a Markov kernel is a Q-matrix. -/
+/-- The generator $`P - 1` of the heat semigroup of a Markov kernel is a Q-matrix. -/
 theorem isQMatrix_transitionMatrix_sub_one : (κ.transitionMatrix - 1).IsQMatrix := by
   refine ((uniformized_mem_rowStochastic_iff one_pos).mp ?_).1
   rw [uniformized_sub_one_one]
   exact κ.transitionMatrix_mem_rowStochastic
 
-/-- For a Markov kernel and `t ≥ 0`, the heat semigroup is a row-stochastic matrix. -/
+/-- For a Markov kernel and $`t \ge 0`, the heat semigroup is a row-stochastic matrix. -/
 theorem heatSemigroup_mem_rowStochastic {t : ℝ} (ht : 0 ≤ t) :
     κ.heatSemigroup t ∈ rowStochastic ℝ S :=
   κ.isQMatrix_transitionMatrix_sub_one.exp_smul_mem_rowStochastic ht
@@ -169,7 +175,7 @@ theorem heatSemigroup_mulVec_const (t c : ℝ) :
   exp_mulVec_eq_self_of_mulVec_eq_zero (by
     rw [smul_mulVec, sub_mulVec, transitionMatrix_mulVec_const, one_mulVec, sub_self, smul_zero])
 
-/-- The rows of the heat semigroup of a Markov kernel sum to `1`, at every real time. -/
+/-- The rows of the heat semigroup of a Markov kernel sum to $`1`, at every real time. -/
 theorem sum_heatSemigroup_apply (t : ℝ) (x : S) : ∑ y, κ.heatSemigroup t x y = 1 := by
   simpa [mulVec, dotProduct] using congrFun (κ.heatSemigroup_mulVec_const t 1) x
 
@@ -184,20 +190,23 @@ section Invariant
 
 variable [MeasurableSingletonClass S] {κ} {π : Measure S}
 
-/-- A finite measure invariant for `κ` is invariant for the heat semigroup: `π H_t = π`. -/
+/-- A finite measure invariant for {lean}`κ` is invariant for the heat semigroup: $`\pi H_t = \pi`.
+-/
 theorem Invariant.vecMul_heatSemigroup [IsFiniteMeasure π] (hπ : κ.Invariant π) (t : ℝ) :
     (fun x => π.real {x}) ᵥ* κ.heatSemigroup t = fun x => π.real {x} :=
   vecMul_exp_smul_eq_self_of_vecMul_eq_zero
     (by rw [vecMul_sub, vecMul_one, hπ.vecMul_transitionMatrix, sub_self]) t
 
-/-- If `κ` is reversible for `π`, then so is the heat semigroup at every time: the matrix `H_t`
-satisfies the detailed balance equations `π {x} H_t x y = π {y} H_t y x`. -/
+/-- If {lean}`κ` is reversible for {lean}`π`, then so is the heat semigroup at every time: the
+matrix $`H_t` satisfies the detailed balance equations
+$`\pi(\{x\}) H_t(x, y) = \pi(\{y\}) H_t(y, x)`. -/
 theorem IsReversible.hasDetailedBalance_heatSemigroup (h : κ.IsReversible π) (t : ℝ) :
     (κ.heatSemigroup t).HasDetailedBalance fun x => π.real {x} :=
   (hasDetailedBalance_iff.mpr h.measureReal_mul_transitionMatrix).sub_one.exp_smul t
 
-/-- If `κ` is reversible for `π`, the heat semigroup is self-adjoint for the weighted pairing
-`⟨f, g⟩_π = Σ_x f x g x π {x}`: `⟨H_t f, g⟩_π = ⟨f, H_t g⟩_π`. -/
+/-- If {lean}`κ` is reversible for {lean}`π`, the heat semigroup is self-adjoint for the weighted
+pairing $`\langle f, g\rangle_{\pi} = \sum_x f(x) g(x) \pi(\{x\})`:
+$`\langle H_t f, g\rangle_{\pi} = \langle f, H_t g\rangle_{\pi}`. -/
 theorem IsReversible.sum_heatSemigroup_mulVec_mul (h : κ.IsReversible π) (t : ℝ) (f g : S → ℝ) :
     ∑ x, (κ.heatSemigroup t *ᵥ f) x * g x * π.real {x} =
       ∑ x, f x * (κ.heatSemigroup t *ᵥ g) x * π.real {x} :=
@@ -205,8 +214,8 @@ theorem IsReversible.sum_heatSemigroup_mulVec_mul (h : κ.IsReversible π) (t : 
 
 end Invariant
 
-/-- **The backward equation.** For every kernel, `t ↦ H_t f` has derivative
-`(P - 1) H_t f = P H_t f - H_t f` at every real time. -/
+/-- *The backward equation.* For every kernel, $`t \mapsto H_t f` has derivative
+$`(P - 1) H_t f = P H_t f - H_t f` at every real time. -/
 theorem hasDerivAt_heatSemigroup_mulVec (f : S → ℝ) (t : ℝ) :
     HasDerivAt (fun s => κ.heatSemigroup s *ᵥ f)
       (κ.transitionMatrix *ᵥ (κ.heatSemigroup t *ᵥ f) - κ.heatSemigroup t *ᵥ f) t := by
@@ -224,9 +233,9 @@ section Energy
 
 variable [MeasurableSingletonClass S] [IsMarkovKernel κ] {κ} {π : Measure S} [IsFiniteMeasure π]
 
-/-- **Decay of the energy.** For a Markov kernel with a finite invariant measure `π`, the squared
-norm `‖H_t f‖₂² = Σ_x π {x} (H_t f x)²` has derivative `-2 E(H_t f)`, where `E` is the Dirichlet
-form of `κ` and `π`. -/
+/-- *Decay of the energy.* For a Markov kernel with a finite invariant measure {lean}`π`, the
+squared norm $`\|H_t f\|_2^2 = \sum_x \pi(\{x\}) (H_t f(x))^2` has derivative $`-2 E(H_t f)`, where
+$`E` is the Dirichlet form of {lean}`κ` and {lean}`π`. -/
 theorem Invariant.hasDerivAt_sum_measureReal_mul_heatSemigroup_mulVec_sq (hπ : κ.Invariant π)
     (f : S → ℝ) (t : ℝ) :
     HasDerivAt (fun s => ∑ x, π.real {x} * (κ.heatSemigroup s *ᵥ f) x ^ 2)
@@ -242,8 +251,8 @@ theorem Invariant.hasDerivAt_sum_measureReal_mul_heatSemigroup_mulVec_sq (hπ : 
   refine Finset.sum_congr rfl fun x _ => ?_
   ring
 
-/-- For a Markov kernel with a finite invariant measure `π`, the squared `L²(π)` norm of `H_t f`
-does not increase with `t`. -/
+/-- For a Markov kernel with a finite invariant measure {lean}`π`, the squared $`L^2(\pi)` norm of
+$`H_t f` does not increase with $`t`. -/
 theorem Invariant.antitone_sum_measureReal_mul_heatSemigroup_mulVec_sq (hπ : κ.Invariant π)
     (f : S → ℝ) :
     Antitone fun t => ∑ x, π.real {x} * (κ.heatSemigroup t *ᵥ f) x ^ 2 :=
@@ -252,8 +261,8 @@ theorem Invariant.antitone_sum_measureReal_mul_heatSemigroup_mulVec_sq (hπ : κ
       rw [Pi.zero_apply]
       nlinarith [κ.dirichletForm_nonneg π (κ.heatSemigroup t *ᵥ f)]
 
-/-- **Contraction in `L²`.** For a Markov kernel with a finite invariant measure `π` and `t ≥ 0`,
-`‖H_t f‖₂² ≤ ‖f‖₂²`. -/
+/-- *Contraction in $`L^2`.* For a Markov kernel with a finite invariant measure {lean}`π` and
+$`t \ge 0`, $`\|H_t f\|_2^2 \le \|f\|_2^2`. -/
 theorem Invariant.sum_measureReal_mul_heatSemigroup_mulVec_sq_le (hπ : κ.Invariant π)
     (f : S → ℝ) {t : ℝ} (ht : 0 ≤ t) :
     ∑ x, π.real {x} * (κ.heatSemigroup t *ᵥ f) x ^ 2 ≤ ∑ x, π.real {x} * f x ^ 2 := by
@@ -262,9 +271,9 @@ theorem Invariant.sum_measureReal_mul_heatSemigroup_mulVec_sq_le (hπ : κ.Invar
 end Energy
 
 open scoped Matrix.Norms.Operator in
-/-- **The redrawing chain.** For a probability measure `π`, the kernel that moves to a point
-drawn from `π` has heat semigroup `H_t = e^(-t) 1 + (1 - e^(-t)) Π`, where `Π` is the matrix all
-of whose rows are `π`. -/
+/-- *The redrawing chain.* For a probability measure {lean}`π`, the kernel that moves to a point
+drawn from {lean}`π` has heat semigroup $`H_t = e^{-t} 1 + (1 - e^{-t}) \Pi`, where $`\Pi` is the
+matrix all of whose rows are {lean}`π`. -/
 theorem heatSemigroup_const [MeasurableSingletonClass S] (π : Measure S) [IsProbabilityMeasure π]
     (t : ℝ) :
     (Kernel.const S π).heatSemigroup t =

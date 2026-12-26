@@ -14,39 +14,46 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Order.Filter.ENNReal
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Probability.LargeDeviations.Weak
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential Chebyshev upper bound
 
-Let `μ i` be measures on a topological space `X`, indexed along a filter `l`, with an inverse
-speed `ε i > 0` tending to `0`. For an `f : X → ℝ` that is eventually almost everywhere measurable
-for `μ i` and a real `a`, Markov's inequality for `exp (f / ε)` gives
-`μ {a ≤ f} ≤ exp (-a / ε) ∫⁻ exp (f / ε) dμ`, hence
+Let $`\mu i` be measures on a topological space $`X`, indexed along a filter $`l`, with an inverse
+speed $`\varepsilon i > 0` tending to $`0`. For an $`f : X \to \mathbb{R}` that is eventually almost
+everywhere measurable for $`\mu i` and a real $`a`, Markov's inequality for
+$`\exp (f / \varepsilon)` gives
+$`\mu\{a \le f\} \le \exp(-a / \varepsilon) \int^{-} \exp(f / \varepsilon)\, d\mu`, hence
 
-`limsup ε log μ {a ≤ f} ≤ -a + limsup ε log ∫⁻ exp (f / ε) dμ`.
+$`\limsup \varepsilon \log \mu\{a \le f\} \le -a + \limsup \varepsilon \log \int^{-} \exp(f / \varepsilon)\, d\mu`.
 
-Suppose moreover that open sets of `X` are measurable (`OpensMeasurableSpace X`). Applied to a
-family of lower semicontinuous functions `F j` with exponential-moment bounds
-`limsup ε log ∫⁻ exp (F j / ε) dμ ≤ Λ j`, and combined with a finite cover and the principle of
-the largest term, this gives the upper bound of a large deviation principle on compact sets:
+Suppose moreover that open sets of $`X` are measurable ({name}`OpensMeasurableSpace` $`X`). Applied
+to a family of lower semicontinuous functions $`F(j)` with exponential-moment bounds
+$`\limsup \varepsilon \log \int^{-} \exp(F(j) / \varepsilon)\, d\mu \le \Lambda(j)`, and combined
+with a finite cover and the principle of the largest term, this gives the upper bound of a large
+deviation principle on compact sets:
 
-`limsup ε log μ(K) ≤ -inf_{x ∈ K} sup_j (F j x - Λ j)`.
+$`\limsup \varepsilon \log \mu(K) \le -\inf_{x \in K} \sup_j (F(j, x) - \Lambda(j))`.
 
-This is the abstract form of the upper bound in Cramér's theorem in `ℝᵈ`, the Gärtner–Ellis
-theorem and Sanov's theorem, where `F j` runs over the continuous linear functionals.
+This is the abstract form of the upper bound in Cramér's theorem in $`\mathbb{R}^d`, the
+Gärtner–Ellis theorem and Sanov's theorem, where $`F(j)` runs over the continuous linear
+functionals.
 
 ## Main results
 
-* `TauCeti.Probability.limsup_coe_mul_log_measure_le_of_lintegral_exp`: the one-set bound.
-* `TauCeti.Probability.exists_isOpen_limsup_coe_mul_log_measure_le`: the local bound on an open
-  neighbourhood of a point, for a lower semicontinuous test function.
-* `TauCeti.Probability.limsup_coe_mul_log_measure_le_of_isCompact`: the bound on compact sets at
-  an inverse speed `ε` along `l`.
-* `TauCeti.Probability.limsup_log_measure_le_of_lintegral_exp`: the same at a speed `a n → ∞`.
+* {forward}`TauCeti.Probability.limsup_coe_mul_log_measure_le_of_lintegral_exp`: the one-set bound.
+* {forward}`TauCeti.Probability.exists_isOpen_limsup_coe_mul_log_measure_le`: the local bound on an
+  open neighbourhood of a point, for a lower semicontinuous test function.
+* {forward}`TauCeti.Probability.limsup_coe_mul_log_measure_le_of_isCompact`: the bound on compact
+  sets at an inverse speed $`\varepsilon` along $`l`.
+* {forward}`TauCeti.Probability.limsup_log_measure_le_of_lintegral_exp`: the same at a speed
+  $`a n \to \infty`.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), Theorem 4.5.3 (b).
 -/
 
@@ -59,9 +66,10 @@ namespace TauCeti.Probability
 
 variable {ι X : Type*} [MeasurableSpace X] {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X}
 
-/-- **The exponential Chebyshev bound** for one set: at an eventually positive inverse speed `ε`,
-`limsup ε log μ {a ≤ f} ≤ -a + limsup ε log ∫⁻ exp (f / ε) dμ` for an `f` that is eventually
-almost everywhere measurable for `μ i`. -/
+/-- *The exponential Chebyshev bound* for one set: at an eventually positive inverse speed
+{lean}`ε`,
+$`\limsup \varepsilon \log \mu\{a \le f\} \le -a + \limsup \varepsilon \log \int^{-} \exp(f / \varepsilon)\, d\mu`
+for an {lean}`f` that is eventually almost everywhere measurable for $`\mu i`. -/
 theorem limsup_coe_mul_log_measure_le_of_lintegral_exp (hpos : ∀ᶠ i in l, 0 < ε i)
     {f : X → ℝ} (hf : ∀ᶠ i in l, AEMeasurable f (μ i)) (a : ℝ) :
     limsup (fun i ↦ ((ε i : ℝ) : EReal) * ENNReal.log (μ i {x | a ≤ f x})) l ≤
@@ -99,9 +107,10 @@ theorem limsup_coe_mul_log_measure_le_of_lintegral_exp (hpos : ∀ᶠ i in l, 0 
 
 variable [TopologicalSpace X] [OpensMeasurableSpace X]
 
-/-- The local step of the exponential Chebyshev bound, in a space whose open sets are measurable:
-if `c < F x - Λ` for a lower semicontinuous `F` whose exponential moments have rate at most `Λ`,
-then some open neighbourhood `U` of `x` has `limsup ε log μ(U) ≤ -c`. -/
+/-- The local step of the exponential Chebyshev bound, in a space whose open sets are measurable: if
+{lean}`c < F x - Λ` for a lower semicontinuous {lean}`F` whose exponential moments have rate at most
+{lean}`Λ`, then some open neighbourhood $`U` of {lean}`x` has
+$`\limsup \varepsilon \log \mu(U) \le -c`. -/
 theorem exists_isOpen_limsup_coe_mul_log_measure_le (hpos : ∀ᶠ i in l, 0 < ε i) {F : X → ℝ}
     (hF : LowerSemicontinuous F) {Λ : EReal}
     (hΛ : limsup (fun i ↦ ((ε i : ℝ) : EReal) *
@@ -129,11 +138,12 @@ theorem exists_isOpen_limsup_coe_mul_log_measure_le (hpos : ∀ᶠ i in l, 0 < �
     _ ≤ ((-(b + c) : ℝ) : EReal) + b := add_le_add le_rfl (hΛ.trans hΛb.le)
     _ = ((-c : ℝ) : EReal) := by rw [← EReal.coe_add]; ring_nf
 
-/-- **The exponential Chebyshev upper bound on compact sets**: in a space whose open sets are
-measurable, at an inverse speed `ε` tending to `0` and eventually positive, let `F j`, `j ∈ J`, be
-lower semicontinuous real functions with exponential moments of rate
-`limsup ε log ∫⁻ exp (F j / ε) dμ ≤ Λ j`. Then every compact `K` satisfies
-`limsup ε log μ(K) ≤ -inf_{x ∈ K} sup_j (F j x - Λ j)`. -/
+/-- *The exponential Chebyshev upper bound on compact sets*: in a space whose open sets are
+measurable, at an inverse speed {lean}`ε` tending to $`0` and eventually positive, let $`F(j)`,
+$`j \in J`, be lower semicontinuous real functions with exponential moments of rate
+$`\limsup \varepsilon \log \int^{-} \exp(F(j) / \varepsilon)\, d\mu \le \Lambda(j)`. Then every
+compact {lean}`K` satisfies
+$`\limsup \varepsilon \log \mu(K) \le -\inf_{x \in K} \sup_j (F(j, x) - \Lambda(j))`. -/
 theorem limsup_coe_mul_log_measure_le_of_isCompact (hε : Tendsto ε l (𝓝 0))
     (hpos : ∀ᶠ i in l, 0 < ε i) {J : Type*} (F : J → X → ℝ) (hF : ∀ j, LowerSemicontinuous (F j))
     (Λ : J → EReal)
@@ -162,10 +172,11 @@ theorem limsup_coe_mul_log_measure_le_of_isCompact (hε : Tendsto ε l (𝓝 0))
     fun x hx ↦ (hUo x hx).mem_nhds (hxU x hx)
   exact hKt.trans (iSup₂_le fun x hx ↦ hU x (htK x hx))
 
-/-- **The exponential Chebyshev upper bound on compact sets**, at a speed `a n → ∞`, in a space
-whose open sets are measurable: if continuous `F j` have exponential moments with
-`limsup (a n)⁻¹ log ∫⁻ exp (a n F j) dμₙ ≤ Λ j`, then every compact `K` satisfies
-`limsup (a n)⁻¹ log μₙ(K) ≤ -inf_{x ∈ K} sup_j (F j x - Λ j)`. -/
+/-- *The exponential Chebyshev upper bound on compact sets*, at a speed $`a n \to \infty`, in a
+space whose open sets are measurable: if continuous $`F(j)` have exponential moments with
+$`\limsup (a(n))^{-1} \log \int^{-} \exp(a(n) F(j))\, d\mu_n \le \Lambda(j)`, then every compact
+{lean}`K` satisfies
+$`\limsup (a n)^{-1} \log \mu_n(K) \le -\inf_{x \in K} \sup_j (F j x - \Lambda j)`. -/
 theorem limsup_log_measure_le_of_lintegral_exp {μ : ℕ → Measure X} {a : ℕ → ℝ}
     (ha : Tendsto a atTop atTop) {J : Type*} (F : J → X → ℝ) (hF : ∀ j, Continuous (F j))
     (Λ : J → EReal)

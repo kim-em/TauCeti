@@ -12,62 +12,72 @@ import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.LargestTerm
 import TauCeti.Probability.LargeDeviations.GartnerEllis.Basic
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gärtner–Ellis lower bound over exposed points
 
-Let `μₙ` be measures on a finite-dimensional real inner product space `E` with
-measurable open sets. Suppose that along a filter `a n → ∞` and the normalized log-moments
-`(a n)⁻¹ log ∫ exp (a n ⟪t, x⟫) dμₙ(x)` converge in `EReal` to a limit `Λ t` for every `t`.
-Assume `Λ 0 ≤ 0`, which holds for probability measures along any nontrivial filter.
-A point `y` is an exposed point of the rate `I = legendreRate Λ` with exposing hyperplane `η` when
-`y` is the strict maximizer of `x ↦ ⟪η, x⟫ - I x`. The Gärtner–Ellis lower bound states that every
-open set `G` satisfies `-inf I ≤ liminf (a n)⁻¹ log μₙ(G)`, where the infimum is over the exposed
-points in `G`. This extends Dembo–Zeitouni, Theorem 2.3.6 (b), to arbitrary filters and
-dispenses with the interior conditions on zero and the exposing vector.
+Let $`\mu_n` be measures on a finite-dimensional real inner product space $`E` with measurable open
+sets. Suppose that along a filter $`a n \to \infty` and the normalized log-moments
+$`a(n)^{-1} \log \int \exp(a(n) \langle t, x \rangle) \, d\mu_n(x)` converge in {name}`EReal` to a
+limit $`\Lambda t` for every $`t`. Assume $`\Lambda 0 \le 0`, which holds for probability measures
+along any nontrivial filter. A point $`y` is an exposed point of the rate
+$`I = \operatorname{legendreRate}(\Lambda)` with exposing hyperplane $`\eta` when $`y` is the strict
+maximizer of $`x \mapsto \langle \eta, x \rangle - I(x)`. The Gärtner–Ellis lower bound states that
+every open set $`G` satisfies $`-\inf I \le \liminf (a n)^{-1} \log \mu_n(G)`, where the infimum is
+over the exposed points in $`G`. This extends Dembo–Zeitouni, Theorem 2.3.6 (b), to arbitrary
+filters and dispenses with the interior conditions on zero and the exposing vector.
 
-Along the bottom filter the liminf is `⊤`. Otherwise the effective domain `{t | Λ t < ⊤}` is
-convex and contains zero. If an exposing vector `η` lay outside its interior, a separating
-normal would give a direction in which the objective cannot decrease, contradicting strict
-maximality. Both interior criteria work in seminormed spaces, since any vector of seminorm
-zero also gives such a direction and hence must vanish.
+Along the bottom filter the liminf is $`\top`. Otherwise the effective domain
+$`\{t \mid \Lambda(t) < \top\}` is convex and contains zero. If an exposing vector $`\eta` lay
+outside its interior, a separating normal would give a direction in which the objective cannot
+decrease, contradicting strict maximality. Both interior criteria work in seminormed spaces, since
+any vector of seminorm zero also gives such a direction and hence must vanish.
 
-The pointwise bound uses an exponential change of measure. Suppose `η` exposes `y` and `Λ η`
-is real. The measures with density `exp (a n (⟪η, x⟫ - Λ η))` with respect to `μₙ` have
-normalized log-moments with limit
-`t ↦ Λ (t + η) - Λ η`, whose Legendre transform vanishes at most at `y`, because `y` is exposed. By
-the Gärtner–Ellis upper bound their mass outside a ball `B(y, δ)` with `δ > 0` decays exponentially,
-while their total mass has rate `0`, so the ball carries mass of rate `0`. Whenever `a n > 0`,
-which holds eventually, the density on the ball is at most
-`exp (a n (⟪η, y⟫ + ‖η‖ δ - Λ η))`, and `⟪η, y⟫ - Λ η ≤ I y`.
+The pointwise bound uses an exponential change of measure. Suppose $`\eta` exposes $`y` and
+$`\Lambda \eta` is real. The measures with density
+$`\exp(a(n) (\langle \eta, x \rangle - \Lambda(\eta)))` with respect to $`\mu_n` have normalized
+log-moments with limit $`t \mapsto \Lambda (t + \eta) - \Lambda \eta`, whose Legendre transform
+vanishes at most at $`y`, because $`y` is exposed. By the Gärtner–Ellis upper bound their mass
+outside a ball $`B(y, \delta)` with $`\delta > 0` decays exponentially, while their total mass has
+rate $`0`, so the ball carries mass of rate $`0`. Whenever $`a(n) > 0`, which holds eventually, the
+density on the ball is at most
+$`\exp(a(n) (\langle \eta, y \rangle + \|\eta\| \delta - \Lambda(\eta)))`, and
+$`\langle \eta, y \rangle - \Lambda(\eta) \le I(y)`.
 
 ## Main definitions
 
-* `TauCeti.Probability.IsExposedPoint I y η`: `y` is an exposed point of `I` with exposing
-  hyperplane `η`.
+* {forward}`TauCeti.Probability.IsExposedPoint` applied to $`I`, $`y` and $`\eta`: $`y` is an
+  exposed point of $`I` with exposing hyperplane $`\eta`.
 
 ## Main results
 
-* `TauCeti.Probability.IsExposedPoint.eq`: an exposing hyperplane exposes at most one point.
-* `TauCeti.Probability.isExposedPoint_zero_iff`: `0` exposes exactly the strict minimizers.
-* `TauCeti.Probability.IsExposedPoint.mem_interior`: in finite dimension, if the effective domain
-  of `Λ` is convex and its closure contains zero, every exposing vector for its Legendre rate
-  lies in the interior of the domain.
-* `TauCeti.Probability.IsExposedPoint.mem_interior_of_tendsto`: the same interior conclusion
-  when the closure contains zero and `Λ` is a pointwise limit of normalized log-moments
-  along a nontrivial filter. The measures may have arbitrary total mass.
-* `TauCeti.Probability.IsExposedPoint.neg_legendreRate_le_liminf`: the lower bound at one exposed
-  point, at an inverse speed `ε → 0` along any filter, for measures of any total mass.
-* `TauCeti.Probability.gartnerEllis_lowerBound_of_apply_zero_nonpos`: the Gärtner–Ellis lower
-  bound over all exposed points at a speed `a n → ∞` along any filter, assuming `Λ 0 ≤ 0`.
-* `TauCeti.Probability.gartnerEllis_lowerBound`: the probability measure case.
+* {forward}`TauCeti.Probability.IsExposedPoint.eq`: an exposing hyperplane exposes at most one
+  point.
+* {forward}`TauCeti.Probability.isExposedPoint_zero_iff`: $`0` exposes exactly the strict
+  minimizers.
+* {forward}`TauCeti.Probability.IsExposedPoint.mem_interior`: in finite dimension, if the effective
+  domain of $`\Lambda` is convex and its closure contains zero, every exposing vector for its
+  Legendre rate lies in the interior of the domain.
+* {forward}`TauCeti.Probability.IsExposedPoint.mem_interior_of_tendsto`: the same interior
+  conclusion when the closure contains zero and $`\Lambda` is a pointwise limit of normalized
+  log-moments along a nontrivial filter. The measures may have arbitrary total mass.
+* {forward}`TauCeti.Probability.IsExposedPoint.neg_legendreRate_le_liminf`: the lower bound at one
+  exposed point, at an inverse speed $`\varepsilon \to 0` along any filter, for measures of any
+  total mass.
+* {forward}`TauCeti.Probability.gartnerEllis_lowerBound_of_apply_zero_nonpos`: the Gärtner–Ellis
+  lower bound over all exposed points at a speed $`a n \to \infty` along any filter, assuming
+  $`\Lambda 0 \le 0`.
+* {forward}`TauCeti.Probability.gartnerEllis_lowerBound`: the probability measure case.
 
 ## References
 
-* A. Dembo and O. Zeitouni, *Large Deviations Techniques and Applications*, second edition,
+* A. Dembo and O. Zeitouni, _Large Deviations Techniques and Applications_, second edition,
   Springer, 1998, Definition 2.3.3 and Theorem 2.3.6 (b), p. 44.
-* J. Gärtner, *On large deviations from the invariant measure*, 1977.
-* R. S. Ellis, *Large deviations for a general class of random vectors*, 1984.
+* J. Gärtner, _On large deviations from the invariant measure_, 1977.
+* R. S. Ellis, _Large deviations for a general class of random vectors_, 1984.
 -/
 
 public section
@@ -84,12 +94,12 @@ section ExposedPoint
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {I : E → ℝ≥0∞}
   {y z η : E}
 
-/-- `y` is an **exposed point** of `I` with exposing hyperplane `η`: the function
-`x ↦ ⟪η, x⟫ - I x` has `y` as its strict maximizer. -/
+/-- {lean}`y` is an *exposed point* of {lean}`I` with exposing hyperplane {lean}`η`: the function
+$`x \mapsto \langle \eta, x \rangle - I(x)` has {lean}`y` as its strict maximizer. -/
 def IsExposedPoint (I : E → ℝ≥0∞) (y η : E) : Prop :=
   ∀ x, x ≠ y → (⟪η, x⟫ : EReal) - I x < (⟪η, y⟫ : EReal) - I y
 
-/-- The defining property of an exposed point with exposing hyperplane `η`. -/
+/-- The defining property of an exposed point with exposing hyperplane {lean}`η`. -/
 theorem isExposedPoint_iff :
     IsExposedPoint I y η ↔ ∀ x, x ≠ y → (⟪η, x⟫ : EReal) - I x < (⟪η, y⟫ : EReal) - I y :=
   Iff.rfl
@@ -99,7 +109,7 @@ theorem IsExposedPoint.eq (hy : IsExposedPoint I y η) (hz : IsExposedPoint I z 
   by_contra h
   exact lt_asymm (hy z (Ne.symm h)) (hz y h)
 
-/-- In a nontrivial space, the function `I` is finite at its exposed points. -/
+/-- In a nontrivial space, the function {lean}`I` is finite at its exposed points. -/
 theorem IsExposedPoint.ne_top [Nontrivial E] (hy : IsExposedPoint I y η) : I y ≠ ∞ := fun h ↦ by
   obtain ⟨x, hx⟩ := exists_ne y
   simpa [h] using hy x hx
@@ -109,9 +119,9 @@ theorem isExposedPoint_zero_iff : IsExposedPoint I y 0 ↔ ∀ x, x ≠ y → I 
   simp only [isExposedPoint_iff, inner_zero_left, EReal.coe_zero, zero_sub, EReal.neg_lt_neg_iff,
     EReal.coe_ennreal_lt_coe_ennreal_iff]
 
-/-- If `y` is exposed for the Legendre transform of `Λ` by `η`, where `Λ 0 ≤ 0` and `Λ η = c` is
-real, then the Legendre transform of the shifted function `t ↦ Λ (t + η) - c` vanishes at no point
-other than `y`. -/
+/-- If {lean}`y` is exposed for the Legendre transform of {lean}`Λ` by {lean}`η`, where
+{lean}`Λ 0 ≤ 0` and {lean}`Λ η = c` is real, then the Legendre transform of the shifted function
+$`t \mapsto \Lambda (t + \eta) - c` vanishes at no point other than {lean}`y`. -/
 private theorem IsExposedPoint.legendreRate_shift_ne_zero {Λ : E → EReal} {c : ℝ} (hΛ0 : Λ 0 ≤ 0)
     (hc : Λ η = c) (hy : IsExposedPoint (legendreRate Λ) y η) {x : E} (hx : x ≠ y) :
     legendreRate (fun t ↦ Λ (t + η) - c) x ≠ 0 := fun h ↦ by
@@ -147,8 +157,8 @@ private theorem IsExposedPoint.legendreRate_shift_ne_zero {Λ : E → EReal} {c 
     _ ≤ (⟪η, x⟫ : EReal) - legendreRate Λ x := EReal.sub_le_sub le_rfl hIx
 
 /-- In a finite-dimensional real seminormed inner product space, suppose the effective domain of
-`Λ` is convex and its closure contains zero. Then every vector exposing a point of
-`legendreRate Λ` lies in the interior of that domain. -/
+{lean}`Λ` is convex and its closure contains zero. Then every vector exposing a point of
+{lean}`legendreRate Λ` lies in the interior of that domain. -/
 theorem IsExposedPoint.mem_interior [FiniteDimensional ℝ E] {Λ : E → EReal}
     (hy : IsExposedPoint (legendreRate Λ) y η) (hconv : Convex ℝ {t | Λ t < ⊤})
     (h0 : (0 : E) ∈ closure {t | Λ t < ⊤}) : η ∈ interior {t | Λ t < ⊤} := by
@@ -174,9 +184,9 @@ theorem IsExposedPoint.mem_interior [FiniteDimensional ℝ E] {Λ : E → EReal}
     (closure_nonempty_iff.1 ⟨_, h0⟩) hη
   exact hv (eq_zero v hsep)
 
-/-- In a finite-dimensional real seminormed inner product space with measurable open sets,
-let normalized log-moments converge pointwise to `Λ` along a nontrivial filter. If zero lies in
-the closure of the effective domain, every exposing vector for `legendreRate Λ` lies in its
+/-- In a finite-dimensional real seminormed inner product space with measurable open sets, let
+normalized log-moments converge pointwise to {lean}`Λ` along a nontrivial filter. If zero lies in
+the closure of the effective domain, every exposing vector for {lean}`legendreRate Λ` lies in its
 interior. -/
 theorem IsExposedPoint.mem_interior_of_tendsto [MeasurableSpace E] [OpensMeasurableSpace E]
     [FiniteDimensional ℝ E] {ι : Type*} {l : Filter ι} [l.NeBot] {ε : ι → ℝ≥0}
@@ -198,7 +208,7 @@ end ExposedPoint
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- The exponentially tilted measure with density `exp ((⟪η, x⟫ - c) / e)`. -/
+/-- The exponentially tilted measure with density $`\exp((\langle \eta, x \rangle - c) / e)`. -/
 private noncomputable def expTilt (ν : Measure E) (η : E) (c : ℝ) (e : ℝ≥0) : Measure E :=
   ν.withDensity fun x ↦ ENNReal.ofReal (Real.exp ((⟪η, x⟫ - c) / e))
 
@@ -207,7 +217,7 @@ private theorem measurable_ofReal_exp_inner_sub_div (η : E) (c : ℝ) (e : ℝ�
   (Continuous.measurable (by fun_prop)).ennreal_ofReal
 
 /-- The normalized logarithmic moment generating function of the tilted measure is that of the
-original one, shifted by `η` in the argument and by `-c` in the value. -/
+original one, shifted by {lean}`η` in the argument and by $`-c` in the value. -/
 private theorem coe_mul_log_lintegral_expTilt {ν : Measure E} {η : E} {c : ℝ} {e : ℝ≥0}
     (he : 0 < e) (t : E) :
     ((e : ℝ) : EReal) *
@@ -223,8 +233,8 @@ private theorem coe_mul_log_lintegral_expTilt {ν : Measure E} {η : E} {c : ℝ
     (Real.exp_pos _).le, ← Real.exp_add, ← Real.exp_add, inner_add_left]
   ring_nf
 
-/-- On the ball of radius `δ` about `y` the density of the tilted measure is at most
-`exp ((⟪η, y⟫ + ‖η‖ δ - c) / e)`. -/
+/-- On the ball of radius {lean}`δ` about {lean}`y` the density of the tilted measure is at most
+$`\exp((\langle \eta, y \rangle + \|\eta\| \delta - c) / e)`. -/
 private theorem expTilt_ball_le {ν : Measure E} {η y : E} {c δ : ℝ} {e : ℝ≥0} :
     expTilt ν η c e (Metric.ball y δ) ≤
       ENNReal.ofReal (Real.exp ((⟪η, y⟫ + ‖η‖ * δ - c) / e)) * ν (Metric.ball y δ) := by
@@ -240,8 +250,9 @@ private theorem expTilt_ball_le {ν : Measure E} {η y : E} {c δ : ℝ} {e : �
 variable [FiniteDimensional ℝ E] {ι : Type*} {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure E}
   {Λ : E → EReal} {y η : E}
 
-/-- If `y` is exposed by `η` in the interior of the domain of `Λ`, with `Λ η = c` real, then the
-tilted measures of every ball about `y` have rate at least `0`. -/
+/-- If {lean}`y` is exposed by {lean}`η` in the interior of the domain of {lean}`Λ`, with
+{lean}`Λ η = c` real, then the tilted measures of every ball about {lean}`y` have rate at least
+$`0`. -/
 private theorem IsExposedPoint.zero_le_liminf_expTilt_ball (hε : Tendsto ε l (𝓝 0))
     (hpos : ∀ᶠ i in l, 0 < ε i)
     (hΛ : ∀ t, limsup (fun i ↦ ((ε i : ℝ) : EReal) *
@@ -302,12 +313,13 @@ private theorem IsExposedPoint.zero_le_liminf_expTilt_ball (hε : Tendsto ε l (
     exact measure_union_le _ _)).trans (ENNReal.liminf_coe_mul_log_add_le _ _ hε))
   exact (le_max_iff.1 hsum).resolve_right hout.not_ge
 
-/-- **The lower bound at an exposed point.** In finite dimension, at an eventually positive
-inverse speed `ε → 0`, let the exponential moments of `⟪t, ·⟫` have rates
-`limsup ε log ∫ exp (⟪t, x⟫ / ε) dμ ≤ Λ t` with `Λ 0 ≤ 0`, and let `y` be an exposed point of
-`legendreRate Λ` whose exposing hyperplane `η` is an interior point of `{t | Λ t < ⊤}` at which
-the exponential moments have lower rate `Λ η`. Then every open set `G` that contains `y` satisfies
-`-legendreRate Λ y ≤ liminf ε log μ(G)`. -/
+/-- *The lower bound at an exposed point.* In finite dimension, at an eventually positive inverse
+speed $`\varepsilon \to 0`, let the exponential moments of $`\langle t, \cdot \rangle` have rates
+$`\limsup \varepsilon \log \int \exp(\langle t, x \rangle / \varepsilon) \, d\mu \le \Lambda(t)`
+with {lean}`Λ 0 ≤ 0`, and let {lean}`y` be an exposed point of {lean}`legendreRate Λ` whose exposing
+hyperplane {lean}`η` is an interior point of {lean}`{t | Λ t < ⊤}` at which the exponential moments
+have lower rate {lean}`Λ η`. Then every open set {lean}`G` that contains {lean}`y` satisfies
+$`-\operatorname{legendreRate}(\Lambda)(y) \le \liminf \varepsilon \log \mu(G)`. -/
 theorem IsExposedPoint.neg_legendreRate_le_liminf (hε : Tendsto ε l (𝓝 0))
     (hpos : ∀ᶠ i in l, 0 < ε i)
     (hΛ : ∀ t, limsup (fun i ↦ ((ε i : ℝ) : EReal) *
@@ -360,12 +372,13 @@ theorem IsExposedPoint.neg_legendreRate_le_liminf (hε : Tendsto ε l (𝓝 0))
   rw [EReal.coe_neg, ← sub_eq_add_neg] at h'
   exact (EReal.sub_nonneg (.inr (by simp)) (.inr (by simp))).1 h'
 
-/-- **The Gärtner–Ellis lower bound for measures.** Let `μₙ` be measures on a
-finite-dimensional real inner product space with measurable open sets. Suppose `a n → ∞` along
-a filter and the normalized log-moments `(a n)⁻¹ log ∫ exp (a n ⟪t, x⟫) dμₙ` converge along it
-in `EReal` to `Λ t` for every `t`, with `Λ 0 ≤ 0`. Then every open set `G` satisfies
-`-inf legendreRate Λ ≤ liminf (a n)⁻¹ log μₙ(G)`, where the infimum is over all exposed points
-of `legendreRate Λ` in `G`. -/
+/-- *The Gärtner–Ellis lower bound for measures.* Let $`\mu_n` be measures on a finite-dimensional
+real inner product space with measurable open sets. Suppose $`a n \to \infty` along a filter and the
+normalized log-moments $`a(n)^{-1} \log \int \exp(a(n) \langle t, x \rangle) \, d\mu_n` converge
+along it in {name}`EReal` to $`\Lambda t` for every $`t`, with {lean}`Λ 0 ≤ 0`. Then every open set
+{lean}`G` satisfies
+$`-\inf \operatorname{legendreRate}(\Lambda) \le \liminf a(n)^{-1} \log \mu_n(G)`, where the infimum
+is over all exposed points of {lean}`legendreRate Λ` in {lean}`G`. -/
 theorem gartnerEllis_lowerBound_of_apply_zero_nonpos
     {a : ι → ℝ} (ha : Tendsto a l atTop)
     (hΛ : ∀ t, Tendsto (fun n ↦ ((a n)⁻¹ : ℝ) *
@@ -393,12 +406,13 @@ theorem gartnerEllis_lowerBound_of_apply_zero_nonpos
   exact hxη.neg_legendreRate_le_liminf hε hpos (fun t ↦ (hΛε t).limsup_eq.le)
     (hΛε η).liminf_eq.ge hΛ0 hη hG hxG
 
-/-- **The Gärtner–Ellis theorem, lower bound.** Let `μₙ` be probability measures on a
-finite-dimensional real inner product space with measurable open sets. Suppose `a n → ∞` along
-a filter and the normalized log-moments `(a n)⁻¹ log ∫ exp (a n ⟪t, x⟫) dμₙ` converge along it
-in `EReal` to `Λ t` for every `t`. Then every open set `G` satisfies
-`-inf legendreRate Λ ≤ liminf (a n)⁻¹ log μₙ(G)`, where the infimum is over all exposed points
-of `legendreRate Λ` in `G`. -/
+/-- *The Gärtner–Ellis theorem, lower bound.* Let $`\mu_n` be probability measures on a
+finite-dimensional real inner product space with measurable open sets. Suppose $`a n \to \infty`
+along a filter and the normalized log-moments
+$`a(n)^{-1} \log \int \exp(a(n) \langle t, x \rangle) \, d\mu_n` converge along it in {name}`EReal`
+to $`\Lambda t` for every $`t`. Then every open set {lean}`G` satisfies
+$`-\inf \operatorname{legendreRate}(\Lambda) \le \liminf a(n)^{-1} \log \mu_n(G)`, where the infimum
+is over all exposed points of {lean}`legendreRate Λ` in {lean}`G`. -/
 theorem gartnerEllis_lowerBound [∀ n, IsProbabilityMeasure (μ n)]
     {a : ι → ℝ} (ha : Tendsto a l atTop)
     (hΛ : ∀ t, Tendsto (fun n ↦ ((a n)⁻¹ : ℝ) *

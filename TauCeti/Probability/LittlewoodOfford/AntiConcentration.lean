@@ -11,51 +11,57 @@ import Mathlib.Probability.Moments.Variance
 import TauCeti.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.Probability.Independence.Symmetrization
 import TauCeti.Probability.Moments.SubGaussian.AntiConcentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anti-concentration of random walks with controlled second moment
 
-Let `x` have `κ`-controlled second moment and let `v = (vᵢ)` be a nonzero vector of complex
-weights. The random walk `W_x(v) = ∑ᵢ vᵢ xᵢ` cannot put almost all of its mass in a small disc:
-every closed disc of radius at most `‖v‖ / (8 κ²)`, where `‖v‖² = ∑ᵢ |vᵢ|²`, has walk-law mass at
-most `1 - (2²² κ¹²)⁻¹`
-(`TauCeti.Probability.HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub`).
-The bound depends on `κ` alone, not on the number of steps or on the shape of `v`.
+Let $`x` have $`\kappa`-controlled second moment and let $`v = (v_i)` be a nonzero vector of complex
+weights. The random walk $`W_x(v) = \sum_i v_i x_i` cannot put almost all of its mass in a small
+disc: every closed disc of radius at most $`\|v\| / (8 \kappa^2)`, where
+$`\|v\|^2 = \sum_i |v_i|^2`, has walk-law mass at most $`1 - (2^{22} \kappa^{12})^{-1}`
+({forward}`TauCeti.Probability.HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub`). The
+bound depends on $`\kappa` alone, not on the number of steps or on the shape of $`v`.
 
-This is the crude second moment estimate (40) in the proof of Lemma 11.4 of Tao and Vu: for a
-unit weight vector and a radius tending to zero, the small ball probability stays at most
-`1 - δ'` with `δ'` depending only on `κ`. It caps the probability that a single row of the
-random matrix is almost orthogonal to a fixed unit vector, so that a union bound over a net of
-such vectors decays exponentially.
+This is the crude second moment estimate (40) in the proof of Lemma 11.4 of Tao and Vu: for a unit
+weight vector and a radius tending to zero, the small ball probability stays at most $`1 - \delta'`
+with $`\delta'` depending only on $`\kappa`. It caps the probability that a single row of the random
+matrix is almost orthogonal to a fixed unit vector, so that a union bound over a net of such vectors
+decays exponentially.
 
 ## Main results
 
-* `TauCeti.Probability.HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub`: for a law `ν`
-  with `κ`-controlled second moment and nonzero weights `v`, the small ball probability of the
-  walk at any radius `r ≤ ‖v‖ / (8 κ²)` is at most `1 - (2²² κ¹²)⁻¹`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub`: for a
+  law $`\nu` with $`\kappa`-controlled second moment and nonzero weights $`v`, the small ball
+  probability of the walk at any radius $`r \le \|v\| / (8 \kappa^2)` is at most
+  $`1 - (2^{22} \kappa^{12})^{-1}`.
 
 ## Implementation notes
 
-Tao and Vu only say that the estimate follows from a crude second moment argument. Since `x`
+Tao and Vu only say that the estimate follows from a crude second moment argument. Since $`x`
 need not have a finite fourth moment, the argument here truncates after symmetrizing.
 
-* A phase `θ ∈ {1, -i}` puts at least half of `‖v‖²` into `∑ᵢ Re(θ vᵢ)²`, and a disc of radius
-  `r` projects to an interval of length `2 r` for the real walk `∑ᵢ Re(θ vᵢ xᵢ)`.
-* If that walk lies in an interval of length `2 r` with probability `p`, then the difference
-  `F = ∑ᵢ Re(θ vᵢ (xᵢ - xᵢ'))` of two independent copies has `|F| ≤ 2 r` with probability at
-  least `p²` (`ProbabilityTheory.measure_preimage_closedBall_sq_le_prod`).
-* Swapping `xᵢ` and `xᵢ'` exactly when one of them leaves the disc `|x| ≤ κ` preserves the law of
-  the pairs (`MeasureTheory.MeasurePreserving.piecewise`) and fixes the truncated summands `aᵢ`,
-  which vanish unless both `xᵢ` and `xᵢ'` lie in that disc. It flips the sign of every other
-  summand of `F`, so `F` and its image average to `A = ∑ᵢ aᵢ`. Hence `A` is concentrated
-  whenever `F` is.
-* The `aᵢ` are independent, centred and bounded by `2 κ |vᵢ|`, so `A` is sub-Gaussian by
-  Hoeffding's lemma, while controlled second moment gives `E A² ≥ ‖v‖² / (2 κ⁴)`. The fourth
-  moment anti-concentration bound for sub-Gaussian variables then finishes the proof.
+* A phase $`\theta \in \{1, -i\}` puts at least half of $`\|v\|^2` into
+  $`\sum_i \operatorname{Re}(\theta v_i)^2`, and a disc of radius $`r` projects to an interval of
+  length $`2 r` for the real walk $`\sum_i \operatorname{Re}(\theta v_i x_i)`.
+* If that walk lies in an interval of length $`2 r` with probability $`p`, then the difference
+  $`F = \sum_i \operatorname{Re}(\theta v_i (x_i - x_i'))` of two independent copies has
+  $`|F| \le 2 r` with probability at least $`p^2`
+  ({name}`ProbabilityTheory.measure_preimage_closedBall_sq_le_prod`).
+* Swapping $`x_i` and $`x_i'` exactly when one of them leaves the disc $`|x| \le \kappa` preserves
+  the law of the pairs ({name}`MeasureTheory.MeasurePreserving.piecewise`) and fixes the truncated
+  summands $`a_i`, which vanish unless both $`x_i` and $`x_i'` lie in that disc. It flips the sign
+  of every other summand of $`F`, so $`F` and its image average to $`A = \sum_i a_i`. Hence $`A` is
+  concentrated whenever $`F` is.
+* The $`a_i` are independent, centred and bounded by $`2 \kappa |v_i|`, so $`A` is sub-Gaussian by
+  Hoeffding's lemma, while controlled second moment gives $`E A^2 \ge \|v\|^2 / (2 \kappa^4)`. The
+  fourth moment anti-concentration bound for sub-Gaussian variables then finishes the proof.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, proof of Lemma 11.4, estimate (40), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -68,8 +74,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] {ν : Measure ℂ} {κ : ℝ}
 
-/-- The truncated summand `Re(u (x - x'))`, kept only when both `x` and `x'` lie in the disc
-`|x| ≤ κ`, changes sign when `x` and `x'` are exchanged. -/
+/-- The truncated summand $`\operatorname{Re}(u(x - x'))`, kept only when both $`x` and $`x'` lie in
+the disc $`|x| \le \kappa`, changes sign when $`x` and $`x'` are exchanged. -/
 private theorem indicator_re_mul_sub_swap (u : ℂ) (κ : ℝ) (p : ℂ × ℂ) :
     (closedBall (0 : ℂ) κ ×ˢ closedBall (0 : ℂ) κ).indicator (fun p : ℂ × ℂ ↦ (u * (p.1 - p.2)).re)
         p.swap =
@@ -84,7 +90,7 @@ private theorem indicator_re_mul_sub_swap (u : ℂ) (κ : ℝ) (p : ℂ × ℂ) 
   · have h' : (y, x) ∉ closedBall (0 : ℂ) κ ×ˢ closedBall (0 : ℂ) κ := fun h' ↦ h ⟨h'.2, h'.1⟩
     rw [Prod.swap_prod_mk, indicator_of_notMem h', indicator_of_notMem h, neg_zero]
 
-/-- The truncated summand is centred: its integral against `ν.prod ν` vanishes. -/
+/-- The truncated summand is centred: its integral against {lean}`ν.prod ν` vanishes. -/
 private theorem integral_indicator_re_mul_sub_eq_zero (ν : Measure ℂ) [SFinite ν] (u : ℂ)
     (κ : ℝ) :
     ∫ p, (closedBall (0 : ℂ) κ ×ˢ closedBall (0 : ℂ) κ).indicator
@@ -95,7 +101,7 @@ private theorem integral_indicator_re_mul_sub_eq_zero (ν : Measure ℂ) [SFinit
   simp only [indicator_re_mul_sub_swap, integral_neg] at h
   linarith
 
-/-- The truncated summand is bounded by `2 κ |u|`. -/
+/-- The truncated summand is bounded by $`2 \kappa |u|`. -/
 private theorem abs_indicator_re_mul_sub_le (hκ : 0 ≤ κ) (u : ℂ) (p : ℂ × ℂ) :
     |(closedBall (0 : ℂ) κ ×ˢ closedBall (0 : ℂ) κ).indicator
       (fun p : ℂ × ℂ ↦ (u * (p.1 - p.2)).re) p| ≤ 2 * κ * ‖u‖ := by
@@ -111,8 +117,8 @@ private theorem abs_indicator_re_mul_sub_le (hκ : 0 ≤ κ) (u : ℂ) (p : ℂ 
   · rw [indicator_of_notMem h, abs_zero]
     positivity
 
-/-- **Second moment of the truncated summand.** Controlled second moment makes the truncated
-summand carry second moment at least `Re(u)² / κ⁴`. -/
+/-- *Second moment of the truncated summand.* Controlled second moment makes the truncated
+summand carry second moment at least $`\operatorname{Re}(u)^2 / \kappa^4`. -/
 private theorem re_sq_div_le_integral_indicator_re_mul_sub_sq
     (h : HasControlledSecondMoment ν κ) (u : ℂ) :
     u.re ^ 2 / κ ^ 4 ≤ ∫ p, (closedBall (0 : ℂ) κ ×ˢ closedBall (0 : ℂ) κ).indicator
@@ -148,9 +154,10 @@ private theorem re_sq_div_le_integral_indicator_re_mul_sub_sq
     _ ≤ ∫ x in B, ∫ y in B, f (x, y) ∂ν ∂ν :=
         integral_mono_of_nonneg (ae_of_all _ fun _ ↦ by positivity) hout (ae_of_all _ hinner)
 
-/-- **Symmetrization.** If the real walk `∑ᵢ Re(uᵢ xᵢ)` lies in an interval of length `2 r` with
-probability `p`, then the difference `∑ᵢ Re(uᵢ (xᵢ - xᵢ'))` of two independent copies is at most
-`2 r` in size with probability at least `p²`. -/
+/-- *Symmetrization.* If the real walk $`\sum_i \operatorname{Re}(u_i x_i)` lies in an interval of
+length $`2 r` with probability $`p`, then the difference
+$`\sum_i \operatorname{Re}(u_i (x_i - x_i'))` of two independent copies is at most $`2 r` in size
+with probability at least $`p^2`. -/
 private theorem measureReal_abs_sum_re_mul_sub_le_sq_le (ν : Measure ℂ) [IsFiniteMeasure ν]
     (u : ι → ℂ) (a r : ℝ) :
     (Measure.pi fun _ : ι ↦ ν).real {y | |∑ i, (u i * y i).re - a| ≤ r} ^ 2 ≤
@@ -175,10 +182,10 @@ private theorem measureReal_abs_sum_re_mul_sub_le_sq_le (ν : Measure ℂ) [IsFi
     hpres.measureReal_preimage hS.nullMeasurableSet]
   exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_preimage_closedBall_sq_le_prod g a r)
 
-/-- **Swapping outside the disc.** Exchanging `xᵢ` and `xᵢ'` exactly when one of them leaves the
-disc `|x| ≤ κ` preserves the law of the pairs, fixes the truncated summands and flips the sign of
-the others. Hence the difference walk `F = ∑ᵢ Re(uᵢ (xᵢ - xᵢ'))` and its image average to the
-truncated walk `A`, and `P(|F| ≤ t) ≤ (1 + P(|A| ≤ t)) / 2`. -/
+/-- *Swapping outside the disc.* Exchanging $`x_i` and $`x_i'` exactly when one of them leaves the
+disc $`|x| \le \kappa` preserves the law of the pairs, fixes the truncated summands and flips the
+sign of the others. Hence the difference walk $`F = \sum_i \operatorname{Re}(u_i (x_i - x_i'))` and
+its image average to the truncated walk $`A`, and $`P(|F| \le t) \le (1 + P(|A| \le t)) / 2`. -/
 private theorem measureReal_abs_sum_re_mul_sub_le_le_one_add (ν : Measure ℂ)
     [IsProbabilityMeasure ν] (u : ι → ℂ) (κ t : ℝ) :
     (Measure.pi fun _ : ι ↦ ν.prod ν).real {ω | |∑ i, (u i * ((ω i).1 - (ω i).2)).re| ≤ t} ≤
@@ -220,10 +227,11 @@ private theorem measureReal_abs_sum_re_mul_sub_le_le_one_add (ν : Measure ℂ)
   have hle : Q.real ({ω | |F ω| ≤ t} ∪ Φ ⁻¹' {ω | |F ω| ≤ t}) ≤ 1 := measureReal_le_one
   linarith [measureReal_mono (μ := Q) hsub, hΦ.measureReal_preimage hS.nullMeasurableSet]
 
-/-- **Anti-concentration of the truncated walk.** If at least half of `∑ᵢ |uᵢ|² = s²` lies in
-`∑ᵢ Re(uᵢ)²`, the truncated walk `A = ∑ᵢ aᵢ` is at most `s / (4 κ²)` in size with probability at
-most `1 - 9 / (2²⁰ √2 κ¹²)`. The summands are independent, centred and bounded by `2 κ |uᵢ|`, so
-`A` is sub-Gaussian with variance proxy `4 κ² s²`, while `E A² ≥ s² / (2 κ⁴)`. -/
+/-- *Anti-concentration of the truncated walk.* If at least half of $`\sum_i |u_i|^2 = s^2` lies in
+$`\sum_i \operatorname{Re}(u_i)^2`, the truncated walk $`A = \sum_i a_i` is at most
+$`s / (4 \kappa^2)` in size with probability at most $`1 - 9 / (2^{20} \sqrt{2} \kappa^{12})`. The
+summands are independent, centred and bounded by $`2 \kappa |u_i|`, so $`A` is sub-Gaussian with
+variance proxy $`4 \kappa^2 s^2`, while $`E A^2 \ge s^2 / (2 \kappa^4)`. -/
 private theorem measureReal_abs_sum_indicator_le_le (h : HasControlledSecondMoment ν κ)
     [IsProbabilityMeasure ν] (u : ι → ℂ) {s : ℝ} (hs : 0 < s) (hu : ∑ i, ‖u i‖ ^ 2 = s ^ 2)
     (hre : s ^ 2 ≤ 2 * ∑ i, (u i).re ^ 2) :
@@ -307,9 +315,10 @@ private theorem measureReal_abs_sum_indicator_le_le (h : HasControlledSecondMome
         mul_le_mul_of_nonneg_left hω (by positivity)
     _ = 1 / 2 := by field_simp; ring
 
-/-- **The real-direction bound.** If at least half of `∑ᵢ |uᵢ|² = s²` lies in `∑ᵢ Re(uᵢ)²`, then
-the real walk `∑ᵢ Re(uᵢ xᵢ)` lies in a given interval of length `2 r ≤ s / (4 κ²)` with
-probability at most `1 - (2²² κ¹²)⁻¹`. -/
+/-- *The real-direction bound.* If at least half of $`\sum_i |u_i|^2 = s^2` lies in
+$`\sum_i \operatorname{Re}(u_i)^2`, then the real walk $`\sum_i \operatorname{Re}(u_i x_i)` lies in
+a given interval of length $`2 r \le s / (4 \kappa^2)` with probability at most
+$`1 - (2^{22} \kappa^{12})^{-1}`. -/
 private theorem measureReal_abs_sum_re_mul_sub_le_le (h : HasControlledSecondMoment ν κ)
     [IsProbabilityMeasure ν] (u : ι → ℂ) {s : ℝ} (hs : 0 < s) (hu : ∑ i, ‖u i‖ ^ 2 = s ^ 2)
     (hre : s ^ 2 ≤ 2 * ∑ i, (u i).re ^ 2) (a : ℝ) {r : ℝ} (hr : r ≤ s / (8 * κ ^ 2)) :
@@ -348,10 +357,11 @@ private theorem measureReal_abs_sum_re_mul_sub_le_le (h : HasControlledSecondMom
     nlinarith [mul_lt_mul'' hcon hcon h0 h0, sq_nonneg δ₁, hp2]
   linarith
 
-/-- **Crude anti-concentration of random walks** (Tao–Vu, estimate (40)). Let `ν` have
-`κ`-controlled second moment and let `v` be a nonzero vector of complex weights, with
-`‖v‖ = √(∑ᵢ |vᵢ|²)`. At every radius `r ≤ ‖v‖ / (8 κ²)`, the small ball probability of the random
-walk `∑ᵢ vᵢ xᵢ` with independent steps of law `ν` is at most `1 - (2²² κ¹²)⁻¹`. -/
+/-- *Crude anti-concentration of random walks* (Tao–Vu, estimate (40)). Let {lean}`ν` have
+{lean}`κ`-controlled second moment and let {lean}`v` be a nonzero vector of complex weights, with
+$`\|v\| = \sqrt{\sum_i |v_i|^2}`. At every radius $`r \le \|v\| / (8 \kappa^2)`, the small ball
+probability of the random walk $`\sum_i v_i x_i` with independent steps of law {lean}`ν` is at most
+$`1 - (2^{22} \kappa^{12})^{-1}`. -/
 theorem HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub
     (h : HasControlledSecondMoment ν κ) [IsProbabilityMeasure ν] {v : ι → ℂ} (hv : v ≠ 0)
     {r : ℝ} (hr : r ≤ √(∑ i, ‖v i‖ ^ 2) / (8 * κ ^ 2)) :

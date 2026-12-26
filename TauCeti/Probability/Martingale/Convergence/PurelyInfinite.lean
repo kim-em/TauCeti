@@ -13,65 +13,72 @@ import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 -- proof.
 import TauCeti.Probability.Martingale.MaximalInequality.Weighted
 import TauCeti.Probability.Process.Adapted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward martingale limits on the purely infinite part of the tail
 
-Let `ℱ` be a filtration indexed by a countable linear order, for instance `ℤ`, on a measure
-space whose measure is σ-finite on every level (`MeasureTheory.SigmaFiniteFiltration`), and let
-`ℱ₋ = ⨅ j, ℱ j` be its tail σ-algebra. The measure need not be σ-finite on `ℱ₋`. A set `S` is
-*purely infinite for the tail* if every `ℱ₋`-measurable set has `μ.restrict S`-measure `0` or `∞`,
-as for the complement of Mathlib's `MeasureTheory.Measure.sigmaFiniteSet` of `μ` trimmed to
-`ℱ₋` (`MeasureTheory.restrict_compl_sigmaFiniteSet_eq_zero_or_top`); this trim is s-finite when
-the measure is σ-finite on the levels (`TauCeti.sFinite_trim_iInf` and
-`TauCeti.restrict_compl_sigmaFiniteSet_trim_iInf_eq_zero_or_top`). On such a set backward
+Let $`\mathcal{F}` be a filtration indexed by a countable linear order, for instance $`\mathbb{Z}`,
+on a measure space whose measure is σ-finite on every level
+({name}`MeasureTheory.SigmaFiniteFiltration`), and let $`\mathcal{F}_- = \inf_j \mathcal{F}_j` be
+its tail σ-algebra. The measure need not be σ-finite on $`\mathcal{F}_-`. A set $`S` is _purely
+infinite for the tail_ if every $`\mathcal{F}_-`-measurable set has $`\mu|_S`-measure $`0` or
+$`\infty`, as for the complement of Mathlib's {name}`MeasureTheory.Measure.sigmaFiniteSet` of $`\mu`
+trimmed to $`\mathcal{F}_-` ({name}`MeasureTheory.restrict_compl_sigmaFiniteSet_eq_zero_or_top`);
+this trim is s-finite when the measure is σ-finite on the levels
+({forward}`TauCeti.sFinite_trim_iInf` and
+{forward}`TauCeti.restrict_compl_sigmaFiniteSet_trim_iInf_eq_zero_or_top`). On such a set backward
 martingale limits vanish:
 
-* `TauCeti.MartingaleOnCover.ae_restrict_tendsto_atBot_zero`: if one level of a martingale on a
-  cover lies in `Lᵖ`, `1 ≤ p < ∞`, then the martingale tends to `0` almost everywhere on `S` as
-  time tends to `-∞`. In particular a level up to which the martingale is constant vanishes almost
-  everywhere on `S` (`TauCeti.MartingaleOnCover.ae_eq_restrict_zero_of_forall_le_ae_eq`).
-* `TauCeti.MartingaleOnCover.tendsto_eLpNorm_restrict_atBot_zero`: if moreover `1 < p`, it tends to
-  `0` in `Lᵖ(S)`.
-* `TauCeti.MartingaleOnCover.not_tendsto_eLpNorm_sub_atBot_of_integral_ne_zero`: if the whole
-  space is purely infinite for the tail, a martingale with a level of nonzero integral has no
-  `L¹` limit as time tends to `-∞`, so `1 < p` is needed in the preceding statement. This needs
-  no σ-finiteness of the levels.
-* `TauCeti.MartingaleOnCover.integral_eq_zero_of_forall_le_ae_eq`: in the same situation, a
+* {forward}`TauCeti.MartingaleOnCover.ae_restrict_tendsto_atBot_zero`: if one level of a martingale
+  on a cover lies in $`L^p`, $`1 \le p < \infty`, then the martingale tends to $`0` almost
+  everywhere on $`S` as time tends to $`-\infty`. In particular a level up to which the martingale
+  is constant vanishes almost everywhere on $`S`
+  ({forward}`TauCeti.MartingaleOnCover.ae_eq_restrict_zero_of_forall_le_ae_eq`).
+* {forward}`TauCeti.MartingaleOnCover.tendsto_eLpNorm_restrict_atBot_zero`: if moreover $`1 < p`, it
+  tends to $`0` in $`L^p(S)`.
+* {forward}`TauCeti.MartingaleOnCover.not_tendsto_eLpNorm_sub_atBot_of_integral_ne_zero`: if the
+  whole space is purely infinite for the tail, a martingale with a level of nonzero integral has no
+  $`L^1` limit as time tends to $`-\infty`, so $`1 < p` is needed in the preceding statement. This
+  needs no σ-finiteness of the levels.
+* {forward}`TauCeti.MartingaleOnCover.integral_eq_zero_of_forall_le_ae_eq`: in the same situation, a
   martingale on a cover that is almost everywhere constant up to some time, a finite test of
-  martingale transforms, has integral zero at every time. So the `L¹` closure of these levels
+  martingale transforms, has integral zero at every time. So the $`L^1` closure of these levels
   consists of functions of integral zero
-  (`TauCeti.closure_setOf_ae_eq_subset_setOf_integral_eq_zero`), and these finite tests are not
-  dense in `L¹` as soon as some integrable function has nonzero integral.
+  ({forward}`TauCeti.closure_setOf_ae_eq_subset_setOf_integral_eq_zero`), and these finite tests are
+  not dense in $`L^1` as soon as some integrable function has nonzero integral.
 
-The mechanism is general. If the running maximum up to a time `n` of an adapted process
-`u ≥ 0` exceeds each height `t > 0` only on a set of finite measure, then the event that `u`
-exceeds `t` at arbitrarily early times is a tail event of finite measure, hence `μ.restrict S`-null.
-So `u` tends to `0` almost everywhere on `S` (`TauCeti.ae_restrict_tendsto_atBot_zero`), and the
-`μ.restrict S`-measure of the set where the running maximum up to `k` exceeds `t` tends to `0` as
-`k` tends to `-∞` (`TauCeti.tendsto_measure_restrict_lt_biSup_atBot_zero`). For a martingale with a
-level in `Lᵖ`, Doob's first-crossing inequality applied to `‖f j‖ₑ ^ p` provides the finiteness.
+The mechanism is general. If the running maximum up to a time $`n` of an adapted process $`u \ge 0`
+exceeds each height $`t > 0` only on a set of finite measure, then the event that $`u` exceeds $`t`
+at arbitrarily early times is a tail event of finite measure, hence $`\mu|_S`-null. So $`u` tends to
+$`0` almost everywhere on $`S` ({forward}`TauCeti.ae_restrict_tendsto_atBot_zero`), and the
+$`\mu|_S`-measure of the set where the running maximum up to $`k` exceeds $`t` tends to $`0` as $`k`
+tends to $`-\infty` ({forward}`TauCeti.tendsto_measure_restrict_lt_biSup_atBot_zero`). For a
+martingale with a level in $`L^p`, Doob's first-crossing inequality applied to $`\|f(j)\|_e^p`
+provides the finiteness.
 
-For the `Lᵖ` statement the level `f n` is approximated by a simple function `φ`. The
-conditional expectations of `φ` are bounded by some `C` and have `L¹` norms at most `‖φ‖₁`, so at
-height `δ` their `p`-th powers are at most `C ^ p` on the set where the running maximum exceeds
-`δ`, and at most `δ ^ (p - 1)` times their norm elsewhere. The first part tends to `0` by the
-preceding paragraph and the second is small for small `δ`. Lᵖ contraction of relative conditional
-expectations controls the remainder.
+For the $`L^p` statement the level $`f(n)` is approximated by a simple function $`\varphi`. The
+conditional expectations of $`\varphi` are bounded by some $`C` and have $`L^1` norms at most
+$`\|\varphi\|_1`, so at height $`\delta` their $`p`-th powers are at most $`C^p` on the set where
+the running maximum exceeds $`\delta`, and at most $`\delta^{p - 1}` times their norm elsewhere. The
+first part tends to $`0` by the preceding paragraph and the second is small for small $`\delta`. Lᵖ
+contraction of relative conditional expectations controls the remainder.
 
-The exponent conditions are needed. On the half-line `[0, ∞)` with Lebesgue measure, let level
-`j` of the filtration be generated by the dyadic intervals of length `2⁻ʲ`. Its tail events are
-`∅` and `[0, ∞)`, so the whole half-line is purely infinite for the tail. The constant martingale
-`1` lies in `L^∞` and does not tend to `0`, and for `j ≤ 0` the conditional expectations of
-`1_[0, 1)`, which are `2ʲ` on `[0, 2⁻ʲ)` and `0` elsewhere, keep `L¹` norm one. In general, when
-the whole space is purely infinite for the tail, a martingale with a level of nonzero integral
-tends to `0` almost everywhere but has no `L¹` limit. The module
-`TauCeti.Probability.Martingale.Convergence.HalfLine` applies this to the half-line filtration
-whose atoms `(0, k δ]` grow instead of the dyadic intervals.
+The exponent conditions are needed. On the half-line $`[0, \infty)` with Lebesgue measure, let level
+$`j` of the filtration be generated by the dyadic intervals of length $`2^{-j}`. Its tail events are
+$`\emptyset` and $`[0, \infty)`, so the whole half-line is purely infinite for the tail. The
+constant martingale $`1` lies in $`L^{\infty}` and does not tend to $`0`, and for $`j \le 0` the
+conditional expectations of $`1_{[0, 1)}`, which are $`2^j` on $`[0, 2^{-j})` and $`0` elsewhere,
+keep $`L^1` norm one. In general, when the whole space is purely infinite for the tail, a martingale
+with a level of nonzero integral tends to $`0` almost everywhere but has no $`L^1` limit. The module
+{module -checked}`TauCeti.Probability.Martingale.Convergence.HalfLine` applies this to the half-line
+filtration whose atoms $`(0, k \delta]` grow instead of the dyadic intervals.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.3 (pp. 202–207), Section 3.5, 3.5.4–3.5.5 and 3.5.9
   (pp. 223–226), and Appendix A.1.
 -/
@@ -86,7 +93,8 @@ namespace TauCeti
 variable {Ω ι : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι] [Countable ι]
   {ℱ : Filtration ι m0} {u : ι → Ω → ℝ≥0∞} {S : Set Ω}
 
-/-- The event that an adapted process exceeds `t` at arbitrarily early times is a tail event. -/
+/-- The event that an adapted process exceeds {lean}`t` at arbitrarily early times is a tail event.
+-/
 private theorem measurableSet_iInf_iInter (hu : ∀ j, Measurable[ℱ j] (u j)) (t : ℝ≥0∞) :
     MeasurableSet[⨅ j, ℱ j] (⋂ k, {ω | t < ⨆ j ≤ k, u j ω}) := by
   rw [MeasurableSpace.measurableSet_iInf]
@@ -100,9 +108,9 @@ private theorem measurableSet_iInf_iInter (hu : ∀ j, Measurable[ℱ j] (u j)) 
   exact MeasurableSet.iInter fun k ↦ ℱ.mono (min_le_right k k₀) _
     (measurableSet_lt measurable_const (measurable_biSup_le fun j _ ↦ hu j))
 
-/-- If the running maximum up to `n` exceeds `t` only on a set of finite measure, the event that
-the process exceeds `t` at arbitrarily early times is `μ.restrict S`-null for a set `S` that is
-purely infinite for the tail. -/
+/-- If the running maximum up to {lean}`n` exceeds {lean}`t` only on a set of finite measure, the
+event that the process exceeds {lean}`t` at arbitrarily early times is {lean}`μ.restrict S`-null for
+a set {lean}`S` that is purely infinite for the tail. -/
 private theorem measure_restrict_iInter_lt_iSup_eq_zero (hu : ∀ j, Measurable[ℱ j] (u j))
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
     {t : ℝ≥0∞} {n : ι} (hn : μ {ω | t < ⨆ j ≤ n, u j ω} ≠ ∞) :
@@ -110,10 +118,11 @@ private theorem measure_restrict_iInter_lt_iSup_eq_zero (hu : ∀ j, Measurable[
   (hS _ (measurableSet_iInf_iInter hu t)).resolve_right <| ne_top_of_le_ne_top hn <|
     (Measure.restrict_apply_le _ _).trans (measure_mono (iInter_subset _ n))
 
-/-- Let `S` be purely infinite for the tail of `ℱ`: every tail event has `μ.restrict S`-measure
-`0` or `∞`. If the running maximum up to some time `n` of an adapted process `u ≥ 0` exceeds `t`
-only on a set of finite measure, then the `μ.restrict S`-measure of the set where the running
-maximum up to `k` exceeds `t` tends to `0` as `k` tends to `-∞`. -/
+/-- Let {lean}`S` be purely infinite for the tail of {lean}`ℱ`: every tail event has
+{lean}`μ.restrict S`-measure $`0` or $`\infty`. If the running maximum up to some time {lean}`n` of
+an adapted process $`u \ge 0` exceeds {lean}`t` only on a set of finite measure, then the
+{lean}`μ.restrict S`-measure of the set where the running maximum up to $`k` exceeds {lean}`t` tends
+to $`0` as $`k` tends to $`-\infty`. -/
 theorem tendsto_measure_restrict_lt_biSup_atBot_zero (hu : ∀ j, Measurable[ℱ j] (u j))
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
     {t : ℝ≥0∞} {n : ι} (hn : μ {ω | t < ⨆ j ≤ n, u j ω} ≠ ∞) :
@@ -127,10 +136,10 @@ theorem tendsto_measure_restrict_lt_biSup_atBot_zero (hu : ∀ j, Measurable[ℱ
     ⟨n, ne_top_of_le_ne_top hn (Measure.restrict_apply_le _ _)⟩
   rwa [measure_restrict_iInter_lt_iSup_eq_zero hu hS hn] at h
 
-/-- Let `S` be purely infinite for the tail of `ℱ`: every tail event has `μ.restrict S`-measure
-`0` or `∞`. If for every height `t > 0` the running maximum up to a fixed time `n` of an adapted
-process `u ≥ 0` exceeds `t` only on a set of finite measure, then `u` tends to `0` almost
-everywhere on `S` as time tends to `-∞`. -/
+/-- Let {lean}`S` be purely infinite for the tail of {lean}`ℱ`: every tail event has
+{lean}`μ.restrict S`-measure $`0` or $`\infty`. If for every height $`t > 0` the running maximum up
+to a fixed time {lean}`n` of an adapted process $`u \ge 0` exceeds $`t` only on a set of finite
+measure, then {lean}`u` tends to $`0` almost everywhere on {lean}`S` as time tends to $`-\infty`. -/
 theorem ae_restrict_tendsto_atBot_zero (hu : ∀ j, Measurable[ℱ j] (u j))
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
     {n : ι} (hn : ∀ t ≠ 0, μ {ω | t < ⨆ j ≤ n, u j ω} ≠ ∞) :
@@ -147,8 +156,8 @@ theorem ae_restrict_tendsto_atBot_zero (hu : ∀ j, Measurable[ℱ j] (u j))
   exact ((le_iSup₂ (f := fun j (_ : j ≤ k) ↦ u j ω) j hj).trans hk).trans hN.le
 
 omit [Countable ι] in
-/-- If the measure is σ-finite on every level of `ℱ`, its trim to the tail σ-algebra `⨅ j, ℱ j`
-is s-finite, as a trim of the σ-finite trim to any level. -/
+/-- If the measure is σ-finite on every level of {lean}`ℱ`, its trim to the tail σ-algebra
+{lean}`⨅ j, ℱ j` is s-finite, as a trim of the σ-finite trim to any level. -/
 theorem sFinite_trim_iInf [Nonempty ι] [SigmaFiniteFiltration μ ℱ] (hle : ⨅ j, ℱ j ≤ m0) :
     SFinite (μ.trim hle) := by
   obtain ⟨i⟩ := ‹Nonempty ι›
@@ -156,9 +165,10 @@ theorem sFinite_trim_iInf [Nonempty ι] [SigmaFiniteFiltration μ ℱ] (hle : �
   rwa [trim_trim] at this
 
 omit [Countable ι] in
-/-- **The purely infinite part of the tail.** If the measure is σ-finite on every level of `ℱ`, the
-complement of the σ-finite part `(μ.trim hle).sigmaFiniteSet` of the tail is purely infinite for the
-tail: every tail event has measure `0` or `∞` for `μ` restricted to it. -/
+/-- *The purely infinite part of the tail.* If the measure is σ-finite on every level of {lean}`ℱ`,
+the complement of the σ-finite part {lean}`(μ.trim hle).sigmaFiniteSet` of the tail is purely
+infinite for the tail: every tail event has measure $`0` or $`\infty` for {lean}`μ` restricted to
+it. -/
 theorem restrict_compl_sigmaFiniteSet_trim_iInf_eq_zero_or_top [Nonempty ι]
     [SigmaFiniteFiltration μ ℱ] (hle : ⨅ j, ℱ j ≤ m0) (A : Set Ω)
     (hA : MeasurableSet[⨅ j, ℱ j] A) :
@@ -172,9 +182,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 namespace MartingaleOnCover
 
-/-- By Doob's first-crossing inequality for the `p`-th powers of the norms, a martingale on a
-cover with a level `f n ∈ Lᵖ` has running maximum up to `n` above each height `t > 0` only on a
-set of finite measure. -/
+/-- By Doob's first-crossing inequality for the {lean}`p`-th powers of the norms, a martingale on a
+cover with a level $`f n \in L^p` has running maximum up to {lean}`n` above each height $`t > 0`
+only on a set of finite measure. -/
 private theorem measure_lt_iSup_rpow_ne_top [SigmaFiniteFiltration μ ℱ]
     (hf : MartingaleOnCover f ℱ μ) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) {n : ι}
     (hn : MemLp (f n) p μ) {t : ℝ≥0∞} (ht : t ≠ 0) :
@@ -191,11 +201,11 @@ private theorem measure_lt_iSup_rpow_ne_top [SigmaFiniteFiltration μ ℱ]
   rw [htop, ENNReal.mul_top ht, top_le_iff] at h
   exact ((setLIntegral_le_lintegral _ _).trans_lt hfin).ne h
 
-/-- **Backward limits vanish almost everywhere on the purely infinite part of the tail.** Let the
-measure be σ-finite on every level of `ℱ`, and let `S` be purely infinite for the tail of `ℱ`:
-every tail event has `μ.restrict S`-measure `0` or `∞`. If one level `f n` of a martingale on a
-cover lies in `Lᵖ`, `1 ≤ p < ∞`, then `f j` tends to `0` almost everywhere on `S` as `j` tends to
-`-∞`. -/
+/-- *Backward limits vanish almost everywhere on the purely infinite part of the tail.* Let the
+measure be σ-finite on every level of {lean}`ℱ`, and let {lean}`S` be purely infinite for the tail
+of {lean}`ℱ`: every tail event has {lean}`μ.restrict S`-measure $`0` or $`\infty`. If one level
+{lean}`f n` of a martingale on a cover lies in $`L^p`, $`1 \le p < \infty`, then $`f(j)` tends to
+$`0` almost everywhere on {lean}`S` as $`j` tends to $`-\infty`. -/
 theorem ae_restrict_tendsto_atBot_zero [SigmaFiniteFiltration μ ℱ]
     (hf : MartingaleOnCover f ℱ μ)
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
@@ -210,11 +220,11 @@ theorem ae_restrict_tendsto_atBot_zero [SigmaFiniteFiltration μ ℱ]
   simpa [ENNReal.rpow_rpow_inv hp0.ne', ENNReal.zero_rpow_of_pos (inv_pos.2 hp0),
     Function.comp_def] using h
 
-/-- **Initial values vanish on the purely infinite part of the tail.** Let the measure be σ-finite
-on every level of `ℱ`, and let `S` be purely infinite for the tail of `ℱ`: every tail event has
-`μ.restrict S`-measure `0` or `∞`. If one level of a martingale on a cover lies in `Lᵖ`,
-`1 ≤ p < ∞`, and the martingale is almost everywhere constant up to time `a`, then `f a = 0`
-almost everywhere on `S`. -/
+/-- *Initial values vanish on the purely infinite part of the tail.* Let the measure be σ-finite on
+every level of {lean}`ℱ`, and let {lean}`S` be purely infinite for the tail of {lean}`ℱ`: every tail
+event has {lean}`μ.restrict S`-measure $`0` or $`\infty`. If one level of a martingale on a cover
+lies in $`L^p`, $`1 \le p < \infty`, and the martingale is almost everywhere constant up to time
+{lean}`a`, then {lean}`f a = 0` almost everywhere on {lean}`S`. -/
 theorem ae_eq_restrict_zero_of_forall_le_ae_eq [SigmaFiniteFiltration μ ℱ]
     (hf : MartingaleOnCover f ℱ μ)
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
@@ -233,8 +243,9 @@ theorem ae_eq_restrict_zero_of_forall_le_ae_eq [SigmaFiniteFiltration μ ℱ]
 
 end MartingaleOnCover
 
-/-- Pointwise splitting used for the `Lᵖ` bound: a value at most `C` is, in `p`-th power, at most
-`C ^ p` where it exceeds `δ` and at most `δ ^ (p - 1)` times itself elsewhere. -/
+/-- Pointwise splitting used for the $`L^p` bound: a value at most {lean}`C` is, in {lean}`p`-th
+power, at most $`C^p` where it exceeds {lean}`δ` and at most $`\delta^{p - 1}` times itself
+elsewhere. -/
 private theorem rpow_le_indicator_add {x C δ : ℝ≥0∞} (hxC : x ≤ C) {p : ℝ} (hp : 1 ≤ p)
     {A : Set Ω} {ω : Ω} (hA : δ < x → ω ∈ A) :
     x ^ p ≤ A.indicator (fun _ ↦ C ^ p) ω + δ ^ (p - 1) * x := by
@@ -247,10 +258,10 @@ private theorem rpow_le_indicator_add {x C δ : ℝ≥0∞} (hxC : x ≤ C) {p :
   · rw [indicator_of_mem (hA (not_le.1 hx))]
     exact (ENNReal.rpow_le_rpow hxC (by linarith)).trans le_self_add
 
-/-- The pointwise splitting at height `δ`, integrated over `S`: for an adapted process bounded by
-`C` with total mass at most `K` at time `j`, the `p`-th power at time `j` has integral over `S` at
-most `C ^ p` times the `μ.restrict S`-measure of the set where the running maximum up to `j`
-exceeds `δ`, plus `δ ^ (p - 1) K`. -/
+/-- The pointwise splitting at height {lean}`δ`, integrated over {lean}`S`: for an adapted process
+bounded by {lean}`C` with total mass at most {lean}`K` at time {lean}`j`, the {lean}`p`-th power at
+time {lean}`j` has integral over {lean}`S` at most $`C^p` times the {lean}`μ.restrict S`-measure of
+the set where the running maximum up to {lean}`j` exceeds {lean}`δ`, plus $`\delta^{p - 1} K`. -/
 private theorem setLIntegral_rpow_le_add {G : ι → Ω → ℝ≥0∞} (hG : ∀ j, Measurable[ℱ j] (G j))
     {C K δ : ℝ≥0∞} {j : ι} (hC : ∀ᵐ ω ∂μ, G j ω ≤ C) (hK : ∫⁻ ω, G j ω ∂μ ≤ K) {p : ℝ}
     (hp : 1 ≤ p) :
@@ -270,7 +281,7 @@ private theorem setLIntegral_rpow_le_add {G : ι → Ω → ℝ≥0∞} (hG : �
         exact (setLIntegral_le_lintegral _ _).trans hK
 
 /-- On the purely infinite part of the tail, the backward conditional expectations of a bounded
-integrable function tend to zero in `Lᵖ`, `1 < p`. -/
+integrable function tend to zero in $`L^p`, $`1 < p`. -/
 private theorem tendsto_setLIntegral_condExp_rpow_atBot [SigmaFiniteFiltration μ ℱ]
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
     {φ : Ω → E} (hφ : Integrable φ μ) {C : ℝ≥0∞} (hC : C ≠ ∞) (hφC : ∀ᵐ ω ∂μ, ‖φ ω‖ₑ ≤ C)
@@ -317,10 +328,11 @@ private theorem tendsto_setLIntegral_condExp_rpow_atBot [SigmaFiniteFiltration �
 
 namespace MartingaleOnCover
 
-/-- **Backward limits vanish in `Lᵖ` on the purely infinite part of the tail.** Let the measure be
-σ-finite on every level of `ℱ`, and let `S` be purely infinite for the tail of `ℱ`: every tail
-event has `μ.restrict S`-measure `0` or `∞`. If one level `f n` of a martingale on a cover lies in
-`Lᵖ`, `1 < p < ∞`, then the `Lᵖ` seminorm of `f j` on `S` tends to `0` as `j` tends to `-∞`. -/
+/-- *Backward limits vanish in $`L^p` on the purely infinite part of the tail.* Let the measure be
+σ-finite on every level of {lean}`ℱ`, and let {lean}`S` be purely infinite for the tail of
+{lean}`ℱ`: every tail event has {lean}`μ.restrict S`-measure $`0` or $`\infty`. If one level
+{lean}`f n` of a martingale on a cover lies in $`L^p`, $`1 < p < \infty`, then the $`L^p` seminorm
+of $`f(j)` on {lean}`S` tends to $`0` as $`j` tends to $`-\infty`. -/
 theorem tendsto_eLpNorm_restrict_atBot_zero [SigmaFiniteFiltration μ ℱ]
     (hf : MartingaleOnCover f ℱ μ)
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ.restrict S A = 0 ∨ μ.restrict S A = ∞)
@@ -357,12 +369,12 @@ theorem tendsto_eLpNorm_restrict_atBot_zero [SigmaFiniteFiltration μ ℱ]
     _ ≤ ε / 2 + ε / 2 := add_le_add hj ((hrel.eLpNorm_le hp.le).trans hφ.le)
     _ = ε := ENNReal.add_halves ε
 
-/-- **No `L¹` backward limit on a purely infinite tail.** If every tail event has measure `0` or
-`∞`, a martingale on a cover with a level `f n` of nonzero integral (so `f n` is integrable) has no
-limit in `L¹` as time tends to `-∞`: for no `g` does `‖f j - g‖₁` tend to `0`. No σ-finiteness of
-the levels is needed. The martingale still tends to `0` almost everywhere, as in
-`ae_restrict_tendsto_atBot_zero`, so the exponent condition `1 < p` of
-`tendsto_eLpNorm_restrict_atBot_zero` cannot be dropped. -/
+/-- *No $`L^1` backward limit on a purely infinite tail.* If every tail event has measure $`0` or
+$`\infty`, a martingale on a cover with a level {lean}`f n` of nonzero integral (so {lean}`f n` is
+integrable) has no limit in $`L^1` as time tends to $`-\infty`: for no {lean}`g` does
+$`\|f(j) - g\|_1` tend to $`0`. No σ-finiteness of the levels is needed. The martingale still tends
+to $`0` almost everywhere, as in {name}`ae_restrict_tendsto_atBot_zero`, so the exponent condition
+$`1 < p` of {name}`tendsto_eLpNorm_restrict_atBot_zero` cannot be dropped. -/
 theorem not_tendsto_eLpNorm_sub_atBot_of_integral_ne_zero (hf : MartingaleOnCover f ℱ μ)
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ A = 0 ∨ μ A = ∞) {n : ι}
     (hn0 : ∫ ω, f n ω ∂μ ≠ 0) (g : Ω → E) :
@@ -403,9 +415,10 @@ theorem not_tendsto_eLpNorm_sub_atBot_of_integral_ne_zero (hf : MartingaleOnCove
   simp only [Pi.zero_apply, integral_zero] at h
   exact hn0 (tendsto_nhds_unique (tendsto_const_nhds.congr' (hint.mono fun _ h ↦ h.symm)) h)
 
-/-- **Finite tests have integral zero on a purely infinite tail.** If every tail event has measure
-`0` or `∞`, a martingale on a cover that is almost everywhere constant up to some time `a` has
-integral zero at every time. (A level that is not integrable has integral zero by convention.) -/
+/-- *Finite tests have integral zero on a purely infinite tail.* If every tail event has measure
+$`0` or $`\infty`, a martingale on a cover that is almost everywhere constant up to some time
+{lean}`a` has integral zero at every time. (A level that is not integrable has integral zero by
+convention.) -/
 theorem integral_eq_zero_of_forall_le_ae_eq (hf : MartingaleOnCover f ℱ μ)
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ A = 0 ∨ μ A = ∞) {a : ι}
     (ha : ∀ j ≤ a, f j =ᵐ[μ] f a) (n : ι) :
@@ -418,10 +431,10 @@ theorem integral_eq_zero_of_forall_le_ae_eq (hf : MartingaleOnCover f ℱ μ)
 
 end MartingaleOnCover
 
-/-- **The `L¹` closure of finite tests has integral zero on a purely infinite tail.** If every
-tail event has measure `0` or `∞`, every element of the `L¹` closure of the levels of martingales
-on a cover that are almost everywhere constant up to some time has integral zero. Hence these
-tests are not dense in `L¹` as soon as some `L¹` function has nonzero integral. -/
+/-- *The $`L^1` closure of finite tests has integral zero on a purely infinite tail.* If every tail
+event has measure $`0` or $`\infty`, every element of the $`L^1` closure of the levels of
+martingales on a cover that are almost everywhere constant up to some time has integral zero. Hence
+these tests are not dense in $`L^1` as soon as some $`L^1` function has nonzero integral. -/
 theorem closure_setOf_ae_eq_subset_setOf_integral_eq_zero
     (hS : ∀ A, MeasurableSet[⨅ j, ℱ j] A → μ A = 0 ∨ μ A = ∞) :
     closure {u : Lp E 1 μ | ∃ (f : ι → Ω → E) (a n : ι), MartingaleOnCover f ℱ μ ∧

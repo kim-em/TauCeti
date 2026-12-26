@@ -9,47 +9,56 @@ public import TauCeti.Combinatorics.Additive.LacunaryProgression
 public import TauCeti.Probability.LittlewoodOfford.DualProgression
 
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level-set estimate for progressions
 
-Let `x` be a complex random variable whose law `ν` has `κ`-controlled second moment and let
-`Q = Q(v, N)` be the symmetric progression `{∑ᵢ nᵢ vᵢ : |nᵢ| ≤ Nᵢ}` of rank `r` in `ℂ`, with
-dispersion `D(Q) = #Q / #(Q ∩ B(0, 1))`. Tao and Vu's level-set estimate (Lemma 6.7) says that the
-set `Σ` of frequencies `ξ` in a unit disc with `‖ξ vᵢ‖ₓ ≤ D(Q)^ε / Nᵢ` for every `i` has measure
-`O(D(Q)^{-1 + O(ε)})`. This file proves it in the following polynomial form. Let `Σ` lie in a
-closed unit disc with `Nᵢ ‖ξ vᵢ‖ₓ ≤ s` for every `ξ ∈ Σ` and every `i`. If `K ≥ 2 κ`,
-`K ≥ M^{a + 2}` for the constant `M = 10⁴ · 2^{2 (r + 5)²}` and `4 κ² K² r s ≤ 1`, then
+Let $`x` be a complex random variable whose law $`\nu` has $`\kappa`-controlled second moment and
+let $`Q = Q(v, N)` be the symmetric progression $`\{\sum_i n_i v_i : |n_i| \le N_i\}` of rank $`r`
+in $`\mathbb{C}`, with dispersion $`D(Q) = \#Q / \#(Q \cap B(0, 1))`. Tao and Vu's level-set
+estimate (Lemma 6.7) says that the set $`\Sigma` of frequencies $`\xi` in a unit disc with
+$`\|\xi v_i\|_x \le D(Q)^{\varepsilon} / N_i` for every $`i` has measure
+$`O(D(Q)^{-1 + O(\varepsilon)})`. This file proves it in the following polynomial form. Let
+$`\Sigma` lie in a closed unit disc with $`N_i \|\xi v_i\|_x \le s` for every $`\xi \in \Sigma` and
+every $`i`. If $`K \ge 2 \kappa`, $`K \ge M^{a + 2}` for the constant
+$`M = 10^4 \cdot 2^{2 (r + 5)^2}` and $`4 \kappa^2 K^2 r s \le 1`, then
 
-  `vol(Σ)^{a + 2} · #Q^a ≤ (4 π)^{a + 2} · 324² · K^{2 r + 1} · #(Q ∩ B(0, 1))^a`,
+  $`\operatorname{vol}(\Sigma)^{a + 2} \cdot \#Q^a \le (4 \pi)^{a + 2} \cdot 324^2 \cdot K^{2 r + 1} \cdot \#(Q \cap B(0, 1))^a`,
 
-that is `vol(Σ) ≤ 4 π (324² K^{2 r + 1})^{1/(a + 2)} D(Q)^{-1 + 2/(a + 2)}`. Applied to the shrunk
-progression `Q(v, ⌊N / k⌋)` (Tao and Vu's `K⁻⁴ Q`) for a natural number `k ≥ 4 κ² K³ r`, this gives
-the same bound, with an extra factor `(3 k)^{r a}`, for thresholds `Nᵢ ‖ξ vᵢ‖ₓ ≤ K`. With
-`K = D(Q)^ε` and `a ≈ 1/ε` that is Lemma 6.7.
+that is
+$`\operatorname{vol}(\Sigma) \le 4 \pi (324^2 K^{2 r + 1})^{1/(a + 2)} D(Q)^{-1 + 2/(a + 2)}`.
+Applied to the shrunk progression $`Q(v, \lfloor N / k\rfloor)` (Tao and Vu's $`K^{-4} Q`) for a
+natural number $`k \ge 4 \kappa^2 K^3 r`, this gives the same bound, with an extra factor
+$`(3 k)^{r a}`, for thresholds $`N_i \|\xi v_i\|_x \le K`. With $`K = D(Q)^{\varepsilon}` and
+$`a \approx 1/\varepsilon` that is Lemma 6.7.
 
-The proof follows Tao and Vu. Lemma 7.1 (`TauCeti.exists_lacunary_card_symmetricGAP_le`, with
-`R = 1`) gives lacunary `w₁, …, w_d` and companions `w'₁, …, w'_d` in `Q` with `‖wᵢ‖ > 1`, with
-`#Q ≤ ∏ᵢ (C K Kᵢ) · #(Q ∩ B(0, 1))` for `C = 2^{2 (r + 5)²}`, and with
-`K^d · #(Q ∩ B(0, 1))² ≤ 324² K^{2 r + 1} #Q²`. By the triangle inequality for the x-norm, every
-element `w` of `Q` has `‖ξ w‖ₓ ≤ ∑ᵢ Nᵢ ‖ξ vᵢ‖ₓ ≤ r s` on `Σ` (Tao and Vu's (23)), so the dual
-progression bound `TauCeti.Probability.HasControlledSecondMoment.ofReal_prod_mul_volume_le` gives
-`(∏ᵢ K Kᵢ) vol(Σ) ≤ 10^{4 d} vol(B(ξ₀, 2))`. Together, `vol(Σ) #Q ≤ 4 π M^d #(Q ∩ B(0, 1))`, and
-the factor `M^d` is absorbed by `K^d` after raising to the power `a + 2`.
+The proof follows Tao and Vu. Lemma 7.1 ({name}`TauCeti.exists_lacunary_card_symmetricGAP_le`, with
+$`R = 1`) gives lacunary $`w_1, \ldots, w_d` and companions $`w'_1, \ldots, w'_d` in $`Q` with
+$`\|w_i\| > 1`, with $`\#Q \le \prod_i (C K K_i) \cdot \#(Q \cap B(0, 1))` for
+$`C = 2^{2 (r + 5)^2}`, and with $`K^d \cdot \#(Q \cap B(0, 1))^2 \le 324^2 K^{2 r + 1} \#Q^2`. By
+the triangle inequality for the x-norm, every element $`w` of $`Q` has
+$`\|\xi w\|_x \le \sum_i N_i \|\xi v_i\|_x \le r s` on $`\Sigma` (Tao and Vu's (23)), so the dual
+progression bound {name}`TauCeti.Probability.HasControlledSecondMoment.ofReal_prod_mul_volume_le`
+gives $`(\prod_i K K_i) \operatorname{vol}(\Sigma) \le 10^{4 d} \operatorname{vol}(B(\xi_0, 2))`.
+Together, $`\operatorname{vol}(\Sigma) \#Q \le 4 \pi M^d \#(Q \cap B(0, 1))`, and the factor $`M^d`
+is absorbed by $`K^d` after raising to the power $`a + 2`.
 
 ## Main results
 
-* `TauCeti.Probability.xNorm_mul_le_sum_of_mem_symmetricGAP`: `‖ξ w‖ₓ ≤ ∑ᵢ Nᵢ ‖ξ vᵢ‖ₓ` for
-  every `w ∈ Q(v, N)`.
-* `TauCeti.Probability.HasControlledSecondMoment.measureReal_pow_mul_card_pow_le`: the
+* {forward}`TauCeti.Probability.xNorm_mul_le_sum_of_mem_symmetricGAP`:
+  $`\|\xi w\|_x \le \sum_i N_i \|\xi v_i\|_x` for every $`w \in Q(v, N)`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.measureReal_pow_mul_card_pow_le`: the
   level-set estimate above.
-* `TauCeti.Probability.HasControlledSecondMoment.measureReal_pow_mul_card_pow_le_of_mul_xNorm_le`:
-  the level-set estimate for thresholds `Nᵢ ‖ξ vᵢ‖ₓ ≤ K`,
-  `vol(Σ)^{a + 2} #Q^a ≤ (3 k)^{r a} (4 π)^{a + 2} 324² K^{2 r + 1} #(Q ∩ B(0, 1))^a`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.measureReal_pow_mul_card_pow_le_of_mul_xNorm_le`:
+  the level-set estimate for thresholds $`N_i \|\xi v_i\|_x \le K`,
+  $`\operatorname{vol}(\Sigma)^{a + 2} \#Q^a \le (3 k)^{r a} (4 \pi)^{a + 2} 324^2 K^{2 r + 1} \#(Q \cap B(0, 1))^a`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, §6 (Lemma 6.7) and §8 (its proof), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -62,8 +71,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ν : Measure ℂ} {κ : ℝ}
 
-/-- **The x-norm along a progression** (Tao–Vu, (23)). Every element `w` of the symmetric
-progression `Q(v, N)` satisfies `‖ξ w‖ₓ ≤ ∑ᵢ Nᵢ ‖ξ vᵢ‖ₓ`. -/
+/-- *The x-norm along a progression* (Tao–Vu, (23)). Every element {lean}`w` of the symmetric
+progression $`Q(v, N)` satisfies $`\|\xi w\|_x \le \sum_i N_i \|\xi v_i\|_x`. -/
 theorem xNorm_mul_le_sum_of_mem_symmetricGAP (ν : Measure ℂ) [IsFiniteMeasure ν] {v : ι → ℂ}
     {N : ι → ℕ} {w : ℂ} (hw : w ∈ symmetricGAP v N) (ξ : ℂ) :
     xNorm ν (ξ * w) ≤ ∑ i, N i * xNorm ν (ξ * v i) := by
@@ -74,9 +83,11 @@ theorem xNorm_mul_le_sum_of_mem_symmetricGAP (ν : Measure ℂ) [IsFiniteMeasure
   refine (xNorm_zsmul_le ν _ _).trans (mul_le_mul_of_nonneg_right ?_ (xNorm_nonneg _ _))
   exact_mod_cast hn i
 
-/-- The volume bound of the dual progression in real form. If `S` lies in a closed unit disc and
-`P vol(S) ≤ 10ⁿ vol(S_ρ)` for the closed `ρ`-thickening `S_ρ` with `ρ = (10 K)⁻¹` and `K ≥ 1`,
-then `P vol(S) ≤ 10ⁿ · 4 π`, since `S_ρ` lies in the concentric disc of radius `2`. -/
+/-- The volume bound of the dual progression in real form. If {lean}`S` lies in a closed unit disc
+and $`P \operatorname{vol}(S) \le 10^n \operatorname{vol}(S_{\rho})` for the closed
+$`\rho`-thickening $`S_{\rho}` with $`\rho = (10 K)^{-1}` and $`K \ge 1`, then
+$`P \operatorname{vol}(S) \le 10^n \cdot 4 \pi`, since $`S_{\rho}` lies in the concentric disc of
+radius $`2`. -/
 private theorem mul_measureReal_le_of_ofReal_mul_volume_le {P K : ℝ} (hK : 1 ≤ K) {n : ℕ}
     {ξ₀ : ℂ} {S : Set ℂ} (hS : S ⊆ closedBall ξ₀ 1)
     (h : ENNReal.ofReal P * volume S ≤ 10 ^ n * volume (cthickening (10 * K * 1)⁻¹ S)) :
@@ -96,9 +107,9 @@ private theorem mul_measureReal_le_of_ofReal_mul_volume_le {P K : ℝ} (hK : 1 �
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal', ENNReal.toReal_mul, h4, h5] at h3
   exact (mul_le_mul_of_nonneg_right (le_max_left _ _) measureReal_nonneg).trans h3
 
-/-- The final absorption step of the level-set estimate: from `V Q ≤ X · 4 π · c`,
-`X^{a + 2} ≤ K^d` and the crude bound `K^d c² ≤ 324² K^{2 r + 1} Q²` with `Q > 0`, deduce
-`V^{a + 2} Q^a ≤ (4 π)^{a + 2} 324² K^{2 r + 1} c^a`. -/
+/-- The final absorption step of the level-set estimate: from $`V Q \le X \cdot 4 \pi \cdot c`,
+$`X^{a + 2} \le K^d` and the crude bound $`K^d c^2 \le 324^2 K^{2 r + 1} Q^2` with $`Q > 0`, deduce
+$`V^{a + 2} Q^a \le (4 \pi)^{a + 2} 324^2 K^{2 r + 1} c^a`. -/
 private theorem pow_add_two_mul_pow_le_of_mul_le {V Q c X K : ℝ} {a d r : ℕ} (hV : 0 ≤ V)
     (hQ : 0 < Q) (hc : 0 ≤ c) (hVQ : V * Q ≤ X * (4 * Real.pi) * c) (hXK : X ^ (a + 2) ≤ K ^ d)
     (hd : K ^ d * c ^ 2 ≤ 324 ^ 2 * K ^ (2 * r + 1) * Q ^ 2) :
@@ -114,11 +125,13 @@ private theorem pow_add_two_mul_pow_le_of_mul_le {V Q c X K : ℝ} {a d r : ℕ}
       _ = _ := by ring
   exact le_of_mul_le_mul_right hfin (by positivity)
 
-/-- **Level-set estimate** (Tao–Vu, Lemma 6.7, in polynomial form). Let `ν` have `κ`-controlled
-second moment and let `Q = Q(v, N)` be a symmetric progression of rank `r` in `ℂ`. Let `S` be a
-set of frequencies in a closed unit disc such that `Nᵢ ‖ξ vᵢ‖ₓ ≤ s` for every `ξ ∈ S` and every
-`i`. If `K ≥ 2 κ`, `K ≥ M^{a + 2}` with `M = 10⁴ · 2^{2 (r + 5)²}`, and `4 κ² K² r s ≤ 1`, then
-`vol(S)^{a + 2} #Q^a ≤ (4 π)^{a + 2} 324² K^{2 r + 1} #(Q ∩ B(0, 1))^a`. -/
+/-- *Level-set estimate* (Tao–Vu, Lemma 6.7, in polynomial form). Let {lean}`ν` have
+{lean}`κ`-controlled second moment and let $`Q = Q(v, N)` be a symmetric progression of rank $`r` in
+$`\mathbb{C}`. Let {lean}`S` be a set of frequencies in a closed unit disc such that
+$`N_i \|\xi v_i\|_x \le s` for every $`\xi \in S` and every $`i`. If $`K \ge 2 \kappa`,
+$`K \ge M^{a + 2}` with $`M = 10^4 \cdot 2^{2 (r + 5)^2}`, and $`4 \kappa^2 K^2 r s \le 1`, then
+$`\operatorname{vol}(S)^{a + 2} \#Q^a \le (4 \pi)^{a + 2} 324^2 K^{2 r + 1} \#(Q \cap B(0, 1))^a`.
+-/
 theorem HasControlledSecondMoment.measureReal_pow_mul_card_pow_le
     (h : HasControlledSecondMoment ν κ) (v : ι → ℂ) (N : ι → ℕ) {K s : ℝ} (a : ℕ)
     (hκK : 2 * κ ≤ K)
@@ -164,15 +177,18 @@ theorem HasControlledSecondMoment.measureReal_pow_mul_card_pow_le
     exact pow_le_pow_left₀ (by positivity) hK d
   exact pow_add_two_mul_pow_le_of_mul_le measureReal_nonneg hQ (Nat.cast_nonneg _) hmain hX hd
 
-/-- **Level-set estimate** (Tao–Vu, Lemma 6.7, with thresholds relative to `Q`). Let `ν` have
-`κ`-controlled second moment and let `Q = Q(v, N)` be a symmetric progression of rank `r` in `ℂ`.
-Let `S` be a set of frequencies in a closed unit disc such that `‖ξ vᵢ‖ₓ ≤ K / Nᵢ`, that is
-`Nᵢ ‖ξ vᵢ‖ₓ ≤ K`, for every `ξ ∈ S` and every `i`. If `K ≥ 2 κ`, `K ≥ M^{a + 2}` with
-`M = 10⁴ · 2^{2 (r + 5)²}`, and the natural number `k` satisfies `4 κ² K³ r ≤ k`, then
-`vol(S)^{a + 2} #Q^a ≤ (3 k)^{r a} (4 π)^{a + 2} 324² K^{2 r + 1} #(Q ∩ B(0, 1))^a`.
+/-- *Level-set estimate* (Tao–Vu, Lemma 6.7, with thresholds relative to $`Q`). Let {lean}`ν` have
+{lean}`κ`-controlled second moment and let $`Q = Q(v, N)` be a symmetric progression of rank $`r` in
+$`\mathbb{C}`. Let {lean}`S` be a set of frequencies in a closed unit disc such that
+$`\|\xi v_i\|_x \le K / N_i`, that is $`N_i \|\xi v_i\|_x \le K`, for every $`\xi \in S` and every
+$`i`. If $`K \ge 2 \kappa`, $`K \ge M^{a + 2}` with $`M = 10^4 \cdot 2^{2 (r + 5)^2}`, and the
+natural number {lean}`k` satisfies $`4 \kappa^2 K^3 r \le k`, then
+$`\operatorname{vol}(S)^{a + 2} \#Q^a \le (3 k)^{r a} (4 \pi)^{a + 2} 324^2 K^{2 r + 1} \#(Q \cap B(0, 1))^a`.
 
-For `K = D(Q)^ε`, `k = ⌈4 κ² K³ r⌉` and `a ≈ 1 / ε`, and `D(Q)` large in terms of `ε`, `r`
-and `κ`, this says `vol(S) ≪ D(Q)^{-1 + O(ε)}`, where `D(Q) = #Q / #(Q ∩ B(0, 1))`. -/
+For $`K = D(Q)^{\varepsilon}`, $`k = \lceil4 \kappa^2 K^3 r\rceil` and $`a \approx 1 / \varepsilon`,
+and $`D(Q)` large in terms of $`\varepsilon`, $`r` and {lean}`κ`, this says
+$`\operatorname{vol}(S) \ll D(Q)^{-1 + O(\varepsilon)}`, where $`D(Q) = \#Q / \#(Q \cap B(0, 1))`.
+-/
 theorem HasControlledSecondMoment.measureReal_pow_mul_card_pow_le_of_mul_xNorm_le
     (h : HasControlledSecondMoment ν κ) (v : ι → ℂ) (N : ι → ℕ) {K : ℝ} {k : ℕ} (a : ℕ)
     (hκK : 2 * κ ≤ K)

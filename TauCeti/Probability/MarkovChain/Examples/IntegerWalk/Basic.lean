@@ -8,22 +8,25 @@ module
 public import TauCeti.Probability.Distributions.Binomial.Basic
 public import TauCeti.Probability.Kernel.Composition.Power
 public import TauCeti.Probability.Process.MarkovChain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest-neighbor walks on the integers
 
-`integerWalk p` moves from `x` to `x + 1` with probability `p` and to `x - 1` with
-probability `1 - p`. Its time-`n` transition law is the image of the binomial law under
-`k ↦ x + 2 * k - n`. Thus the binomial singleton formula computes all transition
-probabilities, and states outside this lattice have zero mass. In particular a walk
-cannot return at odd times, and its even-time return probabilities are central binomial
+{forward_lean (ns := TauCeti.Probability)}`integerWalk p` moves from $`x` to $`x + 1` with
+probability $`p` and to $`x - 1` with probability $`1 - p`. Its time-$`n` transition law is the
+image of the binomial law under $`k \mapsto x + 2 \cdot k - n`. Thus the binomial singleton formula
+computes all transition probabilities, and states outside this lattice have zero mass. In particular
+a walk cannot return at odd times, and its even-time return probabilities are central binomial
 weights. The parameters zero and one give deterministic walks.
 
 These computations concern transition laws, not recurrence classification.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §§1.1 and 1.6.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §§1.1 and 1.6.
 -/
 
 public section
@@ -35,7 +38,8 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The nearest-neighbor transition kernel on `ℤ`, with probability `p` of moving right. -/
+/-- The nearest-neighbor transition kernel on $`\mathbb{Z}`, with probability {lean}`p` of moving
+right. -/
 def integerWalk (p : unitInterval) : Kernel ℤ ℤ :=
   Kernel.ofFunOfCountable fun x => bernoulliMeasure (x + 1) (x - 1) p
 
@@ -46,7 +50,7 @@ theorem integerWalk_apply (p : unitInterval) (x : ℤ) :
 instance (p : unitInterval) : IsMarkovKernel (integerWalk p) :=
   ⟨fun x => by rw [integerWalk_apply]; infer_instance⟩
 
-/-- The walk moves right with probability `p`. -/
+/-- The walk moves right with probability {lean}`p`. -/
 @[simp]
 theorem integerWalk_apply_add_one (p : unitInterval) (x : ℤ) :
     integerWalk p x {x + 1} = ENNReal.ofReal p := by
@@ -54,7 +58,7 @@ theorem integerWalk_apply_add_one (p : unitInterval) (x : ℤ) :
     (measurableSet_singleton _) (by simp) (by simp; omega)]
   exact ENNReal.ofReal_coe_nnreal.symm
 
-/-- The walk moves left with probability `1 - p`. -/
+/-- The walk moves left with probability $`1 - p`. -/
 @[simp]
 theorem integerWalk_apply_sub_one (p : unitInterval) (x : ℤ) :
     integerWalk p x {x - 1} = ENNReal.ofReal (1 - (p : ℝ)) := by
@@ -63,8 +67,8 @@ theorem integerWalk_apply_sub_one (p : unitInterval) (x : ℤ) :
   rw [← unitInterval.coe_symm_eq p,
     ← unitInterval.coe_toNNReal (unitInterval.symm p), ENNReal.ofReal_coe_nnreal]
 
-/-- After `n` steps from `x`, the position is distributed as `x + 2 * B - n`,
-where `B` has binomial law with parameters `n` and `p`. -/
+/-- After {lean}`n` steps from {lean}`x`, the position is distributed as $`x + 2 \cdot B - n`,
+where $`B` has binomial law with parameters {lean}`n` and {lean}`p`. -/
 theorem integerWalk_pow_apply (p : unitInterval) (n : ℕ) (x : ℤ) :
     (integerWalk p ^ n) x = (binomial n p).map (fun k : ℕ => x + 2 * (k : ℤ) - n) := by
   induction n generalizing x with
@@ -86,7 +90,7 @@ theorem integerWalk_pow_apply (p : unitInterval) (n : ℕ) (x : ℤ) :
       lintegral_dirac, Nat.cast_add, Nat.cast_one, Nat.cast_zero]
     congr 2 <;> congr 1 <;> omega
 
-/-- A transition to `x + 2 * k - n` has the binomial weight. This also covers `k > n`,
+/-- A transition to $`x + 2 \cdot k - n` has the binomial weight. This also covers $`k > n`,
 when the binomial coefficient vanishes. -/
 theorem integerWalk_pow_apply_singleton (p : unitInterval) (n k : ℕ) (x : ℤ) :
     (integerWalk p ^ n) x {x + 2 * (k : ℤ) - n} =
@@ -99,7 +103,8 @@ theorem integerWalk_pow_apply_singleton (p : unitInterval) (n k : ℕ) (x : ℤ)
     omega
   rw [hpre, binomial_singleton]
 
-/-- A state not of the form `x + 2 * k - n`, with `0 ≤ k ≤ n`, has zero transition mass. -/
+/-- A state not of the form $`x + 2 \cdot k - n`, with $`0 \le k \le n`, has zero transition mass.
+-/
 theorem integerWalk_pow_apply_singleton_eq_zero (p : unitInterval) (n : ℕ) (x y : ℤ)
     (hy : ¬ ∃ k : ℕ, k ≤ n ∧ y = x + 2 * (k : ℤ) - n) :
     (integerWalk p ^ n) x {y} = 0 := by
@@ -143,7 +148,7 @@ theorem integerWalk_one :
   ext x : 1
   simp [integerWalk_apply, Kernel.deterministic_apply]
 
-/-- The binomial transition formula is the time-`n` marginal of the canonical path law. -/
+/-- The binomial transition formula is the time-{lean}`n` marginal of the canonical path law. -/
 theorem integerWalk_markovChainLaw_map_eval (p : unitInterval) (n : ℕ) (x : ℤ) :
     (markovChainLaw (Measure.dirac x) (integerWalk p)).map (fun ω => ω n) =
       (binomial n p).map (fun k : ℕ => x + 2 * (k : ℤ) - n) := by
@@ -156,7 +161,7 @@ namespace ProbabilityTheory.HasLaw
 
 open TauCeti.Probability
 
-/-- On any probability realization of the integer walk, its time-`n` marginal is the
+/-- On any probability realization of the integer walk, its time-{lean}`n` marginal is the
 translated and rescaled binomial law. -/
 theorem integerWalk_eval {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X : ℕ → Ω → ℤ} {p : unitInterval} {x : ℤ}

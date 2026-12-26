@@ -12,13 +12,15 @@ import TauCeti.Analysis.Normed.Module.RademacherSum.SimpleRandomWalk
 import TauCeti.Probability.Distributions.Rademacher.PartialSum
 import TauCeti.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Binary witnesses for growth of supremum-norm transform bounds
 
-In the supremum-norm space of real functions on the leaves of a depth `n` binary tree,
+In the supremum-norm space of real functions on the leaves of a depth $`n` binary tree,
 there is a zero-start Paley–Walsh path whose terminal norm is at most two, while its
-alternating deterministic sign transform has terminal norm at least `n` at every sample.
-Consequently every uniform transform bound on this space is at least `n / 2`, at every
+alternating deterministic sign transform has terminal norm at least $`n` at every sample.
+Consequently every uniform transform bound on this space is at least $`n / 2`, at every
 positive exponent, including infinity.
 
 Each leaf coordinate is active until the first disagreement with the sampled path.
@@ -27,8 +29,8 @@ first disagreement the next increment is reversed, and all later increments vani
 The alternating transform instead adds one at every step in the sampled leaf coordinate.
 
 Independent real-sign randomization places a scalar random walk on that diagonal. Its mean
-absolute value is at least `√(n / 2)`, by
-`TauCeti.sqrt_card_div_two_le_expect_abs_sum_units`. The randomized Lᵖ seminorm therefore has
+absolute value is at least $`\sqrt{n / 2}`, by
+{name}`TauCeti.sqrt_card_div_two_le_expect_abs_sum_units`. The randomized Lᵖ seminorm therefore has
 that lower bound for every exponent at least one, under any probability law on the leaves.
 Lévy's reflection inequality and Kahane's moment comparison give a matching square-root upper
 bound, with a constant depending only on the finite exponent. This upper estimate also controls
@@ -36,7 +38,7 @@ the randomization of the alternating witness, since fixed signs preserve its law
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, proof of Theorem 4.2.19, pp. 294–296, and §4.3, pp. 306–309.
 -/
 
@@ -174,7 +176,7 @@ private theorem sup_randomized_diagonal (n : ℕ) (ε : Fin n → ℤˣ)
   simp [Units.smul_def]
 
 /-- Independent sign randomization of the bounded supremum-norm witness has Lᵖ seminorm
-at least `√(n / 2)` for every `1 ≤ p`, under any probability law on the sampled leaves. -/
+at least $`\sqrt{n / 2}` for every $`1 \le p`, under any probability law on the sampled leaves. -/
 theorem sqrt_le_rademacherELpNorm_paleyWalshSupAmplitudes (n : ℕ)
     (μ : Measure (Fin n → Bool)) [IsProbabilityMeasure μ] {p : ℝ≥0∞} (hp : 1 ≤ p) :
     ENNReal.ofReal (Real.sqrt (n / 2)) ≤
@@ -328,8 +330,8 @@ theorem rademacherELpNorm_paleyWalshSupAmplitudes_le (n : ℕ)
     exact add_le_add hmax le_rfl)
 
 /-- A uniform real-sign Paley–Walsh transform bound on the real supremum-norm space
-with `2 ^ n` coordinates is at least `n / 2`. The tests may use any probability law on
-`Fin n → Bool` and any positive exponent, including infinity. -/
+with $`2^n` coordinates is at least $`n / 2`. The tests may use any probability law on
+{lean}`Fin n → Bool` and any positive exponent, including infinity. -/
 theorem div_two_le_of_paleyWalsh_sup_bound (n : ℕ)
     (μ : Measure (Fin n → Bool)) [IsProbabilityMeasure μ] {p : ℝ≥0∞} (hp : p ≠ 0)
     {C : ℝ≥0}

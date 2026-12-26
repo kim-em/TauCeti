@@ -11,45 +11,54 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Basic.NNReal.Basic
 import Mathlib.Dynamics.FixedPoints.Basic
 import TauCeti.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-passage percolation: passage times
 
-The lattice `ι → ℤ` (for `ι = Fin d`, the lattice `ℤ^d`) has an edge `(i, z)` joining `z` and
-`z + eᵢ` for every direction `i : ι` and every site `z`. For edge weights
-`τ : ι × (ι → ℤ) → ℝ≥0`, the *first-passage time* `T(x, y)` is the infimum of the total weights of
-the lattice paths from `x` to `y`. This file defines lattice paths as lists of unit steps and the
-passage time, and proves its deterministic properties: it vanishes on the diagonal, is symmetric,
-satisfies the triangle inequality and is covariant under translations of the weights. These are
-the properties that make `n ↦ T(0, n e₀)` a subadditive process over the translation by `e₀`.
+The lattice $`\iota \to \mathbb{Z}` (for {forward_lean}`ι = Fin d`, the lattice $`\mathbb{Z}^d`) has
+an edge $`(i, z)` joining $`z` and $`z + e_i` for every direction $`i : \iota` and every site $`z`.
+For edge weights $`\tau : \iota \times (\iota \to \mathbb{Z}) \to \mathbb{R}\ge0`, the
+_first-passage time_ $`T(x, y)` is the infimum of the total weights of the lattice paths from $`x`
+to $`y`. This file defines lattice paths as lists of unit steps and the passage time, and proves its
+deterministic properties: it vanishes on the diagonal, is symmetric, satisfies the triangle
+inequality and is covariant under translations of the weights. These are the properties that make
+$`n \mapsto T(0, n e_0)` a subadditive process over the translation by $`e_0`.
 
 ## Main definitions
 
-* `TauCeti.FirstPassage.translateWeights z`: the translation of the edge weights by `z`.
-* `TauCeti.FirstPassage.stepVec i b`: the unit step `eᵢ` (for `b = true`) or `-eᵢ`.
-* `TauCeti.FirstPassage.pathEnd x p`: the endpoint of the path from `x` with the steps `p`.
-* `TauCeti.FirstPassage.pathWeight τ x p`: the total weight of the edges that path crosses.
-* `TauCeti.FirstPassage.passageTime τ x y`: the infimum of the weights of the paths from `x` to
-  `y`, and `0` if there is no path (which happens only for infinite `ι`).
+* {forward_lean}`TauCeti.FirstPassage.translateWeights z`: the translation of the edge weights by
+  $`z`.
+* {forward}`TauCeti.FirstPassage.stepVec` applied to $`i` and $`b`: the unit step $`e_i` (for
+  {forward_lean}`b = true`) or $`-e_i`.
+* {forward}`TauCeti.FirstPassage.pathEnd` applied to $`x` and $`p`: the endpoint of the path from
+  $`x` with the steps $`p`.
+* {forward}`TauCeti.FirstPassage.pathWeight` applied to $`\tau`, $`x` and $`p`: the total weight of
+  the edges that path crosses.
+* {forward}`TauCeti.FirstPassage.passageTime` applied to $`\tau`, $`x` and $`y`: the infimum of the
+  weights of the paths from $`x` to $`y`, and $`0` if there is no path
+  (which happens only for infinite $`\iota`).
 
 ## Main results
 
-* `TauCeti.FirstPassage.exists_pathEnd_eq_iff`: two sites are joined by a path exactly when they
-  differ in finitely many coordinates; for finite `ι` this always holds
-  (`TauCeti.FirstPassage.exists_pathEnd_eq`).
-* `TauCeti.FirstPassage.passageTime_self`, `TauCeti.FirstPassage.passageTime_comm`: `T(x, x) = 0`
-  and `T(x, y) = T(y, x)`.
-* `TauCeti.FirstPassage.passageTime_le_add`: the triangle inequality
-  `T(x, z) ≤ T(x, y) + T(y, z)`, for finite `ι`; for general `ι` it holds when `x` and `y` are
-  joined by a path (`TauCeti.FirstPassage.passageTime_le_add_of_exists_pathEnd`).
-* `TauCeti.FirstPassage.passageTime_translate`: translating the weights by `z` translates the
-  passage times by `z`.
-* `TauCeti.FirstPassage.passageTime_const_zero_nsmul_single`: for constant weights `c`,
-  `T(0, n eᵢ) = n c`.
+* {forward}`TauCeti.FirstPassage.exists_pathEnd_eq_iff`: two sites are joined by a path exactly when
+  they differ in finitely many coordinates; for finite $`\iota` this always holds
+  ({forward}`TauCeti.FirstPassage.exists_pathEnd_eq`).
+* {forward}`TauCeti.FirstPassage.passageTime_self`,
+  {forward}`TauCeti.FirstPassage.passageTime_comm`: $`T(x, x) = 0` and $`T(x, y) = T(y, x)`.
+* {forward}`TauCeti.FirstPassage.passageTime_le_add`: the triangle inequality
+  $`T(x, z) \le T(x, y) + T(y, z)`, for finite $`\iota`; for general $`\iota` it holds when $`x` and
+  $`y` are joined by a path ({forward}`TauCeti.FirstPassage.passageTime_le_add_of_exists_pathEnd`).
+* {forward}`TauCeti.FirstPassage.passageTime_translate`: translating the weights by $`z` translates
+  the passage times by $`z`.
+* {forward}`TauCeti.FirstPassage.passageTime_const_zero_nsmul_single`: for constant weights $`c`,
+  $`T(0, n e_i) = n c`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Cambridge University Press, 2019,
   Example 6.5.4, p. 302.
 -/
 
@@ -61,32 +70,32 @@ namespace TauCeti.FirstPassage
 
 variable {ι : Type*}
 
-/-- The translation of edge weights by `z`: the weight of the edge `(i, x)` becomes that of the
-edge `(i, x + z)`. -/
+/-- The translation of edge weights by {lean}`z`: the weight of the edge $`(i, x)` becomes that of
+the edge $`(i, x + z)`. -/
 def translateWeights (z : ι → ℤ) (τ : ι × (ι → ℤ) → ℝ≥0) : ι × (ι → ℤ) → ℝ≥0 :=
   fun e ↦ τ (e.1, e.2 + z)
 
-/-- Unfolding `translateWeights`. -/
+/-- Unfolding {name}`translateWeights`. -/
 @[simp]
 theorem translateWeights_apply (z : ι → ℤ) (τ : ι × (ι → ℤ) → ℝ≥0) (e : ι × (ι → ℤ)) :
     translateWeights z τ e = τ (e.1, e.2 + z) :=
   (rfl)
 
-/-- Translating the weights by `0` leaves them unchanged. -/
+/-- Translating the weights by $`0` leaves them unchanged. -/
 @[simp]
 theorem translateWeights_zero : translateWeights (0 : ι → ℤ) = id := by
   funext τ e
   simp
 
-/-- Translating the weights by `z` and then by `w` is translating them by `w + z`. -/
+/-- Translating the weights by {lean}`z` and then by {lean}`w` is translating them by $`w + z`. -/
 @[simp]
 theorem translateWeights_translateWeights (z w : ι → ℤ) (τ : ι × (ι → ℤ) → ℝ≥0) :
     translateWeights w (translateWeights z τ) = translateWeights (w + z) τ := by
   funext e
   simp only [translateWeights_apply, add_assoc]
 
-/-- The translations of the weights by the multiples of `v` are the iterates of the translation
-by `v`. -/
+/-- The translations of the weights by the multiples of {lean}`v` are the iterates of the
+translation by {lean}`v`. -/
 @[simp]
 theorem iterate_translateWeights (v : ι → ℤ) (m : ℕ) :
     (translateWeights v)^[m] = translateWeights (m • v) := by
@@ -95,8 +104,8 @@ theorem iterate_translateWeights (v : ι → ℤ) (m : ℕ) :
   rw [h, h, Function.iterate_comp_right_apply, Prod.map_iterate, Function.iterate_id,
     add_right_iterate]
 
-/-- A set of weights invariant under the translation by `v` is invariant under the translation by
-every integer multiple of `v`. -/
+/-- A set of weights invariant under the translation by {lean}`v` is invariant under the translation
+by every integer multiple of {lean}`v`. -/
 theorem preimage_translateWeights_zsmul_eq {s : Set (ι × (ι → ℤ) → ℝ≥0)} {v : ι → ℤ}
     (h : translateWeights v ⁻¹' s = s) (k : ℤ) : translateWeights (k • v) ⁻¹' s = s := by
   have hnat (n : ℕ) : translateWeights ((n : ℤ) • v) ⁻¹' s = s := by
@@ -113,7 +122,8 @@ theorem preimage_translateWeights_zsmul_eq {s : Set (ι × (ι → ℤ) → ℝ�
 
 variable [DecidableEq ι]
 
-/-- The unit step in direction `i`, forward for `b = true` and backward for `b = false`. -/
+/-- The unit step in direction {lean}`i`, forward for {lean}`b = true` and backward for
+{lean}`b = false`. -/
 def stepVec (i : ι) (b : Bool) : ι → ℤ :=
   if b then Pi.single i 1 else -Pi.single i 1
 
@@ -131,7 +141,7 @@ theorem stepVec_false (i : ι) : stepVec i false = -Pi.single i 1 := (rfl)
 theorem stepVec_not (i : ι) (b : Bool) : stepVec i (!b) = -stepVec i b := by
   cases b <;> simp
 
-/-- The endpoint of the lattice path from `x` with the given steps. -/
+/-- The endpoint of the lattice path from {lean}`x` with the given steps. -/
 def pathEnd (x : ι → ℤ) (p : List (ι × Bool)) : ι → ℤ :=
   x + (p.map fun s ↦ stepVec s.1 s.2).sum
 
@@ -167,7 +177,7 @@ theorem pathEnd_reverse (x : ι → ℤ) (p : List (ι × Bool)) :
   | nil => simp
   | cons s p ih => simp [ih]
 
-/-- A path from `x` to `y` moves each coordinate by at most its number of steps. -/
+/-- A path from {lean}`x` to $`y` moves each coordinate by at most its number of steps. -/
 theorem natAbs_pathEnd_sub_le (x : ι → ℤ) (p : List (ι × Bool)) (i : ι) :
     (pathEnd x p i - x i).natAbs ≤ p.length := by
   induction p generalizing x with
@@ -214,8 +224,8 @@ theorem exists_pathEnd_eq_iff {x y : ι → ℤ} :
 theorem exists_pathEnd_eq [Finite ι] (x y : ι → ℤ) : ∃ p, pathEnd x p = y :=
   exists_pathEnd_eq_iff.2 (Set.toFinite _)
 
-/-- The travel time of the lattice path from `x` with the given steps, for edge weights `τ`: the
-sum of the weights of the edges crossed. The edge `(i, z)` joins `z` and `z + eᵢ`. -/
+/-- The travel time of the lattice path from $`x` with the given steps, for edge weights {lean}`τ`:
+the sum of the weights of the edges crossed. The edge $`(i, z)` joins $`z` and $`z + e_i`. -/
 def pathWeight (τ : ι × (ι → ℤ) → ℝ≥0) : (ι → ℤ) → List (ι × Bool) → ℝ≥0
   | _, [] => 0
   | x, s :: p => τ (s.1, if s.2 then x else x - Pi.single s.1 1) +
@@ -239,7 +249,7 @@ theorem pathWeight_append (x : ι → ℤ) (p q : List (ι × Bool)) :
   | nil => simp
   | cons s p ih => simp [ih, add_assoc]
 
-/-- The travel time of a path for the weights translated by `z` is the travel time of the
+/-- The travel time of a path for the weights translated by {lean}`z` is the travel time of the
 translated path. -/
 theorem pathWeight_translate (z x : ι → ℤ) (p : List (ι × Bool)) :
     pathWeight (translateWeights z τ) x p = pathWeight τ (x + z) p := by
@@ -259,7 +269,8 @@ theorem pathWeight_reverse (x : ι → ℤ) (p : List (ι × Bool)) :
     obtain ⟨i, b⟩ := s
     cases b <;> simp [ih, add_comm, sub_eq_add_neg]
 
-/-- For constant weights `c` the travel time of a path is `c` times its number of steps. -/
+/-- For constant weights {lean}`c` the travel time of a path is {lean}`c` times its number of steps.
+-/
 @[simp]
 theorem pathWeight_const (c : ℝ≥0) (x : ι → ℤ) (p : List (ι × Bool)) :
     pathWeight (fun _ ↦ c) x p = p.length * c := by
@@ -267,8 +278,9 @@ theorem pathWeight_const (c : ℝ≥0) (x : ι → ℤ) (p : List (ι × Bool)) 
   | nil => simp
   | cons s p ih => simp [ih, add_one_mul, add_comm]
 
-/-- The first-passage time from `x` to `y`: the infimum of the travel times of the lattice paths
-from `x` to `y`. It is `0` if there is no such path, which can happen only for infinite `ι`. -/
+/-- The first-passage time from {lean}`x` to {lean}`y`: the infimum of the travel times of the
+lattice paths from {lean}`x` to {lean}`y`. It is $`0` if there is no such path, which can happen
+only for infinite {lean}`ι`. -/
 noncomputable def passageTime (x y : ι → ℤ) : ℝ≥0 :=
   ⨅ p : {p : List (ι × Bool) // pathEnd x p = y}, pathWeight τ x p.val
 
@@ -294,7 +306,7 @@ theorem le_passageTime {x y : ι → ℤ} {a : ℝ≥0} (hxy : ∃ p, pathEnd x 
   have : Nonempty {p : List (ι × Bool) // pathEnd x p = y} := nonempty_subtype.2 hxy
   exact le_ciInf fun q ↦ h q.val q.property
 
-/-- The passage time is `0` when no path connects the endpoints. -/
+/-- The passage time is $`0` when no path connects the endpoints. -/
 @[simp]
 theorem passageTime_eq_zero_of_not_exists_pathEnd {x y : ι → ℤ}
     (hxy : ¬∃ p, pathEnd x p = y) : passageTime τ x y = 0 := by
@@ -302,7 +314,7 @@ theorem passageTime_eq_zero_of_not_exists_pathEnd {x y : ι → ℤ}
     ⟨fun p ↦ hxy ⟨p.val, p.property⟩⟩
   rw [passageTime_def, NNReal.iInf_empty]
 
-/-- The passage time from a site to itself is `0`. -/
+/-- The passage time from a site to itself is $`0`. -/
 @[simp]
 theorem passageTime_self (x : ι → ℤ) : passageTime τ x x = 0 :=
   nonpos_iff_eq_zero.1 (passageTime_le_pathWeight (pathEnd_nil x))
@@ -322,8 +334,8 @@ private theorem passageTime_comm_le (x y : ι → ℤ) : passageTime τ y x ≤ 
 theorem passageTime_comm (x y : ι → ℤ) : passageTime τ x y = passageTime τ y x :=
   le_antisymm (passageTime_comm_le τ y x) (passageTime_comm_le τ x y)
 
-/-- **The triangle inequality for passage times** through a site `y` that is joined to `x` by a
-path. -/
+/-- *The triangle inequality for passage times* through a site {lean}`y` that is joined to {lean}`x`
+by a path. -/
 theorem passageTime_le_add_of_exists_pathEnd {x y : ι → ℤ} (hxy : ∃ p, pathEnd x p = y)
     (z : ι → ℤ) : passageTime τ x z ≤ passageTime τ x y + passageTime τ y z := by
   by_cases hyz : ∃ q, pathEnd y q = z
@@ -341,13 +353,13 @@ theorem passageTime_le_add_of_exists_pathEnd {x y : ι → ℤ} (hxy : ∃ p, pa
         rw [pathEnd_append, pathEnd_reverse, hq]⟩
     exact (passageTime_eq_zero_of_not_exists_pathEnd τ hxz).trans_le zero_le
 
-/-- **The triangle inequality for passage times**, on a lattice with finitely many directions. -/
+/-- *The triangle inequality for passage times*, on a lattice with finitely many directions. -/
 theorem passageTime_le_add [Finite ι] (x y z : ι → ℤ) :
     passageTime τ x z ≤ passageTime τ x y + passageTime τ y z :=
   passageTime_le_add_of_exists_pathEnd τ (exists_pathEnd_eq x y) z
 
-/-- **Translation covariance of passage times.** Translating the weights by `z` translates the
-passage times by `z`. -/
+/-- *Translation covariance of passage times.* Translating the weights by {lean}`z` translates the
+passage times by {lean}`z`. -/
 theorem passageTime_translate (z x y : ι → ℤ) :
     passageTime (translateWeights z τ) x y = passageTime τ (x + z) (y + z) := by
   simp only [passageTime_def, pathWeight_translate]
@@ -355,7 +367,7 @@ theorem passageTime_translate (z x y : ι → ℤ) :
   exact (Equiv.subtypeEquivRight fun p ↦ by rw [pathEnd_add, add_left_inj]).iInf_congr
     fun p ↦ rfl
 
-/-- For constant weights `c`, the passage time from `0` to `n eᵢ` is `n c`. -/
+/-- For constant weights {lean}`c`, the passage time from $`0` to $`n e_i` is {lean}`n * c`. -/
 theorem passageTime_const_zero_nsmul_single (c : ℝ≥0) (i : ι) (n : ℕ) :
     passageTime (fun _ ↦ c) 0 (n • Pi.single i (1 : ℤ)) = n * c := by
   have hn : pathEnd 0 (List.replicate n (i, true)) = n • Pi.single i (1 : ℤ) := by

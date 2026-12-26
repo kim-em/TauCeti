@@ -13,63 +13,72 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.MixedNorm
 import TauCeti.MeasureTheory.Function.SimpleFunc.Fubini
 import TauCeti.Probability.Martingale.TypeCotype.ChangeExponent
 import TauCeti.Probability.Martingale.LpValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale type and cotype of Bochner spaces
 
-Let `X` be a Banach space and `(T, μ)` a measure space, and fix an outer exponent `1 ≤ r < ∞`. A
-martingale type bound for `X` with inner exponent `s` and outer exponent `r` passes to the Bochner
-space `Lʳ(T; X)` with the same constant, at the inner exponent `min s r`; a martingale cotype bound
-passes with the same constant at the inner exponent `max s r`:
+Let $`X` be a Banach space and $`(T, \mu)` a measure space, and fix an outer exponent
+$`1 \le r < \infty`. A martingale type bound for $`X` with inner exponent $`s` and outer exponent
+$`r` passes to the Bochner space $`L^r(T; X)` with the same constant, at the inner exponent
+$`\min(s, r)`; a martingale cotype bound passes with the same constant at the inner exponent
+$`\max(s, r)`:
 
-* `TauCeti.martingaleTypeBound_Lp`: `MartingaleTypeBound X s r C` implies
-  `MartingaleTypeBound (Lʳ(T; X)) (min s r) r C`;
-* `TauCeti.martingaleCotypeBound_Lp`: `MartingaleCotypeBound X s r C` implies
-  `MartingaleCotypeBound (Lʳ(T; X)) (max s r) r C`.
+* {forward}`TauCeti.martingaleTypeBound_Lp`: {name}`TauCeti.MartingaleTypeBound` for $`X`, $`s`,
+  $`r`, $`C` implies $`\operatorname{MartingaleTypeBound}(L^r(T; X), \min(s, r), r, C)`;
+* {forward}`TauCeti.martingaleCotypeBound_Lp`: {name}`TauCeti.MartingaleCotypeBound` for $`X`, $`s`,
+  $`r`, $`C` implies $`\operatorname{MartingaleCotypeBound}(L^r(T; X), \max(s, r), r, C)`.
 
-The proof works fibrewise. A martingale `f` on a finite probability space `S` with values in
-`Lʳ(T; X)` has, for almost every `t ∈ T`, an `X`-valued fibre martingale `ω ↦ f i ω t`
-(`MeasureTheory.Martingale.ae_martingale_coeFn`). Since the outer exponent equals the exponent of
-the Bochner space, the `r`-th power of the `Lʳ(S; Lʳ(T; X))` norm of `f n` is the iterated
-integral of `‖f n ω t‖ ^ r` (`MeasureTheory.Lp.eLpNorm_rpow_eq_lintegral_lintegral`), and the order
-of integration can be exchanged because `ω` ranges over a finite space
-(`MeasureTheory.lintegral_lintegral_swap_of_finite`). Applying the
-bound for `X` to every fibre and integrating over `t` leaves a comparison, at each `ω`, between the
-`Lʳ(T)` norm of the pointwise jump norm of the fibres and the jump norm of the `Lʳ(T; X)` norms.
-Minkowski's inequality in mixed norms gives this comparison when the inner exponent is at most `r`
-for type (`TauCeti.eLpNorm_rpow_sum_rpow_le`) and at least `r` for cotype
-(`TauCeti.rpow_sum_eLpNorm_rpow_le`).
+The proof works fibrewise. A martingale $`f` on a finite probability space $`S` with values in
+$`L^r(T; X)` has, for almost every $`t \in T`, an $`X`-valued fibre martingale
+$`\omega \mapsto f i \omega t` ({name}`MeasureTheory.Martingale.ae_martingale_coeFn`). Since the
+outer exponent equals the exponent of the Bochner space, the $`r`-th power of the
+$`L^r(S; L^r(T; X))` norm of $`f(n)` is the iterated integral of $`\|f n \omega t\|^r`
+({name}`MeasureTheory.Lp.eLpNorm_rpow_eq_lintegral_lintegral`), and the order of integration can be
+exchanged because $`\omega` ranges over a finite space
+({name}`MeasureTheory.lintegral_lintegral_swap_of_finite`). Applying the bound for $`X` to every
+fibre and integrating over $`t` leaves a comparison, at each $`\omega`, between the $`L^r(T)` norm
+of the pointwise jump norm of the fibres and the jump norm of the $`L^r(T; X)` norms. Minkowski's
+inequality in mixed norms gives this comparison when the inner exponent is at most $`r` for type
+({name}`TauCeti.eLpNorm_rpow_sum_rpow_le`) and at least $`r` for cotype
+({name}`TauCeti.rpow_sum_eLpNorm_rpow_le`).
 
-The transfer preserves the constant exactly, and no σ-finiteness of `μ` is needed. For `r = ∞` the
-outer exponent `r.toReal` is `0`, so both predicates hold trivially and the statements say nothing.
+The transfer preserves the constant exactly, and no σ-finiteness of $`\mu` is needed. For
+$`r = \infty` the outer exponent {name}`ENNReal.toReal` of $`r` is $`0`, so both predicates hold
+trivially and the statements say nothing.
 
-Changing the outer exponent from `s` to `r` before the transfer and from `r` back to `min s r`
-(type) or `max s r` (cotype) after it (`TauCeti.MartingaleTypeBound.change_outer_exponent`,
-`TauCeti.MartingaleCotypeBound.change_outer_exponent`) turns this into ordinary (diagonal)
-martingale type and cotype of `Lʳ(T; X)` for `1 < r < ∞`, with the constant multiplied by a factor
-depending only on `s` and `r`.
+Changing the outer exponent from $`s` to $`r` before the transfer and from $`r` back to
+$`\min(s, r)` (type) or $`\max(s, r)` (cotype) after it
+({name}`TauCeti.MartingaleTypeBound.change_outer_exponent`,
+{name}`TauCeti.MartingaleCotypeBound.change_outer_exponent`) turns this into ordinary (diagonal)
+martingale type and cotype of $`L^r(T; X)` for $`1 < r < \infty`, with the constant multiplied by a
+factor depending only on $`s` and $`r`.
 
 ## Main results
 
-* `TauCeti.eLpNorm_jumpNorm_coeFn_le`, `TauCeti.jumpNorm_le_eLpNorm_jumpNorm_coeFn`: the two
-  mixed-norm comparisons for the jump norm of a sequence in `Lʳ(T; X)`.
-* `TauCeti.martingaleTypeBound_Lp`, `TauCeti.martingaleCotypeBound_Lp`: martingale type and cotype
-  bounds pass from `X` to `Lʳ(T; X)` with the same constant.
-* `TauCeti.martingaleTypeBound_Lp_min`: if `X` has martingale type `s > 1` with constant `C`, then
-  for `1 < r < ∞` the space `Lʳ(T; X)` has martingale type `min s r`, with a constant `K C` where
-  `K` depends only on `s` and `r`. For `s = 1` there is nothing to prove, since every normed space
-  has martingale type `1` with constant `1` (`TauCeti.martingaleTypeBound_one`).
-* `TauCeti.martingaleCotypeBound_Lp_max`: if `X` has martingale cotype `s ≥ 1` with constant `C`,
-  then for `1 < r < ∞` the space `Lʳ(T; X)` has martingale cotype `max s r`, with a constant `K C`
-  where `K` depends only on `s` and `r`.
-* `TauCeti.exists_martingaleTypeBound_Lp_min_two`,
-  `TauCeti.exists_martingaleCotypeBound_Lp_max_two`: for a Hilbert space `H`, the Bochner space
-  `Lʳ(T; H)`, in particular the scalar space `Lʳ(T)`, has martingale type `min 2 r` and martingale
-  cotype `max 2 r`.
+* {forward}`TauCeti.eLpNorm_jumpNorm_coeFn_le`,
+  {forward}`TauCeti.jumpNorm_le_eLpNorm_jumpNorm_coeFn`: the two mixed-norm comparisons for the jump
+  norm of a sequence in $`L^r(T; X)`.
+* {forward}`TauCeti.martingaleTypeBound_Lp`, {forward}`TauCeti.martingaleCotypeBound_Lp`: martingale
+  type and cotype bounds pass from $`X` to $`L^r(T; X)` with the same constant.
+* {forward}`TauCeti.martingaleTypeBound_Lp_min`: if $`X` has martingale type $`s > 1` with constant
+  $`C`, then for $`1 < r < \infty` the space $`L^r(T; X)` has martingale type $`\min(s, r)`, with a
+  constant $`K C` where $`K` depends only on $`s` and $`r`. For $`s = 1` there is nothing to prove,
+  since every normed space has martingale type $`1` with constant $`1`
+  ({name}`TauCeti.martingaleTypeBound_one`).
+* {forward}`TauCeti.martingaleCotypeBound_Lp_max`: if $`X` has martingale cotype $`s \ge 1` with
+  constant $`C`, then for $`1 < r < \infty` the space $`L^r(T; X)` has martingale cotype
+  $`\max(s, r)`, with a constant $`K C` where $`K` depends only on $`s` and $`r`.
+* {forward}`TauCeti.exists_martingaleTypeBound_Lp_min_two`,
+  {forward}`TauCeti.exists_martingaleCotypeBound_Lp_max_two`: for a Hilbert space $`H`, the Bochner
+  space $`L^r(T; H)`, in particular the scalar space $`L^r(T)`, has martingale type
+  {forward_lean}`min 2 r` and martingale cotype {forward_lean}`max 2 r`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.5, pp. 238–244.
 -/
 
@@ -82,8 +91,8 @@ namespace TauCeti
 
 variable {Ω T X : Type*} [MeasurableSpace T] {μ : Measure T} [NormedAddCommGroup X] {r : ℝ≥0∞}
 
-/-- The `Lʳ(T)` norms of the jump terms of the representatives of a sequence in `Lʳ(T; X)` are the
-jump terms of the sequence. -/
+/-- The $`L^r(T)` norms of the jump terms of the representatives of a sequence in $`L^r(T; X)` are
+the jump terms of the sequence. -/
 private theorem eLpNorm_jumpTerm_coeFn [Fact (1 ≤ r)] (f : ℕ → Ω → Lp X r μ) (ω : Ω) (i : ℕ) :
     eLpNorm (jumpTerm (fun k ↦ ⇑(f k ω)) · i) r μ = jumpTerm f ω i := by
   cases i with
@@ -95,16 +104,16 @@ private theorem eLpNorm_jumpTerm_coeFn [Fact (1 ≤ r)] (f : ℕ → Ω → Lp X
     exact (eLpNorm_eNorm _ ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))).trans
       (eLpNorm_congr_ae (Lp.coeFn_sub _ _).symm)
 
-/-- The jump norm of the representatives of a sequence in `Lʳ(T; X)`, as the pointwise `ℓˢ` norm of
-the jump terms. -/
+/-- The jump norm of the representatives of a sequence in $`L^r(T; X)`, as the pointwise
+$`\mathcal{l}^s` norm of the jump terms. -/
 private theorem jumpNorm_coeFn_eq (f : ℕ → Ω → Lp X r μ) (N : ℕ) (s : ℝ) (ω : Ω) :
     jumpNorm (fun k ↦ ⇑(f k ω)) N s =
       fun t ↦ (∑ i ∈ range (N + 1), jumpTerm (fun k ↦ ⇑(f k ω)) t i ^ s) ^ (1 / s) :=
   funext fun t ↦ jumpNorm_eq_sum_jumpTerm _ N s t
 
-/-- **The jump norm below the diagonal, fibrewise.** For a sequence `f` in `Lʳ(T; X)` and an inner
-exponent `0 < s ≤ r`, the `Lʳ(T)` norm of the pointwise jump norm of the representatives is at most
-the jump norm of the sequence. -/
+/-- *The jump norm below the diagonal, fibrewise.* For a sequence {lean}`f` in $`L^r(T; X)` and an
+inner exponent $`0 < s \le r`, the $`L^r(T)` norm of the pointwise jump norm of the representatives
+is at most the jump norm of the sequence. -/
 theorem eLpNorm_jumpNorm_coeFn_le [Fact (1 ≤ r)] (f : ℕ → Ω → Lp X r μ) (N : ℕ) {s : ℝ}
     (hs : 0 < s) (hsr : ENNReal.ofReal s ≤ r) (ω : Ω) :
     eLpNorm (jumpNorm (fun k ↦ ⇑(f k ω)) N s) r μ ≤ jumpNorm f N s ω := by
@@ -113,9 +122,9 @@ theorem eLpNorm_jumpNorm_coeFn_le [Fact (1 ≤ r)] (f : ℕ → Ω → Lp X r μ
     fun k _ ↦ Lp.aestronglyMeasurable _) hs hsr).trans_eq ?_
   simp_rw [eLpNorm_jumpTerm_coeFn]
 
-/-- **The jump norm above the diagonal, fibrewise.** For a sequence `f` in `Lʳ(T; X)` and an inner
-exponent `s ≥ r` (so `s ≥ 1`), the jump norm of the sequence is at most the `Lʳ(T)` norm of the
-pointwise jump norm of the representatives. -/
+/-- *The jump norm above the diagonal, fibrewise.* For a sequence {lean}`f` in $`L^r(T; X)` and an
+inner exponent $`s \ge r` (so $`s \ge 1`), the jump norm of the sequence is at most the $`L^r(T)`
+norm of the pointwise jump norm of the representatives. -/
 theorem jumpNorm_le_eLpNorm_jumpNorm_coeFn [Fact (1 ≤ r)] (f : ℕ → Ω → Lp X r μ) (N : ℕ)
     {s : ℝ} (hrs : r ≤ ENNReal.ofReal s) (ω : Ω) :
     jumpNorm f N s ω ≤ eLpNorm (jumpNorm (fun k ↦ ⇑(f k ω)) N s) r μ := by
@@ -131,7 +140,7 @@ section Transfer
 variable [NormedSpace ℝ X] [CompleteSpace X] [Fact (1 ≤ r)] {S : Type} [Finite S]
   {a : MeasurableSpace S} {ν : Measure S}
 
-/-- The martingale type bound of `X`, applied to almost every fibre of an `Lʳ(T; X)`-valued
+/-- The martingale type bound of {lean}`X`, applied to almost every fibre of an $`L^r(T; X)`-valued
 martingale, in integrated form. -/
 private theorem ae_lintegral_rpow_le_of_martingaleTypeBound {s : ℝ} {C : ℝ≥0}
     (h : MartingaleTypeBound X s r.toReal C) {F : Filtration ℕ a} [IsProbabilityMeasure ν]
@@ -154,8 +163,8 @@ private theorem ae_lintegral_rpow_le_of_martingaleTypeBound {s : ℝ} {C : ℝ�
           (aemeasurable_jumpNorm (fun k _ ↦ hmeas k) s)]
         simp only [jumpNorm_def]
 
-/-- The martingale cotype bound of `X`, applied to almost every fibre of an `Lʳ(T; X)`-valued
-martingale, in integrated form. -/
+/-- The martingale cotype bound of {lean}`X`, applied to almost every fibre of an
+$`L^r(T; X)`-valued martingale, in integrated form. -/
 private theorem ae_lintegral_rpow_le_of_martingaleCotypeBound {s : ℝ} {C : ℝ≥0}
     (h : MartingaleCotypeBound X s r.toReal C) {F : Filtration ℕ a} [IsProbabilityMeasure ν]
     {f : ℕ → S → Lp X r μ} (hf : Martingale f F ν) (n : ℕ) (hr0 : r ≠ 0) (hr : r ≠ ∞) :
@@ -177,10 +186,11 @@ private theorem ae_lintegral_rpow_le_of_martingaleCotypeBound {s : ℝ} {C : ℝ
         rw [ENNReal.mul_rpow_of_nonneg _ _ hR.le,
           lintegral_rpow_enorm_eq_eLpNorm_rpow hr0 hr (hmeas n)]
 
-/-- **Martingale type passes to Bochner spaces.** If `X` has martingale type `s > 0` with outer
-exponent `r` and constant `C`, then for every measure space `(T, μ)` the Bochner space `Lʳ(T; X)`
-has martingale type `min s r` with outer exponent `r` and the same constant `C`. Here `1 ≤ r`, and
-the statement is meaningful for `r < ∞`: at `r = ∞` both predicates hold trivially. -/
+/-- *Martingale type passes to Bochner spaces.* If {lean}`X` has martingale type $`s > 0` with outer
+exponent {lean}`r` and constant {lean}`C`, then for every measure space $`(T, \mu)` the Bochner
+space $`L^r(T; X)` has martingale type $`\min(s, r)` with outer exponent {lean}`r` and the same
+constant {lean}`C`. Here $`1 \le r`, and the statement is meaningful for $`r < \infty`: at
+$`r = \infty` both predicates hold trivially. -/
 theorem martingaleTypeBound_Lp (μ : Measure T) {s : ℝ} (hs : 0 < s) {C : ℝ≥0}
     (h : MartingaleTypeBound X s r.toReal C) :
     MartingaleTypeBound (Lp X r μ) (min s r.toReal) r.toReal C := by
@@ -222,10 +232,11 @@ theorem martingaleTypeBound_Lp (μ : Measure T) {s : ℝ} (hs : 0 < s) {C : ℝ�
         rw [← eLpNorm_rpow_eq_lintegral hr0 hr
           (aemeasurable_jumpNorm (fun k _ ↦ (hfm k).aestronglyMeasurable) _)]
 
-/-- **Martingale cotype passes to Bochner spaces.** If `X` has martingale cotype `s > 0` with outer
-exponent `r` and constant `C`, then for every measure space `(T, μ)` the Bochner space `Lʳ(T; X)`
-has martingale cotype `max s r` with outer exponent `r` and the same constant `C`. Here `1 ≤ r`, and
-the statement is meaningful for `r < ∞`: at `r = ∞` both predicates hold trivially. -/
+/-- *Martingale cotype passes to Bochner spaces.* If {lean}`X` has martingale cotype $`s > 0` with
+outer exponent {lean}`r` and constant {lean}`C`, then for every measure space $`(T, \mu)` the
+Bochner space $`L^r(T; X)` has martingale cotype $`\max(s, r)` with outer exponent {lean}`r` and the
+same constant {lean}`C`. Here $`1 \le r`, and the statement is meaningful for $`r < \infty`: at
+$`r = \infty` both predicates hold trivially. -/
 theorem martingaleCotypeBound_Lp (μ : Measure T) {s : ℝ} (hs : 0 < s) {C : ℝ≥0}
     (h : MartingaleCotypeBound X s r.toReal C) :
     MartingaleCotypeBound (Lp X r μ) (max s r.toReal) r.toReal C := by
@@ -273,11 +284,11 @@ section Bochner
 
 variable [NormedSpace ℝ X] [Fact (1 ≤ r)]
 
-/-- **Martingale type of Bochner spaces.** If a Banach space `X` has martingale type `s > 1` with
-constant `C`, then for every measure space `(T, μ)` and every `1 < r < ∞` the Bochner space
-`Lʳ(T; X)` has martingale type `t = min s r` with constant `K₂ K₁ C`, where
-`K₁ = 226 r (1 + r / s) r' max (s, s')` and `K₂ = 226 t (1 + t / r) t' max (r, r')` depend only on
-`s` and `r`; primes denote conjugate exponents. -/
+/-- *Martingale type of Bochner spaces.* If a Banach space {lean}`X` has martingale type $`s > 1`
+with constant {lean}`C`, then for every measure space $`(T, \mu)` and every $`1 < r < \infty` the
+Bochner space $`L^r(T; X)` has martingale type $`t = \min(s, r)` with constant $`K_2 K_1 C`, where
+$`K_1 = 226 r (1 + r / s) r' \max (s, s')` and $`K_2 = 226 t (1 + t / r) t' \max (r, r')` depend
+only on {lean}`s` and {lean}`r`; primes denote conjugate exponents. -/
 theorem martingaleTypeBound_Lp_min [CompleteSpace X] {s : ℝ} {C : ℝ≥0}
     (h : MartingaleTypeBound X s s C) (hs : 1 < s) (hr : 1 < r.toReal) (μ : Measure T) :
     MartingaleTypeBound (Lp X r μ) (min s r.toReal) (min s r.toReal)
@@ -290,11 +301,11 @@ theorem martingaleTypeBound_Lp_min [CompleteSpace X] {s : ℝ} {C : ℝ≥0}
     (h.change_outer_exponent hs.le hs hr)).change_outer_exponent (le_min hs.le hr.le) hr
     (lt_min hs hr)
 
-/-- **Martingale cotype of Bochner spaces.** If a Banach space `X` has martingale cotype `s ≥ 1`
-with constant `C`, then for every measure space `(T, μ)` and every `1 < r < ∞` the Bochner space
-`Lʳ(T; X)` has martingale cotype `u = max s r` with constant `K₂ K₁ C`, where
-`K₁ = 113 r (1 + r / s) r'` and `K₂ = 113 u (1 + u / r) u'` depend only on `s` and `r`; primes
-denote conjugate exponents. -/
+/-- *Martingale cotype of Bochner spaces.* If a Banach space {lean}`X` has martingale cotype
+$`s \ge 1` with constant {lean}`C`, then for every measure space $`(T, \mu)` and every
+$`1 < r < \infty` the Bochner space $`L^r(T; X)` has martingale cotype $`u = \max(s, r)` with
+constant $`K_2 K_1 C`, where $`K_1 = 113 r (1 + r / s) r'` and $`K_2 = 113 u (1 + u / r) u'` depend
+only on {lean}`s` and {lean}`r`; primes denote conjugate exponents. -/
 theorem martingaleCotypeBound_Lp_max [CompleteSpace X] {s : ℝ} {C : ℝ≥0}
     (h : MartingaleCotypeBound X s s C) (hs : 1 ≤ s) (hr : 1 < r.toReal) (μ : Measure T) :
     MartingaleCotypeBound (Lp X r μ) (max s r.toReal) (max s r.toReal)
@@ -310,18 +321,18 @@ variable (𝕜 : Type*) {H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerP
 
 variable (H) in
 include 𝕜 in
-/-- For a Hilbert space `H` over `𝕜`, a measure space `(T, μ)` and `1 < r < ∞`, the Bochner space
-`Lʳ(T; H)` has martingale type `min 2 r`. A constant is given by
-`TauCeti.martingaleTypeBound_Lp_min` with `s = 2` and `C = 1`. -/
+/-- For a Hilbert space {lean}`H` over {lean}`𝕜`, a measure space $`(T, \mu)` and $`1 < r < \infty`,
+the Bochner space $`L^r(T; H)` has martingale type {lean}`min 2 r`. A constant is given by
+{name}`TauCeti.martingaleTypeBound_Lp_min` with $`s = 2` and $`C = 1`. -/
 theorem exists_martingaleTypeBound_Lp_min_two (hr : 1 < r.toReal) (μ : Measure T) :
     ∃ C, MartingaleTypeBound (Lp H r μ) (min 2 r.toReal) (min 2 r.toReal) C :=
   ⟨_, martingaleTypeBound_Lp_min (martingaleTypeBound_two 𝕜 H) one_lt_two hr μ⟩
 
 variable (H) in
 include 𝕜 in
-/-- For a Hilbert space `H` over `𝕜`, a measure space `(T, μ)` and `1 < r < ∞`, the Bochner space
-`Lʳ(T; H)` has martingale cotype `max 2 r`. A constant is given by
-`TauCeti.martingaleCotypeBound_Lp_max` with `s = 2` and `C = 1`. -/
+/-- For a Hilbert space {lean}`H` over {lean}`𝕜`, a measure space $`(T, \mu)` and $`1 < r < \infty`,
+the Bochner space $`L^r(T; H)` has martingale cotype {lean}`max 2 r`. A constant is given by
+{name}`TauCeti.martingaleCotypeBound_Lp_max` with $`s = 2` and $`C = 1`. -/
 theorem exists_martingaleCotypeBound_Lp_max_two (hr : 1 < r.toReal) (μ : Measure T) :
     ∃ C, MartingaleCotypeBound (Lp H r μ) (max 2 r.toReal) (max 2 r.toReal) C :=
   ⟨_, martingaleCotypeBound_Lp_max (martingaleCotypeBound_two 𝕜 H) one_le_two hr μ⟩

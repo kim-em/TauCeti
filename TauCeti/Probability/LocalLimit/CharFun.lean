@@ -9,40 +9,47 @@ public import TauCeti.Probability.LocalLimit.MaximalSpan.One
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Lattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic function of an integer law of maximal span one
 
-Let `μ` be a probability measure on `ℤ` and `φ = charFun (μ.map Int.cast)` the characteristic
-function of its image on the line, which has period `2π`. Then `μ` has maximal span one exactly
-when `|φ(t)| < 1` for every real `t` that is not an integer multiple of `2π`.
+Let $`\mu` be a probability measure on $`\mathbb{Z}` and $`\varphi` the characteristic function
+({name}`MeasureTheory.charFun`) of its image under {name}`Int.cast` on the line, which has period
+$`2\pi`. Then $`\mu` has maximal span one exactly when $`|\varphi(t)| < 1` for every real $`t`
+that is not an integer multiple of $`2\pi`.
 
-If `μ` is carried by a coset `b + hℤ` with `h ≥ 2`, then `φ(2π/h) = exp(2πi b/h)` has modulus one.
-Conversely, `|φ(t)| = 1` forces the phases `t k` of the atoms `k` of `μ` into a single coset
-`c + 2πℤ`, so that `t (k - l) ∈ 2πℤ` for any two atoms `k`, `l`; when these differences generate
-`ℤ`, `t` itself lies in `2πℤ`.
+If $`\mu` is carried by a coset $`b + h\mathbb{Z}` with $`h \ge 2`, then
+$`\varphi(2\pi/h) = \exp(2\pi i b/h)` has modulus one. Conversely, $`|\varphi(t)| = 1` forces the
+phases $`t k` of the atoms $`k` of $`\mu` into a single coset $`c + 2\pi\mathbb{Z}`, so that
+$`t (k - l) \in 2\pi\mathbb{Z}` for any two atoms $`k`, $`l`; when these differences generate
+$`\mathbb{Z}`, $`t` itself lies in $`2\pi\mathbb{Z}`.
 
 By continuity and compactness, the characteristic function of a law of maximal span one is then
-bounded away from modulus one on every compact set of frequencies avoiding `2πℤ`, in particular on
-`δ ≤ |t| ≤ π` for `δ > 0`. This is the bound that controls the contribution of the frequencies
-away from `0` in the Fourier-analytic proof of the local limit theorem for lattice laws.
+bounded away from modulus one on every compact set of frequencies avoiding $`2\pi\mathbb{Z}`, in
+particular on $`\delta \le |t| \le \pi` for $`\delta > 0`. This is the bound that controls the
+contribution of the frequencies away from $`0` in the Fourier-analytic proof of the local limit
+theorem for lattice laws.
 
 ## Main results
 
-Throughout, `μ` is a probability measure on `ℤ`.
+Throughout, $`\mu` is a probability measure on $`\mathbb{Z}`.
 
-* `MeasureTheory.Measure.HasMaximalSpanOne.norm_charFun_lt_one`: a law of maximal span one has
-  `|φ(t)| < 1` for `t ∉ 2πℤ`.
-* `MeasureTheory.Measure.hasMaximalSpanOne_iff_norm_charFun_lt_one`: maximal span one is
-  equivalent to `|φ(t)| < 1` for all `t ∉ 2πℤ`.
-* `MeasureTheory.Measure.HasMaximalSpanOne.exists_lt_one_forall_norm_charFun_le`: on a compact
-  set of frequencies avoiding `2πℤ`, `|φ|` is at most some `η < 1`;
-  `MeasureTheory.Measure.HasMaximalSpanOne.exists_lt_one_forall_norm_charFun_le_of_le_abs`: in
-  particular, for `δ > 0` there is `η < 1` with `|φ(t)| ≤ η` whenever `δ ≤ |t| ≤ π`.
+* {forward}`MeasureTheory.Measure.HasMaximalSpanOne.norm_charFun_lt_one`: a law of maximal span one
+  has $`|\varphi(t)| < 1` for $`t \notin 2\pi\mathbb{Z}`.
+* {forward}`MeasureTheory.Measure.hasMaximalSpanOne_iff_norm_charFun_lt_one`: maximal span one is
+  equivalent to $`|\varphi(t)| < 1` for all $`t \notin 2\pi\mathbb{Z}`.
+* {forward}`MeasureTheory.Measure.HasMaximalSpanOne.exists_lt_one_forall_norm_charFun_le`: on a
+  compact set of frequencies avoiding $`2\pi\mathbb{Z}`, $`|\varphi|` is at most some $`\eta < 1`;
+  {forward}`MeasureTheory.Measure.HasMaximalSpanOne.exists_lt_one_forall_norm_charFun_le_of_le_abs`:
+  in particular, for $`\delta > 0` there is $`\eta < 1` with $`|\varphi(t)| \le \eta` whenever
+  $`\delta \le |t| \le \pi`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, §3.5, Theorem 3.5.2 and the
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, §3.5, Theorem 3.5.2 and the
   proof of Theorem 3.5.3.
 -/
 
@@ -56,8 +63,8 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℤ} [IsProbabilityMeasure μ]
 
-/-- The characteristic function of a law of maximal span one on `ℤ` has modulus less than one at
-every frequency that is not an integer multiple of `2π`. -/
+/-- The characteristic function of a law of maximal span one on $`\mathbb{Z}` has modulus less than
+one at every frequency that is not an integer multiple of $`2\pi`. -/
 theorem HasMaximalSpanOne.norm_charFun_lt_one (hμ : μ.HasMaximalSpanOne) {t : ℝ}
     (ht : ∀ j : ℤ, t ≠ j * (2 * π)) : ‖charFun (μ.map (Int.cast : ℤ → ℝ)) t‖ < 1 := by
   refine (norm_charFun_le_one t).lt_of_ne fun h1 ↦ ?_
@@ -81,9 +88,9 @@ theorem HasMaximalSpanOne.norm_charFun_lt_one (hμ : μ.HasMaximalSpanOne) {t : 
   obtain ⟨j, hj⟩ := (hG 1).1 (hle ▸ AddSubgroup.mem_top 1)
   exact ht j (by simpa using hj.symm)
 
-/-- A probability measure on `ℤ` has maximal span one if and only if the characteristic function
-of its image on the line has modulus less than one at every frequency that is not an integer
-multiple of `2π`. -/
+/-- A probability measure on $`\mathbb{Z}` has maximal span one if and only if the characteristic
+function of its image on the line has modulus less than one at every frequency that is not an
+integer multiple of $`2\pi`. -/
 theorem hasMaximalSpanOne_iff_norm_charFun_lt_one :
     μ.HasMaximalSpanOne ↔
       ∀ t : ℝ, (∀ j : ℤ, t ≠ j * (2 * π)) → ‖charFun (μ.map (Int.cast : ℤ → ℝ)) t‖ < 1 := by
@@ -108,16 +115,16 @@ theorem hasMaximalSpanOne_iff_norm_charFun_lt_one :
   rcases le_or_gt j 0 with hj₀ | hj₀ <;>
     nlinarith [show (2 : ℤ) ≤ n by exact_mod_cast hn]
 
-/-- The characteristic function of a law of maximal span one on `ℤ` is bounded away from modulus
-one on every compact set of frequencies containing no integer multiple of `2π`. -/
+/-- The characteristic function of a law of maximal span one on $`\mathbb{Z}` is bounded away from
+modulus one on every compact set of frequencies containing no integer multiple of $`2\pi`. -/
 theorem HasMaximalSpanOne.exists_lt_one_forall_norm_charFun_le (hμ : μ.HasMaximalSpanOne)
     {K : Set ℝ} (hK : IsCompact K) (hK₀ : ∀ t ∈ K, ∀ j : ℤ, t ≠ j * (2 * π)) :
     ∃ η < 1, ∀ t ∈ K, ‖charFun (μ.map (Int.cast : ℤ → ℝ)) t‖ ≤ η := by
   exact hK.exists_forall_le' (α := ℝᵒᵈ) (by fun_prop)
     fun t ht ↦ hμ.norm_charFun_lt_one (hK₀ t ht)
 
-/-- The characteristic function of a law of maximal span one on `ℤ` is bounded away from modulus
-one on `δ ≤ |t| ≤ π`, for every `δ > 0`. -/
+/-- The characteristic function of a law of maximal span one on $`\mathbb{Z}` is bounded away from
+modulus one on $`\delta \le |t| \le \pi`, for every $`\delta > 0`. -/
 theorem HasMaximalSpanOne.exists_lt_one_forall_norm_charFun_le_of_le_abs
     (hμ : μ.HasMaximalSpanOne) {δ : ℝ} (hδ : 0 < δ) :
     ∃ η < 1, ∀ t : ℝ, δ ≤ |t| → |t| ≤ π → ‖charFun (μ.map (Int.cast : ℤ → ℝ)) t‖ ≤ η := by

@@ -12,81 +12,90 @@ public import TauCeti.Probability.Process.SuccessiveVisits
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import TauCeti.Data.Set.Card
 import TauCeti.Probability.MarkovChain.KilledVisits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of visits of a Markov chain to a state
 
-Let `X` be the coordinate process on path space `ℕ → α` under the path law `markovChainLaw ν κ`,
-write `ℙ_y = markovChainLaw (dirac y) κ` for the law of the chain started at `y`, and fix a state
-`y`. Write `H_y = hittingAfter X {y} 0` for the first entrance time of `y`, which may be time zero,
-and `T_y⁺ = hittingAfter X {y} 1` for the first return time, which is positive. The *return
-probability* of `y` is `ρ_y = ℙ_y(T_y⁺ < ∞)`.
+Let $`X` be the coordinate process on path space $`\mathbb{N} \to \alpha` under the path law
+$`\operatorname{markovChainLaw}(\nu, \kappa)`, write
+$`\mathbb{P}_y = \operatorname{markovChainLaw}(\operatorname{dirac}(y), \kappa)` for the law of the
+chain started at $`y`, and fix a state $`y`. Write $`H_y = \operatorname{hittingAfter}(X, \{y\}, 0)`
+for the first entrance time of $`y`, which may be time zero, and
+$`T_y^+ = \operatorname{hittingAfter}(X, \{y\}, 1)` for the first return time, which is positive.
+The *return probability* of $`y` is $`\rho_y = \mathbb{P}_y(T_y^+ < \infty)`.
 
-The visits of the path to `y`, counted from the first entrance as visit zero, occur at the
-stopping times `successiveVisit X y k`. At each existing visit the chain is at `y`, so by the
-strong Markov property the path after that visit is a fresh chain started at `y`; the next visit
-exists exactly when this fresh chain returns. Hence the number of visits has a geometric tail:
+The visits of the path to $`y`, counted from the first entrance as visit zero, occur at the stopping
+times $`\operatorname{successiveVisit}(X, y, k)`. At each existing visit the chain is at $`y`, so by
+the strong Markov property the path after that visit is a fresh chain started at $`y`; the next
+visit exists exactly when this fresh chain returns. Hence the number of visits has a geometric tail:
 
-```text
+```
 ℙ_ν(visit k exists) = ℙ_ν(H_y < ∞) · ρ_y ^ k.
 ```
 
-Equivalently, the path measure gives this mass to the event that the chain is at `y` more than
-`k` times, counting the visits in `ℕ∞`. Started at `y`, the number `V_y = #{n ≥ 1 | X_n = y}`
-of positive-time visits satisfies
+Equivalently, the path measure gives this mass to the event that the chain is at $`y` more than $`k`
+times, counting the visits in {lean}`ℕ∞`. Started at $`y`, the number
+$`V_y = \#\{n \ge 1 \mid X_n = y\}` of positive-time visits satisfies
 
-```text
+```
 ℙ_y(V_y ≥ k) = ρ_y ^ k,      𝔼_y V_y = ρ_y / (1 - ρ_y)
 ```
 
-for every `k`, in `ℝ≥0∞` and without assuming transience. The mean is the case `ν = dirac y` of
-`𝔼_ν V_y = ℙ_ν(T_y⁺ < ∞) · (1 - ρ_y)⁻¹`, since the positive-time visits are the visits of the path
-shifted by one step.
+for every $`k`, in $`\mathbb{R}\ge0\infty` and without assuming transience. The mean is the case
+$`\nu = \operatorname{dirac}(y)` of
+$`\mathbb{E}_{\nu} V_y = \mathbb{P}_{\nu}(T_y^+ < \infty) \cdot (1 - \rho_y)^{-1}`, since the
+positive-time visits are the visits of the path shifted by one step.
 
 This gives the recurrence/transience dichotomy for the visits of a single state.
 
-* If `ρ_y = 1`, then almost surely every path that reaches `y` visits it infinitely often. Started
-  at `y`, the chain returns to `y` infinitely often almost surely, which is the hypothesis of the
-  excursion decomposition `TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`.
-* If `ρ_y < 1`, then from every initial law the chain visits `y` only finitely often almost
+* If $`\rho_y = 1`, then almost surely every path that reaches $`y` visits it infinitely often.
+  Started at $`y`, the chain returns to $`y` infinitely often almost surely, which is the hypothesis
+  of the excursion decomposition
+  {name (scope := "TauCeti.Probability.Process.Excursion.MarkovChain")}`TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`.
+* If $`\rho_y < 1`, then from every initial law the chain visits $`y` only finitely often almost
   surely.
 
-Summing the tail gives the mean number of visits. Since the chain is at `y` at time `n` with
-probability `((κ ^ n) ∘ₘ ν) {y}`, this mean is the Green function
-`G(ν, y) = ∑ n, ((κ ^ n) ∘ₘ ν) {y}`, and
+Summing the tail gives the mean number of visits. Since the chain is at $`y` at time $`n` with
+probability $`((\kappa^n) \circ_m \nu)(\{y\})`, this mean is the Green function
+$`G(\nu, y) = \sum_n ((\kappa^n) \circ_m \nu)(\{y\})`, and
 
-```text
+```
 G(y, y) = ∑ n, (κ ^ n) y {y} = (1 - ρ_y)⁻¹,      G(ν, y) = ℙ_ν(H_y < ∞) · G(y, y)
 ```
 
-in `ℝ≥0∞`. In particular `y` satisfies `ρ_y = 1` exactly when `∑ n, (κ ^ n) y {y} = ∞`.
+in $`\mathbb{R}\ge0\infty`. In particular $`y` satisfies $`\rho_y = 1` exactly when
+$`\sum_n (\kappa^n)(y)(\{y\}) = \infty`.
 
 ## Main results
 
-* `MeasureTheory.Measure.markovChainLaw_setOf_successiveVisit_ne_top`: the geometric tail
-  `ℙ_ν(visit k exists) = ℙ_ν(H_y < ∞) · ρ_y ^ k`.
-* `MeasureTheory.Measure.markovChainLaw_setOf_lt_encard_setOf_eq`: the same tail for the number
-  of visits.
-* `ProbabilityTheory.Kernel.markovChainLaw_dirac_setOf_le_encard_setOf_succ_eq` and
-  `ProbabilityTheory.Kernel.lintegral_encard_setOf_succ_eq_markovChainLaw_dirac`: the tail
-  `ℙ_y(V_y ≥ k) = ρ_y ^ k` and mean `𝔼_y V_y = ρ_y / (1 - ρ_y)` of the positive-time visits.
-* `MeasureTheory.Measure.ae_infinite_setOf_eq_of_hittingAfter_ne_top` and
-  `ProbabilityTheory.Kernel.ae_infinite_setOf_eq_markovChainLaw_dirac`: if `ρ_y = 1`, a path that
-  reaches `y` visits it infinitely often almost surely.
-* `MeasureTheory.Measure.markovChainLaw_setOf_infinite_setOf_eq_eq_zero`: if `ρ_y < 1`, the chain
-  visits `y` infinitely often with probability zero.
-* `MeasureTheory.Measure.lintegral_encard_setOf_eq_markovChainLaw`: the mean number of visits is
-  `ℙ_ν(H_y < ∞) · (1 - ρ_y)⁻¹`.
-* `MeasureTheory.Measure.lintegral_encard_setOf_succ_eq_markovChainLaw`: the mean number of
-  positive-time visits is `ℙ_ν(T_y⁺ < ∞) · (1 - ρ_y)⁻¹`.
-* `ProbabilityTheory.Kernel.tsum_pow_comp_apply_singleton` and
-  `ProbabilityTheory.Kernel.tsum_pow_apply_singleton_self`: the Green-function identities.
-* `ProbabilityTheory.Kernel.tsum_pow_apply_singleton_self_eq_top_iff`: the return probability of
-  `y` is one exactly when `∑ n, (κ ^ n) y {y} = ∞`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_setOf_successiveVisit_ne_top`: the geometric tail
+  $`\mathbb{P}_{\nu}(\text{visit } k \text{ exists}) = \mathbb{P}_{\nu}(H_y < \infty) \cdot \rho_y^k`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_setOf_lt_encard_setOf_eq`: the same tail for the
+  number of visits.
+* {forward}`ProbabilityTheory.Kernel.markovChainLaw_dirac_setOf_le_encard_setOf_succ_eq` and
+  {forward}`ProbabilityTheory.Kernel.lintegral_encard_setOf_succ_eq_markovChainLaw_dirac`: the tail
+  $`\mathbb{P}_y(V_y \ge k) = \rho_y^k` and mean $`\mathbb{E}_y V_y = \rho_y / (1 - \rho_y)` of the
+  positive-time visits.
+* {forward}`MeasureTheory.Measure.ae_infinite_setOf_eq_of_hittingAfter_ne_top` and
+  {forward}`ProbabilityTheory.Kernel.ae_infinite_setOf_eq_markovChainLaw_dirac`: if $`\rho_y = 1`, a
+  path that reaches $`y` visits it infinitely often almost surely.
+* {forward}`MeasureTheory.Measure.markovChainLaw_setOf_infinite_setOf_eq_eq_zero`: if $`\rho_y < 1`,
+  the chain visits $`y` infinitely often with probability zero.
+* {forward}`MeasureTheory.Measure.lintegral_encard_setOf_eq_markovChainLaw`: the mean number of
+  visits is $`\mathbb{P}_{\nu}(H_y < \infty) \cdot (1 - \rho_y)^{-1}`.
+* {forward}`MeasureTheory.Measure.lintegral_encard_setOf_succ_eq_markovChainLaw`: the mean number of
+  positive-time visits is $`\mathbb{P}_{\nu}(T_y^+ < \infty) \cdot (1 - \rho_y)^{-1}`.
+* {forward}`ProbabilityTheory.Kernel.tsum_pow_comp_apply_singleton` and
+  {forward}`ProbabilityTheory.Kernel.tsum_pow_apply_singleton_self`: the Green-function identities.
+* {forward}`ProbabilityTheory.Kernel.tsum_pow_apply_singleton_self_eq_top_iff`: the return
+  probability of $`y` is one exactly when $`\sum_n (\kappa^n)(y)(\{y\}) = \infty`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Lemma 1.5.1 and Theorem 1.5.3.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Lemma 1.5.1 and Theorem 1.5.3.
 -/
 
 public section
@@ -104,8 +113,9 @@ section
 variable [MeasurableSpace α] (ν : Measure α) (κ : Kernel α α)
   [IsMarkovKernel κ]
 
-/-- At the visit to `y` indexed by `k`, the stopped future has the law of a chain started at `y`,
-scaled by the mass of paths on which that visit exists. The first entrance is visit zero. -/
+/-- At the visit to {lean}`y` indexed by {lean}`k`, the stopped future has the law of a chain
+started at {lean}`y`, scaled by the mass of paths on which that visit exists. The first entrance is
+visit zero. -/
 theorem markovChainLaw_restrict_map_successiveVisit_eq_smul
     {y : α} (hy : MeasurableSet ({y} : Set α)) (k : ℕ) :
     ((markovChainLaw ν κ).restrict
@@ -119,10 +129,11 @@ theorem markovChainLaw_restrict_map_successiveVisit_eq_smul
     MeasurableSet.univ (y := y) fun _ hx => stoppedValue_successiveVisit hx.2
   simpa only [Set.univ_inter] using hlaw
 
-/-- **The number of visits has a geometric tail.** For every initial measure `ν`, the path measure
-gives the event that the chain is at `y` more than `k` times the mass `ℙ_ν(H_y < ∞) · ρ_y ^ k`,
-where the number of visits `#{n | X_n = y}` is counted in `ℕ∞` and includes time zero. For a
-probability measure `ν` this mass is a probability. -/
+/-- *The number of visits has a geometric tail.* For every initial measure {lean}`ν`, the path
+measure gives the event that the chain is at {lean}`y` more than {lean}`k` times the mass
+$`\mathbb{P}_{\nu}(H_y < \infty) \cdot \rho_y^k`, where the number of visits $`\#\{n \mid X_n = y\}`
+is counted in {lean}`ℕ∞` and includes time zero. For a probability measure {lean}`ν` this mass is a
+probability. -/
 theorem markovChainLaw_setOf_lt_encard_setOf_eq
     {y : α} (hy : MeasurableSet ({y} : Set α)) (k : ℕ) :
     markovChainLaw ν κ {x | (k : ℕ∞) < {n | x n = y}.encard} =
@@ -131,9 +142,10 @@ theorem markovChainLaw_setOf_lt_encard_setOf_eq
   simpa [Function.hittingAfter_empty, lt_top_iff_ne_top] using
     markovChainLaw_setOf_lt_encard_before_hittingAfter ν κ hy MeasurableSet.empty k
 
-/-- **The visits of a chain to a state have a geometric tail.** The paths on which visit `k`
-to `y` exists (counting the first entrance as visit zero) have mass
-`ℙ_ν(H_y < ∞) · ρ_y ^ k`, where `ρ_y = ℙ_y(T_y⁺ < ∞)` is the return probability of `y`. -/
+/-- *The visits of a chain to a state have a geometric tail.* The paths on which visit {lean}`k` to
+{lean}`y` exists (counting the first entrance as visit zero) have mass
+$`\mathbb{P}_{\nu}(H_y < \infty) \cdot \rho_y^k`, where $`\rho_y = \mathbb{P}_y(T_y^+ < \infty)` is
+the return probability of {lean}`y`. -/
 theorem markovChainLaw_setOf_successiveVisit_ne_top
     {y : α} (hy : MeasurableSet ({y} : Set α)) (k : ℕ) :
     markovChainLaw ν κ {x | successiveVisit (fun n x => x n) y k x ≠ ⊤} =
@@ -150,9 +162,9 @@ end
 variable [MeasurableSpace α] [MeasurableSingletonClass α] (ν : Measure α) (κ : Kernel α α)
   [IsMarkovKernel κ]
 
-/-- **A state that is returned to almost surely is visited infinitely often.** If the chain started
-at `y` returns to `y` almost surely, then for every initial measure, almost every path that
-reaches `y` visits it infinitely often. -/
+/-- *A state that is returned to almost surely is visited infinitely often.* If the chain started at
+{lean}`y` returns to {lean}`y` almost surely, then for every initial measure, almost every path that
+reaches {lean}`y` visits it infinitely often. -/
 theorem ae_infinite_setOf_eq_of_hittingAfter_ne_top {y : α}
     (hy : markovChainLaw (dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} = 1) :
     ∀ᵐ x ∂markovChainLaw ν κ,
@@ -193,8 +205,8 @@ theorem ae_infinite_setOf_eq_of_hittingAfter_ne_top {y : α}
   rw [Kernel.markovChainKernel_apply]
   exact key (dirac a)
 
-/-- **A state that is not returned to almost surely is visited finitely often.** If the return
-probability of `y` is less than one, then for every initial measure the chain visits `y`
+/-- *A state that is not returned to almost surely is visited finitely often.* If the return
+probability of {lean}`y` is less than one, then for every initial measure the chain visits {lean}`y`
 infinitely often with probability zero. -/
 theorem markovChainLaw_setOf_infinite_setOf_eq_eq_zero {y : α}
     (hy : markovChainLaw (dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} < 1) :
@@ -214,9 +226,10 @@ theorem markovChainLaw_setOf_infinite_setOf_eq_eq_zero {y : α}
     (fun n => measurable_pi_apply n) (measurableSet_singleton y)) (Kernel.aemeasurable _)]
   simp [Kernel.markovChainKernel_apply, key]
 
-/-- **The mean number of visits.** For any initial measure, the mean number of times the
-chain is at `y` is `ℙ_ν(H_y < ∞) · (1 - ρ_y)⁻¹`, where `ρ_y` is the return probability of `y`.
-It is infinite when `y` is reached with positive probability and `ρ_y = 1`. -/
+/-- *The mean number of visits.* For any initial measure, the mean number of times the chain is at
+{lean}`y` is $`\mathbb{P}_{\nu}(H_y < \infty) \cdot (1 - \rho_y)^{-1}`, where $`\rho_y` is the
+return probability of {lean}`y`. It is infinite when {lean}`y` is reached with positive probability
+and $`\rho_y = 1`. -/
 theorem lintegral_encard_setOf_eq_markovChainLaw (y : α) :
     ∫⁻ x, ({n | x n = y}.encard : ℝ≥0∞) ∂markovChainLaw ν κ =
       markovChainLaw ν κ {x | Function.hittingAfter x {y} 0 ≠ ⊤} *
@@ -228,10 +241,12 @@ theorem lintegral_encard_setOf_eq_markovChainLaw (y : α) :
   simp_rw [markovChainLaw_setOf_successiveVisit_ne_top ν κ (measurableSet_singleton y),
     ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
 
-/-- **The mean number of positive-time visits.** For any initial measure, the mean number of
-positive times at which the chain is at `y` is `ℙ_ν(T_y⁺ < ∞) · (1 - ρ_y)⁻¹`, where
-`T_y⁺ = hittingAfter X {y} 1` is the first positive time at `y` and `ρ_y` is the return probability
-of `y`. These visits are the visits of the path shifted by one step. -/
+/-- *The mean number of positive-time visits.* For any initial measure, the mean number of positive
+times at which the chain is at {lean}`y` is
+$`\mathbb{P}_{\nu}(T_y^+ < \infty) \cdot (1 - \rho_y)^{-1}`, where
+$`T_y^+ = \operatorname{hittingAfter}(X, \{y\}, 1)` is the first positive time at {lean}`y` and
+$`\rho_y` is the return probability of {lean}`y`. These visits are the visits of the path shifted by
+one step. -/
 theorem lintegral_encard_setOf_succ_eq_markovChainLaw (y : α) :
     ∫⁻ x, ({n | x (n + 1) = y}.encard : ℝ≥0∞) ∂markovChainLaw ν κ =
       markovChainLaw ν κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} *
@@ -268,8 +283,8 @@ theorem lintegral_encard_setOf_succ_eq_markovChainLaw (y : α) :
   simp only [Kernel.markovChainKernel_apply]
   exact lintegral_congr fun a => key (dirac a)
 
-/-- The probability that the chain is at `y` at time `n`, summed over `n`, is the mean number of
-visits `ℙ_ν(H_y < ∞) · (1 - ρ_y)⁻¹`. -/
+/-- The probability that the chain is at {lean}`y` at time $`n`, summed over $`n`, is the mean
+number of visits $`\mathbb{P}_{\nu}(H_y < \infty) \cdot (1 - \rho_y)^{-1}`. -/
 private theorem tsum_markovChainLaw_setOf_apply_eq (y : α) :
     ∑' n, markovChainLaw ν κ {x | x n = y} =
       markovChainLaw ν κ {x | Function.hittingAfter x {y} 0 ≠ ⊤} *
@@ -287,30 +302,31 @@ open MeasureTheory
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α] (κ : Kernel α α)
   [IsMarkovKernel κ]
 
-/-- Started at `y`, the chain enters `y` at time zero. -/
+/-- Started at {lean}`y`, the chain enters {lean}`y` at time zero. -/
 theorem ae_hittingAfter_zero_ne_top_markovChainLaw_dirac (y : α) :
     ∀ᵐ x ∂markovChainLaw (Measure.dirac y) κ, Function.hittingAfter x {y} 0 ≠ ⊤ := by
   filter_upwards [markovChainLaw_dirac_ae_apply_zero κ y] with x hx
   exact ne_top_of_le_ne_top WithTop.coe_ne_top
     (Function.hittingAfter_le_of_mem le_rfl (Set.mem_singleton_iff.mpr hx))
 
-/-- Started at `y`, the chain reaches `y` with probability one. -/
+/-- Started at {lean}`y`, the chain reaches {lean}`y` with probability one. -/
 theorem markovChainLaw_dirac_setOf_hittingAfter_zero_ne_top (y : α) :
     markovChainLaw (Measure.dirac y) κ {x | Function.hittingAfter x {y} 0 ≠ ⊤} = 1 := by
   rw [measure_congr (ae_eq_univ.mpr (mem_ae_iff.mp
     (ae_hittingAfter_zero_ne_top_markovChainLaw_dirac κ y))), measure_univ]
 
-/-- Started at `y`, the visit to `y` indexed by `k` (visit zero being time zero) exists with
-probability `ρ_y ^ k`. -/
+/-- Started at {lean}`y`, the visit to {lean}`y` indexed by {lean}`k` (visit zero being time zero)
+exists with probability $`\rho_y^k`. -/
 theorem markovChainLaw_dirac_setOf_successiveVisit_ne_top (y : α) (k : ℕ) :
     markovChainLaw (Measure.dirac y) κ {x | successiveVisit (fun n x => x n) y k x ≠ ⊤} =
       markovChainLaw (Measure.dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} ^ k := by
   rw [Measure.markovChainLaw_setOf_successiveVisit_ne_top _ κ (measurableSet_singleton y),
     markovChainLaw_dirac_setOf_hittingAfter_zero_ne_top, one_mul]
 
-/-- **A chain started at a state it returns to almost surely returns infinitely often.** This is
-the hypothesis of the excursion decomposition
-`TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`. -/
+/-- *A chain started at a state it returns to almost surely returns infinitely often.* This is the
+hypothesis of the excursion decomposition
+{name (scope := "TauCeti.Probability.Process.Excursion.MarkovChain")}`TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`.
+-/
 theorem ae_infinite_setOf_eq_markovChainLaw_dirac {y : α}
     (hy : markovChainLaw (Measure.dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} = 1) :
     ∀ᵐ x ∂markovChainLaw (Measure.dirac y) κ, {n | x n = y}.Infinite := by
@@ -318,11 +334,11 @@ theorem ae_infinite_setOf_eq_markovChainLaw_dirac {y : α}
     ae_hittingAfter_zero_ne_top_markovChainLaw_dirac κ y] with x hx h0
   exact hx h0
 
-/-- **The returns to the starting state have a geometric tail.** Started at `y`, the chain visits
-`y` at least `k` times at positive times with probability `ρ_y ^ k`, where
-`ρ_y = ℙ_y(T_y⁺ < ∞)` is the return probability of `y` and the number of positive-time visits
-`V_y = #{n ≥ 1 | X_n = y}` is counted in `ℕ∞`. No transience is assumed: if `ρ_y = 1`, both
-sides are one. -/
+/-- *The returns to the starting state have a geometric tail.* Started at {lean}`y`, the chain
+visits {lean}`y` at least {lean}`k` times at positive times with probability $`\rho_y^k`, where
+$`\rho_y = \mathbb{P}_y(T_y^+ < \infty)` is the return probability of {lean}`y` and the number of
+positive-time visits $`V_y = \#\{n \ge 1 \mid X_n = y\}` is counted in {lean}`ℕ∞`. No transience is
+assumed: if $`\rho_y = 1`, both sides are one. -/
 theorem markovChainLaw_dirac_setOf_le_encard_setOf_succ_eq (y : α) (k : ℕ) :
     markovChainLaw (Measure.dirac y) κ {x | (k : ℕ∞) ≤ {n | x (n + 1) = y}.encard} =
       markovChainLaw (Measure.dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} ^ k := by
@@ -337,9 +353,10 @@ theorem markovChainLaw_dirac_setOf_le_encard_setOf_succ_eq (y : α) (k : ℕ) :
     Measure.markovChainLaw_setOf_lt_encard_setOf_eq _ κ (measurableSet_singleton y),
     markovChainLaw_dirac_setOf_hittingAfter_zero_ne_top, one_mul]
 
-/-- **The mean number of returns.** Started at `y`, the mean number of positive-time visits to `y`
-is `ρ_y / (1 - ρ_y)` in `ℝ≥0∞`, where `ρ_y = ℙ_y(T_y⁺ < ∞)` is the return probability of `y`.
-It is finite exactly when `ρ_y < 1`. -/
+/-- *The mean number of returns.* Started at {lean}`y`, the mean number of positive-time visits to
+{lean}`y` is $`\rho_y / (1 - \rho_y)` in $`\mathbb{R}\ge0\infty`, where
+$`\rho_y = \mathbb{P}_y(T_y^+ < \infty)` is the return probability of {lean}`y`. It is finite
+exactly when $`\rho_y < 1`. -/
 theorem lintegral_encard_setOf_succ_eq_markovChainLaw_dirac (y : α) :
     ∫⁻ x, ({n | x (n + 1) = y}.encard : ℝ≥0∞) ∂markovChainLaw (Measure.dirac y) κ =
       markovChainLaw (Measure.dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} /
@@ -347,9 +364,9 @@ theorem lintegral_encard_setOf_succ_eq_markovChainLaw_dirac (y : α) :
           {x | Function.hittingAfter x {y} 1 ≠ ⊤}) := by
   rw [Measure.lintegral_encard_setOf_succ_eq_markovChainLaw, div_eq_mul_inv]
 
-/-- **The Green function at the diagonal.** The mean number of visits to `y` of the chain started
-at `y`, `∑ n, (κ ^ n) y {y}`, is `(1 - ρ_y)⁻¹`, where `ρ_y = ℙ_y(T_y⁺ < ∞)` is the return
-probability of `y`. -/
+/-- *The Green function at the diagonal.* The mean number of visits to {lean}`y` of the chain
+started at {lean}`y`, {lean}`∑' n, (κ ^ n) y {y}`, is $`(1 - \rho_y)^{-1}`, where
+$`\rho_y = \mathbb{P}_y(T_y^+ < \infty)` is the return probability of {lean}`y`. -/
 theorem tsum_pow_apply_singleton_self (y : α) :
     ∑' n : ℕ, (κ ^ n) y {y} =
       (1 - markovChainLaw (Measure.dirac y) κ
@@ -359,9 +376,10 @@ theorem tsum_pow_apply_singleton_self (y : α) :
   simp_rw [hn, Measure.tsum_markovChainLaw_setOf_apply_eq,
     markovChainLaw_dirac_setOf_hittingAfter_zero_ne_top, one_mul]
 
-/-- **The Green function.** For an initial measure `ν`, the mean number of visits to `y`,
-`∑ n, ((κ ^ n) ∘ₘ ν) {y}`, is the probability `ℙ_ν(H_y < ∞)` of reaching `y` times the mean
-number of visits `∑ n, (κ ^ n) y {y}` of the chain started at `y`. -/
+/-- *The Green function.* For an initial measure {lean}`ν`, the mean number of visits to {lean}`y`,
+$`\sum_n ((\kappa^n) \circ_m \nu)(\{y\})`, is the probability $`\mathbb{P}_{\nu}(H_y < \infty)` of
+reaching {lean}`y` times the mean number of visits {lean}`∑' n, (κ ^ n) y {y}` of the chain started
+at {lean}`y`. -/
 theorem tsum_pow_comp_apply_singleton (ν : Measure α) (y : α) :
     ∑' n : ℕ, ((κ ^ n) ∘ₘ ν) {y} =
       markovChainLaw ν κ {x | Function.hittingAfter x {y} 0 ≠ ⊤} *
@@ -369,8 +387,8 @@ theorem tsum_pow_comp_apply_singleton (ν : Measure α) (y : α) :
   rw [tsum_pow_apply_singleton_self, ← Measure.tsum_markovChainLaw_setOf_apply_eq]
   simp_rw [Measure.markovChainLaw_setOf_apply_eq_comp]
 
-/-- **The recurrence criterion.** The chain started at `y` returns to `y` almost surely exactly when
-the mean number of visits `∑ n, (κ ^ n) y {y}` is infinite. -/
+/-- *The recurrence criterion.* The chain started at {lean}`y` returns to {lean}`y` almost surely
+exactly when the mean number of visits {lean}`∑' n, (κ ^ n) y {y}` is infinite. -/
 theorem tsum_pow_apply_singleton_self_eq_top_iff (y : α) :
     ∑' n : ℕ, (κ ^ n) y {y} = ∞ ↔
       markovChainLaw (Measure.dirac y) κ {x | Function.hittingAfter x {y} 1 ≠ ⊤} = 1 := by

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Difference.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
+set_option doc.verso true
+
 /-!
 # Lᵖ membership of discrete differences
 
@@ -24,8 +26,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Lᵖ membership of a path through `n` implies membership of its differences through `n`,
-including the initial difference. No restriction on the exponent is required. -/
+/-- Lᵖ membership of a path through {lean}`n` implies membership of its differences through
+{lean}`n`, including the initial difference. No restriction on the exponent is required. -/
 theorem memLp_jumpDiff {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     {μ : Measure Ω} {f : ℕ → Ω → E} {p : ℝ≥0∞} {n j : ℕ}
     (hL : ∀ k ≤ n, MemLp (f k) p μ) (hj : j ≤ n) : MemLp (jumpDiff f j) p μ := by
@@ -36,7 +38,7 @@ theorem memLp_jumpDiff {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E
       (.of_forall fun ω ↦ (jumpDiff_succ f j ω).symm)
 
 /-- The Lᵖ error of a difference is at most the sum of the errors at its two levels,
-for `1 ≤ p`. At time zero this also bounds the initial value's error. -/
+for $`1 \le p`. At time zero this also bounds the initial value's error. -/
 theorem eLpNorm_jumpDiff_sub_jumpDiff_le {Ω E : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] {μ : Measure Ω} {f g : ℕ → Ω → E} {p : ℝ≥0∞}
     (hp : 1 ≤ p) (j : ℕ) :

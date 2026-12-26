@@ -14,46 +14,54 @@ import TauCeti.MeasureTheory.Integral.Entropy.Finite.Basic
 import TauCeti.MeasureTheory.Measure.Bool
 import TauCeti.Probability.MarkovChain.DirichletForm
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic Sobolev constant on two points
 
-The two-point constant `c(p)` is `(1 - 2p) / log ((1 - p) / p)` for `p ≠ 1/2`, and `1/2`, its
-limit, at `p = 1/2`; it is the logarithmic mean of `1 - p` and `p`. It is the logarithmic
-Sobolev constant of the chain on two points that redraws from the law with masses `p` and `1 - p`
-at every step, whose Dirichlet form is the variance. For a law that is not a point mass, every
-Dirichlet form on two points is a multiple of the variance, so the two-point constant determines
-the logarithmic Sobolev constant of every kernel on `Bool`; for a point mass that constant is `0`.
+The two-point constant $`c(p)` is $`(1 - 2p) / \log ((1 - p) / p)` for $`p \ne 1/2`, and $`1/2`, its
+limit, at $`p = 1/2`; it is the logarithmic mean of $`1 - p` and $`p`. It is the logarithmic Sobolev
+constant of the chain on two points that redraws from the law with masses $`p` and $`1 - p` at every
+step, whose Dirichlet form is the variance. For a law that is not a point mass, every Dirichlet form
+on two points is a multiple of the variance, so the two-point constant determines the logarithmic
+Sobolev constant of every kernel on {name}`Bool`; for a point mass that constant is $`0`.
 
 ## Main declarations
 
-* `Real.twoPointConstant`: the two-point constant `c(p)`, with `c(1 - p) = c(p)`,
-  `c(0) = c(1) = 0`, `c(1/2) = 1/2`, `0 ≤ c(p)` on `[0, 1]` and `0 < c(p) ≤ 1/2` for `0 < p < 1`;
-  it is continuous on `(0, 1)` and monotone on `(0, 1/2]`.
-* `Real.twoPointConstant_eq_logMean`: `c(p)` is the logarithmic mean `TauCeti.logMean (1 - p) p`.
-* `MeasureTheory.Measure.twoPointConstant_mul_entropy_sq_le_variance`: for a probability
-  measure `π` on `Bool`, `c(π {false}) Ent_π(f²) ≤ Var_π(f)`.
-* `ProbabilityTheory.Kernel.logSobolevConstant_bool`: the logarithmic Sobolev constant of every
-  kernel on `Bool` is `(π₀ κ(false, true) + π₁ κ(true, false)) / (2 π₀ π₁) · c(π₀)`, where
-  `π₀ = π {false}` and `π₁ = π {true}`.
+* {forward}`Real.twoPointConstant`: the two-point constant $`c(p)`, with $`c(1 - p) = c(p)`,
+  $`c(0) = c(1) = 0`, $`c(1/2) = 1/2`, $`0 \le c(p)` on $`[0, 1]` and $`0 < c(p) \le 1/2` for
+  $`0 < p < 1`; it is continuous on $`(0, 1)` and monotone on $`(0, 1/2]`.
+* {forward}`Real.twoPointConstant_eq_logMean`: $`c(p)` is the logarithmic mean
+  {forward_lean}`TauCeti.logMean (1 - p) p`.
+* {forward}`MeasureTheory.Measure.twoPointConstant_mul_entropy_sq_le_variance`: for a probability
+  measure $`\pi` on {name}`Bool`,
+  $`c(\pi\{\mathrm{false}\}) \operatorname{Ent}_\pi(f^2) \le \operatorname{Var}_\pi(f)`.
+* {forward}`ProbabilityTheory.Kernel.logSobolevConstant_bool`: the logarithmic Sobolev constant of
+  every kernel on {name}`Bool` is
+  $`(\pi_0 \kappa(\mathrm{false}, \mathrm{true}) + \pi_1 \kappa(\mathrm{true}, \mathrm{false})) / (2 \pi_0 \pi_1) \cdot c(\pi_0)`,
+  where $`\pi_0 = \pi\{\mathrm{false}\}` and $`\pi_1 = \pi\{\mathrm{true}\}`.
 
 ## Implementation notes
 
-The inequality `c(p) Ent_π(f²) ≤ Var_π(f)` is proved through the variational form of the
-entropy. With `C = 1 / c(p)`, `q = 1 - p` and `h = log (f² / ‖f‖₂²)`, the entropy of `f²` is
-`p f(false)² h(false) + q f(true)² h(true)`, and `p e^{h(false)} + q e^{h(true)} = 1`. Writing
-`A = C q - h(false)` and `B = C p - h(true)`, the inequality reduces to `A, B > 0` and
-`A B ≥ C² p q`, on the curve `e^{-A} + e^{-B} = e^{-C q} + e^{-C p}`. The pair `(C q, C p)`
-satisfies `C q - C p = log (C q) - log (C p)`, and the least value of `e^{-A} + e^{-B}` on the
-hyperbola `A B = C² p q` is attained there, by `Real.mul_le_mul_of_exp_neg_add_exp_neg_eq` from
-`TauCeti.Analysis.SpecialFunctions.Hyperbolic.ExpNegHyperbola`.
+The inequality $`c(p) \operatorname{Ent}_\pi(f^2) \le \operatorname{Var}_\pi(f)` is proved through
+the variational form of the entropy. With $`C = 1 / c(p)`, $`q = 1 - p` and
+$`h = \log(f^2 / \|f\|_2^2)`, the entropy of $`f^2` is
+$`p f(\mathrm{false})^2 h(\mathrm{false}) + q f(\mathrm{true})^2 h(\mathrm{true})`, and
+$`p e^{h(\mathrm{false})} + q e^{h(\mathrm{true})} = 1`. Writing $`A = C q - h(\mathrm{false})` and
+$`B = C p - h(\mathrm{true})`, the inequality reduces to $`A, B > 0` and $`A B \ge C^2 p q`, on the
+curve $`e^{-A} + e^{-B} = e^{-C q} + e^{-C p}`. The pair $`(C q, C p)` satisfies
+$`C q - C p = \log(C q) - \log(C p)`, and the least value of $`e^{-A} + e^{-B}` on the hyperbola
+$`A B = C^2 p q` is attained there, by {name}`Real.mul_le_mul_of_exp_neg_add_exp_neg_eq` from
+{module}`TauCeti.Analysis.SpecialFunctions.Hyperbolic.ExpNegHyperbola`.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov Chains and Random Walks on Graphs*, Chapter 8,
+* D. Aldous and J. A. Fill, _Reversible Markov Chains and Random Walks on Graphs_, Chapter 8,
   Example 28 (the chain that redraws from its law) and Example 29 (a two-state chain with its
   stationary law). The form for an arbitrary kernel and law is proved here.
-* P. Diaconis and L. Saloff-Coste, *Logarithmic Sobolev inequalities for finite Markov chains*,
+* P. Diaconis and L. Saloff-Coste, _Logarithmic Sobolev inequalities for finite Markov chains_,
   Ann. Appl. Probab. 6 (1996), 695–750, to whom the value of the two-point constant is due.
 -/
 
@@ -64,39 +72,39 @@ open scoped Topology
 
 namespace Real
 
-/-- The two-point constant `c(p) = (1 - 2p) / log ((1 - p) / p)`, with the value `1/2`, its
-limit, at `p = 1/2`. For `0 < p < 1` it is the logarithmic Sobolev constant of the chain on two
-points that redraws from the law with masses `p` and `1 - p`. -/
+/-- The two-point constant $`c(p) = (1 - 2p) / \log ((1 - p) / p)`, with the value $`1/2`, its
+limit, at $`p = 1/2`. For $`0 < p < 1` it is the logarithmic Sobolev constant of the chain on two
+points that redraws from the law with masses {lean}`p` and $`1 - p`. -/
 noncomputable def twoPointConstant (p : ℝ) : ℝ :=
   if p = 1 / 2 then 1 / 2 else (1 - 2 * p) / log ((1 - p) / p)
 
-/-- The two-point constant at `1/2` is `1/2`. -/
+/-- The two-point constant at $`1/2` is $`1/2`. -/
 theorem twoPointConstant_half : twoPointConstant (1 / 2) = 1 / 2 := by
   simp [twoPointConstant]
 
-/-- The two-point constant at `2⁻¹` is `2⁻¹`: `twoPointConstant_half` in the form `simp` sees,
-since `simp` rewrites `1 / 2` to `2⁻¹`. -/
+/-- The two-point constant at $`2^{-1}` is $`2^{-1}`: {name}`twoPointConstant_half` in the form
+{tactic}`simp` sees, since {tactic}`simp` rewrites $`1 / 2` to $`2^{-1}`. -/
 @[simp]
 theorem twoPointConstant_inv_two : twoPointConstant 2⁻¹ = 2⁻¹ := by
   simpa using twoPointConstant_half
 
-/-- The defining formula of the two-point constant away from `1/2`. -/
+/-- The defining formula of the two-point constant away from $`1/2`. -/
 theorem twoPointConstant_of_ne {p : ℝ} (hp : p ≠ 1 / 2) :
     twoPointConstant p = (1 - 2 * p) / log ((1 - p) / p) := by
   rw [twoPointConstant, ite_eq_right hp]
 
-/-- The two-point constant at `0` is `0`, by the junk values of division and of the logarithm. -/
+/-- The two-point constant at $`0` is $`0`, by the junk values of division and of the logarithm. -/
 @[simp]
 theorem twoPointConstant_zero : twoPointConstant 0 = 0 := by
   simp [twoPointConstant]
 
-/-- The two-point constant at `1` is `0`, by the junk values of division and of the logarithm. -/
+/-- The two-point constant at $`1` is $`0`, by the junk values of division and of the logarithm. -/
 @[simp]
 theorem twoPointConstant_one : twoPointConstant 1 = 0 := by
   simp [twoPointConstant]
 
-/-- The two-point constant `c(p)` is the logarithmic mean of `1 - p` and `p`, for every real
-`p` (at `p = 0` and `p = 1` both sides are `0` by the junk values of division and of the
+/-- The two-point constant $`c(p)` is the logarithmic mean of $`1 - p` and {lean}`p`, for every real
+{lean}`p` (at $`p = 0` and $`p = 1` both sides are $`0` by the junk values of division and of the
 logarithm). -/
 theorem twoPointConstant_eq_logMean (p : ℝ) : twoPointConstant p = TauCeti.logMean (1 - p) p := by
   rcases eq_or_ne p (1 / 2) with rfl | hp
@@ -111,13 +119,13 @@ theorem twoPointConstant_eq_logMean (p : ℝ) : twoPointConstant p = TauCeti.log
   rw [log_div hp1 hp0]
   ring
 
-/-- The two-point constant is symmetric under `p ↦ 1 - p`. -/
+/-- The two-point constant is symmetric under $`p \mapsto 1 - p`. -/
 @[simp]
 theorem twoPointConstant_one_sub (p : ℝ) : twoPointConstant (1 - p) = twoPointConstant p := by
   rw [twoPointConstant_eq_logMean, twoPointConstant_eq_logMean, sub_sub_cancel,
     TauCeti.logMean_comm]
 
-/-- `log (1 + x) - log (1 - x)` at `x = 1 - 2p` is `log ((1 - p) / p)`. -/
+/-- $`\log (1 + x) - \log (1 - x)` at $`x = 1 - 2p` is {lean}`log ((1 - p) / p)`. -/
 private theorem log_one_add_sub_log_one_sub {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
     log (1 + (1 - 2 * p)) - log (1 - (1 - 2 * p)) = log ((1 - p) / p) := by
   rw [← log_div (by linarith) (by linarith)]
@@ -125,8 +133,8 @@ private theorem log_one_add_sub_log_one_sub {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1
   field_simp
   ring
 
-/-- `log ((1 - p) / p) ≥ 2 (1 - 2p)` for `0 < p ≤ 1/2`, the first term of the series of
-`log (1 + x) - log (1 - x)` at `x = 1 - 2p`. -/
+/-- $`\log ((1 - p) / p) \ge 2 (1 - 2p)` for $`0 < p \le 1/2`, the first term of the series of
+$`\log (1 + x) - \log (1 - x)` at $`x = 1 - 2p`. -/
 private theorem two_mul_le_log_div {p : ℝ} (hp0 : 0 < p) (hp : p ≤ 1 / 2) :
     2 * (1 - 2 * p) ≤ log ((1 - p) / p) := by
   have hx : |1 - 2 * p| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
@@ -136,8 +144,8 @@ private theorem two_mul_le_log_div {p : ℝ} (hp0 : 0 < p) (hp : p ≤ 1 / 2) :
   rw [log_one_add_sub_log_one_sub hp0 (by linarith)] at hle
   simpa using hle
 
-/-- For `0 < p < 1/2`, `log ((1 - p) / p) / (1 - 2p)` is the sum of `2 x^{2k} / (2k + 1)` at
-`x = 1 - 2p`. -/
+/-- For $`0 < p < 1/2`, $`\log ((1 - p) / p) / (1 - 2p)` is the sum of $`2 x^{2k} / (2k + 1)` at
+$`x = 1 - 2p`. -/
 private theorem hasSum_log_div_div {p : ℝ} (hp0 : 0 < p) (hp : p < 1 / 2) :
     HasSum (fun k : ℕ => 2 * (1 / (2 * k + 1)) * (1 - 2 * p) ^ (2 * k))
       (log ((1 - p) / p) / (1 - 2 * p)) := by
@@ -150,12 +158,12 @@ private theorem hasSum_log_div_div {p : ℝ} (hp0 : 0 < p) (hp : p < 1 / 2) :
   rw [pow_succ]
   field_simp
 
-/-- On `(0, 1)` the two-point constant is positive. -/
+/-- On $`(0, 1)` the two-point constant is positive. -/
 theorem twoPointConstant_pos {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) : 0 < twoPointConstant p := by
   rw [twoPointConstant_eq_logMean]
   exact TauCeti.logMean_pos (by linarith) hp0
 
-/-- On `[0, 1]` the two-point constant is nonnegative. -/
+/-- On $`[0, 1]` the two-point constant is nonnegative. -/
 theorem twoPointConstant_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : 0 ≤ twoPointConstant p := by
   rcases hp0.lt_or_eq with hp0 | rfl
   · rcases hp1.lt_or_eq with hp1 | rfl
@@ -163,7 +171,7 @@ theorem twoPointConstant_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : 0 �
     · simp
   · simp
 
-/-- On `[0, 1]` the two-point constant is at most `1/2`. -/
+/-- On $`[0, 1]` the two-point constant is at most $`1/2`. -/
 theorem twoPointConstant_le_half {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     twoPointConstant p ≤ 1 / 2 := by
   wlog hp : p ≤ 1 / 2 generalizing p
@@ -177,8 +185,8 @@ theorem twoPointConstant_le_half {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     · exact twoPointConstant_half.le
   · norm_num
 
-/-- The two-point constant is monotone on `(0, 1/2]`: `c(p) = 1 / Σ 2 x^{2k} / (2k + 1)` with
-`x = 1 - 2p`. -/
+/-- The two-point constant is monotone on $`(0, 1/2]`: $`c(p) = 1 / \Sigma 2 x^{2k} / (2k + 1)` with
+$`x = 1 - 2p`. -/
 theorem monotoneOn_twoPointConstant : MonotoneOn twoPointConstant (Ioc 0 (1 / 2)) := by
   intro p hp p' hp' hpp'
   rcases hp'.2.lt_or_eq with hp'2 | rfl
@@ -195,7 +203,8 @@ theorem monotoneOn_twoPointConstant : MonotoneOn twoPointConstant (Ioc 0 (1 / 2)
   · exact (twoPointConstant_le_half hp.1.le (by linarith [hp.2])).trans_eq
       twoPointConstant_half.symm
 
-/-- The two-point constant is continuous on `(0, 1)`; in particular `c(p) → 1/2` as `p → 1/2`. -/
+/-- The two-point constant is continuous on $`(0, 1)`; in particular $`c(p) \to 1/2` as
+$`p \to 1/2`. -/
 theorem continuousOn_twoPointConstant : ContinuousOn twoPointConstant (Ioo 0 1) := by
   intro p hp
   refine ContinuousAt.continuousWithinAt ?_
@@ -232,8 +241,8 @@ theorem continuousOn_twoPointConstant : ContinuousOn twoPointConstant (Ioo 0 1) 
 
 /-! ### The two-point inequality -/
 
-/-- For `0 < p < 1`, `q = 1 - p` and `C = 1 / c(p)`, the pair `(C q, C p)` satisfies the
-hypotheses of `Real.exp_neg_add_exp_neg_le`, and `q e^{-C q} = p e^{-C p}`. -/
+/-- For $`0 < p < 1`, $`q = 1 - p` and $`C = 1 / c(p)`, the pair $`(C q, C p)` satisfies the
+hypotheses of {name}`Real.exp_neg_add_exp_neg_le`, and $`q e^{-C q} = p e^{-C p}`. -/
 private theorem inv_twoPointConstant_pair {p C : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     (hC : C = (twoPointConstant p)⁻¹) :
     0 < C * (1 - p) ∧ 0 < C * p ∧ C * (1 - p) - C * p = log (C * (1 - p)) - log (C * p) ∧
@@ -262,10 +271,11 @@ private theorem inv_twoPointConstant_pair {p C : ℝ} (hp0 : 0 < p) (hp1 : p < 1
     congr 1
     linarith
 
-/-- The two-point entropy inequality when both values are nonzero, for a pair `(α, β)` as in
-`Real.exp_neg_add_exp_neg_le` with `p α = q β`. With `m = p a² + q b²`, `h₀ = log (a² / m)` and
-`h₁ = log (b² / m)`, the entropy is `p a² h₀ + q b² h₁`, and `A = α - h₀`, `B = β - h₁` lie on
-the curve `e^{-A} + e^{-B} = e^{-α} + e^{-β}`, so that `A > 0` and `A B ≥ α β`. -/
+/-- The two-point entropy inequality when both values are nonzero, for a pair $`(\alpha, \beta)` as
+in {name}`Real.exp_neg_add_exp_neg_le` with $`p \alpha = q \beta`. With $`m = p a^2 + q b^2`,
+$`h_0 = \log (a^2 / m)` and $`h_1 = \log (b^2 / m)`, the entropy is $`p a^2 h_0 + q b^2 h_1`, and
+$`A = \alpha - h_0`, $`B = \beta - h_1` lie on the curve
+$`e^{-A} + e^{-B} = e^{-\alpha} + e^{-\beta}`, so that $`A > 0` and $`A B \ge \alpha \beta`. -/
 private theorem entropy_le_of_ne_zero {p q α β a b : ℝ} (hp0 : 0 < p) (hq0 : 0 < q)
     (hα : 0 < α) (hβ : 0 < β) (hlog : α - β = log α - log β) (h2 : 2 ≤ α + β)
     (hpq : p * α = q * β) (hαk : exp (-α) = p * (exp (-α) + exp (-β)))
@@ -311,8 +321,9 @@ private theorem entropy_le_of_ne_zero {p q α β a b : ℝ} (hp0 : 0 < p) (hq0 :
     positivity
   linarith [(mul_nonneg_iff_of_pos_left hA).mp hprod]
 
-/-- The two-point entropy inequality when the other value is zero: if `0 < p` and `e^{-γ} ≤ p`,
-then the entropy `p a² log a² - p a² log (p a²) = -p a² log p` is at most `γ p a²`. -/
+/-- The two-point entropy inequality when the other value is zero: if $`0 < p` and
+$`e^{-\gamma} \le p`, then the entropy $`p a^2 \log a^2 - p a^2 \log(p a^2) = -p a^2 \log p` is at
+most $`\gamma p a^2`. -/
 private theorem entropy_le_of_exp_neg_le {p γ : ℝ} (hp0 : 0 < p) (h : exp (-γ) ≤ p) (a : ℝ) :
     p * (a ^ 2 * log (a ^ 2)) - p * a ^ 2 * log (p * a ^ 2) ≤ γ * (p * a ^ 2) := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -321,8 +332,9 @@ private theorem entropy_le_of_exp_neg_le {p γ : ℝ} (hp0 : 0 < p) (h : exp (-�
   rw [log_mul hp0.ne' (pow_ne_zero 2 ha)]
   nlinarith [mul_le_mul_of_nonneg_left hlp (by positivity : (0 : ℝ) ≤ p * a ^ 2)]
 
-/-- The two-point entropy inequality: for `0 < p < 1`, `q = 1 - p` and real `a, b`,
-`c(p) (p a² log a² + q b² log b² - m log m) ≤ p q (a - b)²`, where `m = p a² + q b²`. -/
+/-- The two-point entropy inequality: for $`0 < p < 1`, $`q = 1 - p` and real $`a, b`,
+$`c(p) (p a^2 \log a^2 + q b^2 \log b^2 - m \log m) \le p q (a - b)^2`, where $`m = p a^2 + q b^2`.
+-/
 private theorem twoPointConstant_mul_entropy_le {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (a b : ℝ) :
     twoPointConstant p * (p * (a ^ 2 * log (a ^ 2)) + (1 - p) * (b ^ 2 * log (b ^ 2)) -
       (p * a ^ 2 + (1 - p) * b ^ 2) * log (p * a ^ 2 + (1 - p) * b ^ 2)) ≤
@@ -364,9 +376,10 @@ namespace MeasureTheory.Measure
 
 variable (π : Measure Bool)
 
-/-- The logarithmic Sobolev inequality of the chain on two points that redraws from `π`: for a
-probability measure `π` on `Bool`, `c(π {false}) Ent_π(f²) ≤ Var_π(f)`, where `c` is the
-two-point constant. -/
+/-- The logarithmic Sobolev inequality of the chain on two points that redraws from {lean}`π`: for a
+probability measure {lean}`π` on {name}`Bool`,
+$`c(\pi\{\mathrm{false}\}) \operatorname{Ent}_\pi(f^2) \le \operatorname{Var}_\pi(f)`, where $`c` is
+the two-point constant. -/
 theorem twoPointConstant_mul_entropy_sq_le_variance [IsProbabilityMeasure π] (f : Bool → ℝ) :
     Real.twoPointConstant (π.real {false}) * π.entropy (fun x => f x ^ 2) ≤ Var[f; π] := by
   have hq := probReal_singleton_true_eq_one_sub (μ := π)
@@ -389,8 +402,9 @@ section Bool
 
 variable {κ : Kernel Bool Bool} {π : Measure Bool} [IsProbabilityMeasure π] {r : ℝ}
 
-/-- Lower bound of `logSobolevConstant_bool`, for a Dirichlet form `r (f(false) - f(true))² / 2`
-and a law that is not a point mass: the two-point inequality scaled by `r / (2 π₀ π₁)`. -/
+/-- Lower bound of {forward}`logSobolevConstant_bool`, for a Dirichlet form
+$`r (f(\mathrm{false}) - f(\mathrm{true}))^2 / 2` and a law that is not a point mass: the two-point
+inequality scaled by $`r / (2 \pi_0 \pi_1)`. -/
 private theorem le_logSobolevConstant_of_dirichletForm_bool (hr : 0 ≤ r)
     (hE : ∀ f, κ.dirichletForm π f = r * (f false - f true) ^ 2 / 2)
     (hp : 0 < π.real {false}) (hq : 0 < π.real {true}) :
@@ -411,8 +425,8 @@ private theorem le_logSobolevConstant_of_dirichletForm_bool (hr : 0 ≤ r)
     _ = r * (f false - f true) ^ 2 / 2 := by
         field_simp
 
-/-- Upper bound of `logSobolevConstant_bool` at `π₀ = 1/2`: linearizing the inequality at the
-constant function one bounds `2 α Var_π(f)` by `E(f)`. -/
+/-- Upper bound of {forward}`logSobolevConstant_bool` at $`\pi_0 = 1/2`: linearizing the inequality
+at the constant function one bounds $`2 \alpha \operatorname{Var}_\pi(f)` by $`E(f)`. -/
 private theorem logSobolevConstant_le_of_dirichletForm_bool_of_eq_half
     (hE : ∀ f, κ.dirichletForm π f = r * (f false - f true) ^ 2 / 2)
     (hhalf : π.real {false} = 1 / 2) :
@@ -431,8 +445,10 @@ private theorem logSobolevConstant_le_of_dirichletForm_bool_of_eq_half
   rw [Real.twoPointConstant_half, hr]
   linarith
 
-/-- Upper bound of `logSobolevConstant_bool` away from `π₀ = 1/2`: the test function
-`f = (π₁, π₀)` has `Ent_π(f²) = π₀ π₁ (π₁ - π₀) (log π₁ - log π₀)` and attains the ratio. -/
+/-- Upper bound of {forward}`logSobolevConstant_bool` away from $`\pi_0 = 1/2`: the test function
+$`f = (\pi_1, \pi_0)` has
+$`\operatorname{Ent}_\pi(f^2) = \pi_0 \pi_1 (\pi_1 - \pi_0) (\log \pi_1 - \log \pi_0)` and attains
+the ratio. -/
 private theorem logSobolevConstant_le_of_dirichletForm_bool_of_ne_half
     (hE : ∀ f, κ.dirichletForm π f = r * (f false - f true) ^ 2 / 2)
     (hp : 0 < π.real {false}) (hq : 0 < π.real {true}) (hhalf : π.real {false} ≠ 1 / 2) :
@@ -462,9 +478,11 @@ private theorem logSobolevConstant_le_of_dirichletForm_bool_of_ne_half
 
 end Bool
 
-/-- The logarithmic Sobolev constant of a kernel `κ` on `Bool` for a probability measure `π` is
-`(π₀ κ(false, true) + π₁ κ(true, false)) / (2 π₀ π₁) · c(π₀)`, where `π₀ = π {false}`,
-`π₁ = π {true}` and `c` is the two-point constant. When `π` is a point mass both sides are `0`. -/
+/-- The logarithmic Sobolev constant of a kernel {lean}`κ` on {name}`Bool` for a probability measure
+{lean}`π` is
+$`(\pi_0 \kappa(\mathrm{false}, \mathrm{true}) + \pi_1 \kappa(\mathrm{true}, \mathrm{false})) / (2 \pi_0 \pi_1) \cdot c(\pi_0)`,
+where $`\pi_0 = \pi\{\mathrm{false}\}`, $`\pi_1 = \pi\{\mathrm{true}\}` and $`c` is the two-point
+constant. When {lean}`π` is a point mass both sides are $`0`. -/
 theorem logSobolevConstant_bool (κ : Kernel Bool Bool) (π : Measure Bool)
     [IsProbabilityMeasure π] :
     κ.logSobolevConstant π =

@@ -17,96 +17,108 @@ import TauCeti.Probability.Kernel.Matrix.Spectral
 import TauCeti.MeasureTheory.Integral.Bochner.Fintype
 import TauCeti.Probability.Moments.Variance
 import TauCeti.Analysis.SpecialFunctions.Pow.StroockVaropoulos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet form and the spectral gap of a finite Markov chain
 
-For a kernel `κ` on a finite state space `S` and a measure `π`, the Dirichlet form of a function
-`f : S → ℝ` is its energy along the transitions of the chain,
-`E(f) = ½ Σ_{x,y} (f x - f y)² π {x} κ x {y}`. The spectral gap `γ = Kernel.spectralGap κ π` is
-the infimum of the Rayleigh quotients `E(f) / Var_π f` over the functions of nonzero variance; it
-is the junk value `0` when every function has variance `0`, as happens when `π` is a point mass.
+For a kernel $`\kappa` on a finite state space $`S` and a measure $`\pi`, the Dirichlet form of a
+function $`f : S \to \mathbb{R}` is its energy along the transitions of the chain,
+$`E(f) = \frac{1}{2} \sum_{x,y} (f(x) - f(y))^2 \pi\{x\} \kappa(x)\{y\}`. The spectral gap
+$`\gamma`, defined as {forward}`ProbabilityTheory.Kernel.spectralGap` applied to $`\kappa` and
+$`\pi` is the infimum of the Rayleigh quotients $`E(f) / \operatorname{Var}_{\pi} f` over the
+functions of nonzero variance; it is the junk value $`0` when every function has variance $`0`, as
+happens when $`\pi` is a point mass.
 
-The bilinear Dirichlet form `E(f, g) = ½ Σ_{x,y} (f x - f y) (g x - g y) π {x} κ x {y}` is the
-symmetric bilinear form whose diagonal is `E(f)`. For a nonnegative `g` and `q ≥ 1` it satisfies
-the Stroock–Varopoulos inequality `E(g, g ^ (q - 1)) ≥ 4 (q - 1) / q² · E(g ^ (q / 2))`, which
-compares the energy produced by differentiating `Σ_x π {x} g x ^ q` along a Markov semigroup with
-the energy of `g ^ (q / 2)`; this is how a logarithmic Sobolev inequality, applied to
-`g ^ (q / 2)`, controls `L^q` norms.
+The bilinear Dirichlet form
+$`E(f, g) = \frac{1}{2} \sum_{x,y} (f(x) - f(y)) (g(x) - g(y)) \pi\{x\} \kappa(x)\{y\}` is the
+symmetric bilinear form whose diagonal is $`E(f)`. For a nonnegative $`g` and $`q \ge 1` it
+satisfies the Stroock–Varopoulos inequality
+$`E(g, g^{q - 1}) \ge 4 (q - 1) / q^2 \cdot E(g^{q / 2})`, which compares the energy produced by
+differentiating $`\sum_x \pi\{x\} g(x)^q` along a Markov semigroup with the energy of $`g^{q / 2}`;
+this is how a logarithmic Sobolev inequality, applied to $`g^{q / 2}`, controls $`L^q` norms.
 
-By definition every function satisfies the Poincaré inequality `γ Var_π f ≤ E(f)`, and for a
-probability measure `π` the infimum is attained as soon as some function has nonzero variance.
-For a Markov kernel with an invariant finite measure `π`, the Dirichlet form is
-`⟨f, f⟩_π - ⟨f, P f⟩_π`, where `⟨f, g⟩_π = Σ_x f x g x π {x}`, and it is at most `2 Var_π f`, so
-`γ ≤ 2`. Passing to the lazy kernel halves both the Dirichlet form and the spectral gap. The
-comparison theorem bounds the spectral gap of one chain by that of another whose Dirichlet form
-dominates it.
+By definition every function satisfies the Poincaré inequality
+$`\gamma \operatorname{Var}_{\pi} f \le E(f)`, and for a probability measure $`\pi` the infimum is
+attained as soon as some function has nonzero variance. For a Markov kernel with an invariant finite
+measure $`\pi`, the Dirichlet form is $`\langle f, f\rangle_{\pi} - \langle f, P f\rangle_{\pi}`,
+where $`\langle f, g\rangle_{\pi} = \sum_x f(x) g(x) \pi\{x\}`, and it is at most
+$`2 \operatorname{Var}_{\pi} f`, so $`\gamma \le 2`. Passing to the lazy kernel halves both the
+Dirichlet form and the spectral gap. The comparison theorem bounds the spectral gap of one chain by
+that of another whose Dirichlet form dominates it.
 
-For a Markov kernel with an invariant finite measure `π`, let `g` solve the Poisson equation
-`g - P g = f - E_π f`, where `E_π f = ∫ f dπ`. Then `E(g)` is the `π`-covariance
-`Σ_x π {x} (g x - E_π g) (f x - E_π f)` of `g` and `f`, and `E(g)² ≤ Var_π g · Var_π f`.
+For a Markov kernel with an invariant finite measure $`\pi`, let $`g` solve the Poisson equation
+$`g - P g = f - E_{\pi} f`, where $`E_{\pi} f = \int f \, d\pi`. Then $`E(g)` is the
+$`\pi`-covariance $`\sum_x \pi\{x\} (g(x) - E_{\pi} g) (f(x) - E_{\pi} f)` of $`g` and $`f`, and
+$`E(g)^2 \le \operatorname{Var}_{\pi} g \cdot \operatorname{Var}_{\pi} f`.
 
-Let `π` be a stationary probability and `Π` the matrix all of whose rows are `π`. When
-`1 - P + Π` is invertible, as for an irreducible chain, the functions of Dirichlet form `0` have
-`π`-variance `0`, so the spectral gap is positive unless every function has variance `0`.
+Let $`\pi` be a stationary probability and $`\Pi` the matrix all of whose rows are $`\pi`. When
+$`1 - P + \Pi` is invertible, as for an irreducible chain, the functions of Dirichlet form $`0` have
+$`\pi`-variance $`0`, so the spectral gap is positive unless every function has variance $`0`.
 
 The Dirichlet form and the spectral gap enter the variational description of the eigenvalues of a
 reversible chain and Cheeger's inequality.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.dirichletForm`: the Dirichlet form `E(f)`.
-* `ProbabilityTheory.Kernel.spectralGap`: the spectral gap `γ`.
-* `ProbabilityTheory.Kernel.dirichletBilinForm`: the bilinear Dirichlet form `E(f, g)`.
-* `ProbabilityTheory.Kernel.mul_dirichletForm_rpow_div_two_le_dirichletBilinForm`: the
-  Stroock–Varopoulos inequality `4 (q - 1) / q² · E(g ^ (q / 2)) ≤ E(g, g ^ (q - 1))`.
-* `ProbabilityTheory.Kernel.Invariant.dirichletForm_eq_sum_sub_sum_mulVec`: for an invariant `π`,
-  `E(f) = ⟨f, f⟩_π - ⟨f, P f⟩_π`.
-* `ProbabilityTheory.Kernel.IsReversible.dirichletBilinForm_eq_sum_sub_sum_mulVec`: for a
-  reversible `π`, `E(f, g) = ⟨f, g⟩_π - ⟨f, P g⟩_π`.
-* `ProbabilityTheory.Kernel.IsReversible.dirichletForm_sub`: for a reversible `π`,
-  `E(g - u) = E(g) - 2 ⟨u - P u, g⟩_π + E(u)`.
-* `ProbabilityTheory.Kernel.Invariant.dirichletForm_eq_zero_of_ae_eq_const`: an observable
+* {forward}`ProbabilityTheory.Kernel.dirichletForm`: the Dirichlet form $`E(f)`.
+* {forward}`ProbabilityTheory.Kernel.spectralGap`: the spectral gap $`\gamma`.
+* {forward}`ProbabilityTheory.Kernel.dirichletBilinForm`: the bilinear Dirichlet form $`E(f, g)`.
+* {forward}`ProbabilityTheory.Kernel.mul_dirichletForm_rpow_div_two_le_dirichletBilinForm`: the
+  Stroock–Varopoulos inequality $`4 (q - 1) / q^2 \cdot E(g^{q / 2}) \le E(g, g^{q - 1})`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.dirichletForm_eq_sum_sub_sum_mulVec`: for an
+  invariant $`\pi`, $`E(f) = \langle f, f\rangle_{\pi} - \langle f, P f\rangle_{\pi}`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.dirichletBilinForm_eq_sum_sub_sum_mulVec`: for a
+  reversible $`\pi`, $`E(f, g) = \langle f, g\rangle_{\pi} - \langle f, P g\rangle_{\pi}`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.dirichletForm_sub`: for a reversible $`\pi`,
+  $`E(g - u) = E(g) - 2 \langle u - P u, g\rangle_{\pi} + E(u)`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.dirichletForm_eq_zero_of_ae_eq_const`: an observable
   that is almost everywhere constant under an invariant measure has zero Dirichlet form.
-* `ProbabilityTheory.Kernel.spectralGap_mul_variance_le_dirichletForm`: the Poincaré inequality
-  `γ Var_π f ≤ E(f)`.
-* `ProbabilityTheory.Kernel.exists_dirichletForm_div_variance_eq_spectralGap`: the infimum
-  defining `γ` is attained.
-* `ProbabilityTheory.Kernel.dirichletForm_le_of_offDiag_le`: a kernel that moves between distinct
-  states at least as often as another has the larger Dirichlet form.
-* `ProbabilityTheory.Kernel.dirichletForm_comp_le`: a `1`-Lipschitz map does not increase the
-  Dirichlet form.
-* `ProbabilityTheory.Kernel.dirichletForm_posPart_add_dirichletForm_negPart_le`: splitting `f`
-  into its positive and negative parts does not increase the Dirichlet form.
-* `ProbabilityTheory.Kernel.dirichletForm_indicator_one` and
-  `ProbabilityTheory.Kernel.Invariant.dirichletForm_indicator_one`: the Dirichlet form of the
-  indicator of `A` is the average `(Q(A, Aᶜ) + Q(Aᶜ, A)) / 2` of the edge masses across the
-  boundary of `A`, where `Q = π ⊗ₘ κ`, and it is `Q(A, Aᶜ)` for an invariant `π`.
-* `ProbabilityTheory.Kernel.Invariant.spectralGap_le_two`: `γ ≤ 2` for an invariant `π`.
-* `ProbabilityTheory.Kernel.Invariant.dirichletForm_eq_sum_of_poisson`: for an invariant `π` and a
-  solution `g` of the Poisson equation `g - P g = f - E_π f`, `E(g)` is the `π`-covariance of `g`
-  and `f`.
-* `ProbabilityTheory.Kernel.Invariant.dirichletForm_sq_le_variance_mul_variance_of_poisson`: for
-  such `g`, `E(g)² ≤ Var_π g · Var_π f`.
-* `ProbabilityTheory.Kernel.dirichletForm_const_kernel`: the Dirichlet form of the kernel all of
-  whose rows are `π` is the variance under `π`.
-* `ProbabilityTheory.Kernel.dirichletForm_bool`: the Dirichlet form of a kernel on `Bool`.
-* `ProbabilityTheory.Kernel.spectralGap_lazyKernel`: the lazy chain has spectral gap `γ / 2`.
-* `ProbabilityTheory.Kernel.spectralGap_le_of_dirichletForm_le`: the comparison theorem.
-* `ProbabilityTheory.Kernel.Invariant.variance_eq_zero_of_dirichletForm_eq_zero` and
-  `ProbabilityTheory.Kernel.Invariant.spectralGap_pos`: for a stationary probability `π` with
-  `1 - P + Π` invertible, a function of Dirichlet form `0` has variance `0`, and the spectral gap
-  is positive as soon as some function has nonzero variance.
+* {forward}`ProbabilityTheory.Kernel.spectralGap_mul_variance_le_dirichletForm`: the Poincaré
+  inequality $`\gamma \operatorname{Var}_{\pi} f \le E(f)`.
+* {forward}`ProbabilityTheory.Kernel.exists_dirichletForm_div_variance_eq_spectralGap`: the infimum
+  defining $`\gamma` is attained.
+* {forward}`ProbabilityTheory.Kernel.dirichletForm_le_of_offDiag_le`: a kernel that moves between
+  distinct states at least as often as another has the larger Dirichlet form.
+* {forward}`ProbabilityTheory.Kernel.dirichletForm_comp_le`: a $`1`-Lipschitz map does not increase
+  the Dirichlet form.
+* {forward}`ProbabilityTheory.Kernel.dirichletForm_posPart_add_dirichletForm_negPart_le`: splitting
+  $`f` into its positive and negative parts does not increase the Dirichlet form.
+* {forward}`ProbabilityTheory.Kernel.dirichletForm_indicator_one` and
+  {forward}`ProbabilityTheory.Kernel.Invariant.dirichletForm_indicator_one`: the Dirichlet form of
+  the indicator of $`A` is the average $`(Q(A, A^c) + Q(A^c, A)) / 2` of the edge masses across the
+  boundary of $`A`, where $`Q = \pi \otimes_m \kappa`, and it is $`Q(A, A^c)` for an invariant
+  $`\pi`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.spectralGap_le_two`: $`\gamma \le 2` for an invariant
+  $`\pi`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.dirichletForm_eq_sum_of_poisson`: for an invariant
+  $`\pi` and a solution $`g` of the Poisson equation $`g - P g = f - E_{\pi} f`, $`E(g)` is the
+  $`\pi`-covariance of $`g` and $`f`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.dirichletForm_sq_le_variance_mul_variance_of_poisson`:
+  for such $`g`, $`E(g)^2 \le \operatorname{Var}_{\pi} g \cdot \operatorname{Var}_{\pi} f`.
+* {forward}`ProbabilityTheory.Kernel.dirichletForm_const_kernel`: the Dirichlet form of the kernel
+  all of whose rows are $`\pi` is the variance under $`\pi`.
+* {forward}`ProbabilityTheory.Kernel.dirichletForm_bool`: the Dirichlet form of a kernel on
+  {name}`Bool`.
+* {forward}`ProbabilityTheory.Kernel.spectralGap_lazyKernel`: the lazy chain has spectral gap
+  $`\gamma / 2`.
+* {forward}`ProbabilityTheory.Kernel.spectralGap_le_of_dirichletForm_le`: the comparison theorem.
+* {forward}`ProbabilityTheory.Kernel.Invariant.variance_eq_zero_of_dirichletForm_eq_zero` and
+  {forward}`ProbabilityTheory.Kernel.Invariant.spectralGap_pos`: for a stationary probability $`\pi`
+  with $`1 - P + \Pi` invertible, a function of Dirichlet form $`0` has variance $`0`, and the
+  spectral gap is positive as soon as some function has nonzero variance.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 13.2 (Lemma 13.6), Lemma 13.18
   and Exercise 12.3.
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 8,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 8,
   Section 4, where the Stroock–Varopoulos inequality enters the proof that a logarithmic Sobolev
   inequality implies hypercontractivity.
-* N. Th. Varopoulos, *Hardy–Littlewood theory for semigroups*, Journal of Functional Analysis
+* N. Th. Varopoulos, _Hardy–Littlewood theory for semigroups_, Journal of Functional Analysis
   63 (1985), 240–260.
 -/
 
@@ -123,8 +135,8 @@ variable {S : Type*} [Fintype S] [MeasurableSpace S]
 
 section DirichletForm
 
-/-- The Dirichlet form `E(f) = ½ Σ_{x,y} (f x - f y)² π {x} κ x {y}` of a function `f` for a
-kernel `κ` and a measure `π` on a finite state space. -/
+/-- The Dirichlet form $`E(f) = \frac{1}{2} \sum_{x,y} (f(x) - f(y))^2 \pi\{x\} \kappa(x)\{y\}` of a
+function {lean}`f` for a kernel {lean}`κ` and a measure {lean}`π` on a finite state space. -/
 def dirichletForm (κ : Kernel S S) (π : Measure S) (f : S → ℝ) : ℝ :=
   (∑ x, ∑ y, (f x - f y) ^ 2 * π.real {x} * (κ x).real {y}) / 2
 
@@ -169,8 +181,8 @@ theorem dirichletForms_eq_zero_of_neg {κ κ' : Kernel S S} {μ ν : Measure S}
     exact (not_lt_of_ge (κ'.dirichletForm_nonneg ν f)) ((hE f).trans_lt hneg)
   exact ⟨hform, dirichletForm_eq_zero_of_forall_eq_zero_of_le_mul hE hform⟩
 
-/-- The Dirichlet form vanishes exactly when each of its terms `(f x - f y)² π {x} κ x {y}`
-does. -/
+/-- The Dirichlet form vanishes exactly when each of its terms
+$`(f(x) - f(y))^2 \pi\{x\} \kappa(x)\{y\}` does. -/
 theorem dirichletForm_eq_zero_iff :
     κ.dirichletForm π f = 0 ↔ ∀ x y, (f x - f y) ^ 2 * π.real {x} * (κ x).real {y} = 0 := by
   rw [dirichletForm_def, div_eq_zero_iff, or_iff_left two_ne_zero,
@@ -179,25 +191,25 @@ theorem dirichletForm_eq_zero_iff :
   rw [Finset.sum_eq_zero_iff_of_nonneg fun y _ => by positivity]
   simp
 
-/-- The Dirichlet form is quadratic: scaling `f` by `c` scales `E(f)` by `c ^ 2`. -/
+/-- The Dirichlet form is quadratic: scaling {lean}`f` by {lean}`c` scales $`E(f)` by $`c^2`. -/
 @[simp]
 theorem dirichletForm_smul (c : ℝ) : κ.dirichletForm π (c • f) = c ^ 2 * κ.dirichletForm π f := by
   simp only [dirichletForm_def, Pi.smul_apply, smul_eq_mul, ← mul_sub, mul_pow, mul_assoc,
     ← Finset.mul_sum, mul_div_assoc]
 
-/-- Adding a constant to `f` does not change its Dirichlet form. -/
+/-- Adding a constant to {lean}`f` does not change its Dirichlet form. -/
 @[simp]
 theorem dirichletForm_add_const (c : ℝ) :
     κ.dirichletForm π (fun x => f x + c) = κ.dirichletForm π f := by
   simp [dirichletForm_def]
 
-/-- Subtracting a constant from `f` does not change its Dirichlet form. -/
+/-- Subtracting a constant from {lean}`f` does not change its Dirichlet form. -/
 @[simp]
 theorem dirichletForm_sub_const (c : ℝ) :
     κ.dirichletForm π (fun x => f x - c) = κ.dirichletForm π f := by
   simp [dirichletForm_def]
 
-/-- A constant function has Dirichlet form `0`. -/
+/-- A constant function has Dirichlet form $`0`. -/
 @[simp]
 theorem dirichletForm_const (c : ℝ) : κ.dirichletForm π (fun _ => c) = 0 := by
   simp [dirichletForm_def]
@@ -220,14 +232,15 @@ theorem dirichletForm_of_apply_eq_sum_smul {ι : Type*}
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun x _ => ?_
   exact Finset.sum_congr rfl fun y _ => by ring
 
-/-- Negating `f` does not change its Dirichlet form. -/
+/-- Negating {lean}`f` does not change its Dirichlet form. -/
 @[simp]
 theorem dirichletForm_neg : κ.dirichletForm π (-f) = κ.dirichletForm π f := by
   simpa using dirichletForm_smul κ π f (-1)
 
-/-- The Dirichlet form only sees the moves between distinct states: if `κ₂` moves from `x` to `y`
-at most as often as `κ₁` whenever `x ≠ y`, then `E₂(f) ≤ E₁(f)` for every `f`, where `E₁` and `E₂`
-are the Dirichlet forms of `κ₁` and `κ₂` with respect to the same measure. -/
+/-- The Dirichlet form only sees the moves between distinct states: if {lean}`κ₂` moves from $`x` to
+$`y` at most as often as {lean}`κ₁` whenever $`x \ne y`, then $`E_2(f) \le E_1(f)` for every
+{lean}`f`, where $`E_1` and $`E_2` are the Dirichlet forms of {lean}`κ₁` and {lean}`κ₂` with respect
+to the same measure. -/
 theorem dirichletForm_le_of_offDiag_le {κ₁ κ₂ : Kernel S S}
     (h : ∀ x y, x ≠ y → (κ₂ x).real {y} ≤ (κ₁ x).real {y}) :
     κ₂.dirichletForm π f ≤ κ₁.dirichletForm π f := by
@@ -238,7 +251,8 @@ theorem dirichletForm_le_of_offDiag_le {κ₁ κ₂ : Kernel S S}
   · simp
   · exact mul_le_mul_of_nonneg_left (h x y hxy) (by positivity)
 
-/-- A `1`-Lipschitz map `φ` does not increase the Dirichlet form: `E(φ ∘ f) ≤ E(f)`. -/
+/-- A $`1`-Lipschitz map {lean}`φ` does not increase the Dirichlet form:
+$`E(\varphi \circ f) \le E(f)`. -/
 theorem dirichletForm_comp_le {φ : ℝ → ℝ} (hφ : LipschitzWith 1 φ) :
     κ.dirichletForm π (φ ∘ f) ≤ κ.dirichletForm π f := by
   simp only [dirichletForm_def, Function.comp_apply]
@@ -250,7 +264,7 @@ theorem dirichletForm_comp_le {φ : ℝ → ℝ} (hφ : LipschitzWith 1 φ) :
     measureReal_nonneg
 
 /-- Splitting a function into its positive and negative parts does not increase the Dirichlet
-form: `E(f⁺) + E(f⁻) ≤ E(f)`. -/
+form: $`E(f^+) + E(f^-) \le E(f)`. -/
 theorem dirichletForm_posPart_add_dirichletForm_negPart_le :
     κ.dirichletForm π f⁺ + κ.dirichletForm π f⁻ ≤ κ.dirichletForm π f := by
   simp only [dirichletForm_def, ← add_div, ← Finset.sum_add_distrib]
@@ -271,7 +285,7 @@ theorem continuous_dirichletForm : Continuous (κ.dirichletForm π) := by
   simp only [funext (dirichletForm_def κ π)]
   fun_prop
 
-/-- The lazy chain has half the Dirichlet form of `κ`, for every measure `π`. -/
+/-- The lazy chain has half the Dirichlet form of {lean}`κ`, for every measure {lean}`π`. -/
 @[simp]
 theorem dirichletForm_lazyKernel [MeasurableSingletonClass S] :
     (lazyKernel κ).dirichletForm π f = κ.dirichletForm π f / 2 := by
@@ -290,9 +304,10 @@ end DirichletForm
 
 section BilinForm
 
-/-- The bilinear Dirichlet form `E(f, g) = ½ Σ_{x,y} (f x - f y) (g x - g y) π {x} κ x {y}` of a
-kernel `κ` and a measure `π` on a finite state space. Its diagonal is the Dirichlet form
-`E(f) = E(f, f)`. -/
+/-- The bilinear Dirichlet form
+$`E(f, g) = \frac{1}{2} \sum_{x,y} (f(x) - f(y)) (g(x) - g(y)) \pi\{x\} \kappa(x)\{y\}` of a kernel
+{lean}`κ` and a measure {lean}`π` on a finite state space. Its diagonal is the Dirichlet form
+$`E(f) = E(f, f)`. -/
 def dirichletBilinForm (κ : Kernel S S) (π : Measure S) : LinearMap.BilinForm ℝ (S → ℝ) :=
   LinearMap.mk₂ ℝ
     (fun f g => (∑ x, ∑ y, (f x - f y) * (g x - g y) * π.real {x} * (κ x).real {y}) / 2)
@@ -339,7 +354,7 @@ theorem dirichletBilinForm_const_right (c : ℝ) : κ.dirichletBilinForm π f (f
 theorem dirichletBilinForm_const_left (c : ℝ) : κ.dirichletBilinForm π (fun _ => c) f = 0 := by
   simp [dirichletBilinForm_apply]
 
-/-- Polarization: `E(f + g) = E(f) + 2 E(f, g) + E(g)`. -/
+/-- Polarization: $`E(f + g) = E(f) + 2 E(f, g) + E(g)`. -/
 theorem dirichletForm_add :
     κ.dirichletForm π (f + g) =
       κ.dirichletForm π f + 2 * κ.dirichletBilinForm π f g + κ.dirichletForm π g := by
@@ -347,15 +362,15 @@ theorem dirichletForm_add :
     dirichletBilinForm_comm κ π g f]
   ring
 
-/-- Polarization: `E(f - g) = E(f) - 2 E(f, g) + E(g)`. -/
+/-- Polarization: $`E(f - g) = E(f) - 2 E(f, g) + E(g)`. -/
 theorem dirichletForm_sub :
     κ.dirichletForm π (f - g) =
       κ.dirichletForm π f - 2 * κ.dirichletBilinForm π f g + κ.dirichletForm π g := by
   rw [sub_eq_add_neg, dirichletForm_add, map_neg, dirichletForm_neg]
   ring
 
-/-- **The Stroock–Varopoulos inequality.** For a nonnegative function `g` and `1 ≤ q`,
-`4 (q - 1) / q² · E(g ^ (q / 2)) ≤ E(g, g ^ (q - 1))`, for every kernel and every measure. -/
+/-- *The Stroock–Varopoulos inequality.* For a nonnegative function {lean}`g` and $`1 \le q`,
+$`4 (q - 1) / q^2 \cdot E(g^{q / 2}) \le E(g, g^{q - 1})`, for every kernel and every measure. -/
 theorem mul_dirichletForm_rpow_div_two_le_dirichletBilinForm {g : S → ℝ} (hg : 0 ≤ g) {q : ℝ}
     (hq : 1 ≤ q) :
     4 * (q - 1) / q ^ 2 * κ.dirichletForm π (fun x => g x ^ (q / 2)) ≤
@@ -368,9 +383,9 @@ theorem mul_dirichletForm_rpow_div_two_le_dirichletBilinForm {g : S → ℝ} (hg
 
 end BilinForm
 
-/-- The Dirichlet form of a kernel on `Bool` is
-`(π₀ κ(false, true) + π₁ κ(true, false)) (f(false) - f(true))² / 2`, where `π₀ = π {false}` and
-`π₁ = π {true}`. -/
+/-- The Dirichlet form of a kernel on {name}`Bool` is
+$`(\pi_0 \kappa(\mathrm{false}, \mathrm{true}) + \pi_1 \kappa(\mathrm{true}, \mathrm{false})) (f(\mathrm{false}) - f(\mathrm{true}))^2 / 2`,
+where $`\pi_0 = \pi\{\mathrm{false}\}` and $`\pi_1 = \pi\{\mathrm{true}\}`. -/
 theorem dirichletForm_bool (κ : Kernel Bool Bool) (π : Measure Bool) (f : Bool → ℝ) :
     κ.dirichletForm π f =
       (π.real {false} * (κ false).real {true} + π.real {true} * (κ true).real {false}) *
@@ -402,9 +417,10 @@ theorem Invariant.dirichletForm_eq_zero_of_ae_eq_const
 variable [MeasurableSingletonClass S] {κ : Kernel S S} [IsMarkovKernel κ] {π : Measure S}
   [IsFiniteMeasure π]
 
-/-- For a Markov kernel with invariant measure `π`, the bilinear Dirichlet form is
-`E(f, g) = ⟨f, g⟩_π - (⟨f, P g⟩_π + ⟨P f, g⟩_π) / 2`, where `⟨f, g⟩_π = Σ_x f x g x π {x}` and
-`P` is the real transition matrix. -/
+/-- For a Markov kernel with invariant measure {lean}`π`, the bilinear Dirichlet form is
+$`E(f, g) = \langle f, g\rangle_{\pi} - (\langle f, P g\rangle_{\pi} + \langle P f, g\rangle_{\pi}) / 2`,
+where $`\langle f, g\rangle_{\pi} = \sum_x f(x) g(x) \pi\{x\}` and $`P` is the real transition
+matrix. -/
 theorem Invariant.dirichletBilinForm_eq_sum_sub_sum_mulVec (hπ : κ.Invariant π) (f g : S → ℝ) :
     κ.dirichletBilinForm π f g = ∑ x, f x * g x * π.real {x} -
       (∑ x, f x * (κ.transitionMatrix *ᵥ g) x * π.real {x} +
@@ -429,9 +445,9 @@ theorem Invariant.dirichletBilinForm_eq_sum_sub_sum_mulVec (hπ : κ.Invariant �
     hπ.sum_sum_mul_measureReal_right (fun y => f y * g y), hfg, hgf]
   ring
 
-/-- For a Markov kernel with invariant measure `π`, the Dirichlet form is
-`E(f) = ⟨f, f⟩_π - ⟨f, P f⟩_π`, where `⟨f, g⟩_π = Σ_x f x g x π {x}` and `P` is the real
-transition matrix. -/
+/-- For a Markov kernel with invariant measure {lean}`π`, the Dirichlet form is
+$`E(f) = \langle f, f\rangle_{\pi} - \langle f, P f\rangle_{\pi}`, where
+$`\langle f, g\rangle_{\pi} = \sum_x f(x) g(x) \pi\{x\}` and $`P` is the real transition matrix. -/
 theorem Invariant.dirichletForm_eq_sum_sub_sum_mulVec (hπ : κ.Invariant π) (f : S → ℝ) :
     κ.dirichletForm π f =
       ∑ x, f x * f x * π.real {x} - ∑ x, f x * (κ.transitionMatrix *ᵥ f) x * π.real {x} := by
@@ -439,8 +455,9 @@ theorem Invariant.dirichletForm_eq_sum_sub_sum_mulVec (hπ : κ.Invariant π) (f
   simp only [mul_comm ((κ.transitionMatrix *ᵥ f) _) (f _)]
   ring
 
-/-- For a Markov kernel reversible with respect to `π`, the bilinear Dirichlet form is the form of
-the self-adjoint operator `1 - P` on `ℓ²(π)`: `E(f, g) = ⟨f, g⟩_π - ⟨f, P g⟩_π`. -/
+/-- For a Markov kernel reversible with respect to {lean}`π`, the bilinear Dirichlet form is the
+form of the self-adjoint operator $`1 - P` on $`\mathcal{l}^2(\pi)`:
+$`E(f, g) = \langle f, g\rangle_{\pi} - \langle f, P g\rangle_{\pi}`. -/
 theorem IsReversible.dirichletBilinForm_eq_sum_sub_sum_mulVec (hrev : κ.IsReversible π)
     (f g : S → ℝ) :
     κ.dirichletBilinForm π f g =
@@ -449,9 +466,9 @@ theorem IsReversible.dirichletBilinForm_eq_sum_sub_sum_mulVec (hrev : κ.IsRever
     hrev.sum_transitionMatrix_mulVec_mul f g]
   ring
 
-/-- For a Markov kernel reversible with respect to `π`, the Dirichlet form is the quadratic form
-of the self-adjoint operator `1 - P` on `ℓ²(π)`, so
-`E(g - u) = E(g) - 2 ⟨u - P u, g⟩_π + E(u)`. -/
+/-- For a Markov kernel reversible with respect to {lean}`π`, the Dirichlet form is the quadratic
+form of the self-adjoint operator $`1 - P` on $`\mathcal{l}^2(\pi)`, so
+$`E(g - u) = E(g) - 2 \langle u - P u, g\rangle_{\pi} + E(u)`. -/
 theorem IsReversible.dirichletForm_sub (hrev : κ.IsReversible π) (g u : S → ℝ) :
     κ.dirichletForm π (g - u) = κ.dirichletForm π g -
       2 * ∑ x, π.real {x} * (u x - (κ.transitionMatrix *ᵥ u) x) * g x +
@@ -461,8 +478,8 @@ theorem IsReversible.dirichletForm_sub (hrev : κ.IsReversible π) (g u : S → 
   congr 3
   exact Finset.sum_congr rfl fun x _ => by ring
 
-/-- For a Markov kernel with invariant finite measure `π`, the Dirichlet form is at most twice
-the variance: `E(f) ≤ 2 Var_π f`. -/
+/-- For a Markov kernel with invariant finite measure {lean}`π`, the Dirichlet form is at most twice
+the variance: $`E(f) \le 2 \operatorname{Var}_{\pi} f`. -/
 theorem Invariant.dirichletForm_le_two_mul_variance (hπ : κ.Invariant π) (f : S → ℝ) :
     κ.dirichletForm π f ≤ 2 * Var[f; π] := by
   rw [TauCeti.variance_fintype, dirichletForm_def]
@@ -490,9 +507,10 @@ open Finset
 variable [MeasurableSingletonClass S] {κ : Kernel S S} [IsMarkovKernel κ] {π : Measure S}
   [IsFiniteMeasure π]
 
-/-- For an invariant finite measure `π` of a Markov kernel and a solution `g` of the Poisson
-equation `g - P g = f - E_π f`, where `E_π f = ∫ f dπ`, the Dirichlet form of `g` is the covariance
-`Σ_x π {x} (g x - E_π g) (f x - E_π f)` of `g` and `f` under `π`. -/
+/-- For an invariant finite measure {lean}`π` of a Markov kernel and a solution {lean}`g` of the
+Poisson equation $`g - P g = f - E_{\pi} f`, where $`E_{\pi} f = \int f \, d\pi`, the Dirichlet form
+of {lean}`g` is the covariance $`\sum_x \pi\{x\} (g(x) - E_{\pi} g) (f(x) - E_{\pi} f)` of {lean}`g`
+and {lean}`f` under {lean}`π`. -/
 theorem Invariant.dirichletForm_eq_sum_of_poisson (hπ : κ.Invariant π) {f g : S → ℝ}
     (hg : ∀ x, g x - (κ.transitionMatrix *ᵥ g) x = f x - ∫ y, f y ∂π) :
     κ.dirichletForm π g =
@@ -514,9 +532,9 @@ theorem Invariant.dirichletForm_eq_sum_of_poisson (hπ : κ.Invariant π) {f g :
         exact sum_congr rfl fun x _ ↦ by ring
     _ = _ := by rw [h0, mul_zero, add_zero]
 
-/-- For an invariant finite measure `π` of a Markov kernel and a solution `g` of the Poisson
-equation `g - P g = f - E_π f`, Cauchy–Schwarz bounds the squared Dirichlet form of `g` by the
-product of the variances of `g` and `f`. -/
+/-- For an invariant finite measure {lean}`π` of a Markov kernel and a solution {lean}`g` of the
+Poisson equation $`g - P g = f - E_{\pi} f`, Cauchy–Schwarz bounds the squared Dirichlet form of
+{lean}`g` by the product of the variances of {lean}`g` and {lean}`f`. -/
 theorem Invariant.dirichletForm_sq_le_variance_mul_variance_of_poisson (hπ : κ.Invariant π)
     {f g : S → ℝ} (hg : ∀ x, g x - (κ.transitionMatrix *ᵥ g) x = f x - ∫ y, f y ∂π) :
     κ.dirichletForm π g ^ 2 ≤ Var[g; π] * Var[f; π] := by
@@ -531,8 +549,8 @@ section Const
 
 variable [MeasurableSingletonClass S] (π : Measure S) [IsProbabilityMeasure π]
 
-/-- The Dirichlet form of the kernel all of whose rows are `π`, the chain of independent draws
-from `π`, is the variance under `π`. -/
+/-- The Dirichlet form of the kernel all of whose rows are {lean}`π`, the chain of independent draws
+from {lean}`π`, is the variance under {lean}`π`. -/
 @[simp]
 theorem dirichletForm_const_kernel (f : S → ℝ) :
     (Kernel.const S π).dirichletForm π f = Var[f; π] := by
@@ -549,8 +567,9 @@ section Indicator
 
 variable [MeasurableSingletonClass S] {κ : Kernel S S} {π : Measure S}
 
-/-- The Dirichlet form of the indicator of `A` is the average `(Q(A, Aᶜ) + Q(Aᶜ, A)) / 2` of the
-edge masses of the transitions across the boundary of `A`, where `Q = π ⊗ₘ κ`. -/
+/-- The Dirichlet form of the indicator of {lean}`A` is the average $`(Q(A, A^c) + Q(A^c, A)) / 2`
+of the edge masses of the transitions across the boundary of {lean}`A`, where
+{forward_lean}`Q = π ⊗ₘ κ`. -/
 theorem dirichletForm_indicator_one [IsFiniteKernel κ] [IsFiniteMeasure π] (A : Set S) :
     κ.dirichletForm π (A.indicator 1) =
       ((π ⊗ₘ κ).real (A ×ˢ Aᶜ) + (π ⊗ₘ κ).real (Aᶜ ×ˢ A)) / 2 := by
@@ -562,8 +581,8 @@ theorem dirichletForm_indicator_one [IsFiniteKernel κ] [IsFiniteMeasure π] (A 
   refine Finset.sum_congr rfl fun y _ => ?_
   by_cases hx : x ∈ A <;> by_cases hy : y ∈ A <;> simp [hx, hy]
 
-/-- For an invariant finite measure `π` of a Markov kernel, the Dirichlet form of the indicator of
-`A` is the edge mass `Q(A, Aᶜ)` of the transitions out of `A`. -/
+/-- For an invariant finite measure {lean}`π` of a Markov kernel, the Dirichlet form of the
+indicator of {lean}`A` is the edge mass $`Q(A, A^c)` of the transitions out of {lean}`A`. -/
 theorem Invariant.dirichletForm_indicator_one [IsMarkovKernel κ] [IsFiniteMeasure π]
     (hπ : κ.Invariant π) (A : Set S) :
     κ.dirichletForm π (A.indicator 1) = (π ⊗ₘ κ).real (A ×ˢ Aᶜ) := by
@@ -575,9 +594,10 @@ end Indicator
 
 section SpectralGap
 
-/-- The spectral gap `γ` of a kernel `κ` for a measure `π` on a finite state space: the infimum of
-the Rayleigh quotients `E(f) / Var_π f` over the functions `f` with `Var_π f ≠ 0`. It is the junk
-value `0` when every function has variance `0`, as happens when `π` is a point mass. -/
+/-- The spectral gap $`\gamma` of a kernel {lean}`κ` for a measure {lean}`π` on a finite state
+space: the infimum of the Rayleigh quotients $`E(f) / \operatorname{Var}_{\pi} f` over the functions
+$`f` with $`\operatorname{Var}_{\pi} f \ne 0`. It is the junk value $`0` when every function has
+variance $`0`, as happens when {lean}`π` is a point mass. -/
 def spectralGap (κ : Kernel S S) (π : Measure S) : ℝ :=
   sInf ((fun f => κ.dirichletForm π f / Var[f; π]) '' {f | Var[f; π] ≠ 0})
 
@@ -588,7 +608,7 @@ theorem spectralGap_def (κ : Kernel S S) (π : Measure S) :
 
 variable {κ : Kernel S S} {π : Measure S}
 
-/-- The Rayleigh quotients defining the spectral gap are bounded below by `0`. -/
+/-- The Rayleigh quotients defining the spectral gap are bounded below by $`0`. -/
 private theorem bddBelow_dirichletForm_div_variance :
     BddBelow ((fun f => κ.dirichletForm π f / Var[f; π]) '' {f | Var[f; π] ≠ 0}) :=
   ⟨0, by
@@ -613,7 +633,7 @@ theorem le_spectralGap {c : ℝ} (h : ∃ f : S → ℝ, Var[f; π] ≠ 0)
   obtain ⟨f, hf⟩ := h
   exact le_csInf ⟨_, f, hf, rfl⟩ fun _ ⟨g, hg, hgc⟩ => hgc ▸ hc g hg
 
-/-- If every function has variance `0`, the spectral gap is the junk value `0`. -/
+/-- If every function has variance $`0`, the spectral gap is the junk value $`0`. -/
 theorem spectralGap_eq_zero_of_forall_variance_eq_zero (h : ∀ f : S → ℝ, Var[f; π] = 0) :
     κ.spectralGap π = 0 := by
   have hempty : {f : S → ℝ | Var[f; π] ≠ 0} = ∅ :=
@@ -639,7 +659,8 @@ theorem spectralGap_eq_zero_of_forall_dirichletForm_eq_zero
   · push Not at h'
     exact spectralGap_eq_zero_of_forall_variance_eq_zero h'
 
-/-- **Poincaré inequality**: every function satisfies `γ Var_π f ≤ E(f)`. -/
+/-- *Poincaré inequality*: every function satisfies $`\gamma \operatorname{Var}_{\pi} f \le E(f)`.
+-/
 theorem spectralGap_mul_variance_le_dirichletForm (f : S → ℝ) :
     κ.spectralGap π * Var[f; π] ≤ κ.dirichletForm π f := by
   rcases eq_or_ne Var[f; π] 0 with hf | hf
@@ -648,8 +669,8 @@ theorem spectralGap_mul_variance_le_dirichletForm (f : S → ℝ) :
   · exact (le_div_iff₀ ((variance_nonneg f π).lt_of_ne' hf)).1
       (spectralGap_le_dirichletForm_div_variance hf)
 
-/-- Every Rayleigh quotient is matched or beaten by a function of variance `1` whose values lie in
-`[-R, R]` for `R = 1 + Σ_x (π {x})⁻¹`: center and normalize, then clamp to `[-R, R]`. -/
+/-- Every Rayleigh quotient is matched or beaten by a function of variance $`1` whose values lie in
+$`[-R, R]` for $`R = 1 + \sum_x (\pi\{x\})^{-1}`: center and normalize, then clamp to $`[-R, R]`. -/
 private theorem exists_variance_eq_one_dirichletForm_le [MeasurableSingletonClass S]
     [IsProbabilityMeasure π] {g : S → ℝ} (hg : Var[g; π] ≠ 0) :
     ∃ u : S → ℝ, Var[u; π] = 1 ∧ (∀ x, |u x| ≤ 1 + ∑ y, (π.real {y})⁻¹) ∧
@@ -692,8 +713,8 @@ private theorem exists_variance_eq_one_dirichletForm_le [MeasurableSingletonClas
           rw [hu, dirichletForm_smul, dirichletForm_sub_const, inv_pow,
             Real.sq_sqrt hgpos.le, inv_mul_eq_div]
 
-/-- For a probability measure `π`, the infimum defining the spectral gap is attained as soon as
-some function has nonzero variance. -/
+/-- For a probability measure {lean}`π`, the infimum defining the spectral gap is attained as soon
+as some function has nonzero variance. -/
 theorem exists_dirichletForm_div_variance_eq_spectralGap [MeasurableSingletonClass S]
     [IsProbabilityMeasure π] (h : ∃ f : S → ℝ, Var[f; π] ≠ 0) :
     ∃ f, Var[f; π] ≠ 0 ∧ κ.dirichletForm π f / Var[f; π] = κ.spectralGap π := by
@@ -719,7 +740,8 @@ theorem exists_dirichletForm_div_variance_eq_spectralGap [MeasurableSingletonCla
     exact (hmin huK).trans hle
   · exact spectralGap_le_dirichletForm_div_variance (by simp [hf])
 
-/-- For a Markov kernel with invariant finite measure `π`, the spectral gap is at most `2`. -/
+/-- For a Markov kernel with invariant finite measure {lean}`π`, the spectral gap is at most $`2`.
+-/
 theorem Invariant.spectralGap_le_two [MeasurableSingletonClass S] [IsMarkovKernel κ]
     [IsFiniteMeasure π] (hπ : κ.Invariant π) : κ.spectralGap π ≤ 2 := by
   by_cases h : ∃ f : S → ℝ, Var[f; π] ≠ 0
@@ -731,7 +753,7 @@ theorem Invariant.spectralGap_le_two [MeasurableSingletonClass S] [IsMarkovKerne
     rw [spectralGap_eq_zero_of_forall_variance_eq_zero h]
     norm_num
 
-/-- The lazy chain has half the spectral gap of `κ`. -/
+/-- The lazy chain has half the spectral gap of {lean}`κ`. -/
 @[simp]
 theorem spectralGap_lazyKernel [MeasurableSingletonClass S] :
     (lazyKernel κ).spectralGap π = κ.spectralGap π / 2 := by
@@ -744,11 +766,11 @@ theorem spectralGap_lazyKernel [MeasurableSingletonClass S] :
   rw [spectralGap_def, himage, Real.sInf_smul_of_nonneg (by norm_num), smul_eq_mul,
     ← spectralGap_def, inv_mul_eq_div]
 
-/-- **Comparison of spectral gaps.** Let `π` be invariant for the Markov kernel `κ`, and let `π'`
-be a probability measure with `π` absolutely continuous with respect to `π'`.
-If `E'(f) ≤ a E(f)` for every `f`, where `E` and
-`E'` are the Dirichlet forms of `(κ, π)` and `(κ', π')`, then
-`γ' ≤ (max_x π {x} / π' {x}) · a · γ`. -/
+/-- *Comparison of spectral gaps.* Let {lean}`π` be invariant for the Markov kernel {lean}`κ`, and
+let {lean}`π'` be a probability measure with {lean}`π` absolutely continuous with respect to
+{lean}`π'`. If $`E'(f) \le a E(f)` for every $`f`, where $`E` and $`E'` are the Dirichlet forms of
+$`(\kappa, \pi)` and $`(\kappa', \pi')`, then
+$`\gamma' \le (\max_x \pi\{x\} / \pi'\{x\}) \cdot a \cdot \gamma`. -/
 theorem spectralGap_le_of_dirichletForm_le [MeasurableSingletonClass S] [IsMarkovKernel κ]
     [IsProbabilityMeasure π] (hπ : κ.Invariant π) {κ' : Kernel S S} {π' : Measure S}
     [IsProbabilityMeasure π'] (hππ' : π ≪ π') {a : ℝ}
@@ -791,9 +813,9 @@ section Positivity
 variable [MeasurableSingletonClass S] [DecidableEq S] {κ : Kernel S S} {π : Measure S}
   [IsProbabilityMeasure π]
 
-/-- Let `π` be a stationary probability of a kernel such that `1 - P + Π` is invertible (for
-instance an irreducible Markov kernel). Then a function of Dirichlet form `0` has `π`-variance
-`0`. -/
+/-- Let {lean}`π` be a stationary probability of a kernel such that $`1 - P + \Pi` is invertible
+(for instance an irreducible Markov kernel). Then a function of Dirichlet form $`0` has
+{lean}`π`-variance $`0`. -/
 theorem Invariant.variance_eq_zero_of_dirichletForm_eq_zero (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) {g : S → ℝ}
     (hg : κ.dirichletForm π g = 0) : Var[g; π] = 0 := by
@@ -826,9 +848,9 @@ theorem Invariant.variance_eq_zero_of_dirichletForm_eq_zero (hπ : κ.Invariant 
   simp only [μ, Pi.zero_apply] at this
   rw [sq, ← mul_assoc, this, zero_mul]
 
-/-- Let `π` be a stationary probability of a kernel such that `1 - P + Π` is invertible (for
-instance an irreducible Markov kernel). If some function has nonzero `π`-variance, the spectral
-gap is positive. -/
+/-- Let {lean}`π` be a stationary probability of a kernel such that $`1 - P + \Pi` is invertible
+(for instance an irreducible Markov kernel). If some function has nonzero {lean}`π`-variance, the
+spectral gap is positive. -/
 theorem Invariant.spectralGap_pos (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix))
     (h : ∃ f : S → ℝ, Var[f; π] ≠ 0) : 0 < κ.spectralGap π := by

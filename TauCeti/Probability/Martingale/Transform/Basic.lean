@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Martingale.Difference.Conditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar martingale transforms
 
-For scalar multipliers `v` and a process `f` indexed by `ℕ`, the scalar transform is
-`scalarTransform v f n = v₀ f₀ + ∑_{j < n} v_{j+1} (f_{j+1} - f_j)`.
+For scalar multipliers $`v` and a process $`f` indexed by $`\mathbb{N}`, the scalar transform is
+$`\operatorname{scalarTransform}(v, f, n) = v_0 f_0 + \sum_{j < n} v_{j+1} (f_{j+1} - f_j)`.
 For predictable multipliers this is the martingale transform. The initial value is included.
 The transform agrees almost everywhere with the transform reconstructed from any later
 terminal value of a martingale. Fixed-horizon bounds pass to conditional-expectation
-martingales with the same constant controlling the transform by the `Lᵖ` seminorm of the input
-function `g`. For `1 ≤ p`, the `Lᵖ` distance between transforms is bounded by the distances of
+martingales with the same constant controlling the transform by the $`L^p` seminorm of the input
+function $`g`. For $`1 \le p`, the $`L^p` distance between transforms is bounded by the distances of
 their initial terms and transformed increments.
 
-`TauCeti.exists_scalarTransform_ae_eq_of_monotone` preserves scalar transforms under a monotone
-refinement of finitely many observation times. One assignment of old indices to refined steps
-works for all coefficient functions, including deterministic signs and phases.
+{forward}`TauCeti.exists_scalarTransform_ae_eq_of_monotone` preserves scalar transforms under a
+monotone refinement of finitely many observation times. One assignment of old indices to refined
+steps works for all coefficient functions, including deterministic signs and phases.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer (2016), Section 3.6, pp. 256–259.
 -/
 
@@ -44,9 +47,9 @@ section ScalarTransform
 
 variable [AddCommGroup E] [SMul 𝕜 E]
 
-/-- The scalar transform of a process `f` by multipliers `v` at time `n`:
-`v₀ f₀ + ∑_{j < n} v_{j+1} (f_{j+1} - f_j)`. For a predictable `v` this is the martingale
-transform of `f` by `v`. -/
+/-- The scalar transform of a process {lean}`f` by multipliers {lean}`v` at time {lean}`n`:
+$`v_0 f_0 + \sum_{j < n} v_{j+1} (f_{j+1} - f_j)`. For a predictable {lean}`v` this is the
+martingale transform of {lean}`f` by {lean}`v`. -/
 def scalarTransform (v : ℕ → Ω → 𝕜) (f : ℕ → Ω → E) (n : ℕ) (ω : Ω) : E :=
   v 0 ω • f 0 ω + ∑ j ∈ Finset.range n, v (j + 1) ω • (f (j + 1) ω - f j ω)
 
@@ -93,7 +96,7 @@ theorem scalarTransform_eq_add_sum_Ico (v : ℕ → Ω → 𝕜) (f : ℕ → Ω
       scalarTransform v f a ω + ∑ j ∈ Finset.Ico a b, v (j + 1) ω • (f (j + 1) ω - f j ω) := by
   simp only [scalarTransform_apply, add_assoc, Finset.sum_range_add_sum_Ico _ hab]
 
-/-- The scalar transform commutes with precomposition by a map `e`. -/
+/-- The scalar transform commutes with precomposition by a map {lean}`e`. -/
 theorem scalarTransform_comp_apply {Ω' : Type*} (v : ℕ → Ω → 𝕜) (f : ℕ → Ω → E) (e : Ω' → Ω)
     (n : ℕ) (x : Ω') :
     scalarTransform (fun j ↦ v j ∘ e) (fun j ↦ f j ∘ e) n x = scalarTransform v f n (e x) := by
@@ -133,9 +136,9 @@ section Refinement
 variable [AddCommGroup E] [Semiring 𝕜] [Module 𝕜 E]
   {m : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- If across each stage `[t k, t (k + 1))` of a refinement the new multipliers act on the
-increments of `g` as `v k` does, and `g` recovers `f` at the end of each stage, then the scalar
-transforms agree at the ends of the stages. -/
+/-- If across each stage $`[t(k), t(k + 1))` of a refinement the new multipliers act on the
+increments of {lean}`g` as {lean}`v k` does, and {lean}`g` recovers {lean}`f` at the end of each
+stage, then the scalar transforms agree at the ends of the stages. -/
 theorem scalarTransform_ae_eq_of_stages {v w : ℕ → Ω → 𝕜} {f g : ℕ → Ω → E}
     {t : ℕ → ℕ} {n : ℕ} (ht : Monotone t) (ht0 : t 0 = 0) (hw0 : w 0 = v 0)
     (hstep : ∀ k ≤ n, ∀ i, t k ≤ i → i < t (k + 1) → ∀ ω,
@@ -169,9 +172,9 @@ indices to new increments that preserves every scalar transform at the observati
 In particular, deterministic coefficients remain deterministic, and every new coefficient is an
 old one. The assignment is independent of the coefficients.
 
-Repeated observation times are allowed. The initial coefficient is repeated through `t 0`, so
-no condition on `t 0` or on the initial value is needed. No predictability assertion is made for
-arbitrary multiplier functions. -/
+Repeated observation times are allowed. The initial coefficient is repeated through {lean}`t 0`, so
+no condition on {lean}`t 0` or on the initial value is needed. No predictability assertion is made
+for arbitrary multiplier functions. -/
 theorem exists_scalarTransform_ae_eq_of_monotone {n : ℕ}
     {t : Fin (n + 1) → ℕ} (ht : Monotone t) {f g : ℕ → Ω → E}
     (hfg : ∀ j : Fin (n + 1), f j =ᵐ[μ] g (t j)) :
@@ -255,9 +258,9 @@ open scoped ENNReal
 
 variable [NormedAddCommGroup E] [SMul 𝕜 E] {m : MeasurableSpace Ω} {μ : Measure Ω} {p : ℝ≥0∞}
 
-/-- For `1 ≤ p`, the `Lᵖ` distance between two scalar transforms at time `n` is at most the
-distance between their initial terms plus the distances between their transformed increments up
-to time `n`. -/
+/-- For $`1 \le p`, the $`L^p` distance between two scalar transforms at time {lean}`n` is at most
+the distance between their initial terms plus the distances between their transformed increments up
+to time {lean}`n`. -/
 theorem eLpNorm_scalarTransform_sub_le (hp : 1 ≤ p) (v w : ℕ → Ω → 𝕜) (f g : ℕ → Ω → E) (n : ℕ) :
     eLpNorm (scalarTransform v f n - scalarTransform w g n) p μ ≤
       eLpNorm (v 0 • f 0 - w 0 • g 0) p μ + ∑ j ∈ Finset.range n,
@@ -285,9 +288,9 @@ section BoundedCoefficients
 variable [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {m : MeasurableSpace Ω} {μ : Measure Ω} {p : ℝ≥0∞}
 
-/-- A uniform error `δ` in the levels through time `n` gives error at most
-`B * (1 + 2 * n) * δ` in a deterministic transform whose coefficients have norm at most `B`.
-No measurability assumptions are required for this seminorm estimate. -/
+/-- A uniform error {lean}`δ` in the levels through time {lean}`n` gives error at most
+$`B \cdot (1 + 2 \cdot n) \cdot \delta` in a deterministic transform whose coefficients have norm at
+most {lean}`B`. No measurability assumptions are required for this seminorm estimate. -/
 theorem eLpNorm_scalarTransform_sub_le_of_uniform_bound (hp : 1 ≤ p)
     (c : ℕ → 𝕜) (f g : ℕ → Ω → E) (n : ℕ) {B : ℝ≥0} {δ : ℝ≥0∞}
     (hc : ∀ j ≤ n, ‖c j‖ ≤ B) (hfg : ∀ j ≤ n, eLpNorm (f j - g j) p μ ≤ δ) :
@@ -332,8 +335,8 @@ theorem _root_.MeasureTheory.Martingale.ae_scalarTransform_condExp_eq
   rw [← condDiff_eq_jumpDiff, hx j ((Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)).trans hn)]
 
 /-- A fixed-horizon scalar transform bound for all martingales gives the same bound for
-conditional-expectation martingales, controlled by the `Lᵖ` seminorm of the input function `g`.
-Coefficients need not be predictable. -/
+conditional-expectation martingales, controlled by the $`L^p` seminorm of the input function
+{lean}`g`. Coefficients need not be predictable. -/
 theorem _root_.MeasureTheory.Filtration.eLpNorm_scalarTransform_condExp_le
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [SMul 𝕜 E]
     {m : MeasurableSpace Ω} (F : Filtration ℕ m) (μ : Measure Ω)

@@ -9,15 +9,18 @@ public import TauCeti.Probability.Process.MarkovChain
 public import TauCeti.Probability.Kernel.Randomization
 public import TauCeti.Probability.Kernel.CountableSampler
 public import Mathlib.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov chains driven by independent noise
 
-`randomizedChain g f u` starts at `g (u 0)` and updates its state using `f` and the next
-noise coordinate. If the coordinates of `u` are independent with law `ρ`, `g` samples the
-initial law, and `f x` samples the transition law from `x`, the whole path has law
-`markovChainLaw`. The result applies on any probability space and to any measurable state
-space admitting such samplers.
+{forward_lean (ns := TauCeti.Probability)}`randomizedChain g f u` starts at $`g(u(0))` and updates
+its state using $`f` and the next noise coordinate. If the coordinates of $`u` are independent with
+law $`\rho`, $`g` samples the initial law, and $`f(x)` samples the transition law from $`x`, the
+whole path has law {forward}`TauCeti.Probability.markovChainLaw`. The result applies on any
+probability space and to any measurable state space admitting such samplers.
 
 For nonempty standard Borel state spaces, Mathlib's kernel randomization theorem supplies
 the samplers from uniform noise on the closed unit interval. Thus the existence result
@@ -25,18 +28,21 @@ includes finite and countably infinite state spaces, with no positivity requirem
 individual transition weights. The uniform representation is an existence result, with
 no prescribed enumeration or inverse-cdf endpoint convention.
 
-For countable spaces, `hasLaw_countableSampler_randomizedChain` instead uses explicit
-cumulative-weight samplers on `[0,1)`, ordered by a supplied injective enumeration.
-This includes finite enumerations, skips zero weights even at zero, and assigns each
+For countable spaces,
+{forward (full := TauCeti.Probability.hasLaw_countableSampler_randomizedChain)}`hasLaw_countableSampler_randomizedChain`
+instead uses explicit cumulative-weight samplers on $`[0,1)`, ordered by a supplied injective
+enumeration. This includes finite enumerations, skips zero weights even at zero, and assigns each
 cumulative jump level to the next positive-weight state.
 
-The proof uses the existing prefix-recursion uniqueness theorem for `markovChainLaw` and
-`IndepFun.map_prodMk_eq_compProd_of_map` for a single randomized transition.
+The proof uses the existing prefix-recursion uniqueness theorem for
+{forward}`TauCeti.Probability.markovChainLaw` and
+{name (full := ProbabilityTheory.IndepFun.map_prodMk_eq_compProd_of_map)}`IndepFun.map_prodMk_eq_compProd_of_map`
+for a single randomized transition.
 
 ## References
 
-* J. R. Norris, *Markov Chains* (1997), §1.1, for constructing a chain from independent noise.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22, for the uniform
+* J. R. Norris, _Markov Chains_ (1997), §1.1, for constructing a chain from independent noise.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22, for the uniform
   representation of kernels, supplied by Mathlib.
 -/
 
@@ -50,7 +56,7 @@ namespace TauCeti.Probability
 variable {α ξ Ω : Type*}
 
 /-- The trajectory obtained by sampling the initial state from noise coordinate zero and
-then applying `f` to the current state and each fresh noise coordinate. -/
+then applying {lean}`f` to the current state and each fresh noise coordinate. -/
 def randomizedChain (g : ξ → α) (f : α → ξ → α) (u : ℕ → ξ) : ℕ → α
   | 0 => g (u 0)
   | n + 1 => f (randomizedChain g f u n) (u (n + 1))
@@ -65,7 +71,7 @@ theorem randomizedChain_zero (g : ξ → α) (f : α → ξ → α) (u : ℕ →
 theorem randomizedChain_succ (g : ξ → α) (f : α → ξ → α) (u : ℕ → ξ) (n : ℕ) :
     randomizedChain g f u (n + 1) = f (randomizedChain g f u n) (u (n + 1)) := (rfl)
 
-/-- The state at time `n` depends only on noise coordinates through `n`. -/
+/-- The state at time {lean}`n` depends only on noise coordinates through {lean}`n`. -/
 theorem randomizedChain_congr (g : ξ → α) (f : α → ξ → α) {u v : ℕ → ξ} {n : ℕ}
     (h : ∀ i ≤ n, u i = v i) : randomizedChain g f u n = randomizedChain g f v n := by
   induction n with
@@ -170,7 +176,7 @@ theorem exists_uniform_randomizedChain [StandardBorelSpace α] [Nonempty α]
     (fun i => ⟨(measurable_pi_apply i).aemeasurable, Measure.infinitePi_map_eval _ i⟩)
     ν κ hg_map hf_map
 
-/-- Iterating the explicit cumulative-weight samplers with independent uniforms on `[0,1)`
+/-- Iterating the explicit cumulative-weight samplers with independent uniforms on $`[0,1)`
 gives the Markov-chain path law. The enumeration may have gaps or finite range; initial and
 transition laws may have zero weights. No topology on the state space is required. -/
 theorem hasLaw_countableSampler_randomizedChain [Countable α] [Nonempty α]

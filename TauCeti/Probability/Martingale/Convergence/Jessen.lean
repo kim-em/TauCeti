@@ -14,34 +14,39 @@ import TauCeti.Dynamics.BirkhoffSum.Average
 import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.Probability.Ergodic.PointwiseErgodic
 import TauCeti.Probability.Martingale.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jessen's theorem almost everywhere
 
-We read the circle `ℝ / ℤ` in the chart `[0, 1)`, with Lebesgue measure restricted to `[0, 1)`.
-For `m ≠ 0` the rotation average `TauCeti.rotationAverage m u` averages `u` over an orbit of the
-rotation `t ↦ fract (t + m⁻¹)`, which has period `m` on `[0, 1)`. So the rotation average is the
-conditional expectation of `u` given the σ-algebra `MeasurableSpace.invariants` of the sets
-invariant under this rotation. When `m` divides `m'`, the rotation by `m⁻¹` is an iterate of the
-rotation by `m'⁻¹`, so these σ-algebras decrease along a sequence of orders each dividing the
-next. The rotation averages then form a reverse martingale, and they converge almost everywhere.
-The `Lᵖ` form of Jessen's theorem, `TauCeti.tendsto_eLpNorm_rotationAverage_sub_integral`,
-identifies the limit as the mean of `u`.
+We read the circle $`\mathbb{R} / \mathbb{Z}` in the chart $`[0, 1)`, with Lebesgue measure
+restricted to $`[0, 1)`. For $`m \ne 0` the rotation average {name}`TauCeti.rotationAverage` of $`m`
+and $`u` averages $`u` over an orbit of the rotation
+{forward_lean}`fun t : ℝ ↦ Int.fract (t + (m : ℝ)⁻¹)`, which has period $`m` on $`[0, 1)`. So the
+rotation average is the conditional expectation of $`u` given the σ-algebra
+{name}`MeasurableSpace.invariants` of the sets invariant under this rotation. When $`m` divides
+$`m'`, the rotation by $`m^{-1}` is an iterate of the rotation by $`m'^{-1}`, so these σ-algebras
+decrease along a sequence of orders each dividing the next. The rotation averages then form a
+reverse martingale, and they converge almost everywhere. The $`L^p` form of Jessen's theorem,
+{name}`TauCeti.tendsto_eLpNorm_rotationAverage_sub_integral`, identifies the limit as the mean of
+$`u`.
 
 ## Main results
 
-* `TauCeti.rotationAverage_ae_eq_condExp`: for `m ≠ 0`, the rotation average of order `m` of an
-  integrable function is its conditional expectation given the sets invariant under the rotation
-  by `m⁻¹`.
-* `TauCeti.invariants_fract_add_inv_le_of_dvd`: these invariant σ-algebras decrease as the order
-  increases through its multiples.
-* `TauCeti.ae_tendsto_rotationAverage_integral`: **Jessen's theorem**. Along orders that tend to
-  infinity, each dividing the next, the rotation averages of a Bochner-integrable function
+* {forward}`TauCeti.rotationAverage_ae_eq_condExp`: for $`m \ne 0`, the rotation average of order
+  $`m` of an integrable function is its conditional expectation given the sets invariant under the
+  rotation by $`m^{-1}`.
+* {forward}`TauCeti.invariants_fract_add_inv_le_of_dvd`: these invariant σ-algebras decrease as the
+  order increases through its multiples.
+* {forward}`TauCeti.ae_tendsto_rotationAverage_integral`: *Jessen's theorem*. Along orders that tend
+  to infinity, each dividing the next, the rotation averages of a Bochner-integrable function
   converge almost everywhere to its mean.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Example 3.3.6 (Jessen's theorem).
 -/
 
@@ -54,9 +59,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For `m ≠ 0`, the rotation average of order `m` of a function integrable on `[0, 1)` is its
-conditional expectation given the σ-algebra of sets invariant under the rotation
-`t ↦ fract (t + m⁻¹)`. -/
+/-- For $`m \ne 0`, the rotation average of order {lean}`m` of a function integrable on $`[0, 1)` is
+its conditional expectation given the σ-algebra of sets invariant under the rotation
+{forward_lean}`fun t : ℝ ↦ Int.fract (t + (m : ℝ)⁻¹)`. -/
 theorem rotationAverage_ae_eq_condExp [CompleteSpace E] {m : ℕ} (hm : m ≠ 0) {u : ℝ → E}
     (hu : IntegrableOn u (Ico 0 1)) :
     rotationAverage m u =ᵐ[volume.restrict (Ico (0 : ℝ) 1)]
@@ -77,8 +82,9 @@ theorem rotationAverage_ae_eq_condExp [CompleteSpace E] {m : ℕ} (hm : m ≠ 0)
       (tendsto_add_atTop_nat 1)
   exact tendsto_nhds_unique (tendsto_const_nhds.congr hconst) (hlim.comp hmul)
 
-/-- If `m` divides `m' ≠ 0`, every set invariant under the rotation `t ↦ fract (t + m'⁻¹)` is
-invariant under the rotation `t ↦ fract (t + m⁻¹)`, which is an iterate of it. -/
+/-- If {lean}`m` divides $`m' \ne 0`, every set invariant under the rotation
+{lean}`fun t : ℝ ↦ Int.fract (t + (m' : ℝ)⁻¹)` is invariant under the rotation
+{forward_lean}`fun t : ℝ ↦ Int.fract (t + (m : ℝ)⁻¹)`, which is an iterate of it. -/
 theorem invariants_fract_add_inv_le_of_dvd {m m' : ℕ} (hm' : m' ≠ 0) (h : m ∣ m') :
     MeasurableSpace.invariants (fun x : ℝ ↦ Int.fract (x + (m' : ℝ)⁻¹)) ≤
       MeasurableSpace.invariants fun x : ℝ ↦ Int.fract (x + (m : ℝ)⁻¹) := by
@@ -93,9 +99,9 @@ theorem invariants_fract_add_inv_le_of_dvd {m m' : ℕ} (hm' : m' ≠ 0) (h : m 
   field_simp
   ring
 
-/-- **Jessen's theorem** almost everywhere. Along orders `denom n` that tend to infinity, each
-dividing the next, the rotation averages of a function `u` integrable on `[0, 1)` converge almost
-everywhere on `[0, 1)` to the mean of `u`. -/
+/-- *Jessen's theorem* almost everywhere. Along orders $`\operatorname{denom}(n)` that tend to
+infinity, each dividing the next, the rotation averages of a function {lean}`u` integrable on
+$`[0, 1)` converge almost everywhere on $`[0, 1)` to the mean of {lean}`u`. -/
 theorem ae_tendsto_rotationAverage_integral [CompleteSpace E] {u : ℝ → E}
     (hu : IntegrableOn u (Ico 0 1)) {denom : ℕ → ℕ} (hdvd : ∀ n, denom n ∣ denom (n + 1))
     (hlim : Tendsto denom atTop atTop) :

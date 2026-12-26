@@ -8,32 +8,38 @@ module
 public import TauCeti.Probability.Kernel.PMF
 public import TauCeti.Probability.Kernel.Composition.Power
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite transition matrices and Markov kernels
 
-The singleton masses of a finite kernel form a matrix with nonnegative real entries.
-On finite state spaces, Markov kernels correspond exactly to Mathlib's row-stochastic
-matrices. Matrix multiplication follows the order in which transitions are taken:
-`(η ∘ₖ κ).toMatrix = κ.toMatrix * η.toMatrix`. In particular, kernel powers become
-matrix powers and propagation of an initial law becomes row-vector multiplication.
+The singleton masses of a finite kernel form a matrix with nonnegative real entries. On finite state
+spaces, Markov kernels correspond exactly to Mathlib's row-stochastic matrices. Matrix
+multiplication follows the order in which transitions are taken:
+$`\operatorname{toMatrix}(\eta \circ_k \kappa) = \operatorname{toMatrix}(\kappa) \cdot \operatorname{toMatrix}(\eta)`.
+In particular, kernel powers become matrix powers and propagation of an initial law becomes
+row-vector multiplication.
 
-The inverse construction uses `Kernel.ofPMF` and `PMF.ofFintype`; no new probability-vector
-or stochastic-matrix structure is introduced. The correspondence includes the empty state
-space, where both the kernel and the matrix are unique.
+The inverse construction uses {name (full := ProbabilityTheory.Kernel.ofPMF)}`Kernel.ofPMF` and
+{name}`PMF.ofFintype`; no new probability-vector or stochastic-matrix structure is introduced. The
+correspondence includes the empty state space, where both the kernel and the matrix are unique.
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.toMatrix_comp`: composition of finite kernels is matrix
+* {forward}`ProbabilityTheory.Kernel.toMatrix_comp`: composition of finite kernels is matrix
   multiplication in transition order.
-* `ProbabilityTheory.Kernel.rowStochasticEquiv`: the row-stochastic matrices on a finite state
-  space are multiplicatively equivalent to the opposite of `Kernel.markovSubmonoid`, the
-  submonoid of Markov kernels. The identity and power formulas `toKernel_one` and
-  `toKernel_pow` follow from it.
+* {forward}`ProbabilityTheory.Kernel.rowStochasticEquiv`: the row-stochastic matrices on a finite
+  state space are multiplicatively equivalent to the opposite of
+  {name (full := ProbabilityTheory.Kernel.markovSubmonoid)}`Kernel.markovSubmonoid`, the submonoid
+  of Markov kernels. The identity and power formulas
+  {forward (full := Matrix.rowStochastic.toKernel_one)}`toKernel_one` and
+  {forward (full := Matrix.rowStochastic.toKernel_pow)}`toKernel_pow` follow from it.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1.
 -/
 
 public section
@@ -48,8 +54,8 @@ namespace ProbabilityTheory.Kernel
 variable {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
 
 /-- The nonnegative real singleton-mass matrix of a kernel, with the source indexing rows.
-Infinite masses become zero, following `ENNReal.toNNReal`. For finite kernels,
-`coe_toMatrix_apply` recovers the original masses. -/
+Infinite masses become zero, following {name}`ENNReal.toNNReal`. For finite kernels,
+{forward}`coe_toMatrix_apply` recovers the original masses. -/
 def toMatrix (κ : Kernel α β) : Matrix α β ℝ≥0 :=
   fun a b => (κ a {b}).toNNReal
 
@@ -178,7 +184,7 @@ theorem toKernel_toMatrix (κ : Kernel α α) [IsMarkovKernel κ] :
 
 /-- Finite Markov kernels correspond to row-stochastic matrices, multiplicatively once kernel
 composition is reversed: matrix multiplication is kernel composition in transition order, as in
-`Matrix.rowStochastic.toKernel_mul`. -/
+{name}`Matrix.rowStochastic.toKernel_mul`. -/
 def rowStochasticEquiv : Matrix.rowStochastic ℝ≥0 α ≃* (markovSubmonoid α)ᵐᵒᵖ where
   toFun M := .op ⟨Matrix.rowStochastic.toKernel M, mem_markovSubmonoid.mpr inferInstance⟩
   invFun κ := ⟨κ.unop.val.toMatrix, κ.unop.val.toMatrix_mem_rowStochastic⟩

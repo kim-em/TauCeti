@@ -13,44 +13,49 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.MeasureTheory.Group.Measure
 import TauCeti.Analysis.Normed.Group.Lacunary
 import TauCeti.Data.Pi.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level sets of x-norms along a lacunary sequence
 
-Let `x` be a complex random variable whose law `ν` has `κ`-controlled second moment, and let
-`w₀, …, w_{d-1}` be complex numbers that are lacunary with ratio `K`, `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`, and
-not too short, `‖wᵢ‖ ≥ r > 0`. Let `w'₀, …, w'_{d-1}` be secondary vectors with `‖w'ᵢ‖ ≤ ‖wᵢ‖`
-and put `Kᵢ = 1 + K |Im(w'ᵢ / wᵢ)|`. This file shows that the set of frequencies `ξ` at which all
-the x-norms `‖ξ wᵢ‖ₓ` and `‖ξ w'ᵢ‖ₓ` are at most `s` is small:
+Let $`x` be a complex random variable whose law $`\nu` has $`\kappa`-controlled second moment, and
+let $`w_0, \ldots, w_{d-1}` be complex numbers that are lacunary with ratio $`K`,
+$`K \|w_{i+1}\| \le \|w_i\|`, and not too short, $`\|w_i\| \ge r > 0`. Let $`w'_0, \ldots, w'_{d-1}`
+be secondary vectors with $`\|w'_i\| \le \|w_i\|` and put
+$`K_i = 1 + K |\operatorname{Im}(w'_i / w_i)|`. This file shows that the set of frequencies $`\xi`
+at which all the x-norms $`\|\xi w_i\|_x` and $`\|\xi w'_i\|_x` are at most $`s` is small:
 
-  `(∏ᵢ K Kᵢ) · vol(S) ≤ 10^{4 d} · vol(S + B(0, (10 K r)⁻¹))`
+  $`\left(\prod_i K K_i\right) \cdot \operatorname{vol}(S) \le 10^{4 d} \cdot \operatorname{vol}(S + B(0, (10 K r)^{-1}))`
 
-whenever `K ≥ 2 κ` and `4 κ² K² s ≤ 1`, where `S + B(0, ρ)` is the closed `ρ`-thickening of `S`.
+whenever $`K \ge 2 \kappa` and $`4 \kappa^2 K^2 s \le 1`, where $`S + B(0, \rho)` is the closed
+$`\rho`-thickening of $`S`.
 
-The proof follows Tao and Vu. The *dual progression* has generators
-`ζᵢ = (K² wᵢ)⁻¹` and `ζ'ᵢ = i (K Kᵢ wᵢ)⁻¹` with dimensions `K / 100` and `Kᵢ / 100`. Since the
-`wᵢ` are lacunary, the last generator pair with a nonzero coefficient dominates any nonzero
-element `u` of the difference progression, and `|Re(u wⱼ)|` or `|Re(u w'ⱼ)|` is at least
-`9 / (10 K²)` for that index `j`, while `‖u wⱼ‖ ≤ (10 K)⁻¹`. Near the origin the real part is
-controlled by the x-norm, so `u` is never a difference of two frequencies of the level set. Hence
-the translates of the level set by the elements of the dual progression are pairwise disjoint,
-and they all lie in a small thickening of it.
+The proof follows Tao and Vu. The _dual progression_ has generators $`\zeta_i = (K^2 w_i)^{-1}` and
+$`\zeta'_i = i (K K_i w_i)^{-1}` with dimensions $`K / 100` and $`K_i / 100`. Since the $`w_i` are
+lacunary, the last generator pair with a nonzero coefficient dominates any nonzero element $`u` of
+the difference progression, and $`|\operatorname{Re}(u w_j)|` or $`|\operatorname{Re}(u w'_j)|` is
+at least $`9 / (10 K^2)` for that index $`j`, while $`\|u w_j\| \le (10 K)^{-1}`. Near the origin
+the real part is controlled by the x-norm, so $`u` is never a difference of two frequencies of the
+level set. Hence the translates of the level set by the elements of the dual progression are
+pairwise disjoint, and they all lie in a small thickening of it.
 
 ## Main results
 
-* `TauCeti.Probability.HasControlledSecondMoment.ofReal_prod_mul_volume_le`: the volume bound
-  above.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.ofReal_prod_mul_volume_le`: the volume
+  bound above.
 
 ## Implementation notes
 
 The translates are indexed by coefficient vectors rather than by the elements of the dual
 progression, so its properness (Tao and Vu's Lemma 8.1(i)) is never needed separately. The
 level set is replaced by its closure, which satisfies the same x-norm bounds by
-`TauCeti.Probability.continuous_xNorm`, so no measurability assumption is made.
+{name}`TauCeti.Probability.continuous_xNorm`, so no measurability assumption is made.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, §8 (Lemma 8.1 and the proof of Lemma 6.7), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -61,8 +66,9 @@ open scoped ENNReal Pointwise
 
 namespace TauCeti.Probability
 
-/-- The term of the dual progression attached to the generator pair of `w` and `w'`, with
-integer coefficients `n` and `m`: `n (K² w)⁻¹ + m i (K Kᵢ w)⁻¹` with `Kᵢ = 1 + K |Im(w' / w)|`. -/
+/-- The term of the dual progression attached to the generator pair of {lean}`w` and {lean}`w'`,
+with integer coefficients {lean}`n` and {lean}`m`: $`n (K^2 w)^{-1} + m i (K K_i w)^{-1}` with
+$`K_i = 1 + K |\operatorname{Im}(w' / w)|`. -/
 private noncomputable def dualTerm (K : ℝ) (w w' : ℂ) (n m : ℤ) : ℂ :=
   n * ((K : ℂ) ^ 2 * w)⁻¹ + m * (I * ((K * (1 + K * |(w' / w).im|) : ℝ) * w)⁻¹)
 
@@ -70,7 +76,7 @@ private noncomputable def dualTerm (K : ℝ) (w w' : ℂ) (n m : ℤ) : ℂ :=
 private theorem dualTerm_zero_zero (K : ℝ) (w w' : ℂ) : dualTerm K w w' 0 0 = 0 := by
   simp [dualTerm]
 
-/-- The element of the dual progression with coefficient vectors `n` and `m`. -/
+/-- The element of the dual progression with coefficient vectors {lean}`n` and {lean}`m`. -/
 private noncomputable def dualPoint {d : ℕ} (K : ℝ) (w w' : Fin d → ℂ) (n m : Fin d → ℤ) : ℂ :=
   ∑ i, dualTerm K (w i) (w' i) (n i) (m i)
 
@@ -82,7 +88,7 @@ private theorem dualPoint_sub {d : ℕ} (K : ℝ) (w w' : Fin d → ℂ) (n m n'
   simp only [dualTerm, Pi.sub_apply, Int.cast_sub]
   ring
 
-/-- Multiplying the term of a generator pair by `w` gives `n / K² + (m / (K Kᵢ)) i`. -/
+/-- Multiplying the term of a generator pair by {lean}`w` gives $`n / K^2 + (m / (K K_i)) i`. -/
 private theorem dualTerm_mul_self {K : ℝ} (hK : 0 < K) {w : ℂ} (hw : w ≠ 0) (w' : ℂ) (n m : ℤ) :
     dualTerm K w w' n m * w =
       ((n / K ^ 2 : ℝ) : ℂ) + ((m / (K * (1 + K * |(w' / w).im|)) : ℝ) : ℂ) * I := by
@@ -90,8 +96,8 @@ private theorem dualTerm_mul_self {K : ℝ} (hK : 0 < K) {w : ℂ} (hw : w ≠ 0
   push_cast
   field_simp
 
-/-- The term of a generator pair with coefficients `|n| ≤ β K` and `|m| ≤ β Kᵢ` satisfies
-`‖t w‖ ≤ 2 β / K`. -/
+/-- The term of a generator pair with coefficients $`|n| \le \beta K` and $`|m| \le \beta K_i`
+satisfies $`\|t w\| \le 2 \beta / K`. -/
 private theorem norm_dualTerm_mul_self_le {K β : ℝ} (hK : 0 < K) {w : ℂ} (hw : w ≠ 0) {w' : ℂ}
     {n m : ℤ} (hn : |(n : ℝ)| ≤ β * K) (hm : |(m : ℝ)| ≤ β * (1 + K * |(w' / w).im|)) :
     ‖dualTerm K w w' n m * w‖ ≤ 2 * β / K := by
@@ -105,16 +111,16 @@ private theorem norm_dualTerm_mul_self_le {K β : ℝ} (hK : 0 < K) {w : ℂ} (h
         gcongr
     _ = 2 * β / K := by field_simp; ring
 
-/-- The term of a generator pair with coefficients `|n| ≤ β K` and `|m| ≤ β Kᵢ` has norm at most
-`2 β / (K ‖w‖)`. -/
+/-- The term of a generator pair with coefficients $`|n| \le \beta K` and $`|m| \le \beta K_i` has
+norm at most $`2 \beta / (K \|w\|)`. -/
 private theorem norm_dualTerm_le {K β : ℝ} (hK : 0 < K) {w : ℂ} (hw : w ≠ 0) {w' : ℂ}
     {n m : ℤ} (hn : |(n : ℝ)| ≤ β * K) (hm : |(m : ℝ)| ≤ β * (1 + K * |(w' / w).im|)) :
     ‖dualTerm K w w' n m‖ ≤ 2 * β / K / ‖w‖ := by
   rw [le_div_iff₀ (norm_pos_iff.2 hw), ← norm_mul]
   exact norm_dualTerm_mul_self_le hK hw hn hm
 
-/-- The leading term of a nonzero coefficient pair with `|m| ≤ Kᵢ / 50` has real part at least
-`49 / (50 K²)` against `w` (when `n ≠ 0`) or against `w'` (when `n = 0`). -/
+/-- The leading term of a nonzero coefficient pair with $`|m| \le K_i / 50` has real part at least
+$`49 / (50 K^2)` against $`w` (when $`n \ne 0`) or against $`w'` (when $`n = 0`). -/
 private theorem le_abs_re_dualTerm_mul {K : ℝ} (hK : 0 < K) {W W' : ℂ} (hW : W ≠ 0) {N M : ℤ}
     (hM : |(M : ℝ)| ≤ 1 / 50 * (1 + K * |(W' / W).im|)) (hNM : N ≠ 0 ∨ M ≠ 0) :
     49 / (50 * K ^ 2) ≤ |(dualTerm K W W' N M * W).re| ∨
@@ -149,9 +155,10 @@ private theorem le_abs_re_dualTerm_mul {K : ℝ} (hK : 0 < K) {W W' : ℂ} (hW :
       div_le_div_iff₀ (by positivity) (by positivity)]
     nlinarith [mul_le_mul_of_nonneg_right hn1 (by positivity : 0 ≤ K ^ 2)]
 
-/-- If the earlier generator pairs contribute some `u₀` with `‖u₀ w‖ ≤ 2 / (25 K²)`, then adding
-a leading pair with nonzero coefficients `|n| ≤ K / 50` and `|m| ≤ Kᵢ / 50` gives a point `u`
-with `‖u w‖ ≤ (10 K)⁻¹` and `|Re(u w)| ≥ 9 / (10 K²)` or `|Re(u w')| ≥ 9 / (10 K²)`. -/
+/-- If the earlier generator pairs contribute some {lean}`u₀` with $`\|u_0 w\| \le 2 / (25 K^2)`,
+then adding a leading pair with nonzero coefficients $`|n| \le K / 50` and $`|m| \le K_i / 50` gives
+a point $`u` with $`\|u w\| \le (10 K)^{-1}` and $`|\operatorname{Re}(u w)| \ge 9 / (10 K^2)` or
+$`|\operatorname{Re}(u w')| \ge 9 / (10 K^2)`. -/
 private theorem norm_add_dualTerm_mul_le {K : ℝ} (hK : 2 ≤ K) {W W' u₀ : ℂ} (hW : W ≠ 0)
     (hW' : ‖W'‖ ≤ ‖W‖) {N M : ℤ} (hN : |(N : ℝ)| ≤ 1 / 50 * K)
     (hM : |(M : ℝ)| ≤ 1 / 50 * (1 + K * |(W' / W).im|)) (hNM : N ≠ 0 ∨ M ≠ 0)
@@ -182,10 +189,11 @@ private theorem norm_add_dualTerm_mul_le {K : ℝ} (hK : 2 ≤ K) {W W' u₀ : �
       rw [add_sub_cancel_left] at this
       exact Or.inr (by linarith [abs_re_le_norm (u₀ * W')])
 
-/-- **Separation in the dual progression** (Tao–Vu, proof of Lemma 8.1). Let `w` be lacunary
-with ratio `K ≥ 2` and nonzero terms, and `‖w'ᵢ‖ ≤ ‖wᵢ‖`. A nonzero coefficient pair with
-`|nᵢ| ≤ K / 50` and `|mᵢ| ≤ Kᵢ / 50` gives a point `u` of the dual progression for which some
-`j` has `‖u wⱼ‖ ≤ (10 K)⁻¹` and `|Re(u wⱼ)| ≥ 9 / (10 K²)` or `|Re(u w'ⱼ)| ≥ 9 / (10 K²)`. -/
+/-- *Separation in the dual progression* (Tao–Vu, proof of Lemma 8.1). Let {lean}`w` be lacunary
+with ratio $`K \ge 2` and nonzero terms, and $`\|w'_i\| \le \|w_i\|`. A nonzero coefficient pair
+with $`|n_i| \le K / 50` and $`|m_i| \le K_i / 50` gives a point $`u` of the dual progression for
+which some $`j` has $`\|u w_j\| \le (10 K)^{-1}` and $`|\operatorname{Re}(u w_j)| \ge 9 / (10 K^2)`
+or $`|\operatorname{Re}(u w'_j)| \ge 9 / (10 K^2)`. -/
 private theorem exists_le_abs_re_dualPoint_mul {K : ℝ} (hK : 2 ≤ K) :
     ∀ {d : ℕ} {w w' : Fin d → ℂ}, (∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) →
       (∀ i, w i ≠ 0) → (∀ i, ‖w' i‖ ≤ ‖w i‖) → ∀ {n m : Fin d → ℤ},
@@ -229,8 +237,8 @@ private theorem exists_le_abs_re_dualPoint_mul {K : ℝ} (hK : 2 ≤ K) :
       exact ⟨Fin.last d, hsplit ▸
         norm_add_dualTerm_mul_le hK (hw _) (hw' _) (hn _) (hm _) (not_and_or.1 hl) hu₀⟩
 
-/-- The box of coefficient pairs with `|nᵢ| ≤ K / 100` and `|mᵢ| ≤ kᵢ / 100` has at least
-`10^{-4 d} ∏ᵢ K kᵢ` elements. -/
+/-- The box of coefficient pairs with $`|n_i| \le K / 100` and $`|m_i| \le k_i / 100` has at least
+$`10^{-4 d} \prod_i K k_i` elements. -/
 private theorem prod_mul_le_card_box {K : ℝ} (hK : 0 ≤ K) {d : ℕ} (k : Fin d → ℝ)
     (hk : ∀ i, 0 ≤ k i) :
     ∏ i, K * k i ≤ (10 : ℝ) ^ (4 * d) *
@@ -248,8 +256,8 @@ private theorem prod_mul_le_card_box {K : ℝ} (hK : 0 ≤ K) {d : ℕ} (k : Fin
         mul_le_mul (hfloor K) (hfloor (k i)) (hk i) (by positivity)
     _ = 10 ^ 4 * ((2 * ⌊K / 100⌋₊ + 1) * (2 * ⌊k i / 100⌋₊ + 1)) := by ring
 
-/-- Coefficient pairs in the box with dimensions `⌊K / 100⌋` and `⌊kᵢ / 100⌋` satisfy
-`|nᵢ| ≤ K / 100` and `|mᵢ| ≤ kᵢ / 100`. -/
+/-- Coefficient pairs in the box with dimensions $`\lfloor K / 100\rfloor` and
+$`\lfloor k_i / 100\rfloor` satisfy $`|n_i| \le K / 100` and $`|m_i| \le k_i / 100`. -/
 private theorem abs_le_of_mem_box {K : ℝ} (hK : 0 ≤ K) {d : ℕ} {k : Fin d → ℝ}
     (hk : ∀ i, 0 ≤ k i) {a : (Fin d → ℤ) × (Fin d → ℤ)}
     (ha : a ∈ (Icc (fun _ : Fin d ↦ -(⌊K / 100⌋₊ : ℤ)) fun _ ↦ (⌊K / 100⌋₊ : ℤ)) ×ˢ
@@ -262,8 +270,8 @@ private theorem abs_le_of_mem_box {K : ℝ} (hK : 0 ≤ K) {d : ℕ} {k : Fin d 
   have hM : (⌊k i / 100⌋₊ : ℝ) ≤ k i / 100 := Nat.floor_le (div_nonneg (hk i) (by norm_num))
   exact ⟨by linarith, by linarith⟩
 
-/-- Points of the dual progression with coefficients `|nᵢ| ≤ K / 100` and `|mᵢ| ≤ Kᵢ / 100` have
-norm at most `(10 K r)⁻¹` when `K ≥ 2` and `‖wᵢ‖ ≥ r > 0`. -/
+/-- Points of the dual progression with coefficients $`|n_i| \le K / 100` and $`|m_i| \le K_i / 100`
+have norm at most $`(10 K r)^{-1}` when $`K \ge 2` and $`\|w_i\| \ge r > 0`. -/
 private theorem norm_dualPoint_le {K r : ℝ} (hK : 2 ≤ K) (hr : 0 < r) {d : ℕ} {w w' : Fin d → ℂ}
     (hlac : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) (hw : ∀ i, r ≤ ‖w i‖)
     {n m : Fin d → ℤ} (hn : ∀ i, |(n i : ℝ)| ≤ 1 / 100 * K)
@@ -283,9 +291,10 @@ private theorem norm_dualPoint_le {K r : ℝ} (hK : 2 ≤ K) (hr : 0 < r) {d : �
 
 variable {ν : Measure ℂ} {κ : ℝ}
 
-/-- A nonzero point of the difference progression, with coefficients `|nᵢ| ≤ K / 50` and
-`|mᵢ| ≤ Kᵢ / 50`, is never the difference `ξ' - ξ` of two frequencies at which all the x-norms
-`‖ξ wᵢ‖ₓ` and `‖ξ w'ᵢ‖ₓ` are at most `s`, when `K ≥ 2 κ` and `4 κ² K² s ≤ 1`. -/
+/-- A nonzero point of the difference progression, with coefficients $`|n_i| \le K / 50` and
+$`|m_i| \le K_i / 50`, is never the difference $`\xi' - \xi` of two frequencies at which all the
+x-norms $`\|\xi w_i\|_x` and $`\|\xi w'_i\|_x` are at most {lean}`s`, when $`K \ge 2 \kappa` and
+$`4 \kappa^2 K^2 s \le 1`. -/
 private theorem HasControlledSecondMoment.dualPoint_ne_sub (h : HasControlledSecondMoment ν κ)
     {K s : ℝ} (hK : 2 * κ ≤ K) (hs : 4 * κ ^ 2 * K ^ 2 * s ≤ 1) {d : ℕ} {w w' : Fin d → ℂ}
     (hlac : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖) (hw : ∀ i, w i ≠ 0)
@@ -323,12 +332,14 @@ private theorem HasControlledSecondMoment.dualPoint_ne_sub (h : HasControlledSec
   · exact (hre.trans_lt (hlt _ (hj.trans hsmall) (hξ j).1 (hξ' j).1)).false
   · exact (hre.trans_lt (hlt _ hj' (hξ j).2 (hξ' j).2)).false
 
-/-- **Level sets of x-norms along a lacunary sequence** (Tao–Vu, Lemma 8.1 and the proof of
-Lemma 6.7). Let `ν` have `κ`-controlled second moment, let `w₀, …, w_{d-1}` be lacunary with
-ratio `K ≥ 2 κ`, that is `K ‖w_{i+1}‖ ≤ ‖wᵢ‖`, with `‖wᵢ‖ ≥ r > 0`, and let `‖w'ᵢ‖ ≤ ‖wᵢ‖`. If
-`4 κ² K² s ≤ 1` and every `ξ ∈ S` has `‖ξ wᵢ‖ₓ ≤ s` and `‖ξ w'ᵢ‖ₓ ≤ s` for all `i`, then
-`(∏ᵢ K Kᵢ) vol(S) ≤ 10^{4 d} vol(S_ρ)` with `Kᵢ = 1 + K |Im(w'ᵢ / wᵢ)|`, where `S_ρ` is the
-closed `ρ`-thickening of `S` for `ρ = (10 K r)⁻¹`. -/
+/-- *Level sets of x-norms along a lacunary sequence* (Tao–Vu, Lemma 8.1 and the proof of Lemma
+6.7). Let {lean}`ν` have {lean}`κ`-controlled second moment, let $`w_0, \ldots, w_{d-1}` be lacunary
+with ratio $`K \ge 2 \kappa`, that is $`K \|w_{i+1}\| \le \|w_i\|`, with $`\|w_i\| \ge r > 0`, and
+let $`\|w'_i\| \le \|w_i\|`. If $`4 \kappa^2 K^2 s \le 1` and every $`\xi \in S` has
+$`\|\xi w_i\|_x \le s` and $`\|\xi w'_i\|_x \le s` for all $`i`, then
+$`\left(\prod_i K K_i\right) \operatorname{vol}(S) \le 10^{4 d} \operatorname{vol}(S_{\rho})` with
+$`K_i = 1 + K |\operatorname{Im}(w'_i / w_i)|`, where $`S_{\rho}` is the closed $`\rho`-thickening
+of {lean}`S` for $`\rho = (10 K r)^{-1}`. -/
 theorem HasControlledSecondMoment.ofReal_prod_mul_volume_le (h : HasControlledSecondMoment ν κ)
     {K r s : ℝ} (hK : 2 * κ ≤ K) (hr : 0 < r) (hs : 4 * κ ^ 2 * K ^ 2 * s ≤ 1) {d : ℕ}
     {w w' : Fin d → ℂ} (hlac : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * ‖w j‖ ≤ ‖w i‖)

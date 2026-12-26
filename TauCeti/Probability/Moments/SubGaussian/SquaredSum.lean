@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Moments.SubGaussian.ExponentialMoments
 public import TauCeti.Probability.Moments.SubExponential
 
+set_option doc.verso true
+
 /-!
 # Concentration of sums of squared sub-Gaussian variables
 
-Independent sub-Gaussian variables with common variance proxy `c` have a centered sum of
-squares with a Bernstein tail at scales `c * sqrt (card ι)` and `c`. This is also the
-fixed-direction estimate for the Gram matrix of independent sub-Gaussian rows.
+Independent sub-Gaussian variables with common variance proxy $`c` have a centered sum of squares
+with a Bernstein tail at scales $`c \cdot \operatorname{sqrt}(\operatorname{card} \iota)` and $`c`.
+This is also the fixed-direction estimate for the Gram matrix of independent sub-Gaussian rows.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §§2.8 and 4.6.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §§2.8 and 4.6.
 -/
 
 public section
@@ -31,7 +33,7 @@ variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
   {P : Measure Ω} {X : ι → Ω → ℝ} {c : ℝ≥0}
 
 /-- A centered sum of independent squared sub-Gaussian variables has a quadratic MGF bound
-on the interval `c * |θ| ≤ 1 / 8`. -/
+on the interval $`c \cdot |\theta| \le 1 / 8`. -/
 theorem mgf_sum_sq_sub_integral_le (hindep : iIndepFun X P)
     (hX : ∀ i, HasSubgaussianMGF (X i) c P) {θ : ℝ}
     (hθ : (c : ℝ) * |θ| ≤ 1 / 8) :

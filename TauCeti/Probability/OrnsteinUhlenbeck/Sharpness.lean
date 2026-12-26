@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Probability.OrnsteinUhlenbeck.Basic
 import TauCeti.Probability.Distributions.Gaussian.Transforms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nelson's exponent for the Ornstein–Uhlenbeck semigroup cannot be improved
 
-Nelson's hypercontractivity theorem bounds `‖P_t f‖_q` by `‖f‖_p` in `L^p` of the standard
-Gaussian law `γ` when `t ≥ 0`, `p ≥ 1` and `q - 1 ≤ e^(2t) (p - 1)`. This file shows that the
-condition on the exponents cannot be relaxed: on a positive-dimensional Euclidean space, if
-`p ≥ 1` and `q - 1 > e^(2t) (p - 1)`, then no constant bounds `‖P_t f‖_q` by `‖f‖_p`, at any real
-time `t`.
+Nelson's hypercontractivity theorem bounds $`\|P_t f\|_q` by $`\|f\|_p` in $`L^p` of the standard
+Gaussian law $`\gamma` when $`t \ge 0`, $`p \ge 1` and $`q - 1 \le e^{2t} (p - 1)`. This file shows
+that the condition on the exponents cannot be relaxed: on a positive-dimensional Euclidean space, if
+$`p \ge 1` and $`q - 1 > e^{2t} (p - 1)`, then no constant bounds $`\|P_t f\|_q` by $`\|f\|_p`, at
+any real time $`t`.
 
-The witnesses are the exponentials `f x = exp (c ⟪v, x⟫)` of linear functions along a unit
-vector `v`. For exponents `p, q > 0` their norms are explicit,
-`‖f‖_p = exp (p c² / 2)` and `‖P_t f‖_q = exp ((max (1 - e^(-2t)) 0 + q e^(-2t)) c² / 2)`, so
-the logarithm of `‖P_t f‖_q / ‖f‖_p` is `c²` times the coefficient
-`(max (1 - e^(-2t)) 0 + q e^(-2t) - p) / 2`. The condition `q - 1 > e^(2t) (p - 1)` makes this
-coefficient positive, so the ratio tends to infinity with `c`.
+The witnesses are the exponentials $`f(x) = \exp(c \langle v, x \rangle)` of linear functions along
+a unit vector $`v`. For exponents $`p, q > 0` their norms are explicit,
+$`\|f\|_p = \exp (p c^2 / 2)` and
+$`\|P_t f\|_q = \exp ((\max (1 - e^{-2t}) 0 + q e^{-2t}) c^2 / 2)`, so the logarithm of
+$`\|P_t f\|_q / \|f\|_p` is $`c^2` times the coefficient
+$`(\max (1 - e^{-2t}) 0 + q e^{-2t} - p) / 2`. The condition $`q - 1 > e^{2t} (p - 1)` makes this
+coefficient positive, so the ratio tends to infinity with $`c`.
 
 ## Main statements
 
-* `TauCeti.Probability.exists_eLpNorm_ouSemigroup_gt`: on a positive-dimensional Euclidean space,
-  for `p ≥ 1` and `e^(2t) (p - 1) < q - 1`, no constant bounds `‖P_t f‖_q` by `‖f‖_p`.
+* {forward}`TauCeti.Probability.exists_eLpNorm_ouSemigroup_gt`: on a positive-dimensional Euclidean
+  space, for $`p \ge 1` and $`e^{2t} (p - 1) < q - 1`, no constant bounds $`\|P_t f\|_q` by
+  $`\|f\|_p`.
 
 ## References
 
-* R. van Handel, *Probability in High Dimension*, APC 550 lecture notes, Princeton University
+* R. van Handel, _Probability in High Dimension_, APC 550 lecture notes, Princeton University
   (2016), Theorem 8.9 and Example 8.13 (Nelson's theorem for the Ornstein–Uhlenbeck semigroup).
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press (2014),
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press (2014),
   Theorem 11.23.
 -/
 
@@ -47,8 +52,9 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 
 /-- The exponent in Nelson's hypercontractivity theorem cannot be improved: on a
-positive-dimensional Euclidean space, if `p ≥ 1` and `e^(2t) (p - 1) < q - 1`, then for every
-constant `C` some `f` in `L^p(γ)` has `C ‖f‖_p < ‖P_t f‖_q`. This holds at every real time `t`. -/
+positive-dimensional Euclidean space, if $`p \ge 1` and $`e^{2t} (p - 1) < q - 1`, then for every
+constant {lean}`C` some $`f` in $`L^p(\gamma)` has $`C \|f\|_p < \|P_t f\|_q`. This holds at every
+real time {lean}`t`. -/
 theorem exists_eLpNorm_ouSemigroup_gt [Nonempty ι] {t p q : ℝ} (hp : 1 ≤ p)
     (hpq : Real.exp (2 * t) * (p - 1) < q - 1) (C : ℝ≥0) :
     ∃ f : EuclideanSpace ℝ ι → ℝ,

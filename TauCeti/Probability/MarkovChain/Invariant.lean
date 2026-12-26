@@ -10,81 +10,100 @@ public import TauCeti.Probability.Process.Occupation.Measure
 import TauCeti.MeasureTheory.Measure.AEMeasurable
 import TauCeti.MeasureTheory.Measure.GiryMonad
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive recurrence, cycle occupation measures, and Kac's theorem
 
-Let `κ : Kernel α α` be a Markov transition kernel, write `ℙ_x = markovChainLaw (dirac x) κ` for the
-path law of the chain started at `x`, and write
-`T_x⁺ = fun ω ↦ Function.hittingAfter ω {x} 1` for the
-first positive return time to `x`, with extended expectation `κ.meanReturnTime x` in `ℝ≥0∞`.
+Let $`\kappa : \operatorname{Kernel}(\alpha, \alpha)` be a Markov transition kernel, write
+$`\mathbb{P}_x = \operatorname{markovChainLaw}(\operatorname{dirac}(x), \kappa)` for the path law of
+the chain started at $`x`, and write
+$`T_x^+ = \omega \mapsto \operatorname{hittingAfter}(\omega, \{x\}, 1)` (see
+{name}`Function.hittingAfter`) for the first positive return time to $`x`, with extended expectation
+$`\operatorname{meanReturnTime}(\kappa, x)` in $`\mathbb{R}\ge0\infty`.
 
-* A state `x` is *positive recurrent* (`κ.IsPositiveRecurrent x`) when `κ.meanReturnTime x < ∞`.
-  Since transient states have infinite mean return time, every positive recurrent state is
-  recurrent (`IsPositiveRecurrent.isRecurrent`).
-* The *cycle occupation measure* `κ.cycleOccupation x` sums the laws of `X_n` restricted to the
-  events `{n < T_x⁺}` before the first positive return to `x`. It assigns mass `1` to `{x}` and
-  total mass `κ.meanReturnTime x` to `Set.univ`, and satisfies the exact one-step balance
-  `κ ∘ₘ κ.cycleOccupation x = ℙ_x(T_x⁺ ≠ ⊤) • dirac x + (κ.cycleOccupation x).restrict {x}ᶜ`.
-  In particular, `κ.cycleOccupation x` is always superharmonic (`κ ∘ₘ μ ≤ μ`), and is `κ`-invariant
-  whenever `x` is recurrent (`IsRecurrent.invariant_cycleOccupation`).
-* Conversely, `κ.cycleOccupation x` is the minimal subinvariant measure normalized at `x`: every
-  measure `μ` with `κ ∘ₘ μ ≤ μ` satisfies `μ {x} • κ.cycleOccupation x ≤ μ`, hence
-  `μ {x} * κ.meanReturnTime x ≤ μ Set.univ`. Consequently any finite `κ`-invariant measure vanishes
-  on states that are not positive recurrent, and positive recurrence is inherited along reachability
-  (`IsPositiveRecurrent.of_reaches`).
-* When singletons are measurable and `κ` is irreducible with respect to counting measure
-  (`[IsIrreducible Measure.count κ]`, which forces `α` to be countable), every `κ`-invariant measure
-  `μ` finite at a recurrent state `x` equals `μ {x} • κ.cycleOccupation x`. An invariant probability
-  measure therefore exists if and only if some (equivalently, on a nonempty space, every) state is
-  positive recurrent; it is unique, equals `(κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x`, and
-  satisfies Kac's formula `π {x} = (κ.meanReturnTime x)⁻¹` with no aperiodicity assumption. In
-  particular, every finite nonempty irreducible chain is positive recurrent and admits a unique
-  invariant probability measure.
+* A state $`x` is _positive recurrent_ ($`\operatorname{IsPositiveRecurrent}(\kappa, x)`) when
+  $`\operatorname{meanReturnTime}(\kappa, x) < \infty`. Since transient states have infinite mean
+  return time, every positive recurrent state is recurrent
+  ({forward (full := ProbabilityTheory.Kernel.IsPositiveRecurrent.isRecurrent)}`IsPositiveRecurrent.isRecurrent`).
+* The _cycle occupation measure_ $`\operatorname{cycleOccupation}(\kappa, x)` sums the laws of
+  $`X_n` restricted to the events $`\{n < T_x^+\}` before the first positive return to $`x`. It
+  assigns mass $`1` to $`\{x\}` and total mass $`\operatorname{meanReturnTime}(\kappa, x)` to
+  {name}`Set.univ`, and satisfies the exact one-step balance
+  $`\kappa \circ_m \operatorname{cycleOccupation}(\kappa, x) = \mathbb{P}_x(T_x^+ \ne \top) \cdot \operatorname{dirac}(x) + \operatorname{cycleOccupation}(\kappa, x)|_{\{x\}^c}`.
+  In particular, $`\operatorname{cycleOccupation}(\kappa, x)` is always superharmonic
+  ($`\kappa \circ_m \mu \le \mu`), and is $`\kappa`-invariant whenever $`x` is recurrent
+  ({forward (full := ProbabilityTheory.Kernel.IsRecurrent.invariant_cycleOccupation)}`IsRecurrent.invariant_cycleOccupation`).
+* Conversely, $`\operatorname{cycleOccupation}(\kappa, x)` is the minimal subinvariant measure
+  normalized at $`x`: every measure $`\mu` with $`\kappa \circ_m \mu \le \mu` satisfies
+  $`\mu(\{x\}) \cdot \operatorname{cycleOccupation}(\kappa, x) \le \mu`, hence
+  $`\mu(\{x\}) \cdot \operatorname{meanReturnTime}(\kappa, x) \le \mu(\operatorname{univ})`.
+  Consequently any finite $`\kappa`-invariant measure vanishes on states that are not positive
+  recurrent, and positive recurrence is inherited along reachability
+  ({forward (full := ProbabilityTheory.Kernel.IsPositiveRecurrent.of_reaches)}`IsPositiveRecurrent.of_reaches`).
+* When singletons are measurable and $`\kappa` is irreducible with respect to counting measure (the
+  instance {name}`ProbabilityTheory.Kernel.IsIrreducible` for {name}`MeasureTheory.Measure.count`
+  and $`\kappa`, which forces $`\alpha` to be countable), every $`\kappa`-invariant measure $`\mu`
+  finite at a recurrent state $`x` equals
+  $`\mu(\{x\}) \cdot \operatorname{cycleOccupation}(\kappa, x)`. An invariant probability measure
+  therefore exists if and only if some (equivalently, on a nonempty space, every) state is positive
+  recurrent; it is unique, equals
+  $`\operatorname{meanReturnTime}(\kappa, x)^{-1} \cdot \operatorname{cycleOccupation}(\kappa, x)`,
+  and satisfies Kac's formula $`\pi(\{x\}) = \operatorname{meanReturnTime}(\kappa, x)^{-1}` with no
+  aperiodicity assumption. In particular, every finite nonempty irreducible chain is positive
+  recurrent and admits a unique invariant probability measure.
 
-As checks on the definitions, for a deterministic kernel `deterministic f hf` positive recurrence
-coincides with `x ∈ Function.periodicPts f`, and the cycle occupation measure sums the point
-masses `Measure.dirac (f^[k] x)` for `k < Function.minimalPeriod f x` on `Function.periodicPts f`
-and over all `k : ℕ` along the forward trajectory (counting multiplicity) off it; for a constant
-point-mass kernel `const α (dirac a)` positive recurrence holds precisely at `x = a`.
+As checks on the definitions, for a deterministic kernel
+{name}`ProbabilityTheory.Kernel.deterministic` applied to $`f` and its measurability proof hf
+positive recurrence coincides with {forward_lean}`x ∈ Function.periodicPts f`, and the cycle
+occupation measure sums the point masses $`\operatorname{dirac}(f^{[k]}(x))` for
+{forward_lean}`k < Function.minimalPeriod f x` on {forward_lean}`Function.periodicPts f` and over
+all $`k : \mathbb{N}` along the forward trajectory (counting multiplicity) off it; for a constant
+point-mass kernel $`\operatorname{const}(\alpha, \operatorname{dirac}(a))` positive recurrence holds
+precisely at $`x = a`.
 
 ## Main definitions
 
-* `ProbabilityTheory.Kernel.IsPositiveRecurrent`: finiteness of `κ.meanReturnTime x`.
-* `ProbabilityTheory.Kernel.cycleOccupation`: expected occupation measure in one return cycle.
+* {forward}`ProbabilityTheory.Kernel.IsPositiveRecurrent`: finiteness of
+  $`\operatorname{meanReturnTime}(\kappa, x)`.
+* {forward}`ProbabilityTheory.Kernel.cycleOccupation`: expected occupation measure in one return
+  cycle.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.comp_cycleOccupation_eq` and
-  `ProbabilityTheory.Kernel.IsRecurrent.invariant_cycleOccupation`: one-step balance and invariance
-  of the cycle occupation measure at a recurrent state.
-* `ProbabilityTheory.Kernel.smul_cycleOccupation_le_of_comp_le` and
-  `ProbabilityTheory.Kernel.Invariant.smul_cycleOccupation_le`: minimality of `cycleOccupation`
-  among subinvariant and invariant measures.
-* `ProbabilityTheory.Kernel.IsPositiveRecurrent.of_reaches` and
-  `ProbabilityTheory.Kernel.Communicates.isPositiveRecurrent_iff`: positive recurrence propagates
-  to reachable states.
-* `ProbabilityTheory.Kernel.Invariant.eq_smul_cycleOccupation`: uniqueness up to scaling of
+* {forward}`ProbabilityTheory.Kernel.comp_cycleOccupation_eq` and
+  {forward}`ProbabilityTheory.Kernel.IsRecurrent.invariant_cycleOccupation`: one-step balance and
+  invariance of the cycle occupation measure at a recurrent state.
+* {forward}`ProbabilityTheory.Kernel.smul_cycleOccupation_le_of_comp_le` and
+  {forward}`ProbabilityTheory.Kernel.Invariant.smul_cycleOccupation_le`: minimality of
+  {forward (full := ProbabilityTheory.Kernel.cycleOccupation)}`cycleOccupation` among subinvariant
+  and invariant measures.
+* {forward}`ProbabilityTheory.Kernel.IsPositiveRecurrent.of_reaches` and
+  {forward}`ProbabilityTheory.Kernel.Communicates.isPositiveRecurrent_iff`: positive recurrence
+  propagates to reachable states.
+* {forward}`ProbabilityTheory.Kernel.Invariant.eq_smul_cycleOccupation`: uniqueness up to scaling of
   invariant measures on irreducible chains.
-* `ProbabilityTheory.Kernel.Invariant.apply_singleton_eq_inv_meanReturnTime`: Kac's formula
-  `π {x} = (κ.meanReturnTime x)⁻¹`.
-* `ProbabilityTheory.Kernel.exists_invariant_probability_iff_forall_isPositiveRecurrent`,
-  `ProbabilityTheory.Kernel.exists_invariant_probability_iff_exists_isPositiveRecurrent`, and
-  `ProbabilityTheory.Kernel.IsPositiveRecurrent.existsUnique_invariant_probability`: existence and
-  uniqueness of invariant probability measures on irreducible chains.
-* `ProbabilityTheory.Kernel.isPositiveRecurrent_of_finite` and
-  `ProbabilityTheory.Kernel.existsUnique_invariant_probability`: every finite nonempty irreducible
-  chain is positive recurrent and has a unique invariant probability measure.
-* `ProbabilityTheory.Kernel.isPositiveRecurrent_deterministic`,
-  `ProbabilityTheory.Kernel.cycleOccupation_deterministic`, and
-  `ProbabilityTheory.Kernel.isPositiveRecurrent_const_dirac`: deterministic and constant-kernel
-  evaluations.
+* {forward}`ProbabilityTheory.Kernel.Invariant.apply_singleton_eq_inv_meanReturnTime`: Kac's formula
+  $`\pi(\{x\}) = \operatorname{meanReturnTime}(\kappa, x)^{-1}`.
+* {forward}`ProbabilityTheory.Kernel.exists_invariant_probability_iff_forall_isPositiveRecurrent`,
+  {forward}`ProbabilityTheory.Kernel.exists_invariant_probability_iff_exists_isPositiveRecurrent`,
+  and {forward}`ProbabilityTheory.Kernel.IsPositiveRecurrent.existsUnique_invariant_probability`:
+  existence and uniqueness of invariant probability measures on irreducible chains.
+* {forward}`ProbabilityTheory.Kernel.isPositiveRecurrent_of_finite` and
+  {forward}`ProbabilityTheory.Kernel.existsUnique_invariant_probability`: every finite nonempty
+  irreducible chain is positive recurrent and has a unique invariant probability measure.
+* {forward}`ProbabilityTheory.Kernel.isPositiveRecurrent_deterministic`,
+  {forward}`ProbabilityTheory.Kernel.cycleOccupation_deterministic`, and
+  {forward}`ProbabilityTheory.Kernel.isPositiveRecurrent_const_dirac`: deterministic and
+  constant-kernel evaluations.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.7 (Theorems 1.7.5, 1.7.6, and
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.7 (Theorems 1.7.5, 1.7.6, and
   1.7.7).
-* Olav Kallenberg, *Foundations of Modern Probability*, 2nd edition, Springer, 2002, Theorem 8.6.
+* Olav Kallenberg, _Foundations of Modern Probability_, 2nd edition, Springer, 2002, Theorem 8.6.
 -/
 
 public section
@@ -99,27 +118,28 @@ variable {α : Type*} [MeasurableSpace α]
 
 /-! ### Positive recurrence -/
 
-/-- A state `x` is **positive recurrent** under `κ` when its mean return time is finite. -/
+/-- A state {lean}`x` is *positive recurrent* under {lean}`κ` when its mean return time is finite.
+-/
 def IsPositiveRecurrent (κ : Kernel α α) [IsMarkovKernel κ] (x : α) : Prop :=
   κ.meanReturnTime x < ∞
 
-/-- Defining equivalence for `Kernel.IsPositiveRecurrent`. -/
+/-- Defining equivalence for {name}`Kernel.IsPositiveRecurrent`. -/
 theorem isPositiveRecurrent_iff (κ : Kernel α α) [IsMarkovKernel κ] (x : α) :
     κ.IsPositiveRecurrent x ↔ κ.meanReturnTime x < ∞ := (Iff.rfl)
 
-/-- Congruence in the kernel argument of `Kernel.IsPositiveRecurrent`. -/
+/-- Congruence in the kernel argument of {name}`Kernel.IsPositiveRecurrent`. -/
 theorem isPositiveRecurrent_congr {κ η : Kernel α α} [IsMarkovKernel κ] [IsMarkovKernel η]
     (h : κ = η) (x : α) :
     κ.IsPositiveRecurrent x ↔ η.IsPositiveRecurrent x := by
   subst h
   rfl
 
-/-- Elimination of `Kernel.IsPositiveRecurrent` to `κ.meanReturnTime x < ∞`. -/
+/-- Elimination of {name}`Kernel.IsPositiveRecurrent` to {lean}`κ.meanReturnTime x < ∞`. -/
 theorem IsPositiveRecurrent.meanReturnTime_lt_top {κ : Kernel α α} [IsMarkovKernel κ] {x : α}
     (hx : κ.IsPositiveRecurrent x) : κ.meanReturnTime x < ∞ :=
   hx
 
-/-- Elimination of `Kernel.IsPositiveRecurrent` to `κ.meanReturnTime x ≠ ∞`. -/
+/-- Elimination of {name}`Kernel.IsPositiveRecurrent` to {lean}`κ.meanReturnTime x ≠ ∞`. -/
 theorem IsPositiveRecurrent.meanReturnTime_ne_top {κ : Kernel α α} [IsMarkovKernel κ] {x : α}
     (hx : κ.IsPositiveRecurrent x) : κ.meanReturnTime x ≠ ∞ :=
   hx.meanReturnTime_lt_top.ne
@@ -140,7 +160,7 @@ theorem IsTransient.not_isPositiveRecurrent {κ : Kernel α α} [IsMarkovKernel 
     (hx : κ.IsTransient x) : ¬ κ.IsPositiveRecurrent x :=
   fun h => h.not_isTransient hx
 
-/-- A positive recurrent state has divergent Green function `∑' n, (κ ^ n) x {x} = ∞`. -/
+/-- A positive recurrent state has divergent Green function {lean}`∑' n, (κ ^ n) x {x} = ∞`. -/
 theorem IsPositiveRecurrent.tsum_pow_apply_singleton_self_eq_top [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {x : α} (hx : κ.IsPositiveRecurrent x) :
     ∑' n : ℕ, (κ ^ n) x {x} = ∞ :=
@@ -148,22 +168,24 @@ theorem IsPositiveRecurrent.tsum_pow_apply_singleton_self_eq_top [MeasurableSing
 
 /-! ### Expected occupation in one return cycle -/
 
-/-- The time-`n` pre-return occupation measure of the chain started at `x`: the law of `X_n`
-restricted to `{n < T_x⁺}`, the `n`-th summand of `Measure.occupationMeasure_def`. -/
+/-- The time-{lean}`n` pre-return occupation measure of the chain started at {lean}`x`: the law of
+$`X_n` restricted to $`\{n < T_x^+\}`, the {lean}`n`-th summand of
+{name}`Measure.occupationMeasure_def`. -/
 private noncomputable def cycleStep (κ : Kernel α α) [IsMarkovKernel κ] (x : α) (n : ℕ) :
     Measure α :=
   ((markovChainLaw (Measure.dirac x) κ).restrict
     {w | (n : WithTop ℕ) < Function.hittingAfter w {x} 1}).map fun w => w n
 
-/-- **Expected occupation measure in one return cycle** started at `x`: for a measurable set `s`,
-`κ.cycleOccupation x s` is the expected number of times `n < T_x⁺` before the first positive return
-to `x` at which the chain started at `x` visits `s`. -/
+/-- *Expected occupation measure in one return cycle* started at {lean}`x`: for a measurable set
+$`s`, $`\operatorname{cycleOccupation}(\kappa, x)(s)` is the expected number of times $`n < T_x^+`
+before the first positive return to {lean}`x` at which the chain started at {lean}`x` visits $`s`.
+-/
 noncomputable def cycleOccupation (κ : Kernel α α) [IsMarkovKernel κ] (x : α) : Measure α :=
   (markovChainLaw (Measure.dirac x) κ).occupationMeasure (fun n w => w n)
     (fun ω : ℕ → α ↦ Function.hittingAfter ω {x} 1)
 
 /-- The cycle occupation measure is the occupation measure, before the first positive return time
-to `x`, of the coordinate process of the chain started at `x`. -/
+to {lean}`x`, of the coordinate process of the chain started at {lean}`x`. -/
 theorem cycleOccupation_eq_occupationMeasure (κ : Kernel α α) [IsMarkovKernel κ] (x : α) :
     κ.cycleOccupation x =
       (markovChainLaw (Measure.dirac x) κ).occupationMeasure (fun n w => w n)
@@ -181,15 +203,15 @@ instance instSFiniteCycleOccupation (κ : Kernel α α) [IsMarkovKernel κ] (x :
   rw [cycleOccupation_eq_occupationMeasure]
   infer_instance
 
-/-- Congruence in the kernel argument of `Kernel.cycleOccupation`. -/
+/-- Congruence in the kernel argument of {name}`Kernel.cycleOccupation`. -/
 theorem cycleOccupation_congr {κ η : Kernel α α} [IsMarkovKernel κ] [IsMarkovKernel η]
     (h : κ = η) (x : α) :
     κ.cycleOccupation x = η.cycleOccupation x := by
   subst h
   rfl
 
-/-- On any measurable set `s`, `κ.cycleOccupation x s` sums the pre-return visit probabilities
-`ℙ_x(X_n ∈ s ∧ n < T_x⁺)`. -/
+/-- On any measurable set {lean}`s`, {lean}`κ.cycleOccupation x s` sums the pre-return visit
+probabilities $`\mathbb{P}_x(X_n \in s \land n < T_x^+)`. -/
 theorem cycleOccupation_apply (κ : Kernel α α) [IsMarkovKernel κ] (x : α) {s : Set α}
     (hs : MeasurableSet s) :
     κ.cycleOccupation x s =
@@ -198,7 +220,7 @@ theorem cycleOccupation_apply (κ : Kernel α α) [IsMarkovKernel κ] (x : α) {
   rw [cycleOccupation_eq_occupationMeasure]
   exact Measure.occupationMeasure_apply (fun n => (measurable_pi_apply n).aemeasurable) hs
 
-/-- Singleton evaluation of `Kernel.cycleOccupation`. -/
+/-- Singleton evaluation of {name}`Kernel.cycleOccupation`. -/
 theorem cycleOccupation_apply_singleton [MeasurableSingletonClass α] (κ : Kernel α α)
     [IsMarkovKernel κ] (x y : α) :
     κ.cycleOccupation x {y} =
@@ -206,8 +228,8 @@ theorem cycleOccupation_apply_singleton [MeasurableSingletonClass α] (κ : Kern
         {w | w n = y ∧ (n : WithTop ℕ) < Function.hittingAfter w {x} 1} := by
   simpa using κ.cycleOccupation_apply x (measurableSet_singleton y)
 
-/-- Integrating a measurable nonnegative function against `κ.cycleOccupation x` computes its
-expected sum over one return cycle `{n < T_x⁺}`. -/
+/-- Integrating a measurable nonnegative function against {lean}`κ.cycleOccupation x` computes its
+expected sum over one return cycle $`\{n < T_x^+\}`. -/
 theorem lintegral_cycleOccupation [MeasurableSingletonClass α] (κ : Kernel α α) [IsMarkovKernel κ]
     (x : α) {f : α → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ y, f y ∂κ.cycleOccupation x =
@@ -232,8 +254,8 @@ theorem cycleOccupation_univ [MeasurableSingletonClass α] (κ : Kernel α α) [
     fun n => (measurableSet_lt measurable_const
       (measurable_hittingAfter_coord (measurableSet_singleton x) 1)).nullMeasurableSet
 
-/-- The total mass of the cycle occupation measure around `x` is at least `κ.meanReturnTime x`,
-even without measurable singletons. -/
+/-- The total mass of the cycle occupation measure around {lean}`x` is at least
+{lean}`κ.meanReturnTime x`, even without measurable singletons. -/
 theorem meanReturnTime_le_cycleOccupation_univ (κ : Kernel α α) [IsMarkovKernel κ] (x : α) :
     κ.meanReturnTime x ≤ κ.cycleOccupation x Set.univ := by
   rw [cycleOccupation_eq_occupationMeasure]
@@ -255,8 +277,8 @@ theorem not_isFiniteMeasure_cycleOccupation_of_not_isPositiveRecurrent {κ : Ker
   fun _ => (measure_lt_top (κ.cycleOccupation x) Set.univ).ne
     (cycleOccupation_univ_eq_top_of_not_isPositiveRecurrent hx)
 
-/-- If `x` does not reach `y`, the cycle occupation measure around `x` assigns mass zero to `{y}`.
-No measurability of singletons is needed. -/
+/-- If {lean}`x` does not reach {lean}`y`, the cycle occupation measure around {lean}`x` assigns
+mass zero to {lean}`({y} : Set α)`. No measurability of singletons is needed. -/
 theorem cycleOccupation_singleton_eq_zero_of_not_reaches {κ : Kernel α α} [IsMarkovKernel κ]
     {x y : α} (hxy : ¬ κ.Reaches x y) :
     κ.cycleOccupation x {y} = 0 := by
@@ -288,7 +310,7 @@ private theorem cycleStep_succ_singleton_self [MeasurableSingletonClass α] (κ 
     Function.hittingAfter_le_of_mem (Nat.le_add_left 1 n) hw.1
   exact False.elim (hw.2.trans_le hle).false
 
-/-- Before its first positive return to `x`, the chain visits `x` once, at time `0`. -/
+/-- Before its first positive return to {lean}`x`, the chain visits {lean}`x` once, at time $`0`. -/
 @[simp]
 theorem cycleOccupation_singleton_self [MeasurableSingletonClass α] (κ : Kernel α α)
     [IsMarkovKernel κ] (x : α) :
@@ -299,7 +321,8 @@ theorem cycleOccupation_singleton_self [MeasurableSingletonClass α] (κ : Kerne
   rw [hsum, tsum_eq_zero_add' CompleteLattice.summable, cycleStep_zero]
   simp [cycleStep_succ_singleton_self]
 
-/-- Decomposing `κ.cycleOccupation x` at `{x}` and `{x}ᶜ` splits off the unit mass at `x`. -/
+/-- Decomposing {lean}`κ.cycleOccupation x` at $`\{x\}` and {lean}`({x}ᶜ : Set α)` splits off the
+unit mass at {lean}`x`. -/
 theorem cycleOccupation_eq_dirac_add_restrict_compl [MeasurableSingletonClass α] (κ : Kernel α α)
     [IsMarkovKernel κ] (x : α) :
     κ.cycleOccupation x = Measure.dirac x + (κ.cycleOccupation x).restrict {x}ᶜ := by
@@ -307,8 +330,8 @@ theorem cycleOccupation_eq_dirac_add_restrict_compl [MeasurableSingletonClass α
     (μ := κ.cycleOccupation x)]
   rw [Measure.restrict_singleton, cycleOccupation_singleton_self, one_smul]
 
-/-- Pushing `cycleStep κ x n` forward by one `κ`-step yields the law of `X_{n + 1}` on `{n < T_x⁺}`,
-by the Markov property at the fixed time `n`. -/
+/-- Pushing {lean}`cycleStep κ x n` forward by one {lean}`κ`-step yields the law of $`X_{n + 1}` on
+$`\{n < T_x^+\}`, by the Markov property at the fixed time {lean}`n`. -/
 private theorem comp_cycleStep [MeasurableSingletonClass α] (κ : Kernel α α) [IsMarkovKernel κ]
     (x : α) (n : ℕ) :
     κ ∘ₘ cycleStep κ x n =
@@ -327,8 +350,10 @@ private theorem comp_cycleStep [MeasurableSingletonClass α] (κ : Kernel α α)
     Measure.markovChainLaw_map_eval, pow_one] at heval
   simpa [cycleStep, Function.comp_def, shift_iterate_apply, Nat.add_comm 1 n] using heval.symm
 
-/-- Splitting `{n < T_x⁺}` into `{n + 1 < T_x⁺}` and `{T_x⁺ = n + 1}` decomposes one `κ`-step from
-`cycleStep κ x n` into `cycleStep κ x (n + 1)` plus the return mass at `x`. -/
+/-- Splitting $`\{n < T_x^+\}` into $`\{n + 1 < T_x^+\}` and $`\{T_x^+ = n + 1\}` decomposes one
+{lean}`κ`-step from {lean}`cycleStep κ x n` into {lean}`cycleStep κ x (n + 1)` plus the return mass
+at {lean}`x`.
+-/
 private theorem comp_cycleStep_eq [MeasurableSingletonClass α] (κ : Kernel α α) [IsMarkovKernel κ]
     (x : α) (n : ℕ) :
     κ ∘ₘ cycleStep κ x n =
@@ -369,7 +394,8 @@ private theorem comp_cycleStep_eq [MeasurableSingletonClass α] (κ : Kernel α 
     Measure.restrict_apply_univ]
   rfl
 
-/-- Away from `x`, pushing `cycleStep κ x n` forward by `κ` gives `cycleStep κ x (n + 1)`. -/
+/-- Away from {lean}`x`, pushing {lean}`cycleStep κ x n` forward by {lean}`κ` gives
+{lean}`cycleStep κ x (n + 1)`. -/
 private theorem restrict_compl_singleton_comp_cycleStep [MeasurableSingletonClass α]
     (κ : Kernel α α) [IsMarkovKernel κ] (x : α) (n : ℕ) :
     (κ ∘ₘ cycleStep κ x n).restrict {x}ᶜ = cycleStep κ x (n + 1) := by
@@ -401,9 +427,10 @@ private theorem sum_cycleStep_succ_eq_restrict_compl [MeasurableSingletonClass �
     tsum_eq_zero_add' CompleteLattice.summable, h0]
   simp [hsucc]
 
-/-- **One-step balance for the cycle occupation measure.** Pushing `κ.cycleOccupation x` forward by
-one step of `κ` replaces the initial unit mass at `x` by the return probability `ℙ_x(T_x⁺ ≠ ⊤)` at
-`x`, while preserving the occupation measure on `{x}ᶜ`. -/
+/-- *One-step balance for the cycle occupation measure.* Pushing {lean}`κ.cycleOccupation x` forward
+by one step of {lean}`κ` replaces the initial unit mass at {lean}`x` by the return probability
+$`\mathbb{P}_x(T_x^+ \ne \top)` at {lean}`x`, while preserving the occupation measure on
+{lean}`({x}ᶜ : Set α)`. -/
 theorem comp_cycleOccupation_eq [MeasurableSingletonClass α] (κ : Kernel α α) [IsMarkovKernel κ]
     (x : α) :
     κ ∘ₘ κ.cycleOccupation x =
@@ -440,8 +467,8 @@ theorem comp_cycleOccupation_eq [MeasurableSingletonClass α] (κ : Kernel α α
   rw [tsum_add, ENNReal.tsum_mul_right, ← measure_iUnion hdisj hFm, ← hiUnion,
     ← Measure.sum_apply _ hs, sum_cycleStep_succ_eq_restrict_compl, add_comm]
 
-/-- The cycle occupation measure is superharmonic (`κ ∘ₘ μ ≤ μ`) at every state, recurrent or
-transient. -/
+/-- The cycle occupation measure is superharmonic ({forward_lean}`κ ∘ₘ μ ≤ μ`) at every state,
+recurrent or transient. -/
 theorem comp_cycleOccupation_le [MeasurableSingletonClass α] (κ : Kernel α α) [IsMarkovKernel κ]
     (x : α) :
     κ ∘ₘ κ.cycleOccupation x ≤ κ.cycleOccupation x := by
@@ -451,28 +478,28 @@ theorem comp_cycleOccupation_le [MeasurableSingletonClass α] (κ : Kernel α α
   simp only [smul_apply, smul_eq_mul]
   simpa only [one_mul] using mul_le_mul_of_nonneg_right prob_le_one zero_le
 
-/-- **Invariance of the cycle occupation measure.** Whenever `x` is recurrent under `κ`,
-`κ.cycleOccupation x` is `κ`-invariant. -/
+/-- *Invariance of the cycle occupation measure.* Whenever {lean}`x` is recurrent under {lean}`κ`,
+{lean}`κ.cycleOccupation x` is {lean}`κ`-invariant. -/
 theorem IsRecurrent.invariant_cycleOccupation [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {x : α} (hx : κ.IsRecurrent x) :
     κ.Invariant (κ.cycleOccupation x) := by
   rw [Invariant, comp_cycleOccupation_eq, isRecurrent_iff.mp hx, one_smul,
     ← cycleOccupation_eq_dirac_add_restrict_compl]
 
-/-- If `x` is positive recurrent, `κ.cycleOccupation x` is a finite measure. -/
+/-- If {lean}`x` is positive recurrent, {lean}`κ.cycleOccupation x` is a finite measure. -/
 theorem IsPositiveRecurrent.isFiniteMeasure_cycleOccupation [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {x : α} (hx : κ.IsPositiveRecurrent x) :
     IsFiniteMeasure (κ.cycleOccupation x) :=
   ⟨by rw [cycleOccupation_univ]; exact hx.meanReturnTime_lt_top⟩
 
-/-- If `x` is positive recurrent, `κ.cycleOccupation x` is `κ`-invariant. -/
+/-- If {lean}`x` is positive recurrent, {lean}`κ.cycleOccupation x` is {lean}`κ`-invariant. -/
 theorem IsPositiveRecurrent.invariant_cycleOccupation [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {x : α} (hx : κ.IsPositiveRecurrent x) :
     κ.Invariant (κ.cycleOccupation x) :=
   hx.isRecurrent.invariant_cycleOccupation
 
-/-- If `x` is positive recurrent, normalizing `κ.cycleOccupation x` by `(κ.meanReturnTime x)⁻¹`
-yields a probability measure. -/
+/-- If {lean}`x` is positive recurrent, normalizing {lean}`κ.cycleOccupation x` by
+{lean}`(κ.meanReturnTime x)⁻¹` yields a probability measure. -/
 theorem IsPositiveRecurrent.isProbabilityMeasure_inv_meanReturnTime_smul_cycleOccupation
     [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ] {x : α}
     (hx : κ.IsPositiveRecurrent x) :
@@ -481,23 +508,23 @@ theorem IsPositiveRecurrent.isProbabilityMeasure_inv_meanReturnTime_smul_cycleOc
     rw [smul_apply, cycleOccupation_univ, smul_eq_mul,
       ENNReal.inv_mul_cancel (κ.meanReturnTime_ne_zero x) hx.meanReturnTime_ne_top]⟩
 
-/-- If `x` is positive recurrent, `(κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x` is
-`κ`-invariant. -/
+/-- If {lean}`x` is positive recurrent, {lean}`(κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x` is
+{lean}`κ`-invariant. -/
 theorem IsPositiveRecurrent.invariant_inv_meanReturnTime_smul_cycleOccupation
     [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ] {x : α}
     (hx : κ.IsPositiveRecurrent x) :
     κ.Invariant ((κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x) :=
   hx.invariant_cycleOccupation.smul _
 
-/-- If `x` is recurrent and reaches `y`, the cycle occupation measure at `x` gives positive mass
-to `{y}`. -/
+/-- If {lean}`x` is recurrent and reaches {lean}`y`, the cycle occupation measure at {lean}`x` gives
+positive mass to {lean}`({y} : Set α)`. -/
 theorem IsRecurrent.cycleOccupation_singleton_pos_of_reaches [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {x y : α} (hx : κ.IsRecurrent x) (hxy : κ.Reaches x y) :
     0 < κ.cycleOccupation x {y} :=
   hx.invariant_cycleOccupation.apply_singleton_pos_of_reaches (by simp) hxy
 
-/-- If `x` is recurrent and is reachable from `y`, the cycle occupation measure at `x` assigns
-finite mass to `{y}`. -/
+/-- If {lean}`x` is recurrent and is reachable from {lean}`y`, the cycle occupation measure at
+{lean}`x` assigns finite mass to {lean}`({y} : Set α)`. -/
 theorem IsRecurrent.cycleOccupation_singleton_lt_top_of_reaches [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {x y : α} (hx : κ.IsRecurrent x) (hyx : κ.Reaches y x) :
     κ.cycleOccupation x {y} < ∞ := by
@@ -510,10 +537,10 @@ theorem IsRecurrent.cycleOccupation_singleton_lt_top_of_reaches [MeasurableSingl
   rw [htop, ENNReal.top_mul hn.ne'] at hle
   exact not_top_lt (hle.trans_lt ENNReal.one_lt_top)
 
-/-! ### Minimality of `cycleOccupation` and propagation of positive recurrence -/
+/-! ### Minimality of {forward}`cycleOccupation` and propagation of positive recurrence -/
 
-/-- **Minimality of the cycle occupation measure.** Every subinvariant measure `μ` (`κ ∘ₘ μ ≤ μ`)
-dominates `μ {x} • κ.cycleOccupation x`. -/
+/-- *Minimality of the cycle occupation measure.* Every subinvariant measure {lean}`μ`
+({lean}`κ ∘ₘ μ ≤ μ`) dominates {lean}`μ {x} • κ.cycleOccupation x`. -/
 theorem smul_cycleOccupation_le_of_comp_le [MeasurableSingletonClass α] {κ : Kernel α α}
     [IsMarkovKernel κ] {μ : Measure α} (hμ : κ ∘ₘ μ ≤ μ) (x : α) :
     μ {x} • κ.cycleOccupation x ≤ μ := by
@@ -543,19 +570,21 @@ theorem smul_cycleOccupation_le_of_comp_le [MeasurableSingletonClass α] {κ : K
   simp only [sum_apply, smul_apply, smul_eq_mul] at hN
   exact hN
 
-/-- Every `κ`-invariant measure `μ` dominates `μ {x} • κ.cycleOccupation x`. -/
+/-- Every {lean}`κ`-invariant measure {lean}`μ` dominates {lean}`μ {x} • κ.cycleOccupation x`. -/
 theorem Invariant.smul_cycleOccupation_le [MeasurableSingletonClass α] {κ : Kernel α α}
     [IsMarkovKernel κ] {μ : Measure α} (hμ : κ.Invariant μ) (x : α) :
     μ {x} • κ.cycleOccupation x ≤ μ :=
   smul_cycleOccupation_le_of_comp_le hμ.def.le x
 
-/-- For any `κ`-invariant measure `μ` and state `x`, `μ {x} * κ.meanReturnTime x ≤ μ Set.univ`. -/
+/-- For any {lean}`κ`-invariant measure {lean}`μ` and state {lean}`x`,
+{lean}`μ {x} * κ.meanReturnTime x ≤ μ Set.univ`. -/
 theorem Invariant.apply_singleton_mul_meanReturnTime_le [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {μ : Measure α} (hμ : κ.Invariant μ) (x : α) :
     μ {x} * κ.meanReturnTime x ≤ μ Set.univ := by
   simpa [smul_apply, smul_eq_mul] using (hμ.smul_cycleOccupation_le x) Set.univ
 
-/-- Any finite `κ`-invariant measure assigns mass zero to states that are not positive recurrent. -/
+/-- Any finite {lean}`κ`-invariant measure assigns mass zero to states that are not positive
+recurrent. -/
 theorem Invariant.apply_singleton_eq_zero_of_not_isPositiveRecurrent [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {μ : Measure α} [IsFiniteMeasure μ] (hμ : κ.Invariant μ)
     {x : α} (hx : ¬ κ.IsPositiveRecurrent x) :
@@ -567,7 +596,7 @@ theorem Invariant.apply_singleton_eq_zero_of_not_isPositiveRecurrent [Measurable
   exact (measure_lt_top μ Set.univ).not_ge hle
 
 /-- On a countable state space with measurable singletons, if no state is positive recurrent under
-`κ`, then every finite `κ`-invariant measure vanishes. -/
+{lean}`κ`, then every finite {lean}`κ`-invariant measure vanishes. -/
 theorem Invariant.eq_zero_of_forall_not_isPositiveRecurrent [Countable α]
     [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ] {μ : Measure α}
     [IsFiniteMeasure μ] (hμ : κ.Invariant μ) (h : ∀ x, ¬ κ.IsPositiveRecurrent x) :
@@ -582,16 +611,16 @@ theorem not_invariant_of_forall_not_isPositiveRecurrent [Countable α] [Measurab
     ¬ κ.Invariant π :=
   fun hπ => IsProbabilityMeasure.ne_zero π (hπ.eq_zero_of_forall_not_isPositiveRecurrent h)
 
-/-- If a finite `κ`-invariant measure assigns positive mass to `{x}`, then `x` is positive
-recurrent. -/
+/-- If a finite {lean}`κ`-invariant measure assigns positive mass to $`\{x\}`, then {lean}`x` is
+positive recurrent. -/
 theorem Invariant.isPositiveRecurrent_of_apply_singleton_pos [MeasurableSingletonClass α]
     {κ : Kernel α α} [IsMarkovKernel κ] {μ : Measure α} [IsFiniteMeasure μ] (hμ : κ.Invariant μ)
     {x : α} (hx : 0 < μ {x}) :
     κ.IsPositiveRecurrent x :=
   by_contra fun hnot => hx.ne' (hμ.apply_singleton_eq_zero_of_not_isPositiveRecurrent hnot)
 
-/-- **Positive recurrence is inherited by reachable states.** If `x` is positive recurrent and
-reaches `y`, then `y` is positive recurrent. -/
+/-- *Positive recurrence is inherited by reachable states.* If {lean}`x` is positive recurrent and
+reaches {lean}`y`, then {lean}`y` is positive recurrent. -/
 theorem IsPositiveRecurrent.of_reaches [MeasurableSingletonClass α] {κ : Kernel α α}
     [IsMarkovKernel κ] {x y : α} (hx : κ.IsPositiveRecurrent x) (hxy : κ.Reaches x y) :
     κ.IsPositiveRecurrent y := by
@@ -612,9 +641,9 @@ section Irreducible
 
 variable [MeasurableSingletonClass α]
 
-/-- **Uniqueness of invariant measures up to scaling.** On a counting-measure-irreducible chain, if
-`x` is recurrent and `μ` is a `κ`-invariant measure with `μ {x} ≠ ∞`, then
-`μ = μ {x} • κ.cycleOccupation x`. -/
+/-- *Uniqueness of invariant measures up to scaling.* On a counting-measure-irreducible chain, if
+{lean}`x` is recurrent and {lean}`μ` is a {lean}`κ`-invariant measure with {lean}`μ {x} ≠ ∞`, then
+{lean}`μ = μ {x} • κ.cycleOccupation x`. -/
 theorem Invariant.eq_smul_cycleOccupation {κ : Kernel α α} [IsMarkovKernel κ]
     [IsIrreducible Measure.count κ] {μ : Measure α} (hμ : κ.Invariant μ) {x : α}
     (hx : κ.IsRecurrent x) (hμx : μ {x} ≠ ∞) :
@@ -659,9 +688,9 @@ theorem Invariant.isPositiveRecurrent {κ : Kernel α α} [IsMarkovKernel κ]
     κ.IsPositiveRecurrent x :=
   hπ.isPositiveRecurrent_of_apply_singleton_pos (hπ.apply_singleton_pos x)
 
-/-- **Kac's formula.** For any invariant probability measure `π` of a counting-measure-irreducible
-Markov chain and any state `x`, `π {x} = (κ.meanReturnTime x)⁻¹`. No aperiodicity hypothesis is
-needed. -/
+/-- *Kac's formula.* For any invariant probability measure {lean}`π` of a
+counting-measure-irreducible Markov chain and any state {lean}`x`,
+{lean}`π {x} = (κ.meanReturnTime x)⁻¹`. No aperiodicity hypothesis is needed. -/
 theorem Invariant.apply_singleton_eq_inv_meanReturnTime {κ : Kernel α α} [IsMarkovKernel κ]
     [IsIrreducible Measure.count κ] {π : Measure α} [IsProbabilityMeasure π]
     (hπ : κ.Invariant π) (x : α) :
@@ -674,8 +703,8 @@ theorem Invariant.apply_singleton_eq_inv_meanReturnTime {κ : Kernel α α} [IsM
   exact ENNReal.eq_inv_of_mul_eq_one_left huniv.symm
 
 /-- Every invariant probability measure of a counting-measure-irreducible chain equals the
-normalized cycle occupation measure `(κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x` around any
-state `x`. -/
+normalized cycle occupation measure {lean}`(κ.meanReturnTime x)⁻¹ • κ.cycleOccupation x` around any
+state {lean}`x`. -/
 theorem Invariant.eq_inv_meanReturnTime_smul_cycleOccupation {κ : Kernel α α} [IsMarkovKernel κ]
     [IsIrreducible Measure.count κ] {π : Measure α} [IsProbabilityMeasure π]
     (hπ : κ.Invariant π) (x : α) :
@@ -684,7 +713,7 @@ theorem Invariant.eq_inv_meanReturnTime_smul_cycleOccupation {κ : Kernel α α}
   rw [← hπ.apply_singleton_eq_inv_meanReturnTime x]
   exact hπ.eq_smul_cycleOccupation hx.isRecurrent (measure_ne_top π {x})
 
-/-- **Uniqueness of the invariant probability measure** on a counting-measure-irreducible chain. -/
+/-- *Uniqueness of the invariant probability measure* on a counting-measure-irreducible chain. -/
 theorem invariant_eq_of_isProbabilityMeasure {κ : Kernel α α} [IsMarkovKernel κ]
     [IsIrreducible Measure.count κ] {π π' : Measure α} [IsProbabilityMeasure π]
     [IsProbabilityMeasure π'] (hπ : κ.Invariant π) (hπ' : κ.Invariant π') :
@@ -693,7 +722,7 @@ theorem invariant_eq_of_isProbabilityMeasure {κ : Kernel α α} [IsMarkovKernel
   exact (hπ.eq_inv_meanReturnTime_smul_cycleOccupation x).trans
     (hπ'.eq_inv_meanReturnTime_smul_cycleOccupation x).symm
 
-/-- **Existence of an invariant probability measure via a single positive recurrent state.** -/
+/-- *Existence of an invariant probability measure via a single positive recurrent state.* -/
 theorem exists_invariant_probability_iff_exists_isPositiveRecurrent (κ : Kernel α α)
     [IsMarkovKernel κ] [IsIrreducible Measure.count κ] :
     (∃ π : Measure α, IsProbabilityMeasure π ∧ κ.Invariant π) ↔
@@ -707,7 +736,7 @@ theorem exists_invariant_probability_iff_exists_isPositiveRecurrent (κ : Kernel
       hx.isProbabilityMeasure_inv_meanReturnTime_smul_cycleOccupation,
       hx.invariant_inv_meanReturnTime_smul_cycleOccupation⟩
 
-/-- **Existence of an invariant probability measure via positive recurrence of all states.** For a
+/-- *Existence of an invariant probability measure via positive recurrence of all states.* For a
 nonempty counting-measure-irreducible chain, an invariant probability measure exists if and only if
 every state is positive recurrent. -/
 theorem exists_invariant_probability_iff_forall_isPositiveRecurrent (κ : Kernel α α)
@@ -727,7 +756,7 @@ theorem isPositiveRecurrent_iff_isPositiveRecurrent {κ : Kernel α α} [IsMarko
     κ.IsPositiveRecurrent x ↔ κ.IsPositiveRecurrent y :=
   Communicates.isPositiveRecurrent_iff (isIrreducible_count_iff_forall_communicates.mp ‹_› x y)
 
-/-- **Existence and uniqueness of the invariant probability measure** from a positive recurrent
+/-- *Existence and uniqueness of the invariant probability measure* from a positive recurrent
 state of a counting-measure-irreducible chain. -/
 theorem IsPositiveRecurrent.existsUnique_invariant_probability {κ : Kernel α α} [IsMarkovKernel κ]
     [IsIrreducible Measure.count κ] {x : α} (hx : κ.IsPositiveRecurrent x) :
@@ -758,8 +787,8 @@ theorem isPositiveRecurrent_of_finite [Finite α] [MeasurableSingletonClass α] 
     hx.cycleOccupation_singleton_lt_top_of_reaches
       ((isIrreducible_count_iff_forall_reaches.mp ‹_›) z x)
 
-/-- **Every finite nonempty irreducible Markov chain admits a unique invariant probability
-measure.** -/
+/-- *Every finite nonempty irreducible Markov chain admits a unique invariant probability
+measure.* -/
 theorem existsUnique_invariant_probability [Finite α] [Nonempty α] [MeasurableSingletonClass α]
     (κ : Kernel α α) [IsMarkovKernel κ] [IsIrreducible Measure.count κ] :
     ∃! π : Measure α, IsProbabilityMeasure π ∧ κ.Invariant π := by
@@ -774,8 +803,8 @@ section Deterministic
 
 variable [MeasurableSingletonClass α]
 
-/-- Under `deterministic f hf`, `x` is positive recurrent if and only if `x` is a periodic point of
-`f`. -/
+/-- Under {lean}`deterministic f hf`, {lean}`x` is positive recurrent if and only if {lean}`x` is a
+periodic point of {lean}`f`. -/
 @[simp]
 theorem isPositiveRecurrent_deterministic {f : α → α} (hf : Measurable f) (x : α) :
     (deterministic f hf).IsPositiveRecurrent x ↔ x ∈ Function.periodicPts f := by
@@ -784,10 +813,11 @@ theorem isPositiveRecurrent_deterministic {f : α → α} (hf : Measurable f) (x
   split_ifs with hx <;> simp [hx]
 
 open scoped Classical in
-/-- Under `deterministic f hf`, the cycle occupation measure at `x` sums the point masses
-`Measure.dirac (f^[k] x)` for `k < Function.minimalPeriod f x` along the periodic orbit when `x` is
-periodic under `f`, and sums `Measure.dirac (f^[k] x)` over all times `k : ℕ` (counting
-multiplicity along the forward trajectory `k ↦ f^[k] x`) otherwise. -/
+/-- Under {lean}`deterministic f hf`, the cycle occupation measure at {lean}`x` sums the point
+masses $`\operatorname{dirac}(f^{[k]}(x))` for {forward_lean}`k < Function.minimalPeriod f x` along
+the periodic orbit when {lean}`x` is periodic under {lean}`f`, and sums
+$`\operatorname{dirac}(f^{[k]}(x))` over all times $`k : \mathbb{N}` (counting multiplicity along
+the forward trajectory $`k \mapsto f^k x`) otherwise. -/
 @[simp]
 theorem cycleOccupation_deterministic {f : α → α} (hf : Measurable f) (x : α) :
     (deterministic f hf).cycleOccupation x =
@@ -810,7 +840,8 @@ theorem cycleOccupation_deterministic {f : α → α} (hf : Measurable f) (x : �
     refine (Measure.occupationMeasure_top _ _).trans ?_
     simp [Measure.map_dirac]
 
-/-- Under `const α (Measure.dirac a)`, `x` is positive recurrent if and only if `x = a`. -/
+/-- Under {lean}`const α (Measure.dirac a)`, {lean}`x` is positive recurrent if and only if
+$`x = a`. -/
 @[simp]
 theorem isPositiveRecurrent_const_dirac (a x : α) :
     (const α (Measure.dirac a)).IsPositiveRecurrent x ↔ x = a := by
@@ -818,7 +849,7 @@ theorem isPositiveRecurrent_const_dirac (a x : α) :
   rw [isPositiveRecurrent_iff, meanReturnTime_const_dirac]
   split_ifs with hxa <;> simp [hxa]
 
-/-- Under `const α (Measure.dirac a)`, `x` is recurrent if and only if `x = a`. -/
+/-- Under {lean}`const α (Measure.dirac a)`, {lean}`x` is recurrent if and only if $`x = a`. -/
 @[simp]
 theorem isRecurrent_const_dirac (a x : α) :
     (const α (Measure.dirac a)).IsRecurrent x ↔ x = a := by
@@ -826,7 +857,7 @@ theorem isRecurrent_const_dirac (a x : α) :
     ← isPositiveRecurrent_deterministic measurable_const x,
     ← isPositiveRecurrent_congr (const_dirac_eq_deterministic a), isPositiveRecurrent_const_dirac]
 
-/-- Under `const α (Measure.dirac a)`, `x` is transient if and only if `x ≠ a`. -/
+/-- Under {lean}`const α (Measure.dirac a)`, {lean}`x` is transient if and only if $`x \ne a`. -/
 @[simp]
 theorem isTransient_const_dirac (a x : α) :
     (const α (Measure.dirac a)).IsTransient x ↔ x ≠ a := by

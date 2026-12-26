@@ -10,37 +10,45 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 import Mathlib.LinearAlgebra.Vandermonde
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate moment determinacy on a compact set
 
-Two finite measures on a compact subset of `ι → ℝ` (`ι` finite) that agree on every mixed monomial
-`x ↦ ∏ i, x i ^ n i` are equal.
+Two finite measures on a compact subset of $`\iota \to \mathbb{R}` ($`\iota` finite) that agree on
+every mixed monomial $`x \mapsto \prod_i x_i^{n_i}` are equal.
 
-When the common support is a finite set `Z` of an `RCLike` field, finitely many moments suffice:
-those of order less than `card Z`.
+When the common support is a finite set $`Z` of an {name}`RCLike` field, finitely many moments
+suffice: those of order less than $`\operatorname{card} Z`.
 
-This complements the univariate mechanism in `TauCeti/Probability/Moments/Determinacy.lean`, which
-determines a finite measure on `ℝ` from its polynomial moments under a finite-exponential-moment
-hypothesis. Here the hypothesis is compact support instead, and the conclusion is multivariate,
-with the univariate case on `ℝ` as a corollary. The two are genuinely different routes: that one is
-analytic (the moment generating function is analytic on a strip), this one is
-approximation-theoretic (Stone–Weierstrass).
+This complements the univariate mechanism in
+{module -checked}`TauCeti.Probability.Moments.Determinacy`, which determines a finite measure on
+$`\mathbb{R}` from its polynomial moments under a finite-exponential-moment hypothesis. Here the
+hypothesis is compact support instead, and the conclusion is multivariate, with the univariate case
+on $`\mathbb{R}` as a corollary. The two are genuinely different routes: that one is analytic (the
+moment generating function is analytic on a strip), this one is approximation-theoretic
+(Stone–Weierstrass).
 
-It supplies the determinacy input behind `mixedIID_mixingLaw_unique`, uniqueness of the mixing law
-in de Finetti's representation, where the mixed monomials arise as the finite-dimensional moments
-of a mixture of i.i.d. laws on a compact box.
+It supplies the determinacy input behind
+{name (scope := "TauCeti.Probability.Exchangeability.MixedIID.Mixture")}`TauCeti.mixedIID_mixingLaw_unique`,
+uniqueness of the mixing law in de Finetti's representation, where the mixed monomials arise as the
+finite-dimensional moments of a mixture of i.i.d. laws on a compact box.
 
 ## Main results
 
-* `Measure.ext_of_forall_integral_monomial_eq` — the compact-subtype form.
-* `Measure.ext_of_forall_integral_monomial_eq_of_support` — the ambient form on `ι → ℝ`, for
-  measures supported on a common compact set.
-* `Measure.ext_of_forall_integral_pow_eq_of_support` — the univariate form on `ℝ`: two finite
-  measures supported on a common compact set and with the same moments `∫ xⁿ` are equal.
-* `Measure.ext_of_forall_lt_card_integral_pow_eq_of_support` — on an `RCLike` field, two finite
-  measures carried by a common finite set `Z` agree as soon as their moments `∫ wᵏ` agree for
-  `k < card Z`, by the invertibility of the Vandermonde matrix of the points of `Z`.
+* {forward (full := TauCeti.Measure.ext_of_forall_integral_monomial_eq)}`Measure.ext_of_forall_integral_monomial_eq`
+  — the compact-subtype form.
+* {forward (full := TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support)}`Measure.ext_of_forall_integral_monomial_eq_of_support`
+  — the ambient form on $`\iota \to \mathbb{R}`, for measures supported on a common compact set.
+* {forward (full := TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support)}`Measure.ext_of_forall_integral_pow_eq_of_support`
+  — the univariate form on $`\mathbb{R}`: two finite measures supported on a common compact set and
+  with the same moments $`\int x^n` are equal.
+* {forward (full := TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support)}`Measure.ext_of_forall_lt_card_integral_pow_eq_of_support`
+  — on an {name}`RCLike` field, two finite measures carried by a common finite set $`Z` agree as
+  soon as their moments $`\int w^k` agree for $`k < \operatorname{card} Z`, by the invertibility of
+  the Vandermonde matrix of the points of $`Z`.
 
 ## Scope
 
@@ -59,11 +67,11 @@ namespace TauCeti
 
 variable {ι : Type*} {K : Set (ι → ℝ)}
 
-/-- The `i`-th coordinate, as a continuous function on a subset of `ι → ℝ`. -/
+/-- The {lean}`i`-th coordinate, as a continuous function on a subset of $`\iota \to \mathbb{R}`. -/
 private def coordFun (K : Set (ι → ℝ)) (i : ι) : C(K, ℝ) :=
   ⟨fun x => (x : ι → ℝ) i, (continuous_apply i).comp continuous_subtypeVal⟩
 
-/-- The `i`-th coordinate as a bounded continuous function, using compactness of `K`. -/
+/-- The {lean}`i`-th coordinate as a bounded continuous function, using compactness of {lean}`K`. -/
 private def coordBCF (K : Set (ι → ℝ)) [CompactSpace K] (i : ι) : K →ᵇ ℝ :=
   mkOfCompact (coordFun K i)
 
@@ -73,7 +81,7 @@ private theorem coordBCF_apply [CompactSpace K] (i : ι) (x : K) :
   rfl
 
 /-- Every element of the multiplicative closure of the coordinate functions is a mixed monomial.
-`Submonoid.exists_of_mem_closure_range` supplies the exponent vector; this only transports the
+{name}`Submonoid.exists_of_mem_closure_range` supplies the exponent vector; this only transports the
 resulting equation of bounded continuous functions to its pointwise form. -/
 private theorem exists_monomial_of_mem_closure [Fintype ι] [CompactSpace K] {g : K →ᵇ ℝ}
     (hg : g ∈ Submonoid.closure (Set.range (coordBCF K))) :
@@ -83,13 +91,13 @@ private theorem exists_monomial_of_mem_closure [Fintype ι] [CompactSpace K] {g 
     simp only [_root_.prod_apply, _root_.pow_apply,
       coordBCF_apply]⟩
 
-/-- **Multivariate moment determinacy on a compact set.** Two finite Borel measures on a compact
-subset `K` of `ι → ℝ` that assign the same integral to every mixed monomial
-`x ↦ ∏ i, x i ^ n i` are equal.
+/-- *Multivariate moment determinacy on a compact set.* Two finite Borel measures on a compact
+subset {lean}`K` of $`\iota \to \mathbb{R}` that assign the same integral to every mixed monomial
+$`x \mapsto \prod_i x_i^{n_i}` are equal.
 
 Compactness is what makes the monomials suffice: it bounds the coordinates, so the polynomial
-functions are dense in `C(K, ℝ)` by Stone–Weierstrass. Without it the conclusion fails, as the
-classical lognormal counterexample on `ℝ` shows. -/
+functions are dense in $`C(K, \mathbb{R})` by Stone–Weierstrass. Without it the conclusion fails, as
+the classical lognormal counterexample on $`\mathbb{R}` shows. -/
 theorem Measure.ext_of_forall_integral_monomial_eq [Fintype ι] [CompactSpace K] [MeasurableSpace K]
     [BorelSpace K] {μ ν : Measure K} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hmom : ∀ n : ι → ℕ, ∫ x, ∏ i, (x : ι → ℝ) i ^ n i ∂μ
@@ -105,26 +113,29 @@ theorem Measure.ext_of_forall_integral_monomial_eq [Fintype ι] [CompactSpace K]
   · obtain ⟨n, hn⟩ := exists_monomial_of_mem_closure hg
     simpa only [hn] using hmom n
 
-/-- **Multivariate moment determinacy, ambient form.** Two finite Borel measures on `ι → ℝ`
-that are both supported on a common compact set `K` and assign the same integral to every mixed
-monomial are equal.
+/-- *Multivariate moment determinacy, ambient form.* Two finite Borel measures on
+$`\iota \to \mathbb{R}` that are both supported on a common compact set {lean}`K` and assign the
+same integral to every mixed monomial are equal.
 
-Both support hypotheses are required *by this proof*, which restricts to the compact subtype: that
-route establishes only `μ.restrict K = ν.restrict K`, and each support hypothesis is what identifies
-one restriction with the original measure.
+Both support hypotheses are required _by this proof_, which restricts to the compact subtype: that
+route establishes only {lean}`μ.restrict K = ν.restrict K`, and each support hypothesis is what
+identifies one restriction with the original measure.
 
-`hν` cannot simply be dropped. Classically, a compactly supported finite measure is
-moment-determinate among all finite measures *whose moments exist*. But `hmom` is stated with
-Bochner integrals, and `MeasureTheory.integral_undef` makes `∫ f ∂ν = 0` when `f` is not
-`ν`-integrable, so `hmom` asserts nothing where `ν`'s moments diverge. Taking `μ` a Dirac mass and
-`ν` a Cauchy measure satisfies every hypothesis with `hν` deleted, since each side of `hmom` is `0`
-for `n ≠ 0` — on the left because `0 ^ n = 0`, on the right because the integral is undefined. So
-`hν` is what forces `ν`'s moments to exist at all.
+{lean}`hν` cannot simply be dropped. Classically, a compactly supported finite measure is
+moment-determinate among all finite measures _whose moments exist_. But {lean}`hmom` is stated with
+Bochner integrals, and {name}`MeasureTheory.integral_undef` makes $`\int f \, d\nu = 0` when $`f` is
+not {lean}`ν`-integrable, so {lean}`hmom` asserts nothing where {lean}`ν`'s moments diverge. Taking
+{lean}`μ` a Dirac mass and {lean}`ν` a Cauchy measure satisfies every hypothesis with {lean}`hν`
+deleted, since each side of {lean}`hmom` is $`0` for $`n \ne 0` — on the left because $`0^n = 0`, on
+the right because the integral is undefined. So {lean}`hν` is what forces {lean}`ν`'s moments to
+exist at all.
 
-The strengthening that *is* available replaces `hν` by moment-integrability of `ν`, which compact
-support implies: with genuine moments, a Markov bound on `x i ^ (2 * m)` confines `ν` to the same
-box. That strengthening is not formalised here; the callers in this library, such as
-`Measure.ext_of_bind_infinitePi_eq`, already have both measures on a common compact box. -/
+The strengthening that _is_ available replaces {lean}`hν` by moment-integrability of {lean}`ν`,
+which compact support implies: with genuine moments, a Markov bound on $`x i^{2 \cdot m}` confines
+{lean}`ν` to the same box. That strengthening is not formalised here; the callers in this library,
+such as
+{name (scope := "TauCeti.MeasureTheory.Measure.Mixture.Injective")}`TauCeti.Measure.ext_of_bind_infinitePi_eq`,
+already have both measures on a common compact box. -/
 theorem Measure.ext_of_forall_integral_monomial_eq_of_support [Fintype ι] (hK : IsCompact K)
     {μ ν : Measure (ι → ℝ)} [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : μ Kᶜ = 0) (hν : ν Kᶜ = 0)
     (hmom : ∀ n : ι → ℕ, ∫ x, ∏ i, x i ^ n i ∂μ = ∫ x, ∏ i, x i ^ n i ∂ν) :
@@ -152,11 +163,12 @@ theorem Measure.ext_of_forall_integral_monomial_eq_of_support [Fintype ι] (hK :
     (Measure.ext_of_forall_integral_monomial_eq hmom')
   rwa [map_comap_subtypeVal hKm, map_comap_subtypeVal hKm, hμr, hνr] at hmap
 
-/-- **Univariate moment determinacy on a compact set.** Two finite Borel measures on `ℝ` that are
-both supported on a common compact set `K` and have the same moments `∫ xⁿ` are equal.
+/-- *Univariate moment determinacy on a compact set.* Two finite Borel measures on $`\mathbb{R}`
+that are both supported on a common compact set {lean}`K` and have the same moments $`\int x^n` are
+equal.
 
-Neither support hypothesis can be dropped: the moments are Bochner integrals, which are `0` for
-non-integrable integrands, so the Dirac mass at `0` and the standard Cauchy measure have the same
+Neither support hypothesis can be dropped: the moments are Bochner integrals, which are $`0` for
+non-integrable integrands, so the Dirac mass at $`0` and the standard Cauchy measure have the same
 moments. -/
 theorem Measure.ext_of_forall_integral_pow_eq_of_support {K : Set ℝ} (hK : IsCompact K)
     {μ ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : μ Kᶜ = 0) (hν : ν Kᶜ = 0)
@@ -175,8 +187,8 @@ theorem Measure.ext_of_forall_integral_pow_eq_of_support {K : Set ℝ} (hK : IsC
       simpa [e] using hmom (n ())
   simpa using congrArg (Measure.map e.symm) key
 
-/-- Two finite measures on `𝕜` carried by a finite set `Z` agree as soon as their moments
-`∫ wᵏ` agree for `k < card Z`. -/
+/-- Two finite measures on {lean}`𝕜` carried by a finite set {lean}`Z` agree as soon as their
+moments $`\int w^k` agree for $`k < \operatorname{card} Z`. -/
 theorem Measure.ext_of_forall_lt_card_integral_pow_eq_of_support {𝕜 : Type*} [RCLike 𝕜]
     {μ ν : Measure 𝕜} [IsFiniteMeasure μ] [IsFiniteMeasure ν] (Z : Finset 𝕜) (hμ : μ (↑Z)ᶜ = 0)
     (hν : ν (↑Z)ᶜ = 0) (h : ∀ k < Z.card, ∫ w, w ^ k ∂μ = ∫ w, w ^ k ∂ν) : μ = ν := by

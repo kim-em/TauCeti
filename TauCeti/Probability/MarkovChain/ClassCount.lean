@@ -11,62 +11,75 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Data.Nat.Choose.Multinomial
 import TauCeti.Probability.Distributions.Multinomial.Poisson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class counts and the output theorem along a Poisson clock
 
-Let `mark : S → S → C` sort the steps of a path into finitely many classes: step `k` of `ω` has
-class `mark (ω k) (ω (k + 1))`. The number of steps of class `c` among the steps `a, …, b - 1` is
-`classCount mark ω a b c`.
+Let $`\operatorname{mark} : S \to S \to C` sort the steps of a path into finitely many classes: step
+$`k` of $`\omega` has class $`\operatorname{mark}(\omega(k), \omega(k + 1))`. The number of steps of
+class $`c` among the steps $`a, \ldots, b - 1` is
+$`\operatorname{classCount}(\operatorname{mark}, \omega, a, b, c)`.
 
-Under the reversed output condition `IsReversedOutput π K mark p`, the discrete output theorem
-gives the mass of the paths of the chain started from a finite measure `π` with prescribed classes
-of the first steps and a prescribed state after them. Grouping consecutive steps into blocks of
-fixed lengths `D i`, the paths with class counts `d i` in the blocks and state `x` at the end of
-the last block have mass `(∏ i, Nat.multinomial univ (d i) * ∏ c, p c ^ d i c) * π {x}`
-(`markovChainLaw_classCount_eq`). For a probability measure `π`, the class counts in the blocks
-are thus independent multinomial vectors, independent of the state at the end.
+Under the reversed output condition
+$`\operatorname{IsReversedOutput}(\pi, K, \operatorname{mark}, p)`, the discrete output theorem
+gives the mass of the paths of the chain started from a finite measure $`\pi` with prescribed
+classes of the first steps and a prescribed state after them. Grouping consecutive steps into blocks
+of fixed lengths $`D(i)`, the paths with class counts $`d(i)` in the blocks and state $`x` at the
+end of the last block have mass
+$`\left(\prod_i \operatorname{multinomial}(\operatorname{univ}, d(i)) \cdot \prod_c p(c)^{d(i, c)}\right) \cdot \pi(\{x\})`
+({forward (full := TauCeti.Probability.markovChainLaw_classCount_eq)}`markovChainLaw_classCount_eq`).
+For a probability measure $`\pi`, the class counts in the blocks are thus independent multinomial
+vectors, independent of the state at the end.
 
-The continuous-time chain along a grid of `m` consecutive intervals of lengths `s i` is the chain
-run at the ticks of an independent Poisson clock of rate `r`: the numbers of ticks in the
-intervals are independent Poisson counts with means `r * s i`, and the steps in interval `i` are
-those with index in `[M 0 + ⋯ + M (i - 1), M 0 + ⋯ + M i)`. Allocating a Poisson number of steps
-among the classes with multinomial weights gives independent Poisson counts, so the paths with
-prescribed class counts `d i c` in the intervals and state `x` at the end of the grid, after the
-last step of the last interval, have mass `(∏ i, ∏ c, Po(p c * (r * s i)) {d i c}) * π {x}`
-(`prod_pi_poisson_classCount_eq`). For a probability measure `π`, the class counts in the
-intervals are thus independent Poisson variables with means `p c * (r * s i)`, independent of the
-final state. Whenever the departures of a queue satisfy the reversed output condition, the
-departure counts on a finite grid are thus independent Poisson counts, independent of the final
-state: Burke's theorem at the level of finite-dimensional laws.
+The continuous-time chain along a grid of $`m` consecutive intervals of lengths $`s(i)` is the chain
+run at the ticks of an independent Poisson clock of rate $`r`: the numbers of ticks in the intervals
+are independent Poisson counts with means $`r \cdot s(i)`, and the steps in interval $`i` are those
+with index in $`[M 0 + \cdots + M (i - 1), M 0 + \cdots + M i)`. Allocating a Poisson number of
+steps among the classes with multinomial weights gives independent Poisson counts, so the paths with
+prescribed class counts $`d(i, c)` in the intervals and state $`x` at the end of the grid, after the
+last step of the last interval, have mass
+$`\left(\prod_i \prod_c \operatorname{Po}(p(c) \cdot (r \cdot s(i)))(\{d(i, c)\})\right) \cdot \pi(\{x\})`
+({forward (full := TauCeti.Probability.prod_pi_poisson_classCount_eq)}`prod_pi_poisson_classCount_eq`).
+For a probability measure $`\pi`, the class counts in the intervals are thus independent Poisson
+variables with means $`p(c) \cdot (r \cdot s(i))`, independent of the final state. Whenever the
+departures of a queue satisfy the reversed output condition, the departure counts on a finite grid
+are thus independent Poisson counts, independent of the final state: Burke's theorem at the level of
+finite-dimensional laws.
 
 The ticks of the clock include the self-loop steps of the uniformized chain, and every tick has a
-class, so the class counts in an interval add up to its total number of ticks (`sum_classCount`).
+class, so the class counts in an interval add up to its total number of ticks
+({forward (full := TauCeti.Probability.sum_classCount)}`sum_classCount`).
 
 ## Main definitions
 
-* `TauCeti.Probability.classCount mark ω a b c`: the number of `k ∈ [a, b)` with
-  `mark (ω k) (ω (k + 1)) = c`.
+* $`\operatorname{classCount}(\operatorname{mark}, \omega, a, b, c)`: the number of $`k \in [a, b)`
+  with $`\operatorname{mark}(\omega(k), \omega(k + 1)) = c`.
 
 ## Main statements
 
-* `TauCeti.Probability.markovChainLaw_classCount_eq`: under the reversed output condition, the
-  paths with class counts `d i` in consecutive blocks of lengths `D i = ∑ c, d i c` and state `x`
-  at the end have mass `(∏ i, Nat.multinomial univ (d i) * ∏ c, p c ^ d i c) * π {x}`.
-* `TauCeti.Probability.prod_pi_poisson_classCount_eq`: **the output theorem along a Poisson
-  clock**. The paths and clocks with class counts `d i c` in the intervals of the grid and state
-  `x` at the end have mass `(∏ i, ∏ c, Po(p c * (r * s i)) {d i c}) * π {x}`.
-* `TauCeti.Probability.map_prod_pi_poisson_classCount`: the same as an identity of measures: the
-  class counts and the final state have the image measure
-  `(Measure.pi fun i ↦ Measure.pi fun c ↦ Po(…)).prod π`.
-* `TauCeti.Probability.prod_pi_poisson_classCount_single_class_eq`: the paths and clocks with counts
-  `n i` of a single class `c` in the intervals and state `x` at the end have mass
-  `(∏ i, Po(p c * (r * s i)) {n i}) * π {x}`; for a probability measure `π` these counts are
-  independent Poisson counts, independent of the final state.
+* {forward}`TauCeti.Probability.markovChainLaw_classCount_eq`: under the reversed output condition,
+  the paths with class counts $`d(i)` in consecutive blocks of lengths $`D(i) = \sum_c d(i, c)` and
+  state $`x` at the end have mass
+  $`\left(\prod_i \operatorname{multinomial}(\operatorname{univ}, d(i)) \cdot \prod_c p(c)^{d(i, c)}\right) \cdot \pi(\{x\})`.
+* {forward}`TauCeti.Probability.prod_pi_poisson_classCount_eq`: *the output theorem along a Poisson
+  clock*. The paths and clocks with class counts $`d(i, c)` in the intervals of the grid and state
+  $`x` at the end have mass
+  $`\left(\prod_i \prod_c \operatorname{Po}(p(c) \cdot (r \cdot s(i)))(\{d(i, c)\})\right) \cdot \pi(\{x\})`.
+* {forward}`TauCeti.Probability.map_prod_pi_poisson_classCount`: the same as an identity of
+  measures: the class counts and the final state have the image measure
+  $`\left(\bigotimes_i \bigotimes_c \operatorname{Po}(\ldots)\right) \otimes \pi`.
+* {forward}`TauCeti.Probability.prod_pi_poisson_classCount_single_class_eq`: the paths and clocks
+  with counts $`n(i)` of a single class $`c` in the intervals and state $`x` at the end have mass
+  $`\left(\prod_i \operatorname{Po}(p(c) \cdot (r \cdot s(i)))(\{n(i)\})\right) \cdot \pi(\{x\})`;
+  for a probability measure $`\pi` these counts are independent Poisson counts, independent of the
+  final state.
 
 ## References
 
-* F. P. Kelly, *Reversibility and Stochastic Networks*, Wiley, 1979: Theorem 2.1, p. 34 (Burke's
+* F. P. Kelly, _Reversibility and Stochastic Networks_, Wiley, 1979: Theorem 2.1, p. 34 (Burke's
   theorem), Corollary 2.6, p. 52, and Section 3.2, pp. 65–70, for the output theorems.
 -/
 
@@ -84,44 +97,47 @@ section ClassCount
 
 variable [DecidableEq C]
 
-/-- The number of steps of class `c` among the steps `a, a + 1, …, b - 1` of the path `ω`: the
-`k ∈ [a, b)` with `mark (ω k) (ω (k + 1)) = c`. -/
+/-- The number of steps of class {lean}`c` among the steps $`a, a + 1, \ldots, b - 1` of the path
+{lean}`ω`: the $`k \in [a, b)` with $`\operatorname{mark}(\omega(k), \omega(k + 1)) = c`. -/
 def classCount (mark : S → S → C) (ω : ℕ → S) (a b : ℕ) (c : C) : ℕ :=
   #{k ∈ Ico a b | mark (ω k) (ω (k + 1)) = c}
 
-/-- The defining formula of `classCount`. -/
+/-- The defining formula of {name}`classCount`. -/
 theorem classCount_def (mark : S → S → C) (ω : ℕ → S) (a b : ℕ) (c : C) :
     classCount mark ω a b c = #{k ∈ Ico a b | mark (ω k) (ω (k + 1)) = c} :=
   (rfl)
 
-/-- An empty interval `[a, b)`, with `b ≤ a`, holds no steps. -/
+/-- An empty interval $`[a, b)`, with $`b \le a`, holds no steps. -/
 @[simp]
 theorem classCount_eq_zero_of_le (mark : S → S → C) (ω : ℕ → S) {a b : ℕ} (h : b ≤ a) (c : C) :
     classCount mark ω a b c = 0 := by
   rw [classCount_def, Ico_eq_empty_of_le h, filter_empty, card_empty]
 
-/-- The single step `a` is counted in its own class only. -/
+/-- The single step {lean}`a` is counted in its own class only. -/
 @[simp]
 theorem classCount_add_one (mark : S → S → C) (ω : ℕ → S) (a : ℕ) (c : C) :
     classCount mark ω a (a + 1) c = if mark (ω a) (ω (a + 1)) = c then 1 else 0 := by
   rw [classCount_def, Nat.Ico_succ_singleton, filter_singleton]
   split_ifs <;> rfl
 
-/-- The counts over adjacent intervals `[a, b)` and `[b, e)` add up to the count over `[a, e)`. -/
+/-- The counts over adjacent intervals $`[a, b)` and $`[b, e)` add up to the count over $`[a, e)`.
+-/
 theorem classCount_add_classCount (mark : S → S → C) (ω : ℕ → S) {a b e : ℕ} (hab : a ≤ b)
     (hbe : b ≤ e) (c : C) :
     classCount mark ω a b c + classCount mark ω b e c = classCount mark ω a e c := by
   simp only [classCount_def, card_filter]
   exact sum_Ico_consecutive _ hab hbe
 
-/-- Every step has exactly one class, so the class counts over `[a, b)` add up to `b - a`. -/
+/-- Every step has exactly one class, so the class counts over $`[a, b)` add up to $`b - a`. -/
 @[simp]
 theorem sum_classCount [Fintype C] (mark : S → S → C) (ω : ℕ → S) (a b : ℕ) :
     ∑ c, classCount mark ω a b c = b - a := by
   simp only [classCount_def]
   rw [← card_eq_sum_card_fiberwise fun k _ ↦ mem_univ (mark (ω k) (ω (k + 1))), Nat.card_Ico]
 
-/-- The class counts over `[a, a + n)` are counts over the `n` steps `a + j`, `j : Fin n`. -/
+/-- The class counts over $`[a, a + n)` are counts over the {lean}`n` steps $`a + j`, $`j` in
+{lean}`Fin n`.
+-/
 theorem classCount_add_eq_card (mark : S → S → C) (ω : ℕ → S) (a n : ℕ) (c : C) :
     classCount mark ω a (a + n) c =
       #{j : Fin n | mark (ω (a + j)) (ω (a + j + 1)) = c} := by
@@ -135,12 +151,13 @@ variable [DecidableEq C] [Fintype C]
 variable [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S]
   {π : Measure S} {K : Kernel S S} [IsMarkovKernel K] {mark : S → S → C}
 
-/-- **Class counts in consecutive blocks.** Under the reversed output condition, split the steps
-of the chain into consecutive blocks of lengths `D 0, …, D (m - 1)`, block `i` holding the steps
-with index in `[∑ l < i, D l, ∑ l ≤ i, D l)`. If `∑ c, d i c = D i` for every `i`, the paths with
-`d i c` steps of class `c` in block `i` for all `i, c` and state `x` at the end of the last block
-have mass `(∏ i, Nat.multinomial univ (d i) * ∏ c, p c ^ d i c) * π {x}`. For a probability
-measure `π` and a probability vector `p`, the class counts in the blocks are independent
+/-- *Class counts in consecutive blocks.* Under the reversed output condition, split the steps of
+the chain into consecutive blocks of lengths $`D 0, \ldots, D (m - 1)`, block $`i` holding the steps
+with index in $`[\sum_{l < i} D(l), \sum_{l \le i} D(l))`. If $`\sum_c d(i, c) = D(i)` for every
+$`i`, the paths with $`d(i, c)` steps of class $`c` in block $`i` for all $`i, c` and state
+{lean}`x` at the end of the last block have mass
+{lean}`(∏ i, Nat.multinomial univ (d i) * ∏ c, p c ^ d i c) * π {x}`. For a probability measure
+{lean}`π` and a probability vector {lean}`p`, the class counts in the blocks are independent
 multinomial vectors, independent of the final state. -/
 theorem markovChainLaw_classCount_eq {p : C → ℝ≥0∞} (h : IsReversedOutput π K mark p) {m : ℕ}
     (D : Fin m → ℕ) (d : Fin m → C → ℕ) (hd : ∀ i, ∑ c, d i c = D i) (x : S) :
@@ -158,16 +175,17 @@ theorem markovChainLaw_classCount_eq {p : C → ℝ≥0∞} (h : IsReversedOutpu
       classCount_add_eq_card, val_finSigmaFinEquiv_eq_sum_filter, filter_gt_eq_Iio]
   rw [hset, markovChainLaw_marks_mem_eq h, sum_filter_card_filter_finSigmaFinEquiv_prod_eq D d hd]
 
-/-- **The output theorem along a Poisson clock.** Let `π` be a finite measure satisfying the
-reversed output condition for the Markov kernel `K` with class weights `p`. Run the chain started
-from `π` at the ticks of an independent Poisson clock of rate `r`, observed on `m` consecutive
-intervals of lengths `s 0, …, s (m - 1)`: the numbers `M i` of ticks in the intervals are
-independent Poisson counts with means `r * s i`, and interval `i` holds the steps with index in
-`[∑ l < i, M l, ∑ l ≤ i, M l)`. Then the paths and clocks such that interval `i` holds exactly
-`d i c` steps of class `c`, for all `i` and `c`, and such that the state `ω (∑ i, M i)` after the
-last step of the grid is `x`, have mass `(∏ i, ∏ c, Po(p c * (r * s i)) {d i c}) * π {x}`. For a
-probability measure `π`, the class counts in the intervals are independent Poisson variables with
-means `p c * (r * s i)`, independent of the final state. -/
+/-- *The output theorem along a Poisson clock.* Let {lean}`π` be a finite measure satisfying the
+reversed output condition for the Markov kernel {lean}`K` with class weights {lean}`p`. Run the
+chain started from {lean}`π` at the ticks of an independent Poisson clock of rate {lean}`r`,
+observed on {lean}`m` consecutive intervals of lengths $`s 0, \ldots, s (m - 1)`: the numbers
+$`M(i)` of ticks in the intervals are independent Poisson counts with means $`r \cdot s(i)`, and
+interval $`i` holds the steps with index in $`[\sum_{l < i} M(l), \sum_{l \le i} M(l))`. Then the
+paths and clocks such that interval $`i` holds exactly $`d(i, c)` steps of class $`c`, for all $`i`
+and $`c`, and such that the state $`\omega(\sum_i M(i))` after the last step of the grid is
+{lean}`x`, have mass {lean}`(∏ i, ∏ c, Po(p c * (r * s i)) {d i c}) * π {x}`. For a probability
+measure {lean}`π`, the class counts in the intervals are independent Poisson variables with means
+$`p(c) \cdot (r \cdot s(i))`, independent of the final state. -/
 theorem prod_pi_poisson_classCount_eq [IsFiniteMeasure π] {p : C → ℝ≥0}
     (h : IsReversedOutput π K mark fun c ↦ p c) (r : ℝ≥0) {m : ℕ} (s : Fin m → ℝ≥0)
     (d : Fin m → C → ℕ) (x : S) :
@@ -221,7 +239,7 @@ theorem prod_pi_poisson_classCount_eq [IsFiniteMeasure π] {p : C → ℝ≥0}
   exact prod_congr rfl fun i _ ↦ by rw [mul_comm, key i]
 
 omit [Fintype C] in
-/-- The class counts over `[a, b)` depend measurably on the path. -/
+/-- The class counts over $`[a, b)` depend measurably on the path. -/
 theorem measurable_classCount (mark : S → S → C) (a b : ℕ) (c : C) :
     Measurable fun ω : ℕ → S ↦ classCount mark ω a b c := by
   simp only [classCount_def, card_filter]
@@ -242,11 +260,11 @@ theorem measurable_classCounts_final {m : ℕ} (mark : S → S → C) :
   exact (measurable_pi_iff.2 fun i ↦ measurable_pi_iff.2 fun c ↦
     measurable_classCount mark _ _ c).prodMk (measurable_pi_apply _)
 
-/-- **The output theorem along a Poisson clock, as an identity of laws.** Under the hypotheses of
-`TauCeti.Probability.prod_pi_poisson_classCount_eq`, the image measure of the class counts in the
-intervals of the grid and of the state at the end is the product of the Poisson laws with means
-`p c * (r * s i)` and of `π`; for a probability measure `π`, it is the joint law of these
-independent counts and of the final state. -/
+/-- *The output theorem along a Poisson clock, as an identity of laws.* Under the hypotheses of
+{name}`TauCeti.Probability.prod_pi_poisson_classCount_eq`, the image measure of the class counts in
+the intervals of the grid and of the state at the end is the product of the Poisson laws with means
+$`p(c) \cdot (r \cdot s(i))` and of {lean}`π`; for a probability measure {lean}`π`, it is the joint
+law of these independent counts and of the final state. -/
 theorem map_prod_pi_poisson_classCount [IsFiniteMeasure π] {p : C → ℝ≥0}
     (h : IsReversedOutput π K mark fun c ↦ p c) (r : ℝ≥0) {m : ℕ} (s : Fin m → ℝ≥0) :
     ((markovChainLaw π K).prod (Measure.pi fun i ↦ poissonMeasure (r * s i))).map
@@ -265,12 +283,12 @@ theorem map_prod_pi_poisson_classCount [IsFiniteMeasure π] {p : C → ℝ≥0}
   simp [funext_iff]
 
 omit [Fintype C] in
-/-- **Counts of a single class along a Poisson clock.** Under the hypotheses of
-`TauCeti.Probability.prod_pi_poisson_classCount_eq`, the paths and clocks such that interval `i`
-holds exactly `n i` steps of class `c` for every `i`, and such that the state at the end of the
-grid is `x`, have mass `(∏ i, Po(p c * (r * s i)) {n i}) * π {x}`. For a probability measure `π`
-and the class `c` of departures from a queue, these are independent Poisson departure counts,
-independent of the final state. -/
+/-- *Counts of a single class along a Poisson clock.* Under the hypotheses of
+{name}`TauCeti.Probability.prod_pi_poisson_classCount_eq`, the paths and clocks such that interval
+$`i` holds exactly $`n(i)` steps of class {lean}`c` for every $`i`, and such that the state at the
+end of the grid is {lean}`x`, have mass {lean}`(∏ i, Po(p c * (r * s i)) {n i}) * π {x}`. For a
+probability measure {lean}`π` and the class {lean}`c` of departures from a queue, these are
+independent Poisson departure counts, independent of the final state. -/
 theorem prod_pi_poisson_classCount_single_class_eq [Finite C] [IsFiniteMeasure π] {p : C → ℝ≥0}
     (h : IsReversedOutput π K mark fun c ↦ p c) (r : ℝ≥0) {m : ℕ} (s : Fin m → ℝ≥0) (c : C)
     (n : Fin m → ℕ) (x : S) :

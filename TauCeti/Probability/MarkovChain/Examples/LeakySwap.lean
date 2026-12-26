@@ -7,40 +7,54 @@ module
 
 public import Mathlib.Probability.Distributions.Bernoulli
 public import TauCeti.Probability.MarkovChain.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A transient state leaking into a closed two-cycle
 
-`leakySwapChain p` is the Markov kernel on `Fin 3` that stays at `0` with probability `p`,
-moves from `0` to `1` with probability `1 - p`, and alternates deterministically between `1`
-and `2`. For `p < 1` it has a transient communicating class that is not closed next to a
-closed positive recurrent class, so it separates the notions of the class decomposition of a
-finite chain: not every communicating class is closed, and the chain leaves the open class for
-good.
+{forward_lean (ns := TauCeti.Probability)}`leakySwapChain p` is the Markov kernel on {lean}`Fin 3`
+that stays at $`0` with probability $`p`, moves from $`0` to $`1` with probability $`1 - p`, and
+alternates deterministically between $`1` and $`2`. For $`p < 1` it has a transient communicating
+class that is not closed next to a closed positive recurrent class, so it separates the notions of
+the class decomposition of a finite chain: not every communicating class is closed, and the chain
+leaves the open class for good.
 
-* Only `0` reaches `0`, the states `1` and `2` reach exactly `1` and `2`, and `0` reaches `1`
-  and `2` exactly when `p ≠ 1` (`leakySwapChain_reaches_zero_iff`,
-  `leakySwapChain_reaches_iff_of_ne_zero`, `leakySwapChain_zero_reaches_iff`).
-* Hence the communicating classes are `{0}` and `{1, 2}` for every `p`
-  (`leakySwapChain_communicatingClass_zero`, `leakySwapChain_communicatingClass_of_ne_zero`).
-* The two-cycle `{1, 2}` is closed, while `{0}` is closed exactly when `p = 1`
-  (`leakySwapChain_isClosedSet_communicatingClass_iff`). So for `p < 1` the class `{0}` is a
-  communicating class that is not closed, and the union of the closed classes is `{1, 2}`
-  (`leakySwapChain_setOf_isClosedSet_communicatingClass`).
-* The states `1` and `2` have mean return time `2` (`leakySwapChain_meanReturnTime_of_ne_zero`),
-  and `0` is transient exactly when `p ≠ 1` (`leakySwapChain_isTransient_iff`), with mean return
-  time `1` for `p = 1` and `∞` otherwise (`leakySwapChain_meanReturnTime_zero`). A state is
-  positive recurrent exactly when it is not transient (`leakySwapChain_isPositiveRecurrent_iff`).
-* For `p ≠ 1`, from every initial measure the chain enters `{1, 2}` almost surely
-  (`ae_hittingAfter_zero_ne_top_leakySwapChain`), as it must enter the union of the closed
-  communicating classes of a finite chain.
+* Only $`0` reaches $`0`, the states $`1` and $`2` reach exactly $`1` and $`2`, and $`0` reaches
+  $`1` and $`2` exactly when $`p \ne 1`
+  ({forward (full := TauCeti.Probability.leakySwapChain_reaches_zero_iff)}`leakySwapChain_reaches_zero_iff`,
+  {forward (full := TauCeti.Probability.leakySwapChain_reaches_iff_of_ne_zero)}`leakySwapChain_reaches_iff_of_ne_zero`,
+  {forward (full := TauCeti.Probability.leakySwapChain_zero_reaches_iff)}`leakySwapChain_zero_reaches_iff`).
+* Hence the communicating classes are {lean}`({0} : Set (Fin 3))` and {lean}`({1, 2} : Set (Fin 3))`
+  for every $`p`
+  ({forward (full := TauCeti.Probability.leakySwapChain_communicatingClass_zero)}`leakySwapChain_communicatingClass_zero`,
+  {forward (full := TauCeti.Probability.leakySwapChain_communicatingClass_of_ne_zero)}`leakySwapChain_communicatingClass_of_ne_zero`).
+* The two-cycle {lean}`({1, 2} : Set (Fin 3))` is closed, while {lean}`({0} : Set (Fin 3))` is
+  closed exactly when $`p = 1`
+  ({forward (full := TauCeti.Probability.leakySwapChain_isClosedSet_communicatingClass_iff)}`leakySwapChain_isClosedSet_communicatingClass_iff`).
+  So for $`p < 1` the class {lean}`({0} : Set (Fin 3))` is a communicating class that is not closed,
+  and the union of the closed classes is {lean}`({1, 2} : Set (Fin 3))`
+  ({forward (full := TauCeti.Probability.leakySwapChain_setOf_isClosedSet_communicatingClass)}`leakySwapChain_setOf_isClosedSet_communicatingClass`).
+* The states $`1` and $`2` have mean return time $`2`
+  ({forward (full := TauCeti.Probability.leakySwapChain_meanReturnTime_of_ne_zero)}`leakySwapChain_meanReturnTime_of_ne_zero`),
+  and $`0` is transient exactly when $`p \ne 1`
+  ({forward (full := TauCeti.Probability.leakySwapChain_isTransient_iff)}`leakySwapChain_isTransient_iff`),
+  with mean return time $`1` for $`p = 1` and $`\infty` otherwise
+  ({forward (full := TauCeti.Probability.leakySwapChain_meanReturnTime_zero)}`leakySwapChain_meanReturnTime_zero`).
+  A state is positive recurrent exactly when it is not transient
+  ({forward (full := TauCeti.Probability.leakySwapChain_isPositiveRecurrent_iff)}`leakySwapChain_isPositiveRecurrent_iff`).
+* For $`p \ne 1`, from every initial measure the chain enters {lean}`({1, 2} : Set (Fin 3))` almost
+  surely
+  ({forward (full := TauCeti.Probability.ae_hittingAfter_zero_ne_top_leakySwapChain)}`ae_hittingAfter_zero_ne_top_leakySwapChain`),
+  as it must enter the union of the closed communicating classes of a finite chain.
 
-For `p = 1` the state `0` is absorbing, both classes are closed and every state is positive
-recurrent, which is why the statements about `0` exclude this value.
+For $`p = 1` the state $`0` is absorbing, both classes are closed and every state is positive
+recurrent, which is why the statements about $`0` exclude this value.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.2 (class structure),
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.2 (class structure),
   §1.5 (Theorem 1.5.4: recurrence and transience are class properties; Theorems 1.5.5 and 1.5.6:
   recurrent classes are closed and finite closed classes are recurrent) and §1.7 (positive
   recurrence and mean return times).
@@ -57,18 +71,18 @@ namespace TauCeti.Probability
 
 variable (p : unitInterval)
 
-/-- The Markov kernel on `Fin 3` that stays at `0` with probability `p` and otherwise moves to
-`1`, and alternates deterministically between `1` and `2`. -/
+/-- The Markov kernel on {lean}`Fin 3` that stays at $`0` with probability {lean}`p` and otherwise
+moves to $`1`, and alternates deterministically between $`1` and $`2`. -/
 def leakySwapChain : Kernel (Fin 3) (Fin 3) :=
   Kernel.ofFunOfCountable ![bernoulliMeasure 0 1 p, Measure.dirac 2, Measure.dirac 1]
 
-/-- From `0` the chain stays with probability `p` and moves to `1` otherwise. -/
+/-- From $`0` the chain stays with probability {lean}`p` and moves to $`1` otherwise. -/
 @[simp] theorem leakySwapChain_apply_zero : leakySwapChain p 0 = bernoulliMeasure 0 1 p := (rfl)
 
-/-- From `1` the chain moves to `2`. -/
+/-- From $`1` the chain moves to $`2`. -/
 @[simp] theorem leakySwapChain_apply_one : leakySwapChain p 1 = Measure.dirac 2 := (rfl)
 
-/-- From `2` the chain moves to `1`. -/
+/-- From $`2` the chain moves to $`1`. -/
 @[simp] theorem leakySwapChain_apply_two : leakySwapChain p 2 = Measure.dirac 1 := (rfl)
 
 instance : IsMarkovKernel (leakySwapChain p) :=
@@ -76,19 +90,21 @@ instance : IsMarkovKernel (leakySwapChain p) :=
     leakySwapChain_apply_zero, leakySwapChain_apply_one, leakySwapChain_apply_two] <;>
     infer_instance⟩
 
-/-- The two-cycle `{1, 2}` is closed: from either of its states the chain stays in it. -/
+/-- The two-cycle {lean}`({1, 2} : Set (Fin 3))` is closed: from either of its states the chain
+stays in it. -/
 @[simp]
 theorem leakySwapChain_isClosedSet_one_two : (leakySwapChain p).IsClosedSet {1, 2} := by
   rw [Kernel.isClosedSet_iff_forall_apply_eq_one (Set.toFinite _).measurableSet]
   rintro x (rfl | rfl) <;> simp
 
-/-- The singleton `{0}` is closed exactly when `0` is absorbing, that is when `p = 1`. -/
+/-- The singleton {lean}`({0} : Set (Fin 3))` is closed exactly when $`0` is absorbing, that is when
+$`p = 1`. -/
 @[simp]
 theorem leakySwapChain_isClosedSet_zero_iff : (leakySwapChain p).IsClosedSet {0} ↔ p = 1 := by
   rw [Kernel.isClosedSet_iff_forall_apply_eq_one (measurableSet_singleton 0)]
   simp [← NNReal.coe_eq_one]
 
-/-- Only `0` reaches `0`: no state of the closed two-cycle leads back to it. -/
+/-- Only $`0` reaches $`0`: no state of the closed two-cycle leads back to it. -/
 @[simp]
 theorem leakySwapChain_reaches_zero_iff {x : Fin 3} :
     (leakySwapChain p).Reaches x 0 ↔ x = 0 := by
@@ -98,7 +114,7 @@ theorem leakySwapChain_reaches_zero_iff {x : Fin 3} :
   simpa using (leakySwapChain_isClosedSet_one_two p).mem_of_reaches
     (Set.toFinite _).measurableSet hx' h
 
-/-- The states `1` and `2` reach exactly the states `1` and `2`. -/
+/-- The states $`1` and $`2` reach exactly the states $`1` and $`2`. -/
 @[simp]
 theorem leakySwapChain_reaches_iff_of_ne_zero {x y : Fin 3} (hx : x ≠ 0) :
     (leakySwapChain p).Reaches x y ↔ y ≠ 0 := by
@@ -107,8 +123,8 @@ theorem leakySwapChain_reaches_iff_of_ne_zero {x y : Fin 3} (hx : x ≠ 0) :
   have h21 : (leakySwapChain p).Reaches 2 1 := Kernel.reaches_of_pos (by simp)
   fin_cases x <;> fin_cases y <;> simp_all
 
-/-- The state `0` reaches the two-cycle exactly when it is not absorbing, that is when
-`p ≠ 1`. -/
+/-- The state $`0` reaches the two-cycle exactly when it is not absorbing, that is when
+$`p \ne 1`. -/
 @[simp]
 theorem leakySwapChain_zero_reaches_iff {y : Fin 3} :
     (leakySwapChain p).Reaches 0 y ↔ y = 0 ∨ p ≠ 1 := by
@@ -126,7 +142,8 @@ theorem leakySwapChain_zero_reaches_iff {y : Fin 3} :
     · exact Kernel.Reaches.refl 0
     · exact h01.trans ((leakySwapChain_reaches_iff_of_ne_zero p one_ne_zero).2 hy)
 
-/-- The communicating class of `0` is `{0}`, whatever the value of `p`. -/
+/-- The communicating class of $`0` is {lean}`({0} : Set (Fin 3))`, whatever the value of {lean}`p`.
+-/
 @[simp]
 theorem leakySwapChain_communicatingClass_zero :
     (leakySwapChain p).communicatingClass 0 = {0} := by
@@ -135,7 +152,7 @@ theorem leakySwapChain_communicatingClass_zero :
     leakySwapChain_reaches_zero_iff, Set.mem_singleton_iff]
   exact ⟨And.right, fun hy => ⟨by subst hy; exact Kernel.Reaches.refl 0, hy⟩⟩
 
-/-- The communicating class of `1` and of `2` is the two-cycle `{1, 2}`. -/
+/-- The communicating class of $`1` and of $`2` is the two-cycle {lean}`({1, 2} : Set (Fin 3))`. -/
 @[simp]
 theorem leakySwapChain_communicatingClass_of_ne_zero {x : Fin 3} (hx : x ≠ 0) :
     (leakySwapChain p).communicatingClass x = {1, 2} := by
@@ -149,8 +166,9 @@ theorem leakySwapChain_communicatingClass_of_ne_zero {x : Fin 3} (hx : x ≠ 0) 
     have hy0 : y ≠ 0 := by rintro rfl; simp at hy
     exact ⟨hy0, (leakySwapChain_reaches_iff_of_ne_zero p hy0).2 hx⟩
 
-/-- The communicating class of a state is closed unless the state is `0` and `p ≠ 1`. In
-particular, for `p < 1` the class `{0}` is a communicating class that is not closed. -/
+/-- The communicating class of a state is closed unless the state is $`0` and $`p \ne 1`. In
+particular, for $`p < 1` the class {lean}`({0} : Set (Fin 3))` is a communicating class that is not
+closed. -/
 @[simp]
 theorem leakySwapChain_isClosedSet_communicatingClass_iff {x : Fin 3} :
     (leakySwapChain p).IsClosedSet ((leakySwapChain p).communicatingClass x) ↔
@@ -159,7 +177,8 @@ theorem leakySwapChain_isClosedSet_communicatingClass_iff {x : Fin 3} :
   · simp
   · simp [hx]
 
-/-- For `p ≠ 1` the union of the closed communicating classes is the two-cycle `{1, 2}`. -/
+/-- For $`p \ne 1` the union of the closed communicating classes is the two-cycle
+{lean}`({1, 2} : Set (Fin 3))`. -/
 theorem leakySwapChain_setOf_isClosedSet_communicatingClass (hp : p ≠ 1) :
     {x | (leakySwapChain p).IsClosedSet ((leakySwapChain p).communicatingClass x)} =
       {1, 2} := by
@@ -168,15 +187,15 @@ theorem leakySwapChain_setOf_isClosedSet_communicatingClass (hp : p ≠ 1) :
     or_false]
   fin_cases x <;> simp
 
-/-- **Entrance into the closed class.** For `p ≠ 1`, from every initial measure the chain
-enters the two-cycle `{1, 2}` almost surely; entrance at time zero is included. -/
+/-- *Entrance into the closed class.* For $`p \ne 1`, from every initial measure the chain enters
+the two-cycle {lean}`({1, 2} : Set (Fin 3))` almost surely; entrance at time zero is included. -/
 theorem ae_hittingAfter_zero_ne_top_leakySwapChain (hp : p ≠ 1) (ν : Measure (Fin 3)) :
     ∀ᵐ ω ∂markovChainLaw ν (leakySwapChain p),
       Function.hittingAfter ω {1, 2} 0 ≠ ⊤ := by
   simpa only [leakySwapChain_setOf_isClosedSet_communicatingClass p hp] using
     (leakySwapChain p).ae_hittingAfter_isClosedSet_communicatingClass_ne_top ν
 
-/-- The states `1` and `2` of the two-cycle have mean return time `2`. -/
+/-- The states $`1` and $`2` of the two-cycle have mean return time $`2`. -/
 @[simp]
 theorem leakySwapChain_meanReturnTime_of_ne_zero {x : Fin 3} (hx : x ≠ 0) :
     (leakySwapChain p).meanReturnTime x = 2 := by
@@ -207,7 +226,7 @@ theorem leakySwapChain_meanReturnTime_of_ne_zero {x : Fin 3} (hx : x ≠ 0) :
     Kernel.meanReturnTime_congr hdet, Kernel.meanReturnTime_deterministic]
   simp [Function.mk_mem_periodicPts two_pos hper, hmin]
 
-/-- The state `0` is transient exactly when `p ≠ 1`, and the states `1` and `2` are never
+/-- The state $`0` is transient exactly when $`p \ne 1`, and the states $`1` and $`2` are never
 transient. -/
 @[simp]
 theorem leakySwapChain_isTransient_iff {x : Fin 3} :
@@ -229,7 +248,7 @@ theorem leakySwapChain_isTransient_iff {x : Fin 3} :
     rw [leakySwapChain_meanReturnTime_of_ne_zero p hx]
     exact ENNReal.ofNat_ne_top
 
-/-- The mean return time of `0` is `1` when `0` is absorbing, that is when `p = 1`, and infinite
+/-- The mean return time of $`0` is $`1` when $`0` is absorbing, that is when $`p = 1`, and infinite
 otherwise. -/
 @[simp]
 theorem leakySwapChain_meanReturnTime_zero :
@@ -239,8 +258,8 @@ theorem leakySwapChain_meanReturnTime_zero :
     exact Kernel.meanReturnTime_eq_one_of_apply_singleton_self (by simp)
   · exact ((leakySwapChain_isTransient_iff p).2 ⟨rfl, hp⟩).meanReturnTime_eq_top
 
-/-- A state is positive recurrent exactly when it is not transient: always for `1` and `2`,
-and for `0` exactly when `p = 1`. -/
+/-- A state is positive recurrent exactly when it is not transient: always for $`1` and $`2`,
+and for $`0` exactly when $`p = 1`. -/
 @[simp]
 theorem leakySwapChain_isPositiveRecurrent_iff {x : Fin 3} :
     (leakySwapChain p).IsPositiveRecurrent x ↔ x ≠ 0 ∨ p = 1 := by

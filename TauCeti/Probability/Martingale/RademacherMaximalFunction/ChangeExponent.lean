@@ -11,47 +11,52 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.MeasureTheory.Constructions.UnitInterval.BinaryDigit
 import TauCeti.Probability.Martingale.Transform.Maximal.Extrapolation
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the exponent of the RMF property
 
-A bound for the Rademacher maximal function `R_N f` (`TauCeti.rademacherMaximalFunction`) at one
-exponent gives a bound at every other exponent, with a factor depending only on the two exponents:
-if `‖R_N u‖_q ≤ C ‖u_N‖_q` for all martingales `u` on a filtration, with `1 ≤ q < ∞`, then for
-every `1 < p < ∞` and every martingale `f` on the same filtration
+A bound for the Rademacher maximal function $`R_N f` ({name}`TauCeti.rademacherMaximalFunction`) at
+one exponent gives a bound at every other exponent, with a factor depending only on the two
+exponents: if $`\|R_N u\|_q \le C \|u_N\|_q` for all martingales $`u` on a filtration, with
+$`1 \le q < \infty`, then for every $`1 < p < \infty` and every martingale $`f` on the same
+filtration
 
-`‖R_N f‖_p ≤ 113 p (1 + p / q) p' C ‖f_N‖_p`, where `p' = p / (p - 1)`.
+$`\|R_N f\|_p \le 113 p (1 + p / q) p' C \|f_N\|_p`, where $`p' = p / (p - 1)`.
 
 In particular this holds for the RMF property itself, tested on finite probability spaces
-(`TauCeti.RMFBound.change_exponent`), and for its version tested on binary models
-(`TauCeti.BinaryRMFBound.change_exponent`). So the best constants at two exponents in `(1, ∞)`
-are comparable, uniformly over all spaces with the RMF property.
+({forward}`TauCeti.RMFBound.change_exponent`), and for its version tested on binary models
+({forward}`TauCeti.BinaryRMFBound.change_exponent`). So the best constants at two exponents in
+$`(1, \infty)` are comparable, uniformly over all spaces with the RMF property.
 
-The proof realizes `R_N` as the norm of a martingale transform with deterministic coefficients
-and applies the extrapolation theorem for maximal martingale transforms,
-`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le`. Write `B` for the
-closed unit ball of `ℓ²(Fin (N + 1); 𝕜)`. The column map sends a family `x : Fin (N + 1) → X`
-to the bounded function on `B` whose value at `a` is the vector of signed sums
-`ε ↦ ∑ k, εₖ aₖ xₖ`, in the `L²` space of the uniform measure on the sign cube. Its norm in the
-Banach space `ℓ^∞(B; L²)` is the Rademacher maximal norm of `x`
-(`TauCeti.rademacherMaximalNorm`). The coefficient at time `j` sends `y ∈ X` to the column of the
-family that is `0` before time `j` and `y` from time `j` on. Its transform of a martingale `u`
-is, at time `N`, the column of `(u₀, …, u_N)`, whose norm is `R_N u`. The weak-type hypothesis
-of the extrapolation theorem is the bound at exponent `q`, and the coefficients are bounded by
-`C`, as the constant martingales show. Doob's inequality then compares the running maximum with
-the terminal value, at the cost of `p'`.
+The proof realizes $`R_N` as the norm of a martingale transform with deterministic coefficients and
+applies the extrapolation theorem for maximal martingale transforms,
+{name}`TauCeti.MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_le`. Write $`B` for
+the closed unit ball of $`\ell^2(\operatorname{Fin}(N + 1); \Bbbk)`. The column map sends a family
+$`x \colon \operatorname{Fin}(N + 1) \to X` to the bounded function on $`B` whose value at $`a` is
+the vector of signed sums $`\varepsilon \mapsto \sum_k \varepsilon_k a_k x_k`, in the $`L^2` space
+of the uniform measure on the sign cube. Its norm in the Banach space $`\ell^\infty(B; L^2)` is the
+Rademacher maximal norm of $`x` ({name}`TauCeti.rademacherMaximalNorm`). The coefficient at time
+$`j` sends $`y \in X` to the column of the family that is $`0` before time $`j` and $`y` from time
+$`j` on. Its transform of a martingale $`u` is, at time $`N`, the column of $`(u_0, \ldots, u_N)`,
+whose norm is $`R_N u`. The weak-type hypothesis of the extrapolation theorem is the bound at
+exponent $`q`, and the coefficients are bounded by $`C`, as the constant martingales show. Doob's
+inequality then compares the running maximum with the terminal value, at the cost of $`p'`.
 
 ## Main results
 
-* `TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_martingale`: the change of exponent on
-  a fixed filtration of a finite measure space.
-* `TauCeti.RMFBound.change_exponent`, `TauCeti.BinaryRMFBound.change_exponent`: the change of
-  exponent for the RMF property tested on finite probability spaces and on binary models.
+* {forward}`TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_martingale`: the change of
+  exponent on a fixed filtration of a finite measure space.
+* {forward}`TauCeti.RMFBound.change_exponent`, {forward}`TauCeti.BinaryRMFBound.change_exponent`:
+  the change of exponent for the RMF property tested on finite probability spaces and on binary
+  models.
 
 ## References
 
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, §3.5 (extrapolation of martingale transforms) and §3.6.b.
 -/
 
@@ -72,15 +77,15 @@ section Column
 /-! ### The column map -/
 
 variable (𝕜 X) in
-/-- The bounded functions on the closed unit ball `B` of `ℓ²(Fin (N + 1); 𝕜)` with values in
-`ℓ²` of the sign cube. -/
+/-- The bounded functions on the closed unit ball $`B` of
+$`\ell^2(\operatorname{Fin}(N + 1); \Bbbk)` with values in $`\mathcal{l}^2` of the sign cube. -/
 private abbrev ColumnLp (N : ℕ) : Type _ :=
   lp (fun _ : {a : Fin (N + 1) → 𝕜 // ∑ i, ‖a i‖ ^ 2 ≤ 1} ↦
     PiLp 2 fun _ : Fin (N + 1) → ℤˣ ↦ X) ∞
 
 variable (𝕜 X) in
-/-- The Banach space `ℓ^∞(B; L²)` of `TauCeti.ColumnLp`, as a type with its own instances, so that
-its norm and its real-linear structure are found without unfolding `lp`. -/
+/-- The Banach space $`\ell^\infty(B; L^2)` of {name}`TauCeti.ColumnLp`, as a type with its own
+instances, so that its norm and its real-linear structure are found without unfolding {name}`lp`. -/
 private def ColumnSpace (N : ℕ) : Type _ := ColumnLp 𝕜 X N
 
 private instance (N : ℕ) : NormedAddCommGroup (ColumnSpace 𝕜 X N) :=
@@ -89,8 +94,9 @@ private instance (N : ℕ) : NormedAddCommGroup (ColumnSpace 𝕜 X N) :=
 private instance (N : ℕ) : NormedSpace ℝ (ColumnSpace 𝕜 X N) :=
   inferInstanceAs (NormedSpace ℝ (ColumnLp 𝕜 X N))
 
-/-- The value of the column of `x` at the coefficient vector `a`: the signed sums
-`∑ k, εₖ aₖ xₖ`, normalized so that the `ℓ²` norm over the sign cube is a quadratic mean. -/
+/-- The value of the column of {lean}`x` at the coefficient vector {lean}`a`: the signed sums
+$`\sum_k \varepsilon_k a_k x_k`, normalized so that the $`\mathcal{l}^2` norm over the sign cube is
+a quadratic mean. -/
 private def columnFun (N : ℕ) (x : Fin (N + 1) → X)
     (a : {a : Fin (N + 1) → 𝕜 // ∑ i, ‖a i‖ ^ 2 ≤ 1}) : PiLp 2 fun _ : Fin (N + 1) → ℤˣ ↦ X :=
   (2 ^ Fintype.card (Fin (N + 1)) : ℝ) ^ (-(1 / (2 : ℝ))) •
@@ -103,8 +109,9 @@ private theorem norm_columnFun (N : ℕ) (x : Fin (N + 1) → X)
     Real.norm_of_nonneg (by positivity), ENNReal.ofReal_ofNat]
 
 variable (𝕜 X) in
-/-- The column map, sending `x` to the bounded function `a ↦ (ε ↦ ∑ k, εₖ aₖ xₖ)` on the closed
-unit ball of `ℓ²(Fin (N + 1); 𝕜)`, as a real-linear map into `TauCeti.ColumnLp`. -/
+/-- The column map, sending $`x` to the bounded function
+$`a \mapsto (\varepsilon \mapsto \sum_k \varepsilon_k a_k x_k)` on the closed unit ball of
+$`\ell^2(\operatorname{Fin}(N + 1); \Bbbk)`, as a real-linear map into {name}`TauCeti.ColumnLp`. -/
 private def columnLpₗ (N : ℕ) : (Fin (N + 1) → X) →ₗ[ℝ] ColumnLp 𝕜 X N where
   toFun x := ⟨columnFun N x, memℓp_infty_iff.2 ⟨rademacherMaximalNorm 𝕜 x,
     Set.forall_mem_range.2 fun a ↦ (norm_columnFun N x a).trans_le
@@ -120,16 +127,17 @@ private def columnLpₗ (N : ℕ) : (Fin (N + 1) → X) →ₗ[ℝ] ColumnLp �
     simp [columnFun, smul_sum, smul_comm r]
 
 variable (𝕜 X) in
-/-- The column map as a real-linear map into `TauCeti.ColumnSpace`. -/
+/-- The column map as a real-linear map into {name}`TauCeti.ColumnSpace`. -/
 private def columnₗ (N : ℕ) : (Fin (N + 1) → X) →ₗ[ℝ] ColumnSpace 𝕜 X N := columnLpₗ 𝕜 X N
 
-/-- The norm of the column of `x` is the Rademacher maximal norm of `x`. -/
+/-- The norm of the column of {lean}`x` is the Rademacher maximal norm of {lean}`x`. -/
 private theorem norm_columnₗ (N : ℕ) (x : Fin (N + 1) → X) :
     ‖columnₗ 𝕜 X N x‖ = rademacherMaximalNorm 𝕜 x := by
   rw [rademacherMaximalNorm_def]
   exact (lp.norm_eq_ciSup (columnLpₗ 𝕜 X N x)).trans (iSup_congr fun a ↦ norm_columnFun N x a)
 
-/-- The family that is `0` before time `j` and `y` from time `j` on, as a linear map of `y`. -/
+/-- The family that is $`0` before time {lean}`j` and $`y` from time {lean}`j` on, as a linear map
+of $`y`. -/
 private def stepₗ (N : ℕ) (j : ℤ) : X →ₗ[ℝ] Fin (N + 1) → X :=
   LinearMap.pi fun k ↦ if j ≤ (k : ℤ) then LinearMap.id else 0
 
@@ -139,8 +147,8 @@ private theorem stepₗ_apply (N : ℕ) (j : ℤ) (y : X) :
   simp only [stepₗ, LinearMap.pi_apply]
   split_ifs <;> simp
 
-/-- The coefficient at time `j`: `y` is sent to the column of the family that is `0` before time
-`j` and `y` from time `j` on. -/
+/-- The coefficient at time {lean}`j`: $`y` is sent to the column of the family that is $`0` before
+time {lean}`j` and $`y` from time {lean}`j` on. -/
 private def columnStep (N : ℕ) (j : ℤ) : X →L[ℝ] ColumnSpace 𝕜 X N :=
   LinearMap.mkContinuous ((columnₗ 𝕜 X N).comp (stepₗ N j)) (N + 1) fun y ↦ by
     rw [LinearMap.comp_apply, norm_columnₗ, stepₗ_apply]
@@ -176,7 +184,7 @@ private theorem norm_columnStep_le (N : ℕ) (j : ℤ) (y : X) :
 
 end Column
 
-/-- The enorm of the column of `x` is the Rademacher maximal norm of `x`. -/
+/-- The enorm of the column of {lean}`x` is the Rademacher maximal norm of {lean}`x`. -/
 private theorem enorm_columnₗ (N : ℕ) (x : Fin (N + 1) → X) :
     ‖columnₗ 𝕜 X N x‖ₑ = ENNReal.ofReal (rademacherMaximalNorm 𝕜 x) := by
   rw [← ofReal_norm, norm_columnₗ]
@@ -186,8 +194,9 @@ section ChangeExponent
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
   {F : Filtration ℕ m}
 
-/-- If the bound at exponent `q` holds for all martingales on `F`, the Rademacher maximal norm
-of `N + 1` copies of a vector is at most `C` times its norm, as the constant martingales show. -/
+/-- If the bound at exponent {lean}`q` holds for all martingales on {lean}`F`, the Rademacher
+maximal norm of $`N + 1` copies of a vector is at most {lean}`C` times its norm, as the constant
+martingales show. -/
 private theorem rademacherMaximalNorm_const_le [NeZero μ] {N : ℕ} {q : ℝ} (hq : 0 < q) {C : ℝ≥0}
     (h : ∀ u : ℕ → Ω → X, Martingale u F μ →
       eLpNorm (rademacherMaximalFunction 𝕜 u N) (.ofReal q) μ ≤ C * eLpNorm (u N) (.ofReal q) μ)
@@ -211,8 +220,9 @@ private theorem rademacherMaximalNorm_const_le [NeZero μ] {N : ℕ} {q : ℝ} (
   exact h''
 
 omit [IsFiniteMeasure μ] in
-/-- The transform by the column coefficients over a window `(a, b]` of a sequence vanishing up to
-time `a` and constant from time `b` on is the column of its values at times `0, …, N`. -/
+/-- The transform by the column coefficients over a window $`(a, b]` of a sequence vanishing up to
+time {lean}`a` and constant from time {lean}`b` on is the column of its values at times
+$`0, \ldots, N`. -/
 private theorem enorm_sum_columnStep (N : ℕ) {a b : ℤ} (hab : a ≤ b) {u : ℤ → Ω → X}
     (hua : ∀ j ≤ a, u j = 0) (hub : ∀ j, b ≤ j → u j = u b) (ω : Ω) :
     ‖∑ j ∈ Ioc a b, (columnStep N j (u j ω - u (j - 1) ω) : ColumnSpace 𝕜 X N)‖ₑ =
@@ -228,10 +238,10 @@ private theorem enorm_sum_columnStep (N : ℕ) {a b : ℤ} (hab : a ≤ b) {u : 
     · rw [min_eq_left hkb, max_eq_right hka.le]
     · rw [min_eq_right hkb, max_eq_right hab, hub _ hkb]
 
-/-- **The weak-type hypothesis of the extrapolation theorem.** If the bound at exponent `q ≥ 1`
-holds for all martingales on `F`, then the transforms by the column coefficients of the test
-martingales of the extrapolation theorem, on the filtration `j ↦ F j.toNat`, are bounded from
-`H^q` to `L^{q, ∞}` with constant `C`. -/
+/-- *The weak-type hypothesis of the extrapolation theorem.* If the bound at exponent $`q \ge 1`
+holds for all martingales on {lean}`F`, then the transforms by the column coefficients of the test
+martingales of the extrapolation theorem, on the filtration {lean}`fun j : ℤ ↦ F j.toNat`, are
+bounded from $`H^q` to $`L^{q, \infty}` with constant {lean}`C`. -/
 private theorem eLorentzNorm_sum_columnStep_le [CompleteSpace X] {N : ℕ} {q : ℝ} (hq : 1 ≤ q)
     {C : ℝ≥0}
     (h : ∀ u : ℕ → Ω → X, Martingale u F μ →
@@ -276,8 +286,8 @@ private theorem eLorentzNorm_sum_columnStep_le [CompleteSpace X] {N : ℕ} {q : 
           exact eNorm_le_runningMax le_rfl
 
 omit [IsFiniteMeasure μ] in
-/-- The transform by the column coefficients of a martingale `f`, stopped at `N` and read along
-`Int.toNat`, is at time `N` the column of `(f₀, …, f_N)`. -/
+/-- The transform by the column coefficients of a martingale {lean}`f`, stopped at {lean}`N` and
+read along {name}`Int.toNat`, is at time {lean}`N` the column of $`(f_0, \ldots, f_N)`. -/
 private theorem enorm_martingaleTransform_columnStep (N : ℕ) (f : ℕ → Ω → X) (ω : Ω) :
     ‖martingaleTransform (fun _ ↦ columnStep (𝕜 := 𝕜) N 0)
       (fun j _ ↦ columnStep (𝕜 := 𝕜) N j) 0 (fun j ↦ f (min j.toNat N)) N ω‖ₑ =
@@ -293,10 +303,11 @@ private theorem enorm_martingaleTransform_columnStep (N : ℕ) (f : ℕ → Ω �
     add_sub_cancel]
   simp [Nat.le_of_lt_succ k.isLt]
 
-/-- **Changing the exponent of a Rademacher maximal function bound.** Let `F` be a filtration of a
-finite measure and `N` a horizon. If for some `1 ≤ q < ∞` every martingale `u` on `F`
-satisfies `‖R_N u‖_q ≤ C ‖u_N‖_q`, then for every `1 < p < ∞` every martingale `f` on `F`
-satisfies `‖R_N f‖_p ≤ 113 p (1 + p / q) p' C ‖f_N‖_p`, where `p' = p / (p - 1)`. -/
+/-- *Changing the exponent of a Rademacher maximal function bound.* Let {lean}`F` be a filtration of
+a finite measure and {lean}`N` a horizon. If for some $`1 \le q < \infty` every martingale $`u` on
+{lean}`F` satisfies $`\|R_N u\|_q \le C \|u_N\|_q`, then for every $`1 < p < \infty` every
+martingale {lean}`f` on {lean}`F` satisfies $`\|R_N f\|_p \le 113 p (1 + p / q) p' C \|f_N\|_p`,
+where $`p' = p / (p - 1)`. -/
 theorem eLpNorm_rademacherMaximalFunction_le_of_forall_martingale [CompleteSpace X] {N : ℕ}
     {q : ℝ} (hq : 1 ≤ q) {C : ℝ≥0}
     (h : ∀ u : ℕ → Ω → X, Martingale u F μ →
@@ -351,10 +362,10 @@ end ChangeExponent
 
 section RMF
 
-/-- **Changing the exponent of the RMF property.** If a Banach space `X` has the RMF property
-(`TauCeti.RMFBound`) with exponent `1 ≤ q < ∞` and constant `C`, then for every `1 < p < ∞` it has
-the RMF property with exponent `p` and constant `113 p (1 + p / q) p' C`, where
-`p' = p / (p - 1)`. -/
+/-- *Changing the exponent of the RMF property.* If a Banach space {lean}`X` has the RMF property
+({name}`TauCeti.RMFBound`) with exponent $`1 \le q < \infty` and constant {lean}`C`, then for every
+$`1 < p < \infty` it has the RMF property with exponent {lean}`p` and constant
+$`113\, p\, (1 + p / q)\, p'\, C`, where $`p' = p / (p - 1)`. -/
 theorem RMFBound.change_exponent [CompleteSpace X] {q : ℝ} {C : ℝ≥0} (h : RMFBound 𝕜 X q C)
     (hq : 1 ≤ q) {p : ℝ} (hp : 1 < p) :
     RMFBound 𝕜 X p ((113 * p * (1 + p / q) * (p / (p - 1))).toNNReal * C) := by
@@ -364,14 +375,14 @@ theorem RMFBound.change_exponent [CompleteSpace X] {q : ℝ} {C : ℝ≥0} (h : 
     (fun u hu ↦ h.eLpNorm_le hu N) hf hp).trans_eq ?_
   rw [ENNReal.coe_mul, ENNReal.ofNNReal_toNNReal]
 
-/-- **Changing the exponent of the RMF bound on binary models.** If a Banach space `X` satisfies
-the RMF bound on binary models (`TauCeti.BinaryRMFBound`) with exponent `1 ≤ q < ∞` and constant
-`C`, then for every `1 < p < ∞` it satisfies it with exponent `p` and constant
-`113 p (1 + p / q) p' C`, where `p' = p / (p - 1)`.
+/-- *Changing the exponent of the RMF bound on binary models.* If a Banach space {lean}`X` satisfies
+the RMF bound on binary models ({name}`TauCeti.BinaryRMFBound`) with exponent $`1 \le q < \infty`
+and constant {lean}`C`, then for every $`1 < p < \infty` it satisfies it with exponent {lean}`p` and
+constant $`113\, p\, (1 + p / q)\, p'\, C`, where $`p' = p / (p - 1)`.
 
 Both bounds are tested on the full binary generations of martingales for the dyadic filtration of
-the unit interval (`TauCeti.binaryRMFBound_iff_interval`), which form a martingale for a single
-filtration. -/
+the unit interval ({name}`TauCeti.binaryRMFBound_iff_interval`), which form a martingale for a
+single filtration. -/
 theorem BinaryRMFBound.change_exponent {q : ℝ} {C : ℝ≥0}
     (h : BinaryRMFBound 𝕜 X q C) (hq : 1 ≤ q) {p : ℝ} (hp : 1 < p) :
     BinaryRMFBound 𝕜 X p ((113 * p * (1 + p / q) * (p / (p - 1))).toNNReal * C) := by

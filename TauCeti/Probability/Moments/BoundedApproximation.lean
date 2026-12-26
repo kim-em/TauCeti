@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.Lp.Norm
 
 import TauCeti.Probability.Moments.CenteredTruncation
 
+set_option doc.verso true
+
 /-!
 # Bounded approximation preserving the first two moments
 
@@ -32,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A centered law with unit second absolute moment admits bounded, centered, unit second
 moment approximations obtained by measurable maps of the original variable. The errors
-converge to zero in mean square. The `MemLp` hypothesis includes almost-everywhere strong
+converge to zero in mean square. The {name}`MemLp` hypothesis includes almost-everywhere strong
 measurability of the identity. -/
 theorem exists_bounded_centered_unitSecondMoment_approx
     (h₂ : MemLp (id : E → E) 2 μ) (hmean : ∫ x, x ∂μ = 0)

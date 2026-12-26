@@ -16,6 +16,9 @@ import Mathlib.Probability.Moments.MGFAnalytic
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of moment-generating functions
@@ -28,17 +31,17 @@ Hölder's inequality. These shape properties control solutions of exponential-mo
 
 We also prove continuity on closed intervals of exponential integrability, so that under a
 probability measure a negative exponential moment makes the cumulant-generating function tend to
-`0` at `0⁻`, and identify the right derivative at zero with the mean. The latter requires only a
+$`0` at $`0^-`, and identify the right derivative at zero with the mean. The latter requires only a
 positive exponential moment, so it applies when zero is a boundary point of the integrability
 domain. Under a nonzero measure, the cumulant-generating function of an almost surely positive
 variable has positive derivative at every interior point of the integrability domain.
 
 Two further results concern derivatives on this domain.
 
-* `TauCeti.monotoneOn_deriv_cgf` gives monotonicity of the derivative of the cumulant
+* {forward}`TauCeti.monotoneOn_deriv_cgf` gives monotonicity of the derivative of the cumulant
   generating function, by the second derivative formula for the tilted variance.
-* `Filter.Frequently.integrable_of_le_deriv_mgf` recovers integrability of the variable from
-  a lower bound on the derivative of the moment-generating function along a sequence of
+* {forward}`Filter.Frequently.integrable_of_le_deriv_mgf` recovers integrability of the variable
+  from a lower bound on the derivative of the moment-generating function along a sequence of
   positive rates in its integrability domain tending to zero.
 -/
 
@@ -83,7 +86,7 @@ theorem strictConvexOn_mgf (hX : ¬ X =ᵐ[μ] 0) :
   exact hlt
 
 /-- The cumulant-generating function is convex on the domain of exponential integrability. This is
-Hölder's inequality `M(a s + b t) ≤ M(s)^a M(t)^b` for the moment-generating function `M`. No
+Hölder's inequality $`M(a s + b t) \le M(s)^a M(t)^b` for the moment-generating function $`M`. No
 finiteness assumption on the measure is needed. -/
 theorem convexOn_cgf : ConvexOn ℝ (integrableExpSet X μ) (cgf X μ) := by
   refine ⟨convex_integrableExpSet, fun s hs t ht a b ha hb hab ↦ ?_⟩
@@ -192,9 +195,9 @@ theorem continuousOn_mgf_Icc {a b : ℝ}
   · filter_upwards with ω using (by fun_prop :
       ContinuousWithinAt (fun u : ℝ ↦ exp (u * X ω)) (Icc a b) t)
 
-/-- Under a probability measure, a single negative exponential moment makes the
-cumulant-generating function tend to `cgf X μ 0 = 0` from the left, even when `0` is a boundary
-point of the integrability domain. -/
+/-- Under a probability measure, a single negative exponential moment makes the cumulant-generating
+function tend to {lean}`cgf X μ 0 = 0` from the left, even when $`0` is a boundary point of the
+integrability domain. -/
 theorem tendsto_cgf_nhdsLT_zero [IsProbabilityMeasure μ] {a : ℝ} (ha : a < 0)
     (hX : Integrable (fun ω ↦ exp (a * X ω)) μ) :
     Tendsto (cgf X μ) (𝓝[<] 0) (𝓝 0) := by

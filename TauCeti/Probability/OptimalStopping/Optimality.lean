@@ -11,39 +11,44 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import TauCeti.Probability.Martingale.OptionalSampling
 import TauCeti.Probability.Process.HittingTime.Basic
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimality of the first meeting time of the Snell envelope and the reward
 
-Let `U` be the Snell envelope of a reward process `Z` with horizon `N` for a filtration `𝓕`
-(`TauCeti.snellEnvelope`). The *first meeting time from `n`* is the first time `k ∈ [n, N]` at
-which the envelope equals the reward, `U k = Z k`; it exists for `n ≤ N` because `U N = Z N`, and
-it is defined as `N` for `n > N`. This file shows that it solves the finite-horizon optimal
-stopping problem: it is a stopping time, and its conditional expected reward given `𝓕 n` equals
-`U n`, the upper bound of `TauCeti.condExp_stoppedValue_le_snellEnvelope` for every stopping time
-with values in `[n, N]`. Integrating at `n = 0`, the mean of `U 0` is the largest expected reward of
-a stopping time bounded by `N`: it is the value of the stopping problem.
+Let $`U` be the Snell envelope of a reward process $`Z` with horizon $`N` for a filtration
+$`\mathcal{F}` ({name}`TauCeti.snellEnvelope`). The _first meeting time from $`n`_ is the first time
+$`k \in [n, N]` at which the envelope equals the reward, $`U(k) = Z(k)`; it exists for $`n \le N`
+because $`U(N) = Z(N)`, and it is defined as $`N` for $`n > N`. This file shows that it solves the
+finite-horizon optimal stopping problem: it is a stopping time, and its conditional expected reward
+given $`\mathcal{F} n` equals $`U(n)`, the upper bound of
+{name}`TauCeti.condExp_stoppedValue_le_snellEnvelope` for every stopping time with values in
+$`[n, N]`. Integrating at $`n = 0`, the mean of $`U(0)` is the largest expected reward of a stopping
+time bounded by $`N`: it is the value of the stopping problem.
 
 ## Main definitions
 
-* `TauCeti.optimalStoppingTime μ 𝓕 Z N n`: the first time `k ∈ [n, N]` at which the Snell envelope
-  equals the reward, a `Function.hittingBtwn` time.
+* {forward_lean}`TauCeti.optimalStoppingTime μ 𝓕 Z N n`: the first time $`k \in [n, N]` at which the
+  Snell envelope equals the reward, a {name}`Function.hittingBtwn` time.
 
 ## Main results
 
-* `TauCeti.isStoppingTime_optimalStoppingTime`: if `Z k` is `𝓕 k`-strongly measurable for every
-  `k ≤ N`, the first meeting time is a stopping time.
-* `TauCeti.condExp_stoppedValue_optimalStoppingTime`: if moreover `Z k` is integrable for every
-  `k ≤ N` and `𝓕` is σ-finite for `μ`, the conditional expectation given `𝓕 n` of the reward at the
-  first meeting time from `n` is almost everywhere the Snell envelope at `n`.
-* `TauCeti.isGreatest_integral_stoppedValue`: under the same hypotheses, the mean of the Snell
-  envelope at time `0` is the greatest expected reward over stopping times bounded by `N`.
+* {forward}`TauCeti.isStoppingTime_optimalStoppingTime`: if $`Z(k)` is $`\mathcal{F} k`-strongly
+  measurable for every $`k \le N`, the first meeting time is a stopping time.
+* {forward}`TauCeti.condExp_stoppedValue_optimalStoppingTime`: if moreover $`Z(k)` is integrable for
+  every $`k \le N` and $`\mathcal{F}` is σ-finite for $`\mu`, the conditional expectation given
+  $`\mathcal{F} n` of the reward at the first meeting time from $`n` is almost everywhere the Snell
+  envelope at $`n`.
+* {forward}`TauCeti.isGreatest_integral_stoppedValue`: under the same hypotheses, the mean of the
+  Snell envelope at time $`0` is the greatest expected reward over stopping times bounded by $`N`.
 
 ## References
 
-* N. H. Bingham, *M3A22 Mathematical Finance*, Lecture 13, Imperial College London (2016), §7,
+* N. H. Bingham, _M3A22 Mathematical Finance_, Lecture 13, Imperial College London (2016), §7,
   the Proposition on p. 2 and the Theorems on p. 3 (on a finite sample space).
-* T. S. Ferguson, *Optimal Stopping and Applications*, Chapter 2, equation (1), p. 2.1, and
+* T. S. Ferguson, _Optimal Stopping and Applications_, Chapter 2, equation (1), p. 2.1, and
   Chapter 3, §3.2, equation (11) and Theorem 3, p. 3.6.
 -/
 
@@ -56,9 +61,9 @@ namespace TauCeti
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {𝓕 : Filtration ℕ m0}
   {Z : ℕ → Ω → ℝ} {N n : ℕ}
 
-/-- The first meeting time from `n` of the Snell envelope and the reward with horizon `N`: the
-least `k ∈ [n, N]` with `snellEnvelope μ 𝓕 Z N k = Z k`, and `N` if there is none, which happens
-only when `N < n`. -/
+/-- The first meeting time from {lean}`n` of the Snell envelope and the reward with horizon
+{lean}`N`: the least $`k \in [n, N]` with {forward_lean}`snellEnvelope μ 𝓕 Z N k = Z k`, and
+{lean}`N` if there is none, which happens only when $`N < n`. -/
 noncomputable def optimalStoppingTime (μ : Measure Ω) (𝓕 : Filtration ℕ m0) (Z : ℕ → Ω → ℝ)
     (N n : ℕ) : Ω → WithTop ℕ :=
   fun ω ↦ (Function.hittingBtwn (fun k ↦ snellEnvelope μ 𝓕 Z N k ω - Z k ω) {0} n N : ℕ)
@@ -81,7 +86,7 @@ theorem optimalStoppingTime_le (ω : Ω) : optimalStoppingTime μ 𝓕 Z N n ω 
   rw [optimalStoppingTime_apply, Nat.cast_le]
   exact Function.hittingBtwn_le _ _ _ _
 
-/-- Up to the horizon, the first meeting time from `n` is at least `n`. -/
+/-- Up to the horizon, the first meeting time from {lean}`n` is at least {lean}`n`. -/
 theorem le_optimalStoppingTime (hn : n ≤ N) (ω : Ω) :
     (n : WithTop ℕ) ≤ optimalStoppingTime μ 𝓕 Z N n ω := by
   rw [optimalStoppingTime_apply, Nat.cast_le]
@@ -93,16 +98,16 @@ theorem optimalStoppingTime_of_le (h : N ≤ n) :
   funext ω
   rw [optimalStoppingTime_apply, Function.hittingBtwn_of_le h]
 
-/-- Up to the horizon, the first meeting time from `n` is `n` at a point where the Snell envelope
-at `n` equals the reward. -/
+/-- Up to the horizon, the first meeting time from {lean}`n` is {lean}`n` at a point where the Snell
+envelope at {lean}`n` equals the reward. -/
 theorem optimalStoppingTime_apply_of_eq (hn : n ≤ N) {ω : Ω}
     (hω : snellEnvelope μ 𝓕 Z N n ω = Z n ω) : optimalStoppingTime μ 𝓕 Z N n ω = n := by
   rw [optimalStoppingTime_apply, Nat.cast_inj]
   exact le_antisymm (Function.hittingBtwn_le_of_mem' le_rfl hn (by simp [hω]))
     (Function.start_le_hittingBtwn hn)
 
-/-- At a point where the Snell envelope at `n` differs from the reward, the first meeting time from
-`n` is the first meeting time from `n + 1`. -/
+/-- At a point where the Snell envelope at {lean}`n` differs from the reward, the first meeting time
+from {lean}`n` is the first meeting time from $`n + 1`. -/
 theorem optimalStoppingTime_apply_of_ne {ω : Ω} (hω : snellEnvelope μ 𝓕 Z N n ω ≠ Z n ω) :
     optimalStoppingTime μ 𝓕 Z N n ω = optimalStoppingTime μ 𝓕 Z N (n + 1) ω := by
   rw [optimalStoppingTime_apply, optimalStoppingTime_apply,
@@ -122,16 +127,16 @@ theorem stoppedValue_snellEnvelope_optimalStoppingTime :
   rw [stoppedValue_optimalStoppingTime_apply, stoppedValue_optimalStoppingTime_apply]
   simpa [sub_eq_zero] using hmem
 
-/-- Before the first meeting time from `n`, the Snell envelope differs from the reward. -/
+/-- Before the first meeting time from {lean}`n`, the Snell envelope differs from the reward. -/
 theorem snellEnvelope_apply_ne_of_lt_optimalStoppingTime {k : ℕ} {ω : Ω} (hnk : n ≤ k)
     (hk : (k : WithTop ℕ) < optimalStoppingTime μ 𝓕 Z N n ω) :
     snellEnvelope μ 𝓕 Z N k ω ≠ Z k ω := by
   rw [optimalStoppingTime_apply, Nat.cast_lt] at hk
   simpa [sub_eq_zero] using Function.notMem_of_lt_hittingBtwn hnk hk
 
-/-- **The first meeting time is a stopping time.** If `Z k` is `𝓕 k`-strongly measurable for every
-`k` up to the horizon, the first meeting time of the Snell envelope and the reward from any time
-`n` is a stopping time. -/
+/-- *The first meeting time is a stopping time.* If $`Z(k)` is $`\mathcal{F} k`-strongly measurable
+for every $`k` up to the horizon, the first meeting time of the Snell envelope and the reward from
+any time {lean}`n` is a stopping time. -/
 theorem isStoppingTime_optimalStoppingTime (hZ : ∀ k ≤ N, StronglyMeasurable[𝓕 k] (Z k))
     (n : ℕ) : IsStoppingTime 𝓕 (optimalStoppingTime μ 𝓕 Z N n) := by
   intro i
@@ -150,9 +155,9 @@ theorem isStoppingTime_optimalStoppingTime (hZ : ∀ k ≤ N, StronglyMeasurable
     rw [hset]
     exact MeasurableSet.univ
 
-/-- Before the horizon, the reward at the first meeting time from `n` is the reward at `n` where
-the Snell envelope at `n` equals the reward, and the reward at the first meeting time from `n + 1`
-elsewhere. -/
+/-- Before the horizon, the reward at the first meeting time from {lean}`n` is the reward at
+{lean}`n` where the Snell envelope at {lean}`n` equals the reward, and the reward at the first
+meeting time from $`n + 1` elsewhere. -/
 private theorem stoppedValue_optimalStoppingTime_of_lt (h : n < N) :
     stoppedValue Z (optimalStoppingTime μ 𝓕 Z N n) =
       {ω | snellEnvelope μ 𝓕 Z N n ω = Z n ω}.indicator (Z n) +
@@ -177,13 +182,14 @@ private theorem condExp_stoppedValue_optimalStoppingTime_of_le
   rw [hval, snellEnvelope_of_le h,
     condExp_of_stronglyMeasurable (𝓕.le n) ((hZ N le_rfl).mono (𝓕.mono h)) (hint N le_rfl)]
 
-/-- **Optimality of the first meeting time.** If `Z k` is `𝓕 k`-strongly measurable and
-integrable for every `k` up to the horizon and `𝓕` is σ-finite for `μ`, the conditional
-expectation given `𝓕 n` of the reward at the first meeting time from `n` is almost everywhere the
-Snell envelope at `n`. By `TauCeti.condExp_stoppedValue_le_snellEnvelope`, no stopping time with
-values in `[n, N]` does better.
+/-- *Optimality of the first meeting time.* If $`Z(k)` is $`\mathcal{F} k`-strongly measurable and
+integrable for every $`k` up to the horizon and {lean}`𝓕` is σ-finite for {lean}`μ`, the conditional
+expectation given {lean}`𝓕 n` of the reward at the first meeting time from {lean}`n` is almost
+everywhere the Snell envelope at {lean}`n`. By
+{name}`TauCeti.condExp_stoppedValue_le_snellEnvelope`, no stopping time with values in $`[n, N]`
+does better.
 
-See Bingham, *M3A22 Mathematical Finance*, Lecture 13, §7, and Ferguson, *Optimal Stopping and
+See Bingham, _M3A22 Mathematical Finance_, Lecture 13, §7, and Ferguson, *Optimal Stopping and
 Applications*, §3.2, Theorem 3. -/
 theorem condExp_stoppedValue_optimalStoppingTime (hZ : ∀ k ≤ N, StronglyMeasurable[𝓕 k] (Z k))
     (hint : ∀ k ≤ N, Integrable (Z k) μ) (n : ℕ) :
@@ -224,13 +230,14 @@ theorem condExp_stoppedValue_optimalStoppingTime (hZ : ∀ k ≤ N, StronglyMeas
   · rw [Set.indicator_of_notMem hω, Set.indicator_of_mem (Set.mem_compl hω), zero_add, htowerω]
     exact (snellEnvelope_apply_eq_condExp_of_ne hk hω).symm
 
-/-- **The value of the optimal stopping problem.** If `Z k` is `𝓕 k`-strongly measurable and
-integrable for every `k` up to the horizon and `𝓕` is σ-finite for `μ`, the mean of the Snell
-envelope at time `0` is the greatest expected reward `∫ ω, stoppedValue Z τ ω ∂μ` over stopping
-times `τ` bounded by `N`. It is attained by the first meeting time
-`optimalStoppingTime μ 𝓕 Z N 0`.
+/-- *The value of the optimal stopping problem.* If $`Z(k)` is $`\mathcal{F} k`-strongly measurable
+and integrable for every $`k` up to the horizon and {lean}`𝓕` is σ-finite for {lean}`μ`, the mean of
+the Snell envelope at time $`0` is the greatest expected reward
+$`\int \operatorname{stoppedValue}(Z, \tau, \omega) \, d\mu(\omega)` over stopping times $`\tau`
+bounded by {lean}`N`. It is attained by the first meeting time
+{lean}`optimalStoppingTime μ 𝓕 Z N 0`.
 
-See Bingham, *M3A22 Mathematical Finance*, Lecture 13, §7, and Ferguson, *Optimal Stopping and
+See Bingham, _M3A22 Mathematical Finance_, Lecture 13, §7, and Ferguson, *Optimal Stopping and
 Applications*, Chapter 2, equation (1). -/
 theorem isGreatest_integral_stoppedValue (hZ : ∀ k ≤ N, StronglyMeasurable[𝓕 k] (Z k))
     (hint : ∀ k ≤ N, Integrable (Z k) μ) :

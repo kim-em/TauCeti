@@ -9,13 +9,17 @@ public import TauCeti.MeasureTheory.Integral.LayerCake
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.Asymptotics.Theta
 import Mathlib.MeasureTheory.Integral.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-law tails and moment thresholds
 
 For a nonnegative measurable function on a finite measure space, a nonzero finite limit of
-`t ^ a * μ.real {x | t < f x}` determines the sharp positive moment threshold: the `p`th
-moment is finite exactly when `p < a`. In particular, the critical moment diverges.
+{lean}`fun (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (f : Ω → ℝ) (t a : ℝ) => t ^ a * μ.real {x | t < f x}`
+determines the sharp positive moment threshold: the $`p`th moment is finite exactly when $`p < a`.
+In particular, the critical moment diverges.
 
 The layer-cake formula reduces this question to integrability at infinity of the weighted
 tail. A finite measure controls the contribution from bounded thresholds, and comparison
@@ -27,8 +31,10 @@ One constant may vanish, as happens for fully skewed stable laws.
 
 ## Main results
 
-* `integrable_rpow_iff_of_tendsto_weighted_tail` gives the nonnegative-function criterion.
-* `integrable_abs_rpow_iff_of_tendsto_tails` gives the two-sided absolute-moment criterion.
+* {forward (full := TauCeti.integrable_rpow_iff_of_tendsto_weighted_tail)}`integrable_rpow_iff_of_tendsto_weighted_tail`
+  gives the nonnegative-function criterion.
+* {forward (full := TauCeti.integrable_abs_rpow_iff_of_tendsto_tails)}`integrable_abs_rpow_iff_of_tendsto_tails`
+  gives the two-sided absolute-moment criterion.
 -/
 
 public section

@@ -13,33 +13,34 @@ import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
+set_option doc.verso true
+
 /-!
 # Bounded centered approximations in mean square
 
-`centeredTruncation X P R` keeps `X` on the closed norm ball of radius `R` and subtracts
-the integral of the truncated variable. It is a measurable function of `X`, so it preserves
-independence. On a probability space it is bounded by `2R`. On a finite measure space, when `X`
-is almost everywhere strongly measurable, it has every finite absolute moment.
-Its integral is zero when `P` is a probability measure and `X` is almost everywhere strongly
-measurable.
-For a square-integrable variable `X` on a probability space with values in a real inner product
-space, the mean-square error of approximating `X - ∫ X` by the centered truncation of `X` is
-bounded by the second moment of `X` outside that ball. On a finite measure space with values in
-any real normed space, the centered truncations of an `Lᵖ` variable (`1 ≤ p ≤ ∞`) converge in
-`Lᵖ` to `X - ∫ X`, so for `p = 2` the mean-square error tends to zero and the second moments of
-the approximations converge to that of `X - ∫ X`. For real variables `X k` with a common
-square-integrable law, truncated at levels `r k → ∞`, the second moments of the centered
-truncations therefore converge to the common variance, and so do their averages over `k < n`;
-these are the variances of the bounded summands in truncation arguments such as that for the
-Hartman–Wintner law of the iterated logarithm. When `X` is almost everywhere strongly
-measurable but not square-integrable, the displayed squared-error Bochner integral equals zero
-at every radius by convention, so the error bound and zero-limit statements still hold formally.
-These approximations allow moment arguments for bounded variables to be transferred to
-variables having only a second moment.
+{forward}`TauCeti.Probability.centeredTruncation` applied to $`X`, $`P` and $`R` keeps $`X` on the
+closed norm ball of radius $`R` and subtracts the integral of the truncated variable. It is a
+measurable function of $`X`, so it preserves independence. On a probability space it is bounded by
+$`2R`. On a finite measure space, when $`X` is almost everywhere strongly measurable, it has every
+finite absolute moment. Its integral is zero when $`P` is a probability measure and $`X` is almost
+everywhere strongly measurable. For a square-integrable variable $`X` on a probability space with
+values in a real inner product space, the mean-square error of approximating $`X - \int X` by the
+centered truncation of $`X` is bounded by the second moment of $`X` outside that ball. On a finite
+measure space with values in any real normed space, the centered truncations of an $`L^p` variable
+($`1 \le p \le \infty`) converge in $`L^p` to $`X - \int X`, so for $`p = 2` the mean-square error
+tends to zero and the second moments of the approximations converge to that of $`X - \int X`. For
+real variables $`X(k)` with a common square-integrable law, truncated at levels $`r k \to \infty`,
+the second moments of the centered truncations therefore converge to the common variance, and so do
+their averages over $`k < n`; these are the variances of the bounded summands in truncation
+arguments such as that for the Hartman–Wintner law of the iterated logarithm. When $`X` is almost
+everywhere strongly measurable but not square-integrable, the displayed squared-error Bochner
+integral equals zero at every radius by convention, so the error bound and zero-limit statements
+still hold formally. These approximations allow moment arguments for bounded variables to be
+transferred to variables having only a second moment.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §2.1.
 -/
 
@@ -59,7 +60,7 @@ section Normed
 variable [NormedSpace ℝ E] (X : Ω → E) (P : Measure Ω)
 
 /-- Truncate a variable outside a closed norm ball, then subtract its integral
-with respect to `P`. -/
+with respect to {lean}`P`. -/
 def centeredTruncation (R : ℝ≥0) (ω : Ω) : E :=
   {ω | ‖X ω‖ ≤ R}.indicator X ω - ∫ ω, {ω | ‖X ω‖ ≤ R}.indicator X ω ∂P
 
@@ -94,7 +95,7 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.centeredTruncation
     aestronglyMeasurable_const
 
 /-- On a finite measure space, the centered truncation of an almost everywhere strongly
-measurable variable belongs to every `MemLp` space, including `L∞`. -/
+measurable variable belongs to every {name}`MemLp` space, including $`L^\infty`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.memLp_centeredTruncation [IsFiniteMeasure P]
     (hX : AEStronglyMeasurable X P) (R : ℝ≥0)
     {p : ℝ≥0∞} : MemLp (centeredTruncation X P R) p P := by
@@ -128,8 +129,8 @@ theorem norm_centeredTruncation_le (R : ℝ≥0) (ω : Ω) :
   · exact integral_of_not_completeSpace hE
 
 omit [IsProbabilityMeasure P] in
-/-- Subtracting the centered truncation of `X` from `X - ∫ X` gives the discarded part of
-`X` minus its integral, with the cutoff applied to `‖X‖`. -/
+/-- Subtracting the centered truncation of {lean}`X` from $`X - \int X` gives the discarded part of
+{lean}`X` minus its integral, with the cutoff applied to $`\|X\|`. -/
 theorem _root_.MeasureTheory.Integrable.sub_integral_sub_centeredTruncation_eq
     (hX : Integrable X P)
     (R : ℝ≥0) (ω : Ω) :
@@ -146,8 +147,8 @@ theorem _root_.MeasureTheory.Integrable.sub_integral_sub_centeredTruncation_eq
     centeredTruncation_def]
   exact sub_sub_sub_comm ..
 
-/-- On a probability space, the mean norm of the difference between `X - ∫ X` and its centered
-truncation is at most twice the norm integral over the region where `‖X‖` exceeds the cutoff. -/
+/-- On a probability space, the mean norm of the difference between $`X - \int X` and its centered
+truncation is at most twice the norm integral over the region where $`\|X\|` exceeds the cutoff. -/
 theorem _root_.MeasureTheory.Integrable.integral_norm_sub_integral_sub_centeredTruncation_le
     (hX : Integrable X P) (R : ℝ≥0) :
     (∫ ω, ‖X ω - (∫ y, X y ∂P) - centeredTruncation X P R ω‖ ∂P) ≤
@@ -209,8 +210,8 @@ theorem _root_.MeasureTheory.MemLp.integral_norm_centeredTruncation_sq_le
     fun ω ↦ pow_le_pow_left₀ (norm_nonneg _) (hnorm ω) _
 
 /-- For a square-integrable variable on a probability space with values in a real inner product
-space, the centered truncation has absolute moment of order `k+2` bounded by the original second
-moment times `(2*R)^k`. -/
+space, the centered truncation has absolute moment of order $`k+2` bounded by the original second
+moment times $`(2\cdot R)^k`. -/
 theorem _root_.MeasureTheory.MemLp.integral_norm_centeredTruncation_pow_le
     (hX : MemLp X 2 P) (R : ℝ≥0) (k : ℕ) :
     ∫ ω, ‖centeredTruncation X P R ω‖ ^ (k + 2) ∂P ≤
@@ -241,9 +242,10 @@ section FiniteMeasure
 
 variable [NormedSpace ℝ E] [IsFiniteMeasure P]
 
-/-- On a finite measure space, let `X` be almost everywhere strongly measurable but not
-square-integrable. Then for any constant `c`, the error in approximating `X - c` by the centered
-truncation of `X` is outside `L²`, so its squared-norm Bochner integral is `0` by convention. -/
+/-- On a finite measure space, let {lean}`X` be almost everywhere strongly measurable but not
+square-integrable. Then for any constant {lean}`c`, the error in approximating $`X - c` by the
+centered truncation of {lean}`X` is outside $`L^2`, so its squared-norm Bochner integral is $`0` by
+convention. -/
 theorem AEStronglyMeasurable.integral_norm_sub_sub_centeredTruncation_sq_eq_zero_of_not_memLp
     (hX : AEStronglyMeasurable X P) (hL : ¬MemLp X 2 P) (c : E) (R : ℝ≥0) :
     ∫ ω, ‖X ω - c - TauCeti.Probability.centeredTruncation X P R ω‖ ^ 2 ∂P = 0 := by
@@ -255,9 +257,9 @@ theorem AEStronglyMeasurable.integral_norm_sub_sub_centeredTruncation_sq_eq_zero
   ext ω
   simp
 
-/-- On a finite measure space, the `Lᵖ` classes of the centered truncations of an `Lᵖ` variable `X`
-(`1 ≤ p ≤ ∞`) with values in a real normed space converge in `Lᵖ` to `X - ∫ X` as the cutoff
-radius tends to infinity. -/
+/-- On a finite measure space, the $`L^p` classes of the centered truncations of an $`L^p` variable
+{lean}`X` ($`1 \le p \le \infty`) with values in a real normed space converge in $`L^p` to
+$`X - \int X` as the cutoff radius tends to infinity. -/
 theorem MemLp.tendsto_toLp_centeredTruncation {p : ℝ≥0∞} [Fact (1 ≤ p)] (hX : MemLp X p P) :
     Tendsto
       (fun R : ℝ≥0 ↦ (hX.aestronglyMeasurable.memLp_centeredTruncation R).toLp
@@ -301,10 +303,10 @@ theorem MemLp.tendsto_toLp_centeredTruncation {p : ℝ≥0∞} [Fact (1 ≤ p)] 
     refine MemLp.toLp_congr _ _ (.of_forall fun ω ↦ ?_)
     simp only [Pi.sub_apply, T, centeredTruncation_def, indicator_apply, mem_ofPred_eq]
 
-/-- On a finite measure space, the centered truncations of a square-integrable variable `X` with
-values in a real normed space approximate `X - ∫ X` in mean square. When `X` is almost everywhere
-strongly measurable but not square-integrable, the displayed squared-error Bochner integral is `0`
-at every radius by convention, so the limit still equals `0`. -/
+/-- On a finite measure space, the centered truncations of a square-integrable variable {lean}`X`
+with values in a real normed space approximate $`X - \int X` in mean square. When {lean}`X` is
+almost everywhere strongly measurable but not square-integrable, the displayed squared-error Bochner
+integral is $`0` at every radius by convention, so the limit still equals $`0`. -/
 theorem AEStronglyMeasurable.tendsto_integral_norm_sub_integral_sub_centeredTruncation_sq
     (hX' : AEStronglyMeasurable X P) :
     Tendsto (fun R : ℝ≥0 ↦
@@ -321,8 +323,8 @@ theorem AEStronglyMeasurable.tendsto_integral_norm_sub_integral_sub_centeredTrun
   simpa only [← MemLp.toLp_sub, MemLp.norm_toLp_sq, Pi.sub_apply] using hdiff
 
 /-- On a finite measure space, the second absolute moments of the bounded centered approximations
-of a square-integrable variable `X` with values in a real normed space converge to the second
-absolute moment of `X - ∫ X`. -/
+of a square-integrable variable {lean}`X` with values in a real normed space converge to the second
+absolute moment of $`X - \int X`. -/
 theorem MemLp.tendsto_integral_norm_centeredTruncation_sq (hX : MemLp X 2 P) :
     Tendsto (fun R : ℝ≥0 ↦ ∫ ω, ‖centeredTruncation X P R ω‖ ^ 2 ∂P)
       atTop (𝓝 (∫ ω, ‖X ω - ∫ y, X y ∂P‖ ^ 2 ∂P)) :=
@@ -337,11 +339,12 @@ section Hilbert
 
 variable [InnerProductSpace ℝ E] [IsProbabilityMeasure P]
 
-/-- On a probability space, for a square-integrable variable `X` with values in a real inner
-product space, the mean-square error of approximating `X - ∫ X` by the centered truncation of `X`
-is bounded by the discarded second moment, with no distributional or independence assumption. When
-`X` is almost everywhere strongly measurable but not square-integrable, the displayed squared-error
-Bochner integral on the left is `0` by convention, so the inequality still holds. -/
+/-- On a probability space, for a square-integrable variable {lean}`X` with values in a real inner
+product space, the mean-square error of approximating $`X - \int X` by the centered truncation of
+{lean}`X` is bounded by the discarded second moment, with no distributional or independence
+assumption. When {lean}`X` is almost everywhere strongly measurable but not square-integrable, the
+displayed squared-error Bochner integral on the left is $`0` by convention, so the inequality still
+holds. -/
 theorem AEStronglyMeasurable.integral_norm_sub_integral_sub_centeredTruncation_sq_le
     (hX' : AEStronglyMeasurable X P) (R : ℝ≥0) :
     ∫ ω, ‖X ω - (∫ y, X y ∂P) - TauCeti.Probability.centeredTruncation X P R ω‖ ^ 2 ∂P ≤
@@ -372,9 +375,9 @@ variable {Ω Ω' E : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {Q : Measure Ω'} {X : Ω → E} {Y : Ω' → E}
 
 omit [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Truncate a point outside the closed ball of radius `R` and subtract `m`. With `m` the
-integral of the truncated variable, this map composed with the variable is its centered
-truncation. -/
+/-- Truncate a point outside the closed ball of radius {lean}`R` and subtract {lean}`m`. With
+{lean}`m` the integral of the truncated variable, this map composed with the variable is its
+centered truncation. -/
 private def centeredTruncationMap (R : ℝ≥0) (m : E) (z : E) : E :=
   {z : E | ‖z‖ ≤ R}.indicator id z - m
 
@@ -384,8 +387,8 @@ private theorem measurable_centeredTruncationMap (R : ℝ≥0) (m : E) :
   (measurable_id.indicator_setOf_norm_le R).sub_const m
 
 omit [NormedSpace ℝ E] in
-/-- The error map is the discarded tail translated by `m`, so it is measurable without
-measurability of subtraction on `E`. -/
+/-- The error map is the discarded tail translated by {lean}`m`, so it is measurable without
+measurability of subtraction on {lean}`E`. -/
 private theorem measurable_sub_centeredTruncationMap (R : ℝ≥0) (m : E) :
     Measurable fun z ↦ z - centeredTruncationMap R m z := by
   have hs : MeasurableSet {z : E | ‖z‖ ≤ R} := measurableSet_le measurable_norm measurable_const
@@ -403,7 +406,7 @@ private theorem centeredTruncationMap_comp (X : Ω → E) (P : Measure Ω) (R : 
     Set.indicator_apply, Set.mem_ofPred_eq, id_eq]
 
 /-- Centered truncation is a measurable function of the original variable: truncation outside the
-closed ball of radius `R`, followed by subtraction of the truncated mean. -/
+closed ball of radius {lean}`R`, followed by subtraction of the truncated mean. -/
 theorem _root_.TauCeti.Probability.exists_measurable_comp_eq_centeredTruncation (X : Ω → E)
     (P : Measure Ω) (R : ℝ≥0) : ∃ g : E → E, Measurable g ∧ g ∘ X = centeredTruncation X P R :=
   ⟨_, measurable_centeredTruncationMap R _, centeredTruncationMap_comp X P R⟩
@@ -455,9 +458,9 @@ open ProbabilityTheory
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}
   [IsFiniteMeasure Q] {X : ℕ → Ω → ℝ} {Y : Ω' → ℝ} {r : ℕ → ℝ≥0}
 
-/-- Let `X k` be identically distributed with a square-integrable `Y` and truncate `X k` at
-levels `r k → ∞`. The second moments of the centered truncations converge to the variance of
-`Y`. -/
+/-- Let $`X(k)` be identically distributed with a square-integrable {lean}`Y` and truncate $`X(k)`
+at levels $`r k \to \infty`. The second moments of the centered truncations converge to the variance
+of {lean}`Y`. -/
 theorem tendsto_integral_centeredTruncation_sq_of_identDistrib
     (hident : ∀ k, IdentDistrib (X k) Y P Q) (hY : MemLp Y 2 Q) (hr : Tendsto r atTop atTop) :
     Tendsto (fun k ↦ ∫ ω, centeredTruncation (X k) P (r k) ω ^ 2 ∂P) atTop (𝓝 Var[Y; Q]) := by
@@ -468,9 +471,9 @@ theorem tendsto_integral_centeredTruncation_sq_of_identDistrib
   simpa only [Function.comp_def] using (((hident k).prodMk_centeredTruncation (r k)).comp
     (measurable_snd.pow_const 2)).integral_eq.symm
 
-/-- Let `X k` be identically distributed with a square-integrable `Y` and truncate `X k` at
-levels `r k → ∞`. The averages `(1 / n) ∑ k < n, E[Y k ^ 2]` of the second moments of the
-centered truncations `Y k` converge to the variance of `Y`. -/
+/-- Let $`X(k)` be identically distributed with a square-integrable {lean}`Y` and truncate $`X(k)`
+at levels $`r k \to \infty`. The averages $`(1 / n) \sum_{k < n} E[Y(k)^2]` of the second moments of
+the centered truncations $`Y(k)` converge to the variance of {lean}`Y`. -/
 theorem tendsto_sum_integral_centeredTruncation_sq_div_of_identDistrib
     (hident : ∀ k, IdentDistrib (X k) Y P Q) (hY : MemLp Y 2 Q) (hr : Tendsto r atTop atTop) :
     Tendsto (fun n : ℕ ↦ (∑ k ∈ Finset.range n, ∫ ω, centeredTruncation (X k) P (r k) ω ^ 2 ∂P) /
@@ -478,9 +481,9 @@ theorem tendsto_sum_integral_centeredTruncation_sq_div_of_identDistrib
   (tendsto_integral_centeredTruncation_sq_of_identDistrib hident hY hr).cesaro.congr
     fun _ ↦ inv_mul_eq_div _ _
 
-/-- Let `X k` be identically distributed with a square-integrable `Y` of positive variance and
-truncate `X k` at levels `r k → ∞`. The sums `∑ k < n, E[Y k ^ 2]` of the second moments of the
-centered truncations `Y k` tend to infinity. -/
+/-- Let $`X(k)` be identically distributed with a square-integrable {lean}`Y` of positive variance
+and truncate $`X(k)` at levels $`r k \to \infty`. The sums $`\sum_{k < n} E[Y(k)^2]` of the second
+moments of the centered truncations $`Y(k)` tend to infinity. -/
 theorem tendsto_sum_integral_centeredTruncation_sq_atTop_of_identDistrib
     (hident : ∀ k, IdentDistrib (X k) Y P Q) (hY : MemLp Y 2 Q) (hr : Tendsto r atTop atTop)
     (hvar : 0 < Var[Y; Q]) :

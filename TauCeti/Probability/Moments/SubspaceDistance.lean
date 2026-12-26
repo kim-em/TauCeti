@@ -12,6 +12,9 @@ import TauCeti.Analysis.Convex.Cone.InfDist
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.LinearAlgebra.Matrix.StarProjection.Basic
 import TauCeti.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of distances to subspaces
@@ -32,24 +35,25 @@ These estimates supply distance bounds in invertibility arguments for random mat
 
 ## Main results
 
-* `Submodule.integral_infDist_sq_eq_finrank_orthogonal`: the mean squared distance.
-* `ProbabilityTheory.iIndepFun.measureReal_abs_infDist_sub_sqrt_finrank_orthogonal_gt_le`:
+* {forward}`Submodule.integral_infDist_sq_eq_finrank_orthogonal`: the mean squared distance.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_abs_infDist_sub_sqrt_finrank_orthogonal_gt_le`:
   concentration around the square root of codimension for a fixed subspace.
-* `ProbabilityTheory.iIndepFun.measureReal_infDist_lt_one_sub_mul_sqrt_le_of_indepFun`: the
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_infDist_lt_one_sub_mul_sqrt_le_of_indepFun`: the
   lower-tail bound under lower bounds on codimension and coordinate second moments.
-* `ProbabilityTheory.iIndepFun.measureReal_abs_infDist_sq_sub_finrank_orthogonal_gt_le_complex`
-  and `ProbabilityTheory.iIndepFun.measureReal_infDist_sq_lt_finrank_orthogonal_sub_le_complex`:
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_abs_infDist_sq_sub_finrank_orthogonal_gt_le_complex`
+  and
+  {forward}`ProbabilityTheory.iIndepFun.measureReal_infDist_sq_lt_finrank_orthogonal_sub_le_complex`:
   concentration and the lower tail of the squared distance for complex coordinates.
-* `ProbabilityTheory.iIndepFun.measureReal_infDist_lt_one_sub_mul_sqrt_le_of_indepFun_complex`:
-  the lower-tail bound for the distance under a lower bound on codimension, for complex
-  coordinates.
-* `ProbabilityTheory.measureReal_pi_infDist_sub_const_lt_le`: the same lower tail for a vector
-  with i.i.d. complex coordinates whose deviations from their mean are bounded and have second
-  moment at least `σ ^ 2`, at the scale `σ √d` for `d` at most the codimension.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_infDist_lt_one_sub_mul_sqrt_le_of_indepFun_complex`:
+  the lower-tail bound for the distance under a lower bound on codimension, for complex coordinates.
+* {forward}`ProbabilityTheory.measureReal_pi_infDist_sub_const_lt_le`: the same lower tail for a
+  vector with i.i.d. complex coordinates whose deviations from their mean are bounded and have
+  second moment at least $`\sigma^2`, at the scale $`\sigma \sqrt{d}` for $`d` at most the
+  codimension.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, 2018, Theorem 6.3.2 and Exercise 6.3.4.
+* R. Vershynin, _High-Dimensional Probability_, 2018, Theorem 6.3.2 and Exercise 6.3.4.
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, 2008, §4.
 -/
@@ -95,8 +99,8 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω} {X : ι → Ω → ℝ}
 
-/-- Squared distance to an independent random subspace of codimension at most `d` satisfies the
-Hanson–Wright bound. The coordinate variance proxy is `K`, rather than `K ^ 2` as in the
+/-- Squared distance to an independent random subspace of codimension at most {lean}`d` satisfies
+the Hanson–Wright bound. The coordinate variance proxy is {lean}`K`, rather than $`K^2` as in the
 sub-Gaussian norm convention. -/
 theorem measureReal_abs_infDist_sq_sub_finrank_orthogonal_gt_le_of_indepFun
     (hindep : iIndepFun X P) {K : ℝ≥0} (hX : ∀ i, HasSubgaussianMGF (X i) K P)
@@ -230,7 +234,8 @@ private theorem normalized_projection_deviation_le [DecidableEq ι]
   simpa only [one_pow, one_mul] using hbound
 
 /-- Distance to an independent random subspace concentrates around the square root of its
-codimension, which may vary with the subspace. The bound uses the coordinate variance proxy `K`. -/
+codimension, which may vary with the subspace. The bound uses the coordinate variance proxy
+{lean}`K`. -/
 theorem measureReal_abs_infDist_sub_sqrt_finrank_orthogonal_gt_le_of_indepFun
     (hindep : iIndepFun X P) {K : ℝ≥0} (hX : ∀ i, HasSubgaussianMGF (X i) K P)
     (hvar : ∀ i, ∫ ω, X i ω ^ 2 ∂P = 1)
@@ -360,7 +365,7 @@ theorem measureReal_infDist_lt_sqrt_finrank_orthogonal_sub_le
   exact hindep.measureReal_infDist_lt_sqrt_finrank_orthogonal_sub_le_of_indepFun
     hX hvar (fun _ ↦ U) aemeasurable_const (indepFun_const_left _ _) ht
 
-/-- The lower tail is exponentially small in any lower bound `d` on the codimension.
+/-- The lower tail is exponentially small in any lower bound {lean}`d` on the codimension.
 Coordinate second moments may exceed one, and the independent subspace may have varying rank. -/
 theorem measureReal_infDist_lt_one_sub_mul_sqrt_le_of_indepFun
     (hindep : iIndepFun X P) {K : ℝ≥0} (hX : ∀ i, HasSubgaussianMGF (X i) K P)
@@ -454,11 +459,11 @@ private theorem measureReal_abs_mul_norm_infDist_sq_sub_sum_diag_gt_le_complex [
     Complex.norm_real, Real.norm_eq_abs] at hbound
   exact hbound
 
-/-- Squared distance from a complex random vector to an independent random subspace of
-codimension at most `d` concentrates around the codimension. The coordinates are independent,
-have unit second moments, and are sub-Gaussian with variance proxy `‖u‖ ^ 2 * K` in every
-real direction `re (star u * z)`; the real and imaginary parts of a coordinate may be
-dependent. -/
+/-- Squared distance from a complex random vector to an independent random subspace of codimension
+at most {lean}`d` concentrates around the codimension. The coordinates are independent, have unit
+second moments, and are sub-Gaussian with variance proxy $`\|u\|^2 \cdot K` in every real direction
+$`\operatorname{re}(\operatorname{star}(u) \cdot z)`; the real and imaginary parts of a coordinate
+may be dependent. -/
 theorem measureReal_abs_infDist_sq_sub_finrank_orthogonal_gt_le_of_indepFun_complex
     (hindep : iIndepFun Z P)
     (hZ : ∀ i (u : ℂ), HasSubgaussianMGF (fun ω ↦ (star u * Z i ω).re) (‖u‖₊ ^ 2 * K) P)
@@ -528,7 +533,7 @@ private lemma finrank_orthogonal_sub_infDist_sq_le_norm_complex [DecidableEq ι]
       exact Complex.re_le_norm _
 
 /-- Lower tail of the squared distance from a complex random vector to an independent random
-subspace of codimension at most `d`. The coordinates are independent and directionally
+subspace of codimension at most {lean}`d`. The coordinates are independent and directionally
 sub-Gaussian, and their second moments need only be at least one. -/
 theorem measureReal_infDist_sq_lt_finrank_orthogonal_sub_le_of_indepFun_complex
     (hindep : iIndepFun Z P)
@@ -601,9 +606,9 @@ private lemma infDist_lt_normalized_deviation_complex [DecidableEq ι]
   exact lt_of_lt_of_le (by nlinarith) hgap
 
 /-- The distance from a complex random vector to an independent random subspace falls below
-`(1 - ε) * √d` with probability exponentially small in any almost sure lower bound `d` on the
-codimension. The coordinates are independent and directionally sub-Gaussian, their second
-moments need only be at least one, and the subspace may have varying rank. -/
+$`(1 - \varepsilon) \cdot \sqrt{d}` with probability exponentially small in any almost sure lower
+bound {lean}`d` on the codimension. The coordinates are independent and directionally sub-Gaussian,
+their second moments need only be at least one, and the subspace may have varying rank. -/
 theorem measureReal_infDist_lt_one_sub_mul_sqrt_le_of_indepFun_complex
     (hindep : iIndepFun Z P)
     (hZ : ∀ i (u : ℂ), HasSubgaussianMGF (fun ω ↦ (star u * Z i ω).re) (‖u‖₊ ^ 2 * K) P)
@@ -674,11 +679,13 @@ open Metric Module Set
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Distance concentration for bounded i.i.d. coordinates.** Let `ν` be a law on `ℂ` with mean
-`m`, whose deviations from `m` are bounded by `b` and have second moment at least `σ ^ 2`. For a
-vector with i.i.d. coordinates of law `ν`, the distance from the centred vector to a subspace `U`
-falls below `(1 - ε) σ √d`, for any `d` at most the codimension of `U`, with probability at most
-`2 exp (-c min (ε² d / K²) (ε d / K))`, where `K = (b / σ) ^ 2` and `c = 1 / 150528`. -/
+/-- *Distance concentration for bounded i.i.d. coordinates.* Let {lean}`ν` be a law on $`\mathbb{C}`
+with mean $`m`, whose deviations from $`m` are bounded by {lean}`b` and have second moment at least
+$`\sigma^2`. For a vector with i.i.d. coordinates of law {lean}`ν`, the distance from the centred
+vector to a subspace {lean}`U` falls below $`(1 - \varepsilon) \sigma \sqrt{d}`, for any {lean}`d`
+at most the codimension of {lean}`U`, with probability at most
+$`2 \exp(-c \min(\varepsilon^2 d / K^2, \varepsilon d / K))`, where $`K = (b / \sigma)^2` and
+$`c = 1 / 150528`. -/
 theorem measureReal_pi_infDist_sub_const_lt_le {ν : Measure ℂ} [IsProbabilityMeasure ν]
     {b σ : ℝ≥0} (hb : ∀ᵐ w ∂ν, ‖w - ∫ v, v ∂ν‖ ≤ b)
     (hvar : (σ : ℝ) ^ 2 ≤ ∫ w, ‖w - ∫ v, v ∂ν‖ ^ 2 ∂ν)

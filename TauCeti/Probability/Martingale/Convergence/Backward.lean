@@ -10,28 +10,30 @@ import TauCeti.Probability.Martingale.Convergence
 import TauCeti.Order.Filter.AtTopBot.Group
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.UniformIntegrable
 
+set_option doc.verso true
+
 /-!
 # Backward convergence for relative conditional expectations
 
-On a decreasing sequence of σ-algebras with σ-finite tail, relative conditional expectations of
-one Banach-valued function converge almost everywhere to its relative tail expectation, provided
-the function is σ-integrable over the tail. For an input in `Lᵖ`, `1 ≤ p < ∞`, the convergence
-also holds in `Lᵖ`. Neither the measure nor the input need be finite or integrable.
+On a decreasing sequence of σ-algebras with σ-finite tail, relative conditional expectations of one
+Banach-valued function converge almost everywhere to its relative tail expectation, provided the
+function is σ-integrable over the tail. For an input in $`L^p`, $`1 \le p < \infty`, the convergence
+also holds in $`L^p`. Neither the measure nor the input need be finite or integrable.
 
 The almost everywhere assertion localizes to finite-measure tail sets on which the input is
-integrable. There `MeasureTheory.tendsto_ae_condExp_iInf`, together with the scalar-to-Banach
-theorem `MeasureTheory.tendsto_ae_condExp_of_tendsto`, gives almost everywhere convergence.
+integrable. There {name}`MeasureTheory.tendsto_ae_condExp_iInf`, together with the scalar-to-Banach
+theorem {name}`MeasureTheory.tendsto_ae_condExp_of_tendsto`, gives almost everywhere convergence.
 Uniform integrability and tightness then give norm convergence.
 
 For an integer-indexed martingale on a cover, these results identify its backward limit with the
-relative tail expectation of any fixed level, and give a backward limit in `Lᵖ` of a martingale
-with one level in `Lᵖ`, which is the relative tail expectation of every level σ-integrable over
+relative tail expectation of any fixed level, and give a backward limit in $`L^p` of a martingale
+with one level in $`L^p`, which is the relative tail expectation of every level σ-integrable over
 the tail. In particular, they supply the backward values used when stopping a martingale at a
-time that can equal `−∞`.
+time that can equal $`-\infty`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorems 3.3.1–3.3.3 (pp. 200–202).
 -/
 
@@ -45,7 +47,7 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
 namespace TauCeti
 
-/-- **Lévy's downward theorem for relative conditional expectations.** On a decreasing sequence
+/-- *Lévy's downward theorem for relative conditional expectations.* On a decreasing sequence
 of σ-algebras with σ-finite tail, relative conditional expectations of a function σ-integrable
 over the tail converge almost everywhere to its relative tail expectation. -/
 theorem SigmaIntegrable.tendsto_ae_of_isRelativeCondExp_of_antitone
@@ -87,9 +89,9 @@ namespace MeasureTheory.MemLp
 
 open TauCeti
 
-/-- **Lévy's downward theorem in `Lᵖ` for relative conditional expectations.** On a decreasing
-sequence of σ-algebras with σ-finite tail, relative conditional expectations of an `Lᵖ` input
-converge in `Lᵖ` to its relative tail expectation, for `1 ≤ p < ∞`. -/
+/-- *Lévy's downward theorem in $`L^p` for relative conditional expectations.* On a decreasing
+sequence of σ-algebras with σ-finite tail, relative conditional expectations of an $`L^p` input
+converge in $`L^p` to its relative tail expectation, for $`1 \le p < \infty`. -/
 theorem tendsto_eLpNorm_of_isRelativeCondExp_of_antitone
     {𝔽 : ℕ → MeasurableSpace Ω} (h𝔽 : Antitone 𝔽) (h0 : 𝔽 0 ≤ mΩ)
     [SigmaFinite (μ.trim ((iInf_le 𝔽 0).trans h0))] {u g : Ω → E} {f : ℕ → Ω → E}
@@ -129,8 +131,9 @@ theorem ae_tendsto_atBot_of_isRelativeCondExp (hf : MartingaleOnCover f ℱ μ) 
   filter_upwards [hlim] with ω hω
   rwa [← TauCeti.map_sub_natCast_atTop_eq n, tendsto_map'_iff]
 
-/-- A Banach-valued martingale on a cover whose fixed level lies in `Lᵖ` converges backwards in
-`Lᵖ`, `1 ≤ p < ∞`, to that level's relative tail expectation, when the tail is σ-finite. -/
+/-- A Banach-valued martingale on a cover whose fixed level lies in $`L^p` converges backwards in
+$`L^p`, $`1 \le p < \infty`, to that level's relative tail expectation, when the tail is σ-finite.
+-/
 theorem tendsto_eLpNorm_atBot_of_isRelativeCondExp (hf : MartingaleOnCover f ℱ μ) {n : ℤ}
     {p : ℝ≥0∞} (hn : MemLp (f n) p μ) (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     (hu : IsRelativeCondExp (iInf_le_of_le 0 (ℱ.le 0)) μ (f n) u) :
@@ -143,8 +146,8 @@ theorem tendsto_eLpNorm_atBot_of_isRelativeCondExp (hf : MartingaleOnCover f ℱ
       convert hu using 1)
   rwa [← TauCeti.map_sub_natCast_atTop_eq n, tendsto_map'_iff]
 
-/-- On a σ-finite tail, a martingale on a cover with a level in `Lᵖ` has a backward limit in `Lᵖ`,
-almost everywhere and in norm, which is the relative tail expectation of every level that is
+/-- On a σ-finite tail, a martingale on a cover with a level in $`L^p` has a backward limit in
+$`L^p`, almost everywhere and in norm, which is the relative tail expectation of every level that is
 σ-integrable over the tail. -/
 theorem exists_tendsto_atBot_of_sigmaFinite (hf : MartingaleOnCover f ℱ μ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) {n : ℤ} (hn : MemLp (f n) p μ) :

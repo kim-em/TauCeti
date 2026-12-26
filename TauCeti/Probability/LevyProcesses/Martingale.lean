@@ -10,48 +10,57 @@ public import TauCeti.Probability.LevyProcesses.CharFun
 public import TauCeti.Probability.LevyProcesses.Moments
 import Mathlib.Probability.ConditionalExpectation
 import TauCeti.Probability.Martingale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingales of a Lévy process
 
-Let `X` be a Lévy process in law and `ℱ` a filtration to which `X` is adapted and such that every
-increment `X t - X s`, `s ≤ t`, is independent of `ℱ s`; the natural filtration of `X` is one
-(`ProbabilityTheory.HasIndepIncrements.indep_comap_sub_natural`). Then for a strongly measurable
-`f`, the conditional expectation of `f (X t - X s)` given `ℱ s` is almost surely the constant
-Bochner integral of `f (X (t - s))` (with Mathlib's convention that both vanish without
-integrability), and three classical processes are `ℱ`-martingales: for every `u`,
-`exp (i u X t) / E[exp (i u X t)]`; if `X 1` is integrable, `X t - t E[X 1]`; and if `X 1` is
-square integrable, `(X t - t E[X 1]) ^ 2 - t Var[X 1]`. The normalising factor of the first is
-`exp (t * distLog φ u)` with `φ` the characteristic function of `X 1`
-(`TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog`); for a law with Lévy–Khintchine
-exponent `ψ`, it is `exp (t ψ u)`. The moments used here are in
-`TauCeti.Probability.LevyProcesses.Moments`.
+Let $`X` be a Lévy process in law and $`\mathcal{F}` a filtration to which $`X` is adapted and such
+that every increment $`X(t) - X(s)`, $`s \le t`, is independent of $`\mathcal{F} s`; the natural
+filtration of $`X` is one
+({name (scope := "TauCeti.Probability.Independence.Process.HasIndepIncrements")}`ProbabilityTheory.HasIndepIncrements.indep_comap_sub_natural`).
+Then for a strongly measurable $`f`, the conditional expectation of $`f(X(t) - X(s))` given
+$`\mathcal{F} s` is almost surely the constant Bochner integral of $`f(X(t - s))` (with Mathlib's
+convention that both vanish without integrability), and three classical processes are
+$`\mathcal{F}`-martingales: for every $`u`, $`\exp(i(u, X, t)) / E[\exp(i(u, X, t))]`; if $`X(1)` is
+integrable, $`X(t) - t E[X(1)]`; and if $`X(1)` is square integrable,
+$`(X(t) - t E[X(1)])^2 - t \operatorname{Var}[X(1)]`. The normalising factor of the first is
+$`\exp(t \cdot \operatorname{distLog}(\varphi, u))` with $`\varphi` the characteristic function of
+$`X(1)` ({name}`TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog`); for a law with
+Lévy–Khintchine exponent $`\psi`, it is $`\exp(t(\psi, u))`. The moments used here are in
+{module}`TauCeti.Probability.LevyProcesses.Moments`.
 
 ## Main results
 
-* `TauCeti.IsLevyProcessInLaw.condExp_comp_sub_eq_integral`: `E[f(X t - X s) | ℱ s]` is almost
-  surely the constant `∫ f (X (t - s)) dP`.
-* `TauCeti.IsLevyProcessInLaw.martingale_cexp_div_charFun`,
-  `TauCeti.IsLevyProcessInLaw.martingale_sub_mul_integral`,
-  `TauCeti.IsLevyProcessInLaw.martingale_sq_sub_mul_variance`: the exponential, compensated and
-  compensated-square martingales.
+* {forward}`TauCeti.IsLevyProcessInLaw.condExp_comp_sub_eq_integral`:
+  $`E[f(X t - X s) | \mathcal{F} s]` is almost surely the constant $`\int f(X(t - s)) \, dP`.
+* {forward}`TauCeti.IsLevyProcessInLaw.martingale_cexp_div_charFun`,
+  {forward}`TauCeti.IsLevyProcessInLaw.martingale_sub_mul_integral`,
+  {forward}`TauCeti.IsLevyProcessInLaw.martingale_sq_sub_mul_variance`: the exponential, compensated
+  and compensated-square martingales.
 
 ## Implementation notes
 
-`condExp_comp_sub_eq_integral` follows the Brownian and Poisson versions
-`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_comp_sub_eq_integral` and
-`TauCeti.Probability.IsFilteredPoissonProcess.condExp_comp_sub_eq_integral`, which apply
-`MeasureTheory.condExp_indep_eq`; the Lévy version also identifies the law of the increment with
-that of `X (t - s)` by stationarity. The compensated-square martingale follows the Poisson proof
-of `TauCeti.Probability.IsFilteredPoissonProcess.condExp_compensated_sq` and
-`TauCeti.Probability.IsFilteredPoissonProcess.martingale_compensated_sq_sub`, through the shared
-identity `MeasureTheory.Martingale.condExp_sq`.
+{forward (full := TauCeti.IsLevyProcessInLaw.condExp_comp_sub_eq_integral)}`condExp_comp_sub_eq_integral`
+follows the Brownian and Poisson versions
+{name (scope := "TauCeti.Probability.BrownianMotion.Martingale")}`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_comp_sub_eq_integral`
+and
+{name (scope := "TauCeti.Probability.Process.Poisson.Martingale")}`TauCeti.Probability.IsFilteredPoissonProcess.condExp_comp_sub_eq_integral`,
+which apply {name}`MeasureTheory.condExp_indep_eq`; the Lévy version also identifies the law of the
+increment with that of $`X(t - s)` by stationarity. The compensated-square martingale follows the
+Poisson proof of
+{name (scope := "TauCeti.Probability.Process.Poisson.Martingale")}`TauCeti.Probability.IsFilteredPoissonProcess.condExp_compensated_sq`
+and
+{name (scope := "TauCeti.Probability.Process.Poisson.Martingale")}`TauCeti.Probability.IsFilteredPoissonProcess.martingale_compensated_sq_sub`,
+through the shared identity {name}`MeasureTheory.Martingale.condExp_sq`.
 
 ## References
 
-* J. Bretagnolle, *Processus à accroissements indépendants*, École d'Été de Probabilités de
+* J. Bretagnolle, _Processus à accroissements indépendants_, École d'Été de Probabilités de
   Saint-Flour, Lecture Notes in Mathematics 307, Springer, 1973; translated with notes by
-  P. Ouwehand as *The Lévy–Itô decomposition theorem*, arXiv:1506.06624, the martingales `M^u`
+  P. Ouwehand as _The Lévy–Itô decomposition theorem_, arXiv:1506.06624, the martingales $`M^u`
   of the proof of Theorem 1.2.
 -/
 
@@ -65,13 +74,14 @@ namespace TauCeti.IsLevyProcessInLaw
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ}
   {ℱ : Filtration ℝ≥0 mΩ}
 
-/-- If the increment `X t - X s`, `s ≤ t`, is independent of `ℱ s`, then for `f` a.e. strongly
-measurable under the law of `X (t - s)`, the conditional expectation of `f (X t - X s)` given
-`ℱ s` is almost surely the constant `∫ f (X (t - s)) dP` (both are `0` if `f (X (t - s))` is not
-integrable). This is the Lévy analogue of the Brownian and Poisson
-`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_comp_sub_eq_integral` and
-`TauCeti.Probability.IsFilteredPoissonProcess.condExp_comp_sub_eq_integral`, with the law of the
-increment identified by stationarity. -/
+/-- If the increment {lean}`X t - X s`, $`s \le t`, is independent of {lean}`ℱ s`, then for
+{lean}`f` a.e. strongly measurable under the law of {lean}`X (t - s)`, the conditional expectation
+of $`f(X(t) - X(s))` given {lean}`ℱ s` is almost surely the constant $`\int f(X(t - s)) \, dP` (both
+are $`0` if $`f(X(t - s))` is not integrable). This is the Lévy analogue of the Brownian and Poisson
+{name (scope := "TauCeti.Probability.BrownianMotion.Martingale")}`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_comp_sub_eq_integral`
+and
+{name (scope := "TauCeti.Probability.Process.Poisson.Martingale")}`TauCeti.Probability.IsFilteredPoissonProcess.condExp_comp_sub_eq_integral`,
+with the law of the increment identified by stationarity. -/
 theorem condExp_comp_sub_eq_integral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (hX : IsLevyProcessInLaw X P) {s t : ℝ≥0} (hst : s ≤ t)
     (hindep : Indep (.comap (X t - X s) inferInstance) (ℱ s) P) {f : ℝ → E}
@@ -96,9 +106,9 @@ theorem condExp_comp_sub_eq_integral {E : Type*} [NormedAddCommGroup E] [NormedS
     (hg.comp_measurable (comap_measurable (X t - X s))) hindep).trans (.of_forall fun _ ↦ ?_))
   exact (hid.comp hg.measurable).integral_eq
 
-/-- **The compensated Lévy process is a martingale.** If `X` is adapted to `ℱ`, every
-increment `X t - X s`, `s ≤ t`, is independent of `ℱ s`, and `X 1` is integrable, then
-`X t - t E[X 1]` is an `ℱ`-martingale. -/
+/-- *The compensated Lévy process is a martingale.* If {lean}`X` is adapted to {lean}`ℱ`, every
+increment $`X(t) - X(s)`, $`s \le t`, is independent of $`\mathcal{F} s`, and {lean}`X 1` is
+integrable, then $`X(t) - t E[X(1)]` is an {lean}`ℱ`-martingale. -/
 theorem martingale_sub_mul_integral (hX : IsLevyProcessInLaw X P) (hℱ : StronglyAdapted ℱ X)
     (hindep : ∀ ⦃s t : ℝ≥0⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) P)
     (h1 : Integrable (X 1) P) :
@@ -123,9 +133,9 @@ theorem martingale_sub_mul_integral (hX : IsLevyProcessInLaw X P) (hℱ : Strong
     ((hℱ s).sub stronglyMeasurable_const) hS, hX.integral_eval, NNReal.coe_sub hst]
   ring
 
-/-- **The exponential martingale of a Lévy process.** If `X` is adapted to `ℱ` and every
-increment `X t - X s`, `s ≤ t`, is independent of `ℱ s`, then for every `u`,
-`exp (i u X t) / E[exp (i u X t)]` is an `ℱ`-martingale. -/
+/-- *The exponential martingale of a Lévy process.* If {lean}`X` is adapted to {lean}`ℱ` and every
+increment $`X(t) - X(s)`, $`s \le t`, is independent of $`\mathcal{F} s`, then for every {lean}`u`,
+$`\exp(i(u, X, t)) / E[\exp(i(u, X, t))]` is an {lean}`ℱ`-martingale. -/
 theorem martingale_cexp_div_charFun (hX : IsLevyProcessInLaw X P) (hℱ : StronglyAdapted ℱ X)
     (hindep : ∀ ⦃s t : ℝ≥0⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) P)
     (u : ℝ) :
@@ -173,11 +183,14 @@ theorem martingale_cexp_div_charFun (hX : IsLevyProcessInLaw X P) (hℱ : Strong
   rw [h₁, ContinuousLinearMap.mul_apply', h₂, integral_div, hmean, hnorm,
     div_mul_cancel_right₀ (hX.charFun_map_ne_zero (t - s) u), div_eq_mul_inv]
 
-/-- **The compensated square of a Lévy process is a martingale.** If `X` is adapted to `ℱ`,
-every increment `X t - X s`, `s ≤ t`, is independent of `ℱ s`, and `X 1` is square integrable,
-then `(X t - t E[X 1]) ^ 2 - t Var[X 1]` is an `ℱ`-martingale. The proof follows the Poisson
-`TauCeti.Probability.IsFilteredPoissonProcess.condExp_compensated_sq` and
-`TauCeti.Probability.IsFilteredPoissonProcess.martingale_compensated_sq_sub`. -/
+/-- *The compensated square of a Lévy process is a martingale.* If {lean}`X` is adapted to
+{lean}`ℱ`, every increment $`X(t) - X(s)`, $`s \le t`, is independent of $`\mathcal{F} s`, and
+{lean}`X 1` is square integrable, then $`(X(t) - t E[X(1)])^2 - t \operatorname{Var}[X(1)]` is an
+{lean}`ℱ`-martingale. The proof follows the Poisson
+{name (scope := "TauCeti.Probability.Process.Poisson.Martingale")}`TauCeti.Probability.IsFilteredPoissonProcess.condExp_compensated_sq`
+and
+{name (scope := "TauCeti.Probability.Process.Poisson.Martingale")}`TauCeti.Probability.IsFilteredPoissonProcess.martingale_compensated_sq_sub`.
+-/
 theorem martingale_sq_sub_mul_variance (hX : IsLevyProcessInLaw X P)
     (hℱ : StronglyAdapted ℱ X)
     (hindep : ∀ ⦃s t : ℝ≥0⦄, s ≤ t → Indep (.comap (X t - X s) inferInstance) (ℱ s) P)

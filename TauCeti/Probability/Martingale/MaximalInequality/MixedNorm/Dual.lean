@@ -13,57 +13,65 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Probability.Martingale.MaximalInequality.DualDoob
 import TauCeti.Probability.Martingale.MaximalInequality.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dual Doob inequality in mixed norms `Lᵖ(ℓ^q)`
+# The dual Doob inequality in mixed norms $`L^p(\mathcal{l}^q)`
 
-Let `ℱ` be a filtration indexed by a linear order on a measure space whose measure is σ-finite on
-every level, and write `E[· | ℱ i]` for Mathlib's nonnegative conditional expectation
-`MeasureTheory.condLExp`. For `1 ≤ q ≤ p < ∞` and nonnegative functions `g k i`, indexed by
-finitely many coordinates `k` and times `i`, this file proves the dual Doob inequality in mixed
-norms
+Let $`\mathcal{F}` be a filtration indexed by a linear order on a measure space whose measure is
+σ-finite on every level, and write $`E[\cdot | \mathcal{F} i]` for Mathlib's nonnegative conditional
+expectation {name}`MeasureTheory.condLExp`. For $`1 \le q \le p < \infty` and nonnegative functions
+$`g(k, i)`, indexed by finitely many coordinates $`k` and times $`i`, this file proves the dual Doob
+inequality in mixed norms
 
-`‖(∑ₖ (∑ᵢ E[g k i | ℱ i]) ^ q) ^ (1 / q)‖ₚ ≤ p ‖(∑ₖ (∑ᵢ g k i) ^ q) ^ (1 / q)‖ₚ`.
+$`\left\| \left(\sum_k \left(\sum_i E[g(k, i) | \mathcal{F}(i)]\right)^q\right)^{1/q} \right\|_p \le p \left\| \left(\sum_k \left(\sum_i g(k, i)\right)^q\right)^{1/q} \right\|_p`.
 
 The constant does not depend on the number of coordinates, the filtration or the measure. The
-measure may be infinite and no integrability is assumed. At `q = 1` and for one coordinate this
-recovers the finite-exponent case of the dual Doob inequality `TauCeti.eLpNorm_sum_condLExp_le`.
-Doob's inequality in mixed norms for `1 < p ≤ q` is derived from it by duality in
-`TauCeti.Probability.Martingale.MaximalInequality.MixedNorm.BelowDiagonal`.
+measure may be infinite and no integrability is assumed. At $`q = 1` and for one coordinate this
+recovers the finite-exponent case of the dual Doob inequality
+{name}`TauCeti.eLpNorm_sum_condLExp_le`. Doob's inequality in mixed norms for $`1 < p \le q` is
+derived from it by duality in
+{module -checked}`TauCeti.Probability.Martingale.MaximalInequality.MixedNorm.BelowDiagonal`.
 
 ## Main results
 
-* `TauCeti.lintegral_sum_sum_condLExp_rpow_rpow_le`: the integrated form
-  `∫ (∑ₖ (∑ᵢ E[g k i | ℱ i]) ^ q) ^ r ≤ (q r) ^ (q r) ∫ (∑ₖ (∑ᵢ g k i) ^ q) ^ r` for `1 ≤ q, r`.
-* `TauCeti.eLpNorm_sum_sum_condLExp_rpow_rpow_inv_le`: the dual Doob inequality in `Lᵖ(ℓ^q)`.
+* {forward}`TauCeti.lintegral_sum_sum_condLExp_rpow_rpow_le`: the integrated form
+  $`\int \left(\sum_k \left(\sum_i E[g(k, i) | \mathcal{F}(i)]\right)^q\right)^r \le (q r)^{q r} \int \left(\sum_k \left(\sum_i g(k, i)\right)^q\right)^r`
+  for $`1 \le q, r`.
+* {forward}`TauCeti.eLpNorm_sum_sum_condLExp_rpow_rpow_inv_le`: the dual Doob inequality in
+  $`L^p(\mathcal{l}^q)`.
 
 ## Implementation notes
 
-Put `Aₖ = ∑ᵢ E[g k i | ℱ i]`, `Φ = ∑ₖ Aₖ ^ q`, `Ψ = ∑ₖ (∑ᵢ g k i) ^ q` and `r = p / q`, so
-`1 ≤ r`. Testing Garsia's inequality `TauCeti.setLIntegral_min_sum_condLExp_rpow_mul_le` against
-the weight `Φ ^ (r - 1)` gives `∫ Φ ^ r ≤ q ∫ ∑ₖ (∑ᵢ g k i) Aₖ ^ (q - 1) ⨆ᵢ E[Φ ^ (r - 1) | ℱ i]`.
-Hölder's inequality in the coordinates, Hölder's inequality at the exponents `r` and `r / (r - 1)`,
-Doob's inequality at the exponent `r / (r - 1)`, whose constant is `r`
-(`TauCeti.lintegral_iSup_mem_condLExp_rpow_le`), and Hölder's inequality for the geometric mean
-`Ψ ^ (1 / q) Φ ^ (1 - 1 / q)` in `Lʳ` (`TauCeti.lintegral_rpow_mul_rpow_rpow_le`) bound the right
-side by `q r ‖Ψ‖ᵣ ^ (1 / q) ‖Φ‖ᵣ ^ (r - 1 / q)`. At `r = 1` the weight is one and Doob's
-inequality is not needed: the conditional expectations of the unit weight are at most one. To
-cancel the last factor,
-each `Aₖ` is truncated at a finite height and the integral is restricted to a set of finite measure
-in the first conditioning σ-algebra; both restrictions are removed by monotone convergence and
-`MeasureTheory.lintegral_le_of_forall_fin_meas_trim_le`. Doob's inequality is applied to the
-filtration sampled at the finitely many times involved, so the time set need not be countable.
+Put $`A_k = \sum_i E[g(k, i) | \mathcal{F}(i)]`, $`\Phi = \sum_k A_k^q`,
+$`\Psi = \sum_k \left(\sum_i g(k, i)\right)^q` and $`r = p / q`, so $`1 \le r`. Testing Garsia's
+inequality {name}`TauCeti.setLIntegral_min_sum_condLExp_rpow_mul_le` against the weight
+$`\Phi^{r - 1}` gives
+$`\int \Phi^r \le q \int \sum_k \left(\sum_i g(k, i)\right) A_k^{q - 1} \sup_i E[\Phi^{r - 1} | \mathcal{F}(i)]`.
+Hölder's inequality in the coordinates, Hölder's inequality at the exponents $`r` and
+$`r / (r - 1)`, Doob's inequality at the exponent $`r / (r - 1)`, whose constant is $`r`
+({name}`TauCeti.lintegral_iSup_mem_condLExp_rpow_le`), and Hölder's inequality for the geometric
+mean $`\Psi^{1 / q} \Phi^{1 - 1 / q}` in $`L^r` ({name}`TauCeti.lintegral_rpow_mul_rpow_rpow_le`)
+bound the right side by $`q r \|\Psi\|_r^{1/q} \|\Phi\|_r^{r - 1/q}`. At $`r = 1` the weight is one
+and Doob's inequality is not needed: the conditional expectations of the unit weight are at most
+one. To cancel the last factor, each $`A_k` is truncated at a finite height and the integral is
+restricted to a set of finite measure in the first conditioning σ-algebra; both restrictions are
+removed by monotone convergence and {name}`MeasureTheory.lintegral_le_of_forall_fin_meas_trim_le`.
+Doob's inequality is applied to the filtration sampled at the finitely many times involved, so the
+time set need not be countable.
 
-The argument follows the scalar proof of `TauCeti.eLpNorm_sum_condLExp_le` in
-`TauCeti.Probability.Martingale.MaximalInequality.DualDoob`, which tests against the unit weight
-and needs no Doob step, with the same two truncations. The conjugate-exponent Doob estimate is the
-one that `TauCeti.Probability.Martingale.MaximalInequality.MixedNorm.Basic` uses for Doob's
-inequality in mixed norms when `q ≤ p`.
+The argument follows the scalar proof of {name}`TauCeti.eLpNorm_sum_condLExp_le` in
+{module}`TauCeti.Probability.Martingale.MaximalInequality.DualDoob`, which tests against the unit
+weight and needs no Doob step, with the same two truncations. The conjugate-exponent Doob estimate
+is the one that {module -checked}`TauCeti.Probability.Martingale.MaximalInequality.MixedNorm.Basic`
+uses for Doob's inequality in mixed norms when $`q \le p`.
 
 ## References
 
-* C. Fefferman and E. M. Stein, *Some maximal inequalities*, Amer. J. Math. 93 (1971), 107–115.
-* A. M. Garsia, *Martingale Inequalities: Seminar Notes on Recent Progress*, W. A. Benjamin, 1973.
+* C. Fefferman and E. M. Stein, _Some maximal inequalities_, Amer. J. Math. 93 (1971), 107–115.
+* A. M. Garsia, _Martingale Inequalities: Seminar Notes on Recent Progress_, W. A. Benjamin, 1973.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Springer, 2016, Section 3.2.
 -/
@@ -78,9 +86,9 @@ namespace TauCeti
 variable {Ω ι κ : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι]
   {ℱ : Filtration ι m0} [SigmaFiniteFiltration μ ℱ]
 
-/-- Doob's inequality at the exponent conjugate to `r`, tested on `S`: for `1 ≤ r`, the
-conditional expectations at the times of `s` of `(1_S Φ) ^ (r - 1)` pair with `X` on `S` to at
-most `r ‖X‖_{Lʳ(S)} ‖Φ‖_{Lʳ(S)} ^ (r - 1)`. -/
+/-- Doob's inequality at the exponent conjugate to {lean}`r`, tested on {lean}`S`: for $`1 \le r`,
+the conditional expectations at the times of {lean}`s` of $`(1_S \Phi)^{r - 1}` pair with {lean}`X`
+on {lean}`S` to at most $`r \|X\|_{L^r(S)} \|\Phi\|_{L^r(S)}^{r - 1}`. -/
 private theorem setLIntegral_mul_iSup_condLExp_indicator_rpow_le (s : Finset ι)
     {S : Set Ω} (hS : MeasurableSet S) {X Φ : Ω → ℝ≥0∞} (hX : AEMeasurable X μ)
     (hΦ : AEMeasurable Φ μ) {r : ℝ} (hr : 1 ≤ r) :
@@ -115,9 +123,11 @@ private theorem setLIntegral_mul_iSup_condLExp_indicator_rpow_le (s : Finset ι)
           (lintegral_iSup_mem_condLExp_rpow_le (ℱ := ℱ) s hr1 (hΦ.indicator hS))
     _ = _ := by rw [one_div, mul_left_comm, mul_assoc]
 
-/-- Garsia's inequality summed over finitely many coordinates: for a weight `w`, the truncated
-sums `Bₖ = min (∑ᵢ E[g k i | ℱ i], M)` and `Ψ = ∑ₖ (∑ᵢ g k i) ^ q` satisfy
-`∫_S (∑ₖ Bₖ ^ q) w ≤ q ∫_S Ψ ^ (1 / q) (∑ₖ Bₖ ^ q) ^ (1 - 1 / q) ⨆ᵢ E[w | ℱ i]`. -/
+/-- Garsia's inequality summed over finitely many coordinates: for a weight {lean}`w`, the truncated
+sums $`B_k = \min\left(\sum_i E[g(k, i) | \mathcal{F}(i)], M\right)` and
+$`\Psi = \sum_k \left(\sum_i g(k, i)\right)^q` satisfy
+$`\int_S \left(\sum_k B_k^q\right) w \le q \int_S \Psi^{1/q} \left(\sum_k B_k^q\right)^{1 - 1/q} \sup_i E[w | \mathcal{F}(i)]`.
+-/
 private theorem setLIntegral_sum_min_rpow_mul_le {t : Finset κ} {s : Finset ι}
     {g : κ → ι → Ω → ℝ≥0∞} (hg : ∀ k ∈ t, ∀ i ∈ s, AEMeasurable (g k i) μ) {S : Set Ω}
     (hS : ∀ i ∈ s, MeasurableSet[ℱ i] S) (M : ℝ≥0∞) {q : ℝ} (hq : 1 ≤ q) {w : Ω → ℝ≥0∞}
@@ -206,10 +216,10 @@ private theorem setLIntegral_sum_min_rpow_rpow_le {t : Finset κ} {s : Finset ι
   refine (ENNReal.le_rpow_of_le_mul_rpow_one_sub_inv hqr hI hkey).trans_eq ?_
   rw [ENNReal.mul_rpow_of_nonneg _ _ hqr.le, ENNReal.rpow_inv_rpow hqr.ne']
 
-/-- **The dual Doob inequality in mixed norms, integrated form.** For `1 ≤ q` and `1 ≤ r` and
-nonnegative functions `g k i` indexed by finitely many coordinates `k` and times `i`,
-`∫ (∑ₖ (∑ᵢ E[g k i | ℱ i]) ^ q) ^ r ≤ (q r) ^ (q r) ∫ (∑ₖ (∑ᵢ g k i) ^ q) ^ r`, on a σ-finite
-filtration. The measure may be infinite and no integrability is assumed. -/
+/-- *The dual Doob inequality in mixed norms, integrated form.* For $`1 \le q` and $`1 \le r` and
+nonnegative functions $`g(k, i)` indexed by finitely many coordinates $`k` and times $`i`,
+$`\int \left(\sum_k \left(\sum_i E[g(k, i) | \mathcal{F}(i)]\right)^q\right)^r \le (q r)^{q r} \int \left(\sum_k \left(\sum_i g(k, i)\right)^q\right)^r`,
+on a σ-finite filtration. The measure may be infinite and no integrability is assumed. -/
 theorem lintegral_sum_sum_condLExp_rpow_rpow_le {t : Finset κ}
     {s : Finset ι} {g : κ → ι → Ω → ℝ≥0∞} (hg : ∀ k ∈ t, ∀ i ∈ s, AEMeasurable (g k i) μ)
     {q r : ℝ} (hq : 1 ≤ q) (hr : 1 ≤ r) :
@@ -235,12 +245,13 @@ theorem lintegral_sum_sum_condLExp_rpow_rpow_le {t : Finset κ}
   exact (setLIntegral_sum_min_rpow_rpow_le hg (fun i hi ↦ ℱ.mono (s.min'_le i hi) _ hS) hSμ
     (ENNReal.natCast_ne_top n) hq hr).trans (mul_le_mul_right (setLIntegral_le_lintegral _ _) _)
 
-/-- **The dual Doob inequality in mixed norms `Lᵖ(ℓ^q)`.** For `1 ≤ q ≤ p < ∞` and nonnegative
-functions `g k i` indexed by finitely many coordinates `k` and times `i`, the `Lᵖ` seminorm of the
-`ℓ^q` norm of the sums `∑ᵢ E[g k i | ℱ i]` is at most `p` times that of the sums `∑ᵢ g k i`, on a
-σ-finite filtration. The constant does not depend on the number of coordinates, the measure may be
-infinite and no integrability is assumed. For one coordinate and `q = 1` this recovers the
-finite-exponent case of the dual Doob inequality `TauCeti.eLpNorm_sum_condLExp_le`. -/
+/-- *The dual Doob inequality in mixed norms $`L^p(\mathcal{l}^q)`.* For $`1 \le q \le p < \infty`
+and nonnegative functions $`g(k, i)` indexed by finitely many coordinates $`k` and times $`i`, the
+$`L^p` seminorm of the $`\mathcal{l}^q` norm of the sums $`\sum_i E[g(k, i) | \mathcal{F}(i)]` is at
+most {lean}`p` times that of the sums $`\sum_i g(k, i)`, on a σ-finite filtration. The constant does
+not depend on the number of coordinates, the measure may be infinite and no integrability is
+assumed. For one coordinate and $`q = 1` this recovers the finite-exponent case of the dual Doob
+inequality {name}`TauCeti.eLpNorm_sum_condLExp_le`. -/
 theorem eLpNorm_sum_sum_condLExp_rpow_rpow_inv_le {t : Finset κ} {s : Finset ι}
     {g : κ → ι → Ω → ℝ≥0∞} (hg : ∀ k ∈ t, ∀ i ∈ s, AEMeasurable (g k i) μ) {p q : ℝ}
     (hq : 1 ≤ q) (hqp : q ≤ p) :

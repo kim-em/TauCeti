@@ -13,34 +13,43 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import Mathlib.Probability.Independence.CharacteristicFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The law at time `t` of a Lévy process in law
+# The law at time $`t` of a Lévy process in law
 
-Let `X` be a Lévy process in law and `φ t = charFun (P.map (X t))` the characteristic function of
-`X t`. We show that `φ (s + t) = φ s * φ t`, that `t ↦ φ t u` is continuous, that `φ t` has no
-zeros, and that `φ t u = exp (t * distLog (φ 1) u)`, with `TauCeti.distLog` the distinguished
-logarithm. So the law of `X 1` determines the law of every `X t`. When the law of `X 1` has a
-Lévy–Khintchine exponent `ψ`, that is a continuous `ψ` with `ψ 0 = 0` and `φ 1 = exp ∘ ψ`, then
-`distLog (φ 1) = ψ` (`TauCeti.distLog_cexp`) and `φ t = exp (t ψ)`.
+Let $`X` be a Lévy process in law and
+$`\varphi(t) = \operatorname{charFun}(\operatorname{map}(X(t), P))` the characteristic function of
+$`X(t)`. We show that $`\varphi(s + t) = \varphi(s) \cdot \varphi(t)`, that $`t \mapsto \varphi t u`
+is continuous, that $`\varphi t` has no zeros, and that
+$`\varphi(t, u) = \exp(t \cdot \operatorname{distLog}(\varphi(1), u))`, with {name}`TauCeti.distLog`
+the distinguished logarithm. So the law of $`X(1)` determines the law of every $`X(t)`. When the law
+of $`X(1)` has a Lévy–Khintchine exponent $`\psi`, that is a continuous $`\psi` with $`\psi 0 = 0`
+and $`\varphi 1 = \exp \circ \psi`, then $`\operatorname{distLog}(\varphi(1)) = \psi`
+({name}`TauCeti.distLog_cexp`) and $`\varphi(t) = \exp(t \psi)`.
 
-The proof follows Sato: `φ (1 / n)` is a continuous `n`-th root of `φ 1` with value `1` at `0`, so
-it is `exp (distLog (φ 1) / n)` (`TauCeti.eq_cexp_distLog_div`); this gives the formula at rational
-times, and continuity in probability extends it to all times.
+The proof follows Sato: $`\varphi (1 / n)` is a continuous $`n`-th root of $`\varphi 1` with value
+$`1` at $`0`, so it is $`\exp(\operatorname{distLog}(\varphi(1)) / n)`
+({name}`TauCeti.eq_cexp_distLog_div`); this gives the formula at rational times, and continuity in
+probability extends it to all times.
 
 ## Main results
 
-* `TauCeti.IsLevyProcessInLaw.charFun_map_add`: `φ (s + t) = φ s * φ t`.
-* `TauCeti.IsLevyProcessInLaw.continuous_charFun_map`: `t ↦ φ t u` is continuous.
-* `TauCeti.IsLevyProcessInLaw.charFun_map_ne_zero`: `φ t u ≠ 0`.
-* `TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog`:
-  `φ t u = exp (t * distLog (φ 1) u)`.
-* `TauCeti.IsLevyProcessInLaw.map_eval_eq`: two Lévy processes in law whose values at time `1`
-  have the same law have the same law at every time.
+* {forward}`TauCeti.IsLevyProcessInLaw.charFun_map_add`:
+  $`\varphi(s + t) = \varphi(s) \cdot \varphi(t)`.
+* {forward}`TauCeti.IsLevyProcessInLaw.continuous_charFun_map`: $`t \mapsto \varphi t u` is
+  continuous.
+* {forward}`TauCeti.IsLevyProcessInLaw.charFun_map_ne_zero`: $`\varphi t u \ne 0`.
+* {forward}`TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog`:
+  $`\varphi(t, u) = \exp(t \cdot \operatorname{distLog}(\varphi(1), u))`.
+* {forward}`TauCeti.IsLevyProcessInLaw.map_eval_eq`: two Lévy processes in law whose values at time
+  $`1` have the same law have the same law at every time.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge Studies in
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge Studies in
   Advanced Mathematics 68, Cambridge University Press, 1999, Theorem 7.10.
 -/
 
@@ -53,12 +62,13 @@ namespace TauCeti.IsLevyProcessInLaw
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ}
 
-/-- The characteristic function of `X 0` is `1`. -/
+/-- The characteristic function of {lean}`X 0` is $`1`. -/
 lemma charFun_map_zero (hX : IsLevyProcessInLaw X P) : charFun (P.map (X 0)) = 1 := by
   ext u
   simp [hX.map_eval_zero, charFun_dirac]
 
-/-- The characteristic function of `X (s + t)` is the product of those of `X s` and `X t`. -/
+/-- The characteristic function of {lean}`X (s + t)` is the product of those of {lean}`X s` and
+{lean}`X t`. -/
 lemma charFun_map_add (hX : IsLevyProcessInLaw X P) (s t : ℝ≥0) :
     charFun (P.map (X (s + t))) = charFun (P.map (X s)) * charFun (P.map (X t)) := by
   have := hX.isProbabilityMeasure
@@ -68,14 +78,16 @@ lemma charFun_map_add (hX : IsLevyProcessInLaw X P) (s t : ℝ≥0) :
     (hX.aemeasurable s) ((hX.measurable _).sub (hX.measurable s)).aemeasurable
   rwa [add_sub_cancel, hX.map_eval_add_sub] at h
 
-/-- The characteristic function of `X (n • t)` is the `n`-th power of that of `X t`. -/
+/-- The characteristic function of {lean}`X (n • t)` is the {lean}`n`-th power of that of
+{lean}`X t`. -/
 lemma charFun_map_nsmul (hX : IsLevyProcessInLaw X P) (n : ℕ) (t : ℝ≥0) :
     charFun (P.map (X (n • t))) = charFun (P.map (X t)) ^ n := by
   induction n with
   | zero => simp [hX.charFun_map_zero]
   | succ n ih => rw [succ_nsmul, hX.charFun_map_add, ih, pow_succ]
 
-/-- For fixed `u`, the characteristic function of `X t` at `u` depends continuously on `t`. -/
+/-- For fixed {lean}`u`, the characteristic function of $`X(t)` at {lean}`u` depends continuously on
+$`t`. -/
 lemma continuous_charFun_map (hX : IsLevyProcessInLaw X P) (u : ℝ) :
     Continuous fun t ↦ charFun (P.map (X t)) u := by
   have := hX.isProbabilityMeasure
@@ -87,7 +99,7 @@ lemma continuous_charFun_map (hX : IsLevyProcessInLaw X P) (u : ℝ) :
   simpa only [ContinuousAt, charFun_eq_integral_innerProbChar,
     integral_map (hX.aemeasurable _) (innerProbChar u).continuous.aestronglyMeasurable] using h
 
-/-- The characteristic function of `X t` has no zeros. -/
+/-- The characteristic function of {lean}`X t` has no zeros. -/
 lemma charFun_map_ne_zero (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) (u : ℝ) :
     charFun (P.map (X t)) u ≠ 0 := by
   -- `φ (t / n) u → φ 0 u = 1`, so `φ (t / n) u ≠ 0` for some `n ≠ 0`, and
@@ -100,9 +112,9 @@ lemma charFun_map_ne_zero (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) (u : ℝ) 
   rw [← ht, hX.charFun_map_nsmul, Pi.pow_apply]
   exact pow_ne_zero n hne
 
-/-- **The law at time `t`.** For a Lévy process in law, the characteristic function of `X t` is
-`exp (t * distLog φ)`, where `distLog φ` is the distinguished logarithm of the characteristic
-function `φ` of `X 1`. -/
+/-- *The law at time {lean}`t`.* For a Lévy process in law, the characteristic function of
+{lean}`X t` is $`\exp(t \cdot \operatorname{distLog}(\varphi))`, where {forward_lean}`distLog φ` is
+the distinguished logarithm of the characteristic function $`\varphi` of {lean}`X 1`. -/
 theorem charFun_map_eq_cexp_mul_distLog (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) (u : ℝ) :
     charFun (P.map (X t)) u = cexp (t * distLog (charFun (P.map (X 1))) u) := by
   have := hX.isProbabilityMeasure
@@ -126,8 +138,8 @@ theorem charFun_map_eq_cexp_mul_distLog (hX : IsLevyProcessInLaw X P) (t : ℝ�
   rintro _ ⟨q, rfl⟩
   exact hrat q
 
-/-- **The law of `X 1` determines the law of `X t`.** Two Lévy processes in law, on any two
-measure spaces, whose values at time `1` have the same law have the same law at every time. -/
+/-- *The law of {lean}`X 1` determines the law of {lean}`X t`.* Two Lévy processes in law, on any
+two measure spaces, whose values at time $`1` have the same law have the same law at every time. -/
 theorem map_eval_eq {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'}
     {X' : ℝ≥0 → Ω' → ℝ} (hX : IsLevyProcessInLaw X P) (hX' : IsLevyProcessInLaw X' P')
     (h1 : P.map (X 1) = P'.map (X' 1)) (t : ℝ≥0) : P.map (X t) = P'.map (X' t) := by

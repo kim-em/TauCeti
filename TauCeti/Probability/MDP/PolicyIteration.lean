@@ -8,54 +8,67 @@ module
 public import TauCeti.Probability.MDP.Optimality
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Probability.MDP.ValueIteration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Policy improvement and policy iteration for a discounted Markov decision process
 
-For a discount `γ < 1`, the evaluation operator `T^π = M.bellmanEval γ π` of a randomized
-stationary policy is a monotone contraction whose fixed point is the value `V^π = M.value γ π`.
-Hence a bounded function `v` with `v ≤ T^π v` lies below `V^π`, strictly at every state where
-`v < T^π v` (`MDP.le_value_of_le_bellmanEval` and `MDP.lt_value_of_lt_bellmanEval`, in
-`TauCeti.Probability.MDP.Bellman`). Applied to `v = V^σ` for another policy `σ`, this is the
-**policy improvement theorem**: if one step of `π` followed by `σ` does at least as well as `σ`,
-then `π` does at least as well as `σ`, and strictly better wherever the one step is strictly
-better.
+For a discount $`\gamma < 1`, the evaluation operator
+$`T^{\pi} = \operatorname{bellmanEval}_M(\gamma, \pi)` of a randomized stationary policy is a
+monotone contraction whose fixed point is the value $`V^{\pi}` (that is, {name}`TauCeti.MDP.value`
+of $`M`, $`\gamma` and $`\pi`). Hence a bounded function $`v` with $`v \le T^{\pi} v` lies below
+$`V^{\pi}`, strictly at every state where $`v < T^{\pi} v`
+({name (full := TauCeti.MDP.le_value_of_le_bellmanEval)}`MDP.le_value_of_le_bellmanEval` and
+{name (full := TauCeti.MDP.lt_value_of_lt_bellmanEval)}`MDP.lt_value_of_lt_bellmanEval`, in
+{module}`TauCeti.Probability.MDP.Bellman`). Applied to $`v = V^{\sigma}` for another policy
+$`\sigma`, this is the *policy improvement theorem*: if one step of $`\pi` followed by $`\sigma`
+does at least as well as $`\sigma`, then $`\pi` does at least as well as $`\sigma`, and strictly
+better wherever the one step is strictly better.
 
-A deterministic policy `π` greedy for `V^σ` satisfies `T^π V^σ = T V^σ ≥ T^σ V^σ = V^σ`, so it
-improves on `σ`, and in fact `T V^σ ≤ V^π ≤ V⋆`. **Policy iteration** (`MDP.IsPolicyIteration`)
-starts from a deterministic stationary policy and replaces the current policy by one greedy for
-its value. Its values increase, dominate the value-iteration iterates `T^k V^(π 0)`, and so
-converge to the optimal value `V⋆` at least as fast as value iteration:
-`‖V^(π k) - V⋆‖ ≤ γ^k ‖V^(π 0) - V⋆‖`.
+A deterministic policy $`\pi` greedy for $`V^{\sigma}` satisfies
+$`T^{\pi} V^{\sigma} = T V^{\sigma} \ge T^{\sigma} V^{\sigma} = V^{\sigma}`, so it improves on
+$`\sigma`, and in fact $`T V^{\sigma} \le V^{\pi} \le V^{\star}`. *Policy iteration*
+({forward (full := TauCeti.MDP.IsPolicyIteration)}`MDP.IsPolicyIteration`) starts from a
+deterministic stationary policy and replaces the current policy by one greedy for its value. Its
+values increase, dominate the value-iteration iterates $`T^k V^{\pi 0}`, and so converge to the
+optimal value $`V^{\star}` at least as fast as value iteration:
+$`\|V^{\pi(k)} - V^{\star}\| \le \gamma^k \|V^{\pi(0)} - V^{\star}\|`.
 
 On a finite state space, if the new policy keeps the current action at every state where that
 action already maximizes the one-step value, then the values increase strictly at some state
 until the policy stops changing, and a policy that no longer changes is greedy for its own value,
-hence optimal. Distinct values force distinct policies, and there are `|A|^|S|` deterministic
-policies, so the sequence is constant and optimal from step `|A|^|S| - 1` on.
+hence optimal. Distinct values force distinct policies, and there are $`|A|^{|S|}` deterministic
+policies, so the sequence is constant and optimal from step $`|A|^{|S|} - 1` on.
 
 ## Main results
 
-* `MDP.bellman_value_le_value_ofDet_of_isGreedy`, `MDP.value_le_value_ofDet_of_isGreedy`: a
-  deterministic policy greedy for `V^σ` has value at least `T V^σ ≥ V^σ`;
-  `MDP.value_lt_value_ofDet_of_isGreedy`: strictly more wherever `V^σ < T V^σ`;
-  `MDP.norm_value_ofDet_sub_optimalValue_le_of_isGreedy_value`: its distance to `V⋆` is at most
-  `γ` times that of `V^σ`.
-* `MDP.exists_isPolicyIteration`: policy iteration can be started from every deterministic
-  policy.
-* `MDP.IsPolicyIteration.monotone_value`, `MDP.IsPolicyIteration.iterate_bellman_le_value`,
-  `MDP.IsPolicyIteration.norm_value_sub_optimalValue_le` and
-  `MDP.IsPolicyIteration.tendsto_value`: the values of policy iteration increase, dominate value
-  iteration and converge to `V⋆` at rate `γ^k`.
-* `MDP.IsPolicyIteration.apply_succ_eq_of_card_pow_le`,
-  `MDP.IsPolicyIteration.value_eq_optimalValue_of_card_pow_le`: on a finite state space and with
-  the tie-breaking rule above, the policies are constant and optimal once
-  `|A|^|S| ≤ k + 1`.
+* {forward (full := TauCeti.MDP.bellman_value_le_value_ofDet_of_isGreedy)}`MDP.bellman_value_le_value_ofDet_of_isGreedy`,
+  {forward (full := TauCeti.MDP.value_le_value_ofDet_of_isGreedy)}`MDP.value_le_value_ofDet_of_isGreedy`:
+  a deterministic policy greedy for $`V^{\sigma}` has value at least $`T V^{\sigma} \ge V^{\sigma}`;
+  {forward (full := TauCeti.MDP.value_lt_value_ofDet_of_isGreedy)}`MDP.value_lt_value_ofDet_of_isGreedy`:
+  strictly more wherever $`V^{\sigma} < T V^{\sigma}`;
+  {forward (full := TauCeti.MDP.norm_value_ofDet_sub_optimalValue_le_of_isGreedy_value)}`MDP.norm_value_ofDet_sub_optimalValue_le_of_isGreedy_value`:
+  its distance to $`V^{\star}` is at most $`\gamma` times that of $`V^{\sigma}`.
+* {forward (full := TauCeti.MDP.exists_isPolicyIteration)}`MDP.exists_isPolicyIteration`: policy
+  iteration can be started from every deterministic policy.
+* {forward (full := TauCeti.MDP.IsPolicyIteration.monotone_value)}`MDP.IsPolicyIteration.monotone_value`,
+  {forward (full := TauCeti.MDP.IsPolicyIteration.iterate_bellman_le_value)}`MDP.IsPolicyIteration.iterate_bellman_le_value`,
+  {forward (full := TauCeti.MDP.IsPolicyIteration.norm_value_sub_optimalValue_le)}`MDP.IsPolicyIteration.norm_value_sub_optimalValue_le`
+  and
+  {forward (full := TauCeti.MDP.IsPolicyIteration.tendsto_value)}`MDP.IsPolicyIteration.tendsto_value`:
+  the values of policy iteration increase, dominate value iteration and converge to $`V^{\star}` at
+  rate $`\gamma^k`.
+* {forward (full := TauCeti.MDP.IsPolicyIteration.apply_succ_eq_of_card_pow_le)}`MDP.IsPolicyIteration.apply_succ_eq_of_card_pow_le`,
+  {forward (full := TauCeti.MDP.IsPolicyIteration.value_eq_optimalValue_of_card_pow_le)}`MDP.IsPolicyIteration.value_eq_optimalValue_of_card_pow_le`:
+  on a finite state space and with the tie-breaking rule above, the policies are constant and
+  optimal once $`|A|^{|S|} \le k + 1`.
 
 ## References
 
-* R. A. Howard, *Dynamic programming and Markov processes*, MIT Press, 1960, Chapter 7.
-* M. L. Puterman, *Markov decision processes: discrete stochastic dynamic programming*, Wiley,
+* R. A. Howard, _Dynamic programming and Markov processes_, MIT Press, 1960, Chapter 7.
+* M. L. Puterman, _Markov decision processes: discrete stochastic dynamic programming_, Wiley,
   1994, Proposition 6.4.1 and Theorems 6.4.2 and 6.4.6.
 -/
 
@@ -77,8 +90,9 @@ section Greedy
 
 variable [Nonempty A]
 
-/-- For `γ < 1`, a deterministic policy greedy for the value `V^σ` of a randomized stationary
-policy `σ` has value at least `T V^σ`, the Bellman update of `V^σ`. -/
+/-- For $`\gamma < 1`, a deterministic policy greedy for the value $`V^{\sigma}` of a randomized
+stationary policy {lean}`σ` has value at least $`T V^{\sigma}`, the Bellman update of $`V^{\sigma}`.
+-/
 theorem bellman_value_le_value_ofDet_of_isGreedy (hγ : γ < 1) (σ : S → PMF A) {π : S → A}
     (hπ : M.IsGreedy γ (M.value γ σ) π) (s : S) :
     M.bellman γ (M.value γ σ) s ≤ M.value γ (ofDet π) s := by
@@ -92,24 +106,25 @@ theorem bellman_value_le_value_ofDet_of_isGreedy (hγ : γ < 1) (σ : S → PMF 
       M.bellmanEval_mono γ _ (M.le_value_of_le_bellmanEval hγ _ hle) s
     _ = M.value γ (ofDet π) s := by rw [M.bellmanEval_value hγ]
 
-/-- For `γ < 1`, a deterministic policy greedy for the value of a randomized stationary policy `σ`
-does at least as well as `σ`. -/
+/-- For $`\gamma < 1`, a deterministic policy greedy for the value of a randomized stationary policy
+{lean}`σ` does at least as well as {lean}`σ`. -/
 theorem value_le_value_ofDet_of_isGreedy (hγ : γ < 1) (σ : S → PMF A) {π : S → A}
     (hπ : M.IsGreedy γ (M.value γ σ) π) (s : S) :
     M.value γ σ s ≤ M.value γ (ofDet π) s :=
   (M.value_le_bellman_value hγ σ s).trans (M.bellman_value_le_value_ofDet_of_isGreedy hγ σ hπ s)
 
-/-- For `γ < 1`, a deterministic policy greedy for the value `V^σ` of a randomized stationary
-policy `σ` does strictly better than `σ` at every state where the Bellman update `T V^σ` is
-strictly above `V^σ`. -/
+/-- For $`\gamma < 1`, a deterministic policy greedy for the value $`V^{\sigma}` of a randomized
+stationary policy {lean}`σ` does strictly better than {lean}`σ` at every state where the Bellman
+update $`T V^{\sigma}` is strictly above $`V^{\sigma}`. -/
 theorem value_lt_value_ofDet_of_isGreedy (hγ : γ < 1) (σ : S → PMF A) {π : S → A}
     (hπ : M.IsGreedy γ (M.value γ σ) π) {s : S}
     (hs : M.value γ σ s < M.bellman γ (M.value γ σ) s) :
     M.value γ σ s < M.value γ (ofDet π) s :=
   hs.trans_le (M.bellman_value_le_value_ofDet_of_isGreedy hγ σ hπ s)
 
-/-- **One step of policy iteration.** For `γ < 1`, a deterministic policy greedy for the value of
-a randomized stationary policy `σ` is at least `γ` times closer to the optimal value than `σ`. -/
+/-- *One step of policy iteration.* For $`\gamma < 1`, a deterministic policy greedy for the value
+of a randomized stationary policy {lean}`σ` is at least {lean}`γ` times closer to the optimal value
+than {lean}`σ`. -/
 theorem norm_value_ofDet_sub_optimalValue_le_of_isGreedy_value (hγ : γ < 1) (σ : S → PMF A)
     {π : S → A} (hπ : M.IsGreedy γ (M.value γ σ) π) :
     ‖M.value γ (ofDet π) - M.optimalValue γ‖ ≤ γ * ‖M.value γ σ - M.optimalValue γ‖ := by
@@ -127,8 +142,9 @@ theorem norm_value_ofDet_sub_optimalValue_le_of_isGreedy_value (hγ : γ < 1) (�
 /-! ### Policy iteration -/
 
 omit [Nonempty A] in
-/-- A sequence `π` of deterministic stationary policies is generated by **policy iteration** with
-discount `γ` when each policy `π (k + 1)` is greedy for the value of the previous one. -/
+/-- A sequence {lean}`π` of deterministic stationary policies is generated by *policy iteration*
+with discount {lean}`γ` when each policy $`\pi (k + 1)` is greedy for the value of the previous one.
+-/
 def IsPolicyIteration (γ : ℝ≥0) (π : ℕ → S → A) : Prop :=
   ∀ k, M.IsGreedy γ (M.value γ (ofDet (π k))) (π (k + 1))
 
@@ -152,13 +168,13 @@ namespace IsPolicyIteration
 
 variable {M} {π : ℕ → S → A}
 
-/-- For `γ < 1` the values of policy iteration increase. -/
+/-- For $`\gamma < 1` the values of policy iteration increase. -/
 theorem monotone_value (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1) :
     Monotone fun k ↦ ⇑(M.value γ (ofDet (π k))) :=
   monotone_nat_of_le_succ fun k s ↦ M.value_le_value_ofDet_of_isGreedy hγ _ (hπ k) s
 
-/-- For `γ < 1` the values of policy iteration dominate the iterates of value iteration started
-from the value of the first policy. -/
+/-- For $`\gamma < 1` the values of policy iteration dominate the iterates of value iteration
+started from the value of the first policy. -/
 theorem iterate_bellman_le_value (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1) (k : ℕ) (s : S) :
     (M.bellman γ)^[k] (M.value γ (ofDet (π 0))) s ≤ M.value γ (ofDet (π k)) s := by
   induction k generalizing s with
@@ -167,8 +183,9 @@ theorem iterate_bellman_le_value (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1
     rw [Function.iterate_succ_apply']
     exact (M.bellman_mono γ ih s).trans (M.bellman_value_le_value_ofDet_of_isGreedy hγ _ (hπ k) s)
 
-/-- **The rate of policy iteration.** For `γ < 1` the values of policy iteration approach the
-optimal value at least as fast as value iteration: `‖V^(π k) - V⋆‖ ≤ γ^k ‖V^(π 0) - V⋆‖`. -/
+/-- *The rate of policy iteration.* For $`\gamma < 1` the values of policy iteration approach the
+optimal value at least as fast as value iteration:
+$`\|V^{\pi(k)} - V^{\star}\| \le \gamma^k \|V^{\pi(0)} - V^{\star}\|`. -/
 theorem norm_value_sub_optimalValue_le (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1) (k : ℕ) :
     ‖M.value γ (ofDet (π k)) - M.optimalValue γ‖ ≤
       γ ^ k * ‖M.value γ (ofDet (π 0)) - M.optimalValue γ‖ := by
@@ -180,7 +197,7 @@ theorem norm_value_sub_optimalValue_le (hπ : M.IsPolicyIteration γ π) (hγ : 
       _ ≤ γ * (γ ^ k * ‖M.value γ (ofDet (π 0)) - M.optimalValue γ‖) := by gcongr
       _ = _ := by rw [pow_succ']; ring
 
-/-- For `γ < 1` the values of policy iteration converge to the optimal value. -/
+/-- For $`\gamma < 1` the values of policy iteration converge to the optimal value. -/
 theorem tendsto_value (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1) :
     Tendsto (fun k ↦ M.value γ (ofDet (π k))) atTop (𝓝 (M.optimalValue γ)) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -188,7 +205,8 @@ theorem tendsto_value (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1) :
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one γ.coe_nonneg
     (NNReal.coe_lt_one.2 hγ)).mul_const ‖M.value γ (ofDet (π 0)) - M.optimalValue γ‖
 
-/-- For `γ < 1`, a policy of policy iteration that is not changed by the next step is optimal. -/
+/-- For $`\gamma < 1`, a policy of policy iteration that is not changed by the next step is optimal.
+-/
 theorem value_eq_optimalValue_of_apply_succ_eq (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1)
     {k : ℕ} (hk : π (k + 1) = π k) : M.value γ (ofDet (π k)) = M.optimalValue γ := by
   have h := hπ k
@@ -200,10 +218,10 @@ section Finite
 omit [Countable S]
 variable [Finite S]
 
-/-- On a finite state space and for `γ < 1`, let policy iteration keep the current action at every
-state where it maximizes the one-step value of the current value. Then the policy no longer
-changes at step `k` once `|A|^|S| ≤ k + 1`: until it stops changing the values increase strictly,
-so the policies are distinct, and there are only `|A|^|S|` deterministic policies. -/
+/-- On a finite state space and for $`\gamma < 1`, let policy iteration keep the current action at
+every state where it maximizes the one-step value of the current value. Then the policy no longer
+changes at step {lean}`k` once $`|A|^{|S|} \le k + 1`: until it stops changing the values increase
+strictly, so the policies are distinct, and there are only $`|A|^{|S|}` deterministic policies. -/
 theorem apply_succ_eq_of_card_pow_le (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1)
     (htie : ∀ k s, (∀ a, M.reward s a + γ * M.expect (M.value γ (ofDet (π k))) s a ≤
       M.reward s (π k s) + γ * M.expect (M.value γ (ofDet (π k))) s (π k s)) →
@@ -247,9 +265,9 @@ theorem apply_succ_eq_of_card_pow_le (hπ : M.IsPolicyIteration γ π) (hγ : γ
   rw [Nat.card_eq_fintype_card, Fintype.card_fin, Nat.card_fun] at hcard
   omega
 
-/-- On a finite state space and for `γ < 1`, policy iteration with the tie-breaking rule of
-`MDP.IsPolicyIteration.apply_succ_eq_of_card_pow_le` reaches the optimal value once
-`|A|^|S| ≤ k + 1`. -/
+/-- On a finite state space and for $`\gamma < 1`, policy iteration with the tie-breaking rule of
+{name}`MDP.IsPolicyIteration.apply_succ_eq_of_card_pow_le` reaches the optimal value once
+$`|A|^{|S|} \le k + 1`. -/
 theorem value_eq_optimalValue_of_card_pow_le (hπ : M.IsPolicyIteration γ π) (hγ : γ < 1)
     (htie : ∀ k s, (∀ a, M.reward s a + γ * M.expect (M.value γ (ofDet (π k))) s a ≤
       M.reward s (π k s) + γ * M.expect (M.value γ (ofDet (π k))) s (π k s)) →

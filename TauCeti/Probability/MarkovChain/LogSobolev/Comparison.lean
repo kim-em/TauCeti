@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Integral.Entropy.Finite.Comparison
 
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Comparing finite-chain logarithmic Sobolev constants
 
@@ -18,7 +20,7 @@ of logarithmic Sobolev constants. The first measure is an invariant probability 
 absolutely continuous with respect to the second measure. Both may have a proper support.
 Neither kernel needs reversibility, irreducibility, or the Markov property.
 
-The comparison follows Aldous and Fill, *Reversible Markov Chains and Random Walks on Graphs*,
+The comparison follows Aldous and Fill, _Reversible Markov Chains and Random Walks on Graphs_,
 Chapter 8, Corollary 8.39, expressed using entropy Rayleigh infima.
 -/
 
@@ -44,10 +46,10 @@ private theorem dirichletForm_eq_zero_of_forall_entropy_sq_eq_zero {κ : Kernel 
     simpa only [Real.log_exp] using congrArg Real.log hx
   exact hμ.dirichletForm_eq_zero_of_ae_eq_const hf
 
-/-- If `μ` is an invariant probability for `κ`, `μ ≪ ν`, and the second Dirichlet form
-is at most `a` times the first, the second log-Sobolev constant is at most the first
-multiplied by `a` times the largest singleton-mass ratio `μ{x} / ν{x}`.
-The coefficient `a` may be any real number. -/
+/-- If {lean}`μ` is an invariant probability for {lean}`κ`, $`\mu \ll \nu`, and the second Dirichlet
+form is at most {lean}`a` times the first, the second log-Sobolev constant is at most the first
+multiplied by {lean}`a` times the largest singleton-mass ratio $`\mu\{x\} / \nu\{x\}`. The
+coefficient {lean}`a` may be any real number. -/
 theorem logSobolevConstant_le_of_dirichletForm_le (κ κ' : Kernel S S)
     (μ ν : Measure S) [IsProbabilityMeasure μ]
     (hμ : κ.Invariant μ) (hμν : μ ≪ ν) {a : ℝ}

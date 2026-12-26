@@ -8,15 +8,16 @@ module
 public import TauCeti.Probability.MarkovChain.Recurrence
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Vanishing occupation of transient states
 
-If the probability of a positive-time return to `y` is less than one, visits to `y` are
-almost surely finite from every initial measure. Consequently the fraction of times
-`1, …, n` spent at `y` tends to zero almost surely, and in expectation from every finite initial
-measure. The Green-function
-identity also implies that the time-`n` mass of `y` tends to zero, without irreducibility or
-aperiodicity. No convergence in total variation to the zero measure is asserted.
+If the probability of a positive-time return to $`y` is less than one, visits to $`y` are almost
+surely finite from every initial measure. Consequently the fraction of times $`1, \ldots, n` spent
+at $`y` tends to zero almost surely, and in expectation from every finite initial measure. The
+Green-function identity also implies that the time-$`n` mass of $`y` tends to zero, without
+irreducibility or aperiodicity. No convergence in total variation to the zero measure is asserted.
 As a corollary, every positive-mass atom of a finite invariant measure is recurrent.
 
 The occupation statements transfer to any realization with the same path law. Only measurable
@@ -25,7 +26,7 @@ fractions use bounded convergence, so no moment assumption on return times is ne
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.5, 1.7 and 1.10.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.5, 1.7 and 1.10.
 -/
 
 public section
@@ -38,8 +39,8 @@ namespace MeasureTheory.Measure
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   (ν : Measure α) (κ : Kernel α α) [IsMarkovKernel κ] {y : α}
 
-/-- **The occupation fraction of a transient state vanishes almost surely**, from every
-initial measure. The count includes times `1` through `n`, not time zero. -/
+/-- *The occupation fraction of a transient state vanishes almost surely*, from every
+initial measure. The count includes times $`1` through $`n`, not time zero. -/
 theorem ae_tendsto_visitCount_div_of_return_lt_one
     (hy : markovChainLaw (dirac y) κ
       {x | Function.hittingAfter x {y} 1 ≠ ⊤} < 1) :
@@ -65,7 +66,7 @@ namespace ProbabilityTheory.Kernel
 
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
 
-/-- **The transition mass of a transient state tends to zero**, from every finite initial
+/-- *The transition mass of a transient state tends to zero*, from every finite initial
 measure. Neither irreducibility nor aperiodicity is required. -/
 theorem tendsto_pow_comp_apply_singleton_zero_of_return_lt_one
     (κ : Kernel α α) [IsMarkovKernel κ] {y : α}
@@ -117,7 +118,7 @@ section Finite
 
 variable [IsFiniteMeasure ν] {X : Ω → ℕ → α} {κ : Kernel α α} [IsMarkovKernel κ] {y : α}
 
-/-- **Expected occupation fractions of a transient state tend to zero.** This holds on any
+/-- *Expected occupation fractions of a transient state tend to zero.* This holds on any
 realization of the chain, with any finite initial measure. -/
 theorem tendsto_integral_visitCount_div_zero_of_return_lt_one
     (hX : HasLaw X (markovChainLaw ν κ) P)

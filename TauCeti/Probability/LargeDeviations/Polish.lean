@@ -11,39 +11,42 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Probability.LargeDeviations.RateFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential tightness on Polish spaces
 
 On a Polish space, a large deviation principle with a good rate function forces exponential
-tightness. This is a partial converse to `TauCeti.Probability.HasWeakLDP.hasLDP`, which builds the
-full principle from a weak one under exponential tightness.
+tightness. This is a partial converse to {name}`TauCeti.Probability.HasWeakLDP.hasLDP`, which builds
+the full principle from a weak one under exponential tightness.
 
-The proof follows Kallenberg. Fix a level `L`, a complete metric, and a bound `B > 0` on the
-inverse speed. For each `k`, the sublevel set `{I ≤ L + (k + 1) B + 1}` is compact, so finitely
-many `1/(k+1)`-balls cover it, and the upper bound of the principle on the closed complement of
-their union gives mass at most `exp (-(L + (k + 1) B) / ε i)` there, eventually along the filter.
-The filter is assumed coarser than the cofinite filter, so only finitely many indices escape this
-bound, and adding more balls handles each of them by continuity from above of its measure, which is
-finite at all but finitely many indices. The intersection over `k` of these finite unions is totally
-bounded, so its closure `K` is compact, and the mass of `Kᶜ` is at most
-`∑ₖ exp (-(L + (k + 1) B) / ε i) ≤ exp (-L / ε i)`.
+The proof follows Kallenberg. Fix a level $`L`, a complete metric, and a bound $`B > 0` on the
+inverse speed. For each $`k`, the sublevel set $`\{I \le L + (k + 1) B + 1\}` is compact, so
+finitely many $`1/(k+1)`-balls cover it, and the upper bound of the principle on the closed
+complement of their union gives mass at most $`\exp (-(L + (k + 1) B) / \varepsilon i)` there,
+eventually along the filter. The filter is assumed coarser than the cofinite filter, so only
+finitely many indices escape this bound, and adding more balls handles each of them by continuity
+from above of its measure, which is finite at all but finitely many indices. The intersection over
+$`k` of these finite unions is totally bounded, so its closure $`K` is compact, and the mass of
+$`K^c` is at most $`\sum_k \exp (-(L + (k + 1) B) / \varepsilon i) \le \exp (-L / \varepsilon i)`.
 
-The hypothesis on the filter covers the sequences of the classical statement: `atTop` on `ℕ` is
-the cofinite filter (`Nat.cofinite_eq_atTop`). An inverse speed tending to `0` is eventually
-bounded (`Filter.Tendsto.isBoundedUnder_le`).
+The hypothesis on the filter covers the sequences of the classical statement: {name}`Filter.atTop`
+on $`\mathbb{N}` is the cofinite filter ({name}`Nat.cofinite_eq_atTop`). An inverse speed tending to
+$`0` is eventually bounded ({name}`Filter.Tendsto.isBoundedUnder_le`).
 
 ## Main results
 
-* `TauCeti.Probability.HasLDP.isExponentiallyTight`: on a Polish space, along a filter coarser
-  than the cofinite filter and at an eventually bounded inverse speed, a large deviation principle
-  with a good rate function is exponentially tight.
+* {forward}`TauCeti.Probability.HasLDP.isExponentiallyTight`: on a Polish space, along a filter
+  coarser than the cofinite filter and at an eventually bounded inverse speed, a large deviation
+  principle with a good rate function is exponentially tight.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer (2021), Lemma 24.9(iii)
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer (2021), Lemma 24.9(iii)
   and its proof, pp. 539–540.
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), Exercise 4.1.10.
 -/
 
@@ -57,10 +60,10 @@ namespace TauCeti.Probability
 variable {ι X : Type*} [MeasurableSpace X] {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X}
   {I : X → ℝ≥0∞}
 
-/-- In a separable pseudometric space, let `S` be compact and `τ i` positive bounds such that every
-open `U ⊇ S` has `μ i Uᶜ ≤ τ i` eventually along a filter coarser than the cofinite filter. Then for
-every `r > 0` some finite union `V` of `r`-balls has `μ i Vᶜ ≤ τ i` for every index `i` at which
-`μ i` is finite. -/
+/-- In a separable pseudometric space, let {lean}`S` be compact and $`\tau i` positive bounds such
+that every open $`U \supseteq S` has $`\mu i U^c \le \tau i` eventually along a filter coarser than
+the cofinite filter. Then for every $`r > 0` some finite union $`V` of {lean}`r`-balls has
+$`\mu i V^c \le \tau i` for every index $`i` at which $`\mu i` is finite. -/
 private lemma exists_finite_measure_compl_biUnion_ball_le_of_forall_isOpen [PseudoMetricSpace X]
     [SeparableSpace X] [OpensMeasurableSpace X] (hl : cofinite ≤ l) {S : Set X} (hS : IsCompact S)
     {r : ℝ} (hr : 0 < r) {τ : ι → ℝ≥0∞}
@@ -101,8 +104,9 @@ private lemma exists_finite_measure_compl_biUnion_ball_le_of_forall_isOpen [Pseu
   · exact (hNfin i hi hi').le
 
 /-- For a large deviation principle with a good rate function in a separable pseudometric space,
-along a filter coarser than the cofinite filter, every real `c` and `r > 0` admit a finite union `V`
-of `r`-balls with `μ i Vᶜ ≤ exp (-c / ε i)` at every index `i` at which `μ i` is finite. -/
+along a filter coarser than the cofinite filter, every real {lean}`c` and $`r > 0` admit a finite
+union $`V` of {lean}`r`-balls with $`\mu i (V^c) \le \exp (-c / \varepsilon i)` at every index $`i`
+at which $`\mu i` is finite. -/
 private lemma HasLDP.exists_finite_measure_compl_biUnion_ball_le [PseudoMetricSpace X]
     [SeparableSpace X] [OpensMeasurableSpace X] (h : HasLDP l ε μ I) (hI : IsGoodRateFunction I)
     (hl : cofinite ≤ l) (c : ℝ) {r : ℝ} (hr : 0 < r) :
@@ -121,8 +125,9 @@ private lemma HasLDP.exists_finite_measure_compl_biUnion_ball_le [PseudoMetricSp
         EReal.coe_ennreal_le_coe_ennreal_iff.2 <|
           le_iInf₂ fun x hx => (not_le.1 fun hle => hx (hSU hle)).le
 
-/-- Once `0 < e ≤ B`, the bounds `exp (-(L + (k + 1) * B) / e)` sum over `k` to at most
-`exp (-L / e)`: each is at most `exp (-L / e) * 2⁻¹ ^ (k + 1)`, as `exp (-B / e) ≤ exp (-1) < 1/2`.
+/-- Once $`0 < e \le B`, the bounds $`\exp (-(L + (k + 1) \cdot B) / e)` sum over $`k` to at most
+$`\exp (-L / e)`: each is at most $`\exp (-L / e) \cdot {2^{-1}}^{k + 1}`, as
+$`\exp (-B / e) \le \exp (-1) < 1/2`.
 -/
 private lemma tsum_ofReal_exp_neg_add_mul_div_le {e B : ℝ} (he : 0 < e) (heB : e ≤ B) (L : ℝ) :
     ∑' k : ℕ, ENNReal.ofReal (Real.exp (-(L + (k + 1) * B) / e)) ≤
@@ -148,10 +153,10 @@ private lemma tsum_ofReal_exp_neg_add_mul_div_le {e B : ℝ} (he : 0 < e) (heB :
     _ = ENNReal.ofReal (Real.exp (-L / e)) := by
       simp [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_add_one, ENNReal.inv_mul_cancel]
 
-/-- **A large deviation principle on a Polish space is exponentially tight.** Let `X` be Polish
-with measurable open sets, and `l` a filter coarser than the cofinite filter, for instance `atTop`
-on `ℕ`. At an eventually bounded inverse speed, for instance one tending to `0`, a large deviation
-principle with a good rate function is exponentially tight. -/
+/-- *A large deviation principle on a Polish space is exponentially tight.* Let {lean}`X` be Polish
+with measurable open sets, and {lean}`l` a filter coarser than the cofinite filter, for instance
+{name}`atTop` on $`\mathbb{N}`. At an eventually bounded inverse speed, for instance one tending to
+$`0`, a large deviation principle with a good rate function is exponentially tight. -/
 theorem HasLDP.isExponentiallyTight [TopologicalSpace X] [PolishSpace X] [OpensMeasurableSpace X]
     (h : HasLDP l ε μ I) (hI : IsGoodRateFunction I) (hl : cofinite ≤ l)
     (hε : IsBoundedUnder (· ≤ ·) l ε) : IsExponentiallyTight l ε μ := by

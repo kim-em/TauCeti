@@ -9,94 +9,106 @@ public import TauCeti.Probability.MarkovChain.DirichletForm
 public import TauCeti.Probability.MarkovChain.FundamentalMatrix
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic variance of a finite Markov chain
 
-For a kernel `κ` on a finite state space with transition matrix `P`, a probability measure `π`
-and a function `f`, write `f₀ = f - E_π f`, `⟨u, v⟩_π = Σ_x π {x} u x v x` and `Z` for the
-fundamental matrix. The asymptotic variance of `f` is
+For a kernel $`\kappa` on a finite state space with transition matrix $`P`, a probability measure
+$`\pi` and a function $`f`, write $`f_0 = f - E_{\pi} f`,
+$`\langle u, v\rangle_{\pi} = \Sigma_x \pi\{x\} u(x) v(x)` and $`Z` for the fundamental matrix. The
+asymptotic variance of $`f` is
 
-  `σ²(f) = 2 ⟨f₀, Z f₀⟩_π - Var_π f`.
+  $`\sigma^2(f) = 2 \langle f_0, Z f_0\rangle_{\pi} - \operatorname{Var}_{\pi} f`.
 
-When `κ` is an irreducible Markov kernel with stationary law `π`, this is the slope of the linear
-growth of the variance of the sums `f (X 0) + ⋯ + f (X (n - 1))` along the chain, the variance
-that governs the error of a Markov chain Monte Carlo average.
+When $`\kappa` is an irreducible Markov kernel with stationary law $`\pi`, this is the slope of the
+linear growth of the variance of the sums $`f (X 0) + \cdots + f (X (n - 1))` along the chain, the
+variance that governs the error of a Markov chain Monte Carlo average.
 
-The main result is the **Poisson formula**: for every solution `g` of the Poisson equation
-`g - P g = f - E_π f`,
+The main result is the *Poisson formula*: for every solution $`g` of the Poisson equation
+$`g - P g = f - E_{\pi} f`,
 
-  `σ²(f) = Σ_x π {x} (g x ^ 2 - (P g x) ^ 2)`,
+  $`\sigma^2(f) = \Sigma_x \pi\{x\} (g(x)^2 - (P g)(x)^2)`,
 
-so in particular the right side does not depend on the solution. Since `g x ^ 2` and `P (g ^ 2) x`
-have the same `π`-mean, the right side is the `π`-average of the variances of `g` under the rows
-`κ x`, which shows that `σ²(f) ≥ 0`. We also record the expression of `σ²(f)` as a quadratic form
-in `f₀`, its invariance under adding constants, its scaling, and its value `2 σ²(f) + Var_π f` for
-the lazy chain.
+so in particular the right side does not depend on the solution. Since $`g x^2` and $`P (g^2) x`
+have the same $`\pi`-mean, the right side is the $`\pi`-average of the variances of $`g` under the
+rows $`\kappa x`, which shows that $`\sigma^2(f) \ge 0`. We also record the expression of
+$`\sigma^2(f)` as a quadratic form in $`f_0`, its invariance under adding constants, its scaling,
+and its value $`2 \sigma^2(f) + \operatorname{Var}_{\pi} f` for the lazy chain.
 
-Through the Dirichlet form `E` and the spectral gap `γ`, the asymptotic variance is
-`σ²(f) = 2 E(Z f) - Var_π f` for every stationary probability `π` of a Markov kernel, and it
-satisfies the **spectral bound** `σ²(f) ≤ (2 / γ - 1) Var_π f`, which needs neither reversibility
-nor irreducibility. For a chain reversible with respect to `π` the **variational formula**
-describes `(σ²(f) + Var_π f) / 2` as the largest value of `2 ⟨f₀, g⟩_π - E(g)` over all `g`. It
-compares chains: if `π` is stationary for `κ₁`, `κ₂` is irreducible and reversible with respect
-to `π`, and the Dirichlet form of `κ₁` dominates that of `κ₂`, then `σ²(κ₁, f) ≤ σ²(κ₂, f)`.
-Since the Dirichlet form only sees the moves between distinct states, this gives **Peskun's
-theorem**: if moreover `κ₁` moves from `x` to `y` at least as often as `κ₂` for all distinct `x`
-and `y`, then `σ²(κ₁, f) ≤ σ²(κ₂, f)` for every `f`. The chain `κ₁` need not be reversible.
+Through the Dirichlet form $`E` and the spectral gap $`\gamma`, the asymptotic variance is
+$`\sigma^2(f) = 2 E(Z f) - \operatorname{Var}_{\pi} f` for every stationary probability $`\pi` of a
+Markov kernel, and it satisfies the *spectral bound*
+$`\sigma^2(f) \le (2 / \gamma - 1) \operatorname{Var}_{\pi} f`, which needs neither reversibility
+nor irreducibility. For a chain reversible with respect to $`\pi` the *variational formula*
+describes $`(\sigma^2(f) + \operatorname{Var}_{\pi} f) / 2` as the largest value of
+$`2 \langle f_0, g\rangle_{\pi} - E(g)` over all $`g`. It compares chains: if $`\pi` is stationary
+for $`\kappa_1`, $`\kappa_2` is irreducible and reversible with respect to $`\pi`, and the Dirichlet
+form of $`\kappa_1` dominates that of $`\kappa_2`, then
+$`\sigma^2(\kappa_1, f) \le \sigma^2(\kappa_2, f)`. Since the Dirichlet form only sees the moves
+between distinct states, this gives *Peskun's theorem*: if moreover $`\kappa_1` moves from $`x` to
+$`y` at least as often as $`\kappa_2` for all distinct $`x` and $`y`, then
+$`\sigma^2(\kappa_1, f) \le \sigma^2(\kappa_2, f)` for every $`f`. The chain $`\kappa_1` need not be
+reversible.
 
 The identities that involve the Poisson equation hold for a Markov kernel with a stationary
-probability `π` such that `1 - P + Π` is invertible, as is the case for every irreducible kernel
-(`ProbabilityTheory.Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`). Where
-`1 - P + Π` is singular, the fundamental matrix is the junk value `-Π` and the definition gives
-`σ²(f) = -Var_π f`.
+probability $`\pi` such that $`1 - P + \Pi` is invertible, as is the case for every irreducible
+kernel ({name}`ProbabilityTheory.Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`).
+Where $`1 - P + \Pi` is singular, the fundamental matrix is the junk value $`-\Pi` and the
+definition gives $`\sigma^2(f) = -\operatorname{Var}_{\pi} f`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.asymptoticVariance`: the asymptotic variance `σ²(f)`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_eq_sum_sum`: `σ²(f) = Σ_{x,y} f₀ x Γ x y f₀ y` with
-  `Γ x y = π {x} Z x y + π {y} Z y x + π {x} π {y} - π {x} [x = y]`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_eq_of_sub_transitionMatrix_mulVec_eq`: the Poisson
-  formula.
-* `ProbabilityTheory.Kernel.asymptoticVariance_eq_sum_measureReal_mul_sub_sq`: the Poisson
-  formula as the `π`-average `Σ_x π {x} (P (g ^ 2) x - (P g x) ^ 2)` of the row variances of `g`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_nonneg`: `σ²(f) ≥ 0`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_eq_zero_iff`: for an irreducible Markov kernel
-  `κ` with stationary probability `π`, `σ²(f) = 0` exactly when `f x - E_π f = u x - u y` for
-  some `u` and every transition `x → y` of positive probability.
-* `ProbabilityTheory.Kernel.asymptoticVariance_eq_zero_iff_of_isUnit`: the same criterion for a
-  Markov kernel with stationary probability `π`, with the invertibility of `1 - P + Π` in place
-  of irreducibility and with the condition only at the states `x` that `π` charges.
-* `ProbabilityTheory.Kernel.Invariant.integral_variance_eq_sum_measureReal_mul_sub_sq`: for a
-  stationary `π`, the `π`-mean of the row variances `Var[g; κ x]` is
-  `Σ_x π {x} (g x ^ 2 - (P g x) ^ 2)`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_lazyKernel`: the lazy chain has asymptotic variance
-  `2 σ²(f) + Var_π f`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_eq_two_mul_dirichletForm`:
-  `σ²(f) = 2 E(Z f) - Var_π f`.
-* `ProbabilityTheory.Kernel.asymptoticVariance_le_two_div_spectralGap_sub_one_mul_variance`: the
-  spectral bound `σ²(f) ≤ (2 / γ - 1) Var_π f`.
-* `ProbabilityTheory.Kernel.IsReversible.isGreatest_range_two_mul_sum_sub_dirichletForm`: the
-  variational formula for a reversible chain.
-* `ProbabilityTheory.Kernel.asymptoticVariance_le_of_dirichletForm_le`: the ordering of
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance`: the asymptotic variance $`\sigma^2(f)`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_eq_sum_sum`:
+  $`\sigma^2(f) = \Sigma_{x,y} f_0 x \Gamma x y f_0 y` with
+  $`\Gamma(x, y) = \pi\{x\} Z(x, y) + \pi\{y\} Z(y, x) + \pi\{x\} \pi\{y\} - \pi\{x\} [x = y]`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_eq_of_sub_transitionMatrix_mulVec_eq`: the
+  Poisson formula.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_eq_sum_measureReal_mul_sub_sq`: the Poisson
+  formula as the $`\pi`-average $`\Sigma_x \pi\{x\} (P(g^2)(x) - (P g)(x)^2)` of the row variances
+  of $`g`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_nonneg`: $`\sigma^2(f) \ge 0`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_eq_zero_iff`: for an irreducible Markov
+  kernel $`\kappa` with stationary probability $`\pi`, $`\sigma^2(f) = 0` exactly when
+  $`f x - E_{\pi} f = u x - u y` for some $`u` and every transition $`x \to y` of positive
+  probability.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_eq_zero_iff_of_isUnit`: the same criterion
+  for a Markov kernel with stationary probability $`\pi`, with the invertibility of $`1 - P + \Pi`
+  in place of irreducibility and with the condition only at the states $`x` that $`\pi` charges.
+* {forward}`ProbabilityTheory.Kernel.Invariant.integral_variance_eq_sum_measureReal_mul_sub_sq`: for
+  a stationary $`\pi`, the $`\pi`-mean of the row variances $`\operatorname{Var}[g; \kappa(x)]` is
+  $`\Sigma_x \pi\{x\} (g(x)^2 - (P g)(x)^2)`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_lazyKernel`: the lazy chain has asymptotic
+  variance $`2 \sigma^2(f) + \operatorname{Var}_{\pi} f`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_eq_two_mul_dirichletForm`:
+  $`\sigma^2(f) = 2 E(Z f) - \operatorname{Var}_{\pi} f`.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_le_two_div_spectralGap_sub_one_mul_variance`:
+  the spectral bound $`\sigma^2(f) \le (2 / \gamma - 1) \operatorname{Var}_{\pi} f`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.isGreatest_range_two_mul_sum_sub_dirichletForm`:
+  the variational formula for a reversible chain.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_le_of_dirichletForm_le`: the ordering of
   asymptotic variances by Dirichlet forms.
-* `ProbabilityTheory.Kernel.asymptoticVariance_le_of_offDiag_le`: Peskun's theorem.
+* {forward}`ProbabilityTheory.Kernel.asymptoticVariance_le_of_offDiag_le`: Peskun's theorem.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 2,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 2,
   Section 2.3, (2.11) and (2.12), for the asymptotic variance through the fundamental matrix.
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 4,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 4,
   Section 4.4.1, Proposition 4.29, for the spectral bound of a reversible chain in the form
-  `σ²(f) ≤ (1 + λ₂) / (1 - λ₂) · Var_π f` with `λ₂ = 1 - γ`.
+  $`\sigma^2(f) \le (1 + \lambda_2) / (1 - \lambda_2) \cdot \operatorname{Var}_{\pi} f` with
+  $`\lambda_2 = 1 - \gamma`.
 * C. Andrieu and S. Livingstone, *Peskun–Tierney ordering for Markov chain and process Monte
   Carlo: beyond the reversible scenario*, arXiv:1906.06197, version 1 (2019), Section 2.2,
   Theorem 2.7 and Corollary 2.8, for the ordering by Dirichlet forms and Peskun's theorem when
   both chains are reversible; there the ordering by Dirichlet forms is attributed to Caracciolo,
   Pelissetto and Sokal and to Tierney.
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 3,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 3,
   Section 3.1.2, Lemma 3.4, for Peskun's theorem for two reversible chains.
-* P. H. Peskun, Optimum Monte-Carlo sampling using Markov chains, *Biometrika* 60 (1973),
+* P. H. Peskun, Optimum Monte-Carlo sampling using Markov chains, _Biometrika_ 60 (1973),
   607–612.
 -/
 
@@ -111,12 +123,14 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [Fintype S] [DecidableEq S] [MeasurableSpace S]
 
-/-- The asymptotic variance `σ²(f) = 2 ⟨f₀, Z f₀⟩_π - Var_π f` of a function `f` for a kernel `κ`
-and a measure `π`, where `f₀ = f - E_π f`, `⟨u, v⟩_π = Σ_x π {x} u x v x` and `Z` is the
-fundamental matrix. For an irreducible Markov kernel with stationary law `π` it is the
-asymptotic variance of the chain, the limit of `Var(f (X 0) + ⋯ + f (X (n - 1))) / n` (Aldous and
-Fill, Chapter 2, (2.11)). Where `1 - P + Π` is singular and `π` is a probability, it is the junk
-value `-Var_π f`. -/
+/-- The asymptotic variance
+$`\sigma^2(f) = 2 \langle f_0, Z f_0\rangle_{\pi} - \operatorname{Var}_{\pi} f` of a function
+{lean}`f` for a kernel {lean}`κ` and a measure {lean}`π`, where $`f_0 = f - E_{\pi} f`,
+$`\langle u, v\rangle_{\pi} = \Sigma_x \pi\{x\} u(x) v(x)` and $`Z` is the fundamental matrix. For
+an irreducible Markov kernel with stationary law {lean}`π` it is the asymptotic variance of the
+chain, the limit of $`\operatorname{Var}(f(X_0) + \cdots + f(X_{n - 1})) / n` (Aldous and Fill,
+Chapter 2, (2.11)). Where $`1 - P + \Pi` is singular and {lean}`π` is a probability, it is the junk
+value $`-\operatorname{Var}_{\pi} f`. -/
 def asymptoticVariance (κ : Kernel S S) (π : Measure S) (f : S → ℝ) : ℝ :=
   2 * ∑ x, π.real {x} * (f x - ∫ y, f y ∂π) *
       (κ.fundamentalMatrix π *ᵥ fun y => f y - ∫ z, f z ∂π) x - Var[f; π]
@@ -128,7 +142,8 @@ theorem asymptoticVariance_def (κ : Kernel S S) (π : Measure S) (f : S → ℝ
         (κ.fundamentalMatrix π *ᵥ fun y => f y - ∫ z, f z ∂π) x - Var[f; π] :=
   (rfl)
 
-/-- The asymptotic variance is quadratic: scaling `f` by `a` scales `σ²(f)` by `a ^ 2`. -/
+/-- The asymptotic variance is quadratic: scaling {lean}`f` by {lean}`a` scales $`\sigma^2(f)` by
+$`a^2`. -/
 @[simp]
 theorem asymptoticVariance_smul (κ : Kernel S S) (π : Measure S) (a : ℝ) (f : S → ℝ) :
     κ.asymptoticVariance π (a • f) = a ^ 2 * κ.asymptoticVariance π f := by
@@ -146,7 +161,7 @@ theorem asymptoticVariance_smul (κ : Kernel S S) (π : Measure S) (a : ℝ) (f 
 
 variable [MeasurableSingletonClass S]
 
-/-- Adding a constant to `f` does not change its asymptotic variance. -/
+/-- Adding a constant to {lean}`f` does not change its asymptotic variance. -/
 @[simp]
 theorem asymptoticVariance_add_const (κ : Kernel S S) (π : Measure S) [IsProbabilityMeasure π]
     (f : S → ℝ) (c : ℝ) :
@@ -158,8 +173,9 @@ theorem asymptoticVariance_add_const (κ : Kernel S S) (π : Measure S) [IsProba
     variance_add_const Measurable.of_discrete.aestronglyMeasurable]
 
 omit [MeasurableSpace S] [MeasurableSingletonClass S] in
-/-- For weights `w` and a function `d` of `w`-mean zero, the quadratic form of
-`Γ x y = w x Z x y + w y Z y x + w x w y - w x [x = y]` is `2 ⟨d, Z d⟩_w - ⟨d, d⟩_w`. -/
+/-- For weights {lean}`w` and a function {lean}`d` of {lean}`w`-mean zero, the quadratic form of
+$`\Gamma x y = w x Z x y + w y Z y x + w x w y - w x [x = y]` is
+$`2 \langle d, Z d\rangle_w - \langle d, d\rangle_w`. -/
 private theorem sum_sum_mul_mul_eq (Z : Matrix S S ℝ) {w d : S → ℝ}
     (h0 : ∑ x, w x * d x = 0) :
     ∑ x, ∑ y, d x * (w x * Z x y + w y * Z y x + w x * w y - if x = y then w x else 0) * d y =
@@ -181,9 +197,9 @@ private theorem sum_sum_mul_mul_eq (Z : Matrix S S ℝ) {w d : S → ℝ}
   rw [hA, hB, hC, hD]
   ring
 
-/-- The asymptotic variance as a quadratic form in `f₀ = f - E_π f`:
-`σ²(f) = Σ_{x,y} f₀ x Γ x y f₀ y` with
-`Γ x y = π {x} Z x y + π {y} Z y x + π {x} π {y} - π {x} [x = y]`. -/
+/-- The asymptotic variance as a quadratic form in $`f_0 = f - E_{\pi} f`:
+$`\sigma^2(f) = \Sigma_{x,y} f_0 x \Gamma x y f_0 y` with
+$`\Gamma(x, y) = \pi\{x\} Z(x, y) + \pi\{y\} Z(y, x) + \pi\{x\} \pi\{y\} - \pi\{x\} [x = y]`. -/
 theorem asymptoticVariance_eq_sum_sum (κ : Kernel S S) (π : Measure S) [IsProbabilityMeasure π]
     (f : S → ℝ) :
     κ.asymptoticVariance π f = ∑ x, ∑ y, (f x - ∫ z, f z ∂π) *
@@ -196,10 +212,10 @@ section Poisson
 
 variable {κ : Kernel S S} [IsMarkovKernel κ] {π : Measure S} [IsProbabilityMeasure π]
 
-/-- **The Poisson formula.** Let `π` be a stationary probability of a Markov kernel such that
-`1 - P + Π` is invertible (for instance for an irreducible kernel). For every solution `g` of
-the Poisson equation `g - P g = f - E_π f`, the asymptotic variance is
-`σ²(f) = Σ_x π {x} (g x ^ 2 - (P g x) ^ 2)`. -/
+/-- *The Poisson formula.* Let {lean}`π` be a stationary probability of a Markov kernel such that
+$`1 - P + \Pi` is invertible (for instance for an irreducible kernel). For every solution {lean}`g`
+of the Poisson equation $`g - P g = f - E_{\pi} f`, the asymptotic variance is
+$`\sigma^2(f) = \Sigma_x \pi\{x\} (g(x)^2 - (P g)(x)^2)`. -/
 theorem asymptoticVariance_eq_of_sub_transitionMatrix_mulVec_eq (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) {f g : S → ℝ}
     (hg : g - κ.transitionMatrix *ᵥ g = f - fun _ => ∫ x, f x ∂π) :
@@ -226,11 +242,11 @@ theorem asymptoticVariance_eq_of_sub_transitionMatrix_mulVec_eq (hπ : κ.Invari
     _ = ∑ x, π.real {x} * (g x ^ 2 - (κ.transitionMatrix *ᵥ g) x ^ 2) := by
         rw [Finset.sum_sub_distrib, ← Finset.mul_sum, h0, mul_zero, sub_zero]
 
-/-- **The Poisson formula, row-variance form.** Let `π` be a stationary probability of a Markov
-kernel such that `1 - P + Π` is invertible. For every solution `g` of the Poisson equation
-`g - P g = f - E_π f`, the asymptotic variance is the `π`-average of the variances
-`P (g ^ 2) - (P g) ^ 2` of `g` under the rows of the kernel:
-`σ²(f) = Σ_x π {x} (P (g ^ 2) x - (P g x) ^ 2)`. -/
+/-- *The Poisson formula, row-variance form.* Let {lean}`π` be a stationary probability of a Markov
+kernel such that $`1 - P + \Pi` is invertible. For every solution {lean}`g` of the Poisson equation
+$`g - P g = f - E_{\pi} f`, the asymptotic variance is the {lean}`π`-average of the variances
+$`P (g^2) - (P g)^2` of {lean}`g` under the rows of the kernel:
+$`\sigma^2(f) = \Sigma_x \pi\{x\} (P(g^2)(x) - (P g)(x)^2)`. -/
 theorem asymptoticVariance_eq_sum_measureReal_mul_sub_sq (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) {f g : S → ℝ}
     (hg : g - κ.transitionMatrix *ᵥ g = f - fun _ => ∫ x, f x ∂π) :
@@ -242,10 +258,10 @@ theorem asymptoticVariance_eq_sum_measureReal_mul_sub_sq (hπ : κ.Invariant π)
   simp only [integral_fintype Integrable.of_finite, smul_eq_mul] at hinv
   simp only [mul_sub, Finset.sum_sub_distrib, hinv]
 
-/-- The asymptotic variance is nonnegative, for a stationary probability `π` of a Markov kernel
-such that `1 - P + Π` is invertible: by the Poisson formula it is the `π`-average of the
-variances `P (g ^ 2) - (P g) ^ 2` of the Poisson solution `g = Z f` under the rows of the
-kernel. -/
+/-- The asymptotic variance is nonnegative, for a stationary probability {lean}`π` of a Markov
+kernel such that $`1 - P + \Pi` is invertible: by the Poisson formula it is the {lean}`π`-average of
+the variances $`P (g^2) - (P g)^2` of the Poisson solution $`g = Z f` under the rows of the kernel.
+-/
 theorem asymptoticVariance_nonneg (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) (f : S → ℝ) :
     0 ≤ κ.asymptoticVariance π f := by
@@ -255,10 +271,10 @@ theorem asymptoticVariance_nonneg (hπ : κ.Invariant π)
     (sub_nonneg.mpr (transitionMatrix_mulVec_apply_sq_le κ _ x))
 
 variable (κ) in
-/-- **The asymptotic variance vanishes exactly on coboundaries**, for a stationary probability `π`
-of a Markov kernel such that `1 - P + Π` is invertible: `σ²(f) = 0` exactly when there is `u`
-with `f x - E_π f = u x - u y` whenever `π` charges `x` and `κ` moves from `x` to `y` with positive
-probability. Irreducibility is not needed. -/
+/-- *The asymptotic variance vanishes exactly on coboundaries*, for a stationary probability
+{lean}`π` of a Markov kernel such that $`1 - P + \Pi` is invertible: $`\sigma^2(f) = 0` exactly when
+there is $`u` with $`f x - E_{\pi} f = u x - u y` whenever {lean}`π` charges $`x` and {lean}`κ`
+moves from $`x` to $`y` with positive probability. Irreducibility is not needed. -/
 theorem asymptoticVariance_eq_zero_iff_of_isUnit (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) (f : S → ℝ) :
     κ.asymptoticVariance π f = 0 ↔
@@ -308,9 +324,10 @@ theorem asymptoticVariance_eq_zero_iff_of_isUnit (hπ : κ.Invariant π)
   linarith [pow_eq_zero_iff two_ne_zero |>.1 h2, hu x y hx hy]
 
 variable (κ) in
-/-- **The asymptotic variance vanishes exactly on coboundaries.** For an irreducible Markov kernel
-with stationary probability `π`, `σ²(f) = 0` exactly when there is `u` with
-`f x - E_π f = u x - u y` whenever `κ` moves from `x` to `y` with positive probability. -/
+/-- *The asymptotic variance vanishes exactly on coboundaries.* For an irreducible Markov kernel
+with stationary probability {lean}`π`, $`\sigma^2(f) = 0` exactly when there is $`u` with
+$`f x - E_{\pi} f = u x - u y` whenever {lean}`κ` moves from $`x` to $`y` with positive probability.
+-/
 theorem asymptoticVariance_eq_zero_iff [IsIrreducible Measure.count κ] (hπ : κ.Invariant π)
     (f : S → ℝ) :
     κ.asymptoticVariance π f = 0 ↔
@@ -320,9 +337,9 @@ theorem asymptoticVariance_eq_zero_iff [IsIrreducible Measure.count κ] (hπ : �
   exact exists_congr fun u => forall_congr' fun x => forall_congr' fun y =>
     ⟨fun h => h (hπ.apply_singleton_pos x), fun h _ => h⟩
 
-/-- The lazy chain, which stays put with probability `1 / 2` and otherwise moves according to
-`κ`, has asymptotic variance `2 σ²(f) + Var_π f`, for a stationary probability `π` of a Markov
-kernel such that `1 - P + Π` is invertible. -/
+/-- The lazy chain, which stays put with probability $`1 / 2` and otherwise moves according to
+{lean}`κ`, has asymptotic variance $`2 \sigma^2(f) + \operatorname{Var}_{\pi} f`, for a stationary
+probability {lean}`π` of a Markov kernel such that $`1 - P + \Pi` is invertible. -/
 theorem asymptoticVariance_lazyKernel (hπ : κ.Invariant π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) (f : S → ℝ) :
     (lazyKernel κ).asymptoticVariance π f = 2 * κ.asymptoticVariance π f + Var[f; π] := by
@@ -342,9 +359,9 @@ section DirichletForm
 
 variable {κ : Kernel S S} [IsMarkovKernel κ] {π : Measure S} [IsProbabilityMeasure π]
 
-/-- The Dirichlet form of the Poisson solution `Z f` is `⟨f₀, Z f₀⟩_π`, where `f₀ = f - E_π f`,
-for every stationary probability `π` of a Markov kernel. Where `1 - P + Π` is singular, both sides
-vanish: `Z f` is then constant and `Z f₀ = 0`. -/
+/-- The Dirichlet form of the Poisson solution $`Z f` is $`\langle f_0, Z f_0\rangle_{\pi}`, where
+$`f_0 = f - E_{\pi} f`, for every stationary probability {lean}`π` of a Markov kernel. Where
+$`1 - P + \Pi` is singular, both sides vanish: $`Z f` is then constant and $`Z f_0 = 0`. -/
 theorem dirichletForm_fundamentalMatrix_mulVec (hπ : κ.Invariant π) (f : S → ℝ) :
     κ.dirichletForm π (κ.fundamentalMatrix π *ᵥ f) =
       ∑ x, π.real {x} * (f x - ∫ y, f y ∂π) *
@@ -358,16 +375,17 @@ theorem dirichletForm_fundamentalMatrix_mulVec (hπ : κ.Invariant π) (f : S �
       simp [integral_sub Integrable.of_finite (integrable_const _)]
     simp [fundamentalMatrix_mulVec_of_not_isUnit hA, h0]
 
-/-- **The asymptotic variance through the Dirichlet form.** For every stationary probability `π`
-of a Markov kernel, irreducible or not, `σ²(f) = 2 E(Z f) - Var_π f`, where `E` is the Dirichlet
-form and `Z f` the Poisson solution. -/
+/-- *The asymptotic variance through the Dirichlet form.* For every stationary probability {lean}`π`
+of a Markov kernel, irreducible or not, $`\sigma^2(f) = 2 E(Z f) - \operatorname{Var}_{\pi} f`,
+where $`E` is the Dirichlet form and $`Z f` the Poisson solution. -/
 theorem asymptoticVariance_eq_two_mul_dirichletForm (hπ : κ.Invariant π) (f : S → ℝ) :
     κ.asymptoticVariance π f =
       2 * κ.dirichletForm π (κ.fundamentalMatrix π *ᵥ f) - Var[f; π] := by
   rw [dirichletForm_fundamentalMatrix_mulVec hπ, asymptoticVariance_def]
 
-/-- For every stationary probability `π` of a Markov kernel, the Dirichlet form of the Poisson
-solution is at most `Var_π f / γ`, where `γ` is the spectral gap (and `Var_π f / 0 = 0`). -/
+/-- For every stationary probability {lean}`π` of a Markov kernel, the Dirichlet form of the Poisson
+solution is at most $`\operatorname{Var}_{\pi} f / \gamma`, where $`\gamma` is the spectral gap (and
+$`\operatorname{Var}_{\pi} f / 0 = 0`). -/
 theorem dirichletForm_fundamentalMatrix_mulVec_le (hπ : κ.Invariant π) (f : S → ℝ) :
     κ.dirichletForm π (κ.fundamentalMatrix π *ᵥ f) ≤ Var[f; π] / κ.spectralGap π := by
   have hdiv : 0 ≤ Var[f; π] / κ.spectralGap π :=
@@ -396,9 +414,9 @@ theorem dirichletForm_fundamentalMatrix_mulVec_le (hπ : κ.Invariant π) (f : S
       exact variance_nonneg f π
     · nlinarith [variance_nonneg f π]
 
-/-- **The spectral bound.** For every stationary probability `π` of a Markov kernel, reversible or
-not and irreducible or not, `σ²(f) ≤ (2 / γ - 1) Var_π f`, where `γ` is the spectral gap (and
-`2 / 0 = 0`). -/
+/-- *The spectral bound.* For every stationary probability {lean}`π` of a Markov kernel, reversible
+or not and irreducible or not, $`\sigma^2(f) \le (2 / \gamma - 1) \operatorname{Var}_{\pi} f`, where
+$`\gamma` is the spectral gap (and $`2 / 0 = 0`). -/
 theorem asymptoticVariance_le_two_div_spectralGap_sub_one_mul_variance (hπ : κ.Invariant π)
     (f : S → ℝ) :
     κ.asymptoticVariance π f ≤ (2 / κ.spectralGap π - 1) * Var[f; π] := by
@@ -414,9 +432,10 @@ section Variational
 
 variable {π : Measure S} [IsProbabilityMeasure π]
 
-/-- For every stationary probability `π` of a Markov kernel, the functional
-`g ↦ 2 ⟨f₀, g⟩_π - E(g)`, where `f₀ = f - E_π f` and `E` is the Dirichlet form, takes the value
-`(σ²(f) + Var_π f) / 2` at the Poisson solution `Z f`. -/
+/-- For every stationary probability {lean}`π` of a Markov kernel, the functional
+$`g \mapsto 2 \langle f_0, g\rangle_{\pi} - E(g)`, where $`f_0 = f - E_{\pi} f` and $`E` is the
+Dirichlet form, takes the value $`(\sigma^2(f) + \operatorname{Var}_{\pi} f) / 2` at the Poisson
+solution $`Z f`. -/
 theorem two_mul_sum_sub_dirichletForm_fundamentalMatrix_mulVec {κ : Kernel S S}
     [IsMarkovKernel κ] (hπ : κ.Invariant π) (f : S → ℝ) :
     2 * ∑ x, π.real {x} * (f x - ∫ y, f y ∂π) * (κ.fundamentalMatrix π *ᵥ f) x -
@@ -432,10 +451,10 @@ theorem two_mul_sum_sub_dirichletForm_fundamentalMatrix_mulVec {κ : Kernel S S}
   rw [asymptoticVariance_eq_two_mul_dirichletForm hπ, ← hE]
   ring
 
-/-- For a Markov kernel reversible with respect to a probability `π` such that `1 - P + Π` is
-invertible (for instance an irreducible kernel), every `g` satisfies
-`2 ⟨f₀, g⟩_π - E(g) ≤ (σ²(f) + Var_π f) / 2`, where `f₀ = f - E_π f` and `E` is the Dirichlet
-form. -/
+/-- For a Markov kernel reversible with respect to a probability {lean}`π` such that $`1 - P + \Pi`
+is invertible (for instance an irreducible kernel), every {lean}`g` satisfies
+$`2 \langle f_0, g\rangle_{\pi} - E(g) \le (\sigma^2(f) + \operatorname{Var}_{\pi} f) / 2`, where
+$`f_0 = f - E_{\pi} f` and $`E` is the Dirichlet form. -/
 theorem IsReversible.two_mul_sum_sub_dirichletForm_le {κ : Kernel S S} [IsMarkovKernel κ]
     (hrev : κ.IsReversible π) (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix))
     (f g : S → ℝ) :
@@ -454,11 +473,11 @@ theorem IsReversible.two_mul_sum_sub_dirichletForm_le {κ : Kernel S S} [IsMarko
   have hσ := asymptoticVariance_eq_two_mul_dirichletForm hπ f
   linarith [dirichletForm_nonneg κ π (g - u)]
 
-/-- **The variational formula.** For a Markov kernel reversible with respect to a probability `π`
-such that `1 - P + Π` is invertible (for instance an irreducible kernel),
-`(σ²(f) + Var_π f) / 2` is the largest value of `2 ⟨f₀, g⟩_π - E(g)` over all functions `g`,
-where `f₀ = f - E_π f` and `E` is the Dirichlet form; it is attained at the Poisson solution
-`g = Z f`. -/
+/-- *The variational formula.* For a Markov kernel reversible with respect to a probability
+{lean}`π` such that $`1 - P + \Pi` is invertible (for instance an irreducible kernel),
+$`(\sigma^2(f) + \operatorname{Var}_{\pi} f) / 2` is the largest value of
+$`2 \langle f_0, g\rangle_{\pi} - E(g)` over all functions $`g`, where $`f_0 = f - E_{\pi} f` and
+$`E` is the Dirichlet form; it is attained at the Poisson solution $`g = Z f`. -/
 theorem IsReversible.isGreatest_range_two_mul_sum_sub_dirichletForm {κ : Kernel S S}
     [IsMarkovKernel κ] (hrev : κ.IsReversible π)
     (hA : IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix)) (f : S → ℝ) :
@@ -478,11 +497,12 @@ section Comparison
 variable {κ₁ κ₂ : Kernel S S} [IsMarkovKernel κ₁] [IsMarkovKernel κ₂] {π : Measure S}
   [IsProbabilityMeasure π]
 
-/-- **Ordering by Dirichlet forms.** Let `π` be a stationary probability of the Markov kernel `κ₁`,
-and let the Markov kernel `κ₂` be reversible with respect to `π`, with `1 - P₂ + Π` invertible
-(for instance `κ₂` irreducible). If `E₂(g) ≤ E₁(g)` for every `g`, where `E₁` and `E₂` are the
-Dirichlet forms of `κ₁` and `κ₂`, then `σ²(κ₁, f) ≤ σ²(κ₂, f)` for every `f`. The kernel `κ₁`
-need not be reversible. -/
+/-- *Ordering by Dirichlet forms.* Let {lean}`π` be a stationary probability of the Markov kernel
+{lean}`κ₁`, and let the Markov kernel {lean}`κ₂` be reversible with respect to {lean}`π`, with
+$`1 - P_2 + \Pi` invertible (for instance {lean}`κ₂` irreducible). If $`E_2(g) \le E_1(g)` for every
+$`g`, where $`E_1` and $`E_2` are the Dirichlet forms of {lean}`κ₁` and {lean}`κ₂`, then
+$`\sigma^2(\kappa_1, f) \le \sigma^2(\kappa_2, f)` for every {lean}`f`. The kernel {lean}`κ₁` need
+not be reversible. -/
 theorem asymptoticVariance_le_of_dirichletForm_le (h₁ : κ₁.Invariant π) (h₂ : κ₂.IsReversible π)
     (hA₂ : IsUnit (1 - κ₂.transitionMatrix + π.stationaryMatrix))
     (h : ∀ g, κ₂.dirichletForm π g ≤ κ₁.dirichletForm π g) (f : S → ℝ) :
@@ -492,10 +512,11 @@ theorem asymptoticVariance_le_of_dirichletForm_le (h₁ : κ₁.Invariant π) (h
   have h₂f := h₂.two_mul_sum_sub_dirichletForm_le hA₂ f (κ₁.fundamentalMatrix π *ᵥ f)
   linarith [h (κ₁.fundamentalMatrix π *ᵥ f)]
 
-/-- **Peskun's theorem.** Let `π` be a stationary probability of the Markov kernel `κ₁`, and let
-the Markov kernel `κ₂` be reversible with respect to `π`, with `1 - P₂ + Π` invertible (for
-instance `κ₂` irreducible). If `κ₁` moves from `x` to `y` at least as often as `κ₂` whenever
-`x ≠ y`, then `σ²(κ₁, f) ≤ σ²(κ₂, f)` for every `f`. The kernel `κ₁` need not be reversible. -/
+/-- *Peskun's theorem.* Let {lean}`π` be a stationary probability of the Markov kernel {lean}`κ₁`,
+and let the Markov kernel {lean}`κ₂` be reversible with respect to {lean}`π`, with $`1 - P_2 + \Pi`
+invertible (for instance {lean}`κ₂` irreducible). If {lean}`κ₁` moves from $`x` to $`y` at least as
+often as {lean}`κ₂` whenever $`x \ne y`, then $`\sigma^2(\kappa_1, f) \le \sigma^2(\kappa_2, f)` for
+every {lean}`f`. The kernel {lean}`κ₁` need not be reversible. -/
 theorem asymptoticVariance_le_of_offDiag_le (h₁ : κ₁.Invariant π) (h₂ : κ₂.IsReversible π)
     (hA₂ : IsUnit (1 - κ₂.transitionMatrix + π.stationaryMatrix))
     (h : ∀ x y, x ≠ y → (κ₂ x).real {y} ≤ (κ₁ x).real {y}) (f : S → ℝ) :
@@ -510,9 +531,9 @@ section RowVariance
 variable {κ : Kernel S S} [IsMarkovKernel κ]
 
 omit [DecidableEq S] in
-/-- For a stationary finite measure `π` of a Markov kernel on a finite state space with transition
-matrix `P`, the `π`-mean of the variances of `g` under the rows of the kernel is
-`∑_x π {x} (g x ^ 2 - (P g x) ^ 2)`. -/
+/-- For a stationary finite measure {lean}`π` of a Markov kernel on a finite state space with
+transition matrix $`P`, the {lean}`π`-mean of the variances of {lean}`g` under the rows of the
+kernel is $`\sum_x \pi\{x\} (g(x)^2 - (P g)(x)^2)`. -/
 theorem Invariant.integral_variance_eq_sum_measureReal_mul_sub_sq {π : Measure S}
     [IsFiniteMeasure π] (hπ : κ.Invariant π) (g : S → ℝ) :
     ∫ x, Var[g; κ x] ∂π = ∑ x, π.real {x} * (g x ^ 2 - (κ.transitionMatrix *ᵥ g) x ^ 2) := by

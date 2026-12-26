@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 public import TauCeti.MeasureTheory.Measure.Sub
 
+set_option doc.verso true
+
 /-!
 # Measurability of one-occurrence erasure
 
@@ -21,7 +23,7 @@ no topological or local-finiteness assumption is used.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, 2018, Chapters 2 and 9.
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, 2018, Chapters 2 and 9.
 -/
 
 public section

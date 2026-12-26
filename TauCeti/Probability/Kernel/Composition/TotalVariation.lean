@@ -11,6 +11,9 @@ import Mathlib.MeasureTheory.Measure.TotalVariation.Basic
 import Mathlib.Probability.Kernel.Composition.MapComap
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.MeasureTheory.Measure.TotalVariation.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation of mixtures of kernel rows
@@ -21,13 +24,14 @@ coupling of two initial measures gives a contraction bound with the largest row 
 the factor, using half of Mathlib's total variation distance for that factor.
 
 A Markov kernel never increases the total variation distance (the data processing inequality
-`MeasureTheory.Measure.etvDist_comp_le`, and `MeasureTheory.Measure.tvDist_comp_le` for the
-real-valued distance): on the two parts of a Hahn decomposition, the excess of one mixture over
-the other on any event is at most the excess mass of one initial measure over the other.
+{forward}`MeasureTheory.Measure.etvDist_comp_le`, and
+{forward}`MeasureTheory.Measure.tvDist_comp_le` for the real-valued distance): on the two parts of a
+Hahn decomposition, the excess of one mixture over the other on any event is at most the excess mass
+of one initial measure over the other.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Proposition 4.7 and Lemma 4.11.
 -/
 
@@ -80,8 +84,8 @@ theorem tvDist_comp_le_sum [Fintype α] (μ : Measure α) [IsFiniteMeasure μ] (
         (sum_abs_measureReal_sub_le_tvDist P) measureReal_nonneg
 
 /-- On a finite discrete source, a finite kernel contracts the total variation distance between
-finite measures of equal mass by a factor `c` if the distance between every pair of rows is at
-most `2 * c`. -/
+finite measures of equal mass by a factor {lean}`c` if the distance between every pair of rows is at
+most $`2 \cdot c`. -/
 theorem tvDist_comp_le_mul [Finite α] (μ : Measure α) (κ : Kernel α β) [IsFiniteKernel κ]
     {ν : Measure α} [IsFiniteMeasure μ] (hmass : μ univ = ν univ)
     {c : ℝ} (h : ∀ x y, tvDist (κ x) (κ y) ≤ 2 * c) :
@@ -118,8 +122,9 @@ section DataProcessing
 
 omit [MeasurableSingletonClass α]
 
-/-- On the part of a Hahn decomposition where `μ` exceeds `ν`, the excess of `κ ∘ₘ μ` over
-`κ ∘ₘ ν` on any measurable event is at most the excess mass `μ sᶜ - ν sᶜ`. -/
+/-- On the part of a Hahn decomposition where {lean}`μ` exceeds {lean}`ν`, the excess of
+{lean}`κ ∘ₘ μ` over {lean}`κ ∘ₘ ν` on any measurable event is at most the excess mass
+{lean}`μ sᶜ - ν sᶜ`. -/
 private theorem comp_apply_le_add_of_isHahnDecomposition (κ : Kernel α β)
     [IsZeroOrMarkovKernel κ] {μ ν : Measure α} [IsFiniteMeasure ν] {s : Set α}
     (hs : IsHahnDecomposition μ ν s)
@@ -140,8 +145,8 @@ private theorem comp_apply_le_add_of_isHahnDecomposition (κ : Kernel α β)
   calc _ ≤ ∫⁻ x in s, κ x A ∂ν + (∫⁻ x in sᶜ, κ x A ∂ν + (μ sᶜ - ν sᶜ)) := add_le_add h1 h2
     _ = _ := (add_assoc _ _ _).symm
 
-/-- **Data processing for total variation.** A Markov kernel (or the zero kernel) does not
-increase the extended total variation distance: `etvDist (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ etvDist μ ν`. -/
+/-- *Data processing for total variation.* A Markov kernel (or the zero kernel) does not
+increase the extended total variation distance: {lean}`etvDist (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ etvDist μ ν`. -/
 theorem etvDist_comp_le (κ : Kernel α β) [IsZeroOrMarkovKernel κ] (μ ν : Measure α) :
     etvDist (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ etvDist μ ν := by
   by_cases hfin : IsFiniteMeasure μ ∧ IsFiniteMeasure ν
@@ -155,9 +160,9 @@ theorem etvDist_comp_le (κ : Kernel α β) [IsZeroOrMarkovKernel κ] (μ ν : M
     fun A hA ↦ ?_
   simpa only [compl_compl] using comp_apply_le_add_of_isHahnDecomposition κ hs.compl hA
 
-/-- **Data processing for total variation.** A Markov kernel (or the zero kernel) does not
-increase the total variation distance: `tvDist (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ tvDist μ ν`. When `μ` or `ν`
-is not finite, both sides are the junk value `0`. -/
+/-- *Data processing for total variation.* A Markov kernel (or the zero kernel) does not increase
+the total variation distance: {lean}`tvDist (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ tvDist μ ν`. When {lean}`μ` or
+{lean}`ν` is not finite, both sides are the junk value $`0`. -/
 theorem tvDist_comp_le (κ : Kernel α β) [IsZeroOrMarkovKernel κ] (μ ν : Measure α) :
     tvDist (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ tvDist μ ν := by
   by_cases hfin : IsFiniteMeasure μ ∧ IsFiniteMeasure ν

@@ -9,13 +9,15 @@ public import TauCeti.Probability.Martingale.Transform.Maximal.Normalized
 import TauCeti.Probability.Martingale.Transform.Maximal.WeakOne.TwoSided
 import TauCeti.Probability.Martingale.MaximalInequality.Weighted
 
+set_option doc.verso true
+
 /-!
 # Equivalent bounds for martingale transforms on finite tests
 
 Fix a predictable operator field on an integer-indexed filtration with σ-finite levels.
 A terminal weak Hardy bound at one finite exponent is equivalent to each of the following
 uniform bounds on finite martingale tests: strong maximal bounds at every interior exponent,
-the strong maximal Hardy endpoint, and the maximal weak `L¹` endpoint. The constants are
+the strong maximal Hardy endpoint, and the maximal weak $`L^1` endpoint. The constants are
 independent of the test window. The initial value is included in every transform.
 
 The statements concern finite tests, including their initial values, on arbitrary measure spaces.
@@ -41,8 +43,8 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {ℱ : Filtration ℤ m} [SigmaFiniteFiltration μ ℱ]
   {z : Ω → E →L[ℝ] Y} {v : ℤ → Ω → E →L[ℝ] Y}
 
-/-- A weak Hardy bound at exponent `q` gives a strong maximal bound relative to the terminal
-`Lᵖ` norm for every `1 < p < ∞`, with factor `113 p (1 + p / q) p′`. -/
+/-- A weak Hardy bound at exponent {lean}`q` gives a strong maximal bound relative to the terminal
+$`L^p` norm for every $`1 < p < \infty`, with factor $`113 p (1 + p / q) p'`. -/
 theorem MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_eLpNorm_terminal_of_weak_hardy
     {q : ℝ≥0∞} (hq : 1 ≤ q) (hq_top : q ≠ ∞) {p : ℝ} (hp : 1 < p) {K : ℝ≥0}
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
@@ -83,7 +85,7 @@ private theorem stronglyMeasurable_terminal_transform
     (fun j _ x ↦ (hv j x).mono (ℱ.mono (by omega)))).mono (ℱ.le b)
 
 omit [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] in
-/-- The terminal `Lᵖ` norm of a finite-test transform is controlled by the `Lᵖ` norm of its
+/-- The terminal $`L^p` norm of a finite-test transform is controlled by the $`L^p` norm of its
 finite-window maximum. -/
 theorem MartingaleOnCover.eLpNorm_martingaleTransform_le_eLpNorm_iSup
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
@@ -106,8 +108,8 @@ private theorem eLorentzNorm_transform_le_eLpNorm_iSup
       eLpNorm (fun ω ↦ ⨆ j ∈ Icc a b, ‖martingaleTransform z v a f j ω‖ₑ) p μ :=
   eLorentzNorm_top_le_eLpNorm.trans (hf.eLpNorm_martingaleTransform_le_eLpNorm_iSup hz hv hab p)
 
-/-- A terminal weak Hardy bound at one finite exponent gives a maximal weak `L¹` bound
-relative to the terminal `L¹` norm, uniformly over finite windows. -/
+/-- A terminal weak Hardy bound at one finite exponent gives a maximal weak $`L^1` bound
+relative to the terminal $`L^1` norm, uniformly over finite windows. -/
 theorem MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_hardy
     {q : ℝ≥0∞} (hq : 1 ≤ q) (hq_top : q ≠ ∞) {K : ℝ≥0}
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
@@ -172,8 +174,8 @@ private theorem exists_maximal_hardy_bound {q : ℝ≥0∞} (hq : 1 ≤ q) (hqt 
       exact iSup₂_le fun j hj ↦ eNorm_le_runningMax (mem_Icc.1 hj).2
 
 /-- On finite martingale tests, a terminal weak Hardy bound at one finite exponent is
-equivalent to each of: strong maximal `Lᵖ` bounds for every `1 < p < ∞`, the strong maximal
-Hardy endpoint, and the maximal weak `L¹` endpoint. Every bound includes the initial value and
+equivalent to each of: strong maximal $`L^p` bounds for every $`1 < p < \infty`, the strong maximal
+Hardy endpoint, and the maximal weak $`L^1` endpoint. Every bound includes the initial value and
 has a constant uniform over the windows and tests. The weak endpoint tests every integrable
 terminal value; it does not require the input maximal function to be integrable. -/
 theorem transform_boundedness_finite_tests_iff

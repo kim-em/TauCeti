@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Process.MarkovChain
 public import TauCeti.Probability.Kernel.Reachability
 
+set_option doc.verso true
+
 /-!
 # Reachability along Markov-chain paths
 
@@ -17,7 +19,7 @@ state, simultaneously for all pairs of times. This connects the kernel's reachab
 relation to pathwise arguments about closed sets and communicating classes.
 
 In particular almost every path that has reached an absorbing state stays there, so the measures
-of the events of being at that state at time `n` converge to the measure of the event of ever
+of the events of being at that state at time $`n` converge to the measure of the event of ever
 reaching it.
 
 The initial measure can be arbitrary. The assertion also transfers to any realization
@@ -64,8 +66,8 @@ theorem ae_forall_reaches (κ : Kernel S S) [IsMarkovKernel κ]
   exact Measure.ae_comp_of_ae_ae (κ.measurableSet_forall_reaches) (ae_of_all _ fun x => by
     simpa only [markovChainKernel_apply] using hdirac x)
 
-/-- Absorption is permanent: if one step of `κ` keeps the state `a` fixed, almost every chain path
-that is at `a` at some time stays at `a` at every later time. -/
+/-- Absorption is permanent: if one step of {lean}`κ` keeps the state {lean}`a` fixed, almost every
+chain path that is at {lean}`a` at some time stays at {lean}`a` at every later time. -/
 theorem ae_markovChainLaw_eq_of_le {κ : Kernel S S} [IsMarkovKernel κ] {a : S}
     (ha : κ a = Measure.dirac a) (ν : Measure S) :
     ∀ᵐ w ∂markovChainLaw ν κ, ∀ m n, m ≤ n → w m = a → w n = a := by
@@ -76,8 +78,9 @@ theorem ae_markovChainLaw_eq_of_le {κ : Kernel S S} [IsMarkovKernel κ] {a : S}
     Measure.dirac_apply' _ (measurableSet_singleton _), indicator_of_notMem (Ne.symm hne)] at hk
   exact hk.false
 
-/-- If one step of `κ` keeps the state `a` fixed, the measures of the events of being at `a` at
-time `n` converge to the measure of the event of ever reaching `a`, for every initial measure. -/
+/-- If one step of {lean}`κ` keeps the state {lean}`a` fixed, the measures of the events of being at
+{lean}`a` at time $`n` converge to the measure of the event of ever reaching {lean}`a`, for every
+initial measure. -/
 theorem tendsto_markovChainLaw_setOf_eq_of_absorbing {κ : Kernel S S} [IsMarkovKernel κ] {a : S}
     (ha : κ a = Measure.dirac a) (ν : Measure S) :
     Tendsto (fun n => markovChainLaw ν κ {w | w n = a}) atTop

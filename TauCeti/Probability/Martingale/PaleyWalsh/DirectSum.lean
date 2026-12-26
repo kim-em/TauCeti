@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.LpSeminorm.DirectSum
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 
+set_option doc.verso true
+
 /-!
 # Paley–Walsh transform bounds on ℓᵖ direct sums
 
@@ -25,7 +27,7 @@ martingale difference bounds.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294.
 -/
 
@@ -68,8 +70,8 @@ theorem eLpNorm_paleyWalshProcess_lp_rpow_eq_tsum (hp : p ≠ ∞)
 variable {𝕜 : Type*} [NormedRing 𝕜] [∀ i, Module 𝕜 (E i)]
   [∀ i, IsBoundedSMul 𝕜 (E i)]
 
-/-- A fixed finite deterministic Paley–Walsh transform has bound `C` on an ℓᵖ direct sum
-if and only if it has bound `C` on each coordinate space. The initial value has its own
+/-- A fixed finite deterministic Paley–Walsh transform has bound {lean}`C` on an ℓᵖ direct sum
+if and only if it has bound {lean}`C` on each coordinate space. The initial value has its own
 coefficient, and all coefficients are arbitrary. The bits may have any joint law. -/
 theorem paleyWalshProcess_transform_bound_iff_forall_coordinate (hp : p ≠ ∞)
     (n : ℕ) (hr : AEMeasurable (bitPrefix r n) μ) (c₀ : 𝕜) (c : ℕ → 𝕜) (C : ℝ≥0∞) :

@@ -6,12 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Kernel.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels with a density depending only on the source
 
-If the density `fun x _ ↦ a x` of `Kernel.withDensity` depends only on the source point `x`, then
-it rescales the law at `x` by `a x` (`ProbabilityTheory.Kernel.withDensity_apply_eq_smul`).
+If the density $`(x, y) \mapsto a(x)` of
+{name (full := ProbabilityTheory.Kernel.withDensity)}`Kernel.withDensity` depends only on the source
+point $`x`, then it rescales the law at $`x` by $`a(x)`
+({forward}`ProbabilityTheory.Kernel.withDensity_apply_eq_smul`).
 -/
 
 public section
@@ -23,8 +28,8 @@ namespace ProbabilityTheory.Kernel
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
-/-- A density that depends only on the source point `x` rescales the law of the kernel at `x` by
-its value there. -/
+/-- A density that depends only on the source point {lean}`x` rescales the law of the kernel at
+{lean}`x` by its value there. -/
 theorem withDensity_apply_eq_smul (κ : Kernel α β) [IsSFiniteKernel κ] {a : α → ℝ≥0∞}
     (ha : Measurable a) (x : α) : κ.withDensity (fun x _ ↦ a x) x = a x • κ x := by
   rw [Kernel.withDensity_apply (f := fun x (_ : β) ↦ a x) _ (ha.comp measurable_fst),

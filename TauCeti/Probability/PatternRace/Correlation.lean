@@ -13,6 +13,8 @@ public import Mathlib.Probability.UniformOn
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.List
 import TauCeti.Data.List.DropRight
 
+set_option doc.verso true
+
 /-!
 # Correlations of words with letter weights
 
@@ -49,13 +51,13 @@ law `μ`.
 
 ## References
 
-* J. B. Miller, *Penney's game odds from no-arbitrage*, arXiv:1904.09888v3 (31 May 2026),
+* J. B. Miller, _Penney's game odds from no-arbitrage_, arXiv:1904.09888v3 (31 May 2026),
   https://arxiv.org/abs/1904.09888v3, Section 3, eqs. (3)-(5) (the correlation `R_A(B)` with
   general letter probabilities).
-* D. H. Kang, *A martingale approach to the study of occurrence of sequence patterns in repeated
-  experiments*, notes for MATH 833, University of Wisconsin-Madison, Fall 2012,
-  https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf, Definition 2.2 and
-  (2.3) (the correlation `A * B`).
+* D. H. Kang, _A martingale approach to the study of occurrence of sequence patterns in repeated
+  experiments_, notes for MATH 833, University of Wisconsin-Madison, Fall 2012,
+  [PDF](https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf), Definition 2.2
+  and (2.3) (the correlation `A * B`).
 -/
 
 public section
@@ -68,28 +70,29 @@ namespace TauCeti.Probability.PatternRace
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The fair payoff of a chain of bets on the word `w`: the product over the letters `a` of `w`
-of the reciprocal letter probabilities `(μ.real {a})⁻¹` (with Lean's convention `0⁻¹ = 0`). -/
+/-- The fair payoff of a chain of bets on the word {lean}`w`: the product over the letters $`a` of
+{lean}`w` of the reciprocal letter probabilities $`(\mu(\{a\}))^{-1}` (with Lean's convention
+$`0^{-1} = 0`). -/
 def chainPayoff (μ : Measure α) (w : List α) : ℝ :=
   (w.map fun a ↦ (μ.real {a})⁻¹).prod
 
-/-- Unfolding lemma for `chainPayoff`. -/
+/-- Unfolding lemma for {name}`chainPayoff`. -/
 theorem chainPayoff_def (μ : Measure α) (w : List α) :
     chainPayoff μ w = (w.map fun a ↦ (μ.real {a})⁻¹).prod :=
   (rfl)
 
-/-- The chain payoff of the empty word is `1`. -/
+/-- The chain payoff of the empty word is $`1`. -/
 @[simp]
 theorem chainPayoff_nil (μ : Measure α) : chainPayoff μ [] = 1 := by
   rw [chainPayoff_def, List.map_nil, List.prod_nil]
 
-/-- The chain payoff of `a :: w` is `(μ.real {a})⁻¹` times the chain payoff of `w`. -/
+/-- The chain payoff of $`a :: w` is {lean}`(μ.real {a})⁻¹` times the chain payoff of {lean}`w`. -/
 @[simp]
 theorem chainPayoff_cons (μ : Measure α) (a : α) (w : List α) :
     chainPayoff μ (a :: w) = (μ.real {a})⁻¹ * chainPayoff μ w := by
   rw [chainPayoff_def, chainPayoff_def, List.map_cons, List.prod_cons]
 
-/-- The chain payoff of a one-letter word `[a]` is `(μ.real {a})⁻¹`. -/
+/-- The chain payoff of a one-letter word $`[a]` is {lean}`(μ.real {a})⁻¹`. -/
 theorem chainPayoff_singleton (μ : Measure α) (a : α) : chainPayoff μ [a] = (μ.real {a})⁻¹ := by
   rw [chainPayoff_cons, chainPayoff_nil, mul_one]
 
@@ -99,7 +102,8 @@ theorem chainPayoff_append (μ : Measure α) (w w' : List α) :
     chainPayoff μ (w ++ w') = chainPayoff μ w * chainPayoff μ w' := by
   rw [chainPayoff_def, chainPayoff_def, chainPayoff_def, List.map_append, List.prod_append]
 
-/-- The chain payoff of `w` is the reciprocal of the probability `Π_{a ∈ w} μ.real {a}` of `w`. -/
+/-- The chain payoff of {lean}`w` is the reciprocal of the probability $`\prod_{a \in w} \mu(\{a\})`
+of {lean}`w`. -/
 theorem chainPayoff_eq_inv_prod (μ : Measure α) (w : List α) :
     chainPayoff μ w = ((w.map fun a ↦ μ.real {a}).prod)⁻¹ := by
   rw [chainPayoff_def, List.prod_inv, List.map_map, Function.comp_def]
@@ -111,8 +115,8 @@ theorem chainPayoff_nonneg (μ : Measure α) (w : List α) : 0 ≤ chainPayoff �
   obtain ⟨a, -, rfl⟩ := List.mem_map.1 hx
   exact inv_nonneg.2 measureReal_nonneg
 
-/-- Under the uniform law on a finite alphabet `α`, the fair payoff of a word `w` is
-`(Fintype.card α) ^ w.length`. -/
+/-- Under the uniform law on a finite alphabet {lean}`α`, the fair payoff of a word {lean}`w` is
+{lean}`(Fintype.card α) ^ w.length`. -/
 @[simp]
 theorem chainPayoff_uniformOn_univ [Fintype α] [MeasurableSingletonClass α] (w : List α) :
     chainPayoff (uniformOn (Set.univ : Set α)) w = (Fintype.card α : ℝ) ^ w.length := by
@@ -122,37 +126,39 @@ theorem chainPayoff_uniformOn_univ [Fintype α] [MeasurableSingletonClass α] (w
 
 variable [DecidableEq α]
 
-/-- The correlation of the word `u` with the word `v`: the sum, over the lengths
-`1 ≤ k ≤ min u.length v.length` for which the last `k` letters of `u` are the first `k` letters of
-`v`, of the fair payoff `chainPayoff μ (v.take k)` of those letters. -/
+/-- The correlation of the word {lean}`u` with the word {lean}`v`: the sum, over the lengths
+$`1 \le k \le` {lean}`min u.length v.length` for which the last $`k` letters of {lean}`u` are the
+first $`k` letters of {lean}`v`, of the fair payoff
+$`\operatorname{chainPayoff}(\mu, \operatorname{take}(v, k))` of those letters. -/
 def correlation (μ : Measure α) (u v : List α) : ℝ :=
   ∑ k ∈ Finset.Icc 1 (min u.length v.length),
     if u.rtake k = v.take k then chainPayoff μ (v.take k) else 0
 
-/-- Unfolding lemma for `correlation`. -/
+/-- Unfolding lemma for {name}`correlation`. -/
 theorem correlation_def (μ : Measure α) (u v : List α) :
     correlation μ u v = ∑ k ∈ Finset.Icc 1 (min u.length v.length),
       if u.rtake k = v.take k then chainPayoff μ (v.take k) else 0 :=
   (rfl)
 
-/-- The correlation written with `u.drop (u.length - k)`, the last `k` letters of `u`. -/
+/-- The correlation written with $`\operatorname{drop}(u, \operatorname{length}(u) - k)`, the last
+$`k` letters of {lean}`u`. -/
 theorem correlation_eq_sum_drop (μ : Measure α) (u v : List α) :
     correlation μ u v = ∑ k ∈ Finset.Icc 1 (min u.length v.length),
       if u.drop (u.length - k) = v.take k then chainPayoff μ (v.take k) else 0 := by
   simp only [correlation_def, List.rtake_eq_drop]
 
-/-- The correlation of the empty word with any word is `0`. -/
+/-- The correlation of the empty word with any word is $`0`. -/
 @[simp]
 theorem correlation_nil_left (μ : Measure α) (v : List α) : correlation μ [] v = 0 := by
   simp [correlation_def]
 
-/-- The correlation of any word with the empty word is `0`. -/
+/-- The correlation of any word with the empty word is $`0`. -/
 @[simp]
 theorem correlation_nil_right (μ : Measure α) (u : List α) : correlation μ u [] = 0 := by
   simp [correlation_def]
 
-/-- The correlation of a one-letter word `[a]` with `v` is `(μ.real {a})⁻¹` if `v` starts with
-`a`, and `0` otherwise. -/
+/-- The correlation of a one-letter word $`[a]` with {lean}`v` is {lean}`(μ.real {a})⁻¹` if
+{lean}`v` starts with {lean}`a`, and $`0` otherwise. -/
 theorem correlation_singleton_left (μ : Measure α) (a : α) (v : List α) :
     correlation μ [a] v = if v.head? = some a then (μ.real {a})⁻¹ else 0 := by
   cases v with
@@ -162,8 +168,8 @@ theorem correlation_singleton_left (μ : Measure α) (a : α) (v : List α) :
     · simp [correlation_eq_sum_drop]
     · simp [correlation_eq_sum_drop, hab, hab.symm]
 
-/-- The correlation of `u` with a one-letter word `[b]` is `(μ.real {b})⁻¹` if `u` ends with
-`b`, and `0` otherwise. -/
+/-- The correlation of {lean}`u` with a one-letter word $`[b]` is {lean}`(μ.real {b})⁻¹` if
+{lean}`u` ends with {lean}`b`, and $`0` otherwise. -/
 theorem correlation_singleton_right (μ : Measure α) (u : List α) (b : α) :
     correlation μ u [b] = if u.getLast? = some b then (μ.real {b})⁻¹ else 0 := by
   induction u using List.reverseRecOn with
@@ -181,8 +187,9 @@ theorem correlation_nonneg (μ : Measure α) (u v : List α) : 0 ≤ correlation
   · exact chainPayoff_nonneg μ _
   · exact le_rfl
 
-/-- Lengthening the prefix `v.take j` of `v` by one letter adds to the correlation of `u` with it
-the fair payoff of the longer prefix if that prefix is a suffix of `u`, and nothing otherwise. -/
+/-- Lengthening the prefix {lean}`v.take j` of {lean}`v` by one letter adds to the correlation of
+{lean}`u` with it the fair payoff of the longer prefix if that prefix is a suffix of {lean}`u`, and
+nothing otherwise. -/
 theorem correlation_take_add_one (μ : Measure α) (u : List α) {v : List α} {j : ℕ}
     (hj : j < v.length) :
     correlation μ u (v.take (j + 1)) = correlation μ u (v.take j) +
@@ -208,8 +215,10 @@ theorem correlation_take_add_one (μ : Measure α) (u : List α) {v : List α} {
     · simp only [min_self, List.rtake_eq_drop, List.suffix_iff_eq_drop, List.length_take,
         min_eq_left (Nat.succ_le_of_lt hj), eq_comm]
 
-/-- For a fair coin, the correlation of `u` with `v` is at most `2 + 4 + ⋯ + 2 ^ v.length`, the
-sum of the fair payoffs of the nonempty prefixes of `v`. -/
+/-- For a fair coin, the correlation of {lean}`u` with {lean}`v` is at most
+$`2 + 4 + \cdots + 2^{\operatorname{length}(v)}`, the sum of the fair payoffs of the nonempty
+prefixes of {lean}`v`.
+-/
 theorem correlation_uniformOn_bool_add_two_le (u v : List Bool) :
     correlation (uniformOn Set.univ) u v + 2 ≤ 2 ^ (v.length + 1) := by
   suffices h : ∀ j ≤ v.length, correlation (uniformOn Set.univ) u (v.take j) + 2 ≤ 2 ^ (j + 1) by
@@ -226,7 +235,7 @@ theorem correlation_uniformOn_bool_add_two_le (u v : List Bool) :
       linarith
     · linarith [pow_pos (two_pos (α := ℝ)) (j + 1)]
 
-/-- The correlation of `u` with a prefix of `v` grows with the length of the prefix. -/
+/-- The correlation of {lean}`u` with a prefix of {lean}`v` grows with the length of the prefix. -/
 theorem monotone_correlation_take (μ : Measure α) (u v : List α) :
     Monotone fun j ↦ correlation μ u (v.take j) := by
   refine monotone_nat_of_le_succ fun j ↦ ?_
@@ -237,8 +246,8 @@ theorem monotone_correlation_take (μ : Measure α) (u v : List α) :
     · exact le_rfl
   · rw [List.take_of_length_le hj, List.take_of_length_le (by omega)]
 
-/-- The correlation of `u` with `x :: v` is at most the fair payoff `(μ.real {x})⁻¹` of `x`
-times `1 + correlation μ u v`. -/
+/-- The correlation of {lean}`u` with $`x :: v` is at most the fair payoff {lean}`(μ.real {x})⁻¹` of
+{lean}`x` times {lean}`1 + correlation μ u v`. -/
 theorem correlation_cons_right_le (μ : Measure α) (u v : List α) (x : α) :
     correlation μ u (x :: v) ≤ (μ.real {x})⁻¹ * (1 + correlation μ u v) := by
   have hx : 0 ≤ (μ.real {x})⁻¹ := inv_nonneg.2 measureReal_nonneg
@@ -265,8 +274,9 @@ theorem correlation_cons_right_le (μ : Measure α) (u v : List α) (x : α) :
     · exact mul_nonneg hx (chainPayoff_nonneg μ _)
     · rw [mul_zero]
 
-/-- If `u` is a suffix of `s` and either `v` is not longer than `u` or `u` is not a factor of `v`,
-then `s` and `u` have the same correlation with `v`. -/
+/-- If {lean}`u` is a suffix of {lean}`s` and either {lean}`v` is not longer than {lean}`u` or
+{lean}`u` is not a factor of {lean}`v`, then {lean}`s` and {lean}`u` have the same correlation with
+{lean}`v`. -/
 theorem correlation_eq_of_isSuffix (μ : Measure α) {u s v : List α}
     (hus : u <:+ s) (hv : v.length ≤ u.length ∨ ¬ u <:+: v) :
     correlation μ s v = correlation μ u v := by
@@ -289,7 +299,8 @@ theorem correlation_eq_of_isSuffix (μ : Measure α) {u s v : List α}
       rw [heq] at hsuf
       exact hv (hsuf.isInfix.trans (List.take_prefix k v).isInfix)
 
-/-- The correlation as a sum over `k < min u.length v.length` of the terms of length `k + 1`. -/
+/-- The correlation as a sum over $`k <` {lean}`min u.length v.length` of the terms of length
+$`k + 1`. -/
 theorem correlation_eq_sum_range (μ : Measure α) (u v : List α) :
     correlation μ u v = ∑ k ∈ Finset.range (min u.length v.length),
       if u.rtake (k + 1) = v.take (k + 1) then chainPayoff μ (v.take (k + 1)) else 0 := by
@@ -297,8 +308,8 @@ theorem correlation_eq_sum_range (μ : Measure α) (u v : List α) :
     (fun k ↦ if u.rtake k = v.take k then chainPayoff μ (v.take k) else 0) 0 _ 1, zero_add,
     Finset.Ico_add_one_right_eq_Icc]
 
-/-- The correlation of `u` with `v` is at most the sum of the fair payoffs of the nonempty
-prefixes of `v`. -/
+/-- The correlation of {lean}`u` with {lean}`v` is at most the sum of the fair payoffs of the
+nonempty prefixes of {lean}`v`. -/
 theorem correlation_le_sum_chainPayoff_take (μ : Measure α) (u v : List α) :
     correlation μ u v ≤ ∑ k ∈ Finset.range v.length, chainPayoff μ (v.take (k + 1)) := by
   rw [correlation_eq_sum_range]
@@ -308,9 +319,9 @@ theorem correlation_le_sum_chainPayoff_take (μ : Measure α) (u v : List α) :
   · exact le_rfl
   · exact chainPayoff_nonneg μ _
 
-/-- The correlation of `w ++ [x]` with `v`: its term of length `k + 1` is present exactly when
-the last `k` letters of `w` are the first `k` letters of `v` and `x` is the letter of `v` at
-index `k`. -/
+/-- The correlation of $`w ++ [x]` with {lean}`v`: its term of length $`k + 1` is present exactly
+when the last $`k` letters of {lean}`w` are the first $`k` letters of {lean}`v` and {lean}`x` is the
+letter of {lean}`v` at index $`k`. -/
 theorem correlation_append_singleton (μ : Measure α) (w v : List α) (x : α) :
     correlation μ (w ++ [x]) v = ∑ k ∈ Finset.range (min (w.length + 1) v.length),
       if w.rtake k = v.take k ∧ v[k]? = some x then chainPayoff μ (v.take (k + 1)) else 0 := by
@@ -322,9 +333,10 @@ theorem correlation_append_singleton (μ : Measure α) (w v : List α) (x : α) 
   simp only [List.rtake_concat_succ, List.take_add_one, List.getElem?_eq_getElem hkv,
     Option.toList_some, List.append_singleton_inj, Option.some_inj, eq_comm (a := x)]
 
-/-- If `v` is not a suffix of `w`, then `1 + correlation μ w v` is the sum, over the lengths
-`k < min (w.length + 1) v.length` for which the last `k` letters of `w` are the first `k` letters
-of `v`, of the fair payoff of those letters. The term `k = 0` contributes the `1`. -/
+/-- If {lean}`v` is not a suffix of {lean}`w`, then {lean}`1 + correlation μ w v` is the sum, over
+the lengths $`k <` {lean}`min (w.length + 1) v.length` for which the last $`k` letters of {lean}`w`
+are the first $`k` letters of {lean}`v`, of the fair payoff of those letters. The term $`k = 0`
+contributes the $`1`. -/
 theorem one_add_correlation_eq_sum_range (μ : Measure α) {w v : List α} (hvw : ¬ v <:+ w) :
     1 + correlation μ w v = ∑ k ∈ Finset.range (min (w.length + 1) v.length),
       if w.rtake k = v.take k then chainPayoff μ (v.take k) else 0 := by

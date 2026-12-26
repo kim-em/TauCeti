@@ -9,6 +9,9 @@ public import TauCeti.Probability.MarkovChain.DirichletForm
 public import TauCeti.Algebra.Order.BigOperators.Ring.List
 public import TauCeti.Data.List.Chain
 public import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of Dirichlet forms by paths
@@ -19,19 +22,19 @@ Its load weights each path contribution by the target pair's conductance and the
 counts every passage through an edge, and multiplies by the number of transitions in the path.
 Repeated passages are counted with multiplicity. Singleton paths have length zero.
 
-`dirichletForm_le_of_edgeLoad_le` bounds the target Dirichlet form by `B` times the source
-form when an admissible flow has load at most `B` times each positive source conductance
-between distinct states.
+{forward (full := ProbabilityTheory.Kernel.dirichletForm_le_of_edgeLoad_le)}`dirichletForm_le_of_edgeLoad_le`
+bounds the target Dirichlet form by $`B` times the source form when an admissible flow has load at
+most $`B` times each positive source conductance between distinct states.
 
 The definitions require no Markov, stationarity, reversibility, or probability hypotheses.
 
 ## References
 
-* P. Diaconis and L. Saloff-Coste, *Comparison theorems for reversible Markov chains*,
+* P. Diaconis and L. Saloff-Coste, _Comparison theorems for reversible Markov chains_,
   Annals of Applied Probability 3 (1993), 696–730, Theorem 2.3: the flow comparison theorem.
-* M. Dyer, L. A. Goldberg, M. Jerrum and R. Martin, *Markov chain comparison*, Probability
+* M. Dyer, L. A. Goldberg, M. Jerrum and R. Martin, _Markov chain comparison_, Probability
   Surveys 3 (2006), 89–111, Section 2.1 and Theorem 1: the multiplicity-weighted path comparison.
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, 2017, Theorem 13.20 and Corollary 13.23: deterministic and randomized paths.
 -/
 
@@ -43,7 +46,8 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- A list joining `x` to `y` whose consecutive transitions have positive conductance. -/
+/-- A list joining {lean}`x` to {lean}`y` whose consecutive transitions have positive conductance.
+-/
 def IsChainPath (κ : Kernel S S) (π : Measure S) (x y : S) (l : List S) : Prop :=
   l.head? = some x ∧ l.getLast? = some y ∧
     l.IsChain (fun u v => 0 < π.real {u} * (κ u).real {v})
@@ -307,10 +311,10 @@ private theorem sum_path_energy_eq (κ' : Kernel S S) (π' : Measure S)
     _ = ∑ e' : S × S, ∑ e : S × S, F e.1 e.2 e'.1 e'.2 := Finset.sum_comm
     _ = _ := by simp only [Fintype.sum_prod_type, F, edgeLoad_def, Finset.mul_sum]
 
-/-- **Comparison by paths.** An admissible flow whose load is at most `B` times each positive
-source conductance between distinct states bounds the target Dirichlet form by `B` times the
+/-- *Comparison by paths.* An admissible flow whose load is at most {lean}`B` times each positive
+source conductance between distinct states bounds the target Dirichlet form by {lean}`B` times the
 source form. This holds for arbitrary kernels and measures on a finite measurable state space
-and for every real `B`, including degenerate negative bounds. -/
+and for every real {lean}`B`, including degenerate negative bounds. -/
 theorem dirichletForm_le_of_edgeLoad_le {κ κ' : Kernel S S} {π π' : Measure S}
     {ν : S → S → List S →₀ ℝ} (hν : IsPathFlow κ π κ' π' ν) {B : ℝ}
     (hB : ∀ z w, z ≠ w → 0 < π.real {z} * (κ z).real {w} →

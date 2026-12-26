@@ -12,52 +12,57 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import TauCeti.Algebra.BigOperators.Field
 public import TauCeti.Probability.OptimalStopping.LastSuccessReward
 import TauCeti.Probability.Martingale.OptionalSampling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative ranks and the reward of the secretary problem
 
-In the secretary problem, `n` candidates arrive one at a time, numbered `0, …, n - 1` in order of
-arrival. The *relative rank* `R i` of candidate `i` is the number of earlier candidates better
-than it, a value in `{0, …, i}`; candidate `i` is *relatively best* when `R i = 0`. When the
-candidates arrive in a uniformly random order, the relative ranks are independent and `R i` is
-uniform on `{0, …, i}`; this file takes that as its hypothesis `TauCeti.IsRelativeRanks`.
+In the secretary problem, $`n` candidates arrive one at a time, numbered $`0, \ldots, n - 1` in
+order of arrival. The _relative rank_ $`R(i)` of candidate $`i` is the number of earlier candidates
+better than it, a value in $`\{0, \ldots, i\}`; candidate $`i` is _relatively best_ when
+$`R(i) = 0`. When the candidates arrive in a uniformly random order, the relative ranks are
+independent and $`R(i)` is uniform on $`\{0, \ldots, i\}`; this file takes that as its hypothesis
+{forward}`TauCeti.IsRelativeRanks`.
 
 Decisions may use only the relative ranks seen so far, that is the natural filtration
-`TauCeti.rankFiltration` of `R`. Candidate `i` is the best of all exactly when it is relatively
-best and no later candidate is, so the reward for stopping at `i` is
-`TauCeti.secretaryReward n R i`, the indicator of that event: the reward
-`TauCeti.lastSuccessReward` for stopping on the last success, a success being a relatively best
-candidate. It is not adapted to the filtration.
-The main result replaces it by an adapted reward: given the relative ranks up to `i`, the
-conditional probability that candidate `i` is the best of all is `(i + 1) / n` on the event
-`R i = 0`, and `0` off it. This is `TauCeti.secretaryAdaptedReward n R i`, and the two rewards have
-the same expected value at every bounded stopping time. The secretary problem therefore becomes a
-finite-horizon optimal stopping problem for an adapted reward, to which the Snell envelope applies.
+{forward}`TauCeti.rankFiltration` of $`R`. Candidate $`i` is the best of all exactly when it is
+relatively best and no later candidate is, so the reward for stopping at $`i` is
+{forward_lean}`TauCeti.secretaryReward n R i`, the indicator of that event: the reward
+{name}`TauCeti.lastSuccessReward` for stopping on the last success, a success being a relatively
+best candidate. It is not adapted to the filtration. The main result replaces it by an adapted
+reward: given the relative ranks up to $`i`, the conditional probability that candidate $`i` is the
+best of all is $`(i + 1) / n` on the event $`R(i) = 0`, and $`0` off it. This is
+{forward_lean}`TauCeti.secretaryAdaptedReward n R i`, and the two rewards have the same expected
+value at every bounded stopping time. The secretary problem therefore becomes a finite-horizon
+optimal stopping problem for an adapted reward, to which the Snell envelope applies.
 
 ## Main definitions
 
-* `TauCeti.IsRelativeRanks μ n R`: `R 0, …, R (n - 1)` are independent under `μ` and `R i` is
-  uniform on `{0, …, i}`.
-* `TauCeti.rankFiltration R hR`: the natural filtration of the relative ranks.
-* `TauCeti.secretaryReward n R`: the indicator that candidate `i < n` is relatively best and no
-  later candidate is.
-* `TauCeti.secretaryAdaptedReward n R`: `(i + 1) / n` when `i < n` and `R i = 0`, and `0`
-  otherwise.
+* {forward_lean}`TauCeti.IsRelativeRanks μ n R`: $`R 0, \ldots, R (n - 1)` are independent under
+  $`\mu` and $`R(i)` is uniform on $`\{0, \ldots, i\}`.
+* {forward}`TauCeti.rankFiltration` applied to $`R` and its measurability proof $`hR`: the natural
+  filtration of the relative ranks.
+* {forward_lean}`TauCeti.secretaryReward n R`: the indicator that candidate $`i < n` is relatively
+  best and no later candidate is.
+* {forward_lean}`TauCeti.secretaryAdaptedReward n R`: $`(i + 1) / n` when $`i < n` and $`R(i) = 0`,
+  and $`0` otherwise.
 
 ## Main results
 
-* `TauCeti.IsRelativeRanks.measureReal_rank_ne_zero`: candidate `i < n` fails to be relatively
-  best with probability `i / (i + 1)`.
-* `TauCeti.IsRelativeRanks.measureReal_forall_ne_zero`: the probability that no candidate after
-  `i < n` is relatively best is `(i + 1) / n`.
-* `TauCeti.condExp_secretaryReward`: the conditional expectation of the reward at `i` given the
-  ranks up to `i` is the adapted reward at `i`.
-* `TauCeti.integral_stoppedValue_secretaryReward`: the two rewards have the same expected value
-  at every bounded stopping time of the rank filtration.
+* {forward}`TauCeti.IsRelativeRanks.measureReal_rank_ne_zero`: candidate $`i < n` fails to be
+  relatively best with probability $`i / (i + 1)`.
+* {forward}`TauCeti.IsRelativeRanks.measureReal_forall_ne_zero`: the probability that no candidate
+  after $`i < n` is relatively best is $`(i + 1) / n`.
+* {forward}`TauCeti.condExp_secretaryReward`: the conditional expectation of the reward at $`i`
+  given the ranks up to $`i` is the adapted reward at $`i`.
+* {forward}`TauCeti.integral_stoppedValue_secretaryReward`: the two rewards have the same expected
+  value at every bounded stopping time of the rank filtration.
 
 ## References
 
-* T. S. Ferguson, *Optimal Stopping and Applications*, Chapter 2, §2.1, p. 2.2: the independence
+* T. S. Ferguson, _Optimal Stopping and Applications_, Chapter 2, §2.1, p. 2.2: the independence
   and uniformity of the relative ranks, and equation (2) for the reduced reward.
 -/
 
@@ -69,45 +74,46 @@ namespace TauCeti
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {n i : ℕ} {R : ℕ → Ω → ℕ}
 
-/-- `R` is a sequence of relative ranks of `n` candidates in uniformly random order: the ranks
-`R 0, …, R (n - 1)` are independent under `μ`, and for `i < n` the rank `R i` is uniform on
-`{0, …, i}`. The values of `R i` for `i ≥ n` play no role. -/
+/-- {lean}`R` is a sequence of relative ranks of {lean}`n` candidates in uniformly random order: the
+ranks $`R 0, \ldots, R (n - 1)` are independent under {lean}`μ`, and for $`i < n` the rank $`R(i)`
+is uniform on $`\{0, \ldots, i\}`. The values of $`R(i)` for $`i \ge n` play no role. -/
 structure IsRelativeRanks (μ : Measure Ω) (n : ℕ) (R : ℕ → Ω → ℕ) : Prop where
-  /-- The ranks of the `n` candidates are independent. -/
+  /-- The ranks of the {lean}`n` candidates are independent. -/
   iIndepFun_rank : iIndepFun (fun i : Fin n ↦ R i) μ
-  /-- The rank of candidate `i < n` takes each value `k ≤ i` with probability `1 / (i + 1)`. -/
+  /-- The rank of candidate $`i < n` takes each value $`k \le i` with probability $`1 / (i + 1)`. -/
   measure_rank_eq : ∀ i < n, ∀ k ≤ i, μ {ω | R i ω = k} = ((i : ENNReal) + 1)⁻¹
 
-/-- The natural filtration of the relative ranks: the information carried by `R 0, …, R i` at
-time `i`. -/
+/-- The natural filtration of the relative ranks: the information carried by $`R 0, \ldots, R i` at
+time $`i`. -/
 noncomputable def rankFiltration (R : ℕ → Ω → ℕ) (hR : ∀ i, Measurable (R i)) : Filtration ℕ m0 :=
   Filtration.natural R fun i ↦ (hR i).stronglyMeasurable
 
-/-- The reward of the secretary problem: the indicator that candidate `i < n` is relatively best
-and no later candidate is, that is, that candidate `i` is the best of all. It is the reward
-`TauCeti.lastSuccessReward` for stopping on the last relatively best candidate, and is `0` for
-`i ≥ n`. -/
+/-- The reward of the secretary problem: the indicator that candidate $`i < n` is relatively best
+and no later candidate is, that is, that candidate {lean}`i` is the best of all. It is the reward
+{name}`TauCeti.lastSuccessReward` for stopping on the last relatively best candidate, and is $`0`
+for $`i \ge n`. -/
 noncomputable def secretaryReward (n : ℕ) (R : ℕ → Ω → ℕ) (i : ℕ) : Ω → ℝ :=
   lastSuccessReward n (fun j ↦ {ω | R j ω = 0}) i
 
-/-- The adapted reward of the secretary problem: `(i + 1) / n` when `i < n` and candidate `i` is
-relatively best, and `0` otherwise. It is the conditional probability that candidate `i` is the
-best of all given the relative ranks up to `i` (`TauCeti.condExp_secretaryReward`). -/
+/-- The adapted reward of the secretary problem: $`(i + 1) / n` when $`i < n` and candidate
+{lean}`i` is relatively best, and $`0` otherwise. It is the conditional probability that candidate
+{lean}`i` is the best of all given the relative ranks up to {lean}`i`
+({forward}`TauCeti.condExp_secretaryReward`). -/
 noncomputable def secretaryAdaptedReward (n : ℕ) (R : ℕ → Ω → ℕ) (i : ℕ) : Ω → ℝ :=
   {ω | i < n ∧ R i ω = 0}.indicator fun _ ↦ ((i : ℝ) + 1) / n
 
-/-- The rank filtration at time `i` is generated by the ranks `R j` with `j ≤ i`. -/
+/-- The rank filtration at time {lean}`i` is generated by the ranks $`R(j)` with $`j \le i`. -/
 theorem rankFiltration_apply (hR : ∀ i, Measurable (R i)) (i : ℕ) :
     rankFiltration R hR i = ⨆ j ≤ i, MeasurableSpace.comap (R j) inferInstance :=
   (rfl)
 
-/-- The rank `R j` is measurable for the rank filtration at every time `i ≥ j`. -/
+/-- The rank {lean}`R j` is measurable for the rank filtration at every time $`i \ge j`. -/
 theorem measurable_rankFiltration (hR : ∀ i, Measurable (R i)) {i j : ℕ} (hji : j ≤ i) :
     Measurable[rankFiltration R hR i] (R j) := by
   rw [rankFiltration_apply]
   exact Measurable.of_comap_le (le_iSup₂_of_le j hji le_rfl)
 
-/-- The reward of the secretary problem is the reward `TauCeti.lastSuccessReward` for stopping
+/-- The reward of the secretary problem is the reward {name}`TauCeti.lastSuccessReward` for stopping
 on the last relatively best candidate. -/
 theorem secretaryReward_def (n : ℕ) (R : ℕ → Ω → ℕ) (i : ℕ) :
     secretaryReward n R i = lastSuccessReward n (fun j ↦ {ω | R j ω = 0}) i :=
@@ -143,15 +149,15 @@ namespace IsRelativeRanks
 theorem isProbabilityMeasure (h : IsRelativeRanks μ n R) : IsProbabilityMeasure μ :=
   h.iIndepFun_rank.isProbabilityMeasure
 
-/-- The rank of candidate `i < n` takes each value `k ≤ i` with probability `1 / (i + 1)`. -/
+/-- The rank of candidate $`i < n` takes each value $`k \le i` with probability $`1 / (i + 1)`. -/
 theorem measureReal_rank_eq (h : IsRelativeRanks μ n R) (hi : i < n) {k : ℕ} (hk : k ≤ i) :
     μ.real {ω | R i ω = k} = ((i : ℝ) + 1)⁻¹ := by
   rw [measureReal_def, h.measure_rank_eq i hi k hk, ENNReal.toReal_inv]
   norm_cast
 
-/-- Events determined by the ranks of distinct candidates below `n` are independent: the
-probability that `R j ∈ t j` for every `j` in a finite set of candidates below `n` is the product of
-the probabilities. -/
+/-- Events determined by the ranks of distinct candidates below {lean}`n` are independent: the
+probability that $`R j \in t j` for every $`j` in a finite set of candidates below {lean}`n` is the
+product of the probabilities. -/
 theorem measure_inter_preimage_eq_mul (h : IsRelativeRanks μ n R) {S : Finset ℕ}
     (hS : ∀ j ∈ S, j < n) (t : ℕ → Set ℕ) :
     μ (⋂ j ∈ S, R j ⁻¹' t j) = ∏ j ∈ S, μ (R j ⁻¹' t j) := by
@@ -169,7 +175,7 @@ theorem measure_inter_preimage_eq_mul (h : IsRelativeRanks μ n R) {S : Finset �
   exact h.iIndepFun_rank.measure_inter_preimage_eq_mul T (sets := fun k ↦ t k)
     fun _ _ ↦ MeasurableSet.of_discrete
 
-/-- Candidate `i < n` fails to be relatively best with probability `i / (i + 1)`. -/
+/-- Candidate $`i < n` fails to be relatively best with probability $`i / (i + 1)`. -/
 theorem measureReal_rank_ne_zero (hR : ∀ j, Measurable (R j)) (h : IsRelativeRanks μ n R)
     (hi : i < n) : μ.real {ω | R i ω ≠ 0} = (i : ℝ) / (i + 1) := by
   have := h.isProbabilityMeasure
@@ -180,7 +186,7 @@ theorem measureReal_rank_ne_zero (hR : ∀ j, Measurable (R j)) (h : IsRelativeR
   field_simp
   ring
 
-/-- The probability that no candidate after `i < n` is relatively best is `(i + 1) / n`. -/
+/-- The probability that no candidate after $`i < n` is relatively best is $`(i + 1) / n`. -/
 theorem measureReal_forall_ne_zero (hR : ∀ j, Measurable (R j)) (h : IsRelativeRanks μ n R)
     (hi : i < n) : μ.real {ω | ∀ j ∈ Finset.Ioo i n, R j ω ≠ 0} = ((i : ℝ) + 1) / n := by
   have hset : {ω | ∀ j ∈ Finset.Ioo i n, R j ω ≠ 0} = ⋂ j ∈ Finset.Ioo i n, R j ⁻¹' {0}ᶜ := by
@@ -198,7 +204,7 @@ theorem measureReal_forall_ne_zero (hR : ∀ j, Measurable (R j)) (h : IsRelativ
 
 end IsRelativeRanks
 
-/-- The ranks of the candidates after `i < n` are independent of the ranks up to `i`. -/
+/-- The ranks of the candidates after $`i < n` are independent of the ranks up to {lean}`i`. -/
 private theorem IsRelativeRanks.indep_rankFiltration (hR : ∀ j, Measurable (R j))
     (h : IsRelativeRanks μ n R) (hi : i < n) :
     Indep (⨆ k ∈ {k : Fin n | i < k}, MeasurableSpace.comap (R k) inferInstance)
@@ -211,11 +217,11 @@ private theorem IsRelativeRanks.indep_rankFiltration (hR : ∀ j, Measurable (R 
   rw [rankFiltration_apply]
   exact iSup₂_le fun j hj ↦ le_iSup₂_of_le (⟨j, hj.trans_lt hi⟩ : Fin n) hj le_rfl
 
-/-- **The adapted reward of the secretary problem.** Given the relative ranks up to `i`, the
-conditional probability that candidate `i` is the best of all is `(i + 1) / n` if candidate `i`
-is relatively best and `i < n`, and `0` otherwise.
+/-- *The adapted reward of the secretary problem.* Given the relative ranks up to {lean}`i`, the
+conditional probability that candidate {lean}`i` is the best of all is $`(i + 1) / n` if candidate
+{lean}`i` is relatively best and $`i < n`, and $`0` otherwise.
 
-See Ferguson, *Optimal Stopping and Applications*, §2.1, equation (2). -/
+See Ferguson, _Optimal Stopping and Applications_, §2.1, equation (2). -/
 theorem condExp_secretaryReward (hR : ∀ j, Measurable (R j)) (h : IsRelativeRanks μ n R)
     (i : ℕ) :
     μ[secretaryReward n R i | rankFiltration R hR i] =ᵐ[μ] secretaryAdaptedReward n R i := by
@@ -258,11 +264,11 @@ theorem condExp_secretaryReward (hR : ∀ j, Measurable (R j)) (h : IsRelativeRa
   · simp [Set.indicator_of_mem hωA, hcω]
   · simp [Set.indicator_of_notMem hωA]
 
-/-- **Reduction of the secretary problem to an adapted reward.** At every bounded stopping time
+/-- *Reduction of the secretary problem to an adapted reward.* At every bounded stopping time
 of the rank filtration, the probability of selecting the best candidate is the expected value of
-the adapted reward `TauCeti.secretaryAdaptedReward`.
+the adapted reward {name}`TauCeti.secretaryAdaptedReward`.
 
-See Ferguson, *Optimal Stopping and Applications*, §2.1, equation (2). -/
+See Ferguson, _Optimal Stopping and Applications_, §2.1, equation (2). -/
 theorem integral_stoppedValue_secretaryReward (hR : ∀ j, Measurable (R j))
     (h : IsRelativeRanks μ n R) {τ : Ω → WithTop ℕ} (hτ : IsStoppingTime (rankFiltration R hR) τ)
     {N : ℕ} (hτN : ∀ ω, τ ω ≤ N) :

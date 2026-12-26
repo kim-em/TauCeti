@@ -16,38 +16,42 @@ import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.Probability.Independence.Process.HasIndepIncrements
 import TauCeti.Probability.Independence.Process.PartialSums
 import TauCeti.Probability.InfinitelyDivisible.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence in law of Lévy processes
 
-For every Lévy–Khintchine triplet `T`, with exponent `ψ`, this file builds a probability measure
-on the path space `ℝ≥0 → ℝ`, with the product σ-algebra, under which the coordinate process
-`(ω ↦ ω t)_t` is a Lévy process in law whose law at time `1` has triplet `T`. It is the converse
-of the uniqueness in law `TauCeti.IsLevyProcessInLaw.map_path_eq`: every triplet arises from a
-Lévy process in law, and its path law is determined by the triplet. The statement is about laws
-only; the set of càdlàg paths is not measurable for the product σ-algebra.
+For every Lévy–Khintchine triplet $`T`, with exponent $`\psi`, this file builds a probability
+measure on the path space $`\mathbb{R}\ge0 \to \mathbb{R}`, with the product σ-algebra, under which
+the coordinate process $`(\omega \mapsto \omega t)_t` is a Lévy process in law whose law at time
+$`1` has triplet $`T`. It is the converse of the uniqueness in law
+{name (scope := "TauCeti.Probability.LevyProcesses.PathLaw")}`TauCeti.IsLevyProcessInLaw.map_path_eq`:
+every triplet arises from a Lévy process in law, and its path law is determined by the triplet. The
+statement is about laws only; the set of càdlàg paths is not measurable for the product σ-algebra.
 
 ## Construction
 
 On each finite time grid, take independent variables with triplets scaled by the successive
 time gaps and sum them up to each observation time. The increment laws on the grid determine
-its joint law by `ProbabilityTheory.HasIndepIncrements.identDistrib`. This gives consistency
+its joint law by {name}`ProbabilityTheory.HasIndepIncrements.identDistrib`. This gives consistency
 under restriction, so Mathlib's Kolmogorov extension theorem applies directly to all real
 times. Lévy's continuity theorem gives continuity in probability.
 
 ## Main results
 
-* `TauCeti.exists_isLevyProcessInLaw`: for every triplet `T` there is a probability measure on
-  `ℝ≥0 → ℝ` under which the coordinate process is a Lévy process in law whose law at time `1`
-  has triplet `T`.
+* {forward}`TauCeti.exists_isLevyProcessInLaw`: for every triplet $`T` there is a probability
+  measure on $`\mathbb{R}\ge0 \to \mathbb{R}` under which the coordinate process is a Lévy process
+  in law whose law at time $`1` has triplet $`T`.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge Studies in
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge Studies in
   Advanced Mathematics 68, Cambridge University Press, 1999, Theorem 7.10.
-* J. L. Bretagnolle, *Processus à accroissements indépendants*, École d'Été de Probabilités de
+* J. L. Bretagnolle, _Processus à accroissements indépendants_, École d'Été de Probabilités de
   Saint-Flour, Lecture Notes in Mathematics 307, Springer, 1973, pp. 1–26. Translated with notes
-  by P. Ouwehand as *The Lévy–Itô decomposition theorem*, arXiv:1506.06624, §1.
+  by P. Ouwehand as _The Lévy–Itô decomposition theorem_, arXiv:1506.06624, §1.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Finset
@@ -183,10 +187,10 @@ private theorem tendstoInMeasure_of_hasLevyTriplet_sub {Ω : Type*} [MeasurableS
   · simp [D, A, max_eq_right hst, min_eq_left hst, norm_sub_rev]
   · simp [D, A, max_eq_left hts, min_eq_right hts]
 
-/-- **Existence in law of Lévy processes.** For every Lévy–Khintchine triplet `T` there is a
-probability measure `Q` on the path space `ℝ≥0 → ℝ`, with the product σ-algebra, under which the
-coordinate process `(ω ↦ ω t)_t` is a Lévy process in law whose law at time `1` has triplet
-`T`. -/
+/-- *Existence in law of Lévy processes.* For every Lévy–Khintchine triplet {lean}`T` there is a
+probability measure $`Q` on the path space $`\mathbb{R}\ge0 \to \mathbb{R}`, with the product
+σ-algebra, under which the coordinate process $`(\omega \mapsto \omega t)_t` is a Lévy process in
+law whose law at time $`1` has triplet {lean}`T`. -/
 public theorem exists_isLevyProcessInLaw (T : LevyTriplet) :
     ∃ Q : Measure (ℝ≥0 → ℝ), IsProbabilityMeasure Q ∧
       IsLevyProcessInLaw (fun t ω ↦ ω t) Q ∧ HasLevyTriplet (Q.map fun ω ↦ ω 1) T := by

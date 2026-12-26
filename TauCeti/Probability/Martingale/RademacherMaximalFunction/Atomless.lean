@@ -10,36 +10,40 @@ public import TauCeti.Probability.Martingale.RademacherMaximalFunction.OnCover
 import Mathlib.MeasureTheory.Constructions.UnitInterval
 import TauCeti.MeasureTheory.Measure.Atom
 import TauCeti.Probability.Martingale.AtomlessFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing the RMF property on atomless levels
 
-The predicate `TauCeti.RMFBound 𝕜 X p C` tests the Rademacher maximal function bound
-`‖R_N f‖_p ≤ C ‖f_N‖_p` (see `TauCeti.rademacherMaximalFunction`) on martingales on finite
-probability spaces. A finite probability space has atoms, so its levels cannot be cut into pieces
-of arbitrary prescribed measure. This file shows that the opposite class of tests gives the same
-constants: martingales taking finitely many values on a probability space each of whose filtration
-levels has no atoms (`TauCeti.rmfBound_iff_forall_noAtoms_trim`).
+The predicate {name}`TauCeti.RMFBound` of $`\Bbbk`, $`X`, $`p` and $`C`
+tests the Rademacher maximal function bound
+$`\|R_N f\|_p \le C \|f_N\|_p` (see {name}`TauCeti.rademacherMaximalFunction`) on martingales on
+finite probability spaces. A finite probability space has atoms, so its levels cannot be cut into
+pieces of arbitrary prescribed measure. This file shows that the opposite class of tests gives the
+same constants: martingales taking finitely many values on a probability space each of whose
+filtration levels has no atoms ({forward}`TauCeti.rmfBound_iff_forall_noAtoms_trim`).
 
 On a level without atoms every set contains subsets of the same level of each smaller measure
-(`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq_trim`). This is what is needed to
+({name}`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq_trim`). This is what is needed to
 approximate a finitely-valued martingale by martingales on dyadic filtrations and then by finite
 binary models, which is how an RMF bound tested on binary models is transferred to all martingales.
 
 * A finitely-valued martingale on a probability space is tested by the RMF bound itself
-  (`TauCeti.RMFBound.eLpNorm_le_of_finite_range`), whether or not its levels have atoms.
-* Conversely, let `f` be a martingale on a finite probability space `(S, ν)`, and let `λ` be the
-  Lebesgue measure on the unit interval, which has no atoms
-  (`MeasureTheory.Measure.noAtoms_of_nullSingletonClass`). Composed with `Prod.fst`, `f` is a
-  martingale on `(S × [0, 1], ν ⊗ λ)` for a filtration whose levels have no atoms
-  (`MeasureTheory.Martingale.exists_filtration_prod_forall_noAtoms_trim`). Since
-  `Prod.fst` is measure preserving, the `Lᵖ` norms of the terminal value and of the Rademacher
-  maximal function are unchanged.
+  ({name}`TauCeti.RMFBound.eLpNorm_le_of_finite_range`), whether or not its levels have atoms.
+* Conversely, let $`f` be a martingale on a finite probability space $`(S, \nu)`, and let $`\lambda`
+  be the Lebesgue measure on the unit interval, which has no atoms
+  ({name}`MeasureTheory.Measure.noAtoms_of_nullSingletonClass`). Composed with {name}`Prod.fst`,
+  $`f` is a martingale on $`(S \times [0, 1], \nu \otimes \lambda)` for a filtration whose levels
+  have no atoms ({name}`MeasureTheory.Martingale.exists_filtration_prod_forall_noAtoms_trim`). Since
+  {name}`Prod.fst` is measure preserving, the $`L^p` norms of the terminal value and of the
+  Rademacher maximal function are unchanged.
 
 ## References
 
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.6 (3.6.1–3.6.12), pp. 244–253.
 -/
 
@@ -53,9 +57,9 @@ namespace TauCeti
 variable {𝕜 X : Type*} [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedSpace 𝕜 X] [CompleteSpace X] {p : ℝ} {C : ℝ≥0}
 
-/-- **The RMF property is tested on atomless levels.** An RMF bound with exponent `p` and
-constant `C`, tested on martingales on finite probability spaces, holds exactly when the same bound
-holds for every martingale taking finitely many values on a probability space each of whose
+/-- *The RMF property is tested on atomless levels.* An RMF bound with exponent {lean}`p` and
+constant {lean}`C`, tested on martingales on finite probability spaces, holds exactly when the same
+bound holds for every martingale taking finitely many values on a probability space each of whose
 filtration levels has no atoms. -/
 theorem rmfBound_iff_forall_noAtoms_trim :
     RMFBound 𝕜 X p C ↔

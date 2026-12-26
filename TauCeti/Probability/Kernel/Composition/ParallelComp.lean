@@ -9,6 +9,8 @@ public import Mathlib.Probability.Kernel.Composition.Lemmas
 public import Mathlib.Probability.Kernel.Invariance
 public import TauCeti.Probability.Kernel.Composition.Power
 
+set_option doc.verso true
+
 /-!
 # Powers and invariant measures of parallel kernels
 

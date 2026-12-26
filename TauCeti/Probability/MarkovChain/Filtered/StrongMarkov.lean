@@ -9,13 +9,15 @@ public import TauCeti.Probability.MarkovChain.Filtered.Path
 public import TauCeti.Probability.Process.StoppedValue
 public import TauCeti.MeasureTheory.Integral.Bind
 
+set_option doc.verso true
+
 /-!
 # Filtration-relative strong Markov laws for the whole future
 
-For a process satisfying `IsMarkovChain ℱ X κ μ`, on any measurable state space, the future path
-at an `ℱ`-stopping time, conditional on the stopped sigma-algebra, has the law of
-the chain started at the stopped state. The future includes that state as its
-zeroth coordinate. We give restricted path laws, event identities and conditional
+For a process satisfying $`\operatorname{IsMarkovChain}(\mathcal{F}, X, \kappa, \mu)`, on any
+measurable state space, the future path at an $`\mathcal{F}`-stopping time, conditional on the
+stopped sigma-algebra, has the law of the chain started at the stopped state. The future includes
+that state as its zeroth coordinate. We give restricted path laws, event identities and conditional
 expectations of integrable Banach-valued path tests, with bounded real specializations.
 
 Every assertion at a possibly infinite stopping time is restricted to its finite-time
@@ -23,16 +25,17 @@ event. Thus the arbitrary stopped values on nontermination do not enter the laws
 The almost-surely finite specialization removes this restriction. The filtration is
 the one in the Markov hypothesis: it need not be the natural history, and no claim
 is made for arbitrary enlargements. The sample measure need not be normalized: its finiteness
-follows from `IsMarkovChain ℱ X κ μ`.
+follows from $`\operatorname{IsMarkovChain}(\mathcal{F}, X, \kappa, \mu)`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.4.2.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.4.2.
 
 The decomposition into stopping-time slices follows the canonical-path proof in
-`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate`;
+{name (scope := "TauCeti.Probability.MarkovChain.StrongMarkov.Basic")}`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate`;
 here the deterministic input is the filtration-relative future-path law. The integrable-test
-argument follows `MeasureTheory.Measure.condExp_stoppedValue_shift_iterate_markovChainLaw`.
+argument follows
+{name (scope := "TauCeti.Probability.MarkovChain.StrongMarkov.Basic")}`MeasureTheory.Measure.condExp_stoppedValue_shift_iterate_markovChainLaw`.
 -/
 
 public section

@@ -9,35 +9,41 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 public import TauCeti.Probability.Moments.Bernstein.Basic
 import TauCeti.Probability.IndependentSeries.MaximalChernoff
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal forms of Bernstein's inequality for independent sums
 
-Let `X 0, X 1, …` be independent real random variables and
-`S k = TauCeti.Probability.partialSum X k = ∑ i < k, X i` their partial sums. The maximal Chernoff
-bound `P(∃ k ≤ n, ε ≤ S k) ≤ exp (-t ε) E[exp (t S n)]`, valid for `t ≥ 0` when every
-`E[exp (t X i)]`, `i < n`, is at least `1`
-(`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_mgf`), combined with
-Bernstein's bound on the moment-generating function of `S n`, gives the maximal form of
-Bernstein's inequality: if the `X i`, `i < n`, have mean `0`, finite second moments and `X i ≤ b`
-almost surely, and `v = ∑ i < n, E[X i ^ 2]`, then
-`P(∃ k ≤ n, ε ≤ S k) ≤ exp (-ε ^ 2 / (2 * (v + b * ε / 3)))`, the same bound as for `S n` alone.
-This is the estimate on the maxima of the partial sums along geometric blocks that drives the
-upper half of Kolmogorov's law of the iterated logarithm.
+Let $`X 0, X 1, \ldots` be independent real random variables and
+$`S k = \sum_{i < k} X i` their partial sums ({name}`TauCeti.Probability.partialSum`). The
+maximal Chernoff bound
+$`P(\exists k \le n, \varepsilon \le S k) \le \exp(-t \varepsilon) E[\exp(t S n)]`, valid for
+$`t \ge 0` when every $`E[\exp(t(X, i))]`, $`i < n`, is at least $`1`
+({name}`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_mgf`), combined with
+Bernstein's bound on the moment-generating function of $`S n`, gives the maximal form of Bernstein's
+inequality: if the $`X i`, $`i < n`, have mean $`0`, finite second moments and $`X i \le b` almost
+surely, and $`v = \sum_{i < n} E[X i ^ 2]`, then
+$`P(\exists k \le n, \varepsilon \le S k) \le \exp\left(\frac{-\varepsilon ^ 2}{2 (v + b \varepsilon / 3)}\right)`,
+the same bound as for $`S n` alone. This is the estimate on the maxima of the partial sums along
+geometric blocks that drives the upper half of Kolmogorov's law of the iterated logarithm.
 
-Apart from the independence of the whole family, these bounds constrain only the summands `X i`
-with `i < n`: the others need not even be measurable.
+Apart from the independence of the whole family, these bounds constrain only the summands $`X i`
+with $`i < n`: the others need not even be measurable.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_of_ae_le`: **the maximal
-  Bernstein inequality** for the upper tail;
-* `ProbabilityTheory.iIndepFun.measureReal_exists_abs_partialSum_ge_le_of_abs_le`: the two-sided
-  form `P(∃ k ≤ n, ε ≤ |S k|) ≤ 2 * exp (-ε ^ 2 / (2 * (v + b * ε / 3)))` when `|X i| ≤ b`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_of_ae_le`: *the maximal
+  Bernstein inequality* for the upper tail;
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_abs_partialSum_ge_le_of_abs_le`: the
+  two-sided form
+  $`P(\exists k \le n, \varepsilon \le |S k|) \le 2 \exp\left(\frac{-\varepsilon ^ 2}{2 (v + b \varepsilon / 3)}\right)`
+  when $`|X i| \le b`.
 
 ## References
 
-* A. Kolmogoroff, *Über das Gesetz des iterierten Logarithmus*, Mathematische Annalen 101 (1929),
+* A. Kolmogoroff, _Über das Gesetz des iterierten Logarithmus_, Mathematische Annalen 101 (1929),
   126–135, §2, pp. 132–133.
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press (2013), §2.8.
@@ -54,11 +60,13 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {X : ℕ → Ω → ℝ}
 
-/-- **The maximal Bernstein inequality.** Let `X` be an independent family and `n : ℕ`, and
-suppose that for every `i < n` the summand `X i` has mean zero, a finite second moment and
-`X i ≤ b` almost surely. Let `v = ∑ i < n, E[X i ^ 2]`. Then for `0 ≤ ε`, the probability that
-some partial sum `S k = ∑ i < k, X i` with `k ≤ n` reaches `ε` obeys Bernstein's bound for `S n`:
-`P(∃ k ≤ n, ε ≤ S k) ≤ exp (-ε ^ 2 / (2 * (v + b * ε / 3)))`. -/
+/-- *The maximal Bernstein inequality.* Let {lean}`X` be an independent family and
+$`n : \mathbb{N}`, and suppose that for every $`i < n` the summand $`X i` has mean zero, a finite
+second moment and $`X i \le b` almost surely. Let $`v = \sum_{i < n} E[X i ^ 2]`. Then for
+$`0 \le \varepsilon`, the probability that some partial sum $`S k = \sum_{i < k} X i` with
+$`k \le n` reaches {lean}`ε` obeys Bernstein's bound for $`S n`:
+$`P(\exists k \le n, \varepsilon \le S k) \le \exp\left(\frac{-\varepsilon ^ 2}{2 (v + b \varepsilon / 3)}\right)`.
+-/
 theorem measureReal_exists_partialSum_ge_le_of_ae_le (h_indep : iIndepFun X μ) {n : ℕ}
     {b ε : ℝ} (hX : ∀ i < n, MemLp (X i) 2 μ) (hmean : ∀ i < n, μ[X i] = 0)
     (hb : ∀ i < n, ∀ᵐ ω ∂μ, X i ω ≤ b) (hε : 0 ≤ ε) :
@@ -84,11 +92,12 @@ theorem measureReal_exists_partialSum_ge_le_of_ae_le (h_indep : iIndepFun X μ) 
           (fun i hi ↦ hmean i (Finset.mem_range.1 hi)) (fun i hi ↦ hb i (Finset.mem_range.1 hi))
           ht htb
 
-/-- **The maximal Bernstein inequality, two-sided form.** Let `X` be an independent family and
-`n : ℕ`, and suppose that for every `i < n` the summand `X i` is almost everywhere measurable with
-mean zero and `|X i| ≤ b` almost surely. Let `v = ∑ i < n, E[X i ^ 2]`. Then for `0 ≤ ε`,
-`P(∃ k ≤ n, ε ≤ |S k|) ≤ 2 * exp (-ε ^ 2 / (2 * (v + b * ε / 3)))`, where
-`S k = ∑ i < k, X i`. -/
+/-- *The maximal Bernstein inequality, two-sided form.* Let {lean}`X` be an independent family and
+$`n : \mathbb{N}`, and suppose that for every $`i < n` the summand $`X i` is almost everywhere
+measurable with mean zero and $`|X i| \le b` almost surely. Let $`v = \sum_{i < n} E[X i ^ 2]`. Then
+for $`0 \le \varepsilon`,
+$`P(\exists k \le n, \varepsilon \le |S k|) \le 2 \exp\left(\frac{-\varepsilon ^ 2}{2 (v + b \varepsilon / 3)}\right)`,
+where $`S k = \sum_{i < k} X i`. -/
 theorem measureReal_exists_abs_partialSum_ge_le_of_abs_le (h_indep : iIndepFun X μ)
     {n : ℕ} {b ε : ℝ} (hX : ∀ i < n, AEMeasurable (X i) μ) (hmean : ∀ i < n, μ[X i] = 0)
     (hb : ∀ i < n, ∀ᵐ ω ∂μ, |X i ω| ≤ b) (hε : 0 ≤ ε) :

@@ -14,50 +14,59 @@ import TauCeti.Algebra.Group.Action.End
 import TauCeti.Probability.Ergodic.Bernoulli.Action
 import TauCeti.Probability.Ergodic.Kingman
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-passage percolation: the time constant
 
-Let the edges of the lattice `ι → ℤ` (for `ι = Fin d`, the lattice `ℤ^d`) carry i.i.d. weights
-of law `ν` on `ℝ≥0`, that is, let `τ` have the law `ν^{⊗E}` on the edge set
-`E = ι × (ι → ℤ)`. Write `T(x, y)` for the first-passage time and `eᵢ` for the `i`-th unit vector.
-For every index type `ι` and every `z`, the translation of the weights by `z` preserves `ν^{⊗E}`
-and, for `z ≠ 0`, is ergodic, since its powers move every finite set of edges off every finite set.
+Let the edges of the lattice $`\iota \to \mathbb{Z}` (for {forward_lean}`ι = Fin d`, the lattice
+$`\mathbb{Z}^d`) carry i.i.d. weights of law $`\nu` on $`\mathbb{R}\ge0`, that is, let $`\tau` have
+the law $`\nu^{\otimes E}` on the edge set $`E = \iota \times (\iota \to \mathbb{Z})`. Write
+$`T(x, y)` for the first-passage time and $`e_i` for the $`i`-th unit vector. For every index type
+$`\iota` and every $`z`, the translation of the weights by $`z` preserves $`\nu^{\otimes E}` and,
+for $`z \ne 0`, is ergodic, since its powers move every finite set of edges off every finite set.
 
-Let `ι` be countable. Then the passage times are measurable functions of the weights, and the
-sequence `n ↦ T(0, n z)` is a subadditive process over the translation by `z`. If
-`E T(0, z) < ∞`, Kingman's subadditive ergodic theorem gives the almost sure convergence of
-`T(0, n z) / n` to the constant `inf_{n ≥ 1} E T(0, n z) / n`; on `ℤ^d` and for `z = e₀` this is
-the time constant.
+Let $`\iota` be countable. Then the passage times are measurable functions of the weights, and the
+sequence $`n \mapsto T(0, n z)` is a subadditive process over the translation by $`z`. If
+$`E T(0, z) < \infty`, Kingman's subadditive ergodic theorem gives the almost sure convergence of
+$`T(0, n z) / n` to the constant $`\inf_{n \ge 1} E T(0, n z) / n`; on $`\mathbb{Z}^d` and for
+$`z = e_0` this is the time constant.
 
 ## Main definitions
 
-* `TauCeti.FirstPassage.timeConstant ν`: the time constant `inf_{n ≥ 1} E T(0, n e₀) / n` of
-  `ℤ^d` along the first axis, in `ℝ≥0∞`.
+* {forward}`TauCeti.FirstPassage.timeConstant` $`\nu`: the time constant
+  $`\inf_{n \ge 1} E T(0, n e_0) / n` of $`\mathbb{Z}^d` along the first axis,
+  in $`\mathbb{R}\ge0\infty`.
 
 ## Main results
 
-* `TauCeti.FirstPassage.measurable_passageTime`: for countable `ι`, the passage time is a
-  measurable function of the weights.
-* `TauCeti.FirstPassage.ergodic_translateWeights_infinitePi`: the translation of i.i.d. weights
-  by a nonzero vector is ergodic, for every `ι`.
-* `TauCeti.FirstPassage.isSubadditiveProcess_passageTime`: for countable `ι`, `n ↦ T(0, n z)` is a
-  subadditive process over the translation by `z`.
-* `TauCeti.FirstPassage.integrable_passageTime_nsmul`: for countable `ι`, if `E T(0, z) < ∞`, every
-  `T(0, n z)` is integrable.
-* `TauCeti.FirstPassage.tendsto_passageTime_nsmul_div`: for countable `ι`, if `E T(0, z) < ∞`, then
-  `T(0, n z) / n` converges almost surely to the finite constant `inf_{n ≥ 1} E T(0, n z) / n`.
-* `TauCeti.FirstPassage.timeConstant_le_div` and `TauCeti.FirstPassage.le_timeConstant_iff`: the
-  time constant is the greatest lower bound of `E T(0, n e₀) / n` over `n ≥ 1`.
-* `TauCeti.FirstPassage.tendsto_passageTime_div`: if `E T(0, e₀) < ∞`, the time constant is finite
-  and `T(0, n e₀) / n` converges to it almost surely.
-* `TauCeti.FirstPassage.tendsto_passageTime_div_of_lintegral_lt_top`: the same when the weights
-  have finite mean, since `T(0, e₀)` is at most the weight of the edge from `0` to `e₀`.
-* `TauCeti.FirstPassage.timeConstant_dirac`: for constant weights `c` the time constant is `c`.
+* {forward}`TauCeti.FirstPassage.measurable_passageTime`: for countable $`\iota`, the passage time
+  is a measurable function of the weights.
+* {forward}`TauCeti.FirstPassage.ergodic_translateWeights_infinitePi`: the translation of i.i.d.
+  weights by a nonzero vector is ergodic, for every $`\iota`.
+* {forward}`TauCeti.FirstPassage.isSubadditiveProcess_passageTime`: for countable $`\iota`,
+  $`n \mapsto T(0, n z)` is a subadditive process over the translation by $`z`.
+* {forward}`TauCeti.FirstPassage.integrable_passageTime_nsmul`: for countable $`\iota`, if
+  $`E T(0, z) < \infty`, every $`T(0, n z)` is integrable.
+* {forward}`TauCeti.FirstPassage.tendsto_passageTime_nsmul_div`: for countable $`\iota`, if
+  $`E T(0, z) < \infty`, then $`T(0, n z) / n` converges almost surely to the finite constant
+  $`\inf_{n \ge 1} E T(0, n z) / n`.
+* {forward}`TauCeti.FirstPassage.timeConstant_le_div` and
+  {forward}`TauCeti.FirstPassage.le_timeConstant_iff`: the time constant is the greatest lower bound
+  of $`E T(0, n e_0) / n` over $`n \ge 1`.
+* {forward}`TauCeti.FirstPassage.tendsto_passageTime_div`: if $`E T(0, e_0) < \infty`, the time
+  constant is finite and $`T(0, n e_0) / n` converges to it almost surely.
+* {forward}`TauCeti.FirstPassage.tendsto_passageTime_div_of_lintegral_lt_top`: the same when the
+  weights have finite mean, since $`T(0, e_0)` is at most the weight of the edge from $`0` to
+  $`e_0`.
+* {forward}`TauCeti.FirstPassage.timeConstant_dirac`: for constant weights $`c` the time constant is
+  $`c`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Cambridge University Press, 2019,
   Example 6.5.4, p. 302.
 -/
 
@@ -72,7 +81,7 @@ variable {ι : Type*}
 
 /-! ### The translation of the weights -/
 
-/-- The translation of the weights by `z` preserves the law of i.i.d. weights. -/
+/-- The translation of the weights by {lean}`z` preserves the law of i.i.d. weights. -/
 theorem measurePreserving_translateWeights (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     (z : ι → ℤ) :
     MeasurePreserving (translateWeights z) (Measure.infinitePi fun _ ↦ ν)
@@ -82,10 +91,10 @@ theorem measurePreserving_translateWeights (ν : Measure ℝ≥0) [IsProbability
   exact measurePreserving_infinitePi_comp_of_injective (fun _ ↦ ν)
     (f := fun e : ι × (ι → ℤ) ↦ (e.1, e.2 + z)) fun e e' h ↦ by simpa [Prod.ext_iff] using h
 
-/-- **The translation of i.i.d. weights is ergodic.** The translation of i.i.d. weights by a
-nonzero vector `z` is ergodic: its powers move every finite set of edges off every finite set of
+/-- *The translation of i.i.d. weights is ergodic.* The translation of i.i.d. weights by a nonzero
+vector {lean}`z` is ergodic: its powers move every finite set of edges off every finite set of
 edges, so an invariant event is null or conull by the ergodicity of Bernoulli actions
-(`TauCeti.Probability.ergodicSMul_arrowAction_infinitePi_const_of_proper`). -/
+({name}`TauCeti.Probability.ergodicSMul_arrowAction_infinitePi_const_of_proper`). -/
 theorem ergodic_translateWeights_infinitePi (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     {z : ι → ℤ} (hz : z ≠ 0) :
     Ergodic (translateWeights z) (Measure.infinitePi fun _ ↦ ν) := by
@@ -140,10 +149,10 @@ theorem measurable_passageTime [Countable ι] (x y : ι → ℤ) :
 
 /-! ### The passage times along a direction form a subadditive process -/
 
-/-- **The passage times along a direction form a subadditive process.** On a lattice with countably
-many directions, `n ↦ T(0, n z)` is a subadditive process over the translation of the weights by
-`z`, for every measure on the weights: `T(0, (m + n) z) ≤ T(0, m z) + T(m z, (m + n) z)` and
-the last term is `T(0, n z)` for the translated weights. -/
+/-- *The passage times along a direction form a subadditive process.* On a lattice with countably
+many directions, $`n \mapsto T(0, n z)` is a subadditive process over the translation of the weights
+by {lean}`z`, for every measure on the weights: $`T(0, (m + n) z) \le T(0, m z) + T(m z, (m + n) z)`
+and the last term is $`T(0, n z)` for the translated weights. -/
 theorem isSubadditiveProcess_passageTime [Countable ι] (μ : Measure (ι × (ι → ℤ) → ℝ≥0))
     (z : ι → ℤ) :
     IsSubadditiveProcess μ (translateWeights z) (fun n τ ↦ (passageTime τ 0 (n • z) : ℝ)) where
@@ -161,7 +170,7 @@ theorem isSubadditiveProcess_passageTime [Countable ι] (μ : Measure (ι × (ι
       rw [passageTime_eq_zero_of_not_exists_pathEnd τ hmn, NNReal.coe_zero]
       positivity
 
-/-- The mean passage time across an edge is at most the mean weight `E τ`. -/
+/-- The mean passage time across an edge is at most the mean weight $`E \tau`. -/
 theorem lintegral_passageTime_zero_single_le (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     (i : ι) :
     ∫⁻ τ, (passageTime τ 0 (Pi.single i 1) : ℝ≥0∞)
@@ -173,8 +182,8 @@ theorem lintegral_passageTime_zero_single_le (ν : Measure ℝ≥0) [IsProbabili
         (measurePreserving_eval_infinitePi (fun _ ↦ ν) (i, 0)).lintegral_comp
           measurable_coe_nnreal_ennreal
 
-/-- **Integrability of the passage times along a direction.** For i.i.d. edge weights of law `ν`
-on a lattice with countably many directions, if `E T(0, z) < ∞` then every `T(0, n z)` is
+/-- *Integrability of the passage times along a direction.* For i.i.d. edge weights of law {lean}`ν`
+on a lattice with countably many directions, if $`E T(0, z) < \infty` then every $`T(0, n z)` is
 integrable. -/
 theorem integrable_passageTime_nsmul [Countable ι] (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     {z : ι → ℤ} (hz : ∫⁻ τ, (passageTime τ 0 z : ℝ≥0∞)
@@ -192,9 +201,9 @@ theorem integrable_passageTime_nsmul [Countable ι] (ν : Measure ℝ≥0) [IsPr
     (hf1.congr (.of_forall fun τ ↦ (max_eq_left (NNReal.coe_nonneg _)).symm))
     (integrable_zero _ _ μ) hn (.of_forall fun τ ↦ NNReal.coe_nonneg _)
 
-/-- **Convergence of the passage times along a direction.** For i.i.d. edge weights of law `ν` on
-a lattice with countably many directions, if `E T(0, z) < ∞` then `inf_{n ≥ 1} E T(0, n z) / n` is
-finite and `T(0, n z) / n` converges to it almost surely. -/
+/-- *Convergence of the passage times along a direction.* For i.i.d. edge weights of law {lean}`ν`
+on a lattice with countably many directions, if $`E T(0, z) < \infty` then
+$`\inf_{n \ge 1} E T(0, n z) / n` is finite and $`T(0, n z) / n` converges to it almost surely. -/
 theorem tendsto_passageTime_nsmul_div [Countable ι] (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     {z : ι → ℤ} (hz : ∫⁻ τ, (passageTime τ 0 z : ℝ≥0∞)
       ∂(Measure.infinitePi fun _ : ι × (ι → ℤ) ↦ ν) < ∞) :
@@ -229,40 +238,42 @@ section TimeConstant
 
 variable {d : ℕ} [NeZero d]
 
-/-- The time constant of first-passage percolation on `ℤ^d` along the first axis, for i.i.d. edge
-weights of law `ν`: `inf_{n ≥ 1} E T(0, n e₀) / n`, in `ℝ≥0∞`. -/
+/-- The time constant of first-passage percolation on $`\mathbb{Z}^d` along the first axis, for
+i.i.d. edge weights of law {lean}`ν`: $`\inf_{n \ge 1} E T(0, n e_0) / n`, in
+$`\mathbb{R}\ge0\infty`. -/
 noncomputable def timeConstant (ν : Measure ℝ≥0) : ℝ≥0∞ :=
   ⨅ (n : ℕ) (_ : 0 < n), (∫⁻ τ, (passageTime τ 0 (n • Pi.single 0 1) : ℝ≥0∞)
     ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν)) / n
 
-/-- Unfolding `timeConstant`. -/
+/-- Unfolding {name}`timeConstant`. -/
 theorem timeConstant_def (ν : Measure ℝ≥0) :
     timeConstant (d := d) ν = ⨅ (n : ℕ) (_ : 0 < n),
       (∫⁻ τ, (passageTime τ 0 (n • Pi.single 0 1) : ℝ≥0∞)
         ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν)) / n :=
   (rfl)
 
-/-- The time constant is at most `E T(0, n e₀) / n` for every `n ≥ 1`. -/
+/-- The time constant is at most $`E T(0, n e_0) / n` for every $`n \ge 1`. -/
 theorem timeConstant_le_div (ν : Measure ℝ≥0) {n : ℕ} (hn : 0 < n) :
     timeConstant (d := d) ν ≤ (∫⁻ τ, (passageTime τ 0 (n • Pi.single 0 1) : ℝ≥0∞)
       ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν)) / n := by
   rw [timeConstant_def]
   exact iInf₂_le n hn
 
-/-- A lower bound on the time constant is a common lower bound on `E T(0, n e₀) / n` for `n ≥ 1`. -/
+/-- A lower bound on the time constant is a common lower bound on $`E T(0, n e_0) / n` for
+$`n \ge 1`. -/
 theorem le_timeConstant_iff {ν : Measure ℝ≥0} {a : ℝ≥0∞} :
     a ≤ timeConstant (d := d) ν ↔ ∀ n : ℕ, 0 < n →
       a ≤ (∫⁻ τ, (passageTime τ 0 (n • Pi.single 0 1) : ℝ≥0∞)
         ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν)) / n := by
   rw [timeConstant_def, le_iInf₂_iff]
 
-/-- The time constant is at most `E T(0, e₀)`. -/
+/-- The time constant is at most $`E T(0, e_0)`. -/
 theorem timeConstant_le_lintegral (ν : Measure ℝ≥0) :
     timeConstant (d := d) ν ≤ ∫⁻ τ, (passageTime τ 0 (Pi.single 0 1) : ℝ≥0∞)
       ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν) := by
   simpa using timeConstant_le_div (d := d) ν one_pos
 
-/-- For constant weights `c`, the time constant is `c`. -/
+/-- For constant weights {lean}`c`, the time constant is {lean}`c`. -/
 @[simp]
 theorem timeConstant_dirac (c : ℝ≥0) : timeConstant (d := d) (Measure.dirac c) = c := by
   rw [timeConstant_def, Measure.infinitePi_dirac (fun _ ↦ c)]
@@ -274,9 +285,9 @@ theorem timeConstant_dirac (c : ℝ≥0) : timeConstant (d := d) (Measure.dirac 
   rw [iInf_congr fun n ↦ iInf_congr fun hn ↦ h n hn]
   exact le_antisymm (iInf₂_le 1 one_pos) (le_iInf₂ fun _ _ ↦ le_rfl)
 
-/-- If every `T(0, n e₀)` is integrable, the time constant is the growth constant of the
-subadditive process `n ↦ T(0, n e₀)` (`TauCeti.subadditiveRate`), which is then finite and
-nonnegative. -/
+/-- If every $`T(0, n e_0)` is integrable, the time constant is the growth constant of the
+subadditive process $`n \mapsto T(0, n e_0)` ({name}`TauCeti.subadditiveRate`), which is then finite
+and nonnegative. -/
 theorem timeConstant_eq_ofReal_toReal_subadditiveRate (ν : Measure ℝ≥0)
     (hint : ∀ n, 0 < n → Integrable (fun τ ↦ (passageTime τ 0 (n • Pi.single 0 1) : ℝ))
       (Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν)) :
@@ -286,9 +297,9 @@ theorem timeConstant_eq_ofReal_toReal_subadditiveRate (ν : Measure ℝ≥0)
   rw [timeConstant_def]
   exact iInf_lintegral_div_eq_ofReal_toReal_subadditiveRate hint
 
-/-- **The time constant of first-passage percolation.** For i.i.d. edge weights of law `ν` on
-`ℤ^d` with `E T(0, e₀) < ∞`, the time constant is finite and `T(0, n e₀) / n` converges to it
-almost surely. -/
+/-- *The time constant of first-passage percolation.* For i.i.d. edge weights of law {lean}`ν` on
+$`\mathbb{Z}^d` with $`E T(0, e_0) < \infty`, the time constant is finite and $`T(0, n e_0) / n`
+converges to it almost surely. -/
 theorem tendsto_passageTime_div (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     (hν : ∫⁻ τ, (passageTime τ 0 (Pi.single (0 : Fin d) 1) : ℝ≥0∞)
       ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν) < ∞) :
@@ -298,8 +309,8 @@ theorem tendsto_passageTime_div (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
         (𝓝 (timeConstant (d := d) ν)) := by
   simpa only [timeConstant_def] using tendsto_passageTime_nsmul_div ν hν
 
-/-- **The time constant under a first moment.** If the edge weights have finite mean, the time
-constant is finite and `T(0, n e₀) / n` converges to it almost surely. -/
+/-- *The time constant under a first moment.* If the edge weights have finite mean, the time
+constant is finite and $`T(0, n e_0) / n` converges to it almost surely. -/
 theorem tendsto_passageTime_div_of_lintegral_lt_top (ν : Measure ℝ≥0) [IsProbabilityMeasure ν]
     (hν : ∫⁻ t, (t : ℝ≥0∞) ∂ν < ∞) :
     timeConstant (d := d) ν < ∞ ∧

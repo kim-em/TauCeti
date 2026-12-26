@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.MarkovChain.Coupling.Basic
 public import TauCeti.Probability.MarkovChain.Recurrence
 
+set_option doc.verso true
+
 /-!
 # Asymptotic coupling of recurrent product chains
 
@@ -18,14 +20,14 @@ almost-sure meeting from every initial measure: the product chain hits a fixed d
 state almost surely.
 
 Consequently such a square chain makes the original chain forget its initial probability
-law in total variation. In particular, its laws at times `n` and `n + i` become
-asymptotically indistinguishable for each fixed `i`. No invariant probability or finite
+law in total variation. In particular, its laws at times $`n` and $`n + i` become
+asymptotically indistinguishable for each fixed $`i`. No invariant probability or finite
 return-time mean is assumed; forgetting the initial law does not assert existence of a
 limiting probability measure.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8,
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8,
   the meeting-time coupling argument for convergence to equilibrium.
 -/
 
@@ -91,8 +93,9 @@ theorem ae_meeting_of_isRecurrent [MeasurableSingletonClass α]
 
 /-- If the independent square chain is irreducible and recurrent, any two initial measures of the
 same total mass become asymptotically indistinguishable in total variation. For finite initial
-measures this is genuine convergence in total variation; if the common mass is infinite, `tvDist`
-is identically zero by convention, so the conclusion holds only by that convention. -/
+measures this is genuine convergence in total variation; if the common mass is infinite,
+{name}`tvDist` is identically zero by convention, so the conclusion holds only by that convention.
+-/
 theorem tendsto_tvDist_pow_comp_of_parallelComp_isRecurrent [MeasurableEq α]
     (κ : Kernel α α) [IsMarkovKernel κ]
     [IsIrreducible Measure.count (κ ∥ₖ κ)]
@@ -112,10 +115,10 @@ theorem tendsto_tvDist_pow_comp_of_parallelComp_isRecurrent [MeasurableEq α]
     (isMarkovCoupling_parallelComp κ) hρ
     ((κ ∥ₖ κ).ae_meeting_of_isRecurrent hz _)
 
-/-- Under recurrence and irreducibility of the square chain, a fixed time shift does
-not change the asymptotic marginal law, in total variation. For finite initial measures this is
-genuine total-variation convergence; for a non-finite initial measure `tvDist` is identically zero
-by convention, so the conclusion holds only by that convention. -/
+/-- Under recurrence and irreducibility of the square chain, a fixed time shift does not change the
+asymptotic marginal law, in total variation. For finite initial measures this is genuine
+total-variation convergence; for a non-finite initial measure {name}`tvDist` is identically zero by
+convention, so the conclusion holds only by that convention. -/
 theorem tendsto_tvDist_pow_comp_pow_add_comp_of_parallelComp_isRecurrent [MeasurableEq α]
     (κ : Kernel α α) [IsMarkovKernel κ]
     [IsIrreducible Measure.count (κ ∥ₖ κ)]

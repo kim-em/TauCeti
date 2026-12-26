@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Process.MarkovChain
 public import TauCeti.Probability.Kernel.Composition.Power
 
+set_option doc.verso true
+
 /-!
 # Uniform bounds on finite-window occupation
 
@@ -16,14 +18,14 @@ started at that state. Consequently, the expected occupation of any time window 
 by the corresponding initial occupation of the chain started at the visited state, uniformly
 in the location of the window and in the initial probability law.
 
-The real averaged bound isolates the initial visit as a term `1`. It is useful for proving
+The real averaged bound isolates the initial visit as a term $`1`. It is useful for proving
 pointwise decay of transition probabilities from vanishing Cesàro occupation at the target
 state, even when the starting law varies with the observation time. No irreducibility,
 aperiodicity, countability, or return-time moment hypothesis is required.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8.
 -/
 
 public section
@@ -36,8 +38,8 @@ namespace ProbabilityTheory.Kernel
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   (κ : Kernel α α) [IsMarkovKernel κ]
 
-/-- Among all starting states, starting at `y` maximizes the expected number of visits to `y`
-in the first `k` observations, including time zero. -/
+/-- Among all starting states, starting at {lean}`y` maximizes the expected number of visits to
+{lean}`y` in the first {lean}`k` observations, including time zero. -/
 theorem sum_range_pow_apply_singleton_le (x y : α) (k : ℕ) :
     ∑ i ∈ Finset.range k, (κ ^ i) x {y} ≤ ∑ i ∈ Finset.range k, (κ ^ i) y {y} := by
   induction k generalizing x with
@@ -68,9 +70,9 @@ theorem sum_range_pow_apply_singleton_le (x y : α) (k : ℕ) :
         rw [Finset.sum_range_succ]
         exact le_self_add
 
-/-- The expected occupation of `y` during any window of `k` consecutive observations is at
-most the initial occupation of the chain started at `y`, times the total initial mass.
-The initial measure need not be finite or normalized. -/
+/-- The expected occupation of {lean}`y` during any window of {lean}`k` consecutive observations is
+at most the initial occupation of the chain started at {lean}`y`, times the total initial mass. The
+initial measure need not be finite or normalized. -/
 theorem sum_range_pow_comp_apply_singleton_le (ν : Measure α) (y : α) (n k : ℕ) :
     ∑ i ∈ Finset.range k, ((κ ^ (n + i)) ∘ₘ ν) {y} ≤
       ν Set.univ * ∑ i ∈ Finset.range k, (κ ^ i) y {y} := by
@@ -89,9 +91,10 @@ theorem sum_range_pow_comp_apply_singleton_le (ν : Measure α) (y : α) (n k : 
     _ = ν Set.univ * ∑ i ∈ Finset.range k, (κ ^ i) y {y} := by
       simp [mul_comm]
 
-/-- Uniformly in the starting time, the mean of the next `k` singleton probabilities is at
-most `(1 +` the expected number of positive-time visits through time `k` from `y`) / k`.
-The formula also holds at `k = 0`, with Lean's zero-denominator convention. -/
+/-- Uniformly in the starting time, the mean of the next {lean}`k` singleton probabilities is at
+most $`(1 + N) / k`, where $`N` is the expected number of positive-time visits through time
+{lean}`k` from {lean}`y`. The formula also holds at {lean}`k = 0`,
+with Lean's zero-denominator convention. -/
 theorem sum_range_pow_comp_real_singleton_div_le (ν : Measure α) [IsProbabilityMeasure ν]
     (y : α) (n k : ℕ) :
     (∑ i ∈ Finset.range k, ((κ ^ (n + i + 1)) ∘ₘ ν).real {y}) / k ≤

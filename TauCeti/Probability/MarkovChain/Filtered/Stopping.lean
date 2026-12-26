@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.MarkovChain.Filtered.Basic
 public import TauCeti.Probability.Process.StoppedValue
 
+set_option doc.verso true
+
 /-!
 # Conditional transitions after a stopping time
 
-For a chain satisfying `IsMarkovChain ℱ X κ μ`, the conditional distribution of
-`X (τ + k)` given the stopped sigma-algebra is `(κ ^ k) (X τ)`. The assertion is
-restricted to the event where `τ` is finite. In particular, the arbitrary default
-in Mathlib's `stoppedValue` at infinity does not contribute to either side.
+For a chain satisfying $`\operatorname{IsMarkovChain}(\mathcal{F}, X, \kappa, \mu)`, the conditional
+distribution of $`X (\tau + k)` given the stopped sigma-algebra is $`(\kappa^k) (X \tau)`. The
+assertion is restricted to the event where $`\tau` is finite. In particular, the arbitrary default
+in Mathlib's {name}`MeasureTheory.stoppedValue` at infinity does not contribute to either side.
 
 These are bounded-test and event forms of the strong Markov transition law on an
 arbitrary sample space, relative to the filtration appearing in the Markov hypothesis.
@@ -23,7 +25,7 @@ filtration, and impose no topology or countability assumption on the state space
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.4.2.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.4.2.
 -/
 
 public section

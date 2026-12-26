@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Martingale.BinaryModel
 public import TauCeti.Probability.Martingale.Transform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary refinement preserving scalar transforms
@@ -16,14 +19,14 @@ finite binary model. Each old scalar multiplier must then be repeated on the bin
 between consecutive selected generations. The initial multiplier is repeated from generation
 zero through the first selected generation, which also handles nonconstant initial values.
 
-`MeasureTheory.Martingale.exists_binaryModel_scalarTransform` chooses the binary model and one
-assignment of old coefficient indices to its steps, simultaneously for every scalar multiplier.
+{forward}`MeasureTheory.Martingale.exists_binaryModel_scalarTransform` chooses the binary model and
+one assignment of old coefficient indices to its steps, simultaneously for every scalar multiplier.
 Thus deterministic signs or phases stay deterministic and retain their bounds exactly. Repeated
-selected times cause no difficulty: their original increments vanish almost everywhere.
-This permits binary transform tests to be applied to dyadic paths with prescribed coefficients.
-`MeasureTheory.Martingale.eLpNorm_scalarTransform_le_of_binaryModel` transfers a uniform terminal
-bound from finite binary models to dyadic martingales, with the same constant. Coefficients may
-be restricted to any prescribed set, for example real signs or complex phases.
+selected times cause no difficulty: their original increments vanish almost everywhere. This permits
+binary transform tests to be applied to dyadic paths with prescribed coefficients.
+{forward}`MeasureTheory.Martingale.eLpNorm_scalarTransform_le_of_binaryModel` transfers a uniform
+terminal bound from finite binary models to dyadic martingales, with the same constant. Coefficients
+may be restricted to any prescribed set, for example real signs or complex phases.
 
 ## References
 
@@ -41,14 +44,14 @@ namespace MeasureTheory.Martingale
 variable {Ω E 𝕜 : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [DistribSMul 𝕜 E]
 
-/-- A martingale whose levels through `n` are dyadic has a finite binary refinement that
+/-- A martingale whose levels through {lean}`n` are dyadic has a finite binary refinement that
 recovers both the path and every prescribed scalar transform at the selected generations.
 
-The map `σ` assigns an original index in `Fin (n + 1)` to each refined coefficient. It is chosen
-before the multipliers, so it preserves deterministic coefficients and their range, including
-unit-modulus or contractive coefficients. No measurability of the multipliers is needed for the
-algebraic transform identities. If the initial value is constant almost everywhere, it can be
-recovered at generation zero. -/
+The map $`\sigma` assigns an original index in {lean}`Fin (n + 1)` to each refined coefficient. It
+is chosen before the multipliers, so it preserves deterministic coefficients and their range,
+including unit-modulus or contractive coefficients. No measurability of the multipliers is needed
+for the algebraic transform identities. If the initial value is constant almost everywhere, it can
+be recovered at generation zero. -/
 theorem exists_binaryModel_scalarTransform {F : Filtration ℕ m} {f : ℕ → Ω → E}
     (hf : Martingale f F μ) {n : ℕ} (hdy : ∀ j ≤ n, DyadicLevel μ (F j)) :
     ∃ (N : ℕ) (g : ℕ → Ω → E) (t : Fin (n + 1) → ℕ) (σ : ℕ → Fin (n + 1)),
@@ -61,10 +64,10 @@ theorem exists_binaryModel_scalarTransform {F : Filtration ℕ m} {f : ℕ → �
   obtain ⟨σ, hσ⟩ := exists_scalarTransform_ae_eq_of_monotone (𝕜 := 𝕜) ht hfg
   exact ⟨N, g, t, σ, hg, ht, htN, hfg, hσ, ht0⟩
 
-/-- A uniform terminal scalar-transform bound on finite binary models holds, with the same
-constant, for martingales on dyadic levels. Both tests include the initial value and allow
-coefficients in any fixed set `S`. The exponent and constant may be extended nonnegative reals:
-this transfer uses exact almost-everywhere identities, rather than a limiting argument. -/
+/-- A uniform terminal scalar-transform bound on finite binary models holds, with the same constant,
+for martingales on dyadic levels. Both tests include the initial value and allow coefficients in any
+fixed set {lean}`S`. The exponent and constant may be extended nonnegative reals: this transfer uses
+exact almost-everywhere identities, rather than a limiting argument. -/
 theorem eLpNorm_scalarTransform_le_of_binaryModel {F : Filtration ℕ m} {f : ℕ → Ω → E}
     (hf : Martingale f F μ) {n : ℕ} (hdy : ∀ j ≤ n, DyadicLevel μ (F j))
     {S : Set 𝕜} {p C : ℝ≥0∞}

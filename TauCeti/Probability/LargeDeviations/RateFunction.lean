@@ -11,65 +11,70 @@ public import TauCeti.Probability.LargeDeviations.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Data.EReal.Operations
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rate function of a large deviation principle
 
 Along a nontrivial filter, a large deviation principle at a given inverse speed determines its rate
 function: in a regular space two lower semicontinuous rate functions for the same family of
-measures at the same inverse speed coincide. For measures that eventually have total mass `1`,
-along a nontrivial filter, the rate function has infimum `0`, and a good rate function vanishes
+measures at the same inverse speed coincide. For measures that eventually have total mass $`1`,
+along a nontrivial filter, the rate function has infimum $`0`, and a good rate function vanishes
 somewhere. On a set whose interior and closure carry the same infimum of the rate function, the
 two bounds of the principle meet, so the normalized logarithms of its measures converge.
 
-If the infimum of the rate function over a closed set `F` exceeds a real number `c`, the measure
-of `F` is eventually at most `exp (-c / ε i)`. If that infimum is positive and the inverse speed
-tends to `0`, the measures of `F` tend to `0`. Neither statement needs a good rate function. A
-good rate function is bounded away from `0` on the complement of any open set containing all of
-its zeros, so that complement has measure eventually at most `exp (-c / ε i)` for some `c > 0`, and
-measure tending to `0` if the inverse speed tends to `0`: the measures concentrate on the zero
-set. This is how a large deviation principle with a rate function having a unique zero yields a law
-of large numbers, for example convergence of empirical spectral measures to an equilibrium measure.
-If moreover `exp (-c / ε n)` is summable for every `c > 0`, the Borel–Cantelli lemma upgrades this
-to almost sure convergence, for random elements with these laws on one probability space and any
-joint law.
+If the infimum of the rate function over a closed set $`F` exceeds a real number $`c`, the measure
+of $`F` is eventually at most $`\exp(-c / \varepsilon(i))`. If that infimum is positive and the
+inverse speed tends to $`0`, the measures of $`F` tend to $`0`. Neither statement needs a good rate
+function. A good rate function is bounded away from $`0` on the complement of any open set
+containing all of its zeros, so that complement has measure eventually at most
+$`\exp(-c / \varepsilon(i))` for some $`c > 0`, and measure tending to $`0` if the inverse speed
+tends to $`0`: the measures concentrate on the zero set. This is how a large deviation principle
+with a rate function having a unique zero yields a law of large numbers, for example convergence of
+empirical spectral measures to an equilibrium measure. If moreover $`\exp(-c / \varepsilon(n))` is
+summable for every $`c > 0`, the Borel–Cantelli lemma upgrades this to almost sure convergence, for
+random elements with these laws on one probability space and any joint law.
 
-In a pseudo-emetric space, the infimum of a good rate function over the closed `δ`-thickening of a
-closed set `F` increases to its infimum over `F` as `δ` decreases to `0`. This lets an upper bound
-on a thickening of `F`, as produced by exponentially equivalent families, pass to `F` itself.
+In a pseudo-emetric space, the infimum of a good rate function over the closed $`\delta`-thickening
+of a closed set $`F` increases to its infimum over $`F` as $`\delta` decreases to $`0`. This lets an
+upper bound on a thickening of $`F`, as produced by exponentially equivalent families, pass to $`F`
+itself.
 
 ## Main results
 
-* `TauCeti.Probability.HasLDP.unique`: in a regular space, along a nontrivial filter, the rate
-  function at a fixed inverse speed is unique.
-* `TauCeti.Probability.HasLDP.iInf_eq_zero`: for measures that eventually have total mass `1`,
-  along a nontrivial filter, the rate function has infimum `0`.
-* `TauCeti.Probability.HasLDP.exists_eq_zero`: for measures that eventually have total mass `1`,
-  along a nontrivial filter, a good rate function has a zero.
-* `TauCeti.Probability.HasLDP.tendsto_log_measure`: on a set whose interior and closure carry the
-  same infimum of the rate function, `ε i * log (μ i s)` converges to `-inf_s I`.
-* `TauCeti.Probability.HasLDP.eventually_measure_le_of_lt_biInf`: if a real `c` is below the
-  infimum of the rate function over a closed set `F`, then `μ i F` is eventually at most
-  `exp (-c / ε i)`.
-* `TauCeti.Probability.HasLDP.tendsto_measure_of_biInf_pos`: if that infimum is positive and the
-  inverse speed tends to `0`, the measures of `F` tend to `0`.
-* `TauCeti.Probability.HasLDP.exists_eventually_measure_compl_le`: for a good rate function, the
-  measure off an open neighbourhood of the zero set is eventually at most `exp (-c / ε i)` for
-  some `c > 0`.
-* `TauCeti.Probability.HasLDP.tendsto_measure_compl`: if moreover the inverse speed tends to `0`,
-  the measures of the complement of such a neighbourhood tend to `0`.
-* `TauCeti.Probability.HasLDP.ae_tendsto_of_hasLaw`: if the good rate function has a unique zero
-  and `exp (-c / ε n)` is summable for every `c > 0`, random elements with the laws `μ n`
-  converge almost surely to that zero.
-* `TauCeti.Probability.IsGoodRateFunction.biSup_biInf_cthickening`: the infima of a good rate
-  function over the closed thickenings of a closed set increase to its infimum over the set.
-* `TauCeti.Probability.IsGoodRateFunction.exists_neg_coe_biInf_cthickening_lt`: every strict upper
-  bound for `-inf_F I` is still a strict upper bound for `-inf I` over some closed thickening
-  of `F`.
+* {forward}`TauCeti.Probability.HasLDP.unique`: in a regular space, along a nontrivial filter, the
+  rate function at a fixed inverse speed is unique.
+* {forward}`TauCeti.Probability.HasLDP.iInf_eq_zero`: for measures that eventually have total mass
+  $`1`, along a nontrivial filter, the rate function has infimum $`0`.
+* {forward}`TauCeti.Probability.HasLDP.exists_eq_zero`: for measures that eventually have total mass
+  $`1`, along a nontrivial filter, a good rate function has a zero.
+* {forward}`TauCeti.Probability.HasLDP.tendsto_log_measure`: on a set whose interior and closure
+  carry the same infimum of the rate function, $`\varepsilon(i) \cdot \log(\mu(i, s))` converges to
+  $`-\inf_s I`.
+* {forward}`TauCeti.Probability.HasLDP.eventually_measure_le_of_lt_biInf`: if a real $`c` is below
+  the infimum of the rate function over a closed set $`F`, then $`\mu i F` is eventually at most
+  $`\exp(-c / \varepsilon(i))`.
+* {forward}`TauCeti.Probability.HasLDP.tendsto_measure_of_biInf_pos`: if that infimum is positive
+  and the inverse speed tends to $`0`, the measures of $`F` tend to $`0`.
+* {forward}`TauCeti.Probability.HasLDP.exists_eventually_measure_compl_le`: for a good rate
+  function, the measure off an open neighbourhood of the zero set is eventually at most
+  $`\exp(-c / \varepsilon(i))` for some $`c > 0`.
+* {forward}`TauCeti.Probability.HasLDP.tendsto_measure_compl`: if moreover the inverse speed tends
+  to $`0`, the measures of the complement of such a neighbourhood tend to $`0`.
+* {forward}`TauCeti.Probability.HasLDP.ae_tendsto_of_hasLaw`: if the good rate function has a unique
+  zero and $`\exp(-c / \varepsilon(n))` is summable for every $`c > 0`, random elements with the
+  laws $`\mu n` converge almost surely to that zero.
+* {forward}`TauCeti.Probability.IsGoodRateFunction.biSup_biInf_cthickening`: the infima of a good
+  rate function over the closed thickenings of a closed set increase to its infimum over the set.
+* {forward}`TauCeti.Probability.IsGoodRateFunction.exists_neg_coe_biInf_cthickening_lt`: every
+  strict upper bound for $`-\inf_F I` is still a strict upper bound for $`-\inf I` over some closed
+  thickening of $`F`.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), §1.2 (including (1.2.5)–(1.2.6)), Lemma 4.1.4 and Lemma 4.1.6.
 -/
 
@@ -109,15 +114,15 @@ private theorem HasLDP.le_of_hasLDP [RegularSpace X] [l.NeBot] (hI : HasLDP l ε
   exact (le_iInf₂ fun y hy => (Set.mem_Ioi.1 (Set.mem_preimage.1 (hCJ hy))).le).trans
     (EReal.coe_ennreal_le_coe_ennreal_iff.1 (EReal.neg_le_neg_iff.1 hrate))
 
-/-- **Uniqueness of the rate function.** In a regular space, a family of measures along a
+/-- *Uniqueness of the rate function.* In a regular space, a family of measures along a
 nontrivial filter satisfies a large deviation principle at a given inverse speed with at most one
 rate function. -/
 theorem HasLDP.unique [RegularSpace X] [l.NeBot] (hI : HasLDP l ε μ I) (hJ : HasLDP l ε μ J) :
     I = J :=
   funext fun x => le_antisymm (hJ.le_of_hasLDP hI x) (hI.le_of_hasLDP hJ x)
 
-/-- **Normalization of the rate function.** For measures that eventually have total mass `1`
-along a nontrivial filter, the rate function of a large deviation principle has infimum `0`. -/
+/-- *Normalization of the rate function.* For measures that eventually have total mass $`1`
+along a nontrivial filter, the rate function of a large deviation principle has infimum $`0`. -/
 theorem HasLDP.iInf_eq_zero [l.NeBot] (h : HasLDP l ε μ I) (hμ : ∀ᶠ i in l, μ i univ = 1) :
     ⨅ x, I x = 0 := by
   -- The whole space has rate `0`.
@@ -129,7 +134,7 @@ theorem HasLDP.iInf_eq_zero [l.NeBot] (h : HasLDP l ε μ I) (hμ : ∀ᶠ i in 
     simpa [hlim] using h.upper_bound univ isClosed_univ
   simpa using le_antisymm hinf (EReal.coe_ennreal_nonneg _)
 
-/-- For measures that eventually have total mass `1` along a nontrivial filter, a good rate
+/-- For measures that eventually have total mass $`1` along a nontrivial filter, a good rate
 function of a large deviation principle has a zero. -/
 theorem HasLDP.exists_eq_zero [l.NeBot] (h : HasLDP l ε μ I) (hI : IsGoodRateFunction I)
     (hμ : ∀ᶠ i in l, μ i univ = 1) : ∃ x, I x = 0 := by
@@ -139,9 +144,9 @@ theorem HasLDP.exists_eq_zero [l.NeBot] (h : HasLDP l ε μ I) (hI : IsGoodRateF
   obtain ⟨x, -, hx⟩ := hI.exists_eq_biInf isClosed_univ hne
   exact ⟨x, hx.trans hzero⟩
 
-/-- **The limit on continuity sets.** If the infima of the rate function over the interior and
-over the closure of a set `s` agree, then `ε i * log (μ i s)` tends to `-inf_s I`. The set `s`
-need not be measurable: `μ i s` is then its outer measure. -/
+/-- *The limit on continuity sets.* If the infima of the rate function over the interior and over
+the closure of a set {lean}`s` agree, then $`\varepsilon(i) \cdot \log(\mu(i, s))` tends to
+$`-\inf_s I`. The set {lean}`s` need not be measurable: $`\mu i s` is then its outer measure. -/
 theorem HasLDP.tendsto_log_measure (h : HasLDP l ε μ I) {s : Set X}
     (hs : ⨅ x ∈ interior s, I x = ⨅ x ∈ closure s, I x) :
     Tendsto (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (μ i s)) l
@@ -158,9 +163,10 @@ theorem HasLDP.tendsto_log_measure (h : HasLDP l ε μ I) {s : Set X}
     exact (ENNReal.limsup_coe_mul_log_mono
       (.of_forall fun i => measure_mono subset_closure)).trans (h.upper_bound _ isClosed_closure)
 
-/-- **Exponential decay on a closed set.** If a real number `c` is below the infimum of the rate
-function over a closed set `F`, the measure of `F` is eventually at most `exp (-c / ε i)`. The
-threshold `c` may be negative. No goodness of the rate function is needed. -/
+/-- *Exponential decay on a closed set.* If a real number {lean}`c` is below the infimum of the rate
+function over a closed set {lean}`F`, the measure of {lean}`F` is eventually at most
+$`\exp(-c / \varepsilon(i))`. The threshold {lean}`c` may be negative. No goodness of the rate
+function is needed. -/
 theorem HasLDP.eventually_measure_le_of_lt_biInf (h : HasLDP l ε μ I) {F : Set X}
     (hF : IsClosed F) {c : ℝ} (hc : (c : EReal) < ((⨅ x ∈ F, I x : ℝ≥0∞) : EReal)) :
     ∀ᶠ i in l, μ i F ≤ ENNReal.ofReal (Real.exp (-c / ε i)) :=
@@ -168,8 +174,8 @@ theorem HasLDP.eventually_measure_le_of_lt_biInf (h : HasLDP l ε μ I) {F : Set
     ((h.upper_bound _ hF).trans_lt (by rwa [EReal.coe_neg, EReal.neg_lt_neg_iff]))
     h.eventually_pos
 
-/-- At an inverse speed tending to `0`, the measures of a closed set over which the rate function
-has a positive infimum tend to `0`. No goodness of the rate function is needed. -/
+/-- At an inverse speed tending to $`0`, the measures of a closed set over which the rate function
+has a positive infimum tend to $`0`. No goodness of the rate function is needed. -/
 theorem HasLDP.tendsto_measure_of_biInf_pos (h : HasLDP l ε μ I) (hε : Tendsto ε l (𝓝 0))
     {F : Set X} (hF : IsClosed F) (hpos : 0 < ⨅ x ∈ F, I x) :
     Tendsto (fun i => μ i F) l (𝓝 0) :=
@@ -177,9 +183,9 @@ theorem HasLDP.tendsto_measure_of_biInf_pos (h : HasLDP l ε μ I) (hε : Tendst
     rw [EReal.neg_lt_comm, neg_zero]
     exact EReal.coe_ennreal_pos.2 hpos
 
-/-- **Exponential concentration on the zeros of the rate function.** For a large deviation
-principle with a good rate function, the measure of the complement of an open set containing
-every zero of the rate function is eventually at most `exp (-c / ε i)`, for some `c > 0`. -/
+/-- *Exponential concentration on the zeros of the rate function.* For a large deviation principle
+with a good rate function, the measure of the complement of an open set containing every zero of the
+rate function is eventually at most $`\exp(-c / \varepsilon(i))`, for some $`c > 0`. -/
 theorem HasLDP.exists_eventually_measure_compl_le (h : HasLDP l ε μ I)
     (hI : IsGoodRateFunction I) {U : Set X} (hU : IsOpen U) (hzero : ∀ x, I x = 0 → x ∈ U) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in l, μ i Uᶜ ≤ ENNReal.ofReal (Real.exp (-c / ε i)) := by
@@ -188,21 +194,22 @@ theorem HasLDP.exists_eventually_measure_compl_le (h : HasLDP l ε μ I)
     hI.biInf_pos hU.isClosed_compl fun x hx h0 => (Set.mem_compl_iff U x).1 hx (hzero x h0)
   exact ⟨c, EReal.coe_pos.1 hc0, h.eventually_measure_le_of_lt_biInf hU.isClosed_compl hc⟩
 
-/-- For a large deviation principle with a good rate function at an inverse speed tending to `0`,
+/-- For a large deviation principle with a good rate function at an inverse speed tending to $`0`,
 the measures of the complement of an open set containing every zero of the rate function tend
-to `0`. -/
+to $`0`. -/
 theorem HasLDP.tendsto_measure_compl (h : HasLDP l ε μ I) (hI : IsGoodRateFunction I)
     (hε : Tendsto ε l (𝓝 0)) {U : Set X} (hU : IsOpen U) (hzero : ∀ x, I x = 0 → x ∈ U) :
     Tendsto (fun i => μ i Uᶜ) l (𝓝 0) :=
   h.tendsto_measure_of_biInf_pos hε hU.isClosed_compl
     (hI.biInf_pos hU.isClosed_compl fun x hx h0 => (Set.mem_compl_iff U x).1 hx (hzero x h0))
 
-/-- **Almost sure convergence from a large deviation principle.** Let the laws `μ n` of random
-elements `Y n` satisfy a large deviation principle with a good rate function whose only zero is
-`x₀`, at an inverse speed `ε` for which `exp (-c / ε n)` is summable for every `c > 0`. If `x₀` has
-a countable neighbourhood basis, then `Y n → x₀` almost surely, whatever the joint law of the
-`Y n`: each basic neighbourhood is eventually left with probability at most `exp (-c / ε n)`, so the
-Borel–Cantelli lemma applies to each of them. -/
+/-- *Almost sure convergence from a large deviation principle.* Let the laws $`\mu n` of random
+elements $`Y_n` satisfy a large deviation principle with a good rate function whose only zero is
+{lean}`x₀`, at an inverse speed {lean}`ε` for which $`\exp(-c / \varepsilon(n))` is summable for
+every $`c > 0`. If {lean}`x₀` has a countable neighbourhood basis, then $`Y n \to x_0` almost
+surely, whatever the joint law of the $`Y_n`: each basic neighbourhood is eventually left with
+probability at most $`\exp(-c / \varepsilon(n))`, so the Borel–Cantelli lemma applies to each of
+them. -/
 theorem HasLDP.ae_tendsto_of_hasLaw {ε : ℕ → ℝ≥0} {μ : ℕ → Measure X}
     (h : HasLDP atTop ε μ I) (hI : IsGoodRateFunction I) {x₀ : X} [(𝓝 x₀).IsCountablyGenerated]
     (hzero : ∀ x, I x = 0 → x = x₀)
@@ -231,8 +238,9 @@ open Metric
 
 variable [PseudoEMetricSpace X] {I : X → ℝ≥0∞}
 
-/-- For a good rate function `I` and a closed set `F`, the infimum of `I` over the closed
-`δ`-thickening of `F` increases to the infimum of `I` over `F` as `δ` decreases to `0`. -/
+/-- For a good rate function {lean}`I` and a closed set {lean}`F`, the infimum of {lean}`I` over the
+closed $`\delta`-thickening of {lean}`F` increases to the infimum of {lean}`I` over {lean}`F` as
+$`\delta` decreases to $`0`. -/
 theorem IsGoodRateFunction.biSup_biInf_cthickening (hI : IsGoodRateFunction I)
     {F : Set X} (hF : IsClosed F) :
     ⨆ δ > (0 : ℝ), ⨅ x ∈ cthickening δ F, I x = ⨅ x ∈ F, I x := by
@@ -248,8 +256,9 @@ theorem IsGoodRateFunction.biSup_biInf_cthickening (hI : IsGoodRateFunction I)
   by_contra! hlt
   exact Set.disjoint_left.1 hδdisj (self_subset_cthickening _ (Set.mem_ofPred.2 hlt.le)) hx
 
-/-- For a good rate function `I` and a closed set `F`, every `c > -inf_F I` also satisfies
-`c > -inf I` over some closed thickening `cthickening δ F` with `δ > 0`. -/
+/-- For a good rate function {lean}`I` and a closed set {lean}`F`, every $`c > -\inf_F I` also
+satisfies $`c > -\inf I` over some closed thickening $`\operatorname{cthickening}(\delta, F)` with
+$`\delta > 0`. -/
 theorem IsGoodRateFunction.exists_neg_coe_biInf_cthickening_lt (hI : IsGoodRateFunction I)
     {F : Set X} (hF : IsClosed F) {c : EReal} (hc : -((⨅ x ∈ F, I x : ℝ≥0∞) : EReal) < c) :
     ∃ δ > (0 : ℝ), -((⨅ x ∈ cthickening δ F, I x : ℝ≥0∞) : EReal) < c := by

@@ -11,39 +11,46 @@ public import Mathlib.Probability.Moments.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Probability.Moments.Bernstein.Basic
 import TauCeti.Probability.Moments.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov's lower exponential bound
 
-Let `X₁, …, Xₙ` be independent centred random variables with `|Xᵢ| ≤ M` almost surely, and let
-`B = ∑ᵢ E Xᵢ²` be the variance of `S = ∑ᵢ Xᵢ`. Bernstein's inequality bounds `P(S > x)` above by
-`exp (-(x² / 2B) (1 - o(1)))` when `x M / B` is small. Kolmogorov's lower exponential bound is the
-matching lower bound: `P(S > x) > exp (-(x² / 2B) (1 + ε))`, with an explicit `ε` that is small
-when `x M / B` is small and `x² / B` is large. Together the two bounds pin the tail of `S` at the
-Gaussian rate in this range of `x`, which is what the lower half of the law of the iterated
-logarithm needs.
+Let $`X_1, \ldots, X_n` be independent centred random variables with $`|X_i| \le M` almost surely,
+and let $`B = \sum_i E X_i^2` be the variance of $`S = \sum_i X_i`. Bernstein's inequality bounds
+$`P(S > x)` above by $`\exp (-(x^2 / 2B) (1 - o(1)))` when $`x M / B` is small. Kolmogorov's lower
+exponential bound is the matching lower bound: $`P(S > x) > \exp (-(x^2 / 2B) (1 + \varepsilon))`,
+with an explicit $`\varepsilon` that is small when $`x M / B` is small and $`x^2 / B` is large.
+Together the two bounds pin the tail of $`S` at the Gaussian rate in this range of $`x`, which is
+what the lower half of the law of the iterated logarithm needs.
 
-Use `iIndepFun.exp_lt_measureReal_sum_gt_of_abs_le` when an application supplies its own
-error `ε` and verifies the two numerical bounds. Use `iIndepFun.kolmogorov_lower_exponential_bound`
-for the explicit error `kolmogorovEpsilon`; it requires `0 < x`, `2 ≤ x²/B` and an error at most
-one. `TauCeti.kolmogorovEpsilon_le_iff` converts the error cutoff into two squared inequalities.
-The proof compares three exponential tilts, using the lower MGF bounds in
-`TauCeti.Probability.Moments.Bounded` and Bernstein's upper MGF bound.
+Use
+{forward (full := ProbabilityTheory.iIndepFun.exp_lt_measureReal_sum_gt_of_abs_le)}`iIndepFun.exp_lt_measureReal_sum_gt_of_abs_le`
+when an application supplies its own error $`\varepsilon` and verifies the two numerical bounds. Use
+{forward (full := ProbabilityTheory.iIndepFun.kolmogorov_lower_exponential_bound)}`iIndepFun.kolmogorov_lower_exponential_bound`
+for the explicit error {forward (full := TauCeti.kolmogorovEpsilon)}`kolmogorovEpsilon`; it requires
+$`0 < x`, $`2 \le x^2/B` and an error at most one. {forward}`TauCeti.kolmogorovEpsilon_le_iff`
+converts the error cutoff into two squared inequalities. The proof compares three exponential tilts,
+using the lower MGF bounds in {module}`TauCeti.Probability.Moments.Bounded` and Bernstein's upper
+MGF bound.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.exp_lt_measureReal_sum_gt_of_abs_le`: the lower bound
-  `exp (-(x² / 2B) (1 + ε)) < P(S > x)` for `0 < x` and `0 ≤ ε ≤ 1` with `x M / B ≤ (ε / 64)²` and
-  `512 ≤ (x² / B) ε²`;
-* `TauCeti.kolmogorovEpsilon`: Kolmogorov's error term
-  `max (32 √(log λ / λ)) (64 √ω)` as a function of `ω = x M / B` and `λ = x² / B`;
-* `ProbabilityTheory.iIndepFun.kolmogorov_lower_exponential_bound`: **Kolmogorov's lower
-  exponential bound**, for `0 < x`, `2 ≤ x²/B` and
-  `ε = kolmogorovEpsilon (x M / B) (x² / B) ≤ 1`.
+* {forward}`ProbabilityTheory.iIndepFun.exp_lt_measureReal_sum_gt_of_abs_le`: the lower bound
+  $`\exp (-(x^2 / 2B) (1 + \varepsilon)) < P(S > x)` for $`0 < x` and $`0 \le \varepsilon \le 1`
+  with $`x M / B \le (\varepsilon / 64)^2` and $`512 \le (x^2 / B) \varepsilon^2`;
+* {forward}`TauCeti.kolmogorovEpsilon`: Kolmogorov's error term
+  $`\max (32 \sqrt{\log \lambda / \lambda}) (64 \sqrt{\omega})` as a function of $`\omega = x M / B`
+  and $`\lambda = x^2 / B`;
+* {forward}`ProbabilityTheory.iIndepFun.kolmogorov_lower_exponential_bound`: *Kolmogorov's lower
+  exponential bound*, for $`0 < x`, $`2 \le x^2/B` and
+  $`\varepsilon = \operatorname{kolmogorovEpsilon}(x(M) / B, x^2 / B) \le 1`.
 
 ## References
 
-* A. Kolmogoroff, *Über das Gesetz des iterierten Logarithmus*, Math. Ann. 101 (1929), 126–135,
+* A. Kolmogoroff, _Über das Gesetz des iterierten Logarithmus_, Math. Ann. 101 (1929), 126–135,
   Hilfssatz IV (p. 128).
 -/
 
@@ -70,10 +77,10 @@ private theorem tilt_denominator_bound {α r : ℝ} (hα0 : 0 ≤ α) (hα1 : α
   · have hden : 1 ≤ 1 - α * r / 3 := by nlinarith
     exact (div_le_self (sq_nonneg r) hden).trans (by linarith)
 
-/-- The exponent comparisons behind the lower bound, for the tilt `a`, the relative width `δ`,
-`L = a² B` and `α = a M`: the outer tilts `a (1 ∓ δ)` fall short of the lower bound
-`L (1 - α) / 2` for the tilt `a` by at least `2`, and the middle piece exceeds the target
-exponent by more than `1`. -/
+/-- The exponent comparisons behind the lower bound, for the tilt {lean}`a`, the relative width
+{lean}`δ`, $`L = a^2 B` and $`\alpha = a M`: the outer tilts $`a (1 \mp \delta)` fall short of the
+lower bound $`L (1 - \alpha) / 2` for the tilt {lean}`a` by at least $`2`, and the middle piece
+exceeds the target exponent by more than $`1`. -/
 private theorem tilt_exponent_bounds {a B M δ : ℝ} (ha : 0 < a) (hM : 0 ≤ M) (hδ : 0 < δ)
     (hδ1 : δ ≤ 1 / 8) (haM : a * M ≤ δ ^ 2 / 32) (hL : 8 ≤ a ^ 2 * B * δ ^ 2) :
     (a - a * (1 - δ)) * (a * B * (1 - δ)) +
@@ -126,8 +133,8 @@ private theorem tilt_exponent_bounds {a B M δ : ℝ} (ha : 0 < a) (hM : 0 ≤ M
     have hLδ : 64 ≤ L * δ := by nlinarith [mul_le_mul_of_nonneg_left hδ2 hL0.le]
     nlinarith [mul_le_mul_of_nonneg_left hk hL0.le]
 
-/-- The lower bound in terms of the tilt `a` and the relative width `δ`, at the level
-`x = a B (1 - δ)`. -/
+/-- The lower bound in terms of the tilt {lean}`a` and the relative width {lean}`δ`, at the level
+$`x = a B (1 - \delta)`. -/
 private theorem exp_lt_measureReal_sum_gt_of_tilt {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} {M B a δ : ℝ}
     (hX : ∀ i ∈ s, AEMeasurable (X i) μ) (hmean : ∀ i ∈ s, μ[X i] = 0)
@@ -187,10 +194,11 @@ private theorem exp_lt_measureReal_sum_gt_of_tilt {ι : Type*} {X : ι → Ω �
     _ ≤ exp E / 2 / exp (a * (a * B * (1 + δ))) := by gcongr; nlinarith [exp_pos E]
     _ ≤ _ := hmid
 
-/-- **A lower exponential bound for the upper tail of an independent sum.** Let the `Xᵢ`,
-`i ∈ s`, be independent and almost everywhere measurable with mean zero and `|Xᵢ| ≤ M` almost
-surely, and let `B = ∑ i ∈ s, E Xᵢ²`. If `0 < x`, `0 ≤ ε ≤ 1`, `x M / B ≤ (ε / 64) ^ 2` and
-`512 ≤ (x ^ 2 / B) ε ^ 2`, then `exp (-(x ^ 2 / (2 B)) (1 + ε)) < P(x < ∑ i ∈ s, Xᵢ)`. -/
+/-- *A lower exponential bound for the upper tail of an independent sum.* Let the $`X_i`,
+$`i \in s`, be independent and almost everywhere measurable with mean zero and $`|X_i| \le M` almost
+surely, and let $`B = \sum_{i \in s} E X_i^2`. If $`0 < x`, $`0 \le \varepsilon \le 1`,
+$`x M / B \le (\varepsilon / 64)^2` and $`512 \le (x^2 / B) \varepsilon^2`, then
+$`\exp (-(x^2 / (2 B)) (1 + \varepsilon)) < P(x < \sum_{i \in s} X_i)`. -/
 theorem iIndepFun.exp_lt_measureReal_sum_gt_of_abs_le {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} {M B x ε : ℝ}
     (hX : ∀ i ∈ s, AEMeasurable (X i) μ) (hmean : ∀ i ∈ s, μ[X i] = 0)
@@ -236,12 +244,12 @@ end ProbabilityTheory
 
 namespace TauCeti
 
-/-- **Kolmogorov's error term** in the lower exponential bound,
-`max (32 √(log l / l)) (64 √w)`, as a function of `w = x M / B` and `l = x² / B`. -/
+/-- *Kolmogorov's error term* in the lower exponential bound,
+$`\max (32 \sqrt{\log l / l}) (64 \sqrt{w})`, as a function of $`w = x M / B` and $`l = x^2 / B`. -/
 noncomputable def kolmogorovEpsilon (w l : ℝ) : ℝ :=
   max (32 * √(log l / l)) (64 * √w)
 
-/-- The defining formula of `TauCeti.kolmogorovEpsilon`. -/
+/-- The defining formula of {name}`TauCeti.kolmogorovEpsilon`. -/
 theorem kolmogorovEpsilon_def (w l : ℝ) :
     kolmogorovEpsilon w l = max (32 * √(log l / l)) (64 * √w) := (rfl)
 
@@ -269,14 +277,15 @@ namespace ProbabilityTheory
 
 open TauCeti
 
-/-- **Kolmogorov's lower exponential bound** (Kolmogorov 1929, Hilfssatz IV). Let the `Xᵢ`,
-`i ∈ s`, be independent and almost everywhere measurable with mean zero and `|Xᵢ| ≤ M` almost
-surely, and let `B = ∑ i ∈ s, E Xᵢ²`. Put `ω = x M / B`, `λ = x² / B` and
-`ε = kolmogorovEpsilon ω λ = max (32 √(log λ / λ)) (64 √ω)`. If `0 < x`, `2 ≤ λ` and `ε ≤ 1`,
-then `exp (-(x² / (2 B)) (1 + ε)) < P(x < ∑ i ∈ s, Xᵢ)`.
+/-- *Kolmogorov's lower exponential bound* (Kolmogorov 1929, Hilfssatz IV). Let the $`X_i`,
+$`i \in s`, be independent and almost everywhere measurable with mean zero and $`|X_i| \le M` almost
+surely, and let $`B = \sum_{i \in s} E X_i^2`. Put $`\omega = x M / B`, $`\lambda = x^2 / B` and
+$`\varepsilon = \operatorname{kolmogorovEpsilon}(\omega, \lambda) = \max (32 \sqrt{\log \lambda / \lambda}) (64 \sqrt{\omega})`.
+If $`0 < x`, $`2 \le \lambda` and $`\varepsilon \le 1`, then
+$`\exp (-(x^2 / (2 B)) (1 + \varepsilon)) < P(x < \sum_{i \in s} X_i)`.
 
-Kolmogorov assumes `ω < 1 / 256` and `λ > 512` instead of `ε ≤ 1` and `2 ≤ λ`; here `ε ≤ 1`
-already forces `ω ≤ 1 / 4096`. -/
+Kolmogorov assumes $`\omega < 1 / 256` and $`\lambda > 512` instead of $`\varepsilon \le 1` and
+$`2 \le \lambda`; here $`\varepsilon \le 1` already forces $`\omega \le 1 / 4096`. -/
 theorem iIndepFun.kolmogorov_lower_exponential_bound {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} {M B x : ℝ}
     (hX : ∀ i ∈ s, AEMeasurable (X i) μ) (hmean : ∀ i ∈ s, μ[X i] = 0)

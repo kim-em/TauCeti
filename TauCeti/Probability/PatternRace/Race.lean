@@ -12,6 +12,8 @@ import TauCeti.Data.List.DropRight
 import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.Process.StoppedValue
 
+set_option doc.verso true
+
 /-!
 # The race between patterns and its fair-game identity
 
@@ -59,7 +61,7 @@ event `{m < τ}` and of the word `o(m)` seen before it.
 
 * D. H. Kang, *A martingale approach to the study of occurrence of sequence patterns in repeated
   experiments*, notes for MATH 833, University of Wisconsin-Madison, Fall 2012,
-  https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf, Lemma 2.4 and its
+  [DaeHanKang.pdf](https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf), Lemma 2.4 and its
   proof sketch; a presentation of S.-Y. R. Li, *A martingale approach to the study of
   occurrence of sequence patterns in repeated experiments*, Ann. Probab. 8 (1980), 1171-1176.
 -/
@@ -78,12 +80,12 @@ section Observed
 
 variable (h : List α) (X : ℕ → Ω → α) (ω : Ω) (n : ℕ)
 
-/-- The word seen after `n` draws, started from the history `h`:
-`h ++ [X 0 ω, …, X (n - 1) ω]`. -/
+/-- The word seen after {lean}`n` draws, started from the history {lean}`h`:
+$`h ++ [X 0 \omega, \ldots, X (n - 1) \omega]`. -/
 def observed : List α :=
   h ++ List.ofFn fun i : Fin n ↦ X i ω
 
-/-- Unfolding lemma for `observed`. -/
+/-- Unfolding lemma for {name}`observed`. -/
 theorem observed_def : observed h X ω n = h ++ List.ofFn fun i : Fin n ↦ X i ω :=
   (rfl)
 
@@ -97,7 +99,7 @@ theorem observed_zero : observed h X ω 0 = h := by
 theorem observed_succ : observed h X ω (n + 1) = observed h X ω n ++ [X n ω] := by
   simp only [observed_def, List.ofFn_succ_last, List.append_assoc, Fin.val_castSucc, Fin.val_last]
 
-/-- The word seen after `n` draws has length `h.length + n`. -/
+/-- The word seen after {lean}`n` draws has length {lean}`h.length + n`. -/
 @[simp]
 theorem length_observed : (observed h X ω n).length = h.length + n := by
   rw [observed_def, List.length_append, List.length_ofFn]
@@ -109,22 +111,22 @@ section RaceTime
 variable {A : ι → List α} {h : List α} {X : ℕ → Ω → α} {ω : Ω}
 
 variable (A h X ω) in
-/-- The length of the race between the patterns `A i`, started from the history `h`: the least
-`n ≥ 1` such that some `A i` is a suffix of the word seen after `n` draws, and `⊤` if there is
-none. It is the hitting time after `1` of the words that end with a pattern, along the path
-`n ↦ observed h X ω n`. A pattern that is a suffix of the history does not end the race before
-the first draw. -/
+/-- The length of the race between the patterns $`A(i)`, started from the history {lean}`h`: the
+least $`n \ge 1` such that some $`A(i)` is a suffix of the word seen after $`n` draws, and
+{lean}`(⊤ : ℕ∞)` if there is none. It is the hitting time after $`1` of the words that end with a
+pattern, along the path {lean}`fun n ↦ observed h X ω n`. A pattern that is a suffix of the history
+does not end the race before the first draw. -/
 def raceTime : ℕ∞ :=
   Function.hittingAfter (observed h X ω) {w | ∃ i, A i <:+ w} 1
 
 variable (A h X ω) in
-/-- Unfolding lemma for `raceTime`. -/
+/-- Unfolding lemma for {name}`raceTime`. -/
 theorem raceTime_def :
     raceTime A h X ω = Function.hittingAfter (observed h X ω) {w | ∃ i, A i <:+ w} 1 :=
   (rfl)
 
-/-- The race lasts at most `m` draws iff some pattern is a suffix of the word seen after `n` draws
-for some `1 ≤ n ≤ m`. -/
+/-- The race lasts at most {lean}`m` draws iff some pattern is a suffix of the word seen after $`n`
+draws for some $`1 \le n \le m`. -/
 theorem raceTime_le_iff {m : ℕ} :
     raceTime A h X ω ≤ m ↔ ∃ n, 1 ≤ n ∧ n ≤ m ∧ ∃ i, A i <:+ observed h X ω n := by
   -- `ℕ∞` is `WithTop ℕ`, whose coercion `WithTop.some` is `Nat.cast` (`ENat.some_eq_natCast`).
@@ -133,15 +135,15 @@ theorem raceTime_le_iff {m : ℕ} :
   simp only [Set.mem_Icc, Set.mem_ofPred_eq, and_assoc] at this
   exact this
 
-/-- The race lasts more than `m` draws iff no pattern is a suffix of the word seen after `n` draws
-for any `1 ≤ n ≤ m`. -/
+/-- The race lasts more than {lean}`m` draws iff no pattern is a suffix of the word seen after $`n`
+draws for any $`1 \le n \le m`. -/
 theorem lt_raceTime_iff {m : ℕ} :
     (m : ℕ∞) < raceTime A h X ω ↔ ∀ n, 1 ≤ n → n ≤ m → ∀ i, ¬ A i <:+ observed h X ω n := by
   rw [← not_le, raceTime_le_iff]
   simp only [not_exists, not_and]
 
-/-- If some pattern is a suffix of the word seen after `n ≥ 1` draws, the race lasts at most `n`
-draws. -/
+/-- If some pattern is a suffix of the word seen after $`n \ge 1` draws, the race lasts at most
+{lean}`n` draws. -/
 theorem raceTime_le {n : ℕ} (hn : 1 ≤ n) {i : ι} (hi : A i <:+ observed h X ω n) :
     raceTime A h X ω ≤ n :=
   Function.hittingAfter_le_of_mem hn ⟨i, hi⟩
@@ -166,13 +168,14 @@ section IIDLetters
 
 variable [MeasurableSpace α] [MeasurableSpace Ω]
 
-/-- The letters `X 0, X 1, …` are measurable, independent under `P`, and each has law `μ`. -/
+/-- The letters $`X 0, X 1, \ldots` are measurable, independent under {lean}`P`, and each has law
+{lean}`μ`. -/
 structure IsIIDLetters (P : Measure Ω) (X : ℕ → Ω → α) (μ : Measure α) : Prop where
   /-- Each letter is measurable. -/
   measurable : ∀ n, Measurable (X n)
   /-- The letters are independent. -/
   indep : iIndepFun X P
-  /-- Each letter has law `μ`. -/
+  /-- Each letter has law {lean}`μ`. -/
   map_eq : ∀ n, P.map (X n) = μ
 
 namespace IsIIDLetters
@@ -183,14 +186,14 @@ variable {P : Measure Ω} {X : ℕ → Ω → α} {μ : Measure α}
 theorem isProbabilityMeasure (hX : IsIIDLetters P X μ) : IsProbabilityMeasure P :=
   hX.indep.isProbabilityMeasure
 
-/-- Each letter has law `μ`. -/
+/-- Each letter has law {lean}`μ`. -/
 theorem hasLaw (hX : IsIIDLetters P X μ) (n : ℕ) : HasLaw (X n) μ P :=
   ⟨(hX.measurable n).aemeasurable, hX.map_eq n⟩
 
 end IsIIDLetters
 
-/-- The coordinates of the product measure `Measure.infinitePi fun _ ↦ μ` on `ℕ → α` are letters
-drawn independently with law `μ`. -/
+/-- The coordinates of the product measure {lean}`Measure.infinitePi fun _ ↦ μ` on
+$`\mathbb{N} \to \alpha` are letters drawn independently with law {lean}`μ`. -/
 theorem isIIDLetters_infinitePi (μ : Measure α) [IsProbabilityMeasure μ] :
     IsIIDLetters (Measure.infinitePi fun _ : ℕ ↦ μ) (fun n ω ↦ ω n) μ where
   measurable n := measurable_pi_apply n
@@ -204,8 +207,8 @@ section Measurability
 variable [MeasurableSpace α] [MeasurableSingletonClass α] {A : ι → List α} {h : List α}
   {X : ℕ → Ω → α}
 
-/-- The last `k` letters of the word seen after `m` draws are determined by the first `m`
-draws. -/
+/-- The last {lean}`k` letters of the word seen after {lean}`m` draws are determined by the first
+{lean}`m` draws. -/
 private theorem measurableSet_rtake_observed_eq (m k : ℕ) (u : List α) :
     MeasurableSet[blockSigma X (Set.Iio m)] {ω | (observed h X ω m).rtake k = u} := by
   induction m generalizing k u with
@@ -222,15 +225,15 @@ private theorem measurableSet_rtake_observed_eq (m k : ℕ) (u : List α) :
           (measurable_blockSigma_of_mem (Z := X) (Set.mem_Iio.2 (Nat.lt_succ_self m))
             (measurableSet_singleton b))
 
-/-- Whether a word is a suffix of the word seen after `m` draws is determined by the first `m`
-draws. -/
+/-- Whether a word is a suffix of the word seen after {lean}`m` draws is determined by the first
+{lean}`m` draws. -/
 private theorem measurableSet_blockSigma_isSuffix_observed (m : ℕ) (u : List α) :
     MeasurableSet[blockSigma X (Set.Iio m)] {ω | u <:+ observed h X ω m} := by
   simp_rw [List.suffix_iff_eq_drop, ← List.rtake_eq_drop, eq_comm (a := u)]
   exact measurableSet_rtake_observed_eq m _ u
 
-/-- For a countable family of patterns, whether the race lasts more than `m` draws is determined
-by the first `m` draws. -/
+/-- For a countable family of patterns, whether the race lasts more than {lean}`m` draws is
+determined by the first {lean}`m` draws. -/
 private theorem measurableSet_blockSigma_lt_raceTime [Countable ι] (m : ℕ) :
     MeasurableSet[blockSigma X (Set.Iio m)] {ω | (m : ℕ∞) < raceTime A h X ω} := by
   simp_rw [lt_raceTime_iff, Set.ofPred_forall]
@@ -238,8 +241,8 @@ private theorem measurableSet_blockSigma_lt_raceTime [Countable ι] (m : ℕ) :
     (blockSigma_mono (Set.Iio_subset_Iio hn)
       _ (measurableSet_blockSigma_isSuffix_observed n (A i))).compl
 
-/-- The correlation with `v` of the word seen after `m` draws is determined by the first `m`
-draws. -/
+/-- The correlation with {lean}`v` of the word seen after {lean}`m` draws is determined by the first
+{lean}`m` draws. -/
 private theorem measurable_blockSigma_correlation_observed [DecidableEq α] (μ : Measure α)
     (v : List α) (m : ℕ) :
     Measurable[blockSigma X (Set.Iio m)] fun ω ↦ correlation μ (observed h X ω m) v := by
@@ -249,13 +252,13 @@ private theorem measurable_blockSigma_correlation_observed [DecidableEq α] (μ 
 
 variable [MeasurableSpace Ω]
 
-/-- For measurable letters, the event that a word is a suffix of the word seen after `m` draws is
-measurable. -/
+/-- For measurable letters, the event that a word is a suffix of the word seen after {lean}`m` draws
+is measurable. -/
 theorem measurableSet_isSuffix_observed (hX : ∀ n, Measurable (X n)) (m : ℕ) (u : List α) :
     MeasurableSet {ω | u <:+ observed h X ω m} :=
   blockSigma_le _ (fun i _ ↦ hX i) _ (measurableSet_blockSigma_isSuffix_observed m u)
 
-/-- For measurable letters, the correlation with `v` of the word seen after `m` draws is
+/-- For measurable letters, the correlation with {lean}`v` of the word seen after {lean}`m` draws is
 measurable. -/
 theorem measurable_correlation_observed [DecidableEq α] (hX : ∀ n, Measurable (X n))
     (μ : Measure α) (v : List α) (m : ℕ) :
@@ -263,8 +266,8 @@ theorem measurable_correlation_observed [DecidableEq α] (hX : ∀ n, Measurable
   (measurable_blockSigma_correlation_observed μ v m).mono
     (blockSigma_le _ fun i _ ↦ hX i) le_rfl
 
-/-- For measurable letters and a finite measure, the correlation with `v` of the word seen after
-`m` draws is integrable. -/
+/-- For measurable letters and a finite measure, the correlation with {lean}`v` of the word seen
+after {lean}`m` draws is integrable. -/
 theorem integrable_correlation_observed [DecidableEq α] {P : Measure Ω} [IsFiniteMeasure P]
     (hX : ∀ n, Measurable (X n)) (μ : Measure α) (v : List α) (m : ℕ) :
     Integrable (fun ω ↦ correlation μ (observed h X ω m) v) P := by
@@ -275,7 +278,7 @@ theorem integrable_correlation_observed [DecidableEq α] {P : Measure Ω} [IsFin
   exact correlation_le_sum_chainPayoff_take μ _ v
 
 /-- For a countable family of patterns and measurable letters, the event that the race lasts more
-than `m` draws is measurable. -/
+than {lean}`m` draws is measurable. -/
 theorem measurableSet_lt_raceTime [Countable ι] (hX : ∀ n, Measurable (X n)) (m : ℕ) :
     MeasurableSet {ω | (m : ℕ∞) < raceTime A h X ω} :=
   blockSigma_le _ (fun i _ ↦ hX i) _ (measurableSet_blockSigma_lt_raceTime m)
@@ -288,7 +291,8 @@ variable [MeasurableSpace α] [MeasurableSingletonClass α] [DecidableEq α] [Me
   {P : Measure Ω} {X : ℕ → Ω → α} {μ : Measure α} {A : ι → List α} {h : List α}
 
 omit [MeasurableSingletonClass α] [DecidableEq α] in
-/-- The new letter `X m` is independent of every event determined by the first `m` draws. -/
+/-- The new letter {lean}`X m` is independent of every event determined by the first {lean}`m`
+draws. -/
 private theorem measureReal_inter_preimage (hX : IsIIDLetters P X μ) {m : ℕ} {B : Set Ω}
     (hB : MeasurableSet[blockSigma X (Set.Iio m)] B) {T : Set α} (hT : MeasurableSet T) :
     P.real (B ∩ X m ⁻¹' T) = P.real B * μ.real T := by
@@ -300,9 +304,9 @@ private theorem measureReal_inter_preimage (hX : IsIIDLetters P X μ) {m : ℕ} 
     ENNReal.toReal_mul]
 
 omit [MeasurableSingletonClass α] [MeasurableSpace Ω] in
-/-- On an event `S`, the correlation with `v` after `m + 1` draws is the sum, over the gamblers
-who started `k` draws before draw `m`, of the payoff of those who are present on `S`, have won
-their first `k` bets, and win their bet on the new letter `X m`. -/
+/-- On an event {lean}`S`, the correlation with {lean}`v` after $`m + 1` draws is the sum, over the
+gamblers who started $`k` draws before draw {lean}`m`, of the payoff of those who are present on
+{lean}`S`, have won their first $`k` bets, and win their bet on the new letter {lean}`X m`. -/
 private theorem indicator_correlation_observed_succ (S : Set Ω) (v : List α) (m : ℕ) (ω : Ω) :
     S.indicator (fun ω ↦ correlation μ (observed h X ω (m + 1)) v) ω =
       ∑ k ∈ Finset.range (min (h.length + m + 1) v.length),
@@ -317,10 +321,10 @@ private theorem indicator_correlation_observed_succ (S : Set Ω) (v : List α) (
   · simp [hω]
 
 omit [MeasurableSingletonClass α] [MeasurableSpace Ω] in
-/-- On an event `S` on which `v` is not a suffix of the word seen after `m` draws, the
-correlation with `v` plus one is the sum, over the gamblers who started `k` draws before draw `m`
-(including the one starting at draw `m`), of the money of those who have won their first `k`
-bets. -/
+/-- On an event {lean}`S` on which {lean}`v` is not a suffix of the word seen after {lean}`m` draws,
+the correlation with {lean}`v` plus one is the sum, over the gamblers who started $`k` draws before
+draw {lean}`m` (including the one starting at draw {lean}`m`), of the money of those who have won
+their first $`k` bets. -/
 private theorem indicator_correlation_observed_add_one {S : Set Ω} {v : List α} {m : ℕ}
     (hS : ∀ ω ∈ S, ¬ v <:+ observed h X ω m) (ω : Ω) :
     S.indicator (fun ω ↦ correlation μ (observed h X ω m) v + 1) ω =
@@ -335,8 +339,8 @@ private theorem indicator_correlation_observed_add_one {S : Set Ω} {v : List α
     simp only [Set.indicator_apply, Set.mem_inter_iff, Set.mem_ofPred_eq, hω, true_and]
   · simp [hω]
 
-/-- One draw of the fair game: on the event that the race lasts more than `m` draws, the mean
-correlation with `A j` after one more letter is the correlation before it plus one. -/
+/-- One draw of the fair game: on the event that the race lasts more than {lean}`m` draws, the mean
+correlation with {lean}`A j` after one more letter is the correlation before it plus one. -/
 private theorem integral_indicator_correlation_observed_succ [Countable ι]
     (hX : IsIIDLetters P X μ) {j : ι} (hpos : ∀ a ∈ A j, 0 < μ.real {a}) (hj : ¬ A j <:+ h)
     (m : ℕ) :
@@ -382,11 +386,12 @@ private theorem integral_indicator_correlation_observed_succ [Countable ι]
     chainPayoff_append, chainPayoff_singleton]
   field_simp
 
-/-- **The fair-game identity.** Let the letters be drawn independently with law `μ`, let `A` be a
-countable family of patterns, and let `A j` be a pattern whose letters have positive probability
-and which is not a suffix of the history `h`. Then for every `n`, the mean correlation with `A j`
-of the word seen when the race is stopped at `n` is the correlation of the history with `A j`
-plus the mean length of the race stopped at `n`. -/
+/-- *The fair-game identity.* Let the letters be drawn independently with law {lean}`μ`, let
+{lean}`A` be a countable family of patterns, and let {lean}`A j` be a pattern whose letters have
+positive probability and which is not a suffix of the history {lean}`h`. Then for every {lean}`n`,
+the mean correlation with {lean}`A j` of the word seen when the race is stopped at {lean}`n` is the
+correlation of the history with {lean}`A j` plus the mean length of the race stopped at {lean}`n`.
+-/
 theorem integral_correlation_stopped [Countable ι] (hX : IsIIDLetters P X μ) (A : ι → List α)
     (h : List α) {j : ι} (hpos : ∀ a ∈ A j, 0 < μ.real {a}) (hj : ¬ A j <:+ h) (n : ℕ) :
     ∫ ω, correlation μ (observed h X ω (min (raceTime A h X ω) n).toNat) (A j) ∂P =

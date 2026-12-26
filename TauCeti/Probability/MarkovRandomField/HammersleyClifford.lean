@@ -10,65 +10,74 @@ public import TauCeti.Probability.MarkovRandomField.Basic
 public import TauCeti.Probability.MarkovRandomField.CanonicalPotential
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Data.Finset.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov random fields and the Hammersley–Clifford theorem
 
-The state space at a site `i` of `S` is a measurable space `E i` with a reference measure
-`ρ i`, and a law is given by a density `π : (∀ i, E i) → ℝ≥0`, not necessarily normalized, with
-the full conditionals `TauCeti.fullConditional ρ π i x` of
-`TauCeti.Probability.MarkovRandomField.FullConditional`. The predicate
-`TauCeti.IsMarkovRandomField ρ G π` of `TauCeti.Probability.MarkovRandomField.Basic` says that
-`π` is a **Markov random field** for a simple graph `G` on `S`: the full conditional at every site
-`i` depends on the other coordinates only through the neighbours of `i`, wherever the normalizers
-are nonzero and finite (Besag, §3, p. 196; Gaetan and Guyon, Definition 2.2, p. 65; van Lieshout,
-p. 60). Finiteness of `S` is needed for reconstruction over all subsets or cliques and for the
-equivalences. The finite-product implication holds for any site type.
+The state space at a site $`i` of $`S` is a measurable space $`E(i)` with a reference measure
+$`\rho i`, and a law is given by a density $`\pi : (\forall i, E(i)) \to \mathbb{R}_{\ge 0}`, not
+necessarily normalized, with the full conditionals
+$`\operatorname{fullConditional}(\rho, \pi, i, x)` of
+{module}`TauCeti.Probability.MarkovRandomField.FullConditional`. The predicate
+$`\operatorname{IsMarkovRandomField}(\rho, G, \pi)` of
+{module}`TauCeti.Probability.MarkovRandomField.Basic` says that $`\pi` is a *Markov random field*
+for a simple graph $`G` on $`S`: the full conditional at every site $`i` depends on the other
+coordinates only through the neighbours of $`i`, wherever the normalizers are nonzero and finite
+(Besag, §3, p. 196; Gaetan and Guyon, Definition 2.2, p. 65; van Lieshout, p. 60). Finiteness of
+$`S` is needed for reconstruction over all subsets or cliques and for the equivalences. The
+finite-product implication holds for any site type.
 
 ## Main results
 
-* `TauCeti.IsMarkovRandomField.canonicalPotential_eq_zero`: with positive density and proper
-  normalizers on the configurations involved, the canonical potential of a Markov random field
-  vanishes on every set that is not a clique.
-* `TauCeti.isMarkovRandomField_finset_prod`: a finite product of nonnegative clique factors is a
-  Markov random field, for any site type.
-* `TauCeti.isMarkovRandomField_of_factorization`: without positivity, every product of
+* {forward}`TauCeti.IsMarkovRandomField.canonicalPotential_eq_zero`: with positive density and
+  proper normalizers on the configurations involved, the canonical potential of a Markov random
+  field vanishes on every set that is not a clique.
+* {forward}`TauCeti.isMarkovRandomField_finset_prod`: a finite product of nonnegative clique factors
+  is a Markov random field, for any site type.
+* {forward}`TauCeti.isMarkovRandomField_of_factorization`: without positivity, every product of
   nonnegative functions of the cliques is a Markov random field.
-* `TauCeti.eq_prod_exp_canonicalPotential`: at a configuration of positive density where the
-  potential vanishes off the cliques, the density is the product of the factors `exp V_C`.
-* `TauCeti.isMarkovRandomField_iff_factorization`: the **Hammersley–Clifford theorem**: a
-  positive density with nonzero finite normalizers is a Markov random field for `G` if and only
-  if it is a product of positive functions of the cliques of `G`.
-* `TauCeti.isMarkovRandomField_iff_canonicalPotential_eq_zero_on_noncliques`: equivalently,
+* {forward}`TauCeti.eq_prod_exp_canonicalPotential`: at a configuration of positive density where
+  the potential vanishes off the cliques, the density is the product of the factors $`\exp V_C`.
+* {forward}`TauCeti.isMarkovRandomField_iff_factorization`: the *Hammersley–Clifford theorem*: a
+  positive density with nonzero finite normalizers is a Markov random field for $`G` if and only
+  if it is a product of positive functions of the cliques of $`G`.
+* {forward}`TauCeti.isMarkovRandomField_iff_canonicalPotential_eq_zero_on_noncliques`: equivalently,
   its canonical potential relative to any reference configuration vanishes on every set that
   is not a clique.
 
 ## Implementation notes
 
-For `i ∈ A` the canonical potential `V_A` is a signed sum over `B ⊆ A ∖ {i}` of the differences
-of logarithms `log π(x^B with x_i) - log π(x^B with a_i)`
-(`TauCeti.canonicalPotential_eq_sum_log_sub_log`). For a positive density with nonzero finite
-normalizers these are log ratios of full conditionals. If distinct `i, j ∈ A` are not adjacent,
-the Markov property at `i` makes these log ratios independent of `x_j`, and the terms of `B` and
-`B ∪ {j}`, for `B ⊆ A ∖ {i, j}`, cancel. For finite `S` and an everywhere-positive density,
-`π = ∏_A exp V_A`. In the full conditional of a clique product at `i`, the factors not containing
-`i` cancel; where they vanish, so does the normalizer.
+For $`i \in A` the canonical potential $`V_A` is a signed sum over $`B \subseteq A \setminus \{i\}`
+of the differences of logarithms
+$`\log \pi(x^B \text{ with } x_i) - \log \pi(x^B \text{ with } a_i)`
+({name}`TauCeti.canonicalPotential_eq_sum_log_sub_log`). For a positive density with nonzero finite
+normalizers these are log ratios of full conditionals. If distinct $`i, j \in A` are not adjacent,
+the Markov property at $`i` makes these log ratios independent of $`x_j`, and the terms of $`B` and
+$`B \cup \{j\}`, for $`B \subseteq A \setminus \{i, j\}`, cancel. For finite $`S` and an
+everywhere-positive density, $`\pi = \prod_A \exp V_A`. In the full conditional of a clique product
+at $`i`, the factors not containing $`i` cancel; where they vanish, so does the normalizer.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §3, pp. 196–198.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics: A Concise Introduction*, CRC Press,
+* M. N. M. van Lieshout, _Theory of Spatial Statistics: A Concise Introduction_, CRC Press,
   2019, (3.6), p. 56, and Theorem 3.4, p. 60.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, Theorem 2.1,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, Theorem 2.1,
   pp. 65–66.
 
-The statements and the cancellation argument are adapted from `IsMarkovRandomField`,
-`isMarkovRandomField_iff_factorization`, `isMarkovRandomField_iff_canonicalPotential`,
-`isMarkovRandomField_of_factorization` and their helpers in `MSSS/Lattice/MarkovField.lean` of
-B. Braams, `lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>), recast from real densities on
-countable state spaces to `ℝ≥0`-valued densities against reference measures, with full
-conditionals and normalizers in `ℝ≥0∞`.
+The statements and the cancellation argument are adapted from
+{name (full := TauCeti.IsMarkovRandomField)}`IsMarkovRandomField`,
+{forward (full := TauCeti.isMarkovRandomField_iff_factorization)}`isMarkovRandomField_iff_factorization`,
+{forward (full := TauCeti.isMarkovRandomField_iff_canonicalPotential)}`isMarkovRandomField_iff_canonicalPotential`,
+{forward (full := TauCeti.isMarkovRandomField_of_factorization)}`isMarkovRandomField_of_factorization`
+and their helpers in the file MSSS/Lattice/MarkovField.lean of B. Braams, lean-MSSS
+({url}`https://github.com/bjbraams/lean-MSSS`), recast from real densities on countable state spaces
+to $`\mathbb{R}\ge0`-valued densities against reference measures, with full conditionals and
+normalizers in $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -85,11 +94,11 @@ variable {S : Type*} [DecidableEq S] {E : S → Type*}
 variable [∀ i, MeasurableSpace (E i)]
 variable {ρ : ∀ i, Measure (E i)} {G : SimpleGraph S} {π : (∀ i, E i) → ℝ≥0}
 
-/-- **With positive density on the inspected configurations and proper normalizers on their
-fibres, a Markov random field has no canonical potential off the cliques.** If `A` is not a
-clique of `G`, `π (x^B) ≠ 0` for every `B ⊆ A`, and the normalizer at every `i ∈ A` of every
-`x^B` with `B ⊆ A ∖ {i}` is nonzero and finite, then `V_A(x) = 0`; here `x^B` agrees with `x`
-on `B` and with `a` off `B`. -/
+/-- *With positive density on the inspected configurations and proper normalizers on their fibres, a
+Markov random field has no canonical potential off the cliques.* If {lean}`A` is not a clique of
+{lean}`G`, $`\pi (x^B) \ne 0` for every $`B \subseteq A`, and the normalizer at every $`i \in A` of
+every $`x^B` with $`B \subseteq A \setminus \{i\}` is nonzero and finite, then $`V_A(x) = 0`; here
+$`x^B` agrees with {lean}`x` on $`B` and with {lean}`a` off $`B`. -/
 theorem IsMarkovRandomField.canonicalPotential_eq_zero (hG : IsMarkovRandomField ρ G π)
     (a : ∀ i, E i) {A : Finset S} (hA : ¬ G.IsClique (A : Set S)) (x : ∀ i, E i)
     (hπ : ∀ B ⊆ A, π (B.piecewise x a) ≠ 0)
@@ -155,9 +164,9 @@ theorem isMarkovRandomField_finset_prod (ρ : ∀ i, Measure (E i)) (G : SimpleG
 variable [Fintype S]
 
 open Classical in
-/-- **Clique factorizations are Markov random fields**, with no positivity: for any nonnegative
-functions `ψ_C` depending only on the coordinates in `C`, the product of the `ψ_C` over the
-cliques `C` of `G` is a Markov random field for `G`. -/
+/-- *Clique factorizations are Markov random fields*, with no positivity: for any nonnegative
+functions $`\psi_C` depending only on the coordinates in $`C`, the product of the $`\psi_C` over the
+cliques $`C` of {lean}`G` is a Markov random field for {lean}`G`. -/
 theorem isMarkovRandomField_of_factorization (ρ : ∀ i, Measure (E i)) (G : SimpleGraph S)
     (ψ : Finset S → (∀ i, E i) → ℝ≥0) (hψ : ∀ C, DependsOn (ψ C) (C : Set S)) :
     IsMarkovRandomField ρ G
@@ -167,7 +176,7 @@ theorem isMarkovRandomField_of_factorization (ρ : ∀ i, Measure (E i)) (G : Si
 omit [∀ i, MeasurableSpace (E i)] in
 open Classical in
 /-- At a configuration of positive density, the density is the product of its canonical clique
-factors `exp V_C`, provided the off-clique potential values vanish at that configuration. -/
+factors $`\exp V_C`, provided the off-clique potential values vanish at that configuration. -/
 theorem eq_prod_exp_canonicalPotential (a x : ∀ i, E i) (hπ : π x ≠ 0)
     (hzero : ∀ A : Finset S, ¬ G.IsClique (A : Set S) → canonicalPotential π a A x = 0) :
     π x = ∏ C ∈ univ.filter (fun C : Finset S ↦ G.IsClique (C : Set S)),
@@ -179,8 +188,8 @@ theorem eq_prod_exp_canonicalPotential (a x : ∀ i, E i) (hπ : π x ≠ 0)
 
 omit [∀ i, MeasurableSpace (E i)] in
 open Classical in
-/-- A positive density whose canonical potential vanishes off the cliques of `G` is the product
-over the cliques of the positive factors `exp V_C`. -/
+/-- A positive density whose canonical potential vanishes off the cliques of {lean}`G` is the
+product over the cliques of the positive factors $`\exp V_C`. -/
 private theorem exists_factorization_of_canonicalPotential (hπ : ∀ x, π x ≠ 0) (a : ∀ i, E i)
     (hzero : ∀ A : Finset S, ¬ G.IsClique (A : Set S) → ∀ x, canonicalPotential π a A x = 0) :
     ∃ ψ : Finset S → (∀ i, E i) → ℝ≥0, (∀ C x, ψ C x ≠ 0) ∧
@@ -192,9 +201,9 @@ private theorem exists_factorization_of_canonicalPotential (hπ : ∀ x, π x �
     fun x ↦ eq_prod_exp_canonicalPotential a x (hπ x) (fun A hA ↦ hzero A hA x)⟩
 
 omit [Fintype S] in
-/-- **The Hammersley–Clifford theorem, canonical form.** A positive density with nonzero finite
-normalizers is a Markov random field for `G` if and only if its canonical potential, relative to
-any reference configuration `a`, vanishes on every set that is not a clique. -/
+/-- *The Hammersley–Clifford theorem, canonical form.* A positive density with nonzero finite
+normalizers is a Markov random field for {lean}`G` if and only if its canonical potential, relative
+to any reference configuration {lean}`a`, vanishes on every set that is not a clique. -/
 theorem isMarkovRandomField_iff_canonicalPotential_eq_zero_on_noncliques [Finite S]
     (ρ : ∀ i, Measure (E i))
     (G : SimpleGraph S) {π : (∀ i, E i) → ℝ≥0} (hπ : ∀ x, π x ≠ 0)
@@ -209,9 +218,10 @@ theorem isMarkovRandomField_iff_canonicalPotential_eq_zero_on_noncliques [Finite
   exact isMarkovRandomField_of_factorization ρ G ψ hψ
 
 open Classical in
-/-- **The Hammersley–Clifford theorem.** An everywhere positive density with nonzero finite
-normalizers is a Markov random field for `G` if and only if it is a product of positive functions
-`ψ_C` over the cliques `C` of `G`, each depending only on the coordinates in `C`. -/
+/-- *The Hammersley–Clifford theorem.* An everywhere positive density with nonzero finite
+normalizers is a Markov random field for {lean}`G` if and only if it is a product of positive
+functions $`\psi_C` over the cliques $`C` of {lean}`G`, each depending only on the coordinates in
+$`C`. -/
 theorem isMarkovRandomField_iff_factorization (ρ : ∀ i, Measure (E i)) (G : SimpleGraph S)
     {π : (∀ i, E i) → ℝ≥0} (hπ : ∀ x, π x ≠ 0)
     (hZ : ∀ i x, siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞) :

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Transform.OperatorField.Path
 import TauCeti.Topology.Algebra.Group.Telescoping
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 
+set_option doc.verso true
+
 /-!
 # Transformed paths from ordered interval limits
 
@@ -24,7 +26,7 @@ maximal martingale transform estimates.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §3.5.a, pp. 223–226.
 -/
 
@@ -57,8 +59,8 @@ theorem IsTransformPath.tendsto_sum_Ioc (h : IsTransformPath μ z v f g t)
   simpa only [← add_sub_assoc, add_sub_cancel_left] using hlim.const_add (z ω (c ω))
 
 /-- For a process with a given backward limit and almost everywhere strongly measurable
-levels and coefficient evaluations, existence of a transformed path with terminal value `t`
-is equivalent to almost everywhere convergence of the ordered two-ended truncations to `t`.
+levels and coefficient evaluations, existence of a transformed path with terminal value {lean}`t`
+is equivalent to almost everywhere convergence of the ordered two-ended truncations to {lean}`t`.
 Completeness of the target constructs the intermediate path values. -/
 theorem exists_isTransformPath_iff_tendsto_sum_Ioc [CompleteSpace Y]
     (hf : ∀ j, AEStronglyMeasurable (f j) μ)
@@ -94,9 +96,9 @@ theorem exists_isTransformPath_iff_tendsto_sum_Ioc [CompleteSpace Y]
   filter_upwards [hc, hq] with ω hcω hω
   exact ⟨c ω, hcω, hω⟩
 
-/-- **Existence of transformed paths.** In a Banach target, a process with almost everywhere
+/-- *Existence of transformed paths.* In a Banach target, a process with almost everywhere
 strongly measurable levels and coefficient evaluations has a transformed path as soon as, almost
-everywhere, it has a limit at `-∞` and its transformed differences have convergent two-ended
+everywhere, it has a limit at $`-\infty` and its transformed differences have convergent two-ended
 interval sums. -/
 theorem exists_isTransformPath_of_tendsto_sum_Ioc [CompleteSpace Y]
     (hf : ∀ j, AEStronglyMeasurable (f j) μ)

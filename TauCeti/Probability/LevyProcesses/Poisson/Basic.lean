@@ -9,28 +9,32 @@ public import TauCeti.Probability.InfinitelyDivisible.Poisson
 public import TauCeti.Probability.LevyProcesses.Triplet
 public import TauCeti.Probability.Process.Poisson.Filtered
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy processes with Poisson marginals
 
-A Poisson process of rate `α` (`TauCeti.Probability.IsFilteredPoissonProcess`) is a Lévy process
-in law. The law of its value at time `t` is the Poisson law of mean `α t`, with triplet
-`(α t, 0, α t δ₁)`; at `t = 1` this is the triplet `(α, 0, α δ₁)`, whose drift is `α` because the
-jump `1` lies inside the truncation. This is checked by an example at the end of the file. Its
-natural-valued regularization is a Lévy process
-(`TauCeti.Probability.IsFilteredPoissonProcess.exists_isLevyProcess_version`, in
-`TauCeti.Probability.LevyProcesses.Poisson.Regularization`).
+A Poisson process of rate $`\alpha` ({name}`TauCeti.Probability.IsFilteredPoissonProcess`) is a Lévy
+process in law. The law of its value at time $`t` is the Poisson law of mean $`\alpha t`, with
+triplet $`(\alpha t, 0, \alpha t \delta_1)`; at $`t = 1` this is the triplet
+$`(\alpha, 0, \alpha \delta_1)`, whose drift is $`\alpha` because the jump $`1` lies inside the
+truncation. This is checked by an example at the end of the file. Its natural-valued regularization
+is a Lévy process
+({name (scope := "TauCeti.Probability.LevyProcesses.Poisson.Regularization")}`TauCeti.Probability.IsFilteredPoissonProcess.exists_isLevyProcess_version`,
+in {module -checked}`TauCeti.Probability.LevyProcesses.Poisson.Regularization`).
 
-Conversely, if the law at time `1` of a Lévy process in law is the Poisson law of mean `r`, pushed
-to `ℝ`, then its law at time `t` is the Poisson law of mean `t r`: the triplet `(r, 0, r δ₁)`
-scales to `(t r, 0, t r δ₁)`.
+Conversely, if the law at time $`1` of a Lévy process in law is the Poisson law of mean $`r`, pushed
+to $`\mathbb{R}`, then its law at time $`t` is the Poisson law of mean $`t r`: the triplet
+$`(r, 0, r \delta_1)` scales to $`(t r, 0, t r \delta_1)`.
 
 ## Main results
 
-* `TauCeti.Probability.IsFilteredPoissonProcess.isLevyProcessInLaw`: a Poisson process is a Lévy
-  process in law.
-* `TauCeti.IsLevyProcessInLaw.map_eval_eq_map_cast_poissonMeasure`: if `X 1` has the Poisson law
-  of mean `r`, then `X t` has the Poisson law of mean `t r`.
+* {forward}`TauCeti.Probability.IsFilteredPoissonProcess.isLevyProcessInLaw`: a Poisson process is a
+  Lévy process in law.
+* {forward}`TauCeti.IsLevyProcessInLaw.map_eval_eq_map_cast_poissonMeasure`: if $`X(1)` has the
+  Poisson law of mean $`r`, then $`X(t)` has the Poisson law of mean $`t r`.
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace TauCeti.Probability.IsFilteredPoissonProcess
 
 variable {ℱ : Filtration ℝ≥0 mΩ} {α : ℝ≥0} {N : ℝ≥0 → Ω → ℝ}
 
-/-- **A Poisson process is a Lévy process in law.** Its increments are independent with the
-Poisson law of mean `α (t - s)`, and `P (N s ≠ N t) ≤ α |t - s|` gives continuity in
+/-- *A Poisson process is a Lévy process in law.* Its increments are independent with the
+Poisson law of mean $`\alpha (t - s)`, and $`P (N s \ne N t) \le \alpha |t - s|` gives continuity in
 probability. -/
 theorem isLevyProcessInLaw (h : IsFilteredPoissonProcess ℱ α N P) : IsLevyProcessInLaw N P where
   measurable := h.measurable
@@ -85,7 +89,8 @@ namespace TauCeti.IsLevyProcessInLaw
 
 variable {X : ℝ≥0 → Ω → ℝ}
 
-/-- If `X 1` has the Poisson law of mean `r`, then `X t` has the Poisson law of mean `t r`. -/
+/-- If {lean}`X 1` has the Poisson law of mean {lean}`r`, then {lean}`X t` has the Poisson law of
+mean $`t r`. -/
 theorem map_eval_eq_map_cast_poissonMeasure (hX : IsLevyProcessInLaw X P) {r : ℝ≥0}
     (h1 : P.map (X 1) = (poissonMeasure r).map (Nat.cast : ℕ → ℝ)) (t : ℝ≥0) :
     P.map (X t) = (poissonMeasure (t * r)).map (Nat.cast : ℕ → ℝ) := by

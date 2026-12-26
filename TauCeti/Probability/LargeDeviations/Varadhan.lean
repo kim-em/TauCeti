@@ -20,104 +20,116 @@ import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.LargestTerm
 import TauCeti.Probability.LargeDeviations.RateFunction
 import TauCeti.Data.EReal.Operations
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Varadhan's lemma and the Laplace principle
 
-A family of measures `μ i`, indexed along a filter `l`, satisfies the *Laplace principle* with
-inverse speed `ε` and rate function `I` when, for every bounded continuous `f`, the normalized
-logarithms of the exponential moments `ε i * log ∫⁻ exp (f / ε i) dμ i` tend to
-`sup_x (f x - I x)` in `EReal`.
+A family of measures $`\mu i`, indexed along a filter $`l`, satisfies the _Laplace principle_ with
+inverse speed $`\varepsilon` and rate function $`I` when, for every bounded continuous $`f`, the
+normalized logarithms of the exponential moments
+$`\varepsilon(i) \cdot \log \int^- \exp(f / \varepsilon(i)) \, d\mu(i)` tend to
+$`\sup_x(f(x) - I(x))` in {name}`EReal`.
 
-Varadhan's lemma says that a large deviation principle implies the Laplace principle with the
-same rate, at an inverse speed tending to `0`. The lower bound holds for every lower
-semicontinuous `f`: near a point `x` the integrand exceeds `exp ((f x - δ) / ε i)` on the open
-set `{f > f x - δ}`, whose rate is bounded below by the principle. The upper bound holds for
-every upper semicontinuous `f` bounded above. For bounded `f` it splits the range of `f` into
-finitely many closed slabs of width `δ` (`TauCeti.lintegral_ofReal_exp_div_le_sum_slabs`) and
-combines the upper bound of the principle on each slab with the principle of the largest term; a
-function bounded only above is compared with its bounded truncation `max f r` for real `r` above
-`sup_x (f x - I x)`. Neither goodness of the rate function nor total mass `1` is needed. Both
-bounds also hold for the exponential moment restricted to a set, with the supremum taken over the
-set: the lower bound on open sets and the upper bound on closed measurable sets; exponential
-tilting (`TauCeti.Probability.HasLDP.tilted`) uses them.
+Varadhan's lemma says that a large deviation principle implies the Laplace principle with the same
+rate, at an inverse speed tending to $`0`. The lower bound holds for every lower semicontinuous
+$`f`: near a point $`x` the integrand exceeds $`\exp ((f x - \delta) / \varepsilon i)` on the open
+set $`\{f > f(x) - \delta\}`, whose rate is bounded below by the principle. The upper bound holds
+for every upper semicontinuous $`f` bounded above. For bounded $`f` it splits the range of $`f` into
+finitely many closed slabs of width $`\delta`
+({name}`TauCeti.lintegral_ofReal_exp_div_le_sum_slabs`) and combines the upper bound of the
+principle on each slab with the principle of the largest term; a function bounded only above is
+compared with its bounded truncation $`\max(f, r)` for real $`r` above $`\sup_x(f(x) - I(x))`.
+Neither goodness of the rate function nor total mass $`1` is needed. Both bounds also hold for the
+exponential moment restricted to a set, with the supremum taken over the set: the lower bound on
+open sets and the upper bound on closed measurable sets; exponential tilting
+({name (scope := "TauCeti.Probability.LargeDeviations.Tilted")}`TauCeti.Probability.HasLDP.tilted`)
+uses them.
 
-For an unbounded continuous `φ` the lemma holds under the *tail condition*: the rate of the
-exponential moment of `φ` restricted to `{M ≤ φ}` tends to `-∞` as `M → ∞`. The upper bound
-splits the integral at `{M ≤ φ}`; below the level `M` the integrand is that of the truncation
-`min φ M`, which is bounded above, and the principle of the largest term combines the two parts.
-Again no goodness of the rate function is needed. The *moment condition* is a criterion for the
-tail condition: if the exponential moments of `γ * φ` have finite limsup rate for some `γ > 1`,
-the tail condition holds, so Varadhan's lemma applies to `φ`.
+For an unbounded continuous $`\varphi` the lemma holds under the _tail condition_: the rate of the
+exponential moment of $`\varphi` restricted to $`\{M \le \varphi\}` tends to $`-\infty` as
+$`M \to \infty`. The upper bound splits the integral at $`\{M \le \varphi\}`; below the level $`M`
+the integrand is that of the truncation $`\min \varphi M`, which is bounded above, and the principle
+of the largest term combines the two parts. Again no goodness of the rate function is needed. The
+_moment condition_ is a criterion for the tail condition: if the exponential moments of
+$`\gamma \cdot \varphi` have finite limsup rate for some $`\gamma > 1`, the tail condition holds, so
+Varadhan's lemma applies to $`\varphi`.
 
-Conversely, on a pseudo-extended-metric space and at an inverse speed tending to `0`, the Laplace
-principle with a good rate function implies the large deviation principle, so the two principles
-are equivalent. The lower bound holds on every completely regular space and needs neither
-goodness nor total mass `1`: for `x` in an open set `G` and a level `z < -I x`, a continuous
-`g : X → [0, 1]` with `g x = 0` and `g = 1` off `G` gives the test function `z * g`, whose
-exponential moment splits into the measure of `G` and an error of rate at most `z`, which the
-principle of the largest term absorbs. For the upper bound on a closed set `F`, the test function
-`c * (1 - thickenedIndicator δ F)` with a level `c ≤ 0` vanishes on `F` and equals `c` off the
-`δ`-thickening of `F`, so it bounds the measure of `F` by its exponential moment; goodness lets
-the thickening shrink to `F`.
+Conversely, on a pseudo-extended-metric space and at an inverse speed tending to $`0`, the Laplace
+principle with a good rate function implies the large deviation principle, so the two principles are
+equivalent. The lower bound holds on every completely regular space and needs neither goodness nor
+total mass $`1`: for $`x` in an open set $`G` and a level $`z < -I(x)`, a continuous
+$`g : X \to [0, 1]` with $`g(x) = 0` and $`g = 1` off $`G` gives the test function $`z \cdot g`,
+whose exponential moment splits into the measure of $`G` and an error of rate at most $`z`, which
+the principle of the largest term absorbs. For the upper bound on a closed set $`F`, the test
+function $`c \cdot (1 - \operatorname{thickenedIndicator}(\delta, F))` with a level $`c \le 0`
+vanishes on $`F` and equals $`c` off the $`\delta`-thickening of $`F`, so it bounds the measure of
+$`F` by its exponential moment; goodness lets the thickening shrink to $`F`.
 
 ## Main definitions
 
-* `TauCeti.Probability.LaplacePrinciple l ε μ I`: the Laplace principle.
+* {forward}`TauCeti.Probability.LaplacePrinciple`, of a filter $`l`, an inverse speed
+  $`\varepsilon`, measures $`\mu` and a rate function $`I`: the Laplace principle.
 
 ## Main results
 
-* `TauCeti.Probability.LaplacePrinciple.eventually_pos`,
-  `TauCeti.Probability.LaplacePrinciple.congr`: under the Laplace principle the inverse speed is
-  eventually positive, and the principle only depends on the measures eventually along `l`.
-* `TauCeti.Probability.LaplacePrinciple.tendsto_log_measure_univ`: under the Laplace principle the
-  total masses have rate `-inf I`.
-* `TauCeti.Probability.HasLDP.le_liminf_coe_mul_log_setLIntegral_exp`,
-  `TauCeti.Probability.HasLDP.le_liminf_coe_mul_log_lintegral_exp`: the lower bound of
+* {forward}`TauCeti.Probability.LaplacePrinciple.eventually_pos`,
+  {forward}`TauCeti.Probability.LaplacePrinciple.congr`: under the Laplace principle the inverse
+  speed is eventually positive, and the principle only depends on the measures eventually along
+  $`l`.
+* {forward}`TauCeti.Probability.LaplacePrinciple.tendsto_log_measure_univ`: under the Laplace
+  principle the total masses have rate $`-\inf I`.
+* {forward}`TauCeti.Probability.HasLDP.le_liminf_coe_mul_log_setLIntegral_exp`,
+  {forward}`TauCeti.Probability.HasLDP.le_liminf_coe_mul_log_lintegral_exp`: the lower bound of
   Varadhan's lemma, for every lower semicontinuous function, over an open set and over the whole
   space.
-* `TauCeti.Probability.HasLDP.limsup_coe_mul_log_setLIntegral_exp_le`,
-  `TauCeti.Probability.HasLDP.limsup_coe_mul_log_lintegral_exp_le`: the upper bound of
+* {forward}`TauCeti.Probability.HasLDP.limsup_coe_mul_log_setLIntegral_exp_le`,
+  {forward}`TauCeti.Probability.HasLDP.limsup_coe_mul_log_lintegral_exp_le`: the upper bound of
   Varadhan's lemma, for upper semicontinuous functions bounded above, over a closed set and over
   the whole space.
-* `TauCeti.Probability.HasLDP.laplacePrinciple`: Varadhan's lemma for bounded continuous
+* {forward}`TauCeti.Probability.HasLDP.laplacePrinciple`: Varadhan's lemma for bounded continuous
   functions.
-* `TauCeti.Probability.le_liminf_coe_mul_log_measure_of_le_liminf_lintegral_exp`: on a
-  completely regular space, at an inverse speed tending to `0` and with total-mass limsup rate
-  strictly below `⊤`, lower bounds for the exponential moments of the bounded continuous functions
-  give the lower bound of the large deviation principle on open sets.
-* `TauCeti.Probability.LaplacePrinciple.le_liminf_coe_mul_log_measure`,
-  `TauCeti.Probability.LaplacePrinciple.limsup_coe_mul_log_measure_le`: the lower bound of the
-  large deviation principle on open sets, and for a good rate function the upper bound on closed
+* {forward}`TauCeti.Probability.le_liminf_coe_mul_log_measure_of_le_liminf_lintegral_exp`: on a
+  completely regular space, at an inverse speed tending to $`0` and with total-mass limsup rate
+  strictly below $`\top`, lower bounds for the exponential moments of the bounded continuous
+  functions give the lower bound of the large deviation principle on open sets.
+* {forward}`TauCeti.Probability.LaplacePrinciple.le_liminf_coe_mul_log_measure`,
+  {forward}`TauCeti.Probability.LaplacePrinciple.limsup_coe_mul_log_measure_le`: the lower bound of
+  the large deviation principle on open sets, and for a good rate function the upper bound on closed
   sets, from the Laplace principle.
-* `TauCeti.Probability.LaplacePrinciple.hasLDP`, `TauCeti.Probability.laplacePrinciple_iff_hasLDP`:
-  for a good rate function the Laplace principle implies the large deviation principle, and the
-  two are equivalent.
-* `TauCeti.Probability.tendsto_limsup_log_setLIntegral_exp_of_moment`: the moment condition
+* {forward}`TauCeti.Probability.LaplacePrinciple.hasLDP`,
+  {forward}`TauCeti.Probability.laplacePrinciple_iff_hasLDP`: for a good rate function the Laplace
+  principle implies the large deviation principle, and the two are equivalent.
+* {forward}`TauCeti.Probability.tendsto_limsup_log_setLIntegral_exp_of_moment`: the moment condition
   implies the tail condition.
-* `TauCeti.Probability.HasLDP.limsup_coe_mul_log_lintegral_exp_le_of_tail`: the upper bound of
-  Varadhan's lemma for upper semicontinuous functions under the tail condition.
-* `TauCeti.Probability.HasLDP.tendsto_coe_mul_log_lintegral_exp`: Varadhan's lemma for continuous
-  functions under the tail condition.
-* `TauCeti.Probability.HasLDP.tendsto_coe_mul_log_lintegral_exp_of_moment`: Varadhan's lemma for
-  continuous functions under the moment condition.
+* {forward}`TauCeti.Probability.HasLDP.limsup_coe_mul_log_lintegral_exp_le_of_tail`: the upper bound
+  of Varadhan's lemma for upper semicontinuous functions under the tail condition.
+* {forward}`TauCeti.Probability.HasLDP.tendsto_coe_mul_log_lintegral_exp`: Varadhan's lemma for
+  continuous functions under the tail condition.
+* {forward}`TauCeti.Probability.HasLDP.tendsto_coe_mul_log_lintegral_exp_of_moment`: Varadhan's
+  lemma for continuous functions under the moment condition.
 
 ## Implementation notes
 
-As for `TauCeti.Probability.HasLDP`, the results are stated at an inverse speed `ε i ≥ 0` along
-an arbitrary filter. A family indexed by `n` at a speed `a n → ∞` is covered by taking
-`ε n = (a n)⁻¹`, which tends to `0`; the exponent `a n * f x` then reads `f x / ε n`, and the
-normalized logarithm `(a n)⁻¹ * log ∫⁻ exp (a n * f) dμ n` reads `ε n * log ∫⁻ exp (f / ε n) dμ n`.
+As for {name}`TauCeti.Probability.HasLDP`, the results are stated at an inverse speed
+$`\varepsilon i \ge 0` along an arbitrary filter. A family indexed by $`n` at a speed
+$`a n \to \infty` is covered by taking $`\varepsilon n = (a n)^{-1}`, which tends to $`0`; the
+exponent $`a(n) \cdot f(x)` then reads $`f x / \varepsilon n`, and the normalized logarithm
+$`(a(n))^{-1} \cdot \log \int^- \exp(a(n) \cdot f) \, d\mu(n)` reads
+$`\varepsilon(n) \cdot \log \int^- \exp(f / \varepsilon(n)) \, d\mu(n)`.
 
-The proof of `HasLDP.laplacePrinciple` follows `CKMA.varadhan` in lean-CKMA
-(`CKMA/Probability/LargeDeviations.lean`), adapted from real Bochner integrals at speed `n + 1`
-to lower integrals at a general inverse speed.
+The proof of
+{forward (full := TauCeti.Probability.HasLDP.laplacePrinciple)}`HasLDP.laplacePrinciple` follows the
+theorem CKMA.varadhan in lean-CKMA (file CKMA/Probability/LargeDeviations.lean), adapted from real
+Bochner integrals at speed $`n + 1` to lower integrals at a general inverse speed.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), Theorem 4.3.1, (4.3.2) and (4.3.3), Lemmas 4.3.6 and 4.3.8.
-* P. Dupuis, R. S. Ellis, *A Weak Convergence Approach to the Theory of Large Deviations*,
+* P. Dupuis, R. S. Ellis, _A Weak Convergence Approach to the Theory of Large Deviations_,
   Wiley (1997), Definition 1.2.2 and Theorems 1.2.1 and 1.2.3.
 -/
 
@@ -132,10 +144,11 @@ section Laplace
 
 variable {ι X : Type*} [TopologicalSpace X] [MeasurableSpace X]
 
-/-- The family `μ i`, `i` along the filter `l`, satisfies the *Laplace principle* with inverse
-speed `ε` and rate function `I`: for every bounded continuous `f`,
-`ε i * log ∫⁻ exp (f / ε i) dμ i` tends to `sup_x (f x - I x)` in `EReal` (Dupuis–Ellis,
-Definition 1.2.2, with the sign of `f` reversed). -/
+/-- The family $`\mu i`, $`i` along the filter {lean}`l`, satisfies the _Laplace principle_ with
+inverse speed {lean}`ε` and rate function {lean}`I`: for every bounded continuous $`f`,
+$`\varepsilon(i) \cdot \log \int^- \exp(f / \varepsilon(i)) \, d\mu(i)` tends to
+$`\sup_x(f(x) - I(x))` in {name}`EReal` (Dupuis–Ellis, Definition 1.2.2, with the sign of $`f`
+reversed). -/
 def LaplacePrinciple (l : Filter ι) (ε : ι → ℝ≥0) (μ : ι → Measure X) (I : X → ℝ≥0∞) : Prop :=
   ∀ f : X →ᵇ ℝ, Tendsto (fun i => ((ε i : ℝ) : EReal) *
       ENNReal.log (∫⁻ x, ENNReal.ofReal (Real.exp (f x / ε i)) ∂μ i)) l
@@ -143,7 +156,7 @@ def LaplacePrinciple (l : Filter ι) (ε : ι → ℝ≥0) (μ : ι → Measure 
 
 variable {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X} {I : X → ℝ≥0∞}
 
-/-- Unfolding of `LaplacePrinciple`. -/
+/-- Unfolding of {name}`LaplacePrinciple`. -/
 theorem laplacePrinciple_def : LaplacePrinciple l ε μ I ↔ ∀ f : X →ᵇ ℝ,
     Tendsto (fun i => ((ε i : ℝ) : EReal) *
       ENNReal.log (∫⁻ x, ENNReal.ofReal (Real.exp (f x / ε i)) ∂μ i)) l
@@ -151,16 +164,16 @@ theorem laplacePrinciple_def : LaplacePrinciple l ε μ I ↔ ∀ f : X →ᵇ �
   Iff.rfl
 
 /-- Under the Laplace principle, the normalized logarithms of the exponential moments of a
-bounded continuous `f` tend to `sup_x (f x - I x)`. -/
+bounded continuous {lean}`f` tend to $`\sup_x(f(x) - I(x))`. -/
 theorem LaplacePrinciple.tendsto (h : LaplacePrinciple l ε μ I) (f : X →ᵇ ℝ) :
     Tendsto (fun i => ((ε i : ℝ) : EReal) *
       ENNReal.log (∫⁻ x, ENNReal.ofReal (Real.exp (f x / ε i)) ∂μ i)) l
     (𝓝 (⨆ x, ((f x : EReal) - I x))) :=
   h f
 
-/-- Under the Laplace principle the inverse speed is eventually positive: at `ε i = 0` every
-normalized logarithm is `0`, while the limits for the constant functions `0` and `1` cannot both
-be `0`. -/
+/-- Under the Laplace principle the inverse speed is eventually positive: at $`\varepsilon i = 0`
+every normalized logarithm is $`0`, while the limits for the constant functions $`0` and $`1` cannot
+both be $`0`. -/
 theorem LaplacePrinciple.eventually_pos (h : LaplacePrinciple l ε μ I) : ∀ᶠ i in l, 0 < ε i := by
   by_contra hne
   have hzero : ∃ᶠ i in l, ε i = 0 :=
@@ -178,13 +191,13 @@ theorem LaplacePrinciple.eventually_pos (h : LaplacePrinciple l ε μ I) : ∀�
   have hx1 : (I x : EReal) < 1 := EReal.neg_lt_neg_iff.1 hx
   exact (h1 ▸ le_iSup (fun x => (1 : EReal) - I x) x).not_gt (EReal.sub_pos.2 hx1)
 
-/-- The Laplace principle only depends on the measures eventually along `l`. -/
+/-- The Laplace principle only depends on the measures eventually along {lean}`l`. -/
 theorem LaplacePrinciple.congr {ν : ι → Measure X} (h : LaplacePrinciple l ε μ I)
     (hμν : μ =ᶠ[l] ν) : LaplacePrinciple l ε ν I := fun f =>
   (h f).congr' (hμν.mono fun i hi => by rw [hi])
 
-/-- Under the Laplace principle the total masses have rate `-inf I`: this is the principle for the
-function `0`. -/
+/-- Under the Laplace principle the total masses have rate $`-\inf I`: this is the principle for the
+function $`0`. -/
 theorem LaplacePrinciple.tendsto_log_measure_univ (h : LaplacePrinciple l ε μ I) :
     Tendsto (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (μ i Set.univ)) l
       (𝓝 (-((⨅ x, I x : ℝ≥0∞) : EReal))) := by
@@ -195,9 +208,10 @@ theorem LaplacePrinciple.tendsto_log_measure_univ (h : LaplacePrinciple l ε μ 
   rw [EReal.coe_ennreal_iInf]
   simpa using EReal.sub_iInf 0 (fun x => (I x : EReal))
 
-/-- **Lower bound of Varadhan's lemma on an open set.** Under a large deviation principle, every
-lower semicontinuous `f` and open set `G` satisfy
-`sup_{x ∈ G} (f x - I x) ≤ liminf ε i * log ∫⁻_G exp (f / ε i) dμ i`. -/
+/-- *Lower bound of Varadhan's lemma on an open set.* Under a large deviation principle, every lower
+semicontinuous {lean}`f` and open set {lean}`G` satisfy
+$`\sup_{x \in G} (f(x) - I(x)) \le \liminf \varepsilon(i) \cdot \log \int^-_G \exp(f / \varepsilon(i)) \, d\mu(i)`.
+-/
 theorem HasLDP.le_liminf_coe_mul_log_setLIntegral_exp [OpensMeasurableSpace X]
     (h : HasLDP l ε μ I) {f : X → ℝ} (hf : LowerSemicontinuous f) {G : Set X} (hG : IsOpen G) :
     ⨆ x ∈ G, ((f x : EReal) - I x) ≤ liminf (fun i => ((ε i : ℝ) : EReal) *
@@ -232,16 +246,19 @@ theorem HasLDP.le_liminf_coe_mul_log_setLIntegral_exp [OpensMeasurableSpace X]
   have hz' := hc x hx (z + (I x).toReal) (by linarith [EReal.coe_lt_coe_iff.1 hz])
   rwa [TauCeti.EReal.coe_sub_coe_ennreal_of_ne_top hI, add_sub_cancel_right] at hz'
 
-/-- **Lower bound of Varadhan's lemma.** Under a large deviation principle, every lower
-semicontinuous `f` satisfies `sup_x (f x - I x) ≤ liminf ε i * log ∫⁻ exp (f / ε i) dμ i`. -/
+/-- *Lower bound of Varadhan's lemma.* Under a large deviation principle, every lower semicontinuous
+{lean}`f` satisfies
+$`\sup_x (f(x) - I(x)) \le \liminf \varepsilon(i) \cdot \log \int^- \exp(f / \varepsilon(i)) \, d\mu(i)`.
+-/
 theorem HasLDP.le_liminf_coe_mul_log_lintegral_exp [OpensMeasurableSpace X]
     (h : HasLDP l ε μ I) {f : X → ℝ} (hf : LowerSemicontinuous f) :
     ⨆ x, ((f x : EReal) - I x) ≤ liminf (fun i => ((ε i : ℝ) : EReal) *
       ENNReal.log (∫⁻ x, ENNReal.ofReal (Real.exp (f x / ε i)) ∂μ i)) l := by
   simpa using h.le_liminf_coe_mul_log_setLIntegral_exp hf isOpen_univ
 
-/-- The upper bound of Varadhan's lemma on a closed set for an upper semicontinuous `f` with
-`m ≤ f ≤ M`; the public form `HasLDP.limsup_coe_mul_log_setLIntegral_exp_le` needs only `f ≤ M`. -/
+/-- The upper bound of Varadhan's lemma on a closed set for an upper semicontinuous {lean}`f` with
+$`m \le f \le M`; the public form {forward}`HasLDP.limsup_coe_mul_log_setLIntegral_exp_le` needs
+only $`f \le M`. -/
 private theorem HasLDP.limsup_coe_mul_log_setLIntegral_exp_le_of_le_of_le (h : HasLDP l ε μ I)
     (hε : Tendsto ε l (𝓝 0)) {f : X → ℝ} (hf : UpperSemicontinuous f) {m M : ℝ}
     (hm : ∀ x, m ≤ f x) (hM : ∀ x, f x ≤ M) {C : Set X} (hC : IsClosed C)
@@ -271,10 +288,11 @@ private theorem HasLDP.limsup_coe_mul_log_setLIntegral_exp_le_of_le_of_le (h : H
       (le_iSup₂ (f := fun y _ => (f y : EReal) - I y) x hx.2)) le_rfl
   exact EReal.le_of_forall_pos_le_add hδ
 
-/-- **Upper bound of Varadhan's lemma on a closed set.** Under a large deviation principle at an
-inverse speed tending to `0`, every upper semicontinuous `f` bounded above, `f ≤ M`, and every
-closed measurable set `C` satisfy
-`limsup ε i * log ∫⁻_C exp (f / ε i) dμ i ≤ sup_{x ∈ C} (f x - I x)`. -/
+/-- *Upper bound of Varadhan's lemma on a closed set.* Under a large deviation principle at an
+inverse speed tending to $`0`, every upper semicontinuous {lean}`f` bounded above, $`f \le M`, and
+every closed measurable set {lean}`C` satisfy
+$`\limsup \varepsilon(i) \cdot \log \int^-_C \exp(f / \varepsilon(i)) \, d\mu(i) \le \sup_{x \in C} (f(x) - I(x))`.
+-/
 theorem HasLDP.limsup_coe_mul_log_setLIntegral_exp_le (h : HasLDP l ε μ I)
     (hε : Tendsto ε l (𝓝 0)) {f : X → ℝ} (hf : UpperSemicontinuous f) {M : ℝ}
     (hM : ∀ x, f x ≤ M) {C : Set X} (hC : IsClosed C) (hCm : MeasurableSet C) :
@@ -303,9 +321,10 @@ theorem HasLDP.limsup_coe_mul_log_setLIntegral_exp_le (h : HasLDP l ε μ I)
           exact (le_iSup₂ (f := fun y _ => ((f y : EReal) - I y)) x hx).trans hSr.le
     _ ≤ z := hrz.le
 
-/-- **Upper bound of Varadhan's lemma.** Under a large deviation principle at an inverse speed
-tending to `0`, every upper semicontinuous `f` bounded above, `f ≤ M`, satisfies
-`limsup ε i * log ∫⁻ exp (f / ε i) dμ i ≤ sup_x (f x - I x)`. -/
+/-- *Upper bound of Varadhan's lemma.* Under a large deviation principle at an inverse speed tending
+to $`0`, every upper semicontinuous {lean}`f` bounded above, $`f \le M`, satisfies
+$`\limsup \varepsilon(i) \cdot \log \int^- \exp(f / \varepsilon(i)) \, d\mu(i) \le \sup_x (f(x) - I(x))`.
+-/
 theorem HasLDP.limsup_coe_mul_log_lintegral_exp_le (h : HasLDP l ε μ I)
     (hε : Tendsto ε l (𝓝 0)) {f : X → ℝ} (hf : UpperSemicontinuous f) {M : ℝ}
     (hM : ∀ x, f x ≤ M) :
@@ -314,7 +333,7 @@ theorem HasLDP.limsup_coe_mul_log_lintegral_exp_le (h : HasLDP l ε μ I)
       ⨆ x, ((f x : EReal) - I x) := by
   simpa using h.limsup_coe_mul_log_setLIntegral_exp_le hε hf hM isClosed_univ MeasurableSet.univ
 
-/-- **Varadhan's lemma** for bounded continuous functions: at an inverse speed tending to `0`, a
+/-- *Varadhan's lemma* for bounded continuous functions: at an inverse speed tending to $`0`, a
 large deviation principle implies the Laplace principle with the same rate (Dupuis–Ellis,
 Theorem 1.2.1; Dembo–Zeitouni, Theorem 4.3.1). -/
 theorem HasLDP.laplacePrinciple [OpensMeasurableSpace X] (h : HasLDP l ε μ I)
@@ -331,11 +350,12 @@ open Metric
 
 variable {ι X : Type*} {l : Filter ι} {ε : ι → ℝ≥0} {I : X → ℝ≥0∞}
 
-/-- **Lower bound from exponential moments.** On a completely regular space, at an inverse speed
-tending to `0`, suppose that the total masses have limsup rate below `⊤` and that
-`f x - I x ≤ liminf ε i * log ∫⁻ exp (f / ε i) dμ i` for every bounded continuous `f` and every
-point `x`. Then the lower bound of the large deviation principle holds on every open set `G`:
-`-(⨅ x ∈ G, I x) ≤ liminf ε i * log (μ i G)`. -/
+/-- *Lower bound from exponential moments.* On a completely regular space, at an inverse speed
+tending to $`0`, suppose that the total masses have limsup rate below $`\top` and that
+$`f(x) - I(x) \le \liminf \varepsilon(i) \cdot \log \int^- \exp(f / \varepsilon(i)) \, d\mu(i)` for
+every bounded continuous $`f` and every point $`x`. Then the lower bound of the large deviation
+principle holds on every open set {lean}`G`:
+$`-\inf_{x \in G} I(x) \le \liminf \varepsilon(i) \cdot \log \mu(i)(G)`. -/
 theorem le_liminf_coe_mul_log_measure_of_le_liminf_lintegral_exp [TopologicalSpace X]
     [CompletelyRegularSpace X] [MeasurableSpace X] {μ : ι → Measure X}
     (hε : Tendsto ε l (𝓝 0))
@@ -394,10 +414,11 @@ theorem le_liminf_coe_mul_log_measure_of_le_liminf_lintegral_exp [TopologicalSpa
       _ ≤ _ := ENNReal.liminf_coe_mul_log_add_le _ _ hε
   exact ((lt_max_iff.1 hlt).resolve_right herr.not_gt).le
 
-/-- **Lower bound from the Laplace principle.** On a completely regular space, at an inverse speed
-tending to `0`, the Laplace principle implies the lower bound of the large deviation principle on
-every open set `G`: `-(⨅ x ∈ G, I x) ≤ liminf ε i * log (μ i G)`. Neither total mass `1` nor a
-good rate function is needed, and the rate function need not be lower semicontinuous. -/
+/-- *Lower bound from the Laplace principle.* On a completely regular space, at an inverse speed
+tending to $`0`, the Laplace principle implies the lower bound of the large deviation principle on
+every open set {lean}`G`: $`-\inf_{x \in G} I(x) \le \liminf \varepsilon(i) \cdot \log \mu(i)(G)`.
+Neither total mass $`1` nor a good rate function is needed, and the rate function need not be lower
+semicontinuous. -/
 theorem LaplacePrinciple.le_liminf_coe_mul_log_measure [TopologicalSpace X]
     [CompletelyRegularSpace X] [MeasurableSpace X] {μ : ι → Measure X}
     (h : LaplacePrinciple l ε μ I) (hε : Tendsto ε l (𝓝 0)) {G : Set X} (hG : IsOpen G) :
@@ -412,10 +433,10 @@ theorem LaplacePrinciple.le_liminf_coe_mul_log_measure [TopologicalSpace X]
 
 variable [PseudoEMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : ι → Measure X}
 
-/-- **Upper bound from the Laplace principle.** On a pseudo-extended-metric space, for a good rate
+/-- *Upper bound from the Laplace principle.* On a pseudo-extended-metric space, for a good rate
 function, the Laplace principle implies the upper bound of the large deviation principle on every
-closed set `F`: `limsup ε i * log (μ i F) ≤ -(⨅ x ∈ F, I x)`. No condition on the inverse speed
-and no total mass `1` is needed. -/
+closed set {lean}`F`: $`\limsup \varepsilon(i) \cdot \log \mu(i)(F) \le -\inf_{x \in F} I(x)`. No
+condition on the inverse speed and no total mass $`1` is needed. -/
 theorem LaplacePrinciple.limsup_coe_mul_log_measure_le (h : LaplacePrinciple l ε μ I)
     (hI : IsGoodRateFunction I) {F : Set X} (hF : IsClosed F) :
     limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (μ i F)) l ≤
@@ -459,16 +480,16 @@ theorem LaplacePrinciple.limsup_coe_mul_log_measure_le (h : LaplacePrinciple l �
     exact TauCeti.EReal.coe_sub_coe_ennreal_le_of_coe_sub_toReal_le fun _ =>
       EReal.coe_le_coe_iff.2 ((sub_le_self _ ENNReal.toReal_nonneg).trans (min_le_left z 0))
 
-/-- **Converse of Varadhan's lemma.** On a pseudo-extended-metric space, at an inverse speed
-tending to `0`, the Laplace principle with a good rate function implies the large deviation
+/-- *Converse of Varadhan's lemma.* On a pseudo-extended-metric space, at an inverse speed
+tending to $`0`, the Laplace principle with a good rate function implies the large deviation
 principle with the same rate (Dupuis–Ellis, Theorem 1.2.3). -/
 theorem LaplacePrinciple.hasLDP (h : LaplacePrinciple l ε μ I) (hε : Tendsto ε l (𝓝 0))
     (hI : IsGoodRateFunction I) : HasLDP l ε μ I :=
   ⟨hI.lowerSemicontinuous, fun _ hG => h.le_liminf_coe_mul_log_measure hε hG,
     fun _ hF => h.limsup_coe_mul_log_measure_le hI hF⟩
 
-/-- **The Laplace principle is equivalent to the large deviation principle** for a good rate
-function, on a pseudo-extended-metric space and at an inverse speed tending to `0`
+/-- *The Laplace principle is equivalent to the large deviation principle* for a good rate
+function, on a pseudo-extended-metric space and at an inverse speed tending to $`0`
 (Dupuis–Ellis, Theorems 1.2.1 and 1.2.3). -/
 theorem laplacePrinciple_iff_hasLDP (hε : Tendsto ε l (𝓝 0)) (hI : IsGoodRateFunction I) :
     LaplacePrinciple l ε μ I ↔ HasLDP l ε μ I :=
@@ -480,11 +501,11 @@ section Moment
 
 variable {ι X : Type*} [MeasurableSpace X] {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X}
 
-/-- **The moment condition.** At an eventually positive inverse speed, if `φ` is eventually
-almost everywhere measurable and for some `γ > 1` the exponential moments of `γ * φ` have
-limsup rate `< ⊤`, then the exponential moments of `φ` restricted to `{M ≤ φ}` have limsup rate
-tending to `⊥` as `M → ∞`: this is the tail condition of Varadhan's lemma (Dembo–Zeitouni,
-(4.3.3)). -/
+/-- *The moment condition.* At an eventually positive inverse speed, if {lean}`φ` is eventually
+almost everywhere measurable and for some $`\gamma > 1` the exponential moments of
+$`\gamma \cdot \varphi` have limsup rate $`< \top`, then the exponential moments of {lean}`φ`
+restricted to $`\{M \le \varphi\}` have limsup rate tending to $`\bot` as $`M \to \infty`: this is
+the tail condition of Varadhan's lemma (Dembo–Zeitouni, (4.3.3)). -/
 theorem tendsto_limsup_log_setLIntegral_exp_of_moment (hε : ∀ᶠ i in l, 0 < ε i) {φ : X → ℝ}
     (hφ : ∀ᶠ i in l, AEMeasurable φ (μ i)) {γ : ℝ} (hγ : 1 < γ)
     (hmom : limsup (fun i => ((ε i : ℝ) : EReal) *
@@ -531,10 +552,13 @@ section Tail
 variable {ι X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X} {I : X → ℝ≥0∞}
 
-/-- **Upper bound of Varadhan's lemma under the tail condition.** Under a large deviation
-principle at an inverse speed tending to `0`, let `φ` be upper semicontinuous and satisfy the tail
-condition: the limsup rate of `∫⁻ x in {M ≤ φ}, exp (φ x / ε i) ∂μ i` tends to `⊥` as `M → ∞`.
-Then `limsup ε i * log ∫⁻ exp (φ / ε i) dμ i ≤ sup_x (φ x - I x)`. -/
+/-- *Upper bound of Varadhan's lemma under the tail condition.* Under a large deviation principle at
+an inverse speed tending to $`0`, let {lean}`φ` be upper semicontinuous and satisfy the tail
+condition: the limsup rate of
+$`\int^-_{\{M \le \varphi\}} \exp(\varphi(x) / \varepsilon(i)) \, d\mu(i)` tends to $`\bot` as
+$`M \to \infty`. Then
+$`\limsup \varepsilon(i) \cdot \log \int^- \exp(\varphi / \varepsilon(i)) \, d\mu(i) \le \sup_x (\varphi(x) - I(x))`.
+-/
 theorem HasLDP.limsup_coe_mul_log_lintegral_exp_le_of_tail (h : HasLDP l ε μ I)
     (hε : Tendsto ε l (𝓝 0)) {φ : X → ℝ} (hφ : UpperSemicontinuous φ)
     (htail : Tendsto (fun M : ℝ => limsup (fun i => ((ε i : ℝ) : EReal) *
@@ -567,10 +591,12 @@ theorem HasLDP.limsup_coe_mul_log_lintegral_exp_le_of_tail (h : HasLDP l ε μ I
   -- Letting `M → ∞`, the bounds `max S (T M)` tend to `max S ⊥ = S`.
   simpa using ge_of_tendsto' (tendsto_const_nhds.max htail) hM
 
-/-- **Varadhan's lemma, tail form.** Under a large deviation principle at an inverse speed tending
-to `0`, every continuous `φ` satisfying the tail condition (the limsup rate of
-`∫⁻ x in {M ≤ φ}, exp (φ x / ε i) ∂μ i` tends to `⊥` as `M → ∞`) has
-`ε i * log ∫⁻ exp (φ / ε i) dμ i → sup_x (φ x - I x)` (Dembo–Zeitouni, Theorem 4.3.1). -/
+/-- *Varadhan's lemma, tail form.* Under a large deviation principle at an inverse speed tending to
+$`0`, every continuous {lean}`φ` satisfying the tail condition (the limsup rate of
+$`\int^-_{\{M \le \varphi\}} \exp(\varphi(x) / \varepsilon(i)) \, d\mu(i)` tends to $`\bot` as
+$`M \to \infty`) has
+$`\varepsilon(i) \cdot \log \int^- \exp(\varphi / \varepsilon(i)) \, d\mu(i) \to \sup_x (\varphi(x) - I(x))`
+(Dembo–Zeitouni, Theorem 4.3.1). -/
 theorem HasLDP.tendsto_coe_mul_log_lintegral_exp (h : HasLDP l ε μ I) (hε : Tendsto ε l (𝓝 0))
     {φ : X → ℝ} (hφ : Continuous φ)
     (htail : Tendsto (fun M : ℝ => limsup (fun i => ((ε i : ℝ) : EReal) *
@@ -582,10 +608,12 @@ theorem HasLDP.tendsto_coe_mul_log_lintegral_exp (h : HasLDP l ε μ I) (hε : T
   tendsto_of_le_liminf_of_limsup_le (h.le_liminf_coe_mul_log_lintegral_exp hφ.lowerSemicontinuous)
     (h.limsup_coe_mul_log_lintegral_exp_le_of_tail hε hφ.upperSemicontinuous htail)
 
-/-- **Varadhan's lemma under the moment condition.** Under a large deviation principle at an
-inverse speed tending to `0`, if `φ` is continuous and for some `γ > 1` the exponential moments of
-`γ * φ` have limsup rate `< ⊤`, then `ε i * log ∫⁻ exp (φ / ε i) dμ i → sup_x (φ x - I x)`
-(Dembo–Zeitouni, Theorem 4.3.1 with (4.3.3)). -/
+/-- *Varadhan's lemma under the moment condition.* Under a large deviation principle at an inverse
+speed tending to $`0`, if {lean}`φ` is continuous and for some $`\gamma > 1` the exponential moments
+of $`\gamma \cdot \varphi` have limsup rate $`< \top`, then
+$`\varepsilon(i) \cdot \log \int^- \exp(\varphi / \varepsilon(i)) \, d\mu(i) \to \sup_x (\varphi(x) - I(x))`
+(Dembo–Zeitouni, Theorem 4.3.1 with (4.3.3)).
+-/
 theorem HasLDP.tendsto_coe_mul_log_lintegral_exp_of_moment (h : HasLDP l ε μ I)
     (hε : Tendsto ε l (𝓝 0)) {φ : X → ℝ} (hφ : Continuous φ) {γ : ℝ} (hγ : 1 < γ)
     (hmom : limsup (fun i => ((ε i : ℝ) : EReal) *

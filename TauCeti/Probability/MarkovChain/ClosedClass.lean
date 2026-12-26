@@ -12,6 +12,9 @@ public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.MarkovChain.Recurrence
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.Probability.Process.HittingTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrance into closed communicating classes and restriction of path laws
@@ -26,21 +29,22 @@ The structural accessibility theorem for finite kernels and the finite-state hit
 theorem supply entrance. Reachability along almost every chain path then supplies
 permanence in the entered class; no stopping-time or conditional-law choice is needed.
 
-Restricting a Markov kernel to a measurable closed set preserves the entire trajectory law
-under the inclusion of paths, not just its finite-time transition probabilities. In particular,
-entrance and positive-return times have the same laws and the same extended nonnegative means
-(`Kernel.meanReturnTime_subtype`). Recurrence and transience are therefore unchanged by
-restriction, without requiring measurable singletons.
+Restricting a Markov kernel to a measurable closed set preserves the entire trajectory law under the
+inclusion of paths, not just its finite-time transition probabilities. In particular, entrance and
+positive-return times have the same laws and the same extended nonnegative means
+({forward (full := ProbabilityTheory.Kernel.meanReturnTime_subtype)}`Kernel.meanReturnTime_subtype`).
+Recurrence and transience are therefore unchanged by restriction, without requiring measurable
+singletons.
 
-These identities allow results for chains on a finite closed communicating class to be used
-in an ambient, possibly infinite state space. The initial law may be any measure on the
-subtype. No countability, measurable singletons, or topology on the state space are needed for
-subtype restriction. The Markov instance for the restricted kernel is equivalent to closedness by
-`Kernel.isMarkovKernel_subtype_iff_isClosedSet`.
+These identities allow results for chains on a finite closed communicating class to be used in an
+ambient, possibly infinite state space. The initial law may be any measure on the subtype. No
+countability, measurable singletons, or topology on the state space are needed for subtype
+restriction. The Markov instance for the restricted kernel is equivalent to closedness by
+{name (full := ProbabilityTheory.Kernel.isMarkovKernel_subtype_iff_isClosedSet)}`Kernel.isMarkovKernel_subtype_iff_isClosedSet`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.2–1.3 and 1.5.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.2–1.3 and 1.5.
 -/
 
 public section
@@ -156,8 +160,8 @@ theorem ae_forall_mem_markovChainLaw_map_subtype (ν : Measure s) :
       (ae_of_all _ fun ω n => (ω n).property)
 
 /-- Entrance-time laws are preserved by restriction to a closed set. The target is pulled
-back along inclusion; the lower index `m` may be zero (entrance) or one (positive return).
-Nonentrance retains its value `⊤`. -/
+back along inclusion; the lower index {lean}`m` may be zero (entrance) or one (positive return).
+Nonentrance retains its value {lean}`(⊤ : ℕ∞)`. -/
 theorem map_hittingAfter_markovChainLaw_subtype (ν : Measure s)
     {t : Set S} (ht : MeasurableSet t) (m : ℕ) :
     (markovChainLaw ν (κ.subtype hs)).map
@@ -172,8 +176,9 @@ theorem map_hittingAfter_markovChainLaw_subtype (ν : Measure s)
   -- Both hitting times use exactly the same set of indices, by target preimage membership.
   congr 1
 
-/-- Extended mean entrance times are preserved by restriction. In particular `m = 1` and
-`t = {x.val}` compare positive-return means at `x`; nonreturn contributes infinite mean. -/
+/-- Extended mean entrance times are preserved by restriction. In particular $`m = 1` and
+$`t = \{\operatorname{val}(x)\}` compare positive-return means at $`x`; nonreturn contributes
+infinite mean. -/
 theorem lintegral_hittingAfter_markovChainLaw_subtype (ν : Measure s)
     {t : Set S} (ht : MeasurableSet t) (m : ℕ) :
     (∫⁻ ω, (Function.hittingAfter ω (Subtype.val ⁻¹' t) m).recTopCoe ⊤

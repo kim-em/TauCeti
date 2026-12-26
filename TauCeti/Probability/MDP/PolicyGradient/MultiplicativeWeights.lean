@@ -9,32 +9,40 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.Analysis.Convex.StdSimplex.ProbabilitySimplex
 public import TauCeti.Probability.MDP.PolicyGradient.Value
 import TauCeti.Analysis.MeanInequalities.LogSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative-weights step of a finite discounted Markov decision process
 
-For a discount `γ`, a step size `η` and a weight table `π`, the *multiplicative-weights step*
-reweights each row of `π` by the exponential of the scaled advantage of `π` and normalizes it:
+For a discount $`\gamma`, a step size $`\eta` and a weight table $`\pi`, the _multiplicative-weights
+step_ reweights each row of $`\pi` by the exponential of the scaled advantage of $`\pi` and
+normalizes it:
 
-`π' s a = π s a * exp (η * A^π s a / (1 - γ)) / Z s`, where
-`Z s = ∑ b, π s b * exp (η * A^π s b / (1 - γ))`.
+$`\pi'(s, a) = \pi(s, a) \cdot \exp(\eta \cdot A^\pi(s, a) / (1 - \gamma)) / Z(s)`, where
+$`Z(s) = \sum_b \pi(s, b) \cdot \exp(\eta \cdot A^\pi(s, b) / (1 - \gamma))`.
 
 ## Main definitions
 
-* `MDP.mwStep γ η π`: the multiplicative-weights step `π'`.
+* {forward (full := TauCeti.MDP.mwStep)}`MDP.mwStep` $`\gamma`, $`\eta`, $`\pi`: the
+  multiplicative-weights step $`\pi'`.
 
 ## Main statements
 
-* `MDP.isChannel_mwStep`: the multiplicative-weights step of a policy is a policy.
-* `MDP.log_sum_mul_exp_advantage_nonneg`: at a policy and for `γ < 1`, `0 ≤ log Z s` at every
-  state `s` and for every step size `η`.
-* `MDP.div_mul_log_le_policyValue_mwStep_sub_policyValue`: the **improvement lemma**: at a
-  policy, for `γ < 1` and `0 ≤ η`, `(1 - γ) / η * log Z s ≤ V^{π'} s - V^π s` at every state `s`.
+* {forward (full := TauCeti.MDP.isChannel_mwStep)}`MDP.isChannel_mwStep`: the multiplicative-weights
+  step of a policy is a policy.
+* {forward (full := TauCeti.MDP.log_sum_mul_exp_advantage_nonneg)}`MDP.log_sum_mul_exp_advantage_nonneg`:
+  at a policy and for $`\gamma < 1`, $`0 \le \log Z s` at every state $`s` and for every step size
+  $`\eta`.
+* {forward (full := TauCeti.MDP.div_mul_log_le_policyValue_mwStep_sub_policyValue)}`MDP.div_mul_log_le_policyValue_mwStep_sub_policyValue`:
+  the *improvement lemma*: at a policy, for $`\gamma < 1` and $`0 \le \eta`,
+  $`(1 - \gamma) / \eta \cdot \log Z(s) \le V^{\pi'}(s) - V^\pi(s)` at every state $`s`.
 
 ## References
 
 * A. Agarwal, S. M. Kakade, J. D. Lee and G. Mahajan, *On the theory of policy gradient methods:
-  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. **22** (2021), no. 98,
+  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. *22* (2021), no. 98,
   Lemma 17.
 -/
 
@@ -49,8 +57,10 @@ namespace TauCeti.MDP
 
 variable {S A : Type*} [Fintype A] [Fintype S] [DecidableEq S] (M : MDP S A)
 
-/-- The multiplicative-weights step `π' s a = π s a * exp (η * A^π s a / (1 - γ)) / Z s` of a
-weight table `π`, with the normalizer `Z s = ∑ b, π s b * exp (η * A^π s b / (1 - γ))`. -/
+/-- The multiplicative-weights step
+$`\pi'(s, a) = \pi(s, a) \cdot \exp(\eta \cdot A^\pi(s, a) / (1 - \gamma)) / Z(s)` of a weight table
+{lean}`π`, with the normalizer
+$`Z(s) = \sum_b \pi(s, b) \cdot \exp(\eta \cdot A^\pi(s, b) / (1 - \gamma))`. -/
 def mwStep (γ : ℝ≥0) (η : ℝ) (π : S → A → ℝ) : S → A → ℝ :=
   fun s ↦ normalizeWeights fun a ↦ π s a * Real.exp (η * M.advantage γ π s a / (1 - γ))
 
@@ -67,8 +77,8 @@ theorem mwStep_apply (γ : ℝ≥0) (η : ℝ) (π : S → A → ℝ) (s : S) (a
       ∑ b, π s b * Real.exp (η * M.advantage γ π s b / (1 - γ)) := by
   rw [mwStep_def, normalizeWeights_apply]
 
-/-- The `q s`-mean of the scaled advantage `η * A^π s a / (1 - γ)` is `η / (1 - γ)` times the
-`q s`-mean of the advantage. -/
+/-- The {lean}`q s`-mean of the scaled advantage $`\eta \cdot A^\pi(s, a) / (1 - \gamma)` is
+$`\eta / (1 - \gamma)` times the {lean}`q s`-mean of the advantage. -/
 private theorem sum_mul_mul_advantage_div (q π : S → A → ℝ) (γ : ℝ≥0) (η : ℝ) (s : S) :
     ∑ a, q s a * (η * M.advantage γ π s a / (1 - γ)) =
       η / (1 - γ) * ∑ a, q s a * M.advantage γ π s a := by
@@ -83,14 +93,14 @@ theorem isChannel_mwStep (hπ : IsChannel π) (γ : ℝ≥0) (η : ℝ) : IsChan
     normalizeWeights_mem_simplex (fun a ↦ mul_nonneg (hπ.nonneg s a) (Real.exp_pos _).le)
       (sum_mul_exp_pos (hπ.nonneg s) (by rw [hπ.sum_eq_one]; exact one_ne_zero) _).ne'
 
-/-- With the step size `0`, the multiplicative-weights step does not change a weight table whose
-rows sum to `1`. -/
+/-- With the step size $`0`, the multiplicative-weights step does not change a weight table whose
+rows sum to $`1`. -/
 theorem mwStep_zero (hπ : ∀ s, ∑ a, π s a = 1) (γ : ℝ≥0) : M.mwStep γ 0 π = π := by
   ext s a
   simp [hπ s]
 
-/-- At a policy and for `γ < 1`, the normalizer `Z s` of the multiplicative-weights step satisfies
-`0 ≤ log Z s` for every step size `η`. -/
+/-- At a policy and for $`\gamma < 1`, the normalizer $`Z(s)` of the multiplicative-weights step
+satisfies $`0 \le \log Z s` for every step size {lean}`η`. -/
 theorem log_sum_mul_exp_advantage_nonneg (hγ : γ < 1) (hπ : IsChannel π) (η : ℝ) (s : S) :
     0 ≤ Real.log (∑ a, π s a * Real.exp (η * M.advantage γ π s a / (1 - γ))) := by
   -- Jensen: `log Z s` is at least the `π s`-mean of the scaled advantage, which is `0`.
@@ -98,8 +108,8 @@ theorem log_sum_mul_exp_advantage_nonneg (hγ : γ < 1) (hπ : IsChannel π) (η
     fun a ↦ η * M.advantage γ π s a / (1 - γ)
   rwa [sum_mul_mul_advantage_div, sum_mul_advantage_eq_zero hγ hπ, mul_zero] at h
 
-/-- At a policy, `log Z s` is at most `η / (1 - γ)` times the mean of the advantage of `π` under
-the multiplicative-weights step. -/
+/-- At a policy, $`\log(Z, s)` is at most $`\eta / (1 - \gamma)` times the mean of the advantage of
+{lean}`π` under the multiplicative-weights step. -/
 theorem log_sum_mul_exp_advantage_le_mul_sum_mwStep_mul (hπ : IsChannel π) (η : ℝ) (s : S) :
     Real.log (∑ a, π s a * Real.exp (η * M.advantage γ π s a / (1 - γ))) ≤
       η / (1 - γ) * ∑ a, M.mwStep γ η π s a * M.advantage γ π s a := by
@@ -107,9 +117,10 @@ theorem log_sum_mul_exp_advantage_le_mul_sum_mwStep_mul (hπ : IsChannel π) (η
   rw [← sum_mul_mul_advantage_div, mwStep_def]
   exact log_sum_mul_exp_le_sum_normalizeWeights_mul (hπ.mem_simplex s) _
 
-/-- The **improvement lemma** of the multiplicative-weights step: at a policy, for `γ < 1` and a
-step size `0 ≤ η`, the step improves the value at every state `s` by at least
-`(1 - γ) / η * log Z s`, which is nonnegative by `MDP.log_sum_mul_exp_advantage_nonneg`. -/
+/-- The *improvement lemma* of the multiplicative-weights step: at a policy, for $`\gamma < 1` and a
+step size $`0 \le \eta`, the step improves the value at every state {lean}`s` by at least
+$`(1 - \gamma) / \eta \cdot \log(Z, s)`, which is nonnegative by
+{name}`MDP.log_sum_mul_exp_advantage_nonneg`. -/
 theorem div_mul_log_le_policyValue_mwStep_sub_policyValue (hγ : γ < 1) {η : ℝ} (hη : 0 ≤ η)
     (hπ : IsChannel π) (s : S) :
     (1 - γ) / η * Real.log (∑ a, π s a * Real.exp (η * M.advantage γ π s a / (1 - γ))) ≤

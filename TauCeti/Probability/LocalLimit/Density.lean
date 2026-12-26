@@ -21,54 +21,62 @@ import TauCeti.Probability.CentralLimitTheorem.CharFun
 import TauCeti.Probability.Distributions.Gaussian.CharFun
 import TauCeti.Probability.LocalLimit.Analytic
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gnedenko's local limit theorem for densities
 
-Let `X 0, X 1, ...` be independent identically distributed real random variables with mean `m` and
-variance `σ²`, let `φ` be the characteristic function of `X 0`, and let
-`Zₙ = (X 0 + ... + X (n - 1) - n m) / √n`. Assume the smoothing condition: some power `|φ|^ν` is
-integrable. Then for `n ≥ ν` the law of `Zₙ` has the continuous density
-`MeasureTheory.Measure.charFunDensity`, and these densities converge to the normal density with
-mean `0` and variance `σ²` uniformly on `ℝ`. No moment is assumed: if `X 0` is not square
-integrable, then `σ² = 0` by Mathlib's convention, the normal density with variance `0` is the
-zero function, and the densities of `Zₙ` converge to `0` uniformly.
+Let $`X(0), X(1), \ldots` be independent identically distributed real random variables with mean
+$`m` and variance $`\sigma^2`, let $`\varphi` be the characteristic function of $`X(0)`, and let
+$`Z_n = (X(0) + \cdots + X(n - 1) - n m) / \sqrt{n}`. Assume the smoothing condition: some power
+$`|\varphi|^{\nu}` is integrable. Then for $`n \ge \nu` the law of $`Z_n` has the continuous density
+{name}`MeasureTheory.Measure.charFunDensity`, and these densities converge to the normal density
+with mean $`0` and variance $`\sigma^2` uniformly on $`\mathbb{R}`. No moment is assumed: if $`X(0)`
+is not square integrable, then $`\sigma^2 = 0` by Mathlib's convention, the normal density with
+variance $`0` is the zero function, and the densities of $`Z_n` converge to $`0` uniformly.
 
 ## Proof
 
-The characteristic function of `Zₙ` is `χ(t / √n)ⁿ`, with `χ` that of `X 0 - m`, and
-`‖χ‖ = ‖φ‖`. For `n ≥ ν` its modulus is at most `‖φ(t / √n)‖^ν`, which is integrable, so the
-inversion theorem gives the density. The law of `Z_ν` is then absolutely continuous, so its
-characteristic function `χ(t / √ν)^ν` satisfies Cramér's condition, and so does `χ`: for every
-`δ > 0` there is `η < 1` with `‖χ v‖ ≤ η` on `δ ≤ |v|`.
+The characteristic function of $`Z_n` is $`\chi(t / \sqrt{n})^n`, with $`\chi` that of $`X(0) - m`,
+and $`\|\chi\| = \|\varphi\|`. For $`n \ge \nu` its modulus is at most
+$`\|\varphi(t / \sqrt{n})\|^{\nu}`, which is integrable, so the inversion theorem gives the density.
+The law of $`Z_{\nu}` is then absolutely continuous, so its characteristic function
+$`\chi(t / \sqrt{\nu})^{\nu}` satisfies Cramér's condition, and so does $`\chi`: for every
+$`\delta > 0` there is $`\eta < 1` with $`\|\chi v\| \le \eta` on $`\delta \le |v|`.
 
-With a finite second moment, `σ² > 0`, since a law with `‖χ‖ < 1` away from `0` is not a point
-mass. The distance between the density of `Zₙ` and the normal density is at most
-`(2π)⁻¹ ∫ ‖χ(u / √n)ⁿ - exp (-σ² u² / 2)‖ du`. This integrand is at most
-`‖1_{|u| ≤ δ√n} χ(u / √n)ⁿ - exp (-σ² u² / 2)‖ + η^(n - ν) ‖χ(u / √n)‖^ν`. Dominated convergence
-applies to the first term, which also contains the Gaussian tail outside the window. The second
-term is the majorant of the characteristic function outside the window, and its integral over the
-whole line is `√n η^(n - ν) ∫ ‖χ‖^ν → 0`.
+With a finite second moment, $`\sigma^2 > 0`, since a law with $`\|\chi\| < 1` away from $`0` is not
+a point mass. The distance between the density of $`Z_n` and the normal density is at most
+$`(2\pi)^{-1} \int \|\chi(u / \sqrt{n})^n - \exp(-\sigma^2 u^2 / 2)\| \, du`. This integrand is at
+most
+$`\|1_{|u| \le \delta\sqrt{n}} \chi(u / \sqrt{n})^n - \exp (-\sigma^2 u^2 / 2)\| + \eta^{n - \nu} \|\chi(u / \sqrt{n})\|^{\nu}`.
+Dominated convergence applies to the first term, which also contains the Gaussian tail outside the
+window. The second term is the majorant of the characteristic function outside the window, and its
+integral over the whole line is $`\sqrt{n}\, \eta^{n - \nu} \int \|\chi\|^{\nu} \to 0`.
 
-With an infinite second moment the density of `Zₙ` is at most `(2π)⁻¹ √n ∫ ‖χ‖ⁿ`. Near `0`,
-`‖χ(v)‖² ≤ 1 - M v²` for every `M`, which bounds the part of the integral over
-`|v| ≤ δ` by `√(2π / (n M)) + 2 δ ηⁿ`; the rest is at most `η^(n - ν) ∫ ‖χ‖^ν`.
+With an infinite second moment the density of $`Z_n` is at most
+$`(2\pi)^{-1} \sqrt{n} \int \|\chi\|^n`. Near $`0`, $`\|\chi(v)\|^2 \le 1 - M v^2` for every $`M`,
+which bounds the part of the integral over $`|v| \le \delta` by
+$`\sqrt{2\pi / (n M)} + 2 \delta \eta^n`; the rest is at most $`\eta^{n - \nu} \int \|\chi\|^{\nu}`.
 
 ## Main results
 
-* `TauCeti.Probability.localLimit_density`: Gnedenko's local limit theorem for densities.
-* `TauCeti.Probability.charFun_map_inv_sqrt_mul_sum_sub`: the characteristic function of
-  `(Sₙ - n m) / √n` is `χ(t / √n)ⁿ`.
-* `TauCeti.Probability.localLimit_density_eq_withDensity`: for `n ≥ ν` the law of
-  `(Sₙ - n m) / √n` is `volume.withDensity` of its inversion density, for every centre `m`.
-* `TauCeti.Probability.localLimit_density_of_not_memLp`: with an infinite second moment, the
-  densities of `(Sₙ - n m) / √n` tend to `0` uniformly, for every centre `m`.
+* {forward}`TauCeti.Probability.localLimit_density`: Gnedenko's local limit theorem for densities.
+* {forward}`TauCeti.Probability.charFun_map_inv_sqrt_mul_sum_sub`: the characteristic function of
+  $`(S_n - n m) / \sqrt{n}` is $`\chi(t / \sqrt{n})^n`.
+* {forward}`TauCeti.Probability.localLimit_density_eq_withDensity`: for $`n \ge \nu` the law of
+  $`(S_n - n m) / \sqrt{n}` is
+  {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).withDensity` of its inversion density,
+  for every centre $`m`.
+* {forward}`TauCeti.Probability.localLimit_density_of_not_memLp`: with an infinite second moment,
+  the densities of $`(S_n - n m) / \sqrt{n}` tend to $`0` uniformly, for every centre $`m`.
 
 ## References
 
 * Sergey G. Bobkov and Arnaud Marsiglietti, *Asymptotic behavior of Rényi entropy in the central
   limit theorem* (extended version), arXiv:1802.10212v1 (2018): §2, display (2.1) and the paragraph
-  after it, p. 4, for the statement with a finite second moment, mean `0` and variance `1`.
+  after it, p. 4, for the statement with a finite second moment, mean $`0` and variance $`1`.
 * B. V. Gnedenko and A. N. Kolmogorov, *Limit Distributions for Sums of Independent Random
   Variables* (1954).
 -/
@@ -84,9 +92,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-! ### Characteristic functions of the normalized sums -/
 
-/-- The characteristic function of `(√n)⁻¹ (X 0 + ... + X (n - 1) - n m)`, for independent
-identically distributed `X i` and any `m`, is `χ(t / √n)ⁿ`, where `χ` is the characteristic
-function of `X 0 - m`. -/
+/-- The characteristic function of $`(\sqrt{n})^{-1} (X(0) + \cdots + X(n - 1) - n m)`, for
+independent identically distributed $`X(i)` and any {lean}`m`, is $`\chi(t / \sqrt{n})^n`, where
+$`\chi` is the characteristic function of $`X(0) - m`. -/
 theorem charFun_map_inv_sqrt_mul_sum_sub {X : ℕ → Ω → ℝ} (hindep : iIndepFun X P)
     (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (m : ℝ) (n : ℕ) (t : ℝ) :
     charFun (P.map fun ω ↦ (√(n : ℝ))⁻¹ * (∑ i ∈ Finset.range n, X i ω - n * m)) t =
@@ -97,8 +105,9 @@ theorem charFun_map_inv_sqrt_mul_sum_sub {X : ℕ → Ω → ℝ} (hindep : iInd
   simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at h
   rwa [div_eq_inv_mul]
 
-/-- The characteristic function `χ` of `X - m` is continuous with `‖χ‖ ≤ 1`, and `‖χ‖^ν` is
-integrable when `‖φ‖^ν` is, for the characteristic function `φ` of `X`. -/
+/-- The characteristic function $`\chi` of $`X - m` is continuous with $`\|\chi\| \le 1`, and
+$`\|\chi\|^{\nu}` is integrable when $`\|\varphi\|^{\nu}` is, for the characteristic function
+$`\varphi` of {lean}`X`. -/
 private theorem charFun_map_sub_const_props [IsProbabilityMeasure P] {X : Ω → ℝ}
     {ν : ℕ} (hν : Integrable fun t ↦ ‖charFun (P.map X) t‖ ^ ν) (m : ℝ) :
     Continuous (charFun (P.map fun ω ↦ X ω - m)) ∧
@@ -108,10 +117,11 @@ private theorem charFun_map_sub_const_props [IsProbabilityMeasure P] {X : Ω →
     fun t ↦ (Measure.norm_charFun_map_sub_const P X m t).trans_le (norm_charFun_le_one t),
     hν.congr (.of_forall fun t ↦ by simp only [Measure.norm_charFun_map_sub_const])⟩
 
-/-- **Existence of the densities.** Let `X 0, X 1, ...` be independent identically distributed and
-real, and let `|φ|^ν` be integrable for the characteristic function `φ` of `X 0`. Then for every
-`m` and every `n ≥ ν` the law of `(√n)⁻¹ (X 0 + ... + X (n - 1) - n m)` is `volume.withDensity` of
-its inversion density `charFunDensity`. -/
+/-- *Existence of the densities.* Let $`X(0), X(1), \ldots` be independent identically distributed
+and real, and let $`|\varphi|^{\nu}` be integrable for the characteristic function $`\varphi` of
+{lean}`X 0`. Then for every {lean}`m` and every $`n \ge \nu` the law of
+$`(\sqrt{n})^{-1} (X(0) + \cdots + X(n - 1) - n m)` is {lean}`(volume : Measure ℝ).withDensity` of
+its inversion density {name (full := MeasureTheory.Measure.charFunDensity)}`charFunDensity`. -/
 theorem localLimit_density_eq_withDensity (X : ℕ → Ω → ℝ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {ν : ℕ}
     (hν : Integrable fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν) (m : ℝ) {n : ℕ} (hn : ν ≤ n) :
@@ -124,9 +134,9 @@ theorem localLimit_density_eq_withDensity (X : ℕ → Ω → ℝ)
   rw [funext (charFun_map_inv_sqrt_mul_sum_sub hindep hident m n)]
   exact integrable_pow_comp_div_sqrt hc.measurable h1 hint hn
 
-/-- **Cramér's condition for the centred summand.** Under the smoothing condition, for every
-`δ > 0` there is `0 < η < 1` with `‖χ v‖ ≤ η` on `δ ≤ |v|`, where `χ` is the characteristic
-function of `X 0 - m`. -/
+/-- *Cramér's condition for the centred summand.* Under the smoothing condition, for every
+$`\delta > 0` there is $`0 < \eta < 1` with $`\|\chi v\| \le \eta` on $`\delta \le |v|`, where
+$`\chi` is the characteristic function of $`X(0) - m`. -/
 private theorem exists_forall_norm_charFun_sub_le {X : ℕ → Ω → ℝ}
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {ν : ℕ}
     (hν : Integrable fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν) (m : ℝ) {δ : ℝ} (hδ : 0 < δ) :
@@ -156,7 +166,7 @@ private theorem exists_forall_norm_charFun_sub_le {X : ℕ → Ω → ℝ}
         (Real.pow_rpow_inv_natCast (norm_nonneg _) hν0.ne').symm
     _ ≤ η₁ ^ ((ν : ℝ)⁻¹) := Real.rpow_le_rpow (by positivity) h1 (by positivity)
 
-/-- Under the smoothing condition the law of `X 0` is not a lattice law. -/
+/-- Under the smoothing condition the law of {lean}`X 0` is not a lattice law. -/
 private theorem not_isLatticeLaw_map {X : ℕ → Ω → ℝ}
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {ν : ℕ}
     (hν : Integrable fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν) :
@@ -169,8 +179,9 @@ private theorem not_isLatticeLaw_map {X : ℕ → Ω → ℝ}
   rw [Measure.norm_charFun_map_sub_const, h1] at h
   linarith
 
-/-- The inversion density of `(√n)⁻¹ (X 0 + ... + X (n - 1) - n m)` is at most `(2π)⁻¹ √n ∫ ‖χ‖ⁿ`,
-where `χ` is the characteristic function of `X 0 - m`. -/
+/-- The inversion density of $`(\sqrt{n})^{-1} (X(0) + \cdots + X(n - 1) - n m)` is at most
+$`(2\pi)^{-1} \sqrt{n} \int \|\chi\|^n`, where $`\chi` is the characteristic function of
+$`X(0) - m`. -/
 private theorem charFunDensity_map_le {X : ℕ → Ω → ℝ} (hindep : iIndepFun X P)
     (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (m : ℝ) {n : ℕ} (hn : n ≠ 0) (x : ℝ) :
     Measure.charFunDensity
@@ -184,11 +195,13 @@ private theorem charFunDensity_map_le {X : ℕ → Ω → ℝ} (hindep : iIndepF
 
 /-! ### The local limit theorem -/
 
-/-- **Gnedenko's local limit theorem for densities with a finite variance.** Let `X 0, X 1, ...` be
-independent, identically distributed, real and square integrable, with mean `m` and variance
-`σ²`, and let `|φ|^ν` be integrable for the characteristic function `φ` of `X 0`. Then the
-inversion densities of the laws of `(X 0 + ... + X (n - 1) - n m) / √n` converge to the normal
-density with mean `0` and variance `σ²` uniformly on `ℝ`. -/
+/-- *Gnedenko's local limit theorem for densities with a finite variance.* Let $`X(0), X(1), \ldots`
+be independent, identically distributed, real and square integrable, with mean $`m` and variance
+$`\sigma^2`, and let $`|\varphi|^{\nu}` be integrable for the characteristic function $`\varphi` of
+{lean}`X 0`. Then the inversion densities of the laws of
+$`(X(0) + \cdots + X(n - 1) - n m) / \sqrt{n}` converge to the normal density with mean $`0` and
+variance $`\sigma^2` uniformly on $`\mathbb{R}`.
+-/
 private theorem localLimit_density_of_memLp (X : ℕ → Ω → ℝ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {ν : ℕ}
     (hν : Integrable fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν) (hX : MemLp (X 0) 2 P) :
@@ -239,11 +252,11 @@ private theorem localLimit_density_of_memLp (X : ℕ → Ω → ℝ)
     exact integrable_pow_comp_div_sqrt hχc.measurable hχ1 hνχ hνn
   · simpa only [hχn] using hn
 
-/-- **Gnedenko's local limit theorem for densities with an infinite second moment.** Let
-`X 0, X 1, ...` be independent, identically distributed, real and not square integrable, and let
-`|φ|^ν` be integrable for the characteristic function `φ` of `X 0`. Then for every `m` the
-inversion densities of the laws of `(X 0 + ... + X (n - 1) - n m) / √n` converge to `0` uniformly
-on `ℝ`. -/
+/-- *Gnedenko's local limit theorem for densities with an infinite second moment.* Let
+$`X(0), X(1), \ldots` be independent, identically distributed, real and not square integrable, and
+let $`|\varphi|^{\nu}` be integrable for the characteristic function $`\varphi` of {lean}`X 0`. Then
+for every {lean}`m` the inversion densities of the laws of
+$`(X(0) + \cdots + X(n - 1) - n m) / \sqrt{n}` converge to $`0` uniformly on $`\mathbb{R}`. -/
 theorem localLimit_density_of_not_memLp (X : ℕ → Ω → ℝ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) {ν : ℕ}
     (hν : Integrable fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν) (hX : ¬MemLp (X 0) 2 P) (m : ℝ) :
@@ -293,13 +306,14 @@ theorem localLimit_density_of_not_memLp (X : ℕ → Ω → ℝ)
         rw [inv_two_pi_mul_sqrt_mul_sqrt_eq hε hn0]
         linarith
 
-/-- **Gnedenko's local limit theorem for densities.** Let `X 0, X 1, ...` be independent,
-identically distributed and real, with mean `m` and variance `σ²`, and let `|φ|^ν` be integrable
-for the characteristic function `φ` of `X 0`. Then for `n ≥ ν` the law of
-`Zₙ = (X 0 + ... + X (n - 1) - n m) / √n` has the continuous density `charFunDensity`, and these
-densities converge to the normal density with mean `0` and variance `σ²` uniformly on `ℝ`. No
-moment is assumed: if `X 0` is not square integrable, then `σ² = 0` by Mathlib's convention and
-the densities converge to `0` uniformly. -/
+/-- *Gnedenko's local limit theorem for densities.* Let $`X(0), X(1), \ldots` be independent,
+identically distributed and real, with mean $`m` and variance $`\sigma^2`, and let
+$`|\varphi|^{\nu}` be integrable for the characteristic function $`\varphi` of {lean}`X 0`. Then for
+$`n \ge \nu` the law of $`Z_n = (X(0) + \cdots + X(n - 1) - n m) / \sqrt{n}` has the continuous
+density {name (full := MeasureTheory.Measure.charFunDensity)}`charFunDensity`, and these densities
+converge to the normal density with mean $`0` and variance $`\sigma^2` uniformly on $`\mathbb{R}`.
+No moment is assumed: if {lean}`X 0` is not square integrable, then $`\sigma^2 = 0` by Mathlib's
+convention and the densities converge to $`0` uniformly. -/
 theorem localLimit_density (X : ℕ → Ω → ℝ) (hindep : iIndepFun X P)
     (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (ν : ℕ)
     (hν : Integrable (fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν)) :

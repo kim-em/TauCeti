@@ -12,49 +12,55 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopped and started martingales on a cover
 
-Let `f` be a martingale on a cover (`TauCeti.MartingaleOnCover`), indexed by a countable linear
-order, and let `τ` be a stopping time with values in `WithTop ι`.
+Let $`f` be a martingale on a cover ({name}`TauCeti.MartingaleOnCover`), indexed by a countable
+linear order, and let $`\tau` be a stopping time with values in {forward_lean}`WithTop ι`.
 
-On a discrete time order (`SuccOrder` and `IsSuccArchimedean`, as for `ℕ` and `ℤ`), the stopped
-process `f^τ` is again a martingale on a cover (`TauCeti.MartingaleOnCover.stoppedProcess`). Its
-increment from `i` to `Order.succ i` is the increment of `f` on the event `{i < τ}`
-(`MeasureTheory.stoppedProcess_succ_sub_stoppedProcess`), and this event belongs to the level `i`,
-so the increment keeps relative conditional mean zero. The started process `f - f^τ` and the
-stopped process `f^τ` started at `σ`, namely `f^τ - (f^τ)^σ = f^τ - f^(τ ∧ σ)`, are then
-martingales on a cover by `TauCeti.MartingaleOnCover.sub`; the increments of the started process
-are those of `f` on `{τ ≤ i}` (`MeasureTheory.sub_stoppedProcess_succ_sub_sub_stoppedProcess`).
-In particular, `f` started at time `k` on an `ℱ k`-measurable set `A` and stopped at time `b ≥ k`,
-`1_A (f (min n b) - f (min n k))`, is a martingale on a cover
-(`TauCeti.MartingaleOnCover.indicator_sub_min`). Shifted by a function `c` that is strongly
-measurable for `⨅ i, ℱ i` and σ-integrable at every level, the process
-`c + (f (min n b) - f (min n a))` started at `a` and stopped at `b` is a martingale on a cover
-(`TauCeti.MartingaleOnCover.add_sub_min`) that equals `c` up to time `a` and `c + (f b - f a)`
-from time `b` on. On `ℤ`, a martingale on a cover with `f b ∈ L¹`,
-stopped at time `b` and shifted to start at time `a`, is a martingale for the shifted filtration
-`k ↦ ℱ (a + k)` indexed by `ℕ` (`TauCeti.MartingaleOnCover.martingale_min_add_natCast`).
+On a discrete time order ({name}`SuccOrder` and {name}`IsSuccArchimedean`, as for $`\mathbb{N}` and
+$`\mathbb{Z}`), the stopped process $`f^{\tau}` is again a martingale on a cover
+({forward}`TauCeti.MartingaleOnCover.stoppedProcess`). Its increment from $`i` to
+$`\operatorname{succ}(i)` is the increment of $`f` on the event $`\{i < \tau\}`
+({name}`MeasureTheory.stoppedProcess_succ_sub_stoppedProcess`), and this event belongs to the level
+$`i`, so the increment keeps relative conditional mean zero. The started process $`f - f^{\tau}` and
+the stopped process $`f^{\tau}` started at $`\sigma`, namely
+$`f^{\tau} - (f^{\tau})^{\sigma} = f^{\tau} - f^{\tau \land \sigma}`, are then martingales on a
+cover by {name}`TauCeti.MartingaleOnCover.sub`; the increments of the started process are those of
+$`f` on $`\{\tau \le i\}` ({name}`MeasureTheory.sub_stoppedProcess_succ_sub_sub_stoppedProcess`). In
+particular, $`f` started at time $`k` on an $`\mathcal{F} k`-measurable set $`A` and stopped at time
+$`b \ge k`, $`1_A (f(\min(n, b)) - f(\min(n, k)))`, is a martingale on a cover
+({forward}`TauCeti.MartingaleOnCover.indicator_sub_min`). Shifted by a function $`c` that is
+strongly measurable for $`\inf_i \mathcal{F} i` and σ-integrable at every level, the process
+$`c + (f(\min(n, b)) - f(\min(n, a)))` started at $`a` and stopped at $`b` is a martingale on a
+cover ({forward}`TauCeti.MartingaleOnCover.add_sub_min`) that equals $`c` up to time $`a` and
+$`c + (f(b) - f(a))` from time $`b` on. On $`\mathbb{Z}`, a martingale on a cover with
+$`f b \in L^1`, stopped at time $`b` and shifted to start at time $`a`, is a martingale for the
+shifted filtration $`k \mapsto \mathcal{F} (a + k)` indexed by $`\mathbb{N}`
+({forward}`TauCeti.MartingaleOnCover.martingale_min_add_natCast`).
 
-On a σ-finite filtration, sampling at a stopping time bounded by `j` contracts every `Lᵖ`
-seminorm, `1 ≤ p ≤ ∞`, onto that of `f j` (`TauCeti.MartingaleOnCover.eLpNorm_stoppedValue_le`).
-Consequently stopping before time `j` costs no constant, while starting, or starting a stopped
-martingale, costs at most a factor two. The levels need not be integrable, the measure may be
-infinite, the stopping time need not be bounded below, and its σ-algebra need not be σ-finite.
-For Mathlib's martingales on σ-finite filtrations these bounds apply through
-`MeasureTheory.Martingale.martingaleOnCover`.
+On a σ-finite filtration, sampling at a stopping time bounded by $`j` contracts every $`L^p`
+seminorm, $`1 \le p \le \infty`, onto that of $`f(j)`
+({forward}`TauCeti.MartingaleOnCover.eLpNorm_stoppedValue_le`). Consequently stopping before time
+$`j` costs no constant, while starting, or starting a stopped martingale, costs at most a factor
+two. The levels need not be integrable, the measure may be infinite, the stopping time need not be
+bounded below, and its σ-algebra need not be σ-finite. For Mathlib's martingales on σ-finite
+filtrations these bounds apply through {name}`MeasureTheory.Martingale.martingaleOnCover`.
 
-The constants are sharp over Banach spaces (`TauCeti.exists_stop_start_counterexample`). On `N`
-equiprobable atoms, let the terminal value be the corresponding unit vector of `ℓ¹` and the
-initial value its mean, the uniform probability vector. Every level has norm one, so stopping
-at the initial time attains the constant one, while starting at the initial time gives norm
-`(1 - 1 / N) + (N - 1) / N = 2 - 2 / N` on each atom, also when the process is first stopped at
-the terminal time.
+The constants are sharp over Banach spaces ({forward}`TauCeti.exists_stop_start_counterexample`). On
+$`N` equiprobable atoms, let the terminal value be the corresponding unit vector of $`\mathcal{l}^1`
+and the initial value its mean, the uniform probability vector. Every level has norm one, so
+stopping at the initial time attains the constant one, while starting at the initial time gives norm
+$`(1 - 1 / N) + (N - 1) / N = 2 - 2 / N` on each atom, also when the process is first stopped at the
+terminal time.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, §3.1,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, §3.1,
   3.1.11–3.1.14.
 -/
 
@@ -73,14 +79,16 @@ section Window
 
 variable {κ M : Type*} [LinearOrder κ] [AddGroup M] {g : κ → M} {c : M} {a b k : κ}
 
-/-- A process `g` started at time `a`, stopped at time `b ≥ a` and shifted by `c`, namely
-`n ↦ c + (g (min n b) - g (min n a))`, is constant up to time `a`. -/
+/-- A process {lean}`g` started at time {lean}`a`, stopped at time $`b \ge a` and shifted by
+{lean}`c`, namely {lean}`fun n ↦ c + (g (min n b) - g (min n a))`, is constant up to time {lean}`a`.
+-/
 theorem add_sub_min_eq_of_le (hab : a ≤ b) (hk : k ≤ a) :
     c + (g (min k b) - g (min k a)) = c + (g (min a b) - g (min a a)) := by
   rw [min_eq_left (hk.trans hab), min_eq_left hk, min_eq_left hab, min_self, sub_self, sub_self]
 
-/-- A process `g` started at time `a`, stopped at time `b ≥ a` and shifted by `c`, namely
-`n ↦ c + (g (min n b) - g (min n a))`, is constant from time `b` on. -/
+/-- A process {lean}`g` started at time {lean}`a`, stopped at time $`b \ge a` and shifted by
+{lean}`c`, namely {lean}`fun n ↦ c + (g (min n b) - g (min n a))`, is constant from time {lean}`b`
+on. -/
 theorem add_sub_min_eq_of_ge (hab : a ≤ b) (hk : b ≤ k) :
     c + (g (min k b) - g (min k a)) = c + (g (min b b) - g (min b a)) := by
   rw [min_eq_right hk, min_eq_right (hab.trans hk), min_self, min_eq_right hab]
@@ -89,8 +97,8 @@ end Window
 
 namespace MartingaleOnCover
 
-/-- Sampling a martingale on a cover at a stopping time bounded by `i` gives a function that is
-σ-integrable with respect to the level `i`. -/
+/-- Sampling a martingale on a cover at a stopping time bounded by {lean}`i` gives a function that
+is σ-integrable with respect to the level {lean}`i`. -/
 theorem sigmaIntegrable_stoppedValue (hf : MartingaleOnCover f ℱ μ) (hρ : IsStoppingTime ℱ ρ)
     (hρi : ∀ ω, ρ ω ≤ i) : SigmaIntegrable (ℱ i) (stoppedValue f ρ) μ := by
   refine sigmaIntegrable_of_iUnion_eq_univ (ℱ.le i) (s := fun k : ι ↦ {ω | ρ ω = k}) (g := f)
@@ -100,7 +108,8 @@ theorem sigmaIntegrable_stoppedValue (hf : MartingaleOnCover f ℱ μ) (hρ : Is
     (fun k ↦ hf.sigmaIntegrable_of_linearOrder i k) fun k ω hω ↦ stoppedValue_of_eq hω
 
 /-- On a discrete countable time order, a martingale on a cover stopped at a stopping time is a
-martingale on a cover. The stopping time may take the value `⊤` and need not be bounded below. -/
+martingale on a cover. The stopping time may take the value {lean}`(⊤ : WithTop ι)` and need not be
+bounded below. -/
 theorem stoppedProcess [CompleteSpace E] [SuccOrder ι] [IsSuccArchimedean ι]
     (hf : MartingaleOnCover f ℱ μ) (hτ : IsStoppingTime ℱ τ) :
     MartingaleOnCover (stoppedProcess f τ) ℱ μ := by
@@ -120,9 +129,10 @@ theorem stoppedProcess [CompleteSpace E] [SuccOrder ι] [IsSuccArchimedean ι]
   · rw [stoppedProcess_succ_sub_stoppedProcess]
     simpa using (hf.isRelativeCondExp_sub (le_succ i)).indicator (hτ.measurableSet_gt i)
 
-/-- A martingale on a cover, started at time `k` on an `ℱ k`-measurable set `A` and stopped at
-time `b ≥ k`, is a martingale on a cover. It is the difference of `f` stopped at `b` and `f`
-stopped at the stopping time equal to `k` on `A` and to `b` off `A`. -/
+/-- A martingale on a cover, started at time {lean}`k` on an {lean}`ℱ k`-measurable set {lean}`A`
+and stopped at time $`b \ge k`, is a martingale on a cover. It is the difference of {lean}`f`
+stopped at {lean}`b` and {lean}`f` stopped at the stopping time equal to {lean}`k` on {lean}`A` and
+to {lean}`b` off {lean}`A`. -/
 theorem indicator_sub_min [CompleteSpace E] [SuccOrder ι] [IsSuccArchimedean ι]
     (hf : MartingaleOnCover f ℱ μ) {k b : ι} (hkb : k ≤ b) {A : Set Ω}
     (hA : MeasurableSet[ℱ k] A) :
@@ -149,10 +159,11 @@ theorem indicator_sub_min [CompleteSpace E] [SuccOrder ι] [IsSuccArchimedean ι
   exact heq ▸ (hf.stoppedProcess (isStoppingTime_const ℱ b)).sub
     (hf.stoppedProcess (isStoppingTime_piecewise_const hkb hA))
 
-/-- A martingale on a cover `f`, started at time `a`, stopped at time `b ≥ a` and shifted by a
-function `c` that is strongly measurable for `⨅ i, ℱ i` and σ-integrable at every level, is a
-martingale on a cover. It equals `c` up to time `a` (`TauCeti.add_sub_min_eq_of_le`) and
-`c + (f b - f a)` from time `b` on (`TauCeti.add_sub_min_eq_of_ge`). -/
+/-- A martingale on a cover {lean}`f`, started at time {lean}`a`, stopped at time $`b \ge a` and
+shifted by a function {lean}`c` that is strongly measurable for {lean}`⨅ i, ℱ i` and σ-integrable at
+every level, is a martingale on a cover. It equals {lean}`c` up to time {lean}`a`
+({name}`TauCeti.add_sub_min_eq_of_le`) and {lean}`c + (f b - f a)` from time {lean}`b` on
+({name}`TauCeti.add_sub_min_eq_of_ge`). -/
 theorem add_sub_min [CompleteSpace E] [SuccOrder ι] [IsSuccArchimedean ι]
     (hf : MartingaleOnCover f ℱ μ) {a b : ι} (hab : a ≤ b) {c : Ω → E}
     (hc : StronglyMeasurable[⨅ i, ℱ i] c) (hcσ : ∀ i, SigmaIntegrable (ℱ i) c μ) :
@@ -165,9 +176,9 @@ section SigmaFinite
 
 variable [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] {p : ℝ≥0∞}
 
-/-- On a σ-finite filtration, sampling a martingale on a cover at a stopping time bounded by `j`
-has `Lᵖ` seminorm at most that of `f j`, for `1 ≤ p ≤ ∞`. The stopping time need not be bounded
-below, and its σ-algebra need not be σ-finite. -/
+/-- On a σ-finite filtration, sampling a martingale on a cover at a stopping time bounded by
+{lean}`j` has $`L^p` seminorm at most that of {lean}`f j`, for $`1 \le p \le \infty`. The stopping
+time need not be bounded below, and its σ-algebra need not be σ-finite. -/
 theorem eLpNorm_stoppedValue_le (hf : MartingaleOnCover f ℱ μ) (hρ : IsStoppingTime ℱ ρ)
     (hρj : ∀ ω, ρ ω ≤ j) (hp : 1 ≤ p) :
     eLpNorm (stoppedValue f ρ) p μ ≤ eLpNorm (f j) p μ := by
@@ -196,16 +207,16 @@ theorem eLpNorm_stoppedValue_le (hf : MartingaleOnCover f ℱ μ) (hρ : IsStopp
       simp [hempty]
   simpa only [hsum, one_mul] using eLpNorm_sum_measure_le_mul_of_forall_le _ hpiece
 
-/-- On a σ-finite filtration, an `Lᵖ` level `f j` gives `Lᵖ` membership of the martingale on a
-cover sampled at any stopping time bounded by `j`, for `1 ≤ p ≤ ∞`. -/
+/-- On a σ-finite filtration, an $`L^p` level {lean}`f j` gives $`L^p` membership of the martingale
+on a cover sampled at any stopping time bounded by {lean}`j`, for $`1 \le p \le \infty`. -/
 theorem memLp_stoppedValue (hf : MartingaleOnCover f ℱ μ) (hρ : IsStoppingTime ℱ ρ)
     (hρj : ∀ ω, ρ ω ≤ j) (hp : 1 ≤ p) (hfj : MemLp (f j) p μ) :
     MemLp (stoppedValue f ρ) p μ :=
   (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp).ne').2
     ((hf.eLpNorm_stoppedValue_le hρ hρj hp).trans_lt hfj.eLpNorm_lt_top)
 
-/-- On a σ-finite filtration, a martingale on a cover stopped at a stopping time has `Lᵖ`
-seminorm at time `i` at most that of `f j` for `i ≤ j`, for `1 ≤ p ≤ ∞`. -/
+/-- On a σ-finite filtration, a martingale on a cover stopped at a stopping time has $`L^p`
+seminorm at time {lean}`i` at most that of {lean}`f j` for $`i \le j`, for $`1 \le p \le \infty`. -/
 theorem eLpNorm_stoppedProcess_le (hf : MartingaleOnCover f ℱ μ) (hτ : IsStoppingTime ℱ τ)
     (hij : i ≤ j) (hp : 1 ≤ p) :
     eLpNorm (MeasureTheory.stoppedProcess f τ i) p μ ≤ eLpNorm (f j) p μ := by
@@ -213,17 +224,17 @@ theorem eLpNorm_stoppedProcess_le (hf : MartingaleOnCover f ℱ μ) (hτ : IsSto
   exact hf.eLpNorm_stoppedValue_le ((isStoppingTime_const ℱ i).min hτ)
     (fun ω ↦ (min_le_left _ _).trans (WithTop.coe_le_coe.2 hij)) hp
 
-/-- On a σ-finite filtration, an `Lᵖ` level `f j` gives `Lᵖ` membership of the stopped martingale
-on a cover at every time `i ≤ j`, for `1 ≤ p ≤ ∞`. -/
+/-- On a σ-finite filtration, an $`L^p` level {lean}`f j` gives $`L^p` membership of the stopped
+martingale on a cover at every time $`i \le j`, for $`1 \le p \le \infty`. -/
 theorem memLp_stoppedProcess (hf : MartingaleOnCover f ℱ μ) (hτ : IsStoppingTime ℱ τ)
     (hij : i ≤ j) (hp : 1 ≤ p) (hfj : MemLp (f j) p μ) :
     MemLp (MeasureTheory.stoppedProcess f τ i) p μ :=
   (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp).ne').2
     ((hf.eLpNorm_stoppedProcess_le hτ hij hp).trans_lt hfj.eLpNorm_lt_top)
 
-/-- On a σ-finite filtration, the difference of two stopped processes of a martingale on a cover
-has `Lᵖ` seminorm at time `i` at most twice that of `f j` for `i ≤ j`, for `1 ≤ p ≤ ∞`. The two
-stopping times need not be ordered. -/
+/-- On a σ-finite filtration, the difference of two stopped processes of a martingale on a cover has
+$`L^p` seminorm at time {lean}`i` at most twice that of {lean}`f j` for $`i \le j`, for
+$`1 \le p \le \infty`. The two stopping times need not be ordered. -/
 theorem eLpNorm_stoppedProcess_sub_stoppedProcess_le (hf : MartingaleOnCover f ℱ μ)
     (hτ : IsStoppingTime ℱ τ) (hσ : IsStoppingTime ℱ σ) (hij : i ≤ j) (hp : 1 ≤ p) :
     eLpNorm (MeasureTheory.stoppedProcess f τ i - MeasureTheory.stoppedProcess f σ i) p μ ≤
@@ -237,7 +248,7 @@ theorem eLpNorm_stoppedProcess_sub_stoppedProcess_le (hf : MartingaleOnCover f �
     _ = 2 * eLpNorm (f j) p μ := (two_mul _).symm
 
 /-- On a σ-finite filtration, starting a martingale on a cover at a stopping time costs at most
-twice the `Lᵖ` seminorm of a later level, for `1 ≤ p ≤ ∞`. -/
+twice the $`L^p` seminorm of a later level, for $`1 \le p \le \infty`. -/
 theorem eLpNorm_sub_stoppedProcess_le (hf : MartingaleOnCover f ℱ μ) (hσ : IsStoppingTime ℱ σ)
     (hij : i ≤ j) (hp : 1 ≤ p) :
     eLpNorm (f i - MeasureTheory.stoppedProcess f σ i) p μ ≤ 2 * eLpNorm (f j) p μ := by
@@ -248,8 +259,8 @@ theorem eLpNorm_sub_stoppedProcess_le (hf : MartingaleOnCover f ℱ μ) (hσ : I
     hf.eLpNorm_stoppedProcess_sub_stoppedProcess_le (isStoppingTime_const ℱ i) hσ hij hp
 
 /-- On a σ-finite filtration, starting a stopped martingale on a cover costs at most twice the
-`Lᵖ` seminorm of a later level of the original martingale, for `1 ≤ p ≤ ∞`. The stopping and
-starting times need not be ordered. -/
+$`L^p` seminorm of a later level of the original martingale, for $`1 \le p \le \infty`. The stopping
+and starting times need not be ordered. -/
 theorem eLpNorm_stoppedProcess_sub_stoppedProcess_stoppedProcess_le
     (hf : MartingaleOnCover f ℱ μ) (hτ : IsStoppingTime ℱ τ) (hσ : IsStoppingTime ℱ σ)
     (hij : i ≤ j) (hp : 1 ≤ p) :
@@ -261,8 +272,9 @@ theorem eLpNorm_stoppedProcess_sub_stoppedProcess_stoppedProcess_le
 
 end SigmaFinite
 
-/-- A martingale on a cover indexed by `ℤ` with `f b ∈ L¹`, stopped at time `b` and shifted to
-start at time `a`, is a martingale for the shifted filtration `k ↦ ℱ (a + k)` indexed by `ℕ`. -/
+/-- A martingale on a cover indexed by $`\mathbb{Z}` with $`f b \in L^1`, stopped at time {lean}`b`
+and shifted to start at time {lean}`a`, is a martingale for the shifted filtration
+$`k \mapsto \mathcal{F} (a + k)` indexed by $`\mathbb{N}`. -/
 theorem martingale_min_add_natCast [CompleteSpace E] {ℱ : Filtration ℤ m}
     [SigmaFiniteFiltration μ ℱ] {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ) {b : ℤ}
     (hfb : Integrable (f b) μ) (a : ℤ) :
@@ -278,16 +290,17 @@ section Sharp
 
 open ProbabilityTheory
 
-/-- **The factors in the stopping and starting bounds are sharp.** For every `c < 2` there is an
-`ℓ¹`-valued integer-indexed martingale on a finite probability space, and stopping times `σ` and
-`τ`, such that for every `p ≠ 0` the level at time `1` has `Lᵖ` seminorm one, so does the process
-stopped at `σ`, and both the process started at `σ` and the process stopped at `τ` and then
-started at `σ` have `Lᵖ` seminorm larger than `c` times that of the level at time `1`.
+/-- *The factors in the stopping and starting bounds are sharp.* For every $`c < 2` there is an
+$`\mathcal{l}^1`-valued integer-indexed martingale on a finite probability space, and stopping times
+$`\sigma` and $`\tau`, such that for every $`p \ne 0` the level at time $`1` has $`L^p` seminorm
+one, so does the process stopped at $`\sigma`, and both the process started at $`\sigma` and the
+process stopped at $`\tau` and then started at $`\sigma` have $`L^p` seminorm larger than {lean}`c`
+times that of the level at time $`1`.
 
-Thus the factor `1` in `TauCeti.MartingaleOnCover.eLpNorm_stoppedProcess_le` and the factor `2`
-in `TauCeti.MartingaleOnCover.eLpNorm_sub_stoppedProcess_le` and
-`TauCeti.MartingaleOnCover.eLpNorm_stoppedProcess_sub_stoppedProcess_stoppedProcess_le` cannot be
-lowered, for any `1 ≤ p ≤ ∞`, already for Mathlib's martingales. -/
+Thus the factor $`1` in {name}`TauCeti.MartingaleOnCover.eLpNorm_stoppedProcess_le` and the factor
+$`2` in {name}`TauCeti.MartingaleOnCover.eLpNorm_sub_stoppedProcess_le` and
+{name}`TauCeti.MartingaleOnCover.eLpNorm_stoppedProcess_sub_stoppedProcess_stoppedProcess_le` cannot
+be lowered, for any $`1 \le p \le \infty`, already for Mathlib's martingales. -/
 theorem exists_stop_start_counterexample {c : ℝ≥0∞} (hc : c < 2) :
     ∃ (N : ℕ) (μ : Measure (Fin N))
       (ℱ : Filtration ℤ (inferInstance : MeasurableSpace (Fin N)))

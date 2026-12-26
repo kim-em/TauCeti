@@ -10,42 +10,49 @@ public import TauCeti.Probability.Malliavin.Exponential
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import TauCeti.Analysis.InnerProductSpace.Projection.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wiener–Itô chaos decomposition
 
-For an isonormal Gaussian process `W` on a real inner product space `H`, the Wiener chaoses span
-a dense subspace of the space `gaussianL2 W P` of square-integrable functionals of `W`, and every
-such functional is the sum in `L²(P)` of its chaos components `Jₙ F`.
+For an isonormal Gaussian process $`W` on a real inner product space $`H`, the Wiener chaoses span a
+dense subspace of the space {forward_lean (ns := TauCeti.IsIsonormal)}`gaussianL2 W P` of
+square-integrable functionals of $`W`, and every such functional is the sum in $`L^2(P)` of its
+chaos components $`J_n F`.
 
 The proof follows Nualart. The generating function of the Hermite polynomials gives, pointwise,
-`∑ₙ :W(h)ⁿ: / n! = exp (W h - ‖h‖² / 2)`. The terms lie in mutually orthogonal chaoses and have
-squared norms `‖h‖^(2n) / n!`, so the series also converges in `L²(P)`; a subsequence of its
-partial sums converges almost everywhere, so its sum in `L²(P)` is the class of
-`exp (W h - ‖h‖² / 2)`. Hence every exponential `exp (W h)` lies in the closure of the sum of the
-chaoses, and the exponentials are total in `gaussianL2 W P`. The expansion then follows from the
+$`\sum_n {:}W(h)^n{:} / n! = \exp(W(h) - \|h\|^2 / 2)`. The terms lie in mutually orthogonal chaoses
+and have squared norms $`\|h\|^{2n} / n!`, so the series also converges in $`L^2(P)`; a subsequence
+of its partial sums converges almost everywhere, so its sum in $`L^2(P)` is the class of
+$`\exp(W(h) - \|h\|^2 / 2)`. Hence every exponential $`\exp(W(h))` lies in the closure of the sum of
+the chaoses, and the exponentials are total in
+{forward_lean (ns := TauCeti.IsIsonormal)}`gaussianL2 W P`. The expansion then follows from the
 orthogonality of the chaoses.
 
 ## Main results
 
-* `TauCeti.IsIsonormal.hasSum_toL2_wickPower_div_factorial`: the series `∑ₙ :W(h)ⁿ: / n!`
-  converges in `L²(P)` to `exp (W h - ‖h‖² / 2)`.
-* `TauCeti.IsIsonormal.closure_iSup_wienerChaos`: **the Wiener–Itô decomposition**, the chaoses
-  span a dense subspace of `gaussianL2 W P`.
-* `TauCeti.IsIsonormal.hasSum_chaosProj`: every `F ∈ gaussianL2 W P` is the sum of its chaos
-  components, `F = ∑ₙ Jₙ F` in `L²(P)`.
-* `TauCeti.IsIsonormal.summable_smul_chaosProj_iff`: a diagonal series `∑ₙ aₙ Jₙ F` converges in
-  `L²(P)` exactly when `∑ₙ aₙ² ‖Jₙ F‖² < ∞`, and `TauCeti.IsIsonormal.chaosProj_tsum_smul`: its
-  sum has the chaos components `aₘ Jₘ F`; `TauCeti.IsIsonormal.norm_tsum_smul_chaosProj_le`
-  bounds it by `C ‖F‖` when `|aₙ| ≤ C`.
-* `TauCeti.IsIsonormal.eq_of_forall_chaosProj_eq`: a functional of `W` is determined by its chaos
-  components.
+* {forward}`TauCeti.IsIsonormal.hasSum_toL2_wickPower_div_factorial`: the series
+  $`\sum_n {:}W(h)^n{:} / n!` converges in $`L^2(P)` to $`\exp(W(h) - \|h\|^2 / 2)`.
+* {forward}`TauCeti.IsIsonormal.closure_iSup_wienerChaos`: *the Wiener–Itô decomposition*, the
+  chaoses span a dense subspace of {forward_lean (ns := TauCeti.IsIsonormal)}`gaussianL2 W P`.
+* {forward}`TauCeti.IsIsonormal.hasSum_chaosProj`: every
+  {forward_lean (ns := TauCeti.IsIsonormal)}`F ∈ gaussianL2 W P` is the sum of its chaos components,
+  $`F = \sum_n J_n F` in $`L^2(P)`.
+* {forward}`TauCeti.IsIsonormal.summable_smul_chaosProj_iff`: a diagonal series $`\sum_n a_n J_n F`
+  converges in $`L^2(P)` exactly when $`\sum_n a_n^2 \|J_n F\|^2 < \infty`, and
+  {forward}`TauCeti.IsIsonormal.chaosProj_tsum_smul`: its sum has the chaos components $`a_m J_m F`;
+  {forward}`TauCeti.IsIsonormal.norm_tsum_smul_chaosProj_le` bounds it by $`C \|F\|` when
+  $`|a_n| \le C`.
+* {forward}`TauCeti.IsIsonormal.eq_of_forall_chaosProj_eq`: a functional of $`W` is determined by
+  its chaos components.
 
 ## References
 
-* D. Nualart, *The Malliavin Calculus and Related Topics*, 2nd ed., Springer, 2006, Theorem 1.1.1,
+* D. Nualart, _The Malliavin Calculus and Related Topics_, 2nd ed., Springer, 2006, Theorem 1.1.1,
   p. 6 (the decomposition and the expansion), and (1.3), p. 5 (the generating function).
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge University
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge University
   Press, 2012, Theorem 2.2.4, p. 27.
 -/
 
@@ -62,9 +69,9 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {W : H →
 
 namespace IsIsonormal
 
-/-- **The exponential as a chaos series.** For an isonormal process, the series
-`∑ₙ :W(h)ⁿ: / n!` converges in `L²(P)` to the class of `exp (W h - ‖h‖² / 2)`. Its terms lie in
-the chaoses of the orders `n` and have squared norms `‖h‖^(2n) / n!`. -/
+/-- *The exponential as a chaos series.* For an isonormal process, the series
+$`\sum_n {:}W(h)^n{:} / n!` converges in $`L^2(P)` to the class of $`\exp(W(h) - \|h\|^2 / 2)`. Its
+terms lie in the chaoses of the orders $`n` and have squared norms $`\|h\|^{2n} / n!`. -/
 theorem hasSum_toL2_wickPower_div_factorial (hW : IsIsonormal W P) (h : H) :
     HasSum (fun n ↦ (n ! : ℝ)⁻¹ • toL2 P (wickPower W n h))
       (toL2 P fun ω ↦ Real.exp (W h ω - ‖h‖ ^ 2 / 2)) := by
@@ -103,8 +110,8 @@ theorem hasSum_toL2_wickPower_div_factorial (hW : IsIsonormal W P) (h : H) :
     simpa only [hω] using hsum.tendsto_sum_nat
   rwa [← Lp.toL2_coeFn S, toL2_congr_ae (tendstoInMeasure_ae_unique h₁ h₂)] at hS
 
-/-- **The Wiener–Itô decomposition.** For an isonormal process, the Wiener chaoses span a dense
-subspace of the square-integrable functionals of `W`. -/
+/-- *The Wiener–Itô decomposition.* For an isonormal process, the Wiener chaoses span a dense
+subspace of the square-integrable functionals of {lean}`W`. -/
 theorem closure_iSup_wienerChaos (hW : IsIsonormal W P) :
     (⨆ n, wienerChaos W P n).topologicalClosure = gaussianL2 W P := by
   refine le_antisymm (Submodule.topologicalClosure_minimal _
@@ -129,8 +136,8 @@ theorem closure_iSup_wienerChaos (hW : IsIsonormal W P) :
   rw [heq]
   exact Submodule.smul_mem _ _ hmem
 
-/-- **The chaos expansion.** For an isonormal process, every square-integrable functional `F` of
-`W` is the sum in `L²(P)` of its chaos components, `F = ∑ₙ Jₙ F`. -/
+/-- *The chaos expansion.* For an isonormal process, every square-integrable functional {lean}`F` of
+{lean}`W` is the sum in $`L^2(P)` of its chaos components, $`F = \sum_n J_n F`. -/
 theorem hasSum_chaosProj (hW : IsIsonormal W P) {F : Lp ℝ 2 P} (hF : F ∈ gaussianL2 W P) :
     HasSum (fun n ↦ chaosProj W P n F) F := by
   simpa only [chaosProj_def] using
@@ -138,18 +145,19 @@ theorem hasSum_chaosProj (hW : IsIsonormal W P) {F : Lp ℝ 2 P} (hF : F ∈ gau
 
 /-! ### Diagonal series in the chaos components -/
 
-/-- The chaos components of `F` are pairwise orthogonal. -/
+/-- The chaos components of {lean}`F` are pairwise orthogonal. -/
 theorem pairwise_inner_chaosProj (hW : IsIsonormal W P) (F : Lp ℝ 2 P) :
     Pairwise fun m n ↦ ⟪chaosProj W P m F, chaosProj W P n F⟫ = 0 := fun m n hmn ↦
   (hW.isOrtho_wienerChaos hmn).inner_eq (chaosProj_apply_mem W P m F) (chaosProj_apply_mem W P n F)
 
-/-- The squared norms of the chaos components of `F` are summable. -/
+/-- The squared norms of the chaos components of {lean}`F` are summable. -/
 theorem summable_norm_sq_chaosProj (hW : IsIsonormal W P) (F : Lp ℝ 2 P) :
     Summable fun n ↦ ‖chaosProj W P n F‖ ^ 2 :=
   (hW.orthogonalFamily_wienerChaos.summable_norm_sq_starProjection F).congr fun n ↦ by
     rw [chaosProj_def]
 
-/-- A series `∑ₙ aₙ Jₙ F` converges in `L²(P)` exactly when `∑ₙ aₙ² ‖Jₙ F‖² < ∞`. -/
+/-- A series $`\sum_n a_n J_n F` converges in $`L^2(P)` exactly when
+$`\sum_n a_n^2 \|J_n F\|^2 < \infty`. -/
 theorem summable_smul_chaosProj_iff (hW : IsIsonormal W P) {a : ℕ → ℝ} {F : Lp ℝ 2 P} :
     (Summable fun n ↦ a n • chaosProj W P n F) ↔
       Summable fun n ↦ a n ^ 2 * ‖chaosProj W P n F‖ ^ 2 := by
@@ -157,14 +165,14 @@ theorem summable_smul_chaosProj_iff (hW : IsIsonormal W P) {a : ℕ → ℝ} {F 
     (pairwise_inner_smul_eq_zero (hW.pairwise_inner_chaosProj F) a)]
   simp only [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
 
-/-- For bounded coefficients `aₙ` the series `∑ₙ aₙ Jₙ F` converges in `L²(P)`. -/
+/-- For bounded coefficients $`a_n` the series $`\sum_n a_n J_n F` converges in $`L^2(P)`. -/
 theorem summable_smul_chaosProj_of_abs_le (hW : IsIsonormal W P) {a : ℕ → ℝ} {C : ℝ}
     (ha : ∀ n, |a n| ≤ C) (F : Lp ℝ 2 P) : Summable fun n ↦ a n • chaosProj W P n F :=
   hW.summable_smul_chaosProj_iff.2 <|
     ((hW.summable_norm_sq_chaosProj F).mul_left (C ^ 2)).of_nonneg_of_le (fun n ↦ by positivity)
       fun n ↦ by gcongr ?_ * _; exact sq_le_sq' (abs_le.1 (ha n)).1 (abs_le.1 (ha n)).2
 
-/-- A convergent series `∑ₙ aₙ Jₙ F` has the chaos components `aₘ Jₘ F`. -/
+/-- A convergent series $`\sum_n a_n J_n F` has the chaos components $`a_m J_m F`. -/
 theorem chaosProj_tsum_smul (hW : IsIsonormal W P) {a : ℕ → ℝ} {F : Lp ℝ 2 P}
     (h : Summable fun n ↦ a n • chaosProj W P n F) (m : ℕ) :
     chaosProj W P m (∑' n, a n • chaosProj W P n F) = a m • chaosProj W P m F := by
@@ -173,7 +181,7 @@ theorem chaosProj_tsum_smul (hW : IsIsonormal W P) {a : ℕ → ℝ} {F : Lp ℝ
   rw [map_smul, hW.chaosProj_apply_eq_zero_of_ne_of_mem_wienerChaos hn.symm
     (chaosProj_apply_mem W P n F), smul_zero]
 
-/-- The sum of a series `∑ₙ aₙ Jₙ F` is a functional of `W`. -/
+/-- The sum of a series $`\sum_n a_n J_n F` is a functional of {lean}`W`. -/
 theorem tsum_smul_chaosProj_mem_gaussianL2 (hW : IsIsonormal W P) (a : ℕ → ℝ) (F : Lp ℝ 2 P) :
     ∑' n, a n • chaosProj W P n F ∈ gaussianL2 W P := by
   by_cases h : Summable fun n ↦ a n • chaosProj W P n F
@@ -182,7 +190,7 @@ theorem tsum_smul_chaosProj_mem_gaussianL2 (hW : IsIsonormal W P) (a : ℕ → �
   · rw [tsum_eq_zero_of_not_summable h]
     exact zero_mem _
 
-/-- If `|aₙ| ≤ C` for all `n`, then `‖∑ₙ aₙ Jₙ F‖ ≤ C ‖F‖`. -/
+/-- If $`|a_n| \le C` for all $`n`, then $`\left\|\sum_n a_n J_n F\right\| \le C \|F\|`. -/
 theorem norm_tsum_smul_chaosProj_le (hW : IsIsonormal W P) {a : ℕ → ℝ} {C : ℝ}
     (ha : ∀ n, |a n| ≤ C) (F : Lp ℝ 2 P) : ‖∑' n, a n • chaosProj W P n F‖ ≤ C * ‖F‖ := by
   have hC : 0 ≤ C := (abs_nonneg _).trans (ha 0)
@@ -203,13 +211,13 @@ theorem norm_tsum_smul_chaosProj_le (hW : IsIsonormal W P) {a : ℕ → ℝ} {C 
         simpa only [chaosProj_def] using
           hW.orthogonalFamily_wienerChaos.sum_norm_sq_starProjection_le F s
 
-/-- On the chaos of order `n` the series `∑ₘ aₘ Jₘ F` reduces to `aₙ F`. -/
+/-- On the chaos of order {lean}`n` the series $`\sum_m a_m J_m F` reduces to $`a_n F`. -/
 theorem tsum_smul_chaosProj_of_mem_wienerChaos (hW : IsIsonormal W P) (a : ℕ → ℝ) {n : ℕ}
     {F : Lp ℝ 2 P} (hF : F ∈ wienerChaos W P n) : ∑' m, a m • chaosProj W P m F = a n • F := by
   rw [tsum_eq_single n fun m hm ↦ ?_, chaosProj_eq_self_iff.2 hF]
   rw [hW.chaosProj_apply_eq_zero_of_ne_of_mem_wienerChaos hm hF, smul_zero]
 
-/-- A functional of `W` is determined by its chaos components. -/
+/-- A functional of {lean}`W` is determined by its chaos components. -/
 theorem eq_of_forall_chaosProj_eq (hW : IsIsonormal W P) {F G : Lp ℝ 2 P}
     (hF : F ∈ gaussianL2 W P) (hG : G ∈ gaussianL2 W P)
     (h : ∀ n, chaosProj W P n F = chaosProj W P n G) : F = G :=

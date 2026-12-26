@@ -10,38 +10,42 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import TauCeti.Probability.PointProcess.Finite.PointMeasure
 import TauCeti.Probability.PointProcess.Poisson.Laplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson Boolean model on the line does not percolate
 
-On the line the Poisson Boolean model never percolates: `criticalIntensityAt 1 r = ∞` for every
-radius `r`, and in particular the threshold `z₁` is `∞` (`TauCeti.criticalIntensity_one`).
+On the line the Poisson Boolean model never percolates:
+$`\operatorname{criticalIntensityAt}(1, r) = \infty` for every radius $`r`, and in particular the
+threshold $`z_1` is $`\infty` ({forward}`TauCeti.criticalIntensity_one`).
 
 A Poisson random measure has, almost surely, an empty set among any infinite disjoint family of
 measurable sets of uniformly bounded intensity
-(`TauCeti.Probability.IsPoissonRandomMeasure.ae_exists_eq_zero`): each set is empty with
-probability at least `e^{-a}`, independently, so the probability that the first `n` are all
-occupied is at most `(1 - e^{-a})^n`. Applied to the intervals `(kL, (k + 1)L)` of length
-`L > 2r`, `k ∈ ℤ`, beyond every bound on both sides, it gives gaps longer than `2r` arbitrarily
-far out on both sides. An infinite chain of distinct atoms with steps at most `2r` cannot cross
-such a gap, so it stays in a bounded interval, which holds only finitely many atoms
-(`TauCeti.not_percolates_of_forall_exists_gap`).
+({name}`TauCeti.Probability.IsPoissonRandomMeasure.ae_exists_eq_zero`): each set is empty with
+probability at least $`e^{-a}`, independently, so the probability that the first $`n` are all
+occupied is at most $`(1 - e^{-a})^n`. Applied to the intervals $`(kL, (k + 1)L)` of length
+$`L > 2r`, $`k \in \mathbb{Z}`, beyond every bound on both sides, it gives gaps longer than $`2r`
+arbitrarily far out on both sides. An infinite chain of distinct atoms with steps at most $`2r`
+cannot cross such a gap, so it stays in a bounded interval, which holds only finitely many atoms
+({forward}`TauCeti.not_percolates_of_forall_exists_gap`).
 
 ## Main results
 
-* `TauCeti.not_percolates_of_forall_exists_gap`: a configuration on the line with empty
-  intervals longer than `2r` beyond every bound on both sides does not percolate.
-* `TauCeti.ae_not_percolates_of_le_smul_volume`: a Poisson point process on the line whose
+* {forward}`TauCeti.not_percolates_of_forall_exists_gap`: a configuration on the line with empty
+  intervals longer than $`2r` beyond every bound on both sides does not percolate.
+* {forward}`TauCeti.ae_not_percolates_of_le_smul_volume`: a Poisson point process on the line whose
   intensity is at most a multiple of Lebesgue measure almost surely does not percolate.
-* `TauCeti.criticalIntensityAt_one_left`, `TauCeti.criticalIntensity_one`: the percolation
-  thresholds on the line are `∞`.
+* {forward}`TauCeti.criticalIntensityAt_one_left`, {forward}`TauCeti.criticalIntensity_one`: the
+  percolation thresholds on the line are $`\infty`.
 
 ## References
 
-* D. Dereudre, *Introduction to the theory of Gibbs point processes*, in D. Coupier (ed.),
-  *Stochastic Geometry*, Lecture Notes in Mathematics 2237, Springer, 2019, pp. 181–229:
+* D. Dereudre, _Introduction to the theory of Gibbs point processes_, in D. Coupier (ed.),
+  _Stochastic Geometry_, Lecture Notes in Mathematics 2237, Springer, 2019, pp. 181–229:
   the discussion before Proposition 5.13, p. 206.
-* R. Meester and R. Roy, *Continuum Percolation*, Cambridge University Press, 1996, §3.1.
+* R. Meester and R. Roy, _Continuum Percolation_, Cambridge University Press, 1996, §3.1.
 -/
 
 public section
@@ -54,10 +58,10 @@ namespace TauCeti
 
 /-! ### Gaps stop chains on the line -/
 
-/-- **Gaps stop percolation on the line.** If beyond every bound, on the right and on the left,
-there is an open interval of length `L > 2r` that contains no atom of `γ`, then `γ` does not
-percolate at radius `r`: a chain of atoms with steps at most `2r` cannot cross such a gap, so it
-stays in a bounded interval, which contains only finitely many atoms. -/
+/-- *Gaps stop percolation on the line.* If beyond every bound, on the right and on the left, there
+is an open interval of length $`L > 2r` that contains no atom of {lean}`γ`, then {lean}`γ` does not
+percolate at radius {lean}`r`: a chain of atoms with steps at most $`2r` cannot cross such a gap, so
+it stays in a bounded interval, which contains only finitely many atoms. -/
 theorem not_percolates_of_forall_exists_gap {γ : PointMeasure (EuclideanSpace ℝ (Fin 1))}
     {r L : ℝ} (hL : 2 * r < L)
     (hright : ∀ a : ℝ, ∃ u, a ≤ u ∧
@@ -94,7 +98,7 @@ theorem not_percolates_of_forall_exists_gap {γ : PointMeasure (EuclideanSpace �
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {N : Ω → PointMeasure (EuclideanSpace ℝ (Fin 1))}
 
-/-- **A Poisson point process on the line does not percolate.** If the intensity of a Poisson
+/-- *A Poisson point process on the line does not percolate.* If the intensity of a Poisson
 point process on the line is at most a finite multiple of Lebesgue measure, then almost surely
 its Boolean model does not percolate, at any radius. -/
 theorem ae_not_percolates_of_le_smul_volume {Λ : Measure (EuclideanSpace ℝ (Fin 1))}
@@ -151,8 +155,8 @@ theorem ae_not_percolates_of_le_smul_volume {Λ : Measure (EuclideanSpace ℝ (F
       _ ≤ a / L * L := mul_le_mul_of_nonneg_right (h2.trans h1) hL0.le
       _ = a := by field_simp
 
-/-- **The Poisson Boolean model on the line does not percolate**: `criticalIntensityAt 1 r = ∞`
-for every radius `r`. -/
+/-- *The Poisson Boolean model on the line does not percolate*: {lean}`criticalIntensityAt 1 r = ∞`
+for every radius {lean}`r`. -/
 @[simp]
 theorem criticalIntensityAt_one_left (r : ℝ) : criticalIntensityAt 1 r = ∞ := by
   refine top_unique (le_criticalIntensityAt fun z Q hQ hpos ↦ ?_)
@@ -161,7 +165,7 @@ theorem criticalIntensityAt_one_left (r : ℝ) : criticalIntensityAt 1 r = ∞ :
   simp only [not_not, id_eq] at hae
   exact absurd hae hpos.ne'
 
-/-- **The percolation threshold on the line**: `z₁ = ∞`. -/
+/-- *The percolation threshold on the line*: $`z_1 = \infty`. -/
 @[simp]
 theorem criticalIntensity_one : criticalIntensity 1 = ∞ := by
   rw [criticalIntensity_def, criticalIntensityAt_one_left]

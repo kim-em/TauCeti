@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Local.Congruence
 public import TauCeti.Probability.Process.LocalProperty
 public import TauCeti.Probability.Process.Predictable.Basic
 
+set_option doc.verso true
+
 /-!
 # Predictable versions of local martingales
 
@@ -20,7 +22,7 @@ without completing or enlarging the filtration.
 
 Native locality alone does not imply adaptation of the original process: its stopped
 stages can hide arbitrary changes on exceptional sample points. We first use
-`ProbabilityTheory.Locally.exists_stronglyAdapted_ae_eq` to recover an adapted
+{name}`ProbabilityTheory.Locally.exists_stronglyAdapted_ae_eq` to recover an adapted
 representative from those stages. The predictable-version theorem for adapted
 left-continuous processes then applies, and progressive congruence preserves locality.
 All comparisons hold simultaneously in time outside one common null set, rather than
@@ -32,7 +34,7 @@ need not have left-continuous paths on the exceptional null set.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §5.
 -/
 

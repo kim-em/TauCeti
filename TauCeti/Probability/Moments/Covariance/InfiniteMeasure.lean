@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Probability.Moments.Covariance
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariances over an infinite measure
 
-Over a measure of infinite total mass, a function in `Lᵖ` with `0 < p < ∞` is small outside a
-set of finite measure. Hence for such `X`, `Y` and nonzero constants `a`, `b`, the product
-`(X - a) (Y - b)` is not integrable, and the covariance of `X` and `Y` vanishes as soon as both
+Over a measure of infinite total mass, a function in $`L^p` with $`0 < p < \infty` is small outside
+a set of finite measure. Hence for such $`X`, $`Y` and nonzero constants $`a`, $`b`, the product
+$`(X - a)(Y - b)` is not integrable, and the covariance of $`X` and $`Y` vanishes as soon as both
 means are nonzero.
 
 ## Main results
 
-* `MeasureTheory.MemLp.not_integrable_sub_const_mul_sub_const`: `(X - a) (Y - b)` is not
-  integrable over an infinite measure when `X ∈ Lᵖ`, `Y ∈ L^q` with `0 < p, q < ∞` and `a, b ≠ 0`.
-* `ProbabilityTheory.covariance_eq_zero_of_not_isFiniteMeasure`: over an infinite measure, the
-  covariance of two functions with nonzero means is `0`.
+* {forward}`MeasureTheory.MemLp.not_integrable_sub_const_mul_sub_const`: $`(X - a)(Y - b)` is not
+  integrable over an infinite measure when $`X \in L^p`, $`Y \in L^q` with $`0 < p, q < \infty` and
+  $`a, b \ne 0`.
+* {forward}`ProbabilityTheory.covariance_eq_zero_of_not_isFiniteMeasure`: over an infinite measure,
+  the covariance of two functions with nonzero means is $`0`.
 -/
 
 public section
@@ -34,8 +38,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X Y : Ω → ℝ}
 
 namespace MeasureTheory
 
-/-- Over a measure of infinite mass, if `X ∈ Lᵖ` and `Y ∈ L^q` with `0 < p, q < ∞` and `a, b ≠ 0`,
-then `(X - a) (Y - b)` is not integrable. -/
+/-- Over a measure of infinite mass, if $`X \in L^p` and $`Y \in L^q` with $`0 < p, q < \infty` and
+$`a, b \ne 0`, then $`(X - a)(Y - b)` is not integrable. -/
 theorem MemLp.not_integrable_sub_const_mul_sub_const {p q : ℝ≥0∞} (hX : MemLp X p P)
     (hp : p ≠ 0) (hp' : p ≠ ∞) (hY : MemLp Y q P) (hq : q ≠ 0) (hq' : q ≠ ∞)
     (hP : ¬IsFiniteMeasure P) {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
@@ -68,7 +72,7 @@ end MeasureTheory
 
 namespace ProbabilityTheory
 
-/-- Over a measure of infinite mass, the covariance of two functions with nonzero means is `0`. -/
+/-- Over a measure of infinite mass, the covariance of two functions with nonzero means is $`0`. -/
 theorem covariance_eq_zero_of_not_isFiniteMeasure (hP : ¬IsFiniteMeasure P) (hX : P[X] ≠ 0)
     (hY : P[Y] ≠ 0) : cov[X, Y; P] = 0 :=
   integral_undef <| (memLp_one_iff_integrable.2 (Integrable.of_integral_ne_zero hX))

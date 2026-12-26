@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.BigOperators.Finset.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Second moments of finite averages about a random reference
 
-If the centered functions `e i - q` have common integrated square `c` and their distinct
-cross products integrate to zero, their average has integrated squared deviation `c / #s`
-from `q`. The reference `q` may itself be random. This is useful for empirical frequencies
+If the centered functions $`e(i) - q` have common integrated square $`c` and their distinct
+cross products integrate to zero, their average has integrated squared deviation $`c / \#s`
+from $`q`. The reference $`q` may itself be random. This is useful for empirical frequencies
 centered at a random probability, where the centered functions need not be independent.
 
 Only the centered products are required to be integrable: neither a finite ambient measure
@@ -21,7 +23,7 @@ nor boundedness, independence, or a prescribed mean is needed. The nonempty inde
 essential, since the empty average need not agree with the reference function.
 
 The calculation is extracted from the empirical-frequency proof in
-`TauCeti.Probability.Exchangeability.ConditionallyIID.Moments`.
+{module -checked}`TauCeti.Probability.Exchangeability.ConditionallyIID.Moments`.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 open scoped Classical in
 /-- The integrated squared error of a finite average about a possibly random reference is
-`c / #s` when the centered products have integral `c` on the diagonal and zero off it.
+$`c / \#s` when the centered products have integral {lean}`c` on the diagonal and zero off it.
 Only integrability of those products is required. -/
 theorem integral_sq_average_sub {e : ι → Ω → ℝ} {q : Ω → ℝ} {c : ℝ} {s : Finset ι}
     (hs : s.Nonempty)

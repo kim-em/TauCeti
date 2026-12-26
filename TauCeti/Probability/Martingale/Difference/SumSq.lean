@@ -17,54 +17,60 @@ import TauCeti.Probability.Martingale.Difference.Series
 import TauCeti.Probability.Martingale.Dvoretzky
 import TauCeti.Probability.Moments.Chebyshev
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of squares and conditional variances
 
-Let `X n j`, `j < k n`, be an array of square-integrable random variables on a probability space,
-where entry `j` of row `n` is measurable for the next σ-algebra `ℱ n (j + 1)` of a row filtration
-`ℱ n`. Its sums of squares `∑ⱼ (X n j) ^ 2` and its sums of conditional second moments
-`Vₙ = ∑ⱼ E[(X n j) ^ 2 | ℱ n j]` are asymptotically equivalent under the conditional Lindeberg
-condition: if the `Vₙ` are bounded in probability and for every `ε > 0` the conditional Lindeberg
-sums `∑ⱼ E[(X n j) ^ 2 1{|X n j| > ε} | ℱ n j]` tend to `0` in probability, then
-`∑ⱼ (X n j) ^ 2 - Vₙ` tends to `0` in probability
-(`TauCeti.MeasureTheory.tendstoInMeasure_sum_sq_sub_sum_condExp_sq`). For a martingale difference
-array the `Vₙ` are the sums of the conditional variances of the entries, and this comparison is
-the step that lets the martingale central limit theorem stated with the conditional variances be
-derived from McLeish's central limit theorem, stated with the sums of squares; that derivation
-also needs further steps, such as stopping the array. No martingale property is needed for the
-comparison itself.
+Let $`X n j`, $`j < k n`, be an array of square-integrable random variables on a probability space,
+where entry $`j` of row $`n` is measurable for the next σ-algebra $`\mathcal{F} n (j + 1)` of a row
+filtration $`\mathcal{F} n`. Its sums of squares $`\sum_j (X n j)^2` and its sums of conditional
+second moments $`V_n = \sum_j E[(X n j)^2 | \mathcal{F} n j]` are asymptotically equivalent under
+the conditional Lindeberg condition: if the $`V_n` are bounded in probability and for every
+$`\varepsilon > 0` the conditional Lindeberg sums
+$`\sum_j E[(X n j)^2 1\{|X n j| > \varepsilon\} | \mathcal{F} n j]` tend to $`0` in probability,
+then $`\sum_j (X n j)^2 - V_n` tends to $`0` in probability
+({forward}`TauCeti.MeasureTheory.tendstoInMeasure_sum_sq_sub_sum_condExp_sq`). For a martingale
+difference array the $`V_n` are the sums of the conditional variances of the entries, and this
+comparison is the step that lets the martingale central limit theorem stated with the conditional
+variances be derived from McLeish's central limit theorem, stated with the sums of squares; that
+derivation also needs further steps, such as stopping the array. No martingale property is needed
+for the comparison itself.
 
-The proof splits each square at a level `ε` into the truncated part
-`W = (X n j) ^ 2 1{|X n j| ≤ ε}` and the tail `U = (X n j) ^ 2 1{|X n j| > ε}`.
+The proof splits each square at a level $`\varepsilon` into the truncated part
+$`W = (X n j)^2 1\{|X n j| \le \varepsilon\}` and the tail
+$`U = (X n j)^2 1\{|X n j| > \varepsilon\}`.
 
-* The tail terms and their conditional expectations tend to `0` in probability: the second by
-  hypothesis, the first because they vanish unless the row maximum `maxⱼ |X n j|` exceeds `ε`,
-  which tends to `0` in probability by Dvoretzky's inequality
-  (`TauCeti.MeasureTheory.tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg`).
-* The centred truncated terms `W - E[W | ℱ n j]` are martingale differences with values in
-  `[-ε², ε²]`. Stopped before the partial sums of the `E[W | ℱ n j]` exceed a level `c`, they are
-  orthogonal, and each has second moment at most `2 ε²` times the integral of `E[W | ℱ n j]` over
-  its stopping event (`TauCeti.MeasureTheory.integral_sq_indicator_sub_condExp_le`), so their sum
-  has second moment at most `2 ε² c`. Chebyshev's inequality turns this into the probability bound
-  `TauCeti.MeasureTheory.measure_abs_sum_sub_condExp_ge_le`, a bound of Lenglart type for sums of
-  bounded nonnegative adapted terms centred at their conditional means.
+* The tail terms and their conditional expectations tend to $`0` in probability: the second by
+  hypothesis, the first because they vanish unless the row maximum $`\max_j |X n j|` exceeds
+  $`\varepsilon`, which tends to $`0` in probability by Dvoretzky's inequality
+  ({name}`TauCeti.MeasureTheory.tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg`).
+* The centred truncated terms $`W - E[W | \mathcal{F} n j]` are martingale differences with values
+  in $`[-\varepsilon^2, \varepsilon^2]`. Stopped before the partial sums of the
+  $`E[W | \mathcal{F} n j]` exceed a level $`c`, they are orthogonal, and each has second moment at
+  most $`2 \varepsilon^2` times the integral of $`E[W | \mathcal{F} n j]` over its stopping event
+  ({name}`TauCeti.MeasureTheory.integral_sq_indicator_sub_condExp_le`), so their sum has second
+  moment at most $`2 \varepsilon^2 c`. Chebyshev's inequality turns this into the probability bound
+  {forward}`TauCeti.MeasureTheory.measure_abs_sum_sub_condExp_ge_le`, a bound of Lenglart type for
+  sums of bounded nonnegative adapted terms centred at their conditional means.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.measure_abs_sum_sub_condExp_ge_le`: for adapted `W j` with values in
-  `[0, a]`, the sum of `W j - E[W j | 𝒢 j]` over `j < N` is at least `η` in absolute value with
-  probability at most `P(∑ⱼ E[W j | 𝒢 j] > c) + 2 a c / η²`.
-* `TauCeti.MeasureTheory.tendstoInMeasure_sum_sq_sub_sum_condExp_sq`: the sums of squares and the
-  sums of conditional second moments of an adapted square-integrable array are asymptotically
-  equivalent in probability under the conditional Lindeberg condition.
+* {forward}`TauCeti.MeasureTheory.measure_abs_sum_sub_condExp_ge_le`: for adapted $`W j` with values
+  in $`[0, a]`, the sum of $`W j - E[W j | \mathcal{G} j]` over $`j < N` is at least $`\eta` in
+  absolute value with probability at most $`P(\sum_j E[W j | \mathcal{G} j] > c) + 2 a c / \eta^2`.
+* {forward}`TauCeti.MeasureTheory.tendstoInMeasure_sum_sq_sub_sum_condExp_sq`: the sums of squares
+  and the sums of conditional second moments of an adapted square-integrable array are
+  asymptotically equivalent in probability under the conditional Lindeberg condition.
 
 ## References
 
-* P. Hall and C. C. Heyde, *Martingale Limit Theory and Its Application*, Academic Press, 1980,
+* P. Hall and C. C. Heyde, _Martingale Limit Theory and Its Application_, Academic Press, 1980,
   §2.4 and §3.2.
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, §8.2.
-* E. Lenglart, *Relation de domination entre deux processus*, Ann. Inst. H. Poincaré Sect. B 13
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, §8.2.
+* E. Lenglart, _Relation de domination entre deux processus_, Ann. Inst. H. Poincaré Sect. B 13
   (1977), 171–179.
 -/
 
@@ -85,9 +91,9 @@ section Stopped
 
 variable {𝒢 : Filtration ℕ m₀} {W : ℕ → Ω → ℝ} {a : ℝ}
 
-/-- The centred terms `W j - E[W j | 𝒢 j]` of an adapted sequence with values in `[0, a]`,
-stopped before the partial sums of the conditional means `E[W i | 𝒢 i]` exceed `c`, are
-square-integrable. -/
+/-- The centred terms $`W j - E[W j | \mathcal{G} j]` of an adapted sequence with values in
+$`[0, a]`, stopped before the partial sums of the conditional means $`E[W i | \mathcal{G} i]` exceed
+{lean}`c`, are square-integrable. -/
 private lemma memLp_indicator_sub_condExp [IsFiniteMeasure μ]
     (hWm : ∀ j, StronglyMeasurable[𝒢 (j + 1)] (W j)) (hW : ∀ j, ∀ᵐ ω ∂μ, W j ω ∈ Set.Icc 0 a)
     (c : ℝ) (j : ℕ) :
@@ -96,10 +102,10 @@ private lemma memLp_indicator_sub_condExp [IsFiniteMeasure μ]
   (hW2.sub (hW2.condExp one_le_two)).indicator (𝒢.le j _ (measurableSet_sum_range_le
     (fun _ ↦ stronglyMeasurable_condExp) stronglyMeasurable_const)).nullMeasurableSet
 
-/-- The centred terms `W j - E[W j | 𝒢 j]` of an adapted sequence with values in `[0, a]`,
-stopped before the partial sums of the conditional means `E[W i | 𝒢 i]` exceed `c ≥ 0`, are
-square-integrable martingale differences whose sum over `j < N` has second moment at most
-`2 a c`. -/
+/-- The centred terms $`W j - E[W j | \mathcal{G} j]` of an adapted sequence with values in
+$`[0, a]`, stopped before the partial sums of the conditional means $`E[W i | \mathcal{G} i]` exceed
+$`c \ge 0`, are square-integrable martingale differences whose sum over $`j < N` has second moment
+at most $`2 a c`. -/
 private lemma integral_sq_sum_indicator_sub_condExp_le [IsProbabilityMeasure μ]
     (hWm : ∀ j, StronglyMeasurable[𝒢 (j + 1)] (W j)) (hWint : ∀ j, Integrable (W j) μ)
     (hW : ∀ j, ∀ᵐ ω ∂μ, W j ω ∈ Set.Icc 0 a) (hqW : ∀ j, ∀ᵐ ω ∂μ, μ[W j | 𝒢 j] ω ∈ Set.Icc 0 a)
@@ -139,11 +145,12 @@ private lemma integral_sq_sum_indicator_sub_condExp_le [IsProbabilityMeasure μ]
         simp [B, q, Set.indicator_apply]
     _ = 2 * a * c := by simp
 
-/-- **A stopped Chebyshev bound for centred bounded adapted sums.** Let `W j` be adapted to a
-filtration `𝒢` in the sense that `W j` is `𝒢 (j + 1)`-measurable, with values in `[0, a]` almost
-everywhere, and let `q j = E[W j | 𝒢 j]`. For every level `c` and every `η > 0`,
-`P(|∑_{j < N} (W j - q j)| ≥ η) ≤ P(∑_{j < N} q j > c) + 2 a c / η²`. The sum of the centred
-terms is thus controlled in probability by the sum of the conditional means. -/
+/-- *A stopped Chebyshev bound for centred bounded adapted sums.* Let $`W j` be adapted to a
+filtration {lean}`𝒢` in the sense that $`W j` is $`\mathcal{G} (j + 1)`-measurable, with values in
+$`[0, a]` almost everywhere, and let $`q j = E[W j | \mathcal{G} j]`. For every level {lean}`c` and
+every $`\eta > 0`,
+$`P(|\sum_{j < N} (W j - q j)| \ge \eta) \le P(\sum_{j < N} q j > c) + 2 a c / \eta^2`. The sum of
+the centred terms is thus controlled in probability by the sum of the conditional means. -/
 theorem measure_abs_sum_sub_condExp_ge_le [IsProbabilityMeasure μ]
     (hWm : ∀ j, StronglyMeasurable[𝒢 (j + 1)] (W j)) (hW : ∀ j, ∀ᵐ ω ∂μ, W j ω ∈ Set.Icc 0 a)
     (N : ℕ) (c : ℝ) {η : ℝ} (hη : 0 < η) :
@@ -198,8 +205,9 @@ section Array
 
 variable {ℱ : ℕ → Filtration ℕ m₀} {k : ℕ → ℕ} {X : ℕ → ℕ → Ω → ℝ}
 
-/-- Under the conditional Lindeberg condition, the tails `∑ⱼ (X n j) ^ 2 1{|X n j| > ε}` of the
-sums of squares tend to `0` in probability: they vanish unless the row maximum exceeds `ε`. -/
+/-- Under the conditional Lindeberg condition, the tails
+$`\sum_j (X n j)^2 1\{|X n j| > \varepsilon\}` of the sums of squares tend to $`0` in probability:
+they vanish unless the row maximum exceeds {lean}`ε`. -/
 private lemma tendstoInMeasure_sum_indicator_sq [IsProbabilityMeasure μ]
     (hX : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ)
     (hL : ∀ ε : ℝ, 0 < ε → TendstoInMeasure μ (fun n ↦ ∑ j ∈ range (k n),
@@ -225,13 +233,13 @@ private lemma tendstoInMeasure_sum_indicator_sq [IsProbabilityMeasure μ]
     _ = (‖X n j ω‖₊ : ℝ) := by rw [coe_nnNorm, Real.norm_eq_abs]
     _ ≤ _ := NNReal.coe_le_coe.2 (le_sup (f := fun j ↦ ‖X n j ω‖₊) hj)
 
-/-- The squares of the entries of row `n` truncated at the level `ε`,
-`(X n j) ^ 2 1{|X n j| ≤ ε}`, extended by `0` beyond the row. -/
+/-- The squares of the entries of row {lean}`n` truncated at the level {lean}`ε`,
+$`(X n j)^2 1\{|X n j| \le \varepsilon\}`, extended by $`0` beyond the row. -/
 private noncomputable def truncSq (k : ℕ → ℕ) (X : ℕ → ℕ → Ω → ℝ) (n : ℕ) (ε : ℝ) (j : ℕ) :
     Ω → ℝ :=
   if j < k n then {ω | |X n j ω| ≤ ε}.indicator fun ω ↦ X n j ω ^ 2 else 0
 
-/-- The truncated squares are adapted: entry `j` is `ℱ n (j + 1)`-measurable. -/
+/-- The truncated squares are adapted: entry {lean}`j` is {lean}`ℱ n (j + 1)`-measurable. -/
 private lemma stronglyMeasurable_truncSq
     (hXm : ∀ ⦃n j : ℕ⦄, j < k n → StronglyMeasurable[ℱ n (j + 1)] (X n j)) (n : ℕ) (ε : ℝ)
     (j : ℕ) : StronglyMeasurable[ℱ n (j + 1)] (truncSq k X n ε j) := by
@@ -241,7 +249,7 @@ private lemma stronglyMeasurable_truncSq
       (measurableSet_le (continuous_abs.measurable.comp (hXm hj).measurable) measurable_const)
   · simpa only [truncSq, hj, ↓reduceIte] using stronglyMeasurable_zero
 
-/-- The truncated squares take values in `[0, ε²]`. -/
+/-- The truncated squares take values in $`[0, \varepsilon^2]`. -/
 private lemma truncSq_mem_Icc (n : ℕ) (ε : ℝ) (j : ℕ) (ω : Ω) :
     truncSq k X n ε j ω ∈ Set.Icc 0 (ε ^ 2) := by
   by_cases hj : j < k n
@@ -253,9 +261,9 @@ private lemma truncSq_mem_Icc (n : ℕ) (ε : ℝ) (j : ℕ) (ω : Ω) :
   · simp only [truncSq, hj, ↓reduceIte, Pi.zero_apply]
     exact ⟨le_rfl, sq_nonneg _⟩
 
-/-- On row `n`, each square splits into its truncated part and its tail
-`U j = (X n j) ^ 2 1{|X n j| > ε}`, and almost everywhere so do their conditional expectations,
-that of the tail being nonnegative. -/
+/-- On row {lean}`n`, each square splits into its truncated part and its tail
+$`U j = (X n j)^2 1\{|X n j| > \varepsilon\}`, and almost everywhere so do their conditional
+expectations, that of the tail being nonnegative. -/
 private lemma ae_sq_eq_truncSq_add
     (hXm : ∀ ⦃n j : ℕ⦄, j < k n → StronglyMeasurable[ℱ n (j + 1)] (X n j))
     (hX : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ) (n : ℕ) (ε : ℝ) :
@@ -283,10 +291,12 @@ private lemma ae_sq_eq_truncSq_add
     with ω h₁ h₂
   exact ⟨congrFun hXTU ω, by rw [hXTU, h₁, Pi.add_apply], h₂⟩
 
-/-- The bound of one row behind `tendstoInMeasure_sum_sq_sub_sum_condExp_sq`: at a truncation
-level `ε`, the probability that `∑ⱼ (X n j) ^ 2` and `Vₙ = ∑ⱼ E[(X n j) ^ 2 | ℱ n j]` differ by at
-least `η` is at most `P(Vₙ > c) + 2 ε² c / (η / 2)²` plus the probability that the tail part
-`∑ⱼ (U j - E[U j | ℱ n j])`, `U j = (X n j) ^ 2 1{|X n j| > ε}`, is at least `η / 2`. -/
+/-- The bound of one row behind {forward}`tendstoInMeasure_sum_sq_sub_sum_condExp_sq`: at a
+truncation level {lean}`ε`, the probability that $`\sum_j (X n j)^2` and
+$`V_n = \sum_j E[(X n j)^2 | \mathcal{F} n j]` differ by at least {lean}`η` is at most
+$`P(V_n > c) + 2 \varepsilon^2 c / (\eta / 2)^2` plus the probability that the tail part
+$`\sum_j (U j - E[U j | \mathcal{F} n j])`, $`U j = (X n j)^2 1\{|X n j| > \varepsilon\}`, is at
+least $`\eta / 2`. -/
 private lemma measure_abs_sum_sq_sub_ge_le [IsProbabilityMeasure μ]
     (hXm : ∀ ⦃n j : ℕ⦄, j < k n → StronglyMeasurable[ℱ n (j + 1)] (X n j))
     (hX : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ) (n : ℕ) (ε c : ℝ) {η : ℝ} (hη : 0 < η) :
@@ -337,14 +347,15 @@ private lemma measure_abs_sum_sq_sub_ge_le [IsProbabilityMeasure μ]
           (fun j ↦ .of_forall (truncSq_mem_Icc n ε j)) (k n) c (half_pos hη)).trans
           (add_le_add_left (measure_mono_ae hle) _)
 
-/-- **Sums of squares and conditional variances.** Let `X n j`, `j < k n`, be an array of
-square-integrable random variables on a probability space, with entry `j` of row `n` measurable
-for the σ-algebra `ℱ n (j + 1)` of a row filtration `ℱ n`, and let
-`Vₙ = ∑ⱼ E[(X n j) ^ 2 | ℱ n j]`. Suppose that the `Vₙ` are bounded in probability (for every
-`δ > 0` some `c` has `P(Vₙ > c) ≤ δ` for all large `n`) and that for every `ε > 0` the conditional
-Lindeberg sums `∑ⱼ E[(X n j) ^ 2 1{|X n j| > ε} | ℱ n j]` tend to `0` in probability. Then
-`∑ⱼ (X n j) ^ 2 - Vₙ` tends to `0` in probability. For a martingale difference array, `Vₙ` is the
-sum of the conditional variances of the entries of row `n`. -/
+/-- *Sums of squares and conditional variances.* Let $`X n j`, $`j < k n`, be an array of
+square-integrable random variables on a probability space, with entry $`j` of row $`n` measurable
+for the σ-algebra $`\mathcal{F} n (j + 1)` of a row filtration $`\mathcal{F} n`, and let
+$`V_n = \sum_j E[(X n j)^2 | \mathcal{F} n j]`. Suppose that the $`V_n` are bounded in probability
+(for every $`\delta > 0` some $`c` has $`P(V_n > c) \le \delta` for all large $`n`) and that for
+every $`\varepsilon > 0` the conditional Lindeberg sums
+$`\sum_j E[(X n j)^2 1\{|X n j| > \varepsilon\} | \mathcal{F} n j]` tend to $`0` in probability.
+Then $`\sum_j (X n j)^2 - V_n` tends to $`0` in probability. For a martingale difference array,
+$`V_n` is the sum of the conditional variances of the entries of row $`n`. -/
 theorem tendstoInMeasure_sum_sq_sub_sum_condExp_sq [IsProbabilityMeasure μ]
     (hXm : ∀ ⦃n j : ℕ⦄, j < k n → StronglyMeasurable[ℱ n (j + 1)] (X n j))
     (hX : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ)

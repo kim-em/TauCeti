@@ -8,38 +8,42 @@ module
 public import TauCeti.Analysis.Convex.FiniteMean
 public import TauCeti.Probability.Moments.Sample.Mean
 public import TauCeti.Probability.StrongLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sample variance: unbiasedness and strong consistency
 
-The algebraic definition and identities of `TauCeti.sampleVariance` are in
-`TauCeti.Analysis.Convex.FiniteMean`.
+The algebraic definition and identities of {name}`TauCeti.sampleVariance` are in
+{module}`TauCeti.Analysis.Convex.FiniteMean`.
 
-For `r ≥ 2` real random variables that are square-integrable, pairwise independent, and have a
-common mean and a common variance `v`, the sample variance has expectation `v`. For a pairwise
-independent, identically distributed, integrable sequence, the sample mean of the first `R` terms
-converges almost surely to the mean: this is `TauCeti.tendsto_finiteMean_ae` in
-`TauCeti.Probability.StrongLaw` (Etemadi's strong law of large numbers, Mathlib's
-`ProbabilityTheory.strong_law_ae`). We use this result here to prove that, if the sequence is
-square-integrable, the sample variance of the first `R` terms converges almost surely to the
+For $`r \ge 2` real random variables that are square-integrable, pairwise independent, and have a
+common mean and a common variance $`v`, the sample variance has expectation $`v`. For a pairwise
+independent, identically distributed, integrable sequence, the sample mean of the first $`R` terms
+converges almost surely to the mean: this is {name}`TauCeti.tendsto_finiteMean_ae` in
+{module}`TauCeti.Probability.StrongLaw` (Etemadi's strong law of large numbers, Mathlib's
+{name}`ProbabilityTheory.strong_law_ae`). We use this result here to prove that, if the sequence is
+square-integrable, the sample variance of the first $`R` terms converges almost surely to the
 variance. No assumption on the measure is
 needed: pairwise independence of a variable that is not almost everywhere zero forces a
 probability measure, and otherwise both sides vanish.
 
 ## Main statements
 
-* `TauCeti.integral_sampleVariance`: unbiasedness of the sample variance.
-* `TauCeti.tendsto_sampleVariance_ae`: strong consistency of the sample variance.
+* {forward}`TauCeti.integral_sampleVariance`: unbiasedness of the sample variance.
+* {forward}`TauCeti.tendsto_sampleVariance_ae`: strong consistency of the sample variance.
 
 ## References
 
-* S. Asmussen and P. W. Glynn, *Stochastic Simulation: Algorithms and Analysis*, Springer, 2007,
+* S. Asmussen and P. W. Glynn, _Stochastic Simulation: Algorithms and Analysis_, Springer, 2007,
   §III.1, (1.3), p. 69, and Exercise 1.1, p. 71.
-* R. E. Caflisch, Monte Carlo and quasi-Monte Carlo methods, *Acta Numerica* 7 (1998), (2.5),
+* R. E. Caflisch, Monte Carlo and quasi-Monte Carlo methods, _Acta Numerica_ 7 (1998), (2.5),
   p. 4.
 
-The consistency proof is adapted from `NASC/MonteCarlo/Sampling.lean` (`sampleVariance`,
-`ae_tendsto_sampleVariance`) of the project https://github.com/bjbraams/lean-NASC.
+The consistency proof is adapted from the file NASC/MonteCarlo/Sampling.lean (the source's sample
+variance definition and its strong consistency theorem) of the project
+https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -53,9 +57,9 @@ section Probability
 
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Unbiasedness of the sample variance.** For `r ≥ 2` real random variables that are
-square-integrable, pairwise independent, and have a common mean `c` and a common variance `v`,
-the sample variance has expectation `v`. -/
+/-- *Unbiasedness of the sample variance.* For $`r \ge 2` real random variables that are
+square-integrable, pairwise independent, and have a common mean {lean}`c` and a common variance
+{lean}`v`, the sample variance has expectation {lean}`v`. -/
 theorem integral_sampleVariance [Fintype ι] (hι : 2 ≤ Fintype.card ι) {Z : ι → Ω → ℝ}
     (hZ : ∀ i, MemLp (Z i) 2 μ) (hind : Pairwise fun i j ↦ Z i ⟂ᵢ[μ] Z j) {c v : ℝ}
     (hmean : ∀ i, μ[Z i] = c) (hvar : ∀ i, Var[Z i; μ] = v) :
@@ -85,9 +89,9 @@ theorem integral_sampleVariance [Fintype ι] (hι : 2 ≤ Fintype.card ι) {Z : 
   rw [integral_const_mul, hsum]
   field_simp
 
-/-- **Strong consistency of the sample variance.** For a pairwise independent, identically
+/-- *Strong consistency of the sample variance.* For a pairwise independent, identically
 distributed, square-integrable sequence of real random variables, the sample variance of the
-first `R` terms converges almost surely to the variance. -/
+first $`R` terms converges almost surely to the variance. -/
 theorem tendsto_sampleVariance_ae (Z : ℕ → Ω → ℝ) (hZ : MemLp (Z 0) 2 μ)
     (hind : Pairwise fun i j ↦ Z i ⟂ᵢ[μ] Z j) (hident : ∀ i, IdentDistrib (Z i) (Z 0) μ μ) :
     ∀ᵐ ω ∂μ, Tendsto (fun R : ℕ ↦ sampleVariance (fun r : Fin R ↦ Z r ω)) atTop

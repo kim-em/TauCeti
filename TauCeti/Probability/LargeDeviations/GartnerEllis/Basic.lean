@@ -12,41 +12,47 @@ import TauCeti.Analysis.Convex.EpigraphOperations
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.LargestTerm
 import TauCeti.Probability.LargeDeviations.ExponentialChebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gärtner–Ellis upper bound
 
-Let `μₙ` be probability measures on a finite-dimensional real inner product space `E`, let
-`a n → ∞`, and suppose that the normalized logarithmic moment generating functions
-`Λₙ t = (a n)⁻¹ log ∫ exp (a n ⟪t, x⟫) dμₙ(x)` converge in `EReal` to a limit `Λ t` for every
-`t`, where `0` is an interior point of `{t | Λ t < ⊤}`. The Gärtner–Ellis upper bound states that
-`Λ` has a convex real epigraph, never takes the value `⊥`, that its Legendre transform
-`legendreRate Λ` is a good rate function, and that every closed set `F` obeys the large deviation
-upper bound `limsup (a n)⁻¹ log μₙ(F) ≤ -inf_F legendreRate Λ`.
+Let $`\mu_n` be probability measures on a finite-dimensional real inner product space $`E`, let
+$`a n \to \infty`, and suppose that the normalized logarithmic moment generating functions
+$`\Lambda_n(t) = (a(n))^{-1} \log \int \exp(a(n) \langle t, x \rangle) \, d\mu_n(x)` converge in
+{name}`EReal` to a limit $`\Lambda t` for every $`t`, where $`0` is an interior point of
+$`\{t \mid \Lambda(t) < \top\}`. The Gärtner–Ellis upper bound states that $`\Lambda` has a convex
+real epigraph, never takes the value $`\bot`, that its Legendre transform
+$`\operatorname{legendreRate}(\Lambda)` is a good rate function, and that every closed set $`F`
+obeys the large deviation upper bound
+$`\limsup (a(n))^{-1} \log \mu_n(F) \le -\inf_F \operatorname{legendreRate}(\Lambda)`.
 
-The proof follows Dembo–Zeitouni. Convexity of each `Λₙ` (Hölder's inequality, in the form of
-`MeasureTheory.Measure.convex_epigraph_logMGF`) passes to the pointwise limit
-(`TauCeti.convex_epigraph_of_tendsto`); `Λ 0 = 0` and convexity with `0` interior give `Λ > ⊥`
-(`TauCeti.bot_lt_of_convex_epigraph`). The upper bound on compact sets is the exponential
-Chebyshev bound with the linear test functions `⟪t, ·⟫`. Exponential tightness follows from the
-one-set Chebyshev bound along the `2 d` vectors `± δ bᵢ` of an orthonormal basis scaled into the
-interior of the domain of `Λ`, and it extends the bound from compact to closed sets.
+The proof follows Dembo–Zeitouni. Convexity of each $`\Lambda_n` (Hölder's inequality, in the form
+of {name}`MeasureTheory.Measure.convex_epigraph_logMGF`) passes to the pointwise limit
+({name}`TauCeti.convex_epigraph_of_tendsto`); $`\Lambda 0 = 0` and convexity with $`0` interior give
+$`\Lambda > \bot` ({name}`TauCeti.bot_lt_of_convex_epigraph`). The upper bound on compact sets is
+the exponential Chebyshev bound with the linear test functions $`\langle t, \cdot \rangle`.
+Exponential tightness follows from the one-set Chebyshev bound along the $`2 d` vectors
+$`\pm \delta b_i` of an orthonormal basis scaled into the interior of the domain of $`\Lambda`, and
+it extends the bound from compact to closed sets.
 
 ## Main results
 
-* `TauCeti.Probability.isExponentiallyTight_of_limsup_lintegral_exp_inner_le`: exponential
-  moments of finite rate near `0` give exponential tightness in finite dimension.
-* `TauCeti.Probability.limsup_coe_mul_log_measure_le_legendreRate_of_isClosed`: the closed-set
-  upper bound with rate `legendreRate Λ` at an inverse speed `ε`, along any filter, when the
-  exponential moments have rates at most `Λ`.
-* `TauCeti.Probability.gartnerEllis_upperBound`: the Gärtner–Ellis upper bound at a speed
-  `a n → ∞`, with the properties of the limit `Λ`.
+* {forward}`TauCeti.Probability.isExponentiallyTight_of_limsup_lintegral_exp_inner_le`: exponential
+  moments of finite rate near $`0` give exponential tightness in finite dimension.
+* {forward}`TauCeti.Probability.limsup_coe_mul_log_measure_le_legendreRate_of_isClosed`: the
+  closed-set upper bound with rate $`\operatorname{legendreRate}(\Lambda)` at an inverse speed
+  $`\varepsilon`, along any filter, when the exponential moments have rates at most $`\Lambda`.
+* {forward}`TauCeti.Probability.gartnerEllis_upperBound`: the Gärtner–Ellis upper bound at a speed
+  $`a n \to \infty`, with the properties of the limit $`\Lambda`.
 
 ## References
 
-* A. Dembo and O. Zeitouni, *Large Deviations Techniques and Applications*, second edition,
+* A. Dembo and O. Zeitouni, _Large Deviations Techniques and Applications_, second edition,
   Springer, 1998, Theorem 2.3.6 (a) and Lemma 2.3.9 (a).
-* R. S. Ellis, *Entropy, Large Deviations, and Statistical Mechanics*, Springer, 1985,
+* R. S. Ellis, _Entropy, Large Deviations, and Statistical Mechanics_, Springer, 1985,
   Theorem II.6.1.
 -/
 
@@ -66,10 +72,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [MeasurableSpace E] [OpensMeasurableSpace E] [FiniteDimensional ℝ E]
   {ι : Type*} {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure E} {Λ : E → EReal}
 
-/-- **Exponential tightness from exponential moments.** In finite dimension, at an eventually
-positive inverse speed `ε → 0`, if the exponential moments of `⟪t, ·⟫` have rates
-`limsup ε log ∫ exp (⟪t, x⟫ / ε) dμ ≤ Λ t`, where `Λ` is finite on a neighbourhood of `0`, then the
-family is exponentially tight. -/
+/-- *Exponential tightness from exponential moments.* In finite dimension, at an eventually positive
+inverse speed $`\varepsilon \to 0`, if the exponential moments of $`\langle t, \cdot \rangle` have
+rates
+$`\limsup \varepsilon \log \int \exp(\langle t, x \rangle / \varepsilon) \, d\mu \le \Lambda(t)`,
+where {lean}`Λ` is finite on a neighbourhood of $`0`, then the family is exponentially tight. -/
 theorem isExponentiallyTight_of_limsup_lintegral_exp_inner_le (hε : Tendsto ε l (𝓝 0))
     (hpos : ∀ᶠ i in l, 0 < ε i)
     (hΛ : ∀ t, limsup (fun i ↦ ((ε i : ℝ) : EReal) *
@@ -102,10 +109,13 @@ theorem isExponentiallyTight_of_limsup_lintegral_exp_inner_le (hε : Tendsto ε 
         rw [← EReal.coe_add, ← EReal.coe_neg, EReal.coe_le_coe_iff]
         linarith
 
-/-- **The closed-set upper bound with the Legendre rate.** In finite dimension, at an eventually
-positive inverse speed `ε → 0`, if the exponential moments of `⟪t, ·⟫` have rates
-`limsup ε log ∫ exp (⟪t, x⟫ / ε) dμ ≤ Λ t`, with `Λ 0 ≤ 0` and `Λ` finite on a neighbourhood of
-`0`, then every closed set `F` satisfies `limsup ε log μ(F) ≤ -inf_F legendreRate Λ`. -/
+/-- *The closed-set upper bound with the Legendre rate.* In finite dimension, at an eventually
+positive inverse speed $`\varepsilon \to 0`, if the exponential moments of
+$`\langle t, \cdot \rangle` have rates
+$`\limsup \varepsilon \log \int \exp(\langle t, x \rangle / \varepsilon) \, d\mu \le \Lambda(t)`,
+with {lean}`Λ 0 ≤ 0` and {lean}`Λ` finite on a neighbourhood of $`0`, then every closed set
+{lean}`F` satisfies
+$`\limsup \varepsilon \log \mu(F) \le -\inf_F \operatorname{legendreRate}(\Lambda)`. -/
 theorem limsup_coe_mul_log_measure_le_legendreRate_of_isClosed (hε : Tendsto ε l (𝓝 0))
     (hpos : ∀ᶠ i in l, 0 < ε i)
     (hΛ : ∀ t, limsup (fun i ↦ ((ε i : ℝ) : EReal) *
@@ -128,12 +138,13 @@ theorem limsup_coe_mul_log_measure_le_legendreRate_of_isClosed (hε : Tendsto ε
 
 /-! ### The Gärtner–Ellis upper bound -/
 
-/-- **The Gärtner–Ellis upper bound.** Let `μₙ` be probability measures on a finite-dimensional
-real inner product space, `a n → ∞`, and suppose that the normalized logarithmic moment
-generating functions `(a n)⁻¹ log ∫ exp (a n ⟪t, x⟫) dμₙ(x)` converge to `Λ t` in `EReal` for
-every `t`, with `0` an interior point of `{t | Λ t < ⊤}`. Then `Λ` has a convex real epigraph,
-never takes the value `⊥`, `legendreRate Λ` is a good rate function, and every closed set `F`
-satisfies `limsup (a n)⁻¹ log μₙ(F) ≤ -inf_F legendreRate Λ`. -/
+/-- *The Gärtner–Ellis upper bound.* Let $`\mu_n` be probability measures on a finite-dimensional
+real inner product space, $`a n \to \infty`, and suppose that the normalized logarithmic moment
+generating functions $`(a(n))^{-1} \log \int \exp(a(n) \langle t, x \rangle) \, d\mu_n(x)` converge
+to $`\Lambda t` in {name}`EReal` for every $`t`, with $`0` an interior point of
+{lean}`{t | Λ t < ⊤}`. Then {lean}`Λ` has a convex real epigraph, never takes the value $`\bot`,
+{lean}`legendreRate Λ` is a good rate function, and every closed set $`F` satisfies
+$`\limsup (a(n))^{-1} \log \mu_n(F) \le -\inf_F \operatorname{legendreRate}(\Lambda)`. -/
 theorem gartnerEllis_upperBound {μ : ℕ → Measure E}
     [∀ n, IsProbabilityMeasure (μ n)] {a : ℕ → ℝ} (ha : Tendsto a atTop atTop) {Λ : E → EReal}
     (hΛ : ∀ t, Tendsto (fun n ↦ ((a n)⁻¹ : ℝ) *

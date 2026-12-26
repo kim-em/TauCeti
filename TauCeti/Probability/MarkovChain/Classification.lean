@@ -10,18 +10,24 @@ public import TauCeti.Probability.MarkovChain.ClosedClass
 public import TauCeti.Probability.MarkovChain.Invariant
 import TauCeti.MeasureTheory.Integral.Lebesgue.Dirac
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null recurrence, recurrence trichotomy, and finite closed communicating classes
 
-A state `x` of a Markov kernel `κ` is **null recurrent**
-(`ProbabilityTheory.Kernel.IsNullRecurrent`) when it is recurrent (`κ.IsRecurrent x`) and has
-infinite extended mean positive return time (`κ.meanReturnTime x = ∞`). Because transient states
-already have `κ.meanReturnTime x = ∞` (`IsTransient.meanReturnTime_eq_top`), positive recurrence
-needs only `κ.meanReturnTime x < ∞`, whereas null recurrence splits off the infinite-mean half of
-recurrence. Every state of any Markov kernel therefore satisfies the mutually exclusive trichotomy
-`κ.IsTransient x ∨ κ.IsPositiveRecurrent x ∨ κ.IsNullRecurrent x`, with neither countability nor
-measurable singletons required on the state space.
+A state $`x` of a Markov kernel $`\kappa` is *null recurrent*
+({forward}`ProbabilityTheory.Kernel.IsNullRecurrent`) when it is recurrent
+({name}`ProbabilityTheory.Kernel.IsRecurrent`) and has infinite extended mean positive return time
+($`\operatorname{meanReturnTime}(\kappa, x) = \infty`). Because transient states already have
+$`\operatorname{meanReturnTime}(\kappa, x) = \infty`
+({name (full := ProbabilityTheory.Kernel.IsTransient.meanReturnTime_eq_top)}`IsTransient.meanReturnTime_eq_top`),
+positive recurrence needs only $`\operatorname{meanReturnTime}(\kappa, x) < \infty`, whereas null
+recurrence splits off the infinite-mean half of recurrence. Every state of any Markov kernel
+therefore satisfies the mutually exclusive trichotomy
+$`\operatorname{IsTransient}(\kappa, x) \lor \operatorname{IsPositiveRecurrent}(\kappa, x) \lor \operatorname{IsNullRecurrent}(\kappa, x)`,
+with neither countability nor measurable singletons required on the state space.
 
 Restricting a Markov kernel to a measurable closed set preserves positive recurrence and null
 recurrence of every state in the set, again without measurable singletons, and deterministic and
@@ -30,48 +36,54 @@ measurable, null recurrence is inherited along reachability and is constant on c
 classes, giving the global trichotomy of counting-measure-irreducible chains: either all states are
 transient, all states are positive recurrent, or all states are null recurrent.
 
-At a null recurrent state `x`, the cycle occupation measure `κ.cycleOccupation x` has infinite total
-mass (`Kernel.cycleOccupation_univ_eq_top_of_not_isPositiveRecurrent`) and fails to be finite
-(`Kernel.not_isFiniteMeasure_cycleOccupation_of_not_isPositiveRecurrent`), and the invariant-measure
-vanishing theorems for non-positive-recurrent states in `TauCeti.Probability.MarkovChain.Invariant`
-apply via `IsNullRecurrent.not_isPositiveRecurrent`.
+At a null recurrent state $`x`, the cycle occupation measure
+$`\operatorname{cycleOccupation}(\kappa, x)` has infinite total mass
+({name (full := ProbabilityTheory.Kernel.cycleOccupation_univ_eq_top_of_not_isPositiveRecurrent)}`Kernel.cycleOccupation_univ_eq_top_of_not_isPositiveRecurrent`)
+and fails to be finite
+({name (full := ProbabilityTheory.Kernel.not_isFiniteMeasure_cycleOccupation_of_not_isPositiveRecurrent)}`Kernel.not_isFiniteMeasure_cycleOccupation_of_not_isPositiveRecurrent`),
+and the invariant-measure vanishing theorems for non-positive-recurrent states in
+{module}`TauCeti.Probability.MarkovChain.Invariant` apply via
+{forward (full := ProbabilityTheory.Kernel.IsNullRecurrent.not_isPositiveRecurrent)}`IsNullRecurrent.not_isPositiveRecurrent`.
 
 Finally, restricting to a finite closed communicating class transfers finite irreducible positive
 recurrence to arbitrary ambient state spaces with measurable singletons: every state in a finite
-closed communicating class is positive recurrent, and `κ` admits a unique invariant probability
-measure concentrated on that class. On a countable state space every recurrent state with a finite
-communicating class is positive recurrent and every null recurrent state has an infinite
-communicating class; on a finite state space recurrence and positive recurrence coincide
+closed communicating class is positive recurrent, and $`\kappa` admits a unique invariant
+probability measure concentrated on that class. On a countable state space every recurrent state
+with a finite communicating class is positive recurrent and every null recurrent state has an
+infinite communicating class; on a finite state space recurrence and positive recurrence coincide
 unconditionally, no state is null recurrent, and almost every trajectory eventually enters and
 remains in the closed communicating class of a positive recurrent state.
 
 ## Main definitions and statements
 
-* `ProbabilityTheory.Kernel.IsNullRecurrent`: `κ.IsRecurrent x ∧ κ.meanReturnTime x = ∞`.
-* `ProbabilityTheory.Kernel.isTransient_or_isPositiveRecurrent_or_isNullRecurrent`: state-level
-  recurrence trichotomy.
-* `ProbabilityTheory.Kernel.isPositiveRecurrent_subtype_iff` and
-  `ProbabilityTheory.Kernel.isNullRecurrent_subtype_iff`: invariance under restriction to a closed
-  measurable set.
-* `ProbabilityTheory.Kernel.not_isNullRecurrent_deterministic` and
-  `ProbabilityTheory.Kernel.not_isNullRecurrent_const_dirac`: non-null-recurrence of deterministic
-  and constant-Dirac kernels on any measurable space.
-* `ProbabilityTheory.Kernel.IsNullRecurrent.of_reaches` and
-  `ProbabilityTheory.Kernel.Communicates.isNullRecurrent_iff`: class property of null recurrence.
-* `Kernel.forall_isTransient_or_forall_isPositiveRecurrent_or_forall_isNullRecurrent`:
+* {forward}`ProbabilityTheory.Kernel.IsNullRecurrent`:
+  $`\operatorname{IsRecurrent}(\kappa, x) \land \operatorname{meanReturnTime}(\kappa, x) = \infty`.
+* {forward}`ProbabilityTheory.Kernel.isTransient_or_isPositiveRecurrent_or_isNullRecurrent`:
+  state-level recurrence trichotomy.
+* {forward}`ProbabilityTheory.Kernel.isPositiveRecurrent_subtype_iff` and
+  {forward}`ProbabilityTheory.Kernel.isNullRecurrent_subtype_iff`: invariance under restriction to a
+  closed measurable set.
+* {forward}`ProbabilityTheory.Kernel.not_isNullRecurrent_deterministic` and
+  {forward}`ProbabilityTheory.Kernel.not_isNullRecurrent_const_dirac`: non-null-recurrence of
+  deterministic and constant-Dirac kernels on any measurable space.
+* {forward}`ProbabilityTheory.Kernel.IsNullRecurrent.of_reaches` and
+  {forward}`ProbabilityTheory.Kernel.Communicates.isNullRecurrent_iff`: class property of null
+  recurrence.
+* {forward (full := ProbabilityTheory.Kernel.forall_isTransient_or_forall_isPositiveRecurrent_or_forall_isNullRecurrent)}`Kernel.forall_isTransient_or_forall_isPositiveRecurrent_or_forall_isNullRecurrent`:
   global recurrence trichotomy for counting-measure-irreducible chains.
-* `Kernel.IsClosedSet.isPositiveRecurrent_of_finite_communicatingClass`,
-  `Kernel.IsClosedSet.existsUnique_invariant_probability_communicatingClass_of_isPositiveRecurrent`,
-  `Kernel.IsClosedSet.existsUnique_invariant_probability_of_finite_communicatingClass`,
-  `Kernel.IsRecurrent.isPositiveRecurrent_of_finite_communicatingClass`,
-  `Kernel.isRecurrent_iff_isPositiveRecurrent_of_finite`, and
-  `Kernel.not_isNullRecurrent_of_finite`: finite closed communicating classes and finite state
-  spaces.
+* {forward (full := ProbabilityTheory.Kernel.IsClosedSet.isPositiveRecurrent_of_finite_communicatingClass)}`Kernel.IsClosedSet.isPositiveRecurrent_of_finite_communicatingClass`,
+  {forward (full := ProbabilityTheory.Kernel.IsClosedSet.existsUnique_invariant_probability_communicatingClass_of_isPositiveRecurrent)}`Kernel.IsClosedSet.existsUnique_invariant_probability_communicatingClass_of_isPositiveRecurrent`,
+  {forward (full := ProbabilityTheory.Kernel.IsClosedSet.existsUnique_invariant_probability_of_finite_communicatingClass)}`Kernel.IsClosedSet.existsUnique_invariant_probability_of_finite_communicatingClass`,
+  {forward (full := ProbabilityTheory.Kernel.IsRecurrent.isPositiveRecurrent_of_finite_communicatingClass)}`Kernel.IsRecurrent.isPositiveRecurrent_of_finite_communicatingClass`,
+  {forward (full := ProbabilityTheory.Kernel.isRecurrent_iff_isPositiveRecurrent_of_finite)}`Kernel.isRecurrent_iff_isPositiveRecurrent_of_finite`,
+  and
+  {forward (full := ProbabilityTheory.Kernel.not_isNullRecurrent_of_finite)}`Kernel.not_isNullRecurrent_of_finite`:
+  finite closed communicating classes and finite state spaces.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.5 and 1.7.
-* Olav Kallenberg, *Foundations of Modern Probability*, 2nd edition, Springer (2002), Theorem 8.6.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.5 and 1.7.
+* Olav Kallenberg, _Foundations of Modern Probability_, 2nd edition, Springer (2002), Theorem 8.6.
 -/
 
 public section
@@ -94,7 +106,7 @@ def IsNullRecurrent (κ : Kernel S S) [IsMarkovKernel κ] (x : S) : Prop :=
 theorem isNullRecurrent_iff :
     κ.IsNullRecurrent x ↔ κ.IsRecurrent x ∧ κ.meanReturnTime x = ∞ := Iff.rfl
 
-/-- Congruence in the kernel argument of `Kernel.IsNullRecurrent`. -/
+/-- Congruence in the kernel argument of {name}`Kernel.IsNullRecurrent`. -/
 theorem isNullRecurrent_congr {η : Kernel S S} [IsMarkovKernel η] (h : κ = η) (x : S) :
     κ.IsNullRecurrent x ↔ η.IsNullRecurrent x := by
   subst h
@@ -146,7 +158,7 @@ theorem isRecurrent_iff_isPositiveRecurrent_or_isNullRecurrent :
   ⟨IsRecurrent.isPositiveRecurrent_or_isNullRecurrent,
     fun h => h.elim IsPositiveRecurrent.isRecurrent IsNullRecurrent.isRecurrent⟩
 
-/-- **State recurrence trichotomy.** Every state of a Markov kernel is transient, positive
+/-- *State recurrence trichotomy.* Every state of a Markov kernel is transient, positive
 recurrent, or null recurrent. -/
 theorem isTransient_or_isPositiveRecurrent_or_isNullRecurrent (κ : Kernel S S)
     [IsMarkovKernel κ] (x : S) :
@@ -181,8 +193,8 @@ theorem not_isNullRecurrent_iff :
     · exact ht.not_isNullRecurrent
     · exact hp.not_isNullRecurrent
 
-/-- The extended mean return time of `x` is infinite if and only if `x` is transient or null
-recurrent. -/
+/-- The extended mean return time of {lean}`x` is infinite if and only if {lean}`x` is transient or
+null recurrent. -/
 theorem meanReturnTime_eq_top_iff :
     κ.meanReturnTime x = ∞ ↔ κ.IsTransient x ∨ κ.IsNullRecurrent x := by
   rw [← not_lt_top_iff, ← isPositiveRecurrent_iff, not_isPositiveRecurrent_iff]
@@ -237,7 +249,7 @@ theorem not_isNullRecurrent_deterministic {f : S → S} (hf : Measurable f) (x :
       (ENat.toENNReal_mono (Function.hittingAfter_le_of_mem hk (by simp [w'])))
   exact (hlt.trans_lt (ENNReal.natCast_lt_top k)).ne hmean
 
-/-- Under `const S (Measure.dirac a)`, no state is null recurrent on any measurable space. -/
+/-- Under {lean}`const S (Measure.dirac a)`, no state is null recurrent on any measurable space. -/
 @[simp]
 theorem not_isNullRecurrent_const_dirac (a x : S) :
     ¬ (const S (Measure.dirac a)).IsNullRecurrent x := by
@@ -267,7 +279,7 @@ theorem isNullRecurrent_iff_isNullRecurrent [IsIrreducible Measure.count κ] (x 
     κ.IsNullRecurrent x ↔ κ.IsNullRecurrent y :=
   Communicates.isNullRecurrent_iff (isIrreducible_count_iff_forall_communicates.mp ‹_› x y)
 
-/-- **Global recurrence trichotomy for irreducible Markov chains.** In a
+/-- *Global recurrence trichotomy for irreducible Markov chains.* In a
 counting-measure-irreducible Markov chain, either every state is transient, every state is positive
 recurrent, or every state is null recurrent. -/
 theorem forall_isTransient_or_forall_isPositiveRecurrent_or_forall_isNullRecurrent
@@ -289,9 +301,9 @@ section FiniteClass
 
 variable [MeasurableSingletonClass S]
 
-/-- **Every finite closed communicating class is positive recurrent.** If the communicating class
-of `x` is closed under `κ` and finite, then every state in `κ.communicatingClass x` is positive
-recurrent. No countability assumption on the ambient state space is required. -/
+/-- *Every finite closed communicating class is positive recurrent.* If the communicating class of
+{lean}`x` is closed under {lean}`κ` and finite, then every state in {lean}`κ.communicatingClass x`
+is positive recurrent. No countability assumption on the ambient state space is required. -/
 theorem IsClosedSet.isPositiveRecurrent_of_finite_communicatingClass
     (hclosed : κ.IsClosedSet (κ.communicatingClass x))
     (hfin : (κ.communicatingClass x).Finite) (hy : y ∈ κ.communicatingClass x) :
@@ -304,9 +316,10 @@ theorem IsClosedSet.isPositiveRecurrent_of_finite_communicatingClass
   exact (isPositiveRecurrent_subtype_iff hs ⟨y, hy⟩).mp
     ((κ.subtype hs).isPositiveRecurrent_of_finite ⟨y, hy⟩)
 
-/-- **Existence and uniqueness of the stationary law on a positive recurrent closed communicating
-class.** If `κ.communicatingClass x` is measurable and closed and `x` is positive recurrent, then
-`κ` admits a unique invariant probability measure concentrated on `κ.communicatingClass x`. -/
+/-- *Existence and uniqueness of the stationary law on a positive recurrent closed communicating
+class.* If {lean}`κ.communicatingClass x` is measurable and closed and {lean}`x` is positive
+recurrent, then {lean}`κ` admits a unique invariant probability measure concentrated on
+{lean}`κ.communicatingClass x`. -/
 theorem IsClosedSet.existsUnique_invariant_probability_communicatingClass_of_isPositiveRecurrent
     (hclosed : κ.IsClosedSet (κ.communicatingClass x))
     (hs : MeasurableSet (κ.communicatingClass x)) (hx : κ.IsPositiveRecurrent x) :
@@ -321,9 +334,9 @@ theorem IsClosedSet.existsUnique_invariant_probability_communicatingClass_of_isP
   exact (existsUnique_invariant_probability_subtype_iff κ hs hclosed).mp
     hx_s.existsUnique_invariant_probability
 
-/-- **Existence and uniqueness of the stationary law on a finite closed communicating class.**
-If `κ.communicatingClass x` is closed and finite, then `κ` admits a unique invariant probability
-measure concentrated on `κ.communicatingClass x`. -/
+/-- *Existence and uniqueness of the stationary law on a finite closed communicating class.* If
+{lean}`κ.communicatingClass x` is closed and finite, then {lean}`κ` admits a unique invariant
+probability measure concentrated on {lean}`κ.communicatingClass x`. -/
 theorem IsClosedSet.existsUnique_invariant_probability_of_finite_communicatingClass
     (hclosed : κ.IsClosedSet (κ.communicatingClass x))
     (hfin : (κ.communicatingClass x).Finite) :
@@ -350,7 +363,7 @@ theorem IsNullRecurrent.infinite_communicatingClass [Countable S] (hx : κ.IsNul
     (hx.isRecurrent.isPositiveRecurrent_of_finite_communicatingClass hfinite)
 
 /-- On a finite state space with measurable singletons, every recurrent state is positive
-recurrent, with no irreducibility hypothesis on `κ`. -/
+recurrent, with no irreducibility hypothesis on {lean}`κ`. -/
 theorem IsRecurrent.isPositiveRecurrent_of_finite [Finite S] (hx : κ.IsRecurrent x) :
     κ.IsPositiveRecurrent x :=
   hx.isPositiveRecurrent_of_finite_communicatingClass (Set.toFinite _)

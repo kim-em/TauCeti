@@ -7,32 +7,35 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.Process.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A maximal inequality for conditional expectations
 
-Let `f` be integrable, `ℱ` a filtration and `μ` a finite measure, and write
-`p_n = μ[f | ℱ n]`. Let `E` be the event that `p_n < t` for some `n`. Then the integral of `f`
-over `E` is at most `t * μ E`. For `f` the indicator of a measurable set `s`, `p_n` is the
-conditional probability of `s` given `ℱ n`, and the part of `s` inside `E` has measure at most
-`t * μ E`.
+Let $`f` be integrable, $`\mathcal{F}` a filtration and $`\mu` a finite measure, and write
+$`p_n = \mu[f | \mathcal{F} n]`. Let $`E` be the event that $`p_n < t` for some $`n`. Then the
+integral of $`f` over $`E` is at most $`t \cdot \mu(E)`. For $`f` the indicator of a measurable set
+$`s`, $`p_n` is the conditional probability of $`s` given $`\mathcal{F} n`, and the part of $`s`
+inside $`E` has measure at most $`t \cdot \mu(E)`.
 
-Stop at the first time `n` at which `p_n < t`. This event `F_n` lies in `ℱ n`, so
-`∫_{F_n} f = ∫_{F_n} p_n ≤ t μ(F_n)`. The events `F_n` are the disjointed sequence of
-the events `{p_n < t}`, so they are disjoint with union `E`.
+Stop at the first time $`n` at which $`p_n < t`. This event $`F_n` lies in $`\mathcal{F} n`, so
+$`\int_{F_n} f = \int_{F_n} p_n \le t \mu(F_n)`. The events $`F_n` are the disjointed sequence of
+the events $`\{p_n < t\}`, so they are disjoint with union $`E`.
 
 ## Main results
 
-* `TauCeti.setIntegral_setOf_exists_condExp_lt_le`: the maximal inequality for an integrable
-  function.
-* `TauCeti.measure_inter_setOf_exists_condExp_indicator_lt_le`: the maximal inequality for the
-  conditional probabilities of a measurable set.
+* {forward}`TauCeti.setIntegral_setOf_exists_condExp_lt_le`: the maximal inequality for an
+  integrable function.
+* {forward}`TauCeti.measure_inter_setOf_exists_condExp_indicator_lt_le`: the maximal inequality for
+  the conditional probabilities of a measurable set.
 
 ## References
 
-* K. L. Chung, *A note on the ergodic theorem of information theory*, Ann. Math. Statist. 32
+* K. L. Chung, _A note on the ergodic theorem of information theory_, Ann. Math. Statist. 32
   (1961), 612–614, the maximal lemma.
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), proof of
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), proof of
   Theorem 4.3.
 -/
 
@@ -45,9 +48,10 @@ namespace TauCeti
 
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **A maximal inequality for conditional expectations.** For an integrable `f`, let `E` be the
-set of points at which the conditional expectation `μ[f | ℱ n]` drops below `t` at some time.
-Then the integral of `f` over `E` is at most `t` times the measure of `E`. -/
+/-- *A maximal inequality for conditional expectations.* For an integrable {lean}`f`, let $`E` be
+the set of points at which the conditional expectation $`\mu[f | \mathcal{F} n]` drops below
+{lean}`t` at some time. Then the integral of {lean}`f` over $`E` is at most {lean}`t` times the
+measure of $`E`. -/
 theorem setIntegral_setOf_exists_condExp_lt_le [IsFiniteMeasure μ] {f : Ω → ℝ}
     (hf : Integrable f μ) (ℱ : Filtration ℕ m₀) (t : ℝ) :
     ∫ x in {x | ∃ n, (μ[f | ℱ n]) x < t}, f x ∂μ ≤
@@ -77,10 +81,11 @@ theorem setIntegral_setOf_exists_condExp_lt_le [IsFiniteMeasure μ] {f : Ω → 
           (hasSum_integral_iUnion hFm (disjoint_disjointed _) (integrable_const t).integrableOn)
     _ = t * μ.real (⋃ n, F n) := by rw [setIntegral_const, smul_eq_mul, mul_comm]
 
-/-- **A maximal inequality for conditional probabilities.** For a measurable set `s`, the points
-of `s` at which the conditional probability `μ[s.indicator 1 | ℱ n]` drops below `t` at some time
-form a set of measure at most `t` times the measure of the set of all points of `Ω` (in or out of
-`s`) at which this conditional probability drops below `t` at some time. -/
+/-- *A maximal inequality for conditional probabilities.* For a measurable set {lean}`s`, the points
+of {lean}`s` at which the conditional probability $`\mu[\mathbf{1}_s \mid \mathcal{F}_n]` drops
+below {lean}`t` at some time form a set of measure at most {lean}`t` times the measure of the set of
+all points of {lean}`Ω` (in or out of {lean}`s`) at which this conditional probability drops below
+{lean}`t` at some time. -/
 theorem measure_inter_setOf_exists_condExp_indicator_lt_le [IsFiniteMeasure μ] {s : Set Ω}
     (hs : MeasurableSet s) (ℱ : Filtration ℕ m₀) (t : ℝ) :
     μ (s ∩ {x | ∃ n, (μ[s.indicator 1 | ℱ n]) x < t}) ≤

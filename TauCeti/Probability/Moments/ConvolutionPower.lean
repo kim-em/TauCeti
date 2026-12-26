@@ -13,18 +13,20 @@ import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option doc.verso true
+
 /-!
 # Moments of convolution powers
 
-Finite convolution powers preserve finite moments. Their means and covariances of linear
-observables add, as do the means of measurable additive observables in `ℝ` or `[0, ∞]` and the
-variances of measurable additive real observables, and their absolute moments of order `p ≥ 1`
-admit bounds of order `n ^ p` in the number `n` of summands. For `0 < p ≤ 1`, the bound is linear
-in `n`. These bounds permit integration over a random number of summands, without requiring
+Finite convolution powers preserve finite moments. Their means and covariances of linear observables
+add, as do the means of measurable additive observables in $`\mathbb{R}` or $`[0, \infty]` and the
+variances of measurable additive real observables, and their absolute moments of order $`p \ge 1`
+admit bounds of order $`n^p` in the number $`n` of summands. For $`0 < p \le 1`, the bound is linear
+in $`n`. These bounds permit integration over a random number of summands, without requiring
 exponential moments of the base measure.
 
-The moment-generating function of a measurable additive real observable under an `n`-fold
-convolution power of an s-finite measure is the `n`th power of its moment-generating function
+The moment-generating function of a measurable additive real observable under an $`n`-fold
+convolution power of an s-finite measure is the $`n`th power of its moment-generating function
 under the original measure. This identity also holds for totalized divergent integrals.
 -/
 
@@ -57,7 +59,7 @@ variable {E : Type*} [SeminormedAddCommGroup E]
   [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableAdd₂ E]
   {μ : Measure E} [IsProbabilityMeasure μ]
 
-/-- Convolution powers preserve membership in every `Lᵖ` space. -/
+/-- Convolution powers preserve membership in every $`L^p` space. -/
 theorem memLp_id_convolutionPower {p : ℝ≥0∞} (hμ : MemLp id p μ) (n : ℕ) :
     MemLp id p (μ.convolutionPower n) := by
   have hlaw := μ.hasLaw_sum_pi_convolutionPower n
@@ -77,7 +79,7 @@ theorem integrable_id_convolutionPower (hμ : Integrable id μ) (n : ℕ) :
     Integrable id (μ.convolutionPower n) :=
   memLp_one_iff_integrable.1 (memLp_id_convolutionPower (memLp_one_iff_integrable.2 hμ) n)
 
-/-- The absolute moment of order `p ≥ 1` of a convolution power grows at most as `n ^ p`. -/
+/-- The absolute moment of order $`p \ge 1` of a convolution power grows at most as $`n^p`. -/
 theorem integral_norm_rpow_convolutionPower_le {p : ℝ} (hp : 1 ≤ p)
     (hμ : MemLp id (ENNReal.ofReal p) μ) (n : ℕ) :
     ∫ x, ‖x‖ ^ p ∂μ.convolutionPower n ≤ (n : ℝ) ^ p * ∫ x, ‖x‖ ^ p ∂μ := by
@@ -150,7 +152,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableAdd₂ E]
   {μ : Measure E} [IsProbabilityMeasure μ]
 
-/-- The mean of a convolution power is the number of summands times the mean of `μ`. -/
+/-- The mean of a convolution power is the number of summands times the mean of {lean}`μ`. -/
 @[simp]
 theorem integral_id_convolutionPower (hμ : Integrable id μ) (n : ℕ) :
     ∫ x, x ∂μ.convolutionPower n = n • ∫ x, x ∂μ := by
@@ -168,7 +170,7 @@ variable {E : Type*} [AddCommMonoid E] [Module ℝ E] [TopologicalSpace E]
   [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableAdd₂ E]
 
 /-- The mean of a linear observable under a convolution power is the number of summands
-times its mean under `μ`. Only the observed first moment needs to be finite. -/
+times its mean under {lean}`μ`. Only the observed first moment needs to be finite. -/
 @[simp]
 theorem integral_continuousLinearMap_convolutionPower (μ : Measure E) [IsProbabilityMeasure μ]
     (L : E →L[ℝ] ℝ) (hL : Integrable L μ) (n : ℕ) :
@@ -210,8 +212,8 @@ theorem covariance_convolutionPower (μ : Measure E) [IsProbabilityMeasure μ]
       · simp
     _ = _ := by simp
 
-/-- The lower integral of a measurable additive observable with values in `[0, ∞]` under a
-convolution power is the number of summands times its lower integral under `μ`. -/
+/-- The lower integral of a measurable additive observable with values in $`[0, \infty]` under a
+convolution power is the number of summands times its lower integral under {lean}`μ`. -/
 theorem lintegral_addMonoidHom_convolutionPower (μ : Measure α) [IsProbabilityMeasure μ]
     (f : α →+ ℝ≥0∞) (hf : Measurable f) (n : ℕ) :
     ∫⁻ x, f x ∂μ.convolutionPower n = n * ∫⁻ x, f x ∂μ := by
@@ -228,7 +230,7 @@ variable {μ : Measure α} [IsProbabilityMeasure μ] (f : α →+ ℝ) (hf : Mea
 include hf
 
 /-- Convolution powers preserve membership of a measurable additive real observable in every
-`Lᵖ` space. -/
+$`L^p` space. -/
 theorem memLp_addMonoidHom_convolutionPower {p : ℝ≥0∞} (hμ : MemLp f p μ) (n : ℕ) :
     MemLp f p (μ.convolutionPower n) := by
   have h := memLp_id_convolutionPower
@@ -237,7 +239,7 @@ theorem memLp_addMonoidHom_convolutionPower {p : ℝ≥0∞} (hμ : MemLp f p μ
   exact (memLp_map_measure_iff aestronglyMeasurable_id hf.aemeasurable).1 h
 
 /-- The mean of a measurable additive real observable under a convolution power is the number of
-summands times its mean under `μ`. -/
+summands times its mean under {lean}`μ`. -/
 theorem integral_addMonoidHom_convolutionPower (hμ : Integrable f μ) (n : ℕ) :
     ∫ x, f x ∂μ.convolutionPower n = n * ∫ x, f x ∂μ := by
   have h : Integrable id (μ.map f) :=
@@ -247,7 +249,7 @@ theorem integral_addMonoidHom_convolutionPower (hμ : Integrable f μ) (n : ℕ)
   rw [hmap, hmap, map_convolutionPower μ f hf, integral_id_convolutionPower h, nsmul_eq_mul]
 
 /-- The variance of a measurable additive real observable under a convolution power is the number
-of summands times its variance under `μ`. -/
+of summands times its variance under {lean}`μ`. -/
 theorem variance_addMonoidHom_convolutionPower (hμ : MemLp f 2 μ) (n : ℕ) :
     Var[f; μ.convolutionPower n] = n * Var[f; μ] := by
   have h : MemLp id 2 (μ.map f) :=

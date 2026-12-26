@@ -13,25 +13,28 @@ public import TauCeti.Probability.MarkovChain.Invariant
 public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.MarkovChain.TransientLaw
 
+set_option doc.verso true
+
 /-!
 # An absorbing two-state chain
 
-The state `true` is absorbing, while `false` stays put with probability `p` and moves to
-`true` with probability `1 - p`. The transition powers are explicit: the chance of still
-being at `false` after `n` steps, starting there, is `p ^ n`.
+The state {name}`true` is absorbing, while {name}`false` stays put with probability $`p` and moves
+to {name}`true` with probability $`1 - p`. The transition powers are explicit: the chance of still
+being at {name}`false` after $`n` steps, starting there, is $`p^n`.
 
 This example also distinguishes entrance at time zero from positive-time return. Starting
-at `false`, a missed first return is permanent, so any positive chance of absorption makes
+at {name}`false`, a missed first return is permanent, so any positive chance of absorption makes
 the extended mean return time infinite. Starting at the absorbing state, entrance is at
 zero and return is at one.
 
-The return probability of `false` is `p`, so `false` is transient exactly when `p ≠ 1`, while
-`true` is positive recurrent with mean return time one. Started at `false`, the number `V` of
-positive-time visits to `false` satisfies `ℙ(V ≥ k) = p ^ k` and `𝔼 V = p / (1 - p)`; for
-`p ≠ 1` it has the geometric law with success probability `1 - p`. The Green function at `false`
-is `∑ n, p ^ n = (1 - p)⁻¹`, the mean number of visits when time zero is counted as well.
+The return probability of {name}`false` is $`p`, so {name}`false` is transient exactly when
+$`p \ne 1`, while {name}`true` is positive recurrent with mean return time one. Started at
+{name}`false`, the number $`V` of positive-time visits to {name}`false` satisfies
+$`\mathbb{P}(V \ge k) = p^k` and $`\mathbb{E} V = p / (1 - p)`; for $`p \ne 1` it has the geometric
+law with success probability $`1 - p`. The Green function at {name}`false` is
+$`\sum_n p^n = (1 - p)^{-1}`, the mean number of visits when time zero is counted as well.
 
-See J. R. Norris, *Markov Chains* (1997), §§1.1 and 1.3, for finite-state chains and
+See J. R. Norris, _Markov Chains_ (1997), §§1.1 and 1.3, for finite-state chains and
 absorption, and §1.5 for recurrence, transience and the number of visits.
 -/
 
@@ -44,7 +47,8 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- A two-state chain with absorbing state `true` and probability `p` of staying at `false`. -/
+/-- A two-state chain with absorbing state {name}`true` and probability {lean}`p` of staying at
+{name}`false`. -/
 def absorbingChain (p : unitInterval) : Kernel Bool Bool :=
   Kernel.ofFunOfCountable fun b => if b then Measure.dirac true else bernoulliMeasure false true p
 
@@ -62,7 +66,7 @@ instance (p : unitInterval) : IsMarkovKernel (absorbingChain p) :=
     (absorbingChain p ^ n) true = Measure.dirac true :=
   Kernel.pow_apply_eq_dirac_of_apply_eq_dirac (absorbingChain_true p) n
 
-/-- The probability of remaining at `false` is the geometric survival probability. -/
+/-- The probability of remaining at {name}`false` is the geometric survival probability. -/
 @[simp] theorem absorbingChain_pow_false_false (p : unitInterval) (n : ℕ) :
     (absorbingChain p ^ n) false {false} = (unitInterval.toNNReal p : ℝ≥0∞) ^ n := by
   induction n with
@@ -71,7 +75,7 @@ instance (p : unitInterval) : IsMarkovKernel (absorbingChain p) :=
     rw [Kernel.pow_add_apply_eq_tsum _ n 1]
     simp [ih, pow_succ]
 
-/-- The full law started at `false`, including time zero and both endpoints of `p`. -/
+/-- The full law started at {name}`false`, including time zero and both endpoints of {lean}`p`. -/
 theorem absorbingChain_pow_false (p : unitInterval) (n : ℕ) :
     (absorbingChain p ^ n) false = bernoulliMeasure false true (p ^ n) := by
   have hfalse : (absorbingChain p ^ n) false {false} =
@@ -96,15 +100,15 @@ theorem absorbingChain_invariant_dirac (p : unitInterval) :
     (absorbingChain p).Invariant (Measure.dirac true) := by
   rw [Kernel.Invariant, Measure.dirac_bind (absorbingChain p).measurable, absorbingChain_true]
 
-/-- The time-`n` law of the coordinate process agrees with the elementary survival law. -/
+/-- The time-{lean}`n` law of the coordinate process agrees with the elementary survival law. -/
 theorem absorbingChain_map_eval (p : unitInterval) (n : ℕ) :
     (markovChainLaw (Measure.dirac false) (absorbingChain p)).map (fun ω => ω n) =
       bernoulliMeasure false true (p ^ n) := by
   rw [Measure.markovChainLaw_map_eval]
   rw [Measure.dirac_bind (absorbingChain p ^ n).measurable, absorbingChain_pow_false]
 
-/-- The mass at `false` at time `n` is the initial mass at `false` times the `n`-step
-survival probability. -/
+/-- The mass at {name}`false` at time {lean}`n` is the initial mass at {name}`false` times the
+{lean}`n`-step survival probability. -/
 theorem absorbingChain_measure_setOf_apply_eq_false (p : unitInterval) (ν : Measure Bool) (n : ℕ) :
     markovChainLaw ν (absorbingChain p) {ω | ω n = false} =
       ν {false} * (unitInterval.toNNReal p : ℝ≥0∞) ^ n := by
@@ -116,7 +120,7 @@ theorem absorbingChain_measure_setOf_apply_eq_false (p : unitInterval) (ν : Mea
     (measurableSet_singleton _) (absorbingChain p ^ n).aemeasurable, hkernel,
     lintegral_indicator_const (measurableSet_singleton _), mul_comm]
 
-/-- Almost every path is nondecreasing: once absorbed, the chain never leaves `true`. -/
+/-- Almost every path is nondecreasing: once absorbed, the chain never leaves {name}`true`. -/
 theorem ae_monotone_absorbingChain (p : unitInterval) (ν : Measure Bool) :
     ∀ᵐ ω ∂markovChainLaw ν (absorbingChain p), Monotone ω := by
   have hstep : ∀ n, ∀ᵐ ω ∂markovChainLaw ν (absorbingChain p), ω n ≤ ω (n + 1) := by
@@ -136,7 +140,7 @@ theorem ae_monotone_absorbingChain (p : unitInterval) (ν : Measure Bool) :
   filter_upwards [ae_all_iff.2 hstep] with ω hω
   exact monotone_nat_of_le_succ hω
 
-/-- A return to `false` is either immediate or never occurs. -/
+/-- A return to {name}`false` is either immediate or never occurs. -/
 theorem ae_hittingAfter_false_absorbingChain (p : unitInterval) (ν : Measure Bool) :
     ∀ᵐ ω ∂markovChainLaw ν (absorbingChain p),
       Function.hittingAfter ω {false} 1 =
@@ -153,7 +157,7 @@ theorem ae_hittingAfter_false_absorbingChain (p : unitInterval) (ν : Measure Bo
         not_true_eq_false]
     exact (by decide : ¬ ((true : Bool) ≤ false)) hm
 
-/-- The probability of returning to `false` is its one-step survival probability.
+/-- The probability of returning to {name}`false` is its one-step survival probability.
 In contrast, entrance at time zero has probability one. -/
 theorem absorbingChain_return_probability (p : unitInterval) :
     markovChainLaw (Measure.dirac false) (absorbingChain p)
@@ -176,14 +180,14 @@ theorem ae_hittingAfter_true_absorbingChain (p : unitInterval) :
       (Function.start_le_hittingAfter _ _ _),
     le_antisymm (Function.hittingAfter_le_of_mem le_rfl rfl) (Function.start_le_hittingAfter _ _ _)⟩
 
-/-! ### Recurrence, visits and the Green function -/
+/-! ## Recurrence, visits and the Green function -/
 
-/-- The state `false` is recurrent exactly when the chain never leaves it. -/
+/-- The state {name}`false` is recurrent exactly when the chain never leaves it. -/
 @[simp] theorem absorbingChain_isRecurrent_false_iff (p : unitInterval) :
     (absorbingChain p).IsRecurrent false ↔ p = 1 := by
   simp [Kernel.isRecurrent_iff, absorbingChain_return_probability, ENNReal.coe_nnreal_eq]
 
-/-- The state `false` is transient as soon as absorption has positive probability. -/
+/-- The state {name}`false` is transient as soon as absorption has positive probability. -/
 @[simp] theorem absorbingChain_isTransient_false_iff (p : unitInterval) :
     (absorbingChain p).IsTransient false ↔ p ≠ 1 := by
   rw [Kernel.isTransient_iff, absorbingChain_isRecurrent_false_iff]
@@ -198,7 +202,7 @@ theorem ae_hittingAfter_true_absorbingChain (p : unitInterval) :
     (absorbingChain p).IsPositiveRecurrent true := by
   simp [Kernel.isPositiveRecurrent_iff]
 
-/-- The mean return time to `false` is one when the chain stays there, and infinite as soon as
+/-- The mean return time to {name}`false` is one when the chain stays there, and infinite as soon as
 absorption has positive probability, however small. -/
 @[simp] theorem absorbingChain_meanReturnTime_false (p : unitInterval) :
     (absorbingChain p).meanReturnTime false = if p = 1 then 1 else ∞ := by
@@ -207,22 +211,23 @@ absorption has positive probability, however small. -/
     exact Kernel.meanReturnTime_eq_one_of_apply_singleton_self (by simp)
   · exact ((absorbingChain_isTransient_false_iff p).mpr hp).meanReturnTime_eq_top
 
-/-- The state `false` is positive recurrent exactly when the chain never leaves it. -/
+/-- The state {name}`false` is positive recurrent exactly when the chain never leaves it. -/
 @[simp] theorem absorbingChain_isPositiveRecurrent_false_iff (p : unitInterval) :
     (absorbingChain p).IsPositiveRecurrent false ↔ p = 1 := by
   rw [Kernel.isPositiveRecurrent_iff, absorbingChain_meanReturnTime_false]
   split_ifs with hp <;> simp [hp]
 
-/-- Started at `false`, the chain visits `false` at least `k` times at positive times with
-probability `p ^ k`. The visits are counted in `ℕ∞`, so the case `p = 1` is included. -/
+/-- Started at {name}`false`, the chain visits {name}`false` at least {lean}`k` times at positive
+times with probability $`p^k`. The visits are counted in {lean}`ℕ∞`, so the case $`p = 1` is
+included. -/
 theorem absorbingChain_measure_setOf_le_encard_setOf_succ_eq_false (p : unitInterval) (k : ℕ) :
     markovChainLaw (Measure.dirac false) (absorbingChain p)
       {x | (k : ℕ∞) ≤ {n | x (n + 1) = false}.encard} = (unitInterval.toNNReal p : ℝ≥0∞) ^ k := by
   rw [Kernel.markovChainLaw_dirac_setOf_le_encard_setOf_succ_eq,
     absorbingChain_return_probability]
 
-/-- Started at `false`, the mean number of positive-time visits to `false` is `p / (1 - p)`,
-infinite when `p = 1`. -/
+/-- Started at {name}`false`, the mean number of positive-time visits to {name}`false` is
+$`p / (1 - p)`, infinite when $`p = 1`. -/
 theorem absorbingChain_lintegral_encard_setOf_succ_eq_false (p : unitInterval) :
     ∫⁻ x, ({n | x (n + 1) = false}.encard : ℝ≥0∞)
         ∂markovChainLaw (Measure.dirac false) (absorbingChain p) =
@@ -230,8 +235,8 @@ theorem absorbingChain_lintegral_encard_setOf_succ_eq_false (p : unitInterval) :
   rw [Kernel.lintegral_encard_setOf_succ_eq_markovChainLaw_dirac,
     absorbingChain_return_probability]
 
-/-- Started at `false`, the mean number of visits to `false`, counting time zero, is
-`(1 - p)⁻¹`. This exceeds the mean number of positive-time visits by one. -/
+/-- Started at {name}`false`, the mean number of visits to {name}`false`, counting time zero, is
+$`(1 - p)^{-1}`. This exceeds the mean number of positive-time visits by one. -/
 theorem absorbingChain_lintegral_encard_setOf_eq_false (p : unitInterval) :
     ∫⁻ x, ({n | x n = false}.encard : ℝ≥0∞)
         ∂markovChainLaw (Measure.dirac false) (absorbingChain p) =
@@ -240,15 +245,16 @@ theorem absorbingChain_lintegral_encard_setOf_eq_false (p : unitInterval) :
     Kernel.markovChainLaw_dirac_setOf_hittingAfter_zero_ne_top, one_mul,
     absorbingChain_return_probability]
 
-/-- **The Green function at `false`.** The expected number of visits to `false` of the chain
-started there, `∑ n, p ^ n`, is `(1 - p)⁻¹`. -/
+/-- *The Green function at {name}`false`.* The expected number of visits to {name}`false` of the
+chain started there, $`\sum_n p^n`, is $`(1 - p)^{-1}`. -/
 theorem absorbingChain_tsum_pow_apply_false_false (p : unitInterval) :
     ∑' n : ℕ, (absorbingChain p ^ n) false {false} = (1 - unitInterval.toNNReal p : ℝ≥0∞)⁻¹ := by
   simp_rw [absorbingChain_pow_false_false, ENNReal.tsum_geometric]
 
-/-- Started at `false`, the number of positive-time visits to `false` has the geometric law with
-success probability `1 - p`, the probability of absorption at each step. For `p = 1` the visits
-are infinite, so their `Set.ncard` is zero, and `geometricMeasure 0` is the point mass at zero. -/
+/-- Started at {name}`false`, the number of positive-time visits to {name}`false` has the geometric
+law with success probability $`1 - p`, the probability of absorption at each step. For $`p = 1` the
+visits are infinite, so their {name}`Set.ncard` is zero, and {lean}`geometricMeasure 0` is the point
+mass at zero. -/
 theorem absorbingChain_hasLaw_ncard_setOf_succ_eq_false (p : unitInterval) :
     HasLaw (fun x : ℕ → Bool => {n | x (n + 1) = false}.ncard)
       (geometricMeasure (unitInterval.symm p))

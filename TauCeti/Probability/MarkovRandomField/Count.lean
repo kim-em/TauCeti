@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Probability.MarkovRandomField.Basic
 public import TauCeti.Probability.GraphicalModel.UndirectedMarkov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Agreement with the finite local Markov property
 
 For finite site and state spaces and counting reference measures, the pointwise
-full-conditional Markov property `TauCeti.IsMarkovRandomField` is equivalent to the local
-conditional-independence property `SimpleGraph.IsLocalMarkov`, for arbitrary nonnegative laws,
+full-conditional Markov property {name}`TauCeti.IsMarkovRandomField` is equivalent to the local
+conditional-independence property {name}`SimpleGraph.IsLocalMarkov`, for arbitrary nonnegative laws,
 with no positivity assumption.
 
 ## Main results
 
-* `TauCeti.siteNormalizer_count_eq_margin`: the counting normalizer at `i` is the margin on all
-  sites other than `i`.
-* `TauCeti.fullConditional_count_eq_iff`, `TauCeti.isMarkovRandomField_count_iff`: at nonzero
-  margins, equality of counting full conditionals is the cross-multiplied margin identity, and
-  the Markov property in these terms.
-* `TauCeti.IsMarkovRandomField.mul_margin_eq`: the cross-multiplied full-conditional identity
-  of a Markov random field, valid also at zero margins.
-* `TauCeti.IsMarkovRandomField.isLocalMarkov`, `SimpleGraph.IsLocalMarkov.isMarkovRandomField`:
-  the two directions of the agreement.
-* `TauCeti.isMarkovRandomField_count_iff_isLocalMarkov`: the agreement.
+* {forward}`TauCeti.siteNormalizer_count_eq_margin`: the counting normalizer at $`i` is the margin
+  on all sites other than $`i`.
+* {forward}`TauCeti.fullConditional_count_eq_iff`, {forward}`TauCeti.isMarkovRandomField_count_iff`:
+  at nonzero margins, equality of counting full conditionals is the cross-multiplied margin
+  identity, and the Markov property in these terms.
+* {forward}`TauCeti.IsMarkovRandomField.mul_margin_eq`: the cross-multiplied full-conditional
+  identity of a Markov random field, valid also at zero margins.
+* {forward}`TauCeti.IsMarkovRandomField.isLocalMarkov`,
+  {forward}`SimpleGraph.IsLocalMarkov.isMarkovRandomField`: the two directions of the agreement.
+* {forward}`TauCeti.isMarkovRandomField_count_iff_isLocalMarkov`: the agreement.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §3.
-* S. L. Lauritzen, *Graphical Models*, Oxford University Press, 1996, §3.2.
+* S. L. Lauritzen, _Graphical Models_, Oxford University Press, 1996, §3.2.
 -/
 
 public section
@@ -58,8 +61,9 @@ theorem siteNormalizer_count_eq_margin (π : (∀ i, E i) → ℝ≥0) (i : S) (
 
 variable {π : (∀ i, E i) → ℝ≥0} {G : SimpleGraph S}
 
-/-- Where the margins on the sites other than `i` at `x` and `x'` are nonzero, the counting full
-conditionals at `x` and `x'` agree exactly when the cross-multiplied margin identity holds. -/
+/-- Where the margins on the sites other than {lean}`i` at {lean}`x` and {lean}`x'` are nonzero, the
+counting full conditionals at {lean}`x` and {lean}`x'` agree exactly when the cross-multiplied
+margin identity holds. -/
 theorem fullConditional_count_eq_iff {i : S} {x x' : ∀ i, E i}
     (h0 : GraphicalModel.margin π (univ.erase i) x ≠ 0)
     (h0' : GraphicalModel.margin π (univ.erase i) x' ≠ 0) :
@@ -75,8 +79,8 @@ theorem fullConditional_count_eq_iff {i : S} {x x' : ∀ i, E i}
   simp only [mul_comm, eq_comm]
 
 /-- With counting reference measures, the Markov property is the cross-multiplied margin
-identity at every pair of configurations agreeing on the neighbours of `i` and having nonzero
-margins on the sites other than `i`. -/
+identity at every pair of configurations agreeing on the neighbours of $`i` and having nonzero
+margins on the sites other than $`i`. -/
 theorem isMarkovRandomField_count_iff :
     IsMarkovRandomField (fun _ ↦ Measure.count) G π ↔ ∀ i x x', (∀ j, G.Adj i j → x j = x' j) →
       GraphicalModel.margin π (univ.erase i) x ≠ 0 →

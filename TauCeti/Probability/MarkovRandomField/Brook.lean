@@ -11,17 +11,20 @@ public import Mathlib.MeasureTheory.Measure.Count
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brook's lemma and uniqueness of a law given its full conditionals
 
-**Brook's lemma** recovers ratios of a density from its full conditionals: for sites
-`0, …, n - 1` and configurations `x`, `y`, writing `w_i` for the configuration that agrees with
-`x` before site `i` and with `y` from site `i` on,
+*Brook's lemma* recovers ratios of a density from its full conditionals: for sites
+$`0, \ldots, n - 1` and configurations $`x`, $`y`, writing $`w_i` for the configuration that agrees
+with $`x` before site $`i` and with $`y` from site $`i` on,
 
-`π x / π y = ∏ i, π_i(x_i ∣ w_i) / π_i(y_i ∣ w_i)`,
+$`\pi(x) / \pi(y) = \prod_i \pi_i(x_i \mid w_i) / \pi_i(y_i \mid w_i)`,
 
-provided the configurations on the path from `y` to `x` have positive mass and the normalizers
+provided the configurations on the path from $`y` to $`x` have positive mass and the normalizers
 along it are nonzero and finite (Brook, 1964; Besag, 1974, (2.2)). As a consequence, two laws
 with the same full conditionals and the same nonzero finite total mass coincide when one is
 positive and has nonzero finite normalizers. With finitely many sites and counting measures
@@ -30,30 +33,35 @@ same finite total mass coincide when one satisfies the positivity condition.
 
 ## Main results
 
-* `TauCeti.brook_factorization`: Brook's lemma for densities against reference measures.
-* `TauCeti.brook_factorization_of_satisfiesPositivity`: Brook's lemma with counting measures
-  on state spaces with measurable singletons for a law of finite mass satisfying the positivity
-  condition.
-* `TauCeti.mul_eq_mul_of_fullConditional_eq_piecewise`: with finitely many sites, two laws
-  with the same full conditionals satisfy `π' x π y = π x π' y` when every configuration
-  `A.piecewise x y` has positive `π`-mass and nonzero finite normalizers.
-* `TauCeti.eq_of_fullConditional_eq`: a positive density with nonzero finite normalizers is
+* {forward}`TauCeti.brook_factorization`: Brook's lemma for densities against reference measures.
+* {forward}`TauCeti.brook_factorization_of_satisfiesPositivity`: Brook's lemma with counting
+  measures on state spaces with measurable singletons for a law of finite mass satisfying the
+  positivity condition.
+* {forward}`TauCeti.mul_eq_mul_of_fullConditional_eq_piecewise`: with finitely many sites, two laws
+  with the same full conditionals satisfy $`\pi' x \pi y = \pi x \pi' y` when every configuration
+  {name}`Finset.piecewise` of $`A`, $`x` and $`y` has positive $`\pi`-mass and nonzero finite
+  normalizers.
+* {forward}`TauCeti.eq_of_fullConditional_eq`: a positive density with nonzero finite normalizers is
   determined by its full conditionals and its nonzero finite total mass.
-* `TauCeti.eq_of_fullConditional_eq_of_satisfiesPositivity`: with finitely many sites and
+* {forward}`TauCeti.eq_of_fullConditional_eq_of_satisfiesPositivity`: with finitely many sites and
   counting measures on state spaces with measurable singletons, a law of finite mass satisfying
   the positivity condition is determined by its full conditionals and its total mass.
 
 ## References
 
 * D. Brook, On the distinction between the conditional probability and the joint probability
-  approaches in the specification of nearest-neighbour systems, *Biometrika* 51 (1964),
+  approaches in the specification of nearest-neighbour systems, _Biometrika_ 51 (1964),
   481–483.
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236.
 
-The proofs follow `MSSS/Lattice/MarkovField.lean` of https://github.com/bjbraams/lean-MSSS
-(`brook_factorization`, `eq_of_fullConditional_eq`), recast for `ℝ≥0`-valued densities, with
-normalizers and full conditionals in `ℝ≥0∞`.
+The proofs follow
+[MSSS/Lattice/MarkovField.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Lattice/MarkovField.lean)
+of https://github.com/bjbraams/lean-MSSS
+({forward (full := TauCeti.brook_factorization)}`brook_factorization`,
+{forward (full := TauCeti.eq_of_fullConditional_eq)}`eq_of_fullConditional_eq`), recast for
+$`\mathbb{R}\ge0`-valued densities, with normalizers and full conditionals in
+$`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -65,10 +73,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **Brook's lemma.** Let `w_i` agree with `x` before site `i` and with `y` from site `i` on.
-If `π y ≠ 0`, every `w_i` has positive mass and every normalizer at `(i, w_i)` is nonzero and
-finite, then `π x / π y` is the product over the sites of the ratios of the full conditionals of
-`x i` and `y i` given `w_i`. -/
+/-- *Brook's lemma.* Let $`w_i` agree with {lean}`x` before site $`i` and with {lean}`y` from site
+$`i` on. If {lean}`π y ≠ 0`, every $`w_i` has positive mass and every normalizer at $`(i, w_i)` is
+nonzero and finite, then {lean}`π x / π y` is the product over the sites of the ratios of the full
+conditionals of $`x_i` and $`y_i` given $`w_i`. -/
 theorem brook_factorization {n : ℕ} {E : Fin n → Type*} [∀ i, MeasurableSpace (E i)]
     (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0) (x y : ∀ i, E i) (hy : π y ≠ 0)
     (hmid : ∀ i, π (Function.update (fun j ↦ if j < i then x j else y j) i (y i)) ≠ 0)
@@ -118,12 +126,11 @@ theorem brook_factorization {n : ℕ} {E : Fin n → Type*} [∀ i, MeasurableSp
   rw [Finset.prod_congr rfl fun i _ ↦ hfac i,
     Fin.prod_univ_eq_prod_range (fun k ↦ a (k + 1) / a k), tele n le_rfl, h0, hn]
 
-/-- **Brook's lemma under the positivity condition.** With counting measures on state spaces
-with measurable singletons, if `π` has finite total mass, satisfies the positivity condition
-and `π y ≠ 0`, then
-`π x / π y` is the product over the sites of the ratios of the full conditionals of `x i` and
-`y i` given the configuration that agrees with `x` before site `i` and with `y` from site `i`
-on. -/
+/-- *Brook's lemma under the positivity condition.* With counting measures on state spaces with
+measurable singletons, if {lean}`π` has finite total mass, satisfies the positivity condition and
+{lean}`π y ≠ 0`, then {lean}`π x / π y` is the product over the sites of the ratios of the full
+conditionals of $`x_i` and $`y_i` given the configuration that agrees with {lean}`x` before site
+$`i` and with {lean}`y` from site $`i` on. -/
 theorem brook_factorization_of_satisfiesPositivity {n : ℕ} {E : Fin n → Type*}
     [∀ i, MeasurableSpace (E i)] [∀ i, MeasurableSingletonClass (E i)]
     {π : (∀ i, E i) → ℝ≥0} (hpos : SatisfiesPositivity π) (hfin : ∑' x, (π x : ℝ≥0∞) ≠ ∞)
@@ -164,10 +171,11 @@ section Uniqueness
 variable {S : Type*} [DecidableEq S] {E : S → Type*} [∀ i, MeasurableSpace (E i)]
   {ρ : ∀ i, Measure (E i)} {π π' : (∀ i, E i) → ℝ≥0}
 
-/-- **Equal full conditionals give proportional densities along a path.** With finitely many
-sites, if `π` and `π'` have the same full conditionals, every configuration `A.piecewise x y`
-(equal to `x` on `A` and to `y` off `A`) has positive `π`-mass and every normalizer of `π` there
-is nonzero and finite, then `π' x * π y = π x * π' y`. -/
+/-- *Equal full conditionals give proportional densities along a path.* With finitely many sites, if
+{lean}`π` and {lean}`π'` have the same full conditionals, every configuration
+{name}`Finset.piecewise` of $`A`, $`x` and $`y` (equal to {lean}`x` on $`A` and to {lean}`y` off
+$`A`) has positive {lean}`π`-mass and every normalizer of {lean}`π` there is nonzero and finite,
+then {lean}`π' x * π y = π x * π' y`. -/
 theorem mul_eq_mul_of_fullConditional_eq_piecewise [Finite S] {x y : ∀ i, E i}
     (hpath : ∀ A : Finset S, π (A.piecewise x y) ≠ 0)
     (hZ : ∀ (A : Finset S) i, siteNormalizer ρ π i (A.piecewise x y) ≠ 0 ∧
@@ -192,8 +200,8 @@ theorem mul_eq_mul_of_fullConditional_eq_piecewise [Finite S] {x y : ∀ i, E i}
       _ = π (Function.update (A.piecewise x y) a (x a)) * π' y * π (A.piecewise x y) := by
           rw [ih]; ring
 
-/-- **A positive density is determined by its full conditionals.** Two densities with the same
-full conditionals and the same nonzero finite total mass against `Measure.pi ρ` are equal,
+/-- *A positive density is determined by its full conditionals.* Two densities with the same
+full conditionals and the same nonzero finite total mass against {lean}`Measure.pi ρ` are equal,
 provided the first is positive and its normalizers are nonzero and finite. -/
 theorem eq_of_fullConditional_eq [Fintype S] (ρ : ∀ i, Measure (E i)) {π π' : (∀ i, E i) → ℝ≥0}
     (hπ : ∀ x, π x ≠ 0) (hZ : ∀ i x, siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞)
@@ -207,7 +215,7 @@ theorem eq_of_fullConditional_eq [Fintype S] (ρ : ∀ i, Measure (E i)) {π π'
     (fun x ↦ mul_eq_mul_of_fullConditional_eq_piecewise (fun _ ↦ hπ _) (fun _ i ↦ hZ i _) h)
     hmass hmass₀ hmass₁
 
-/-- **A law satisfying the positivity condition is determined by its full conditionals.** With
+/-- *A law satisfying the positivity condition is determined by its full conditionals.* With
 finitely many sites and counting measures on state spaces with measurable singletons, two laws
 with the same full conditionals and the same finite total mass are equal, provided the first
 satisfies the positivity condition. -/

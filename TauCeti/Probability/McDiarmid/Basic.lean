@@ -12,43 +12,49 @@ import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 import TauCeti.Probability.Moments.Azuma
 import TauCeti.Algebra.Order.BigOperators.BoundedDifferences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # McDiarmid's bounded-differences inequality
 
 This file proves the moment-generating-function form of McDiarmid's inequality for a measurable
 real-valued function on a finite product of probability spaces, with possibly different coordinate
-spaces and laws. If changing coordinate `i` changes the function by at most `c i`, then the
-centered function is sub-Gaussian with variance proxy `∑ i, (c i / 2) ^ 2`.
+spaces and laws. If changing coordinate $`i` changes the function by at most $`c(i)`, then the
+centered function is sub-Gaussian with variance proxy $`\sum_i (c(i) / 2)^2`.
 
 For identical coordinate laws, the proof peels off one coordinate at a time using Hoeffding's
 lemma. The general case follows by taking independent copies of the entire product and reading
-the `i`-th coordinate from the `i`-th copy. This diagonal projection preserves the product law
+the $`i`-th coordinate from the $`i`-th copy. This diagonal projection preserves the product law
 and the coordinate bounds.
 
 ## Main results
 
-* `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` gives the result for an arbitrary
-  finite index type;
-* `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences_fin` specializes it to `Fin n`
-  with a uniform oscillation bound;
-* `MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_sq_eq_zero` handles zero
+* {forward}`TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` gives the result for an
+  arbitrary finite index type;
+* {forward}`TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences_fin` specializes it to
+  {forward_lean}`Fin n` with a uniform oscillation bound;
+* {forward}`MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_sq_eq_zero` handles zero
   total oscillation, even without independence;
-* `TauCeti.Probability.neg_sq_div_two_mul_variance_proxy` computes the exponent of the resulting
-  two-sided tail bound for bounded differences `q / n`.
+* {forward}`TauCeti.Probability.neg_sq_div_two_mul_variance_proxy` computes the exponent of the
+  resulting two-sided tail bound for bounded differences $`q / n`.
 
 The proof uses Hoeffding's lemma in oscillation form
-(`MeasureTheory.Measure.integral_exp_mul_sub_integral_le_of_abs_sub_le`) and the decomposition of a
-product measure along `Fin.cons`
-(`TauCeti.integral_pi_fin_succ_eq_integral_integral_finCons`, `Measurable.comp_finCons`).
+({name}`MeasureTheory.Measure.integral_exp_mul_sub_integral_le_of_abs_sub_le`) and the decomposition
+of a product measure along {name}`Fin.cons`
+({name}`TauCeti.integral_pi_fin_succ_eq_integral_integral_finCons`,
+{name}`Measurable.comp_finCons`).
 
 ## References
 
-* C. McDiarmid, *On the method of bounded differences*, Surveys in Combinatorics 141 (1989),
+* C. McDiarmid, _On the method of bounded differences_, Surveys in Combinatorics 141 (1989),
   148–188.
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/McDiarmid.lean`. The
-  coordinate-peeling proof and constants are adapted from that file.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/McDiarmid.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/McDiarmid.lean).
+  The coordinate-peeling proof and constants are adapted from that file.
 -/
 
 public section
@@ -114,8 +120,8 @@ theorem _root_.MeasureTheory.Measure.abs_integral_finCons_sub_le {β : Type*} [M
 
 /-- The peeled-coordinate step of McDiarmid's inequality: Hoeffding's lemma in the first
 coordinate, integrated over the remaining coordinates, bounds the shifted exponential moment
-`∫ exp (t * (f - I))` by a constant times the shifted exponential moment of the average over the
-first coordinate, for an arbitrary shift `I`. -/
+$`\int \exp(t (f - I))` by a constant times the shifted exponential moment of the average over the
+first coordinate, for an arbitrary shift {lean}`I`. -/
 private theorem integral_integral_exp_finCons_le {β : Type*} [MeasurableSpace β]
     (ν : Measure β) [IsProbabilityMeasure ν] {n : ℕ} {f : (Fin (n + 1) → β) → ℝ}
     (hf : Measurable f) {c : Fin (n + 1) → ℝ}
@@ -169,7 +175,8 @@ private theorem integral_integral_exp_finCons_le {β : Type*} [MeasurableSpace �
   exact integral_mono hL_int hR_int hpoint
 
 /-- The induction step of the exponential-moment estimate underlying McDiarmid's inequality: the
-estimate for the averaged function on `Fin n` gives it for `f` on `Fin (n + 1)`. -/
+estimate for the averaged function on {lean}`Fin n` gives it for {lean}`f` on {lean}`Fin (n + 1)`.
+-/
 private theorem integral_exp_mul_centered_le_pi_fin_succ {β : Type*} [MeasurableSpace β]
     (ν : Measure β) [IsProbabilityMeasure ν] {n : ℕ} (f : (Fin (n + 1) → β) → ℝ)
     (hf : Measurable f) (c : Fin (n + 1) → ℝ)
@@ -221,7 +228,7 @@ private theorem integral_exp_mul_centered_le_pi_fin_succ {β : Type*} [Measurabl
       ring
 
 /-- The exponential-moment estimate underlying McDiarmid's inequality, on a product indexed by
-`Fin n`. -/
+{lean}`Fin n`. -/
 private theorem integral_exp_mul_centered_le_pi_fin {β : Type*} [MeasurableSpace β]
     (ν : Measure β) [IsProbabilityMeasure ν] {n : ℕ} (f : (Fin n → β) → ℝ)
     (hf : Measurable f) (c : Fin n → ℝ)
@@ -253,7 +260,7 @@ private theorem integral_exp_mul_centered_le_pi_fin {β : Type*} [MeasurableSpac
       exact integral_exp_mul_centered_le_pi_fin_succ ν f hf c hbd t fun g hg hgbd =>
         ih g hg (fun i => c i.succ) hgbd
 
-/-- The exponential-moment estimate transported from `Fin (Fintype.card ι)` to an arbitrary
+/-- The exponential-moment estimate transported from {lean}`Fin (Fintype.card ι)` to an arbitrary
 finite index type. -/
 private theorem integral_exp_mul_centered_le_pi {ι : Type*} [Fintype ι] {β : Type*}
     [MeasurableSpace β] (ν : Measure β) [IsProbabilityMeasure ν] (f : (ι → β) → ℝ)
@@ -297,8 +304,8 @@ private theorem integral_exp_mul_centered_le_pi {ι : Type*} [Fintype ι] {β : 
   rw [e.symm.sum_comp (fun i => (c i / 2) ^ 2)] at key
   exact key
 
-/-- The real value of McDiarmid's variance proxy `∑ i, (c i).toNNReal ^ 2 / 4` for nonnegative
-`c`. -/
+/-- The real value of McDiarmid's variance proxy {lean}`∑ i, (c i).toNNReal ^ 2 / 4` for nonnegative
+{lean}`c`. -/
 theorem coe_sum_toNNReal_sq_div_four {ι : Type*} [Fintype ι] {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i) :
     (((∑ i, (c i).toNNReal ^ 2 / 4 : ℝ≥0) : ℝ)) = ∑ i, (c i / 2) ^ 2 := by
   push_cast [Real.coe_toNNReal (c _) (hc _)]
@@ -331,11 +338,11 @@ private theorem hasSubgaussianMGF_of_bounded_differences_identical
   rw [ProbabilityTheory.mgf, coe_sum_toNNReal_sq_div_four hc]
   exact hkey
 
-/-- **McDiarmid's bounded-differences inequality at MGF level.** For a measurable function on a
-finite product of probability spaces, if changing coordinate `i` changes the output by at most
-`c i`, the centered function is sub-Gaussian with variance proxy `∑ i, (c i)² / 4`.
+/-- *McDiarmid's bounded-differences inequality at MGF level.* For a measurable function on a
+finite product of probability spaces, if changing coordinate $`i` changes the output by at most
+$`c(i)`, the centered function is sub-Gaussian with variance proxy $`\sum_i c(i)^2 / 4`.
 
-The coordinate spaces and laws may differ. No integrability assumption on `f` is needed:
+The coordinate spaces and laws may differ. No integrability assumption on {lean}`f` is needed:
 bounded differences bound its range on the whole product. -/
 theorem hasSubgaussianMGF_of_bounded_differences
     {ι : Type*} [Fintype ι] {β : ι → Type*} [∀ i, MeasurableSpace (β i)]
@@ -379,7 +386,7 @@ theorem _root_.MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_s
   rw [hconst]
   simp
 
-/-- McDiarmid's bounded-differences inequality for a product indexed by `Fin n`, stated in the
+/-- McDiarmid's bounded-differences inequality for a product indexed by {lean}`Fin n`, stated in the
 convenient form where one coordinate is updated explicitly. -/
 theorem hasSubgaussianMGF_of_bounded_differences_fin
     {n : ℕ} {β : Fin n → Type*} [∀ i, MeasurableSpace (β i)]
@@ -410,8 +417,8 @@ theorem hasSubgaussianMGF_of_bounded_differences_fin
   rw [← hvar]
   exact hasSubgaussianMGF_of_bounded_differences ν f hf (fun _ => c) hbd
 
-/-- The exponent in the two-sided tail bound for the variance proxy `n (q / n / 2)²` of a
-`q / n`-bounded-differences estimator is `-ε²n / (2q²)`. -/
+/-- The exponent in the two-sided tail bound for the variance proxy $`n (q / n / 2)^2` of a
+$`q / n`-bounded-differences estimator is $`-\varepsilon^2n / (2q^2)`. -/
 theorem neg_sq_div_two_mul_variance_proxy {q n : ℕ} {ε : ℝ} :
     -(ε / 2) ^ 2 / (2 * (((n : ℝ≥0) * (Real.toNNReal ((q : ℝ) / (n : ℝ)) / 2) ^ 2 : ℝ≥0) : ℝ)) =
       -(ε ^ 2 * (n : ℝ)) / (2 * (q : ℝ) ^ 2) := by

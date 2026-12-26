@@ -12,6 +12,8 @@ public import TauCeti.Probability.Martingale.Transform.Basic
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.RingTheory.Idempotents.Semisimple
 
+set_option doc.verso true
+
 /-!
 # Conditional differences as a projection family
 
@@ -24,7 +26,7 @@ multiplier expansions can reconstruct their input.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.1–4.2, pp. 273–290.
 -/
 

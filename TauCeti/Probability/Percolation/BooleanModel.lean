@@ -10,57 +10,66 @@ public import TauCeti.Probability.PointProcess.Poisson.PointProcess
 import Mathlib.Order.KonigLemma
 import TauCeti.Probability.PointProcess.Finite.PointMeasure
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Percolation of the Boolean model
 
-The Boolean model of a configuration `γ` of points in a metric space places a closed ball of
-radius `r` around every point of `γ`. Here it *percolates*, `TauCeti.Percolates r γ`, if there
-is an infinite sequence of distinct atoms of `γ` with consecutive distances at most `2r`: an
-infinite path in the intersection graph of the balls. In `ℝ^d`, for a locally finite
-configuration, this happens exactly when the union of the balls has an unbounded connected
-component (König's lemma for the locally finite intersection graph). In a general metric space,
-whose closed balls need not be connected, the chain form is the definition.
+The Boolean model of a configuration $`\gamma` of points in a metric space places a closed ball of
+radius $`r` around every point of $`\gamma`. Here it _percolates_, {forward}`TauCeti.Percolates` r
+γ, if there is an infinite sequence of distinct atoms of $`\gamma` with consecutive distances at
+most $`2r`: an infinite path in the intersection graph of the balls. In $`\mathbb{R}^d`, for a
+locally finite configuration, this happens exactly when the union of the balls has an unbounded
+connected component (König's lemma for the locally finite intersection graph). In a general metric
+space, whose closed balls need not be connected, the chain form is the definition.
 
-The percolation threshold `criticalIntensityAt d r` of the Poisson Boolean model in `ℝ^d` is the
-infimum, in `ℝ≥0∞`, of the intensities `z` at which a Poisson point process with intensity
-`z • volume` percolates with positive probability; it is `∞` when no intensity percolates.
-`criticalIntensity d` is the threshold for radius `1/2`.
+The percolation threshold {forward_lean (ns := TauCeti.IsStepChain)}`criticalIntensityAt d r` of the
+Poisson Boolean model in $`\mathbb{R}^d` is the infimum, in $`\mathbb{R}\ge0\infty`, of the
+intensities $`z` at which a Poisson point process with intensity
+{forward_lean}`(z : ENNReal) • (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)))`
+percolates with positive probability; it is $`\infty` when no intensity percolates.
+{forward_lean (ns := TauCeti.IsStepChain)}`criticalIntensity d` is the threshold for radius $`1/2`.
 
 ## Main definitions
 
-* `TauCeti.Percolates r γ`: an infinite chain of distinct atoms of `γ` with steps at
-  most `2r`.
-* `TauCeti.criticalIntensityAt d r`, `TauCeti.criticalIntensity d`: the
+* {forward}`TauCeti.Percolates` r γ: an infinite chain of distinct atoms of $`\gamma` with steps at
+  most $`2r`.
+* {forward_lean}`TauCeti.criticalIntensityAt d r`, {forward_lean}`TauCeti.criticalIntensity d`: the
   percolation thresholds.
 
 ## Main results
 
-* `TauCeti.measurableSet_percolates`: in a proper metric space with its Borel
-  σ-algebra, percolation is a measurable event. It is the union over `R₀ ∈ ℕ` of the events that
-  for every `m` some chain of `m + 1` distinct atoms starts in the closed ball of radius `R₀`
+* {forward}`TauCeti.measurableSet_percolates`: in a proper metric space with its Borel σ-algebra,
+  percolation is a measurable event. It is the union over $`R_0 \in \mathbb{N}` of the events that
+  for every $`m` some chain of $`m + 1` distinct atoms starts in the closed ball of radius $`R_0`
   about a base point; each is read off the finite configuration of the atoms in a ball, and the
-  converse uses König's lemma (`exists_seq_forall_proj_of_forall_finite`).
-* `TauCeti.Percolates.mono_radius`, `TauCeti.Percolates.mono`:
+  converse uses König's lemma ({name}`exists_seq_forall_proj_of_forall_finite`).
+* {forward}`TauCeti.Percolates.mono_radius`, {forward}`TauCeti.Percolates.mono`:
   percolation is monotone in the radius and in the configuration (adding atoms).
-* `TauCeti.not_percolates_of_nonpos`,
-  `TauCeti.not_percolates_of_measure_univ_ne_top`,
-  `TauCeti.not_percolates_of_subsingleton`: there is no percolation for `r ≤ 0`, for a
+* {forward}`TauCeti.not_percolates_of_nonpos`,
+  {forward}`TauCeti.not_percolates_of_measure_univ_ne_top`,
+  {forward}`TauCeti.not_percolates_of_subsingleton`: there is no percolation for $`r \le 0`, for a
   configuration of finite total mass, or in a space with at most one point.
-* `TauCeti.Percolates.pos`: in a metric space only a positive radius percolates.
-* `TauCeti.criticalIntensityAt_le`, `TauCeti.le_criticalIntensityAt`: the threshold as an
-  infimum.
-* `TauCeti.criticalIntensityAt_antitone`: the threshold is antitone in the radius;
-  it is `∞` when nothing percolates (`criticalIntensityAt_eq_top_of_forall_not_percolates`), so
-  for `r ≤ 0` (`criticalIntensityAt_eq_top_of_nonpos`) and in dimension `0`
-  (`criticalIntensityAt_zero_left`, `criticalIntensity_zero`).
+* {forward}`TauCeti.Percolates.pos`: in a metric space only a positive radius percolates.
+* {forward}`TauCeti.criticalIntensityAt_le`, {forward}`TauCeti.le_criticalIntensityAt`: the
+  threshold as an infimum.
+* {forward}`TauCeti.criticalIntensityAt_antitone`: the threshold is antitone in the radius; it is
+  $`\infty` when nothing percolates
+  ({forward (full := TauCeti.criticalIntensityAt_eq_top_of_forall_not_percolates)}`criticalIntensityAt_eq_top_of_forall_not_percolates`),
+  so for $`r \le 0`
+  ({forward (full := TauCeti.criticalIntensityAt_eq_top_of_nonpos)}`criticalIntensityAt_eq_top_of_nonpos`)
+  and in dimension $`0`
+  ({forward (full := TauCeti.criticalIntensityAt_zero_left)}`criticalIntensityAt_zero_left`,
+  {forward (full := TauCeti.criticalIntensity_zero)}`criticalIntensity_zero`).
 
 ## References
 
-* D. Dereudre, *Introduction to the theory of Gibbs point processes*, in D. Coupier (ed.),
-  *Stochastic Geometry*, Lecture Notes in Mathematics 2237, Springer, 2019, pp. 181–229:
+* D. Dereudre, _Introduction to the theory of Gibbs point processes_, in D. Coupier (ed.),
+  _Stochastic Geometry_, Lecture Notes in Mathematics 2237, Springer, 2019, pp. 181–229:
   the discussion before Proposition 5.13, p. 206.
-* S. N. Chiu, D. Stoyan, W. S. Kendall and J. Mecke, *Stochastic Geometry and its Applications*,
+* S. N. Chiu, D. Stoyan, W. S. Kendall and J. Mecke, _Stochastic Geometry and its Applications_,
   3rd ed., Wiley, 2013, §3.3.4, p. 92.
 -/
 
@@ -80,10 +89,10 @@ section Percolates
 
 variable {S : Type*} [PseudoMetricSpace S] [MeasurableSpace S] {r r' : ℝ} {γ η : PointMeasure S}
 
-/-- The Boolean model of `γ` with radius `r` *percolates*: there is an infinite sequence of
-distinct atoms of `γ` with consecutive distances at most `2r`. In `ℝ^d`, for a locally finite
-configuration, this says that the union of the closed balls of radius `r` about the points of
-`γ` has an unbounded connected component. -/
+/-- The Boolean model of {lean}`γ` with radius {lean}`r` _percolates_: there is an infinite sequence
+of distinct atoms of {lean}`γ` with consecutive distances at most $`2r`. In $`\mathbb{R}^d`, for a
+locally finite configuration, this says that the union of the closed balls of radius {lean}`r` about
+the points of {lean}`γ` has an unbounded connected component. -/
 def Percolates (r : ℝ) (γ : PointMeasure S) : Prop :=
   ∃ s : ℕ → S, Injective s ∧ (∀ n, (γ : Measure S) {s n} ≠ 0) ∧
     ∀ n, dist (s n) (s (n + 1)) ≤ 2 * r
@@ -139,15 +148,15 @@ theorem Percolates.pos (h : Percolates r γ) : 0 < r := by
   have := dist_pos.2 (hs.ne (Nat.succ_ne_self 0).symm)
   linarith [hstep 0]
 
-/-- There is no percolation for a radius `r ≤ 0`. -/
+/-- There is no percolation for a radius $`r \le 0`. -/
 theorem not_percolates_of_nonpos (hr : r ≤ 0) : ¬ Percolates r γ :=
   fun h ↦ (h.pos.trans_le hr).false
 
 /-! ### Measurability -/
 
 omit [MeasurableSpace S] in
-/-- A chain of `m + 1` distinct points with steps at most `2r` that starts within distance `R₀`
-of `x₀`. -/
+/-- A chain of $`m + 1` distinct points with steps at most $`2r` that starts within distance
+{lean}`R₀` of {lean}`x₀`. -/
 private def IsStepChain (r : ℝ) (x₀ : S) (R₀ : ℝ) {m : ℕ} (c : Fin (m + 1) → S) : Prop :=
   Injective c ∧ dist (c 0) x₀ ≤ R₀ ∧
     ∀ k (hk : k < m), dist (c ⟨k, by omega⟩) (c ⟨k + 1, by omega⟩) ≤ 2 * r
@@ -159,20 +168,20 @@ private theorem IsStepChain.injective {x₀ : S} {R₀ : ℝ} {m : ℕ} {c : Fin
   hc.1
 
 omit [MeasurableSpace S] in
-/-- A chain starts within distance `R₀` of `x₀`. -/
+/-- A chain starts within distance {lean}`R₀` of {lean}`x₀`. -/
 private theorem IsStepChain.dist_start {x₀ : S} {R₀ : ℝ} {m : ℕ} {c : Fin (m + 1) → S}
     (hc : IsStepChain r x₀ R₀ c) : dist (c 0) x₀ ≤ R₀ :=
   hc.2.1
 
 omit [MeasurableSpace S] in
-/-- Consecutive points of a chain are at distance at most `2r`. -/
+/-- Consecutive points of a chain are at distance at most $`2r`. -/
 private theorem IsStepChain.dist_step {x₀ : S} {R₀ : ℝ} {m : ℕ} {c : Fin (m + 1) → S}
     (hc : IsStepChain r x₀ R₀ c) (k : ℕ) (hk : k < m) :
     dist (c ⟨k, by omega⟩) (c ⟨k + 1, by omega⟩) ≤ 2 * r :=
   hc.2.2 k hk
 
 omit [MeasurableSpace S] in
-/-- A chain stays within distance `R₀ + m ⌈2r⌉` of `x₀`. -/
+/-- A chain stays within distance $`R_0 + m \lceil2r\rceil` of {lean}`x₀`. -/
 private theorem IsStepChain.dist_le {x₀ : S} {R₀ : ℝ} {m : ℕ} {c : Fin (m + 1) → S}
     (hc : IsStepChain r x₀ R₀ c) (i : Fin (m + 1)) :
     dist (c i) x₀ ≤ R₀ + m * ⌈2 * r⌉₊ := by
@@ -193,8 +202,8 @@ private theorem IsStepChain.dist_le {x₀ : S} {R₀ : ℝ} {m : ℕ} {c : Fin (
 
 variable [ProperSpace S] [BorelSpace S]
 
-/-- Percolation in chain form with a base point: some ball about `x₀` contains starting points of
-chains of distinct atoms of every length. The converse direction is König's lemma. -/
+/-- Percolation in chain form with a base point: some ball about {lean}`x₀` contains starting points
+of chains of distinct atoms of every length. The converse direction is König's lemma. -/
 private theorem percolates_iff_forall_exists_isStepChain (x₀ : S) :
     Percolates r γ ↔ ∃ R₀ : ℕ, ∀ m : ℕ, ∃ c : Fin (m + 1) → S,
       IsStepChain r x₀ R₀ c ∧ ∀ i, (γ : Measure S) {c i} ≠ 0 := by
@@ -243,7 +252,7 @@ private theorem percolates_iff_forall_exists_isStepChain (x₀ : S) :
     rw [← hval n (n + 1) (by omega), ← hval (n + 1) (n + 1) (by omega)]
     exact (f (n + 1)).property.1.dist_step n (by omega)
 
-/-- The chains of `m + 1` points of a finite configuration form a measurable set of
+/-- The chains of $`m + 1` points of a finite configuration form a measurable set of
 configurations. -/
 private theorem measurableSet_setOf_exists_isStepChain (x₀ : S) (R₀ : ℝ) (m : ℕ) :
     MeasurableSet {F : Finset S | ∃ c : Fin (m + 1) → S, IsStepChain r x₀ R₀ c ∧ ∀ i, c i ∈ F} := by
@@ -307,16 +316,18 @@ section Threshold
 
 variable {d : ℕ} {r r' : ℝ}
 
-/-- The percolation threshold of the Poisson Boolean model in `ℝ^d` with radius `r`: the
-infimum, in `ℝ≥0∞`, of the intensities `z` at which a Poisson point process with intensity
-`z • volume` percolates with positive probability. It is `∞` when no intensity percolates. -/
+/-- The percolation threshold of the Poisson Boolean model in $`\mathbb{R}^d` with radius {lean}`r`:
+the infimum, in $`\mathbb{R}\ge0\infty`, of the intensities $`z` at which a Poisson point process
+with intensity
+{forward_lean}`(z : ENNReal) • (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)))`
+percolates with positive probability. It is $`\infty` when no intensity percolates. -/
 def criticalIntensityAt (d : ℕ) (r : ℝ) : ℝ≥0∞ :=
   sInf (((↑) : ℝ≥0 → ℝ≥0∞) '' {z : ℝ≥0 | ∃ Q : Measure (PointMeasure (EuclideanSpace ℝ (Fin d))),
     IsPoissonPointProcess Q id ((z : ℝ≥0∞) • volume) ∧
       0 < Q {γ : PointMeasure (EuclideanSpace ℝ (Fin d)) | Percolates r γ}})
 
-/-- The percolation threshold `z_d` of the Poisson Boolean model in `ℝ^d` with balls of radius
-`1/2`. -/
+/-- The percolation threshold $`z_d` of the Poisson Boolean model in $`\mathbb{R}^d` with balls of
+radius $`1/2`. -/
 def criticalIntensity (d : ℕ) : ℝ≥0∞ := criticalIntensityAt d (1 / 2)
 
 theorem criticalIntensityAt_def (d : ℕ) (r : ℝ) : criticalIntensityAt d r =
@@ -350,7 +361,7 @@ theorem criticalIntensityAt_antitone : Antitone (criticalIntensityAt d) := fun _
   le_criticalIntensityAt fun _ _ hQ hpos ↦ criticalIntensityAt_le hQ
     (hpos.trans_le (measure_mono fun _ h ↦ Percolates.mono_radius hr h))
 
-/-- If no configuration percolates, the threshold is `∞`. -/
+/-- If no configuration percolates, the threshold is $`\infty`. -/
 theorem criticalIntensityAt_eq_top_of_forall_not_percolates
     (h : ∀ γ : PointMeasure (EuclideanSpace ℝ (Fin d)), ¬ Percolates r γ) :
     criticalIntensityAt d r = ∞ :=
@@ -358,16 +369,16 @@ theorem criticalIntensityAt_eq_top_of_forall_not_percolates
     simp [show {γ : PointMeasure (EuclideanSpace ℝ (Fin d)) | Percolates r γ} = ∅ from
       eq_empty_iff_forall_notMem.2 h] at hpos
 
-/-- For a radius `r ≤ 0` the Boolean model never percolates, so the threshold is `∞`. -/
+/-- For a radius $`r \le 0` the Boolean model never percolates, so the threshold is $`\infty`. -/
 theorem criticalIntensityAt_eq_top_of_nonpos (hr : r ≤ 0) : criticalIntensityAt d r = ∞ :=
   criticalIntensityAt_eq_top_of_forall_not_percolates fun _ ↦ not_percolates_of_nonpos hr
 
-/-- In dimension `0` the space is a point and nothing percolates, so the threshold is `∞`. -/
+/-- In dimension $`0` the space is a point and nothing percolates, so the threshold is $`\infty`. -/
 @[simp]
 theorem criticalIntensityAt_zero_left (r : ℝ) : criticalIntensityAt 0 r = ∞ :=
   criticalIntensityAt_eq_top_of_forall_not_percolates fun _ ↦ not_percolates_of_subsingleton
 
-/-- In dimension `0` the percolation threshold `z₀` is `∞`. -/
+/-- In dimension $`0` the percolation threshold $`z_0` is $`\infty`. -/
 @[simp]
 theorem criticalIntensity_zero : criticalIntensity 0 = ∞ :=
   criticalIntensityAt_zero_left _

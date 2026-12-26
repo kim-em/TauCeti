@@ -11,29 +11,33 @@ public import TauCeti.Probability.Kernel.Tilted
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.Kernel.Composition.WithDensity
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential tilts of composition-products
 
-An exponential tilt of a composition-product `μ ⊗ₘ κ` by a potential that splits as
-`(s, t) ↦ a t + b s` is again a composition-product: its base is the first marginal of the tilted
-measure, and its kernel tilts every fibre `κ s` by `a` and normalizes it. This is the measure
-theoretic content of the statement that conditioning an exponential family on part of its
+An exponential tilt of a composition-product $`\mu \otimes_m \kappa` by a potential that splits as
+$`(s, t) \mapsto a t + b s` is again a composition-product: its base is the first marginal of the
+tilted measure, and its kernel tilts every fibre $`\kappa s` by $`a` and normalizes it. This is the
+measure theoretic content of the statement that conditioning an exponential family on part of its
 sufficient statistic gives an exponential family.
 
 ## Main statements
 
-* `MeasureTheory.Measure.ae_integral_exp_pos_compProd`: an integrable joint exponential weight
-  gives positive fibre normalizers almost everywhere under the composition-product.
+* {forward}`MeasureTheory.Measure.ae_integral_exp_pos_compProd`: an integrable joint exponential
+  weight gives positive fibre normalizers almost everywhere under the composition-product.
 
-* `MeasureTheory.Measure.ae_integral_exp_pos_fst_tilted_compProd`: the fibre normalizer is positive
-  almost everywhere under the tilted first marginal.
+* {forward}`MeasureTheory.Measure.ae_integral_exp_pos_fst_tilted_compProd`: the fibre normalizer is
+  positive almost everywhere under the tilted first marginal.
 
-* `MeasureTheory.Measure.tilted_compProd_eq_fst_compProd`: tilting `μ ⊗ₘ κ` by `a t + b s`
-  gives its tilted first marginal composed with the fibrewise normalized tilt
-  `s ↦ exp (a t - log ∫ exp a ∂κ s) • κ s` of the kernel.
+* {forward}`MeasureTheory.Measure.tilted_compProd_eq_fst_compProd`: tilting $`\mu \otimes_m \kappa`
+  by $`a(t) + b(s)` gives its tilted first marginal composed with the fibrewise normalized tilt
+  $`s \mapsto \exp\left(a(t) - \log \int \exp \circ a \, d\kappa(s)\right) \cdot \kappa(s)` of the
+  kernel.
 
-The main statement is adapted from B. Braams, `lean-CKSD`
+The main statement is adapted from B. Braams, lean-CKSD
 (https://github.com/bjbraams/lean-CKSD).
 -/
 
@@ -64,9 +68,9 @@ theorem ae_integral_exp_pos_compProd (μ : Measure α) [SFinite μ]
       simp only [← exp_add, add_neg_cancel_right])
   exact .of_forall fun _ ↦ integral_exp_pos hfib
 
-/-- On almost every fibre, the normalized tilt by `a` times the fibre mass
-`exp (b s) * ∫ exp a ∂κ s / ∫ exp (a t + b s) ∂(μ ⊗ₘ κ)` is the normalized weight of the tilt of
-`μ ⊗ₘ κ` by `a t + b s`. -/
+/-- On almost every fibre, the normalized tilt by {lean}`a` times the fibre mass
+$`\exp(b(s)) \cdot \int \exp \circ a \, d\kappa(s) / \int \exp(a(t) + b(s)) \, d(\mu \otimes_m \kappa)`
+is the normalized weight of the tilt of {lean}`μ ⊗ₘ κ` by $`a(t) + b(s)`. -/
 private theorem ae_compProd_ofReal_exp_div_eq_mul (μ : Measure α) [SFinite μ]
     (κ : Kernel α β) [IsSFiniteKernel κ] {a : β → ℝ}
     {b : α → ℝ} (ha : Measurable a)
@@ -132,10 +136,10 @@ theorem ae_integral_exp_pos_fst_tilted_compProd (μ : Measure α) (κ : Kernel �
   exact (ae_integral_exp_pos_compProd μ κ ha hint).filter_mono
     (tilted_absolutelyContinuous _ _).ae_le
 
-/-- **Exponential tilt of a composition-product.** Tilting `μ ⊗ₘ κ` by the potential
-`(s, t) ↦ a t + b s` gives its tilted first marginal composed with the fibrewise normalized tilt
-`s ↦ exp (a t - log ∫ exp a ∂κ s) • κ s` of the kernel. When `exp (a t + b s)` is not
-`μ ⊗ₘ κ`-integrable, both sides are `0`. -/
+/-- *Exponential tilt of a composition-product.* Tilting {lean}`μ ⊗ₘ κ` by the potential
+$`(s, t) \mapsto a t + b s` gives its tilted first marginal composed with the fibrewise normalized
+tilt $`s \mapsto \exp\left(a(t) - \log \int \exp \circ a \, d\kappa(s)\right) \cdot \kappa(s)` of
+the kernel. When $`\exp(a(t) + b(s))` is not {lean}`μ ⊗ₘ κ`-integrable, both sides are $`0`. -/
 theorem tilted_compProd_eq_fst_compProd (μ : Measure α) (κ : Kernel α β)
     [IsSFiniteKernel κ] {a : β → ℝ} {b : α → ℝ} (ha : Measurable a) (hb : AEMeasurable b μ) :
     (μ ⊗ₘ κ).tilted (fun p ↦ a p.2 + b p.1) =

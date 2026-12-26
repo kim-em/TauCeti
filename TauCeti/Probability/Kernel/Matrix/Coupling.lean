@@ -15,26 +15,30 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Sum.PosPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-coupling transition matrices on finite state spaces
 
-Given two probability distributions `p` and `q` on a finite state space `κ` taking values in a
-linearly ordered field `R`, the maximal coupling keeps as much mass on the diagonal as possible—
-`min (p a) (q a)` at each state `a`—and redistributes the excess `max (p a - q a) 0` across states
-proportionally to their deficits `max (q c - p c) 0`. Dividing each row by `p a` (or assigning the
-row `q` when `p a = 0`) produces a row-stochastic transition matrix `M : κ → κ → R` pushing `p`
-forward to `q` whose total off-diagonal mass `∑ a, p a * (1 - M a a)` equals the total variation
-distance `(1 / 2) * ∑ a, |p a - q a|`.
+Given two probability distributions $`p` and $`q` on a finite state space $`\kappa` taking values in
+a linearly ordered field $`R`, the maximal coupling keeps as much mass on the diagonal as possible—
+$`\min(p(a), q(a))` at each state $`a`—and redistributes the excess $`\max(p(a) - q(a), 0)` across
+states proportionally to their deficits $`\max(q(c) - p(c), 0)`. Dividing each row by $`p(a)` (or
+assigning the row $`q` when $`p(a) = 0`) produces a row-stochastic transition matrix
+$`M : \kappa \to \kappa \to R` pushing $`p` forward to $`q` whose total off-diagonal mass
+$`\sum_a p(a) \cdot (1 - M(a, a))` equals the total variation distance
+$`\frac{1}{2} \cdot \sum_a |p(a) - q(a)|`.
 
 ## Main results
 
-* `TauCeti.exists_transition_coupling`: existence of a maximal-coupling Markov transition matrix
-  between any two finite probability distributions over a linearly ordered field.
+* {forward}`TauCeti.exists_transition_coupling`: existence of a maximal-coupling Markov transition
+  matrix between any two finite probability distributions over a linearly ordered field.
 
 ## References
 
-* T. Lindvall, *Lectures on the Coupling Method*, Wiley (1992), §I.2 (maximal coupling of discrete
+* T. Lindvall, _Lectures on the Coupling Method_, Wiley (1992), §I.2 (maximal coupling of discrete
   distributions).
 -/
 
@@ -46,11 +50,12 @@ namespace TauCeti
 
 variable {κ R : Type*} [Fintype κ] [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Maximal-coupling transition kernel.** For any two probability distributions `p` and `q` on a
-finite type `κ` with values in a linearly ordered field `R`, there is a Markov transition matrix
-`M : κ → κ → R` pushing `p` forward to `q` whose diagonal mass at each `a` satisfies
-`p a * M a a = min (p a) (q a)`, so that the total off-diagonal mass `∑ a, p a * (1 - M a a)`
-equals the total variation distance `(1 / 2) * ∑ a, |p a - q a|`. -/
+/-- *Maximal-coupling transition kernel.* For any two probability distributions {lean}`p` and
+{lean}`q` on a finite type {lean}`κ` with values in a linearly ordered field {lean}`R`, there is a
+Markov transition matrix $`M : \kappa \to \kappa \to R` pushing {lean}`p` forward to {lean}`q` whose
+diagonal mass at each $`a` satisfies $`p(a) \cdot M(a, a) = \min(p(a), q(a))`, so that the total
+off-diagonal mass $`\sum_a p(a) \cdot (1 - M(a, a))` equals the total variation distance
+{lean}`(1 / 2) * ∑ a, |p a - q a|`. -/
 theorem exists_transition_coupling {p q : κ → R} (hp : ∀ c, 0 ≤ p c) (hp1 : ∑ c, p c = 1)
     (hq : ∀ c, 0 ≤ q c) (hq1 : ∑ c, q c = 1) :
     ∃ M : κ → κ → R,

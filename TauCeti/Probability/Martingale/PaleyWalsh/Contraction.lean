@@ -8,10 +8,12 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.PhaseContraction
 
+set_option doc.verso true
+
 /-!
 # Contraction of Paley–Walsh transforms
 
-For `1 ≤ p ≤ ∞`, a bound for all phase transforms of a finite Paley–Walsh
+For $`1 \le p \le \infty`, a bound for all phase transforms of a finite Paley–Walsh
 path is also a bound for every transform with coefficients in the closed
 scalar unit disk, with the same grouping of coefficients by nodes. This includes both
 deterministic and fully predictable coefficients. The bound is unchanged, over both real and
@@ -21,11 +23,11 @@ first-sign reduction also covers transforms of the initial value.
 
 The bits only need to be a.e. measurable on a finite measure space; their independence and
 fairness are unnecessary for contraction. The proof uses the phase contraction theorem
-for finite families in `Lᵖ`.
+for finite families in $`L^p`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 281–285.
 -/
 
@@ -40,11 +42,11 @@ variable {Ω 𝕂 E : Type*} [MeasurableSpace Ω] [RCLike 𝕂]
   [NormedAddCommGroup E] [NormedSpace 𝕂 E] {μ : Measure Ω} [IsFiniteMeasure μ]
   {r : ℕ → Ω → Bool}
 
-/-- A common bound for phase transforms of a fixed finite zero-start Paley–Walsh path also
-bounds every transform with coefficients in the closed unit disk, with no change in constant.
-Only a.e. measurability of the bits before the fixed depth is needed, with no independence
-or fairness assumption. Coefficients are indexed by finite groups of nodes: a constant `q`
-recovers deterministic coefficients, and `q k = id` gives arbitrary predictable ones. -/
+/-- A common bound for phase transforms of a fixed finite zero-start Paley–Walsh path also bounds
+every transform with coefficients in the closed unit disk, with no change in constant. Only a.e.
+measurability of the bits before the fixed depth is needed, with no independence or fairness
+assumption. Coefficients are indexed by finite groups of nodes: a constant {lean}`q` recovers
+deterministic coefficients, and $`q(k) = \operatorname{id}` gives arbitrary predictable ones. -/
 theorem eLpNorm_paleyWalshProcess_le_of_forall_norm_eq_one
     {ι : ℕ → Type*} [∀ k, Finite (ι k)]
     (q : (k : ℕ) → (Fin k → Bool) → ι k) {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -97,7 +99,7 @@ theorem eLpNorm_paleyWalshProcess_le_of_forall_norm_eq_one
   · exact fun i _ ↦ ha i.1 i.1.isLt i.2
 
 /-- Testing predictable phase coefficients or predictable coefficients in the closed
-unit disk gives the same bound on all finite zero-start Paley–Walsh paths. The map `q`
+unit disk gives the same bound on all finite zero-start Paley–Walsh paths. The map {lean}`q`
 groups nodes whose coefficients must agree; singleton groups give predictable tests, and
 a single group at each depth gives deterministic tests. -/
 theorem paleyWalshProcess_transform_bound_unitSphere_iff_unitClosedBall

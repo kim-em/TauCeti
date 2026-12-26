@@ -11,11 +11,13 @@ public import TauCeti.Probability.Process.UniformLimit
 public import TauCeti.Probability.Process.Predictable.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 
+set_option doc.verso true
+
 /-!
 # Continuous martingale completion on raw filtrations
 
 Continuous martingale approximants which are Cauchy in Lᵖ at each date, for
-`1 ≤ p ≤ ∞`, admit a predictable continuous martingale limit. Convergence is in Lᵖ
+$`1 \le p \le \infty`, admit a predictable continuous martingale limit. Convergence is in Lᵖ
 at each date and uniformly in probability on each finite horizon. A single
 subsequence converges almost surely uniformly on every finite horizon. Continuity always
 means continuity outside one common null set; the selected process need not be continuous
@@ -28,7 +30,7 @@ or identifying separate-time versions with indistinguishable processes.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Springer, 1991, §3.2.B.
 -/
 
@@ -46,11 +48,11 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
 variable {ℱ : Filtration ℝ≥0 mΩ} {M : ℕ → ℝ≥0 → Ω → E}
 
-/-- Continuous martingales with fixed-time Lᵖ-Cauchy values have a predictable martingale
-limit with almost surely continuous paths, fixed-time Lᵖ convergence, and uniform
-convergence in outer probability on each finite horizon. One subsequence
-converges uniformly on every finite horizon outside a single null set. This includes
-`p = 1` and `p = ∞`, and requires neither completeness nor right continuity of the filtration. -/
+/-- Continuous martingales with fixed-time Lᵖ-Cauchy values have a predictable martingale limit with
+almost surely continuous paths, fixed-time Lᵖ convergence, and uniform convergence in outer
+probability on each finite horizon. One subsequence converges uniformly on every finite horizon
+outside a single null set. This includes $`p = 1` and $`p = \infty`, and requires neither
+completeness nor right continuity of the filtration. -/
 theorem exists_continuous_martingale_of_cauchySeq_Lp {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
     (hM : ∀ n, Martingale (M n) ℱ μ)
     (hc : ∀ n, ∀ᵐ ω ∂μ, Continuous (fun t ↦ M n t ω))

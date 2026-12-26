@@ -10,6 +10,8 @@ public import TauCeti.Probability.Kernel.Composition.Power
 public import Mathlib.Probability.Process.HittingTime
 public import Mathlib.Data.Fintype.Lattice
 
+set_option doc.verso true
+
 /-!
 # Entrance into accessible sets on finite state spaces
 
@@ -27,7 +29,7 @@ bound on the lengths of the paths into the set is assumed.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.3.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.3.
 -/
 
 public section
@@ -53,7 +55,7 @@ private theorem markovChainKernel_forall_notMem_eq_zero_of_mem {A : Set S} (hA :
       simp [one_def, id_apply, hA, hx]
 
 /-- Never entering implies never entering after any deterministic shift. The Markov
-property therefore bounds the failure probability by its average at time `n`. -/
+property therefore bounds the failure probability by its average at time {lean}`n`. -/
 private theorem markovChainKernel_forall_notMem_le_lintegral {A : Set S}
     (hA : MeasurableSet A) (x : S) (n : ℕ) :
     κ.markovChainKernel x {w : ℕ → S | ∀ n, w n ∉ A} ≤

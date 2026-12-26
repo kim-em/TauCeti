@@ -8,20 +8,24 @@ module
 public import TauCeti.Probability.Moments.SubGamma
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein's inequality under moment conditions
 
-Let `X₁, …, Xₙ` be independent, almost everywhere measurable real random variables satisfying
-`∑ᵢ ∫⁻ (Xᵢ)² ≤ v` and `∑ᵢ ∫⁻ (Xᵢ)₊^q ≤ q! * v * c ^ (q - 2) / 2` for every integer `q ≥ 3`
-with `v, c : ℝ≥0`. Then the centred sum `∑ᵢ (Xᵢ - E Xᵢ)` is sub-gamma on the right with
-variance factor `v` and scale parameter `c`.
+Let $`X_1, \ldots, X_n` be independent, almost everywhere measurable real random variables
+satisfying $`\sum_i \int^{-} (X_i)^2 \le v` and
+$`\sum_i \int^{-} (X_i)_+^q \le q! \cdot v \cdot c^{q - 2} / 2` for every integer $`q \ge 3` with
+$`v, c : \mathbb{R}\ge0`. Then the centred sum $`\sum_i (X_i - E(X_i))` is sub-gamma on the right
+with variance factor $`v` and scale parameter $`c`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.hasSubgammaMGF_sum_sub_of_moment_le`: Bernstein's inequality under
-  moment conditions, complementing the bounded-above form in
-  `TauCeti.Probability.Moments.Bernstein.Basic`.
+* {forward}`ProbabilityTheory.iIndepFun.hasSubgammaMGF_sum_sub_of_moment_le`: Bernstein's inequality
+  under moment conditions, complementing the bounded-above form in
+  {module}`TauCeti.Probability.Moments.Bernstein.Basic`.
 
 ## References
 
@@ -108,11 +112,11 @@ private theorem sum_lintegral_ofReal_exp_mul_sub_sub_one_le {ι : Type*} {X : ι
           simpa using hq (k + 3) (by omega)
     _ = ENNReal.ofReal (v * t ^ 2 / (2 * (1 - c * t))) := tsum_factorial_bound_eq ht hct
 
-/-- **Bernstein's inequality under moment conditions.** Let `Xᵢ`, `i ∈ s`, be independent and
-almost everywhere measurable, satisfying the `ℝ≥0∞` lower Lebesgue moment bounds
-`∑ᵢ ∫⁻ (Xᵢ)² ≤ v` and `∑ᵢ ∫⁻ (Xᵢ)₊^q ≤ q! * v * c^(q - 2) / 2` for every `q ≥ 3`. Then the
-centred sum `∑ (Xᵢ - E Xᵢ)` is sub-gamma on the right with variance factor `v` and scale
-parameter `c`. -/
+/-- *Bernstein's inequality under moment conditions.* Let $`X_i`, $`i \in s`, be independent and
+almost everywhere measurable, satisfying the $`\mathbb{R}\ge0\infty` lower Lebesgue moment bounds
+$`\sum_i \int^{-} (X_i)^2 \le v` and $`\sum_i \int^{-} (X_i)_+^q \le q! \cdot v \cdot c^{q - 2} / 2`
+for every $`q \ge 3`. Then the centred sum $`\sum (X_i - E(X_i))` is sub-gamma on the right with
+variance factor {lean}`v` and scale parameter {lean}`c`. -/
 theorem hasSubgammaMGF_sum_sub_of_moment_le {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} {v c : ℝ≥0} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h2 : ∑ i ∈ s, ∫⁻ ω, ENNReal.ofReal (X i ω ^ 2) ∂μ ≤ v)

@@ -9,51 +9,56 @@ public import Mathlib.Probability.Moments.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Chord
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Probability.Moments.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Poisson moment bounds for sums of `[0, 1]`-valued variables
+# Poisson moment bounds for sums of $`[0, 1]`-valued variables
 
-A real random variable `S` has the *upper Poisson moment bound* with parameter `m` when, for
-every `t ≥ 0`, `exp (t S)` is integrable and `E exp (t S) ≤ exp (m (e^t - 1))`; the right-hand
-side is the moment generating function of the Poisson law of mean `m`. The *lower* bound is the
-same inequality for every `t ≤ 0`. Chernoff's method turns either bound into a tail bound for `S`
-that uses nothing else about `S`.
+A real random variable $`S` has the _upper Poisson moment bound_ with parameter $`m` when, for every
+$`t \ge 0`, $`\exp(t(S))` is integrable and $`E \exp(t S) \le \exp(m(e^t - 1))`; the right-hand side
+is the moment generating function of the Poisson law of mean $`m`. The _lower_ bound is the same
+inequality for every $`t \le 0`. Chernoff's method turns either bound into a tail bound for $`S`
+that uses nothing else about $`S`.
 
-This file proves that a sum `S = ∑ i ∈ s, X i` of variables with values in `[0, 1]` has such
-bounds in two cases:
+This file proves that a sum $`S = \sum_{i \in s} X(i)` of variables with values in $`[0, 1]` has
+such bounds in two cases:
 
-* the `X i` are independent with means `p i`: then `E exp (t S) ≤ ∏ i ∈ s, (1 + p i (e^t - 1))`
-  for every real `t`, so `S` has the upper bound with every parameter `m ≥ ∑ p i` and the lower
-  bound with every parameter `m ≤ ∑ p i`;
-* the `X i` satisfy `E ∏ i ∈ T, X i ≤ ∏ i ∈ T, q i` for every `T ⊆ s` (the Panconesi-Srinivasan
-  condition): then `E exp (t S) ≤ ∏ i ∈ s, (1 + q i (e^t - 1))` for every `t ≥ 0`, so `S` has the
-  upper bound with parameter `∑ q i`.
+* the $`X(i)` are independent with means $`p(i)`: then
+  $`E \exp(t S) \le \prod_{i \in s} (1 + p(i)(e^t - 1))` for every real $`t`, so $`S` has the upper
+  bound with every parameter $`m \ge \sum p(i)` and the lower bound with every parameter
+  $`m \le \sum p(i)`;
+* the $`X(i)` satisfy $`E \prod_{i \in T} X(i) \le \prod_{i \in T} q(i)` for every $`T \subseteq s`
+  (the Panconesi-Srinivasan condition): then $`E \exp(t S) \le \prod_{i \in s} (1 + q(i)(e^t - 1))`
+  for every $`t \ge 0`, so $`S` has the upper bound with parameter $`\sum q(i)`.
 
-Both predicates hold under the zero measure, and each holds for `S` under a pushforward law
-`ν.map Y` exactly when it holds for `S ∘ Y` under `ν`.
+Both predicates hold under the zero measure, and each holds for $`S` under a pushforward law
+$`\operatorname{map}(Y, \nu)` exactly when it holds for $`S \circ Y` under $`\nu`.
 
 Under a finite measure, the two predicates give the hypotheses of the tail bounds
-`TauCeti.Probability.measureReal_ge_le_rpow_mul_exp_of_mgf_le` and
-`TauCeti.Probability.measureReal_le_le_rpow_mul_exp_of_mgf_le`.
+{name (scope := "TauCeti.Probability.Moments.Poisson.Chernoff")}`TauCeti.Probability.measureReal_ge_le_rpow_mul_exp_of_mgf_le`
+and
+{name (scope := "TauCeti.Probability.Moments.Poisson.Chernoff")}`TauCeti.Probability.measureReal_le_le_rpow_mul_exp_of_mgf_le`.
 
 ## Main definitions
 
-* `TauCeti.Probability.HasPoissonUpperMGF`: the upper Poisson moment bound.
-* `TauCeti.Probability.HasPoissonLowerMGF`: the lower Poisson moment bound.
+* {forward}`TauCeti.Probability.HasPoissonUpperMGF`: the upper Poisson moment bound.
+* {forward}`TauCeti.Probability.HasPoissonLowerMGF`: the lower Poisson moment bound.
 
 ## Main statements
 
-* `ProbabilityTheory.iIndepFun.mgf_sum_le_prod_of_mem_Icc`: the bound for independent sums.
-* `TauCeti.Probability.mgf_sum_le_prod_of_cylinder`: the bound under the Panconesi-Srinivasan
-  condition.
+* {forward}`ProbabilityTheory.iIndepFun.mgf_sum_le_prod_of_mem_Icc`: the bound for independent sums.
+* {forward}`TauCeti.Probability.mgf_sum_le_prod_of_cylinder`: the bound under the
+  Panconesi-Srinivasan condition.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press (2018), Section 2.3,
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press (2018), Section 2.3,
   Theorem 2.3.1.
-* M. Mitzenmacher and E. Upfal, *Probability and Computing*, 2nd ed., Cambridge University Press
+* M. Mitzenmacher and E. Upfal, _Probability and Computing_, 2nd ed., Cambridge University Press
   (2017), Chapter 4.
-* R. Impagliazzo and V. Kabanets, *Constructive proofs of concentration bounds*, APPROX-RANDOM
+* R. Impagliazzo and V. Kabanets, _Constructive proofs of concentration bounds_, APPROX-RANDOM
   2010, LNCS 6302, 617-631, Theorem 1.1.
 * A. Panconesi and A. Srinivasan, *Randomized distributed edge coloring via an extension of the
   Chernoff-Hoeffding bounds*, SIAM J. Comput. 26 (1997), 350-368.
@@ -67,81 +72,83 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
 namespace TauCeti.Probability
 
-/-- `S` has the upper Poisson moment bound with parameter `m` under `μ`: for every `t ≥ 0`,
-`exp (t S)` is integrable and `E exp (t S) ≤ exp (m (e^t - 1))`, the moment generating function
-of the Poisson law with mean `m`. -/
+/-- {lean}`S` has the upper Poisson moment bound with parameter {lean}`m` under {lean}`μ`: for every
+$`t \ge 0`, $`\exp(t(S))` is integrable and $`E \exp(t S) \le \exp(m(e^t - 1))`, the moment
+generating function of the Poisson law with mean {lean}`m`. -/
 def HasPoissonUpperMGF (S : Ω → ℝ) (m : ℝ) (μ : Measure Ω) : Prop :=
   ∀ t : ℝ, 0 ≤ t →
     Integrable (fun ω ↦ exp (t * S ω)) μ ∧ mgf S μ t ≤ exp (m * (exp t - 1))
 
-/-- `S` has the lower Poisson moment bound with parameter `m` under `μ`: for every `t ≤ 0`,
-`exp (t S)` is integrable and `E exp (t S) ≤ exp (m (e^t - 1))`. -/
+/-- {lean}`S` has the lower Poisson moment bound with parameter {lean}`m` under {lean}`μ`: for every
+$`t \le 0`, $`\exp(t(S))` is integrable and $`E \exp(t S) \le \exp(m(e^t - 1))`. -/
 def HasPoissonLowerMGF (S : Ω → ℝ) (m : ℝ) (μ : Measure Ω) : Prop :=
   ∀ t : ℝ, t ≤ 0 →
     Integrable (fun ω ↦ exp (t * S ω)) μ ∧ mgf S μ t ≤ exp (m * (exp t - 1))
 
 variable {S : Ω → ℝ} {m m' : ℝ}
 
-/-- Unfold `HasPoissonUpperMGF`. -/
+/-- Unfold {name}`HasPoissonUpperMGF`. -/
 theorem hasPoissonUpperMGF_iff :
     HasPoissonUpperMGF S m μ ↔ ∀ t : ℝ, 0 ≤ t →
       Integrable (fun ω ↦ exp (t * S ω)) μ ∧ mgf S μ t ≤ exp (m * (exp t - 1)) :=
   Iff.rfl
 
-/-- Unfold `HasPoissonLowerMGF`. -/
+/-- Unfold {name}`HasPoissonLowerMGF`. -/
 theorem hasPoissonLowerMGF_iff :
     HasPoissonLowerMGF S m μ ↔ ∀ t : ℝ, t ≤ 0 →
       Integrable (fun ω ↦ exp (t * S ω)) μ ∧ mgf S μ t ≤ exp (m * (exp t - 1)) :=
   Iff.rfl
 
-/-- The upper Poisson moment bound gives the integrability of `exp (t S)` at each `t ≥ 0`. -/
+/-- The upper Poisson moment bound gives the integrability of $`\exp(t(S))` at each $`t \ge 0`. -/
 theorem HasPoissonUpperMGF.integrable_exp_mul (h : HasPoissonUpperMGF S m μ) {t : ℝ}
     (ht : 0 ≤ t) : Integrable (fun ω ↦ exp (t * S ω)) μ :=
   (hasPoissonUpperMGF_iff.1 h t ht).1
 
-/-- The upper Poisson moment bound gives `E exp (t S) ≤ exp (m (e^t - 1))` at each `t ≥ 0`. -/
+/-- The upper Poisson moment bound gives $`E \exp(t S) \le \exp(m(e^t - 1))` at each $`t \ge 0`. -/
 theorem HasPoissonUpperMGF.mgf_le (h : HasPoissonUpperMGF S m μ) {t : ℝ} (ht : 0 ≤ t) :
     mgf S μ t ≤ exp (m * (exp t - 1)) :=
   (hasPoissonUpperMGF_iff.1 h t ht).2
 
-/-- The lower Poisson moment bound gives the integrability of `exp (t S)` at each `t ≤ 0`. -/
+/-- The lower Poisson moment bound gives the integrability of $`\exp(t(S))` at each $`t \le 0`. -/
 theorem HasPoissonLowerMGF.integrable_exp_mul (h : HasPoissonLowerMGF S m μ) {t : ℝ}
     (ht : t ≤ 0) : Integrable (fun ω ↦ exp (t * S ω)) μ :=
   (hasPoissonLowerMGF_iff.1 h t ht).1
 
-/-- The lower Poisson moment bound gives `E exp (t S) ≤ exp (m (e^t - 1))` at each `t ≤ 0`. -/
+/-- The lower Poisson moment bound gives $`E \exp(t S) \le \exp(m(e^t - 1))` at each $`t \le 0`. -/
 theorem HasPoissonLowerMGF.mgf_le (h : HasPoissonLowerMGF S m μ) {t : ℝ} (ht : t ≤ 0) :
     mgf S μ t ≤ exp (m * (exp t - 1)) :=
   (hasPoissonLowerMGF_iff.1 h t ht).2
 
-/-- At `t = 0` the upper Poisson moment bound gives `μ(Ω) ≤ 1`. -/
+/-- At $`t = 0` the upper Poisson moment bound gives $`\mu(\Omega) \le 1`. -/
 theorem HasPoissonUpperMGF.measureReal_univ_le_one (h : HasPoissonUpperMGF S m μ) :
     μ.real Set.univ ≤ 1 := by
   simpa [mgf_zero'] using h.mgf_le le_rfl
 
-/-- At `t = 0` the lower Poisson moment bound gives `μ(Ω) ≤ 1`. -/
+/-- At $`t = 0` the lower Poisson moment bound gives $`\mu(\Omega) \le 1`. -/
 theorem HasPoissonLowerMGF.measureReal_univ_le_one (h : HasPoissonLowerMGF S m μ) :
     μ.real Set.univ ≤ 1 := by
   simpa [mgf_zero'] using h.mgf_le le_rfl
 
-/-- The upper Poisson moment bound forces `μ` to be a finite measure, since at `t = 0` it includes
-the integrability of the constant `1`. -/
+/-- The upper Poisson moment bound forces {lean}`μ` to be a finite measure, since at $`t = 0` it
+includes the integrability of the constant $`1`. -/
 theorem HasPoissonUpperMGF.isFiniteMeasure (h : HasPoissonUpperMGF S m μ) : IsFiniteMeasure μ :=
   (integrable_const_iff_isFiniteMeasure one_ne_zero).1 (by simpa using h.integrable_exp_mul le_rfl)
 
-/-- The lower Poisson moment bound forces `μ` to be a finite measure, since at `t = 0` it includes
-the integrability of the constant `1`. -/
+/-- The lower Poisson moment bound forces {lean}`μ` to be a finite measure, since at $`t = 0` it
+includes the integrability of the constant $`1`. -/
 theorem HasPoissonLowerMGF.isFiniteMeasure (h : HasPoissonLowerMGF S m μ) : IsFiniteMeasure μ :=
   (integrable_const_iff_isFiniteMeasure one_ne_zero).1 (by simpa using h.integrable_exp_mul le_rfl)
 
-/-- The upper Poisson moment bound with parameter `m` implies it with every parameter `m' ≥ m`. -/
+/-- The upper Poisson moment bound with parameter {lean}`m` implies it with every parameter
+$`m' \ge m`. -/
 theorem HasPoissonUpperMGF.mono (h : HasPoissonUpperMGF S m μ) (hm : m ≤ m') :
     HasPoissonUpperMGF S m' μ := by
   rw [hasPoissonUpperMGF_iff] at h ⊢
   refine fun t ht ↦ ⟨(h t ht).1, (h t ht).2.trans (exp_le_exp.2 ?_)⟩
   exact mul_le_mul_of_nonneg_right hm (sub_nonneg.2 (one_le_exp ht))
 
-/-- The lower Poisson moment bound with parameter `m` implies it with every parameter `m' ≤ m`. -/
+/-- The lower Poisson moment bound with parameter {lean}`m` implies it with every parameter
+$`m' \le m`. -/
 theorem HasPoissonLowerMGF.mono (h : HasPoissonLowerMGF S m μ) (hm : m' ≤ m) :
     HasPoissonLowerMGF S m' μ := by
   rw [hasPoissonLowerMGF_iff] at h ⊢
@@ -164,8 +171,8 @@ section Map
 
 variable {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {ν : Measure Ω'} {Y : Ω' → Ω}
 
-/-- `S` has the upper Poisson moment bound under the law `ν.map Y` exactly when `S ∘ Y` has it
-under `ν`. -/
+/-- {lean}`S` has the upper Poisson moment bound under the law {lean}`ν.map Y` exactly when
+$`S \circ Y` has it under {lean}`ν`. -/
 theorem hasPoissonUpperMGF_map (hY : AEMeasurable Y ν) (hS : AEMeasurable S (ν.map Y)) :
     HasPoissonUpperMGF S m (ν.map Y) ↔ HasPoissonUpperMGF (S ∘ Y) m ν := by
   have h (t : ℝ) : AEStronglyMeasurable (fun ω ↦ exp (t * S ω)) (ν.map Y) :=
@@ -173,8 +180,8 @@ theorem hasPoissonUpperMGF_map (hY : AEMeasurable Y ν) (hS : AEMeasurable S (ν
   simp only [hasPoissonUpperMGF_iff, mgf_map hY (h _), integrable_map_measure (h _) hY,
     Function.comp_def]
 
-/-- `S` has the lower Poisson moment bound under the law `ν.map Y` exactly when `S ∘ Y` has it
-under `ν`. -/
+/-- {lean}`S` has the lower Poisson moment bound under the law {lean}`ν.map Y` exactly when
+$`S \circ Y` has it under {lean}`ν`. -/
 theorem hasPoissonLowerMGF_map (hY : AEMeasurable Y ν) (hS : AEMeasurable S (ν.map Y)) :
     HasPoissonLowerMGF S m (ν.map Y) ↔ HasPoissonLowerMGF (S ∘ Y) m ν := by
   have h (t : ℝ) : AEStronglyMeasurable (fun ω ↦ exp (t * S ω)) (ν.map Y) :=
@@ -188,11 +195,12 @@ end TauCeti.Probability
 
 open TauCeti.Probability
 
-/-- **Moment generating function of an independent bounded sum.** Let `X i`, `i ∈ s`, be
-independent with values in `[0, 1]` almost surely and means `p i`, and `S = ∑ i ∈ s, X i`. Then
-for every real `t`, `exp (t S)` is integrable and `E exp (t S) ≤ ∏ i ∈ s, (1 + p i (e^t - 1))`.
-Consequently `S` has the upper Poisson moment bound with every parameter `m ≥ ∑ p i` and the lower
-one with every parameter `m ≤ ∑ p i`. -/
+/-- *Moment generating function of an independent bounded sum.* Let $`X(i)`, $`i \in s`, be
+independent with values in $`[0, 1]` almost surely and means $`p(i)`, and
+$`S = \sum_{i \in s} X(i)`. Then for every real $`t`, $`\exp(t(S))` is integrable and
+$`E \exp(t S) \le \prod_{i \in s} (1 + p(i)(e^t - 1))`. Consequently $`S` has the upper Poisson
+moment bound with every parameter $`m \ge \sum p(i)` and the lower one with every parameter
+$`m \le \sum p(i)`. -/
 theorem ProbabilityTheory.iIndepFun.mgf_sum_le_prod_of_mem_Icc {ι : Type*} {X : ι → Ω → ℝ}
     (h_indep : iIndepFun X μ) {s : Finset ι} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1) :
@@ -222,11 +230,12 @@ theorem ProbabilityTheory.iIndepFun.mgf_sum_le_prod_of_mem_Icc {ι : Type*} {X :
 
 namespace TauCeti.Probability
 
-/-- **The Panconesi-Srinivasan condition.** Let `X i`, `i ∈ s`, be variables with values in
-`[0, 1]` almost surely under a finite measure, not necessarily independent, such that
-`E ∏ i ∈ T, X i ≤ ∏ i ∈ T, q i` for every `T ⊆ s`. Then for every `t ≥ 0` the sum
-`S = ∑ i ∈ s, X i` has `exp (t S)` integrable and `E exp (t S) ≤ ∏ i ∈ s, (1 + q i (e^t - 1))`,
-and `S` has the upper Poisson moment bound with parameter `∑ q i`. -/
+/-- *The Panconesi-Srinivasan condition.* Let $`X(i)`, $`i \in s`, be variables with values in
+$`[0, 1]` almost surely under a finite measure, not necessarily independent, such that
+$`E \prod_{i \in T} X(i) \le \prod_{i \in T} q(i)` for every $`T \subseteq s`. Then for every
+$`t \ge 0` the sum $`S = \sum_{i \in s} X(i)` has $`\exp(t(S))` integrable and
+$`E \exp(t S) \le \prod_{i \in s} (1 + q(i)(e^t - 1))`, and $`S` has the upper Poisson moment bound
+with parameter $`\sum q(i)`. -/
 theorem mgf_sum_le_prod_of_cylinder [IsFiniteMeasure μ] {ι : Type*} {X : ι → Ω → ℝ}
     {s : Finset ι} {q : ι → ℝ} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1)

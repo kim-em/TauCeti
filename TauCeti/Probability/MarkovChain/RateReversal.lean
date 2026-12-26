@@ -11,34 +11,41 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 import TauCeti.Algebra.Order.Interval.Set.Group
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reversal of the forward equation
 
-For time-dependent rates `Q`, marginal masses `p` and horizon `T`, `reversedRate Q p T s`
-is the rate matrix at reversed time `s`. Its off-diagonal entries are
-`p (T - s) j * Q (T - s) j i / p (T - s) i`, and its diagonal makes the rows sum to zero.
+For time-dependent rates $`Q`, marginal masses $`p` and horizon $`T`,
+$`\operatorname{reversedRate}(Q, p, T, s)` is the rate matrix at reversed time $`s`. Its
+off-diagonal entries are $`p(T - s, j) \cdot Q(T - s, j, i) / p(T - s, i)`, and its diagonal makes
+the rows sum to zero.
 
-If `p` is a positive solution of the forward equation `p' = p ᵥ* Q` on `[0, T]`, then
-`s ↦ p (T - s)` solves the forward equation for these reversed rates, including one-sided
+If $`p` is a positive solution of the forward equation $`p' = p \cdot Q` on $`[0, T]`, then
+$`s \mapsto p (T - s)` solves the forward equation for these reversed rates, including one-sided
 derivatives at the endpoints. No normalization of the masses is needed. Q-matrix validity
-follows from `Matrix.IsMetzler.isQMatrix_reversedRate`. If the original rates and masses are
-continuous on `[0, T]` and the masses do not vanish there, the reversed rates are continuous
-on `[0, T]`.
+follows from {name}`Matrix.IsMetzler.isQMatrix_reversedRate`. If the original rates and masses are
+continuous on $`[0, T]` and the masses do not vanish there, the reversed rates are continuous
+on $`[0, T]`.
 
-The transition function of the reversed chain from reversed time `u` to reversed time `v` is
-`reversedTransition Q p T u v`, given by Bayes' formula from the propagator of `Q`: its `(i, j)`
-entry is `p (T - v) j * P(T - v, T - u) j i / p (T - u) i`. It solves the forward equation of the
-reversed rates entry by entry (`hasDerivWithinAt_reversedTransition_apply`); since it is the
-identity at `v = u`, it is the propagator of the reversed rates on `[u, T]`
-(`reversedTransition_eq_propagator`). When the rates are Q-matrices and the masses solve the
-forward equation of `Q`, are nonnegative and do not vanish at the starting time, it is a
-stochastic matrix for `u ≤ v` (`reversedTransition_mem_rowStochastic`). So the reversed chain is
-a chain driven by the reversed rates (`reversedTransition_forward_and_mem_rowStochastic`).
+The transition function of the reversed chain from reversed time $`u` to reversed time $`v` is
+$`\operatorname{reversedTransition}(Q, p, T, u, v)`, given by Bayes' formula from the propagator of
+$`Q`: its $`(i, j)` entry is $`p(T - v, j) \cdot P(T - v, T - u)_{j i} / p(T - u, i)`. It solves the
+forward equation of the reversed rates entry by entry
+({forward (full := TauCeti.Probability.hasDerivWithinAt_reversedTransition_apply)}`hasDerivWithinAt_reversedTransition_apply`);
+since it is the identity at $`v = u`, it is the propagator of the reversed rates on $`[u, T]`
+({forward (full := TauCeti.Probability.reversedTransition_eq_propagator)}`reversedTransition_eq_propagator`).
+When the rates are Q-matrices and the masses solve the forward equation of $`Q`, are nonnegative and
+do not vanish at the starting time, it is a stochastic matrix for $`u \le v`
+({forward (full := TauCeti.Probability.reversedTransition_mem_rowStochastic)}`reversedTransition_mem_rowStochastic`).
+So the reversed chain is a chain driven by the reversed rates
+({forward (full := TauCeti.Probability.reversedTransition_forward_and_mem_rowStochastic)}`reversedTransition_forward_and_mem_rowStochastic`).
 
 ## References
 
-* A. Campbell et al., *A continuous time framework for discrete denoising models*,
+* A. Campbell et al., _A continuous time framework for discrete denoising models_,
   NeurIPS 2022, arXiv:2205.14987v2, Proposition 1 and Appendix B.1.
 -/
 
@@ -50,7 +57,7 @@ namespace TauCeti.Probability
 
 variable {S : Type*} [Fintype S] [DecidableEq S]
 
-/-- The time-dependent reversed rates at horizon `T`, with the diagonal adjusted to give
+/-- The time-dependent reversed rates at horizon {lean}`T`, with the diagonal adjusted to give
 zero row sums. The marginal masses must be positive for the interpretation as jump rates. -/
 noncomputable def reversedRate (Q : ℝ → Matrix S S ℝ) (p : ℝ → S → ℝ) (T s : ℝ) :
     Matrix S S ℝ :=
@@ -61,7 +68,7 @@ theorem reversedRate_def (Q : ℝ → Matrix S S ℝ) (p : ℝ → S → ℝ) (T
     reversedRate Q p T s = (Q (T - s)).reversedRate (p (T - s)) := (rfl)
 
 /-- Reversing time turns a solution of the forward equation into a solution for the reversed
-rates. This pointwise form requires only nonzero masses and zero row sums at `T - s`. -/
+rates. This pointwise form requires only nonzero masses and zero row sums at $`T - s`. -/
 theorem hasDerivWithinAt_timeReverse {Q : ℝ → Matrix S S ℝ} {p : ℝ → S → ℝ}
     {T s : ℝ} (hQ : ∀ i, ∑ j, Q (T - s) i j = 0) (hp : ∀ i, p (T - s) i ≠ 0)
     (hd : HasDerivWithinAt p (p (T - s) ᵥ* Q (T - s)) (Icc 0 T) (T - s)) :
@@ -112,11 +119,12 @@ theorem continuousOn_reversedRate {Q : ℝ → Matrix S S ℝ} {p : ℝ → S �
       (continuousOn_finsetSum (Finset.univ.erase i) fun j _ ↦ hc i j).fun_neg
   · simpa only [reversedRate_def, Matrix.reversedRate_apply_of_ne _ _ hij] using hc i j
 
-/-- The transition function of the reversed chain from reversed time `u` to reversed time `v`,
-given by Bayes' formula: its `(i, j)` entry is `p (T - v) j * P(T - v, T - u) j i / p (T - u) i`,
-where `P` is the propagator of `Q`. When `p` is the positive marginal law of a chain whose
-transition function is `propagator Q`, for `u ≤ v` this is the probability that the reversed chain
-is in `j` at reversed time `v` given that it is in `i` at reversed time `u`. -/
+/-- The transition function of the reversed chain from reversed time {lean}`u` to reversed time
+{lean}`v`, given by Bayes' formula: its $`(i, j)` entry is
+$`p(T - v, j) \cdot P(T - v, T - u)_{j i} / p(T - u, i)`, where $`P` is the propagator of {lean}`Q`.
+When {lean}`p` is the positive marginal law of a chain whose transition function is
+{lean}`propagator Q`, for $`u \le v` this is the probability that the reversed chain is in $`j` at
+reversed time {lean}`v` given that it is in $`i` at reversed time {lean}`u`. -/
 noncomputable def reversedTransition (Q : ℝ → Matrix S S ℝ) (p : ℝ → S → ℝ) (T u v : ℝ) :
     Matrix S S ℝ :=
   fun i j ↦ p (T - v) j * propagator Q (T - v) (T - u) j i / p (T - u) i
@@ -137,10 +145,11 @@ theorem reversedTransition_self (Q : ℝ → Matrix S S ℝ) {p : ℝ → S → 
   · rw [one_apply_eq, mul_one, div_self (hp i)]
   · rw [one_apply_ne hij.symm, one_apply_ne hij, mul_zero, zero_div]
 
-/-- **The forward equation of the reversed transition function.** If `Q` is continuous on
-`[0, T]`, `u, v ∈ [0, T]`, and `p` has derivative `p ᵥ* Q` within `[0, T]` at `T - v` with
-nonzero masses there, then `w ↦ reversedTransition Q p T u w` has derivative
-`reversedTransition Q p T u v * reversedRate Q p T v` within `[0, T]` at `v`, entry by entry. -/
+/-- *The forward equation of the reversed transition function.* If {lean}`Q` is continuous on
+$`[0, T]`, $`u, v \in [0, T]`, and {lean}`p` has derivative $`p \cdot Q` within $`[0, T]` at
+$`T - v` with nonzero masses there, then {lean}`fun w ↦ reversedTransition Q p T u w` has derivative
+{lean}`reversedTransition Q p T u v * reversedRate Q p T v` within $`[0, T]` at {lean}`v`, entry by
+entry. -/
 theorem hasDerivWithinAt_reversedTransition_apply {Q : ℝ → Matrix S S ℝ} {p : ℝ → S → ℝ}
     {T u v : ℝ} (hQ : ContinuousOn Q (Icc 0 T)) (hu : u ∈ Icc 0 T) (hv : v ∈ Icc 0 T)
     (hp : HasDerivWithinAt p (p (T - v) ᵥ* Q (T - v)) (Icc 0 T) (T - v))
@@ -168,11 +177,12 @@ theorem hasDerivWithinAt_reversedTransition_apply {Q : ℝ → Matrix S S ℝ} {
     transpose_apply, Function.comp_apply, smul_eq_mul]
   ring
 
-/-- **The reversed transition function is stochastic.** For `u ≤ v`, if `Q` is continuous and a
-Q-matrix on `[T - v, T - u]`, `p` solves `p' = p ᵥ* Q` within that interval, the masses at
-`T - v` are nonnegative and those at `T - u` are nonzero, then `reversedTransition Q p T u v` is
-a stochastic matrix. The row sums are `1` because the denominators of Bayes' formula are the
-forward evolution `p (T - u) = p (T - v) ᵥ* P(T - v, T - u)` of the numerators. -/
+/-- *The reversed transition function is stochastic.* For $`u \le v`, if {lean}`Q` is continuous and
+a Q-matrix on $`[T - v, T - u]`, {lean}`p` solves $`p' = p \cdot Q` within that interval, the masses
+at $`T - v` are nonnegative and those at $`T - u` are nonzero, then
+{lean}`reversedTransition Q p T u v` is a stochastic matrix. The row sums are $`1` because the
+denominators of Bayes' formula are the forward evolution
+$`p(T - u) = p(T - v) \cdot P(T - v, T - u)` of the numerators. -/
 theorem reversedTransition_mem_rowStochastic {Q : ℝ → Matrix S S ℝ} {p : ℝ → S → ℝ}
     {T u v : ℝ} (huv : u ≤ v) (hQ : ContinuousOn Q (Icc (T - v) (T - u)))
     (hq : ∀ r ∈ Icc (T - v) (T - u), (Q r).IsQMatrix)
@@ -191,10 +201,10 @@ theorem reversedTransition_mem_rowStochastic {Q : ℝ → Matrix S S ℝ} {p : �
   · simp only [reversedTransition_apply]
     rw [← Finset.sum_div, ← vecMul_apply_eq_sum, ← hpu, div_self (hpnz i)]
 
-/-- **The reversed transition function is the propagator of the reversed rates.** If `Q` is
-continuous on `[0, T]` and `p` is a solution of `p' = p ᵥ* Q` within `[0, T]` with nonzero masses
-there, then for `0 ≤ u ≤ v ≤ T` the Bayes transition matrix `reversedTransition Q p T u v` is
-`propagator (reversedRate Q p T) u v`. -/
+/-- *The reversed transition function is the propagator of the reversed rates.* If {lean}`Q` is
+continuous on $`[0, T]` and {lean}`p` is a solution of $`p' = p \cdot Q` within $`[0, T]` with
+nonzero masses there, then for $`0 \le u \le v \le T` the Bayes transition matrix
+{lean}`reversedTransition Q p T u v` is {lean}`propagator (reversedRate Q p T) u v`. -/
 theorem reversedTransition_eq_propagator {Q : ℝ → Matrix S S ℝ} {p : ℝ → S → ℝ}
     {T u v : ℝ} (hQ : ContinuousOn Q (Icc 0 T))
     (hp : ∀ t ∈ Icc 0 T, HasDerivWithinAt p (p t ᵥ* Q t) (Icc 0 T) t)
@@ -213,11 +223,11 @@ theorem reversedTransition_eq_propagator {Q : ℝ → Matrix S S ℝ} {p : ℝ �
       (hp _ (hmaps (hsub hw))) (hpnz _ (hmaps (hsub hw))) i j).mono hsub) v hv
   rwa [reversedTransition_self Q (hpnz _ (hmaps huT)), Matrix.one_mul] at h
 
-/-- **The reversed chain is driven by the reversed rates.** Let `Q` be continuous and a Q-matrix
-on `[0, T]`, and `p` a positive solution of `p' = p ᵥ* Q` within `[0, T]`. Then for
-`u ∈ [0, T]` the reversed transition function from reversed time `u` is `1` at `u`, solves the
-forward equation of the reversed rates `reversedRate Q p T` within `[u, T]`, and is a stochastic
-matrix at every `v ∈ [u, T]`. -/
+/-- *The reversed chain is driven by the reversed rates.* Let {lean}`Q` be continuous and a Q-matrix
+on $`[0, T]`, and {lean}`p` a positive solution of $`p' = p \cdot Q` within $`[0, T]`. Then for
+$`u \in [0, T]` the reversed transition function from reversed time {lean}`u` is $`1` at {lean}`u`,
+solves the forward equation of the reversed rates {lean}`reversedRate Q p T` within $`[u, T]`, and
+is a stochastic matrix at every $`v \in [u, T]`. -/
 theorem reversedTransition_forward_and_mem_rowStochastic {Q : ℝ → Matrix S S ℝ}
     {p : ℝ → S → ℝ} {T : ℝ} (hQ : ContinuousOn Q (Icc 0 T))
     (hq : ∀ t ∈ Icc 0 T, (Q t).IsQMatrix)

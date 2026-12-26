@@ -11,6 +11,8 @@ public import TauCeti.Probability.Process.Stopping
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # Nonnegative local martingales
 
@@ -18,7 +20,7 @@ A strongly adapted nonnegative local martingale with integrable initial value is
 supermartingale. This gives the expectation bound for positive stochastic exponentials
 before a separate criterion establishes that they are true martingales.
 
-Locality is Mathlib's `ProbabilityTheory.Locally`: its stopped stages include the indicator
+Locality is Mathlib's {name}`ProbabilityTheory.Locally`: its stopped stages include the indicator
 of a strictly positive localizing time. Strong adaptation of the original process is a
 separate hypothesis, even on a raw filtration. Nonnegativity holds simultaneously in time
 outside one null set, so it also controls randomly stopped values. Neither path regularity
@@ -29,7 +31,7 @@ to the minimum of a stopped stage and its limit for the supermartingale inequali
 
 ## References
 
-* Ioannis Karatzas and Steven E. Shreve, *Brownian Motion and Stochastic Calculus*,
+* Ioannis Karatzas and Steven E. Shreve, _Brownian Motion and Stochastic Calculus_,
   second edition, Chapter 1, §5.
 -/
 

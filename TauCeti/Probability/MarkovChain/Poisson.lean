@@ -9,21 +9,24 @@ public import TauCeti.Probability.MarkovChain.RandomWalk
 public import TauCeti.Probability.Distributions.Poisson.ConvolutionPower
 public import Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic
 
+set_option doc.verso true
+
 /-!
 # Discrete skeletons with Poisson increments
 
-Sampling a nondecreasing counting process with stationary independent Poisson increments
-on a fixed time grid gives an additive Markov chain: its transition from `i` is the law
-of `i + Poisson(λΔ)`. The conclusion identifies the whole path law, not just marginals,
-and holds on an arbitrary measurable sample space. The process starts at zero almost
+Sampling a nondecreasing counting process with stationary independent Poisson increments on a fixed
+time grid gives an additive Markov chain: its transition from $`i` is the law of
+$`i + \operatorname{Poisson}(\lambda\Delta)`. The conclusion identifies the whole path law, not just
+marginals, and holds on an arbitrary measurable sample space. The process starts at zero almost
 surely; neither continuity nor nonexplosion is needed for this discrete-time assertion.
 
 The transition powers add their rates. Zero rate gives the identity kernel, so the
 zero-rate and zero-mesh cases are included without exponential waiting times.
 
-See Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, Chapter 6,
-for the connection between Poisson processes and their discrete skeletons. The scalar
-convolution identity is Mathlib's `poissonMeasure_conv_poissonMeasure`.
+See Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, Chapter 6, for the
+connection between Poisson processes and their discrete skeletons. The scalar convolution identity
+is Mathlib's
+{name (full := ProbabilityTheory.poissonMeasure_conv_poissonMeasure)}`poissonMeasure_conv_poissonMeasure`.
 -/
 
 public section
@@ -43,15 +46,16 @@ theorem additiveWalk_poissonMeasure_comp (r s : ℝ≥0) :
       additiveWalk (poissonMeasure (r + s)) := by
   rw [additiveWalk_comp, poissonMeasure_conv_poissonMeasure]
 
-/-- The `n`-step kernel of the Poisson random walk has increment law `Poisson(nr)`. -/
+/-- The {lean}`n`-step kernel of the Poisson random walk has increment law
+$`\operatorname{Poisson}(nr)`. -/
 theorem additiveWalk_poissonMeasure_pow (r : ℝ≥0) (n : ℕ) :
     additiveWalk (poissonMeasure r) ^ n = additiveWalk (poissonMeasure (n * r)) := by
   rw [additiveWalk_pow, poissonMeasure_convolutionPower]
 
-/-- The fixed-grid counts of a nondecreasing process starting at zero with independent
-Poisson increments have the homogeneous Markov-chain path law with transition
-`i ↦ i + Poisson(λΔ)`. Monotonicity and the initial value are needed only almost surely.
-Zero rate and a zero mesh are allowed. -/
+/-- The fixed-grid counts of a nondecreasing process starting at zero with independent Poisson
+increments have the homogeneous Markov-chain path law with transition
+$`i \mapsto i + \operatorname{Poisson}(\lambda\Delta)`. Monotonicity and the initial value are
+needed only almost surely. Zero rate and a zero mesh are allowed. -/
 theorem hasLaw_markovChainLaw_poissonSkeleton
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : ℝ≥0 → Ω → ℕ}
     (hmono : ∀ᵐ ω ∂P, Monotone (fun t => N t ω))

@@ -13,37 +13,41 @@ import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.Probability.Martingale.Difference.Series
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freedman's inequality
 
-Let `Y (k + 1)` be martingale differences for a filtration `ℱ`, square integrable and bounded
-above by `b`, and let `M_n = ∑_{k < n} Y (k + 1)` and `⟨M⟩_n = ∑_{k < n} E[Y (k + 1)² | ℱ k]` be
-their sum and its predictable quadratic variation. Freedman's inequality, in the form of
-Bercu–Delyon–Rio, bounds the probability that `M_n` is large while `⟨M⟩_n` is small:
-`P(M_n ≥ x, ⟨M⟩_n ≤ y) ≤ exp (-x ^ 2 / (2 * (y + b * x / 3)))` for `x ≥ 0`. It is the martingale
-form of Bernstein's inequality (`ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_of_ae_le`),
+Let $`Y(k + 1)` be martingale differences for a filtration $`\mathcal{F}`, square integrable and
+bounded above by $`b`, and let $`M_n = \sum_{k < n} Y (k + 1)` and
+$`\langle M\rangle_n = \sum_{k < n} E[Y (k + 1)^2 | \mathcal{F} k]` be their sum and its predictable
+quadratic variation. Freedman's inequality, in the form of Bercu–Delyon–Rio, bounds the probability
+that $`M_n` is large while $`\langle M\rangle_n` is small:
+$`P(M_n \ge x, \langle M\rangle_n \le y) \le \exp (-x^2 / (2 \cdot (y + b \cdot x / 3)))` for
+$`x \ge 0`. It is the martingale form of Bernstein's inequality
+({name (scope := "TauCeti.Probability.Moments.Bernstein.Basic")}`ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_of_ae_le`),
 with the conditional variances in place of the variances.
 
 ## Main results
 
-* `TauCeti.Probability.condExp_exp_mul_le_exp_of_ae_le`: the conditional Bernstein bound
-  `E[exp (t X) | m] ≤ exp (t ^ 2 / (2 * (1 - t * b / 3)) * E[X ^ 2 | m])` for `X ≤ b` with
-  `E[X | m] = 0`, `0 ≤ t` and `t * b < 3`;
-* `TauCeti.Probability.integral_exp_mul_sum_sub_le_one`: for such `t`,
-  `E exp (t M_n - t ^ 2 / (2 * (1 - t * b / 3)) * ⟨M⟩_n) ≤ 1`;
-* `TauCeti.Probability.freedman`: **Freedman's inequality**.
+* {forward}`TauCeti.Probability.condExp_exp_mul_le_exp_of_ae_le`: the conditional Bernstein bound
+  $`E[\exp(t X) | m] \le \exp(t^2 / (2 \cdot (1 - t \cdot b / 3)) \cdot E[X^2 | m])` for $`X \le b`
+  with $`E[X | m] = 0`, $`0 \le t` and $`t \cdot b < 3`;
+* {forward}`TauCeti.Probability.integral_exp_mul_sum_sub_le_one`: for such $`t`,
+  $`E \exp(t M_n - t^2 / (2 \cdot (1 - t \cdot b / 3)) \cdot \langle M\rangle_n) \le 1`;
+* {forward}`TauCeti.Probability.freedman`: *Freedman's inequality*.
 
-The conditional exponential bound with the predictable quadratic variation follows the route of
-B. Braams, `lean-MSBT` (<https://github.com/bjbraams/lean-MSBT>), file
-`MSBT/ConfidenceSequencesAndTestMartingales/MartingaleBounds.lean`
-(`condExp_exp_mul_le_exp_bennett`), here with Bernstein's quadratic majorant of the exponential in
-place of Bennett's.
+The conditional exponential bound with the predictable quadratic variation follows the route of B.
+Braams, lean-MSBT ({url}`https://github.com/bjbraams/lean-MSBT`), file
+MSBT/ConfidenceSequencesAndTestMartingales/MartingaleBounds.lean (its lemma for the conditional
+Bennett bound), here with Bernstein's quadratic majorant of the exponential in place of Bennett's.
 
 ## References
 
-* D. A. Freedman, *On tail probabilities for martingales*, Ann. Probab. 3 (1975), 100–118.
-* B. Bercu, B. Delyon and E. Rio, *Concentration Inequalities for Sums and Martingales*,
+* D. A. Freedman, _On tail probabilities for martingales_, Ann. Probab. 3 (1975), 100–118.
+* B. Bercu, B. Delyon and E. Rio, _Concentration Inequalities for Sums and Martingales_,
   SpringerBriefs in Mathematics (2015), Theorem 3.10, (3.31).
 -/
 
@@ -55,11 +59,11 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Conditional Bernstein bound.** If `X` is square integrable, `E[X | m] = 0` and `X ≤ b`
-almost surely, then for `0 ≤ t` with `t * b < 3`,
-`E[exp (t X) | m] ≤ exp (t ^ 2 / (2 * (1 - t * b / 3)) * E[X ^ 2 | m])` almost surely. No
-finiteness of `μ` is assumed: unless `μ` is finite, `exp (t X)` is not integrable and the left
-side is `0`. -/
+/-- *Conditional Bernstein bound.* If {lean}`X` is square integrable, {forward_lean}`E[X | m] = 0`
+and $`X \le b` almost surely, then for $`0 \le t` with $`t \cdot b < 3`,
+$`E[\exp(t X) | m] \le \exp(t^2 / (2 \cdot (1 - t \cdot b / 3)) \cdot E[X^2 | m])` almost surely. No
+finiteness of {lean}`μ` is assumed: unless {lean}`μ` is finite, $`\exp(t(X))` is not integrable and
+the left side is $`0`. -/
 theorem condExp_exp_mul_le_exp_of_ae_le {m : MeasurableSpace Ω} {X : Ω → ℝ} {b t : ℝ}
     (hX : MemLp X 2 μ) (hmean : μ[X | m] =ᵐ[μ] 0) (hb : ∀ᵐ ω ∂μ, X ω ≤ b) (ht : 0 ≤ t)
     (htb : t * b < 3) :
@@ -106,8 +110,8 @@ theorem condExp_exp_mul_le_exp_of_ae_le {m : MeasurableSpace Ω} {X : Ω → ℝ
 
 variable {ℱ : Filtration ℕ mΩ} {Y : ℕ → Ω → ℝ}
 
-/-- The predictable quadratic variation `∑_{k < n} E[Y (k + 1)² | ℱ k]` is `ℱ j`-measurable for
-`n ≤ j + 1`. -/
+/-- The predictable quadratic variation $`\sum_{k < n} E[Y (k + 1)^2 | \mathcal{F} k]` is
+{lean}`ℱ j`-measurable for $`n \le j + 1`. -/
 private theorem stronglyMeasurable_sum_condExp {n j : ℕ} (hnj : n ≤ j + 1) :
     StronglyMeasurable[ℱ j] fun ω ↦ ∑ k ∈ range n, μ[fun ω' ↦ Y (k + 1) ω' ^ 2 | ℱ k] ω :=
   Finset.stronglyMeasurable_fun_sum _ fun k hk ↦
@@ -138,10 +142,11 @@ private theorem integrable_exp_mul_sum_sub [IsFiniteMeasure μ]
   have := mul_nonneg hc hω0
   nlinarith [mul_le_mul_of_nonneg_left hsum ht]
 
-/-- **The exponential supermartingale of Freedman's inequality.** Let `Y (k + 1)` be square
-integrable martingale differences bounded above by `b`. For `0 ≤ t` with `t * b < 3`, the
-expectation of `exp (t M_n - t ^ 2 / (2 * (1 - t * b / 3)) * ⟨M⟩_n)` is at most `1`, where
-`M_n = ∑_{k < n} Y (k + 1)` and `⟨M⟩_n = ∑_{k < n} E[Y (k + 1)² | ℱ k]`. -/
+/-- *The exponential supermartingale of Freedman's inequality.* Let $`Y(k + 1)` be square integrable
+martingale differences bounded above by {lean}`b`. For $`0 \le t` with $`t \cdot b < 3`, the
+expectation of $`\exp(t M_n - t^2 / (2 \cdot (1 - t \cdot b / 3)) \cdot \langle M\rangle_n)` is at
+most $`1`, where $`M_n = \sum_{k < n} Y (k + 1)` and
+$`\langle M\rangle_n = \sum_{k < n} E[Y (k + 1)^2 | \mathcal{F} k]`. -/
 theorem integral_exp_mul_sum_sub_le_one [IsProbabilityMeasure μ] (hY : StronglyAdapted ℱ Y)
     (hL2 : ∀ k, MemLp (Y (k + 1)) 2 μ) (hmean : ∀ k, μ[Y (k + 1) | ℱ k] =ᵐ[μ] 0) {b : ℝ}
     (hle : ∀ k, ∀ᵐ ω ∂μ, Y (k + 1) ω ≤ b) {t : ℝ} (ht : 0 ≤ t) (htb : t * b < 3) (n : ℕ) :
@@ -195,8 +200,8 @@ theorem integral_exp_mul_sum_sub_le_one [IsProbabilityMeasure μ] (hY : Strongly
         _ = 1 := by rw [← exp_add, neg_add_cancel, exp_zero]
 
 /-- The Chernoff bound behind Freedman's inequality: Markov's inequality for the exponential
-supermartingale bounds the probability that `M_n ≥ x` and `⟨M⟩_n ≤ y` by
-`exp (-(t x - t ^ 2 / (2 * (1 - t * b / 3)) * y))`. -/
+supermartingale bounds the probability that $`M_n \ge x` and $`\langle M\rangle_n \le y` by
+$`\exp(-(t(x) - t^2 / (2 \cdot (1 - t \cdot b / 3)) \cdot y))`. -/
 private theorem measureReal_le_exp_neg_mul_sub [IsProbabilityMeasure μ] (hY : StronglyAdapted ℱ Y)
     (hL2 : ∀ k, MemLp (Y (k + 1)) 2 μ) (hmean : ∀ k, μ[Y (k + 1) | ℱ k] =ᵐ[μ] 0) {b : ℝ}
     (hle : ∀ k, ∀ᵐ ω ∂μ, Y (k + 1) ω ≤ b) {t : ℝ} (ht : 0 ≤ t) (htb : t * b < 3) (n : ℕ)
@@ -222,11 +227,13 @@ private theorem measureReal_le_exp_neg_mul_sub [IsProbabilityMeasure μ] (hY : S
       (hmk.trans (integral_exp_mul_sum_sub_le_one hY hL2 hmean hle ht htb n))
     _ = _ := by rw [one_div, ← exp_neg]
 
-/-- **Freedman's inequality** (in the form of Bercu–Delyon–Rio, with `b x / 3`). Let `Y (k + 1)`
-be square integrable martingale differences for the filtration `ℱ`, bounded above by `b`, and let
-`M_n = ∑_{k < n} Y (k + 1)` and `⟨M⟩_n = ∑_{k < n} E[Y (k + 1)² | ℱ k]`. Then for `x ≥ 0` and
-every `y`, `P(M_n ≥ x, ⟨M⟩_n ≤ y) ≤ exp (-x ^ 2 / (2 * (y + b * x / 3)))`. When
-`y + b * x / 3 = 0` the right side is `exp 0 = 1` by the convention `x ^ 2 / 0 = 0`. -/
+/-- *Freedman's inequality* (in the form of Bercu–Delyon–Rio, with $`b x / 3`). Let $`Y(k + 1)` be
+square integrable martingale differences for the filtration {lean}`ℱ`, bounded above by {lean}`b`,
+and let $`M_n = \sum_{k < n} Y (k + 1)` and
+$`\langle M\rangle_n = \sum_{k < n} E[Y (k + 1)^2 | \mathcal{F} k]`. Then for $`x \ge 0` and every
+{lean}`y`,
+$`P(M_n \ge x, \langle M\rangle_n \le y) \le \exp (-x^2 / (2 \cdot (y + b \cdot x / 3)))`. When
+$`y + b \cdot x / 3 = 0` the right side is {lean}`exp 0 = 1` by the convention $`x^2 / 0 = 0`. -/
 theorem freedman [IsProbabilityMeasure μ] (hY : StronglyAdapted ℱ Y)
     (hL2 : ∀ k, MemLp (Y (k + 1)) 2 μ) (hmean : ∀ k, μ[Y (k + 1) | ℱ k] =ᵐ[μ] 0) {b : ℝ}
     (hle : ∀ k, ∀ᵐ ω ∂μ, Y (k + 1) ω ≤ b) (n : ℕ) {x y : ℝ} (hx : 0 ≤ x) :

@@ -9,38 +9,41 @@ public import Mathlib.Probability.Martingale.Basic
 public import TauCeti.Probability.Martingale.TypeCotype
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Function.L1Space.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing of martingale differences
 
-Let `f` be an `X`-valued and `G` an `X⋆`-valued martingale for the same filtration. At each step
-the mixed terms `G n (f (n + 1) - f n)` and `(G (n + 1) - G n) (f n)` integrate to zero, because
-the differences have vanishing conditional expectations. Hence the integral of the pairing
-`G n (f n)` splits along the differences:
+Let $`f` be an $`X`-valued and $`G` an $`X^\star`-valued martingale for the same filtration. At each
+step the mixed terms $`G(n)(f(n + 1) - f(n))` and $`(G(n + 1) - G(n))(f(n))` integrate to zero,
+because the differences have vanishing conditional expectations. Hence the integral of the pairing
+$`G(n)(f(n))` splits along the differences:
 
-`∫ G n (f n) = ∫ (G 0 (f 0) + ∑_{j < n} (G (j + 1) - G j) (f (j + 1) - f j))`.
+$`\int G(n)(f(n)) = \int \left(G(0)(f(0)) + \sum_{j < n} (G(j + 1) - G(j))(f(j + 1) - f(j))\right)`.
 
-Hölder's inequality in `ℓˢ` and in `Lʳ` then bounds the pairing by the jump norms of the two
-martingales. On a finite space, pairing `G n` with a conditional expectation `E_k w`, `k ≤ n`, is
-pairing `G k` with `w`; hence pairing `G n` with the synthesis
-`E₀ v₀ + ∑_{s < n} (E_{s + 1} - E_s) v_{s + 1}` of an arbitrary sequence `v` pairs each difference
-of `G` with the corresponding `v`. This is the starting point of the duality between martingale
-type and cotype.
+Hölder's inequality in $`\mathcal{l}^s` and in $`L^r` then bounds the pairing by the jump norms of
+the two martingales. On a finite space, pairing $`G(n)` with a conditional expectation $`E_k w`,
+$`k \le n`, is pairing $`G(k)` with $`w`; hence pairing $`G(n)` with the synthesis
+$`E_0 v_0 + \sum_{s < n} (E_{s + 1} - E_s) v_{s + 1}` of an arbitrary sequence $`v` pairs each
+difference of $`G` with the corresponding $`v`. This is the starting point of the duality between
+martingale type and cotype.
 
 ## Main results
 
-* `MeasureTheory.Martingale.integral_apply_eq_integral_add_sum`: the pairing of an `X⋆`-valued
-  and an `X`-valued martingale splits along their differences.
-* `MeasureTheory.Martingale.eNorm_integral_apply_le`: Hölder's inequality for the pairing, in
-  terms of the jump norms.
-* `MeasureTheory.Martingale.integral_apply_condExp_of_finite`: pairing with a conditional
+* {forward}`MeasureTheory.Martingale.integral_apply_eq_integral_add_sum`: the pairing of an
+  $`X^\star`-valued and an $`X`-valued martingale splits along their differences.
+* {forward}`MeasureTheory.Martingale.eNorm_integral_apply_le`: Hölder's inequality for the pairing,
+  in terms of the jump norms.
+* {forward}`MeasureTheory.Martingale.integral_apply_condExp_of_finite`: pairing with a conditional
   expectation at an earlier time.
-* `MeasureTheory.Martingale.integral_apply_synthesis_of_finite`: pairing with the synthesis of
-  conditional differences.
+* {forward}`MeasureTheory.Martingale.integral_apply_synthesis_of_finite`: pairing with the synthesis
+  of conditional differences.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.5, pp. 238–244.
 -/
 
@@ -66,9 +69,9 @@ private theorem integrable_apply_sub_sub {j : ℕ}
 
 variable {ℱ : Filtration ℕ m₀} [SigmaFiniteFiltration μ ℱ] [CompleteSpace X]
 
-/-- One step of the pairing identity: the pairing at time `n + 1` is the pairing at time `n` plus
-the pairing of the differences, because the mixed terms `G n (f (n + 1) - f n)` and
-`(G (n + 1) - G n) (f n)` integrate to zero. -/
+/-- One step of the pairing identity: the pairing at time $`n + 1` is the pairing at time {lean}`n`
+plus the pairing of the differences, because the mixed terms $`G(n)(f(n + 1) - f(n))` and
+$`(G(n + 1) - G(n))(f(n))` integrate to zero. -/
 private theorem integral_apply_succ (hG : Martingale G ℱ μ) (hf : Martingale f ℱ μ) {n : ℕ}
     (hint : ∀ i ≤ n + 1, ∀ j ≤ n + 1, Integrable (fun ω ↦ G i ω (f j ω)) μ) :
     ∫ ω, G (n + 1) ω (f (n + 1) ω) ∂μ = ∫ ω, G n ω (f n ω) ∂μ +
@@ -106,11 +109,13 @@ private theorem integral_apply_succ (hG : Martingale G ℱ μ) (hf : Martingale 
         abel
     _ = _ := by rw [h₀, h₁, add_zero, add_zero]
 
-/-- **Pairing of martingale differences.** Let `f` be an `X`-valued and `G` an `X⋆`-valued
-martingale for the same filtration, and suppose that the pairings `G i (f j)`, `i, j ≤ n`, are
-integrable. Then the integral of the pairing at time `n` splits along the differences:
+/-- *Pairing of martingale differences.* Let {lean}`f` be an {lean}`X`-valued and {lean}`G` an
+$`X^\star`-valued martingale for the same filtration, and suppose that the pairings $`G(i)(f(j))`,
+$`i, j \le n`, are integrable. Then the integral of the pairing at time {lean}`n` splits along the
+differences:
 
-`∫ G n (f n) = ∫ (G 0 (f 0) + ∑_{j < n} (G (j + 1) - G j) (f (j + 1) - f j))`. -/
+$`\int G(n)(f(n)) = \int \left(G(0)(f(0)) + \sum_{j < n} (G(j + 1) - G(j))(f(j + 1) - f(j))\right)`.
+-/
 theorem integral_apply_eq_integral_add_sum
     (hG : Martingale G ℱ μ) (hf : Martingale f ℱ μ) {n : ℕ}
     (hint : ∀ i ≤ n, ∀ j ≤ n, Integrable (fun ω ↦ G i ω (f j ω)) μ) :
@@ -128,14 +133,15 @@ theorem integral_apply_eq_integral_add_sum
     rw [integral_add hrest (integrable_apply_sub_sub hint),
       ← ih fun i hi j hj ↦ hint i (by omega) j (by omega), integral_apply_succ hG hf hint]
 
-/-- **Hölder's inequality for paired martingales.** Let `f` be an `X`-valued and `G` an
-`X⋆`-valued martingale for the same filtration whose pairings `G i (f j)`, `i, j ≤ n`, are
-integrable. For Hölder conjugate pairs `(s, s')` and `(r, r')`,
+/-- *Hölder's inequality for paired martingales.* Let {lean}`f` be an {lean}`X`-valued and {lean}`G`
+an $`X^\star`-valued martingale for the same filtration whose pairings $`G(i)(f(j))`, $`i, j \le n`,
+are integrable. For Hölder conjugate pairs $`(s, s')` and $`(r, r')`,
 
-`‖∫ G n (f n)‖ ≤ ‖jumpNorm G n s'‖_{r'} ‖jumpNorm f n s‖_r`:
+$`\left\|\int G(n)(f(n))\right\| \le \|\operatorname{jumpNorm}(G, n, s')\|_{r'} \, \|\operatorname{jumpNorm}(f, n, s)\|_r`:
 
-the pairing at time `n` is controlled by the mixed `L^{r'}(ℓ^{s'})` norm of the differences of
-`G` and the mixed `Lʳ(ℓˢ)` norm of the differences of `f`. -/
+the pairing at time {lean}`n` is controlled by the mixed $`L^{r'}(\mathcal{l}^{s'})` norm of the
+differences of {lean}`G` and the mixed $`L^r(\mathcal{l}^s)` norm of the differences of {lean}`f`.
+-/
 theorem eNorm_integral_apply_le
     (hG : Martingale G ℱ μ) (hf : Martingale f ℱ μ) {n : ℕ}
     (hint : ∀ i ≤ n, ∀ j ≤ n, Integrable (fun ω ↦ G i ω (f j ω)) μ) {s s' r r' : ℝ}
@@ -187,8 +193,9 @@ section Finite
 variable {S : Type*} [Finite S] {a : MeasurableSpace S} {ν : Measure S} [IsFiniteMeasure ν]
   {F : Filtration ℕ a} {H : ℕ → S → StrongDual ℝ X}
 
-/-- On a finite space, pairing an `X⋆`-valued martingale at time `n` with a conditional
-expectation at an earlier time `k` is pairing it at time `k` with the function itself. -/
+/-- On a finite space, pairing an $`X^\star`-valued martingale at time {lean}`n` with a conditional
+expectation at an earlier time {lean}`k` is pairing it at time {lean}`k` with the function itself.
+-/
 theorem integral_apply_condExp_of_finite (hH : Martingale H F ν) {w : S → X}
     (hw : AEStronglyMeasurable w ν) {k n : ℕ} (hkn : k ≤ n) :
     ∫ ω, H n ω (ν[w | F k] ω) ∂ν = ∫ ω, H k ω (w ω) ∂ν := by
@@ -215,9 +222,9 @@ theorem integral_apply_condExp_of_finite (hH : Martingale H F ν) {w : S → X}
     ((hHm k).integrable_apply_of_finite hE), sub_eq_zero] at h₂
   rw [h₁', h₂]
 
-/-- On a finite space, pairing an `X⋆`-valued martingale at time `n` with the synthesis
-`E₀ v₀ + ∑_{s < n} (E_{s + 1} - E_s) v_{s + 1}` of an arbitrary sequence `v` pairs each
-difference of the martingale with the corresponding `v`. -/
+/-- On a finite space, pairing an $`X^\star`-valued martingale at time {lean}`n` with the synthesis
+$`E_0 v_0 + \sum_{s < n} (E_{s + 1} - E_s) v_{s + 1}` of an arbitrary sequence {lean}`v` pairs each
+difference of the martingale with the corresponding {lean}`v`. -/
 theorem integral_apply_synthesis_of_finite (hH : Martingale H F ν) {v : ℕ → S → X}
     (hv : ∀ j, AEStronglyMeasurable (v j) ν) (n : ℕ) :
     ∫ ω, H n ω (ν[v 0 | F 0] ω +

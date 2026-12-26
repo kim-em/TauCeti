@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.TypeCotype.OnCover
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.Probability.Martingale.TypeCotype.Matrix
 
+set_option doc.verso true
+
 /-!
 # Finite representability preserves martingale type and cotype
 
@@ -26,7 +28,7 @@ The transfer works for every positive exponent, over both real and complex scala
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, Theorem 4.3.5 and pp. 307–309.
 -/
 

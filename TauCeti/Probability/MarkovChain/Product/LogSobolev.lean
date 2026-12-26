@@ -9,13 +9,16 @@ public import TauCeti.MeasureTheory.Integral.Entropy.Pi
 public import TauCeti.Probability.MarkovChain.LogSobolev.Basic
 public import TauCeti.Probability.MarkovChain.Product.CoordinateKernel
 
+set_option doc.verso true
+
 /-!
 # Logarithmic Sobolev tensorization for coordinate updates
 
 The Dirichlet form of a weighted coordinate update on a finite product is the weighted sum of
-the mean Dirichlet forms of its coordinate sections (see
-`TauCeti.Probability.MarkovChain.Product.CoordinateKernel`). Entropy subadditivity then transports
-the section inequalities to the product. Testing a function of one coordinate gives the converse.
+the mean Dirichlet forms of its coordinate sections
+(see {module}`TauCeti.Probability.MarkovChain.Product.CoordinateKernel`).
+Entropy subadditivity then transports the section inequalities to the product.
+Testing a function of one coordinate gives the converse.
 So when no factor law is a point mass, the logarithmic Sobolev constant of the coordinate kernel
 is the least of the rate-scaled factor constants.
 
@@ -23,7 +26,7 @@ is the least of the rate-scaled factor constants.
 
 * P. Diaconis and L. Saloff-Coste, [*Logarithmic Sobolev inequalities for finite Markov
   chains*][diaconis-saloff-coste], Ann. Appl. Probab. 6 (1996), product lemma.
-* D. Aldous and J. Fill, [*Reversible Markov Chains and Random Walks on Graphs*][aldous-fill],
+* D. Aldous and J. Fill, [_Reversible Markov Chains and Random Walks on Graphs_][aldous-fill],
   Chapter 8, Lemma 8.35 and Theorem 8.36.
 * C. Defant, [CycleCutoff tensorization][cyclecutoff], the finite uniform case.
 
@@ -90,7 +93,7 @@ theorem forall_mul_entropy_sq_le_dirichletForm_coordinateKernel_iff (w : ι → 
 
 /-- Under a product of probability measures none of which is a point mass, the logarithmic
 Sobolev constant of the coordinate kernel is the least of the rate-scaled factor constants
-`w i * α i`. For an empty index type both sides are zero. -/
+$`w(i) \cdot \alpha(i)`. For an empty index type both sides are zero. -/
 theorem logSobolevConstant_coordinateKernel (w : ι → ℝ≥0)
     (κ : ∀ i, Kernel (T i) (T i)) [∀ i, IsFiniteKernel (κ i)]
     (π : ∀ i, Measure (T i)) [∀ i, IsProbabilityMeasure (π i)]

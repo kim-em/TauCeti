@@ -11,96 +11,101 @@ import Mathlib.Analysis.LocallyConvex.HahnBanach
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 import TauCeti.Probability.Moments.CondVar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale closure properties, division by a process, norms, and submartingale bounds
 
-`MeasureTheory.StronglyAdapted.martingale_iff_setIntegral_eq` characterizes martingales
+{forward}`MeasureTheory.StronglyAdapted.martingale_iff_setIntegral_eq` characterizes martingales
 among adapted integrable processes by equality of set integrals at two dates. This is useful
 for transporting martingales between measures without comparing conditional-expectation
 representatives.
 
-`MeasureTheory.submartingale_nat_of_le_condExp_succ` and
-`MeasureTheory.supermartingale_nat_of_condExp_succ_le` extend the one-step criteria from
-`Mathlib.Probability.Martingale.Basic` to arbitrary measures.
+{forward}`MeasureTheory.submartingale_nat_of_le_condExp_succ` and
+{forward}`MeasureTheory.supermartingale_nat_of_condExp_succ_le` extend the one-step criteria from
+{module}`Mathlib.Probability.Martingale.Basic` to arbitrary measures.
 
 Closure properties of martingales, including building blocks of the elementary stochastic
 integral:
 
-* multiplying a martingale by a random scalar measurable at every time preserves the
-  martingale property when the products are integrable, in particular for bounded scalars
-  (`MeasureTheory.Martingale.smul_of_stronglyMeasurable`, `MeasureTheory.Martingale.bdd_smul`);
-* restricting a martingale to an event measurable at every time preserves the martingale
-  property (`MeasureTheory.Martingale.indicator`), and so does restricting the measure to such an
-  event when the measure is σ-finite on every level (`MeasureTheory.Martingale.restrict`);
-* a martingale `X` with values in a Banach space, frozen at a fixed date `w`, `t ↦ X (min w t)`,
-  is a martingale (`MeasureTheory.Martingale.const_min`);
-* if a real martingale `Y` vanishes up to a date `r`, then multiplying it by a random variable
-  known at time `r` gives a martingale, provided every product is integrable, as it is for a
-  bounded multiplier (`MeasureTheory.Martingale.mul_left_of_eq_zero`).
+* multiplying a martingale by a random scalar measurable at every time preserves the martingale
+  property when the products are integrable, in particular for bounded scalars
+  ({forward}`MeasureTheory.Martingale.smul_of_stronglyMeasurable`,
+  {forward}`MeasureTheory.Martingale.bdd_smul`);
+* restricting a martingale to an event measurable at every time preserves the martingale property
+  ({forward}`MeasureTheory.Martingale.indicator`), and so does restricting the measure to such an
+  event when the measure is σ-finite on every level ({forward}`MeasureTheory.Martingale.restrict`);
+* a martingale $`X` with values in a Banach space, frozen at a fixed date $`w`,
+  $`t \mapsto X(\min(w, t))`, is a martingale ({forward}`MeasureTheory.Martingale.const_min`);
+* if a real martingale $`Y` vanishes up to a date $`r`, then multiplying it by a random variable
+  known at time $`r` gives a martingale, provided every product is integrable, as it is for a
+  bounded multiplier ({forward}`MeasureTheory.Martingale.mul_left_of_eq_zero`).
 
-Together they show that a position chosen at `r`, times the change of a martingale over
-`(r, r']`, is a martingale whenever this product is integrable at every time.
+Together they show that a position chosen at $`r`, times the change of a martingale over
+$`(r, r']`, is a martingale whenever this product is integrable at every time.
 
 A martingale can be moved to another measure space: a process on the target of a measurable map
-`π` that is adapted to a filtration whose pullback along `π` lies in the original one, and
-whose composition with `π` is a martingale, is a martingale for the image measure
-(`MeasureTheory.Martingale.map`). Conversely, a martingale for `μ` restricted to a measurable set
-`s` of finite measure is a martingale on the subtype `s` for the pulled back filtration and measure
-(`MeasureTheory.Martingale.comp_subtypeVal`). Scaling the measure by a finite constant preserves
-σ-finiteness relative to a filtration (an instance) and martingales on σ-finite filtrations
-(`MeasureTheory.Martingale.smul_measure`), and a process that is a martingale for two measures, each
-σ-finite on every level, is a martingale for their sum (`MeasureTheory.Martingale.add_measure`).
-Combining these, a martingale for
-a finite measure whose levels up to time `n` take finitely many values factors, up to time `n`,
-through a measurable map onto some `Fin N`, for the image measure
-(`MeasureTheory.Martingale.exists_fin_factor_of_finite_range`), and for a nonzero finite measure
-also for a probability measure on `Fin N` that scales all `Lᵖ` norms by a common factor
-(`MeasureTheory.Martingale.exists_fin_probability_factor_of_finite_range`). On a finite
-sample space a finite horizon also admits a martingale in a finite-dimensional subspace,
+$`\pi` that is adapted to a filtration whose pullback along $`\pi` lies in the original one, and
+whose composition with $`\pi` is a martingale, is a martingale for the image measure
+({forward}`MeasureTheory.Martingale.map`). Conversely, a martingale for $`\mu` restricted to a
+measurable set $`s` of finite measure is a martingale on the subtype $`s` for the pulled back
+filtration and measure ({forward}`MeasureTheory.Martingale.comp_subtypeVal`). Scaling the measure by
+a finite constant preserves σ-finiteness relative to a filtration (an instance) and martingales on
+σ-finite filtrations ({forward}`MeasureTheory.Martingale.smul_measure`), and a process that is a
+martingale for two measures, each σ-finite on every level, is a martingale for their sum
+({forward}`MeasureTheory.Martingale.add_measure`). Combining these, a martingale for a finite
+measure whose levels up to time $`n` take finitely many values factors, up to time $`n`, through a
+measurable map onto some {forward_lean}`Fin N`, for the image measure
+({forward}`MeasureTheory.Martingale.exists_fin_factor_of_finite_range`), and for a nonzero finite
+measure also for a probability measure on {forward_lean}`Fin N` that scales all $`L^p` norms by a
+common factor ({forward}`MeasureTheory.Martingale.exists_fin_probability_factor_of_finite_range`).
+On a finite sample space a finite horizon also admits a martingale in a finite-dimensional subspace,
 with the same filtration and values
-(`MeasureTheory.Martingale.exists_finiteDimensional_martingale_up_to`).
+({forward}`MeasureTheory.Martingale.exists_finiteDimensional_martingale_up_to`).
 
 The following results need only a preordered time index. Sampling along a monotone time map
-preserves martingales, supermartingales, and submartingales with respect to the sampled
-filtration (`MeasureTheory.Martingale.comp`, `MeasureTheory.Supermartingale.comp`, and
-`MeasureTheory.Submartingale.comp`). The norm of a Banach-valued
-martingale is a submartingale (`MeasureTheory.Martingale.norm`), a continuous linear map between
-Banach spaces sends martingales to martingales (`ContinuousLinearMap.martingale_comp`), and raising
-an almost everywhere nonnegative real submartingale — in particular the norm of a Banach-valued
-martingale — to an integrable power `p ≥ 1` gives a submartingale
-(`MeasureTheory.Submartingale.rpow` and `MeasureTheory.Martingale.norm_rpow`). A square-integrable
-real martingale has conditional square equal to its current square plus the conditional square
-of its future increment (`MeasureTheory.Martingale.condExp_sq`), and the integral of its squared
-increment on an earlier event equals the integral of the difference of its squares
-(`MeasureTheory.Martingale.setIntegral_sub_sq`). For a real submartingale,
+preserves martingales, supermartingales, and submartingales with respect to the sampled filtration
+({forward}`MeasureTheory.Martingale.comp`, {forward}`MeasureTheory.Supermartingale.comp`, and
+{forward}`MeasureTheory.Submartingale.comp`). The norm of a Banach-valued martingale is a
+submartingale ({forward}`MeasureTheory.Martingale.norm`), a continuous linear map between Banach
+spaces sends martingales to martingales ({forward}`ContinuousLinearMap.martingale_comp`), and
+raising an almost everywhere nonnegative real submartingale — in particular the norm of a
+Banach-valued martingale — to an integrable power $`p \ge 1` gives a submartingale
+({forward}`MeasureTheory.Submartingale.rpow` and {forward}`MeasureTheory.Martingale.norm_rpow`). A
+square-integrable real martingale has conditional square equal to its current square plus the
+conditional square of its future increment ({forward}`MeasureTheory.Martingale.condExp_sq`), and the
+integral of its squared increment on an earlier event equals the integral of the difference of its
+squares ({forward}`MeasureTheory.Martingale.setIntegral_sub_sq`). For a real submartingale,
 multiplication by a nonnegative position known at an earlier date preserves the expectation
-inequality when both products are integrable (`MeasureTheory.Submartingale.integral_mul_le`).
-In particular, positions need not be bounded. For levels `b ≤ a`, the positive part of a real
-submartingale minus `a` lies below the conditional expectation of the positive part of its later
-value minus `b` (`MeasureTheory.Submartingale.max_sub_le_condExp`). A predictable height times a
-later martingale increment has mean zero when the product is integrable
-(`MeasureTheory.Martingale.integral_mul_sub_eq_zero`), with a Banach-valued scalar-action form
-`MeasureTheory.Martingale.integral_smul_sub_eq_zero`. Martingale values inherit deterministic
-norm bounds and, for `p ≥ 1`, Lᵖ integrability from later values
-(`MeasureTheory.Martingale.ae_norm_le_of_le`, `MeasureTheory.Martingale.memLp_of_le`).
-A martingale value vanishes a.e. at any date whose filtration trim is not sigma-finite
-(`MeasureTheory.Martingale.ae_eq_zero_of_not_sigmaFinite`).
-Shorter increments with the same starting date inherit deterministic norm bounds
-(`MeasureTheory.Martingale.ae_norm_sub_le_of_le`), whereas increments over any contained interval
-inherit Lᵖ integrability for `p ≥ 1` from the containing increment
-(`MeasureTheory.Martingale.memLp_sub_of_le`).
-Nonnegative submartingale values inherit Lᵖ
-integrability from later values for `p ≥ 1` (`MeasureTheory.Submartingale.memLp_of_le`), and
-their norms have nondecreasing set integrals over earlier events
-(`MeasureTheory.Submartingale.setLIntegral_eNorm_le`).
+inequality when both products are integrable
+({forward}`MeasureTheory.Submartingale.integral_mul_le`). In particular, positions need not be
+bounded. For levels $`b \le a`, the positive part of a real submartingale minus $`a` lies below the
+conditional expectation of the positive part of its later value minus $`b`
+({forward}`MeasureTheory.Submartingale.max_sub_le_condExp`). A predictable height times a later
+martingale increment has mean zero when the product is integrable
+({forward}`MeasureTheory.Martingale.integral_mul_sub_eq_zero`), with a Banach-valued scalar-action
+form {forward}`MeasureTheory.Martingale.integral_smul_sub_eq_zero`. Martingale values inherit
+deterministic norm bounds and, for $`p \ge 1`, Lᵖ integrability from later values
+({forward}`MeasureTheory.Martingale.ae_norm_le_of_le`,
+{forward}`MeasureTheory.Martingale.memLp_of_le`). A martingale value vanishes a.e. at any date whose
+filtration trim is not sigma-finite
+({forward}`MeasureTheory.Martingale.ae_eq_zero_of_not_sigmaFinite`). Shorter increments with the
+same starting date inherit deterministic norm bounds
+({forward}`MeasureTheory.Martingale.ae_norm_sub_le_of_le`), whereas increments over any contained
+interval inherit Lᵖ integrability for $`p \ge 1` from the containing increment
+({forward}`MeasureTheory.Martingale.memLp_sub_of_le`). Nonnegative submartingale values inherit Lᵖ
+integrability from later values for $`p \ge 1` ({forward}`MeasureTheory.Submartingale.memLp_of_le`),
+and their norms have nondecreasing set integrals over earlier events
+({forward}`MeasureTheory.Submartingale.setLIntegral_eNorm_le`).
 
-If `V / N` is a martingale under `Q` for a real process `N`, then `V` is recovered from its value
-at a later date `j` as `V i = N i * Q[V j / N j | ℱ i]` wherever `N i` does not vanish
-(`MeasureTheory.Martingale.ae_eq_mul_condExp_div`), so two such processes agreeing at `j` agree at
-every earlier date (`MeasureTheory.Martingale.ae_eq_of_ae_eq_of_div`). In finance `N` is a
-numeraire, the first statement is the conditional pricing formula and the second the law of one
-price.
+If $`V / N` is a martingale under $`Q` for a real process $`N`, then $`V` is recovered from its
+value at a later date $`j` as $`V(i) = N(i) \cdot Q[V(j) / N(j) \mid \mathcal{F}(i)]` wherever
+$`N(i)` does not vanish ({forward}`MeasureTheory.Martingale.ae_eq_mul_condExp_div`), so two such
+processes agreeing at $`j` agree at every earlier date
+({forward}`MeasureTheory.Martingale.ae_eq_of_ae_eq_of_div`). In finance $`N` is a numeraire, the
+first statement is the conditional pricing formula and the second the law of one price.
 -/
 
 public section
@@ -119,9 +124,9 @@ variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [PartialOrder E]
   [IsOrderedAddMonoid E] [ClosedIciTopology E] [IsOrderedModule ℝ E]
 
-/-- A strongly adapted, integrable process indexed by `ℕ` is a submartingale if its
+/-- A strongly adapted, integrable process indexed by $`\mathbb{N}` is a submartingale if its
 one-step conditional expectations dominate its current values almost surely. Unlike
-`submartingale_nat`, this does not require the measure to be finite. -/
+{name}`submartingale_nat`, this does not require the measure to be finite. -/
 theorem submartingale_nat_of_le_condExp_succ (hadp : StronglyAdapted ℱ f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, f i ≤ᵐ[μ] μ[f (i + 1) | ℱ i]) :
     Submartingale f ℱ μ := by
@@ -135,9 +140,9 @@ theorem submartingale_nat_of_le_condExp_succ (hadp : StronglyAdapted ℱ f)
         (ℱ.condExp_condExp (f (k + 1)) hik).le)
   · simpa only [condExp_of_not_sigmaFinite (ℱ.le i) hfin] using hf i
 
-/-- A strongly adapted, integrable process indexed by `ℕ` is a supermartingale if its
+/-- A strongly adapted, integrable process indexed by $`\mathbb{N}` is a supermartingale if its
 one-step conditional expectations are almost surely bounded above by its current values.
-Unlike `supermartingale_nat`, this does not require the measure to be finite. -/
+Unlike {name}`supermartingale_nat`, this does not require the measure to be finite. -/
 theorem supermartingale_nat_of_condExp_succ_le (hadp : StronglyAdapted ℱ f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, μ[f (i + 1) | ℱ i] ≤ᵐ[μ] f i) :
     Supermartingale f ℱ μ := by
@@ -195,9 +200,10 @@ variable {Ω Ω' ι E : Type*} {m : MeasurableSpace Ω} {m' : MeasurableSpace Ω
   [Preorder ι] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {ℱ : Filtration ι m} {X : ι → Ω → E}
 
-/-- **Pushing a martingale forward.** Let `π : Ω → Ω'` be measurable and `𝒢` a filtration on `Ω'`
-whose pullback along `π` is contained in `ℱ`. A process `Y` adapted to `𝒢` with `Y i ∘ π = X i`
-almost everywhere, for a martingale `X`, is a martingale for the image measure. -/
+/-- *Pushing a martingale forward.* Let $`\pi : \Omega \to \Omega'` be measurable and {lean}`𝒢` a
+filtration on {lean}`Ω'` whose pullback along {lean}`π` is contained in {lean}`ℱ`. A process
+{lean}`Y` adapted to {lean}`𝒢` with $`Y i \circ \pi = X i` almost everywhere, for a martingale
+{lean}`X`, is a martingale for the image measure. -/
 theorem Martingale.map [SigmaFiniteFiltration μ ℱ] {𝒢 : Filtration ι m'} {π : Ω → Ω'}
     [SigmaFiniteFiltration (μ.map π) 𝒢] {Y : ι → Ω' → E} (hX : Martingale X ℱ μ)
     (hπ : Measurable π) (h𝒢 : ∀ i, (𝒢 i).comap π ≤ ℱ i) (hY : StronglyAdapted 𝒢 Y)
@@ -215,9 +221,10 @@ theorem Martingale.map [SigmaFiniteFiltration μ ℱ] {𝒢 : Filtration ι m'} 
     _ = ∫ ω in π ⁻¹' A, X j ω ∂μ := hX.setIntegral_eq hij (h𝒢 i _ ⟨A, hA, rfl⟩)
     _ = ∫ ω in π ⁻¹' A, Y j (π ω) ∂μ := (integral_congr_ae (ae_restrict_of_ae (hYX j))).symm
 
-/-- **Restricting a martingale to a subtype.** A martingale for `μ` restricted to a measurable set
-`s` of finite measure is a martingale on the subtype `s`, for the pulled back filtration and
-measure. The filtration `𝒢` on `s` is any filtration with `𝒢 i = (ℱ i).comap (↑)`. -/
+/-- *Restricting a martingale to a subtype.* A martingale for {lean}`μ` restricted to a measurable
+set {lean}`s` of finite measure is a martingale on the subtype {lean}`s`, for the pulled back
+filtration and measure. The filtration {lean}`𝒢` on {lean}`s` is any filtration with
+{lean}`∀ i, 𝒢 i = (ℱ i).comap (↑)`. -/
 theorem Martingale.comp_subtypeVal {s : Set Ω} (hX : Martingale X ℱ (μ.restrict s))
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {𝒢 : Filtration ι (inferInstance : MeasurableSpace s)}
     (h𝒢 : ∀ i, 𝒢 i = (ℱ i).comap Subtype.val) :
@@ -267,9 +274,9 @@ section FiniteRange
 variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] {G : Filtration ℕ m} {g : ℕ → Ω → E}
 
-/-- A martingale for a finite measure whose levels up to time `n` take finitely many values is,
-up to time `n`, a martingale on some `Fin N`, for the image measure under a measurable map `π`,
-composed with `π`. -/
+/-- A martingale for a finite measure whose levels up to time {lean}`n` take finitely many values
+is, up to time {lean}`n`, a martingale on some {forward_lean}`Fin N`, for the image measure under a
+measurable map $`\pi`, composed with $`\pi`. -/
 theorem Martingale.exists_fin_factor_of_finite_range [IsFiniteMeasure μ] (hg : Martingale g G μ)
     {n : ℕ} (hfin : ∀ j ≤ n, (Set.range (g j)).Finite) :
     ∃ (N : ℕ) (π : Ω → Fin N) (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N)))
@@ -317,10 +324,10 @@ theorem Martingale.exists_fin_factor_of_finite_range [IsFiniteMeasure μ] (hg : 
       simpa only [Filtration.comp_apply] using
         MeasurableSpace.comap_map_le (m := G (min j n)) (f := π)) hfF fun j ↦ .of_eq (hfπ j)
 
-/-- A martingale for a finite nonzero measure whose levels up to time `n` take finitely many
-values is, up to time `n`, a martingale on a finite probability space composed with a measurable
-map `π`. The `Lᵖ` norms of functions on the finite space are those of their compositions with `π`
-times a common constant factor. -/
+/-- A martingale for a finite nonzero measure whose levels up to time {lean}`n` take finitely many
+values is, up to time {lean}`n`, a martingale on a finite probability space composed with a
+measurable map $`\pi`. The $`L^p` norms of functions on the finite space are those of their
+compositions with $`\pi` times a common constant factor. -/
 theorem Martingale.exists_fin_probability_factor_of_finite_range [IsFiniteMeasure μ] (hμ : μ ≠ 0)
     (hg : Martingale g G μ) {n : ℕ} (hfin : ∀ j ≤ n, (Set.range (g j)).Finite) (p : ℝ≥0∞) :
     ∃ (N : ℕ) (π : Ω → Fin N) (ν : Measure (Fin N))
@@ -352,10 +359,10 @@ section Div
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P Q : Measure Ω} [Preorder ι]
   {ℱ : Filtration ι mΩ} {V V' N : ι → Ω → ℝ} {i j : ι}
 
-/-- If `V / N` is a martingale under a measure `Q` with `P ≪ Q`, then `V` is determined by its
-value at a later date `j`: at every date `i ≤ j` at which `N` does not vanish,
-`V_i = N_i E_Q[V_j / N_j | ℱ_i]`, `P`-almost surely. For the wealth `V` of a strategy and a
-numeraire `N`, this is the conditional pricing formula. -/
+/-- If $`V / N` is a martingale under a measure {lean}`Q` with $`P \ll Q`, then {lean}`V` is
+determined by its value at a later date {lean}`j`: at every date $`i \le j` at which {lean}`N` does
+not vanish, $`V_i = N_i E_Q[V_j / N_j | \mathcal{F}_i]`, {lean}`P`-almost surely. For the wealth
+{lean}`V` of a strategy and a numeraire {lean}`N`, this is the conditional pricing formula. -/
 theorem Martingale.ae_eq_mul_condExp_div (hV : Martingale (V / N) ℱ Q) (hPQ : P ≪ Q)
     (hN : ∀ᵐ ω ∂P, N i ω ≠ 0) (hij : i ≤ j) :
     V i =ᵐ[P] N i * Q[V j / N j | ℱ i] := by
@@ -364,10 +371,11 @@ theorem Martingale.ae_eq_mul_condExp_div (hV : Martingale (V / N) ℱ Q) (hPQ : 
   rw [hω]
   field_simp
 
-/-- If `V / N` and `V' / N` are martingales under a measure `Q` equivalent to `P`, and `V` and
-`V'` agree at a date `j`, then they agree at every earlier date `i` at which `N` does not
-vanish. For the wealth of two strategies and a common numeraire `N`, this is the law of one
-price: in particular the two strategies have the same initial cost. -/
+/-- If $`V / N` and $`V' / N` are martingales under a measure {lean}`Q` equivalent to {lean}`P`, and
+{lean}`V` and {lean}`V'` agree at a date {lean}`j`, then they agree at every earlier date {lean}`i`
+at which {lean}`N` does not vanish. For the wealth of two strategies and a common numeraire
+{lean}`N`, this is the law of one price: in particular the two strategies have the same initial
+cost. -/
 theorem Martingale.ae_eq_of_ae_eq_of_div (hV : Martingale (V / N) ℱ Q)
     (hV' : Martingale (V' / N) ℱ Q) (hPQ : P ≪ Q) (hQP : Q ≪ P) (hN : ∀ᵐ ω ∂P, N i ω ≠ 0)
     (hij : i ≤ j) (hj : V j =ᵐ[P] V' j) : V i =ᵐ[P] V' i := by
@@ -450,7 +458,7 @@ that subspace, with exactly the same values after inclusion. In particular, this
 finite time and sample types, without any restriction on the measure.
 
 This is the finite-dimensional reduction used in Hytönen–van Neerven–Veraar–Weis,
-*Analysis in Banach Spaces I*, §4.3, pp. 307–309. -/
+_Analysis in Banach Spaces I_, §4.3, pp. 307–309. -/
 theorem Martingale.exists_finiteDimensional_martingale {𝕜 : Type*} [RCLike 𝕜]
     [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E] (hX : Martingale X ℱ μ)
     [FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range fun z : ι × Ω ↦ X z.1 z.2))] :
@@ -463,7 +471,7 @@ theorem Martingale.exists_finiteDimensional_martingale {𝕜 : Type*} [RCLike �
     (P.restrictScalars ℝ).martingale_comp hX, fun i ω ↦ ?_⟩
   exact congrArg Subtype.val (hP ⟨X i ω, hmem i ω⟩)
 
-/-- A martingale value inherits Lᵖ integrability from a later value for `p ≥ 1`. -/
+/-- A martingale value inherits Lᵖ integrability from a later value for $`p \ge 1`. -/
 theorem Martingale.memLp_of_le (hX : Martingale X ℱ μ) {i j : ι} (hij : i ≤ j)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hj : MemLp (X j) p μ) : MemLp (X i) p μ :=
   (hj.condExp (m := ℱ i) hp).ae_eq (hX.condExp_ae_eq hij)
@@ -491,7 +499,7 @@ theorem Martingale.condExp_sub_ae_eq (hX : Martingale X ℱ μ) {s t u : ι}
     ((hX.condExp_ae_eq htu).sub hs)
 
 /-- A martingale increment inherits Lᵖ integrability from an increment over a containing
-interval, for `p ≥ 1`. The initial value need only be integrable. -/
+interval, for $`p \ge 1`. The initial value need only be integrable. -/
 theorem Martingale.memLp_sub_of_le (hX : Martingale X ℱ μ) {s t u v : ι}
     (hst : s ≤ t) (htu : t ≤ u) (huv : u ≤ v) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hv : MemLp (X v - X s) p μ) : MemLp (X u - X t) p μ := by
@@ -500,7 +508,7 @@ theorem Martingale.memLp_sub_of_le (hX : Martingale X ℱ μ) {s t u v : ι}
   simpa only [Pi.sub_def, sub_sub_sub_cancel_right] using hu.sub ht
 
 /-- On a nondecreasing finite grid, Lᵖ integrability of the total martingale increment
-implies Lᵖ integrability of each grid increment, for `p ≥ 1`. No Lᵖ assumption on the
+implies Lᵖ integrability of each grid increment, for $`p \ge 1`. No Lᵖ assumption on the
 initial value is needed. -/
 theorem Martingale.memLp_sub_of_monotoneOn (hX : Martingale X ℱ μ) {τ : ℕ → ι} {n : ℕ}
     (hτ : MonotoneOn τ (Set.Iic n)) {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -509,7 +517,7 @@ theorem Martingale.memLp_sub_of_monotoneOn (hX : Martingale X ℱ μ) {τ : ℕ 
   hX.memLp_sub_of_le (hτ (by simp) hi.le (Nat.zero_le i))
     (hτ hi.le hi (Nat.le_succ i)) (hτ hi (by simp) hi) hp hn
 
-/-- Raising an almost everywhere nonnegative real submartingale to a power `p ≥ 1` gives a
+/-- Raising an almost everywhere nonnegative real submartingale to a power $`p \ge 1` gives a
 submartingale whenever the powered values are integrable. No sigma-finiteness assumption on the
 filtration trims is required. -/
 theorem Submartingale.rpow (hY : Submartingale Y ℱ μ) (hpos : ∀ t, 0 ≤ᵐ[μ] Y t) {p : ℝ}
@@ -531,8 +539,8 @@ theorem Submartingale.rpow (hY : Submartingale Y ℱ μ) (hpos : ∀ t, 0 ≤ᵐ
     have hYi0 : Y i ω = 0 := le_antisymm (by simpa [hcond0] using hle) hpos_i
     simp [hYi0, hcondp0, Real.zero_rpow hp0.ne']
 
-/-- For `p ≥ 1`, the `p`-th power of the norm of a Banach-valued martingale is a submartingale
-whenever it is integrable at each date. -/
+/-- For $`p \ge 1`, the {lean}`p`-th power of the norm of a Banach-valued martingale is a
+submartingale whenever it is integrable at each date. -/
 theorem Martingale.norm_rpow (hX : Martingale X ℱ μ) {p : ℝ} (hp : 1 ≤ p)
     (hint : ∀ t, Integrable (fun ω ↦ ‖X t ω‖ ^ p) μ) :
     Submartingale (fun t ω ↦ ‖X t ω‖ ^ p) ℱ μ :=
@@ -556,9 +564,9 @@ theorem Martingale.condExp_sq (hY : Martingale Y ℱ μ) {i j : ι}
   rw [← h₂, h₁, h₃]
   ring
 
-/-- On any event known at time `i`, the integral of the squared increment `(Y j - Y i) ^ 2` of
-a square-integrable real martingale equals the integral of the difference of squares
-`Y j ^ 2 - Y i ^ 2`. -/
+/-- On any event known at time {lean}`i`, the integral of the squared increment
+{lean}`(Y j - Y i) ^ 2` of a square-integrable real martingale equals the integral of the difference
+of squares {lean}`Y j ^ 2 - Y i ^ 2`. -/
 theorem Martingale.setIntegral_sub_sq (hY : Martingale Y ℱ μ) {i j : ι} (hij : i ≤ j)
     (hj : MemLp (Y j) 2 μ) {A : Set Ω} (hA : MeasurableSet[ℱ i] A) :
     ∫ ω in A, (Y j ω - Y i ω) ^ 2 ∂μ = ∫ ω in A, (Y j ω ^ 2 - Y i ω ^ 2) ∂μ := by
@@ -582,8 +590,9 @@ theorem Martingale.setIntegral_sub_sq (hY : Martingale Y ℱ μ) {i j : ι} (hij
     exact (hcongr _ fun ω hω ↦ by simp [hω]).trans
       (hcongr _ fun ω hω ↦ by simp [hω]).symm
 
-/-- A nonnegative position known at time `i` preserves a submartingale's expectation inequality
-between `i` and `j`, provided its products with both values are integrable. -/
+/-- A nonnegative position known at time {lean}`i` preserves a submartingale's expectation
+inequality between {lean}`i` and {lean}`j`, provided its products with both values are integrable.
+-/
 theorem Submartingale.integral_mul_le [SigmaFiniteFiltration μ ℱ]
     (hY : Submartingale Y ℱ μ) {i j : ι} (hij : i ≤ j) {a : Ω → ℝ}
     (ha : StronglyMeasurable[ℱ i] a) (hpos : 0 ≤ᵐ[μ] a)
@@ -598,9 +607,9 @@ theorem Submartingale.integral_mul_le [SigmaFiniteFiltration μ ℱ]
     _ = ∫ ω, μ[a * Y j | ℱ i] ω ∂μ := integral_congr_ae he.symm
     _ = _ := integral_condExp (ℱ.le i)
 
-/-- **Positive parts of a submartingale in set integrals.** On a σ-finite filtration, the
+/-- *Positive parts of a submartingale in set integrals.* On a σ-finite filtration, the
 nonnegative integral of the positive part of a real submartingale over a set measurable at time
-`i` does not decrease from time `i` to a later time `j`. -/
+{lean}`i` does not decrease from time {lean}`i` to a later time {lean}`j`. -/
 theorem Submartingale.setLIntegral_ofReal_le [SigmaFiniteFiltration μ ℱ]
     (hY : Submartingale Y ℱ μ) {i j : ι} (hij : i ≤ j) {s : Set Ω} (hs : MeasurableSet[ℱ i] s) :
     ∫⁻ ω in s, ENNReal.ofReal (Y i ω) ∂μ ≤ ∫⁻ ω in s, ENNReal.ofReal (Y j ω) ∂μ := by
@@ -612,9 +621,10 @@ theorem Submartingale.setLIntegral_ofReal_le [SigmaFiniteFiltration μ ℱ]
   rw [h, h]
   exact ENNReal.ofReal_le_ofReal (hpos.setIntegral_le hij hs)
 
-/-- **Norms of a nonnegative submartingale in set integrals.** On a σ-finite filtration, if a real
-submartingale is almost everywhere nonnegative at time `i`, then the nonnegative integral of its
-norm over a set measurable at time `i` does not decrease from time `i` to a later time `j`. -/
+/-- *Norms of a nonnegative submartingale in set integrals.* On a σ-finite filtration, if a real
+submartingale is almost everywhere nonnegative at time {lean}`i`, then the nonnegative integral of
+its norm over a set measurable at time {lean}`i` does not decrease from time {lean}`i` to a later
+time {lean}`j`. -/
 theorem Submartingale.setLIntegral_eNorm_le [SigmaFiniteFiltration μ ℱ]
     (hY : Submartingale Y ℱ μ) {i j : ι} (hij : i ≤ j) (hnn : 0 ≤ᵐ[μ] Y i) {s : Set Ω}
     (hs : MeasurableSet[ℱ i] s) :
@@ -674,7 +684,7 @@ theorem Martingale.ae_norm_sub_le_of_le (hX : Martingale X ℱ μ) {s t u : ι}
   exact (congrArg (fun x : E ↦ ‖x‖) he).symm.le.trans hb
 
 /-- A nonnegative submartingale value inherits Lᵖ integrability from a later value,
-for every `p ≥ 1`. Only the earlier value needs to be nonnegative. -/
+for every $`p \ge 1`. Only the earlier value needs to be nonnegative. -/
 theorem Submartingale.memLp_of_le (hY : Submartingale Y ℱ μ) {i j : ι} (hij : i ≤ j)
     (hpos : 0 ≤ᵐ[μ] Y i) {p : ℝ≥0∞} (hp : 1 ≤ p) (hj : MemLp (Y j) p μ) :
     MemLp (Y i) p μ := by
@@ -690,7 +700,7 @@ variable {Ω ι E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [LinearO
   {ℱ : Filtration ι mΩ} {X : ι → Ω → E} {Y : ι → Ω → ℝ}
 
 omit [CompleteSpace E] in
-/-- A martingale frozen at a fixed date `w`, `t ↦ X (min w t)`, is a martingale. -/
+/-- A martingale frozen at a fixed date {lean}`w`, $`t \mapsto X(\min(w, t))`, is a martingale. -/
 theorem Martingale.const_min [SigmaFiniteFiltration μ ℱ] (hX : Martingale X ℱ μ) (w : ι) :
     Martingale (fun t ↦ X (min w t)) ℱ μ := by
   -- `X w` is integrable: otherwise its conditional expectation would vanish, forcing `X w = 0`
@@ -727,8 +737,9 @@ theorem Martingale.exists_finiteDimensional_martingale_up_to {𝕜 : Type*} [RCL
     (hf.const_min n).exists_finiteDimensional_martingale (𝕜 := 𝕜)
   exact ⟨S, hS, g, hg, fun j hj ω ↦ by simpa [min_eq_right hj] using hgf j ω⟩
 
-/-- If a martingale `Y` vanishes up to a date `r`, and `a` is a random variable known at time `r`
-such that every product `a * Y t` is integrable, then `t ↦ a * Y t` is a martingale. -/
+/-- If a martingale {lean}`Y` vanishes up to a date {lean}`r`, and {lean}`a` is a random variable
+known at time {lean}`r` such that every product $`a \cdot Y(t)` is integrable, then
+{lean}`fun t ↦ a * Y t` is a martingale. -/
 theorem Martingale.mul_left_of_eq_zero [SigmaFiniteFiltration μ ℱ] {a : Ω → ℝ} {r : ι}
     (hY : Martingale Y ℱ μ) (hY₀ : ∀ t ≤ r, Y t = 0) (ha : StronglyMeasurable[ℱ r] a)
     (hmul : ∀ t, Integrable (a * Y t) μ) : Martingale (fun t ↦ a * Y t) ℱ μ := by
@@ -803,9 +814,9 @@ section CallPayoff
 variable {Ω ι : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ] [Preorder ι]
   {ℱ : Filtration ι m} {Y : ι → Ω → ℝ}
 
-/-- For a real submartingale `Y`, dates `i ≤ j` and levels `b ≤ a`, the positive part of
-`Y i - a` lies below the conditional expectation, given `ℱ i`, of the positive part of
-`Y j - b`. -/
+/-- For a real submartingale {lean}`Y`, dates $`i \le j` and levels $`b \le a`, the positive part of
+$`Y(i) - a` lies below the conditional expectation, given {lean}`ℱ i`, of the positive part of
+$`Y(j) - b`. -/
 theorem Submartingale.max_sub_le_condExp (hY : Submartingale Y ℱ μ) {i j : ι} (hij : i ≤ j)
     {a b : ℝ} (hab : b ≤ a) :
     (fun ω ↦ max (Y i ω - a) 0) ≤ᵐ[μ] μ[fun ω ↦ max (Y j ω - b) 0 | ℱ i] := by

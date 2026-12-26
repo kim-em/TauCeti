@@ -10,6 +10,9 @@ public import Mathlib.Probability.Independence.Conditional
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Randomizing conditionally independent variables
@@ -33,19 +36,20 @@ the conditioning variable; this is done for a pair and for a finite family.
 
 ## Main results
 
-* `ProbabilityTheory.CondIndepFun.exists_independent_coding` — conditionally independent random
-  variables are generated from separate independent uniform variables given the conditioning
+* {forward}`ProbabilityTheory.CondIndepFun.exists_independent_coding` — conditionally independent
+  random variables are generated from separate independent uniform variables given the conditioning
   variable.
-* `ProbabilityTheory.CondIndepFun.map_prod_prod_eq_of_map_prod_eq` — given codings of the two
-  variables, independent noises realize their joint law with the conditioning variable.
-* `ProbabilityTheory.iCondIndepFun.exists_independent_coding` — the finite-family version, with
-  one independent uniform coordinate per family member.
-* `ProbabilityTheory.iCondIndepFun.map_prod_pi_eq_of_map_prod_eq` — given codings of each member
-  of a finite family, independent noises realize its joint law with the conditioning variable.
+* {forward}`ProbabilityTheory.CondIndepFun.map_prod_prod_eq_of_map_prod_eq` — given codings of the
+  two variables, independent noises realize their joint law with the conditioning variable.
+* {forward}`ProbabilityTheory.iCondIndepFun.exists_independent_coding` — the finite-family version,
+  with one independent uniform coordinate per family member.
+* {forward}`ProbabilityTheory.iCondIndepFun.map_prod_pi_eq_of_map_prod_eq` — given codings of each
+  member of a finite family, independent noises realize its joint law with the conditioning
+  variable.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22 and Theorem 8.5.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22 and Theorem 8.5.
 -/
 
 public section
@@ -59,10 +63,11 @@ open MeasureTheory unitInterval
 variable {Ω β γ δ : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] [MeasurableSpace β]
   [MeasurableSpace γ] [MeasurableSpace δ]
 
-/-- **Conditional independence as a functional representation.** If `X` and `Y` are conditionally
-independent given `Z`, then their joint law with `Z` is obtained by keeping `Z` and applying two
-measurable coding functions to separate uniform coordinates. When `μ` is a probability measure,
-the noises are independent both of one another and of the original sample carrying `Z`.
+/-- *Conditional independence as a functional representation.* If {lean}`X` and {lean}`Y` are
+conditionally independent given {lean}`Z`, then their joint law with {lean}`Z` is obtained by
+keeping {lean}`Z` and applying two measurable coding functions to separate uniform coordinates. When
+{lean}`μ` is a probability measure, the noises are independent both of one another and of the
+original sample carrying {lean}`Z`.
 -/
 theorem CondIndepFun.exists_independent_coding
     [StandardBorelSpace β] [Nonempty β] [StandardBorelSpace γ] [Nonempty γ]
@@ -108,10 +113,10 @@ theorem CondIndepFun.exists_independent_coding
       rw [hprod]
     _ = μ.map fun ω => (Z ω, X ω, Y ω) := hcode
 
-/-- **Gluing conditionally independent codings.** Suppose `X` and `Y` are conditionally independent
-given `Z`, and each is realized, jointly with `Z`, by a measurable function of `Z` and an
-independent noise, with laws `ρ₁` and `ρ₂`. Then feeding independent noises into the two codings
-realizes the joint law of `(Z, X, Y)`. -/
+/-- *Gluing conditionally independent codings.* Suppose {lean}`X` and {lean}`Y` are conditionally
+independent given {lean}`Z`, and each is realized, jointly with {lean}`Z`, by a measurable function
+of {lean}`Z` and an independent noise, with laws {lean}`ρ₁` and {lean}`ρ₂`. Then feeding independent
+noises into the two codings realizes the joint law of $`(Z, X, Y)`. -/
 theorem CondIndepFun.map_prod_prod_eq_of_map_prod_eq
     [StandardBorelSpace β] [StandardBorelSpace γ]
     {ξ ζ : Type*} [MeasurableSpace ξ] [MeasurableSpace ζ]
@@ -199,7 +204,7 @@ theorem iCondIndepFun.condDistrib_apply_pi_ae_eq_prod
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [hcoord i, Kernel.map_apply' _ (hX i) _ (hs i)]
 
-/-- **Conditional independence as a finite-family functional representation.** Suppose each
+/-- *Conditional independence as a finite-family functional representation.* Suppose each
 coordinate of a finite conditionally independent family is realized from the conditioning
 variable and its own noise coordinate, almost everywhere under the law of the conditioning
 variable. Applying those realizations to a product noise preserves the joint law of the
@@ -250,10 +255,11 @@ theorem iCondIndepFun.map_prod_pi_eq_of_ae_map_eq
   rw [hpush, Measure.pi_pi]
 
 omit [∀ i, Nonempty (β i)] in
-/-- **Gluing conditionally independent codings of a finite family.** Suppose a finite family is
-conditionally independent given `Z`, and each coordinate `X i` is realized, jointly with `Z`, by a
-measurable function of `Z` and an independent noise with law `ρ i`. Then feeding independent
-noises into the codings realizes the joint law of `Z` and the whole family. -/
+/-- *Gluing conditionally independent codings of a finite family.* Suppose a finite family is
+conditionally independent given {lean}`Z`, and each coordinate $`X(i)` is realized, jointly with
+{lean}`Z`, by a measurable function of {lean}`Z` and an independent noise with law $`\rho i`. Then
+feeding independent noises into the codings realizes the joint law of {lean}`Z` and the whole
+family. -/
 theorem iCondIndepFun.map_prod_pi_eq_of_map_prod_eq
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ∀ i, Ω → β i} {Z : Ω → δ}
     (hZ : Measurable Z)
@@ -291,8 +297,8 @@ theorem iCondIndepFun.map_prod_pi_eq_of_map_prod_eq
   rw [hprod, Measure.map_map hcode (hZ.prodMap measurable_id)]
   exact h.map_prod_pi_eq_of_ae_map_eq hZ hX f hf hmap
 
-/-- **A finite conditionally independent family has a functional representation by independent
-uniform noises.** Every coordinate is a jointly measurable function of the conditioning variable
+/-- *A finite conditionally independent family has a functional representation by independent
+uniform noises.* Every coordinate is a jointly measurable function of the conditioning variable
 and its own uniform coordinate, and the resulting family has the same joint law with the
 conditioning variable as the original family. -/
 theorem iCondIndepFun.exists_independent_coding

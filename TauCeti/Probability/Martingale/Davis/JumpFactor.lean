@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Martingale.LeafDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The jump factor two in the Davis decomposition is sharp
 
-The Davis decomposition splits a Banach-valued martingale `f = g + h` so that the jumps of `g`
-are bounded by twice the previous running maximum of `‖f‖`, while `h` has controlled
+The Davis decomposition splits a Banach-valued martingale $`f = g + h` so that the jumps of $`g`
+are bounded by twice the previous running maximum of $`\|f\|`, while $`h` has controlled
 variation. This file shows that the factor two cannot be lowered, even for martingales all of
-whose levels have norm one: for every `c < 2`, any split whose `g`-jumps are bounded by `c`
-can be forced to put an arbitrarily large expected variation into `h`.
+whose levels have norm one: for every $`c < 2`, any split whose $`g`-jumps are bounded by $`c`
+can be forced to put an arbitrarily large expected variation into $`h`.
 
-The witness is the leaf distribution martingale `TauCeti.leafDistribution` of the uniform
-`b`-ary tree of depth `n`: an `ℓ¹`-valued martingale on `Fin (b ^ n)` with the uniform
-probability measure whose levels have norm one and whose jumps have norm `2 * (1 - 1 / b)`.
-Choosing `b` with `2 * (1 - 1 / b) > c` forces each generation to contribute at least
-`2 * (1 - 1 / b) - c` to the variation of `h`, and taking `n` large gives the result.
+The witness is the leaf distribution martingale {name}`TauCeti.leafDistribution` of the uniform
+$`b`-ary tree of depth $`n`: an $`\mathcal{l}^1`-valued martingale on {forward_lean}`Fin (b ^ n)`
+with the uniform probability measure whose levels have norm one and whose jumps have norm
+$`2 \cdot (1 - 1 / b)`. Choosing $`b` with $`2 \cdot (1 - 1 / b) > c` forces each generation to
+contribute at least $`2 \cdot (1 - 1 / b) - c` to the variation of $`h`, and taking $`n` large gives
+the result.
 
 ## Main result
 
-* `TauCeti.davis_jump_factor_sharp`: for every `c < 2` and every bound `A`, there is an
-  `ℓ¹`-valued martingale on a finite probability space with all levels of norm one such that
-  every split `f = g + h` with `g`-jumps bounded by `c` gives `h` expected variation above `A`.
+* {forward}`TauCeti.davis_jump_factor_sharp`: for every $`c < 2` and every bound $`A`, there is an
+  $`\mathcal{l}^1`-valued martingale on a finite probability space with all levels of norm one such
+  that every split $`f = g + h` with $`g`-jumps bounded by $`c` gives $`h` expected variation above
+  $`A`.
 
 ## References
 
@@ -47,12 +52,12 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **Sharpness of the jump factor in the Davis decomposition.** For every `c < 2` and every
-`A`, there is an `ℓ¹`-valued martingale on a finite probability space whose levels up to the
-horizon `n` all have norm one, such that every split `f = g + h` whose `g`-jumps are bounded
-by `c` gives `h` expected variation larger than `A` up to time `n`. Thus no jump bound
-`‖dgⱼ‖ ≤ c · f★ⱼ₋₁` with `c < 2` is compatible with a horizon-independent variation estimate
-for `h`. -/
+/-- *Sharpness of the jump factor in the Davis decomposition.* For every $`c < 2` and every
+{lean}`A`, there is an $`\mathcal{l}^1`-valued martingale on a finite probability space whose levels
+up to the horizon $`n` all have norm one, such that every split $`f = g + h` whose $`g`-jumps are
+bounded by {lean}`c` gives $`h` expected variation larger than {lean}`A` up to time $`n`. Thus no
+jump bound $`\|dg_j\| \le c \cdot f^\star_{j-1}` with $`c < 2` is compatible with a
+horizon-independent variation estimate for $`h`. -/
 theorem davis_jump_factor_sharp (c A : ℝ≥0) (hc : c < 2) :
     ∃ (N n : ℕ) (μ : Measure (Fin N))
       (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N)))

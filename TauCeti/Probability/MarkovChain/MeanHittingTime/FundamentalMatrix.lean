@@ -7,42 +7,51 @@ module
 
 public import TauCeti.Probability.MarkovChain.FundamentalMatrix
 public import TauCeti.Probability.MarkovChain.MeanHittingTime.LinearSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean hitting times through the fundamental matrix
 
-Let `κ` be an irreducible Markov kernel on a finite state space with stationary law `π`, transition
-matrix `P`, stationary matrix `Π` and fundamental matrix `Z = (1 - P + Π)⁻¹ - Π`. This file
-expresses the mean hitting times `E_x τ_y` of single states through `Z`:
+Let $`\kappa` be an irreducible Markov kernel on a finite state space with stationary law $`\pi`,
+transition matrix $`P`, stationary matrix $`\Pi` and fundamental matrix
+$`Z = (1 - P + \Pi)^{-1} - \Pi`. This file expresses the mean hitting times $`E_x \tau_y` of single
+states through $`Z`:
 
-* `π(y) E_x τ_y = Z y y - Z x y` for all states `x`, `y`; the chain may be periodic;
-* `π(x) E_π τ_x = Z x x`, the mean hitting time from stationarity;
-* the *random target lemma*: `∑ y, π(y) E_x τ_y = trace Z`, the same for every starting state `x`;
-* the *cycle identity* for a reversible chain:
-  `E_a τ_b + E_b τ_c + E_c τ_a = E_a τ_c + E_c τ_b + E_b τ_a`.
+* $`\pi(y) E_x \tau_y = Z y y - Z x y` for all states $`x`, $`y`; the chain may be periodic;
+* $`\pi(x) E_{\pi} \tau_x = Z x x`, the mean hitting time from stationarity;
+* the _random target lemma_: $`\sum_y \pi(y) E_x \tau_y = \operatorname{trace} Z`, the same for
+  every starting state $`x`;
+* the _cycle identity_ for a reversible chain:
+  $`E_a \tau_b + E_b \tau_c + E_c \tau_a = E_a \tau_c + E_c \tau_b + E_b \tau_a`.
 
 The first formula follows from the real linear system for mean hitting times
-(`ProbabilityTheory.Kernel.eq_toReal_meanHittingTime_iff`): the function
-`g x = (Z y y - Z x y) / π(y)` vanishes at `y`, and the identity `(1 - P) Z = 1 - Π`
-(`ProbabilityTheory.Kernel.one_sub_transitionMatrix_mul_fundamentalMatrix`), read in the column
-of `y` at a state `x ≠ y`, is the first-step equation `g x = 1 + ∑ z, P x z * g z`. Since the
-real system has a unique solution, `g x` is the real number `E_x τ_y`. The other statements follow
-from the first: from stationarity because `π Z = 0`, the random target lemma because the rows of
-`Z` sum to `0`, and the cycle identity because reversibility makes `π(x) Z x y` symmetric in `x`
-and `y`.
+({name}`ProbabilityTheory.Kernel.eq_toReal_meanHittingTime_iff`): the function
+$`g x = (Z y y - Z x y) / \pi(y)` vanishes at $`y`, and the identity $`(1 - P) Z = 1 - \Pi`
+({name}`ProbabilityTheory.Kernel.one_sub_transitionMatrix_mul_fundamentalMatrix`), read in the
+column of $`y` at a state $`x \ne y`, is the first-step equation $`g(x) = 1 + \sum_z P(x, z) g(z)`.
+Since the real system has a unique solution, $`g(x)` is the real number $`E_x \tau_y`. The other
+statements follow from the first: from stationarity because $`\pi Z = 0`, the random target lemma
+because the rows of $`Z` sum to $`0`, and the cycle identity because reversibility makes
+$`\pi(x) Z x y` symmetric in $`x` and $`y`.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.meanHittingTime_dirac_eq`: `E_x τ_y = (Z y y - Z x y) / π(y)`.
-* `ProbabilityTheory.Kernel.meanHittingTime_stationary_eq`: `E_π τ_x = Z x x / π(x)`.
-* `ProbabilityTheory.Kernel.sum_mul_meanHittingTime_eq_trace`: `∑ y, π(y) E_x τ_y = trace Z`.
-* `ProbabilityTheory.Kernel.meanHittingTime_cycle`: the cycle identity of a reversible chain.
+* {forward}`ProbabilityTheory.Kernel.meanHittingTime_dirac_eq`:
+  $`E_x \tau_y = (Z y y - Z x y) / \pi(y)`.
+* {forward}`ProbabilityTheory.Kernel.meanHittingTime_stationary_eq`:
+  $`E_{\pi} \tau_x = Z x x / \pi(x)`.
+* {forward}`ProbabilityTheory.Kernel.sum_mul_meanHittingTime_eq_trace`:
+  $`\sum_y \pi(y) E_x \tau_y = \operatorname{trace} Z`.
+* {forward}`ProbabilityTheory.Kernel.meanHittingTime_cycle`: the cycle identity of a reversible
+  chain.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 2,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 2,
   §2.2.2, Lemmas 2.11 and 2.12 and Corollaries 2.13 and 2.14.
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Lemma 10.1 (the random target lemma) and Lemma 10.12 (the cycle
   identity, due to Coppersmith, Tetali and Winkler).
 -/
@@ -58,9 +67,9 @@ variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S
   {κ : Kernel S S} [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
   {π : Measure S} [IsProbabilityMeasure π]
 
-/-- **The mean hitting time formula, in `ℝ`.** For an irreducible chain on a finite state space
-with stationary law `π` and fundamental matrix `Z`, the real number `E_x τ_y` is
-`(Z y y - Z x y) / π(y)`. -/
+/-- *The mean hitting time formula, in $`\mathbb{R}`.* For an irreducible chain on a finite state
+space with stationary law {lean}`π` and fundamental matrix $`Z`, the real number $`E_x \tau_y` is
+$`(Z y y - Z x y) / \pi(y)`. -/
 theorem toReal_meanHittingTime_dirac_eq (hπ : κ.Invariant π) (x y : S) :
     (κ.meanHittingTime (Measure.dirac x) {y}).toReal =
       (κ.fundamentalMatrix π y y - κ.fundamentalMatrix π x y) / π.real {y} := by
@@ -86,25 +95,27 @@ theorem toReal_meanHittingTime_dirac_eq (hπ : κ.Invariant π) (x y : S) :
     field_simp
     ring
 
-/-- For an irreducible chain on a finite state space with stationary law `π` and fundamental
-matrix `Z`, `(Z y y - Z x y) / π(y)` is nonnegative, since it is the real number `E_x τ_y`. -/
+/-- For an irreducible chain on a finite state space with stationary law {lean}`π` and fundamental
+matrix $`Z`, $`(Z y y - Z x y) / \pi(y)` is nonnegative, since it is the real number $`E_x \tau_y`.
+-/
 theorem fundamentalMatrix_sub_fundamentalMatrix_div_nonneg (hπ : κ.Invariant π) (x y : S) :
     0 ≤ (κ.fundamentalMatrix π y y - κ.fundamentalMatrix π x y) / π.real {y} := by
   rw [← toReal_meanHittingTime_dirac_eq hπ]
   exact ENNReal.toReal_nonneg
 
-/-- **The mean hitting time formula** (Aldous–Fill, Lemma 2.12). For an irreducible chain on a
-finite state space with stationary law `π` and fundamental matrix `Z`, and all states `x`, `y`,
-`E_x τ_y = (Z y y - Z x y) / π(y)`; in particular every mean hitting time is finite. The chain may
-be periodic. -/
+/-- *The mean hitting time formula* (Aldous–Fill, Lemma 2.12). For an irreducible chain on a finite
+state space with stationary law {lean}`π` and fundamental matrix $`Z`, and all states {lean}`x`,
+{lean}`y`, $`E_x \tau_y = (Z y y - Z x y) / \pi(y)`; in particular every mean hitting time is
+finite. The chain may be periodic. -/
 theorem meanHittingTime_dirac_eq (hπ : κ.Invariant π) (x y : S) :
     κ.meanHittingTime (Measure.dirac x) {y} =
       ENNReal.ofReal ((κ.fundamentalMatrix π y y - κ.fundamentalMatrix π x y) / π.real {y}) := by
   rw [← toReal_meanHittingTime_dirac_eq hπ, ENNReal.ofReal_toReal
     (meanHittingTime_dirac_ne_top (fun z => exists_pos_pow_apply_singleton z y) x)]
 
-/-- **Hitting from stationarity** (Aldous–Fill, Lemma 2.11). For an irreducible chain on a finite
-state space with stationary law `π` and fundamental matrix `Z`, `E_π τ_x = Z x x / π(x)`. -/
+/-- *Hitting from stationarity* (Aldous–Fill, Lemma 2.11). For an irreducible chain on a finite
+state space with stationary law {lean}`π` and fundamental matrix $`Z`,
+$`E_{\pi} \tau_x = Z x x / \pi(x)`. -/
 theorem meanHittingTime_stationary_eq (hπ : κ.Invariant π) (x : S) :
     κ.meanHittingTime π {x} = ENNReal.ofReal (κ.fundamentalMatrix π x x / π.real {x}) := by
   have hA := isUnit_one_sub_transitionMatrix_add_stationaryMatrix (κ := κ) π
@@ -121,9 +132,10 @@ theorem meanHittingTime_stationary_eq (hπ : κ.Invariant π) (x : S) :
   simp only [smul_eq_mul, mul_div_assoc', ← Finset.sum_div, mul_sub, Finset.sum_sub_distrib,
     ← Finset.sum_mul, hmass, one_mul, hvec, sub_zero]
 
-/-- **The random target lemma** (Levin–Peres, Lemma 10.1; Aldous–Fill, Corollary 2.14). For an
-irreducible chain on a finite state space with stationary law `π` and fundamental matrix `Z`, the
-target time `∑ y, π(y) E_x τ_y` is the trace of `Z`, whatever the starting state `x`. -/
+/-- *The random target lemma* (Levin–Peres, Lemma 10.1; Aldous–Fill, Corollary 2.14). For an
+irreducible chain on a finite state space with stationary law {lean}`π` and fundamental matrix $`Z`,
+the target time $`\sum_y \pi(y) E_x \tau_y` is the trace of $`Z`, whatever the starting state
+{lean}`x`. -/
 theorem sum_mul_meanHittingTime_eq_trace (hπ : κ.Invariant π) (x : S) :
     ∑ y, π {y} * κ.meanHittingTime (Measure.dirac x) {y} =
       ENNReal.ofReal (κ.fundamentalMatrix π).trace := by
@@ -143,9 +155,10 @@ theorem sum_mul_meanHittingTime_eq_trace (hπ : κ.Invariant π) (x : S) :
   simp only [Matrix.trace, Matrix.diag_apply]
 
 omit [Fintype S] [DecidableEq S] in
-/-- **The cycle identity** (Levin–Peres, Lemma 10.12, due to Coppersmith, Tetali and Winkler). For
-an irreducible chain on a finite state space, reversible with respect to a probability `π`, and
-all states `a`, `b`, `c`, `E_a τ_b + E_b τ_c + E_c τ_a = E_a τ_c + E_c τ_b + E_b τ_a`. -/
+/-- *The cycle identity* (Levin–Peres, Lemma 10.12, due to Coppersmith, Tetali and Winkler). For an
+irreducible chain on a finite state space, reversible with respect to a probability {lean}`π`, and
+all states {lean}`a`, {lean}`b`, {lean}`c`,
+$`E_a \tau_b + E_b \tau_c + E_c \tau_a = E_a \tau_c + E_c \tau_b + E_b \tau_a`. -/
 theorem meanHittingTime_cycle [Finite S] (hπ : κ.IsReversible π) (a b c : S) :
     κ.meanHittingTime (Measure.dirac a) {b} + κ.meanHittingTime (Measure.dirac b) {c} +
         κ.meanHittingTime (Measure.dirac c) {a} =

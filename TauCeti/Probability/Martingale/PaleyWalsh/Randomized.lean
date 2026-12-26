@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 
+set_option doc.verso true
+
 /-!
 # Deterministic and randomized Paley–Walsh bounds
 
-For each finite Paley–Walsh difference sequence, compare the Lᵖ seminorm `D` of its sum
-with the seminorm `R` after independent fair real randomization. A uniform deterministic
-real-sign bound `C` gives, for `p ≠ 0`, both `R ≤ C D` and `D ≤ C R`. Conversely, uniform bounds
-`R ≤ A D` and `D ≤ B R` give the deterministic real-sign bound `B * A`.
+For each finite Paley–Walsh difference sequence, compare the Lᵖ seminorm $`D` of its sum with the
+seminorm $`R` after independent fair real randomization. A uniform deterministic real-sign bound
+$`C` gives, for $`p \ne 0`, both $`R \le C D` and $`D \le C R`. Conversely, uniform bounds
+$`R \le A D` and $`D \le B R` give the deterministic real-sign bound $`B \cdot A`.
 
 The randomization uses a separate sign cube, and fixed real signs preserve its seminorm.
 Only closure of the amplitude families under deterministic signs is needed: the bit
@@ -66,7 +68,7 @@ theorem rademacherELpNorm_paleyWalshIncrement_eq_eLpNorm_decoupled [SFinite μ]
   exact rademacherELpNorm_eq_eLpNorm_prod _ _ _ hv
 
 /-- An admissible upper randomized constant, uniform over every depth and amplitude family
-for the bit realization `r` and measure `μ`. On independent fair bits this is the dyadic
+for the bit realization {lean}`r` and measure {lean}`μ`. On independent fair bits this is the dyadic
 upper test. -/
 def PaleyWalshRandomUpperBound (A : ℝ≥0∞) : Prop :=
   ∀ (n : ℕ) (v : (k : ℕ) → (Fin k → Bool) → E),
@@ -109,7 +111,7 @@ private theorem exists_signed_amplitudes (v : (k : ℕ) → (Fin k → Bool) →
   simp [c, Fin.val_injective.extend_apply, Units.smul_def]
 
 /-- A common deterministic real-sign bound gives both randomized inequalities with the
-same constant, for each fixed depth and every amplitude family, provided `p ≠ 0`. -/
+same constant, for each fixed depth and every amplitude family, provided $`p \ne 0`. -/
 theorem paleyWalsh_randomized_bounds_of_sign_bound (hp : p ≠ 0) {C : ℝ≥0∞}
     (h : ∀ (v : (k : ℕ) → (Fin k → Bool) → E) (ε : Fin n → ℤˣ),
       eLpNorm (fun ω ↦ ∑ k : Fin n, ε k • paleyWalshIncrement r v k ω) p μ ≤
@@ -147,7 +149,7 @@ theorem paleyWalsh_sign_bound_of_randomized_bounds {A B : ℝ≥0∞}
   simpa only [hw, hw'] using (h w).2
 
 /-- A finite deterministic real-sign bound uniform over all depths exists exactly when
-both one-sided randomized bounds do, provided `p ≠ 0`. Each constant is uniform over all
+both one-sided randomized bounds do, provided $`p \ne 0`. Each constant is uniform over all
 amplitudes and depths. -/
 theorem paleyWalsh_exists_sign_bound_iff_randomized_bounds (hp : p ≠ 0) :
     (∃ C : ℝ≥0, ∀ (n : ℕ) (v : (k : ℕ) → (Fin k → Bool) → E) (ε : Fin n → ℤˣ),

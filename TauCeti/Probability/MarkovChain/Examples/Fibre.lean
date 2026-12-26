@@ -9,26 +9,29 @@ public import TauCeti.Combinatorics.VectorPartition.MarkovBasis
 public import TauCeti.Probability.Kernel.MetropolisHastings
 public import TauCeti.Probability.MarkovChain.Invariant
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metropolis–Hastings sampling on a fibre
 
-The nonnegative integer solutions of `A x = b` form the fibre `A.vectorPartitions b`.
-To sample from this fibre, choose a vector and a sign uniformly, stay put if the proposed
-point is infeasible, and otherwise apply the Metropolis–Hastings acceptance rule.
-The two signs make the proposal symmetric even when the set of vectors is asymmetric.
+The nonnegative integer solutions of $`A x = b` form the fibre {name}`Matrix.vectorPartitions` of
+$`A` and $`b`. To sample from this fibre, choose a vector and a sign uniformly, stay put if the
+proposed point is infeasible, and otherwise apply the Metropolis–Hastings acceptance rule. The two
+signs make the proposal symmetric even when the set of vectors is asymmetric.
 
-* `Matrix.fiberProposal` is the signed proposal kernel. An empty set of vectors gives the
-  zero proposal, so the resulting `Matrix.fiberChain` stays put.
-* `Matrix.isReversible_fiberChain` gives detailed balance for finite target weights.
-* `Matrix.isIrreducible_fiberChain_iff` identifies irreducibility for positive finite weights
-  with connectivity inside this one fibre. No condition on other fibres is needed.
-* `Matrix.isProbabilityMeasure_and_invariant_fiberChain_iff` identifies the unique invariant
-  probability on a nonempty connected fibre with positive weights of finite total mass.
+* {forward}`Matrix.fiberProposal` is the signed proposal kernel. An empty set of vectors gives the
+  zero proposal, so the resulting {forward}`Matrix.fiberChain` stays put.
+* {forward}`Matrix.isReversible_fiberChain` gives detailed balance for finite target weights.
+* {forward}`Matrix.isIrreducible_fiberChain_iff` identifies irreducibility for positive finite
+  weights with connectivity inside this one fibre. No condition on other fibres is needed.
+* {forward}`Matrix.isProbabilityMeasure_and_invariant_fiberChain_iff` identifies the unique
+  invariant probability on a nonempty connected fibre with positive weights of finite total mass.
 
 ## References
 
-* M. Drton, B. Sturmfels and S. Sullivant, *Lectures on Algebraic Statistics*,
+* M. Drton, B. Sturmfels and S. Sullivant, _Lectures on Algebraic Statistics_,
   Algorithm 1.1.13 and Theorem 1.1.14, for the sampler of Diaconis and Sturmfels.
 -/
 
@@ -44,7 +47,7 @@ namespace Matrix
 variable {κ ι : Type*} [Fintype ι] {A : Matrix κ ι ℤ} {b : κ → ℤ}
   {x y : A.vectorPartitions b} {v : ι → ℤ}
 
-/-- Try to add `v` to a point of the fibre, staying at the current point if the result
+/-- Try to add {lean}`v` to a point of the fibre, staying at the current point if the result
 is outside the fibre. -/
 def fiberStep (A : Matrix κ ι ℤ) {b : κ → ℤ} (x : A.vectorPartitions b) (v : ι → ℤ) :
     A.vectorPartitions b := by
@@ -91,14 +94,14 @@ theorem fiberStep_eq_iff_of_ne (hxy : x ≠ y) :
     exact hex.choose_spec
   · exact (hxy ((fiberStep_eq_self_of_not_exists hex).symm.trans h)).elim
 
-/-- A nontrivial step with displacement `-v` reverses a step with displacement `v`. -/
+/-- A nontrivial step with displacement $`-v` reverses a step with displacement {lean}`v`. -/
 theorem fiberStep_neg_eq_iff_of_ne (hxy : x ≠ y) :
     A.fiberStep x (-v) = y ↔ A.fiberStep y v = x := by
   rw [fiberStep_eq_iff_of_ne hxy, fiberStep_eq_iff_of_ne hxy.symm]
   simp only [Pi.neg_apply, ← sub_eq_add_neg, eq_sub_iff_add_eq]
   exact forall_congr' fun _ => eq_comm
 
-/-- The proposal chooses a vector of `M` and a sign uniformly. The two summands count both
+/-- The proposal chooses a vector of {lean}`M` and a sign uniformly. The two summands count both
 signs even if they propose the same point. The empty proposal has mass zero. -/
 def fiberProposal (A : Matrix κ ι ℤ) (b : κ → ℤ) (M : Finset (ι → ℤ)) :
     Kernel (A.vectorPartitions b) (A.vectorPartitions b) :=
@@ -156,8 +159,8 @@ theorem fiberProposal_apply_singleton_pos_iff (hxy : x ≠ y) :
     fiberStep_neg_eq_iff_of_ne hxy, fiberStep_eq_iff_of_ne hxy,
     fiberStep_eq_iff_of_ne hxy.symm, Set.isMoveStep_iff]
 
-/-- The Metropolis–Hastings chain with proposal `A.fiberProposal b M` and target weights `p`
-relative to counting measure. -/
+/-- The Metropolis–Hastings chain with proposal {lean}`A.fiberProposal b M` and target weights
+{lean}`p` relative to counting measure. -/
 def fiberChain (A : Matrix κ ι ℤ) (b : κ → ℤ) (M : Finset (ι → ℤ))
     (p : A.vectorPartitions b → ℝ≥0∞) :
     Kernel (A.vectorPartitions b) (A.vectorPartitions b) :=
@@ -186,7 +189,7 @@ instance instIsMarkovKernelFiberChain (A : Matrix κ ι ℤ) (b : κ → ℤ) (M
     rw [fiberChain_def]
     exact Kernel.isMarkovKernel_metropolisHastings _ fun _ _ => min_le_left _ _
 
-/-- The off-diagonal transition probability is the proposal mass times `min 1 (p y / p x)`. -/
+/-- The off-diagonal transition probability is the proposal mass times {lean}`min 1 (p y / p x)`. -/
 theorem fiberChain_apply_singleton_of_ne (hxy : x ≠ y) :
     A.fiberChain b M p x {y} = min 1 (p y / p x) * A.fiberProposal b M x {y} := by
   rw [fiberChain_def, Kernel.metropolisHastings_apply_of_not_mem _ _ _
@@ -205,7 +208,7 @@ theorem mul_fiberChain_apply_singleton_of_ne (hxy : x ≠ y) (hx : p x ≠ ∞) 
   · simp [h]
   · rw [mul_min, mul_one, ENNReal.mul_div_cancel h hx]
 
-/-- The chain is reversible for the measure of weights `p`, even if some weights vanish or
+/-- The chain is reversible for the measure of weights {lean}`p`, even if some weights vanish or
 the fibre is infinite. -/
 theorem isReversible_fiberChain (hp : ∀ x, p x ≠ ∞) :
     (A.fiberChain b M p).IsReversible (Measure.count.withDensity p) := by

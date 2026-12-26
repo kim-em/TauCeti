@@ -8,42 +8,49 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.Probability.MDP.PolicyGradient.Softmax
 import Mathlib.Algebra.Order.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The non-uniform Łojasiewicz inequality for softmax policies
 
-The averaged value `θ ↦ V^{π_θ}(μ)` of the softmax policies `π_θ s = softmax (θ s)`
-(`TauCeti.MDP.softmaxPolicy`) of a finite discounted Markov decision process is not concave, but
-its gradient cannot be small far from optimality unless the policy gives small probability to
-the actions of a better decision rule at some state. Precisely, for a deterministic decision
-rule `d : S → A`, playing `d s` at every state `s`, the gap `V^d(ρ) - V^{π_θ}(ρ)` times the least
-probability `min_s π_θ (d s | s)` is at most `√|S| · C` times the Euclidean norm of the gradient
-`∇_θ V^{π_θ}(μ)` (`TauCeti.MDP.softmaxGrad`), where `C` bounds the distribution mismatch
-`d^d_ρ ≤ C d^{π_θ}_μ` between the visitation vectors.
+The averaged value $`\theta \mapsto V^{\pi_{\theta}}(\mu)` of the softmax policies
+$`\pi_{\theta}(s) = \operatorname{softmax}(\theta(s))` ({name}`TauCeti.MDP.softmaxPolicy`) of a
+finite discounted Markov decision process is not concave, but its gradient cannot be small far from
+optimality unless the policy gives small probability to the actions of a better decision rule at
+some state. Precisely, for a deterministic decision rule $`d : S \to A`, playing $`d(s)` at every
+state $`s`, the gap $`V^d(\rho) - V^{\pi_{\theta}}(\rho)` times the least probability
+$`\min_s \pi_{\theta} (d s | s)` is at most $`\sqrt{|}S| \cdot C` times the Euclidean norm of the
+gradient $`\nabla_{\theta} V^{\pi_{\theta}}(\mu)` ({name}`TauCeti.MDP.softmaxGrad`), where $`C`
+bounds the distribution mismatch $`d^d_{\rho} \le C d^{\pi_{\theta}}_{\mu}` between the visitation
+vectors.
 
-The inequality is *non-uniform* because of the factor `min_s π_θ (d s | s)`, which depends on
-`θ` and cannot be dropped. When `π_θ` tends to a deterministic policy that differs from `d` at
-some state, the factor tends to zero, and so does the gradient, since its coordinates
-`d^{π_θ}_μ(s) π_θ(a | s) A^{π_θ}(s, a) / (1 - γ)` vanish at a deterministic policy; if that
-limiting policy is worse than `d`, the gap stays positive. When `d` is optimal, the inequality
-bounds the suboptimality of `π_θ` by the norm of the gradient; this is the key inequality in the
-convergence analysis of softmax policy gradient ascent by Mei, Xiao, Szepesvári and Schuurmans.
+The inequality is _non-uniform_ because of the factor $`\min_s \pi_{\theta} (d s | s)`, which
+depends on $`\theta` and cannot be dropped. When $`\pi_{\theta}` tends to a deterministic policy
+that differs from $`d` at some state, the factor tends to zero, and so does the gradient, since its
+coordinates $`d^{\pi_{\theta}}_{\mu}(s) \pi_{\theta}(a | s) A^{\pi_{\theta}}(s, a) / (1 - \gamma)`
+vanish at a deterministic policy; if that limiting policy is worse than $`d`, the gap stays
+positive. When $`d` is optimal, the inequality bounds the suboptimality of $`\pi_{\theta}` by the
+norm of the gradient; this is the key inequality in the convergence analysis of softmax policy
+gradient ascent by Mei, Xiao, Szepesvári and Schuurmans.
 
-The proof keeps the coordinates `(s, d s)` of the gradient, given by the softmax policy gradient
-theorem (`TauCeti.MDP.softmaxGrad_apply`), applies the Cauchy–Schwarz inequality to them, and
-recognises the gap by the performance difference identity (`TauCeti.MDP.objective_sub_objective`).
+The proof keeps the coordinates $`(s, d(s))` of the gradient, given by the softmax policy gradient
+theorem ({name}`TauCeti.MDP.softmaxGrad_apply`), applies the Cauchy–Schwarz inequality to them, and
+recognises the gap by the performance difference identity
+({name}`TauCeti.MDP.objective_sub_objective`).
 
 ## Main results
 
-* `TauCeti.MDP.inf'_mul_objective_sub_objective_le_sqrt_sum_softmaxGrad_sq`: the
-  **non-uniform Łojasiewicz inequality**
-  `(min_s π_θ (d s | s)) (V^d(ρ) - V^{π_θ}(ρ)) ≤ √|S| · C · ‖∇_θ V^{π_θ}(μ)‖₂`.
+* {forward}`TauCeti.MDP.inf'_mul_objective_sub_objective_le_sqrt_sum_softmaxGrad_sq`: the
+  *non-uniform Łojasiewicz inequality*
+  $`\left(\min_s \pi_{\theta}(d(s) \mid s)\right) \left(V^d(\rho) - V^{\pi_{\theta}}(\rho)\right) \le \sqrt{|S|} \cdot C \cdot \|\nabla_{\theta} V^{\pi_{\theta}}(\mu)\|_2`.
 
 ## References
 
 * J. Mei, C. Xiao, Cs. Szepesvári and D. Schuurmans, *On the global convergence rates of softmax
   policy gradient methods*, ICML 2020, Lemma 8, inequality (258) (stated there for an optimal
-  deterministic `d`).
+  deterministic $`d`).
 -/
 
 public section
@@ -58,9 +65,10 @@ namespace TauCeti.MDP
 variable {S A : Type*} [Fintype S] [DecidableEq S] [Fintype A] [DecidableEq A] {M : MDP S A}
   {γ : ℝ≥0}
 
-/-- The gap from a softmax policy `π_θ` to a deterministic decision rule `d`, times
-`min_s π_θ (d s | s)`, is at most `C` times the sum of the absolute values of the coordinates
-`(s, d s)` of the softmax gradient, when `d^d_ρ ≤ C d^{π_θ}_μ`. -/
+/-- The gap from a softmax policy $`\pi_{\theta}` to a deterministic decision rule {lean}`d`, times
+$`\min_s \pi_{\theta} (d s | s)`, is at most {lean}`C` times the sum of the absolute values of the
+coordinates $`(s, d(s))` of the softmax gradient, when $`d^d_{\rho} \le C d^{\pi_{\theta}}_{\mu}`.
+-/
 private theorem inf'_mul_objective_sub_objective_le_sum_abs_softmaxGrad [Nonempty S]
     (hγ : γ < 1) {μ ρ : S → ℝ} (hμ : 0 ≤ μ) (hρ : 0 ≤ ρ) (θ : S → A → ℝ) (d : S → A) {C : ℝ}
     (hC : ∀ s, M.visitation γ ρ (fun s ↦ Pi.single (d s) 1) s ≤
@@ -105,14 +113,16 @@ private theorem inf'_mul_objective_sub_objective_le_sum_abs_softmaxGrad [Nonempt
         simp only [habs, mul_sum]
         exact sum_congr rfl fun s _ ↦ by ring
 
-/-- **The non-uniform Łojasiewicz inequality** for the softmax parametrization. Let `S` be
-nonempty, `γ < 1`, `μ ≥ 0` and `ρ ≥ 0`, let `d : S → A` be a deterministic decision rule, playing
-`d s` at every state `s`, and let `C` be a real with `d^d_ρ ≤ C d^{π_θ}_μ` coordinatewise. Then
-`(min_s π_θ (d s | s)) (V^d(ρ) - V^{π_θ}(ρ)) ≤ √|S| · C · ‖∇_θ V^{π_θ}(μ)‖₂`, where the
-Euclidean norm of the softmax gradient is written `√(∑ i, (∂V^{π_θ}(μ) / ∂θ i) ^ 2)`.
+/-- *The non-uniform Łojasiewicz inequality* for the softmax parametrization. Let {lean}`S` be
+nonempty, $`\gamma < 1`, $`\mu \ge 0` and $`\rho \ge 0`, let $`d : S \to A` be a deterministic
+decision rule, playing $`d(s)` at every state $`s`, and let {lean}`C` be a real with
+$`d^d_{\rho} \le C d^{\pi_{\theta}}_{\mu}` coordinatewise. Then
+$`\left(\min_s \pi_{\theta}(d(s) \mid s)\right) \left(V^d(\rho) - V^{\pi_{\theta}}(\rho)\right) \le \sqrt{|S|} \cdot C \cdot \|\nabla_{\theta} V^{\pi_{\theta}}(\mu)\|_2`,
+where the Euclidean norm of the softmax gradient is written
+$`\sqrt{\sum_i \left(\partial V^{\pi_{\theta}}(\mu) / \partial \theta(i)\right)^2}`.
 
-When `d^{π_θ}_μ` has full support, the least admissible `C` is the distribution mismatch
-coefficient `max_s d^d_ρ s / d^{π_θ}_μ s`. -/
+When $`d^{\pi_{\theta}}_{\mu}` has full support, the least admissible {lean}`C` is the distribution
+mismatch coefficient $`\max_s d^d_{\rho} s / d^{\pi_{\theta}}_{\mu} s`. -/
 theorem inf'_mul_objective_sub_objective_le_sqrt_sum_softmaxGrad_sq [Nonempty S] (hγ : γ < 1)
     {μ ρ : S → ℝ} (hμ : 0 ≤ μ) (hρ : 0 ≤ ρ) (θ : S → A → ℝ) (d : S → A) {C : ℝ}
     (hC : ∀ s, M.visitation γ ρ (fun s ↦ Pi.single (d s) 1) s ≤

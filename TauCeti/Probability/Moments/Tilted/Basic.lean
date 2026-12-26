@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Probability.Moments.ComplexMGF
 public import Mathlib.Probability.Moments.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating functions of exponentially tilted measures
 
-Tilting a measure `μ` along a real statistic `X` with parameter `t` reweights it by
-`exp (t * X) / mgf X μ t`. Its moment-generating function in the variable `s` is therefore the
-moment-generating function of `μ` shifted by `t` and renormalized:
-`mgf X (μ.tilted (t * X ·)) s = mgf X μ (t + s) / mgf X μ t`. When `exp (t * X)` is
-`μ`-integrable, its exponential-integrability domain is the domain of `μ` translated by `-t`, and
-its cumulant-generating function is `s ↦ cgf X μ (t + s) - cgf X μ t` there.
+Tilting a measure $`\mu` along a real statistic $`X` with parameter $`t` reweights it by
+$`\exp(t \cdot X) / \operatorname{mgf}(X, \mu, t)`. Its moment-generating function in the variable
+$`s` is therefore the moment-generating function of $`\mu` shifted by $`t` and renormalized:
+{forward_lean (ns := ProbabilityTheory)}`mgf X (μ.tilted (t * X ·)) s = mgf X μ (t + s) / mgf X μ t`.
+When $`\exp (t \cdot X)` is $`\mu`-integrable, its exponential-integrability domain is the domain of
+$`\mu` translated by $`-t`, and its cumulant-generating function is
+{forward_lean (ns := ProbabilityTheory)}`fun s ↦ cgf X μ (t + s) - cgf X μ t` there.
 
-Mathlib's `ProbabilityTheory.integral_tilted_mul_self` and
-`ProbabilityTheory.variance_tilted_mul` give the first two derivatives of the cumulant-generating
-function; the results here describe the whole transform.
+Mathlib's {name}`ProbabilityTheory.integral_tilted_mul_self` and
+{name}`ProbabilityTheory.variance_tilted_mul` give the first two derivatives of the
+cumulant-generating function; the results here describe the whole transform.
 
 ## Main results
 
-* `TauCeti.mgf_tilted_mul`: the shifted and renormalized moment-generating function;
-* `TauCeti.integrableExpSet_tilted_mul`: the translated exponential-integrability domain;
-* `TauCeti.cgf_tilted_mul`: the shifted and recentred cumulant-generating function;
-* `TauCeti.complexMGF_tilted_mul`: the shifted and renormalized complex moment-generating
-  function, and `MeasureTheory.Measure.charFun_tilted_mul`: the characteristic function
-  `t ↦ complexMGF id P (s + t * I) / mgf id P s` of a tilted law on `ℝ`.
+* {forward}`TauCeti.mgf_tilted_mul`: the shifted and renormalized moment-generating function;
+* {forward}`TauCeti.integrableExpSet_tilted_mul`: the translated exponential-integrability domain;
+* {forward}`TauCeti.cgf_tilted_mul`: the shifted and recentred cumulant-generating function;
+* {forward}`TauCeti.complexMGF_tilted_mul`: the shifted and renormalized complex moment-generating
+  function, and {forward}`MeasureTheory.Measure.charFun_tilted_mul`: the characteristic function
+  $`t \mapsto \operatorname{complexMGF}(\operatorname{id}, P, s + t \cdot I) / \operatorname{mgf}(\operatorname{id}, P, s)`
+  of a tilted law on $`\mathbb{R}`.
 -/
 
 public section
@@ -40,24 +45,24 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X : Ω → ℝ} {t s : ℝ}
 
-/-- **The moment-generating function of an exponential tilt.** No integrability hypothesis is
-needed: when `exp (t * X)` is not integrable both sides vanish. -/
+/-- *The moment-generating function of an exponential tilt.* No integrability hypothesis is
+needed: when $`\exp (t \cdot X)` is not integrable both sides vanish. -/
 theorem mgf_tilted_mul (X : Ω → ℝ) (μ : Measure Ω) (t s : ℝ) :
     mgf X (μ.tilted (t * X ·)) s = mgf X μ (t + s) / mgf X μ t := by
   simp [mgf, integral_tilted_mul_eq_mgf, div_mul_eq_mul_div, ← exp_add, ← add_mul, integral_div]
 
-/-- When `exp (t * X)` is `μ`-integrable, the exponential-integrability domain of the tilt
-`μ.tilted (t * X ·)` is that of `μ` translated by `-t`. Without this hypothesis the tilt is the
-zero measure, whose domain is all of `ℝ`. -/
+/-- When $`\exp (t \cdot X)` is {lean}`μ`-integrable, the exponential-integrability domain of the
+tilt {lean}`μ.tilted (t * X ·)` is that of {lean}`μ` translated by $`-t`. Without this hypothesis
+the tilt is the zero measure, whose domain is all of $`\mathbb{R}`. -/
 theorem integrableExpSet_tilted_mul (ht : Integrable (fun ω ↦ exp (t * X ω)) μ) :
     integrableExpSet X (μ.tilted (t * X ·)) = (t + ·) ⁻¹' integrableExpSet X μ := by
   ext s
   simp only [integrableExpSet, Set.mem_ofPred_eq, Set.mem_preimage,
     integrable_tilted_iff ht, smul_eq_mul, ← exp_add, ← add_mul]
 
-/-- **The cumulant-generating function of an exponential tilt.** When the exponential moments at
-`t` and `t + s` are both finite, tilting by `t` shifts the cumulant-generating function by `t` and
-recentres it at zero. For the zero measure both sides vanish. -/
+/-- *The cumulant-generating function of an exponential tilt.* When the exponential moments at
+{lean}`t` and $`t + s` are both finite, tilting by {lean}`t` shifts the cumulant-generating function
+by {lean}`t` and recentres it at zero. For the zero measure both sides vanish. -/
 theorem cgf_tilted_mul (ht : Integrable (fun ω ↦ exp (t * X ω)) μ)
     (hts : Integrable (fun ω ↦ exp ((t + s) * X ω)) μ) :
     cgf X (μ.tilted (t * X ·)) s = cgf X μ (t + s) - cgf X μ t := by
@@ -65,8 +70,8 @@ theorem cgf_tilted_mul (ht : Integrable (fun ω ↦ exp (t * X ω)) μ)
   · simp
   rw [cgf, mgf_tilted_mul, log_div (mgf_pos' hμ hts).ne' (mgf_pos' hμ ht).ne', cgf, cgf]
 
-/-- **The complex moment-generating function of an exponential tilt.** No integrability
-hypothesis is needed: when `exp (t * X)` is not integrable both sides vanish. -/
+/-- *The complex moment-generating function of an exponential tilt.* No integrability
+hypothesis is needed: when $`\exp (t \cdot X)` is not integrable both sides vanish. -/
 theorem complexMGF_tilted_mul (X : Ω → ℝ) (μ : Measure Ω) (t : ℝ) (z : ℂ) :
     complexMGF X (μ.tilted (t * X ·)) z = complexMGF X μ (t + z) / mgf X μ t := by
   simp only [complexMGF, integral_tilted_mul_eq_mgf, Complex.real_smul, Complex.ofReal_div,
@@ -77,9 +82,9 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- **The characteristic function of an exponential tilt** of a measure on `ℝ`:
-`charFun (P.tilted (s * ·)) t = complexMGF id P (s + t * I) / mgf id P s`. No integrability
-hypothesis is needed: when `exp (s * x)` is not integrable both sides vanish. -/
+/-- *The characteristic function of an exponential tilt* of a measure on $`\mathbb{R}`:
+{lean}`charFun (P.tilted (s * ·)) t = complexMGF id P (s + t * Complex.I) / mgf id P s`. No
+integrability hypothesis is needed: when $`\exp (s \cdot x)` is not integrable both sides vanish. -/
 theorem charFun_tilted_mul (P : Measure ℝ) (s t : ℝ) :
     charFun (P.tilted (s * ·)) t = complexMGF id P (s + t * Complex.I) / mgf id P s := by
   simpa only [complexMGF_id_mul_I, id_eq] using

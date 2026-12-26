@@ -9,48 +9,52 @@ public import TauCeti.Probability.Martingale.OnCover
 public import TauCeti.Probability.Martingale.TypeCotype
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.OnCover.SimpleApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale type and cotype on general filtrations
 
-The predicates `TauCeti.MartingaleTypeBound` and `TauCeti.MartingaleCotypeBound` test only
-martingales on finite probability spaces. This file shows that the same constants work for every
-martingale on a cover (`TauCeti.MartingaleOnCover`) indexed by `ℕ` whose levels up to the
-horizon lie in `Lʳ`, on any measure space whose initial filtration level is σ-finite, for inner
-and outer exponents at least `1`. The measure may be infinite and the terminal value need not be
-integrable. Conversely, a bound for all such martingales restricts to the finite tests, so the
-best constants of the two formulations agree.
+The predicates {name}`TauCeti.MartingaleTypeBound` and {name}`TauCeti.MartingaleCotypeBound` test
+only martingales on finite probability spaces. This file shows that the same constants work for
+every martingale on a cover ({name}`TauCeti.MartingaleOnCover`) indexed by $`\mathbb{N}` whose
+levels up to the horizon lie in $`L^r`, on any measure space whose initial filtration level is
+σ-finite, for inner and outer exponents at least $`1`. The measure may be infinite and the terminal
+value need not be integrable. Conversely, a bound for all such martingales restricts to the finite
+tests, so the best constants of the two formulations agree.
 
 The proof has two steps.
 
-* A martingale for a finite nonzero measure whose levels up to time `n` take finitely many values
-  factors, up to time `n`, through a measurable map onto `Fin N`. The values of the levels up to
-  time `n` determine the point of `Fin N`, the pushed-forward filtration makes the factored
-  process a martingale (`MeasureTheory.Martingale.map`), and normalizing the image measure gives
-  a finite probability space on which the test applies
-  (`MeasureTheory.Martingale.exists_fin_probability_factor_of_finite_range`). The `Lʳ` norms
+* A martingale for a finite nonzero measure whose levels up to time $`n` take finitely many values
+  factors, up to time $`n`, through a measurable map onto {forward_lean}`Fin N`. The values of the
+  levels up to time $`n` determine the point of {forward_lean}`Fin N`, the pushed-forward filtration
+  makes the factored process a martingale ({name}`MeasureTheory.Martingale.map`), and normalizing
+  the image measure gives a finite probability space on which the test applies
+  ({name}`MeasureTheory.Martingale.exists_fin_probability_factor_of_finite_range`). The $`L^r` norms
   change by the same constant factor on both sides.
-* A martingale on a cover with `Lʳ` levels is approximated within `δ` in `Lʳ` up to time `n` by a
-  finitely-valued martingale for the measure restricted to a set of finite measure
-  (`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt`). By Minkowski's inequality
-  for the jump norm (`TauCeti.jumpNorm_add_le`), the jump norms of the two processes differ by at
-  most `(2n + 1) δ` in `Lʳ`. Letting `δ → 0` gives the bound.
+* A martingale on a cover with $`L^r` levels is approximated within $`\delta` in $`L^r` up to time
+  $`n` by a finitely-valued martingale for the measure restricted to a set of finite measure
+  ({name}`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt`). By Minkowski's
+  inequality for the jump norm ({name}`TauCeti.jumpNorm_add_le`), the jump norms of the two
+  processes differ by at most $`(2n + 1) \delta` in $`L^r`. Letting $`\delta \to 0` gives the bound.
 
 ## Main results
 
-* `TauCeti.MartingaleTypeBound.eLpNorm_le_of_martingaleOnCover`,
-  `TauCeti.MartingaleCotypeBound.eLpNorm_jumpNorm_le_of_martingaleOnCover`: a type or cotype
-  bound tested on finite probability spaces holds with the same constant for martingales on a
-  cover with `Lʳ` levels.
-* `TauCeti.martingaleTypeBound_iff_forall_martingaleOnCover`,
-  `TauCeti.martingaleCotypeBound_iff_forall_martingaleOnCover`: the finite tests and the general
-  martingales on a cover have the same admissible constants.
-* `TauCeti.martingaleTypeBound_iff_fin`, `TauCeti.martingaleCotypeBound_iff_fin`: it suffices to
-  test on the finite probability spaces `Fin N` with their discrete σ-algebra.
+* {forward}`TauCeti.MartingaleTypeBound.eLpNorm_le_of_martingaleOnCover`,
+  {forward}`TauCeti.MartingaleCotypeBound.eLpNorm_jumpNorm_le_of_martingaleOnCover`: a type or
+  cotype bound tested on finite probability spaces holds with the same constant for martingales on a
+  cover with $`L^r` levels.
+* {forward}`TauCeti.martingaleTypeBound_iff_forall_martingaleOnCover`,
+  {forward}`TauCeti.martingaleCotypeBound_iff_forall_martingaleOnCover`: the finite tests and the
+  general martingales on a cover have the same admissible constants.
+* {forward}`TauCeti.martingaleTypeBound_iff_fin`, {forward}`TauCeti.martingaleCotypeBound_iff_fin`:
+  it suffices to test on the finite probability spaces {forward_lean}`Fin N` with their discrete
+  σ-algebra.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.5, pp. 238–244, and Section 3.6, pp. 244–249.
 -/
 
@@ -70,10 +74,10 @@ section FiniteRange
 
 variable {G : Filtration ℕ m} {g : ℕ → Ω → X}
 
-/-- A finitely-valued martingale `g` for a finite nonzero measure is, up to time `n`, a martingale
-`f` on a finite probability space whose terminal value and jump norm have the `Lᵖ` norms of those
-of `g` times a common nonzero finite factor. So `f` satisfies each of the two inequalities of a type
-or cotype bound if and only if `g` does. -/
+/-- A finitely-valued martingale {lean}`g` for a finite nonzero measure is, up to time {lean}`n`, a
+martingale $`f` on a finite probability space whose terminal value and jump norm have the $`L^p`
+norms of those of {lean}`g` times a common nonzero finite factor. So $`f` satisfies each of the two
+inequalities of a type or cotype bound if and only if {lean}`g` does. -/
 private theorem exists_fin_test [IsFiniteMeasure μ] (hμ : μ ≠ 0) (hg : Martingale g G μ) {n : ℕ}
     (hfin : ∀ j ≤ n, (range (g j)).Finite) (s : ℝ) (p : ℝ≥0∞) :
     ∃ (N : ℕ) (ν : Measure (Fin N)) (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N)))
@@ -115,8 +119,8 @@ private theorem MartingaleCotypeBound.eLpNorm_jumpNorm_le_of_finite_range {q r :
 
 end FiniteRange
 
-/-- A martingale type bound only needs to be tested on the finite probability spaces `Fin N` with
-their discrete σ-algebra. -/
+/-- A martingale type bound only needs to be tested on the finite probability spaces
+{forward_lean}`Fin N` with their discrete σ-algebra. -/
 theorem martingaleTypeBound_iff_fin {t r : ℝ} {C : ℝ≥0} : MartingaleTypeBound X t r C ↔
     ∀ (N : ℕ) (ν : Measure (Fin N)) [IsProbabilityMeasure ν]
       (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N))) (f : ℕ → Fin N → X),
@@ -128,8 +132,8 @@ theorem martingaleTypeBound_iff_fin {t r : ℝ} {C : ℝ≥0} : MartingaleTypeBo
     (fun j _ ↦ Set.finite_range (g j)) t (.ofReal r)
   exact ((hfg C).1).1 (h N ν' F' f hf n)
 
-/-- A martingale cotype bound only needs to be tested on the finite probability spaces `Fin N`
-with their discrete σ-algebra. -/
+/-- A martingale cotype bound only needs to be tested on the finite probability spaces
+{forward_lean}`Fin N` with their discrete σ-algebra. -/
 theorem martingaleCotypeBound_iff_fin {q r : ℝ} {C : ℝ≥0} : MartingaleCotypeBound X q r C ↔
     ∀ (N : ℕ) (ν : Measure (Fin N)) [IsProbabilityMeasure ν]
       (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N))) (f : ℕ → Fin N → X),
@@ -144,10 +148,11 @@ theorem martingaleCotypeBound_iff_fin {q r : ℝ} {C : ℝ≥0} : MartingaleCoty
 variable {ℱ : Filtration ℕ m} [SigmaFinite (μ.trim (ℱ.le 0))] {f : ℕ → Ω → X} {n : ℕ} {r : ℝ}
   {C : ℝ≥0}
 
-/-- A martingale on a cover with `Lʳ` levels, `r ≥ 1`, is approximated within `δ` in `Lʳ` up to
-time `n` by a finitely-valued martingale `g` for `μ` restricted to a set `A` of finite measure.
-Since `g` vanishes off `A`, its terminal value and its jump norm with exponent `s > 0` have the
-same `Lʳ` norms for `μ.restrict A` as for `μ`. -/
+/-- A martingale on a cover with $`L^r` levels, $`r \ge 1`, is approximated within {lean}`δ` in
+$`L^r` up to time {lean}`n` by a finitely-valued martingale $`g` for {lean}`μ` restricted to a set
+$`A` of finite measure. Since $`g` vanishes off $`A`, its terminal value and its jump norm with
+exponent $`s > 0` have the same $`L^r` norms for {name}`MeasureTheory.Measure.restrict` of μ to $`A`
+as for {lean}`μ`. -/
 private theorem MartingaleOnCover.exists_finite_range_approx (hf : MartingaleOnCover f ℱ μ)
     (hr : 1 ≤ r) (hL : ∀ j ≤ n, MemLp (f j) (.ofReal r) μ) {δ : ℝ≥0∞} (hδ : δ ≠ 0) {s : ℝ}
     (hs : 0 < s) :
@@ -173,10 +178,10 @@ private theorem MartingaleOnCover.exists_finite_range_approx (hf : MartingaleOnC
   · exact not_not.1 fun hωA ↦ hω ((hgfin n).2 ω hωA)
   · exact not_not.1 fun hωA ↦ hω (hg0 hωA)
 
-/-- **Martingale type on general filtrations.** A martingale type bound with inner exponent
-`t ≥ 1`, outer exponent `r ≥ 1` and constant `C`, tested on finite probability spaces, holds for
-every martingale on a cover whose levels up to time `n` lie in `Lʳ`, on a filtration whose initial
-level is σ-finite. -/
+/-- *Martingale type on general filtrations.* A martingale type bound with inner exponent
+$`t \ge 1`, outer exponent $`r \ge 1` and constant {lean}`C`, tested on finite probability spaces,
+holds for every martingale on a cover whose levels up to time {lean}`n` lie in $`L^r`, on a
+filtration whose initial level is σ-finite. -/
 theorem MartingaleTypeBound.eLpNorm_le_of_martingaleOnCover {t : ℝ}
     (h : MartingaleTypeBound X t r C) (ht : 1 ≤ t) (hr : 1 ≤ r) (hf : MartingaleOnCover f ℱ μ)
     (hL : ∀ j ≤ n, MemLp (f j) (.ofReal r) μ) :
@@ -208,10 +213,10 @@ theorem MartingaleTypeBound.eLpNorm_le_of_martingaleOnCover {t : ℝ}
         rw [mul_comm]
         exact hδε.le
 
-/-- **Martingale cotype on general filtrations.** A martingale cotype bound with inner exponent
-`q ≥ 1`, outer exponent `r ≥ 1` and constant `C`, tested on finite probability spaces, holds for
-every martingale on a cover whose levels up to time `n` lie in `Lʳ`, on a filtration whose initial
-level is σ-finite. -/
+/-- *Martingale cotype on general filtrations.* A martingale cotype bound with inner exponent
+$`q \ge 1`, outer exponent $`r \ge 1` and constant {lean}`C`, tested on finite probability spaces,
+holds for every martingale on a cover whose levels up to time {lean}`n` lie in $`L^r`, on a
+filtration whose initial level is σ-finite. -/
 theorem MartingaleCotypeBound.eLpNorm_jumpNorm_le_of_martingaleOnCover {q : ℝ}
     (h : MartingaleCotypeBound X q r C) (hq : 1 ≤ q) (hr : 1 ≤ r) (hf : MartingaleOnCover f ℱ μ)
     (hL : ∀ j ≤ n, MemLp (f j) (.ofReal r) μ) :
@@ -246,7 +251,7 @@ theorem MartingaleCotypeBound.eLpNorm_jumpNorm_le_of_martingaleOnCover {q : ℝ}
         exact hδε.le
 
 /-- A martingale on a finite probability space, lifted to any universe, is a martingale on a
-cover with levels in every `Lʳ`, and the lift preserves the `Lʳ` norms of each level and of each
+cover with levels in every $`L^r`, and the lift preserves the $`L^r` norms of each level and of each
 jump norm. This lets a bound for martingales on a cover restrict to the finite tests. -/
 private theorem exists_martingaleOnCover_ulift {S : Type} [Finite S] [a : MeasurableSpace S]
     {ν : Measure S} [IsFiniteMeasure ν] {F : Filtration ℕ a} {f : ℕ → S → X}
@@ -283,9 +288,9 @@ private theorem exists_martingaleOnCover_ulift {S : Type} [Finite S] [a : Measur
   · rw [eLpNorm_map_measure (aemeasurable_jumpNorm (fun j _ ↦ hfm j) s).aestronglyMeasurable
       measurable_up.aemeasurable, jumpNorm_comp, Function.comp_assoc, hdu, Function.comp_id]
 
-/-- The admissible constants of a martingale type bound with inner exponent `t ≥ 1` and outer
-exponent `r ≥ 1` are the same on finite probability spaces as for all martingales on a cover with
-`Lʳ` levels, on filtrations whose initial level is σ-finite. -/
+/-- The admissible constants of a martingale type bound with inner exponent $`t \ge 1` and outer
+exponent $`r \ge 1` are the same on finite probability spaces as for all martingales on a cover with
+$`L^r` levels, on filtrations whose initial level is σ-finite. -/
 theorem martingaleTypeBound_iff_forall_martingaleOnCover {t : ℝ} (ht : 1 ≤ t) (hr : 1 ≤ r) :
     MartingaleTypeBound X t r C ↔
       ∀ (S : Type u) [m : MeasurableSpace S] (μ : Measure S) (ℱ : Filtration ℕ m)
@@ -297,9 +302,9 @@ theorem martingaleTypeBound_iff_forall_martingaleOnCover {t : ℝ} (ht : 1 ≤ t
   obtain ⟨F', hf', hL, hX, hJ⟩ := exists_martingaleOnCover_ulift.{u} hf r
   simpa only [hX, hJ] using H _ _ F' _ hf' n fun j _ ↦ hL j
 
-/-- The admissible constants of a martingale cotype bound with inner exponent `q ≥ 1` and outer
-exponent `r ≥ 1` are the same on finite probability spaces as for all martingales on a cover with
-`Lʳ` levels, on filtrations whose initial level is σ-finite. -/
+/-- The admissible constants of a martingale cotype bound with inner exponent $`q \ge 1` and outer
+exponent $`r \ge 1` are the same on finite probability spaces as for all martingales on a cover with
+$`L^r` levels, on filtrations whose initial level is σ-finite. -/
 theorem martingaleCotypeBound_iff_forall_martingaleOnCover {q : ℝ} (hq : 1 ≤ q) (hr : 1 ≤ r) :
     MartingaleCotypeBound X q r C ↔
       ∀ (S : Type u) [m : MeasurableSpace S] (μ : Measure S) (ℱ : Filtration ℕ m)

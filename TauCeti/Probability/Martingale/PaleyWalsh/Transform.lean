@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 public import TauCeti.Probability.Martingale.Transform.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar transforms of Paley–Walsh paths
 

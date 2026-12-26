@@ -8,34 +8,37 @@ module
 public import TauCeti.Analysis.Calculus.Taylor.Basic
 public import TauCeti.MeasureTheory.Integral.Pi
 public import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lindeberg replacement
 
 Finite-dimensional Lindeberg replacement: swapping the independent coordinates of a product of
-probability measures on `ℝ` one at a time, for a test function that is `C^(r+1)` in each
-coordinate, when the first `r` moments agree. The one-variable replacement bound also holds for
+probability measures on $`\mathbb{R}` one at a time, for a test function that is $`C^{r+1}` in each
+coordinate, when the first $`r` moments agree. The one-variable replacement bound also holds for
 finite measures.
 
 ## Main results
 
-* `TauCeti.abs_sub_taylorWithinEval_le`: if `g` is `C^(r+1)` and its `(r+1)`st derivative is
-  bounded by `M`, then `g x` differs from its degree-`r` Taylor evaluation by at most
-  `M * |x| ^ (r + 1) / (r + 1)!`.
-* `TauCeti.Probability.abs_integral_sub_integral_le`: the one-variable replacement bound.
-* `TauCeti.Probability.abs_integral_prod_sub_integral_prod_le`: the one-coordinate replacement
-  bound with an arbitrary background measure.
-* `TauCeti.Probability.abs_integral_pi_sub_integral_pi_le`: the replacement inequality for product
-  measures on a finite product of copies of `ℝ`, assuming integrability under the hybrid
-  product measures.
-* `TauCeti.Probability.abs_integral_pi_sub_integral_pi_le_of_bounded`: the bounded-continuous
-  specialization.
+* {name}`TauCeti.abs_sub_taylorWithinEval_le`: if $`g` is $`C^{r+1}` and its $`(r+1)`st derivative
+  is bounded by $`M`, then $`g(x)` differs from its degree-$`r` Taylor evaluation by at most
+  $`M \cdot |x|^{r + 1} / (r + 1)!`.
+* {forward}`TauCeti.Probability.abs_integral_sub_integral_le`: the one-variable replacement bound.
+* {forward}`TauCeti.Probability.abs_integral_prod_sub_integral_prod_le`: the one-coordinate
+  replacement bound with an arbitrary background measure.
+* {forward}`TauCeti.Probability.abs_integral_pi_sub_integral_pi_le`: the replacement inequality for
+  product measures on a finite product of copies of $`\mathbb{R}`, assuming integrability under the
+  hybrid product measures.
+* {forward}`TauCeti.Probability.abs_integral_pi_sub_integral_pi_le_of_bounded`: the
+  bounded-continuous specialization.
 
 ## References
 
 * J. W. Lindeberg, “Eine neue Herleitung des Exponentialgesetzes in der
-  Wahrscheinlichkeitsrechnung,” *Mathematische Zeitschrift* 15 (1922), 211–225.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, American
+  Wahrscheinlichkeitsrechnung,” _Mathematische Zeitschrift_ 15 (1922), 211–225.
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, American
   Mathematical Society, 2012, §2.2.
 -/
 
@@ -47,9 +50,9 @@ namespace TauCeti.Probability
 
 open MeasureTheory
 
-/-- Two finite measures on `ℝ` with the same moments up to order `r` and a finite absolute
-moment of order `r + 1` give expectations of a `C^(r+1)` function that differ by at most the
-`(r+1)`st derivative bound times the two absolute moments over `(r+1)!`. -/
+/-- Two finite measures on $`\mathbb{R}` with the same moments up to order {lean}`r` and a finite
+absolute moment of order $`r + 1` give expectations of a $`C^{r+1}` function that differ by at most
+the $`(r+1)`st derivative bound times the two absolute moments over $`(r+1)!`. -/
 theorem abs_integral_sub_integral_le {μ ν : Measure ℝ} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] {g : ℝ → ℝ} {r : ℕ} (hg : ContDiff ℝ (r + 1) g) {M : ℝ}
     (hM : ∀ t, |iteratedDeriv (r + 1) g t| ≤ M)
@@ -148,12 +151,13 @@ theorem abs_integral_prod_sub_integral_prod_le {μ ν : Measure ℝ}
   simpa only [probReal_univ, mul_one, Function.comp_apply] using
     norm_integral_prod_sub_integral_prod_le_of_ae hμg.swap hνg.swap hslice
 
-/-- **Lindeberg replacement.** Let `μ i` and `ν i` be probability measures on `ℝ` with finite
-absolute moments of order `r + 1` and the same moments up to order `r`. If `f` is integrable under
-every hybrid product measure that chooses each coordinate from either `μ` or `ν`, and is
-`C^(r+1)` in each coordinate with `(r+1)`st derivative in coordinate `i` bounded by `M i`, then
-replacing `Measure.pi μ` by `Measure.pi ν` changes the expectation of `f` by at most
-`∑ i, M i / (r + 1)! * (∫ |t| ^ (r + 1) ∂μ i + ∫ |t| ^ (r + 1) ∂ν i)`.
+/-- *Lindeberg replacement.* Let $`\mu i` and $`\nu i` be probability measures on $`\mathbb{R}` with
+finite absolute moments of order $`r + 1` and the same moments up to order {lean}`r`. If {lean}`f`
+is integrable under every hybrid product measure that chooses each coordinate from either {lean}`μ`
+or {lean}`ν`, and is $`C^{r+1}` in each coordinate with $`(r+1)`st derivative in coordinate $`i`
+bounded by $`M(i)`, then replacing {name}`MeasureTheory.Measure.pi` of {lean}`μ` by
+{name}`MeasureTheory.Measure.pi` of {lean}`ν` changes the expectation of {lean}`f` by at most
+{lean}`∑ i, M i / (r + 1)! * (∫ t, |t| ^ (r + 1) ∂μ i + ∫ t, |t| ^ (r + 1) ∂ν i)`.
 
 This is the finite-dimensional Lindeberg swapping argument; see the references above. -/
 theorem abs_integral_pi_sub_integral_pi_le {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -178,7 +182,7 @@ theorem abs_integral_pi_sub_integral_pi_le {ι : Type*} [Fintype ι] [DecidableE
     abs_integral_sub_integral_le (hsm w i) (hM w i) (hμ i) (hν i) (hmom i)
 
 /-- The Lindeberg replacement inequality for bounded continuous test functions. Boundedness and
-continuity imply the integrability hypothesis of `abs_integral_pi_sub_integral_pi_le`. -/
+continuity imply the integrability hypothesis of {name}`abs_integral_pi_sub_integral_pi_le`. -/
 theorem abs_integral_pi_sub_integral_pi_le_of_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
     {r : ℕ} (μ ν : ι → Measure ℝ)
     [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)]

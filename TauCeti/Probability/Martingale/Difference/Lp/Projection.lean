@@ -14,49 +14,54 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.SequenceValued
 import TauCeti.Probability.Martingale.Difference.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conditional difference projection on `Lʳ(ℓˢ(E))`
+# The conditional difference projection on $`L^r(\mathcal{l}^s(E))`
 
-Let `ℱ` be a filtration indexed by `ℕ` such that the restriction of `μ` to each `ℱ j` is
-σ-finite, and write `Eⱼ` for the relative conditional expectation with respect to `ℱ j`
-(`TauCeti.IsRelativeCondExp`). For a Banach space `E` and finite exponents `1 ≤ s < ∞` and
-`1 ≤ r < ∞`, the coordinatewise conditional differences
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{N}` such that the restriction of $`\mu` to
+each $`\mathcal{F} j` is σ-finite, and write $`E_j` for the relative conditional expectation with
+respect to $`\mathcal{F} j` ({name}`TauCeti.IsRelativeCondExp`). For a Banach space $`E` and finite
+exponents $`1 \le s < \infty` and $`1 \le r < \infty`, the coordinatewise conditional differences
 
-`(u₀, u₁, u₂, …) ↦ (E₀ u₀, (E₁ - E₀) u₁, (E₂ - E₁) u₂, …)`
+$`(u_0, u_1, u_2, \ldots) \mapsto (E_0 u_0, (E_1 - E_0) u_1, (E_2 - E_1) u_2, \ldots)`
 
-define a bounded linear projection `P` of the Bochner space `Lʳ(μ; ℓˢ(E))` whenever `s ≤ r` or
-`1 < r`. For `s ≤ r` its norm is at most `2 (r / s) ^ (1 / s)`
-(`TauCeti.exists_conditionalDifference_projection`), by the mixed-norm estimate
-`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp`. For `1 < r ≤ s` its norm is at
-most `2 (r' / s') ^ (1 / s')`, with `r'` and `s'` the conjugate exponents
-(`TauCeti.exists_conditionalDifference_projection_of_le_exponent`), by the dual estimate
-`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent`. In both ranges
-`P` is idempotent by the tower property: each coordinate of `P u` is already a conditional
-difference, which `P` leaves unchanged. The measure may be infinite, and the coordinates of an
-element of `Lʳ(μ; ℓˢ(E))` need not be integrable.
+define a bounded linear projection $`P` of the Bochner space $`L^r(\mu; \ell^s(E))` whenever
+$`s \le r` or $`1 < r`. For $`s \le r` its norm is at most $`2 (r / s)^{1 / s}`
+({forward}`TauCeti.exists_conditionalDifference_projection`), by the mixed-norm estimate
+{name}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp`. For $`1 < r \le s` its norm
+is at most $`2 (r' / s')^{1 / s'}`, with $`r'` and $`s'` the conjugate exponents
+({forward}`TauCeti.exists_conditionalDifference_projection_of_le_exponent`), by the dual estimate
+{name}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent`. In both
+ranges $`P` is idempotent by the tower property: each coordinate of $`P u` is already a conditional
+difference, which $`P` leaves unchanged. The measure may be infinite, and the coordinates of an
+element of $`L^r(\mu; \ell^s(E))` need not be integrable.
 
-Up to null sets, the coordinates of each output `P u` are the differences of the partial sums
-`j ↦ E₀ u₀ + ∑ₖ₌₁ʲ (Eₖ - Eₖ₋₁) uₖ`, with the initial value in coordinate zero. These partial
-sums need not be integrable, so they form a martingale only in the relative sense of
-`TauCeti.MartingaleOnCover`, after choosing adapted representatives. Bounds for the difference
-sequences of martingales on a cover thus pass through `P` to arbitrary inputs of
-`Lʳ(μ; ℓˢ(E))`, at the cost of the norm of `P`; martingale type and cotype inequalities transfer
-in this way only in a form that holds for that class. This is how the projection enters the
-comparison of martingale type and cotype at different exponents and under duality.
+Up to null sets, the coordinates of each output $`P u` are the differences of the partial sums
+$`j \mapsto E_0 u_0 + \sum_{k=1}^{j} (E_k - E_{k-1}) u_k`, with the initial value in coordinate
+zero. These partial sums need not be integrable, so they form a martingale only in the relative
+sense of {name (scope := "TauCeti.Probability.Martingale.OnCover")}`TauCeti.MartingaleOnCover`,
+after choosing adapted representatives. Bounds for the difference sequences of martingales on a
+cover thus pass through $`P` to arbitrary inputs of $`L^r(\mu; \ell^s(E))`, at the cost of the norm
+of $`P`; martingale type and cotype inequalities transfer in this way only in a form that holds for
+that class. This is how the projection enters the comparison of martingale type and cotype at
+different exponents and under duality.
 
 ## Main results
 
-* `TauCeti.exists_conditionalDifference_projection`: for `1 ≤ s ≤ r < ∞`, a continuous linear
-  idempotent `P` on `Lʳ(μ; ℓˢ(E))` of norm at most `2 (r / s) ^ (1 / s)`, whose coordinate zero
-  is a relative conditional expectation of coordinate zero of the input on `ℱ 0`, and whose
-  coordinate `j + 1` is `(Eⱼ₊₁ - Eⱼ)` applied to coordinate `j + 1` of the input.
-* `TauCeti.exists_conditionalDifference_projection_of_le_exponent`: the same projection for
-  `1 < r ≤ s < ∞`, of norm at most `2 (r' / s') ^ (1 / s')`.
+* {forward}`TauCeti.exists_conditionalDifference_projection`: for $`1 \le s \le r < \infty`, a
+  continuous linear idempotent $`P` on $`L^r(\mu; \ell^s(E))` of norm at most $`2 (r / s)^{1 / s}`,
+  whose coordinate zero is a relative conditional expectation of coordinate zero of the input on
+  $`\mathcal{F} 0`, and whose coordinate $`j + 1` is $`(E_{j+1} - E_j)` applied to coordinate
+  $`j + 1` of the input.
+* {forward}`TauCeti.exists_conditionalDifference_projection_of_le_exponent`: the same projection for
+  $`1 < r \le s < \infty`, of norm at most $`2 (r' / s')^{1 / s'}`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5, pp. 238–244 (martingale type and cotype).
 -/
 
@@ -75,8 +80,8 @@ variable {Ω E : Type*} {m₀ : MeasurableSpace Ω} {ℱ : Filtration ℕ m₀} 
 /-! ### A choice of relative conditional expectations -/
 
 variable (ℱ μ) in
-/-- A relative conditional expectation of `f` with respect to `ℱ i`, chosen when `f` is
-σ-integrable with respect to `ℱ i`, and `0` otherwise. -/
+/-- A relative conditional expectation of {lean}`f` with respect to {lean}`ℱ i`, chosen when
+{lean}`f` is σ-integrable with respect to {lean}`ℱ i`, and $`0` otherwise. -/
 private def relCondExp (i : ℕ) (f : Ω → E) : Ω → E := by
   classical
   exact if h : SigmaIntegrable (ℱ i) f μ then (h.exists_isRelativeCondExp (ℱ.le i)).choose
@@ -103,8 +108,8 @@ private theorem aestronglyMeasurable_relCondExp (i : ℕ) (f : Ω → E) :
 variable {s r : ℝ≥0∞}
 
 variable (ℱ μ) in
-/-- The conditional differences `E₀ u₀, (E₁ - E₀) u₁, (E₂ - E₁) u₂, …` of the coordinates of a
-function `u` with values in `ℓˢ(E)`. -/
+/-- The conditional differences $`E_0 u_0, (E_1 - E_0) u_1, (E_2 - E_1) u_2, \ldots` of the
+coordinates of a function {lean}`u` with values in $`\mathcal{l}^s(E)`. -/
 private def condDiff (u : Ω → lp (fun _ : ℕ ↦ E) s) : ℕ → Ω → E
   | 0 => relCondExp ℱ μ 0 fun ω ↦ u ω 0
   | j + 1 => relCondExp ℱ μ (j + 1) (fun ω ↦ u ω (j + 1)) - relCondExp ℱ μ j fun ω ↦ u ω (j + 1)
@@ -118,7 +123,7 @@ private theorem aestronglyMeasurable_condDiff (u : Ω → lp (fun _ : ℕ ↦ E)
 variable [Fact (1 ≤ s)]
 
 omit [CompleteSpace E] in
-/-- The coordinates of a function in `Lʳ(μ; ℓˢ(E))` lie in `Lʳ(μ; E)`. -/
+/-- The coordinates of a function in $`L^r(\mu; \ell^s(E))` lie in $`L^r(\mu; E)`. -/
 private theorem memLp_apply {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemLp u r μ) (j : ℕ) :
     MemLp (fun ω ↦ u ω j) r μ :=
   hu.of_le ((lp.evalCLM ℝ (fun _ : ℕ ↦ E) s j).continuous.comp_aestronglyMeasurable
@@ -133,10 +138,11 @@ private theorem sigmaIntegrable_apply {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu 
   (memLp_apply hu j).sigmaIntegrable (ℱ.le i) Fact.out
 
 omit [Fact (1 ≤ r)] in
-/-- The `Lʳ` norm of the `ℓˢ` norms of the conditional differences of `u` is bounded by `C` times
-the `Lʳ` norm of `u`, as soon as the mixed-norm estimate for conditional differences of
-`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp` holds with the constant `C` for
-the chosen relative conditional expectations of the coordinates of `u`. -/
+/-- The $`L^r` norm of the $`\mathcal{l}^s` norms of the conditional differences of {lean}`u` is
+bounded by {lean}`C` times the $`L^r` norm of {lean}`u`, as soon as the mixed-norm estimate for
+conditional differences of {name}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp`
+holds with the constant {lean}`C` for the chosen relative conditional expectations of the
+coordinates of {lean}`u`. -/
 private theorem eLpNorm_condDiff_le_of_le {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemLp u r μ)
     (hs : s ≠ ∞) {C : ℝ≥0∞}
     (h : eLpNorm (fun ω ↦ (‖relCondExp ℱ μ 0 (fun ω ↦ u ω 0) ω‖ₑ ^ s.toReal +
@@ -157,8 +163,9 @@ private theorem eLpNorm_condDiff_le_of_le {u : Ω → lp (fun _ : ℕ ↦ E) s} 
     exact (lp.eLpNorm_count (u ω)).symm.trans
       (eLpNorm_count_eq_tsum (zero_lt_one.trans_le Fact.out).ne' hs _)
 
-/-- **The conditional differences on `Lʳ(ℓˢ)`.** For `1 ≤ s ≤ r`, the `ℓˢ` norms of the
-conditional differences of `u` have `Lʳ` norm at most `2 (r / s) ^ (1 / s)` times that of `u`. -/
+/-- *The conditional differences on $`L^r(\mathcal{l}^s)`.* For $`1 \le s \le r`, the
+$`\mathcal{l}^s` norms of the conditional differences of {lean}`u` have $`L^r` norm at most
+$`2 (r / s)^{1 / s}` times that of {lean}`u`. -/
 private theorem eLpNorm_condDiff_le {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemLp u r μ)
     (hs : s ≠ ∞) (hsr : s ≤ r) :
     eLpNorm (fun ω ↦ (∑' j, ‖condDiff ℱ μ u j ω‖ₑ ^ s.toReal) ^ (1 / s.toReal)) r μ ≤
@@ -174,9 +181,10 @@ private theorem eLpNorm_condDiff_le {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : 
   rw [ENNReal.ofReal_toReal hs] at h
   exact eLpNorm_condDiff_le_of_le hu hs h
 
-/-- **The conditional differences on `Lʳ(ℓˢ)` below the diagonal.** For `1 < r ≤ s < ∞`, the
-`ℓˢ` norms of the conditional differences of `u` have `Lʳ` norm at most
-`2 (r' / s') ^ (1 / s')` times that of `u`, where `r'` and `s'` are the conjugate exponents. -/
+/-- *The conditional differences on $`L^r(\mathcal{l}^s)` below the diagonal.* For
+$`1 < r \le s < \infty`, the $`\mathcal{l}^s` norms of the conditional differences of {lean}`u` have
+$`L^r` norm at most $`2 (r' / s')^{1 / s'}` times that of {lean}`u`, where $`r'` and $`s'` are the
+conjugate exponents. -/
 private theorem eLpNorm_condDiff_le_of_le_exponent {u : Ω → lp (fun _ : ℕ ↦ E) s}
     (hu : MemLp u r μ) (hr : 1 < r) (hrs : r ≤ s) (hs : s ≠ ∞) :
     eLpNorm (fun ω ↦ (∑' j, ‖condDiff ℱ μ u j ω‖ₑ ^ s.toReal) ^ (1 / s.toReal)) r μ ≤
@@ -197,9 +205,10 @@ private theorem eLpNorm_condDiff_le_of_le_exponent {u : Ω → lp (fun _ : ℕ �
   exact eLpNorm_condDiff_le_of_le hu hs h
 
 variable (E ℱ μ s r) in
-/-- A finite constant `C` bounding the `Lʳ` norm of the `ℓˢ` norms of the conditional differences
-of every `u` in `Lʳ(μ; ℓˢ(E))` by `C` times the `Lʳ` norm of `u`, for a finite inner exponent
-`s`. This is all the construction of the projection uses. -/
+/-- A finite constant {lean}`C` bounding the $`L^r` norm of the $`\mathcal{l}^s` norms of the
+conditional differences of every $`u` in $`L^r(\mu; \ell^s(E))` by {lean}`C` times the $`L^r` norm
+of $`u`, for a finite inner exponent {lean}`s`. This is all the construction of the projection uses.
+-/
 private structure CondDiffBound (C : ℝ≥0∞) : Prop where
   ne_top : s ≠ ∞
   lt_top : C < ∞
@@ -214,8 +223,8 @@ private theorem CondDiffBound.mul_eLpNorm_lt_top (hB : CondDiffBound E ℱ μ s 
     {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemLp u r μ) : C * eLpNorm u r μ < ∞ :=
   ENNReal.mul_lt_top hB.lt_top hu.eLpNorm_lt_top
 
-/-- Almost every conditional difference sequence of a function in `Lʳ(μ; ℓˢ(E))` lies in
-`ℓˢ(E)`. -/
+/-- Almost every conditional difference sequence of a function in $`L^r(\mu; \ell^s(E))` lies in
+$`\mathcal{l}^s(E)`. -/
 private theorem ae_memℓp_condDiff {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemLp u r μ)
     (hB : CondDiffBound E ℱ μ s r C) :
     ∀ᵐ ω ∂μ, Memℓp (fun j ↦ condDiff ℱ μ u j ω) s := by
@@ -228,8 +237,8 @@ private theorem ae_memℓp_condDiff {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : 
   exact (memℓp_iff_eLpNorm_count_lt_top hs0).2 (by rwa [eLpNorm_count_eq_tsum hs0 hB.ne_top])
 
 variable (ℱ μ) in
-/-- The conditional difference sequence of `u` as an element of `ℓˢ(E)`, where it lies in
-`ℓˢ(E)`, and `0` elsewhere. -/
+/-- The conditional difference sequence of {lean}`u` as an element of $`\mathcal{l}^s(E)`, where it
+lies in $`\mathcal{l}^s(E)`, and $`0` elsewhere. -/
 private def condDiffLp (u : Ω → lp (fun _ : ℕ ↦ E) s) (ω : Ω) : lp (fun _ : ℕ ↦ E) s := by
   classical
   exact if h : Memℓp (fun j ↦ condDiff ℱ μ u j ω) s then ⟨fun j ↦ condDiff ℱ μ u j ω, h⟩ else 0
@@ -264,8 +273,8 @@ private theorem memLp_condDiffLp {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : Mem
   (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le Fact.out).ne').2 <|
     (eLpNorm_condDiffLp_le (ℱ := ℱ) hu hB).trans_lt (hB.mul_eLpNorm_lt_top hu)
 
-/-- A function whose coordinates agree almost everywhere with the conditional differences of `u`
-agrees almost everywhere with their sequence. -/
+/-- A function whose coordinates agree almost everywhere with the conditional differences of
+{lean}`u` agrees almost everywhere with their sequence. -/
 private theorem condDiffLp_ae_eq {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemLp u r μ)
     (hB : CondDiffBound E ℱ μ s r C) {v : Ω → lp (fun _ : ℕ ↦ E) s}
     (hv : ∀ j, (fun ω ↦ v ω j) =ᵐ[μ] condDiff ℱ μ u j) : condDiffLp ℱ μ u =ᵐ[μ] v := by
@@ -346,7 +355,7 @@ private theorem condDiffLp_smul {u : Ω → lp (fun _ : ℕ ↦ E) s} (hu : MemL
 
 /-! ### The projection -/
 
-/-- The conditional difference map on `Lʳ(μ; ℓˢ(E))`, bounded by `C`. -/
+/-- The conditional difference map on $`L^r(\mu; \ell^s(E))`, bounded by {lean}`C`. -/
 private def condDiffCLM (hB : CondDiffBound E ℱ μ s r C) :
     Lp (lp (fun _ : ℕ ↦ E) s) r μ →L[ℝ] Lp (lp (fun _ : ℕ ↦ E) s) r μ :=
   LinearMap.mkContinuous
@@ -393,7 +402,7 @@ private theorem ae_condDiffCLM_apply (hB : CondDiffBound E ℱ μ s r C)
     ae_condDiffLp_apply (ℱ := ℱ) (Lp.memLp u) hB] with ω h₁ h₂ j
   rw [h₁, h₂ j]
 
-/-- A relative conditional expectation with respect to `ℱ i` is its own relative conditional
+/-- A relative conditional expectation with respect to {lean}`ℱ i` is its own relative conditional
 expectation. -/
 private theorem relCondExp_ae_eq_self {i : ℕ} {f g : Ω → E}
     (h : IsRelativeCondExp (ℱ.le i) μ f g) : relCondExp ℱ μ i g =ᵐ[μ] g :=
@@ -446,7 +455,7 @@ private theorem condDiffCLM_condDiffCLM (hB : CondDiffBound E ℱ μ s r C)
     condDiff_condDiffCLM (ℱ := ℱ) hB u j] with ω h₁ h₂
   rw [h₁, h₂]
 
-/-- The conditional difference map is a projection of norm at most `C`, with the stated
+/-- The conditional difference map is a projection of norm at most {lean}`C`, with the stated
 coordinates. -/
 private theorem exists_conditionalDifference_projection_of_bound
     (hB : CondDiffBound E ℱ μ s r C) :
@@ -473,15 +482,17 @@ private theorem exists_conditionalDifference_projection_of_bound
     simp only [h₁, condDiff, Pi.sub_apply, h₂, h₃]
 
 variable (E ℱ μ) in
-/-- **The conditional difference projection.** Let `ℱ` be a filtration indexed by `ℕ` on whose
-levels `μ` is σ-finite, and let `1 ≤ s ≤ r < ∞`. There is a continuous linear idempotent `P` on
-`Lʳ(μ; ℓˢ(E))`, of norm at most `2 (r / s) ^ (1 / s)`, which sends `u = (u₀, u₁, …)` to the
-sequence of conditional differences `(E₀ u₀, (E₁ - E₀) u₁, (E₂ - E₁) u₂, …)`: coordinate zero of
-`P u` is a relative conditional expectation of `u₀` with respect to `ℱ 0`, and coordinate `j + 1`
-of `P u` is `h - g` for any relative conditional expectations `h` and `g` of `uⱼ₊₁` with respect to
-`ℱ (j + 1)` and `ℱ j`. The measure may be infinite.
+/-- *The conditional difference projection.* Let {lean}`ℱ` be a filtration indexed by $`\mathbb{N}`
+on whose levels {lean}`μ` is σ-finite, and let $`1 \le s \le r < \infty`. There is a continuous
+linear idempotent $`P` on $`L^r(\mu; \ell^s(E))`, of norm at most $`2 (r / s)^{1 / s}`, which sends
+$`u = (u_0, u_1, \ldots)` to the sequence of conditional differences
+$`(E_0 u_0, (E_1 - E_0) u_1, (E_2 - E_1) u_2, \ldots)`: coordinate zero of $`P u` is a relative
+conditional expectation of $`u_0` with respect to {lean}`ℱ 0`, and coordinate $`j + 1` of $`P u` is
+$`h - g` for any relative conditional expectations $`h` and $`g` of $`u_{j+1}` with respect to
+$`\mathcal{F} (j + 1)` and $`\mathcal{F} j`. The measure may be infinite.
 
-For `1 < r ≤ s < ∞` see `TauCeti.exists_conditionalDifference_projection_of_le_exponent`. -/
+For $`1 < r \le s < \infty` see
+{forward}`TauCeti.exists_conditionalDifference_projection_of_le_exponent`. -/
 theorem exists_conditionalDifference_projection (hr : r ≠ ∞) (hsr : s ≤ r) :
     ∃ P : Lp (lp (fun _ : ℕ ↦ E) s) r μ →L[ℝ] Lp (lp (fun _ : ℕ ↦ E) s) r μ,
       ‖P‖ₑ ≤ 2 * (r / s) ^ (1 / s.toReal) ∧ IsIdempotentElem P ∧
@@ -497,16 +508,17 @@ theorem exists_conditionalDifference_projection (hr : r ≠ ∞) (hsr : s ≤ r)
       fun _ hu ↦ eLpNorm_condDiff_le hu hs hsr⟩
 
 variable (E ℱ μ) in
-/-- **The conditional difference projection below the diagonal.** Let `ℱ` be a filtration indexed
-by `ℕ` on whose levels `μ` is σ-finite, and let `1 < r ≤ s < ∞`, with conjugate exponents `r'`
-and `s'`. There is a continuous linear idempotent `P` on `Lʳ(μ; ℓˢ(E))`, of norm at most
-`2 (r' / s') ^ (1 / s')`, which sends `u = (u₀, u₁, …)` to the sequence of conditional differences
-`(E₀ u₀, (E₁ - E₀) u₁, (E₂ - E₁) u₂, …)`: coordinate zero of `P u` is a relative conditional
-expectation of `u₀` with respect to `ℱ 0`, and coordinate `j + 1` of `P u` is `h - g` for any
-relative conditional expectations `h` and `g` of `uⱼ₊₁` with respect to `ℱ (j + 1)` and `ℱ j`.
-The measure may be infinite.
+/-- *The conditional difference projection below the diagonal.* Let {lean}`ℱ` be a filtration
+indexed by $`\mathbb{N}` on whose levels {lean}`μ` is σ-finite, and let $`1 < r \le s < \infty`,
+with conjugate exponents $`r'` and $`s'`. There is a continuous linear idempotent $`P` on
+$`L^r(\mu; \ell^s(E))`, of norm at most $`2 (r' / s')^{1 / s'}`, which sends
+$`u = (u_0, u_1, \ldots)` to the sequence of conditional differences
+$`(E_0 u_0, (E_1 - E_0) u_1, (E_2 - E_1) u_2, \ldots)`: coordinate zero of $`P u` is a relative
+conditional expectation of $`u_0` with respect to {lean}`ℱ 0`, and coordinate $`j + 1` of $`P u` is
+$`h - g` for any relative conditional expectations $`h` and $`g` of $`u_{j+1}` with respect to
+$`\mathcal{F} (j + 1)` and $`\mathcal{F} j`. The measure may be infinite.
 
-For `1 ≤ s ≤ r < ∞` see `TauCeti.exists_conditionalDifference_projection`. -/
+For $`1 \le s \le r < \infty` see {name}`TauCeti.exists_conditionalDifference_projection`. -/
 theorem exists_conditionalDifference_projection_of_le_exponent (hr : 1 < r) (hrs : r ≤ s)
     (hs : s ≠ ∞) :
     ∃ P : Lp (lp (fun _ : ℕ ↦ E) s) r μ →L[ℝ] Lp (lp (fun _ : ℕ ↦ E) s) r μ,

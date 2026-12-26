@@ -14,42 +14,51 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Function.ConditionalLExpectation
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.Probability.Martingale.MaximalInequality.BinarySharpness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant in the dual Doob inequality is sharp
 
-The dual Doob inequality `TauCeti.eLpNorm_sum_condLExp_le` bounds `‖∑ᵢ E[gᵢ | ℱ i]‖ₚ` by
-`p ‖∑ᵢ gᵢ‖ₚ` for nonnegative `gᵢ` and `1 ≤ p < ∞`. This file shows that the factor `p` cannot be
-improved, already for finitely many functions on the full binary generations of `[0, 1]`.
+The dual Doob inequality
+{name (scope := "TauCeti.Probability.Martingale.MaximalInequality.DualDoob")}`TauCeti.eLpNorm_sum_condLExp_le`
+bounds $`\|\sum_i E[g_i \mid \mathcal{F} i]\|_p` by $`p \|\sum_i g_i\|_p` for nonnegative $`g_i` and
+$`1 \le p < \infty`. This file shows that the factor $`p` cannot be improved, already for finitely
+many functions on the full binary generations of $`[0, 1]`.
 
-For `p > 1` the two inequalities are dual to each other. Let `q = p / (p - 1)` and let `h ≥ 0`
-be a function whose maximal function `M = ⨆ i ∈ s, E[h | ℱ i]` has `L^q` norm larger than
-`C ‖h‖_q`. Pick measurably, at each point, one index `i` at which `E[h | ℱ i]` attains `M`, and
-put `gᵢ = φ` on the set where `i` is picked and `gᵢ = 0` elsewhere, where `φ = T ^ (q - 1)` for a
-truncation `T ≤ M` with finite `q`-th moment. Then `∑ᵢ gᵢ = φ`, while self-adjointness of the
-conditional expectations gives
+For $`p > 1` the two inequalities are dual to each other. Let $`q = p / (p - 1)` and let $`h \ge 0`
+be a function whose maximal function $`M = \sup_{i \in s} E[h \mid \mathcal{F} i]` has $`L^q` norm
+larger than $`C \|h\|_q`. Pick measurably, at each point, one index $`i` at which
+$`E[h | \mathcal{F} i]` attains $`M`, and put $`g_i = \varphi` on the set where $`i` is picked and
+$`g_i = 0` elsewhere, where $`\varphi = T^{q - 1}` for a truncation $`T \le M` with finite $`q`-th
+moment. Then $`\sum_i g_i = \varphi`, while self-adjointness of the conditional expectations gives
 
-`∫ (∑ᵢ E[gᵢ | ℱ i]) h = ∫ ∑ᵢ gᵢ E[h | ℱ i] = ∫ φ M ≥ ∫ T ^ q`.
+$`\int \left(\sum_i E[g_i \mid \mathcal{F} i]\right) h = \int \sum_i g_i E[h \mid \mathcal{F} i] = \int \varphi M \ge \int T^q`.
 
-Hölder's inequality turns this into `‖∑ᵢ E[gᵢ | ℱ i]‖ₚ > C ‖∑ᵢ gᵢ‖ₚ` once the `L^q` norm of `T` is
-close to that of `M`. Doob's constant `q / (q - 1) = p` is sharp on the binary generations
-(`TauCeti.unitInterval.exists_binary_doob_counterexample`), so the dual constant `p` is sharp
-there too. At `p = 1` the dual inequality is an equality for every nonnegative family.
+Hölder's inequality turns this into $`\|\sum_i E[g_i \mid \mathcal{F} i]\|_p > C \|\sum_i g_i\|_p`
+once the $`L^q` norm of $`T` is close to that of $`M`. Doob's constant $`q / (q - 1) = p` is sharp
+on the binary generations ({name}`TauCeti.unitInterval.exists_binary_doob_counterexample`), so the
+dual constant $`p` is sharp there too. At $`p = 1` the dual inequality is an equality for every
+nonnegative family.
 
 ## Main results
 
-* `TauCeti.exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condLExp`: for finitely many sub-σ-algebras
-  `ℱ i` on which the measure is σ-finite, not necessarily nested, a function `h` whose maximal
-  function has `L^q` norm larger than `C ‖h‖_q` yields a nonnegative finite family `gᵢ` with
-  `‖∑ᵢ gᵢ‖ₚ` finite and `C ‖∑ᵢ gᵢ‖ₚ < ‖∑ᵢ E[gᵢ | ℱ i]‖ₚ`, for conjugate `p` and `q`.
-* `TauCeti.eLpNorm_biSup_condLExp_le_of_eLpNorm_sum_condLExp_le`: equivalently, a dual Doob bound
-  with constant `K` at `p` implies Doob's bound `‖⨆ i ∈ s, E[h | ℱ i]‖_q ≤ K ‖h‖_q` with the same
-  constant at the conjugate exponent.
-* `TauCeti.unitInterval.exists_binary_dual_doob_counterexample`: for `1 ≤ p < ∞` and `C < p`
-  there are a horizon `N` and nonnegative functions `g j`, `j ≤ N`, on `[0, 1]` with
-  `C ‖∑ⱼ g j‖ₚ < ‖∑ⱼ E[g j | ℱ (2 ^ j)]‖ₚ` for the dyadic filtration `ℱ`.
-* `TauCeti.unitInterval.exists_real_binary_dual_doob_counterexample`: the same with real inputs
-  that are measurable for a finite dyadic level, by conditioning on that level.
+* {forward}`TauCeti.exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condLExp`: for finitely many
+  sub-σ-algebras $`\mathcal{F} i` on which the measure is σ-finite, not necessarily nested, a
+  function $`h` whose maximal function has $`L^q` norm larger than $`C \|h\|_q` yields a nonnegative
+  finite family $`g_i` with $`\|\sum_i g_i\|_p` finite and
+  $`C \|\sum_i g_i\|_p < \|\sum_i E[g_i \mid \mathcal{F} i]\|_p`, for conjugate $`p` and $`q`.
+* {forward}`TauCeti.eLpNorm_biSup_condLExp_le_of_eLpNorm_sum_condLExp_le`: equivalently, a dual Doob
+  bound with constant $`K` at $`p` implies Doob's bound
+  $`\|\sup_{i \in s} E[h \mid \mathcal{F} i]\|_q \le K \|h\|_q` with the same constant at the
+  conjugate exponent.
+* {forward}`TauCeti.unitInterval.exists_binary_dual_doob_counterexample`: for $`1 \le p < \infty`
+  and $`C < p` there are a horizon $`N` and nonnegative functions $`g(j)`, $`j \le N`, on $`[0, 1]`
+  with $`C \|\sum_j g(j)\|_p < \|\sum_j E[g(j) \mid \mathcal{F} (2^j)]\|_p` for the dyadic
+  filtration $`\mathcal{F}`.
+* {forward}`TauCeti.unitInterval.exists_real_binary_dual_doob_counterexample`: the same with real
+  inputs that are measurable for a finite dyadic level, by conditioning on that level.
 
 ## References
 
@@ -71,15 +80,18 @@ variable {Ω ι : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
 
 variable {ℱ : ι → MeasurableSpace Ω}
 
-/-- **Doob counterexamples give dual Doob counterexamples.** Let `p` and `q` be conjugate
-exponents and `h ≥ 0`. If the maximal function `⨆ i ∈ s, E[h | ℱ i]` has `L^q` norm larger than
-`C ‖h‖_q`, then there are nonnegative measurable `gᵢ` with `‖∑ᵢ gᵢ‖ₚ` finite and
+/-- *Doob counterexamples give dual Doob counterexamples.* Let {lean}`p` and {lean}`q` be conjugate
+exponents and $`h \ge 0`. If the maximal function $`\sup_{i \in s} E[h \mid \mathcal{F} i]` has
+$`L^q` norm larger than $`C \|h\|_q`, then there are nonnegative measurable $`g_i` with
+$`\|\sum_i g_i\|_p` finite and
 
-`C ‖∑ᵢ gᵢ‖ₚ < ‖∑ᵢ E[gᵢ | ℱ i]‖ₚ`, the sums running over `i ∈ s`.
+$`C \|\sum_i g_i\|_p < \|\sum_i E[g_i \mid \mathcal{F} i]\|_p`, the sums running over $`i \in s`.
 
-So no constant smaller than the one in Doob's inequality at `q` works in the dual Doob inequality
-`TauCeti.eLpNorm_sum_condLExp_le` at `p`. The sub-σ-algebras `ℱ i` need not be nested, only
-the trimmed measures need to be σ-finite. The measure may be infinite. -/
+So no constant smaller than the one in Doob's inequality at {lean}`q` works in the dual Doob
+inequality
+{name (scope := "TauCeti.Probability.Martingale.MaximalInequality.DualDoob")}`TauCeti.eLpNorm_sum_condLExp_le`
+at {lean}`p`. The sub-σ-algebras $`\mathcal{F} i` need not be nested, only the trimmed measures need
+to be σ-finite. The measure may be infinite. -/
 theorem exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condLExp {s : Finset ι}
     (hℱ : ∀ i ∈ s, ℱ i ≤ m₀) (hσ : ∀ i (hi : i ∈ s), SigmaFinite (μ.trim (hℱ i hi)))
     {h : Ω → ℝ≥0∞} (hh : AEMeasurable h μ) {p q : ℝ} (hpq : p.HolderConjugate q) {C : ℝ≥0∞}
@@ -135,12 +147,13 @@ theorem exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condLExp {s : Finset ι}
   rw [hnorm]
   exact ENNReal.mul_rpow_lt_of_lt_rpow_of_le_mul hpq hA0 hAfin hTC hholder
 
-/-- **Doob's inequality from the dual Doob inequality.** Let `p` and `q` be conjugate exponents,
-`s` a finite set of indices, and `ℱ i ≤ m₀`, `i ∈ s`, sub-σ-algebras on which `μ` is σ-finite;
-they need not be nested. If `‖∑_{i ∈ s} E[gᵢ | ℱ i]‖ₚ ≤ K ‖∑_{i ∈ s} gᵢ‖ₚ` for every family of
-measurable functions `gᵢ ≥ 0` with `‖∑_{i ∈ s} gᵢ‖ₚ < ∞`, then
-`‖⨆ i ∈ s, E[h | ℱ i]‖_q ≤ K ‖h‖_q` for every a.e. measurable `h ≥ 0`. This is the contrapositive
-of `TauCeti.exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condLExp`. -/
+/-- *Doob's inequality from the dual Doob inequality.* Let {lean}`p` and {lean}`q` be conjugate
+exponents, {lean}`s` a finite set of indices, and $`\mathcal{F} i \le m_0`, $`i \in s`,
+sub-σ-algebras on which {lean}`μ` is σ-finite; they need not be nested. If
+$`\|\sum_{i \in s} E[g_i \mid \mathcal{F} i]\|_p \le K \|\sum_{i \in s} g_i\|_p` for every family of
+measurable functions $`g_i \ge 0` with $`\|\sum_{i \in s} g_i\|_p < \infty`, then
+$`\|\sup_{i \in s} E[h \mid \mathcal{F} i]\|_q \le K \|h\|_q` for every a.e. measurable $`h \ge 0`.
+This is the contrapositive of {name}`TauCeti.exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condLExp`. -/
 theorem eLpNorm_biSup_condLExp_le_of_eLpNorm_sum_condLExp_le {s : Finset ι}
     (hℱ : ∀ i ∈ s, ℱ i ≤ m₀) (hσ : ∀ i (hi : i ∈ s), SigmaFinite (μ.trim (hℱ i hi)))
     {p q : ℝ} (hpq : p.HolderConjugate q) {K : ℝ≥0∞}
@@ -158,14 +171,16 @@ end TauCeti
 
 namespace TauCeti.unitInterval
 
-/-- **The constant `p` in the dual Doob inequality is sharp on the binary generations of `[0, 1]`.**
-For `1 ≤ p < ∞` and `C < p` there are a horizon `N` and nonnegative measurable functions `g j` on
-`[0, 1]` such that `‖∑_{j ≤ N} g j‖ₚ` is finite and
+/-- *The constant {lean}`p` in the dual Doob inequality is sharp on the binary generations of
+$`[0, 1]`.* For $`1 \le p < \infty` and $`C < p` there are a horizon $`N` and nonnegative measurable
+functions $`g(j)` on $`[0, 1]` such that $`\|\sum_{j \le N} g(j)\|_p` is finite and
 
-`C ‖∑_{j ≤ N} g j‖ₚ < ‖∑_{j ≤ N} E[g j | ℱ (2 ^ j)]‖ₚ`,
+$`C \|\sum_{j \le N} g(j)\|_p < \|\sum_{j \le N} E[g(j) \mid \mathcal{F} (2^j)]\|_p`,
 
-where `ℱ (2 ^ j)` is the `σ`-algebra of the dyadic intervals of length `2 ^ (-j)`. This is the
-optimality of `TauCeti.eLpNorm_sum_condLExp_le`. -/
+where $`\mathcal{F} (2^j)` is the $`\sigma`-algebra of the dyadic intervals of length $`2^{-j}`.
+This is the optimality of
+{name (scope := "TauCeti.Probability.Martingale.MaximalInequality.DualDoob")}`TauCeti.eLpNorm_sum_condLExp_le`.
+-/
 theorem exists_binary_dual_doob_counterexample (p : ℝ) (hp : 1 ≤ p) (C : ℝ≥0) (hC : (C : ℝ) < p) :
     ∃ (N : ℕ) (g : ℕ → I → ℝ≥0∞), (∀ j, Measurable (g j)) ∧
       eLpNorm (fun ω ↦ ∑ j ∈ Finset.range (N + 1), g j ω) (.ofReal p) volume ≠ ∞ ∧
@@ -221,13 +236,14 @@ theorem exists_binary_dual_doob_counterexample (p : ℝ) (hp : 1 ≤ p) (C : ℝ
   · simpa only [s, Finset.sum_image fun _ hi _ hj hij ↦ hinj hi hj hij] using hfin
   · simpa only [s, Finset.sum_image fun _ hi _ hj hij ↦ hinj hi hj hij] using hgC
 
-/-- **Real inputs on a finite dyadic level suffice for the sharpness of the dual Doob constant.**
-For `1 ≤ p < ∞` and `C < p` there are a horizon `K` and real functions `a j` on `[0, 1]`, all
-measurable for the σ-algebra `ℱ (2 ^ K)` of the dyadic intervals of length `2 ^ (-K)`, with
+/-- *Real inputs on a finite dyadic level suffice for the sharpness of the dual Doob constant.* For
+$`1 \le p < \infty` and $`C < p` there are a horizon $`K` and real functions $`a(j)` on $`[0, 1]`,
+all measurable for the σ-algebra $`\mathcal{F} (2^K)` of the dyadic intervals of length $`2^{-K}`,
+with
 
-`C ‖∑_{j < K} |a j|‖ₚ < ‖∑_{j < K} |E[a j | ℱ (2 ^ j)]|‖ₚ`.
+$`C \|\sum_{j < K} \lvert a(j) \rvert\|_p < \|\sum_{j < K} \lvert E[a(j) \mid \mathcal{F} (2^j)] \rvert\|_p`.
 
-In particular each `a j` takes finitely many values. -/
+In particular each $`a(j)` takes finitely many values. -/
 theorem exists_real_binary_dual_doob_counterexample (p : ℝ) (hp : 1 ≤ p) (C : ℝ≥0)
     (hC : (C : ℝ) < p) :
     ∃ (K : ℕ) (a : ℕ → I → ℝ), (∀ j, StronglyMeasurable[dyadicFiltration (2 ^ K)] (a j)) ∧

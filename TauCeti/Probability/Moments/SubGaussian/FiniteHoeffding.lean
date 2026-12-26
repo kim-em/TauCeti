@@ -10,22 +10,26 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import TauCeti.Probability.ProbabilityMassFunction.StdSimplex
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hoeffding's lemma and inequality for finite distributions
 
-`Convexity.StdSimplex.sum_weights_mul_exp_le` bounds the weighted sum of `Real.exp (t * f i)`
-for simplex weights `p` and values `f i ∈ Set.Icc a b` on their support by
-`Real.exp (t * (⇑p.weights ⬝ᵥ f) + t ^ 2 * (b - a) ^ 2 / 8)`.
-This bound applies to potential arguments such as the regret analysis of Hedge.
+{forward}`Convexity.StdSimplex.sum_weights_mul_exp_le` bounds the weighted sum of
+$`\exp(t \cdot f(i))` for simplex weights $`p` and values $`f(i) \in [a, b]` on their support by
+$`\exp\left(t \sum_i p(i) f(i) + t^2 (b - a)^2 / 8\right)`, where the sum is the dot product of the
+weights of $`p` with $`f`. This bound applies to potential arguments such as the regret analysis of
+Hedge.
 
-`TauCeti.Probability.measureReal_pi_sum_sub_integral_ge_le_exp` is Hoeffding's inequality for the
-coordinates of a finite product of probability measures, obtained from Mathlib's sub-Gaussian
-tail bound. `TauCeti.Probability.sum_filter_prod_weights_le_exp` is its form for independent
-draws from finitely many finite distributions, written as a finite sum: the tuples at which the
-sum of bounded functions exceeds the sum of their means by at least `t ≥ 0` have total product
-weight at most `Real.exp (-2 * t ^ 2 / ∑ i, (b i - a i) ^ 2)`. This is the form used by sampling
-arguments that pick a tuple outside finitely many such events.
+{forward}`TauCeti.Probability.measureReal_pi_sum_sub_integral_ge_le_exp` is Hoeffding's inequality
+for the coordinates of a finite product of probability measures, obtained from Mathlib's
+sub-Gaussian tail bound. {forward}`TauCeti.Probability.sum_filter_prod_weights_le_exp` is its form
+for independent draws from finitely many finite distributions, written as a finite sum: the tuples
+at which the sum of bounded functions exceeds the sum of their means by at least $`t \ge 0` have
+total product weight at most $`\exp\left(-2 t^2 / \sum_i (b(i) - a(i))^2\right)`. This is the form
+used by sampling arguments that pick a tuple outside finitely many such events.
 -/
 
 public section
@@ -35,9 +39,9 @@ open scoped NNReal
 
 namespace Convexity.StdSimplex
 
-/-- For weights `p` in the standard simplex and values `f` in `Set.Icc a b` on their support,
-the weighted exponential sum is bounded by the exponential of the weighted mean times `t` plus the
-Hoeffding correction `t ^ 2 * (b - a) ^ 2 / 8`. -/
+/-- For weights {lean}`p` in the standard simplex and values {lean}`f` in {lean}`Set.Icc a b` on
+their support, the weighted exponential sum is bounded by the exponential of the weighted mean times
+{lean}`t` plus the Hoeffding correction $`t^2 \cdot (b - a)^2 / 8`. -/
 theorem sum_weights_mul_exp_le {ι : Type*} [Fintype ι] (p : StdSimplex ℝ ι) {f : ι → ℝ}
     {a b : ℝ} (hf : ∀ i ∈ p.weights.support, f i ∈ Set.Icc a b) (t : ℝ) :
     ∑ i, p.weights i * Real.exp (t * f i) ≤
@@ -75,11 +79,11 @@ namespace TauCeti.Probability
 
 open Convexity
 
-/-- **Hoeffding's inequality** for the coordinates of a finite product of probability measures.
-If `X i` is a.e.-measurable and takes values in `Set.Icc (a i) (b i)` `μ i`-almost surely, then
-under `Measure.pi μ` the
-probability that `∑ i, (X i (x i) - ∫ y, X i y ∂μ i)` is at least `t ≥ 0` is at most
-`Real.exp (-2 * t ^ 2 / ∑ i, (b i - a i) ^ 2)`. -/
+/-- *Hoeffding's inequality* for the coordinates of a finite product of probability measures. If
+$`X(i)` is a.e.-measurable and takes values in $`[a(i), b(i)]` $`\mu i`-almost surely, then under
+{lean}`Measure.pi μ` the probability that
+{lean}`fun x : (∀ i, Ω i) => ∑ i, (X i (x i) - ∫ y, X i y ∂μ i)` is at least $`t \ge 0` is at most
+{lean}`Real.exp (-2 * t ^ 2 / ∑ i, (b i - a i) ^ 2)`. -/
 theorem measureReal_pi_sum_sub_integral_ge_le_exp {ι : Type*} [Fintype ι] {Ω : ι → Type*}
     [∀ i, MeasurableSpace (Ω i)] (μ : ∀ i, Measure (Ω i)) [∀ i, IsProbabilityMeasure (μ i)]
     {X : ∀ i, Ω i → ℝ} (hmeas : ∀ i, AEMeasurable (X i) (μ i)) {a b : ι → ℝ}
@@ -113,11 +117,12 @@ theorem measureReal_pi_sum_sub_integral_ge_le_exp {ι : Type*} [Fintype ι] {Ω 
   refine htail.trans_eq (congr_arg Real.exp ?_)
   ring
 
-/-- **Hoeffding's inequality** for independent draws from finite distributions, as a finite sum.
-Draw the coordinate `x i` from the weights of `p i`, independently, and let `X i` take values in
-`Set.Icc (a i) (b i)` on the support of `p i`. Then the tuples `x` at which
-`∑ i, (X i (x i) - ⇑(p i).weights ⬝ᵥ X i)` is at least `t ≥ 0` have total probability
-`∑ x, ∏ i, (p i).weights (x i)` at most `Real.exp (-2 * t ^ 2 / ∑ i, (b i - a i) ^ 2)`. -/
+/-- *Hoeffding's inequality* for independent draws from finite distributions, as a finite sum. Draw
+the coordinate $`x(i)` from the weights of $`p(i)`, independently, and let $`X(i)` take values in
+$`[a(i), b(i)]` on the support of $`p(i)`. Then the tuples $`x` at which
+{lean}`fun x : (∀ i, Ω i) => ∑ i, (X i (x i) - ⇑(p i).weights ⬝ᵥ X i)` is at least $`t \ge 0` have
+total probability {lean}`∑ x : (∀ i, Ω i), ∏ i, (p i).weights (x i)` at most
+{lean}`Real.exp (-2 * t ^ 2 / ∑ i, (b i - a i) ^ 2)`. -/
 theorem sum_filter_prod_weights_le_exp {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*}
     [∀ i, Fintype (Ω i)] (p : ∀ i, StdSimplex ℝ (Ω i)) (X : ∀ i, Ω i → ℝ) {a b : ι → ℝ}
     (hX : ∀ i, ∀ x ∈ (p i).weights.support, X i x ∈ Set.Icc (a i) (b i)) {t : ℝ} (ht : 0 ≤ t) :

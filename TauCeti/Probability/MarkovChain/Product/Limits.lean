@@ -9,14 +9,16 @@ public import TauCeti.Probability.MarkovChain.Visits
 public import TauCeti.Probability.Kernel.Composition.ParallelComp
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Singleton decay from a transient independent square chain
 
-The independent square kernel `κ ∥ₖ κ` turns the square of a singleton transition
-probability into a singleton probability on the product space. If `(y, y)` is transient
-for this kernel, the Green-function identity makes these squares summable under every
-finite initial measure. Consequently the original singleton masses tend to zero, even
-when `y` is recurrent for the original chain.
+The independent square kernel $`\kappa \parallel_k \kappa` turns the square of a singleton
+transition probability into a singleton probability on the product space. If $`(y, y)` is transient
+for this kernel, the Green-function identity makes these squares summable under every finite initial
+measure. Consequently the original singleton masses tend to zero, even when $`y` is recurrent for
+the original chain.
 
 These are the product-chain alternatives used in proving convergence to equilibrium.
 Neither irreducibility nor aperiodicity is required here. The limit is pointwise on
@@ -24,7 +26,7 @@ singletons; it is not total-variation convergence to the zero measure.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8,
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8,
   the independent-product argument for convergence of transition probabilities.
 -/
 
@@ -39,9 +41,9 @@ namespace ProbabilityTheory.Kernel
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   (κ : Kernel α α) [IsMarkovKernel κ]
 
-/-- If the diagonal state `(y, y)` is transient for the independent square chain,
+/-- If the diagonal state $`(y, y)` is transient for the independent square chain,
 then squared singleton masses are summable from every finite initial measure.
-This does not require `y` to be transient for `κ`. -/
+This does not require {lean}`y` to be transient for {lean}`κ`. -/
 theorem summable_sq_pow_comp_apply_singleton_of_parallelComp_return_lt_one
     (ν : Measure α) [IsFiniteMeasure ν] {y : α}
     (hy : markovChainLaw (Measure.dirac (y, y)) (κ ∥ₖ κ)
@@ -57,8 +59,8 @@ theorem summable_sq_pow_comp_apply_singleton_of_parallelComp_return_lt_one
     ← Set.singleton_prod_singleton, Measure.prod_prod, ENNReal.toReal_mul,
     Measure.real, pow_two] using hs
 
-/-- Transience of `(y, y)` for the independent square chain forces the time-`n`
-singleton mass at `y` to tend to zero under every finite initial measure. -/
+/-- Transience of $`(y, y)` for the independent square chain forces the time-$`n`
+singleton mass at {lean}`y` to tend to zero under every finite initial measure. -/
 theorem tendsto_pow_comp_apply_singleton_of_parallelComp_return_lt_one
     (ν : Measure α) [IsFiniteMeasure ν] {y : α}
     (hy : markovChainLaw (Measure.dirac (y, y)) (κ ∥ₖ κ)

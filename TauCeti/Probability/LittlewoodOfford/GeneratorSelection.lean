@@ -9,62 +9,68 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import TauCeti.Combinatorics.Additive.GeneralizedProgression
 public import TauCeti.Probability.LittlewoodOfford.Concentration
 public import TauCeti.Probability.LittlewoodOfford.Dispersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selecting the generators of a progression from a concentrated weight vector
 
-Let `V = (V_x)` be a vector of complex weights, let `μ ≤ 2`, `k ≥ 0`, `m ≥ 1` and `θ ≥ 0`. For
-complex numbers `w = (w_1, …, w_r)` write `Q(w) = GAP(w, k)` for the symmetric progression with
-generators `w` and all dimensions `k`, and `D(Q) = #Q / #(Q ∩ B(0, 1))` for its dispersion, where
-`B(0, 1)` is the closed unit disc. A coordinate `V_x` is *strong* for `w` when adjoining it as a new
-generator multiplies the dispersion by at least `θ`: `θ D(Q(w)) ≤ D(Q(w, V_x))`.
+Let $`V = (V_x)` be a vector of complex weights, let $`\mu \le 2`, $`k \ge 0`, $`m \ge 1` and
+$`\theta \ge 0`. For complex numbers $`w = (w_1, \ldots, w_r)` write
+$`Q(w) = \operatorname{GAP}(w, k)` for the symmetric progression with generators $`w` and all
+dimensions $`k`, and $`D(Q) = \#Q / \#(Q \cap B(0, 1))` for its dispersion, where $`B(0, 1)` is the
+closed unit disc. A coordinate $`V_x` is _strong_ for $`w` when adjoining it as a new generator
+multiplies the dispersion by at least $`\theta`: $`\theta D(Q(w)) \le D(Q(w, V_x))`.
 
-Tao and Vu choose generators among the coordinates of `V` greedily. As long as fewer than `d`
-generators have been chosen and at least `m` of the remaining coordinates are strong for them,
-they set aside `m` strong coordinates and, by Hölder's inequality for concentration probabilities,
-keep one of them, `V_s`, such that replacing the `m` coordinates by `m` copies of `V_s` does not
-decrease the concentration probability `P_μ`; then `V_s` becomes the next generator. Each round
-multiplies the dispersion by at least `θ` and removes `m` coordinates, so the procedure stops,
-either with `d` generators (Tao and Vu's "stop with an error") or with fewer than `m` of the
-remaining coordinates strong.
+Tao and Vu choose generators among the coordinates of $`V` greedily. As long as fewer than $`d`
+generators have been chosen and at least $`m` of the remaining coordinates are strong for them, they
+set aside $`m` strong coordinates and, by Hölder's inequality for concentration probabilities, keep
+one of them, $`V_s`, such that replacing the $`m` coordinates by $`m` copies of $`V_s` does not
+decrease the concentration probability $`P_{\mu}`; then $`V_s` becomes the next generator. Each
+round multiplies the dispersion by at least $`\theta` and removes $`m` coordinates, so the procedure
+stops, either with $`d` generators (Tao and Vu's "stop with an error") or with fewer than $`m` of
+the remaining coordinates strong.
 
-The outcome is recorded here. There are `r ≤ d` coordinates `j_1, …, j_r` and a set `U` of
-`n - r m` coordinates avoiding them (`n` the number of weights) such that, with generators
-`w_i = V_{j_i}`:
+The outcome is recorded here. There are $`r \le d` coordinates $`j_1, \ldots, j_r` and a set $`U` of
+$`n - r m` coordinates avoiding them ($`n` the number of weights) such that, with generators
+$`w_i = V_{j_i}`:
 
-* the concentration probability of `V` is at most that of the weight vector consisting of the
-  coordinates in `U` followed by `m` copies of each `w_i`;
-* `D(Q(w)) ≥ θ ^ r`;
-* either `r = d`, or fewer than `m` coordinates in `U` are strong for `w`.
+* the concentration probability of $`V` is at most that of the weight vector consisting of the
+  coordinates in $`U` followed by $`m` copies of each $`w_i`;
+* $`D(Q(w)) \ge \theta^r`;
+* either $`r = d`, or fewer than $`m` coordinates in $`U` are strong for $`w`.
 
-Dropping the coordinates in `U` leaves `m` copies of each generator, so when `k² ≤ μ m` the
-forward Littlewood–Offord theorem bounds the concentration probability by `C D(Q(w))^{ε - 1}`,
-with `C` depending on `ε`, the rank `r` and the second-moment control of the steps. Together with
-the second item this rules out `r = d` as soon as `C (θ ^ d)^{ε - 1} < P_μ(V)`. Then every
-coordinate outside a set of fewer than `(r + 1) m` exceptional ones (those outside `U` and the
-strong ones in `U`) is *weak* for `w`: `D(Q(w) + {-k V_x, …, k V_x}) < θ D(Q(w))`. In the inverse
-Littlewood–Offord theorem, `θ` is a small power of `n`, `k` is slightly smaller than `√n`,
-`m = k²`, `μ = 1` and `d` is a large constant, and the structure of weak elements places every
-coordinate outside the exceptional set near a set of small metric entropy.
+Dropping the coordinates in $`U` leaves $`m` copies of each generator, so when $`k^2 \le \mu m` the
+forward Littlewood–Offord theorem bounds the concentration probability by
+$`C D(Q(w))^{\varepsilon - 1}`, with $`C` depending on $`\varepsilon`, the rank $`r` and the
+second-moment control of the steps. Together with the second item this rules out $`r = d` as soon as
+$`C (\theta^d)^{\varepsilon - 1} < P_{\mu}(V)`. Then every coordinate outside a set of fewer than
+$`(r + 1) m` exceptional ones (those outside $`U` and the strong ones in $`U`) is _weak_ for $`w`:
+$`D(Q(w) + \{-k V_x, \ldots, k V_x\}) < \theta D(Q(w))`. In the inverse Littlewood–Offord theorem,
+$`\theta` is a small power of $`n`, $`k` is slightly smaller than $`\sqrt{n}`, $`m = k^2`,
+$`\mu = 1` and $`d` is a large constant, and the structure of weak elements places every coordinate
+outside the exceptional set near a set of small metric entropy.
 
 ## Main definitions
 
-* `TauCeti.Probability.symmetricGAPDispersion`: the dispersion `D(Q(w))` of `Q(w) = GAP(w, k)`.
+* {forward}`TauCeti.Probability.symmetricGAPDispersion`: the dispersion $`D(Q(w))` of
+  $`Q(w) = \operatorname{GAP}(w, k)`.
 
 ## Main results
 
-* `TauCeti.Probability.exists_concentrationProb_le_sumElim_and_eq_or_card_filter_lt`: the greedy
-  selection of at most `d` generators.
-* `TauCeti.Probability.symmetricGAPDispersion_snoc`: `D(Q(w, z))` is the dispersion of the sumset
-  `Q(w) + {-k z, …, k z}`.
-* `TauCeti.Probability.exists_concentrationProb_le_mul_rpow_and_forall_notMem_lt`: if
-  `C (θ ^ d)^{ε - 1} < P_μ(V)`, then the selection yields `r < d` generators with
-  `P_μ(V) ≤ C D(Q(w))^{ε - 1}`, and all coordinates outside fewer than `(r + 1) m` exceptional
-  ones are weak for them.
+* {forward}`TauCeti.Probability.exists_concentrationProb_le_sumElim_and_eq_or_card_filter_lt`: the
+  greedy selection of at most $`d` generators.
+* {forward}`TauCeti.Probability.symmetricGAPDispersion_snoc`: $`D(Q(w, z))` is the dispersion of the
+  sumset $`Q(w) + \{-k z, \ldots, k z\}`.
+* {forward}`TauCeti.Probability.exists_concentrationProb_le_mul_rpow_and_forall_notMem_lt`: if
+  $`C (\theta^d)^{\varepsilon - 1} < P_{\mu}(V)`, then the selection yields $`r < d` generators with
+  $`P_{\mu}(V) \le C D(Q(w))^{\varepsilon - 1}`, and all coordinates outside fewer than $`(r + 1) m`
+  exceptional ones are weak for them.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, https://arxiv.org/abs/0708.2895, §10, the algorithm in the proof of Theorem 3.2
   (Steps 0–3), with the rank bounded by the forward Littlewood–Offord theorem (Theorem 6.6).
 -/
@@ -78,26 +84,28 @@ namespace TauCeti.Probability
 
 variable {ι : Type*}
 
-/-- The dispersion `D(Q(w)) = #Q(w) / #(Q(w) ∩ B(0, 1))` of the symmetric progression `Q(w)` with
-generators `w` and all dimensions `k`, where `B(0, 1)` is the closed unit disc. -/
+/-- The dispersion $`D(Q(w)) = \#Q(w) / \#(Q(w) \cap B(0, 1))` of the symmetric progression $`Q(w)`
+with generators {lean}`w` and all dimensions {lean}`k`, where $`B(0, 1)` is the closed unit disc. -/
 noncomputable def symmetricGAPDispersion {r : ℕ} (w : Fin r → ℂ) (k : ℕ) : ℝ :=
   (#(symmetricGAP w fun _ ↦ k) : ℝ) / #{y ∈ symmetricGAP w (fun _ ↦ k) | ‖y‖ ≤ 1}
 
-/-- The dispersion `symmetricGAPDispersion w k` is the quotient `#Q(w) / #(Q(w) ∩ B(0, 1))`. -/
+/-- The dispersion {lean}`symmetricGAPDispersion w k` is the quotient
+$`\#Q(w) / \#(Q(w) \cap B(0, 1))`.
+-/
 theorem symmetricGAPDispersion_def {r : ℕ} (w : Fin r → ℂ) (k : ℕ) :
     symmetricGAPDispersion w k =
       (#(symmetricGAP w fun _ ↦ k) : ℝ) / #{y ∈ symmetricGAP w (fun _ ↦ k) | ‖y‖ ≤ 1} := by
   rw [symmetricGAPDispersion]
 
-/-- With no generators the progression is `{0}`, so its dispersion is `1`. -/
+/-- With no generators the progression is {lean}`({0} : Finset ℂ)`, so its dispersion is $`1`. -/
 @[simp] theorem symmetricGAPDispersion_fin_zero (w : Fin 0 → ℂ) (k : ℕ) :
     symmetricGAPDispersion w k = 1 := by
   have hk : (fun _ : Fin 0 ↦ k) = 0 := Subsingleton.elim _ _
   simp only [symmetricGAPDispersion_def, hk, symmetricGAP_zero]
   simp [filter_singleton]
 
-/-- The dispersion is at least `1`: the progression contains `0`, so `Q(w) ∩ B(0, 1)` is a
-nonempty subset of `Q(w)`. -/
+/-- The dispersion is at least $`1`: the progression contains $`0`, so $`Q(w) \cap B(0, 1)` is a
+nonempty subset of $`Q(w)`. -/
 theorem one_le_symmetricGAPDispersion {r : ℕ} (w : Fin r → ℂ) (k : ℕ) :
     1 ≤ symmetricGAPDispersion w k := by
   have hpos : 0 < #{y ∈ symmetricGAP w (fun _ ↦ k) | ‖y‖ ≤ 1} :=
@@ -105,9 +113,9 @@ theorem one_le_symmetricGAPDispersion {r : ℕ} (w : Fin r → ℂ) (k : ℕ) :
   rw [symmetricGAPDispersion_def, one_le_div (by exact_mod_cast hpos)]
   exact_mod_cast card_le_card (filter_subset _ _)
 
-/-- For `S ⊆ U`, the weight vector `V|_U w^m` (the coordinates in `U` followed by `m` copies of each
-generator `w_i = V_{j_i}`) has concentration probability at most that of `V|_{U \ S} w^m` followed
-by the coordinates in `S`, a permutation of it. -/
+/-- For $`S \subseteq U`, the weight vector $`V|_U w^m` (the coordinates in {lean}`U` followed by
+{lean}`m` copies of each generator $`w_i = V_{j_i}`) has concentration probability at most that of
+$`V|_{U \setminus S} w^m` followed by the coordinates in {lean}`S`, a permutation of it. -/
 private theorem concentrationProb_le_sumElim_sdiff [DecidableEq ι] (ν : Measure ℂ)
     [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2) (V : ι → ℂ) {m r : ℕ} (j : Fin r → ι)
     {U S : Finset ι} (hSU : S ⊆ U) :
@@ -130,9 +138,10 @@ private theorem concentrationProb_le_sumElim_sdiff [DecidableEq ι] (ν : Measur
   refine (concentrationProb_le_comp ν hμ _ ⟨f, hf⟩).trans_eq (congrArg _ ?_)
   ext ((x | p) | ⟨t, -⟩) <;> rfl
 
-/-- If `S` has `m` elements, then the weight vector `V|_T w^m` followed by `m` copies of `V_s`
-(indexed by `S`) has concentration probability at most that of `V|_T w'^m`, where `w'` adjoins `V_s`
-to the generators `w = V ∘ j`. The two weight vectors are permutations of each other. -/
+/-- If {lean}`S` has {lean}`m` elements, then the weight vector $`V|_T w^m` followed by {lean}`m`
+copies of $`V_s` (indexed by {lean}`S`) has concentration probability at most that of $`V|_T w'^m`,
+where $`w'` adjoins $`V_s` to the generators $`w = V \circ j`. The two weight vectors are
+permutations of each other. -/
 private theorem concentrationProb_sumElim_le_snoc (ν : Measure ℂ) [IsProbabilityMeasure ν]
     {μ : ℝ≥0} (hμ : μ ≤ 2) (V : ι → ℂ) {m r : ℕ} (j : Fin r → ι) {T S : Finset ι} (hS : #S = m)
     (s : ι) :
@@ -157,10 +166,11 @@ private theorem concentrationProb_sumElim_le_snoc (ν : Measure ℂ) [IsProbabil
   · rfl
   · induction b using Fin.lastCases <;> simp [f]
 
-/-- One round of the greedy selection. If `S ⊆ U` has `m > 0` elements, then some `s ∈ S` has the
-following property: replacing the coordinates in `S` by `m` copies of `V_s`, which becomes a new
-generator after those in `j`, does not decrease the concentration probability. This is Hölder's
-inequality `TauCeti.Probability.exists_concentrationProb_sumElim_sigma_le` after reindexing. -/
+/-- One round of the greedy selection. If $`S \subseteq U` has $`m > 0` elements, then some
+$`s \in S` has the following property: replacing the coordinates in {lean}`S` by {lean}`m` copies of
+$`V_s`, which becomes a new generator after those in {lean}`j`, does not decrease the concentration
+probability. This is Hölder's inequality
+{name}`TauCeti.Probability.exists_concentrationProb_sumElim_sigma_le` after reindexing. -/
 private theorem exists_mem_concentrationProb_le_snoc [DecidableEq ι] (ν : Measure ℂ)
     [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2) (V : ι → ℂ) {m r : ℕ} (j : Fin r → ι)
     {U S : Finset ι} (hSU : S ⊆ U) (hS : #S = m) (hm : 0 < m) :
@@ -175,11 +185,12 @@ private theorem exists_mem_concentrationProb_le_snoc [DecidableEq ι] (ν : Meas
   exact ⟨s, s.property, (concentrationProb_le_sumElim_sdiff ν hμ V j hSU).trans
     (hs.trans (concentrationProb_sumElim_le_snoc ν hμ V j hS s))⟩
 
-/-- The greedy selection run from a state: generators `w = V ∘ j` with `r ≤ d`, remaining
-coordinates `U` avoiding them, `P_μ(V) ≤ P_μ(V|_U w^m)` and `θ ^ r ≤ D(Q(w))`. Rounds are performed
-while fewer than `d` generators have been chosen and at least `m` coordinates of `U` are strong;
-each removes `m` coordinates from `U`, so the selection stops in a state of the same kind in which
-either `d` generators have been chosen or fewer than `m` coordinates are strong. -/
+/-- The greedy selection run from a state: generators $`w = V \circ j` with $`r \le d`, remaining
+coordinates {lean}`U` avoiding them, $`P_{\mu}(V) \le P_{\mu}(V|_U w^m)` and
+$`\theta^r \le D(Q(w))`. Rounds are performed while fewer than {lean}`d` generators have been chosen
+and at least {lean}`m` coordinates of {lean}`U` are strong; each removes {lean}`m` coordinates from
+{lean}`U`, so the selection stops in a state of the same kind in which either {lean}`d` generators
+have been chosen or fewer than {lean}`m` coordinates are strong. -/
 private theorem exists_selection_of_state [Fintype ι] (ν : Measure ℂ)
     [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2) (V : ι → ℂ) (k : ℕ) {m : ℕ} (hm : 0 < m)
     {θ : ℝ} (hθ : 0 ≤ θ) (d : ℕ) (U : Finset ι) {r : ℕ} (hr : r ≤ d) (j : Fin r → ι)
@@ -221,20 +232,22 @@ private theorem exists_selection_of_state [Fintype ι] (ν : Measure ℂ)
     rw [card_sdiff_of_subset hSU, hSm, Nat.sub_add_cancel (hSm ▸ card_le_card hSU)]
   exact ⟨r', j', U', hr', hj'', by rw [hU', ← hcard]; ring, hP', hD'', hstop'⟩
 
-/-- **Greedy selection of generators** (Tao–Vu, Steps 0–2 of the algorithm in the proof of their
-Theorem 3.2). Let `ν` be a probability measure on `ℂ`, `μ ≤ 2`, `V` a vector of complex weights
-indexed by a finite type of cardinality `n`, `k` a natural number, `m > 0`, `θ ≥ 0` and `d` a cap
-on the number of generators. Write `Q(w)` for the symmetric progression with generators `w` and
-all dimensions `k`, and `D(Q(w)) = #Q(w) / #(Q(w) ∩ B(0, 1))` for its dispersion
-`symmetricGAPDispersion w k`. Then there are `r ≤ d` coordinates `j_1, …, j_r` and a set `U` of
-`n - r m` coordinates avoiding them such that, with generators `w = V ∘ j`:
-* `P_μ(V) ≤ P_μ(V|_U w_1^m ⋯ w_r^m)`, where `V|_U w_1^m ⋯ w_r^m` is the weight vector of the
-  coordinates in `U` followed by `m` copies of each `w_i`;
-* `θ ^ r ≤ D(Q(w))`;
-* either `r = d` (Tao and Vu's "stop with an error"), or fewer than `m` coordinates `x ∈ U`
-  satisfy `θ D(Q(w)) ≤ D(Q(w, V_x))`.
+/-- *Greedy selection of generators* (Tao–Vu, Steps 0–2 of the algorithm in the proof of their
+Theorem 3.2). Let {lean}`ν` be a probability measure on $`\mathbb{C}`, $`\mu \le 2`, {lean}`V` a
+vector of complex weights indexed by a finite type of cardinality $`n`, {lean}`k` a natural number,
+$`m > 0`, $`\theta \ge 0` and {lean}`d` a cap on the number of generators. Write $`Q(w)` for the
+symmetric progression with generators $`w` and all dimensions {lean}`k`, and
+$`D(Q(w)) = \#Q(w) / \#(Q(w) \cap B(0, 1))` for its dispersion
+{forward_lean}`symmetricGAPDispersion w k`. Then there are $`r \le d` coordinates
+$`j_1, \ldots, j_r` and a set $`U` of $`n - r m` coordinates avoiding them such that, with
+generators $`w = V \circ j`:
+* $`P_{\mu}(V) \le P_{\mu}(V|_U w_1^m \cdots w_r^m)`, where $`V|_U w_1^m \cdots w_r^m` is the weight
+  vector of the coordinates in $`U` followed by {lean}`m` copies of each $`w_i`;
+* $`\theta^r \le D(Q(w))`;
+* either $`r = d` (Tao and Vu's "stop with an error"), or fewer than {lean}`m` coordinates
+  $`x \in U` satisfy $`\theta D(Q(w)) \le D(Q(w, V_x))`.
 
-Since `r ≤ r m ≤ n`, the cap is never reached when `d > n`. -/
+Since $`r \le r m \le n`, the cap is never reached when $`d > n`. -/
 theorem exists_concentrationProb_le_sumElim_and_eq_or_card_filter_lt [Fintype ι]
     (ν : Measure ℂ) [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2) (V : ι → ℂ) (k : ℕ) {m : ℕ}
     (hm : 0 < m) {θ : ℝ} (hθ : 0 ≤ θ) (d : ℕ) :
@@ -264,8 +277,8 @@ theorem exists_concentrationProb_le_sumElim_and_eq_or_card_filter_lt [Fintype ι
   exact ⟨r, j, U, hr, hj, by simpa using hU, hPU, hD, hstop⟩
 
 open scoped Pointwise in
-/-- Adjoining a generator `z` to `Q(w)` with the common dimension `k` gives the sumset
-`Q(w) + {-k z, …, k z}`, so `D(Q(w, z))` is the dispersion of that sumset. -/
+/-- Adjoining a generator {lean}`z` to $`Q(w)` with the common dimension {lean}`k` gives the sumset
+$`Q(w) + \{-k z, \ldots, k z\}`, so $`D(Q(w, z))` is the dispersion of that sumset. -/
 theorem symmetricGAPDispersion_snoc {r : ℕ} (w : Fin r → ℂ) (z : ℂ) (k : ℕ) :
     symmetricGAPDispersion (Fin.snoc w z) k =
       (#(symmetricGAP w (fun _ ↦ k) + symmetricGAP (fun _ : Unit ↦ z) fun _ ↦ k) : ℝ) /
@@ -276,9 +289,9 @@ theorem symmetricGAPDispersion_snoc {r : ℕ} (w : Fin r → ℂ) (z : ℂ) (k :
     induction i using Fin.lastCases <;> simp
   rw [symmetricGAPDispersion_def, hk, symmetricGAP_snoc]
 
-/-- Dropping the coordinates in `U` from the weight vector `V|_U w^m` leaves `m` copies of each
-generator `w_i = V_{j_i}`, indexed as `(V ∘ j) ∘ Sigma.fst` over `Σ i : Fin r, Fin m`; this does
-not decrease the concentration probability. -/
+/-- Dropping the coordinates in {lean}`U` from the weight vector $`V|_U w^m` leaves {lean}`m` copies
+of each generator $`w_i = V_{j_i}`, indexed as {lean}`(V ∘ j) ∘ Sigma.fst` over
+{lean}`Σ i : Fin r, Fin m`; this does not decrease the concentration probability. -/
 private theorem concentrationProb_sumElim_le_comp_sigmaFst (ν : Measure ℂ)
     [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2) (V : ι → ℂ) {m r : ℕ} (j : Fin r → ι)
     (U : Finset ι) :
@@ -294,21 +307,23 @@ private theorem concentrationProb_sumElim_le_comp_sigmaFst (ν : Measure ℂ)
     rfl
 
 open scoped Pointwise in
-/-- **Weak coordinates of a concentrated weight vector** (Tao–Vu, the algorithm in the proof of
-their Theorem 3.2 together with the forward Littlewood–Offord theorem). For every cap `d` on the
-rank, every `κ` and every `0 < ε ≤ 1` there is a constant `C ≥ 0` with the following property.
-Let `ν` be a probability law with `κ`-controlled second moment, `μ ≤ 2`, `V` a vector of complex
-weights, `k` a natural number, `m > 0` with `k² ≤ μ m`, and `θ > 0` with
-`C (θ ^ d)^{ε - 1} < P_μ(V)`. Write `Q(w)` for the symmetric progression with generators `w` and
-all dimensions `k`, and `D(Q) = #Q / #(Q ∩ B(0, 1))` for the dispersion. Then there are `r < d`
-coordinates `j_1, …, j_r`, with generators `w = V ∘ j`, and a set `J` of fewer than `(r + 1) m`
+/-- *Weak coordinates of a concentrated weight vector* (Tao–Vu, the algorithm in the proof of their
+Theorem 3.2 together with the forward Littlewood–Offord theorem). For every cap {lean}`d` on the
+rank, every {lean}`κ` and every $`0 < \varepsilon \le 1` there is a constant $`C \ge 0` with the
+following property. Let $`\nu` be a probability law with {lean}`κ`-controlled second moment,
+$`\mu \le 2`, $`V` a vector of complex weights, $`k` a natural number, $`m > 0` with
+$`k^2 \le \mu m`, and $`\theta > 0` with $`C (\theta^d)^{\varepsilon - 1} < P_{\mu}(V)`. Write
+$`Q(w)` for the symmetric progression with generators $`w` and all dimensions $`k`, and
+$`D(Q) = \#Q / \#(Q \cap B(0, 1))` for the dispersion. Then there are $`r < d` coordinates
+$`j_1, \ldots, j_r`, with generators $`w = V \circ j`, and a set $`J` of fewer than $`(r + 1) m`
 coordinates such that
-* `P_μ(V) ≤ C D(Q(w))^{ε - 1}`, which, for `ε < 1`, bounds `D(Q(w))` polynomially in
-  `1 / P_μ(V)`;
-* every coordinate `x ∉ J` is *weak* for `Q(w)`: `D(Q(w) + {-k V_x, …, k V_x}) < θ D(Q(w))`.
+* $`P_{\mu}(V) \le C D(Q(w))^{\varepsilon - 1}`, which, for $`\varepsilon < 1`, bounds $`D(Q(w))`
+  polynomially in $`1 / P_{\mu}(V)`;
+* every coordinate $`x \notin J` is _weak_ for $`Q(w)`:
+  $`D(Q(w) + \{-k V_x, \ldots, k V_x\}) < \theta D(Q(w))`.
 
-In the inverse Littlewood–Offord theorem, `θ` is a small power of the number of weights,
-`m = k²` and `μ = 1`; the structure of weak elements then places every coordinate outside `J`
+In the inverse Littlewood–Offord theorem, $`\theta` is a small power of the number of weights,
+$`m = k^2` and $`\mu = 1`; the structure of weak elements then places every coordinate outside $`J`
 near a set of small metric entropy. -/
 theorem exists_concentrationProb_le_mul_rpow_and_forall_notMem_lt (d : ℕ) (κ : ℝ) {ε : ℝ}
     (hε : 0 < ε) (hε₁ : ε ≤ 1) :

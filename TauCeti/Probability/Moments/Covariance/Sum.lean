@@ -6,24 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variance of a sum with few correlated pairs
 
-For square-integrable `X` and `Y` under a finite measure, `|cov[X, Y]| ≤ (Var X + Var Y) / 2`,
-since both `Var (X + Y)` and `Var (X - Y)` are nonnegative.
+For square-integrable $`X` and $`Y` under a finite measure,
+$`|\operatorname{cov}[X, Y]| \le (\operatorname{Var} X + \operatorname{Var} Y) / 2`, since both
+$`\operatorname{Var}(X + Y)` and $`\operatorname{Var}(X - Y)` are nonnegative.
 
-Consequently, if a finite family `(Y k)_{k ∈ s}` is such that `Y k` is uncorrelated with every
-`Y l` with `l ∉ t k`, then `Var (∑ₖ Yₖ) ≤ ∑ₖ |t k| Var Yₖ`: expanding the variance into
-covariances, each pair `(k, l)` with nonzero covariance has `l ∈ t k` and `k ∈ t l`, and its
-covariance is charged half to `Y k` and half to `Y l`. This is the variance bound behind normal
-approximation under local dependence, where `t k` is a neighbourhood of `k` outside of which the
-variables are independent of `Y k`.
+Consequently, if a finite family $`(Y k)_{k \in s}` is such that $`Y(k)` is uncorrelated with every
+$`Y(l)` with $`l \notin t k`, then
+$`\operatorname{Var}(\sum_k Y_k) \le \sum_k |t(k)| \operatorname{Var} Y_k`: expanding the variance
+into covariances, each pair $`(k, l)` with nonzero covariance has $`l \in t k` and $`k \in t l`, and
+its covariance is charged half to $`Y(k)` and half to $`Y(l)`. This is the variance bound behind
+normal approximation under local dependence, where $`t(k)` is a neighbourhood of $`k` outside of
+which the variables are independent of $`Y(k)`.
 
 ## Main results
 
-* `TauCeti.abs_covariance_le_add_variance`: `|cov[X, Y]| ≤ (Var X + Var Y) / 2`;
-* `TauCeti.variance_sum_le_sum_card_mul_variance`: the bound `Var (∑ₖ Yₖ) ≤ ∑ₖ |t k| Var Yₖ`.
+* {forward}`TauCeti.abs_covariance_le_add_variance`:
+  $`|\operatorname{cov}[X, Y]| \le (\operatorname{Var} X + \operatorname{Var} Y) / 2`;
+* {forward}`TauCeti.variance_sum_le_sum_card_mul_variance`: the bound
+  $`\operatorname{Var}(\sum_k Y_k) \le \sum_k |t(k)| \operatorname{Var} Y_k`.
 -/
 
 public section
@@ -45,8 +52,9 @@ theorem abs_covariance_le_add_variance [IsFiniteMeasure μ] {X Y : Ω → ℝ} (
   rw [abs_le]
   constructor <;> linarith
 
-/-- **The variance of a sum with few correlated pairs.** If `Y k` is uncorrelated with `Y l`
-whenever `k, l ∈ s` and `l ∉ t k`, then `Var (∑_{k ∈ s} Y k) ≤ ∑_{k ∈ s} |t k| Var (Y k)`. -/
+/-- *The variance of a sum with few correlated pairs.* If $`Y(k)` is uncorrelated with $`Y(l)`
+whenever $`k, l \in s` and $`l \notin t k`, then
+$`\operatorname{Var}(\sum_{k \in s} Y(k)) \le \sum_{k \in s} |t(k)| \operatorname{Var}(Y(k))`. -/
 theorem variance_sum_le_sum_card_mul_variance [IsFiniteMeasure μ] {κ : Type*} {s : Finset κ}
     {Y : κ → Ω → ℝ} (hY : ∀ k ∈ s, MemLp (Y k) 2 μ) (t : κ → Finset κ)
     (ht : ∀ k ∈ s, ∀ l ∈ s, l ∉ t k → cov[Y k, Y l; μ] = 0) :

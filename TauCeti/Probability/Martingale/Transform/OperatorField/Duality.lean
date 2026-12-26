@@ -10,6 +10,8 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 
+set_option doc.verso true
+
 /-!
 # Dual bounds for operator-valued martingale transforms
 
@@ -19,14 +21,14 @@ including the conjugate endpoint pairs, without reflexivity or separability of t
 The coefficient bounds are tested separately on each vector, so their exceptional null sets
 may depend on that vector.
 
-The norm is tested against integrable simple dual functions. Their conditional expectations
-form dual-valued martingales, to which
-`TauCeti.integral_martingaleTransform_adjoint_pairing_of_memLp` applies. Thus the argument does
-not identify the full dual of a Bochner space.
+The norm is tested against integrable simple dual functions. Their conditional expectations form
+dual-valued martingales, to which
+{name}`TauCeti.integral_martingaleTransform_adjoint_pairing_of_memLp` applies. Thus the argument
+does not identify the full dual of a Bochner space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §3.5.a, especially Proposition 3.5.5.
 -/
 

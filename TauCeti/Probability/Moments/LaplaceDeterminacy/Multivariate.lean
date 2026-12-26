@@ -10,26 +10,28 @@ public import TauCeti.Probability.Moments.CompactDeterminacy
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional Laplace determinacy, including infinite coordinates
 
-A finite measure on `ι → ℝ≥0∞`, for finite `ι`, is determined by its Laplace transform
-at nonnegative integer vectors. Infinite coordinates are allowed: the exponential at minus
-infinity is zero, and a zero coefficient ignores its coordinate. In particular the all-zero
+A finite measure on $`\iota \to \mathbb{R}\ge0\infty`, for finite $`\iota`, is determined by its
+Laplace transform at nonnegative integer vectors. Infinite coordinates are allowed: the exponential
+at minus infinity is zero, and a zero coefficient ignores its coordinate. In particular the all-zero
 test recovers total mass, even when some coordinates are infinite.
 
 This is the finite-dimensional uniqueness input for identifying laws of random measures from
 Laplace functionals: apply it to finite families of evaluations. It also gives a criterion for
 equality in distribution of extended nonnegative random vectors on different sample spaces.
 
-The proof uses Mathlib's `EReal.exp` and the coordinate substitution `yᵢ = exp(-xᵢ)`.
-The transformed measures are carried by the compact cube `[0,1]^ι`, where the existing
-`TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support` applies. Thus neither moments
+The proof uses Mathlib's {name}`EReal.exp` and the coordinate substitution $`y_i = \exp(-x_i)`.
+The transformed measures are carried by the compact cube $`[0,1]^{\iota}`, where the existing
+{name}`TauCeti.Measure.ext_of_forall_integral_monomial_eq_of_support` applies. Thus neither moments
 of the original coordinates nor almost-sure finiteness assumptions are required.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapters 2 and 13 (Laplace-functional determination).
 -/
 
@@ -96,9 +98,9 @@ theorem ext_of_forall_lintegral_prod_exp_neg_pow_eq
       ENNReal.one_lt_top
   rw [hmoment, hmoment, h n]
 
-/-- **Finite-dimensional Laplace determinacy.** Values at nonnegative integer vectors
-identify finite measures on extended nonnegative vectors. The summand is `nᵢ · (-xᵢ)` in
-`EReal`, so a zero coefficient contributes zero even at an infinite coordinate. -/
+/-- *Finite-dimensional Laplace determinacy.* Values at nonnegative integer vectors
+identify finite measures on extended nonnegative vectors. The summand is $`n_i \cdot (-x_i)` in
+{name}`EReal`, so a zero coefficient contributes zero even at an infinite coordinate. -/
 theorem ext_of_forall_lintegral_exp_sum_eq
     {μ ν : Measure (ι → ℝ≥0∞)} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : ∀ n : ι → ℕ,

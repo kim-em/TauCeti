@@ -15,59 +15,67 @@ import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 import TauCeti.Probability.Martingale.Convergence.PurelyInfinite
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized coefficients of martingale transforms
 
-Let `ℱ` be a filtration indexed by `ℤ` on which the measure is σ-finite at every level. A
-martingale transform with operator-valued coefficients acts on a martingale `f` by
-`z (f_{-∞}) + ∑ⱼ vⱼ (fⱼ - fⱼ₋₁)`, where each coefficient field `vⱼ : Ω → E →L[ℝ] Y` is predictable
-(strongly `ℱ (j - 1)`-measurable on each vector) and the tail coefficient `z` is measurable for
-the tail σ-algebra `⨅ j, ℱ j`. Different coefficients can define the same transform: the
-difference `fⱼ - fⱼ₋₁` vanishes on every `ℱ (j - 1)`-measurable set on which `ℱ j` adds no sets
-modulo null sets, and the backward limit `f_{-∞}` vanishes on the purely infinite part of the
-tail. Bounds for the transform therefore cannot control the coefficients there.
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{Z}` on which the measure is σ-finite at
+every level. A martingale transform with operator-valued coefficients acts on a martingale $`f` by
+$`z(f_{-\infty}) + \sum_j v_j(f_j - f_{j-1})`, where each coefficient field $`v_j` from $`\Omega` to
+continuous $`\mathbb{R}`-linear maps from $`E` to $`Y` is predictable (strongly
+$`\mathcal{F} (j - 1)`-measurable on each vector) and the tail coefficient $`z` is measurable for
+the tail σ-algebra $`\inf_j \mathcal{F} j`. Different coefficients can define the same transform:
+the difference $`f_j - f_{j-1}` vanishes on every $`\mathcal{F} (j - 1)`-measurable set on which
+$`\mathcal{F} j` adds no sets modulo null sets, and the backward limit $`f_{-\infty}` vanishes on
+the purely infinite part of the tail. Bounds for the transform therefore cannot control the
+coefficients there.
 
 This file replaces the coefficients by normalized ones that vanish on these parts, do not change
 the transform, and are controlled by every bound on the transform:
 
-* `TauCeti.exists_normalized_coefficients`: each `vⱼ` is replaced by a predictable `v'ⱼ` that
-  vanishes on the essential union of the nonsplitting sets (`TauCeti.exists_isNonsplitting_maximal`)
-  and agrees with `vⱼ` on every martingale difference. If the transform of a single difference
-  `d • x`, with `d` a real `ℱ j`-measurable function, `|d| ≤ 1` and `E[d | ℱ (j - 1)] = 0`, obeys
-  `‖vⱼ (d • x)‖_p ≤ K ‖d • x‖_p`, then `‖v'ⱼ x‖ ≤ K ‖x‖` almost everywhere; a weak-type bound
-  `‖vⱼ (d • x)‖_{p, ∞} ≤ K ‖d • x‖_p` gives `‖v'ⱼ x‖ ≤ 2 ^ (1 / p) K ‖x‖`.
-* `TauCeti.exists_normalized_tail_coefficient`: `z` is replaced by a tail-measurable `z'` that
-  vanishes on the purely infinite part of the tail and agrees with `z` on the initial value of
-  every martingale with an `Lᵖ` level, `1 ≤ p < ∞`, that is constant before that initial time. If
-  the transform of the constant process `1_A • x`, for tail events `A` of finite measure, obeys
-  `‖z (1_A • x)‖_{p, ∞} ≤ K ‖1_A • x‖_p`, then `‖z' x‖ ≤ K ‖x‖` almost everywhere.
+* {forward}`TauCeti.exists_normalized_coefficients`: each $`v_j` is replaced by a predictable
+  $`v'_j` that vanishes on the essential union of the nonsplitting sets
+  ({name}`TauCeti.exists_isNonsplitting_maximal`) and agrees with $`v_j` on every martingale
+  difference. If the transform of a single difference $`d \cdot x`, with $`d` a real
+  $`\mathcal{F} j`-measurable function, $`|d| \le 1` and $`E[d | \mathcal{F} (j - 1)] = 0`, obeys
+  $`\|v_j (d \cdot x)\|_p \le K \|d \cdot x\|_p`, then $`\|v'_j x\| \le K \|x\|` almost everywhere;
+  a weak-type bound $`\|v_j (d \cdot x)\|_{p, \infty} \le K \|d \cdot x\|_p` gives
+  $`\|v'_j x\| \le 2^{1 / p} K \|x\|`.
+* {forward}`TauCeti.exists_normalized_tail_coefficient`: $`z` is replaced by a tail-measurable $`z'`
+  that vanishes on the purely infinite part of the tail and agrees with $`z` on the initial value of
+  every martingale with an $`L^p` level, $`1 \le p < \infty`, that is constant before that initial
+  time. If the transform of the constant process $`1_A \cdot x`, for tail events $`A` of finite
+  measure, obeys $`\|z (1_A \cdot x)\|_{p, \infty} \le K \|1_A \cdot x\|_p`, then
+  $`\|z' x\| \le K \|x\|` almost everywhere.
 
-The single differences `d • x` and the constant processes `1_A • x` are martingales with finitely
-many nonzero differences, so a bound for the transform on such finite tests, in `Lᵖ` or weak `Lᵖ`
-and with the `Lᵖ` norm of either the running maximum or the terminal value on the right, gives
-these hypotheses:
+The single differences $`d \cdot x` and the constant processes $`1_A \cdot x` are martingales with
+finitely many nonzero differences, so a bound for the transform on such finite tests, in $`L^p` or
+weak $`L^p` and with the $`L^p` norm of either the running maximum or the terminal value on the
+right, gives these hypotheses:
 
-* `TauCeti.le_mul_eLpNorm_smul_of_transform_le`: a bound for the transforms of all finite tests
-  (`TauCeti.martingaleTransform`), by the `Lᵖ` norm of their running maximum, gives the same bound
-  for the single differences.
-* `TauCeti.exists_normalized_transform_coefficients`: a single choice of normalized coefficients
-  `z'` and `v'` that define the same transform of every finite test, and whose evaluations are
-  bounded by `K ‖x‖` whenever the transform has the strong bound `K` on finite tests at some
-  exponent `1 ≤ p < ∞`. A weak-type bound `K` gives `‖z' x‖ ≤ K ‖x‖` and
-  `‖v'ⱼ x‖ ≤ 2 ^ (1 / p) K ‖x‖`.
-* `TauCeti.MartingaleOnCover.ae_eNorm_clm_apply_sub_le`,
-  `TauCeti.MartingaleOnCover.ae_eNorm_clm_apply_le`: for the original coefficients, the
-  weak-type bound on finite tests gives `‖vⱼ (fⱼ - fⱼ₋₁)‖ ≤ 2 ^ (1 / p) K ‖fⱼ - fⱼ₋₁‖` along every
-  martingale on a cover, and `‖z (f a)‖ ≤ K ‖f a‖` when `f` is constant up to time `a` and has
-  an `Lʳ` level, `1 ≤ r < ∞`.
+* {forward}`TauCeti.le_mul_eLpNorm_smul_of_transform_le`: a bound for the transforms of all finite
+  tests ({name}`TauCeti.martingaleTransform`), by the $`L^p` norm of their running maximum, gives
+  the same bound for the single differences.
+* {forward}`TauCeti.exists_normalized_transform_coefficients`: a single choice of normalized
+  coefficients $`z'` and $`v'` that define the same transform of every finite test, and whose
+  evaluations are bounded by $`K \|x\|` whenever the transform has the strong bound $`K` on finite
+  tests at some exponent $`1 \le p < \infty`. A weak-type bound $`K` gives $`\|z' x\| \le K \|x\|`
+  and $`\|v'_j x\| \le 2^{1 / p} K \|x\|`.
+* {forward}`TauCeti.MartingaleOnCover.ae_eNorm_clm_apply_sub_le`,
+  {forward}`TauCeti.MartingaleOnCover.ae_eNorm_clm_apply_le`: for the original coefficients, the
+  weak-type bound on finite tests gives $`\|v_j (f_j - f_{j-1})\| \le 2^{1 / p} K \|f_j - f_{j-1}\|`
+  along every martingale on a cover, and $`\|z (f a)\| \le K \|f a\|` when $`f` is constant up to
+  time $`a` and has an $`L^r` level, $`1 \le r < \infty`.
 
-These are the coefficient bounds that the good-λ and variation estimates for maximal transforms
-take as hypotheses. The bounds on `v'` come from
-`TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_of_eLpNorm_smul_le` and
-`TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_two_rpow_mul_of_eLorentzNorm_smul_le`, and the
-bound on `z'` from
-`TauCeti.MeasureTheory.ae_restrict_sigmaFiniteSet_eNorm_le_of_eLorentzNorm_indicator_le`.
+These are the coefficient bounds that the good-λ and variation estimates for maximal transforms take
+as hypotheses. The bounds on $`v'` come from
+{name}`TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_of_eLpNorm_smul_le` and
+{name}`TauCeti.MeasureTheory.ae_restrict_compl_eNorm_le_two_rpow_mul_of_eLorentzNorm_smul_le`, and
+the bound on $`z'` from
+{name}`TauCeti.MeasureTheory.ae_restrict_sigmaFiniteSet_eNorm_le_of_eLorentzNorm_indicator_le`.
 
 ## References
 
@@ -86,19 +94,21 @@ variable {Ω E Y : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] {ℱ : Filtration ℤ m₀}
 
-/-- **Normalized coefficients of a martingale transform.** Let `ℱ` be a σ-finite filtration indexed
-by `ℤ` and let `v j : Ω → E →L[ℝ] Y` be predictable coefficient fields: `ω ↦ v j ω x` is strongly
-`ℱ (j - 1)`-measurable for every `x`. There are predictable fields `v' j`, each equal pointwise to
-`v j` or to `0`, such that
+/-- *Normalized coefficients of a martingale transform.* Let {lean}`ℱ` be a σ-finite filtration
+indexed by $`\mathbb{Z}` and let $`v j` from $`\Omega` to continuous $`\mathbb{R}`-linear maps from
+$`E` to $`Y` be predictable coefficient fields: $`\omega \mapsto v j \omega x` is strongly
+$`\mathcal{F} (j - 1)`-measurable for every $`x`. There are predictable fields $`v' j`, each equal
+pointwise to $`v j` or to $`0`, such that
 
-* `v' j` vanishes almost everywhere on every `ℱ (j - 1)`-measurable set on which `ℱ j` adds no
-  sets modulo null sets;
-* `v' j` and `v j` agree almost everywhere on the differences `f j - f (j - 1)` of every martingale
-  on a cover, so they define the same transform;
-* if `‖v j (d • x)‖_p ≤ K ‖d • x‖_p` for every real `ℱ j`-measurable `d` with `|d| ≤ 1`, `d`
-  integrable and `E[d | ℱ (j - 1)] = 0`, where `p ≠ 0`, then `‖v' j x‖ ≤ K ‖x‖` almost everywhere;
-* if `‖v j (d • x)‖_{p, ∞} ≤ K ‖d • x‖_p` for all such `d`, where `0 < p < ∞`, then
-  `‖v' j x‖ ≤ 2 ^ (1 / p) K ‖x‖` almost everywhere. -/
+* $`v' j` vanishes almost everywhere on every $`\mathcal{F} (j - 1)`-measurable set on which
+  $`\mathcal{F} j` adds no sets modulo null sets;
+* $`v' j` and $`v j` agree almost everywhere on the differences $`f(j) - f(j - 1)` of every
+  martingale on a cover, so they define the same transform;
+* if $`\|v j (d \cdot x)\|_p \le K \|d \cdot x\|_p` for every real $`\mathcal{F} j`-measurable $`d`
+  with $`|d| \le 1`, $`d` integrable and $`E[d | \mathcal{F} (j - 1)] = 0`, where $`p \ne 0`, then
+  $`\|v' j x\| \le K \|x\|` almost everywhere;
+* if $`\|v j (d \cdot x)\|_{p, \infty} \le K \|d \cdot x\|_p` for all such $`d`, where
+  $`0 < p < \infty`, then $`\|v' j x\| \le 2^{1 / p} K \|x\|` almost everywhere. -/
 theorem exists_normalized_coefficients [SigmaFiniteFiltration μ ℱ] (v : ℤ → Ω → E →L[ℝ] Y)
     (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x) :
     ∃ v' : ℤ → Ω → E →L[ℝ] Y, (∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v' j ω x) ∧
@@ -159,17 +169,17 @@ theorem exists_normalized_coefficients [SigmaFiniteFiltration μ ℱ] (v : ℤ �
     have := h d hd hd1 hdi hdc
     rwa [(htest j x hd p).1, (htest j x hd p).2, mul_comm (eLpNorm d p μ), ← mul_assoc] at this
 
-/-- **Normalized tail coefficient of a martingale transform.** Let `ℱ` be a σ-finite filtration
-indexed by `ℤ` and let `z : Ω → E →L[ℝ] Y` be a coefficient field measurable for the tail
-σ-algebra: `ω ↦ z ω x` is strongly `⨅ j, ℱ j`-measurable for every `x`. There is such a field
-`z'`, equal pointwise to `z` or to `0`, such that
+/-- *Normalized tail coefficient of a martingale transform.* Let {lean}`ℱ` be a σ-finite filtration
+indexed by $`\mathbb{Z}` and let {lean}`z : Ω → E →L[ℝ] Y` be a coefficient field measurable for the
+tail σ-algebra: $`\omega \mapsto z \omega x` is strongly {lean}`⨅ j, ℱ j`-measurable for every $`x`.
+There is such a field $`z'`, equal pointwise to {lean}`z` or to $`0`, such that
 
-* `z'` vanishes almost everywhere on every tail event all of whose tail-measurable subsets of finite
-  measure are null;
-* `z'` and `z` agree almost everywhere on the initial value `f a` of every martingale on a cover
-  with a level in `Lᵖ`, `1 ≤ p < ∞`, that is constant up to time `a`;
-* if `‖z (1_A • x)‖_{p, ∞} ≤ K ‖1_A • x‖_p` for every tail event `A` of finite measure, where
-  `0 < p < ∞`, then `‖z' x‖ ≤ K ‖x‖` almost everywhere. -/
+* $`z'` vanishes almost everywhere on every tail event all of whose tail-measurable subsets of
+  finite measure are null;
+* $`z'` and {lean}`z` agree almost everywhere on the initial value $`f(a)` of every martingale on a
+  cover with a level in $`L^p`, $`1 \le p < \infty`, that is constant up to time $`a`;
+* if $`\|z (1_A \cdot x)\|_{p, \infty} \le K \|1_A \cdot x\|_p` for every tail event $`A` of finite
+  measure, where $`0 < p < \infty`, then $`\|z' x\| \le K \|x\|` almost everywhere. -/
 theorem exists_normalized_tail_coefficient [SigmaFiniteFiltration μ ℱ] (z : Ω → E →L[ℝ] Y)
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x) :
     ∃ z' : Ω → E →L[ℝ] Y, (∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z' ω x) ∧
@@ -235,13 +245,16 @@ section FiniteTests
 variable [SigmaFiniteFiltration μ ℱ] {z : Ω → E →L[ℝ] Y} {v : ℤ → Ω → E →L[ℝ] Y}
   {N : (Ω → Y) → ℝ≥0∞} {p K : ℝ≥0∞}
 
-/-- **Finite-test bounds on single differences.** Let `N` be any gauge on `Y`-valued functions, for
-instance `‖·‖_p` or `‖·‖_{p, ∞}`, and `1 ≤ p`. Suppose that every martingale on a cover `g` that is
-constant up to time `a` and from time `b ≥ a` on, with `g b ∈ Lᵖ`, has a transform with
-`N (z (g a) + ∑_{a < j ≤ b} v j (g j - g (j - 1))) ≤ K ‖g★‖_p`, where `g★` is the running maximum
-(`TauCeti.runningMax`) up to time `b`. Then the single difference `d • x` revealed at time `j`,
-for a real `ℱ j`-measurable integrable `d` with `|d| ≤ 1` and `E[d | ℱ (j - 1)] = 0`, satisfies
-`N (v j (d • x)) ≤ K ‖d • x‖_p`. These are the tests of `TauCeti.exists_normalized_coefficients`. -/
+/-- *Finite-test bounds on single differences.* Let {lean}`N` be any gauge on {lean}`Y`-valued
+functions, for instance $`\|\cdot\|_p` or $`\|\cdot\|_{p, \infty}`, and $`1 \le p`. Suppose that
+every martingale on a cover $`g` that is constant up to time $`a` and from time $`b \ge a` on, with
+$`g b \in L^p`, has a transform with
+$`N\left(z(g(a)) + \sum_{a < j \le b} v(j)(g(j) - g(j - 1))\right) \le K \|g^\star\|_p`, where
+$`g^\star` is the running maximum ({name}`TauCeti.runningMax`) up to time $`b`. Then the single
+difference $`d \cdot x` revealed at time {lean}`j`, for a real {lean}`ℱ j`-measurable integrable
+{lean}`d` with $`|d| \le 1` and $`E[d | \mathcal{F} (j - 1)] = 0`, satisfies
+$`N (v j (d \cdot x)) \le K \|d \cdot x\|_p`. These are the tests of
+{name}`TauCeti.exists_normalized_coefficients`. -/
 theorem le_mul_eLpNorm_smul_of_transform_le (hp : 1 ≤ p)
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃g : ℤ → Ω → E⦄, MartingaleOnCover g ℱ μ →
       (∀ j ≤ a, g j = g a) → (∀ j, b ≤ j → g j = g b) → MemLp (g b) p μ →
@@ -283,9 +296,9 @@ theorem le_mul_eLpNorm_smul_of_transform_le (hp : 1 ≤ p)
   rwa [hT, hM, eLpNorm_eNorm _ hdx.aestronglyMeasurable] at h
 
 omit [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] in
-/-- A bound `N (T g) ≤ K ‖g★‖_p` on the transforms of all finite tests `g`, applied to the constant
-process `1_A • x` for a tail event `A` of finite measure, bounds `N (z (1_A • x))` by
-`K ‖1_A • x‖_p`. -/
+/-- A bound $`N(T(g)) \le K \|g^\star\|_p` on the transforms of all finite tests $`g`, applied to
+the constant process $`1_A \cdot x` for a tail event {lean}`A` of finite measure, bounds
+$`N (z (1_A \cdot x))` by $`K \|1_A \cdot x\|_p`. -/
 private theorem le_mul_eLpNorm_indicator_of_transform_le
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃g : ℤ → Ω → E⦄, MartingaleOnCover g ℱ μ →
       (∀ j ≤ a, g j = g a) → (∀ j, b ≤ j → g j = g b) → MemLp (g b) p μ →
@@ -306,26 +319,29 @@ private theorem le_mul_eLpNorm_indicator_of_transform_le
   rwa [hM, eLpNorm_eNorm _ hint.aestronglyMeasurable,
     funext (martingaleTransform_of_le z v le_rfl _)] at h
 
-/-- **Normalized coefficients controlled by finite tests.** Let `ℱ` be a σ-finite filtration
-indexed by `ℤ`, `z : Ω → E →L[ℝ] Y` a coefficient field measurable for the tail σ-algebra
-`⨅ j, ℱ j` and `v j : Ω → E →L[ℝ] Y` predictable coefficient fields, on each vector. There are
-fields `z'` and `v'` of the same kind, equal pointwise to `z`, `v j` or to `0`, such that
+/-- *Normalized coefficients controlled by finite tests.* Let {lean}`ℱ` be a σ-finite filtration
+indexed by $`\mathbb{Z}`, {lean}`z : Ω → E →L[ℝ] Y` a coefficient field measurable for the tail
+σ-algebra {lean}`⨅ j, ℱ j` and $`v j` from $`\Omega` to continuous $`\mathbb{R}`-linear maps from
+$`E` to $`Y` predictable coefficient fields, on each vector. There are fields $`z'` and $`v'` of the
+same kind, equal pointwise to {lean}`z`, $`v j` or to $`0`, such that
 
-* `z'` vanishes almost everywhere on the purely infinite part of the tail, and `v' j` on every
-  `ℱ (j - 1)`-measurable set on which `ℱ j` adds no sets modulo null sets;
-* the transforms `z' (f a) + ∑_{a < j ≤ k} v' j (f j - f (j - 1))` and
-  `z (f a) + ∑_{a < j ≤ k} v j (f j - f (j - 1))` (`TauCeti.martingaleTransform`) agree almost
-  everywhere for every martingale on a cover `f` that is almost everywhere constant up to time `a`
-  and has a level in `Lᵖ`, `1 ≤ p < ∞`;
+* $`z'` vanishes almost everywhere on the purely infinite part of the tail, and $`v' j` on every
+  $`\mathcal{F} (j - 1)`-measurable set on which $`\mathcal{F} j` adds no sets modulo null sets;
+* the transforms $`z'(f(a)) + \sum_{a < j \le k} v'(j)(f(j) - f(j - 1))` and
+  $`z(f(a)) + \sum_{a < j \le k} v(j)(f(j) - f(j - 1))` ({name}`TauCeti.martingaleTransform`) agree
+  almost everywhere for every martingale on a cover $`f` that is almost everywhere constant up to
+  time $`a` and has a level in $`L^p`, $`1 \le p < \infty`;
 * every bound on finite tests controls the normalized coefficients on each vector. Let
-  `1 ≤ p < ∞`, and suppose that every martingale on a cover `g` that is constant up to time `a` and
-  from time `b ≥ a` on, with `g b ∈ Lᵖ`, has a transform with
-  `‖z (g a) + ∑_{a < j ≤ b} v j (g j - g (j - 1))‖_p ≤ K ‖g★‖_p`, where `g★` is the running maximum
-  (`TauCeti.runningMax`) up to time `b`. Then `‖z' x‖ ≤ K ‖x‖` and `‖v' j x‖ ≤ K ‖x‖` almost
-  everywhere, for every `x`. A weak-type bound with `‖·‖_{p, ∞}` on the left gives
-  `‖z' x‖ ≤ K ‖x‖` and `‖v' j x‖ ≤ 2 ^ (1 / p) K ‖x‖`.
+  $`1 \le p < \infty`, and suppose that every martingale on a cover $`g` that is constant up to time
+  $`a` and from time $`b \ge a` on, with $`g b \in L^p`, has a transform with
+  $`\left\|z(g(a)) + \sum_{a < j \le b} v(j)(g(j) - g(j - 1))\right\|_p \le K \|g^\star\|_p`, where
+  $`g^\star` is the running maximum ({name}`TauCeti.runningMax`) up to time $`b`. Then
+  $`\|z' x\| \le K \|x\|` and $`\|v' j x\| \le K \|x\|` almost everywhere, for every $`x`. A
+  weak-type bound with $`\|\cdot\|_{p, \infty}` on the left gives $`\|z' x\| \le K \|x\|` and
+  $`\|v' j x\| \le 2^{1 / p} K \|x\|`.
 
-Since `‖g b‖_p ≤ ‖g★‖_p`, bounds by the terminal value are special cases of these hypotheses. -/
+Since $`\|g(b)\|_p \le \|g^\star\|_p`, bounds by the terminal value are special cases of these
+hypotheses. -/
 theorem exists_normalized_transform_coefficients
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
     (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x) :
@@ -372,13 +388,13 @@ theorem exists_normalized_transform_coefficients
     exact eLorentzNorm_top_le_eLpNorm.trans
       (le_mul_eLpNorm_indicator_of_transform_le (N := (eLpNorm · p μ)) hK hA hμA x)
 
-/-- **Coefficient bounds on martingale differences.** Let `1 ≤ p < ∞` and suppose that every
-martingale on a cover `g` that is constant up to time `a` and from time `b ≥ a` on, with
-`g b ∈ Lᵖ`, has a transform with
-`‖z (g a) + ∑_{a < j ≤ b} v j (g j - g (j - 1))‖_{p, ∞} ≤ K ‖g★‖_p`, where `g★` is the running
-maximum (`TauCeti.runningMax`) up to time `b`. If the coefficients `v j` are predictable, then
-every martingale on a cover `f` satisfies
-`‖v j (f j - f (j - 1))‖ ≤ 2 ^ (1 / p) K ‖f j - f (j - 1)‖` almost everywhere. -/
+/-- *Coefficient bounds on martingale differences.* Let $`1 \le p < \infty` and suppose that every
+martingale on a cover $`g` that is constant up to time $`a` and from time $`b \ge a` on, with
+$`g b \in L^p`, has a transform with
+$`\left\|z(g(a)) + \sum_{a < j \le b} v(j)(g(j) - g(j - 1))\right\|_{p, \infty} \le K \|g^\star\|_p`,
+where $`g^\star` is the running maximum ({name}`TauCeti.runningMax`) up to time $`b`. If the
+coefficients {lean}`v j` are predictable, then every martingale on a cover {lean}`f` satisfies
+$`\|v j (f j - f (j - 1))\| \le 2^{1 / p} K \|f j - f (j - 1)\|` almost everywhere. -/
 theorem MartingaleOnCover.ae_eNorm_clm_apply_sub_le {f : ℤ → Ω → E}
     (hf : MartingaleOnCover f ℱ μ) (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x)
     (hp : 1 ≤ p) (hptop : p ≠ ∞) {K : ℝ≥0}
@@ -400,13 +416,14 @@ theorem MartingaleOnCover.ae_eNorm_clm_apply_sub_le {f : ℤ → Ω → E}
   rw [← hω, ← hC]
   exact hω'
 
-/-- **Coefficient bounds on initial values.** Let `0 < p < ∞` and suppose that every martingale
-on a cover `g` that is constant up to time `a` and from time `b ≥ a` on, with `g b ∈ Lᵖ`, has a
-transform with `‖z (g a) + ∑_{a < j ≤ b} v j (g j - g (j - 1))‖_{p, ∞} ≤ K ‖g★‖_p`, as in
-`TauCeti.MartingaleOnCover.ae_eNorm_clm_apply_sub_le`. Let the coefficient `z` be measurable for
-the tail σ-algebra `⨅ j, ℱ j` on each vector. Then every martingale on a cover `f` that is almost
-everywhere constant up to time `a` and has a level in `Lʳ`, `1 ≤ r < ∞`, satisfies
-`‖z (f a)‖ ≤ K ‖f a‖` almost everywhere. -/
+/-- *Coefficient bounds on initial values.* Let $`0 < p < \infty` and suppose that every martingale
+on a cover $`g` that is constant up to time {lean}`a` and from time $`b \ge a` on, with
+$`g b \in L^p`, has a transform with
+$`\left\|z(g(a)) + \sum_{a < j \le b} v(j)(g(j) - g(j - 1))\right\|_{p, \infty} \le K \|g^\star\|_p`,
+as in {name}`TauCeti.MartingaleOnCover.ae_eNorm_clm_apply_sub_le`. Let the coefficient {lean}`z` be
+measurable for the tail σ-algebra {lean}`⨅ j, ℱ j` on each vector. Then every martingale on a cover
+{lean}`f` that is almost everywhere constant up to time {lean}`a` and has a level in $`L^r`,
+$`1 \le r < \infty`, satisfies $`\|z (f a)\| \le K \|f a\|` almost everywhere. -/
 theorem MartingaleOnCover.ae_eNorm_clm_apply_le {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ)
     {a : ℤ} (hfa : ∀ j ≤ a, f j =ᵐ[μ] f a) {r : ℝ≥0∞} (hr : 1 ≤ r) (hrtop : r ≠ ∞) {n : ℤ}
     (hn : MemLp (f n) r μ) (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)

@@ -10,18 +10,20 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Bochner.CharFun.Basic
 
+set_option doc.verso true
+
 /-!
 # Fractional absolute moments from characteristic functions
 
-For a finite real measure and `0 < q < 2`, the absolute moment of order `q` is determined by
+For a finite real measure and $`0 < q < 2`, the absolute moment of order $`q` is determined by
 the power-weighted integral of the difference between its total mass and the real part of its
 characteristic function. The extended-real identity applies even when the moment is infinite;
 it yields an exact integrability criterion and, in the finite case, a real integral formula.
 These identities allow fractional moments to be computed directly from characteristic
 functions without first finding a density.
 
-The normalization follows `TauCeti.integral_Ioi_rpow_neg_mul_one_sub_cos`, with the
-characteristic kernel `exp (i t x)` rather than a Fourier kernel containing `2π`.
+The normalization follows {name}`TauCeti.integral_Ioi_rpow_neg_mul_one_sub_cos`, with the
+characteristic kernel $`\exp(i(t, x))` rather than a Fourier kernel containing $`2\pi`.
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace TauCeti
 variable {μ : Measure ℝ} [IsFiniteMeasure μ] {q : ℝ}
 
 /-- Tonelli's identity for fractional absolute moments, allowing an infinite moment on either
-side. The coefficient is strictly positive for `0 < q < 2`. -/
+side. The coefficient is strictly positive for $`0 < q < 2`. -/
 theorem lintegral_rpow_mul_sub_re_charFun (hq : 0 < q) (hq2 : q < 2) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal
         (t ^ (-(q + 1)) * (μ.real univ - (charFun μ t).re)) =

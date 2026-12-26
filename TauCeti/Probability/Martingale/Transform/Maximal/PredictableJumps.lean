@@ -10,27 +10,29 @@ public import TauCeti.Probability.Martingale.PaleyWalsh.FiniteFiltration
 import TauCeti.Probability.Martingale.PaleyWalsh.JumpNorm
 import TauCeti.Probability.Martingale.MaximalInequality.Weighted
 
+set_option doc.verso true
+
 /-!
 # Extrapolation for martingales with predictable jump norms
 
 When the norm of every jump is measurable at the preceding level, the jumps themselves
 supply the predictable majorant in the good-λ estimate. Its maximum is at most twice the
 maximum of the original path. Consequently the maximal transform has a bound
-`2 ^ (1 / p + 1 / q + 1) * (3 * exp 1 + 1) * (1 + p / q) * K` from the maximal
-input norm at exponent `p`, given a weak Hardy bound `K` at exponent `q` and the
-coefficient bound `L ≤ 2 ^ (1 / q) * K`. This avoids the additional loss from a
+$`2^{1 / p + 1 / q + 1} \cdot (3 \cdot \exp 1 + 1) \cdot (1 + p / q) \cdot K` from the maximal
+input norm at exponent $`p`, given a weak Hardy bound $`K` at exponent $`q` and the
+coefficient bound $`L \le 2^{1 / q} \cdot K`. This avoids the additional loss from a
 Davis decomposition.
 
-Martingales on a finite binary filtration (`TauCeti.BinaryFiltrationThrough`), in particular
+Martingales on a finite binary filtration ({name}`TauCeti.BinaryFiltrationThrough`), in particular
 Paley–Walsh martingales, have predictable jump norms through the horizon. The binary
 specialization below includes the initial value and all positive finite exponents in the
 maximal estimate.
-For `p > 1`, Doob's inequality gives the terminal estimate with one further factor `p'`.
+For $`p > 1`, Doob's inequality gives the terminal estimate with one further factor $`p'`.
 The constants are independent of the horizon and of the Banach spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 3.5.4 and Lemma 3.5.15, pp. 223–234.
 -/
 
@@ -117,7 +119,7 @@ namespace BinaryFiltrationThrough
 omit [SigmaFiniteFiltration μ F] in
 /-- Binary martingales satisfy the maximal extrapolation estimate with no decomposition
 loss, on a window up to the horizon of a finite binary filtration. The initial value may be
-nonzero, and `p` and `q` may be any positive finite exponents. -/
+nonzero, and {lean}`p` and {lean}`q` may be any positive finite exponents. -/
 theorem eLpNorm_iSup_transform_le {n : ℕ} (hF : BinaryFiltrationThrough μ F n)
     (hq₀ : q ≠ 0) (hq : q ≠ ∞) (hp₀ : p ≠ 0) (hp : p ≠ ∞)
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃u : ℤ → Ω → E⦄, MartingaleOnCover u F μ →
@@ -142,9 +144,9 @@ theorem eLpNorm_iSup_transform_le {n : ℕ} (hF : BinaryFiltrationThrough μ F n
       hF.aestronglyMeasurable_norm_sub hf (mem_Ioc.mp hj).2
 
 omit [SigmaFiniteFiltration μ F] in
-/-- On a finite binary filtration, a weak Hardy bound at `q` controls the terminal transform
-at the horizon at every real exponent `p > 1`. The coefficient is the direct binary maximal
-estimate times Doob's factor `p / (p - 1)`, and includes a transformed initial value. -/
+/-- On a finite binary filtration, a weak Hardy bound at {lean}`q` controls the terminal transform
+at the horizon at every real exponent $`p > 1`. The coefficient is the direct binary maximal
+estimate times Doob's factor $`p / (p - 1)`, and includes a transformed initial value. -/
 theorem eLpNorm_transform_le {n : ℕ} (hF : BinaryFiltrationThrough μ F n)
     (hq₀ : q ≠ 0) (hq : q ≠ ∞) {p : ℝ} (hp : 1 < p)
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃u : ℤ → Ω → E⦄, MartingaleOnCover u F μ →

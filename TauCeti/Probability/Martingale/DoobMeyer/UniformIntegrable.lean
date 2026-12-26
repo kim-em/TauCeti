@@ -12,29 +12,33 @@ import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.DoobMeyer.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform integrability of discrete compensators of class DL submartingales
 
-Sample a submartingale `X` along finite grids `g i 0 ≤ g i 1 ≤ ⋯ ≤ g i (N i) ≤ T` and take the
-Doob compensator `A^i` of each sampled process for the sampled filtration. If `X` is of class DL,
-the terminal values `A^i_{N i}` form a uniformly integrable family
-(`TauCeti.IsClassDL.uniformIntegrable_predictablePart`), whatever the grids are.
+Sample a submartingale $`X` along finite grids
+$`g(i, 0) \le g(i, 1) \le \cdots \le g(i, N(i)) \le T` and take the Doob compensator $`A^i` of each
+sampled process for the sampled filtration. If $`X` is of class DL, the terminal values $`A^i_{N i}`
+form a uniformly integrable family ({forward}`TauCeti.IsClassDL.uniformIntegrable_predictablePart`),
+whatever the grids are.
 
-This is the compactness step of the construction of the Doob–Meyer compensator: along dyadic
-grids, a subsequence of convex combinations of these discrete compensators converges, and its
-limit compensates `X`. The proof bounds each tail integral `∫_{c ≤ A_N} A_N` by increments of `X`
-between grid stopping times and the grid end `g i (N i) ≤ T`
-(`MeasureTheory.Submartingale.exists_setIntegral_predictablePart_le`), over events of probability
-at most a multiple of `E[X_{g i (N i)} - X_{g i 0}] / c`. That expectation is bounded uniformly in
-`i` because class DL bounds `E|X_t|` for `t ≤ T`, and class DL makes the increments uniformly small
-on small events.
+This is the compactness step of the construction of the Doob–Meyer compensator: along dyadic grids,
+a subsequence of convex combinations of these discrete compensators converges, and its limit
+compensates $`X`. The proof bounds each tail integral $`\int_{c \le A_N} A_N` by increments of $`X`
+between grid stopping times and the grid end $`g(i, N(i)) \le T`
+({name}`MeasureTheory.Submartingale.exists_setIntegral_predictablePart_le`), over events of
+probability at most a multiple of $`E[X_{g(i, N(i))} - X_{g(i, 0)}] / c`. That expectation is
+bounded uniformly in $`i` because class DL bounds $`E|X_t|` for $`t \le T`, and class DL makes the
+increments uniformly small on small events.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, proof of Theorem 1.4.10.
-* M. Beiglböck, W. Schachermayer, B. Veliyev, *A short proof of the Doob–Meyer theorem*,
+* M. Beiglböck, W. Schachermayer, B. Veliyev, _A short proof of the Doob–Meyer theorem_,
   Stochastic Process. Appl. 122 (2012), 1204–1209.
 -/
 
@@ -70,9 +74,9 @@ private theorem setIntegral_sub_stoppedValue_le
   linarith [le_abs_self (∫ ω in {ω | σ ω < N}, X (g N) ω ∂μ),
     neg_abs_le (∫ ω in {ω | σ ω < N}, stoppedValue X τ.val ω ∂μ)]
 
-/-- **Uniform integrability of discrete compensators.** Sample a submartingale `X` of class DL
-along grids `g i` with `g i (N i) ≤ T`. The compensators of the sampled processes, for the
-sampled filtrations, are uniformly integrable at the ends `N i` of the grids. -/
+/-- *Uniform integrability of discrete compensators.* Sample a submartingale {lean}`X` of class DL
+along grids $`g(i)` with $`g(i, N(i)) \le T`. The compensators of the sampled processes, for the
+sampled filtrations, are uniformly integrable at the ends $`N(i)` of the grids. -/
 theorem IsClassDL.uniformIntegrable_predictablePart [IsFiniteMeasure μ]
     (hD : IsClassDL X ℱ μ) (hX : Submartingale X ℱ μ) (T : ι) {κ : Type*}
     {g : κ → ℕ → ι} (hg : ∀ i, Monotone (g i)) {N : κ → ℕ} (hgN : ∀ i, g i (N i) ≤ T) :

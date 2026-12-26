@@ -8,19 +8,22 @@ module
 public import TauCeti.Probability.Kernel.Invariance
 public import TauCeti.Probability.Kernel.Posterior
 
+set_option doc.verso true
+
 /-!
 # Reversibility and posterior kernels
 
-On a nonempty standard Borel space, a Markov kernel is reversible for a finite measure `π`
-exactly when it preserves `π` and its posterior under `π` agrees with it almost everywhere.
+On a nonempty standard Borel space, a Markov kernel is reversible for a finite measure $`\pi`
+exactly when it preserves $`\pi` and its posterior under $`\pi` agrees with it almost everywhere.
 The almost-everywhere qualification allows arbitrary posterior values at states of zero mass.
 
 This posterior characterization builds on the two-time law symmetry criterion
-`ProbabilityTheory.Kernel.isReversible_iff_map_swap_compProd_eq` in
-`TauCeti.Probability.Kernel.Invariance`. It uses
-`ProbabilityTheory.Kernel.Invariant.compProd_posterior_eq_map_swap` and Mathlib's
-`ae_eq_posterior_of_compProd_eq` to connect setwise detailed balance to time reversal without
-a countability assumption on the state space.
+{name}`ProbabilityTheory.Kernel.isReversible_iff_map_swap_compProd_eq` in
+{module}`TauCeti.Probability.Kernel.Invariance`. It uses
+{name}`ProbabilityTheory.Kernel.Invariant.compProd_posterior_eq_map_swap` and Mathlib's
+{name (full := ProbabilityTheory.ae_eq_posterior_of_compProd_eq)}`ae_eq_posterior_of_compProd_eq` to
+connect setwise detailed balance to time reversal without a countability assumption on the state
+space.
 -/
 
 public section

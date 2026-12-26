@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Probability.MarkovChain.Invariant
 public import TauCeti.Probability.MarkovChain.Occupation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ergodic theorem for irreducible Markov chains
 
-Let `κ` be an irreducible Markov kernel (for the counting measure) with an invariant probability
-measure `π`. Started from any initial measure `ν`, almost every path of the chain spends a
-fraction of its time at each state `y` that converges to `π {y}`; on a finite state space, for
-every observable `f`, the time averages `n⁻¹ • ∑ k < n, f (ω k)` therefore converge almost surely
-to the space average `∫ x, f x ∂π`. The chain need not be aperiodic or reversible, and need not
-start from `π`: the law at time `n` may fail to converge while its time averages do.
+Let $`\kappa` be an irreducible Markov kernel (for the counting measure) with an invariant
+probability measure $`\pi`. Started from any initial measure $`\nu`, almost every path of the chain
+spends a fraction of its time at each state $`y` that converges to $`\pi(\{y\})`; on a finite state
+space, for every observable $`f`, the time averages $`n^{-1} \sum_{k < n} f(\omega(k))` therefore
+converge almost surely to the space average $`\int f(x) \, d\pi(x)`. The chain need not be aperiodic
+or reversible, and need not start from $`\pi`: the law at time $`n` may fail to converge while its
+time averages do.
 
 The occupation limit combines three facts about irreducible chains with an invariant probability
 measure: every state is positive recurrent, hence hit almost surely from every initial law
-(`ProbabilityTheory.Kernel.IsRecurrent.ae_hittingAfter_ne_top_of_isIrreducible`); once hit, the
-frequency of the visits to `y` converges to the reciprocal mean return time
-(`MeasureTheory.Measure.ae_tendsto_visitCount_div_markovChainLaw`); and that reciprocal is
-`π {y}` by Kac's formula
-(`ProbabilityTheory.Kernel.Invariant.apply_singleton_eq_inv_meanReturnTime`).
-On a finite state space the time average is the finite sum `∑ y, (V_y(n) / n) • f y` over the
-occupation counts `V_y(n)` (`TauCeti.sum_range_eq_sum_visitCount_smul`), and the ergodic theorem
-follows termwise.
+({name}`ProbabilityTheory.Kernel.IsRecurrent.ae_hittingAfter_ne_top_of_isIrreducible`); once hit,
+the frequency of the visits to $`y` converges to the reciprocal mean return time
+({name}`MeasureTheory.Measure.ae_tendsto_visitCount_div_markovChainLaw`); and that reciprocal is
+$`\pi(\{y\})` by Kac's formula
+({name}`ProbabilityTheory.Kernel.Invariant.apply_singleton_eq_inv_meanReturnTime`). On a finite
+state space the time average is the finite sum $`\sum_{y} \frac{V_y(n)}{n} f(y)` over the occupation
+counts $`V_y(n)` ({name}`TauCeti.sum_range_eq_sum_visitCount_smul`), and the ergodic theorem follows
+termwise.
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.Invariant.ae_tendsto_visitCount_div_markovChainLaw`: almost surely,
-  for every state `y`, the fraction of the times `0, …, n - 1` spent at `y` tends to `π {y}`.
-* `ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw`: the
-  **ergodic theorem**: on a finite state space, for every `f` with values in a real Banach space,
-  almost surely `n⁻¹ • ∑ k ∈ Finset.range n, f (ω k) → ∫ x, f x ∂π`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.ae_tendsto_visitCount_div_markovChainLaw`: almost
+  surely, for every state $`y`, the fraction of the times $`0, \ldots, n - 1` spent at $`y` tends to
+  $`\pi(\{y\})`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw`: the
+  *ergodic theorem*: on a finite state space, for every $`f` with values in a real Banach space,
+  almost surely $`n^{-1} \sum_{k \in \{0, \ldots, n - 1\}} f(\omega(k)) \to \int f(x) \, d\pi(x)`.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Theorem C.1.
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.10, Theorem 1.10.2.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.10, Theorem 1.10.2.
 -/
 
 public section
@@ -57,9 +62,9 @@ variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   {κ : Kernel α α} [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
   {π : Measure α} [IsProbabilityMeasure π]
 
-/-- **Occupation frequencies of an irreducible chain.** If `π` is an invariant probability
+/-- *Occupation frequencies of an irreducible chain.* If {lean}`π` is an invariant probability
 measure of an irreducible chain, then from any initial measure, almost surely, the fraction of the
-times `0, …, n - 1` spent at each state `y` converges to `π {y}`. -/
+times $`0, \ldots, n - 1` spent at each state $`y` converges to $`\pi(\{y\})`. -/
 theorem ae_tendsto_visitCount_div_markovChainLaw (hπ : κ.Invariant π) (ν : Measure α) :
     ∀ᵐ ω ∂markovChainLaw ν κ, ∀ y,
       Tendsto (fun n : ℕ => (visitCount ω y n : ℝ) / n) atTop (𝓝 (π.real {y})) := by
@@ -75,10 +80,10 @@ theorem ae_tendsto_visitCount_div_markovChainLaw (hπ : κ.Invariant π) (ν : M
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **The ergodic theorem for finite Markov chains.** If `π` is an invariant probability measure
+/-- *The ergodic theorem for finite Markov chains.* If {lean}`π` is an invariant probability measure
 of an irreducible chain on a finite state space, then from any initial measure and for every
-observable `f`, almost surely, the time averages `n⁻¹ • ∑ k < n, f (ω k)` converge to the mean
-`∫ x, f x ∂π`. -/
+observable {lean}`f`, almost surely, the time averages $`n^{-1} \sum_{k < n} f(\omega(k))` converge
+to the mean {lean}`∫ x, f x ∂π`. -/
 theorem ae_tendsto_inv_smul_sum_range_markovChainLaw [Finite α] (hπ : κ.Invariant π)
     (ν : Measure α) (f : α → E) :
     ∀ᵐ ω ∂markovChainLaw ν κ,

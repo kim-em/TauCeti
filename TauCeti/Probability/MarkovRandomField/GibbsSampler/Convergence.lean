@@ -8,43 +8,54 @@ module
 public import TauCeti.Probability.MarkovChain.Dobrushin
 public import TauCeti.Probability.MarkovRandomField.GibbsSampler
 import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform convergence of the finite Gibbs sampler
 
-Let `π` be a probability measure on a finite space of configurations `∀ i, E i` with measurable
-singletons. A single-site update `π.gibbsUpdate i` moves `x` to any configuration `y` that agrees
-with `x` off `i` with mass at least `π {y}`, since `y` is drawn from `π` conditioned on an event of
-mass at most one. Following the configurations that change the sites of a list `l` one at a time
-to their values in `y`, a sweep along `l` reaches every `y` that agrees with `x` off `l` with mass
-at least `c ^ l.length`, where `c` bounds the singleton masses of `π` from below. A random scan
-run for `l.length` steps updates the sites of `l` in this order with probability the product of
-their weights.
+Let $`\pi` be a probability measure on a finite space of configurations $`\forall i,\ E(i)` with
+measurable singletons. A single-site update {name}`MeasureTheory.Measure.gibbsUpdate` of $`\pi` at
+$`i` moves $`x` to any configuration $`y` that agrees with $`x` off $`i` with mass at least
+$`\pi(\{y\})`, since $`y` is drawn from $`\pi`
+conditioned on an event of mass at most one. Following the configurations that change the sites of a
+list $`l` one at a time to their values in $`y`, a sweep along $`l` reaches every $`y` that agrees
+with $`x` off $`l` with mass at least $`c^{\operatorname{length}(l)}`, where $`c` bounds the
+singleton masses of $`\pi` from below. A random scan run for {name}`List.length` of $`l` steps
+updates the sites of $`l` in this order with probability the product of their weights.
 
-For a positive `π`, a sweep that visits every site therefore has every row dominating `ε π` for
-some `ε > 0`, and so does the `|S|`-step random scan with positive site weights. Doeblin's bound
-`ProbabilityTheory.Kernel.tendsto_tvToStationary_of_minorization` turns these minorizations into
-convergence to `π` in total variation, uniformly in the initial state.
+For a positive $`\pi`, a sweep that visits every site therefore has every row dominating
+$`\varepsilon \pi` for some $`\varepsilon > 0`, and so does the $`|S|`-step random scan with
+positive site weights. Doeblin's bound
+{name}`ProbabilityTheory.Kernel.tendsto_tvToStationary_of_minorization` turns these minorizations
+into convergence to $`\pi` in total variation, uniformly in the initial state.
 
 ## Main results
 
-All in the namespace `MeasureTheory.Measure`:
+All in the namespace {name}`MeasureTheory.Measure`:
 
-* `le_gibbsUpdate_apply_singleton`: the update at `i` moves `x` to each `y` that agrees with `x`
-  off `i` with mass at least `π {y}`.
-* `pow_length_le_gibbsSweep_apply_singleton`: the sweep along `l` moves `x` to each `y` that
-  agrees with `x` off `l` with mass at least `c ^ l.length`.
-* `list_prod_mul_gibbsSweep_apply_le_gibbsRandomScan_pow`: `l.length` steps of a random scan
-  dominate the sweep along `l`, weighted by the product of the weights of its sites.
-* `exists_minorization_gibbsSweep`, `tendsto_tvToStationary_gibbsSweep`: for a positive `π`, a
-  sweep that visits every site satisfies a minorization and converges uniformly.
-* `exists_minorization_gibbsRandomScan`, `tendsto_tvToStationary_gibbsRandomScan`: for a positive
-  `π` and positive weights summing to `1`, the `|S|`-step random scan satisfies a minorization
-  and the random scan converges uniformly.
+* {forward (full := MeasureTheory.Measure.le_gibbsUpdate_apply_singleton)}`le_gibbsUpdate_apply_singleton`:
+  the update at $`i` moves $`x` to each $`y` that agrees with $`x` off $`i` with mass at least
+  $`\pi(\{y\})`.
+* {forward (full := MeasureTheory.Measure.pow_length_le_gibbsSweep_apply_singleton)}`pow_length_le_gibbsSweep_apply_singleton`:
+  the sweep along $`l` moves $`x` to each $`y` that agrees with $`x` off $`l` with mass at least
+  $`c^{\operatorname{length}(l)}`.
+* {forward (full := MeasureTheory.Measure.list_prod_mul_gibbsSweep_apply_le_gibbsRandomScan_pow)}`list_prod_mul_gibbsSweep_apply_le_gibbsRandomScan_pow`:
+  {name}`List.length` of $`l` steps of a random scan dominate the sweep along $`l`, weighted by the
+  product of the weights of its sites.
+* {forward (full := MeasureTheory.Measure.exists_minorization_gibbsSweep)}`exists_minorization_gibbsSweep`,
+  {forward (full := MeasureTheory.Measure.tendsto_tvToStationary_gibbsSweep)}`tendsto_tvToStationary_gibbsSweep`:
+  for a positive $`\pi`, a sweep that visits every site satisfies a minorization and converges
+  uniformly.
+* {forward (full := MeasureTheory.Measure.exists_minorization_gibbsRandomScan)}`exists_minorization_gibbsRandomScan`,
+  {forward (full := MeasureTheory.Measure.tendsto_tvToStationary_gibbsRandomScan)}`tendsto_tvToStationary_gibbsRandomScan`:
+  for a positive $`\pi` and positive weights summing to $`1`, the $`|S|`-step random scan satisfies
+  a minorization and the random scan converges uniformly.
 
 ## References
 
-* G. Winkler, *Image Analysis, Random Fields and Markov Chain Monte Carlo Methods*, 2nd ed.,
+* G. Winkler, _Image Analysis, Random Fields and Markov Chain Monte Carlo Methods_, 2nd ed.,
   Springer, 2003, Theorem 5.1.2, p. 115, and Theorem 5.1.3, pp. 115–116.
 -/
 
@@ -64,9 +75,9 @@ section Countable
 
 variable [Countable (∀ i, E i)]
 
-/-- For a probability measure `π` (or the zero measure), the Gibbs update at `i` moves `x` to each
-configuration `y` that agrees with `x` off `i` with mass at least `π {y}`: the conditioning event
-contains `y` and has mass at most one. -/
+/-- For a probability measure {lean}`π` (or the zero measure), the Gibbs update at {lean}`i` moves
+{lean}`x` to each configuration {lean}`y` that agrees with {lean}`x` off {lean}`i` with mass at
+least {lean}`π {y}`: the conditioning event contains {lean}`y` and has mass at most one. -/
 theorem le_gibbsUpdate_apply_singleton (π : Measure (∀ i, E i)) [IsZeroOrProbabilityMeasure π]
     {i : S} {x y : ∀ i, E i} (hxy : ∀ j, j ≠ i → y j = x j) :
     π {y} ≤ gibbsUpdate π i x {y} := by
@@ -78,10 +89,11 @@ theorem le_gibbsUpdate_apply_singleton (π : Measure (∀ i, E i)) [IsZeroOrProb
   · rw [cond_apply (B.to_countable.measurableSet), inter_eq_right.2 hyB]
     exact le_mul_of_one_le_left zero_le (ENNReal.one_le_inv.2 prob_le_one)
 
-/-- **A sweep reaches every configuration that agrees off its sites.** If every singleton has
-`π`-mass at least `c`, for a probability measure `π` (or the zero measure), then the sweep along
-`l` moves `x` to each configuration `y` that agrees with `x` off the sites of `l` with mass at
-least `c ^ l.length`: the sweep can set the sites of `l` to their values in `y`, one at a time. -/
+/-- *A sweep reaches every configuration that agrees off its sites.* If every singleton has
+{lean}`π`-mass at least {lean}`c`, for a probability measure {lean}`π` (or the zero measure), then
+the sweep along {lean}`l` moves {lean}`x` to each configuration {lean}`y` that agrees with {lean}`x`
+off the sites of {lean}`l` with mass at least {lean}`c ^ l.length`: the sweep can set the sites of
+{lean}`l` to their values in {lean}`y`, one at a time. -/
 theorem pow_length_le_gibbsSweep_apply_singleton (π : Measure (∀ i, E i))
     [IsZeroOrProbabilityMeasure π] {c : ℝ≥0∞} (hc : ∀ z, c ≤ π {z}) (l : List S)
     {x y : ∀ i, E i} (hxy : ∀ j, j ∉ l → y j = x j) :
@@ -107,9 +119,9 @@ theorem pow_length_le_gibbsSweep_apply_singleton (π : Measure (∀ i, E i))
       _ ≤ ∑' w, gibbsSweep π l w {y} * gibbsUpdate π i x {w} :=
           le_tsum (fun w ↦ gibbsSweep π l w {y} * gibbsUpdate π i x {w}) z
 
-/-- **A random scan dominates every weighted sweep.** Running the random scan with weights `q`
-for `l.length` steps updates the sites of `l` in this order with probability the product of
-their weights, so its rows dominate those of the sweep along `l` times that product. -/
+/-- *A random scan dominates every weighted sweep.* Running the random scan with weights {lean}`q`
+for {lean}`l.length` steps updates the sites of {lean}`l` in this order with probability the product
+of their weights, so its rows dominate those of the sweep along {lean}`l` times that product. -/
 theorem list_prod_mul_gibbsSweep_apply_le_gibbsRandomScan_pow [Fintype S]
     (π : Measure (∀ i, E i)) (q : S → ℝ≥0∞) (l : List S) (x : ∀ i, E i) (s : Set (∀ i, E i)) :
     (l.map q).prod * gibbsSweep π l x s ≤ (gibbsRandomScan π q ^ l.length) x s := by
@@ -140,8 +152,9 @@ section Finite
 
 variable [Finite (∀ i, E i)]
 
-/-- **Minorization of a sweep.** For a positive probability measure `π`, if the list `l` contains
-every site, then every row of the sweep along `l` dominates `ε π` for some `ε > 0`. -/
+/-- *Minorization of a sweep.* For a positive probability measure {lean}`π`, if the list {lean}`l`
+contains every site, then every row of the sweep along {lean}`l` dominates $`\varepsilon \pi` for
+some $`\varepsilon > 0`. -/
 theorem exists_minorization_gibbsSweep (π : Measure (∀ i, E i)) [IsProbabilityMeasure π]
     (hπ : ∀ x, π {x} ≠ 0) {l : List S} (hl : ∀ i, i ∈ l) :
     ∃ ε > 0, ∀ x y, ε * π.real {y} ≤ (gibbsSweep π l x).real {y} := by
@@ -155,9 +168,9 @@ theorem exists_minorization_gibbsSweep (π : Measure (∀ i, E i)) [IsProbabilit
     _ ≤ (gibbsSweep π l x).real {y} := ENNReal.toReal_mono (measure_ne_top _ _)
         (pow_length_le_gibbsSweep_apply_singleton π hc l fun j hj ↦ absurd (hl j) hj)
 
-/-- **Uniform convergence of sweeps** (Winkler, Theorem 5.1.2). For a positive probability
-measure `π`, if the list `l` contains every site, then the distance to stationarity of the sweep
-along `l` tends to zero: the laws of the sweep chain converge to `π` in total variation,
+/-- *Uniform convergence of sweeps* (Winkler, Theorem 5.1.2). For a positive probability measure
+{lean}`π`, if the list {lean}`l` contains every site, then the distance to stationarity of the sweep
+along {lean}`l` tends to zero: the laws of the sweep chain converge to {lean}`π` in total variation,
 uniformly in the initial state. -/
 theorem tendsto_tvToStationary_gibbsSweep (π : Measure (∀ i, E i)) [IsProbabilityMeasure π]
     (hπ : ∀ x, π {x} ≠ 0) {l : List S} (hl : ∀ i, i ∈ l) :
@@ -168,9 +181,9 @@ theorem tendsto_tvToStationary_gibbsSweep (π : Measure (∀ i, E i)) [IsProbabi
 
 variable [Fintype S]
 
-/-- **Minorization of a random scan.** For a positive probability measure `π` and positive site
-weights summing to `1`, every row of the `|S|`-step random scan dominates `ε π` for some
-`ε > 0`. -/
+/-- *Minorization of a random scan.* For a positive probability measure {lean}`π` and positive site
+weights summing to $`1`, every row of the $`|S|`-step random scan dominates $`\varepsilon \pi` for
+some $`\varepsilon > 0`. -/
 theorem exists_minorization_gibbsRandomScan (π : Measure (∀ i, E i)) [IsProbabilityMeasure π]
     (hπ : ∀ x, π {x} ≠ 0) {q : S → ℝ≥0∞} (hq : ∀ i, q i ≠ 0) (hq₁ : ∑ i, q i = 1) :
     ∃ ε > 0, ∀ x y,
@@ -194,10 +207,10 @@ theorem exists_minorization_gibbsRandomScan (π : Measure (∀ i, E i)) [IsProba
     _ ≤ ((gibbsRandomScan π q ^ Fintype.card S) x).real {y} :=
         ENNReal.toReal_mono (measure_ne_top _ _) (hscan x y)
 
-/-- **Uniform convergence of random scans** (Winkler, Theorem 5.1.3, with the uniformity of
-Theorem 4.3.1). For a positive probability measure `π` and positive site weights summing to `1`,
-the distance to stationarity of the random scan tends to zero: the laws of the random-scan chain
-converge to `π` in total variation, uniformly in the initial state. -/
+/-- *Uniform convergence of random scans* (Winkler, Theorem 5.1.3, with the uniformity of Theorem
+4.3.1). For a positive probability measure {lean}`π` and positive site weights summing to $`1`, the
+distance to stationarity of the random scan tends to zero: the laws of the random-scan chain
+converge to {lean}`π` in total variation, uniformly in the initial state. -/
 theorem tendsto_tvToStationary_gibbsRandomScan (π : Measure (∀ i, E i)) [IsProbabilityMeasure π]
     (hπ : ∀ x, π {x} ≠ 0) {q : S → ℝ≥0∞} (hq : ∀ i, q i ≠ 0) (hq₁ : ∑ i, q i = 1) :
     Tendsto ((gibbsRandomScan π q).tvToStationary π) atTop (𝓝 0) := by

@@ -9,20 +9,23 @@ public import TauCeti.Probability.MarkovChain.Lumpability
 public import Mathlib.Probability.Kernel.Invariance
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.OuterMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lumping a Markov chain from a specified initial law
 
-`ProbabilityTheory.Kernel.IsLumpableFrom` asks for a homogeneous Markov law for the observed
-path from one initial measure. Its transition kernel may depend on that measure.
-`ProbabilityTheory.Kernel.IsLumping.isLumpableFrom` gives this for every initial measure
+{forward}`ProbabilityTheory.Kernel.IsLumpableFrom` asks for a homogeneous Markov law for the
+observed path from one initial measure. Its transition kernel may depend on that measure.
+{forward}`ProbabilityTheory.Kernel.IsLumping.isLumpableFrom` gives this for every initial measure
 from a Markov lumping on a countable target with measurable singletons along a measurable map.
-`ProbabilityTheory.Kernel.IsStronglyLumpable.isLumpableFrom` specializes strong lumpability
+{forward}`ProbabilityTheory.Kernel.IsStronglyLumpable.isLumpableFrom` specializes strong lumpability
 to any initial probability measure.
-`ProbabilityTheory.Kernel.IsLumpableFrom.exists_invariant` gives a stationary realization
+{forward}`ProbabilityTheory.Kernel.IsLumpableFrom.exists_invariant` gives a stationary realization
 when the original measure is invariant.
 
-`ProbabilityTheory.Kernel.isLumpableFrom_of_reversal` gives a sufficient condition on
+{forward}`ProbabilityTheory.Kernel.isLumpableFrom_of_reversal` gives a sufficient condition on
 countable spaces. If the reversed transition probabilities into each block depend only on
 the current block, observing a word leaves the hidden state distributed proportionally to
 the stationary measure on the final block. This lets us compute the next observation using
@@ -44,8 +47,8 @@ namespace ProbabilityTheory.Kernel
 
 variable {S T : Type*} [MeasurableSpace S] [MeasurableSpace T]
 
-/-- Lumping from `ν` means that the image path under `f` has the law of a homogeneous
-Markov chain started from the image of `ν`. -/
+/-- Lumping from {lean}`ν` means that the image path under {lean}`f` has the law of a homogeneous
+Markov chain started from the image of {lean}`ν`. -/
 def IsLumpableFrom (κ : Kernel S S) [IsMarkovKernel κ] (f : S → T) (ν : Measure S) : Prop :=
   ∃ (η : Kernel T T) (_ : IsMarkovKernel η),
     (markovChainLaw ν κ).map (fun ω n ↦ f (ω n)) = markovChainLaw (ν.map f) η

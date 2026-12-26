@@ -7,44 +7,48 @@ module
 
 public import Mathlib.Topology.MetricSpace.Thickening
 public import TauCeti.Probability.PointProcess.Finite.Gibbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DLR weight of a Gibbs point process and its locality at finite range
 
-The Dobrushin–Lanford–Ruelle (DLR) equation describes the conditional law of a Gibbs point
-process in a bounded set `Δ` given the configuration outside `Δ`: it has density proportional to
-the *DLR weight* `z^{n(y)} e^{-β (H (y ∪ x_{Δᶜ}) - H (x_{Δᶜ}))}` of the inner configuration `y`
-against the Poisson reference law on `Δ`, where `x_{Δᶜ}` is the configuration of the points of
-`x` outside `Δ`. Here the weight is the ratio of Boltzmann weights
-`TauCeti.Probability.gibbsWeight`, which agrees with Dereudre's weight
-`z^{n(y)} e^{-β H_Δ(y ∪ x_{Δᶜ})}` wherever `H (x_{Δᶜ}) < ∞`.
+The Dobrushin–Lanford–Ruelle (DLR) equation describes the conditional law of a Gibbs point process
+in a bounded set $`\Delta` given the configuration outside $`\Delta`: it has density proportional to
+the _DLR weight_ $`z^{n(y)} e^{-\beta (H(y \cup x_{\Delta^c}) - H(x_{\Delta^c}))}` of the inner
+configuration $`y` against the Poisson reference law on $`\Delta`, where $`x_{\Delta^c}` is the
+configuration of the points of $`x` outside $`\Delta`. Here the weight is the ratio of Boltzmann
+weights {name}`TauCeti.Probability.gibbsWeight`, which agrees with Dereudre's weight
+$`z^{n(y)} e^{-\beta H_\Delta(y \cup x_{\Delta^c})}` wherever $`H (x_{\Delta^c}) < \infty`.
 
-For an energy of finite range `R` the DLR weight is *local*: it depends on the outer
-configuration only through its points in the closed `R`-thickening of `Δ`. This is what makes
+For an energy of finite range $`R` the DLR weight is _local_: it depends on the outer
+configuration only through its points in the closed $`R`-thickening of $`\Delta`. This is what makes
 the DLR weight meaningful for infinite configurations, whose points in a bounded thickening form
 a finite configuration.
 
 ## Main definitions
 
-* `TauCeti.Probability.dlrWeight z β H Δ y x`: the DLR weight of the inner configuration `y`
-  given the outer configuration of `x`.
+* {forward_lean}`TauCeti.Probability.dlrWeight z β H Δ y x`: the DLR weight of the inner
+  configuration $`y` given the outer configuration of $`x`.
 
 ## Main results
 
-* `TauCeti.Probability.IsFiniteRange.apply_union_add_apply`: for a hereditary energy of finite
-  range `R`, the energy increment `H (y ∪ u) - H u` of a configuration `y` disjoint from `u`
-  does not change when `u` is replaced by a subconfiguration `v` that keeps every point of `u`
-  within distance `R` of `y`; this is stated as `H (y ∪ u) + H v = H (y ∪ v) + H u`, which also
-  says that `H (y ∪ u)` and `H (y ∪ v)` are infinite together.
-* `TauCeti.Probability.dlrWeight_filter_cthickening`: **the DLR weight is local.** For a
-  hereditary energy of finite range `R`, an inner configuration `y` in `Δ` and an outer
+* {forward}`TauCeti.Probability.IsFiniteRange.apply_union_add_apply`: for a hereditary energy of
+  finite range $`R`, the energy increment $`H (y \cup u) - H u` of a configuration $`y` disjoint
+  from $`u` does not change when $`u` is replaced by a subconfiguration $`v` that keeps every point
+  of $`u` within distance $`R` of $`y`; this is stated as
+  $`H (y \cup u) + H v = H (y \cup v) + H u`, which also says that $`H (y \cup u)` and
+  $`H (y \cup v)` are infinite together.
+* {forward}`TauCeti.Probability.dlrWeight_filter_cthickening`: *the DLR weight is local.* For a
+  hereditary energy of finite range $`R`, an inner configuration $`y` in $`\Delta` and an outer
   configuration of finite energy, the DLR weight is unchanged when the outer configuration is
-  restricted to the closed `R`-thickening of `Δ`.
+  restricted to the closed $`R`-thickening of $`\Delta`.
 
 ## References
 
 * D. Dereudre, Introduction to the theory of Gibbs point processes, in D. Coupier (ed.),
-  *Stochastic Geometry*, Lecture Notes in Mathematics 2237, Springer, 2019, pp. 181–229:
+  _Stochastic Geometry_, Lecture Notes in Mathematics 2237, Springer, 2019, pp. 181–229:
   Definition 5.3, p. 190, for the DLR weight, and Definition 5.7 with the pairwise example,
   p. 198, for its locality at finite range.
 -/
@@ -66,12 +70,13 @@ section FiniteRange
 
 variable [DecidableEq S] [Dist S] {H : Finset S → WithTop ℝ} {R : ℝ}
 
-/-- **Energy increments are local.** Let `H` be a hereditary energy of finite range `R`, `u` a
-configuration, `y` a configuration disjoint from `u`, and `v ⊆ u` a subconfiguration that contains
-every point of `u` within distance `R` of a point of `y`. Then adding `y` to `u` and adding `y` to
-`v` change the energy by the same amount: `H (y ∪ u) + H v = H (y ∪ v) + H u`. When `H u` is
-finite, so is `H v`, and this says in particular that `H (y ∪ u) = ⊤` if and only if
-`H (y ∪ v) = ⊤`; when `H u = ⊤`, both sides are `⊤`. -/
+/-- *Energy increments are local.* Let {lean}`H` be a hereditary energy of finite range {lean}`R`,
+{lean}`u` a configuration, {lean}`y` a configuration disjoint from {lean}`u`, and $`v \subseteq u` a
+subconfiguration that contains every point of {lean}`u` within distance {lean}`R` of a point of
+{lean}`y`. Then adding {lean}`y` to {lean}`u` and adding {lean}`y` to {lean}`v` change the energy by
+the same amount: {lean}`H (y ∪ u) + H v = H (y ∪ v) + H u`. When {lean}`H u` is finite, so is
+{lean}`H v`, and this says in particular that {lean}`H (y ∪ u) = ⊤` if and only if
+{lean}`H (y ∪ v) = ⊤`; when {lean}`H u = ⊤`, both sides are {lean}`(⊤ : WithTop ℝ)`. -/
 theorem IsFiniteRange.apply_union_add_apply (hfr : IsFiniteRange H R)
     (hH : IsHereditaryEnergy H) {y u v : Finset S} (hyu : Disjoint y u) (hvu : v ⊆ u)
     (hv : ∀ ξ ∈ y, ∀ η ∈ u, dist ξ η ≤ R → η ∈ v) :
@@ -118,10 +123,11 @@ end FiniteRange
 section DLRWeight
 
 open Classical in
-/-- The *DLR weight* of an inner configuration `y` in `Δ` given the outer configuration of `x`:
-`z^{n(y)} e^{-β (H (y ∪ x_{Δᶜ}) - H (x_{Δᶜ}))}`, where `x_{Δᶜ}` is the configuration of the points
-of `x` outside `Δ`. It is written as `z^{n(y)}` times the ratio of the Boltzmann weights of
-`y ∪ x_{Δᶜ}` and of `x_{Δᶜ}`, with the convention `a / 0 = 0` of `ℝ≥0`. -/
+/-- The _DLR weight_ of an inner configuration {lean}`y` in {lean}`Δ` given the outer configuration
+of {lean}`x`: $`z^{n(y)} e^{-\beta (H(y \cup x_{\Delta^c}) - H(x_{\Delta^c}))}`, where
+$`x_{\Delta^c}` is the configuration of the points of {lean}`x` outside {lean}`Δ`. It is written as
+$`z^{n(y)}` times the ratio of the Boltzmann weights of $`y \cup x_{\Delta^c}` and of
+$`x_{\Delta^c}`, with the convention $`a / 0 = 0` of $`\mathbb{R}\ge0`. -/
 def dlrWeight (z : ℝ≥0) (β : ℝ) (H : Finset S → WithTop ℝ) (Δ : Set S) (y x : Finset S) : ℝ≥0 :=
   z ^ y.card * (gibbsWeight β H (y ∪ x.filter (· ∉ Δ)) / gibbsWeight β H (x.filter (· ∉ Δ)))
 
@@ -136,14 +142,14 @@ theorem dlrWeight_def (z : ℝ≥0) (β : ℝ) (H : Finset S → WithTop ℝ) (�
 variable {z : ℝ≥0} {β : ℝ} {H : Finset S → WithTop ℝ} {Δ : Set S} {y x : Finset S}
 
 open Classical in
-/-- The DLR weight depends on the outer configuration `x` only through its points outside
-`Δ`. -/
+/-- The DLR weight depends on the outer configuration {lean}`x` only through its points outside
+{lean}`Δ`. -/
 @[simp]
 theorem dlrWeight_filter_notMem (z : ℝ≥0) (β : ℝ) (H : Finset S → WithTop ℝ) (Δ : Set S)
     (y x : Finset S) : dlrWeight z β H Δ y (x.filter (· ∉ Δ)) = dlrWeight z β H Δ y x := by
   rw [dlrWeight_def, dlrWeight_def, filter_filter, filter_congr fun _ _ ↦ and_self_iff]
 
-/-- At `β = 0` every Boltzmann weight is `1`, and the DLR weight is `z^{n(y)}`, whatever the
+/-- At $`\beta = 0` every Boltzmann weight is $`1`, and the DLR weight is $`z^{n(y)}`, whatever the
 energy and the outer configuration. -/
 @[simp]
 theorem dlrWeight_zero (z : ℝ≥0) (H : Finset S → WithTop ℝ) (Δ : Set S) (y x : Finset S) :
@@ -152,15 +158,15 @@ theorem dlrWeight_zero (z : ℝ≥0) (H : Finset S → WithTop ℝ) (Δ : Set S)
 
 open Classical in
 /-- Given an outer configuration of finite energy, the empty inner configuration has DLR
-weight `1`. -/
+weight $`1`. -/
 theorem dlrWeight_empty (z : ℝ≥0) (β : ℝ) (hx : H (x.filter (· ∉ Δ)) ≠ ⊤) :
     dlrWeight z β H Δ ∅ x = 1 := by
   rw [dlrWeight_def, card_empty, pow_zero, one_mul, empty_union,
     div_self (gibbsWeight_pos_of_ne_top hx).ne']
 
 open Classical in
-/-- Two outer configurations of finite energy give the same DLR weight to `y` when the energy
-increments of `y` over their outer configurations agree. -/
+/-- Two outer configurations of finite energy give the same DLR weight to {lean}`y` when the energy
+increments of {lean}`y` over their outer configurations agree. -/
 private theorem dlrWeight_eq_of_apply_union_add_apply {x' : Finset S}
     (hx : H (x.filter (· ∉ Δ)) ≠ ⊤) (hx' : H (x'.filter (· ∉ Δ)) ≠ ⊤)
     (h : H (y ∪ x.filter (· ∉ Δ)) + H (x'.filter (· ∉ Δ)) =
@@ -172,10 +178,10 @@ private theorem dlrWeight_eq_of_apply_union_add_apply {x' : Finset S}
     ← NNReal.coe_inj, coe_gibbsWeight_mul_gibbsWeight, coe_gibbsWeight_mul_gibbsWeight, h]
 
 open Classical in
-/-- **The DLR weight is local.** For a hereditary energy `H` of finite range `R`, an inner
-configuration `y` in `Δ` and an outer configuration `x` with finite energy outside `Δ`, the DLR
-weight `dlrWeight z β H Δ y x` depends on `x` only through its points in the closed
-`R`-thickening of `Δ`. -/
+/-- *The DLR weight is local.* For a hereditary energy {lean}`H` of finite range {lean}`R`, an inner
+configuration {lean}`y` in {lean}`Δ` and an outer configuration {lean}`x` with finite energy outside
+{lean}`Δ`, the DLR weight {lean}`dlrWeight z β H Δ y x` depends on {lean}`x` only through its points
+in the closed {lean}`R`-thickening of {lean}`Δ`. -/
 theorem dlrWeight_filter_cthickening [PseudoMetricSpace S] {R : ℝ} (hH : IsHereditaryEnergy H)
     (hfr : IsFiniteRange H R) (z : ℝ≥0) (β : ℝ) (hy : ∀ ξ ∈ y, ξ ∈ Δ)
     (hx : H (x.filter (· ∉ Δ)) ≠ ⊤) :

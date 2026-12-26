@@ -8,26 +8,31 @@ module
 public import TauCeti.Probability.MarkovChain.Recurrence
 public import TauCeti.Probability.Process.Excursion.MarkovChain
 
+set_option doc.verso true
+
 /-!
 # Independent return gaps of a Markov chain
 
-At a state to which a chain returns with probability one, the successive return gaps
-are independent and identically distributed. Their common law is the image of the
-excursion law under word length plus one: the final return step is not part of the
-excursion word. After inclusion into `WithTop ℕ`, this is exactly the law of
-`hittingAfter` with starting index one, not the entrance time with starting index zero.
+At a state to which a chain returns with probability one, the successive return gaps are independent
+and identically distributed. Their common law is the image of the excursion law under word length
+plus one: the final return step is not part of the excursion word. After inclusion into
+{lean}`WithTop ℕ`, this is exactly the law of {name}`Function.hittingAfter` with starting index one,
+not the entrance time with starting index zero.
 
-The joint product-law identity and the first-return-law identity are also given for
-any process with the Markov-chain path law. Together with
-`successiveVisit_eq_sum_returnGap`, these allow laws of large numbers for independent
-return cycles to be applied to occupation counts. No finite-mean assumption is made.
+The joint product-law identity and the first-return-law identity are also given for any process with
+the Markov-chain path law. Together with
+{name (full := TauCeti.Probability.successiveVisit_eq_sum_returnGap)}`successiveVisit_eq_sum_returnGap`,
+these allow laws of large numbers for independent return cycles to be applied to occupation counts.
+No finite-mean assumption is made.
 
-These laws are derived from the i.i.d. excursion decomposition at a recurrent state.
-Every return gap has extended mean `Kernel.meanReturnTime`, including when it is infinite.
+These laws are derived from the i.i.d. excursion decomposition at a recurrent state. Every return
+gap has extended mean
+{name (full := ProbabilityTheory.Kernel.meanReturnTime)}`Kernel.meanReturnTime`, including when it
+is infinite.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §§1.5, 1.7 and 1.10.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §§1.5, 1.7 and 1.10.
 -/
 
 public section

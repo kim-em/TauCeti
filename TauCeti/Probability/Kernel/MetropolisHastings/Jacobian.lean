@@ -9,22 +9,28 @@ public import Mathlib.MeasureTheory.Function.Jacobian
 public import TauCeti.Probability.Kernel.MetropolisHastings
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.MeasureTheory.Function.Jacobian.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metropolis–Hastings kernels with a differentiable involutive proposal
 
-Let `f` be a differentiable involution of a finite-dimensional real normed space with an additive
-Haar measure `μ`. The Jacobian factor of `f` with respect to `μ` is `|det f'|`, where `f'` is the
-derivative of `f`. So for a measurable density `p` with finite values, the deterministic-proposal
-kernel `Kernel.deterministicMetropolisHastings f` with acceptance probability
-`min 1 (p (f x) * |det (f' x)| / p x)` is reversible with respect to `μ.withDensity p`
-(`ProbabilityTheory.Kernel.isReversible_deterministicMetropolisHastings_of_differentiable`).
+Let $`f` be a differentiable involution of a finite-dimensional real normed space with an additive
+Haar measure $`\mu`. The Jacobian factor of $`f` with respect to $`\mu` is $`|\det f'|`, where $`f'`
+is the derivative of $`f`. So for a measurable density $`p` with finite values, the
+deterministic-proposal kernel
+{name (full := ProbabilityTheory.Kernel.deterministicMetropolisHastings)}`Kernel.deterministicMetropolisHastings`
+applied to $`f` with acceptance probability $`\min(1, p(f(x)) \cdot |\det(f'(x))| / p(x))` is
+reversible with respect to the measure with density $`p` against $`\mu`
+({name}`MeasureTheory.Measure.withDensity`,
+{forward}`ProbabilityTheory.Kernel.isReversible_deterministicMetropolisHastings_of_differentiable`).
 
 ## References
 
 * N. Bou-Rabee and J. M. Sanz-Serna, *Geometric integrators and the Hamiltonian Monte Carlo
   method*, Acta Numer. 27 (2018), §5, equation (5.6) and Proposition 5.1.
-* K. Neklyudov, M. Welling, E. Egorov and D. Vetrov, *Involutive MCMC: a unifying framework*,
+* K. Neklyudov, M. Welling, E. Egorov and D. Vetrov, _Involutive MCMC: a unifying framework_,
   ICML 2020, Proposition 2.
 -/
 
@@ -38,11 +44,11 @@ namespace ProbabilityTheory.Kernel
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Involutive Metropolis–Hastings for a differentiable involution.** Let `f` be a
-differentiable involution of a finite-dimensional real normed space and `μ` an additive Haar
-measure. For a measurable density `p` with finite values, accepting the proposal `f x` with
-probability `min 1 (p (f x) * |det (f' x)| / p x)`, where `f'` is the derivative of `f`, gives a
-kernel that is reversible with respect to `μ.withDensity p`. -/
+/-- *Involutive Metropolis–Hastings for a differentiable involution.* Let {lean}`f` be a
+differentiable involution of a finite-dimensional real normed space and {lean}`μ` an additive Haar
+measure. For a measurable density {lean}`p` with finite values, accepting the proposal $`f(x)` with
+probability $`\min(1, p(f(x)) \cdot |\det(f'(x))| / p(x))`, where $`f'` is the derivative of
+{lean}`f`, gives a kernel that is reversible with respect to {lean}`μ.withDensity p`. -/
 theorem isReversible_deterministicMetropolisHastings_of_differentiable (μ : Measure E)
     [μ.IsAddHaarMeasure] {f : E → E} {p : E → ℝ≥0∞} (hfd : Differentiable ℝ f)
     (hff : Function.Involutive f) (hp : Measurable p) (hp_top : ∀ x, p x ≠ ∞) :

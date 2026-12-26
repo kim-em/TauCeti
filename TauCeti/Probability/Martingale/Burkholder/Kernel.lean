@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.Burkholder.Kernel
 public import TauCeti.Probability.Martingale.Basic
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField
 
+set_option doc.verso true
+
 /-!
 # Osękowski kernels along simple martingales
 
@@ -25,9 +27,9 @@ for the radial Burkholder function.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, Propositions 4.5.19–4.5.22.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section

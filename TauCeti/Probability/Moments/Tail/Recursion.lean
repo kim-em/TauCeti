@@ -11,32 +11,36 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Asymptotics
 import TauCeti.Algebra.Order.Archimedean.Dilation
 import TauCeti.MeasureTheory.Integral.LayerCake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A tail recursion gives all moments
 
-Let `X` be a real function on a finite measure space and write `N x = μ.real {ω | x ≤ |X ω|}`
-for its tail. Suppose that for some `C` and for every `q ∈ (0, 1)` the recursion
-`N (C * x) ≤ q * N x` holds for all large `x`. Then `N x = O(x ^ (-a))` at infinity for every
-real `a`. If `AEMeasurable X μ` holds, then `X` has finite moments of every finite order.
+Let $`X` be a real function on a finite measure space and write
+$`N(x) = \mu(\{\omega \mid x \le |X(\omega)|\})` for its tail. Suppose that for some $`C` and for
+every $`q \in (0, 1)` the recursion $`N(C \cdot x) \le q \cdot N(x)` holds for all large $`x`. Then
+$`N x = O(x^{-a})` at infinity for every real $`a`. If $`X` being {name}`AEMeasurable` with respect
+to $`\mu` holds, then $`X` has finite moments of every finite order.
 
-For `C > 1`, fix `a` and choose `q` with `q * C ^ a ≤ 1`. Then `x ^ a * N x` does not increase
-under the dilation `x ↦ C * x` for large `x`, so it is bounded. For `C ≤ 1` the recursion
-forces `N x = 0` for large `x`. The layer-cake formula turns the tail bound into the
-integrability of `|X| ^ p` when `AEMeasurable X μ` holds.
+For $`C > 1`, fix $`a` and choose $`q` with $`q \cdot C^a \le 1`. Then $`x^a \cdot N(x)` does not
+increase under the dilation $`x \mapsto C \cdot x` for large $`x`, so it is bounded. For $`C \le 1`
+the recursion forces $`N(x) = 0` for large $`x`. The layer-cake formula turns the tail bound into
+the integrability of $`|X|^p` when $`X` being {name}`AEMeasurable` with respect to $`\mu` holds.
 
 ## Main statements
 
-* `TauCeti.eventually_measureReal_le_abs_eq_zero_of_tail_le_mul`: for `C ≤ 1` a single
-  recursion with `q < 1` makes the tail vanish for large `x`.
-* `TauCeti.isBigO_measureReal_le_abs_of_tail_le_mul`: the tail is `O(x ^ (-a))` at
-  infinity for every real `a`.
-* `TauCeti.memLp_of_tail_le_mul`: if `AEMeasurable X μ` holds, then `X` is in `Lp` for every
-  `p ≠ ∞`.
+* {forward}`TauCeti.eventually_measureReal_le_abs_eq_zero_of_tail_le_mul`: for $`C \le 1` a single
+  recursion with $`q < 1` makes the tail vanish for large $`x`.
+* {forward}`TauCeti.isBigO_measureReal_le_abs_of_tail_le_mul`: the tail is $`O(x^{-a})` at
+  infinity for every real $`a`.
+* {forward}`TauCeti.memLp_of_tail_le_mul`: if $`X` being {name}`AEMeasurable` with respect to $`\mu`
+  holds, then $`X` is in {name (full := MeasureTheory.Lp)}`Lp` for every $`p \ne \infty`.
 
 ## References
 
-* W. Bryc, *The Normal Distribution: Characterizations with Applications*, Lecture Notes in
+* W. Bryc, _The Normal Distribution: Characterizations with Applications_, Lecture Notes in
   Statistics 100, Springer, 1995; revised online version of 29 October 2008 from the author's
   page (homepages.uc.edu/~brycwz). Page numbers are those of the revised version. Cor 1.3.3,
   p. 8 (statement only).
@@ -52,9 +56,9 @@ namespace TauCeti
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ}
   {C : ℝ}
 
-/-- For `C ≤ 1`, if the tail `N x = μ.real {ω | x ≤ |X ω|}` of a real function on a finite
-measure space satisfies `N (C * x) ≤ q * N x` for all large `x`, for one `q < 1`, then `N x = 0`
-for all large `x`. -/
+/-- For $`C \le 1`, if the tail $`N(x) = \mu(\{\omega \mid x \le |X(\omega)|\})` of a real function
+on a finite measure space satisfies $`N(C \cdot x) \le q \cdot N(x)` for all large $`x`, for one
+$`q < 1`, then $`N(x) = 0` for all large $`x`. -/
 theorem eventually_measureReal_le_abs_eq_zero_of_tail_le_mul (hC : C ≤ 1) {q : ℝ} (hq : q < 1)
     (h : ∃ x₀ : ℝ, ∀ x, x₀ < x → μ.real {ω | C * x ≤ |X ω|} ≤ q * μ.real {ω | x ≤ |X ω|}) :
     ∀ᶠ x in atTop, μ.real {ω | x ≤ |X ω|} = 0 := by
@@ -68,9 +72,9 @@ theorem eventually_measureReal_le_abs_eq_zero_of_tail_le_mul (hC : C ≤ 1) {q :
   exact le_antisymm (by nlinarith [measureReal_nonneg (μ := μ) (s := {ω | x ≤ |X ω|})])
     measureReal_nonneg
 
-/-- If the tail `N x = μ.real {ω | x ≤ |X ω|}` of a real function on a finite measure space
-satisfies `N (C * x) ≤ q * N x` for all large `x`, for every `q ∈ (0, 1)`, then `N` is
-`O(x ^ (-a))` at infinity for every real `a`. -/
+/-- If the tail $`N(x) = \mu(\{\omega \mid x \le |X(\omega)|\})` of a real function on a finite
+measure space satisfies $`N(C \cdot x) \le q \cdot N(x)` for all large $`x`, for every
+$`q \in (0, 1)`, then $`N` is $`O(x^{-a})` at infinity for every real {lean}`a`. -/
 theorem isBigO_measureReal_le_abs_of_tail_le_mul
     (h : ∀ q : ℝ, 0 < q → q < 1 → ∃ x₀ : ℝ, ∀ x, x₀ < x →
       μ.real {ω | C * x ≤ |X ω|} ≤ q * μ.real {ω | x ≤ |X ω|}) (a : ℝ) :
@@ -115,10 +119,10 @@ theorem isBigO_measureReal_le_abs_of_tail_le_mul
     ← div_eq_mul_inv, le_div_iff₀ (by positivity), mul_comm]
   exact hbound x hx
 
-/-- **A tail recursion gives all moments.** If the tail `N x = μ.real {ω | x ≤ |X ω|}` of an
-almost everywhere measurable real function on a finite measure space satisfies
-`N (C * x) ≤ q * N x` for all large `x`, for every `q ∈ (0, 1)`, then `X` is in `Lp` for every
-`p ≠ ∞`. -/
+/-- *A tail recursion gives all moments.* If the tail
+$`N(x) = \mu(\{\omega \mid x \le |X(\omega)|\})` of an almost everywhere measurable real function on
+a finite measure space satisfies $`N(C \cdot x) \le q \cdot N(x)` for all large $`x`, for every
+$`q \in (0, 1)`, then {lean}`X` is in {name}`Lp` for every $`p \ne \infty`. -/
 theorem memLp_of_tail_le_mul (hX : AEMeasurable X μ)
     (h : ∀ q : ℝ, 0 < q → q < 1 → ∃ x₀ : ℝ, ∀ x, x₀ < x →
       μ.real {ω | C * x ≤ |X ω|} ≤ q * μ.real {ω | x ≤ |X ω|}) :

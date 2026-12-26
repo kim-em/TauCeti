@@ -7,21 +7,28 @@ module
 
 public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure-level standard Borel disintegration transport
 
 This file provides the measure-level counterpart of Mathlib's
-`ProbabilityTheory.Kernel.compProd_fst_borelMarkovFromReal` from
-`Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean`: transporting a disintegration
-`ρ.fst ⊗ₘ η = ρ.map (Prod.map id (embeddingReal Ω))` along `embeddingReal Ω` to a disintegration
-`ρ.fst ⊗ₘ Kernel.borelMarkovFromReal Ω η = ρ` on a nonempty standard Borel space `Ω`.
+{name}`ProbabilityTheory.Kernel.compProd_fst_borelMarkovFromReal` from
+{module}`Mathlib.Probability.Kernel.Disintegration.StandardBorel`: transporting a disintegration
+$`\rho.\mathrm{fst} \otimes_m \eta = \rho.\operatorname{map}(\operatorname{Prod.map}(\mathrm{id},
+\operatorname{embeddingReal}(\Omega)))` along $`\operatorname{embeddingReal}(\Omega)` to a
+disintegration $`\rho.\mathrm{fst} \otimes_m
+\operatorname{Kernel.borelMarkovFromReal}(\Omega, \eta) = \rho`
+on a nonempty standard Borel space $`\Omega`.
 
 ## Main statements
 
-* `MeasureTheory.Measure.compProd_fst_borelMarkovFromReal`: transporting a real-valued
-  disintegrating kernel `η : Kernel β ℝ` to a disintegrating kernel `Kernel.borelMarkovFromReal Ω η`
-  for a measure `ρ : Measure (β × Ω)`.
+* {forward}`MeasureTheory.Measure.compProd_fst_borelMarkovFromReal`: transporting a real-valued
+  disintegrating kernel $`\eta : \operatorname{Kernel}(\beta, \mathbb{R})` to a disintegrating
+  kernel $`\operatorname{Kernel.borelMarkovFromReal}(\Omega, \eta)` for a measure
+  $`\rho : \operatorname{Measure}(\beta \times \Omega)`.
 -/
 
 public section
@@ -32,10 +39,11 @@ open ProbabilityTheory
 
 namespace MeasureTheory.Measure
 
-/-- Measure-level counterpart of `ProbabilityTheory.Kernel.compProd_fst_borelMarkovFromReal`:
-if an s-finite kernel `η : Kernel β ℝ` disintegrates the embedded measure
-`ρ.map (Prod.map id (embeddingReal Ω))` of a measure `ρ : Measure (β × Ω)` on a
-nonempty standard Borel space `Ω`, then `Kernel.borelMarkovFromReal Ω η` disintegrates `ρ`. -/
+/-- Measure-level counterpart of {name}`ProbabilityTheory.Kernel.compProd_fst_borelMarkovFromReal`:
+if an s-finite kernel {lean}`η : Kernel β ℝ` disintegrates the embedded measure
+{lean}`ρ.map (Prod.map id (embeddingReal Ω))` of a measure {lean}`ρ : Measure (β × Ω)` on a nonempty
+standard Borel space {lean}`Ω`, then {lean}`Kernel.borelMarkovFromReal Ω η` disintegrates {lean}`ρ`.
+-/
 theorem compProd_fst_borelMarkovFromReal {β Ω : Type*} [MeasurableSpace β] [MeasurableSpace Ω]
     [StandardBorelSpace Ω] [Nonempty Ω] (ρ : Measure (β × Ω)) (η : Kernel β ℝ)
     [IsSFiniteKernel η]

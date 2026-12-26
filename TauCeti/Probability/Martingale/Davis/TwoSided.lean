@@ -12,57 +12,66 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.Probability.Martingale.MaximalInequality.DualDoob
 import TauCeti.Probability.Process.Adapted
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-sided Davis decomposition
 
-Let `f` be a martingale on a cover (`TauCeti.MartingaleOnCover`) indexed by `ℤ`, with values in a
-real Banach space, on a filtration whose levels are σ-finite. Suppose that `f n → u` almost
-everywhere as `n → -∞` and that for one finite exponent `p₀ ≥ 1` every running maximum
-`Mₙ = sup_{j ≤ n} ‖f j‖` lies in `Lᵖ⁰`. The **Davis decomposition** splits `f = g + h` into two
-martingales on a cover for the same filtration such that, for every `n`,
+Let $`f` be a martingale on a cover ({name}`TauCeti.MartingaleOnCover`) indexed by $`\mathbb{Z}`,
+with values in a real Banach space, on a filtration whose levels are σ-finite. Suppose that
+$`f n \to u` almost everywhere as $`n \to -\infty` and that for one finite exponent $`p_0 \ge 1`
+every running maximum $`M_n = \sup_{j \le n} \|f j\|` lies in $`L^{p0}`. The *Davis decomposition*
+splits $`f = g + h` into two martingales on a cover for the same filtration such that, for every
+$`n`,
 
-* `g` has predictably bounded jumps: `‖g (n + 1) - g n‖ ≤ 2 Mₙ` almost everywhere;
-* `h` has controlled variation including its backward value: for every `1 ≤ p`,
-  `‖ ‖u‖ + ∑_{j ≤ n} ‖h j - h (j - 1)‖ ‖ₚ ≤ (p + 1) ‖Mₙ‖ₚ`;
-* `‖ max (sup_{j ≤ n} ‖g j‖) (2 sup_{j < n} ‖f j‖) ‖ₚ ≤ (p + 2) ‖Mₙ‖ₚ`;
-* almost everywhere `g n → 0` and `h n → u` as `n → -∞`;
-* a step at which `f` does not move is a step at which neither `g` nor `h` moves.
+* $`g` has predictably bounded jumps: $`\|g (n + 1) - g n\| \le 2 M_n` almost everywhere;
+* $`h` has controlled variation including its backward value: for every $`1 \le p`,
+  $`\left\| \|u\| + \sum_{j \le n} \|h(j) - h(j - 1)\| \right\|_p \le (p + 1) \|M_n\|_p`;
+* $`\left\| \max\left(\sup_{j \le n} \|g(j)\|, 2 \sup_{j < n} \|f(j)\|\right) \right\|_p \le (p + 2) \|M_n\|_p`;
+* almost everywhere $`g n \to 0` and $`h n \to u` as $`n \to -\infty`;
+* a step at which $`f` does not move is a step at which neither $`g` nor $`h` moves.
 
-The majorant `Mₙ` is `ℱ n`-measurable by `MeasureTheory.StronglyAdapted.measurable_biSup_eNorm`.
-This is the two-sided form of the decomposition in
-`TauCeti.Probability.Martingale.Davis.Decomposition`, which treats Mathlib martingales indexed
-by `ℕ`. Here the levels need not be integrable, and `h` starts from the backward value `u`.
+The majorant $`M_n` is $`\mathcal{F} n`-measurable by
+{name}`MeasureTheory.StronglyAdapted.measurable_biSup_eNorm`. This is the two-sided form of the
+decomposition in {module -checked}`TauCeti.Probability.Martingale.Davis.Decomposition`, which treats
+Mathlib martingales indexed by $`\mathbb{N}`. Here the levels need not be integrable, and $`h`
+starts from the backward value $`u`.
 
 ## Construction
 
-Let `yₙ` be the radial retraction of `f n` onto the closed ball of radius `sup_{j < n} ‖f j‖`, and
-let `zₙ = f n - yₙ` be the Davis jump. Its norm is the increase of the running maximum at time `n`,
-so `‖u‖ + ∑_{j ≤ n} ‖zⱼ‖ ≤ Mₙ` along every path on which `f j → u`. Let `wₙ` be a relative
-conditional expectation of `z (n + 1)` given `ℱ n`. The increments of `h` are
-`h (n + 1) - h n = z (n + 1) - wₙ`, and `h` starts from the backward value `u`, so
-`h n = u + ∑_{j < n} (z (j + 1) - wⱼ)`. We define `h n` as the pointwise limit of
-`f (n - N) + ∑_{k < N} (z (n - k) - w (n - k - 1))` as `N → ∞`, which is `ℱ n`-strongly measurable
-by `MeasureTheory.StronglyMeasurable.limUnder`.
+Let $`y_n` be the radial retraction of $`f(n)` onto the closed ball of radius
+$`\sup_{j < n} \|f j\|`, and let $`z_n = f n - y_n` be the Davis jump. Its norm is the increase of
+the running maximum at time $`n`, so $`\|u\| + \sum_{j \le n} \|z_j\| \le M_n` along every path on
+which $`f j \to u`. Let $`w_n` be a relative conditional expectation of $`z(n + 1)` given
+$`\mathcal{F} n`. The increments of $`h` are $`h (n + 1) - h n = z (n + 1) - w_n`, and $`h` starts
+from the backward value $`u`, so $`h n = u + \sum_{j < n} (z (j + 1) - w_j)`. We define $`h(n)` as
+the pointwise limit of $`f (n - N) + \sum_{k < N} (z (n - k) - w (n - k - 1))` as $`N \to \infty`,
+which is $`\mathcal{F} n`-strongly measurable by {name}`MeasureTheory.StronglyMeasurable.limUnder`.
 
-The series converges absolutely almost everywhere. Indeed `‖wⱼ‖ ≤ E[‖z (j + 1)‖ | ℱ j]`, and the
-dual Doob inequality `TauCeti.eLpNorm_tsum_condLExp_le` bounds the compensator
-`Aₙ = ∑_{j < n} E[‖z (j + 1)‖ | ℱ j]` by `‖Aₙ‖ₚ ≤ p ‖Mₙ‖ₚ`; at `p = p₀` this is finite. Almost
-everywhere the variation of `h` up to time `n`, including `‖u‖`, is at most `Mₙ + Aₙ`, and
-`sup_{j ≤ n} ‖g j‖` is at most `2 Mₙ + Aₙ`. Finally `f n - wₙ` is a relative conditional expectation
-of `y (n + 1)`, whose norm is at most `Mₙ`, which gives the jump bound for `g`.
+The series converges absolutely almost everywhere. Indeed
+$`\|w_j\| \le E[\|z (j + 1)\| | \mathcal{F} j]`, and the dual Doob inequality
+{name}`TauCeti.eLpNorm_tsum_condLExp_le` bounds the compensator
+$`A_n = \sum_{j < n} E[\|z (j + 1)\| | \mathcal{F} j]` by $`\|A_n\|_p \le p \|M_n\|_p`; at
+$`p = p_0` this is finite. Almost everywhere the variation of $`h` up to time $`n`, including
+$`\|u\|`, is at most $`M_n + A_n`, and $`\sup_{j \le n} \|g j\|` is at most $`2 M_n + A_n`. Finally
+$`f n - w_n` is a relative conditional expectation of $`y(n + 1)`, whose norm is at most $`M_n`,
+which gives the jump bound for $`g`.
 
 ## Main results
 
-* `TauCeti.MartingaleOnCover.exists_davis_decomposition`: the two-sided Davis decomposition.
-* `TauCeti.MartingaleOnCover.exists_davis_decomposition_Icc`: the decomposition of a martingale
-  that moves only in a finite window `[a, b]`. There `g` vanishes up to time `a`, its jumps have
-  the real-valued `ℱ (j - 1)`-measurable majorant `2 max_{a ≤ i < j} ‖f i‖`, and all estimates are
-  stated with the maximum of `‖f‖` over the window.
+* {forward}`TauCeti.MartingaleOnCover.exists_davis_decomposition`: the two-sided Davis
+  decomposition.
+* {forward}`TauCeti.MartingaleOnCover.exists_davis_decomposition_Icc`: the decomposition of a
+  martingale that moves only in a finite window $`[a, b]`. There $`g` vanishes up to time $`a`, its
+  jumps have the real-valued $`\mathcal{F} (j - 1)`-measurable majorant
+  $`2 \max_{a \le i < j} \|f i\|`, and all estimates are stated with the maximum of $`\|f\|` over
+  the window.
 
 ## References
 
-* B. Davis, *On the integrability of the martingale square function*, Israel J. Math. 8 (1970),
+* B. Davis, _On the integrability of the martingale square function_, Israel J. Math. 8 (1970),
   187–190.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I:
   Martingales and Littlewood–Paley Theory*, Springer, 2016, Theorem 3.4.3, pp. 218–220.
@@ -84,8 +93,9 @@ variable {Ω E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m₀ : Measu
 
 /-! ### The two-sided Davis jumps -/
 
-/-- The two-sided Davis jump of `f` at time `n`: `f n ω` minus its radial retraction onto the
-closed ball of radius `sup_{j < n} ‖f j ω‖` (radius zero if that supremum is infinite). -/
+/-- The two-sided Davis jump of {lean}`f` at time {lean}`n`: {lean}`f n ω` minus its radial
+retraction onto the closed ball of radius $`\sup_{j < n} \|f j \omega\|` (radius zero if that
+supremum is infinite). -/
 private def jump (f : ℤ → Ω → E) (n : ℤ) (ω : Ω) : E :=
   f n ω - radialRetraction (⨆ j < n, ‖f j ω‖ₑ).toReal (f n ω)
 
@@ -118,8 +128,8 @@ private theorem tsum_eNorm_jump_le (f : ℤ → Ω → E) (n : ℤ) (ω : Ω) :
   rw [ENNReal.tsum_eq_iSup_nat]
   exact iSup_le fun N ↦ le_add_self.trans (iSup_le_sub_add_sum_eNorm_jump_le f n N ω)
 
-/-- Along a path converging backward to `u ω`, the backward value and the jumps up to time `n`
-together are at most the running maximum. -/
+/-- Along a path converging backward to {lean}`u ω`, the backward value and the jumps up to time
+{lean}`n` together are at most the running maximum. -/
 private theorem eNorm_add_tsum_eNorm_jump_le {u : Ω → E} {ω : Ω}
     (hu : Tendsto (fun j ↦ f j ω) atBot (𝓝 (u ω))) (n : ℤ) :
     ‖u ω‖ₑ + ∑' k : ℕ, ‖jump f (n - k) ω‖ₑ ≤ ⨆ j ≤ n, ‖f j ω‖ₑ := by
@@ -150,8 +160,8 @@ private theorem sigmaIntegrable_jump (hf : MartingaleOnCover f ℱ μ) {i j : �
 
 /-! ### The compensator -/
 
-/-- The compensator `Aₙ = ∑_{j < n} E[‖z (j + 1)‖ | ℱ j]` of the jump norms, indexed backward
-from time `n`. -/
+/-- The compensator $`A_n = \sum_{j < n} E[\|z (j + 1)\| | \mathcal{F} j]` of the jump norms,
+indexed backward from time {lean}`n`. -/
 private def compensator (f : ℤ → Ω → E) (ℱ : Filtration ℤ m₀) (μ : Measure Ω) (n : ℤ)
     (ω : Ω) : ℝ≥0∞ :=
   ∑' k : ℕ, μ⁻[fun ω ↦ ‖jump f (n - k) ω‖ₑ | ℱ (n - k - 1)] ω
@@ -167,7 +177,7 @@ private theorem compensator_mono (f : ℤ → Ω → E) {i n : ℤ} (hin : i ≤
   rw [hc]
   exact tsum_comp_le_tsum_of_injective (add_left_injective (n - i).toNat) fun k : ℕ ↦ c (n - k)
 
-/-- **The dual Doob inequality for the compensator**: `‖Aₙ‖ₚ ≤ p ‖Mₙ‖ₚ`. -/
+/-- *The dual Doob inequality for the compensator*: $`\|A_n\|_p \le p \|M_n\|_p`. -/
 private theorem eLpNorm_compensator_le [SigmaFiniteFiltration μ ℱ] (hf : StronglyAdapted ℱ f)
     (n : ℤ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (compensator f ℱ μ n) p μ ≤ p * eLpNorm (fun ω ↦ ⨆ j ≤ n, ‖f j ω‖ₑ) p μ := by
@@ -211,17 +221,17 @@ section Construction
 
 variable {w : ℤ → Ω → E} {u : Ω → E} {ω : Ω}
 
-/-- The increment `z (n + 1) - wₙ` of the variation part from time `n` to time `n + 1`. -/
+/-- The increment $`z (n + 1) - w_n` of the variation part from time {lean}`n` to time $`n + 1`. -/
 private def increment (f w : ℤ → Ω → E) (n : ℤ) (ω : Ω) : E :=
   jump f (n + 1) ω - w n ω
 
-/-- The variation part at time `n`, started from the level `f (n - N)` and summed over the last `N`
-increments. -/
+/-- The variation part at time {lean}`n`, started from the level {lean}`f (n - N)` and summed over
+the last {lean}`N` increments. -/
 private def approx (f w : ℤ → Ω → E) (n : ℤ) (N : ℕ) (ω : Ω) : E :=
   f (n - N) ω + ∑ k ∈ range N, increment f w (n - k - 1) ω
 
-/-- The variation part of the two-sided Davis decomposition: the limit of `approx f w n N` as
-`N → ∞`. -/
+/-- The variation part of the two-sided Davis decomposition: the limit of {lean}`approx f w n`
+applied to $`N` as $`N \to \infty`. -/
 private def varPart (f w : ℤ → Ω → E) (n : ℤ) (ω : Ω) : E :=
   limUnder atTop fun N : ℕ ↦ approx f w n N ω
 
@@ -253,9 +263,9 @@ private theorem eNorm_add_tsum_eNorm_increment_le
         gcongr
         exact eNorm_add_tsum_eNorm_jump_le hu n
 
-/-- The paths on which the construction behaves: `f` converges backward to `u`, the running
-maxima are finite, the conditional expectations of the jump norms bound `w`, and the increments
-are summable. -/
+/-- The paths on which the construction behaves: {lean}`f` converges backward to {lean}`u`, the
+running maxima are finite, the conditional expectations of the jump norms bound {lean}`w`, and the
+increments are summable. -/
 private structure IsGoodPath (f w : ℤ → Ω → E) (u : Ω → E) (ℱ : Filtration ℤ m₀)
     (μ : Measure Ω) (ω : Ω) : Prop where
   tendsto : Tendsto (fun j ↦ f j ω) atBot (𝓝 (u ω))
@@ -293,8 +303,8 @@ private theorem eNorm_varPart_le (hω : IsGoodPath f w u ℱ μ ω) (n : ℤ) :
   gcongr
   exact eNorm_tsum_le_tsum_eNorm
 
-/-- Along a good path, the running maximum of `f - h` up to time `n` and the jump majorant are at
-most `2 Mₙ + Aₙ`. -/
+/-- Along a good path, the running maximum of $`f - h` up to time {lean}`n` and the jump majorant
+are at most $`2 M_n + A_n`. -/
 private theorem max_iSup_eNorm_sub_varPart_le (hω : IsGoodPath f w u ℱ μ ω)
     (n : ℤ) :
     max (⨆ j ≤ n, ‖f j ω - varPart f w j ω‖ₑ) (2 * ⨆ j < n, ‖f j ω‖ₑ) ≤
@@ -350,7 +360,7 @@ private theorem ae_isGoodPath (hf : StronglyAdapted ℱ f)
     (le_add_self.trans (eNorm_add_tsum_eNorm_increment_le hu hw n))
 
 omit [CompleteSpace E] in
-/-- An `Lᵖ` bound for functions dominated by `c Mₙ + Aₙ`, by the dual Doob inequality for the
+/-- An $`L^p` bound for functions dominated by $`c M_n + A_n`, by the dual Doob inequality for the
 compensator. -/
 private theorem eLpNorm_le_of_ae_le_mul_add (hf : StronglyAdapted ℱ f) {F : Ω → ℝ≥0∞}
     (hF : AEMeasurable F μ) (c : ℝ≥0∞) (n : ℤ)
@@ -384,7 +394,7 @@ private theorem martingaleOnCover_varPart (hf : MartingaleOnCover f ℱ μ)
   refine h0.congr_left (hgood.mono fun ω hω ↦ ?_)
   rw [Pi.sub_apply, Pi.sub_apply, varPart_succ_sub hω i, increment]
 
-/-- The jumps of `f - h` are bounded by twice the running maximum of `f`. -/
+/-- The jumps of $`f - h` are bounded by twice the running maximum of {lean}`f`. -/
 private theorem ae_eNorm_sub_varPart_succ_sub_le (hf : MartingaleOnCover f ℱ μ)
     (hw : ∀ n, IsRelativeCondExp (ℱ.le n) μ (jump f (n + 1)) (w n))
     (hgood : ∀ᵐ ω ∂μ, IsGoodPath f w u ℱ μ ω) (n : ℤ) :
@@ -421,7 +431,7 @@ private theorem ae_eNorm_sub_varPart_succ_sub_le (hf : MartingaleOnCover f ℱ �
   exact eNorm_sub_le.trans (add_le_add (hy ω) hEω)
 
 omit [SigmaFiniteFiltration μ ℱ] in
-/-- A step at which `f` does not move is a step at which the variation part does not move. -/
+/-- A step at which {lean}`f` does not move is a step at which the variation part does not move. -/
 private theorem varPart_succ_ae_eq (hw : ∀ n, IsRelativeCondExp (ℱ.le n) μ (jump f (n + 1)) (w n))
     (hgood : ∀ᵐ ω ∂μ, IsGoodPath f w u ℱ μ ω) {n : ℤ} (h : f (n + 1) =ᵐ[μ] f n) :
     varPart f w (n + 1) =ᵐ[μ] varPart f w n := by
@@ -443,22 +453,24 @@ end Construction
 
 /-! ### The decomposition -/
 
-/-- **The two-sided Davis decomposition.** Let `f` be a martingale on a cover indexed by `ℤ` on a
-filtration with σ-finite levels, converging almost everywhere to `u` as `n → -∞`, and suppose
-that for one exponent `1 ≤ p₀ < ∞` every running maximum `Mₙ = ⨆ j ≤ n, ‖f j‖ₑ` has finite
-`Lᵖ⁰` seminorm. Then `f = g + h` for two martingales on a cover `g` and `h` for the same
-filtration such that:
+/-- *The two-sided Davis decomposition.* Let {lean}`f` be a martingale on a cover indexed by
+$`\mathbb{Z}` on a filtration with σ-finite levels, converging almost everywhere to {lean}`u` as
+$`n \to -\infty`, and suppose that for one exponent $`1 \le p_0 < \infty` every running maximum
+$`M_n = \sup_{j \le n} \|f(j)\|_e` has finite $`L^{p0}` seminorm. Then $`f = g + h` for two
+martingales on a cover $`g` and $`h` for the same filtration such that:
 
-* a step at which `f` does not move almost everywhere is a step at which `g` and `h` do not move;
-* almost everywhere `g n → 0` and `h n → u` as `n → -∞`;
-* the jumps of `g` are predictably bounded: `‖g (n + 1) - g n‖ₑ ≤ 2 Mₙ` almost everywhere, where
-  `Mₙ` is `ℱ n`-measurable by `MeasureTheory.StronglyAdapted.measurable_biSup_eNorm`;
-* for every `1 ≤ p`, the variation of `h` up to time `n`, including its backward value `u`, has
-  `Lᵖ` seminorm at most `(p + 1) ‖Mₙ‖ₚ`;
-* for every `1 ≤ p`, the larger of the running maximum of `g` up to time `n` and of the jump
-  majorant `2 ⨆ j < n, ‖f j‖ₑ` has `Lᵖ` seminorm at most `(p + 2) ‖Mₙ‖ₚ`.
+* a step at which {lean}`f` does not move almost everywhere is a step at which $`g` and $`h` do not
+  move;
+* almost everywhere $`g n \to 0` and $`h n \to u` as $`n \to -\infty`;
+* the jumps of $`g` are predictably bounded: $`\|g(n + 1) - g(n)\|_e \le 2 M_n` almost everywhere,
+  where $`M_n` is $`\mathcal{F} n`-measurable by
+  {name}`MeasureTheory.StronglyAdapted.measurable_biSup_eNorm`;
+* for every $`1 \le p`, the variation of $`h` up to time $`n`, including its backward value
+  {lean}`u`, has $`L^p` seminorm at most $`(p + 1) \|M_n\|_p`;
+* for every $`1 \le p`, the larger of the running maximum of $`g` up to time $`n` and of the jump
+  majorant $`2 \sup_{j < n} \|f(j)\|_e` has $`L^p` seminorm at most $`(p + 2) \|M_n\|_p`.
 
-The past of time `n` is indexed by `k : ℕ` through `j = n - k`. -/
+The past of time $`n` is indexed by $`k : \mathbb{N}` through $`j = n - k`. -/
 theorem MartingaleOnCover.exists_davis_decomposition [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
     (hf : MartingaleOnCover f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) {p₀ : ℝ≥0∞} (hp₀ : 1 ≤ p₀)
@@ -522,8 +534,8 @@ section Window
 variable {a b : ℤ}
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- A process that is almost everywhere constant up to time `a` and from time `b` on agrees, on
-a common set of full measure, with its values at the times clamped to `[a, b]`. -/
+/-- A process that is almost everywhere constant up to time {lean}`a` and from time {lean}`b` on
+agrees, on a common set of full measure, with its values at the times clamped to $`[a, b]`. -/
 private theorem ae_eq_clamp (hab : a ≤ b) (ha : ∀ j ≤ a, f j =ᵐ[μ] f a)
     (hb : ∀ j, b ≤ j → f j =ᵐ[μ] f b) : ∀ᵐ ω ∂μ, ∀ j, f j ω = f (max a (min j b)) ω := by
   rw [ae_all_iff]
@@ -538,9 +550,9 @@ private theorem ae_eq_clamp (hab : a ≤ b) (ha : ∀ j ≤ a, f j =ᵐ[μ] f a)
     exact Eventually.of_forall fun _ ↦ rfl
 
 omit [NormedSpace ℝ E] in
-/-- Along a path that agrees with its values at the times clamped to `[a, b]`, the running
-maximum up to a time `n ≥ a` is the maximum over `[a, min n b]`, and so at most the maximum over
-`[a, n]` and at most the maximum over `[a, b]`. -/
+/-- Along a path that agrees with its values at the times clamped to $`[a, b]`, the running maximum
+up to a time $`n \ge a` is the maximum over {lean}`[a, min n b]`, and so at most the maximum over
+$`[a, n]` and at most the maximum over $`[a, b]`. -/
 private theorem iSup_le_eNorm_le_of_clamp {ω : Ω}
     (hω : ∀ j, f j ω = f (max a (min j b)) ω) {n c : ℤ} (hac : a ≤ c) (hc : min n b ≤ c) :
     ⨆ j ≤ n, ‖f j ω‖ₑ ≤ ⨆ j ∈ Icc a c, ‖f j ω‖ₑ :=
@@ -548,8 +560,8 @@ private theorem iSup_le_eNorm_le_of_clamp {ω : Ω}
     (max a (min j b)) (mem_Icc.2 ⟨le_max_left _ _, by omega⟩)
 
 omit [NormedSpace ℝ E] in
-/-- Along a path that agrees with its values at the times clamped to `[a, b]`, the running maximum
-up to time `b` is the maximum over `[a, b]`. -/
+/-- Along a path that agrees with its values at the times clamped to $`[a, b]`, the running maximum
+up to time {lean}`b` is the maximum over $`[a, b]`. -/
 private theorem iSup_le_eNorm_eq_of_clamp (hab : a ≤ b) {ω : Ω}
     (hω : ∀ j, f j ω = f (max a (min j b)) ω) :
     ⨆ j ≤ b, ‖f j ω‖ₑ = ⨆ j ∈ Icc a b, ‖f j ω‖ₑ :=
@@ -557,15 +569,16 @@ private theorem iSup_le_eNorm_eq_of_clamp (hab : a ≤ b) {ω : Ω}
     (biSup_mono fun _ hj ↦ (mem_Icc.1 hj).2)
 
 omit [NormedSpace ℝ E] in
-/-- A path that agrees with its values at the times clamped to `[a, b]` tends to `f a` backward. -/
+/-- A path that agrees with its values at the times clamped to $`[a, b]` tends to {lean}`f a`
+backward. -/
 private theorem tendsto_atBot_of_clamp {ω : Ω} (hω : ∀ j, f j ω = f (max a (min j b)) ω) :
     Tendsto (fun n ↦ f n ω) atBot (𝓝 (f a ω)) :=
   tendsto_const_nhds.congr' (eventually_atBot.2 ⟨a, fun n hn ↦ by
     simp only [hω n, max_eq_left (min_le_of_left_le hn)]⟩)
 
 omit [NormedSpace ℝ E] in
-/-- A process that does not move before time `a` and tends to `0` backward vanishes up to time
-`a`. -/
+/-- A process that does not move before time {lean}`a` and tends to $`0` backward vanishes up to
+time {lean}`a`. -/
 private theorem ae_forall_le_eq_zero {g : ℤ → Ω → E}
     (hmove : ∀ n < a, g (n + 1) =ᵐ[μ] g n)
     (hlim : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ g n ω) atBot (𝓝 0)) :
@@ -582,8 +595,8 @@ private theorem ae_forall_le_eq_zero {g : ℤ → Ω → E}
     (eventually_atBot.2 ⟨a, fun n hn ↦ (hconst n hn).symm⟩)) hlimω
   exact fun j hj ↦ (hconst j hj).trans h0
 
-/-- A martingale on a cover that vanishes almost everywhere up to time `a` has a version, again a
-martingale on a cover, that vanishes identically up to time `a`. -/
+/-- A martingale on a cover that vanishes almost everywhere up to time {lean}`a` has a version,
+again a martingale on a cover, that vanishes identically up to time {lean}`a`. -/
 private theorem MartingaleOnCover.exists_eq_zero_of_le {g₀ : ℤ → Ω → E}
     (hg₀ : MartingaleOnCover g₀ ℱ μ) (h : ∀ᵐ ω ∂μ, ∀ j ≤ a, g₀ j ω = 0) :
     ∃ g : ℤ → Ω → E, MartingaleOnCover g ℱ μ ∧ (∀ j ≤ a, g j = 0) ∧
@@ -598,8 +611,8 @@ private theorem MartingaleOnCover.exists_eq_zero_of_le {g₀ : ℤ → Ω → E}
   · simpa only [g, hj, ite_false] using hg₀.stronglyAdapted j
 
 omit [NormedSpace ℝ E] in
-/-- Twice the maximum of `‖f i‖` over `a ≤ i < j`: the predictable majorant of the jumps of the
-good part of the Davis decomposition of a window starting at `a`. -/
+/-- Twice the maximum of $`\|f i\|` over $`a \le i < j`: the predictable majorant of the jumps of
+the good part of the Davis decomposition of a window starting at {lean}`a`. -/
 private def windowMajorant (f : ℤ → Ω → E) (a j : ℤ) (ω : Ω) : ℝ≥0 :=
   2 * (Icc a (j - 1)).sup fun i ↦ ‖f i ω‖₊
 
@@ -620,23 +633,23 @@ private theorem stronglyMeasurable_windowMajorant (hf : StronglyAdapted ℱ f) (
   exact Finset.sup_induction (p := fun F : Ω → ℝ≥0 ↦ Measurable[ℱ (j - 1)] F) measurable_const
     (fun _ h₁ _ h₂ ↦ h₁.sup h₂) fun i hi ↦ ((hf i).mono (ℱ.mono (mem_Icc.1 hi).2)).nnNorm.measurable
 
-/-- **The Davis decomposition of a finite window.** Let `f` be a martingale on a cover indexed by
-`ℤ` on a filtration with σ-finite levels, which is almost everywhere constant up to time `a` and
-from time `b ≥ a` on, and suppose that for one exponent `1 ≤ p₀ < ∞` the maximum
-`M = max_{a ≤ j ≤ b} ‖f j‖` has finite `Lᵖ⁰` seminorm. Then `f = g + h` for two martingales on a
-cover `g` and `h` for the same filtration such that:
+/-- *The Davis decomposition of a finite window.* Let {lean}`f` be a martingale on a cover indexed
+by $`\mathbb{Z}` on a filtration with σ-finite levels, which is almost everywhere constant up to
+time {lean}`a` and from time $`b \ge a` on, and suppose that for one exponent $`1 \le p_0 < \infty`
+the maximum $`M = \max_{a \le j \le b} \|f j\|` has finite $`L^{p0}` seminorm. Then $`f = g + h` for
+two martingales on a cover $`g` and $`h` for the same filtration such that:
 
-* `g j = 0` for `j ≤ a`, so that `h j = f j` for `j ≤ a`;
-* the jumps of `g` in the window have a predictable majorant: for `a < j ≤ b`,
-  `‖g j - g (j - 1)‖ₑ ≤ w j` almost everywhere, where `w j = 2 max_{a ≤ i < j} ‖f i‖` is
-  `ℱ (j - 1)`-measurable;
-* for every `1 ≤ p`, the variation of `h` in the window, including the starting value `f a`, has
-  `Lᵖ` seminorm at most `(p + 1) ‖M‖ₚ`;
-* for every `1 ≤ p`, the larger of the maximum of `‖g‖` over the window and the maximum of the
-  majorants `w j`, `a < j ≤ b`, has `Lᵖ` seminorm at most `(p + 2) ‖M‖ₚ`.
+* $`g(j) = 0` for $`j \le a`, so that $`h(j) = f(j)` for $`j \le a`;
+* the jumps of $`g` in the window have a predictable majorant: for $`a < j \le b`,
+  $`\|g(j) - g(j - 1)\|_e \le w(j)` almost everywhere, where $`w j = 2 \max_{a \le i < j} \|f i\|`
+  is $`\mathcal{F} (j - 1)`-measurable;
+* for every $`1 \le p`, the variation of $`h` in the window, including the starting value
+  {lean}`f a`, has $`L^p` seminorm at most $`(p + 1) \|M\|_p`;
+* for every $`1 \le p`, the larger of the maximum of $`\|g\|` over the window and the maximum of the
+  majorants $`w(j)`, $`a < j \le b`, has $`L^p` seminorm at most $`(p + 2) \|M\|_p`.
 
-This is `TauCeti.MartingaleOnCover.exists_davis_decomposition` restricted to the window `[a, b]`,
-with the majorant of the jumps of `g` real-valued. -/
+This is {name}`TauCeti.MartingaleOnCover.exists_davis_decomposition` restricted to the window
+$`[a, b]`, with the majorant of the jumps of $`g` real-valued. -/
 theorem MartingaleOnCover.exists_davis_decomposition_Icc [CompleteSpace E]
     [SigmaFiniteFiltration μ ℱ] (hf : MartingaleOnCover f ℱ μ) (hab : a ≤ b)
     (ha : ∀ j ≤ a, f j =ᵐ[μ] f a) (hb : ∀ j, b ≤ j → f j =ᵐ[μ] f b) {p₀ : ℝ≥0∞} (hp₀ : 1 ≤ p₀)

@@ -9,33 +9,37 @@ public import TauCeti.Probability.LargeDeviations.Weak
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.LargestTerm
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse contraction principle
 
 The contraction principle carries a large deviation principle forward along a continuous map.
-The inverse contraction principle carries one back along a continuous injection `f : X → Y` into
-a Hausdorff space: if the family `μ i` is exponentially tight and the pushforwards `(μ i).map f`
-satisfy a weak large deviation principle with rate function `J`, then the family `μ i` satisfies
-the large deviation principle with the rate function `J ∘ f`, and this rate function is good.
+The inverse contraction principle carries one back along a continuous injection $`f : X \to Y` into
+a Hausdorff space: if the family $`\mu i` is exponentially tight and the pushforwards $`f_*(\mu i)`
+satisfy a weak large deviation principle with rate function $`J`, then the family $`\mu i` satisfies
+the large deviation principle with the rate function $`J \circ f`, and this rate function is good.
 
-On a compact set `K` the injection `f` is a homeomorphism onto its image. So the image of a
+On a compact set $`K` the injection $`f` is a homeomorphism onto its image. So the image of a
 compact set is compact, which gives the upper bound on compact sets, and exponential tightness
-extends it to closed sets. For the lower bound at a point `x` of an open set `G`, the image of
-the compact set `K \ G` is closed and misses `f x`, so its complement is an open set of `Y` whose
-preimage lies in `G ∪ Kᶜ`; the mass of `Kᶜ` is negligible for a suitable `K`.
+extends it to closed sets. For the lower bound at a point $`x` of an open set $`G`, the image of the
+compact set $`K \setminus G` is closed and misses $`f(x)`, so its complement is an open set of $`Y`
+whose preimage lies in $`G \cup K^c`; the mass of $`K^c` is negligible for a suitable $`K`.
 
 ## Main results
 
-* `TauCeti.Probability.IsExponentiallyTight.hasLDP_of_map`: the inverse contraction principle.
-* `TauCeti.Probability.IsExponentiallyTight.isGoodRateFunction_comp_of_map`: its rate function
-  `J ∘ f` is good.
+* {forward}`TauCeti.Probability.IsExponentiallyTight.hasLDP_of_map`: the inverse contraction
+  principle.
+* {forward}`TauCeti.Probability.IsExponentiallyTight.isGoodRateFunction_comp_of_map`: its rate
+  function $`J \circ f` is good.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), Theorem 4.2.4.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer (2021),
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer (2021),
   Theorem 24.11 (ii).
 -/
 
@@ -52,7 +56,8 @@ variable {ι X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [TopologicalS
 
 namespace IsExponentiallyTight
 
-/-- The lower bound of the inverse contraction principle at a point `x` of an open set `G`. -/
+/-- The lower bound of the inverse contraction principle at a point {lean}`x` of an open set
+{lean}`G`. -/
 private theorem neg_le_liminf_of_map [T2Space Y] (ht : IsExponentiallyTight l ε μ)
     (hε : Tendsto ε l (𝓝 0)) (hf : Continuous f) (hinj : Function.Injective f)
     (hfm : ∀ᶠ i in l, AEMeasurable f (μ i))
@@ -92,11 +97,11 @@ private theorem neg_le_liminf_of_map [T2Space Y] (ht : IsExponentiallyTight l ε
         ENNReal.liminf_coe_mul_log_add_le _ _ hε
     _ < -(J (f x) : EReal) := max_lt hlt (hKL.trans_lt hy)
 
-/-- **The inverse contraction principle.** Let `f : X → Y` be a continuous injection into a
-Hausdorff space, measurable for eventually every `μ i`, and let the inverse speed tend to `0`.
-If the family `μ i` is exponentially tight and the pushforwards `(μ i).map f` satisfy a weak large
-deviation principle with rate function `J`, then the family `μ i` satisfies the large deviation
-principle with the rate function `J ∘ f`. -/
+/-- *The inverse contraction principle.* Let $`f : X \to Y` be a continuous injection into a
+Hausdorff space, measurable for eventually every $`\mu i`, and let the inverse speed tend to $`0`.
+If the family $`\mu i` is exponentially tight and the pushforwards $`f_*(\mu i)` satisfy a weak
+large deviation principle with rate function {lean}`J`, then the family $`\mu i` satisfies the large
+deviation principle with the rate function $`J \circ f`. -/
 theorem hasLDP_of_map [T2Space Y] (ht : IsExponentiallyTight l ε μ) (hε : Tendsto ε l (𝓝 0))
     (hf : Continuous f) (hinj : Function.Injective f) (hfm : ∀ᶠ i in l, AEMeasurable f (μ i))
     (h : HasWeakLDP l ε (fun i => (μ i).map f) J) : HasLDP l ε μ (J ∘ f) := by
@@ -115,7 +120,7 @@ theorem hasLDP_of_map [T2Space Y] (ht : IsExponentiallyTight l ε μ) (hε : Ten
       _ = -((⨅ x ∈ K, (J ∘ f) x : ℝ≥0∞) : EReal) := by
           simp only [iInf_image, Function.comp_apply]
 
-/-- The rate function `J ∘ f` of the inverse contraction principle is good, along a nontrivial
+/-- The rate function $`J \circ f` of the inverse contraction principle is good, along a nontrivial
 filter. -/
 theorem isGoodRateFunction_comp_of_map [T2Space Y] [l.NeBot] (ht : IsExponentiallyTight l ε μ)
     (hε : Tendsto ε l (𝓝 0)) (hf : Continuous f) (hinj : Function.Injective f)

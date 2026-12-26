@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import TauCeti.Probability.MarkovRandomField.FullConditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointwise Markov property of a density
 
-`TauCeti.IsMarkovRandomField` says that full conditionals depend on a configuration only
+{forward}`TauCeti.IsMarkovRandomField` says that full conditionals depend on a configuration only
 through neighbouring sites, wherever both normalizers are nonzero and finite. No finiteness
 of the site or state types, positivity, or normalization is imposed by the definition.
 
 This is the local Markov property of Besag, Spatial interaction and the statistical analysis
 of lattice systems (1974), §3, p. 196, and Gaetan–Guyon, Spatial Statistics and Modeling
 (2010), Definition 2.2, p. 65. The definition and logarithmic comparison are adapted from
-B. Braams's `lean-MSSS`, `MSSS/Lattice/MarkovField.lean`
-(<https://github.com/bjbraams/lean-MSSS>).
+B. Braams's [lean-MSSS](https://github.com/bjbraams/lean-MSSS), file MSSS/Lattice/MarkovField.lean
+({url}`https://github.com/bjbraams/lean-MSSS`).
 -/
 
 public section
@@ -33,9 +36,9 @@ namespace TauCeti
 
 variable {S : Type*} [DecidableEq S] {E : S → Type*} [∀ i, MeasurableSpace (E i)]
 
-/-- `π` is a **Markov random field** for the graph `G`: the full conditional at every site `i`
-depends on the other coordinates only through the neighbours of `i`, wherever the normalizers are
-nonzero and finite. -/
+/-- {lean}`π` is a *Markov random field* for the graph {lean}`G`: the full conditional at every site
+$`i` depends on the other coordinates only through the neighbours of $`i`, wherever the normalizers
+are nonzero and finite. -/
 def IsMarkovRandomField (ρ : ∀ i, Measure (E i)) (G : SimpleGraph S) (π : (∀ i, E i) → ℝ≥0) :
     Prop :=
   ∀ i x x', (∀ j, G.Adj i j → x j = x' j) →
@@ -54,13 +57,13 @@ theorem isMarkovRandomField_iff :
       fullConditional ρ π i x = fullConditional ρ π i x' :=
   Iff.rfl
 
-/-- A Markov random field for `G` is one for every larger graph. -/
+/-- A Markov random field for {lean}`G` is one for every larger graph. -/
 theorem IsMarkovRandomField.mono (h : IsMarkovRandomField ρ G π) (hGH : G ≤ H) :
     IsMarkovRandomField ρ H π :=
   fun i x x' hx ↦ h i x x' fun j hj ↦ hx j ((SimpleGraph.le_iff_adj.1 hGH) i j hj)
 
 /-- Every density is a Markov random field for the complete graph: configurations agreeing off
-`i` have the same full conditional at `i`. -/
+{lean}`i` have the same full conditional at {lean}`i`. -/
 @[simp]
 theorem isMarkovRandomField_top : IsMarkovRandomField ρ ⊤ π := by
   intro i x x' hx _ _ _ _
@@ -77,9 +80,10 @@ theorem isMarkovRandomField_smul_iff {c : ℝ≥0} (hc : c ≠ 0) :
     ENNReal.mul_eq_top, ENNReal.coe_ne_top, false_and, or_false, not_false_eq_true,
     true_and]
 
-/-- **One-site Markov exchange.** For a Markov random field with nonzero finite normalizers
-on the two fibres at site `i`, if `u` and `x` agree at the neighbours of `i`, then
-`π(u with u_i := a) π(x) = π(x with x_i := a) π(u with u_i := x_i)`. -/
+/-- *One-site Markov exchange.* For a Markov random field with nonzero finite normalizers on the two
+fibres at site {lean}`i`, if {lean}`u` and {lean}`x` agree at the neighbours of {lean}`i`, then
+$`\pi(u \text{ with } u_i := a)\, \pi(x) = \pi(x \text{ with } x_i := a)\, \pi(u \text{ with } u_i := x_i)`.
+-/
 theorem IsMarkovRandomField.apply_update_mul_apply (hG : IsMarkovRandomField ρ G π)
     {i : S} {u x : ∀ i, E i} (h : ∀ j, G.Adj i j → u j = x j)
     (hZu : siteNormalizer ρ π i u ≠ 0 ∧ siteNormalizer ρ π i u ≠ ∞)
@@ -93,8 +97,8 @@ theorem IsMarkovRandomField.apply_update_mul_apply (hG : IsMarkovRandomField ρ 
   simpa using mul_eq_mul_of_fullConditional_eq hZx.1 hZx.2 hfc a
 
 /-- On two fibres with proper normalizers, where the density is positive at the two compared
-points of the first fibre, the difference of logarithms at site `i` depends only on the
-neighbours of `i`. -/
+points of the first fibre, the difference of logarithms at site {lean}`i` depends only on the
+neighbours of {lean}`i`. -/
 theorem IsMarkovRandomField.log_sub_log_eq (hG : IsMarkovRandomField ρ G π) {i : S}
     {x x' : ∀ i, E i} (hx : ∀ j, G.Adj i j → x j = x' j)
     (hZ : siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞)

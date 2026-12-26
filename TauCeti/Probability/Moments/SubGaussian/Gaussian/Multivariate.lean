@@ -10,28 +10,32 @@ public import TauCeti.Probability.Moments.SubGaussian.Vector
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.Moments.SubGaussian.Gaussian.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centred Gaussian vectors are sub-Gaussian vectors
 
-A random vector with law `multivariateGaussian 0 S` is a sub-Gaussian vector
-(`TauCeti.IsSubgaussianVector`) whose variance proxy is the Euclidean operator norm `‖S‖₊` of the
-matrix parameter `S`. When `S` is positive semidefinite it is the covariance matrix; otherwise
-Mathlib's `multivariateGaussian 0 S` is the Dirac mass at `0`. A random vector with the standard
-Gaussian law `stdGaussian E` of a finite-dimensional real inner product space `E` is a
-sub-Gaussian vector with variance proxy `1`.
+A random vector with law $`\operatorname{multivariateGaussian}(0, S)` is a sub-Gaussian vector
+({name}`TauCeti.IsSubgaussianVector`) whose variance proxy is the Euclidean operator norm $`\|S\|_+`
+of the matrix parameter $`S`. When $`S` is positive semidefinite it is the covariance matrix;
+otherwise Mathlib's $`\operatorname{multivariateGaussian}(0, S)` is the Dirac mass at $`0`. A random
+vector with the standard Gaussian law $`\operatorname{stdGaussian}(E)` of a finite-dimensional real
+inner product space $`E` is a sub-Gaussian vector with variance proxy $`1`.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.isSubgaussianVector`
-* `ProbabilityTheory.HasLaw.isSubgaussianVector_stdGaussian`
+* {forward}`ProbabilityTheory.HasLaw.isSubgaussianVector`
+* {forward}`ProbabilityTheory.HasLaw.isSubgaussianVector_stdGaussian`
 
-The scalar case, `ProbabilityTheory.HasLaw.hasSubgaussianMGF` for `gaussianReal 0 v`, is in
-`TauCeti.Probability.Moments.SubGaussian.Gaussian.Real`.
+The scalar case, {name}`ProbabilityTheory.HasLaw.hasSubgaussianMGF` for
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal 0 v`, is in
+{module}`TauCeti.Probability.Moments.SubGaussian.Gaussian.Real`.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §3.4.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §3.4.
 -/
 
 public section
@@ -41,10 +45,11 @@ open scoped NNReal RealInnerProductSpace Matrix.Norms.L2Operator
 
 namespace ProbabilityTheory
 
-/-- A random vector with law `multivariateGaussian 0 S` is a sub-Gaussian vector whose variance
-proxy is the Euclidean operator norm `‖S‖₊` of the matrix parameter `S`. For positive
-semidefinite `S`, the covariance matrix, each linear form `⟪u, x⟫` has variance
-`⟪u, S u⟫ ≤ ‖S‖ ‖u‖²`; otherwise the law is the Dirac mass at `0`. -/
+/-- A random vector with law {lean}`multivariateGaussian 0 S` is a sub-Gaussian vector whose
+variance proxy is the Euclidean operator norm {lean}`‖S‖₊` of the matrix parameter {lean}`S`. For
+positive semidefinite {lean}`S`, the covariance matrix, each linear form $`\langle u, x \rangle` has
+variance $`\langle u, S u \rangle \le \|S\| \|u\|^2`; otherwise the law is the Dirac mass at $`0`.
+-/
 theorem HasLaw.isSubgaussianVector {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [Fintype ι] [DecidableEq ι] {x : Ω → EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ}
     (hx : HasLaw x (multivariateGaussian 0 S) μ) : IsSubgaussianVector x ‖S‖₊ μ := by
@@ -65,9 +70,9 @@ theorem HasLaw.isSubgaussianVector {Ω ι : Type*} [MeasurableSpace Ω] {μ : Me
     have := hx.isProbabilityMeasure
     exact (isSubgaussianVector_zero_iff.2 prob_le_one).congr hx.ae_eq_of_dirac.symm
 
-/-- A random vector with the standard Gaussian law of a finite-dimensional real inner product
-space is a sub-Gaussian vector with variance proxy `1`: each linear form `⟪u, x⟫` is centred
-Gaussian with variance `‖u‖²`. -/
+/-- A random vector with the standard Gaussian law of a finite-dimensional real inner product space
+is a sub-Gaussian vector with variance proxy $`1`: each linear form $`\langle u, x \rangle` is
+centred Gaussian with variance $`\|u\|^2`. -/
 theorem HasLaw.isSubgaussianVector_stdGaussian {Ω E : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {x : Ω → E} (hx : HasLaw x (stdGaussian E) μ) :

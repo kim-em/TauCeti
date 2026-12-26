@@ -9,6 +9,8 @@ public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Process.LocalProperty
 public import Mathlib.Probability.Process.Indistinguishable
 
+set_option doc.verso true
+
 /-!
 # Local martingales and progressive representatives
 
@@ -25,9 +27,10 @@ All statements retain the native initial-time indicator, which suppresses the en
 path when the localizer is zero. No completeness, right continuity of the filtration, path
 regularity, or integrability of the original initial value is assumed.
 
-The proofs use Mathlib's `Martingale.congr`, progressive stopped-process measurability and
-`ProbabilityTheory.Locally`. For the local-martingale and version conventions, see
-Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, second edition, Chapter 1, §5.
+The proofs use Mathlib's {name (full := MeasureTheory.Martingale.congr)}`Martingale.congr`,
+progressive stopped-process measurability and {name}`ProbabilityTheory.Locally`. For the
+local-martingale and version conventions, see Karatzas–Shreve, _Brownian Motion and Stochastic
+Calculus_, second edition, Chapter 1, §5.
 -/
 
 public section

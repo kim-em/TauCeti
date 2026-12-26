@@ -12,43 +12,49 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Matrix.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The policy gradient theorem for the direct parametrization
 
-On a finite Markov decision process, the value `V^π = (1 - γ P^π)⁻¹ r^π` of a weight table
-`π : S → A → ℝ` (`TauCeti.MDP.policyValue`) is differentiable in the entries of `π` wherever
-`1 - γ P^π` is invertible, in particular at every policy when `γ < 1`
-(`TauCeti.MDP.isUnit_one_sub_smul_transMatrix`). This file computes its derivative, and the
-derivative of the averaged value `V^π(μ) = ∑ s, μ s * V^π s` (`TauCeti.MDP.objective`), for the
-sup norm on weight tables.
+On a finite Markov decision process, the value $`V^{\pi} = (1 - \gamma P^{\pi})^{-1} r^{\pi}` of a
+weight table $`\pi : S \to A \to \mathbb{R}` ({name}`TauCeti.MDP.policyValue`) is differentiable in
+the entries of $`\pi` wherever $`1 - \gamma P^{\pi}` is invertible, in particular at every policy
+when $`\gamma < 1` ({name}`TauCeti.MDP.isUnit_one_sub_smul_transMatrix`). This file computes its
+derivative, and the derivative of the averaged value $`V^{\pi}(\mu) = \sum_{s} \mu(s) V^{\pi}(s)`
+({name}`TauCeti.MDP.objective`), for the sup norm on weight tables.
 
-Differentiating `(1 - γ P^θ) V^θ = r^θ` in the direction `h` gives
-`(1 - γ P^π) V' = r^h + γ P^h V^π`, and the entry of the right side at `s` is the `h`-weighted sum
-`∑ a, h s a * Q^π s a` of the Q-function. Pairing with `μ` and recognising the
-visitation vector `d^π_μ = (1 - γ) μ (1 - γ P^π)⁻¹` gives the policy gradient theorem.
+Differentiating $`(1 - \gamma P^{\theta}) V^{\theta} = r^{\theta}` in the direction $`h` gives
+$`(1 - \gamma P^{\pi}) V' = r^h + \gamma P^h V^{\pi}`, and the entry of the right side at $`s` is
+the $`h`-weighted sum $`\sum_{a} h(s, a) Q^{\pi}(s, a)` of the Q-function. Pairing with $`\mu` and
+recognising the visitation vector $`d^{\pi}_{\mu} = (1 - \gamma) \mu (1 - \gamma P^{\pi})^{-1}`
+gives the policy gradient theorem.
 
 ## Main results
 
-* `TauCeti.MDP.fderiv_policyValue`: where `1 - γ P^π` is invertible, the derivative of `θ ↦ V^θ`
-  at `π` in the direction `h` is `(1 - γ P^π)⁻¹ (∑ a, h s a * Q^π s a)ₛ`.
-* `TauCeti.MDP.fderiv_objective`: the **policy gradient theorem**: where moreover `γ ≠ 1`,
-  the derivative of `θ ↦ V^θ(μ)` at `π` in the direction `h` is
-  `∑ s, ∑ a, h s a * d^π_μ s * Q^π s a / (1 - γ)`, so
-  `∂V^π(μ) / ∂π(a | s) = d^π_μ(s) Q^π(s, a) / (1 - γ)`.
+* {forward}`TauCeti.MDP.fderiv_policyValue`: where $`1 - \gamma P^{\pi}` is invertible, the
+  derivative of $`\theta \mapsto V^{\theta}` at $`\pi` in the direction $`h` is
+  $`(1 - \gamma P^{\pi})^{-1} \left(\sum_{a} h(s, a) Q^{\pi}(s, a)\right)_{s}`.
+* {forward}`TauCeti.MDP.fderiv_objective`: the *policy gradient theorem*: where moreover
+  $`\gamma \ne 1`, the derivative of $`\theta \mapsto V^{\theta}(\mu)` at $`\pi` in the direction
+  $`h` is $`\sum_{s} \sum_{a} h(s, a) d^{\pi}_{\mu}(s) Q^{\pi}(s, a) / (1 - \gamma)`, so
+  $`\partial V^{\pi}(\mu) / \partial\pi(a | s) = d^{\pi}_{\mu}(s) Q^{\pi}(s, a) / (1 - \gamma)`.
 
 ## Implementation notes
 
-The derivative of the matrix inverse is taken in the `L∞` operator norm on `Matrix S S ℝ`
-(`Matrix.Norms.Operator`), with which matrices form a normed algebra. The statements involve only
-weight tables, vectors and reals, so they do not depend on that choice of norm.
+The derivative of the matrix inverse is taken in the $`L^{\infty}` operator norm on
+{forward_lean}`Matrix S S ℝ` (the scope Matrix.Norms.Operator), with which matrices form a normed
+algebra. The statements involve only weight tables, vectors and reals, so they do not depend on
+that choice of norm.
 
 ## References
 
 * R. S. Sutton, D. McAllester, S. Singh and Y. Mansour, *Policy gradient methods for
   reinforcement learning with function approximation*, NeurIPS 1999, Theorem 1.
 * A. Agarwal, S. M. Kakade, J. D. Lee and G. Mahajan, *On the theory of policy gradient methods:
-  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. **22** (2021), no. 98,
+  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. *22* (2021), no. 98,
   equation (7).
 -/
 
@@ -72,8 +78,8 @@ open scoped Matrix.Norms.Operator
 -- topology by `rfl` (`Matrix.linftyOpTopologicalSpace_eq`), so the two instances agree.
 attribute [local instance] Matrix.linftyOpTopologicalSpace
 
-/-- The transition matrix `π ↦ P^π`, a continuous linear map of the weight table, for the topology
-of the `L∞` operator norm on matrices. -/
+/-- The transition matrix $`\pi \mapsto P^{\pi}`, a continuous linear map of the weight table, for
+the topology of the $`L^{\infty}` operator norm on matrices. -/
 private def transMatrixCLM : (S → A → ℝ) →L[ℝ] Matrix S S ℝ :=
   LinearMap.toContinuousLinearMap
     { toFun := M.transMatrix
@@ -84,10 +90,10 @@ private def transMatrixCLM : (S → A → ℝ) →L[ℝ] Matrix S S ℝ :=
         ext s s'
         simp [Finset.mul_sum, mul_assoc] }
 
-/-- The continuous linear map `transMatrixCLM` is the transition matrix. -/
+/-- The continuous linear map {name}`transMatrixCLM` is the transition matrix. -/
 private theorem coe_transMatrixCLM : ⇑(transMatrixCLM M) = M.transMatrix := (rfl)
 
-/-- The mean reward `π ↦ r^π`, a continuous linear map of the weight table. -/
+/-- The mean reward $`\pi \mapsto r^{\pi}`, a continuous linear map of the weight table. -/
 private def meanRewardCLM : (S → A → ℝ) →L[ℝ] S → ℝ :=
   LinearMap.toContinuousLinearMap
     { toFun := M.meanReward
@@ -98,13 +104,14 @@ private def meanRewardCLM : (S → A → ℝ) →L[ℝ] S → ℝ :=
         ext s
         simp [Finset.mul_sum, mul_assoc] }
 
-/-- The continuous linear map `meanRewardCLM` is the mean reward. -/
+/-- The continuous linear map {name}`meanRewardCLM` is the mean reward. -/
 private theorem coe_meanRewardCLM : ⇑(meanRewardCLM M) = M.meanReward := (rfl)
 
 variable [DecidableEq S] {M} {γ : ℝ≥0} {π : S → A → ℝ}
 
-/-- Where `1 - γ P^π` is invertible, `θ ↦ V^θ` has at `π` the derivative
-`h ↦ (1 - γ P^π)⁻¹ (∑ a, h s a * Q^π s a)ₛ`. -/
+/-- Where $`1 - \gamma P^{\pi}` is invertible, $`\theta \mapsto V^{\theta}` has at {lean}`π` the
+derivative $`h \mapsto (1 - \gamma P^{\pi})^{-1} \left(\sum_{a} h(s, a) Q^{\pi}(s, a)\right)_{s}`.
+-/
 private theorem exists_hasFDerivAt_policyValue (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π)) :
     ∃ L : (S → A → ℝ) →L[ℝ] S → ℝ, HasFDerivAt (M.policyValue γ) L π ∧
       ∀ h, L h = Ring.inverse (1 - (γ : ℝ) • M.transMatrix π) *ᵥ
@@ -138,15 +145,16 @@ end Derivative
 
 variable [DecidableEq S] {M} {γ : ℝ≥0} {π : S → A → ℝ}
 
-/-- Where `1 - γ P^π` is invertible, the value `θ ↦ V^θ` of weight tables is differentiable
-at `π`. -/
+/-- Where $`1 - \gamma P^{\pi}` is invertible, the value $`\theta \mapsto V^{\theta}` of weight
+tables is differentiable at {lean}`π`. -/
 theorem differentiableAt_policyValue (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π)) :
     DifferentiableAt ℝ (M.policyValue γ) π :=
   (exists_hasFDerivAt_policyValue hu).choose_spec.1.differentiableAt
 
-/-- The derivative of the value of weight tables: where `1 - γ P^π` is invertible, the derivative
-of `θ ↦ V^θ` at `π` in the direction `h` is `(1 - γ P^π)⁻¹` applied to the `h`-weighted sums
-`∑ a, h s a * Q^π s a` of the Q-function. -/
+/-- The derivative of the value of weight tables: where $`1 - \gamma P^{\pi}` is invertible, the
+derivative of $`\theta \mapsto V^{\theta}` at {lean}`π` in the direction {lean}`h` is
+$`(1 - \gamma P^{\pi})^{-1}` applied to the {lean}`h`-weighted sums
+$`\sum_{a} h(s, a) Q^{\pi}(s, a)` of the Q-function. -/
 theorem fderiv_policyValue (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π)) (h : S → A → ℝ) :
     fderiv ℝ (M.policyValue γ) π h =
       Ring.inverse (1 - (γ : ℝ) • M.transMatrix π) *ᵥ
@@ -154,8 +162,9 @@ theorem fderiv_policyValue (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π)) (
   obtain ⟨L, hL, hLh⟩ := exists_hasFDerivAt_policyValue hu
   rw [hL.fderiv, hLh]
 
-/-- Where `1 - γ P^π` is invertible, `θ ↦ V^θ(μ)` has at `π` the derivative
-`h ↦ ∑ s, μ s * V' h s`, where `V'` is the derivative of `θ ↦ V^θ`. -/
+/-- Where $`1 - \gamma P^{\pi}` is invertible, $`\theta \mapsto V^{\theta}(\mu)` has at {lean}`π`
+the derivative $`h \mapsto \sum_{s} \mu(s) V'(h)(s)`, where $`V'` is the derivative of
+$`\theta \mapsto V^{\theta}`. -/
 private theorem hasFDerivAt_objective (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π))
     (μ : S → ℝ) :
     HasFDerivAt (M.objective γ μ)
@@ -166,17 +175,18 @@ private theorem hasFDerivAt_objective (hu : IsUnit (1 - (γ : ℝ) • M.transMa
   exact HasFDerivAt.fun_sum fun s _ ↦
     (hasFDerivAt_pi'.1 (differentiableAt_policyValue hu).hasFDerivAt s).const_mul (μ s)
 
-/-- Where `1 - γ P^π` is invertible, the averaged value `θ ↦ V^θ(μ)` of weight tables is
-differentiable at `π`. -/
+/-- Where $`1 - \gamma P^{\pi}` is invertible, the averaged value $`\theta \mapsto V^{\theta}(\mu)`
+of weight tables is differentiable at {lean}`π`. -/
 theorem differentiableAt_objective (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π)) (μ : S → ℝ) :
     DifferentiableAt ℝ (M.objective γ μ) π :=
   (hasFDerivAt_objective hu μ).differentiableAt
 
-/-- **The policy gradient theorem** for the direct parametrization: where `1 - γ P^π` is
-invertible (for instance at a policy, when `γ < 1`) and `γ ≠ 1`, the derivative of the averaged
-value `θ ↦ V^θ(μ)` at `π` in the direction `h` is
-`∑ s, ∑ a, h s a * d^π_μ s * Q^π s a / (1 - γ)`. So the partial derivative of `V^π(μ)` in the
-entry `π(a | s)` is `d^π_μ(s) Q^π(s, a) / (1 - γ)`. -/
+/-- *The policy gradient theorem* for the direct parametrization: where $`1 - \gamma P^{\pi}` is
+invertible (for instance at a policy, when $`\gamma < 1`) and $`\gamma \ne 1`, the derivative of the
+averaged value $`\theta \mapsto V^{\theta}(\mu)` at {lean}`π` in the direction {lean}`h` is
+$`\sum_{s} \sum_{a} h(s, a) d^{\pi}_{\mu}(s) Q^{\pi}(s, a) / (1 - \gamma)`. So the partial
+derivative of $`V^{\pi}(\mu)` in the entry $`\pi(a | s)` is
+$`d^{\pi}_{\mu}(s) Q^{\pi}(s, a) / (1 - \gamma)`. -/
 theorem fderiv_objective (hu : IsUnit (1 - (γ : ℝ) • M.transMatrix π)) (hγ : γ ≠ 1)
     (μ : S → ℝ) (h : S → A → ℝ) :
     fderiv ℝ (M.objective γ μ) π h =

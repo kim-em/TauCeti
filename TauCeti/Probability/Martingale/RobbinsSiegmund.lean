@@ -12,61 +12,70 @@ import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.Probability.Process.Stopping
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Robbins–Siegmund theorem
 
-Let `V`, `β`, `ζ : ℕ → Ω → ℝ` be nonnegative processes adapted to a filtration `ℱ` on a finite
-measure space, with `V n` integrable. Suppose that `V` is an *almost supermartingale* in the sense
-of Robbins and Siegmund:
-`E[V (n + 1) | ℱ n] ≤ (1 + a n) V n + β n - ζ n` almost everywhere, for every `n`.
+Let $`V`, $`\beta`, $`\zeta : \mathbb{N} \to \Omega \to \mathbb{R}` be nonnegative processes adapted
+to a filtration $`\mathcal{F}` on a finite measure space, with $`V n` integrable. Suppose that $`V`
+is an _almost supermartingale_ in the sense of Robbins and Siegmund:
+$`E[V (n + 1) | \mathcal{F} n] \le (1 + a n) V n + \beta n - \zeta n` almost everywhere, for every
+$`n`.
 
-In the general form, `a : ℕ → Ω → ℝ` is a nonnegative adapted process. Then, for almost every
-`ω` with `∑ₙ a n ω < ∞` and `∑ₙ β n ω < ∞`,
+In the general form, $`a : \mathbb{N} \to \Omega \to \mathbb{R}` is a nonnegative adapted process.
+Then, for almost every $`\omega` with $`\sum_n a n \omega < \infty` and
+$`\sum_n \beta n \omega < \infty`,
 
-* `V n ω` converges to a real limit
-  (`MeasureTheory.StronglyAdapted.ae_tendsto_of_robbinsSiegmund`);
-* `∑ₙ ζ n ω < ∞` (`MeasureTheory.StronglyAdapted.ae_summable_of_robbinsSiegmund`).
+* $`V n \omega` converges to a real limit
+  ({forward}`MeasureTheory.StronglyAdapted.ae_tendsto_of_robbinsSiegmund`);
+* $`\sum_n \zeta n \omega < \infty`
+  ({forward}`MeasureTheory.StronglyAdapted.ae_summable_of_robbinsSiegmund`).
 
-In the integrable form, `a : ℕ → ℝ` is a deterministic nonnegative summable sequence, each `β n` is
-integrable and the expectations of the `β n` are summable. Then
+In the integrable form, $`a : \mathbb{N} \to \mathbb{R}` is a deterministic nonnegative summable
+sequence, each $`\beta n` is integrable and the expectations of the $`\beta n` are summable. Then
 
-* `∑ₙ β n ω < ∞` for almost every `ω`, the expectations `E[V n]` are bounded and
-  `∑ₙ E[ζ n] < ∞` (`TauCeti.robbinsSiegmund_integrable`); this needs neither adaptedness of `V`,
-  `β`, `ζ` (only almost everywhere strong measurability of `ζ`) nor a finite measure (only a
-  σ-finite filtration);
-* `V n ω` converges to a real limit for almost every `ω`
-  (`MeasureTheory.StronglyAdapted.ae_tendsto_of_robbinsSiegmund_integrable`);
-* `∑ₙ ζ n ω < ∞` for almost every `ω` (`TauCeti.ae_summable_of_robbinsSiegmund_integrable`),
-  under the same hypotheses as `TauCeti.robbinsSiegmund_integrable`.
+* $`\sum_n \beta n \omega < \infty` for almost every $`\omega`, the expectations $`E[V n]` are
+  bounded and $`\sum_n E[\zeta n] < \infty` ({forward}`TauCeti.robbinsSiegmund_integrable`); this
+  needs neither adaptedness of $`V`, $`\beta`, $`\zeta` (only almost everywhere strong measurability
+  of $`\zeta`) nor a finite measure (only a σ-finite filtration);
+* $`V n \omega` converges to a real limit for almost every $`\omega`
+  ({forward}`MeasureTheory.StronglyAdapted.ae_tendsto_of_robbinsSiegmund_integrable`);
+* $`\sum_n \zeta n \omega < \infty` for almost every $`\omega`
+  ({forward}`TauCeti.ae_summable_of_robbinsSiegmund_integrable`), under the same hypotheses as
+  {forward}`TauCeti.robbinsSiegmund_integrable`.
 
 This is the form of the theorem used for stochastic approximation: for stochastic gradient descent
-`V n` is a distance or an optimality gap of the `n`-th iterate, `β n` a variance term and `ζ n` the
-decrease that the method guarantees.
+$`V n` is a distance or an optimality gap of the $`n`-th iterate, $`\beta n` a variance term and
+$`\zeta n` the decrease that the method guarantees.
 
 ## Implementation notes
 
-The proof first treats `a = 0` with integrable `β` whose expectations are summable. Then
-`V n - ∑_{i<n} (β i - ζ i)` is a supermartingale, and since `V n + ∑_{i<n} ζ i ≥ 0` its `L¹` norm
-is at most `E[V 0] + 2 ∑ᵢ E[β i]`, so it converges almost everywhere by Doob's convergence
-theorem. On the almost sure event where `∑ β` converges, so does `V n + ∑_{i<n} ζ i`; its two
-nonnegative parts then converge separately.
+The proof first treats $`a = 0` with integrable $`\beta` whose expectations are summable. Then
+$`V n - \sum_{i<n} (\beta i - \zeta i)` is a supermartingale, and since
+$`V n + \sum_{i<n} \zeta i \ge 0` its $`L^1` norm is at most $`E[V 0] + 2 \sum_i E[\beta i]`, so it
+converges almost everywhere by Doob's convergence theorem. On the almost sure event where
+$`\sum \beta` converges, so does $`V n + \sum_{i<n} \zeta i`; its two nonnegative parts then
+converge separately.
 
-The general form reduces to `a = 0` by dividing `V n` by `∏_{i<n} (1 + a i)`, and `β n`, `ζ n` by
-`∏_{i≤n} (1 + a i)`; these `ℱ n`-measurable products are at least `1` and at most
-`exp (∑ᵢ a i)`, and converge where `∑ a` does. The bounds in expectation of the integrable form
-use the same division; its almost everywhere summability of `ζ` follows from the summability of
-the `E[ζ n]`, and its almost everywhere convergence of `V` is that of the general form.
+The general form reduces to $`a = 0` by dividing $`V n` by $`\prod_{i<n} (1 + a i)`, and $`\beta n`,
+$`\zeta n` by $`\prod_{i\le n} (1 + a i)`; these $`\mathcal{F} n`-measurable products are at least
+$`1` and at most $`\exp(\sum_i a i)`, and converge where $`\sum a` does. The bounds in expectation
+of the integrable form use the same division; its almost everywhere summability of $`\zeta` follows
+from the summability of the $`E[\zeta n]`, and its almost everywhere convergence of $`V` is that of
+the general form.
 
-For `a = 0` and `β` not integrable, the proof stops the processes, for each `K : ℕ`, once the
-partial sums of `β` exceed `K`: the stopped perturbations are bounded and have partial sums at
-most `K`, so the integrable case applies to them, and almost every path along which `∑ β`
-converges is never stopped for a large enough `K`.
+For $`a = 0` and $`\beta` not integrable, the proof stops the processes, for each $`K : \mathbb{N}`,
+once the partial sums of $`\beta` exceed $`K`: the stopped perturbations are bounded and have
+partial sums at most $`K`, so the integrable case applies to them, and almost every path along which
+$`\sum \beta` converges is never stopped for a large enough $`K`.
 
 ## References
 
 * H. Robbins and D. Siegmund, *A convergence theorem for non negative almost supermartingales and
-  some applications*, in *Optimizing methods in statistics*, Academic Press, 1971, 233–257,
+  some applications*, in _Optimizing methods in statistics_, Academic Press, 1971, 233–257,
   Theorem 1.
 * P. L. Combettes and J.-C. Pesquet, *Stochastic quasi-Fejér block-coordinate fixed point
   iterations with random sweeping*, SIAM J. Optim. 25 (2015), 1221–1248, Lemma 2.2.
@@ -84,18 +93,18 @@ variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {P : Measure Ω} {ℱ : Filtra
 
 /-! ### Partial products -/
 
-/-- For a nonnegative `a`, the partial products `∏_{i<n} (1 + a i)` are at least `1`. -/
+/-- For a nonnegative {lean}`a`, the partial products $`\prod_{i<n} (1 + a i)` are at least $`1`. -/
 private lemma one_le_prod_range_one_add {a : ℕ → ℝ} (ha0 : ∀ n, 0 ≤ a n) (n : ℕ) :
     1 ≤ ∏ i ∈ range n, (1 + a i) :=
   one_le_prod₀ fun i _ ↦ le_add_of_nonneg_right (ha0 i)
 
-/-- For a nonnegative `a`, the partial products `∏_{i<n} (1 + a i)` are positive. -/
+/-- For a nonnegative {lean}`a`, the partial products $`\prod_{i<n} (1 + a i)` are positive. -/
 private lemma prod_range_one_add_pos {a : ℕ → ℝ} (ha0 : ∀ n, 0 ≤ a n) (n : ℕ) :
     0 < ∏ i ∈ range n, (1 + a i) :=
   zero_lt_one.trans_le (one_le_prod_range_one_add ha0 n)
 
-/-- For a nonnegative summable `a`, dividing a nonnegative `x` by `∏_{i<n} (1 + a i)` loses at
-most the factor `exp (∑' i, a i)`. -/
+/-- For a nonnegative summable {lean}`a`, dividing a nonnegative {lean}`x` by
+$`\prod_{i<n} (1 + a i)` loses at most the factor {lean}`Real.exp (∑' i, a i)`. -/
 private lemma le_exp_tsum_mul_inv_prod_range_one_add {a : ℕ → ℝ} (ha0 : ∀ n, 0 ≤ a n)
     (ha : Summable a) (n : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     x ≤ Real.exp (∑' i, a i) * ((∏ i ∈ range n, (1 + a i))⁻¹ * x) := by
@@ -106,8 +115,8 @@ private lemma le_exp_tsum_mul_inv_prod_range_one_add {a : ℕ → ℝ} (ha0 : �
   exact ((inv_mul_le_iff₀ hq).1 le_rfl).trans
     (mul_le_mul_of_nonneg_right hle (mul_nonneg (inv_nonneg.2 hq.le) hx))
 
-/-- Dividing `y ≤ (1 + a n) v + b - z` by `∏_{i≤n} (1 + a i)`: the factor `1 + a n` cancels in
-front of `v`, which is left divided by `∏_{i<n} (1 + a i)`. -/
+/-- Dividing $`y \le (1 + a n) v + b - z` by $`\prod_{i\le n} (1 + a i)`: the factor {lean}`1 + a n`
+cancels in front of {lean}`v`, which is left divided by $`\prod_{i<n} (1 + a i)`. -/
 private lemma inv_prod_range_succ_mul_le {a : ℕ → ℝ} (ha0 : ∀ n, 0 ≤ a n) (n : ℕ)
     {y v b z : ℝ} (h : y ≤ (1 + a n) * v + b - z) :
     (∏ i ∈ range (n + 1), (1 + a i))⁻¹ * y ≤ (∏ i ∈ range n, (1 + a i))⁻¹ * v +
@@ -119,12 +128,12 @@ private lemma inv_prod_range_succ_mul_le {a : ℕ → ℝ} (ha0 : ∀ n, 0 ≤ a
         mul_le_mul_of_nonneg_left h (inv_nonneg.2 (mul_pos hq ha).le)
     _ = _ := by field_simp
 
-/-! ### The case `a = 0` -/
+/-! ### The case $`a = 0` -/
 
 section Zero
 
-/-- In the recursion with a deterministic factor `a`, each decrease term `ζ n` is integrable, being
-squeezed between `0` and `(1 + a n) V n + β n`. -/
+/-- In the recursion with a deterministic factor {lean}`a`, each decrease term {lean}`ζ n` is
+integrable, being squeezed between $`0` and $`(1 + a n) V n + \beta n`. -/
 private lemma integrable_of_robbinsSiegmund {a : ℕ → ℝ} (hζ : ∀ n, AEStronglyMeasurable (ζ n) P)
     (hV0 : ∀ n ω, 0 ≤ V n ω) (hζ0 : ∀ n ω, 0 ≤ ζ n ω) (hVi : ∀ n, Integrable (V n) P)
     (hβi : ∀ n, Integrable (β n) P)
@@ -138,7 +147,7 @@ private lemma integrable_of_robbinsSiegmund {a : ℕ → ℝ} (hζ : ∀ n, AESt
   simp only [Pi.add_apply]
   linarith
 
-/-- In the recursion with `a = 0`, `V n - ∑_{i<n} (β i - ζ i)` is a supermartingale. -/
+/-- In the recursion with $`a = 0`, $`V n - \sum_{i<n} (\beta i - \zeta i)` is a supermartingale. -/
 private lemma supermartingale_robbinsSiegmund_zero [IsFiniteMeasure P] (hV : StronglyAdapted ℱ V)
     (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ) (hVi : ∀ n, Integrable (V n) P)
     (hβi : ∀ n, Integrable (β n) P) (hζi : ∀ n, Integrable (ζ n) P)
@@ -162,7 +171,8 @@ private lemma supermartingale_robbinsSiegmund_zero [IsFiniteMeasure P] (hV : Str
   simp only [sum_range_succ]
   linarith
 
-/-- In the recursion with `a = 0`, `E[V n] + ∑_{i<n} E[ζ i] ≤ E[V 0] + ∑_{i<n} E[β i]`. -/
+/-- In the recursion with $`a = 0`,
+$`E[V n] + \sum_{i<n} E[\zeta i] \le E[V 0] + \sum_{i<n} E[\beta i]`. -/
 private lemma integral_add_sum_le_robbinsSiegmund_zero [SigmaFiniteFiltration P ℱ]
     (hVi : ∀ n, Integrable (V n) P) (hβi : ∀ n, Integrable (β n) P)
     (hζi : ∀ n, Integrable (ζ n) P)
@@ -180,8 +190,8 @@ private lemma integral_add_sum_le_robbinsSiegmund_zero [SigmaFiniteFiltration P 
     rw [sum_range_succ, sum_range_succ]
     linarith
 
-/-- In the recursion with `a = 0`, almost everywhere where `∑ β` converges, so does `∑ ζ`, and
-`V n` converges. -/
+/-- In the recursion with $`a = 0`, almost everywhere where $`\sum \beta` converges, so does
+$`\sum \zeta`, and $`V n` converges. -/
 private lemma ae_summable_and_tendsto_robbinsSiegmund_zero [IsFiniteMeasure P]
     (hV : StronglyAdapted ℱ V) (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ)
     (hV0 : ∀ n ω, 0 ≤ V n ω) (hβ0 : ∀ n ω, 0 ≤ β n ω) (hζ0 : ∀ n ω, 0 ≤ ζ n ω)
@@ -235,8 +245,9 @@ section Factor
 
 variable {a : ℕ → ℝ}
 
-/-- Dividing `V (n + 1)` by `∏_{i≤n} (1 + a i)` turns the recursion into the one with `a = 0`,
-for `V n` divided by `∏_{i<n} (1 + a i)` and `β n`, `ζ n` divided by `∏_{i≤n} (1 + a i)`. -/
+/-- Dividing {lean}`V (n + 1)` by $`\prod_{i\le n} (1 + a i)` turns the recursion into the one with
+$`a = 0`, for {lean}`V n` divided by $`\prod_{i<n} (1 + a i)` and {lean}`β n`, {lean}`ζ n` divided
+by $`\prod_{i\le n} (1 + a i)`. -/
 private lemma condExp_smul_le_of_robbinsSiegmund (ha0 : ∀ n, 0 ≤ a n)
     (hrec : ∀ n, P[V (n + 1) | ℱ n] ≤ᵐ[P] fun ω ↦ (1 + a n) * V n ω + β n ω - ζ n ω) (n : ℕ) :
     P[(∏ i ∈ range (n + 1), (1 + a i))⁻¹ • V (n + 1) | ℱ n] ≤ᵐ[P] fun ω ↦
@@ -247,8 +258,8 @@ private lemma condExp_smul_le_of_robbinsSiegmund (ha0 : ∀ n, 0 ≤ a n)
   rw [h1]
   exact inv_prod_range_succ_mul_le ha0 n h2
 
-/-- The bound in expectation of the case `a = 0`, applied to `V n / ∏_{i<n} (1 + a i)`,
-`β n / ∏_{i≤n} (1 + a i)` and `ζ n / ∏_{i≤n} (1 + a i)`. -/
+/-- The bound in expectation of the case $`a = 0`, applied to $`V n / \prod_{i<n} (1 + a i)`,
+$`\beta n / \prod_{i\le n} (1 + a i)` and $`\zeta n / \prod_{i\le n} (1 + a i)`. -/
 private lemma integral_add_sum_le_robbinsSiegmund_rescaled [SigmaFiniteFiltration P ℱ]
     (hζ : ∀ n, AEStronglyMeasurable (ζ n) P) (hV0 : ∀ n ω, 0 ≤ V n ω)
     (hβ0 : ∀ n ω, 0 ≤ β n ω) (hζ0 : ∀ n ω, 0 ≤ ζ n ω) (hVi : ∀ n, Integrable (V n) P)
@@ -276,12 +287,12 @@ private lemma integral_add_sum_le_robbinsSiegmund_rescaled [SigmaFiniteFiltratio
   simp only [Pi.smul_apply, smul_eq_mul, hq, range_zero, prod_empty, inv_one, one_mul] at h h2
   linarith
 
-/-- **The Robbins–Siegmund theorem, integrable form.** Let `ℱ` be a σ-finite filtration, `V`, `β`,
-`ζ` nonnegative processes with `ζ n` almost everywhere strongly measurable and `V n`, `β n`
-integrable, and `a` a nonnegative summable sequence, such that
-`E[V (n + 1) | ℱ n] ≤ (1 + a n) V n + β n - ζ n` almost everywhere. If `∑ₙ E[β n] < ∞`, then
-`∑ₙ β n < ∞` almost everywhere, the expectations `E[V n]` are bounded, and
-`∑ₙ E[ζ n] < ∞`. -/
+/-- *The Robbins–Siegmund theorem, integrable form.* Let {lean}`ℱ` be a σ-finite filtration,
+{lean}`V`, {lean}`β`, {lean}`ζ` nonnegative processes with $`\zeta n` almost everywhere strongly
+measurable and $`V n`, $`\beta n` integrable, and {lean}`a` a nonnegative summable sequence, such
+that $`E[V (n + 1) | \mathcal{F} n] \le (1 + a n) V n + \beta n - \zeta n` almost everywhere. If
+$`\sum_n E[\beta n] < \infty`, then $`\sum_n \beta n < \infty` almost everywhere, the expectations
+$`E[V n]` are bounded, and $`\sum_n E[\zeta n] < \infty`. -/
 theorem robbinsSiegmund_integrable [SigmaFiniteFiltration P ℱ]
     (hζ : ∀ n, AEStronglyMeasurable (ζ n) P)
     (hV0 : ∀ n ω, 0 ≤ V n ω)
@@ -313,8 +324,8 @@ theorem robbinsSiegmund_integrable [SigmaFiniteFiltration P ℱ]
     rw [integral_const_mul]
     exact le_exp_tsum_mul_inv_prod_range_one_add ha0 ha _ (integral_nonneg (hζ0 n))
 
-/-- **The Robbins–Siegmund theorem, integrable form: summability.** Under the hypotheses of
-`TauCeti.robbinsSiegmund_integrable`, `∑ₙ ζ n < ∞` almost everywhere. -/
+/-- *The Robbins–Siegmund theorem, integrable form: summability.* Under the hypotheses of
+{name}`TauCeti.robbinsSiegmund_integrable`, $`\sum_n \zeta n < \infty` almost everywhere. -/
 theorem ae_summable_of_robbinsSiegmund_integrable [SigmaFiniteFiltration P ℱ]
     (hζ : ∀ n, AEStronglyMeasurable (ζ n) P)
     (hV0 : ∀ n ω, 0 ≤ V n ω)
@@ -333,9 +344,10 @@ end Factor
 
 section Random
 
-/-- Stopping the recursion with `a = 0` once the partial sums of `β` exceed `K` preserves it:
-`V n` is replaced by `0` from the first `n` whose partial sum `∑_{i<n} β i` exceeds `K` on, and
-`β n`, `ζ n` from the first `n` with `∑_{i≤n} β i > K` on. -/
+/-- Stopping the recursion with $`a = 0` once the partial sums of {lean}`β` exceed {lean}`K`
+preserves it: {lean}`V n` is replaced by $`0` from the first {lean}`n` whose partial sum
+$`\sum_{i<n} \beta i` exceeds {lean}`K` on, and {lean}`β n`, {lean}`ζ n` from the first {lean}`n`
+with $`\sum_{i\le n} \beta i > K` on. -/
 private lemma condExp_indicator_le_robbinsSiegmund (hV0 : ∀ n ω, 0 ≤ V n ω)
     (hβ0 : ∀ n ω, 0 ≤ β n ω) (hVi : ∀ n, Integrable (V n) P)
     (hrec : ∀ n, P[V (n + 1) | ℱ n] ≤ᵐ[P] fun ω ↦ V n ω + β n ω - ζ n ω) {K : ℝ} {n : ℕ}
@@ -354,9 +366,9 @@ private lemma condExp_indicator_le_robbinsSiegmund (hV0 : ∀ n ω, 0 ≤ V n ω
   · simp only [Set.indicator_apply, Set.mem_ofPred_eq, h, ↓reduceIte, sub_zero, add_zero]
     exact ite_nonneg (hV0 n ω) le_rfl
 
-/-- The case `a = 0` stopped at level `K`: the processes of
-`condExp_indicator_le_robbinsSiegmund` satisfy the hypotheses of the integrable form, because
-the stopped perturbations and their partial sums are at most `K`. -/
+/-- The case $`a = 0` stopped at level {lean}`K`: the processes of
+{name}`condExp_indicator_le_robbinsSiegmund` satisfy the hypotheses of the integrable form, because
+the stopped perturbations and their partial sums are at most {lean}`K`. -/
 private lemma ae_summable_and_tendsto_robbinsSiegmund_zero_stopped [IsFiniteMeasure P]
     (hV : StronglyAdapted ℱ V) (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ)
     (hV0 : ∀ n ω, 0 ≤ V n ω) (hβ0 : ∀ n ω, 0 ≤ β n ω) (hζ0 : ∀ n ω, 0 ≤ ζ n ω)
@@ -408,8 +420,8 @@ private lemma ae_summable_and_tendsto_robbinsSiegmund_zero_stopped [IsFiniteMeas
     hrec'] with ω h
   exact h (summable_of_sum_range_le (hβ0' · ω) (hsum ω))
 
-/-- In the recursion with `a = 0`, almost everywhere where `∑ β` converges, so does `∑ ζ`, and
-`V n` converges, without any integrability of `β`. -/
+/-- In the recursion with $`a = 0`, almost everywhere where $`\sum \beta` converges, so does
+$`\sum \zeta`, and $`V n` converges, without any integrability of {lean}`β`. -/
 private lemma ae_summable_and_tendsto_robbinsSiegmund_zero_of_summable [IsFiniteMeasure P]
     (hV : StronglyAdapted ℱ V) (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ)
     (hV0 : ∀ n ω, 0 ≤ V n ω) (hβ0 : ∀ n ω, 0 ≤ β n ω) (hζ0 : ∀ n ω, 0 ≤ ζ n ω)
@@ -428,8 +440,8 @@ private lemma ae_summable_and_tendsto_robbinsSiegmund_zero_of_summable [IsFinite
 
 variable {a : ℕ → Ω → ℝ}
 
-/-- The two conclusions of the Robbins–Siegmund theorem, obtained from the case `a = 0` by
-dividing `V n` by `∏_{i<n} (1 + a i)`, and `β n`, `ζ n` by `∏_{i≤n} (1 + a i)`. -/
+/-- The two conclusions of the Robbins–Siegmund theorem, obtained from the case $`a = 0` by dividing
+$`V n` by $`\prod_{i<n} (1 + a i)`, and $`\beta n`, $`\zeta n` by $`\prod_{i\le n} (1 + a i)`. -/
 private lemma ae_summable_and_tendsto_of_robbinsSiegmund [IsFiniteMeasure P]
     (hV : StronglyAdapted ℱ V) (ha : StronglyAdapted ℱ a) (hβ : StronglyAdapted ℱ β)
     (hζ : StronglyAdapted ℱ ζ) (hV0 : ∀ n ω, 0 ≤ V n ω) (ha0 : ∀ n ω, 0 ≤ a n ω)
@@ -486,10 +498,11 @@ section Random
 
 variable {a : ℕ → Ω → ℝ}
 
-/-- **The Robbins–Siegmund theorem: convergence.** Let `V`, `a`, `β`, `ζ` be nonnegative
-adapted processes with `V n` integrable, such that
-`E[V (n + 1) | ℱ n] ≤ (1 + a n) V n + β n - ζ n` almost everywhere, for every `n`. Then for
-almost every `ω` with `∑ₙ a n ω < ∞` and `∑ₙ β n ω < ∞`, `V n ω` converges to a real limit. -/
+/-- *The Robbins–Siegmund theorem: convergence.* Let {lean}`V`, {lean}`a`, {lean}`β`, {lean}`ζ` be
+nonnegative adapted processes with $`V n` integrable, such that
+$`E[V (n + 1) | \mathcal{F} n] \le (1 + a n) V n + \beta n - \zeta n` almost everywhere, for every
+$`n`. Then for almost every $`\omega` with $`\sum_n a n \omega < \infty` and
+$`\sum_n \beta n \omega < \infty`, $`V n \omega` converges to a real limit. -/
 theorem ae_tendsto_of_robbinsSiegmund [IsFiniteMeasure P] (hV : StronglyAdapted ℱ V)
     (ha : StronglyAdapted ℱ a) (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ)
     (hV0 : ∀ n ω, 0 ≤ V n ω) (ha0 : ∀ n ω, 0 ≤ a n ω) (hβ0 : ∀ n ω, 0 ≤ β n ω)
@@ -500,9 +513,10 @@ theorem ae_tendsto_of_robbinsSiegmund [IsFiniteMeasure P] (hV : StronglyAdapted 
     hrec] with ω h haω hβω
   exact (h haω hβω).2
 
-/-- **The Robbins–Siegmund theorem: summability.** Under the hypotheses of
-`MeasureTheory.StronglyAdapted.ae_tendsto_of_robbinsSiegmund`, for almost every `ω` with
-`∑ₙ a n ω < ∞` and `∑ₙ β n ω < ∞`, also `∑ₙ ζ n ω < ∞`. -/
+/-- *The Robbins–Siegmund theorem: summability.* Under the hypotheses of
+{name}`MeasureTheory.StronglyAdapted.ae_tendsto_of_robbinsSiegmund`, for almost every $`\omega` with
+$`\sum_n a n \omega < \infty` and $`\sum_n \beta n \omega < \infty`, also
+$`\sum_n \zeta n \omega < \infty`. -/
 theorem ae_summable_of_robbinsSiegmund [IsFiniteMeasure P] (hV : StronglyAdapted ℱ V)
     (ha : StronglyAdapted ℱ a) (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ)
     (hV0 : ∀ n ω, 0 ≤ V n ω) (ha0 : ∀ n ω, 0 ≤ a n ω) (hβ0 : ∀ n ω, 0 ≤ β n ω)
@@ -521,9 +535,9 @@ section Integrable
 
 variable {a : ℕ → ℝ}
 
-/-- **The Robbins–Siegmund theorem, integrable form: convergence.** Under the hypotheses of
-`TauCeti.robbinsSiegmund_integrable`, on a finite measure space and with `V`, `β`, `ζ` adapted,
-`V n` converges to a real limit almost everywhere. -/
+/-- *The Robbins–Siegmund theorem, integrable form: convergence.* Under the hypotheses of
+{name}`TauCeti.robbinsSiegmund_integrable`, on a finite measure space and with {lean}`V`, {lean}`β`,
+{lean}`ζ` adapted, $`V n` converges to a real limit almost everywhere. -/
 theorem ae_tendsto_of_robbinsSiegmund_integrable [IsFiniteMeasure P] (hV : StronglyAdapted ℱ V)
     (hβ : StronglyAdapted ℱ β) (hζ : StronglyAdapted ℱ ζ) (hV0 : ∀ n ω, 0 ≤ V n ω)
     (hβ0 : ∀ n ω, 0 ≤ β n ω) (hζ0 : ∀ n ω, 0 ≤ ζ n ω) (hVi : ∀ n, Integrable (V n) P)

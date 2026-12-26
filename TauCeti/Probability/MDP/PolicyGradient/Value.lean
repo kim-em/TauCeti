@@ -11,48 +11,66 @@ public import TauCeti.Probability.MDP.Basic
 import TauCeti.Algebra.Ring.Invertible
 import TauCeti.Analysis.Matrix.Stochastic
 import TauCeti.Probability.ProbabilityMassFunction.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of weight tables in a finite discounted Markov decision process
 
-On a finite Markov decision process `M`, a *weight table* is any `π : S → A → ℝ`; it is a
-*policy* (`IsChannel`) when each row `π s` is a probability vector on the actions. Policy
-gradient methods differentiate values with respect to the entries of `π`, so the values are
-defined here for every weight table, by linear algebra in `Matrix S S ℝ`:
+On a finite Markov decision process $`M`, a _weight table_ is any $`\pi : S \to A \to \mathbb{R}`;
+it is a _policy_ ({name (full := TauCeti.IsChannel)}`IsChannel`) when each row $`\pi s` is a
+probability vector on the actions. Policy gradient methods differentiate values with respect to the
+entries of $`\pi`, so the values are defined here for every weight table, by linear algebra in
+{forward_lean}`Matrix S S ℝ`:
 
-* `MDP.transMatrix π`, the state transition matrix `P^π s s' = ∑ a, π s a * trans s a s'`, and
-  `MDP.meanReward π`, the mean reward `r^π s = ∑ a, π s a * reward s a`;
-* `MDP.policyValue γ π`, the value `V^π = (1 - γ P^π)⁻¹ r^π`, where the inverse is
-  `Ring.inverse` (and so is `0` when `1 - γ P^π` is singular);
-* `MDP.policyQ γ π`, the Q-function `Q^π s a = reward s a + γ ∑ s', trans s a s' * V^π s'`, and
-  `MDP.advantage γ π`, the advantage `A^π s a = Q^π s a - V^π s`;
-* `MDP.visitation γ μ π`, the discounted state-visitation row vector
-  `d^π_μ = (1 - γ) μ (1 - γ P^π)⁻¹` of a weight vector `μ` on the states;
-* `MDP.objective γ μ π`, the averaged value `V^π(μ) = ∑ s, μ s * V^π s`.
+* {forward (full := TauCeti.MDP.transMatrix)}`MDP.transMatrix` of π, the state transition matrix
+  $`P^{\pi}(s, s') = \sum_a \pi(s, a) \operatorname{trans}(s, a, s')`, and
+  {forward (full := TauCeti.MDP.meanReward)}`MDP.meanReward` of π, the mean reward
+  $`r^{\pi}(s) = \sum_a \pi(s, a) \operatorname{reward}(s, a)`;
+* {forward (full := TauCeti.MDP.policyValue)}`MDP.policyValue` of γ and π, the value
+  $`V^{\pi} = (1 - \gamma P^{\pi})^{-1} r^{\pi}`, where the inverse is {name}`Ring.inverse` (and so
+  is $`0` when $`1 - \gamma P^{\pi}` is singular);
+* {forward (full := TauCeti.MDP.policyQ)}`MDP.policyQ` of γ and π, the Q-function
+  $`Q^{\pi}(s, a) = \operatorname{reward}(s, a) + \gamma \sum_{s'} \operatorname{trans}(s, a, s') V^{\pi}(s')`,
+  and {forward (full := TauCeti.MDP.advantage)}`MDP.advantage` of γ and π,
+  the advantage $`A^{\pi} s a = Q^{\pi} s a - V^{\pi} s`;
+* {forward (full := TauCeti.MDP.visitation)}`MDP.visitation` of γ, μ and π, the discounted
+  state-visitation row vector $`d^{\pi}_{\mu} = (1 - \gamma) \mu (1 - \gamma P^{\pi})^{-1}` of a
+  weight vector $`\mu` on the states;
+* {forward (full := TauCeti.MDP.objective)}`MDP.objective` of γ, μ and π, the averaged value
+  $`V^{\pi}(\mu) = \sum_s \mu(s) V^{\pi}(s)`.
 
-At a policy and for a discount `γ < 1`, the matrix `P^π` is row stochastic, so `1 - γ P^π` is
-invertible and its inverse has nonnegative entries
-(`Matrix.isUnit_one_sub_smul_of_mem_rowStochastic` and `Matrix.ringInverse_one_sub_smul_nonneg`).
-This gives the identities used to study policy gradients.
+At a policy and for a discount $`\gamma < 1`, the matrix $`P^{\pi}` is row stochastic, so
+$`1 - \gamma P^{\pi}` is invertible and its inverse has nonnegative entries
+({name}`Matrix.isUnit_one_sub_smul_of_mem_rowStochastic` and
+{name}`Matrix.ringInverse_one_sub_smul_nonneg`). This gives the identities used to study policy
+gradients.
 
 ## Main results
 
-* `MDP.policyValue_eq_meanReward_add`: the evaluation equation `V^π = r^π + γ P^π V^π`,
-  `MDP.hasSum_policyValue`: its Neumann series `V^π = ∑ₖ γ ^ k (P^π) ^ k r^π`, and
-  `MDP.sum_mul_advantage_eq_zero`: the advantage has `π`-mean zero at every state.
-* `MDP.visitation_nonneg`, `MDP.sum_visitation`, `MDP.smul_le_visitation`: for `μ ≥ 0` the
-  visitation vector is nonnegative, has total mass `∑ s, μ s` (for every `μ`), and dominates
-  `(1 - γ) μ`.
-* `MDP.objective_sub_objective`: the **performance difference identity**
-  `V^{π'}(ρ) - V^π(ρ) = (1 - γ)⁻¹ ∑ s, d^{π'}_ρ s ∑ a, π' s a * A^π s a` for a policy `π'`, an
-  arbitrary weight table `π` and an arbitrary weight vector `ρ`.
+* {forward (full := TauCeti.MDP.policyValue_eq_meanReward_add)}`MDP.policyValue_eq_meanReward_add`:
+  the evaluation equation $`V^{\pi} = r^{\pi} + \gamma P^{\pi} V^{\pi}`,
+  {forward (full := TauCeti.MDP.hasSum_policyValue)}`MDP.hasSum_policyValue`: its Neumann series
+  $`V^{\pi} = \sum_k \gamma^k (P^{\pi})^k r^{\pi}`, and
+  {forward (full := TauCeti.MDP.sum_mul_advantage_eq_zero)}`MDP.sum_mul_advantage_eq_zero`: the
+  advantage has $`\pi`-mean zero at every state.
+* {forward (full := TauCeti.MDP.visitation_nonneg)}`MDP.visitation_nonneg`,
+  {forward (full := TauCeti.MDP.sum_visitation)}`MDP.sum_visitation`,
+  {forward (full := TauCeti.MDP.smul_le_visitation)}`MDP.smul_le_visitation`: for $`\mu \ge 0` the
+  visitation vector is nonnegative, has total mass $`\sum_s \mu(s)` (for every $`\mu`), and
+  dominates $`(1 - \gamma) \mu`.
+* {forward (full := TauCeti.MDP.objective_sub_objective)}`MDP.objective_sub_objective`: the
+  *performance difference identity*
+  $`V^{\pi'}(\rho) - V^{\pi}(\rho) = (1 - \gamma)^{-1} \sum_s d^{\pi'}_{\rho}(s) \sum_a \pi'(s, a) A^{\pi}(s, a)`
+  for a policy $`\pi'`, an arbitrary weight table $`\pi` and an arbitrary weight vector $`\rho`.
 
 ## References
 
-* S. M. Kakade and J. Langford, *Approximately optimal approximate reinforcement learning*,
+* S. M. Kakade and J. Langford, _Approximately optimal approximate reinforcement learning_,
   ICML 2002, Lemma 6.1 (the performance difference lemma).
 * A. Agarwal, S. M. Kakade, J. D. Lee and G. Mahajan, *On the theory of policy gradient methods:
-  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. **22** (2021), no. 98,
+  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. *22* (2021), no. 98,
   Section 3, equation (4) and Lemma 2.
 -/
 
@@ -71,7 +89,8 @@ variable [Fintype A] (M : MDP S A)
 
 /-! ### Definitions -/
 
-/-- The state transition matrix `P^π s s' = ∑ a, π s a * trans s a s'` of a weight table. -/
+/-- The state transition matrix $`P^{\pi}(s, s') = \sum_a \pi(s, a) \operatorname{trans}(s, a, s')`
+of a weight table. -/
 def transMatrix (π : S → A → ℝ) : Matrix S S ℝ :=
   Matrix.of fun s s' ↦ ∑ a, π s a * (M.trans s a s').toReal
 
@@ -80,7 +99,8 @@ def transMatrix (π : S → A → ℝ) : Matrix S S ℝ :=
 theorem transMatrix_apply (π : S → A → ℝ) (s s' : S) :
     M.transMatrix π s s' = ∑ a, π s a * (M.trans s a s').toReal := (rfl)
 
-/-- The mean reward `r^π s = ∑ a, π s a * reward s a` of a weight table. -/
+/-- The mean reward $`r^{\pi}(s) = \sum_a \pi(s, a) \operatorname{reward}(s, a)` of a weight table.
+-/
 def meanReward (π : S → A → ℝ) : S → ℝ :=
   fun s ↦ ∑ a, π s a * M.reward s a
 
@@ -91,9 +111,9 @@ theorem meanReward_apply (π : S → A → ℝ) (s : S) :
 
 variable [Fintype S] [DecidableEq S]
 
-/-- The value `V^π = (1 - γ P^π)⁻¹ r^π` of a weight table, with `Ring.inverse` as the inverse. At
-a policy and for `γ < 1` it solves the evaluation equation `V = r^π + γ P^π V`
-(`MDP.policyValue_eq_meanReward_add`). -/
+/-- The value $`V^{\pi} = (1 - \gamma P^{\pi})^{-1} r^{\pi}` of a weight table, with
+{name}`Ring.inverse` as the inverse. At a policy and for $`\gamma < 1` it solves the evaluation
+equation $`V = r^{\pi} + \gamma P^{\pi} V` ({forward}`MDP.policyValue_eq_meanReward_add`). -/
 def policyValue (γ : ℝ≥0) (π : S → A → ℝ) : S → ℝ :=
   Ring.inverse (1 - (γ : ℝ) • M.transMatrix π) *ᵥ M.meanReward π
 
@@ -101,7 +121,9 @@ def policyValue (γ : ℝ≥0) (π : S → A → ℝ) : S → ℝ :=
 theorem policyValue_def (γ : ℝ≥0) (π : S → A → ℝ) :
     M.policyValue γ π = Ring.inverse (1 - (γ : ℝ) • M.transMatrix π) *ᵥ M.meanReward π := (rfl)
 
-/-- The Q-function `Q^π s a = reward s a + γ ∑ s', trans s a s' * V^π s'` of a weight table. -/
+/-- The Q-function
+$`Q^{\pi}(s, a) = \operatorname{reward}(s, a) + \gamma \sum_{s'} \operatorname{trans}(s, a, s') V^{\pi}(s')`
+of a weight table. -/
 def policyQ (γ : ℝ≥0) (π : S → A → ℝ) : S → A → ℝ :=
   fun s a ↦ M.reward s a + γ * ∑ s', (M.trans s a s').toReal * M.policyValue γ π s'
 
@@ -110,7 +132,7 @@ theorem policyQ_apply (γ : ℝ≥0) (π : S → A → ℝ) (s : S) (a : A) :
     M.policyQ γ π s a =
       M.reward s a + γ * ∑ s', (M.trans s a s').toReal * M.policyValue γ π s' := (rfl)
 
-/-- The advantage `A^π s a = Q^π s a - V^π s` of a weight table. -/
+/-- The advantage $`A^{\pi} s a = Q^{\pi} s a - V^{\pi} s` of a weight table. -/
 def advantage (γ : ℝ≥0) (π : S → A → ℝ) : S → A → ℝ :=
   fun s a ↦ M.policyQ γ π s a - M.policyValue γ π s
 
@@ -118,8 +140,9 @@ def advantage (γ : ℝ≥0) (π : S → A → ℝ) : S → A → ℝ :=
 theorem advantage_apply (γ : ℝ≥0) (π : S → A → ℝ) (s : S) (a : A) :
     M.advantage γ π s a = M.policyQ γ π s a - M.policyValue γ π s := (rfl)
 
-/-- The discounted state-visitation row vector `d^π_μ = (1 - γ) μ (1 - γ P^π)⁻¹` of a weight
-vector `μ` on the states, with `Ring.inverse` as the inverse. -/
+/-- The discounted state-visitation row vector
+$`d^{\pi}_{\mu} = (1 - \gamma) \mu (1 - \gamma P^{\pi})^{-1}` of a weight vector {lean}`μ` on the
+states, with {name}`Ring.inverse` as the inverse. -/
 def visitation (γ : ℝ≥0) (μ : S → ℝ) (π : S → A → ℝ) : S → ℝ :=
   (1 - (γ : ℝ)) • (μ ᵥ* Ring.inverse (1 - (γ : ℝ) • M.transMatrix π))
 
@@ -138,7 +161,9 @@ theorem visitation_smul (γ : ℝ≥0) (c : ℝ) (μ : S → ℝ) (π : S → A 
     M.visitation γ (c • μ) π = c • M.visitation γ μ π := by
   rw [visitation_def, visitation_def, smul_vecMul, smul_comm]
 
-/-- The value `V^π(μ) = ∑ s, μ s * V^π s` of a weight table averaged over a weight vector `μ`. -/
+/-- The value $`V^{\pi}(\mu) = \sum_s \mu(s) V^{\pi}(s)` of a weight table averaged over a weight
+vector {lean}`μ`.
+-/
 def objective (γ : ℝ≥0) (μ : S → ℝ) (π : S → A → ℝ) : ℝ :=
   ∑ s, μ s * M.policyValue γ π s
 
@@ -148,8 +173,8 @@ theorem objective_def (γ : ℝ≥0) (μ : S → ℝ) (π : S → A → ℝ) :
 
 /-! ### Identities for every weight table -/
 
-/-- Averaging the Q-function of `π` against another weight table `π'` gives the one-step return
-`r^{π'} + γ P^{π'} V^π`. -/
+/-- Averaging the Q-function of {lean}`π` against another weight table {lean}`π'` gives the one-step
+return $`r^{\pi'} + \gamma P^{\pi'} V^{\pi}`. -/
 theorem sum_mul_policyQ (γ : ℝ≥0) (π' π : S → A → ℝ) (s : S) :
     ∑ a, π' s a * M.policyQ γ π s a =
       M.meanReward π' s + γ * (M.transMatrix π' *ᵥ M.policyValue γ π) s := by
@@ -175,27 +200,29 @@ theorem transMatrix_mem_rowStochastic {π : S → A → ℝ} (hπ : IsChannel π
 
 variable {γ : ℝ≥0} {π : S → A → ℝ}
 
-/-- At a policy and for `γ < 1`, the matrix `1 - γ P^π` is invertible. -/
+/-- At a policy and for $`\gamma < 1`, the matrix $`1 - \gamma P^{\pi}` is invertible. -/
 theorem isUnit_one_sub_smul_transMatrix (hγ : γ < 1) (hπ : IsChannel π) :
     IsUnit (1 - (γ : ℝ) • M.transMatrix π) :=
   isUnit_one_sub_smul_of_mem_rowStochastic (transMatrix_mem_rowStochastic hπ) γ.coe_nonneg
     (by exact_mod_cast hγ)
 
-/-- At a policy and for `γ < 1`, the value solves the linear system `(1 - γ P^π) V^π = r^π`. -/
+/-- At a policy and for $`\gamma < 1`, the value solves the linear system
+$`(1 - \gamma P^{\pi}) V^{\pi} = r^{\pi}`. -/
 theorem one_sub_smul_transMatrix_mulVec_policyValue (hγ : γ < 1) (hπ : IsChannel π) :
     (1 - (γ : ℝ) • M.transMatrix π) *ᵥ M.policyValue γ π = M.meanReward π := by
   rw [policyValue_def, mulVec_mulVec, Ring.mul_inverse_cancel _
     (isUnit_one_sub_smul_transMatrix hγ hπ), one_mulVec]
 
-/-- The **evaluation equation**: at a policy and for `γ < 1`, `V^π = r^π + γ P^π V^π`. -/
+/-- The *evaluation equation*: at a policy and for $`\gamma < 1`,
+$`V^{\pi} = r^{\pi} + \gamma P^{\pi} V^{\pi}`. -/
 theorem policyValue_eq_meanReward_add (hγ : γ < 1) (hπ : IsChannel π) :
     M.policyValue γ π = M.meanReward π + (γ : ℝ) • (M.transMatrix π *ᵥ M.policyValue γ π) := by
   conv_lhs =>
     rw [policyValue_def, Ring.inverse_one_sub_eq (isUnit_one_sub_smul_transMatrix hγ hπ)]
   rw [add_mulVec, one_mulVec, smul_mul_assoc, smul_mulVec, ← mulVec_mulVec, ← policyValue_def]
 
-/-- At a policy and for `γ < 1`, the value is the sum of the discounted mean rewards after `k`
-steps, the Neumann series `V^π = ∑ₖ γ ^ k (P^π) ^ k r^π`. -/
+/-- At a policy and for $`\gamma < 1`, the value is the sum of the discounted mean rewards after
+$`k` steps, the Neumann series $`V^{\pi} = \sum_k \gamma^k (P^{\pi})^k r^{\pi}`. -/
 theorem hasSum_policyValue (hγ : γ < 1) (hπ : IsChannel π) :
     HasSum (fun k ↦ (γ : ℝ) ^ k • (M.transMatrix π ^ k *ᵥ M.meanReward π))
       (M.policyValue γ π) := by
@@ -212,20 +239,20 @@ theorem hasSum_policyValue (hγ : γ < 1) (hπ : IsChannel π) :
   · ext s
     simp only [mulVec.addMonoidHomLeft_apply]
 
-/-- At a policy and for `γ < 1`, the `π`-mean of the Q-function is the value. -/
+/-- At a policy and for $`\gamma < 1`, the {lean}`π`-mean of the Q-function is the value. -/
 theorem sum_mul_policyQ_eq_policyValue (hγ : γ < 1) (hπ : IsChannel π) (s : S) :
     ∑ a, π s a * M.policyQ γ π s a = M.policyValue γ π s := by
   have h := congrFun (policyValue_eq_meanReward_add (M := M) hγ hπ) s
   rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h
   rw [M.sum_mul_policyQ, h]
 
-/-- At a policy and for `γ < 1`, the advantage has `π`-mean zero at every state. -/
+/-- At a policy and for $`\gamma < 1`, the advantage has {lean}`π`-mean zero at every state. -/
 theorem sum_mul_advantage_eq_zero (hγ : γ < 1) (hπ : IsChannel π) (s : S) :
     ∑ a, π s a * M.advantage γ π s a = 0 := by
   simp only [advantage_apply, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul,
     hπ.sum_eq_one, one_mul, sum_mul_policyQ_eq_policyValue hγ hπ, sub_self]
 
-/-- At a policy and for `γ < 1`, the visitation vector of a nonnegative weight vector is
+/-- At a policy and for $`\gamma < 1`, the visitation vector of a nonnegative weight vector is
 nonnegative. -/
 theorem visitation_nonneg (hγ : γ < 1) (hπ : IsChannel π) {μ : S → ℝ} (hμ : 0 ≤ μ) :
     0 ≤ M.visitation γ μ π := fun s' ↦ by
@@ -236,7 +263,8 @@ theorem visitation_nonneg (hγ : γ < 1) (hπ : IsChannel π) {μ : S → ℝ} (
   refine mul_nonneg (sub_nonneg.2 hγ'.le) (Finset.sum_nonneg fun s _ ↦ ?_)
   exact mul_nonneg (hμ s) (ringInverse_one_sub_smul_nonneg hP γ.coe_nonneg hγ' s s')
 
-/-- At a policy and for `γ < 1`, the visitation vector has the total mass of the weight vector. -/
+/-- At a policy and for $`\gamma < 1`, the visitation vector has the total mass of the weight
+vector. -/
 theorem sum_visitation (hγ : γ < 1) (hπ : IsChannel π) (μ : S → ℝ) :
     ∑ s, M.visitation γ μ π s = ∑ s, μ s := by
   have hγ' : (γ : ℝ) < 1 := by exact_mod_cast hγ
@@ -245,8 +273,9 @@ theorem sum_visitation (hγ : γ < 1) (hπ : IsChannel π) (μ : S → ℝ) :
     dotProduct_smul, smul_smul, mul_inv_cancel₀ (sub_ne_zero.2 hγ'.ne'), one_smul,
     dotProduct_one]
 
-/-- At a policy and for `γ < 1`, the visitation vector of a nonnegative weight vector `μ`
-dominates `(1 - γ) μ`: the term of time `0` already contributes `(1 - γ) μ`. -/
+/-- At a policy and for $`\gamma < 1`, the visitation vector of a nonnegative weight vector
+{lean}`μ` dominates $`(1 - \gamma) \mu`: the term of time $`0` already contributes
+$`(1 - \gamma) \mu`. -/
 theorem smul_le_visitation (hγ : γ < 1) (hπ : IsChannel π) {μ : S → ℝ} (hμ : 0 ≤ μ) :
     (1 - (γ : ℝ)) • μ ≤ M.visitation γ μ π := by
   rw [visitation_def]
@@ -268,8 +297,9 @@ theorem smul_le_visitation (hγ : γ < 1) (hπ : IsChannel π) {μ : S → ℝ} 
   simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]
   nlinarith [mul_nonneg (sub_nonneg.2 hγ'.le) (mul_nonneg hγ₀ hsum)]
 
-/-- At a policy `π'` and for `γ < 1`, the difference of the values of `π'` and of an arbitrary
-weight table `π` is the resolvent of `π'` applied to the `π'`-mean of the advantage of `π`. -/
+/-- At a policy {lean}`π'` and for $`\gamma < 1`, the difference of the values of {lean}`π'` and of
+an arbitrary weight table {lean}`π` is the resolvent of {lean}`π'` applied to the {lean}`π'`-mean of
+the advantage of {lean}`π`. -/
 theorem policyValue_sub_policyValue (hγ : γ < 1) {π' : S → A → ℝ} (hπ' : IsChannel π')
     (π : S → A → ℝ) :
     M.policyValue γ π' - M.policyValue γ π =
@@ -287,9 +317,10 @@ theorem policyValue_sub_policyValue (hγ : γ < 1) {π' : S → A → ℝ} (hπ'
     ring
   rw [hg, mulVec_mulVec, Ring.inverse_mul_cancel _ hu, one_mulVec]
 
-/-- The **performance difference identity**: at a policy `π'` and for `γ < 1`, for every weight
-table `π` and every weight vector `ρ`,
-`V^{π'}(ρ) - V^π(ρ) = (1 - γ)⁻¹ ∑ s, d^{π'}_ρ s ∑ a, π' s a * A^π s a`. -/
+/-- The *performance difference identity*: at a policy {lean}`π'` and for $`\gamma < 1`, for every
+weight table {lean}`π` and every weight vector {lean}`ρ`,
+$`V^{\pi'}(\rho) - V^{\pi}(\rho) = (1 - \gamma)^{-1} \sum_s d^{\pi'}_{\rho}(s) \sum_a \pi'(s, a) A^{\pi}(s, a)`.
+-/
 theorem objective_sub_objective (hγ : γ < 1) {π' : S → A → ℝ} (hπ' : IsChannel π')
     (π : S → A → ℝ) (ρ : S → ℝ) :
     M.objective γ ρ π' - M.objective γ ρ π =

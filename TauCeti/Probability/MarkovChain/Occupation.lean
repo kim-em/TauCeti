@@ -10,37 +10,41 @@ public import TauCeti.Probability.MarkovChain.ReturnGaps
 public import TauCeti.Probability.Process.Occupation
 public import TauCeti.Probability.Process.ReturnGapRenewal
 public import TauCeti.Probability.Renewal.StrongLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Occupation frequency from the counted state
 
-For a chain started at `x`, the fraction of times `1, …, n` spent at `x`
-converges almost surely to the reciprocal extended mean positive return time.
-The reciprocal is taken in `ℝ≥0∞` before conversion to `ℝ`. Thus both transient
-states and recurrent states with infinite mean have limiting frequency zero.
-The expectations have the same limit by bounded convergence. These assertions
-also transfer to arbitrary realizations with the specified path law.
+For a chain started at $`x`, the fraction of times $`1, \ldots, n` spent at $`x` converges almost
+surely to the reciprocal extended mean positive return time. The reciprocal is taken in
+$`\mathbb{R}\ge0\infty` before conversion to $`\mathbb{R}`. Thus both transient states and recurrent
+states with infinite mean have limiting frequency zero. The expectations have the same limit by
+bounded convergence. These assertions also transfer to arbitrary realizations with the specified
+path law.
 
 The recurrent case consumes the independent return-gap laws and identifies their
 renewal count with positive-time visits. The renewal strong law then gives the
 limit without any integrability assumption on the return time.
 
 For a chain started from a point mass, the expected number of visits to any target state
-at times one through `n` is the sum of the corresponding transition probabilities.
+at times one through $`n` is the sum of the corresponding transition probabilities.
 This identity requires neither recurrence nor countability.
 
-Writing `r_y = (m_y⁻¹).toReal` with `m_y = κ.meanReturnTime y`, the limit holds at every state
-with no recurrence hypothesis: started at `y`, the occupation frequency of `y` converges almost
-surely to `r_y` (`ProbabilityTheory.Kernel.ae_tendsto_visitCount_div_markovChainLaw_dirac`), since
-at a transient state the visits are almost surely finite and `m_y = ∞`. The first-entrance
-transfer then gives the almost-sure limit from any initial law
-(`MeasureTheory.Measure.ae_tendsto_visitCount_div_markovChainLaw`) and, from any finite initial
-law, the limit of the mean occupation frequency
-(`MeasureTheory.Measure.tendsto_integral_visitCount_div_markovChainLaw`).
+Writing $`r_y = \operatorname{toReal}(m_y^{-1})` with
+$`m_y = \operatorname{meanReturnTime}(\kappa, y)`, the limit holds at every state with no recurrence
+hypothesis: started at $`y`, the occupation frequency of $`y` converges almost surely to $`r_y`
+({forward}`ProbabilityTheory.Kernel.ae_tendsto_visitCount_div_markovChainLaw_dirac`), since at a
+transient state the visits are almost surely finite and $`m_y = \infty`. The first-entrance transfer
+then gives the almost-sure limit from any initial law
+({forward}`MeasureTheory.Measure.ae_tendsto_visitCount_div_markovChainLaw`) and, from any finite
+initial law, the limit of the mean occupation frequency
+({forward}`MeasureTheory.Measure.tendsto_integral_visitCount_div_markovChainLaw`).
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.10, Theorem 1.10.2.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.10, Theorem 1.10.2.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace ProbabilityTheory.Kernel
 
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
 
-/-- The expected number of visits to `y` at times one through `n`, starting from `x`,
-is the sum of the corresponding transition probabilities. -/
+/-- The expected number of visits to {lean}`y` at times one through {lean}`n`, starting from
+{lean}`x`, is the sum of the corresponding transition probabilities. -/
 theorem integral_visitCount_succ_markovChainLaw_dirac (κ : Kernel α α) [IsMarkovKernel κ]
     (x y : α) (n : ℕ) :
     (∫ ω, (visitCount (fun k => ω (k + 1)) y n : ℝ)
@@ -96,7 +100,7 @@ private theorem IsRecurrent.ae_tendsto_visitCount_succ_div (hy : κ.IsRecurrent 
     renewalCountNat_returnGap (X := fun n (x : ℕ → α) => x n) hxret hx0,
     NNReal.coe_natCast] using hx.comp (tendsto_natCast_atTop_atTop (R := ℝ≥0))
 
-/-- **Occupation strong law from the counted state.** The positive-time visit frequency
+/-- *Occupation strong law from the counted state.* The positive-time visit frequency
 converges to the reciprocal extended mean first-return time, without any finite-mean
 assumption. Transient and infinite-mean recurrent states both have frequency zero. -/
 theorem ae_tendsto_visitCount_div_markovChainLaw_dirac (κ : Kernel α α)
@@ -180,9 +184,10 @@ variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α] [Counta
   (ν : Measure α) [IsFiniteMeasure ν] (κ : Kernel α α) [IsMarkovKernel κ]
 
 omit [IsFiniteMeasure ν] in
-/-- **Long-run occupation frequencies.** From any initial law, the
-proportion `V_y(n) / n` of the times `1, …, n` spent at `y` converges almost surely to
-`r_y = (m_y⁻¹).toReal` on the event that the chain enters `y`, and to zero off that event. -/
+/-- *Long-run occupation frequencies.* From any initial law, the proportion $`V_y(n) / n` of the
+times $`1, \ldots, n` spent at {lean}`y` converges almost surely to
+$`r_y = \operatorname{toReal}(m_y^{-1})` on the event that the chain enters {lean}`y`, and to zero
+off that event. -/
 theorem ae_tendsto_visitCount_div_markovChainLaw (y : α) :
     ∀ᵐ x ∂markovChainLaw ν κ,
       Tendsto (fun n : ℕ => (visitCount (fun k => x (k + 1)) y n : ℝ) / n) atTop
@@ -191,9 +196,9 @@ theorem ae_tendsto_visitCount_div_markovChainLaw (y : α) :
   ae_tendsto_visitCount_div_of_ae_tendsto_dirac ν κ
     (κ.ae_tendsto_visitCount_div_markovChainLaw_dirac y)
 
-/-- **Mean occupation frequencies.** From any finite initial law, the mean proportion of the times
-`1, …, n` spent at `y` converges to `ℙ(H_y < ∞) * r_y`, where `H_y` is the first entrance time to
-`y` and `r_y = (m_y⁻¹).toReal`. -/
+/-- *Mean occupation frequencies.* From any finite initial law, the mean proportion of the times
+$`1, \ldots, n` spent at {lean}`y` converges to $`\mathbb{P}(H_y < \infty) \cdot r_y`, where $`H_y`
+is the first entrance time to {lean}`y` and $`r_y = \operatorname{toReal}(m_y^{-1})`. -/
 theorem tendsto_integral_visitCount_div_markovChainLaw (y : α) :
     Tendsto (fun n : ℕ => ∫ x, (visitCount (fun k => x (k + 1)) y n : ℝ) / n
         ∂markovChainLaw ν κ) atTop

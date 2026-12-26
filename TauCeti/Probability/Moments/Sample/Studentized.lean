@@ -9,42 +9,48 @@ public import Mathlib.Probability.CentralLimitTheorem
 public import TauCeti.Probability.Moments.Sample.Variance
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The studentized mean: asymptotic normality and the confidence interval
 
-Let `Z 0, Z 1, …` be independent, identically distributed real random variables with mean `m` and
-variance `σ²`. Write `M_R` for the sample mean of the first `R` terms (`TauCeti.finiteMean`) and
-`s²_R` for their sample variance (`TauCeti.sampleVariance`, divisor `R - 1`).
+Let $`Z 0, Z 1, \ldots` be independent, identically distributed real random variables with mean $`m`
+and variance $`\sigma^2`. Write $`M_R` for the sample mean of the first $`R` terms
+({name}`TauCeti.finiteMean`) and $`s^2_R` for their sample variance ({name}`TauCeti.sampleVariance`,
+divisor $`R - 1`).
 
-The central limit theorem says that `√R (M_R - m)` converges in distribution to the normal law
-with mean `0` and variance `σ²`, and the sample variance is consistent. By Slutsky's lemma the pair
-`(√R (M_R - m), s²_R)` converges in distribution to `(Y, σ²)` with `Y` normal of variance `σ²`.
-For `σ² > 0` this gives the asymptotic normality of the studentized mean `√R (M_R - m) / s_R` and
-the asymptotic coverage of the confidence interval `|M_R - m| ≤ q s_R / √R`.
+The central limit theorem says that $`\sqrt{R} (M_R - m)` converges in distribution to the normal
+law with mean $`0` and variance $`\sigma^2`, and the sample variance is consistent. By Slutsky's
+lemma the pair $`(\sqrt{R} (M_R - m), s^2_R)` converges in distribution to $`(Y, \sigma^2)` with
+$`Y` normal of variance $`\sigma^2`. For $`\sigma^2 > 0` this gives the asymptotic normality of the
+studentized mean $`\sqrt{R} (M_R - m) / s_R` and the asymptotic coverage of the confidence interval
+$`|M_R - m| \le q s_R / \sqrt{R}`.
 
 ## Main statements
 
-* `TauCeti.tendstoInDistribution_sqrt_mul_finiteMean_sub`: the central limit theorem for the
-  sample mean, `√R (M_R - m) → N(0, σ²)` in distribution.
-* `TauCeti.tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance`: the joint
-  convergence in distribution of `(√R (M_R - m), s²_R)` to `(Y, σ²)`.
-* `TauCeti.tendstoInDistribution_studentizedMean`: for `σ² > 0` the studentized mean
-  `√R (M_R - m) / s_R` converges in distribution to the standard normal law.
-* `TauCeti.tendsto_measure_studentizedInterval`: for `σ² > 0` and every real `q`, the probability
-  of `|M_R - m| ≤ q s_R / √R` tends to the standard normal mass of `[-q, q]`.
+* {forward}`TauCeti.tendstoInDistribution_sqrt_mul_finiteMean_sub`: the central limit theorem for
+  the sample mean, $`\sqrt{R} (M_R - m) \to N(0, \sigma^2)` in distribution.
+* {forward}`TauCeti.tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance`: the joint
+  convergence in distribution of $`(\sqrt{R} (M_R - m), s^2_R)` to $`(Y, \sigma^2)`.
+* {forward}`TauCeti.tendstoInDistribution_studentizedMean`: for $`\sigma^2 > 0` the studentized mean
+  $`\sqrt{R} (M_R - m) / s_R` converges in distribution to the standard normal law.
+* {forward}`TauCeti.tendsto_measure_studentizedInterval`: for $`\sigma^2 > 0` and every real $`q`,
+  the probability of $`|M_R - m| \le q s_R / \sqrt{R}` tends to the standard normal mass of
+  $`[-q, q]`.
 
 ## References
 
-* R. E. Caflisch, Monte Carlo and quasi-Monte Carlo methods, *Acta Numerica* 7 (1998),
+* R. E. Caflisch, Monte Carlo and quasi-Monte Carlo methods, _Acta Numerica_ 7 (1998),
   Theorem 2.1 and (2.9)–(2.11), p. 5.
-* S. Asmussen and P. W. Glynn, *Stochastic Simulation: Algorithms and Analysis*, Springer, 2007,
+* S. Asmussen and P. W. Glynn, _Stochastic Simulation: Algorithms and Analysis_, Springer, 2007,
   §III.1, (1.1)–(1.2), p. 68, (1.4), p. 69, and Remark 1.1, p. 70.
 
-The coverage proof is adapted from `NASC/MonteCarlo/Sampling.lean`
-(`sampleVariance_tendsto_and_coverage` and its helpers `tendstoInDistribution_sampleMean` and
-`tendsto_sampleMean_coverage_of_distribution`) of B. Braams, `lean-NASC`,
-<https://github.com/bjbraams/lean-NASC>.
+The coverage proof is adapted from the file NASC/MonteCarlo/Sampling.lean
+(the source's theorem on sample-variance convergence and coverage, and its helper lemmas on
+convergence in distribution of the sample mean and on coverage from that convergence) of B. Braams,
+[lean-NASC](https://github.com/bjbraams/lean-NASC), {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -57,12 +63,12 @@ namespace TauCeti
 variable {Ω Ω' : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'}
   {μ : Measure Ω} {μ' : Measure Ω'}
 
-/-- **The central limit theorem for the sample mean.** For an independent, identically
-distributed, square-integrable sequence `Z` of real random variables with mean `m`, and `Y` normal
-with mean `0` and the variance of `Z 0`, the scaled errors `√R (M_R - m)` of the sample means
-`M_R` of the first `R` terms converge in distribution to `Y`. This is Mathlib's
-`ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub` in the notation of
-`TauCeti.finiteMean`. -/
+/-- *The central limit theorem for the sample mean.* For an independent, identically distributed,
+square-integrable sequence {lean}`Z` of real random variables with mean $`m`, and {lean}`Y` normal
+with mean $`0` and the variance of {lean}`Z 0`, the scaled errors $`\sqrt{R} (M_R - m)` of the
+sample means $`M_R` of the first $`R` terms converge in distribution to {lean}`Y`. This is Mathlib's
+{name}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub` in the notation of
+{name}`TauCeti.finiteMean`. -/
 theorem tendstoInDistribution_sqrt_mul_finiteMean_sub [IsProbabilityMeasure μ]
     [IsProbabilityMeasure μ'] {Y : Ω' → ℝ} {Z : ℕ → Ω → ℝ}
     (hY : HasLaw Y (gaussianReal 0 Var[Z 0; μ].toNNReal) μ') (hZ : MemLp (Z 0) 2 μ)
@@ -82,11 +88,11 @@ theorem tendstoInDistribution_sqrt_mul_finiteMean_sub [IsProbabilityMeasure μ]
   field_simp
   rw [Real.sq_sqrt hR'.le]
 
-/-- **Joint convergence of the sample mean and the sample variance.** For an independent,
-identically distributed, square-integrable sequence `Z` of real random variables with mean `m` and
-variance `v`, and `Y` normal with mean `0` and variance `v`, the pairs `(√R (M_R - m), s²_R)` of
-the scaled error of the sample mean `M_R` and the sample variance `s²_R` of the first `R` terms
-converge in distribution to `(Y, v)`. -/
+/-- *Joint convergence of the sample mean and the sample variance.* For an independent, identically
+distributed, square-integrable sequence {lean}`Z` of real random variables with mean $`m` and
+variance $`v`, and {lean}`Y` normal with mean $`0` and variance $`v`, the pairs
+$`(\sqrt{R} (M_R - m), s^2_R)` of the scaled error of the sample mean $`M_R` and the sample variance
+$`s^2_R` of the first $`R` terms converge in distribution to $`(Y, v)`. -/
 theorem tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance
     [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] {Y : Ω' → ℝ} {Z : ℕ → Ω → ℝ}
     (hY : HasLaw Y (gaussianReal 0 Var[Z 0; μ].toNNReal) μ') (hZ : MemLp (Z 0) 2 μ)
@@ -103,10 +109,11 @@ theorem tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance
       (fun R ↦ (hSm R).aestronglyMeasurable)
       (tendsto_sampleVariance_ae Z hZ (fun _ _ h ↦ hind.indepFun h) hident)) hSm
 
-/-- **Joint convergence with a standard normal limit variable.** For an independent, identically
-distributed sequence `Z` with positive variance `v`, and a standard normal variable `Y`, the pairs
-`(√R (M_R - m), s²_R)` converge in distribution to `(√v * Y, v)`. Positive variance supplies
-square integrability, so no separate moment hypothesis is needed. -/
+/-- *Joint convergence with a standard normal limit variable.* For an independent, identically
+distributed sequence {lean}`Z` with positive variance $`v`, and a standard normal variable
+{lean}`Y`, the pairs $`(\sqrt{R} (M_R - m), s^2_R)` converge in distribution to
+$`(\sqrt{v} \cdot Y, v)`. Positive variance supplies square integrability, so no separate moment
+hypothesis is needed. -/
 theorem tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance_of_variance_pos
     [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] {Y : Ω' → ℝ}
     (hY : HasLaw Y (gaussianReal 0 1) μ') (Z : ℕ → Ω → ℝ) (hind : iIndepFun Z μ)
@@ -122,11 +129,11 @@ theorem tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance_of_v
   exact tendstoInDistribution_prodMk_sqrt_mul_finiteMean_sub_sampleVariance
     (HasLaw.comp ⟨by fun_prop, gaussianReal_zero_one_map_const_mul _ hc⟩ hY) hZ hind hident
 
-/-- **Asymptotic normality of the studentized mean.** For an independent, identically distributed
-sequence `Z` of real random variables with mean `m` and positive variance, the studentized means
-`√R (M_R - m) / s_R` of the first `R` terms, with `M_R` the sample mean and `s²_R` the sample
-variance, converge in distribution to a standard normal variable `Y`. Where `s_R = 0` the
-studentized mean is `0`. -/
+/-- *Asymptotic normality of the studentized mean.* For an independent, identically distributed
+sequence {lean}`Z` of real random variables with mean $`m` and positive variance, the studentized
+means $`\sqrt{R} (M_R - m) / s_R` of the first $`R` terms, with $`M_R` the sample mean and $`s^2_R`
+the sample variance, converge in distribution to a standard normal variable {lean}`Y`. Where
+$`s_R = 0` the studentized mean is $`0`. -/
 theorem tendstoInDistribution_studentizedMean [IsProbabilityMeasure μ] [IsProbabilityMeasure μ']
     {Y : Ω' → ℝ} (hY : HasLaw Y (gaussianReal 0 1) μ') (Z : ℕ → Ω → ℝ) (hind : iIndepFun Z μ)
     (hident : ∀ i, IdentDistrib (Z i) (Z 0) μ μ) (hσ : 0 < Var[Z 0; μ]) :
@@ -152,11 +159,11 @@ theorem tendstoInDistribution_studentizedMean [IsProbabilityMeasure μ] [IsProba
     hcont).congr (T := Y) (fun _ ↦ .rfl) (.of_forall fun ω' ↦ ?_)
   simp [hs]
 
-/-- **Asymptotic coverage of the studentized confidence interval.** For an independent,
-identically distributed sequence `Z` of real random variables with mean `m` and positive variance,
-and every real `q`, the probability that `|M_R - m| ≤ q s_R / √R`, with `M_R` the sample mean and
-`s²_R` the sample variance of the first `R` terms, tends to the standard normal mass of `[-q, q]`.
-For `q < 0` the limit is `0`. -/
+/-- *Asymptotic coverage of the studentized confidence interval.* For an independent, identically
+distributed sequence {lean}`Z` of real random variables with mean $`m` and positive variance, and
+every real {lean}`q`, the probability that $`|M_R - m| \le q s_R / \sqrt{R}`, with $`M_R` the sample
+mean and $`s^2_R` the sample variance of the first $`R` terms, tends to the standard normal mass of
+$`[-q, q]`. For $`q < 0` the limit is $`0`. -/
 theorem tendsto_measure_studentizedInterval (Z : ℕ → Ω → ℝ) (hind : iIndepFun Z μ)
     (hident : ∀ i, IdentDistrib (Z i) (Z 0) μ μ) (hσ : 0 < Var[Z 0; μ]) (q : ℝ) :
     Tendsto (fun R : ℕ ↦ μ {ω | |finiteMean ℝ (fun r : Fin R ↦ Z r ω) - μ[Z 0]| ≤

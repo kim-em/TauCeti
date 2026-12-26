@@ -13,50 +13,57 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence.Smul
 import TauCeti.MeasureTheory.Function.Lp.EuclideanComp
 import TauCeti.MeasureTheory.Function.Lp.FiniteFamily
 import TauCeti.MeasureTheory.Function.Lp.PiLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain rule for the Malliavin derivative
 
-Let `W : H → Ω → ℝ` be an isonormal Gaussian process. For `F₁, …, Fₘ` in the Sobolev space
-`𝔻^{1,2}` and `φ : ℝᵐ → ℝ` of class `C¹` with bounded derivative, the random variable
-`φ(F) = φ(F₁, …, Fₘ)` lies in `𝔻^{1,2}`, and its Malliavin derivative is
-`D φ(F) = ∑ᵢ ∂ᵢφ(F) DFᵢ`. This is the rule by which the derivative acts on nonlinear functionals.
-Combined with the duality between the derivative and the divergence `δ`, it gives the identities
-`E[F f(F)] = E[f′(F) ⟪DF, u⟫]` for test functions `f` when `F = δ(u)` is the divergence of `u`,
-which is how Stein's method meets the Malliavin calculus.
+Let $`W : H \to \Omega \to \mathbb{R}` be an isonormal Gaussian process. For $`F_1, \ldots, F_m` in
+the Sobolev space $`\mathbb{D}^{1,2}` and $`\varphi : \mathbb{R}^m \to \mathbb{R}` of class $`C^1`
+with bounded derivative, the random variable $`\varphi(F) = \varphi(F_1, \ldots, F_m)` lies in
+$`\mathbb{D}^{1,2}`, and its Malliavin derivative is
+$`D \varphi(F) = \sum_i \partial_i \varphi(F) \, DF_i`. This is the rule by which the derivative
+acts on nonlinear functionals. Combined with the duality between the derivative and the divergence
+$`\delta`, it gives the identities $`E[F f(F)] = E[f'(F) \langle DF, u \rangle]` for test functions
+$`f` when $`F = \delta(u)` is the divergence of $`u`, which is how Stein's method meets the
+Malliavin calculus.
 
 ## Main results
 
-* `TauCeti.mk_mem_malliavinGraph_comp`: the chain rule on the closed graph: if each `(Fᵢ, Dᵢ)` lies
-  in the graph of the Malliavin derivative, so does `(φ(F), ∑ᵢ ∂ᵢφ(F) Dᵢ)`.
-* `TauCeti.mem_sobolev12_comp` and `TauCeti.IsIsonormal.malliavinDeriv_comp`: the chain rule,
-  `φ(F) ∈ 𝔻^{1,2}` and `D φ(F) = ∑ᵢ ∂ᵢφ(F) DFᵢ`.
+* {forward}`TauCeti.mk_mem_malliavinGraph_comp`: the chain rule on the closed graph: if each
+  $`(F_i, D_i)` lies in the graph of the Malliavin derivative, so does
+  $`(\varphi(F), \sum_i \partial_i \varphi(F) \, D_i)`.
+* {forward}`TauCeti.mem_sobolev12_comp` and {forward}`TauCeti.IsIsonormal.malliavinDeriv_comp`: the
+  chain rule, $`\varphi(F) \in \mathbb{D}^{1,2}` and
+  $`D \varphi(F) = \sum_i \partial_i \varphi(F) \, DF_i`.
 
 ## Implementation notes
 
-The chain rule is proved in three closure steps. For smooth cylinder functionals `Fᵢ` and `φ` of
-temperate growth, `φ(F)` is again a smooth cylinder functional, once the `Fᵢ` are written in
-common coordinates, and the gradient formula is the classical chain rule
-(`TauCeti.mk_mem_smoothGraph_comp`); in particular the graph of the Malliavin derivative is the
-closure of the smooth graph (`TauCeti.coe_malliavinGraph`). The square integrability of `φ(F)` and
-of `∑ᵢ ∂ᵢφ(F) Dᵢ` is `TauCeti.memLp_comp_toLp_of_norm_fderiv_le` and
-`TauCeti.memLp_sum_fderiv_smul`. For general `Fᵢ` in
-`𝔻^{1,2}`, approximate each `(Fᵢ, DFᵢ)` by pairs of the smooth graph; along a subsequence the
-approximations of `F` converge almost everywhere, and since `φ` is Lipschitz with bounded
-continuous derivative, both components converge in `L²` by dominated convergence. Finally a `C¹`
-function `φ` with bounded derivative is the pointwise limit, with its derivative, of smooth
-compactly supported functions with uniformly bounded derivatives
-(`ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv`), and dominated convergence
+The chain rule is proved in three closure steps. For smooth cylinder functionals $`F_i` and
+$`\varphi` of temperate growth, $`\varphi(F)` is again a smooth cylinder functional, once the $`F_i`
+are written in common coordinates, and the gradient formula is the classical chain rule
+({name}`TauCeti.mk_mem_smoothGraph_comp`); in particular the graph of the Malliavin derivative is
+the closure of the smooth graph ({name}`TauCeti.coe_malliavinGraph`). The square integrability of
+$`\varphi(F)` and of $`\sum_i \partial_i \varphi(F) \, D_i` is
+{name}`TauCeti.memLp_comp_toLp_of_norm_fderiv_le` and {name}`TauCeti.memLp_sum_fderiv_smul`. For
+general $`F_i` in $`\mathbb{D}^{1,2}`, approximate each $`(F_i, DF_i)` by pairs of the smooth graph;
+along a subsequence the approximations of $`F` converge almost everywhere, and since $`\varphi` is
+Lipschitz with bounded continuous derivative, both components converge in $`L^2` by dominated
+convergence. Finally a $`C^1` function $`\varphi` with bounded derivative is the pointwise limit,
+with its derivative, of smooth compactly supported functions with uniformly bounded derivatives
+({name}`ContDiff.exists_seq_contDiff_hasCompactSupport_tendsto_fderiv`), and dominated convergence
 passes to the limit once more. The graph statements need only a finite measure; the derivative is
-read off the graph through closability, which needs the isonormal process and a complete `H`.
+read off the graph through closability, which needs the isonormal process and a complete $`H`.
 
 ## References
 
-* D. Nualart, *The Malliavin Calculus and Related Topics*, 2nd ed., Springer, 2006,
+* D. Nualart, _The Malliavin Calculus and Related Topics_, 2nd ed., Springer, 2006,
   Proposition 1.2.3, p. 28.
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge University
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge University
   Press, 2012, Proposition 2.3.7, p. 31.
-* D. Nualart and E. Nualart, *Introduction to Malliavin Calculus*, Cambridge University Press,
+* D. Nualart and E. Nualart, _Introduction to Malliavin Calculus_, Cambridge University Press,
   2018, Proposition 3.3.2, p. 54.
 -/
 
@@ -76,9 +83,9 @@ section Limits
 
 variable {m : ℕ}
 
-/-- The coordinates `∑ᵢ M n (eᵢ) • D n i` of bounded random linear forms `M n` that converge almost
-everywhere, against `D n i → D₀ i` in `L²`, converge in `L²`: the case of
-`TauCeti.tendsto_eLpNorm_sum_smul_sub_smul_of_ae_tendsto` met in the chain rule. -/
+/-- The coordinates $`\sum_i M(n)(e_i) \cdot D(n, i)` of bounded random linear forms $`M(n)` that
+converge almost everywhere, against $`D n i \to D_0 i` in $`L^2`, converge in $`L^2`: the case of
+{name}`TauCeti.tendsto_eLpNorm_sum_smul_sub_smul_of_ae_tendsto` met in the chain rule. -/
 private theorem tendsto_eLpNorm_sum_apply_single_smul_sub
     {M : ℕ → Ω → EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ} {M₀ : Ω → EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ}
     (hM : ∀ n, AEStronglyMeasurable (M n) P) {C : ℝ} (hMC : ∀ n ω, ‖M n ω‖ ≤ C)
@@ -129,9 +136,9 @@ private theorem exists_seq_mem_smoothGraph_tendsto_ae {x : Fin m → Lp ℝ 2 P 
   exact Finset.single_le_sum (f := fun j ↦ ‖(y j (ns k)).1 ω - (x j).1 ω‖)
     (fun j _ ↦ norm_nonneg _) (Finset.mem_univ i)
 
-/-- The chain rule on the graph of the Malliavin derivative for a smooth `φ` of temperate growth
-with bounded derivative: approximate each `x i` by pairs in the smooth graph and pass to an almost
-everywhere convergent subsequence. -/
+/-- The chain rule on the graph of the Malliavin derivative for a smooth {lean}`φ` of temperate
+growth with bounded derivative: approximate each $`x(i)` by pairs in the smooth graph and pass to an
+almost everywhere convergent subsequence. -/
 private theorem mk_mem_malliavinGraph_comp_of_hasTemperateGrowth [IsFiniteMeasure P]
     {x : Fin m → Lp ℝ 2 P × Lp H 2 P} (hx : ∀ i, x i ∈ malliavinGraph W P)
     {φ : EuclideanSpace ℝ (Fin m) → ℝ} (hφ : φ.HasTemperateGrowth) {C : ℝ}
@@ -178,9 +185,10 @@ private theorem mk_mem_malliavinGraph_comp_of_hasTemperateGrowth [IsFiniteMeasur
       exact ((hφ1.continuous_fderiv one_ne_zero).tendsto _).comp hω
     · exact .of_forall fun k ↦ eLpNorm_congr_ae (((MemLp.coeFn_toLp _).sub hD).symm)
 
-/-- **The chain rule on the graph of the Malliavin derivative.** On a finite measure space, let
-`(Fᵢ, Dᵢ)`, `i < m`, lie in the graph of the Malliavin derivative and let `φ : ℝᵐ → ℝ` be `C¹` with
-bounded derivative. Then `(φ(F), ∑ᵢ ∂ᵢφ(F) Dᵢ)` lies in the graph. -/
+/-- *The chain rule on the graph of the Malliavin derivative.* On a finite measure space, let
+$`(F_i, D_i)`, $`i < m`, lie in the graph of the Malliavin derivative and let
+$`\varphi : \mathbb{R}^m \to \mathbb{R}` be $`C^1` with bounded derivative. Then
+$`(\varphi(F), \sum_i \partial_i \varphi(F) \, D_i)` lies in the graph. -/
 theorem mk_mem_malliavinGraph_comp [IsFiniteMeasure P] {x : Fin m → Lp ℝ 2 P × Lp H 2 P}
     (hx : ∀ i, x i ∈ malliavinGraph W P) {φ : EuclideanSpace ℝ (Fin m) → ℝ}
     (hφ : ContDiff ℝ 1 φ) {C : ℝ} (hC : ∀ v, ‖fderiv ℝ φ v‖ ≤ C) {G : Lp ℝ 2 P}
@@ -234,8 +242,9 @@ end Limits
 
 variable {m : ℕ}
 
-/-- **The chain rule, membership.** On a finite measure space, for `F₁, …, Fₘ ∈ 𝔻^{1,2}` and
-`φ : ℝᵐ → ℝ` of class `C¹` with bounded derivative, `φ(F₁, …, Fₘ) ∈ 𝔻^{1,2}`. -/
+/-- *The chain rule, membership.* On a finite measure space, for
+$`F_1, \ldots, F_m \in \mathbb{D}^{1,2}` and $`\varphi : \mathbb{R}^m \to \mathbb{R}` of class
+$`C^1` with bounded derivative, $`\varphi(F_1, \ldots, F_m) \in \mathbb{D}^{1,2}`. -/
 theorem mem_sobolev12_comp [IsFiniteMeasure P] {F : Fin m → Lp ℝ 2 P}
     (hF : ∀ i, F i ∈ sobolev12 W P) {φ : EuclideanSpace ℝ (Fin m) → ℝ} (hφ : ContDiff ℝ 1 φ)
     {C : ℝ} (hC : ∀ v, ‖fderiv ℝ φ v‖ ≤ C) {G : Lp ℝ 2 P}
@@ -246,9 +255,10 @@ theorem mem_sobolev12_comp [IsFiniteMeasure P] {F : Fin m → Lp ℝ 2 P}
     (memLp_sum_fderiv_smul (fun i ↦ Lp.aestronglyMeasurable (F i))
       (fun i ↦ Lp.memLp (malliavinDeriv W P (F i))) hC (p := 2)).coeFn_toLp⟩
 
-/-- **The chain rule for the Malliavin derivative.** For an isonormal process on a complete `H`,
-`F₁, …, Fₘ ∈ 𝔻^{1,2}` and `φ : ℝᵐ → ℝ` of class `C¹` with bounded derivative,
-`D φ(F₁, …, Fₘ) = ∑ᵢ ∂ᵢφ(F₁, …, Fₘ) DFᵢ`. -/
+/-- *The chain rule for the Malliavin derivative.* For an isonormal process on a complete {lean}`H`,
+$`F_1, \ldots, F_m \in \mathbb{D}^{1,2}` and $`\varphi : \mathbb{R}^m \to \mathbb{R}` of class
+$`C^1` with bounded derivative,
+$`D \varphi(F_1, \ldots, F_m) = \sum_i \partial_i \varphi(F_1, \ldots, F_m) \, DF_i`. -/
 theorem IsIsonormal.malliavinDeriv_comp [CompleteSpace H] (hW : IsIsonormal W P)
     {F : Fin m → Lp ℝ 2 P} (hF : ∀ i, F i ∈ sobolev12 W P) {φ : EuclideanSpace ℝ (Fin m) → ℝ}
     (hφ : ContDiff ℝ 1 φ) {C : ℝ} (hC : ∀ v, ‖fderiv ℝ φ v‖ ≤ C) {G : Lp ℝ 2 P}

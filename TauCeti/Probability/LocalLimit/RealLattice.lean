@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Probability.LocalLimit.Lattice
 import Mathlib.MeasureTheory.Function.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice local limit theorem for real lattice laws of any span
 
-Let `X 0, X 1, …` be independent identically distributed real random variables whose common law
-is carried by a coset `b + hℤ` with `h > 0`, and by no coset `b' + h'ℤ` with `h' > h`: `h` is the
-maximal span of the law. Gnedenko's local limit theorem in this setting says that, uniformly in
-the integer `k`,
+Let $`X 0, X 1, \ldots` be independent identically distributed real random variables whose common
+law is carried by a coset $`b + h\mathbb{Z}` with $`h > 0`, and by no coset $`b' + h'\mathbb{Z}`
+with $`h' > h`: $`h` is the maximal span of the law. Gnedenko's local limit theorem in this setting
+says that, uniformly in the integer $`k`,
 
-`(√n / h) · P(Sₙ = n b + h k) - (2πσ²)^(-1/2) exp (-(n b + h k - n m)² / (2 n σ²)) → 0`,
+$`(\sqrt{n} / h) \cdot P(S_n = n b + h k) - (2\pi\sigma^2)^{-1/2} \exp(-(n b + h k - n m)^2 / (2 n \sigma^2)) \to 0`,
 
-where `Sₙ = X 0 + ⋯ + X (n - 1)`, `m` is the mean and `σ²` the variance of `X 0`. The points
-`n b + h k` are exactly the values that `Sₙ` can take, and `h / √n` is the spacing of the lattice
-`(n b + hℤ) / √n` on which the normalized sum `Sₙ / √n` lives. No moment is assumed: when `X 0`
-is not square integrable, its variance is `0` by the convention of `variance`, the normal term
-vanishes, and the theorem says that `(√n / h) · P(Sₙ = n b + h k) → 0` uniformly in `k`.
+where $`S_n = X 0 + \cdots + X (n - 1)`, $`m` is the mean and $`\sigma^2` the variance of $`X 0`.
+The points $`n b + h k` are exactly the values that $`S_n` can take, and $`h / \sqrt{n}` is the
+spacing of the lattice $`(n b + h\mathbb{Z}) / \sqrt{n}` on which the normalized sum
+$`S_n / \sqrt{n}` lives. No moment is assumed: when $`X 0` is not square integrable, its variance is
+$`0` by the convention of {name}`ProbabilityTheory.variance`, the normal term vanishes, and the
+theorem says that $`(\sqrt{n} / h) \cdot P(S_n = n b + h k) \to 0` uniformly in $`k`.
 
-The theorem is reduced to the integer case (`TauCeti.Probability.localLimit_lattice`) by
-the affine change of variable `Y = (X - b) / h`. Almost surely `Y` is an integer, namely
-`⌊(X - b) / h⌋`, and its law has maximal span one, because a coset `c + dℤ` with `d ≥ 2` carrying
-it would make `b + h c + h dℤ` carry the law of `X`, with `h d > h`
-(`MeasureTheory.Measure.hasMaximalSpanOne_map_floor_sub_div`). The local probabilities of the two
-partial sums agree, the mean and variance of `Y` are `(m - b) / h` and `σ² / h²`, and the normal
-densities rescale accordingly, so the absolute errors of the two local approximations differ by
-the factor `h⁻¹` at every `n` and `k`
-(`TauCeti.Probability.abs_sqrt_div_mul_measureReal_sum_sub_gaussianPDFReal_eq`). This identity
-holds whatever the moments of `X 0` are: without a finite second moment both variances are `0`
-and both normal terms vanish.
+The theorem is reduced to the integer case ({name}`TauCeti.Probability.localLimit_lattice`) by the
+affine change of variable $`Y = (X - b) / h`. Almost surely $`Y` is an integer, namely
+$`\lfloor(X - b) / h\rfloor`, and its law has maximal span one, because a coset $`c + d\mathbb{Z}`
+with $`d \ge 2` carrying it would make $`b + h c + h d\mathbb{Z}` carry the law of $`X`, with
+$`h d > h` ({forward}`MeasureTheory.Measure.hasMaximalSpanOne_map_floor_sub_div`). The local
+probabilities of the two partial sums agree, the mean and variance of $`Y` are $`(m - b) / h` and
+$`\sigma^2 / h^2`, and the normal densities rescale accordingly, so the absolute errors of the two
+local approximations differ by the factor $`h^{-1}` at every $`n` and $`k`
+({forward}`TauCeti.Probability.abs_sqrt_div_mul_measureReal_sum_sub_gaussianPDFReal_eq`). This
+identity holds whatever the moments of $`X 0` are: without a finite second moment both variances are
+$`0` and both normal terms vanish.
 
 ## Main results
 
-* `MeasureTheory.Measure.pos_of_measure_setOf_not_exists_eq_add_mul_eq_zero`: a law on `ℝ`
-  carried by `b + hℤ` and by no `b' + h'ℤ` with `h' > h` has `h > 0`.
-* `MeasureTheory.Measure.hasMaximalSpanOne_map_floor_sub_div`: a law on `ℝ` with maximal span
-  `h` on the coset `b + hℤ` is sent by `x ↦ ⌊(x - b) / h⌋` to an integer law of maximal span one.
-* `TauCeti.Probability.abs_sqrt_div_mul_measureReal_sum_sub_gaussianPDFReal_eq`: if
-  `X i = b + h Y i` almost surely for integer variables `Y i`, the absolute error of the local
-  approximation for `X` at `n b + h k` is `h⁻¹` times that for `Y` at `k`.
-* `TauCeti.Probability.localLimit_lattice_real`: the lattice local limit theorem for real
-  lattice laws of maximal span `h`, with no moment hypothesis; when the second moment is
-  infinite, `(√n / h) · P(Sₙ = n b + h k) → 0` uniformly in `k`.
+* {forward}`MeasureTheory.Measure.pos_of_measure_setOf_not_exists_eq_add_mul_eq_zero`: a law on
+  $`\mathbb{R}` carried by $`b + h\mathbb{Z}` and by no $`b' + h'\mathbb{Z}` with $`h' > h` has
+  $`h > 0`.
+* {forward}`MeasureTheory.Measure.hasMaximalSpanOne_map_floor_sub_div`: a law on $`\mathbb{R}` with
+  maximal span $`h` on the coset $`b + h\mathbb{Z}` is sent by
+  $`x \mapsto \lfloor(x - b) / h\rfloor` to an integer law of maximal span one.
+* {forward}`TauCeti.Probability.abs_sqrt_div_mul_measureReal_sum_sub_gaussianPDFReal_eq`: if
+  $`X i = b + h Y i` almost surely for integer variables $`Y i`, the absolute error of the local
+  approximation for $`X` at $`n b + h k` is $`h^{-1}` times that for $`Y` at $`k`.
+* {forward}`TauCeti.Probability.localLimit_lattice_real`: the lattice local limit theorem for real
+  lattice laws of maximal span $`h`, with no moment hypothesis; when the second moment is
+  infinite, $`(\sqrt{n} / h) \cdot P(S_n = n b + h k) \to 0` uniformly in $`k`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, the definitions of a lattice law
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, the definitions of a lattice law
   and its span before Example 3.5.1 (p. 161) and Theorem 3.5.3 (p. 162).
 * B. V. Gnedenko and A. N. Kolmogorov, *Limit Distributions for Sums of Independent Random
   Variables*, 1954.
@@ -66,8 +72,9 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℝ} {b h : ℝ}
 
-/-- A measure carried by `b + hℤ` and by no `b' + h'ℤ` with `h' > h` has `h > 0`: for `h < 0` the
-coset `b + (-h)ℤ` is the same as `b + hℤ`, and for `h = 0` the coset `b + ℤ` contains `b`. -/
+/-- A measure carried by $`b + h\mathbb{Z}` and by no $`b' + h'\mathbb{Z}` with $`h' > h` has
+$`h > 0`: for $`h < 0` the coset $`b + (-h)\mathbb{Z}` is the same as $`b + h\mathbb{Z}`, and for
+$`h = 0` the coset $`b + \mathbb{Z}` contains {lean}`b`. -/
 theorem pos_of_measure_setOf_not_exists_eq_add_mul_eq_zero
     (hcarrier : μ {x | ¬ ∃ j : ℤ, x = b + h * j} = 0)
     (hspan : ∀ b' h' : ℝ, h < h' → μ {x | ¬ ∃ j : ℤ, x = b' + h' * j} ≠ 0) : 0 < h := by
@@ -80,8 +87,9 @@ theorem pos_of_measure_setOf_not_exists_eq_add_mul_eq_zero
     rintro x hx ⟨j, rfl⟩
     exact hx ⟨0, by simp⟩
 
-/-- A law on `ℝ` carried by the coset `b + hℤ` and by no coset `b' + h'ℤ` with `h' > h` (which
-forces `h > 0`) is sent by `x ↦ ⌊(x - b) / h⌋` to an integer law of maximal span one. -/
+/-- A law on $`\mathbb{R}` carried by the coset $`b + h\mathbb{Z}` and by no coset
+$`b' + h'\mathbb{Z}` with $`h' > h` (which forces $`h > 0`) is sent by
+$`x \mapsto \lfloor(x - b) / h\rfloor` to an integer law of maximal span one. -/
 theorem hasMaximalSpanOne_map_floor_sub_div
     (hcarrier : μ {x | ¬ ∃ j : ℤ, x = b + h * j} = 0)
     (hspan : ∀ b' h' : ℝ, h < h' → μ {x | ¬ ∃ j : ℤ, x = b' + h' * j} ≠ 0) :
@@ -107,8 +115,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- If `X i = b + h Y i` almost surely with `h ≠ 0`, the partial sum of the `X i` equals
-`n b + h k` exactly when the partial sum of the `Y i` equals `k`, up to a null set. -/
+/-- If $`X i = b + h Y i` almost surely with $`h \ne 0`, the partial sum of the $`X i` equals
+$`n b + h k` exactly when the partial sum of the $`Y i` equals {lean}`k`, up to a null set. -/
 private theorem measureReal_sum_eq_add_mul_eq {X : ℕ → Ω → ℝ} {Y : ℕ → Ω → ℤ} {b h : ℝ}
     (hh : h ≠ 0) (hXY : ∀ i, X i =ᵐ[P] fun ω ↦ b + h * Y i ω) (n : ℕ) (k : ℤ) :
     P.real {ω | ∑ i ∈ Finset.range n, X i ω = n * b + h * k} =
@@ -120,13 +128,15 @@ private theorem measureReal_sum_eq_add_mul_eq {X : ℕ → Ω → ℝ} {Y : ℕ 
     simp [hω, Finset.sum_add_distrib, Finset.mul_sum]
   simp only [hsum, add_right_inj, mul_right_inj' hh, Int.cast_inj]
 
-/-- **The affine change of variable in the lattice local limit theorem.** Let `Y i` be integer
-random variables and `X i = b + h Y i` almost surely, with `h ≥ 0`. Then for every `n` and every
-integer `k`, the absolute value of the error
-`(√n / h) · P(Sₙ = n b + h k) - n_{σ²}((n b + h k - n m) / √n)` of the local approximation for
-the `X i`, with `m` and `σ²` the mean and variance of `X 0`, is `h⁻¹` times the absolute value of
-the error `√n · P(Tₙ = k) - n_{τ²}((k - n m') / √n)` for the `Y i`, with `Tₙ` the partial
-sums of the `Y i` and `m'`, `τ²` the mean and variance of `Y 0`. No moment is assumed. -/
+/-- *The affine change of variable in the lattice local limit theorem.* Let $`Y i` be integer random
+variables and $`X i = b + h Y i` almost surely, with $`h \ge 0`. Then for every {lean}`n` and every
+integer {lean}`k`, the absolute value of the error
+$`(\sqrt{n} / h) \cdot P(S_n = n b + h k) - n_{\sigma^2}((n b + h k - n m) / \sqrt{n})` of the local
+approximation for the $`X i`, with $`m` and $`\sigma^2` the mean and variance of {lean}`X 0`, is
+$`h^{-1}` times the absolute value of the error
+$`\sqrt{n} \cdot P(T_n = k) - n_{\tau^2}((k - n m') / \sqrt{n})` for the $`Y i`, with $`T_n` the
+partial sums of the $`Y i` and $`m'`, $`\tau^2` the mean and variance of {lean}`Y 0`. No moment is
+assumed. -/
 theorem abs_sqrt_div_mul_measureReal_sum_sub_gaussianPDFReal_eq [IsProbabilityMeasure P]
     {X : ℕ → Ω → ℝ} {Y : ℕ → Ω → ℤ} {b h : ℝ} (hh : 0 ≤ h) (hY : AEMeasurable (Y 0) P)
     (hXY : ∀ i, X i =ᵐ[P] fun ω ↦ b + h * Y i ω) (n : ℕ) (k : ℤ) :
@@ -164,15 +174,15 @@ theorem abs_sqrt_div_mul_measureReal_sum_sub_gaussianPDFReal_eq [IsProbabilityMe
   · rw [variance_of_not_memLp hY₀ hmem]
     simp [abs_mul, abs_of_pos hh]
 
-/-- **The lattice local limit theorem for real lattice laws.** Let `X 0, X 1, …` be independent,
-identically distributed and real, with the law of `X 0` carried by `b + hℤ` and by no `b' + h'ℤ`
-with `h' > h` (so `h > 0` is the maximal span), and let `m = P[X 0]` and `σ² = Var[X 0; P]`.
-Then, uniformly in `k : ℤ`,
-`(√n / h) · P(X 0 + ⋯ + X (n - 1) = n b + h k) - (2πσ²)^(-1/2) exp (-(n b + h k - n m)² / (2nσ²))`
-tends to `0`; the second term is the normal density with mean `0` and variance `σ²` at
-`(n b + h k - n m) / √n`. No moment is assumed: if `X 0` is not square integrable, then `σ² = 0`
-by the convention of `variance`, the normal term is the zero function, and the statement says
-that `(√n / h) · P(Sₙ = n b + h k) → 0` uniformly in `k`. -/
+/-- *The lattice local limit theorem for real lattice laws.* Let $`X 0, X 1, \ldots` be independent,
+identically distributed and real, with the law of {lean}`X 0` carried by $`b + h\mathbb{Z}` and by
+no $`b' + h'\mathbb{Z}` with $`h' > h` (so $`h > 0` is the maximal span), and let $`m` =
+{lean}`P[X 0]` and $`\sigma^2` = {lean}`Var[X 0; P]`. Then, uniformly in $`k : \mathbb{Z}`,
+$`(\sqrt{n} / h) \cdot P(X 0 + \cdots + X (n - 1) = n b + h k) - (2\pi\sigma^2)^{-1/2} \exp(-(n b + h k - n m)^2 / (2n\sigma^2))`
+tends to $`0`; the second term is the normal density with mean $`0` and variance $`\sigma^2` at
+$`(n b + h k - n m) / \sqrt{n}`. No moment is assumed: if {lean}`X 0` is not square integrable, then
+$`\sigma^2 = 0` by the convention of {name}`variance`, the normal term is the zero function, and the
+statement says that $`(\sqrt{n} / h) \cdot P(S_n = n b + h k) \to 0` uniformly in $`k`. -/
 theorem localLimit_lattice_real [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) (b h : ℝ)
     (hcarrier : P.map (X 0) {x : ℝ | ¬ ∃ j : ℤ, x = b + h * j} = 0)

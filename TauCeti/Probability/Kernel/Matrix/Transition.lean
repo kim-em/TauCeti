@@ -11,61 +11,80 @@ import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real transition matrices and the stationary matrix
 
-`Kernel.transitionMatrix κ` is the real matrix `P x y = κ x {y}` of a kernel on a finite state
-space, the real coercion of `Kernel.toMatrix`. It acts on real functions by
-`(P *ᵥ g) x = Σ_y P x y · g y`, the expectation of `g` after one step from `x`, and is the form in
-which linear algebra over `ℝ` (inverses, eigenvalues, the Poisson equation) applies to the chain.
+{forward_lean (ns := ProbabilityTheory)}`Kernel.transitionMatrix κ` is the real matrix
+$`P(x, y) = \kappa(x, \{y\})` of a kernel on a finite state space, the real coercion of
+{name (full := ProbabilityTheory.Kernel.toMatrix)}`Kernel.toMatrix`. It acts on real functions by
+$`(P g)(x) = \sum_y P(x, y) \cdot g(y)`, the expectation of $`g` after one step from $`x`, and is
+the form in which linear algebra over $`\mathbb{R}` (inverses, eigenvalues, the Poisson equation)
+applies to the chain.
 
-`Measure.stationaryMatrix π` is the matrix `Π` all of whose rows are the mass vector of `π`,
-`Π x y = π {y}`. It sends a function to the constant function `E_π g`, and for a Markov kernel
-with stationary probability `π` it is absorbed by `P` on both sides:
-`P Π = Π P = Π Π = Π`. Consequently `(P - Π) ^ t = P ^ t - Π` for `t ≥ 1`, the starting point of
-the fundamental matrix of a finite chain.
+{forward_lean (ns := MeasureTheory)}`Measure.stationaryMatrix π` is the matrix $`\Pi` all of whose
+rows are the mass vector of $`\pi`, $`\Pi(x, y) = \pi(\{y\})`. It sends a function to the
+constant function $`E_{\pi} g`, and for a Markov kernel with stationary probability $`\pi` it is
+absorbed by $`P` on both sides: $`P \Pi = \Pi P = \Pi \Pi = \Pi`. Consequently
+$`(P - \Pi)^t = P^t - \Pi` for $`t \ge 1`, the starting point of the fundamental matrix of a finite
+chain.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.transitionMatrix`: the real transition matrix, row-stochastic for a
-  Markov kernel (`transitionMatrix_mem_rowStochastic`), with `transitionMatrix_pow` turning kernel
-  powers into matrix powers.
-* `ProbabilityTheory.Kernel.transitionMatrix_mulVec`: `P *ᵥ g` is the one-step expectation of
-  `g`, the finite sum `∑ y, κ(x, y) g y` (`transitionMatrix_mulVec_apply`); for a Markov kernel
-  it fixes the constants (`transitionMatrix_mulVec_const`) and stays between the bounds of `g`
-  (`transitionMatrix_mulVec_apply_le_of_forall_le`,
-  `le_transitionMatrix_mulVec_apply_of_forall_le`); for any kernel it is monotone
-  (`transitionMatrix_mulVec_mono`). For a Markov kernel it also does not increase squares on
-  average (`transitionMatrix_mulVec_apply_sq_le`), with equality at `x` exactly when `g` is
-  constant on the states charged from `x` (`transitionMatrix_mulVec_apply_sq_eq_iff`).
-* `ProbabilityTheory.Kernel.sum_range_sub_eq_of_poisson`: a solution `g` of the Poisson equation
-  `g - P g = f - m` telescopes the centred sums of `f` along any sequence of states.
-* `ProbabilityTheory.Kernel.nonpos_of_forall_le_sum_measureReal_mul`: the maximum principle. A
-  function that is nonpositive on a set `A` reachable from every state and subharmonic off `A` is
-  nonpositive.
-* `ProbabilityTheory.Kernel.invariant_iff_vecMul_transitionMatrix`: stationarity of a finite
-  measure as the real row-vector identity `π ᵥ* P = π`. The forward implication
-  (`ProbabilityTheory.Kernel.Invariant.vecMul_transitionMatrix`) does not require a finite kernel;
-  consequently one step of the chain preserves `π`-integrals
-  (`ProbabilityTheory.Kernel.Invariant.integral_transitionMatrix_mulVec`).
-* `ProbabilityTheory.Kernel.Invariant.integral_eq_zero_of_mulVec_eq_smul`: a complex eigenfunction
-  of `P` for an eigenvalue other than `1` has mean zero under every finite stationary measure.
-* `ProbabilityTheory.Kernel.isReversible_iff_measureReal_mul_transitionMatrix`: detailed balance
-  as the real identities `π {x} · P x y = π {y} · P y x`, whose forward direction
-  (`ProbabilityTheory.Kernel.IsReversible.measureReal_mul_transitionMatrix`) needs no finiteness.
-* `MeasureTheory.Measure.stationaryMatrix`: the matrix with every row equal to `π`.
-  It annihilates exactly the functions of zero integral (`stationaryMatrix_mulVec_eq_zero_iff`).
-* `ProbabilityTheory.Kernel.transitionMatrix_sub_stationaryMatrix_pow`: `(P - Π) ^ t = P ^ t - Π`
-  for `t ≠ 0`.
-* `ProbabilityTheory.Kernel.transitionMatrix_pow_sub_stationaryMatrix_apply`,
-  `ProbabilityTheory.Kernel.transitionMatrix_pow_sub_stationaryMatrix_mulVec_apply`: the entries
-  of `P ^ t - Π` are `κ ^ t (x, {y}) - π {y}`, and `(P ^ t - Π) f` is a difference of means.
+* {forward}`ProbabilityTheory.Kernel.transitionMatrix`: the real transition matrix, row-stochastic
+  for a Markov kernel
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mem_rowStochastic)}`transitionMatrix_mem_rowStochastic`),
+  with {forward (full := ProbabilityTheory.Kernel.transitionMatrix_pow)}`transitionMatrix_pow`
+  turning kernel powers into matrix powers.
+* {forward}`ProbabilityTheory.Kernel.transitionMatrix_mulVec`: $`P g` is the one-step expectation of
+  $`g`, the finite sum $`\sum_y \kappa(x, y) g(y)`
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mulVec_apply)}`transitionMatrix_mulVec_apply`);
+  for a Markov kernel it fixes the constants
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mulVec_const)}`transitionMatrix_mulVec_const`)
+  and stays between the bounds of $`g`
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mulVec_apply_le_of_forall_le)}`transitionMatrix_mulVec_apply_le_of_forall_le`,
+  {forward (full := ProbabilityTheory.Kernel.le_transitionMatrix_mulVec_apply_of_forall_le)}`le_transitionMatrix_mulVec_apply_of_forall_le`);
+  for any kernel it is monotone
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mulVec_mono)}`transitionMatrix_mulVec_mono`).
+  For a Markov kernel it also does not increase squares on average
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mulVec_apply_sq_le)}`transitionMatrix_mulVec_apply_sq_le`),
+  with equality at $`x` exactly when $`g` is constant on the states charged from $`x`
+  ({forward (full := ProbabilityTheory.Kernel.transitionMatrix_mulVec_apply_sq_eq_iff)}`transitionMatrix_mulVec_apply_sq_eq_iff`).
+* {forward}`ProbabilityTheory.Kernel.sum_range_sub_eq_of_poisson`: a solution $`g` of the Poisson
+  equation $`g - P g = f - m` telescopes the centred sums of $`f` along any sequence of states.
+* {forward}`ProbabilityTheory.Kernel.nonpos_of_forall_le_sum_measureReal_mul`: the maximum
+  principle. A function that is nonpositive on a set $`A` reachable from every state and subharmonic
+  off $`A` is nonpositive.
+* {forward}`ProbabilityTheory.Kernel.invariant_iff_vecMul_transitionMatrix`: stationarity of a
+  finite measure as the real row-vector identity $`\pi P = \pi`. The forward implication
+  ({forward}`ProbabilityTheory.Kernel.Invariant.vecMul_transitionMatrix`) does not require a finite
+  kernel; consequently one step of the chain preserves $`\pi`-integrals
+  ({forward}`ProbabilityTheory.Kernel.Invariant.integral_transitionMatrix_mulVec`).
+* {forward}`ProbabilityTheory.Kernel.Invariant.integral_eq_zero_of_mulVec_eq_smul`: a complex
+  eigenfunction of $`P` for an eigenvalue other than $`1` has mean zero under every finite
+  stationary measure.
+* {forward}`ProbabilityTheory.Kernel.isReversible_iff_measureReal_mul_transitionMatrix`: detailed
+  balance as the real identities $`\pi(\{x\}) \cdot P(x, y) = \pi(\{y\}) \cdot P(y, x)`, whose
+  forward direction
+  ({forward}`ProbabilityTheory.Kernel.IsReversible.measureReal_mul_transitionMatrix`) needs no
+  finiteness.
+* {forward}`MeasureTheory.Measure.stationaryMatrix`: the matrix with every row equal to $`\pi`. It
+  annihilates exactly the functions of zero integral
+  ({forward (full := MeasureTheory.Measure.stationaryMatrix_mulVec_eq_zero_iff)}`stationaryMatrix_mulVec_eq_zero_iff`).
+* {forward}`ProbabilityTheory.Kernel.transitionMatrix_sub_stationaryMatrix_pow`:
+  $`(P - \Pi)^t = P^t - \Pi` for $`t \ne 0`.
+* {forward}`ProbabilityTheory.Kernel.transitionMatrix_pow_sub_stationaryMatrix_apply`,
+  {forward}`ProbabilityTheory.Kernel.transitionMatrix_pow_sub_stationaryMatrix_mulVec_apply`: the
+  entries of $`P^t - \Pi` are $`\kappa^t(x, \{y\}) - \pi(\{y\})`, and $`(P^t - \Pi) f` is a
+  difference of means.
 
 ## References
 
-* J. G. Kemeny and J. L. Snell, *Finite Markov Chains*, Van Nostrand, 1960, Chapter IV.
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 2,
+* J. G. Kemeny and J. L. Snell, _Finite Markov Chains_, Van Nostrand, 1960, Chapter IV.
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 2,
   Section 2.2.2.
 -/
 
@@ -80,12 +99,12 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- The real transition matrix `P x y = κ x {y}` of a kernel, the real coercion of
-`Kernel.toMatrix`. Infinite masses become zero, as for `Measure.real`. -/
+/-- The real transition matrix $`P(x, y) = \kappa(x, \{y\})` of a kernel, the real coercion of
+{name}`Kernel.toMatrix`. Infinite masses become zero, as for {name}`Measure.real`. -/
 def transitionMatrix (κ : Kernel S S) : Matrix S S ℝ :=
   κ.toMatrix.map (↑)
 
-/-- The real transition matrix is the entrywise real coercion of `Kernel.toMatrix`. -/
+/-- The real transition matrix is the entrywise real coercion of {name}`Kernel.toMatrix`. -/
 theorem transitionMatrix_def (κ : Kernel S S) : κ.transitionMatrix = κ.toMatrix.map (↑) := (rfl)
 
 /-- The entries of the real transition matrix are the real singleton masses of the kernel. -/
@@ -111,7 +130,7 @@ theorem transitionMatrix_mem_rowStochastic [DecidableEq S] (κ : Kernel S S) [Is
   refine ⟨fun x y => κ.transitionMatrix_nonneg x y, fun x => ?_⟩
   simpa [transitionMatrix] using congrArg ((↑) : ℝ≥0 → ℝ) (h.2 x)
 
-/-- The rows of the real transition matrix of a Markov kernel sum to `1`. -/
+/-- The rows of the real transition matrix of a Markov kernel sum to $`1`. -/
 theorem sum_transitionMatrix_apply (κ : Kernel S S) [IsMarkovKernel κ] (x : S) :
     ∑ y, κ.transitionMatrix x y = 1 := by
   classical
@@ -119,19 +138,19 @@ theorem sum_transitionMatrix_apply (κ : Kernel S S) [IsMarkovKernel κ] (x : S)
 
 omit [MeasurableSingletonClass S] in
 /-- One step of the real transition matrix as a finite sum:
-`(P *ᵥ g) x = ∑ y, κ(x, y) g y`. -/
+$`(P g)(x) = \sum_y \kappa(x, y) g(y)`. -/
 theorem transitionMatrix_mulVec_apply (κ : Kernel S S) (g : S → ℝ) (x : S) :
     (κ.transitionMatrix *ᵥ g) x = ∑ y, (κ x).real {y} * g y := by
   simp only [Matrix.mulVec, dotProduct, transitionMatrix_apply]
 
 /-- The real transition matrix of a finite kernel sends a function to its expectation after one
-step: `(P *ᵥ g) x = ∫ g ∂(κ x)`. -/
+step: $`(P g)(x) = \int g \, d(\kappa(x))`. -/
 theorem transitionMatrix_mulVec (κ : Kernel S S) [IsFiniteKernel κ] (g : S → ℝ) :
     κ.transitionMatrix *ᵥ g = fun x => ∫ y, g y ∂κ x := by
   funext x
   simp [Matrix.mulVec, dotProduct, integral_fintype Integrable.of_finite]
 
-/-- The real transition matrix of a Markov kernel fixes the constant functions: `P c = c`. -/
+/-- The real transition matrix of a Markov kernel fixes the constant functions: $`P c = c`. -/
 @[simp]
 theorem transitionMatrix_mulVec_const (κ : Kernel S S) [IsMarkovKernel κ] (c : ℝ) :
     κ.transitionMatrix *ᵥ (fun _ => c) = fun _ => c := by
@@ -139,7 +158,7 @@ theorem transitionMatrix_mulVec_const (κ : Kernel S S) [IsMarkovKernel κ] (c :
   simp [Matrix.mulVec, dotProduct, ← Finset.sum_mul]
 
 omit [MeasurableSingletonClass S] in
-/-- One step of any kernel is monotone: `g ≤ g'` implies `P g ≤ P g'`. -/
+/-- One step of any kernel is monotone: $`g \le g'` implies $`P g \le P g'`. -/
 theorem transitionMatrix_mulVec_mono (κ : Kernel S S) : Monotone (κ.transitionMatrix *ᵥ ·) :=
   fun _ _ h => Matrix.mulVec_mono (transitionMatrix_nonneg κ) h
 
@@ -160,8 +179,8 @@ theorem le_transitionMatrix_mulVec_apply_of_forall_le {κ : Kernel S S} [IsMarko
     (fun y => neg_le_neg (hm y)) x
   rwa [Matrix.mulVec_neg, Pi.neg_apply, neg_le_neg_iff] at h
 
-/-- **Jensen's inequality** for one step of a Markov kernel: the square of the one-step
-expectation of `g` is at most the one-step expectation of `g ^ 2`, `(P g x) ^ 2 ≤ P (g ^ 2) x`. -/
+/-- *Jensen's inequality* for one step of a Markov kernel: the square of the one-step expectation of
+{lean}`g` is at most the one-step expectation of $`g^2`, $`(P g x)^2 \le P (g^2) x`. -/
 theorem transitionMatrix_mulVec_apply_sq_le (κ : Kernel S S) [IsMarkovKernel κ] (g : S → ℝ)
     (x : S) : (κ.transitionMatrix *ᵥ g) x ^ 2 ≤ (κ.transitionMatrix *ᵥ fun y => g y ^ 2) x := by
   simpa only [Matrix.mulVec, dotProduct, smul_eq_mul] using
@@ -169,9 +188,9 @@ theorem transitionMatrix_mulVec_apply_sq_le (κ : Kernel S S) [IsMarkovKernel κ
       (fun y _ => transitionMatrix_nonneg κ x y) (sum_transitionMatrix_apply κ x)
       (fun y _ => Set.mem_univ (g y))
 
-/-- **The equality case of Jensen's inequality** for one step of a kernel whose row at `x` is a
-probability measure: `(P g x) ^ 2 = P (g ^ 2) x` exactly when `g` takes the value `P g x` at every
-state charged from `x`. -/
+/-- *The equality case of Jensen's inequality* for one step of a kernel whose row at {lean}`x` is a
+probability measure: $`(P g x)^2 = P (g^2) x` exactly when {lean}`g` takes the value $`(P g)(x)` at
+every state charged from {lean}`x`. -/
 theorem transitionMatrix_mulVec_apply_sq_eq_iff (κ : Kernel S S) (g : S → ℝ) (x : S)
     [IsProbabilityMeasure (κ x)] :
     (κ.transitionMatrix *ᵥ g) x ^ 2 = (κ.transitionMatrix *ᵥ fun y => g y ^ 2) x ↔
@@ -200,9 +219,9 @@ theorem apply_eq_of_transitionMatrix_mulVec_apply_eq_of_forall_le {κ : Kernel S
   linarith [(mul_eq_zero.mp hzero).resolve_left hpos.ne']
 
 omit [MeasurableSingletonClass S] in
-/-- **Telescoping by the Poisson equation.** If `g - P g = f - m` for a constant `m`, then along
-any sequence of states `x` the centred sum `∑_(j < n) (f (x j) - m)` is the sum of the increments
-`g (x (j + 1)) - (P g) (x j)` plus the boundary term `g (x 0) - g (x n)`. -/
+/-- *Telescoping by the Poisson equation.* If $`g - P g = f - m` for a constant {lean}`m`, then
+along any sequence of states {lean}`x` the centred sum $`\sum_{j < n} (f(x(j)) - m)` is the sum of
+the increments $`g(x(j + 1)) - (P g)(x(j))` plus the boundary term {lean}`g (x 0) - g (x n)`. -/
 theorem sum_range_sub_eq_of_poisson (κ : Kernel S S) {f g : S → ℝ} {m : ℝ}
     (hg : ∀ x, g x - (κ.transitionMatrix *ᵥ g) x = f x - m) (x : ℕ → S) (n : ℕ) :
     ∑ j ∈ Finset.range n, (f (x j) - m) =
@@ -234,9 +253,10 @@ theorem transitionMatrix_pow [DecidableEq S] (κ : Kernel S S) [IsFiniteKernel �
   simp only [transitionMatrix_def, toMatrix_pow]
   rw [← NNReal.coe_toRealHom, Matrix.map_pow]
 
-/-- **The maximum principle off a reachable set.** On a finite state space, let `A` be reachable
-from every state. A function `u : S → ℝ` that is nonpositive on `A` and subharmonic off `A`,
-`u x ≤ ∑ y, κ(x, y) u y` for every state `x ∉ A`, is nonpositive everywhere. -/
+/-- *The maximum principle off a reachable set.* On a finite state space, let {lean}`A` be reachable
+from every state. A function $`u : S \to \mathbb{R}` that is nonpositive on {lean}`A` and
+subharmonic off {lean}`A`, $`u(x) \le \sum_y \kappa(x, y) u(y)` for every state $`x \notin A`, is
+nonpositive everywhere. -/
 theorem nonpos_of_forall_le_sum_measureReal_mul {κ : Kernel S S} [IsMarkovKernel κ] {A : Set S}
     (hA : ∀ x, ∃ n : ℕ, 0 < (κ ^ n) x A) {u : S → ℝ} (hA0 : ∀ a ∈ A, u a ≤ 0)
     (hu : ∀ x ∉ A, u x ≤ ∑ y, (κ x).real {y} * u y) (x : S) : u x ≤ 0 := by
@@ -289,8 +309,8 @@ theorem Invariant.vecMul_transitionMatrix {κ : Kernel S S} {π : Measure S}
   simpa only [Matrix.vecMul, dotProduct, transitionMatrix_apply] using
     hπ.sum_measureReal_mul_measureReal y
 
-/-- A finite measure is invariant for a finite kernel exactly when its real mass row vector is
-fixed by the real transition matrix: `Σ_x π {x} · P x y = π {y}` for every `y`. -/
+/-- A finite measure is invariant for a finite kernel exactly when its real mass row vector is fixed
+by the real transition matrix: $`\sum_x \pi(\{x\}) \cdot P(x, y) = \pi(\{y\})` for every $`y`. -/
 theorem invariant_iff_vecMul_transitionMatrix (κ : Kernel S S) [IsFiniteKernel κ]
     (π : Measure S) [IsFiniteMeasure π] :
     κ.Invariant π ↔ (fun x => π.real {x}) ᵥ* κ.transitionMatrix = fun x => π.real {x} := by
@@ -302,7 +322,7 @@ theorem invariant_iff_vecMul_transitionMatrix (κ : Kernel S S) [IsFiniteKernel 
     using h y
 
 /-- One step of a kernel preserves integrals against an invariant finite measure:
-`E_π (P g) = E_π g`. The kernel need not be finite. -/
+$`E_{\pi}(P g) = E_{\pi} g`. The kernel need not be finite. -/
 theorem Invariant.integral_transitionMatrix_mulVec {κ : Kernel S S}
     {π : Measure S} [IsFiniteMeasure π] (hπ : κ.Invariant π) (g : S → ℝ) :
     ∫ x, (κ.transitionMatrix *ᵥ g) x ∂π = ∫ x, g x ∂π := by
@@ -310,7 +330,7 @@ theorem Invariant.integral_transitionMatrix_mulVec {κ : Kernel S S}
     simp [integral_fintype Integrable.of_finite, dotProduct]
   rw [hdot, hdot, Matrix.dotProduct_mulVec, hπ.vecMul_transitionMatrix]
 
-/-- An eigenfunction of the transition matrix for an eigenvalue other than `1` has mean zero under
+/-- An eigenfunction of the transition matrix for an eigenvalue other than $`1` has mean zero under
 every finite stationary measure. The kernel need not be finite. -/
 theorem Invariant.integral_eq_zero_of_mulVec_eq_smul {κ : Kernel S S}
     {π : Measure S} [IsFiniteMeasure π] (hπ : κ.Invariant π) {v : S → ℂ} {z : ℂ}
@@ -336,9 +356,9 @@ section Reversible
 
 variable [MeasurableSingletonClass S]
 
-/-- Detailed balance in real coordinates: if `κ` is reversible for `π`, then
-`π {x} · P x y = π {y} · P y x` for all states. Neither the measure nor the kernel needs to be
-finite, since an infinite mass becomes `0` on both sides. -/
+/-- Detailed balance in real coordinates: if {lean}`κ` is reversible for {lean}`π`, then
+$`\pi(\{x\}) \cdot P(x, y) = \pi(\{y\}) \cdot P(y, x)` for all states. Neither the measure nor the
+kernel needs to be finite, since an infinite mass becomes $`0` on both sides. -/
 theorem IsReversible.measureReal_mul_transitionMatrix {κ : Kernel S S} {π : Measure S}
     (h : κ.IsReversible π) (x y : S) :
     π.real {x} * κ.transitionMatrix x y = π.real {y} * κ.transitionMatrix y x := by
@@ -348,7 +368,8 @@ theorem IsReversible.measureReal_mul_transitionMatrix {κ : Kernel S S} {π : Me
   simp only [transitionMatrix_apply, measureReal_def, ← ENNReal.toReal_mul, hxy]
 
 /-- A finite kernel on a countable space is reversible for a finite measure exactly when the real
-detailed balance equations `π {x} · P x y = π {y} · P y x` hold for all states. -/
+detailed balance equations $`\pi(\{x\}) \cdot P(x, y) = \pi(\{y\}) \cdot P(y, x)` hold for all
+states. -/
 theorem isReversible_iff_measureReal_mul_transitionMatrix [Countable S] (κ : Kernel S S)
     [IsFiniteKernel κ] (π : Measure S) [IsFiniteMeasure π] :
     κ.IsReversible π ↔
@@ -368,13 +389,13 @@ namespace MeasureTheory.Measure
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- The stationary matrix `Π` of a measure `π`: every row is the mass vector of `π`, so
-`Π x y = π {y}`. For a finite measure it sends a function to the constant function equal to its
-`π`-integral (`stationaryMatrix_mulVec`). -/
+/-- The stationary matrix $`\Pi` of a measure {lean}`π`: every row is the mass vector of {lean}`π`,
+so $`\Pi(x, y) = \pi(\{y\})`. For a finite measure it sends a function to the constant function
+equal to its {lean}`π`-integral ({forward}`stationaryMatrix_mulVec`). -/
 def stationaryMatrix (π : Measure S) : Matrix S S ℝ :=
   Matrix.replicateRow S fun y => π.real {y}
 
-/-- The stationary matrix is the matrix whose rows all equal the mass vector of `π`. -/
+/-- The stationary matrix is the matrix whose rows all equal the mass vector of {lean}`π`. -/
 theorem stationaryMatrix_def (π : Measure S) :
     π.stationaryMatrix = Matrix.replicateRow S fun y => π.real {y} := (rfl)
 
@@ -386,7 +407,7 @@ theorem stationaryMatrix_apply (π : Measure S) (x y : S) : π.stationaryMatrix 
 variable [Fintype S] [MeasurableSingletonClass S]
 
 /-- The stationary matrix of a finite measure sends a function to the constant function equal to
-its `π`-integral. -/
+its {lean}`π`-integral. -/
 @[simp]
 theorem stationaryMatrix_mulVec (π : Measure S) [IsFiniteMeasure π] (v : S → ℝ) :
     π.stationaryMatrix *ᵥ v = fun _ => ∫ y, v y ∂π := by
@@ -404,8 +425,8 @@ theorem stationaryMatrix_mulVec_eq_zero_iff (π : Measure S) [IsFiniteMeasure π
   exact ⟨fun hz => hz x, fun hz _ => hz⟩
 
 omit [MeasurableSingletonClass S] in
-/-- A row vector times the stationary matrix is the mass vector of `π`, scaled by the sum of the
-row vector. -/
+/-- A row vector times the stationary matrix is the mass vector of {lean}`π`, scaled by the sum of
+the row vector. -/
 @[simp]
 theorem vecMul_stationaryMatrix (π : Measure S) (w : S → ℝ) :
     w ᵥ* π.stationaryMatrix = (∑ x, w x) • fun y => π.real {y} := by
@@ -413,14 +434,14 @@ theorem vecMul_stationaryMatrix (π : Measure S) (w : S → ℝ) :
   simp [Matrix.vecMul, dotProduct, Finset.sum_mul]
 
 /-- The product of two stationary matrices is the second one, scaled by the total mass of the
-first measure. In particular `Π Π = Π` for a probability measure. -/
+first measure. In particular $`\Pi \Pi = \Pi` for a probability measure. -/
 @[simp]
 theorem stationaryMatrix_mul_stationaryMatrix (π ν : Measure S) [IsFiniteMeasure π] :
     π.stationaryMatrix * ν.stationaryMatrix = π.real Set.univ • ν.stationaryMatrix := by
   ext x y
   simp [Matrix.mul_apply, ← Finset.sum_mul]
 
-/-- The stationary matrix of a probability measure is idempotent: `Π Π = Π`. -/
+/-- The stationary matrix of a probability measure is idempotent: $`\Pi \Pi = \Pi`. -/
 theorem stationaryMatrix_mul_self (π : Measure S) [IsProbabilityMeasure π] :
     π.stationaryMatrix * π.stationaryMatrix = π.stationaryMatrix := by
   rw [stationaryMatrix_mul_stationaryMatrix, probReal_univ, one_smul]
@@ -431,8 +452,8 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
 
-/-- A Markov kernel fixes the stationary matrix from the left: `P Π = Π`, since the rows of `P`
-sum to `1`. -/
+/-- A Markov kernel fixes the stationary matrix from the left: $`P \Pi = \Pi`, since the rows of
+$`P` sum to $`1`. -/
 @[simp]
 theorem transitionMatrix_mul_stationaryMatrix (κ : Kernel S S) [IsMarkovKernel κ]
     (π : Measure S) : κ.transitionMatrix * π.stationaryMatrix = π.stationaryMatrix := by
@@ -441,7 +462,7 @@ theorem transitionMatrix_mul_stationaryMatrix (κ : Kernel S S) [IsMarkovKernel 
     sum_transitionMatrix_apply, one_mul]
 
 /-- An invariant finite measure makes the stationary matrix absorb the transition matrix from the
-right: `Π P = Π`. The kernel need not be finite. -/
+right: $`\Pi P = \Pi`. The kernel need not be finite. -/
 theorem Invariant.stationaryMatrix_mul_transitionMatrix {κ : Kernel S S}
     {π : Measure S} [IsFiniteMeasure π] (hπ : κ.Invariant π) :
     π.stationaryMatrix * κ.transitionMatrix = π.stationaryMatrix := by
@@ -449,7 +470,8 @@ theorem Invariant.stationaryMatrix_mul_transitionMatrix {κ : Kernel S S}
   simpa only [Matrix.mul_apply, Measure.stationaryMatrix_apply, Matrix.vecMul, dotProduct] using
     congrFun hπ.vecMul_transitionMatrix y
 
-/-- For a finite invariant measure, multiplying `1 - P + Π` by `Π` on the left gives `Π²`. -/
+/-- For a finite invariant measure, multiplying $`1 - P + \Pi` by $`\Pi` on the left gives $`\Pi^2`.
+-/
 theorem Invariant.stationaryMatrix_mul_one_sub_transitionMatrix_add_stationaryMatrix [DecidableEq S]
     {κ : Kernel S S} {π : Measure S} [IsFiniteMeasure π] (hπ : κ.Invariant π) :
     π.stationaryMatrix * (1 - κ.transitionMatrix + π.stationaryMatrix) =
@@ -457,8 +479,8 @@ theorem Invariant.stationaryMatrix_mul_one_sub_transitionMatrix_add_stationaryMa
   rw [mul_add, mul_sub, mul_one, hπ.stationaryMatrix_mul_transitionMatrix]
   rw [sub_self, zero_add]
 
-/-- For a Markov kernel with an invariant probability measure `π`, the powers of `P - Π` are the
-centred powers of `P`: `(P - Π) ^ t = P ^ t - Π` for every `t ≠ 0`. -/
+/-- For a Markov kernel with an invariant probability measure {lean}`π`, the powers of $`P - \Pi`
+are the centred powers of $`P`: $`(P - \Pi)^t = P^t - \Pi` for every $`t \ne 0`. -/
 theorem transitionMatrix_sub_stationaryMatrix_pow [DecidableEq S] (κ : Kernel S S)
     [IsMarkovKernel κ] {π : Measure S} [IsProbabilityMeasure π] (hπ : κ.Invariant π) {t : ℕ}
     (ht : t ≠ 0) :
@@ -476,14 +498,15 @@ theorem transitionMatrix_sub_stationaryMatrix_pow [DecidableEq S] (κ : Kernel S
     abel
 
 
-/-- The `(x, y)` entry of `P ^ t - Π` is `κ ^ t (x, {y}) - π {y}`. -/
+/-- The $`(x, y)` entry of $`P^t - \Pi` is $`\kappa^t(x, \{y\}) - \pi(\{y\})`. -/
 theorem transitionMatrix_pow_sub_stationaryMatrix_apply [DecidableEq S] (κ : Kernel S S)
     [IsFiniteKernel κ] (π : Measure S) (t : ℕ) (x y : S) :
     (κ.transitionMatrix ^ t - π.stationaryMatrix) x y = ((κ ^ t) x).real {y} - π.real {y} := by
   rw [Matrix.sub_apply, ← transitionMatrix_pow, transitionMatrix_apply,
     Measure.stationaryMatrix_apply]
 
-/-- `(P ^ t - Π) f` at `x` is the difference of the means of `f` under `κ ^ t (x, ·)` and `π`. -/
+/-- $`(P^t - \Pi) f` at {lean}`x` is the difference of the means of {lean}`f` under
+$`\kappa^t (x, \cdot)` and {lean}`π`. -/
 theorem transitionMatrix_pow_sub_stationaryMatrix_mulVec_apply [DecidableEq S] (κ : Kernel S S)
     [IsFiniteKernel κ] (π : Measure S) [IsFiniteMeasure π] (t : ℕ) (f : S → ℝ) (x : S) :
     ((κ.transitionMatrix ^ t - π.stationaryMatrix) *ᵥ f) x =

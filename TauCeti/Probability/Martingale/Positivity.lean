@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.ContinuousStopping
 import TauCeti.Probability.Martingale.NullAugmentation
 import TauCeti.Probability.Process.HittingTime
 
+set_option doc.verso true
+
 /-!
 # Nonattainment of zero for continuous density martingales
 
@@ -25,7 +27,7 @@ path regularity.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 3, §5 (density processes and changes of measure).
 -/
 

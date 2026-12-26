@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Martingale.Transform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundled simple scalar transforms
 
-`MeasureTheory.SimpleFunc.predictableTransform` constructs an adapted simple path from an
+{forward}`MeasureTheory.SimpleFunc.predictableTransform` constructs an adapted simple path from an
 arbitrary simple initial value and predictable simple coefficients. Its successor law
-lets estimates for bundled simple paths apply to the usual `TauCeti.scalarTransform`.
-The coefficient indexed by `n` multiplies the increment from `n` to `n + 1`.
+lets estimates for bundled simple paths apply to the usual {name}`TauCeti.scalarTransform`.
+The coefficient indexed by $`n` multiplies the increment from $`n` to $`n + 1`.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace MeasureTheory.SimpleFunc
 variable {Ω E 𝕂 : Type*} [AddCommGroup E] [SMul 𝕂 E]
   {m : MeasurableSpace Ω} {F : Filtration ℕ m}
 
-/-- The adapted simple scalar transform with initial value `g₀`. The coefficient `c n`
-is measurable at time `n` and multiplies the next increment of `f`. -/
+/-- The adapted simple scalar transform with initial value {lean}`g₀`. The coefficient {lean}`c n`
+is measurable at time {lean}`n` and multiplies the next increment of {lean}`f`. -/
 def predictableTransform (g₀ : @SimpleFunc Ω (F 0) E)
     (f : (n : ℕ) → @SimpleFunc Ω (F n) E)
     (c : (n : ℕ) → @SimpleFunc Ω (F n) 𝕂) : (n : ℕ) → @SimpleFunc Ω (F n) E
@@ -50,9 +53,9 @@ theorem predictableTransform_succ_apply (g₀ : @SimpleFunc Ω (F 0) E)
   simp only [predictableTransform, _root_.add_apply, map_apply, pair_apply,
     _root_.sub_apply, coe_toLargerSpace_eq]
 
-/-- Standard initialization identifies the bundled path with `TauCeti.scalarTransform`.
-Its coefficient at zero is `v₀`, and its coefficient at `n + 1` is `c n`.
-Use this bridge explicitly with `rw`. -/
+/-- Standard initialization identifies the bundled path with {name}`TauCeti.scalarTransform`.
+Its coefficient at zero is {lean}`v₀`, and its coefficient at $`n + 1` is {lean}`c n`.
+Use this bridge explicitly with {tactic}`rw`. -/
 theorem coe_predictableTransform (v₀ : @SimpleFunc Ω (F 0) 𝕂)
     (f : (n : ℕ) → @SimpleFunc Ω (F n) E)
     (c : (n : ℕ) → @SimpleFunc Ω (F n) 𝕂) (n : ℕ) :

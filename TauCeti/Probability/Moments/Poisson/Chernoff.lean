@@ -9,43 +9,48 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Probability.Moments.Basic
 public import TauCeti.Analysis.SpecialFunctions.Log.Bennett
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chernoff bounds under a Poisson-type moment generating function
 
-Let `X` be a real random variable whose moment generating function is dominated by that of a
-Poisson law of mean `m`, `E e^(s X) ≤ exp (m (e^s - 1))`. Then, with `t` real,
+Let $`X` be a real random variable whose moment generating function is dominated by that of a
+Poisson law of mean $`m`, $`E e^{s X} \le \exp (m (e^s - 1))`. Then, with $`t` real,
 
-* `P(X ≥ t) ≤ (m / t)^t e^(t - m)` for `0 ≤ m ≤ t`, if the domination holds for `s ≥ 0`;
-* `P(X ≤ t) ≤ (m / t)^t e^(t - m)` for `0 ≤ t ≤ m`, if it holds for `s ≤ 0`.
+* $`P(X \ge t) \le (m / t)^t e^{t - m}` for $`0 \le m \le t`, if the domination holds for
+  $`s \ge 0`;
+* $`P(X \le t) \le (m / t)^t e^{t - m}` for $`0 \le t \le m`, if it holds for $`s \le 0`.
 
-Here `(m / t)^t` is the real power, so that the right-hand side is `1` at `m = t = 0` and `e^(-m)`
-at `t = 0`. A sum of independent indicators of total mean `μ`, in particular a binomial law,
-satisfies the domination for every `m ≥ μ` on `s ≥ 0` and for every `m ≤ μ` on `s ≤ 0`, by
-`1 + x ≤ e^x`. The bounds then control the tails of such sums on either side of their mean
-through any upper or lower estimate of the mean.
+Here $`(m / t)^t` is the real power, so that the right-hand side is $`1` at $`m = t = 0` and
+$`e^{-m}` at $`t = 0`. A sum of independent indicators of total mean $`\mu`, in particular a
+binomial law, satisfies the domination for every $`m \ge \mu` on $`s \ge 0` and for every
+$`m \le \mu` on $`s \le 0`, by $`1 + x \le e^x`. The bounds then control the tails of such sums on
+either side of their mean through any upper or lower estimate of the mean.
 
-The proof is Chernoff's: Markov's inequality for `e^(s X)` (Mathlib's
-`ProbabilityTheory.measure_ge_le_exp_mul_mgf` and `ProbabilityTheory.measure_le_le_exp_mul_mgf`),
-evaluated at `s = log (t / m)`, and a limit `s → ±∞` in the degenerate cases `m = 0` and `t = 0`.
+The proof is Chernoff's: Markov's inequality for $`e^{s X}` (Mathlib's
+{name}`ProbabilityTheory.measure_ge_le_exp_mul_mgf` and
+{name}`ProbabilityTheory.measure_le_le_exp_mul_mgf`), evaluated at $`s = \log (t / m)`, and a limit
+$`s \to \pm\infty` in the degenerate cases $`m = 0` and $`t = 0`.
 
-For comparison with a centred Poisson variable, we assume integrability of `exp (s X)`
-and the corresponding MGF bound for every `s ≥ 0`. Integrability at zero already forces
+For comparison with a centred Poisson variable, we assume integrability of $`\exp(s(X))`
+and the corresponding MGF bound for every $`s \ge 0`. Integrability at zero already forces
 the measure to be finite. For a positive Poisson mean, shifting by that mean gives the
 upper tail in terms of Bennett's rate function.
 
 ## Main results
 
-* `TauCeti.Probability.measureReal_ge_le_rpow_mul_exp_of_mgf_le`: the upper tail bound;
-* `TauCeti.Probability.measureReal_le_le_rpow_mul_exp_of_mgf_le`: the lower tail bound.
-* `TauCeti.Probability.measureReal_ge_le_exp_neg_mul_bennettH_of_mgf_le`: the upper tail
+* {forward}`TauCeti.Probability.measureReal_ge_le_rpow_mul_exp_of_mgf_le`: the upper tail bound;
+* {forward}`TauCeti.Probability.measureReal_le_le_rpow_mul_exp_of_mgf_le`: the lower tail bound.
+* {forward}`TauCeti.Probability.measureReal_ge_le_exp_neg_mul_bennettH_of_mgf_le`: the upper tail
   under a centred Poisson MGF bound.
 
 ## References
 
 * M. Mitzenmacher, A. W. Richa, R. Sitaraman, *The power of two random choices: a survey of
   techniques and results*, in Handbook of Randomized Computing, Kluwer, 2001, Lemma 3.
-* M. Mitzenmacher, E. Upfal, *Probability and Computing*, Cambridge University Press, 2005,
+* M. Mitzenmacher, E. Upfal, _Probability and Computing_, Cambridge University Press, 2005,
   Theorems 4.4 and 4.5.
 -/
 
@@ -59,7 +64,8 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {_ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ}
   {m t : ℝ}
 
-/-- The Chernoff bound `e^(-s t) exp (m (e^s - 1))` at the optimal parameter `s = log (t / m)`. -/
+/-- The Chernoff bound $`e^{-s t} \exp (m (e^s - 1))` at the optimal parameter $`s = \log (t / m)`.
+-/
 private lemma exp_neg_log_div_mul_mul_exp_eq (hm : 0 < m) (ht : 0 < t) :
     exp (-log (t / m) * t) * exp (m * (exp (log (t / m)) - 1)) = (m / t) ^ t * exp (t - m) := by
   rw [exp_log (div_pos ht hm), rpow_def_of_pos (div_pos hm ht), ← exp_add, ← exp_add,
@@ -68,9 +74,9 @@ private lemma exp_neg_log_div_mul_mul_exp_eq (hm : 0 < m) (ht : 0 < t) :
   field_simp
   ring
 
-/-- **Chernoff bound, upper tail.** If the moment generating function of `X` is at most
-`exp (m (e^s - 1))` for every `s ≥ 0`, with `0 ≤ m ≤ t`, then
-`P(X ≥ t) ≤ (m / t)^t e^(t - m)`. -/
+/-- *Chernoff bound, upper tail.* If the moment generating function of {lean}`X` is at most
+$`\exp (m (e^s - 1))` for every $`s \ge 0`, with $`0 \le m \le t`, then
+$`P(X \ge t) \le (m / t)^t e^{t - m}`. -/
 theorem measureReal_ge_le_rpow_mul_exp_of_mgf_le (hm : 0 ≤ m) (hmt : m ≤ t)
     (h_int : ∀ s, 0 ≤ s → Integrable (fun ω ↦ exp (s * X ω)) μ)
     (h_mgf : ∀ s, 0 ≤ s → mgf X μ s ≤ exp (m * (exp s - 1))) :
@@ -91,9 +97,9 @@ theorem measureReal_ge_le_rpow_mul_exp_of_mgf_le (hm : 0 ≤ m) (hmt : m ≤ t)
     rw [← exp_neg_log_div_mul_mul_exp_eq hm ht]
     exact key _ (log_nonneg ((one_le_div hm).2 hmt))
 
-/-- **Chernoff bound, lower tail.** If the moment generating function of `X` is at most
-`exp (m (e^s - 1))` for every `s ≤ 0`, with `0 ≤ t ≤ m`, then
-`P(X ≤ t) ≤ (m / t)^t e^(t - m)`; for `t = 0` the bound is `e^(-m)`. -/
+/-- *Chernoff bound, lower tail.* If the moment generating function of {lean}`X` is at most
+$`\exp (m (e^s - 1))` for every $`s \le 0`, with $`0 \le t \le m`, then
+$`P(X \le t) \le (m / t)^t e^{t - m}`; for $`t = 0` the bound is $`e^{-m}`. -/
 theorem measureReal_le_le_rpow_mul_exp_of_mgf_le (ht : 0 ≤ t) (htm : t ≤ m)
     (h_int : ∀ s, s ≤ 0 → Integrable (fun ω ↦ exp (s * X ω)) μ)
     (h_mgf : ∀ s, s ≤ 0 → mgf X μ s ≤ exp (m * (exp s - 1))) :
@@ -114,10 +120,10 @@ theorem measureReal_le_le_rpow_mul_exp_of_mgf_le (ht : 0 ≤ t) (htm : t ≤ m)
     exact key _ (log_nonpos (div_pos ht hm).le ((div_le_one hm).2 htm))
 
 omit [IsFiniteMeasure μ] in
-/-- **Chernoff bound under a centred Poisson MGF bound.** Suppose that for every `s ≥ 0`,
-`exp (s X)` is integrable and `E exp (s X) ≤ exp (m (exp s - s - 1))`. Then the upper tail
-at `t ≥ 0` is at most `exp (-m h(t / m))` for Bennett's function `h`. When `m = 0` the bound
-is one. -/
+/-- *Chernoff bound under a centred Poisson MGF bound.* Suppose that for every $`s \ge 0`,
+$`\exp(s(X))` is integrable and $`\mathbb{E}[\exp(sX)] \le \exp(m(\exp(s) - s - 1))`. Then the upper
+tail at $`t \ge 0` is at most $`\exp(-m\, h(t / m))` for Bennett's function $`h`. When $`m = 0` the
+bound is one. -/
 theorem measureReal_ge_le_exp_neg_mul_bennettH_of_mgf_le (ht : 0 ≤ t)
     (h_int : ∀ s, 0 ≤ s → Integrable (fun ω ↦ exp (s * X ω)) μ)
     (h_mgf : ∀ s, 0 ≤ s → mgf X μ s ≤ exp (m * (exp s - s - 1))) :

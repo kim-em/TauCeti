@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Probability.Martingale.Convergence
 import TauCeti.Probability.Martingale.Crossings.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antitone-filtration limit existence
 
-Reverse-martingale infrastructure: a.e. existence of the limit of `μ[f | 𝔽 n]` along an antitone
-filtration. Identifying this limit as `μ[f | ⨅ n, 𝔽 n]` (Lévy's downward theorem) is a forthcoming
-Layer-4 result that will consume this existence lemma.
+Reverse-martingale infrastructure: a.e. existence of the limit of $`\mu[f | \mathbb{F} n]` along an
+antitone filtration. Identifying this limit as $`\mu[f | \inf_{n} \mathbb{F} n]` (Lévy's downward
+theorem) is a forthcoming Layer-4 result that will consume this existence lemma.
 
 ## Main results
 
-- `exists_integrable_tendsto_ae_condExp_of_antitone`: a.e. limit existence for antitone
-  filtrations.
+- {forward (full := MeasureTheory.exists_integrable_tendsto_ae_condExp_of_antitone)}`exists_integrable_tendsto_ae_condExp_of_antitone`:
+  a.e. limit existence for antitone filtrations.
 
-Adapted from `cameronfreer/exchangeability`
-(`Probability/Martingale/Crossings/AntitoneLimit.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`). Written Mathlib-shaped for eventual upstreaming.
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (file
+Probability/Martingale/Crossings/AntitoneLimit.lean, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
+Written Mathlib-shaped for eventual upstreaming.
 -/
 
 public section
@@ -38,8 +42,8 @@ namespace MeasureTheory
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 variable {𝔽 : ℕ → MeasurableSpace Ω}
 
-/-- Reverse-martingale upcrossing bound: for real `a < b`, the expected number of upcrossings of
-`n ↦ μ[f | 𝔽 n]` on `[a, b]` is finite, so the upcrossings are a.e. finite. -/
+/-- Reverse-martingale upcrossing bound: for real $`a < b`, the expected number of upcrossings of
+$`n \mapsto \mu[f | \mathbb{F} n]` on $`[a, b]` is finite, so the upcrossings are a.e. finite. -/
 private lemma ae_upcrossings_condExp_lt_top [IsFiniteMeasure μ] {𝔽 : ℕ → MeasurableSpace Ω}
     (h_antitone : Antitone 𝔽) (h_le : ∀ n, 𝔽 n ≤ (inferInstance : MeasurableSpace Ω))
     (f : Ω → ℝ) (hf : Integrable f μ) {a b : ℝ} (hab : a < b) :
@@ -56,8 +60,8 @@ private lemma ae_upcrossings_condExp_lt_top [IsFiniteMeasure μ] {𝔽 : ℕ →
   -- Finite integral (`exists_lintegral_upcrossings_condExp_le`) ⇒ a.e. finite (`ae_lt_top`).
   exact ae_lt_top (h_adapted.measurable_upcrossings hab) (lt_of_le_of_lt hC hC_finite).ne
 
-/-- A.S. existence of the limit of `μ[f | 𝔽 n]` for integrable `f` along an antitone filtration —
-the L¹ reverse-martingale (Lévy downward) limit. -/
+/-- A.S. existence of the limit of $`\mu[f | \mathbb{F} n]` for integrable {lean}`f` along an
+antitone filtration — the L¹ reverse-martingale (Lévy downward) limit. -/
 -- The proof applies the upcrossing inequality to the time-reversed martingales to show that the
 -- original sequence has finitely many upcrossings and downcrossings a.e., hence converges a.e.
 lemma exists_integrable_tendsto_ae_condExp_of_antitone

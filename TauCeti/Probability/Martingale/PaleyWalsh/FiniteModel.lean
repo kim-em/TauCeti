@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 public import TauCeti.Probability.Martingale.BinaryModel
 
+set_option doc.verso true
+
 /-!
 # Paley–Walsh representation of finite binary models
 
@@ -103,7 +105,7 @@ theorem BinaryModel.exists_bit_ae_eq_paleyWalshProcess (hg : BinaryModel μ univ
 /-- A finite binary model and a Paley–Walsh process driven by any bits with uniform
 prefix laws through the horizon have exactly the same Lᵖ seminorms for every deterministic
 scalar transform. In particular the target bits may be any independent fair sequence.
-The coefficient `c₀` acts on the initial value and may be zero to omit it. The same amplitudes
+The coefficient $`c_0` acts on the initial value and may be zero to omit it. The same amplitudes
 work simultaneously for all coefficients, horizons and exponents, including infinity. -/
 theorem BinaryModel.exists_eLpNorm_transform_eq_eLpNorm_paleyWalshProcess
     {Ω' 𝕂 : Type*} [MeasurableSpace Ω'] [DistribSMul 𝕂 E]

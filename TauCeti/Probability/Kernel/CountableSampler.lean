@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Probability.Quantile
 public import Mathlib.MeasureTheory.Measure.GiryMonad
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative-weight sampling on countable spaces
 
-A probability law on the natural numbers partitions `[0,1)` into left-closed,
-right-open cumulative-mass intervals. `Measure.natSampler` selects the interval
-containing the supplied uniform variable. Empty intervals are skipped, including
-at zero, so a state of zero mass is never selected. An injective enumeration
-transports this construction to any nonempty countable measurable space with measurable singletons.
+A probability law on the natural numbers partitions $`[0,1)` into left-closed, right-open
+cumulative-mass intervals. {forward (full := MeasureTheory.Measure.natSampler)}`Measure.natSampler`
+selects the interval containing the supplied uniform variable. Empty intervals are skipped,
+including at zero, so a state of zero mass is never selected. An injective enumeration transports
+this construction to any nonempty countable measurable space with measurable singletons.
 
 The samplers are jointly measurable in a measurable family of probability laws.
 Their pushforward identities allow the independent-noise construction of Markov
 chains to use this explicit endpoint convention instead of an abstract sampler.
 
-The sampled index is nondecreasing in the uniform variable: the sampler is the
-quantile function of the law for the order given by the enumeration. Because the
-intervals are left-closed, it is the right-continuous inverse of the cumulative
-distribution function, `MeasureTheory.Measure.upperQuantile`, at every level in `[0,1)`
-(`upperQuantile_map_natCast_eq_natSampler`, `upperQuantile_map_eq_apply_countableSampler`).
+The sampled index is nondecreasing in the uniform variable: the sampler is the quantile function of
+the law for the order given by the enumeration. Because the intervals are left-closed, it is the
+right-continuous inverse of the cumulative distribution function,
+{name}`MeasureTheory.Measure.upperQuantile`, at every level in $`[0,1)`
+({forward (full := MeasureTheory.Measure.upperQuantile_map_natCast_eq_natSampler)}`upperQuantile_map_natCast_eq_natSampler`,
+{forward (full := MeasureTheory.Measure.upperQuantile_map_eq_apply_countableSampler)}`upperQuantile_map_eq_apply_countableSampler`).
 
-The cumulative-weight construction is the usual inverse-transform method; see
-J. R. Norris, *Markov Chains* (1997), §1.1. The independent-noise path-law theorem
-is supplied by `TauCeti.Probability.hasLaw_randomizedChain`.
+The cumulative-weight construction is the usual inverse-transform method; see J. R. Norris, _Markov
+Chains_ (1997), §1.1. The independent-noise path-law theorem is supplied by
+{name (scope := "TauCeti.Probability.MarkovChain.Simulation")}`TauCeti.Probability.hasLaw_randomizedChain`.
 -/
 
 public section
@@ -42,8 +46,8 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℕ) [IsProbabilityMeasure μ]
 
-/-- The first state `n` whose cumulative mass `μ.real (Iic n)` is strictly above `u`.
-The left endpoint belongs to the next nonempty interval; in particular zero-weight states
+/-- The first state $`n` whose cumulative mass $`\mu(\operatorname{Iic}(n))` is strictly above
+{lean}`u`. The left endpoint belongs to the next nonempty interval; in particular zero-weight states
 are never selected. -/
 def natSampler (u : Ico (0 : ℝ) 1) : ℕ :=
   Nat.find (μ.exists_nat_lt_measureReal_Iic u.property.2)
@@ -55,8 +59,8 @@ theorem natSampler_eq_iff (u : Ico (0 : ℝ) 1) (n : ℕ) :
   classical
   simp only [natSampler, Nat.find_eq_iff, not_lt]
 
-/-- The sampled index is at most `n` exactly when the level lies strictly below the cumulative
-mass of the states up to `n`. -/
+/-- The sampled index is at most {lean}`n` exactly when the level lies strictly below the cumulative
+mass of the states up to {lean}`n`. -/
 @[simp] theorem natSampler_le_iff (u : Ico (0 : ℝ) 1) (n : ℕ) :
     μ.natSampler u ≤ n ↔ (u : ℝ) < μ.real (Iic n) := by
   have hu := (μ.natSampler_eq_iff u _).1 rfl
@@ -69,7 +73,8 @@ theorem monotone_natSampler : Monotone μ.natSampler := fun u v huv =>
   (μ.natSampler_le_iff u _).2 <|
     (Subtype.coe_le_coe.2 huv).trans_lt ((μ.natSampler_le_iff v _).1 le_rfl)
 
-/-- The interval assigned to `n` includes its left endpoint and excludes its right endpoint. -/
+/-- The interval assigned to {lean}`n` includes its left endpoint and excludes its right endpoint.
+-/
 @[simp] theorem natSampler_eq_iff_mem_Ico (u : Ico (0 : ℝ) 1) (n : ℕ) :
     μ.natSampler u = n ↔ (u : ℝ) ∈ Ico (μ.real (Iio n)) (μ.real (Iic n)) := by
   rw [natSampler_eq_iff]
@@ -122,7 +127,7 @@ theorem preimage_natSampler_singleton (n : ℕ) :
 
 /-- The cumulative sampler is the upper quantile function of the law cast to the reals: the
 left-closed intervals make it the right-continuous inverse of the cumulative distribution
-function, at every level in `[0,1)`, including the level `0`. -/
+function, at every level in $`[0,1)`, including the level $`0`. -/
 theorem upperQuantile_map_natCast_eq_natSampler (u : Ico (0 : ℝ) 1) :
     (μ.map (Nat.cast : ℕ → ℝ)).upperQuantile u = μ.natSampler u := by
   have hset : {x : ℝ | (u : ℝ) < cdf (μ.map (Nat.cast : ℕ → ℝ)) x} =

@@ -7,50 +7,62 @@ module
 
 public import TauCeti.Probability.MarkovChain.StrongMarkov.Process
 public import TauCeti.MeasureTheory.Integral.Bind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong Markov property of a homogeneous chain
 
-Let `X` be the coordinate process on path space `ℕ → α` under the path law
-`markovChainLaw ν κ`, write `ℙₓ = markovChainLaw (dirac x) κ` for the law of the chain started at
-`x`, and let `τ : (ℕ → α) → WithTop ℕ` be a stopping time of the natural filtration
-`MeasureTheory.Filtration.piLE`. On the event `{τ < ∞}` write
-`X τ = stoppedValue (fun n x => x n) τ` for the state at time `τ` and
-`θ_τ X = stoppedValue (fun n => (shift α)^[n]) τ` for the path seen from time `τ`, that is
-`(X (τ + k))ₖ`. The *strong Markov property* says that, conditionally on
-the information `𝓕_τ = hτ.measurableSpace` available at time `τ` and on `{τ < ∞}`, the future path
-`θ_τ X` is a chain with law `ℙ_{X τ}`.
+Let $`X` be the coordinate process on path space $`\mathbb{N} \to \alpha` under the path law
+$`\operatorname{markovChainLaw}(\nu, \kappa)`, write
+$`\mathbb{P}_x = \operatorname{markovChainLaw}(\operatorname{dirac}(x), \kappa)` for the law of the
+chain started at $`x`, and let
+$`\tau : (\mathbb{N} \to \alpha) \to \operatorname{WithTop}(\mathbb{N})` be a stopping time of the
+natural filtration {name}`MeasureTheory.Filtration.piLE`. On the event $`\{\tau < \infty\}` write
+$`X \tau = \operatorname{stoppedValue}(\lambda n\, x \mapsto x(n), \tau)` for the state at time
+$`\tau` and
+$`\theta_{\tau} X = \operatorname{stoppedValue}(\lambda n \mapsto \operatorname{shift}(\alpha)^{[n]}, \tau)`
+for the path seen from time $`\tau`, that is $`(X (\tau + k))_k`. The _strong Markov property_ says
+that, conditionally on the information $`\mathcal{F}_{\tau}`, the σ-algebra
+{name}`MeasureTheory.IsStoppingTime.measurableSpace` of $`h\tau`, available at time $`\tau` and on
+$`\{\tau < \infty\}`, the future path $`\theta_{\tau} X` is a chain with law $`\mathbb{P}_{X \tau}`.
 
-Every statement below is restricted to `{τ < ∞}`, so the arbitrary values of `X τ` and `θ_τ X`
-off that event never enter. This file proves the property in the following forms.
+Every statement below is restricted to $`\{\tau < \infty\}`, so the arbitrary values of $`X \tau`
+and $`\theta_{\tau} X` off that event never enter. This file proves the property in the following
+forms.
 
-* As a law on an event of `𝓕_τ`
-  (`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate`): restricted to
-  `A ∩ {τ < ∞}` with `A ∈ 𝓕_τ`, the future path has the law of the chain whose initial measure is
-  the law of `X τ` restricted to the same event. When `X τ` is a fixed state `y` there, as at an
-  entrance time of `{y}`, this law is a multiple of `ℙ_y`
-  (`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_eq_smul`).
+* As a law on an event of $`\mathcal{F}_{\tau}`
+  ({forward}`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate`):
+  restricted to $`A \cap \{\tau < \infty\}` with $`A \in \mathcal{F}_{\tau}`, the future path has
+  the law of the chain whose initial measure is the law of $`X \tau` restricted to the same event.
+  When $`X \tau` is a fixed state $`y` there, as at an entrance time of $`\{y\}`, this law is a
+  multiple of $`\mathbb{P}_y`
+  ({forward}`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_eq_smul`).
 * As an identity of probabilities
-  (`MeasureTheory.Measure.markovChainLaw_inter_preimage_stoppedValue_shift_iterate`):
-  `ℙ(A ∩ {τ < ∞} ∩ {θ_τ X ∈ B}) = ∫_{A ∩ {τ < ∞}} ℙ_{X τ}(B)`.
-* As identities of conditional expectations given `𝓕_τ`, for integrable test functions
-  (`MeasureTheory.Measure.condExp_stoppedValue_shift_iterate_markovChainLaw`) and for events
-  (`MeasureTheory.Measure.condExp_indicator_stoppedValue_shift_iterate_markovChainLaw`).
-* For an almost surely finite stopping time, without the restriction to `{τ < ∞}`
-  (`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top` and
-  `MeasureTheory.Measure.condExp_stoppedValue_shift_iterate_markovChainLaw_of_ae_ne_top`).
+  ({forward}`MeasureTheory.Measure.markovChainLaw_inter_preimage_stoppedValue_shift_iterate`):
+  $`\mathbb{P}(A \cap \{\tau < \infty\} \cap \{\theta_{\tau} X \in B\}) = \int_{A \cap \{\tau < \infty\}} \mathbb{P}_{X \tau}(B)`.
+* As identities of conditional expectations given $`\mathcal{F}_{\tau}`, for integrable test
+  functions ({forward}`MeasureTheory.Measure.condExp_stoppedValue_shift_iterate_markovChainLaw`) and
+  for events
+  ({forward}`MeasureTheory.Measure.condExp_indicator_stoppedValue_shift_iterate_markovChainLaw`).
+* For an almost surely finite stopping time, without the restriction to $`\{\tau < \infty\}`
+  ({forward}`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top`
+  and
+  {forward}`MeasureTheory.Measure.condExp_stoppedValue_shift_iterate_markovChainLaw_of_ae_ne_top`).
 
 The law specializes
-`ProbabilityTheory.HasLaw.markovChainLaw_restrict_map_stoppedValue_processShift` to the coordinate
-process. Its proof decomposes `{τ < ∞}` into the events `{τ = n}`. An event of `𝓕_τ` meets `{τ = n}`
-in an event of the history up to time `n`, on which the Markov property at the fixed time `n`
-(`MeasureTheory.Measure.markovChainLaw_restrict_map_shift_iterate`) identifies the law of the
+{name}`ProbabilityTheory.HasLaw.markovChainLaw_restrict_map_stoppedValue_processShift` to the
+coordinate process. Its proof decomposes $`\{\tau < \infty\}` into the events $`\{\tau = n\}`. An
+event of $`\mathcal{F}_{\tau}` meets $`\{\tau = n\}` in an event of the history up to time $`n`, on
+which the Markov property at the fixed time $`n`
+({name}`MeasureTheory.Measure.markovChainLaw_restrict_map_shift_iterate`) identifies the law of the
 future path; the path law is additive in the initial measure, which reassembles the pieces.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.4.2.
-* Olav Kallenberg, *Foundations of Modern Probability*, 2nd edition, Springer, 2002, Proposition
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.4.2.
+* Olav Kallenberg, _Foundations of Modern Probability_, 2nd edition, Springer, 2002, Proposition
   8.9.
 -/
 
@@ -63,10 +75,10 @@ namespace MeasureTheory.Measure
 variable {α : Type*} [MeasurableSpace α] (ν : Measure α) (κ : Kernel α α) [IsMarkovKernel κ]
   {τ : (ℕ → α) → WithTop ℕ}
 
-/-- **The strong Markov property, as a law on an event of `𝓕_τ`.** For a stopping time `τ` of the
-natural filtration and an event `A` of the σ-algebra of `τ`, the law of the future path
-`θ_τ X = (X (τ + k))ₖ` on `A ∩ {τ < ∞}` is the path law of the chain whose initial measure is the
-law of `X τ` on the same event. -/
+/-- *The strong Markov property, as a law on an event of $`\mathcal{F}_{\tau}`.* For a stopping time
+{lean}`τ` of the natural filtration and an event {lean}`A` of the σ-algebra of {lean}`τ`, the law of
+the future path $`\theta_{\tau} X = (X (\tau + k))_k` on $`A \cap \{\tau < \infty\}` is the path law
+of the chain whose initial measure is the law of $`X \tau` on the same event. -/
 theorem markovChainLaw_restrict_map_stoppedValue_shift_iterate
     [IsFiniteMeasure ν] (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     {A : Set (ℕ → α)} (hA : MeasurableSet[hτ.measurableSpace] A) :
@@ -102,10 +114,11 @@ private theorem markovChainLaw_restrict_map_stoppedValue_shift_iterate_eq_smul_o
   simp only [markovChainLaw_eq_comp]
   exact Measure.bind_smul _ _ κ.markovChainKernel.measurable.aemeasurable
 
-/-- **The strong Markov property at a stopping time where the chain sits at a fixed state.** If
-`X τ = y` on `A ∩ {τ < ∞}`, as when `τ` is the entrance time of `{y}`, the future path on that
-event has law `ℙ(A ∩ {τ < ∞}) • ℙ_y`: it is a chain started at `y`, independent of `A`. This
-holds for every initial measure, finite or not. -/
+/-- *The strong Markov property at a stopping time where the chain sits at a fixed state.* If
+$`X \tau = y` on $`A \cap \{\tau < \infty\}`, as when {lean}`τ` is the entrance time of $`\{y\}`,
+the future path on that event has law $`\mathbb{P}(A \cap \{\tau < \infty\}) \cdot \mathbb{P}_y`: it
+is a chain started at {lean}`y`, independent of {lean}`A`. This holds for every initial measure,
+finite or not. -/
 theorem markovChainLaw_restrict_map_stoppedValue_shift_iterate_eq_smul
     (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     {A : Set (ℕ → α)} (hA : MeasurableSet[hτ.measurableSpace] A) {y : α}
@@ -135,9 +148,11 @@ theorem markovChainLaw_restrict_map_stoppedValue_shift_iterate_eq_smul
   simpa only [Measure.map_apply hθ hs, Measure.restrict_apply (hθ hs), smul_apply,
     smul_eq_mul] using this
 
-/-- **The strong Markov property, for events.** For a stopping time `τ` of the natural filtration,
-an event `A` of the σ-algebra of `τ` and a measurable set `B` of paths,
-`ℙ(A ∩ {τ < ∞} ∩ {θ_τ X ∈ B}) = ∫_{A ∩ {τ < ∞}} ℙ_{X τ}(B)`. -/
+/-- *The strong Markov property, for events.* For a stopping time {lean}`τ` of the natural
+filtration, an event {lean}`A` of the σ-algebra of {lean}`τ` and a measurable set {lean}`B` of
+paths,
+$`\mathbb{P}(A \cap \{\tau < \infty\} \cap \{\theta_{\tau} X \in B\}) = \int_{A \cap \{\tau < \infty\}} \mathbb{P}_{X \tau}(B)`.
+-/
 theorem markovChainLaw_inter_preimage_stoppedValue_shift_iterate
     [IsFiniteMeasure ν] (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     {A : Set (ℕ → α)} (hA : MeasurableSet[hτ.measurableSpace] A) {B : Set (ℕ → α)}
@@ -161,10 +176,10 @@ section CondExp
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **The strong Markov property, for test functions.** For a stopping time `τ` of the natural
-filtration and a function `f` of paths that is integrable for the law of the future path on
-`{τ < ∞}`, the conditional expectation given `𝓕_τ` of `f (θ_τ X)` on `{τ < ∞}` is `∫ f dℙ_{X τ}`
-there. -/
+/-- *The strong Markov property, for test functions.* For a stopping time {lean}`τ` of the natural
+filtration and a function {lean}`f` of paths that is integrable for the law of the future path on
+$`\{\tau < \infty\}`, the conditional expectation given $`\mathcal{F}_{\tau}` of
+$`f(\theta_{\tau} X)` on $`\{\tau < \infty\}` is $`\int f \, d\mathbb{P}_{X \tau}` there. -/
 theorem condExp_stoppedValue_shift_iterate_markovChainLaw
     [IsFiniteMeasure ν] (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     {f : (ℕ → α) → E}
@@ -235,9 +250,10 @@ theorem condExp_stoppedValue_shift_iterate_markovChainLaw
     filter_upwards [(ae_restrict_iff' hS).1 hgm.ae_eq_mk] with x hx
     by_cases hxS : x ∈ S <;> simp [hxS, hx]
 
-/-- **The strong Markov property, for events.** For a stopping time `τ` of the natural filtration
-and a measurable set `B` of paths, the conditional probability given `𝓕_τ` that `τ < ∞` and the
-future path `θ_τ X` lies in `B` is `ℙ_{X τ}(B)` on `{τ < ∞}`, and zero off it. -/
+/-- *The strong Markov property, for events.* For a stopping time {lean}`τ` of the natural
+filtration and a measurable set {lean}`B` of paths, the conditional probability given
+$`\mathcal{F}_{\tau}` that $`\tau < \infty` and the future path $`\theta_{\tau} X` lies in {lean}`B`
+is $`\mathbb{P}_{X \tau}(B)` on $`\{\tau < \infty\}`, and zero off it. -/
 theorem condExp_indicator_stoppedValue_shift_iterate_markovChainLaw
     [IsFiniteMeasure ν] (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     {B : Set (ℕ → α)} (hB : MeasurableSet B) :
@@ -257,9 +273,10 @@ theorem condExp_indicator_stoppedValue_shift_iterate_markovChainLaw
   simp_rw [integral_indicator_one hB] at h
   rwa [hind, Set.indicator_indicator] at h
 
-/-- **The strong Markov property at an almost surely finite stopping time, as a law on an event of
-`𝓕_τ`.** If `τ < ∞` almost surely, the law of the future path `θ_τ X` on an event `A` of the
-σ-algebra of `τ` is the path law of the chain whose initial measure is the law of `X τ` on `A`. -/
+/-- *The strong Markov property at an almost surely finite stopping time, as a law on an event of
+$`\mathcal{F}_{\tau}`.* If $`\tau < \infty` almost surely, the law of the future path
+$`\theta_{\tau} X` on an event {lean}`A` of the σ-algebra of {lean}`τ` is the path law of the chain
+whose initial measure is the law of $`X \tau` on {lean}`A`. -/
 theorem markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top
     [IsFiniteMeasure ν] (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     (hτ_fin : ∀ᵐ x ∂markovChainLaw ν κ, τ x ≠ ⊤) {A : Set (ℕ → α)}
@@ -271,9 +288,10 @@ theorem markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top
     Measure.restrict_congr_set (inter_ae_eq_left_of_ae_eq_univ (ae_eq_univ.2 hτ_fin))
   simpa only [h] using markovChainLaw_restrict_map_stoppedValue_shift_iterate ν κ hτ hA
 
-/-- **The strong Markov property at an almost surely finite stopping time, for test functions.**
-If `τ < ∞` almost surely and `f` is integrable for the law of the future path, the conditional
-expectation of `f (θ_τ X)` given `𝓕_τ` is `∫ f dℙ_{X τ}`. -/
+/-- *The strong Markov property at an almost surely finite stopping time, for test functions.* If
+$`\tau < \infty` almost surely and {lean}`f` is integrable for the law of the future path, the
+conditional expectation of $`f(\theta_{\tau} X)` given $`\mathcal{F}_{\tau}` is
+$`\int f \, d\mathbb{P}_{X \tau}`. -/
 theorem condExp_stoppedValue_shift_iterate_markovChainLaw_of_ae_ne_top
     [IsFiniteMeasure ν] (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     (hτ_fin : ∀ᵐ x ∂markovChainLaw ν κ, τ x ≠ ⊤) {f : (ℕ → α) → E}

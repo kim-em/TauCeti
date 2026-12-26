@@ -10,21 +10,24 @@ public import TauCeti.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
 public import Mathlib.Data.Finset.Sort
 import TauCeti.MeasureTheory.MeasurableSpace.StrictMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard Borel structure on finite configurations
 
 Finite configurations with the final σ-algebra of the tuple maps form a standard Borel space
-whenever the point space is standard Borel. An injective measurable map into the reals orders
-the points, and each configuration has a unique increasing enumeration. The increasing tuples
-form a measurable subset of the countable disjoint union of the finite powers of the point
-space. `TauCeti.increasingTuplesMeasurableEquiv` identifies this subset with configurations.
-The Borel ordering uses Mathlib's `MeasureTheory.embeddingReal`.
+whenever the point space is standard Borel. An injective measurable map into the reals orders the
+points, and each configuration has a unique increasing enumeration. The increasing tuples form a
+measurable subset of the countable disjoint union of the finite powers of the point space.
+{forward}`TauCeti.increasingTuplesMeasurableEquiv` identifies this subset with configurations. The
+Borel ordering uses Mathlib's {name}`MeasureTheory.embeddingReal`.
 
-This structure makes finite configurations suitable as state spaces for regular conditional
-laws and Markov kernels. Throughout, configurations carry `TauCeti.configMeasurableSpace`,
-activated by the scope `TauCeti.FiniteConfiguration`, rather than the σ-algebra generated only
-by individual membership tests.
+This structure makes finite configurations suitable as state spaces for regular conditional laws and
+Markov kernels. Throughout, configurations carry {name}`TauCeti.configMeasurableSpace`, activated by
+the scope {forward}`TauCeti.FiniteConfiguration`, rather than the σ-algebra generated only by
+individual membership tests.
 -/
 
 public section

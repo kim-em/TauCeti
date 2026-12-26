@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.MarkovChain.Product.CoordinateKernel
 import TauCeti.Probability.Concentration.EfronStein
 
+set_option doc.verso true
+
 /-!
 # The spectral gap of a coordinate-update chain
 
@@ -16,13 +18,14 @@ coordinate updates: the Efron–Stein inequality bounds the variance on the prod
 average coordinate variances, and the Dirichlet form of the coordinate kernel splits into the
 rate-weighted average coordinate forms. Functions of one coordinate give the converse. So when
 no factor law is a point mass, the spectral gap of the coordinate kernel is the least of the
-rate-scaled factor gaps `w i * γ i`.
+rate-scaled factor gaps $`w_i \gamma_i`.
 
 ## References
 
-* P. Diaconis and L. Saloff-Coste, [*Logarithmic Sobolev inequalities for finite Markov
-  chains*][diaconis-saloff-coste], Ann. Appl. Probab. 6 (1996), product lemma.
-* D. Aldous and J. Fill, [*Reversible Markov Chains and Random Walks on Graphs*][aldous-fill],
+* P. Diaconis and L. Saloff-Coste,
+  [*Logarithmic Sobolev inequalities for finite Markov chains*][diaconis-saloff-coste],
+  Ann. Appl. Probab. 6 (1996), product lemma.
+* D. Aldous and J. Fill, [_Reversible Markov Chains and Random Walks on Graphs_][aldous-fill],
   Chapter 8, Lemma 8.35 and Theorem 8.36.
 
 [diaconis-saloff-coste]: https://doi.org/10.1214/aoap/1034968224
@@ -63,8 +66,8 @@ theorem mul_variance_le_dirichletForm_coordinateKernel (w : ι → ℝ≥0)
       mul_le_mul_of_nonneg_left (hκ i _) measureReal_nonneg
     _ = _ := by ring
 
-/-- Under a product of probability measures none of which is a point mass, the spectral gap of
-the coordinate kernel is the least of the rate-scaled factor gaps `w i * γ i`. For an empty
+/-- Under a product of probability measures none of which is a point mass, the spectral gap of the
+coordinate kernel is the least of the rate-scaled factor gaps $`w(i) \cdot \gamma(i)`. For an empty
 index type both sides are zero. -/
 theorem spectralGap_coordinateKernel (w : ι → ℝ≥0)
     (κ : ∀ i, Kernel (T i) (T i)) [∀ i, IsFiniteKernel (κ i)]

@@ -10,6 +10,8 @@ public import TauCeti.Probability.Process.Filtration.NullAugmentation
 public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Process.LocalProperty
 
+set_option doc.verso true
+
 /-!
 # Martingales under null augmentation
 
@@ -25,7 +27,7 @@ right-continuous hull is a separate operation.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991,
   Chapter 1, §2.
 -/
 

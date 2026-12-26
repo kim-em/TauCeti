@@ -9,54 +9,60 @@ public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.Probability.Kernel.Irreducible
 public import TauCeti.NumberTheory.FrobeniusNumber
 public import TauCeti.Probability.Kernel.ClosedClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period of a state of a Markov chain
 
-For a transition kernel `κ : Kernel α α` and a state `x`, the *return lengths* of `x` are the
-times `n ≥ 1` at which the chain started at `x` is back at `x` with positive probability,
-`0 < (κ ^ n) x {x}`. The *period* `κ.period x` is their gcd, computed with Mathlib's
-`Nat.setGcd`, so a state with no return length has period zero. The kernel is *aperiodic* when
-every state has period one.
+For a transition kernel $`\kappa : \operatorname{Kernel}(\alpha, \alpha)` and a state $`x`, the
+_return lengths_ of $`x` are the times $`n \ge 1` at which the chain started at $`x` is back at $`x`
+with positive probability, $`0 < (\kappa^n)(x)(\{x\})`. The _period_
+$`\operatorname{period}(\kappa, x)` is their gcd, computed with Mathlib's {name}`Nat.setGcd`, so a
+state with no return length has period zero. The kernel is _aperiodic_ when every state has period
+one.
 
-By Chapman–Kolmogorov the return lengths are closed under addition. Hence every sufficiently
-large multiple of the period is a return length, and a state of period one returns with positive
-probability at every sufficiently large time. Mutually reachable states have the same period, so
-the period is constant on each communicating class. For an irreducible aperiodic kernel, every
-transition mass `(κ ^ n) x {y}` is positive for all sufficiently large `n`; this is the input to
-the coupling proof of convergence to equilibrium.
+By Chapman–Kolmogorov the return lengths are closed under addition. Hence every sufficiently large
+multiple of the period is a return length, and a state of period one returns with positive
+probability at every sufficiently large time. Mutually reachable states have the same period, so the
+period is constant on each communicating class. For an irreducible aperiodic kernel, every
+transition mass $`(\kappa^n)(x)(\{y\})` is positive for all sufficiently large $`n`; this is the
+input to the coupling proof of convergence to equilibrium.
 
-Irreducibility is Mathlib's `Kernel.IsIrreducible` with respect to counting measure, which says
-that every state reaches every other state.
+Irreducibility is Mathlib's
+{name (full := ProbabilityTheory.Kernel.IsIrreducible)}`Kernel.IsIrreducible` with respect to
+counting measure, which says that every state reaches every other state.
 
-As a check of the definition, the period of a state under the deterministic kernel of a map `f`
-is the minimal period `Function.minimalPeriod f x` of `x` under `f`.
+As a check of the definition, the period of a state under the deterministic kernel of a map $`f`
+is the minimal period {forward_lean}`Function.minimalPeriod f x` of $`x` under $`f`.
 
 ## Main definitions
 
-* `ProbabilityTheory.Kernel.returnLengths κ x`: the positive return lengths of `x`.
-* `ProbabilityTheory.Kernel.period κ x`: their gcd.
-* `ProbabilityTheory.Kernel.IsAperiodic κ`: every state has period one.
+* {forward}`ProbabilityTheory.Kernel.returnLengths` applied to κ and x: the positive return lengths
+  of $`x`.
+* {forward}`ProbabilityTheory.Kernel.period` applied to κ and x: their gcd.
+* {forward}`ProbabilityTheory.Kernel.IsAperiodic` applied to κ: every state has period one.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.eventually_pos_pow_period_mul_apply_singleton`: the chain returns to
-  `x` with positive probability at every sufficiently large multiple of the period.
-* `ProbabilityTheory.Kernel.period_eq_period_of_pos`: mutually reachable states have the same
-  period.
-* `ProbabilityTheory.Kernel.modEq_period_of_pos`: two step counts in which `x` reaches a state
-  that reaches back to `x` are congruent modulo the period of `x`.
-* `ProbabilityTheory.Kernel.eventually_pos_pow_apply_singleton_of_period_eq_one`: from a state of
-  period one, every reachable state is reached with positive probability at every sufficiently
-  large time.
-* `ProbabilityTheory.Kernel.IsAperiodic.eventually_pos_pow_apply_singleton`: the same for every
-  pair of states of an irreducible aperiodic kernel.
-* `ProbabilityTheory.Kernel.period_deterministic`: the period under a deterministic kernel is the
-  minimal period.
+* {forward}`ProbabilityTheory.Kernel.eventually_pos_pow_period_mul_apply_singleton`: the chain
+  returns to $`x` with positive probability at every sufficiently large multiple of the period.
+* {forward}`ProbabilityTheory.Kernel.period_eq_period_of_pos`: mutually reachable states have the
+  same period.
+* {forward}`ProbabilityTheory.Kernel.modEq_period_of_pos`: two step counts in which $`x` reaches a
+  state that reaches back to $`x` are congruent modulo the period of $`x`.
+* {forward}`ProbabilityTheory.Kernel.eventually_pos_pow_apply_singleton_of_period_eq_one`: from a
+  state of period one, every reachable state is reached with positive probability at every
+  sufficiently large time.
+* {forward}`ProbabilityTheory.Kernel.IsAperiodic.eventually_pos_pow_apply_singleton`: the same for
+  every pair of states of an irreducible aperiodic kernel.
+* {forward}`ProbabilityTheory.Kernel.period_deterministic`: the period under a deterministic kernel
+  is the minimal period.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8.
 -/
 
 public section
@@ -68,7 +74,9 @@ namespace ProbabilityTheory.Kernel
 variable {α : Type*} [MeasurableSpace α] {κ : Kernel α α} {x y : α} {n : ℕ}
 
 variable (κ) in
-/-- The positive return lengths of a state `x`: the times `n ≥ 1` with `0 < (κ ^ n) x {x}`. -/
+/-- The positive return lengths of a state {lean}`x`: the times $`n \ge 1` with
+$`0 < (\kappa^n)(x)(\{x\})`.
+-/
 def returnLengths (x : α) : Set ℕ := {n | 0 < n ∧ 0 < (κ ^ n) x {x}}
 
 @[simp]
@@ -80,7 +88,7 @@ theorem add_mem_returnLengths {m : ℕ}
   ⟨by have := hm.1; lia, pow_add_apply_pos hm.2 hn.2⟩
 
 variable (κ) in
-/-- The period of a state `x`: the gcd of its positive return lengths. A state that the chain
+/-- The period of a state {lean}`x`: the gcd of its positive return lengths. A state that the chain
 never revisits with positive probability has period zero. -/
 noncomputable def period (x : α) : ℕ := Nat.setGcd (κ.returnLengths x)
 
@@ -126,7 +134,8 @@ def IsAperiodic : Prop := ∀ x, κ.period x = 1
 
 theorem isAperiodic_iff : κ.IsAperiodic ↔ ∀ x, κ.period x = 1 := Iff.rfl
 
-/-- If `x` reaches `y` and `y` reaches `x`, then the period of `x` divides the period of `y`. -/
+/-- If {lean}`x` reaches {lean}`y` and {lean}`y` reaches {lean}`x`, then the period of {lean}`x`
+divides the period of {lean}`y`. -/
 theorem period_dvd_period_of_pos {a b : ℕ} (hxy : 0 < (κ ^ a) x {y})
     (hyx : 0 < (κ ^ b) y {x}) : κ.period x ∣ κ.period y := by
   -- A round trip `x → y → x` of length `a + b` has positive probability, and inserting a return
@@ -144,13 +153,14 @@ theorem period_dvd_period_of_pos {a b : ℕ} (hxy : 0 < (κ ^ a) x {y})
   rw [show a + n + b = n + (a + b) by lia] at h
   exact (Nat.dvd_add_left hdvd_ab).mp h
 
-/-- **The period is a class property.** Mutually reachable states have the same period. -/
+/-- *The period is a class property.* Mutually reachable states have the same period. -/
 theorem period_eq_period_of_pos {a b : ℕ} (hxy : 0 < (κ ^ a) x {y})
     (hyx : 0 < (κ ^ b) y {x}) : κ.period x = κ.period y :=
   Nat.dvd_antisymm (period_dvd_period_of_pos hxy hyx) (period_dvd_period_of_pos hyx hxy)
 
-/-- If `x` reaches `y` in `a` steps and in `b` steps, and `y` reaches `x`, then `a` and `b` are
-congruent modulo the period of `x`: both `a + c` and `b + c` are lengths of round trips at `x`. -/
+/-- If {lean}`x` reaches {lean}`y` in {lean}`a` steps and in {lean}`b` steps, and {lean}`y` reaches
+{lean}`x`, then {lean}`a` and {lean}`b` are congruent modulo the period of {lean}`x`: both $`a + c`
+and $`b + c` are lengths of round trips at {lean}`x`. -/
 theorem modEq_period_of_pos {a b c : ℕ} (ha : 0 < (κ ^ a) x {y}) (hb : 0 < (κ ^ b) x {y})
     (hc : 0 < (κ ^ c) y {x}) : a ≡ b [MOD κ.period x] := by
   have hdvd {k : ℕ} (hk : 0 < (κ ^ (k + c)) x {x}) : κ.period x ∣ k + c := by
@@ -161,8 +171,8 @@ theorem modEq_period_of_pos {a b c : ℕ} (ha : 0 < (κ ^ a) x {y}) (hb : 0 < (�
     (Nat.modEq_zero_iff_dvd.2 (hdvd (pow_add_apply_pos ha hc))).trans
       (Nat.modEq_zero_iff_dvd.2 (hdvd (pow_add_apply_pos hb hc))).symm
 
-/-- The chain returns to `x` with positive probability at every sufficiently large multiple of
-the period of `x`. For a state of period zero this only says `0 < (κ ^ 0) x {x}`. -/
+/-- The chain returns to {lean}`x` with positive probability at every sufficiently large multiple of
+the period of {lean}`x`. For a state of period zero this only says {lean}`0 < (κ ^ 0) x {x}`. -/
 theorem eventually_pos_pow_period_mul_apply_singleton (κ : Kernel α α) (x : α) :
     ∀ᶠ k in atTop, 0 < (κ ^ (κ.period x * k)) x {x} := by
   rcases Nat.eq_zero_or_pos (κ.period x) with h0 | hpos
@@ -180,8 +190,8 @@ theorem eventually_pos_pow_apply_singleton_self_of_period_eq_one (h : κ.period 
     ∀ᶠ n in atTop, 0 < (κ ^ n) x {x} := by
   simpa [h] using eventually_pos_pow_period_mul_apply_singleton κ x
 
-/-- If `x` has period one and reaches `y`, then `(κ ^ n) x {y}` is positive for every
-sufficiently large `n`. -/
+/-- If {lean}`x` has period one and reaches {lean}`y`, then $`(\kappa^n)(x)(\{y\})` is positive for
+every sufficiently large $`n`. -/
 theorem eventually_pos_pow_apply_singleton_of_period_eq_one {a : ℕ} (hx : κ.period x = 1)
     (hxy : 0 < (κ ^ a) x {y}) : ∀ᶠ n in atTop, 0 < (κ ^ n) x {y} := by
   have h := eventually_pos_pow_apply_singleton_self_of_period_eq_one hx
@@ -203,8 +213,8 @@ theorem isAperiodic_iff_period_eq_one [IsIrreducible Measure.count κ] (x : α) 
     κ.IsAperiodic ↔ κ.period x = 1 :=
   ⟨fun h ↦ h x, fun h y ↦ (period_eq_period y x).trans h⟩
 
-/-- For an irreducible aperiodic kernel, every transition mass `(κ ^ n) x {y}` is positive for all
-sufficiently large `n`. -/
+/-- For an irreducible aperiodic kernel, every transition mass $`(\kappa^n)(x)(\{y\})` is positive
+for all sufficiently large $`n`. -/
 theorem IsAperiodic.eventually_pos_pow_apply_singleton [IsIrreducible Measure.count κ]
     (h : κ.IsAperiodic) (x y : α) : ∀ᶠ n in atTop, 0 < (κ ^ n) x {y} :=
   have ⟨_, hxy⟩ := exists_pos_pow_apply_singleton (κ := κ) x y
@@ -214,7 +224,8 @@ section MeasurableSingletonClass
 
 variable [MeasurableSingletonClass α]
 
-/-- The return lengths of `x` under a deterministic kernel are the positive periods of `x`. -/
+/-- The return lengths of {lean}`x` under a deterministic kernel are the positive periods of
+{lean}`x`. -/
 @[simp]
 theorem returnLengths_deterministic {f : α → α} (hf : Measurable f) (x : α) :
     (deterministic f hf).returnLengths x = {n | 0 < n ∧ Function.IsPeriodicPt f n x} := by
@@ -234,8 +245,8 @@ theorem returnLengths_deterministic_add [AddMonoid α] [IsLeftCancelAdd α] [IsA
   rw [Function.IsPeriodicPt, Function.IsFixedPt, add_right_iterate] at hreturn
   exact ha0 ((nsmul_eq_zero_iff_right hn.ne').mp (add_eq_left.mp hreturn))
 
-/-- The period of `x` under the deterministic kernel of `f` is the minimal period of `x`
-under `f`. In particular a point that is not periodic has period zero. -/
+/-- The period of {lean}`x` under the deterministic kernel of {lean}`f` is the minimal period of
+{lean}`x` under {lean}`f`. In particular a point that is not periodic has period zero. -/
 @[simp]
 theorem period_deterministic {f : α → α} (hf : Measurable f) (x : α) :
     (deterministic f hf).period x = Function.minimalPeriod f x := by

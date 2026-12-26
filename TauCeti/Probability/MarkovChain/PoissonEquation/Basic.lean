@@ -6,18 +6,21 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.MarkovChain.FundamentalMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson equation for a finite Markov chain
 
-`ProbabilityTheory.Kernel.poisson_iff` states that for a finite irreducible Markov chain with
-stationary law `π`, the solutions of `g - P g = f - E_π f` are exactly `Z f + c`, where `Z` is
-the fundamental matrix and `c` is constant. A solution `g` is used in MCMC asymptotic-variance
-formulas and central limit theorems.
+{forward}`ProbabilityTheory.Kernel.poisson_iff` states that for a finite irreducible Markov chain
+with stationary law $`\pi`, the solutions of $`g - P g = f - E_{\pi} f` are exactly $`Z f + c`,
+where $`Z` is the fundamental matrix and $`c` is constant. A solution $`g` is used in MCMC
+asymptotic-variance formulas and central limit theorems.
 
-`ProbabilityTheory.Kernel.exists_sub_transitionMatrix_mulVec_eq_iff` gives the solvability
-criterion for any finite invariant measure `π` with `1 - P + Π` invertible:
-`g - P g = h` has a solution if and only if `∫ x, h x ∂π = 0`.
+{forward}`ProbabilityTheory.Kernel.exists_sub_transitionMatrix_mulVec_eq_iff` gives the solvability
+criterion for any finite invariant measure $`\pi` with $`1 - P + \Pi` invertible:
+$`g - P g = h` has a solution if and only if $`\int h \, d\pi = 0`.
 -/
 
 public section
@@ -29,11 +32,11 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [Fintype S] [DecidableEq S] [MeasurableSpace S] [MeasurableSingletonClass S]
 
-/-- The finite-state Poisson equation `g - P g = h` is solvable exactly when `h` has
-zero integral under the finite invariant measure `π`, provided `1 - P + Π` is invertible.
+/-- The finite-state Poisson equation $`g - P g = h` is solvable exactly when {lean}`h` has
+zero integral under the finite invariant measure {lean}`π`, provided $`1 - P + \Pi` is invertible.
 This includes unnormalized and zero invariant measures.
 For an irreducible Markov kernel and a nonzero finite measure, invertibility follows from
-`isUnit_one_sub_transitionMatrix_add_stationaryMatrix`. -/
+{name}`isUnit_one_sub_transitionMatrix_add_stationaryMatrix`. -/
 -- Not `@[simp]`: the measure `π` cannot be inferred from the solvability proposition.
 theorem exists_sub_transitionMatrix_mulVec_eq_iff (κ : Kernel S S) {π : Measure S}
     [IsFiniteMeasure π] (hπ : κ.Invariant π)
@@ -60,9 +63,9 @@ theorem exists_sub_transitionMatrix_mulVec_eq_iff (κ : Kernel S S) {π : Measur
     simpa only [← Matrix.mulVec_mulVec, A, Matrix.add_mulVec, Matrix.sub_mulVec, Matrix.one_mulVec,
       fundamentalMatrix_def, hhzero, hgzero, sub_zero, add_zero] using hsolve
 
-/-- For an irreducible Markov kernel `κ` with stationary probability measure `π`, the solutions
-of `g - P g = f - E_π f` are exactly the functions `Z f + c`, where `Z` is the fundamental
-matrix and `c` is constant. -/
+/-- For an irreducible Markov kernel {lean}`κ` with stationary probability measure {lean}`π`, the
+solutions of $`g - P g = f - E_{\pi} f` are exactly the functions $`Z f + c`, where $`Z` is the
+fundamental matrix and $`c` is constant. -/
 theorem poisson_iff (κ : Kernel S S) [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
     {π : Measure S} [IsProbabilityMeasure π] (hπ : κ.Invariant π) (f g : S → ℝ) :
     (∀ x, g x - (κ.transitionMatrix *ᵥ g) x = f x - ∫ y, f y ∂π) ↔

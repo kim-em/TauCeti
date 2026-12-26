@@ -6,50 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.MDP.Optimality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Value iteration for a discounted Markov decision process
 
-**Value iteration** computes the optimal value `V⋆ = M.optimalValue γ` of a discounted MDP as the
-limit of the iterates `v_k = T^k v₀` of the Bellman optimality operator `T = M.bellman γ`, from
-any bounded starting function `v₀`. For `γ < 1` this file gives the rate of this convergence, the
-loss of a policy that is greedy for an approximation of `V⋆`, and, on a finite state space, the
-eventual optimality of the greedy policies of value iteration.
+*Value iteration* computes the optimal value $`V^\star = \operatorname{optimalValue}(M, \gamma)` of
+a discounted MDP as the limit of the iterates $`v_k = T^k v_0` of the Bellman optimality operator
+$`T = \operatorname{bellman}(M, \gamma)`, from any bounded starting function $`v_0`. For
+$`\gamma < 1` this file gives the rate of this convergence, the loss of a policy that is greedy for
+an approximation of $`V^\star`, and, on a finite state space, the eventual optimality of the greedy
+policies of value iteration.
 
-Since `T` is a `γ`-contraction with fixed point `V⋆`, the iterates satisfy
-`‖v_k - V⋆‖ ≤ γ^k ‖v₀ - V⋆‖` and `‖v_k - V⋆‖ ≤ ‖v₀ - T v₀‖ γ^k / (1 - γ)`, and one step of
-value iteration is within `γ / (1 - γ) ‖T v - v‖` of `V⋆`: the last bound is computable from two
+Since $`T` is a $`\gamma`-contraction with fixed point $`V^\star`, the iterates satisfy
+$`\|v_k - V^\star\| \le \gamma^k \|v_0 - V^\star\|` and
+$`\|v_k - V^\star\| \le \|v_0 - T v_0\| \gamma^k / (1 - \gamma)`, and one step of value iteration is
+within $`\gamma / (1 - \gamma) \|T v - v\|` of $`V^\star`: the last bound is computable from two
 consecutive iterates and serves as a stopping criterion.
 
-A deterministic policy `π` greedy for a bounded `v` has an evaluation operator `T^π` agreeing with
-`T` at `v`, and comparing `T^π V^π` with `T V⋆` through `v` gives
-`‖V^π - V⋆‖ ≤ 2γ / (1 - γ) ‖v - V⋆‖`.
+A deterministic policy $`\pi` greedy for a bounded $`v` has an evaluation operator $`T^{\pi}`
+agreeing with $`T` at $`v`, and comparing $`T^{\pi} V^{\pi}` with $`T V^\star` through $`v` gives
+$`\|V^{\pi} - V^\star\| \le 2\gamma / (1 - \gamma) \|v - V^\star\|`.
 
 On a finite state space the greedy actions vary upper semicontinuously: every policy greedy for a
-function close enough to `w` is greedy for `w`, since a strict inequality between two one-step
-values at `w` persists near `w` and there are finitely many states and pairs of actions. Applied
-at `w = V⋆`, every policy greedy for `v_k` is optimal once `k` is large enough. A finite state
-space is needed here: with infinitely many states the gaps between optimal and suboptimal one-step
-values may accumulate at `0`, and no iterate need have an optimal greedy policy.
+function close enough to $`w` is greedy for $`w`, since a strict inequality between two one-step
+values at $`w` persists near $`w` and there are finitely many states and pairs of actions. Applied
+at $`w = V^\star`, every policy greedy for $`v_k` is optimal once $`k` is large enough. A finite
+state space is needed here: with infinitely many states the gaps between optimal and suboptimal
+one-step values may accumulate at $`0`, and no iterate need have an optimal greedy policy.
 
 ## Main results
 
-* `MDP.norm_iterate_bellman_sub_optimalValue_le`: `‖v_k - V⋆‖ ≤ γ^k ‖v₀ - V⋆‖`;
-  `MDP.apriori_norm_iterate_bellman_sub_optimalValue_le`: `‖v_k - V⋆‖ ≤ ‖v₀ - T v₀‖ γ^k / (1 - γ)`;
-  `MDP.norm_bellman_sub_optimalValue_le`: `‖T v - V⋆‖ ≤ γ / (1 - γ) ‖T v - v‖`.
-* `MDP.norm_value_ofDet_sub_optimalValue_le_of_isGreedy`: a deterministic policy greedy for `v`
-  has value within `2γ / (1 - γ) ‖v - V⋆‖` of `V⋆`.
-* `MDP.eventually_isGreedy_imp_isGreedy`: on a finite state space, a policy greedy for every `v`
-  near enough to `w` is greedy for `w`.
-* `MDP.eventually_isGreedy_iterate_bellman_imp_value_ofDet_eq_optimalValue`: on a finite state
-  space, every policy greedy for `v_k` is optimal for all large `k`.
+* {forward (full := TauCeti.MDP.norm_iterate_bellman_sub_optimalValue_le)}`MDP.norm_iterate_bellman_sub_optimalValue_le`:
+  $`\|v_k - V^\star\| \le \gamma^k \|v_0 - V^\star\|`;
+  {forward (full := TauCeti.MDP.apriori_norm_iterate_bellman_sub_optimalValue_le)}`MDP.apriori_norm_iterate_bellman_sub_optimalValue_le`:
+  $`\|v_k - V^\star\| \le \|v_0 - T v_0\| \gamma^k / (1 - \gamma)`;
+  {forward (full := TauCeti.MDP.norm_bellman_sub_optimalValue_le)}`MDP.norm_bellman_sub_optimalValue_le`:
+  $`\|T v - V^\star\| \le \gamma / (1 - \gamma) \|T v - v\|`.
+* {forward (full := TauCeti.MDP.norm_value_ofDet_sub_optimalValue_le_of_isGreedy)}`MDP.norm_value_ofDet_sub_optimalValue_le_of_isGreedy`:
+  a deterministic policy greedy for $`v` has value within $`2\gamma / (1 - \gamma) \|v - V^\star\|`
+  of $`V^\star`.
+* {forward (full := TauCeti.MDP.eventually_isGreedy_imp_isGreedy)}`MDP.eventually_isGreedy_imp_isGreedy`:
+  on a finite state space, a policy greedy for every $`v` near enough to $`w` is greedy for $`w`.
+* {forward (full := TauCeti.MDP.eventually_isGreedy_iterate_bellman_imp_value_ofDet_eq_optimalValue)}`MDP.eventually_isGreedy_iterate_bellman_imp_value_ofDet_eq_optimalValue`:
+  on a finite state space, every policy greedy for $`v_k` is optimal for all large $`k`.
 
 ## References
 
-* M. L. Puterman, *Markov decision processes: discrete stochastic dynamic programming*, Wiley,
+* M. L. Puterman, _Markov decision processes: discrete stochastic dynamic programming_, Wiley,
   1994, Theorem 6.3.1.
 * S. P. Singh and R. C. Yee, *An upper bound on the loss from approximate optimal-value
-  functions*, Mach. Learn. **16** (1994), 227–233.
+  functions*, Mach. Learn. *16* (1994), 227–233.
 -/
 
 public section
@@ -70,23 +79,23 @@ section Rate
 
 variable [Finite A] [Nonempty A]
 
-/-- For `γ < 1` the distance from a bounded function `v` to the optimal value is at most
-`‖v - T v‖ / (1 - γ)`. -/
+/-- For $`\gamma < 1` the distance from a bounded function {lean}`v` to the optimal value is at most
+$`\|v - T v\| / (1 - \gamma)`. -/
 theorem norm_sub_optimalValue_le (hγ : γ < 1) (v : BoundedFn S) :
     ‖v - M.optimalValue γ‖ ≤ ‖v - M.bellman γ v‖ / (1 - γ) := by
   simpa only [dist_eq_norm] using (M.contractingWith_bellman hγ).dist_le_of_fixedPoint v
     (M.bellman_optimalValue hγ)
 
-/-- For `γ < 1` the iterates of value iteration approach the optimal value geometrically:
-`‖T^k v - V⋆‖ ≤ γ^k ‖v - V⋆‖`. -/
+/-- For $`\gamma < 1` the iterates of value iteration approach the optimal value geometrically:
+$`\|T^k v - V^\star\| \le \gamma^k \|v - V^\star\|`. -/
 theorem norm_iterate_bellman_sub_optimalValue_le (hγ : γ < 1) (v : BoundedFn S) (k : ℕ) :
     ‖(M.bellman γ)^[k] v - M.optimalValue γ‖ ≤ γ ^ k * ‖v - M.optimalValue γ‖ := by
   have h := ((M.lipschitzWith_bellman γ).iterate k).dist_le_mul v (M.optimalValue γ)
   rwa [Function.iterate_fixed (M.bellman_optimalValue hγ), dist_eq_norm, dist_eq_norm,
     NNReal.coe_pow] at h
 
-/-- **A priori bound for value iteration.** For `γ < 1`,
-`‖T^k v - V⋆‖ ≤ ‖v - T v‖ γ^k / (1 - γ)`. -/
+/-- *A priori bound for value iteration.* For $`\gamma < 1`,
+$`\|T^k v - V^\star\| \le \|v - T v\| \gamma^k / (1 - \gamma)`. -/
 theorem apriori_norm_iterate_bellman_sub_optimalValue_le (hγ : γ < 1) (v : BoundedFn S)
     (k : ℕ) :
     ‖(M.bellman γ)^[k] v - M.optimalValue γ‖ ≤ ‖v - M.bellman γ v‖ * γ ^ k / (1 - γ) := by
@@ -97,8 +106,8 @@ theorem apriori_norm_iterate_bellman_sub_optimalValue_le (hγ : γ < 1) (v : Bou
       exact M.norm_sub_optimalValue_le hγ v
     _ = _ := by ring
 
-/-- **Stopping bound for value iteration.** For `γ < 1`, one Bellman update of `v` is within
-`γ / (1 - γ) ‖T v - v‖` of the optimal value. -/
+/-- *Stopping bound for value iteration.* For $`\gamma < 1`, one Bellman update of {lean}`v` is
+within $`\gamma / (1 - \gamma) \|T v - v\|` of the optimal value. -/
 theorem norm_bellman_sub_optimalValue_le (hγ : γ < 1) (v : BoundedFn S) :
     ‖M.bellman γ v - M.optimalValue γ‖ ≤ γ / (1 - γ) * ‖M.bellman γ v - v‖ := by
   calc
@@ -114,8 +123,9 @@ end Rate
 
 /-! ### The loss of a greedy policy -/
 
-/-- **The greedy suboptimality bound.** For `γ < 1`, a deterministic stationary policy greedy for
-a bounded function `v` has value within `2γ / (1 - γ) ‖v - V⋆‖` of the optimal value. -/
+/-- *The greedy suboptimality bound.* For $`\gamma < 1`, a deterministic stationary policy greedy
+for a bounded function {lean}`v` has value within $`2\gamma / (1 - \gamma) \|v - V^\star\|` of the
+optimal value. -/
 theorem norm_value_ofDet_sub_optimalValue_le_of_isGreedy [Fintype A] [Nonempty A] (hγ : γ < 1)
     {v : BoundedFn S} {π : S → A} (hπ : M.IsGreedy γ v π) :
     ‖M.value γ (ofDet π) - M.optimalValue γ‖ ≤ 2 * γ / (1 - γ) * ‖v - M.optimalValue γ‖ := by
@@ -146,7 +156,7 @@ theorem norm_value_ofDet_sub_optimalValue_le_of_isGreedy [Fintype A] [Nonempty A
 
 omit [Countable S] in
 /-- On a finite state space with finitely many actions, every deterministic policy greedy for a
-function close enough to a bounded `w` is greedy for `w`. -/
+function close enough to a bounded {lean}`w` is greedy for {lean}`w`. -/
 theorem eventually_isGreedy_imp_isGreedy [Finite S] [Finite A] (γ : ℝ≥0) (w : BoundedFn S) :
     ∀ᶠ v : BoundedFn S in 𝓝 w, ∀ π : S → A, M.IsGreedy γ v π → M.IsGreedy γ w π := by
   -- The one-step value of an action, as a continuous function of the bounded value function.
@@ -168,7 +178,7 @@ theorem eventually_isGreedy_imp_isGreedy [Finite S] [Finite A] (γ : ℝ≥0) (w
 variable [Fintype A] [Nonempty A]
 
 omit [Countable S] in
-/-- On a finite state space and for `γ < 1`, every deterministic policy greedy for a function
+/-- On a finite state space and for $`\gamma < 1`, every deterministic policy greedy for a function
 close enough to the optimal value is optimal. -/
 theorem eventually_isGreedy_imp_value_ofDet_eq_optimalValue [Finite S] (hγ : γ < 1) :
     ∀ᶠ v : BoundedFn S in 𝓝 (M.optimalValue γ), ∀ π : S → A, M.IsGreedy γ v π →
@@ -177,9 +187,9 @@ theorem eventually_isGreedy_imp_value_ofDet_eq_optimalValue [Finite S] (hγ : γ
     M.value_eq_optimalValue_of_isGreedy hγ (hv π hπ)
 
 omit [Countable S] in
-/-- **Eventual optimality of value iteration.** On a finite state space and for `γ < 1`, from any
-bounded starting function `v`, every deterministic policy greedy for the iterate `T^k v` is optimal
-for all large enough `k`. -/
+/-- *Eventual optimality of value iteration.* On a finite state space and for $`\gamma < 1`, from
+any bounded starting function {lean}`v`, every deterministic policy greedy for the iterate $`T^k v`
+is optimal for all large enough $`k`. -/
 theorem eventually_isGreedy_iterate_bellman_imp_value_ofDet_eq_optimalValue [Finite S]
     (hγ : γ < 1) (v : BoundedFn S) :
     ∀ᶠ k in atTop, ∀ π : S → A, M.IsGreedy γ ((M.bellman γ)^[k] v) π →

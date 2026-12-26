@@ -12,60 +12,67 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of kernels of multiple Wiener–Itô integrals
 
-For a σ-finite measure space `(T, μ)`, the kernels of order `q` of multiple Wiener–Itô integrals
-on `H = L²(T, μ)` are the elements of `L²(μ^q)`, where `μ^q = TauCeti.kernelMeasure μ q`. For
-kernels `f` of order `p` and `g` of order `q` and `r ≤ min p q`, the contraction of `r` variables
-is
+For a σ-finite measure space $`(T, \mu)`, the kernels of order $`q` of multiple Wiener–Itô integrals
+on $`H = L^2(T, \mu)` are the elements of $`L^2(\mu^q)`, where $`\mu^q` =
+{name}`TauCeti.kernelMeasure` μ q. For kernels $`f` of order $`p` and $`g` of order $`q` and
+$`r \le \min p q`, the contraction of $`r` variables is
 
-`(f ⊗ᵣ g)(s, t) = ∫ f(s, u) g(t, u) dμ^r(u)`, for `s ∈ T^{p−r}` and `t ∈ T^{q−r}`,
+$`(f \otimes_r g)(s, t) = \int f(s, u)\, g(t, u) \, d\mu^r(u)`, for $`s \in T^{p-r}` and
+$`t \in T^{q-r}`,
 
-a kernel of order `p + q − 2r`. The point `x = (s, t)` of `T^{p+q−2r}` and the integration
-variable `u` are distributed among the arguments of `f` and `g` by
-`TauCeti.contractionArgLeft` and `TauCeti.contractionArgRight`. Contractions enter the product
-formula for multiple integrals, the formulas for the norm of the Malliavin derivative and for
-the fourth cumulant of an element of a fixed chaos, and the fourth moment theorem.
+a kernel of order $`p + q - 2r`. The point $`x = (s, t)` of $`T^{p+q-2r}` and the integration
+variable $`u` are distributed among the arguments of $`f` and $`g` by
+{forward}`TauCeti.contractionArgLeft` and {forward}`TauCeti.contractionArgRight`. Contractions enter
+the product formula for multiple integrals, the formulas for the norm of the Malliavin derivative
+and for the fourth cumulant of an element of a fixed chaos, and the fourth moment theorem.
 
 The contraction of two square-integrable kernels is square integrable, with
-`‖f ⊗ᵣ g‖ ≤ ‖f‖ ‖g‖`. Splitting `T^{p+q−2r}` into `T^{p−r} × T^{q−r}`, `T^p` into
-`T^{p−r} × T^r` and `T^q` into `T^{q−r} × T^r` by concatenation of tuples
-(`TauCeti.measurePreserving_append_kernelMeasure`) turns the contraction into the composition of
-the kernels `(s, u) ↦ f(s, u)` and `(u, t) ↦ g(t, u)`, which is bounded by
-`TauCeti.eLpNorm_integral_mul_kernel_le`. On `L²` classes it is the composed kernel
-`TauCeti.compKernel`, whose bilinearity (`TauCeti.compKernel_add_left` and its companions) gives
-that of the contraction. In particular the contraction is a continuous bilinear map of norm at
-most `1`.
+$`\|f \otimes_r g\| \le \|f\| \, \|g\|`. Splitting $`T^{p+q-2r}` into $`T^{p-r} \times T^{q-r}`,
+$`T^p` into $`T^{p-r} \times T^r` and $`T^q` into $`T^{q-r} \times T^r` by concatenation of tuples
+({name}`TauCeti.measurePreserving_append_kernelMeasure`) turns the contraction into the composition
+of the kernels $`(s, u) \mapsto f(s, u)` and $`(u, t) \mapsto g(t, u)`, which is bounded by
+{name}`TauCeti.eLpNorm_integral_mul_kernel_le`. On $`L^2` classes it is the composed kernel
+{name}`TauCeti.compKernel`, whose bilinearity ({name}`TauCeti.compKernel_add_left` and its
+companions) gives that of the contraction. In particular the contraction is a continuous bilinear
+map of norm at most $`1`.
 
 ## Main definitions
 
-* `TauCeti.contractionArgLeft`, `TauCeti.contractionArgRight`: the arguments of `f` and `g` in
-  the contraction.
-* `TauCeti.contraction μ r f g`: the contraction `f ⊗ᵣ g`, the `L²` class of the integral above,
-  and `0` when that integral is not square integrable (which does not happen for `r ≤ min p q`).
-* `TauCeti.contractionL μ hr`: for `r ≤ min p q`, the contraction as a continuous bilinear map.
+* {forward}`TauCeti.contractionArgLeft`, {forward}`TauCeti.contractionArgRight`: the arguments of
+  $`f` and $`g` in the contraction.
+* {forward}`TauCeti.contraction` μ r f g: the contraction $`f \otimes_r g`, the $`L^2` class of the
+  integral above, and $`0` when that integral is not square integrable (which does not happen for
+  $`r \le \min p q`).
+* {forward}`TauCeti.contractionL` μ hr: for $`r \le \min p q`, the contraction as a continuous
+  bilinear map.
 
 ## Main results
 
-* `TauCeti.coeFn_contraction`: for `r ≤ min p q`, `f ⊗ᵣ g` is represented by the integral above.
-* `TauCeti.norm_contraction_le`: `‖f ⊗ᵣ g‖ ≤ ‖f‖ ‖g‖`, from the bound
-  `TauCeti.eLpNorm_integral_contraction_le` for arbitrary measurable functions.
-* `TauCeti.compMeasurePreserving_contraction`: after splitting the tuples by concatenation,
-  `f ⊗ᵣ g` is the composed kernel `TauCeti.compKernel` of `(s, u) ↦ f(s, u)` and
-  `(u, t) ↦ g(t, u)`.
-* `TauCeti.contraction_add_left`, `TauCeti.contraction_smul_left`,
-  `TauCeti.contraction_add_right`, `TauCeti.contraction_smul_right`: bilinearity.
-* `TauCeti.norm_contractionL_le`: the bundled contraction has operator norm at most `1`.
-* `TauCeti.coeFn_contraction_eq_inner`: the full contraction `f ⊗_p g` of two kernels of order
-  `p` is the constant `⟪f, g⟫`.
+* {forward}`TauCeti.coeFn_contraction`: for $`r \le \min p q`, $`f \otimes_r g` is represented by
+  the integral above.
+* {forward}`TauCeti.norm_contraction_le`: $`\|f \otimes_r g\| \le \|f\| \, \|g\|`, from the bound
+  {forward}`TauCeti.eLpNorm_integral_contraction_le` for arbitrary measurable functions.
+* {forward}`TauCeti.compMeasurePreserving_contraction`: after splitting the tuples by concatenation,
+  $`f \otimes_r g` is the composed kernel {name}`TauCeti.compKernel` of $`(s, u) \mapsto f(s, u)`
+  and $`(u, t) \mapsto g(t, u)`.
+* {forward}`TauCeti.contraction_add_left`, {forward}`TauCeti.contraction_smul_left`,
+  {forward}`TauCeti.contraction_add_right`, {forward}`TauCeti.contraction_smul_right`: bilinearity.
+* {forward}`TauCeti.norm_contractionL_le`: the bundled contraction has operator norm at most $`1`.
+* {forward}`TauCeti.coeFn_contraction_eq_inner`: the full contraction $`f \otimes_p g` of two
+  kernels of order $`p` is the constant $`\langle f, g \rangle`.
 
 ## References
 
-* D. Nualart, *The Malliavin Calculus and Related Topics*, 2nd ed., Springer, 2006, p. 10
+* D. Nualart, _The Malliavin Calculus and Related Topics_, 2nd ed., Springer, 2006, p. 10
   (contractions of kernels).
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge
   University Press, 2012, p. 41 and Appendix B.4 (contractions).
 -/
 
@@ -82,19 +89,21 @@ variable {T : Type*} [MeasurableSpace T]
 
 variable (μ : Measure T)
 
-/-- The variables of `f` in the contraction `f ⊗ᵣ g`: the first `p − r` come from `x`, the last
-`r` from the integration variable `u`. Used only for `r ≤ min p q`. -/
+/-- The variables of $`f` in the contraction $`f \otimes_r g`: the first $`p - r` come from
+{lean}`x`, the last {lean}`r` from the integration variable {lean}`u`. Used only for
+{lean}`r ≤ min p q`. -/
 def contractionArgLeft (p q r : ℕ) (x : Fin (p + q - 2 * r) → T) (u : Fin r → T) : Fin p → T :=
   fun i ↦ if hi : (i : ℕ) < p - r ∧ (i : ℕ) < p + q - 2 * r then x ⟨i, hi.2⟩
     else u ⟨i - (p - r), by have := i.isLt; omega⟩
 
-/-- The variables of `g` in the contraction `f ⊗ᵣ g`: the first `q − r` come from the last
-`q − r` coordinates of `x`, the last `r` from `u`. Used only for `r ≤ min p q`. -/
+/-- The variables of $`g` in the contraction $`f \otimes_r g`: the first $`q - r` come from the last
+$`q - r` coordinates of {lean}`x`, the last {lean}`r` from {lean}`u`. Used only for
+{lean}`r ≤ min p q`. -/
 def contractionArgRight (p q r : ℕ) (x : Fin (p + q - 2 * r) → T) (u : Fin r → T) : Fin q → T :=
   fun j ↦ if hj : (j : ℕ) < q - r ∧ p - r + (j : ℕ) < p + q - 2 * r then x ⟨p - r + j, hj.2⟩
     else u ⟨j - (q - r), by have := j.isLt; omega⟩
 
-/-- The arguments of `f` in the contraction depend measurably on the pair `(x, u)`. -/
+/-- The arguments of $`f` in the contraction depend measurably on the pair $`(x, u)`. -/
 theorem measurable_contractionArgLeft (p q r : ℕ) :
     Measurable fun z : (Fin (p + q - 2 * r) → T) × (Fin r → T) ↦
       contractionArgLeft p q r z.1 z.2 := by
@@ -104,7 +113,7 @@ theorem measurable_contractionArgLeft (p q r : ℕ) :
   · exact (measurable_pi_apply _).comp measurable_fst
   · exact (measurable_pi_apply _).comp measurable_snd
 
-/-- The arguments of `g` in the contraction depend measurably on the pair `(x, u)`. -/
+/-- The arguments of $`g` in the contraction depend measurably on the pair $`(x, u)`. -/
 theorem measurable_contractionArgRight (p q r : ℕ) :
     Measurable fun z : (Fin (p + q - 2 * r) → T) × (Fin r → T) ↦
       contractionArgRight p q r z.1 z.2 := by
@@ -115,8 +124,8 @@ theorem measurable_contractionArgRight (p q r : ℕ) :
   · exact (measurable_pi_apply _).comp measurable_snd
 
 omit [MeasurableSpace T] in
-/-- For `r ≤ min p q`, at the point `x = (s, t)` of `T^{p−r} × T^{q−r}` the arguments of `f` in
-the contraction are `(s, u)`. -/
+/-- For {lean}`r ≤ min p q`, at the point $`x = (s, t)` of $`T^{p-r} \times T^{q-r}` the arguments
+of $`f` in the contraction are $`(s, u)`. -/
 theorem contractionArgLeft_append {p q r : ℕ} (hr : r ≤ min p q) (s : Fin (p - r) → T)
     (t : Fin (q - r) → T) (u : Fin r → T) :
     contractionArgLeft p q r (Fin.append s t ∘ Fin.cast (by omega)) u =
@@ -126,8 +135,8 @@ theorem contractionArgLeft_append {p q r : ℕ} (hr : r ≤ min p q) (s : Fin (p
   split_ifs <;> first | rfl | omega
 
 omit [MeasurableSpace T] in
-/-- For `r ≤ min p q`, at the point `x = (s, t)` of `T^{p−r} × T^{q−r}` the arguments of `g` in
-the contraction are `(t, u)`. -/
+/-- For {lean}`r ≤ min p q`, at the point $`x = (s, t)` of $`T^{p-r} \times T^{q-r}` the arguments
+of $`g` in the contraction are $`(t, u)`. -/
 theorem contractionArgRight_append {p q r : ℕ} (hr : r ≤ min p q) (s : Fin (p - r) → T)
     (t : Fin (q - r) → T) (u : Fin r → T) :
     contractionArgRight p q r (Fin.append s t ∘ Fin.cast (by omega)) u =
@@ -136,9 +145,9 @@ theorem contractionArgRight_append {p q r : ℕ} (hr : r ≤ min p q) (s : Fin (
   simp only [contractionArgRight, Function.comp_apply, Fin.append_apply_cast]
   split_ifs <;> first | rfl | omega | (congr 2; omega)
 
-/-- The `L²` bound behind the contraction: for measurable `F` and `G` on `T^p` and `T^q`, the
-function `x ↦ ∫ F(s, u) G(t, u) dμ^r(u)` of `x = (s, t) ∈ T^{p−r} × T^{q−r}` has `L²` norm at most
-`‖F‖₂ ‖G‖₂`. -/
+/-- The $`L^2` bound behind the contraction: for measurable {lean}`F` and {lean}`G` on $`T^p` and
+$`T^q`, the function $`x \mapsto \int F(s, u)\, G(t, u) \, d\mu^r(u)` of
+$`x = (s, t) \in T^{p-r} \times T^{q-r}` has $`L^2` norm at most $`\|F\|_2 \, \|G\|_2`. -/
 theorem eLpNorm_integral_contraction_le [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     {F : (Fin p → T) → ℝ} {G : (Fin q → T) → ℝ} (hF : Measurable F) (hG : Measurable G) :
     eLpNorm (fun x ↦ ∫ u, F (contractionArgLeft p q r x u) * G (contractionArgRight p q r x u)
@@ -163,9 +172,10 @@ theorem eLpNorm_integral_contraction_le [SigmaFinite μ] {p q r : ℕ} (hr : r �
       (ρ := kernelMeasure μ (q - r)) (hF.comp eP.measurable).aestronglyMeasurable
       (hG.comp eQ.measurable).aestronglyMeasurable
 
-/-- The contraction `f ⊗ᵣ g` of `r` variables of kernels `f` of order `p` and `g` of order `q`,
-`(f ⊗ᵣ g)(s, t) = ∫ f(s, u) g(t, u) dμ^r(u)` for `s ∈ T^{p−r}`, `t ∈ T^{q−r}`. It is used for
-`r ≤ min p q`; otherwise it is `0` when the integral is not square integrable. -/
+/-- The contraction $`f \otimes_r g` of {lean}`r` variables of kernels {lean}`f` of order {lean}`p`
+and {lean}`g` of order {lean}`q`, $`(f \otimes_r g)(s, t) = \int f(s, u)\, g(t, u) \, d\mu^r(u)` for
+$`s \in T^{p-r}`, $`t \in T^{q-r}`. It is used for {lean}`r ≤ min p q`; otherwise it is $`0` when
+the integral is not square integrable. -/
 def contraction (r : ℕ) {p q : ℕ} (f : Lp ℝ 2 (kernelMeasure μ p))
     (g : Lp ℝ 2 (kernelMeasure μ q)) : Lp ℝ 2 (kernelMeasure μ (p + q - 2 * r)) :=
   open Classical in
@@ -175,7 +185,7 @@ def contraction (r : ℕ) {p q : ℕ} (f : Lp ℝ 2 (kernelMeasure μ p))
 
 variable {μ}
 
-/-- For `r ≤ min p q` the integral defining `f ⊗ᵣ g` is square integrable. -/
+/-- For {lean}`r ≤ min p q` the integral defining $`f \otimes_r g` is square integrable. -/
 theorem memLp_integral_contraction [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     (f : Lp ℝ 2 (kernelMeasure μ p)) (g : Lp ℝ 2 (kernelMeasure μ q)) :
     MemLp (fun x ↦ ∫ u, f (contractionArgLeft p q r x u) * g (contractionArgRight p q r x u)
@@ -185,7 +195,8 @@ theorem memLp_integral_contraction [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ mi
       (Lp.stronglyMeasurable g).measurable).trans_lt
         (ENNReal.mul_lt_top (Lp.memLp f).eLpNorm_lt_top (Lp.memLp g).eLpNorm_lt_top)
 
-/-- For `r ≤ min p q`, `f ⊗ᵣ g` is represented by `x ↦ ∫ f(s, u) g(t, u) dμ^r(u)`. -/
+/-- For {lean}`r ≤ min p q`, $`f \otimes_r g` is represented by
+$`x \mapsto \int f(s, u)\, g(t, u) \, d\mu^r(u)`. -/
 theorem coeFn_contraction [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     (f : Lp ℝ 2 (kernelMeasure μ p)) (g : Lp ℝ 2 (kernelMeasure μ q)) :
     contraction μ r f g =ᵐ[kernelMeasure μ (p + q - 2 * r)] fun x ↦
@@ -194,7 +205,8 @@ theorem coeFn_contraction [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
   rw [contraction, dite_eq_left (memLp_integral_contraction hr f g)]
   exact MemLp.coeFn_toLp _
 
-/-- The contraction is bounded by the product of the norms: `‖f ⊗ᵣ g‖ ≤ ‖f‖ ‖g‖`. -/
+/-- The contraction is bounded by the product of the norms: $`\|f \otimes_r g\| \le \|f\| \, \|g\|`.
+-/
 theorem norm_contraction_le [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     (f : Lp ℝ 2 (kernelMeasure μ p)) (g : Lp ℝ 2 (kernelMeasure μ q)) :
     ‖contraction μ r f g‖ ≤ ‖f‖ * ‖g‖ := by
@@ -204,8 +216,8 @@ theorem norm_contraction_le [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     (eLpNorm_integral_contraction_le μ hr (Lp.stronglyMeasurable f).measurable
       (Lp.stronglyMeasurable g).measurable)
 
-/-- After splitting `T^{p+q−2r}`, `T^p` and `T^q` by concatenation of tuples, the contraction is
-the composed kernel of `(s, u) ↦ f(s, u)` and `(u, t) ↦ g(t, u)`. -/
+/-- After splitting $`T^{p+q-2r}`, $`T^p` and $`T^q` by concatenation of tuples, the contraction is
+the composed kernel of $`(s, u) \mapsto f(s, u)` and $`(u, t) \mapsto g(t, u)`. -/
 theorem compMeasurePreserving_contraction [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     (f : Lp ℝ 2 (kernelMeasure μ p)) (g : Lp ℝ 2 (kernelMeasure μ q)) :
     Lp.compMeasurePreserving _ (measurePreserving_append_kernelMeasure μ
@@ -276,8 +288,8 @@ theorem contraction_smul_right [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p 
     compKernel_smul_right]
 
 variable (μ) in
-/-- For `r ≤ min p q`, the contraction `(f, g) ↦ f ⊗ᵣ g` as a continuous bilinear map, of norm at
-most `1`. -/
+/-- For {lean}`r ≤ min p q`, the contraction $`(f, g) \mapsto f \otimes_r g` as a continuous
+bilinear map, of norm at most $`1`. -/
 def contractionL [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q) :
     Lp ℝ 2 (kernelMeasure μ p) →L[ℝ] Lp ℝ 2 (kernelMeasure μ q) →L[ℝ]
       Lp ℝ 2 (kernelMeasure μ (p + q - 2 * r)) :=
@@ -286,19 +298,19 @@ def contractionL [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q) :
       (contraction_add_right hr) (contraction_smul_right hr)) 1
     fun f g ↦ by simpa [one_mul] using norm_contraction_le hr f g
 
-/-- The bundled contraction applied to `f` and `g` is `f ⊗ᵣ g`. -/
+/-- The bundled contraction applied to {lean}`f` and {lean}`g` is $`f \otimes_r g`. -/
 @[simp]
 theorem contractionL_apply [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q)
     (f : Lp ℝ 2 (kernelMeasure μ p)) (g : Lp ℝ 2 (kernelMeasure μ q)) :
     contractionL μ hr f g = contraction μ r f g := (rfl)
 
-/-- The bundled contraction has operator norm at most `1`. -/
+/-- The bundled contraction has operator norm at most $`1`. -/
 theorem norm_contractionL_le [SigmaFinite μ] {p q r : ℕ} (hr : r ≤ min p q) :
     ‖contractionL μ hr‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
-/-- The full contraction `f ⊗_p g` of two kernels of order `p` is the constant `⟪f, g⟫` on the
-one-point space `T^0`. -/
+/-- The full contraction $`f \otimes_p g` of two kernels of order {lean}`p` is the constant
+$`\langle f, g \rangle` on the one-point space $`T^0`. -/
 theorem coeFn_contraction_eq_inner [SigmaFinite μ] {p : ℕ} (f g : Lp ℝ 2 (kernelMeasure μ p)) :
     contraction μ p f g =ᵐ[kernelMeasure μ (p + p - 2 * p)] fun _ ↦ ⟪f, g⟫_ℝ := by
   filter_upwards [coeFn_contraction (le_of_eq (min_self p).symm) f g] with x hx

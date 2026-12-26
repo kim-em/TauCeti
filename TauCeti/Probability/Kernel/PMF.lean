@@ -9,23 +9,30 @@ public import Mathlib.Probability.Kernel.Composition.Comp
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete transition kernels and probability mass functions
 
-`Kernel.ofPMF` turns a family of probability mass functions on a discrete measurable source
-(in particular, any countable space with measurable singletons) into a Markov kernel. Conversely,
-`Kernel.toPMF` reads the singleton masses of a Markov kernel with countable target. These
-operations are inverse when the source is discrete and the target is countable with measurable
-singletons. Even for uncountable targets with measurable singletons, normalized transition
-weights determine a unique Markov kernel by `Kernel.existsUnique_isMarkovKernel_of_tsum_eq_one`.
+{forward (full := ProbabilityTheory.Kernel.ofPMF)}`Kernel.ofPMF` turns a family of probability mass
+functions on a discrete measurable source (in particular, any countable space with measurable
+singletons) into a Markov kernel. Conversely,
+{forward (full := ProbabilityTheory.Kernel.toPMF)}`Kernel.toPMF` reads the singleton masses of a
+Markov kernel with countable target. These operations are inverse when the source is discrete and
+the target is countable with measurable singletons. Even for uncountable targets with measurable
+singletons, normalized transition weights determine a unique Markov kernel by
+{forward (full := ProbabilityTheory.Kernel.existsUnique_isMarkovKernel_of_tsum_eq_one)}`Kernel.existsUnique_isMarkovKernel_of_tsum_eq_one`.
 
 Propagating a PMF through an arbitrary kernel yields the weighted sum of its rows
-(`Kernel.comp_toMeasure_eq_sum`). Consequently, kernel composition and propagation of an initial
-law agree with `PMF.bind`. Mapping the target agrees with `PMF.map`.
+({forward (full := ProbabilityTheory.Kernel.comp_toMeasure_eq_sum)}`Kernel.comp_toMeasure_eq_sum`).
+Consequently, kernel composition and propagation of an initial law agree with {name}`PMF.bind`.
+Mapping the target agrees with {name}`PMF.map`.
 
-The constructions use Mathlib's `PMF.toMeasure` and `Measure.toPMF`.
-For the transition-weight interpretation, see J. R. Norris, *Markov Chains* (1997), §1.1.
+The constructions use Mathlib's {name}`PMF.toMeasure` and
+{name (full := MeasureTheory.Measure.toPMF)}`Measure.toPMF`. For the transition-weight
+interpretation, see J. R. Norris, _Markov Chains_ (1997), §1.1.
 -/
 
 public section
@@ -43,24 +50,24 @@ section OfPMF
 
 variable [DiscreteMeasurableSpace α]
 
-/-- The Markov kernel whose row at `a` is the probability mass function `p a`. -/
+/-- The Markov kernel whose row at $`a` is the probability mass function $`p(a)`. -/
 def ofPMF (p : α → PMF β) : Kernel α β where
   toFun a := (p a).toMeasure
   measurable' := .of_discrete
 
-/-- The row of `ofPMF p` at `a` is the measure of the PMF `p a`. -/
+/-- The row of {lean}`ofPMF p` at {lean}`a` is the measure of the PMF {lean}`p a`. -/
 theorem ofPMF_apply (p : α → PMF β) (a : α) : ofPMF p a = (p a).toMeasure := (rfl)
 
 instance (p : α → PMF β) : IsMarkovKernel (ofPMF p) :=
   ⟨fun a => by rw [ofPMF_apply]; infer_instance⟩
 
-/-- The singleton masses of `ofPMF p` are the transition weights of `p`. -/
+/-- The singleton masses of {lean}`ofPMF p` are the transition weights of {lean}`p`. -/
 @[simp]
 theorem ofPMF_apply_singleton [MeasurableSingletonClass β] (p : α → PMF β) (a : α)
     (b : β) : ofPMF p a {b} = p a b := by
   rw [ofPMF_apply, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
 
-/-- On a target with measurable singletons, `ofPMF` is injective. -/
+/-- On a target with measurable singletons, {name}`ofPMF` is injective. -/
 theorem ofPMF_injective [MeasurableSingletonClass β] :
     Function.Injective (ofPMF : (α → PMF β) → Kernel α β) := by
   intro p q h
@@ -107,7 +114,7 @@ variable [Countable β] [MeasurableSingletonClass β]
 /-- The row PMF of a Markov kernel with countable target, given by its singleton masses. -/
 def toPMF (κ : Kernel α β) [IsMarkovKernel κ] (a : α) : PMF β := (κ a).toPMF
 
-/-- The row PMF of `κ` at `a` assigns to `b` the mass `κ a {b}`. -/
+/-- The row PMF of {lean}`κ` at {lean}`a` assigns to {lean}`b` the mass {lean}`κ a {b}`. -/
 @[simp]
 theorem toPMF_apply (κ : Kernel α β) [IsMarkovKernel κ] (a : α) (b : β) :
     κ.toPMF a b = κ a {b} := (rfl)
@@ -125,7 +132,7 @@ theorem toPMF_inj {κ η : Kernel α β} [IsMarkovKernel κ] [IsMarkovKernel η]
   refine ⟨fun h => Kernel.ext fun a => ?_, fun h => by subst h; rfl⟩
   rw [← toPMF_toMeasure κ a, ← toPMF_toMeasure η a, h]
 
-/-- Reading the row PMFs of `ofPMF p` recovers the original family `p`. -/
+/-- Reading the row PMFs of {lean}`ofPMF p` recovers the original family {lean}`p`. -/
 @[simp]
 theorem toPMF_ofPMF [DiscreteMeasurableSpace α] (p : α → PMF β) :
     (ofPMF p).toPMF = p :=

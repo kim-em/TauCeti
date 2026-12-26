@@ -12,32 +12,37 @@ public import TauCeti.Analysis.Convex.FiniteMean
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of a sample mean under an exponential tilt
 
-Let `P` be a measure on `ℝ` and `s` a real number with `exp (s * x)` integrable for `P`. The
-exponentially tilted measure `P.tilted (s * ·)` has density `exp (s * x - K s)` with respect to
-`P`, where `K = cgf id P` is the cumulant generating function. For a sample `x : ι → ℝ` indexed
-by a finite type `ι` with `n` elements and with mean `TauCeti.finiteMean ℝ x`, the product of
-these densities is `exp (n * (s * m - K s))`, a function of the sample mean `m` alone. So the law
-of the sample mean under the product of `n` copies of `P` and its law under the product of `n`
-copies of the tilted measure differ by the factor `exp (n * (K s - s * y))`.
+Let $`P` be a measure on $`\mathbb{R}` and $`s` a real number with $`\exp (s \cdot x)` integrable
+for $`P`. The exponentially tilted measure {name}`MeasureTheory.Measure.tilted` of $`P` by
+$`x \mapsto s \cdot x` has density $`\exp(s \cdot x - K(s))` with respect to $`P`, where
+{forward_lean (ns := ProbabilityTheory)}`K = cgf id P` is the cumulant generating function. For a
+sample $`x : \iota \to \mathbb{R}` indexed by a finite type $`\iota` with $`n` elements and with
+mean {name}`TauCeti.finiteMean` over ℝ of $`x`, the product of these densities is
+$`\exp(n \cdot (s \cdot m - K(s)))`, a function of the sample mean $`m` alone. So the law of the
+sample mean under the product of $`n` copies of $`P` and its law under the product of $`n` copies of
+the tilted measure differ by the factor $`\exp(n \cdot (K(s) - s \cdot y))`.
 
 This identity is the first step of the saddlepoint approximation to the density of a sample
-mean. In saddlepoint applications one chooses `s` so that the tilted mean equals the point `y`
-of interest, typically by solving `K′(s) = y`. Applying a local central limit theorem to the
+mean. In saddlepoint applications one chooses $`s` so that the tilted mean equals the point $`y`
+of interest, typically by solving $`K'(s) = y`. Applying a local central limit theorem to the
 tilted law requires additional hypotheses beyond the integrability assumed here.
 
 ## Main results
 
-* `MeasureTheory.Measure.map_sampleMean_eq_tilted`: the tilting identity for the laws.
-* `MeasureTheory.Measure.ae_eq_mul_of_map_sampleMean_eq_withDensity`: the tilting identity for
-  densities of the two laws with respect to any reference measure, almost everywhere.
+* {forward}`MeasureTheory.Measure.map_sampleMean_eq_tilted`: the tilting identity for the laws.
+* {forward}`MeasureTheory.Measure.ae_eq_mul_of_map_sampleMean_eq_withDensity`: the tilting identity
+  for densities of the two laws with respect to any reference measure, almost everywhere.
 
 ## References
 
-* T. A. Severini, *Elements of Distribution Theory*, Cambridge University Press, 2005, proof of
+* T. A. Severini, _Elements of Distribution Theory_, Cambridge University Press, 2005, proof of
   Theorem 14.4, p. 449 (for the density of the sum).
 -/
 
@@ -49,10 +54,12 @@ open scoped ENNReal
 
 namespace MeasureTheory.Measure
 
-/-- **The tilting identity for a sample mean.** Let `exp (s * x)` be integrable for the measure
-`P` on `ℝ`, and let `ι` be a finite index type. The law of the mean of a sample `x : ι → ℝ` under
-the product of copies of `P` is the function `y ↦ exp (card ι * (K s - s * y))`, `K = cgf id P`,
-times its law under the product of copies of the tilted measure `P.tilted (s * ·)`. -/
+/-- *The tilting identity for a sample mean.* Let $`\exp (s \cdot x)` be integrable for the measure
+{lean}`P` on $`\mathbb{R}`, and let {lean}`ι` be a finite index type. The law of the mean of a
+sample $`x : \iota \to \mathbb{R}` under the product of copies of {lean}`P` is the function
+$`y \mapsto \exp(\operatorname{card}(\iota) \cdot (K(s) - s \cdot y))`,
+{forward_lean}`K = cgf id P`, times its law under the product of copies of the tilted measure
+{lean}`P.tilted (s * ·)`. -/
 theorem map_sampleMean_eq_tilted (P : Measure ℝ) {s : ℝ}
     (hs : Integrable (fun x ↦ exp (s * x)) P) (ι : Type*) [Fintype ι] :
     (Measure.pi fun _ : ι ↦ P).map (finiteMean ℝ) =
@@ -95,11 +102,12 @@ theorem map_sampleMean_eq_tilted (P : Measure ℝ) {s : ℝ}
     withDensity_inv_same hD (by filter_upwards with y using by dsimp [D]; positivity)
       (by filter_upwards with y using ENNReal.ofReal_ne_top)]
 
-/-- **The tilting identity for the density of a sample mean.** Let `exp (s * x)` be integrable
-for the measure `P` on `ℝ`. If the law of the sample mean under the product of copies of `P` has
-density `f` with respect to a measure `ν`, and its law under the product of copies of the tilted
-measure `P.tilted (s * ·)` has density `fs`, then `f y = exp (card ι * (K s - s * y)) * fs y` for
-`ν`-almost every `y`, with `K = cgf id P`. The reference measure `ν` need not be σ-finite,
+/-- *The tilting identity for the density of a sample mean.* Let $`\exp (s \cdot x)` be integrable
+for the measure {lean}`P` on $`\mathbb{R}`. If the law of the sample mean under the product of
+copies of {lean}`P` has density {lean}`f` with respect to a measure {lean}`ν`, and its law under the
+product of copies of the tilted measure {lean}`P.tilted (s * ·)` has density {lean}`fs`, then
+$`f(y) = \exp(\operatorname{card} \iota \cdot (K(s) - s \cdot y)) \cdot fs(y)` for {lean}`ν`-almost
+every $`y`, with {forward_lean}`K = cgf id P`. The reference measure {lean}`ν` need not be σ-finite,
 because the law under the tilted measure is finite. -/
 theorem ae_eq_mul_of_map_sampleMean_eq_withDensity (P : Measure ℝ) {s : ℝ}
     (hs : Integrable (fun x ↦ exp (s * x)) P) (ι : Type*) [Fintype ι] {ν : Measure ℝ}

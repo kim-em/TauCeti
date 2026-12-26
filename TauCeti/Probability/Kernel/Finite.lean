@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Kernel.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise finite kernels
 
-A kernel whose measures are individually finite is s-finite, even when their total masses
-have no uniform bound. Normalizing by one plus the total mass gives a bounded kernel; the
-original kernel is recovered by a finite measurable density. `Kernel.normalize` also applies
-to arbitrary kernels, sending infinite-mass slices to zero, so it can be used with families
-that are only almost everywhere finite. A measurable family of measures whose total masses are
-almost everywhere finite agrees almost everywhere with a kernel of finite measures
-(`TauCeti.ProbabilityTheory.Kernel.exists_isFiniteMeasure_ae_eq`). This allows the parametric
-integration API to apply to random finite measures without artificial deterministic bounds.
+A kernel whose measures are individually finite is s-finite, even when their total masses have no
+uniform bound. Normalizing by one plus the total mass gives a bounded kernel; the original kernel is
+recovered by a finite measurable density.
+{forward (full := ProbabilityTheory.Kernel.normalize)}`Kernel.normalize` also applies to arbitrary
+kernels, sending infinite-mass slices to zero, so it can be used with families that are only almost
+everywhere finite. A measurable family of measures whose total masses are almost everywhere finite
+agrees almost everywhere with a kernel of finite measures
+({forward}`TauCeti.ProbabilityTheory.Kernel.exists_isFiniteMeasure_ae_eq`). This allows the
+parametric integration API to apply to random finite measures without artificial deterministic
+bounds.
 -/
 
 public section
@@ -76,9 +81,9 @@ open _root_.ProbabilityTheory
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : Measure α}
 
-/-- A measurable family `κ` of measures whose total masses are `μ`-almost everywhere finite agrees
-`μ`-almost everywhere with a kernel of finite measures: replace `κ a` by `0` where it is
-infinite. -/
+/-- A measurable family {lean}`κ` of measures whose total masses are {lean}`μ`-almost everywhere
+finite agrees {lean}`μ`-almost everywhere with a kernel of finite measures: replace $`\kappa a` by
+$`0` where it is infinite. -/
 theorem exists_isFiniteMeasure_ae_eq {κ : α → Measure β} (hκ : Measurable κ)
     (hfin : ∀ᵐ a ∂μ, κ a Set.univ < ∞) :
     ∃ η : Kernel α β, (∀ a, IsFiniteMeasure (η a)) ∧ ∀ᵐ a ∂μ, η a = κ a := by

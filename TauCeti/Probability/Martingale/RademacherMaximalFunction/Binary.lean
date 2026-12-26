@@ -13,72 +13,79 @@ import TauCeti.MeasureTheory.Measure.Typeclasses.NoAtoms
 import TauCeti.Probability.Martingale.DyadicApproximation
 import TauCeti.Probability.Martingale.RademacherMaximalFunction.Atomless
 import TauCeti.Probability.Martingale.RademacherMaximalFunction.OnCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The RMF property on binary models and on the dyadic interval
 
-The predicate `TauCeti.BinaryRMFBound 𝕜 X p C` tests the Rademacher maximal function bound
-`‖R_N g‖_p ≤ C ‖g_N‖_p` (see `TauCeti.rademacherMaximalFunction`) on the finite binary models
-`TauCeti.BinaryModel` on probability spaces: the Paley–Walsh martingales `g 0, …, g N` in which
-`g j` is a function of the first `j` of a family of fair bits, each word of length `j` having
-mass `2⁻¹ ^ j`.
+The predicate {forward}`TauCeti.BinaryRMFBound` applied to 𝕜, $`X`, $`p` and $`C` tests the
+Rademacher maximal function bound $`\|R_N g\|_p \le C \|g_N\|_p` (see
+{name}`TauCeti.rademacherMaximalFunction`) on the finite binary models {name}`TauCeti.BinaryModel`
+on probability spaces: the Paley–Walsh martingales $`g 0, \ldots, g N` in which $`g(j)` is a
+function of the first $`j` of a family of fair bits, each word of length $`j` having mass
+$`{2^{-1}}^j`.
 
-The main result, `TauCeti.binaryRMFBound_iff_interval`, shows that a single filtration suffices:
-the bound holds on all binary models exactly when it holds, with the same constant, for the full
-binary generations `g 1, g 2, g 4, …, g (2 ^ N)` of every martingale `g` for the dyadic filtration
-`TauCeti.unitInterval.dyadicFiltration` of the unit interval.
+The main result, {forward}`TauCeti.binaryRMFBound_iff_interval`, shows that a single filtration
+suffices: the bound holds on all binary models exactly when it holds, with the same constant, for
+the full binary generations $`g 1, g 2, g 4, \ldots, g (2^N)` of every martingale $`g` for the
+dyadic filtration {name}`TauCeti.unitInterval.dyadicFiltration` of the unit interval.
 
 * These generations are themselves a binary model on the unit interval, with the binary digits
-  `TauCeti.unitInterval.binaryDigit` as bits
-  (`MeasureTheory.Martingale.binaryModel_two_pow`).
-* Conversely, a binary model of length `N` is, up to null sets, a process
-  `g j = Ψ j ∘ (bit 0, …, bit (N - 1))` for functions `Ψ j` on the sign cube, where the first `N`
-  bits are uniformly distributed. The Rademacher maximal function of the model and its terminal
-  value are then functions of these bits, so their `Lᵖ` norms are those of functions on the
-  uniform sign cube. Replacing the bits by the first `N` binary digits of a point of the unit
-  interval, which are also uniformly distributed, and conditioning the terminal function of the
-  digits on the dyadic filtration gives a martingale on the unit interval with the same norms.
+  {name}`TauCeti.unitInterval.binaryDigit` as bits
+  ({name}`MeasureTheory.Martingale.binaryModel_two_pow`).
+* Conversely, a binary model of length $`N` is, up to null sets, a process
+  $`g(j) = \Psi(j) \circ (\operatorname{bit}(0), \ldots, \operatorname{bit}(N - 1))` for functions
+  $`\Psi j` on the sign cube, where the first $`N` bits are uniformly distributed. The Rademacher
+  maximal function of the model and its terminal value are then functions of these bits, so their
+  $`L^p` norms are those of functions on the uniform sign cube. Replacing the bits by the first $`N`
+  binary digits of a point of the unit interval, which are also uniformly distributed, and
+  conditioning the terminal function of the digits on the dyadic filtration gives a martingale on
+  the unit interval with the same norms.
 
 The full binary generations of a dyadic martingale on the unit interval are a martingale whose
-values are functions of finitely many digits, hence lie in every `Lᵖ`. So an RMF bound
-(`TauCeti.RMFBound`) implies the bound on binary models with the same constant
-(`TauCeti.RMFBound.binaryRMFBound`). Conversely, for a complete space over `ℝ` or `ℂ`, binary
-models test every martingale whose levels up to the horizon are dyadic, again with the same constant
-(`TauCeti.BinaryRMFBound.eLpNorm_le_of_dyadicLevel`): up to the horizon, such a martingale agrees
-almost everywhere with a binary model sampled at possibly repeated generations, and repeating
-members of a path does not increase its Rademacher maximal norm.
+values are functions of finitely many digits, hence lie in every $`L^p`. So an RMF bound
+({name}`TauCeti.RMFBound`) implies the bound on binary models with the same constant
+({forward}`TauCeti.RMFBound.binaryRMFBound`). Conversely, for a complete space over $`\mathbb{R}` or
+$`\mathbb{C}`, binary models test every martingale whose levels up to the horizon are dyadic, again
+with the same constant ({forward}`TauCeti.BinaryRMFBound.eLpNorm_le_of_dyadicLevel`): up to the
+horizon, such a martingale agrees almost everywhere with a binary model sampled at possibly repeated
+generations, and repeating members of a path does not increase its Rademacher maximal norm.
 
-For `p ≥ 1` binary models therefore test the RMF property itself, with the same constant
-(`TauCeti.BinaryRMFBound.rmfBound`, `TauCeti.rmfBound_iff_binaryRMFBound`). The RMF property is
-tested on finitely-valued martingales on probability spaces whose levels have no atoms
-(`TauCeti.rmfBound_iff_forall_noAtoms_trim`). By Sierpiński's theorem such levels contain sets of
-every smaller measure, so up to the horizon such a martingale is approximated in `Lᵖ` by
-martingales on dyadic levels (`MeasureTheory.Martingale.exists_dyadic_martingale_eLpNorm_sub_lt`),
-which binary models test. The bound passes to the limit
-(`TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_approx`).
+For $`p \ge 1` binary models therefore test the RMF property itself, with the same constant
+({forward}`TauCeti.BinaryRMFBound.rmfBound`, {forward}`TauCeti.rmfBound_iff_binaryRMFBound`). The
+RMF property is tested on finitely-valued martingales on probability spaces whose levels have no
+atoms ({name}`TauCeti.rmfBound_iff_forall_noAtoms_trim`). By Sierpiński's theorem such levels
+contain sets of every smaller measure, so up to the horizon such a martingale is approximated in
+$`L^p` by martingales on dyadic levels
+({name}`MeasureTheory.Martingale.exists_dyadic_martingale_eLpNorm_sub_lt`), which binary models
+test. The bound passes to the limit
+({name}`TauCeti.eLpNorm_rademacherMaximalFunction_le_of_forall_approx`).
 
 ## Main definitions
 
-* `TauCeti.BinaryRMFBound 𝕜 X p C`: the RMF bound with exponent `p` and constant `C`, tested on
-  finite binary models on probability spaces.
+* {forward}`TauCeti.BinaryRMFBound` applied to 𝕜, $`X`, $`p` and $`C`: the RMF bound with exponent
+  $`p` and constant $`C`, tested on finite binary models on probability spaces.
 
 ## Main results
 
-* `TauCeti.binaryRMFBound_iff_interval`: binary models and the dyadic filtration of the unit
-  interval test the same constants.
-* `TauCeti.RMFBound.binaryRMFBound`: an RMF bound with exponent `p ≥ 1`, tested on finite
-  probability spaces, holds with the same constant on binary models.
-* `TauCeti.BinaryRMFBound.eLpNorm_le_of_dyadicLevel`: for a complete space over `ℝ` or `ℂ`, a bound
-  on binary models holds with the same constant for martingales whose levels up to the horizon are
-  dyadic.
-* `TauCeti.BinaryRMFBound.rmfBound`, `TauCeti.rmfBound_iff_binaryRMFBound`: for a complete space
-  over `ℝ` or `ℂ` and `p ≥ 1`, binary models test the RMF property with the same constant.
+* {forward}`TauCeti.binaryRMFBound_iff_interval`: binary models and the dyadic filtration of the
+  unit interval test the same constants.
+* {forward}`TauCeti.RMFBound.binaryRMFBound`: an RMF bound with exponent $`p \ge 1`, tested on
+  finite probability spaces, holds with the same constant on binary models.
+* {forward}`TauCeti.BinaryRMFBound.eLpNorm_le_of_dyadicLevel`: for a complete space over
+  $`\mathbb{R}` or $`\mathbb{C}`, a bound on binary models holds with the same constant for
+  martingales whose levels up to the horizon are dyadic.
+* {forward}`TauCeti.BinaryRMFBound.rmfBound`, {forward}`TauCeti.rmfBound_iff_binaryRMFBound`: for a
+  complete space over $`\mathbb{R}` or $`\mathbb{C}` and $`p \ge 1`, binary models test the RMF
+  property with the same constant.
 
 ## References
 
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31,
   Theorem 5.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.6.b, 3.6.8–3.6.12, pp. 249–253.
 -/
 
@@ -99,9 +106,10 @@ variable {Ω X : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {b : ℕ → Ω �
   [NormedAddCommGroup X] [NormedSpace ℝ X] {j N : ℕ}
 
 omit [NormedSpace ℝ X] in
-/-- If a process is, up to the horizon `N` and up to null sets, a function `Ψ j` of the first `N`
-bits, which are uniformly distributed, then the `Lᵖ` norms of its Rademacher maximal function and
-of its terminal value are those of the corresponding functions of `Ψ` on the uniform sign cube. -/
+/-- If a process is, up to the horizon {lean}`N` and up to null sets, a function $`\Psi j` of the
+first {lean}`N` bits, which are uniformly distributed, then the $`L^p` norms of its Rademacher
+maximal function and of its terminal value are those of the corresponding functions of {lean}`Ψ` on
+the uniform sign cube. -/
 private theorem eLpNorm_eq_of_ae_eq_comp_bitPrefix {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 X]
     (hb : ∀ i, Measurable (b i)) (hmap : μ.map (bitPrefix b N) = uniformOn univ)
     {g : ℕ → Ω → X} {Ψ : ℕ → (Fin N → Bool) → X}
@@ -120,10 +128,10 @@ private theorem eLpNorm_eq_of_ae_eq_comp_bitPrefix {𝕜 : Type*} [NormedField �
   · rw [eLpNorm_congr_ae (hg N le_rfl), ← hmap]
     exact (eLpNorm_map_measure StronglyMeasurable.of_discrete.aestronglyMeasurable hβ).symm
 
-/-- **Realizing a binary model on the unit interval.** For a binary model `g` of length `N` on a
-probability space there is a martingale `f` for the dyadic filtration of the unit interval whose
-full binary generations `f 1, f 2, …, f (2 ^ N)` have the same `Lᵖ` norms of the Rademacher
-maximal function and of the terminal value as `g`. -/
+/-- *Realizing a binary model on the unit interval.* For a binary model {lean}`g` of length
+{lean}`N` on a probability space there is a martingale $`f` for the dyadic filtration of the unit
+interval whose full binary generations $`f 1, f 2, \ldots, f (2^N)` have the same $`L^p` norms of
+the Rademacher maximal function and of the terminal value as {lean}`g`. -/
 private theorem BinaryModel.exists_martingale_dyadicFiltration {𝕜 : Type*} [NormedField 𝕜]
     [NormedSpace 𝕜 X] [CompleteSpace X] [IsProbabilityMeasure μ] {g : ℕ → Ω → X}
     (hg : BinaryModel μ univ N g) (q : ℝ≥0∞) :
@@ -173,12 +181,13 @@ section BinaryRMF
 variable (𝕜 X : Type*) [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedSpace 𝕜 X]
 
-/-- `X` satisfies the RMF bound over `𝕜` with exponent `p` and constant `C` *on binary models*:
-for every finite binary model `g` of length `N` on a probability space (`TauCeti.BinaryModel`),
-`‖R_N g‖_{Lᵖ} ≤ C ‖g N‖_{Lᵖ}`, where `R_N g` is `TauCeti.rademacherMaximalFunction`.
+/-- {lean}`X` satisfies the RMF bound over {lean}`𝕜` with exponent {lean}`p` and constant {lean}`C`
+_on binary models_: for every finite binary model $`g` of length $`N` on a probability space
+({name}`TauCeti.BinaryModel`), $`\|R_N g\|_{L^p} \le C \|g N\|_{L^p}`, where $`R_N g` is
+{name}`TauCeti.rademacherMaximalFunction`.
 
-A binary model includes completeness of `X`, so for an incomplete `X` the predicate holds
-trivially. -/
+A binary model includes completeness of {lean}`X`, so for an incomplete {lean}`X` the predicate
+holds trivially. -/
 def BinaryRMFBound (p : ℝ) (C : ℝ≥0) : Prop :=
   ∀ (S : Type) [MeasurableSpace S] (ν : Measure S) [IsProbabilityMeasure ν] (N : ℕ)
     (g : ℕ → S → X), BinaryModel ν univ N g →
@@ -186,7 +195,7 @@ def BinaryRMFBound (p : ℝ) (C : ℝ≥0) : Prop :=
 
 variable {𝕜 X} {p : ℝ} {C : ℝ≥0}
 
-/-- Characterization of `TauCeti.BinaryRMFBound` by its defining inequality. -/
+/-- Characterization of {name}`TauCeti.BinaryRMFBound` by its defining inequality. -/
 theorem binaryRMFBound_iff : BinaryRMFBound 𝕜 X p C ↔
     ∀ (S : Type) [MeasurableSpace S] (ν : Measure S) [IsProbabilityMeasure ν] (N : ℕ)
       (g : ℕ → S → X), BinaryModel ν univ N g →
@@ -199,11 +208,11 @@ theorem BinaryRMFBound.mono (h : BinaryRMFBound 𝕜 X p C) {D : ℝ≥0} (hCD :
     BinaryRMFBound 𝕜 X p D :=
   fun S _ ν _ N g hg ↦ (h S ν N g hg).trans (mul_le_mul' (by exact_mod_cast hCD) le_rfl)
 
-/-- **The dyadic interval tests the RMF bound on binary models.** A complete space satisfies the
-RMF bound on binary models with exponent `p` and constant `C` if and only if, for every martingale
-`g` for the dyadic filtration of the unit interval and every horizon `N`, the Rademacher maximal
-function of the full binary generations `g 1, g 2, …, g (2 ^ N)` satisfies
-`‖R_N‖_{Lᵖ} ≤ C ‖g (2 ^ N)‖_{Lᵖ}`. -/
+/-- *The dyadic interval tests the RMF bound on binary models.* A complete space satisfies the RMF
+bound on binary models with exponent {lean}`p` and constant {lean}`C` if and only if, for every
+martingale $`g` for the dyadic filtration of the unit interval and every horizon $`N`, the
+Rademacher maximal function of the full binary generations $`g 1, g 2, \ldots, g (2^N)` satisfies
+$`\|R_N\|_{L^p} \le C \|g (2^N)\|_{L^p}`. -/
 theorem binaryRMFBound_iff_interval [CompleteSpace X] :
     BinaryRMFBound 𝕜 X p C ↔
       ∀ g : ℕ → I → X, Martingale g unitInterval.dyadicFiltration volume → ∀ N : ℕ,
@@ -225,9 +234,9 @@ theorem BinaryRMFBound.eLpNorm_le (h : BinaryRMFBound 𝕜 X p C) {S : Type*} [M
   rw [← hR, ← hN]
   exact binaryRMFBound_iff_interval.1 h f hf N
 
-/-- **RMF bounds hold on binary models.** An RMF bound with exponent `p ≥ 1` and constant `C`,
-tested on martingales on finite probability spaces, holds with the same constant on binary
-models. -/
+/-- *RMF bounds hold on binary models.* An RMF bound with exponent $`p \ge 1` and constant
+{lean}`C`, tested on martingales on finite probability spaces, holds with the same constant on
+binary models. -/
 theorem RMFBound.binaryRMFBound (h : RMFBound 𝕜 X p C) (hp : 1 ≤ p) :
     BinaryRMFBound 𝕜 X p C := fun S _ ν _ N g hg ↦ by
   open _root_.TauCeti.unitInterval in
@@ -254,10 +263,11 @@ section DyadicLevel
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedSpace 𝕜 X]
   [CompleteSpace X] {p : ℝ} {C : ℝ≥0}
 
-/-- **Binary models test martingales on dyadic levels.** If a complete space `X` over `𝕜 = ℝ` or
-`ℂ` satisfies the RMF bound on binary models with exponent `p` and constant `C`, then so does every
-martingale `f` whose levels `ℱ 0, …, ℱ n` are dyadic levels (`TauCeti.DyadicLevel`), with the same
-constant: `‖R_n f‖_{Lᵖ} ≤ C ‖f n‖_{Lᵖ}`. -/
+/-- *Binary models test martingales on dyadic levels.* If a complete space {lean}`X` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` satisfies the RMF bound on binary models with exponent
+{lean}`p` and constant {lean}`C`, then so does every martingale {lean}`f` whose levels
+$`\mathcal{F} 0, \ldots, \mathcal{F} n` are dyadic levels ({name}`TauCeti.DyadicLevel`), with the
+same constant: $`\|R_n f\|_{L^p} \le C \|f n\|_{L^p}`. -/
 theorem BinaryRMFBound.eLpNorm_le_of_dyadicLevel (h : BinaryRMFBound 𝕜 X p C) {Ω : Type*}
     {m : MeasurableSpace Ω} {μ : Measure Ω} {F : Filtration ℕ m} {f : ℕ → Ω → X}
     (hf : Martingale f F μ) {n : ℕ} (hdy : ∀ j ≤ n, DyadicLevel μ (F j)) :
@@ -292,9 +302,10 @@ section BinaryTests
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedSpace 𝕜 X]
   [CompleteSpace X] {p : ℝ} {C : ℝ≥0}
 
-/-- **Binary models test the RMF property.** If a complete space `X` over `𝕜 = ℝ` or `ℂ` satisfies
-the RMF bound on binary models with exponent `p ≥ 1` and constant `C`, then it has the RMF property
-(`TauCeti.RMFBound`) with the same constant. -/
+/-- *Binary models test the RMF property.* If a complete space {lean}`X` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` satisfies the RMF bound on binary models with exponent
+$`p \ge 1` and constant {lean}`C`, then it has the RMF property ({name}`TauCeti.RMFBound`) with the
+same constant. -/
 theorem BinaryRMFBound.rmfBound (h : BinaryRMFBound 𝕜 X p C) (hp : 1 ≤ p) : RMFBound 𝕜 X p C := by
   -- It suffices to test finitely-valued martingales on probability spaces with atomless levels.
   refine rmfBound_iff_forall_noAtoms_trim.2 fun Ω _ μ _ F f hf hat hfin N ↦ ?_
@@ -309,9 +320,10 @@ theorem BinaryRMFBound.rmfBound (h : BinaryRMFBound 𝕜 X p C) (hp : 1 ≤ p) :
   exact ⟨g, fun j _ ↦ (hg.integrable j).aestronglyMeasurable, fun j hj ↦ (hG j hj).2.2.2.le,
     h.eLpNorm_le_of_dyadicLevel hg fun j hj ↦ (hG j hj).2.1⟩
 
-/-- **The RMF property is tested on binary models.** For a complete space over `𝕜 = ℝ` or `ℂ` and
-an exponent `p ≥ 1`, the RMF bound with constant `C`, tested on martingales on finite probability
-spaces, holds exactly when it holds on finite binary models. -/
+/-- *The RMF property is tested on binary models.* For a complete space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and an exponent $`p \ge 1`, the RMF bound with constant
+{lean}`C`, tested on martingales on finite probability spaces, holds exactly when it holds on finite
+binary models. -/
 theorem rmfBound_iff_binaryRMFBound (hp : 1 ≤ p) : RMFBound 𝕜 X p C ↔ BinaryRMFBound 𝕜 X p C :=
   ⟨fun h ↦ h.binaryRMFBound hp, fun h ↦ h.rmfBound hp⟩
 

@@ -7,60 +7,67 @@ module
 
 public import TauCeti.Probability.MarkovChain.Simulation
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward and forward compositions of random maps
 
-A map `f : S → ξ → S` and a noise sequence `u : ℕ → ξ` give the maps `f (·) (u k) : S → S`.
-This file composes the first `t` of them in the two possible orders.
+A map $`f : S \to \xi \to S` and a noise sequence $`u : \mathbb{N} \to \xi` give the maps
+$`f (\cdot) (u k) : S \to S`. This file composes the first $`t` of them in the two possible orders.
 
-* `TauCeti.Probability.backwardMap f u t` is
-  `F_t = f (·) (u 0) ∘ f (·) (u 1) ∘ ⋯ ∘ f (·) (u (t - 1))`: the map `f (·) (u (t - 1))`, built
-  from the oldest noise, acts first. This is the composition used by coupling from the past,
-  where `u k` drives the step from time `-(k + 1)` to time `-k`.
-* `TauCeti.Probability.forwardMap f u t` is
-  `G_t = f (·) (u (t - 1)) ∘ ⋯ ∘ f (·) (u 0)`: the map `f (·) (u 0)` acts first. For each start
-  `x`, `t ↦ G_t x` is the chain started at `x` and driven by `u`, so the family of these chains
-  over all starting states, all driven by the same noise, is the grand coupling of the chains.
+* {forward_lean}`TauCeti.Probability.backwardMap f u t` is
+  $`F_t = f (\cdot) (u 0) \circ f (\cdot) (u 1) \circ \cdots \circ f (\cdot) (u (t - 1))`: the map
+  $`f (\cdot) (u (t - 1))`, built from the oldest noise, acts first. This is the composition used by
+  coupling from the past, where $`u(k)` drives the step from time $`-(k + 1)` to time $`-k`.
+* {forward_lean}`TauCeti.Probability.forwardMap f u t` is
+  $`G_t = f (\cdot) (u (t - 1)) \circ \cdots \circ f (\cdot) (u 0)`: the map $`f (\cdot) (u 0)` acts
+  first. For each start $`x`, $`t \mapsto G_t x` is the chain started at $`x` and driven by $`u`, so
+  the family of these chains over all starting states, all driven by the same noise, is the grand
+  coupling of the chains.
 
-The two compositions differ in general, but `F_t` is `G_t` for the reversed noise
-`u (t - 1), …, u 0`. When `f` is jointly measurable and the noise is a sequence of independent
-random variables with a common law, reversing the first `t` coordinates does not change the law of
-the sequence, so `F_t` and `G_t` have the same law as random self-maps of `S`. If moreover `f` is a
-random mapping representation of a kernel `κ`, that is, a jointly measurable update satisfying
-`ρ.map (f x) = κ x` for the noise law `ρ`, then both `F_t x` and `G_t x` have law `(κ ^ t) x`.
+The two compositions differ in general, but $`F_t` is $`G_t` for the reversed noise
+$`u (t - 1), \ldots, u 0`. When $`f` is jointly measurable and the noise is a sequence of
+independent random variables with a common law, reversing the first $`t` coordinates does not change
+the law of the sequence, so $`F_t` and $`G_t` have the same law as random self-maps of $`S`. If
+moreover $`f` is a random mapping representation of a kernel $`\kappa`, that is, a jointly
+measurable update satisfying $`\rho.\operatorname{map}(f(x)) = \kappa(x)` for the noise law $`\rho`,
+then both $`F_t x` and $`G_t x` have law $`(\kappa^t) x`.
 
 ## Main definitions
 
-* `TauCeti.Probability.backwardMap`: the backward composition `F_t`.
-* `TauCeti.Probability.forwardMap`: the forward composition `G_t`.
+* {forward}`TauCeti.Probability.backwardMap`: the backward composition $`F_t`.
+* {forward}`TauCeti.Probability.forwardMap`: the forward composition $`G_t`.
 
 ## Main statements
 
-* `TauCeti.Probability.backwardMap_add`, `TauCeti.Probability.forwardMap_add`: the compositions
-  of `s + t` maps split into the compositions of the first `s` maps and of the next `t` maps.
-* `TauCeti.Probability.backwardMap_apply_eq_of_le`: a constant backward composition stays
+* {forward}`TauCeti.Probability.backwardMap_add`, {forward}`TauCeti.Probability.forwardMap_add`: the
+  compositions of $`s + t` maps split into the compositions of the first $`s` maps and of the next
+  $`t` maps.
+* {forward}`TauCeti.Probability.backwardMap_apply_eq_of_le`: a constant backward composition stays
   constant, with the same value, when more maps act first.
-* `TauCeti.Probability.forwardMap_apply_eq_of_le`: a constant forward composition stays
+* {forward}`TauCeti.Probability.forwardMap_apply_eq_of_le`: a constant forward composition stays
   constant when more maps act after it.
-* `TauCeti.Probability.backwardMap_eq_forwardMap`: `F_t` is the forward composition of the
+* {forward}`TauCeti.Probability.backwardMap_eq_forwardMap`: $`F_t` is the forward composition of the
   reversed noise.
-* `TauCeti.Probability.randomizedChain_const_eq_forwardMap`: the chain started at `x` and driven
-  by a noise sequence is the forward composition of the noise shifted by one place, applied to
-  `x`.
-* `TauCeti.Probability.measurable_backwardMap`, `TauCeti.Probability.measurable_forwardMap`: for
-  a jointly measurable `f`, the compositions depend measurably on the noise.
-* `TauCeti.Probability.map_backwardMap_eq_map_forwardMap`: for independent identically
-  distributed noise and a jointly measurable update, `F_t` and `G_t` have the same law.
-* `TauCeti.Probability.map_forwardMap_apply`, `TauCeti.Probability.map_backwardMap_apply`: for a
-  jointly measurable random mapping representation of `κ`, `G_t x` and `F_t x` have law
-  `(κ ^ t) x`.
+* {forward}`TauCeti.Probability.randomizedChain_const_eq_forwardMap`: the chain started at $`x` and
+  driven by a noise sequence is the forward composition of the noise shifted by one place, applied
+  to $`x`.
+* {forward}`TauCeti.Probability.measurable_backwardMap`,
+  {forward}`TauCeti.Probability.measurable_forwardMap`: for a jointly measurable $`f`, the
+  compositions depend measurably on the noise.
+* {forward}`TauCeti.Probability.map_backwardMap_eq_map_forwardMap`: for independent identically
+  distributed noise and a jointly measurable update, $`F_t` and $`G_t` have the same law.
+* {forward}`TauCeti.Probability.map_forwardMap_apply`,
+  {forward}`TauCeti.Probability.map_backwardMap_apply`: for a jointly measurable random mapping
+  representation of $`\kappa`, $`G_t x` and $`F_t x` have law $`(\kappa^t) x`.
 
 ## References
 
 * J. G. Propp and D. B. Wilson, *Exact sampling with coupled Markov chains and applications to
   statistical mechanics*, Random Structures Algorithms 9 (1996), 223–252.
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, §5.4 (the grand coupling) and §25.3
   (the backward composition).
 -/
@@ -75,15 +82,17 @@ variable {S ξ Ω : Type*}
 
 /-! ### The two compositions -/
 
-/-- The **backward composition** `F_t = f (·) (u 0) ∘ f (·) (u 1) ∘ ⋯ ∘ f (·) (u (t - 1))` of the
-random maps `f (·) (u k)`. The map `f (·) (u (t - 1))`, built from the oldest noise, acts first. -/
+/-- The *backward composition*
+$`F_t = f (\cdot) (u 0) \circ f (\cdot) (u 1) \circ \cdots \circ f (\cdot) (u (t - 1))` of the
+random maps $`f (\cdot) (u k)`. The map $`f (\cdot) (u (t - 1))`, built from the oldest noise, acts
+first. -/
 def backwardMap (f : S → ξ → S) (u : ℕ → ξ) : ℕ → S → S
   | 0 => id
   | t + 1 => fun x => backwardMap f u t (f x (u t))
 
-/-- The **forward composition** `G_t = f (·) (u (t - 1)) ∘ ⋯ ∘ f (·) (u 0)` of the random maps
-`f (·) (u k)`. Applied to all starting states at once, it is the grand coupling of the chains
-driven by the same noise. -/
+/-- The *forward composition* $`G_t = f (\cdot) (u (t - 1)) \circ \cdots \circ f (\cdot) (u 0)` of
+the random maps $`f (\cdot) (u k)`. Applied to all starting states at once, it is the grand coupling
+of the chains driven by the same noise. -/
 def forwardMap (f : S → ξ → S) (u : ℕ → ξ) : ℕ → S → S
   | 0 => id
   | t + 1 => fun x => f (forwardMap f u t x) (u t)
@@ -96,8 +105,8 @@ variable (f : S → ξ → S) (u : ℕ → ξ)
 @[simp]
 theorem backwardMap_zero : backwardMap f u 0 = id := (rfl)
 
-/-- The backward composition of `t + 1` maps applies `f (·) (u t)`, built from the oldest noise,
-first. -/
+/-- The backward composition of $`t + 1` maps applies $`f (\cdot) (u t)`, built from the oldest
+noise, first. -/
 @[simp]
 theorem backwardMap_succ (t : ℕ) (x : S) :
     backwardMap f u (t + 1) x = backwardMap f u t (f x (u t)) := (rfl)
@@ -106,19 +115,19 @@ theorem backwardMap_succ (t : ℕ) (x : S) :
 @[simp]
 theorem forwardMap_zero : forwardMap f u 0 = id := (rfl)
 
-/-- The forward composition of `t + 1` maps applies `f (·) (u t)` last. -/
+/-- The forward composition of $`t + 1` maps applies $`f (\cdot) (u t)` last. -/
 @[simp]
 theorem forwardMap_succ (t : ℕ) (x : S) :
     forwardMap f u (t + 1) x = f (forwardMap f u t x) (u t) := (rfl)
 
-/-- The backward composition of one map is `f (·) (u 0)`. -/
+/-- The backward composition of one map is $`f (\cdot) (u 0)`. -/
 theorem backwardMap_one (x : S) : backwardMap f u 1 x = f x (u 0) := (rfl)
 
-/-- The forward composition of one map is `f (·) (u 0)`. -/
+/-- The forward composition of one map is $`f (\cdot) (u 0)`. -/
 theorem forwardMap_one (x : S) : forwardMap f u 1 x = f x (u 0) := (rfl)
 
-/-- **Composition law for the backward composition**: `F_{s + t}` is `F_s` applied after the
-backward composition of `t` maps built from the shifted noise `k ↦ u (s + k)`. -/
+/-- *Composition law for the backward composition*: $`F_{s + t}` is $`F_s` applied after the
+backward composition of {lean}`t` maps built from the shifted noise $`k \mapsto u (s + k)`. -/
 theorem backwardMap_add (s t : ℕ) :
     backwardMap f u (s + t) = backwardMap f u s ∘ backwardMap f (fun k => u (s + k)) t := by
   induction t with
@@ -128,8 +137,8 @@ theorem backwardMap_add (s t : ℕ) :
     rw [← add_assoc, backwardMap_succ, ih]
     simp only [comp_apply, backwardMap_succ]
 
-/-- **Composition law for the forward composition**: `G_{s + t}` is the forward composition of
-`t` maps built from the shifted noise `k ↦ u (s + k)`, applied after `G_s`. -/
+/-- *Composition law for the forward composition*: $`G_{s + t}` is the forward composition of
+{lean}`t` maps built from the shifted noise $`k \mapsto u (s + k)`, applied after $`G_s`. -/
 theorem forwardMap_add (s t : ℕ) :
     forwardMap f u (s + t) = forwardMap f (fun k => u (s + k)) t ∘ forwardMap f u s := by
   induction t with
@@ -140,8 +149,8 @@ theorem forwardMap_add (s t : ℕ) :
     simp only [comp_apply, forwardMap_succ]
 
 variable {f u} in
-/-- Once the backward composition `F_t` is constant, every `F_s` with `t ≤ s` is constant with
-the same value: the maps of the times after `t` act first. -/
+/-- Once the backward composition $`F_t` is constant, every $`F_s` with $`t \le s` is constant with
+the same value: the maps of the times after {lean}`t` act first. -/
 theorem backwardMap_apply_eq_of_le {s t : ℕ}
     (h : ∀ x y, backwardMap f u t x = backwardMap f u t y) (hts : t ≤ s) (x y : S) :
     backwardMap f u s x = backwardMap f u t y := by
@@ -150,22 +159,22 @@ theorem backwardMap_apply_eq_of_le {s t : ℕ}
   exact h _ _
 
 variable {f u} in
-/-- Once the forward composition `G_t` is constant, every `G_s` with `t ≤ s` is constant. Its
-value can change, since the maps of the times after `t` act last. -/
+/-- Once the forward composition $`G_t` is constant, every $`G_s` with $`t \le s` is constant. Its
+value can change, since the maps of the times after {lean}`t` act last. -/
 theorem forwardMap_apply_eq_of_le {s t : ℕ}
     (h : ∀ x y, forwardMap f u t x = forwardMap f u t y) (hts : t ≤ s) (x y : S) :
     forwardMap f u s x = forwardMap f u s y := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hts
   rw [forwardMap_add, comp_apply, comp_apply, h x y]
 
-/-- The backward composition of `t + 1` maps applies `f (·) (u 0)` last, after the backward
+/-- The backward composition of $`t + 1` maps applies $`f (\cdot) (u 0)` last, after the backward
 composition of the noise shifted by one place. -/
 theorem backwardMap_succ' (t : ℕ) (x : S) :
     backwardMap f u (t + 1) x = f (backwardMap f (fun k => u (k + 1)) t x) (u 0) := by
   rw [add_comm, backwardMap_add]
   simp only [comp_apply, add_comm 1, backwardMap_one]
 
-/-- The forward composition of `t + 1` maps applies `f (·) (u 0)` first, before the forward
+/-- The forward composition of $`t + 1` maps applies $`f (\cdot) (u 0)` first, before the forward
 composition of the noise shifted by one place. -/
 theorem forwardMap_succ' (t : ℕ) (x : S) :
     forwardMap f u (t + 1) x = forwardMap f (fun k => u (k + 1)) t (f x (u 0)) := by
@@ -173,8 +182,8 @@ theorem forwardMap_succ' (t : ℕ) (x : S) :
   simp only [comp_apply, add_comm 1, forwardMap_one]
 
 variable {f} in
-/-- The backward composition of `t` maps depends only on the noise coordinates `u 0`, …,
-`u (t - 1)`. -/
+/-- The backward composition of {lean}`t` maps depends only on the noise coordinates {lean}`u 0`, …,
+{lean}`u (t - 1)`. -/
 theorem backwardMap_congr {u v : ℕ → ξ} {t : ℕ} (h : ∀ k < t, u k = v k) :
     backwardMap f u t = backwardMap f v t := by
   induction t with
@@ -185,8 +194,8 @@ theorem backwardMap_congr {u v : ℕ → ξ} {t : ℕ} (h : ∀ k < t, u k = v k
       ih fun k hk => h k (hk.trans t.lt_succ_self)]
 
 variable {f} in
-/-- The forward composition of `t` maps depends only on the noise coordinates `u 0`, …,
-`u (t - 1)`. -/
+/-- The forward composition of {lean}`t` maps depends only on the noise coordinates {lean}`u 0`, …,
+{lean}`u (t - 1)`. -/
 theorem forwardMap_congr {u v : ℕ → ξ} {t : ℕ} (h : ∀ k < t, u k = v k) :
     forwardMap f u t = forwardMap f v t := by
   induction t with
@@ -196,8 +205,8 @@ theorem forwardMap_congr {u v : ℕ → ξ} {t : ℕ} (h : ∀ k < t, u k = v k)
     rw [forwardMap_succ, forwardMap_succ, h t t.lt_succ_self,
       ih fun k hk => h k (hk.trans t.lt_succ_self)]
 
-/-- **The backward composition is the forward composition of the reversed noise**: `F_t` is the
-forward composition of `u (t - 1), …, u 0`. -/
+/-- *The backward composition is the forward composition of the reversed noise*: $`F_t` is the
+forward composition of $`u (t - 1), \ldots, u 0`. -/
 theorem backwardMap_eq_forwardMap (t : ℕ) :
     backwardMap f u t = forwardMap f (fun k => u (t - 1 - k)) t := by
   induction t generalizing u with
@@ -210,8 +219,8 @@ theorem backwardMap_eq_forwardMap (t : ℕ) :
     congr 1
     omega
 
-/-- **The forward composition is the backward composition of the reversed noise**: `G_t` is the
-backward composition of `u (t - 1), …, u 0`. -/
+/-- *The forward composition is the backward composition of the reversed noise*: $`G_t` is the
+backward composition of $`u (t - 1), \ldots, u 0`. -/
 theorem forwardMap_eq_backwardMap (t : ℕ) :
     forwardMap f u t = backwardMap f (fun k => u (t - 1 - k)) t := by
   rw [backwardMap_eq_forwardMap]
@@ -219,9 +228,10 @@ theorem forwardMap_eq_backwardMap (t : ℕ) :
     congr 1
     omega
 
-/-- **The forward compositions are the grand coupling**: the chain started at `x` and driven by
-`w` is the forward composition of the noise shifted by one place, applied to `x`. The coordinate
-`w 0`, which `randomizedChain` uses only to sample its initial state, plays no role. -/
+/-- *The forward compositions are the grand coupling*: the chain started at {lean}`x` and driven by
+{lean}`w` is the forward composition of the noise shifted by one place, applied to {lean}`x`. The
+coordinate {lean}`w 0`, which {name}`randomizedChain` uses only to sample its initial state, plays
+no role. -/
 theorem randomizedChain_const_eq_forwardMap (x : S) (w : ℕ → ξ) (t : ℕ) :
     randomizedChain (fun _ => x) f w t = forwardMap f (fun k => w (k + 1)) t x := by
   induction t with
@@ -236,8 +246,8 @@ section Measurable
 
 variable [MeasurableSpace S] [MeasurableSpace ξ] {f : S → ξ → S}
 
-/-- For a jointly measurable update, the forward composition of `t` maps depends measurably on the
-noise, as a random element of `S → S` with the product σ-algebra. -/
+/-- For a jointly measurable update, the forward composition of {lean}`t` maps depends measurably on
+the noise, as a random element of $`S \to S` with the product σ-algebra. -/
 @[fun_prop]
 theorem measurable_forwardMap (hf : Measurable (uncurry f)) (t : ℕ) :
     Measurable fun u : ℕ → ξ => forwardMap f u t := by
@@ -246,8 +256,8 @@ theorem measurable_forwardMap (hf : Measurable (uncurry f)) (t : ℕ) :
   | zero => exact measurable_const
   | succ t ih => exact hf.comp (ih.prodMk (measurable_pi_apply t))
 
-/-- For a jointly measurable update, the backward composition of `t` maps depends measurably on
-the noise, as a random element of `S → S` with the product σ-algebra. -/
+/-- For a jointly measurable update, the backward composition of {lean}`t` maps depends measurably
+on the noise, as a random element of $`S \to S` with the product σ-algebra. -/
 @[fun_prop]
 theorem measurable_backwardMap (hf : Measurable (uncurry f)) (t : ℕ) :
     Measurable fun u : ℕ → ξ => backwardMap f u t := by
@@ -263,9 +273,9 @@ section Law
 variable [MeasurableSpace S] [MeasurableSpace ξ] [MeasurableSpace Ω] {f : S → ξ → S}
   {U : ℕ → Ω → ξ} {P : Measure Ω} {ρ : Measure ξ}
 
-/-- **The backward and forward compositions have the same law**: for independent noise with a
-common law and a jointly measurable update, the random maps `F_t` and `G_t` have the same law as
-random elements of `S → S`. -/
+/-- *The backward and forward compositions have the same law*: for independent noise with a
+common law and a jointly measurable update, the random maps $`F_t` and $`G_t` have the same law as
+random elements of $`S \to S`. -/
 theorem map_backwardMap_eq_map_forwardMap (hf : Measurable (uncurry f))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P)
     (t : ℕ) :
@@ -290,9 +300,9 @@ theorem map_backwardMap_eq_map_forwardMap (hf : Measurable (uncurry f))
   rw [hback]
   exact (hnoise.comp (measurable_forwardMap hf t)).map_eq
 
-/-- **The one-point laws of the grand coupling**: for a random mapping representation of `κ`
-driven by independent noise with a common law, the forward composition of `t` maps sends `x` to a
-random state of law `(κ ^ t) x`. -/
+/-- *The one-point laws of the grand coupling*: for a random mapping representation of {lean}`κ`
+driven by independent noise with a common law, the forward composition of {lean}`t` maps sends
+{lean}`x` to a random state of law $`(\kappa^t) x`. -/
 theorem map_forwardMap_apply (hf : Measurable (uncurry f))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P) {κ : Kernel S S}
     (hrep : ∀ x, ρ.map (f x) = κ x) (t : ℕ) (x : S) :
@@ -320,9 +330,9 @@ theorem map_forwardMap_apply (hf : Measurable (uncurry f))
     simpa only [comp_def, randomizedChain_const_eq_forwardMap, Measure.markovChainLaw_map_eval,
       Measure.dirac_bind (κ ^ t).measurable] using heval.map_eq)
 
-/-- **Propp and Wilson's one-point law**: for a random mapping representation of `κ` driven by
-independent noise with a common law, the backward composition of `t` maps sends `x` to a random
-state of law `(κ ^ t) x`. -/
+/-- *Propp and Wilson's one-point law*: for a random mapping representation of {lean}`κ` driven by
+independent noise with a common law, the backward composition of {lean}`t` maps sends {lean}`x` to a
+random state of law $`(\kappa^t) x`. -/
 theorem map_backwardMap_apply (hf : Measurable (uncurry f))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P) {κ : Kernel S S}
     (hrep : ∀ x, ρ.map (f x) = κ x) (t : ℕ) (x : S) :

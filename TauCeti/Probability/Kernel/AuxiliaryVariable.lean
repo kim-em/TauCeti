@@ -7,29 +7,33 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.Prod
 public import Mathlib.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary-variable kernels
-
-Many samplers enlarge the state space by an auxiliary variable: from `x` they draw `y` from a law
-`ρ`, move from `(x, y)` by a kernel `K` on the product space, and forget the second coordinate.
-`Kernel.auxiliaryVariable K ρ` is this kernel on the first factor. Its law at `x` gives a measurable
-set `B` the mass `∫⁻ y, K (x, y) (B ×ˢ univ) ∂ρ`. It is s-finite when `K` is, finite when `K` and
-`ρ` are, and Markov when `K` is Markov and `ρ` is a probability measure. It inherits
-reversibility: if `K` is reversible with respect to `π.prod ρ`, then
-`Kernel.auxiliaryVariable K ρ` is reversible with respect to `π`. With the momentum as auxiliary
-variable and an involutive Metropolis–Hastings kernel on phase space, this is how Hamiltonian Monte
-Carlo is assembled.
+ Many samplers enlarge the state space by an auxiliary variable: from $`x` they draw $`y` from a law
+$`\rho`, move from $`(x, y)` by a kernel $`K` on the product space, and forget the second
+coordinate. The kernel {forward}`ProbabilityTheory.Kernel.auxiliaryVariable` of $`K` and $`\rho` is
+this kernel on the first factor. Its law at $`x` gives a measurable set $`B` the mass
+$`\int^{-} K(x, y)(B \times \operatorname{univ}) \, d\rho(y)`. It is s-finite when $`K` is, finite
+when $`K` and $`\rho` are, and Markov when $`K` is Markov and $`\rho` is a probability measure. It
+inherits reversibility: if $`K` is reversible with respect to the product measure
+$`\pi \times \rho`, then {forward}`ProbabilityTheory.Kernel.auxiliaryVariable` of $`K` and
+$`\rho` is reversible with respect to $`\pi`. With the momentum as auxiliary variable and an
+involutive Metropolis–Hastings kernel on phase space, this is how Hamiltonian Monte Carlo is
+assembled.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.auxiliaryVariable_apply'`: the mass of a measurable set.
-* `ProbabilityTheory.Kernel.IsReversible.auxiliaryVariable`: reversibility passes from the
+* {forward}`ProbabilityTheory.Kernel.auxiliaryVariable_apply'`: the mass of a measurable set.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.auxiliaryVariable`: reversibility passes from the
   product space to the first factor.
 
 ## References
 
-* K. Neklyudov, M. Welling, E. Egorov and D. Vetrov, *Involutive MCMC: a unifying framework*,
+* K. Neklyudov, M. Welling, E. Egorov and D. Vetrov, _Involutive MCMC: a unifying framework_,
   ICML 2020, Proposition 2.
 -/
 
@@ -42,18 +46,18 @@ namespace ProbabilityTheory.Kernel
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 
-/-- The auxiliary-variable kernel: from `x`, draw `y` from `ρ`, move from `(x, y)` by `K`, and
-keep the first coordinate. -/
+/-- The auxiliary-variable kernel: from $`x`, draw $`y` from {lean}`ρ`, move from $`(x, y)` by
+{lean}`K`, and keep the first coordinate. -/
 noncomputable def auxiliaryVariable (K : Kernel (X × Y) (X × Y)) (ρ : Measure Y) : Kernel X X :=
   K.map Prod.fst ∘ₖ (Kernel.id ×ₖ Kernel.const X ρ)
 
-/-- The auxiliary-variable kernel composes the first projection of `K` with the kernel that
-pairs the current state with an independent draw from `ρ`. -/
+/-- The auxiliary-variable kernel composes the first projection of {lean}`K` with the kernel that
+pairs the current state with an independent draw from {lean}`ρ`. -/
 theorem auxiliaryVariable_def (K : Kernel (X × Y) (X × Y)) (ρ : Measure Y) :
     K.auxiliaryVariable ρ = K.map Prod.fst ∘ₖ (Kernel.id ×ₖ Kernel.const X ρ) := (rfl)
 
-/-- The auxiliary-variable kernel gives a measurable set `B` the `ρ`-average over `y` of the mass
-that `K` gives `B ×ˢ univ` from `(x, y)`. -/
+/-- The auxiliary-variable kernel gives a measurable set {lean}`B` the {lean}`ρ`-average over $`y`
+of the mass that {lean}`K` gives {lean}`B ×ˢ univ` from $`(x, y)`. -/
 theorem auxiliaryVariable_apply' (K : Kernel (X × Y) (X × Y)) (ρ : Measure Y) [SFinite ρ]
     (x : X) {B : Set X} (hB : MeasurableSet B) :
     K.auxiliaryVariable ρ x B = ∫⁻ y, K (x, y) (B ×ˢ univ) ∂ρ :=
@@ -84,9 +88,10 @@ instance isMarkovKernel_auxiliaryVariable (K : Kernel (X × Y) (X × Y)) [IsMark
   rw [auxiliaryVariable_def]
   infer_instance
 
-/-- **Reversibility of auxiliary-variable kernels.** If `K` is reversible with respect to
-`π.prod ρ`, then drawing the auxiliary variable from `ρ`, moving by `K` and forgetting the
-auxiliary variable is reversible with respect to `π`. Neither measure needs to be finite. -/
+/-- *Reversibility of auxiliary-variable kernels.* If {lean}`K` is reversible with respect to
+{lean}`π.prod ρ`, then drawing the auxiliary variable from {lean}`ρ`, moving by {lean}`K` and
+forgetting the auxiliary variable is reversible with respect to {lean}`π`. Neither measure needs to
+be finite. -/
 theorem IsReversible.auxiliaryVariable {K : Kernel (X × Y) (X × Y)} {π : Measure X}
     {ρ : Measure Y} [SFinite ρ] (hK : K.IsReversible (π.prod ρ)) :
     (K.auxiliaryVariable ρ).IsReversible π := by

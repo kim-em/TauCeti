@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.Kernel.Composition.CompNotation
 import TauCeti.MeasureTheory.Integral.Bind
 
+set_option doc.verso true
+
 /-!
 # Conditional expectations and kernel composition
 
@@ -26,9 +28,9 @@ open scoped ENNReal
 
 namespace MeasureTheory.Measure
 
-/-- For maps almost everywhere measurable under `μ.restrict A` and a measurable event `B`,
-equality of the restricted pushforward and kernel mixture on `B` is equivalent to an
-integral formula for the mass of `A ∩ Y ⁻¹' B`. -/
+/-- For maps almost everywhere measurable under {lean}`μ.restrict A` and a measurable event
+{lean}`B`, equality of the restricted pushforward and kernel mixture on {lean}`B` is equivalent to
+an integral formula for the mass of {lean}`A ∩ Y ⁻¹' B`. -/
 theorem map_restrict_apply_eq_comp_iff_measure_inter
     {Ω α β : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure Ω) {κ : Kernel α β} {X : Ω → α} {Y : Ω → β}
@@ -44,11 +46,11 @@ theorem map_restrict_apply_eq_comp_iff_measure_inter
     _ = _ := lintegral_map' (κ.measurable_coe hB).aemeasurable hX
   rw [hmap, hcomp]
 
-/-- Suppose the trim of `μ` to `m` is σ-finite and `A` is `m`-measurable. If the conditional
-probability of `Y ⁻¹' B` given `m` equals the real-valued kernel mass of `B` almost everywhere
-on `A`, integrating the kernel mass over `A` gives the mass of `A ∩ Y ⁻¹' B`. The preimage
-must be null measurable with finite mass, and the kernel mass must be finite almost everywhere
-on `A`. -/
+/-- Suppose the trim of {lean}`μ` to {lean}`m` is σ-finite and {lean}`A` is {lean}`m`-measurable. If
+the conditional probability of {lean}`Y ⁻¹' B` given {lean}`m` equals the real-valued kernel mass of
+{lean}`B` almost everywhere on {lean}`A`, integrating the kernel mass over {lean}`A` gives the mass
+of {lean}`A ∩ Y ⁻¹' B`. The preimage must be null measurable with finite mass, and the kernel mass
+must be finite almost everywhere on {lean}`A`. -/
 theorem measure_inter_preimage_eq_setLIntegral_of_condExp_indicator
     {Ω α β : Type*} {m mΩ : MeasurableSpace Ω} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure Ω) {κ : Kernel α β} {X : Ω → α} {Y : Ω → β}
@@ -76,13 +78,14 @@ theorem measure_inter_preimage_eq_setLIntegral_of_condExp_indicator
     _ = ∫⁻ ω in A, κ (X ω) B ∂μ :=
       lintegral_congr_ae (hκB.mono fun _ hω => ENNReal.ofReal_toReal hω)
 
-/-- Let `A` be `m`-measurable, let `B` be measurable, and suppose the trim of `μ` to `m` is
-σ-finite. If the conditional probability of `Y ⁻¹' B` given `m` agrees almost everywhere
-under `μ.restrict A` with the real-valued mass `(κ (X ω)).real B`, the restricted law of
-`Y` agrees on `B` with the composition of `κ` and the restricted law of `X`. Both maps need
-to be almost everywhere measurable under `μ.restrict A`, `Y ⁻¹' B` needs to be null
-measurable with finite mass under `μ`, and `κ (X ω) B` needs to be finite almost everywhere
-under `μ.restrict A`. -/
+/-- Let {lean}`A` be {lean}`m`-measurable, let {lean}`B` be measurable, and suppose the trim of
+{lean}`μ` to {lean}`m` is σ-finite. If the conditional probability of {lean}`Y ⁻¹' B` given
+{lean}`m` agrees almost everywhere under {lean}`μ.restrict A` with the real-valued mass
+{lean}`fun ω => (κ (X ω)).real B`, the restricted law of {lean}`Y` agrees on {lean}`B` with the
+composition of {lean}`κ` and the restricted law of {lean}`X`. Both maps need to be almost everywhere
+measurable under {lean}`μ.restrict A`, {lean}`Y ⁻¹' B` needs to be null measurable with finite mass
+under {lean}`μ`, and {lean}`fun ω => κ (X ω) B` needs to be finite almost everywhere under
+{lean}`μ.restrict A`. -/
 theorem map_restrict_apply_eq_comp_of_condExp_indicator
     {Ω α β : Type*} {m mΩ : MeasurableSpace Ω} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure Ω) {κ : Kernel α β} {X : Ω → α} {Y : Ω → β}
@@ -99,11 +102,12 @@ theorem map_restrict_apply_eq_comp_of_condExp_indicator
 
 -- The proof generalizes pi's original `IsMarkovChain.condExp_processShift` in
 -- `TauCeti/Probability/MarkovChain/Filtered/Path.lean`.
-/-- Suppose the trim of `μ` to `m` is σ-finite, `Y` is `μ`-almost everywhere measurable,
-and `X` agrees `μ`-almost everywhere with an `m`-measurable map. If on every `m`-measurable
-event the restricted law of `Y` is obtained by applying `κ` to the restricted law of `X`,
-then the conditional expectation of an integrable test of `Y` agrees `μ`-almost everywhere
-with the integral of that test against `κ (X ω)`. -/
+/-- Suppose the trim of {lean}`μ` to {lean}`m` is σ-finite, {lean}`Y` is {lean}`μ`-almost everywhere
+measurable, and {lean}`X` agrees {lean}`μ`-almost everywhere with an {lean}`m`-measurable map. If on
+every {lean}`m`-measurable event the restricted law of {lean}`Y` is obtained by applying {lean}`κ`
+to the restricted law of {lean}`X`, then the conditional expectation of an integrable test of
+{lean}`Y` agrees {lean}`μ`-almost everywhere with the integral of that test against
+{lean}`fun ω => κ (X ω)`. -/
 theorem condExp_ae_eq_integral_of_map_restrict_eq_comp
     {Ω α β E : Type*} {m mΩ : MeasurableSpace Ω} [MeasurableSpace α] [MeasurableSpace β]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

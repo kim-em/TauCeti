@@ -12,19 +12,22 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Order.Preorder.Finite
 import TauCeti.MeasureTheory.Measure.GiryMonad
 
+set_option doc.verso true
+
 /-!
 # Reachability and communication for kernels
 
-For a kernel `κ` on a measurable space, a state `y` is *reachable* from `x` if some power of `κ`
-(including the zeroth) assigns positive mass to `y`, and two states *communicate* if they are
-mutually reachable. Reachability is reflexive and transitive, communication is an equivalence
-relation, and Mathlib's `Kernel.IsIrreducible` with respect to the counting measure is
-equivalent to every state reaching every other state, equivalently to every pair of states
-communicating. Positive, and likewise infinite, singleton mass of an invariant measure propagates
-along reachability, so under counting-measure irreducibility every nonzero invariant measure
-charges every singleton, and one under which some integrable function has a nonzero integral gives
-every singleton a mass in `(0, ∞)`. A state with finitely many reachable states reaches a state
-from which every reachable state can return.
+For a kernel $`\kappa` on a measurable space, a state $`y` is _reachable_ from $`x` if some power of
+$`\kappa` (including the zeroth) assigns positive mass to $`y`, and two states _communicate_ if they
+are mutually reachable. Reachability is reflexive and transitive, communication is an equivalence
+relation, and Mathlib's
+{name (full := ProbabilityTheory.Kernel.IsIrreducible)}`Kernel.IsIrreducible` with respect to the
+counting measure is equivalent to every state reaching every other state, equivalently to every pair
+of states communicating. Positive, and likewise infinite, singleton mass of an invariant measure
+propagates along reachability, so under counting-measure irreducibility every nonzero invariant
+measure charges every singleton, and one under which some integrable function has a nonzero integral
+gives every singleton a mass in $`(0, \infty)`. A state with finitely many reachable states reaches
+a state from which every reachable state can return.
 -/
 
 public section
@@ -35,12 +38,13 @@ namespace ProbabilityTheory.Kernel
 
 variable {S : Type*} [MeasurableSpace S] {κ : Kernel S S}
 
-/-- A state `y` is reachable from `x` for the kernel `κ` if some power of `κ`, including the
-zeroth, assigns positive mass to `y`. -/
+/-- A state {lean}`y` is reachable from {lean}`x` for the kernel {lean}`κ` if some power of
+{lean}`κ`, including the zeroth, assigns positive mass to {lean}`y`. -/
 def Reaches (κ : Kernel S S) (x y : S) : Prop :=
     ∃ n : ℕ, 0 < (κ ^ n) x {y}
 
-/-- Two states `x` and `y` communicate for the kernel `κ` if each is reachable from the other. -/
+/-- Two states {lean}`x` and {lean}`y` communicate for the kernel {lean}`κ` if each is reachable
+from the other. -/
 def Communicates (κ : Kernel S S) (x y : S) : Prop :=
     κ.Reaches x y ∧ κ.Reaches y x
 
@@ -59,11 +63,11 @@ theorem measurableSet_communicatingClass [Countable S] [MeasurableSingletonClass
     (κ : Kernel S S) (x : S) : MeasurableSet (κ.communicatingClass x) :=
   (Set.to_countable _).measurableSet
 
-/-- `Communicates` unfolds to mutual reachability of the two states. -/
+/-- {name}`Communicates` unfolds to mutual reachability of the two states. -/
 theorem communicates_def (x y : S) : κ.Communicates x y ↔ κ.Reaches x y ∧ κ.Reaches y x :=
     Iff.rfl
 
-/-- `Reaches` unfolds to the existence of a power of the kernel assigning positive mass to the
+/-- {name}`Reaches` unfolds to the existence of a power of the kernel assigning positive mass to the
 target state. -/
 theorem reaches_def (x y : S) :
     κ.Reaches x y ↔ ∃ n : ℕ, 0 < (κ ^ n) x {y} := Iff.rfl
@@ -175,7 +179,7 @@ theorem exists_reaches_forall_reaches_reaches_of_finite (κ : Kernel S S) {x : S
 
 /-- An irreducible s-finite kernel with respect to the counting measure lives on a countable state
 space with measurable singletons: every state is reached from a fixed state, and each s-finite
-measure `(κ ^ n) x` has only countably many atoms. -/
+measure $`(\kappa^n) x` has only countably many atoms. -/
 theorem countable_of_isIrreducible_count [MeasurableSingletonClass S] [IsSFiniteKernel κ]
     [IsIrreducible Measure.count κ] : Countable S := by
   rcases isEmpty_or_nonempty S with hS | ⟨⟨x⟩⟩
@@ -273,8 +277,9 @@ theorem Invariant.apply_singleton_ne_top_of_integral_ne_zero [MeasurableSingleto
     μ {x} ≠ ⊤ := fun hx => by
   simp [hμ.eq_zero_of_integrable_of_apply_singleton_eq_top hx hgi] at hg
 
-/-- Pushing forward along a measurable surjection `f` intertwining the rows
-`(κ x).map f = κ' (f x)` transports `φ`-irreducibility to `(φ.map f)`-irreducibility. -/
+/-- Pushing forward along a measurable surjection {lean}`f` intertwining the rows
+{lean}`∀ x, (κ x).map f = κ' (f x)` transports {lean}`φ`-irreducibility to
+{lean}`(φ.map f)`-irreducibility. -/
 theorem IsIrreducible.map_of_map_apply {T : Type*} [MeasurableSpace T]
     {κ : Kernel S S} {κ' : Kernel T T} {φ : Measure S}
     (hirr : κ.IsIrreducible φ) {f : S → T} (hf : Measurable f)
@@ -286,8 +291,9 @@ theorem IsIrreducible.map_of_map_apply {T : Type*} [MeasurableSpace T]
   refine ⟨n, ?_⟩
   rwa [← map_pow_apply_of_map_apply hf h n x, Measure.map_apply hf hA]⟩
 
-/-- Pushing forward along a measurable surjection `f` intertwining the rows
-`(κ x).map f = κ' (f x)` preserves irreducibility with respect to the counting measure. -/
+/-- Pushing forward along a measurable surjection {lean}`f` intertwining the rows
+{lean}`∀ x, (κ x).map f = κ' (f x)` preserves irreducibility with respect to the counting measure.
+-/
 theorem IsIrreducible.count_map_of_map_apply {T : Type*} [MeasurableSpace T]
     {κ : Kernel S S} {κ' : Kernel T T}
     (hirr : κ.IsIrreducible Measure.count) {f : S → T} (hf : Measurable f)

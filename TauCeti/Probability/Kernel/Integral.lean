@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Probability.Kernel.Finite
 
+set_option doc.verso true
+
 /-!
 # Integration and kernel normalization
 

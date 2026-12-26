@@ -11,60 +11,65 @@ public import TauCeti.Probability.Process.MarkovChain
 import TauCeti.Probability.Kernel.Composition.KernelLemmas
 import TauCeti.Probability.Kernel.Invariance
 import TauCeti.Probability.Kernel.IonescuTulcea.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite paths of time-inhomogeneous Markov chains
 
-For a family of transition kernels `P n`, with step `n` taking the state at time `n` to the
-state at time `n + 1`, `chainPath μ P T` is the law of the path through time `T` started from
-`μ`. The construction uses Mathlib's `ProbabilityTheory.Kernel.partialTraj`, as does the
-Gaussian noising chain in `TauCeti.Probability.DenoisingDiffusion.ForwardChain`.
+For a family of transition kernels $`P(n)`, with step $`n` taking the state at time $`n` to the
+state at time $`n + 1`, $`\operatorname{chainPath}(\mu, P, T)` is the law of the path through time
+$`T` started from $`\mu`. The construction uses Mathlib's
+{name}`ProbabilityTheory.Kernel.partialTraj`, as does the Gaussian noising chain in
+{module -checked}`TauCeti.Probability.DenoisingDiffusion.ForwardChain`.
 
 For Markov transition kernels, the coordinate laws are the recursively defined
-`chainMarginal μ P t`. Restricting the path to a shorter horizon preserves its law.
-If the initial measure `μ` is s-finite, the law of consecutive coordinates is the
+$`\operatorname{chainMarginal}(\mu, P, t)`. Restricting the path to a shorter horizon preserves its
+law. If the initial measure $`\mu` is s-finite, the law of consecutive coordinates is the
 composition-product of the current marginal and the next transition kernel. Reading the pair
-backwards swaps the coordinates of this measure. Jointly with any earlier coordinate, the
-next state is still drawn from the transition kernel at the current state,
-which is the one-step Markov property. These identities provide the forward joint laws needed for
-Bayes reversal. Constant transition families agree
-with the finite restrictions of `markovChainLaw`. The measurable involution `reverseIndex T`
-reverses the order of time on paths through time `T`.
+backwards swaps the coordinates of this measure. Jointly with any earlier coordinate, the next state
+is still drawn from the transition kernel at the current state, which is the one-step Markov
+property. These identities provide the forward joint laws needed for Bayes reversal. Constant
+transition families agree with the finite restrictions of
+{name}`TauCeti.Probability.markovChainLaw`. The measurable involution
+$`\operatorname{reverseIndex}(T)` reverses the order of time on paths through time $`T`.
 
-Read backwards in time, a Markov chain is again a Markov chain. If for each `t < T` the kernel
-`R t` reverses the step `P t`, in the sense that the joint law of the states at times `t + 1` and
-`t` is `chainMarginal μ P (t + 1) ⊗ₘ R t`, then the path law read backwards by `reverseIndex T` is
-the law of the chain started from `chainMarginal μ P T` with steps `R (T - 1 - n)`
-(`chainPath_map_reverseIndex`). Given the state at time `t + 1`, the state at time `t` is
-conditionally independent of the states after time `t + 1`, which is why `R t` reads the state at
-time `t + 1` only.
+Read backwards in time, a Markov chain is again a Markov chain. If for each $`t < T` the kernel
+$`R(t)` reverses the step $`P(t)`, in the sense that the joint law of the states at times $`t + 1`
+and $`t` is $`\operatorname{chainMarginal}(\mu, P, t + 1) \otimes_m R(t)`, then the path law
+read backwards by $`\operatorname{reverseIndex}(T)` is the law of the chain started from
+$`\operatorname{chainMarginal}(\mu, P, T)` with steps $`R(T - 1 - n)`
+({forward}`TauCeti.Probability.chainPath_map_reverseIndex`). Given the state at time $`t + 1`, the
+state at time $`t` is conditionally independent of the states after time $`t + 1`, which is why
+$`R(t)` reads the state at time $`t + 1` only.
 
 For a Markov kernel with a finite invariant measure, reversal symmetry of the stationary
 path law at any one positive horizon characterizes detailed balance.
 
 ## Main results
 
-The joint laws below assume an s-finite initial measure `μ` and Markov transition kernels `P`.
+The joint laws below assume an s-finite initial measure $`\mu` and Markov transition kernels $`P`.
 
-* `TauCeti.Probability.chainPath_map_pair_succ`: the consecutive states at times `t` and `t + 1`
-  have joint law `chainMarginal μ P t ⊗ₘ P t`.
-* `TauCeti.Probability.chainPath_map_pair_succ_swap`: the joint law in the order `t + 1`, `t`
-  is the image of the same measure under `Prod.swap`.
-* `TauCeti.Probability.chainPath_map_pair_pair_succ`: jointly with the states at times `s ≤ t`,
-  the state at time `t + 1` is drawn from `P t` at the state at time `t`.
-* `TauCeti.Probability.chainPath_congr`: the path law through time `T` depends only on the
-  transitions out of the times `t < T`.
-* `TauCeti.Probability.chainPath_map_reverseIndex`: **the reversed chain is Markov**.
-* `ProbabilityTheory.Kernel.Invariant.chainMarginal_eq`: the marginal recursion stays at `π`
-  whenever the same kernel preserving `π` is used at every step.
-* `ProbabilityTheory.Kernel.isReversible_iff_chainPath_map_reverseIndex_eq`: for a finite
-  invariant measure, reversibility is equivalent to path symmetry at a single horizon `T ≥ 1`.
+* {forward}`TauCeti.Probability.chainPath_map_pair_succ`: the consecutive states at times $`t` and
+  $`t + 1` have joint law $`\operatorname{chainMarginal}(\mu, P, t) \otimes_{m} P(t)`.
+* {forward}`TauCeti.Probability.chainPath_map_pair_succ_swap`: the joint law in the order $`t + 1`,
+  $`t` is the image of the same measure under {name}`Prod.swap`.
+* {forward}`TauCeti.Probability.chainPath_map_pair_pair_succ`: jointly with the states at times
+  $`s \le t`, the state at time $`t + 1` is drawn from $`P(t)` at the state at time $`t`.
+* {forward}`TauCeti.Probability.chainPath_congr`: the path law through time $`T` depends only on the
+  transitions out of the times $`t < T`.
+* {forward}`TauCeti.Probability.chainPath_map_reverseIndex`: *the reversed chain is Markov*.
+* {forward}`ProbabilityTheory.Kernel.Invariant.chainMarginal_eq`: the marginal recursion stays at
+  $`\pi` whenever the same kernel preserving $`\pi` is used at every step.
+* {forward}`ProbabilityTheory.Kernel.isReversible_iff_chainPath_map_reverseIndex_eq`: for a finite
+  invariant measure, reversibility is equivalent to path symmetry at a single horizon $`T \ge 1`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.9.1, for the time
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.9.1, for the time
   reversal of a homogeneous chain started from an invariant law.
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, second edition, §1.6,
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, second edition, §1.6,
   equations (1.29)–(1.31), for path symmetry under detailed balance on a finite state space.
 -/
 
@@ -76,15 +81,15 @@ namespace TauCeti.Probability
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- The law of a finite path, with initial law `μ` and transition from time `n` to time
-`n + 1` given by `P n`. -/
+/-- The law of a finite path, with initial law {lean}`μ` and transition from time $`n` to time
+$`n + 1` given by $`P(n)`. -/
 noncomputable def chainPath (μ : Measure E) (P : ℕ → Kernel E E) (T : ℕ) :
     Measure (Iic T → E) :=
   Kernel.partialTraj (X := fun _ ↦ E) (chainStep P) 0 T ∘ₘ
     μ.map (fun x (_ : Iic 0) ↦ x)
 
-/-- Reversal of time on paths indexed by `Finset.Iic T`: the reversed path is at time `i` where the
-original path is at time `T - i`. It is an involution (`reverseIndex_symm`). -/
+/-- Reversal of time on paths indexed by {lean}`Finset.Iic T`: the reversed path is at time $`i`
+where the original path is at time $`T - i`. It is an involution ({forward}`reverseIndex_symm`). -/
 def reverseIndex (T : ℕ) : (Iic T → E) ≃ᵐ (Iic T → E) where
   toFun x i := x ⟨T - i, mem_Iic.2 (Nat.sub_le T i)⟩
   invFun x i := x ⟨T - i, mem_Iic.2 (Nat.sub_le T i)⟩
@@ -93,12 +98,13 @@ def reverseIndex (T : ℕ) : (Iic T → E) ≃ᵐ (Iic T → E) where
   measurable_toFun := .of_eval fun _ ↦ measurable_pi_apply _
   measurable_invFun := .of_eval fun _ ↦ measurable_pi_apply _
 
-/-- The reversed path at time `i` is the original path at time `T - i`. -/
+/-- The reversed path at time {lean}`i` is the original path at time $`T - i`. -/
 @[simp]
 theorem reverseIndex_apply (T : ℕ) (x : Iic T → E) (i : Iic T) :
     reverseIndex T x i = x ⟨T - i, mem_Iic.2 (Nat.sub_le T i)⟩ := (rfl)
 
-/-- Reversing time twice gives back the path: `reverseIndex T` is its own inverse. -/
+/-- Reversing time twice gives back the path: $`\operatorname{reverseIndex}(T)` is its own inverse.
+-/
 @[simp]
 theorem reverseIndex_symm (T : ℕ) : (reverseIndex (E := E) T).symm = reverseIndex T := (rfl)
 
@@ -108,7 +114,7 @@ theorem reverseIndex_reverseIndex (T : ℕ) (x : Iic T → E) :
     reverseIndex T (reverseIndex T x) = x := by
   simpa only [reverseIndex_symm] using (reverseIndex T).symm_apply_apply x
 
-/-- Evaluating the reversed path at time `t` evaluates the original path at time `T - t`. -/
+/-- Evaluating the reversed path at time {lean}`t` evaluates the original path at time $`T - t`. -/
 theorem pathEval_reverseIndex {T t : ℕ} (ht : t ≤ T) (x : Iic T → E) :
     pathEval t ht (reverseIndex T x) = pathEval (T - t) (Nat.sub_le T t) x := by
   simp only [pathEval_apply, reverseIndex_apply]
@@ -138,14 +144,15 @@ theorem chainPath_zero (μ : Measure E) (P : ℕ → Kernel E E) :
     chainPath μ P 0 = μ.map (fun x (_ : Iic 0) ↦ x) := by
   rw [chainPath_def, Kernel.partialTraj_self, Measure.id_comp]
 
-/-- At horizon zero the path law is the initial law read through `MeasurableEquiv.piUnique`, the
-identification of a path through time `0` with its initial state. -/
+/-- At horizon zero the path law is the initial law read through {name}`MeasurableEquiv.piUnique`,
+the identification of a path through time $`0` with its initial state. -/
 theorem chainPath_zero_eq_map_piUnique_symm (μ : Measure E) (P : ℕ → Kernel E E) :
     chainPath μ P 0 = μ.map (MeasurableEquiv.piUnique (fun _ : Iic 0 ↦ E)).symm := by
   rw [chainPath_zero, MeasurableEquiv.piUnique_symm_apply]
   exact congrArg μ.map (funext fun x ↦ funext fun i ↦ (uniqueElim_const x i).symm)
 
-/-- The path law through time `T` uses only the transitions `P t` out of the times `t < T`. -/
+/-- The path law through time {lean}`T` uses only the transitions $`P(t)` out of the times $`t < T`.
+-/
 theorem chainPath_congr (μ : Measure E) {P Q : ℕ → Kernel E E} {T : ℕ}
     (h : ∀ t < T, P t = Q t) : chainPath μ P T = chainPath μ Q T := by
   induction T with
@@ -255,7 +262,7 @@ theorem partialTraj_chainStep_map_pathEval {T t : ℕ} (ht : t ≤ T) (y : Iic 0
     Measure.dirac_bind (by fun_prop)] at h
   exact h
 
-/-- The prefix through time `t`, jointly with the next state, has the forward Markov law. -/
+/-- The prefix through time {lean}`t`, jointly with the next state, has the forward Markov law. -/
 theorem chainPath_map_prefix_succ [SFinite μ] (t : ℕ) :
     (chainPath μ P (t + 1)).map (fun x ↦
       (Preorder.frestrictLe₂ (π := fun _ ↦ E) t.le_succ x, pathEval (t + 1) le_rfl x)) =
@@ -273,8 +280,8 @@ theorem chainPath_map_prefix_succ [SFinite μ] (t : ℕ) :
   exact Prod.ext (congrFun (Preorder.frestrictLe₂_comp_frestrictLe t.le_succ) x)
     (Preorder.frestrictLe_apply (t + 1) x _)
 
-/-- The consecutive states at times `t` and `t + 1` have joint law given by the current
-marginal and the transition kernel `P t`, independently of the later horizon. -/
+/-- The consecutive states at times {lean}`t` and $`t + 1` have joint law given by the current
+marginal and the transition kernel {lean}`P t`, independently of the later horizon. -/
 theorem chainPath_map_pair_succ [SFinite μ] {T t : ℕ} (ht : t < T) :
     (chainPath μ P T).map (fun x ↦ (pathEval t ht.le x, pathEval (t + 1) ht x)) =
       chainMarginal μ P t ⊗ₘ P t := by
@@ -302,9 +309,9 @@ theorem chainPath_map_pair_succ_swap [SFinite μ] {T t : ℕ} (ht : t < T) :
   rw [← chainPath_map_pair_succ μ P ht, Measure.map_map measurable_swap (by fun_prop)]
   simp only [Function.comp_def, Prod.swap_prod_mk]
 
-/-- **One step of the Markov property.** Jointly with the states at an earlier time `s` and at
-time `t`, the state at time `t + 1` is drawn from the transition kernel `P t` at the state at
-time `t`, whatever the state at time `s`. -/
+/-- *One step of the Markov property.* Jointly with the states at an earlier time {lean}`s` and at
+time {lean}`t`, the state at time $`t + 1` is drawn from the transition kernel {lean}`P t` at the
+state at time {lean}`t`, whatever the state at time {lean}`s`. -/
 theorem chainPath_map_pair_pair_succ [SFinite μ] {T s t : ℕ} (hst : s ≤ t) (ht : t < T) :
     (chainPath μ P T).map (fun x ↦
         ((pathEval s (hst.trans ht.le) x, pathEval t ht.le x), pathEval (t + 1) ht x)) =
@@ -331,15 +338,16 @@ theorem chainPath_map_pair_pair_succ [SFinite μ] {T s t : ℕ} (hst : s ≤ t) 
     Preorder.frestrictLe₂_apply] at h ⊢
   exact h
 
-/-! ### Time reversal -/
+/-! # Time reversal -/
 
 section Reversal
 
 variable [SFinite μ]
 
 omit [MeasurableSpace E] in
-/-- The path through time `T` that agrees with `x` from time `j` on and is frozen at `x j` before
-time `j`. It records exactly the states of `x` from time `j` on. -/
+/-- The path through time {lean}`T` that agrees with {lean}`x` from time {lean}`j` on and is frozen
+at $`x(j)` before time {lean}`j`. It records exactly the states of {lean}`x` from time {lean}`j` on.
+-/
 private def clampPath {T : ℕ} (j : ℕ) (hj : j ≤ T) (x : Iic T → E) : Iic T → E :=
   fun i ↦ x ⟨max i j, mem_Iic.2 (max_le (mem_Iic.1 i.property) hj)⟩
 
@@ -348,8 +356,8 @@ private theorem measurable_clampPath {T j : ℕ} (hj : j ≤ T) :
     Measurable (clampPath (E := E) j hj) :=
   Measurable.of_eval fun _ ↦ measurable_pi_apply _
 
-/-- The clamped path through time `T + 1` is the clamped prefix through time `T` followed by the
-state at time `T + 1`. -/
+/-- The clamped path through time $`T + 1` is the clamped prefix through time {lean}`T` followed by
+the state at time $`T + 1`. -/
 private theorem clampPath_succ {s T : ℕ} (hT : s + 1 ≤ T) (x : Iic (T + 1) → E) :
     clampPath (s + 1) (hT.trans T.le_succ) x = MeasurableEquiv.IicProdSucc (X := fun _ ↦ E) T
       (clampPath (s + 1) hT (Preorder.frestrictLe₂ (π := fun _ ↦ E) T.le_succ x),
@@ -359,8 +367,9 @@ private theorem clampPath_succ {s T : ℕ} (hT : s + 1 ≤ T) (x : Iic (T + 1) �
   · simp only [clampPath, Preorder.frestrictLe₂_apply]
   · simp only [clampPath, pathEval_apply, max_eq_left (by lia : s + 1 ≤ T + 1)]
 
-/-- At time `s + 1`: if `R` reverses the step `P s`, then the state at time `s` has law `R` at the
-state at time `s + 1`, the clamped path being constant equal to that state. -/
+/-- At time $`s + 1`: if {lean}`R` reverses the step {lean}`P s`, then the state at time {lean}`s`
+has law {lean}`R` at the state at time $`s + 1`, the clamped path being constant equal to that
+state. -/
 private theorem chainPath_map_clampPath_prod_pathEval_self (R : Kernel E E) [IsSFiniteKernel R]
     {s : ℕ} (hR : (chainMarginal μ P s ⊗ₘ P s).map Prod.swap = chainMarginal μ P (s + 1) ⊗ₘ R) :
     (chainPath μ P (s + 1)).map (fun x ↦ (clampPath (s + 1) le_rfl x, pathEval s (by lia) x)) =
@@ -385,8 +394,9 @@ private theorem chainPath_map_clampPath_prod_pathEval_self (R : Kernel E E) [IsS
     Measure.map_map (by fun_prop) (by fun_prop)]
   rfl
 
-/-- One step forward in time: the step out of time `T` and the reversed draw of the state at time
-`s` both read only the clamped prefix through time `T`, so they can be exchanged. -/
+/-- One step forward in time: the step out of time {lean}`T` and the reversed draw of the state at
+time {lean}`s` both read only the clamped prefix through time {lean}`T`, so they can be exchanged.
+-/
 private theorem chainPath_succ_map_clampPath_prefix (R : Kernel E E) [IsSFiniteKernel R]
     {s T : ℕ} (hT : s + 1 ≤ T)
     (ih : (chainPath μ P T).map (fun x ↦ (clampPath (s + 1) hT x, pathEval s (by lia) x)) =
@@ -435,8 +445,8 @@ private theorem chainPath_succ_map_clampPath_prefix (R : Kernel E E) [IsSFiniteK
     Measure.map_map (g := fun p : ((Iic T → E) × E) × E ↦ ((p.1.1, p.2), p.1.2)) (by fun_prop) h3m]
   rfl
 
-/-- If `R` reverses the step `P s`, then given the states from time `s + 1` on, the state at
-time `s` has law `R` at the state at time `s + 1`. -/
+/-- If {lean}`R` reverses the step {lean}`P s`, then given the states from time $`s + 1` on, the
+state at time {lean}`s` has law {lean}`R` at the state at time $`s + 1`. -/
 private theorem chainPath_map_clampPath_prod_pathEval (R : Kernel E E) [IsSFiniteKernel R] {s : ℕ}
     (hR : (chainMarginal μ P s ⊗ₘ P s).map Prod.swap = chainMarginal μ P (s + 1) ⊗ₘ R)
     {T : ℕ} (hsT : s + 1 ≤ T) :
@@ -469,8 +479,8 @@ private theorem chainPath_map_clampPath_prod_pathEval (R : Kernel E E) [IsSFinit
     rfl
 
 omit [MeasurableSpace E] in
-/-- The reversed prefix through time `k` of a path through time `T`: the states at times
-`T, T - 1, …, T - k`. -/
+/-- The reversed prefix through time {lean}`k` of a path through time {lean}`T`: the states at times
+$`T, T - 1, \ldots, T - k`. -/
 private def reversePrefix (T k : ℕ) (x : Iic T → E) : Iic k → E :=
   fun i ↦ x ⟨T - i, mem_Iic.2 (Nat.sub_le T i)⟩
 
@@ -479,7 +489,7 @@ private theorem measurable_reversePrefix (T k : ℕ) : Measurable (reversePrefix
   Measurable.of_eval fun _ ↦ measurable_pi_apply _
 
 omit [MeasurableSpace E] in
-/-- The reversed prefix through time `k` reads only the states from time `T - k` on. -/
+/-- The reversed prefix through time {lean}`k` reads only the states from time $`T - k` on. -/
 private theorem reversePrefix_clampPath {T k j : ℕ} (hj : j ≤ T - k) (x : Iic T → E) :
     reversePrefix T k (clampPath j ((hj.trans (Nat.sub_le T k))) x) = reversePrefix T k x := by
   funext i
@@ -489,8 +499,8 @@ private theorem reversePrefix_clampPath {T k j : ℕ} (hj : j ≤ T - k) (x : Ii
   lia
 
 omit [MeasurableSpace E] in
-/-- The reversed prefix through time `k + 1` is the reversed prefix through time `k` followed by
-the state at time `T - 1 - k`. -/
+/-- The reversed prefix through time $`k + 1` is the reversed prefix through time {lean}`k` followed
+by the state at time $`T - 1 - k`. -/
 private theorem reversePrefix_succ {T k : ℕ} (hk : k + 1 ≤ T) (x : Iic T → E) :
     (Preorder.frestrictLe₂ (π := fun _ ↦ E) k.le_succ (reversePrefix T (k + 1) x),
       pathEval (k + 1) le_rfl (reversePrefix T (k + 1) x)) =
@@ -501,9 +511,9 @@ private theorem reversePrefix_succ {T k : ℕ} (hk : k + 1 ≤ T) (x : Iic T →
     congr 2
     lia
 
-/-- If `R t` reverses the step `P t` and the reversed prefix through time `k` has the law of the
-reversed chain through time `k`, then the next state read backwards, at time `T - 1 - k`, is drawn
-from the next step of the reversed chain. -/
+/-- If $`R(t)` reverses the step $`P(t)` and the reversed prefix through time {lean}`k` has the law
+of the reversed chain through time {lean}`k`, then the next state read backwards, at time
+$`T - 1 - k`, is drawn from the next step of the reversed chain. -/
 private theorem chainPath_map_reversePrefix_prod_pathEval (R : ℕ → Kernel E E)
     {T : ℕ} (hR : ∀ t < T,
       (chainMarginal μ P t ⊗ₘ P t).map Prod.swap = chainMarginal μ P (t + 1) ⊗ₘ R t)
@@ -536,8 +546,8 @@ private theorem chainPath_map_reversePrefix_prod_pathEval (R : ℕ → Kernel E 
     Measure.map_prodMap_compProd_comap _ _ hrp, Measure.map_map hrp (measurable_clampPath hsT),
     hclamp, ih]
 
-/-- Read backwards from time `T`, the first `k + 1` states of the chain have the law of the
-reversed chain through time `k`. -/
+/-- Read backwards from time {lean}`T`, the first $`k + 1` states of the chain have the law of the
+reversed chain through time {lean}`k`. -/
 private theorem chainPath_map_reversePrefix (R : ℕ → Kernel E E) [∀ n, IsMarkovKernel (R n)]
     {T : ℕ} (hR : ∀ t < T,
       (chainMarginal μ P t ⊗ₘ P t).map Prod.swap = chainMarginal μ P (t + 1) ⊗ₘ R t)
@@ -567,11 +577,12 @@ private theorem chainPath_map_reversePrefix (R : ℕ → Kernel E E) [∀ n, IsM
       ← chainPath_map_reversePrefix_prod_pathEval μ P R hR hk (ih (by lia))]
     exact congrArg (Measure.map · _) (funext (reversePrefix_succ hk))
 
-/-- **Time reversal of a Markov chain.** Suppose that for each `t < T` the kernel `R t` reverses
-the step `P t`: the joint law of the states at times `t + 1` and `t` is
-`chainMarginal μ P (t + 1) ⊗ₘ R t`. Then the path law through time `T`, read backwards by
-`reverseIndex T`, is the law of the Markov chain started from the law `chainMarginal μ P T` at
-time `T` whose step `n` is `R (T - 1 - n)`. -/
+/-- *Time reversal of a Markov chain.* Suppose that for each $`t < T` the kernel $`R(t)` reverses
+the step $`P(t)`: the joint law of the states at times $`t + 1` and $`t` is
+$`\operatorname{chainMarginal}(\mu, P, t + 1) \otimes_{m} R(t)`. Then the path law through time
+{lean}`T`, read backwards by $`\operatorname{reverseIndex}(T)`, is the law of the Markov chain
+started from the law {lean}`chainMarginal μ P T` at time {lean}`T` whose step $`n` is
+$`R(T - 1 - n)`. -/
 theorem chainPath_map_reverseIndex (R : ℕ → Kernel E E) [∀ n, IsMarkovKernel (R n)] {T : ℕ}
     (hR : ∀ t < T,
       (chainMarginal μ P t ⊗ₘ P t).map Prod.swap = chainMarginal μ P (t + 1) ⊗ₘ R t) :
@@ -597,8 +608,8 @@ namespace ProbabilityTheory.Kernel
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- If `κ` preserves `π`, the recursion `chainMarginal π (fun _ ↦ κ)` is constant at `π`.
-This holds for arbitrary kernels and measures on a measurable space. -/
+/-- If {lean}`κ` preserves {lean}`π`, the recursion {lean}`chainMarginal π (fun _ ↦ κ)` is constant
+at {lean}`π`. This holds for arbitrary kernels and measures on a measurable space. -/
 @[simp]
 theorem Invariant.chainMarginal_eq {κ : Kernel E E} {π : Measure E} (hκ : κ.Invariant π)
     (t : ℕ) : chainMarginal π (fun _ ↦ κ) t = π := by
@@ -617,7 +628,7 @@ theorem IsReversible.chainPath_map_reverseIndex {κ : Kernel E E} [IsMarkovKerne
   simpa only [h.invariant.chainMarginal_eq] using h.measurePreserving_swap.map_eq
 
 /-- For a Markov kernel with a finite invariant measure, detailed balance is equivalent
-to invariance of the stationary path law under time reversal at a single horizon `T ≥ 1`. -/
+to invariance of the stationary path law under time reversal at a single horizon $`T \ge 1`. -/
 theorem isReversible_iff_chainPath_map_reverseIndex_eq (κ : Kernel E E) [IsMarkovKernel κ]
     (π : Measure E) [IsFiniteMeasure π] (hκ : κ.Invariant π) {T : ℕ} (hT : 1 ≤ T) :
     κ.IsReversible π ↔

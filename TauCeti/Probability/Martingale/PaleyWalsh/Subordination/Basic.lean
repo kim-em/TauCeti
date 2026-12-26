@@ -10,26 +10,30 @@ import Mathlib.Analysis.InnerProductSpace.Completion
 import TauCeti.Probability.Martingale.Subordination.Simple
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Independence.FairBits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential subordination on Hilbert-valued binary cubes
 
-Pointwise domination of predictable amplitude norms and domination of the initial norm
-give the terminal Lᵖ comparison for `p > 1` with coefficient `max p (Real.conjExponent p) - 1`.
-The two paths may take values in different real inner product spaces. Completeness is
-unnecessary: norm-preserving linear maps into Hilbert completions preserve all cube norms.
+Pointwise domination of predictable amplitude norms and domination of the initial norm give the
+terminal Lᵖ comparison for $`p > 1` with coefficient
+{forward_lean}`max p (Real.conjExponent p) - 1`. The two paths may take values in different real
+inner product spaces. Completeness is unnecessary: norm-preserving linear maps into Hilbert
+completions preserve all cube norms.
 
 The central input is
-`MeasureTheory.Martingale.eLpNorm_le_of_finite_range_differential_subordination`, applied
+{name}`MeasureTheory.Martingale.eLpNorm_le_of_finite_range_differential_subordination`, applied
 after realizing the bits as an independent fair sequence. The uniform prefix law returns
 the estimate to the finite cube. In particular this covers predictable scalar contractions,
 including the initial term.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–353.
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), pp. 75–94.
 -/
 
@@ -69,8 +73,8 @@ private theorem eLpNorm_paleyWalshCube_le_of_norm_le_complete
   rwa [eLpNorm_paleyWalshProcess_eq_cube_of_independent hr hind hfair,
     eLpNorm_paleyWalshProcess_eq_cube_of_independent hr hind hfair] at hbound
 
-/-- Domination of the initial norm and of every predictable amplitude through depth `n`
-gives the Hilbert-space Lᵖ subordination bound on the uniform cube, for every `p > 1`.
+/-- Domination of the initial norm and of every predictable amplitude through depth {lean}`n`
+gives the Hilbert-space Lᵖ subordination bound on the uniform cube, for every $`p > 1`.
 The two real inner product spaces need not coincide or be complete. -/
 theorem eLpNorm_paleyWalshCube_le_of_norm_le {p : ℝ} (hp : 1 < p) {x : H} {y : K}
     {v : (k : ℕ) → (Fin k → Bool) → H} {w : (k : ℕ) → (Fin k → Bool) → K}

@@ -10,10 +10,12 @@ import Mathlib.MeasureTheory.Function.FactorsThrough
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Completion
 
+set_option doc.verso true
+
 /-!
 # Predictable jump norms on finite fair-bit filtrations
 
-A finite fair-bit filtration (`TauCeti.BinaryFiltrationThrough`) reveals one independent
+A finite fair-bit filtration ({name}`TauCeti.BinaryFiltrationThrough`) reveals one independent
 fair bit at each positive time until its last split, and then stays flat. Its levels may
 agree with the bit-prefix sigma-algebras only up to null sets. Such a filtration can live on
 a finite probability space, which cannot carry an infinite independent fair-bit sequence.
@@ -23,12 +25,12 @@ at the preceding level through its horizon: on a splitting step the two children
 differences, and on a flat step the difference already has a measurable version at the
 earlier level. This supplies the predictable majorant for maximal
 transform estimates on finite binary tests. Paley–Walsh filtrations are finite binary
-filtrations through every horizon (`TauCeti.IsPaleyWalshFiltration.binaryFiltrationThrough`),
+filtrations through every horizon ({name}`TauCeti.IsPaleyWalshFiltration.binaryFiltrationThrough`),
 so the result covers them too.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§3.1 and 3.5, in particular Lemma 3.5.15.
 -/
 

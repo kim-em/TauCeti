@@ -10,61 +10,69 @@ public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 public import TauCeti.Probability.Moments.Chebyshev
 public import TauCeti.Probability.Moments.Sample.Mean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary concentration of random matrices from entrywise second moments
 
-Let `μ` be any measure, `S : Ω → Matrix m n E` a matrix-valued function and `A` a fixed matrix.
-Suppose every squared entrywise deviation is integrable with
-`∫ ω, ‖S ω k l - A k l‖² ∂μ ≤ v`. For `η > 0`, Chebyshev's inequality for each of the
-`card m * card n` entries, followed by a union bound, bounds the measure of the deviation event:
+Let $`\mu` be any measure, {forward_lean}`(S : Ω → Matrix m n E)` a matrix-valued function and $`A`
+a fixed matrix. Suppose every squared entrywise deviation is integrable with
+$`\int \|S(\omega, k, l) - A(k, l)\|^2 \, d\mu \le v`. For $`\eta > 0`, Chebyshev's inequality for
+each of the $`\operatorname{card} m \cdot \operatorname{card} n` entries, followed by a union bound,
+bounds the measure of the deviation event:
 
-`μ {ω | ∃ k l, η < ‖S ω k l - A k l‖} ≤ ENNReal.ofReal (card m * card n * v / η²)`.
+$$`\mu\{\omega \mid \exists k\, l,\ \eta < \|S(\omega, k, l) - A(k, l)\|\} \le \operatorname{ENNReal.ofReal}(\operatorname{card} m \cdot \operatorname{card} n \cdot v / \eta^2)`.
 
-On a probability space, every deterministic consequence of entrywise `η`-closeness therefore holds
-with probability at least `1 - card m * card n * v / η²`. For square matrices over `ℝ` or `ℂ` the
-entrywise-to-spectral comparison of `TauCeti.Analysis.Matrix.Eigenvalues.Basic` turns this into
-simultaneous high-probability control of every sorted eigenvalue, up to the dimension factor
-`card n`. For rectangular matrices over `ℝ` or `ℂ` the entrywise-to-operator comparison of
-`TauCeti.Analysis.Matrix.EntrywiseOpNorm` bounds the operator norm of the Euclidean action of
-`S - A` by `√(card m) * η * √(card n)`, which is `card n * η` for square matrices.
+On a probability space, every deterministic consequence of entrywise $`\eta`-closeness therefore
+holds with probability at least
+$`1 - \operatorname{card} m \cdot \operatorname{card} n \cdot v / \eta^2`. For square matrices over
+$`\mathbb{R}` or $`\mathbb{C}` the entrywise-to-spectral comparison of
+{module}`TauCeti.Analysis.Matrix.Eigenvalues.Basic` turns this into simultaneous high-probability
+control of every sorted eigenvalue, up to the dimension factor $`\operatorname{card} n`. For
+rectangular matrices over $`\mathbb{R}` or $`\mathbb{C}` the entrywise-to-operator comparison of
+{module}`TauCeti.Analysis.Matrix.EntrywiseOpNorm` bounds the operator norm of the Euclidean action
+of $`S - A` by $`\sqrt{\operatorname{card} m} \cdot \eta \cdot \sqrt{\operatorname{card} n}`, which
+is $`\operatorname{card} n \cdot \eta` for square matrices.
 
-The entrywise measure bound needs no measurability assumption on the entries: Chebyshev's
-inequality uses the integrability of the squared deviations. For the probability conclusions,
-`1 - μ sᶜ ≤ μ s` holds for every set on a probability space. Measurability of the deviation event
-is recorded separately.
+The entrywise measure bound needs no measurability assumption on the entries: Chebyshev's inequality
+uses the integrability of the squared deviations. For the probability conclusions,
+$`1 - \mu s^c \le \mu s` holds for every set on a probability space. Measurability of the deviation
+event is recorded separately.
 
-Finally, for real samples `V i`, every entry of the empirical second-moment matrix
-`TauCeti.sampleSecondMoment` is the sample mean of the products `V i k * V i l`. When those products
-are pairwise independent with common mean `M k l` and second moments about it at most `v`, the
-entry has mean-square error at most `v / r` for `r` samples. Feeding this into the eigenvalue bound
-with `η = c / (2 d)`, where `d` is the dimension, shows that, with probability at least
-`1 - 4 d⁴ v / (r c²)`, every eigenvalue of the population matrix `M` that is at least `c` stays at
-least `c / 2` for the empirical matrix.
+Finally, for real samples $`V(i)`, every entry of the empirical second-moment matrix
+{name}`TauCeti.sampleSecondMoment` is the sample mean of the products $`V(i, k) \cdot V(i, l)`. When
+those products are pairwise independent with common mean $`M(k, l)` and second moments about it at
+most $`v`, the entry has mean-square error at most $`v / r` for $`r` samples. Feeding this into the
+eigenvalue bound with $`\eta = c / (2 d)`, where $`d` is the dimension, shows that, with probability
+at least $`1 - 4 d^4 v / (r c^2)`, every eigenvalue of the population matrix $`M` that is at least
+$`c` stays at least $`c / 2` for the empirical matrix.
 
 ## Main statements
 
-* `TauCeti.measure_exists_lt_norm_sub_le`: the entrywise Chebyshev union bound.
-* `TauCeti.measurableSet_exists_lt_norm_sub`: the entrywise deviation event is measurable when the
-  entries are.
-* `TauCeti.one_sub_le_measure_of_entry_le`: with probability at least
-  `1 - card m * card n * v / η²`, every consequence of entrywise `η`-closeness holds.
-* `TauCeti.one_sub_le_measure_forall_abs_eigenvalues₀_sub_le`: eigenvalue concentration.
-* `TauCeti.one_sub_le_measure_forall_eigenvalues₀_sub_le`: the one-sided eigenvalue floor.
-* `TauCeti.one_sub_le_measure_forall_norm_toEuclideanLin_sub_le`: rectangular operator
+* {forward}`TauCeti.measure_exists_lt_norm_sub_le`: the entrywise Chebyshev union bound.
+* {forward}`TauCeti.measurableSet_exists_lt_norm_sub`: the entrywise deviation event is measurable
+  when the entries are.
+* {forward}`TauCeti.one_sub_le_measure_of_entry_le`: with probability at least
+  $`1 - \operatorname{card} m \cdot \operatorname{card} n \cdot v / \eta^2`, every consequence of
+  entrywise $`\eta`-closeness holds.
+* {forward}`TauCeti.one_sub_le_measure_forall_abs_eigenvalues₀_sub_le`: eigenvalue concentration.
+* {forward}`TauCeti.one_sub_le_measure_forall_eigenvalues₀_sub_le`: the one-sided eigenvalue floor.
+* {forward}`TauCeti.one_sub_le_measure_forall_norm_toEuclideanLin_sub_le`: rectangular operator
   concentration.
-* `TauCeti.one_sub_le_measure_forall_norm_toEuclideanLin_sub_le_square`: square operator
+* {forward}`TauCeti.one_sub_le_measure_forall_norm_toEuclideanLin_sub_le_square`: square operator
   concentration.
-* `TauCeti.integral_sampleSecondMoment_apply_sub_sq_le`: the mean-square error of an entry of the
-  empirical second-moment matrix.
-* `TauCeti.one_sub_le_measure_forall_half_le_eigenvalues₀_sampleSecondMoment`: the empirical
-  second-moment matrix keeps every population eigenvalue above `c` above `c / 2`.
+* {forward}`TauCeti.integral_sampleSecondMoment_apply_sub_sq_le`: the mean-square error of an entry
+  of the empirical second-moment matrix.
+* {forward}`TauCeti.one_sub_le_measure_forall_half_le_eigenvalues₀_sampleSecondMoment`: the
+  empirical second-moment matrix keeps every population eigenvalue above $`c` above $`c / 2`.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §1.2 (Chebyshev's inequality) and §4.7
+* R. Vershynin, _High-Dimensional Probability_ (2018), §1.2 (Chebyshev's inequality) and §4.7
   (covariance estimation).
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed. (2013), Theorem 4.3.1 (Weyl's inequality).
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed. (2013), Theorem 4.3.1 (Weyl's inequality).
 -/
 
 public section
@@ -79,10 +87,11 @@ section Entrywise
 
 variable {E : Type*} {S : Ω → Matrix m n E} {A : Matrix m n E} {v η : ℝ}
 
-/-- **Entrywise Chebyshev union bound.** For any measure `μ`, if every squared entrywise deviation
-of a matrix-valued function `S` from a fixed matrix `A` is integrable with integral at most `v`,
-then the measure of the event where some entry deviates by more than `η > 0` is at most
-`ENNReal.ofReal (card m * card n * v / η²)`. -/
+/-- *Entrywise Chebyshev union bound.* For any measure {lean}`μ`, if every squared entrywise
+deviation of a matrix-valued function {lean}`S` from a fixed matrix {lean}`A` is integrable with
+integral at most {lean}`v`, then the measure of the event where some entry deviates by more than
+$`\eta > 0` is at most
+$`\operatorname{ENNReal.ofReal}(\operatorname{card} m \cdot \operatorname{card} n \cdot v / \eta^2)`. -/
 theorem measure_exists_lt_norm_sub_le [Norm E] [Sub E]
     (hint : ∀ k l, Integrable (fun ω ↦ ‖S ω k l - A k l‖ ^ 2) μ)
     (hmoment : ∀ k l, ∫ ω, ‖S ω k l - A k l‖ ^ 2 ∂μ ≤ v) (hη : 0 < η) :
@@ -103,7 +112,7 @@ theorem measure_exists_lt_norm_sub_le [Norm E] [Sub E]
 
 omit [Fintype m] [Fintype n] in
 /-- For countable row and column index types, the event that some entry of a random matrix deviates
-from a fixed matrix by more than `η` is measurable when every entry is measurable. -/
+from a fixed matrix by more than {lean}`η` is measurable when every entry is measurable. -/
 theorem measurableSet_exists_lt_norm_sub [SeminormedAddGroup E] [Countable m] [Countable n]
     [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSub E]
     (hS : ∀ k l, Measurable fun ω ↦ S ω k l) (η : ℝ) :
@@ -113,10 +122,11 @@ theorem measurableSet_exists_lt_norm_sub [SeminormedAddGroup E] [Countable m] [C
     measurableSet_lt measurable_const
       (continuous_norm.measurable.comp ((hS k l).sub_const (A k l)))
 
-/-- **High-probability entrywise closeness.** On a probability space, if every entrywise deviation
-of a random matrix `S` from a fixed matrix `A` has second moment at most `v`, then any set `s`
-containing every outcome at which all entries of `S` are within `η > 0` of those of `A` has
-probability at least `1 - card m * card n * v / η²`. -/
+/-- *High-probability entrywise closeness.* On a probability space, if every entrywise deviation of
+a random matrix {lean}`S` from a fixed matrix {lean}`A` has second moment at most {lean}`v`, then
+any set {lean}`s` containing every outcome at which all entries of {lean}`S` are within $`\eta > 0`
+of those of {lean}`A` has probability at least
+$`1 - \operatorname{card} m \cdot \operatorname{card} n \cdot v / \eta^2`. -/
 theorem one_sub_le_measure_of_entry_le [Norm E] [Sub E] [IsProbabilityMeasure μ] {s : Set Ω}
     (hint : ∀ k l, Integrable (fun ω ↦ ‖S ω k l - A k l‖ ^ 2) μ)
     (hmoment : ∀ k l, ∫ ω, ‖S ω k l - A k l‖ ^ 2 ∂μ ≤ v) (hη : 0 < η)
@@ -137,10 +147,10 @@ section Spectral
 variable {𝕜 : Type*} [RCLike 𝕜] [DecidableEq n] [IsProbabilityMeasure μ]
   {S : Ω → Matrix n n 𝕜} {A : Matrix n n 𝕜} {v η : ℝ}
 
-/-- **Eigenvalue concentration.** If every entrywise deviation of a random Hermitian matrix `S`
-from a fixed Hermitian matrix `A` has second moment at most `v`, then with probability at least
-`1 - (card n)² v / η²` every sorted eigenvalue of `S` is within `card n * η` of the corresponding
-eigenvalue of `A`. -/
+/-- *Eigenvalue concentration.* If every entrywise deviation of a random Hermitian matrix {lean}`S`
+from a fixed Hermitian matrix {lean}`A` has second moment at most {lean}`v`, then with probability
+at least $`1 - (\operatorname{card} n)^2 v / \eta^2` every sorted eigenvalue of {lean}`S` is within
+$`\operatorname{card} n \cdot \eta` of the corresponding eigenvalue of {lean}`A`. -/
 theorem one_sub_le_measure_forall_abs_eigenvalues₀_sub_le (hS : ∀ ω, (S ω).IsHermitian)
     (hA : A.IsHermitian) (hint : ∀ k l, Integrable (fun ω ↦ ‖S ω k l - A k l‖ ^ 2) μ)
     (hmoment : ∀ k l, ∫ ω, ‖S ω k l - A k l‖ ^ 2 ∂μ ≤ v) (hη : 0 < η) :
@@ -150,10 +160,10 @@ theorem one_sub_le_measure_forall_abs_eigenvalues₀_sub_le (hS : ∀ ω, (S ω)
   exact one_sub_le_measure_of_entry_le hint hmoment hη fun ω h k ↦
     (hS ω).abs_eigenvalues₀_sub_le_of_entry_le hA h k
 
-/-- **One-sided eigenvalue floor.** Under the hypotheses of
-`TauCeti.one_sub_le_measure_forall_abs_eigenvalues₀_sub_le`, with probability at least
-`1 - (card n)² v / η²` every sorted eigenvalue of `S` is at least the corresponding eigenvalue of
-`A` minus `card n * η`. -/
+/-- *One-sided eigenvalue floor.* Under the hypotheses of
+{name}`TauCeti.one_sub_le_measure_forall_abs_eigenvalues₀_sub_le`, with probability at least
+$`1 - (\operatorname{card} n)^2 v / \eta^2` every sorted eigenvalue of {lean}`S` is at least the
+corresponding eigenvalue of {lean}`A` minus $`\operatorname{card} n \cdot \eta`. -/
 theorem one_sub_le_measure_forall_eigenvalues₀_sub_le (hS : ∀ ω, (S ω).IsHermitian)
     (hA : A.IsHermitian) (hint : ∀ k l, Integrable (fun ω ↦ ‖S ω k l - A k l‖ ^ 2) μ)
     (hmoment : ∀ k l, ∫ ω, ‖S ω k l - A k l‖ ^ 2 ∂μ ≤ v) (hη : 0 < η) :
@@ -162,11 +172,14 @@ theorem one_sub_le_measure_forall_eigenvalues₀_sub_le (hS : ∀ ω, (S ω).IsH
   (one_sub_le_measure_forall_abs_eigenvalues₀_sub_le hS hA hint hmoment hη).trans <|
     measure_mono fun _ h k ↦ by linarith [(abs_le.1 (h k)).1]
 
-/-- **Operator concentration for rectangular matrices.** If every entrywise deviation of a
-random `m × n` matrix `S` from a fixed matrix `A` has second moment at most `v`, then with
-probability at least `1 - card m * card n * v / η²` the Euclidean action of `S - A` has operator
-norm at most `√(card m) * η * √(card n)`, that is, `‖(S - A) x‖ ≤ √(card m) * η * √(card n) * ‖x‖`
-for every `x`. -/
+/-- *Operator concentration for rectangular matrices.* If every entrywise deviation of a random
+$`m \times n` matrix {lean}`S` from a fixed matrix {lean}`A` has second moment at most {lean}`v`,
+then with probability at least
+$`1 - \operatorname{card} m \cdot \operatorname{card} n \cdot v / \eta^2` the Euclidean action of
+$`S - A` has operator norm at most
+$`\sqrt{\operatorname{card} m} \cdot \eta \cdot \sqrt{\operatorname{card} n}`, that is,
+$`\|(S - A) x\| \le \sqrt{\operatorname{card} m} \cdot \eta \cdot \sqrt{\operatorname{card} n} \cdot \|x\|`
+for every $`x`. -/
 theorem one_sub_le_measure_forall_norm_toEuclideanLin_sub_le
     {S : Ω → Matrix m n 𝕜} {A : Matrix m n 𝕜}
     (hint : ∀ k l, Integrable (fun ω ↦ ‖S ω k l - A k l‖ ^ 2) μ)
@@ -179,10 +192,10 @@ theorem one_sub_le_measure_forall_norm_toEuclideanLin_sub_le
     norm_toEuclideanLin_le_of_entry_le (A := S ω - A) (fun k l ↦ by
       simpa only [Matrix.sub_apply] using h k l) x
 
-/-- **Operator concentration for square matrices.** If every entrywise deviation of a random
-square matrix `S` from a fixed matrix `A` has second moment at most `v`, then with probability at
-least `1 - (card n)² v / η²` the Euclidean action of `S - A` has operator norm at most
-`card n * η`. -/
+/-- *Operator concentration for square matrices.* If every entrywise deviation of a random square
+matrix {lean}`S` from a fixed matrix {lean}`A` has second moment at most {lean}`v`, then with
+probability at least $`1 - (\operatorname{card} n)^2 v / \eta^2` the Euclidean action of $`S - A`
+has operator norm at most $`\operatorname{card} n \cdot \eta`. -/
 theorem one_sub_le_measure_forall_norm_toEuclideanLin_sub_le_square
     (hint : ∀ k l, Integrable (fun ω ↦ ‖S ω k l - A k l‖ ^ 2) μ)
     (hmoment : ∀ k l, ∫ ω, ‖S ω k l - A k l‖ ^ 2 ∂μ ≤ v) (hη : 0 < η) :
@@ -203,11 +216,11 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq n] [IsProbabilityM
   {M : Matrix n n ℝ} {v : ℝ}
 
 omit [Fintype n] [DecidableEq n] in
-/-- **Mean-square error of an empirical second moment.** For real random vectors `V i`, if the
-products `V i k * V i l` of two fixed coordinates are square-integrable, pairwise independent and
-have a common mean `M k l`, and each has second moment about `M k l` at most `v`, then the
-`(k, l)` entry of the empirical second-moment matrix has mean-square error at most `v / r`, where
-`r` is the number of samples. -/
+/-- *Mean-square error of an empirical second moment.* For real random vectors $`V(i)`, if the
+products $`V(i, k) \cdot V(i, l)` of two fixed coordinates are square-integrable, pairwise
+independent and have a common mean {lean}`M k l`, and each has second moment about {lean}`M k l` at
+most {lean}`v`, then the $`(k, l)` entry of the empirical second-moment matrix has mean-square error
+at most $`v / r`, where $`r` is the number of samples. -/
 theorem integral_sampleSecondMoment_apply_sub_sq_le {k l : n}
     (hV : ∀ i, MemLp (fun ω ↦ V i ω k * V i ω l) 2 μ)
     (hmean : ∀ i, μ[fun ω ↦ V i ω k * V i ω l] = M k l)
@@ -219,12 +232,13 @@ theorem integral_sampleSecondMoment_apply_sub_sq_le {k l : n}
     integral_norm_finiteMean_sub_sq_le_of_forall_le hV hmean hindep
       (by simpa only [Real.norm_eq_abs, sq_abs] using hv)
 
-/-- **Eigenvalue floor for the empirical second-moment matrix.** Let `V i` be `r` real random
-vectors of dimension `d`. Suppose that for every pair of coordinates `k, l` the products
-`V i k * V i l` are square-integrable, pairwise independent and have a common mean `M k l`, with
-second moments about it at most `v`, and that `M` is symmetric. Then for every `c > 0`, with
-probability at least `1 - 4 d⁴ v / (r c²)`, every sorted eigenvalue of `M` that is at least `c`
-has the corresponding eigenvalue of the empirical second-moment matrix at least `c / 2`. -/
+/-- *Eigenvalue floor for the empirical second-moment matrix.* Let $`V(i)` be $`r` real random
+vectors of dimension $`d`. Suppose that for every pair of coordinates $`k, l` the products
+$`V(i, k) \cdot V(i, l)` are square-integrable, pairwise independent and have a common mean
+$`M(k, l)`, with second moments about it at most {lean}`v`, and that {lean}`M` is symmetric. Then
+for every $`c > 0`, with probability at least $`1 - 4 d^4 v / (r c^2)`, every sorted eigenvalue of
+{lean}`M` that is at least {lean}`c` has the corresponding eigenvalue of the empirical second-moment
+matrix at least $`c / 2`. -/
 theorem one_sub_le_measure_forall_half_le_eigenvalues₀_sampleSecondMoment (hM : M.IsHermitian)
     (hV : ∀ k l i, MemLp (fun ω ↦ V i ω k * V i ω l) 2 μ)
     (hmean : ∀ k l i, μ[fun ω ↦ V i ω k * V i ω l] = M k l)

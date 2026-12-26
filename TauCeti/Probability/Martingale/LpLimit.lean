@@ -10,10 +10,12 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # Fixed-time Lᵖ completion of martingales
 
-A sequence of martingales which is Cauchy in Lᵖ at every date, for `1 ≤ p ≤ ∞` on a
+A sequence of martingales which is Cauchy in Lᵖ at every date, for $`1 \le p \le \infty` on a
 finite measure space, has a martingale limit with Lᵖ convergence at every date.
 The limit is literally strongly adapted to the original filtration: choosing an
 arbitrary representative of an ambient Lᵖ limit would not ensure this on a raw
@@ -28,7 +30,7 @@ The L¹ stability theorem also works for arbitrary measures whose filtration tri
 are sigma-finite, and does not need an integrable dominator.
 
 The construction uses Mathlib's Lᵖ completeness and
-`MeasureTheory.isClosed_aestronglyMeasurable` for measurable classes.
+{name}`MeasureTheory.isClosed_aestronglyMeasurable` for measurable classes.
 -/
 
 public section
@@ -65,7 +67,7 @@ theorem martingale_of_tendsto_eLpNorm_one [SigmaFiniteFiltration μ ℱ]
     (Eventually.of_forall fun n => (hX n).setIntegral_eq hst hA)
 
 /-- Fixed-time Lᵖ-Cauchy martingales on a finite measure space admit a strongly adapted
-martingale limit in Lᵖ, including `p = ∞`. The conclusion concerns convergence separately
+martingale limit in Lᵖ, including $`p = \infty`. The conclusion concerns convergence separately
 at each date; it makes no assertion about paths or a common exceptional set. -/
 theorem exists_martingale_of_cauchySeq_Lp [IsFiniteMeasure μ] {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
     (hX : ∀ n, Martingale (X n) ℱ μ)

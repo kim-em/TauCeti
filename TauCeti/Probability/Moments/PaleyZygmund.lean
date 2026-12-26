@@ -10,46 +10,49 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Paley–Zygmund inequality and anti-concentration
 
-The **Paley–Zygmund inequality** bounds the probability that a nonnegative square-integrable
-random variable exceeds a fraction of its mean from below: for `0 ≤ θ ≤ 1`,
+The *Paley–Zygmund inequality* bounds the probability that a nonnegative square-integrable
+random variable exceeds a fraction of its mean from below: for $`0 \le \theta \le 1`,
 
-`(1 - θ)² (E Z)² ≤ E Z² · P(Z > θ E Z)`
+$`(1 - \theta)^2 (E Z)^2 \le E Z^2 \cdot P(Z > \theta E Z)`
 
-(`TauCeti.one_sub_sq_mul_sq_integral_le_integral_sq_mul_measureReal_lt`). It is the lower-tail
-counterpart of Chebyshev's inequality.
+({forward}`TauCeti.one_sub_sq_mul_sq_integral_le_integral_sq_mul_measureReal_lt`). It is the
+lower-tail counterpart of Chebyshev's inequality.
 
-Applied to `Z = (X - v)²`, it shows that a centred random variable `X` with `E X² ≥ 1` and a finite
-fourth moment is not concentrated near any point: for `|r| ≤ 1` and every `v`,
+Applied to $`Z = (X - v)^2`, it shows that a centred random variable $`X` with $`E X^2 \ge 1` and a
+finite fourth moment is not concentrated near any point: for $`|r| \le 1` and every $`v`,
 
-`P(|X - v| ≤ r) ≤ 1 - (1 - r²)² / (8 B)` whenever `E X⁴ ≤ B`
+$`P(|X - v| \le r) \le 1 - (1 - r^2)^2 / (8 B)` whenever $`E X^4 \le B`
 
-(`MeasureTheory.MemLp.measureReal_abs_sub_le_le_one_sub_div`). Bounds of this kind on the
-concentration function `sup_v P(|X - v| ≤ r)` of the entries are the input of small-ball estimates
-for sums of independent random variables, and so of lower bounds for the least singular value of
-random matrices. The radius must be below `1` for the bound to be informative: a variable equal to
-`±(1 - δ)` with probability close to `1` has `E X² ≥ 1` for a suitable small mass far away,
-yet puts almost all of its mass in the open interval of radius `1` around `0`.
+({forward}`MeasureTheory.MemLp.measureReal_abs_sub_le_le_one_sub_div`). Bounds of this kind on the
+concentration function $`\sup_v P(|X - v| \le r)` of the entries are the input of small-ball
+estimates for sums of independent random variables, and so of lower bounds for the least singular
+value of random matrices. The radius must be below $`1` for the bound to be informative: a variable
+equal to $`\pm(1 - \delta)` with probability close to $`1` has $`E X^2 \ge 1` for a suitable small
+mass far away, yet puts almost all of its mass in the open interval of radius $`1` around $`0`.
 
-For a square-integrable real variable on a probability space and `t ≤ E X`, the variance form is
+For a square-integrable real variable on a probability space and $`t \le E X`, the variance form is
 
-`(E X - t)² ≤ P(X > t) · (Var X + (E X - t)²)`
+$`(\mathbb{E}[X] - t)^2 \le \mathbb{P}(X > t) \cdot (\operatorname{Var}(X) + (\mathbb{E}[X] - t)^2)`
 
-(`MeasureTheory.MemLp.sq_integral_sub_le_measureReal_lt_mul_variance_add_sq`). If `0 ≤ E X`
-and `θ ≤ 1`, the fractional-threshold form is
+({forward}`MeasureTheory.MemLp.sq_integral_sub_le_measureReal_lt_mul_variance_add_sq`). If
+$`0 \le E X` and $`\theta \le 1`, the fractional-threshold form is
 
-`(1 - θ)² (E X)² ≤ P(X > θ E X) · (Var X + (1 - θ)² (E X)²)`
+$`(1 - \theta)^2 (\mathbb{E}[X])^2 \le \mathbb{P}(X > \theta \mathbb{E}[X]) \cdot (\operatorname{Var}(X) + (1 - \theta)^2 (\mathbb{E}[X])^2)`
 
-(`MeasureTheory.MemLp.one_sub_sq_mul_sq_integral_le_measureReal_lt_mul_variance_add`).
+({forward}`MeasureTheory.MemLp.one_sub_sq_mul_sq_integral_le_measureReal_lt_mul_variance_add`).
 
 ## References
 
-* R. E. A. C. Paley and A. Zygmund, *On some series of functions (3)*, Proc. Cambridge Philos.
+* R. E. A. C. Paley and A. Zygmund, _On some series of functions (3)_, Proc. Cambridge Philos.
   Soc. 28 (1932), 190–205.
-* M. Rudelson and R. Vershynin, *The smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _The smallest singular value of a random rectangular matrix_,
   Communications on Pure and Applied Mathematics 62 (2009), Lemma 3.2 of the preprint
   arXiv:0802.3956v4, which bounds the concentration function of a variable with unit variance
   and finite fourth moment by the same argument.
@@ -63,10 +66,11 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **The Paley–Zygmund inequality.** A nonnegative square-integrable random variable `Z`
-exceeds `θ E Z`, for `0 ≤ θ ≤ 1`, with probability at least `(1 - θ)² (E Z)² / E Z²`; this is
-stated without division, as `(1 - θ)² (E Z)² ≤ E Z² · P(Z > θ E Z)`. It holds for every measure
-of total mass at most `1`. -/
+/-- *The Paley–Zygmund inequality.* A nonnegative square-integrable random variable {lean}`Z`
+exceeds $`\theta E Z`, for $`0 \le \theta \le 1`, with probability at least
+$`(1 - \theta)^2 (E Z)^2 / E Z^2`; this is stated without division, as
+$`(1 - \theta)^2 (E Z)^2 \le E Z^2 \cdot P(Z > \theta E Z)`. It holds for every measure of total
+mass at most $`1`. -/
 theorem one_sub_sq_mul_sq_integral_le_integral_sq_mul_measureReal_lt
     {Z : Ω → ℝ} (hZ0 : 0 ≤ᵐ[μ] Z) (hZ : MemLp Z 2 μ) (hμ : μ Set.univ ≤ 1) {θ : ℝ} (hθ0 : 0 ≤ θ)
     (hθ1 : θ ≤ 1) :
@@ -107,9 +111,9 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- The variance form of the Paley–Zygmund inequality: for a square-integrable real random
-variable `X`, the probability of exceeding a threshold `t` at most the mean is bounded from
-below in terms of the squared gap `(E X - t)²` and `variance X μ`. -/
+/-- The variance form of the Paley–Zygmund inequality: for a square-integrable real random variable
+{lean}`X`, the probability of exceeding a threshold {lean}`t` at most the mean is bounded from below
+in terms of the squared gap $`(E X - t)^2` and $`\operatorname{variance}(X, \mu)`. -/
 theorem MemLp.sq_integral_sub_le_measureReal_lt_mul_variance_add_sq [IsProbabilityMeasure μ]
     {X : Ω → ℝ} (hX : MemLp X 2 μ) {t : ℝ} (ht : t ≤ ∫ ω, X ω ∂μ) :
     ((∫ ω, X ω ∂μ) - t) ^ 2 ≤
@@ -148,8 +152,9 @@ theorem MemLp.sq_integral_sub_le_measureReal_lt_mul_variance_add_sq [IsProbabili
     _ = _ := by rw [hsecond, mul_comm]
 
 /-- The fractional-threshold variance form of the Paley–Zygmund inequality: if a square-integrable
-real random variable `X` has nonnegative mean and `θ ≤ 1`, the probability of exceeding `θ * E X`
-is bounded from below in terms of `(1 - θ)² (E X)²` and `variance X μ`. -/
+real random variable {lean}`X` has nonnegative mean and $`\theta \le 1`, the probability of
+exceeding $`\theta \cdot E(X)` is bounded from below in terms of $`(1 - \theta)^2 (E X)^2` and
+$`\operatorname{variance}(X, \mu)`. -/
 theorem MemLp.one_sub_sq_mul_sq_integral_le_measureReal_lt_mul_variance_add
     [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ)
     (hmean : 0 ≤ ∫ ω, X ω ∂μ) {θ : ℝ} (hθ : θ ≤ 1) :
@@ -168,9 +173,9 @@ namespace MeasureTheory.MemLp
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- The moments of `Z = (X - v)²` for a centred `X` with `E X² ≥ 1` and `E X⁴ ≤ B`: the bound
-`B` is at least `1`, and `Z` is square integrable with `E Z = E X² + v²` and
-`E Z² ≤ 8 (B + v⁴)`. -/
+/-- The moments of $`Z = (X - v)^2` for a centred {lean}`X` with $`E X^2 \ge 1` and $`E X^4 \le B`:
+the bound {lean}`B` is at least $`1`, and $`Z` is square integrable with $`E Z = E X^2 + v^2` and
+$`E Z^2 \le 8 (B + v^4)`. -/
 private theorem one_le_and_memLp_sub_sq_and_integral [IsProbabilityMeasure μ] {X : Ω → ℝ}
     (hX : MemLp X 4 μ)
     (hmean : ∫ ω, X ω ∂μ = 0) (hvar : 1 ≤ ∫ ω, X ω ^ 2 ∂μ) {B : ℝ}
@@ -211,9 +216,9 @@ private theorem one_le_and_memLp_sub_sq_and_integral [IsProbabilityMeasure μ] {
           simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
           linarith
 
-/-- **Anti-concentration from the fourth moment.** A centred random variable `X` with
-`E X² ≥ 1` and fourth moment `E X⁴ ≤ B` puts mass at most `1 - (1 - r²)² / (8 B)` in every
-closed interval `[v - r, v + r]` of radius `|r| ≤ 1`. -/
+/-- *Anti-concentration from the fourth moment.* A centred random variable {lean}`X` with
+$`E X^2 \ge 1` and fourth moment $`E X^4 \le B` puts mass at most $`1 - (1 - r^2)^2 / (8 B)` in
+every closed interval $`[v - r, v + r]` of radius $`|r| \le 1`. -/
 theorem measureReal_abs_sub_le_le_one_sub_div [IsProbabilityMeasure μ] {X : Ω → ℝ}
     (hX : MemLp X 4 μ)
     (hmean : ∫ ω, X ω ∂μ = 0) (hvar : 1 ≤ ∫ ω, X ω ^ 2 ∂μ) {B : ℝ}

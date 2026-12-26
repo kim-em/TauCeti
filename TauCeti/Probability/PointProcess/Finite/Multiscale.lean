@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Probability.PointProcess.Finite.Strauss.Basic
 import Mathlib.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiscale processes
 
-The *multiscale function* with activity `β`, interaction parameters `γ₀, …, γₖ` and change points
-`R₀ < R₁ < ⋯ < R_{k+1}` is
+The _multiscale function_ with activity $`\beta`, interaction parameters
+$`\gamma_0, \ldots, \gamma_k` and change points $`R_0 < R_1 < \cdots < R_{k+1}` is
 
 `h x = β ^ n(x) * ∏ᵢ γᵢ ^ sᵢ(x)`
 
-on the finite subsets `x` of a space with a distance, where `n(x)` is the number of points of `x`
-and `sᵢ(x)` the number of pairs of points of `x` at a distance in `(Rᵢ, Rᵢ₊₁]`; here `β, γᵢ ≥ 0`
-and `0 ^ 0 = 1`. In a metric space with `R₀ ≤ 0`, one interaction parameter gives the Strauss
-function, and `γ₀ = 0` forbids pairs at distance at most `R₁` (a hard core).
+on the finite subsets $`x` of a space with a distance, where $`n(x)` is the number of points of $`x`
+and $`s_i(x)` the number of pairs of points of $`x` at a distance in $`(R_i, R_{i+1}]`; here
+$`\beta, \gamma_i \ge 0` and $`0^0 = 1`. In a metric space with $`R_0 \le 0`, one interaction
+parameter gives the Strauss function, and $`\gamma_0 = 0` forbids pairs at distance at most $`R_1`
+(a hard core).
 
-Adding a point to a configuration does not decrease any pair count and increases it by at most
-the number of points, so the multiscale function is locally stable with bound `β` when every
-`γᵢ ≤ 1`, and with bound `β ∏_{i ≠ 0} max(1, γᵢ) ^ (n₀ - 1)` when `γ₀ ≤ 1` and the
-configurations where it is nonzero have at most `n₀` points. In a metric space with a hard core,
-these configurations have their points more than `R₁` apart. When `R₁ > 0`, a window with compact
-closure therefore gives such a bound `n₀`.
+Adding a point to a configuration does not decrease any pair count and increases it by at most the
+number of points, so the multiscale function is locally stable with bound $`\beta` when every
+$`\gamma_i \le 1`, and with bound $`\beta \prod_{i \ne 0} \max(1, \gamma_i)^{n_0 - 1}` when
+$`\gamma_0 \le 1` and the configurations where it is nonzero have at most $`n_0` points. In a metric
+space with a hard core, these configurations have their points more than $`R_1` apart. When
+$`R_1 > 0`, a window with compact closure therefore gives such a bound $`n_0`.
 
 ## Main definitions
 
@@ -34,29 +38,33 @@ closure therefore gives such a bound `n₀`.
 
 ## Main results
 
-* `TauCeti.Probability.multiscaleDensity_eq_straussDensity`: in a metric space with `R₀ ≤ 0`, the
-  multiscale function with one interaction parameter is the Strauss function with range `R₁`.
-* `TauCeti.Probability.multiscaleDensity_insert`: in a pseudometric space, adding a point
-  `ξ ∉ x` multiplies the multiscale function by `β ∏ᵢ γᵢ ^ #{η ∈ x | Rᵢ < dist ξ η ≤ Rᵢ₊₁}`.
-* `TauCeti.Probability.isLocallyStable_multiscaleDensity`: if every `γᵢ ≤ 1`, the multiscale
-  function is locally stable with the constant bound `β`, on every window.
-* `TauCeti.Probability.isLocallyStable_multiscaleDensity_of_card_le`: if `γ₀ ≤ 1` and the
-  configurations in `W` where the function is nonzero have at most `n₀` points, it is locally
-  stable on `W` with the constant bound `β ∏_{i ≠ 0} max(1, γᵢ) ^ (n₀ - 1)`.
-* `TauCeti.Probability.exists_card_le_of_multiscaleDensity_ne_zero`: in a metric space, if
-  `γ₀ = 0`, `R₀ ≤ 0 < R₁` and the window `W` is totally bounded, the configurations in `W` where
-  the multiscale function is nonzero have a bounded number of points `n₀`.
-* `TauCeti.Probability.multiscale_isLocallyStable`: the two cases of local stability together.
+* {forward}`TauCeti.Probability.multiscaleDensity_eq_straussDensity`: in a metric space with
+  $`R_0 \le 0`, the multiscale function with one interaction parameter is the Strauss function with
+  range $`R_1`.
+* {forward}`TauCeti.Probability.multiscaleDensity_insert`: in a pseudometric space, adding a point
+  $`\xi \notin x` multiplies the multiscale function by `β ∏ᵢ γᵢ ^ #{η ∈ x | Rᵢ < dist ξ η ≤ Rᵢ₊₁}`.
+* {forward}`TauCeti.Probability.isLocallyStable_multiscaleDensity`: if every $`\gamma_i \le 1`, the
+  multiscale function is locally stable with the constant bound $`\beta`, on every window.
+* {forward}`TauCeti.Probability.isLocallyStable_multiscaleDensity_of_card_le`: if $`\gamma_0 \le 1`
+  and the configurations in $`W` where the function is nonzero have at most $`n_0` points, it is
+  locally stable on $`W` with the constant bound
+  $`\beta \prod_{i \ne 0} \max(1, \gamma_i)^{n_0 - 1}`.
+* {forward}`TauCeti.Probability.exists_card_le_of_multiscaleDensity_ne_zero`: in a metric space, if
+  $`\gamma_0 = 0`, $`R_0 \le 0 < R_1` and the window $`W` is totally bounded, the configurations in
+  $`W` where the multiscale function is nonzero have a bounded number of points $`n_0`.
+* {forward}`TauCeti.Probability.multiscale_isLocallyStable`: the two cases of local stability
+  together.
 
-The pair counts `TauCeti.Probability.pairsIn` and their insertion formula are in
-`Finite/PairCounts.lean`. The insertion formula for the multiscale function adapts
-`TauCeti.Probability.straussDensity_insert` from `Finite/Strauss/Basic.lean`.
+The pair counts {name}`TauCeti.Probability.pairsIn` and their insertion formula are in
+{module}`TauCeti.Probability.PointProcess.Finite.PairCounts`. The insertion formula for the
+multiscale function adapts {name}`TauCeti.Probability.straussDensity_insert` from
+{module}`TauCeti.Probability.PointProcess.Finite.Strauss.Basic`.
 
 ## References
 
 * J. Møller, R. P. Waagepetersen, *Statistical Inference and Simulation for Spatial Point
   Processes*, Chapman & Hall/CRC, 2004, Example 6.2 and (6.16)–(6.17).
-* M. N. M. van Lieshout, *Markov Point Processes and Their Applications*, Imperial College
+* M. N. M. van Lieshout, _Markov Point Processes and Their Applications_, Imperial College
   Press, 2000, Example 4.6, p. 124.
 -/
 
@@ -75,9 +83,9 @@ variable {S : Type*} [Dist S] {x : Finset S}
 
 variable {k : ℕ} {β : ℝ≥0} {γ : Fin (k + 1) → ℝ≥0} {R : Fin (k + 2) → ℝ}
 
-/-- The multiscale function `β ^ n(x) * ∏ᵢ γᵢ ^ sᵢ(x)`, where `n(x)` is the number of points of
-the configuration `x` and `sᵢ(x) = pairsIn (R i) (R (i + 1)) x` counts the pairs at a distance in
-`(Rᵢ, Rᵢ₊₁]`. The convention is `0 ^ 0 = 1`. -/
+/-- The multiscale function `β ^ n(x) * ∏ᵢ γᵢ ^ sᵢ(x)`, where $`n(x)` is the number of points of the
+configuration {lean}`x` and $`s_i(x) = \operatorname{pairsIn}(R(i), R(i + 1), x)` counts the pairs
+at a distance in $`(R_i, R_{i+1}]`. The convention is $`0^0 = 1`. -/
 noncomputable def multiscaleDensity (β : ℝ≥0) (γ : Fin (k + 1) → ℝ≥0) (R : Fin (k + 2) → ℝ)
     (x : Finset S) : ℝ≥0 :=
   β ^ #x * ∏ i, γ i ^ pairsIn (R i.castSucc) (R i.succ) x
@@ -97,18 +105,18 @@ theorem multiscaleDensity_singleton (β : ℝ≥0) (γ : Fin (k + 1) → ℝ≥0
     (ξ : S) : multiscaleDensity β γ R {ξ} = β := by
   simp [multiscaleDensity_def]
 
-/-- The multiscale function is nonzero exactly when the activity `β` is nonzero or the
-configuration is empty, and for every `i` with `γᵢ = 0` the pair count `sᵢ(x)` of the interval
-`(Rᵢ, Rᵢ₊₁]` is zero. In particular the empty configuration has nonzero multiscale function, also
-for `β = 0`. -/
+/-- The multiscale function is nonzero exactly when the activity {lean}`β` is nonzero or the
+configuration is empty, and for every $`i` with $`\gamma_i = 0` the pair count $`s_i(x)` of the
+interval $`(R_i, R_{i+1}]` is zero. In particular the empty configuration has nonzero multiscale
+function, also for $`\beta = 0`. -/
 theorem multiscaleDensity_ne_zero_iff :
     multiscaleDensity β γ R x ≠ 0 ↔ (β ≠ 0 ∨ x = ∅) ∧
       ∀ i, γ i ≠ 0 ∨ pairsIn (R i.castSucc) (R i.succ) x = 0 := by
   simp only [multiscaleDensity_def, mul_ne_zero_iff, prod_ne_zero_iff, mem_univ, forall_const,
     ne_eq, pow_eq_zero_iff', card_eq_zero, not_and_or, not_not]
 
-/-- **Local stability, inhibition**: if every `γᵢ ≤ 1`, the multiscale function is locally stable
-with the constant bound `β`, on every window. -/
+/-- *Local stability, inhibition*: if every $`\gamma_i \le 1`, the multiscale function is locally
+stable with the constant bound {lean}`β`, on every window. -/
 theorem isLocallyStable_multiscaleDensity [DecidableEq S] (W : Set S) (β : ℝ≥0)
     (hγ : ∀ i, γ i ≤ 1) :
     IsLocallyStable W (fun _ ↦ β) (multiscaleDensity β γ R) := by
@@ -123,9 +131,10 @@ theorem isLocallyStable_multiscaleDensity [DecidableEq S] (W : Set S) (β : ℝ�
         rw [multiscaleDensity_def, card_insert_of_notMem hξ, pow_succ]
         ring
 
-/-- **Local stability with a bounded number of points**: if `γ₀ ≤ 1` and the configurations in
-`W` where the multiscale function is nonzero have at most `n₀` points, the multiscale function is
-locally stable on `W` with the constant bound `β ∏_{i ≠ 0} max(1, γᵢ) ^ (n₀ - 1)`. -/
+/-- *Local stability with a bounded number of points*: if $`\gamma_0 \le 1` and the configurations
+in {lean}`W` where the multiscale function is nonzero have at most {lean}`n₀` points, the multiscale
+function is locally stable on {lean}`W` with the constant bound
+$`\beta \prod_{i \ne 0} \max(1, \gamma_i)^{n_0 - 1}`. -/
 theorem isLocallyStable_multiscaleDensity_of_card_le [DecidableEq S] (W : Set S) (β : ℝ≥0)
     (hγ0 : γ 0 ≤ 1) {n₀ : ℕ}
     (hn₀ : ∀ x : Finset S, (x : Set S) ⊆ W → multiscaleDensity β γ R x ≠ 0 → #x ≤ n₀) :
@@ -162,7 +171,7 @@ section PseudoMetric
 
 variable {S : Type*} [PseudoMetricSpace S] {x : Finset S} {ξ : S} {k : ℕ}
 
-/-- Adding a point `ξ ∉ x` multiplies the multiscale function by
+/-- Adding a point $`\xi \notin x` multiplies the multiscale function by
 `β * ∏ᵢ γᵢ ^ #{η ∈ x | Rᵢ < dist ξ η ≤ Rᵢ₊₁}`. -/
 theorem multiscaleDensity_insert [DecidableEq S] (β : ℝ≥0) (γ : Fin (k + 1) → ℝ≥0)
     (R : Fin (k + 2) → ℝ) (hξ : ξ ∉ x) :
@@ -182,18 +191,18 @@ section Metric
 variable {S : Type*} [MetricSpace S] {k : ℕ} {β : ℝ≥0} {γ : Fin (k + 1) → ℝ≥0}
   {R : Fin (k + 2) → ℝ}
 
-/-- In a metric space, the multiscale function with one interaction parameter `γ₀` and change
-points `R₀ ≤ 0` and `R₁` is the Strauss function with interaction parameter `γ₀` and range
-`R₁`. -/
+/-- In a metric space, the multiscale function with one interaction parameter $`\gamma_0` and change
+points $`R_0 \le 0` and $`R_1` is the Strauss function with interaction parameter $`\gamma_0` and
+range $`R_1`. -/
 theorem multiscaleDensity_eq_straussDensity (β : ℝ≥0) (γ : Fin 1 → ℝ≥0) {R : Fin 2 → ℝ}
     (hR0 : R 0 ≤ 0) (x : Finset S) :
     multiscaleDensity β γ R x = straussDensity β (γ 0) (R 1) x := by
   simp [multiscaleDensity_def, straussDensity_def, pairsIn_of_nonpos hR0]
 
-/-- The number of points is bounded where the multiscale function is nonzero: in a metric space,
-if `γ₀ = 0` and `R₀ ≤ 0 < R₁`, the distinct points of a configuration with nonzero multiscale
-function are more than `R₁` apart, so a totally bounded window `W` contains a bound `n₀` on the
-number of points of such configurations. -/
+/-- The number of points is bounded where the multiscale function is nonzero: in a metric space, if
+$`\gamma_0 = 0` and $`R_0 \le 0 < R_1`, the distinct points of a configuration with nonzero
+multiscale function are more than $`R_1` apart, so a totally bounded window {lean}`W` contains a
+bound $`n_0` on the number of points of such configurations. -/
 theorem exists_card_le_of_multiscaleDensity_ne_zero {W : Set S}
     (hW : TotallyBounded W) (hγ0 : γ 0 = 0) (hR0 : R 0 ≤ 0) (hR1 : 0 < R 1) :
     ∃ n₀ : ℕ, ∀ x : Finset S, (x : Set S) ⊆ W → multiscaleDensity β γ R x ≠ 0 → #x ≤ n₀ := by
@@ -219,12 +228,13 @@ theorem exists_card_le_of_multiscaleDensity_ne_zero {W : Set S}
       hcover.externalCoveringNumber_le_encard)
   simpa [ht.encard_eq_coe_toFinset_card] using bound
 
-/-- **Local stability of the multiscale function**, for change points with `R₀ = 0` and `R`
-strictly increasing, which both conclusions assume. First, if every `γᵢ ≤ 1`, it is locally
-stable with the constant bound `β`. Second, if `γ₀ = 0` and the window `W` has compact closure,
-there is a bound `n₀` on the number of points of the configurations in `W` where it is nonzero,
-and it is locally stable on `W` with the constant bound `β ∏_{i ≠ 0} max(1, γᵢ) ^ (n₀ - 1)`.
-The first case holds for arbitrary change points: `isLocallyStable_multiscaleDensity`. -/
+/-- *Local stability of the multiscale function*, for change points with $`R_0 = 0` and {lean}`R`
+strictly increasing, which both conclusions assume. First, if every $`\gamma_i \le 1`, it is locally
+stable with the constant bound {lean}`β`. Second, if $`\gamma_0 = 0` and the window {lean}`W` has
+compact closure, there is a bound $`n_0` on the number of points of the configurations in {lean}`W`
+where it is nonzero, and it is locally stable on {lean}`W` with the constant bound
+$`\beta \prod_{i \ne 0} \max(1, \gamma_i)^{n_0 - 1}`. The first case holds for arbitrary change
+points: {name}`isLocallyStable_multiscaleDensity`. -/
 theorem multiscale_isLocallyStable [DecidableEq S] {W : Set S} (β : ℝ≥0)
     (γ : Fin (k + 1) → ℝ≥0) (hR0 : R 0 = 0) (hR : StrictMono R) :
     ((∀ i, γ i ≤ 1) → IsLocallyStable W (fun _ ↦ β) (multiscaleDensity β γ R)) ∧

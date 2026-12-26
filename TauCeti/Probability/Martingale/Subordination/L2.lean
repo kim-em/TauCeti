@@ -9,24 +9,26 @@ public import TauCeti.Probability.Martingale.OnCover
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.Pythagoras
 import TauCeti.Probability.Martingale.Difference.Parseval
 
+set_option doc.verso true
+
 /-!
-# Hilbert-space differential subordination in `L²`
+# Hilbert-space differential subordination in $`L^2`
 
 For two Hilbert-valued martingales, possibly in different spaces, domination of the initial
-`L²` seminorm and almost everywhere domination of each jump norm imply domination of the
-terminal `L²` seminorm, with constant one. Square integrability is required only for the
+$`L^2` seminorm and almost everywhere domination of each jump norm imply domination of the
+terminal $`L^2` seminorm, with constant one. Square integrability is required only for the
 terminal value of the dominating path. Relative conditional expectations allow infinite
-ambient measures and levels outside `L¹`.
+ambient measures and levels outside $`L^1`.
 
 For integer time, the initial comparison concerns the backward values. The two-sided estimate
-uses the `L²` limits and Parseval's identity. Real and complex Hilbert spaces are covered by
+uses the $`L^2` limits and Parseval's identity. Real and complex Hilbert spaces are covered by
 their underlying real inner products.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.5, pp. 344–347.
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), pp. 75–94.
 -/
 
@@ -41,9 +43,10 @@ variable {Ω H K : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K]
 
-/-- **Differential subordination in `L²`.** If the initial `L²` seminorm of `g` is at most that
-of `f` and every jump of `g` through time `n` is almost everywhere no longer than the
-corresponding jump of `f`, then `‖g n‖₂ ≤ ‖f n‖₂`. Only `f n` is assumed square integrable. -/
+/-- *Differential subordination in $`L^2`.* If the initial $`L^2` seminorm of {lean}`g` is at most
+that of {lean}`f` and every jump of {lean}`g` through time {lean}`n` is almost everywhere no longer
+than the corresponding jump of {lean}`f`, then $`\|g(n)\|_2 \le \|f(n)\|_2`. Only {lean}`f n` is
+assumed square integrable. -/
 theorem eLpNorm_two_le_of_differential_subordination
     {ℱ : Filtration ℕ m} [SigmaFiniteFiltration μ ℱ] {f : ℕ → Ω → H} {g : ℕ → Ω → K}
     (hf : MartingaleOnCover f ℱ μ) (hg : MartingaleOnCover g ℱ μ) {n : ℕ}
@@ -71,9 +74,9 @@ theorem eLpNorm_two_le_of_differential_subordination
           (hsub k (by omega))) 2)
   exact hle n le_rfl
 
-/-- **Integer-time differential subordination in `L²`.** For a square-integrable dominating
-terminal value and backward `L²` limits, comparison of the backward seminorms and almost everywhere
-comparison of all jump norms up to `n` imply comparison of the terminal seminorms. There is no
+/-- *Integer-time differential subordination in $`L^2`.* For a square-integrable dominating terminal
+value and backward $`L^2` limits, comparison of the backward seminorms and almost everywhere
+comparison of all jump norms up to {lean}`n` imply comparison of the terminal seminorms. There is no
 finite lower cutoff, and the two Hilbert spaces may differ. -/
 theorem eLpNorm_two_le_of_differential_subordination_int
     {ℱ : Filtration ℤ m} [SigmaFiniteFiltration μ ℱ] {f : ℤ → Ω → H} {g : ℤ → Ω → K}

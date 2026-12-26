@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.LargeDeviations.LegendreRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chernoff's bound for sample means
 
-For a probability law `ν` on a real inner product space, let `M_n` be the mean of `n + 1`
-independent observations, with law `ν.sampleMeanLaw n`. For an arbitrary, possibly nonmeasurable,
-set `s`, the value `ν.sampleMeanLaw n s` is the outer probability that `M_n ∈ s`. The exponential
-Markov inequality `MeasureTheory.Measure.sampleMeanLaw_mul_le_of_forall_le_inner` gives Chernoff's
-bound at a fixed slope, `MeasureTheory.Measure.log_sampleMeanLaw_le_of_logMGF_le`: if
-`ν.logMGF t ≤ r` and every point `y` of `s` has `a ≤ ⟪t, y⟫`, then
-`log (ν.sampleMeanLaw n s) ≤ (n + 1) (r - a)`. On the real line, a slope `t ≥ 0` and `a = t x`
-bound the upper tail `[x, ∞)`, and a slope `t ≤ 0` the lower tail `(-∞, x]`. Optimizing over `t`,
-with Jensen's inequality for negative slopes, gives Chernoff's bound
-`MeasureTheory.Measure.log_sampleMeanLaw_Ici_le`: for an integrable `ν` on `ℝ`, `x` above the
-mean and every `n`, `(n+1)⁻¹ log P(M_n ≥ x) ≤ -legendreRate (logMGF ν) x`.
+For a probability law $`\nu` on a real inner product space, let $`M_n` be the mean of $`n + 1`
+independent observations, with law $`\operatorname{sampleMeanLaw}(\nu, n)`. For an arbitrary,
+possibly nonmeasurable, set $`s`, the value $`\operatorname{sampleMeanLaw}(\nu, n)(s)` is the outer
+probability that $`M_n \in s`. The exponential Markov inequality
+{forward}`MeasureTheory.Measure.sampleMeanLaw_mul_le_of_forall_le_inner` gives Chernoff's bound at a
+fixed slope, {forward}`MeasureTheory.Measure.log_sampleMeanLaw_le_of_logMGF_le`: if
+$`\operatorname{logMGF}_\nu(t) \le r` and every point $`y` of $`s` has
+$`a \le \langle t, y \rangle`, then
+$`\log(\operatorname{sampleMeanLaw}(\nu, n)(s)) \le (n + 1)(r - a)`. On the real line, a slope
+$`t \ge 0` and $`a = t x` bound the upper tail $`[x, \infty)`, and a slope $`t \le 0` the lower tail
+$`(-\infty, x]`. Optimizing over $`t`, with Jensen's inequality for negative slopes, gives
+Chernoff's bound {forward}`MeasureTheory.Measure.log_sampleMeanLaw_Ici_le`: for an integrable $`\nu`
+on $`\mathbb{R}`, $`x` above the mean and every $`n`,
+$`(n+1)^{-1} \log P(M_n \ge x) \le -\operatorname{legendreRate}(\operatorname{logMGF}(\nu), x)`.
 
-The Chernoff argument follows `CKMA.logProbabilityRate_Ici_le` in lean-CKMA
-(<https://github.com/bjbraams/lean-CKMA>), file `CKMA/Probability/LargeDeviations/Cramer.lean`,
-adapted here with AI assistance (Claude) to laws. See also Dembo–Zeitouni,
-*Large Deviations Techniques and Applications*, second edition, (2.2.11)–(2.2.12).
+The Chernoff argument follows the source's lemma bounding the logarithmic probability rate of the
+upper tail in lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`), file
+[CKMA/Probability/LargeDeviations/Cramer.lean](https://github.com/bjbraams/lean-CKMA/blob/main/CKMA/Probability/LargeDeviations/Cramer.lean),
+adapted here with AI assistance (Claude) to laws. See also Dembo–Zeitouni, _Large Deviations
+Techniques and Applications_, second edition, (2.2.11)–(2.2.12).
 -/
 
 public section
@@ -42,11 +49,12 @@ section InnerProductSpace
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E] [MeasurableAdd₂ E] [MeasurableConstSMul ℝ E]
 
-/-- **The exponential Markov inequality for sample means.** If every point `y` of a set `s`, not
-necessarily measurable, satisfies `a ≤ ⟪t, y⟫`, then the outer probability
-`ν.sampleMeanLaw n s` that the mean of `n + 1` observations from `ν` lies in `s`, times
-`exp ((n + 1) a)`, is at most the `(n + 1)`-st power of the exponential moment
-`∫⁻ y, ENNReal.ofReal (exp ⟪t, y⟫) ∂ν`, which takes values in `ℝ≥0∞` and may be infinite. -/
+/-- *The exponential Markov inequality for sample means.* If every point $`y` of a set {lean}`s`,
+not necessarily measurable, satisfies $`a \le \langle t, y \rangle`, then the outer probability
+{lean}`ν.sampleMeanLaw n s` that the mean of $`n + 1` observations from {lean}`ν` lies in {lean}`s`,
+times $`\exp((n + 1)(a))`, is at most the $`(n + 1)`-st power of the exponential moment
+{lean}`∫⁻ y, ENNReal.ofReal (Real.exp ⟪t, y⟫) ∂ν`, which takes values in $`\mathbb{R}\ge0\infty` and
+may be infinite. -/
 theorem sampleMeanLaw_mul_le_of_forall_le_inner (ν : Measure E) [IsProbabilityMeasure ν]
     {t : E} {a : ℝ} {s : Set E} (hs : ∀ y ∈ s, a ≤ ⟪t, y⟫) (n : ℕ) :
     ν.sampleMeanLaw n s * ENNReal.ofReal (Real.exp (((n + 1 : ℕ) : ℝ) * a)) ≤
@@ -69,10 +77,11 @@ theorem sampleMeanLaw_mul_le_of_forall_le_inner (ν : Measure E) [IsProbabilityM
     _ = (∫⁻ y, ENNReal.ofReal (Real.exp ⟪t, y⟫) ∂ν) ^ (n + 1) :=
         lintegral_exp_inner_sampleMeanLaw_smul ν n t
 
-/-- **Chernoff's bound at a fixed slope.** If every point `y` of a set `s`, not necessarily
-measurable, satisfies `a ≤ ⟪t, y⟫`, and `ν.logMGF t ≤ r`, then the outer probability
-`ν.sampleMeanLaw n s` that the mean `M_n` of `n + 1` independent observations from `ν` lies in
-`s` satisfies `log (ν.sampleMeanLaw n s) ≤ (n + 1) (r - a)`. -/
+/-- *Chernoff's bound at a fixed slope.* If every point $`y` of a set {lean}`s`, not necessarily
+measurable, satisfies $`a \le \langle t, y \rangle`, and {lean}`ν.logMGF t ≤ r`, then the outer
+probability {lean}`ν.sampleMeanLaw n s` that the mean $`M_n` of $`n + 1` independent observations
+from {lean}`ν` lies in {lean}`s` satisfies
+$`\log(\operatorname{sampleMeanLaw}(\nu, n)(s)) \le (n + 1)(r - a)`. -/
 theorem log_sampleMeanLaw_le_of_logMGF_le (ν : Measure E) [IsProbabilityMeasure ν]
     {t : E} {r a : ℝ} (hr : ν.logMGF t ≤ r) {s : Set E} (hs : ∀ y ∈ s, a ≤ ⟪t, y⟫) (n : ℕ) :
     ENNReal.log (ν.sampleMeanLaw n s) ≤ ((((n + 1 : ℕ) : ℝ) * (r - a) : ℝ) : EReal) := by
@@ -91,9 +100,10 @@ theorem log_sampleMeanLaw_le_of_logMGF_le (ν : Measure E) [IsProbabilityMeasure
 
 end InnerProductSpace
 
-/-- **Chernoff's bound.** For an integrable probability law `ν` on `ℝ` and `x` at least its mean,
-the mean `M_n` of `n + 1` independent observations satisfies
-`(n + 1)⁻¹ log P(M_n ≥ x) ≤ -legendreRate (logMGF ν) x` for every `n`. -/
+/-- *Chernoff's bound.* For an integrable probability law {lean}`ν` on $`\mathbb{R}` and {lean}`x`
+at least its mean, the mean $`M_n` of $`n + 1` independent observations satisfies
+$`(n + 1)^{-1} \log P(M_n \ge x) \le -\operatorname{legendreRate}(\operatorname{logMGF}(\nu), x)`
+for every {lean}`n`. -/
 theorem log_sampleMeanLaw_Ici_le (ν : Measure ℝ) [IsProbabilityMeasure ν] (hν : Integrable id ν)
     {x : ℝ} (hx : ∫ y, y ∂ν ≤ x) (n : ℕ) :
     ((((n + 1 : ℕ) : ℝ)⁻¹ : ℝ) : EReal) * ENNReal.log (sampleMeanLaw ν n (Ici x)) ≤

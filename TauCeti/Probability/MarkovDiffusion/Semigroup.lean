@@ -15,54 +15,66 @@ import TauCeti.Analysis.Semigroups.Generator.ExponentialShift
 import TauCeti.Analysis.Semigroups.Generator.Symmetric
 import TauCeti.Analysis.Semigroups.Generator.Uniqueness
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator and the semigroup of a diffusion triple
 
-Let `(E, μ, Γ)` be a diffusion triple with test algebra `A₀`, generator `L` on `A₀` and closed
-Dirichlet form `ℰ` on `L²(μ)` with domain `𝒟(ℰ)` (`TauCeti.DiffusionTriple.closedDirichletForm`).
-The closed form represents a nonnegative self-adjoint operator `𝐄` on `L²(μ)`, with
-`ℰ(u, v) = ⟪𝐄 u, v⟫` (`TauCeti.SemiboundedForm.operator`; it is the Friedrichs extension of `-L`
-on `A₀`). The **generator** of the triple is the nonpositive self-adjoint operator
-`L = -𝐄` on `L²(μ)` (`TauCeti.DiffusionTriple.generator`). It extends `L` on the classes of test
-functions, and its graph is described by testing against `A₀` only: `u ∈ 𝒟(L)` with `L u = w`
-exactly when `u ∈ 𝒟(ℰ)` and `ℰ(u, f) = -⟪w, f⟫` for every `f ∈ A₀`.
+Let $`(E, \mu, \Gamma)` be a diffusion triple with test algebra $`A_0`, generator $`L` on $`A_0` and
+closed Dirichlet form $`\mathcal{E}` on $`L^2(\mu)` with domain $`\mathcal{D}(\mathcal{E})`
+({name}`TauCeti.DiffusionTriple.closedDirichletForm`). The closed form represents a nonnegative
+self-adjoint operator $`\mathbf{E}` on $`L^2(\mu)`, with
+$`\mathcal{E}(u, v) = \langle \mathbf{E} u, v \rangle` ({name}`TauCeti.SemiboundedForm.operator`; it
+is the Friedrichs extension of $`-L` on $`A_0`). The *generator* of the triple is the nonpositive
+self-adjoint operator $`L = -\mathbf{E}` on $`L^2(\mu)`
+({forward}`TauCeti.DiffusionTriple.generator`). It extends $`L` on the classes of test functions,
+and its graph is described by testing against $`A_0` only: $`u \in \mathcal{D}(L)` with $`L u = w`
+exactly when $`u \in \mathcal{D}(\mathcal{E})` and $`\mathcal{E}(u, f) = -\langle w, f \rangle` for
+every $`f \in A_0`.
 
-Being dissipative (`⟪L u, u⟫ = -ℰ(u, u) ≤ 0`) with `1 - L` surjective, `L` is m-dissipative, so by
-the Lumer–Phillips theorem it generates a strongly continuous contraction semigroup
-`P_t = e^{tL}` on `L²(μ)` (`TauCeti.DiffusionTriple.semigroup`), the semigroup of the triple. It is
-also the exponential shift `e^{t} S_t` of the semigroup `S_t` of the coercive form `ℰ + ⟪·, ·⟫` on
-`𝒟(ℰ)`, the inner product of the form space. Since `L` is symmetric, every `P_t` is self-adjoint.
+Being dissipative ($`\langle L u, u \rangle = -\mathcal{E}(u, u) \le 0`) with $`1 - L` surjective,
+$`L` is m-dissipative, so by the Lumer–Phillips theorem it generates a strongly continuous
+contraction semigroup $`P_t = e^{tL}` on $`L^2(\mu)` ({forward}`TauCeti.DiffusionTriple.semigroup`),
+the semigroup of the triple. It is also the exponential shift $`e^t S_t` of the semigroup $`S_t` of
+the coercive form $`\mathcal{E} + \langle \cdot, \cdot \rangle` on $`\mathcal{D}(\mathcal{E})`, the
+inner product of the form space. Since $`L` is symmetric, every $`P_t` is self-adjoint.
 
 ## Main definitions
 
-* `TauCeti.DiffusionTriple.generator`: the generator `L`, a self-adjoint operator on `L²(μ)`.
-* `TauCeti.DiffusionTriple.semigroup`: the contraction semigroup `P_t = e^{tL}` on `L²(μ)`.
+* {forward}`TauCeti.DiffusionTriple.generator`: the generator $`L`, a self-adjoint operator on
+  $`L^2(\mu)`.
+* {forward}`TauCeti.DiffusionTriple.semigroup`: the contraction semigroup $`P_t = e^{tL}` on
+  $`L^2(\mu)`.
 
 ## Main statements
 
-* `TauCeti.DiffusionTriple.closedDirichletForm_form_eq_neg_inner_generator`:
-  `ℰ(u, v) = -⟪L u, v⟫` for `u ∈ 𝒟(L)` and `v ∈ 𝒟(ℰ)`.
-* `TauCeti.DiffusionTriple.isSelfAdjoint_generator`,
-  `TauCeti.DiffusionTriple.inner_generator_self_nonpos`: `L` is self-adjoint and nonpositive.
-* `TauCeti.DiffusionTriple.mem_graph_generator_iff`,
-  `TauCeti.DiffusionTriple.mem_domain_generator_iff`: the graph and the domain of `L`, tested
-  against `A₀`.
-* `TauCeti.DiffusionTriple.testGenerator_le_generator`, `TauCeti.DiffusionTriple.generator_toL2`:
-  `L` extends the generator on test functions.
-* `TauCeti.DiffusionTriple.semigroup_generator`: the generator of `P_t` is `L`, and
-  `TauCeti.DiffusionTriple.eq_semigroup_iff_generator_eq`: `P_t` is the only strongly continuous
-  semigroup with generator `L`.
-* `TauCeti.DiffusionTriple.semigroup_eq_expShift_formSemigroup`: `P_t` is the exponential shift
-  `e^{t} S_t` of the semigroup `S_t = e^{-t(1 - L)}` of the coercive form `ℰ + ⟪·, ·⟫` on `𝒟(ℰ)`
-  (`IsCoercive.formSemigroup`).
-* `TauCeti.DiffusionTriple.isSelfAdjoint_semigroup`: every `P_t` is self-adjoint.
+* {forward}`TauCeti.DiffusionTriple.closedDirichletForm_form_eq_neg_inner_generator`:
+  $`\mathcal{E}(u, v) = -\langle L u, v \rangle` for $`u \in \mathcal{D}(L)` and
+  $`v \in \mathcal{D}(\mathcal{E})`.
+* {forward}`TauCeti.DiffusionTriple.isSelfAdjoint_generator`,
+  {forward}`TauCeti.DiffusionTriple.inner_generator_self_nonpos`: $`L` is self-adjoint and
+  nonpositive.
+* {forward}`TauCeti.DiffusionTriple.mem_graph_generator_iff`,
+  {forward}`TauCeti.DiffusionTriple.mem_domain_generator_iff`: the graph and the domain of $`L`,
+  tested against $`A_0`.
+* {forward}`TauCeti.DiffusionTriple.testGenerator_le_generator`,
+  {forward}`TauCeti.DiffusionTriple.generator_toL2`: $`L` extends the generator on test functions.
+* {forward}`TauCeti.DiffusionTriple.semigroup_generator`: the generator of $`P_t` is $`L`, and
+  {forward}`TauCeti.DiffusionTriple.eq_semigroup_iff_generator_eq`: $`P_t` is the only strongly
+  continuous semigroup with generator $`L`.
+* {forward}`TauCeti.DiffusionTriple.semigroup_eq_expShift_formSemigroup`: $`P_t` is the exponential
+  shift $`e^t S_t` of the semigroup $`S_t = e^{-t(1 - L)}` of the coercive form
+  $`\mathcal{E} + \langle \cdot, \cdot \rangle` on $`\mathcal{D}(\mathcal{E})`
+  ({name}`IsCoercive.formSemigroup`).
+* {forward}`TauCeti.DiffusionTriple.isSelfAdjoint_semigroup`: every $`P_t` is self-adjoint.
 
 ## References
 
-* D. Bakry, I. Gentil and M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
+* D. Bakry, I. Gentil and M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
   Grundlehren der mathematischen Wissenschaften 348, Springer, 2014: §1.4, §3.1.4.
-* M. Fukushima, Y. Oshima and M. Takeda, *Dirichlet Forms and Symmetric Markov Processes*,
+* M. Fukushima, Y. Oshima and M. Takeda, _Dirichlet Forms and Symmetric Markov Processes_,
   2nd ed., de Gruyter, 2011: §1.3 (the generator and the semigroup of a closed form).
 -/
 
@@ -80,11 +92,12 @@ variable {E : Type*} [MeasurableSpace E] {T : DiffusionTriple E}
 /-! ### The generator -/
 
 variable (T) in
-/-- The **generator** of a diffusion triple: the nonpositive self-adjoint operator `L = -𝐄` on
-`L²(μ)`, where `𝐄` is the operator represented by the closed Dirichlet form, so that
-`ℰ(u, v) = -⟪L u, v⟫` (`TauCeti.DiffusionTriple.closedDirichletForm_form_eq_neg_inner_generator`).
-It extends the generator `L` on test functions
-(`TauCeti.DiffusionTriple.testGenerator_le_generator`). -/
+/-- The *generator* of a diffusion triple: the nonpositive self-adjoint operator $`L = -\mathbf{E}`
+on $`L^2(\mu)`, where $`\mathbf{E}` is the operator represented by the closed Dirichlet form, so
+that $`\mathcal{E}(u, v) = -\langle L u, v \rangle`
+({forward}`TauCeti.DiffusionTriple.closedDirichletForm_form_eq_neg_inner_generator`). It extends the
+generator {name}`L` on test functions
+({forward}`TauCeti.DiffusionTriple.testGenerator_le_generator`). -/
 def generator : Lp ℝ 2 T.μ →ₗ.[ℝ] Lp ℝ 2 T.μ :=
   -T.closedDirichletForm.operator dense_domain_closedDirichletForm
 
@@ -94,12 +107,13 @@ theorem generator_def :
     T.generator = -T.closedDirichletForm.operator dense_domain_closedDirichletForm :=
   (rfl)
 
-/-- The domain `𝒟(L)` of the generator lies in the domain `𝒟(ℰ)` of the closed Dirichlet form. -/
+/-- The domain $`\mathcal{D}(L)` of the generator lies in the domain $`\mathcal{D}(\mathcal{E})` of
+the closed Dirichlet form. -/
 theorem domain_generator_le : T.generator.domain ≤ T.closedDirichletForm.domain :=
   T.closedDirichletForm.domain_operator_le _
 
-/-- **Integration by parts on the generator domain**: `ℰ(u, v) = -⟪L u, v⟫` for `u ∈ 𝒟(L)` and
-`v ∈ 𝒟(ℰ)`. -/
+/-- *Integration by parts on the generator domain*: $`\mathcal{E}(u, v) = -\langle L u, v \rangle`
+for $`u \in \mathcal{D}(L)` and $`v \in \mathcal{D}(\mathcal{E})`. -/
 theorem closedDirichletForm_form_eq_neg_inner_generator (u : T.generator.domain)
     (v : T.closedDirichletForm.domain) :
     T.closedDirichletForm.form ⟨u, domain_generator_le u.property⟩ v =
@@ -109,14 +123,14 @@ theorem closedDirichletForm_form_eq_neg_inner_generator (u : T.generator.domain)
   rw [h, inner_neg_left, neg_neg]
   exact T.closedDirichletForm.form_eq_inner_operator _ u v
 
-/-- The generator is nonpositive: `⟪L u, u⟫ = -ℰ(u, u) ≤ 0`. -/
+/-- The generator is nonpositive: $`\langle L u, u \rangle = -\mathcal{E}(u, u) \le 0`. -/
 theorem inner_generator_self_nonpos (u : T.generator.domain) :
     ⟪T.generator u, (u : Lp ℝ 2 T.μ)⟫_ℝ ≤ 0 := by
   have h := T.closedDirichletForm_form_self_nonneg ⟨u, domain_generator_le u.property⟩
   rw [closedDirichletForm_form_eq_neg_inner_generator] at h
   exact neg_nonneg.1 h
 
-/-- The generator is symmetric: `⟪L u, v⟫ = ⟪u, L v⟫` on its domain. -/
+/-- The generator is symmetric: $`\langle L u, v \rangle = \langle u, L v \rangle` on its domain. -/
 theorem isFormalAdjoint_generator : T.generator.IsFormalAdjoint T.generator := by
   intro u v
   have h := T.closedDirichletForm.form_apply_eq_star ⟨u, domain_generator_le u.property⟩
@@ -125,7 +139,7 @@ theorem isFormalAdjoint_generator : T.generator.IsFormalAdjoint T.generator := b
     closedDirichletForm_form_eq_neg_inner_generator, star_trivial] at h
   linarith [real_inner_comm (u : Lp ℝ 2 T.μ) (T.generator v)]
 
-/-- `1` lies in the resolvent set of the generator: `1 - L = 1 + 𝐄` is invertible. -/
+/-- $`1` lies in the resolvent set of the generator: $`1 - L = 1 + \mathbf{E}` is invertible. -/
 private theorem one_mem_continuousResolventSet_generator :
     (1 : ℝ) ∈ T.generator.continuousResolventSet := by
   rw [generator_def, ← neg_neg (1 : ℝ), mem_continuousResolventSet_neg_iff]
@@ -140,13 +154,15 @@ theorem isSelfAdjoint_generator : IsSelfAdjoint T.generator :=
     (smul_sub_bijective one_mem_continuousResolventSet_generator).surjective
 
 variable (T) in
-/-- The generator is m-dissipative: `⟪L u, u⟫ ≤ 0` and `1 - L` is surjective. -/
+/-- The generator is m-dissipative: $`\langle L u, u \rangle \le 0` and $`1 - L` is surjective. -/
 theorem isMDissipative_generator : IsMDissipative T.generator :=
   ((isDissipative_iff_real_inner_nonpos _).2 inner_generator_self_nonpos).isMDissipative one_pos
     (smul_sub_bijective one_mem_continuousResolventSet_generator).surjective
 
-/-- **The graph of the generator, tested against `A₀`.** `u ∈ 𝒟(L)` with `L u = w` exactly when
-`u ∈ 𝒟(ℰ)` and `ℰ(u, f) = -⟪w, f⟫` for every test function `f`. -/
+/-- *The graph of the generator, tested against {name}`A₀`.* $`u \in \mathcal{D}(L)` with $`L u = w`
+exactly when $`u \in \mathcal{D}(\mathcal{E})` and $`\mathcal{E}(u, f) = -\langle w, f \rangle` for
+every test function $`f`.
+-/
 theorem mem_graph_generator_iff {u w : Lp ℝ 2 T.μ} :
     (u, w) ∈ T.generator.graph ↔ ∃ hu : u ∈ T.closedDirichletForm.domain, ∀ f : T.A₀,
       T.closedDirichletForm.form ⟨u, hu⟩ ⟨T.toL2 f, toL2_mem_domain_closedDirichletForm f⟩ =
@@ -175,8 +191,9 @@ theorem mem_graph_generator_iff {u w : Lp ℝ 2 T.μ} :
     rw [generator_def, neg_graph]
     exact Submodule.mem_map.2 ⟨(u, -w), hneg, by simp⟩
 
-/-- **The domain of the generator, tested against `A₀`.** `u ∈ 𝒟(L)` exactly when `u ∈ 𝒟(ℰ)` and
-`f ↦ ℰ(u, f)` is represented on test functions by `-⟪w, f⟫` for some `w ∈ L²(μ)`. -/
+/-- *The domain of the generator, tested against {name}`A₀`.* $`u \in \mathcal{D}(L)` exactly when
+$`u \in \mathcal{D}(\mathcal{E})` and $`f \mapsto \mathcal{E}(u, f)` is represented on test
+functions by $`-\langle w, f \rangle` for some $`w \in L^2(\mu)`. -/
 theorem mem_domain_generator_iff {u : Lp ℝ 2 T.μ} :
     u ∈ T.generator.domain ↔ ∃ hu : u ∈ T.closedDirichletForm.domain, ∃ w : Lp ℝ 2 T.μ,
       ∀ f : T.A₀, T.closedDirichletForm.form ⟨u, hu⟩
@@ -184,7 +201,7 @@ theorem mem_domain_generator_iff {u : Lp ℝ 2 T.μ} :
   simp_rw [LinearPMap.mem_domain_iff, mem_graph_generator_iff]
   exact exists_comm
 
-/-- **The generator extends the generator on test functions.** -/
+/-- *The generator extends the generator on test functions.* -/
 theorem testGenerator_le_generator : T.testGenerator ≤ T.generator := by
   refine le_of_le_graph fun ⟨a, b⟩ hp ↦ ?_
   obtain ⟨x, rfl, rfl⟩ := (mem_graph_iff _).1 hp
@@ -197,7 +214,7 @@ theorem testGenerator_le_generator : T.testGenerator ≤ T.generator := by
 theorem toL2_mem_domain_generator (f : T.A₀) : T.toL2 f ∈ T.generator.domain :=
   testGenerator_le_generator.1 (toL2_mem_domain_testGenerator f)
 
-/-- The generator on the class of a test function `f` is the class of `L f`. -/
+/-- The generator on the class of a test function {lean}`f` is the class of {lean}`T.L f`. -/
 @[simp]
 theorem generator_toL2 (f : T.A₀) :
     T.generator ⟨T.toL2 f, toL2_mem_domain_generator f⟩ =
@@ -205,35 +222,36 @@ theorem generator_toL2 (f : T.A₀) :
   rw [← testGenerator_toL2]
   exact (testGenerator_le_generator.2 rfl).symm
 
-/-- The domain of the generator is dense in `L²(μ)`. -/
+/-- The domain of the generator is dense in $`L^2(\mu)`. -/
 theorem dense_domain_generator : Dense (T.generator.domain : Set (Lp ℝ 2 T.μ)) :=
   dense_domain_testGenerator.mono testGenerator_le_generator.1
 
 /-! ### The semigroup -/
 
 variable (T) in
-/-- The **semigroup** `P_t = e^{tL}` of a diffusion triple: the strongly continuous contraction
-semigroup on `L²(μ)` generated by `L` (`TauCeti.DiffusionTriple.semigroup_generator`), given by the
-Lumer–Phillips theorem. -/
+/-- The *semigroup* $`P_t = e^{tL}` of a diffusion triple: the strongly continuous contraction
+semigroup on $`L^2(\mu)` generated by {name}`L`
+({forward}`TauCeti.DiffusionTriple.semigroup_generator`), given by the Lumer–Phillips theorem. -/
 def semigroup : ContractionSemigroup (Lp ℝ 2 T.μ) :=
   (T.isMDissipative_generator).yosidaLimitSemigroup dense_domain_generator
 
 variable (T) in
-/-- The generator of the semigroup `P_t` is `L`. -/
+/-- The generator of the semigroup $`P_t` is {name}`L`. -/
 @[simp]
 theorem semigroup_generator : T.semigroup.toStronglyContinuousSemigroup.generator = T.generator :=
   (T.isMDissipative_generator).yosidaLimitSemigroup_generator dense_domain_generator
 
-/-- `P_t` is the only strongly continuous semigroup on `L²(μ)` whose generator is `L`. -/
+/-- $`P_t` is the only strongly continuous semigroup on $`L^2(\mu)` whose generator is {name}`L`. -/
 theorem eq_semigroup_iff_generator_eq {S : StronglyContinuousSemigroup (Lp ℝ 2 T.μ)} :
     S = T.semigroup.toStronglyContinuousSemigroup ↔ S.generator = T.generator := by
   rw [← semigroup_generator]
   exact StronglyContinuousSemigroup.generator_injective.eq_iff.symm
 
-/-- **`P_t` is the shifted semigroup of the form `ℰ + ⟪·, ·⟫`.** The inner product of the form
-space `𝒟(ℰ)` is the coercive form `ℰ(u, v) + ⟪u, v⟫`, whose semigroup along the inclusion
-`𝒟(ℰ) → L²(μ)` (`IsCoercive.formSemigroup`) is `e^{-t} P_t`; so `P_t` is its exponential shift by
-`-1`. -/
+/-- *$`P_t` is the shifted semigroup of the form $`\mathcal{E} + \langle \cdot, \cdot \rangle`.* The
+inner product of the form space $`\mathcal{D}(\mathcal{E})` is the coercive form
+$`\mathcal{E}(u, v) + \langle u, v \rangle`, whose semigroup along the inclusion
+$`\mathcal{D}(\mathcal{E}) \to L^2(\mu)` ({name}`IsCoercive.formSemigroup`) is $`e^{-t} P_t`; so
+$`P_t` is its exponential shift by $`-1`. -/
 theorem semigroup_eq_expShift_formSemigroup :
     T.semigroup.toStronglyContinuousSemigroup =
       ((TauCeti.isCoercive_innerSL (V := T.closedDirichletForm.FormSpace 1
@@ -273,7 +291,7 @@ theorem semigroup_eq_expShift_formSemigroup :
   module
 
 variable (T) in
-/-- **The semigroup is symmetric**: every `P_t` is a self-adjoint operator on `L²(μ)`. -/
+/-- *The semigroup is symmetric*: every $`P_t` is a self-adjoint operator on $`L^2(\mu)`. -/
 theorem isSelfAdjoint_semigroup (t : ℝ≥0) : IsSelfAdjoint (T.semigroup t) :=
   T.semigroup.isSelfAdjoint_iff_isFormalAdjoint_generator.2
     (by rw [semigroup_generator]; exact isFormalAdjoint_generator) t

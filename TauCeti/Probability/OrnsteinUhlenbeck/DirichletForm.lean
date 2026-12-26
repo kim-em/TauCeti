@@ -10,39 +10,49 @@ public import TauCeti.Probability.OrnsteinUhlenbeck.Generator
 import TauCeti.Analysis.Calculus.MeanValue.PolynomialGrowth
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet form of the Ornstein–Uhlenbeck generator
 
-Let `γ` be the standard Gaussian law on `EuclideanSpace ℝ ι` and `L f = Δ f - ⟪x, ∇ f⟫` the
-Ornstein–Uhlenbeck generator. This file proves the Gaussian Green formula
-`∫ f · L g dγ = -∫ ⟪∇ f, ∇ g⟫ dγ`, for `f` differentiable with derivative of polynomial growth
-and `g` with differentiable derivative and second derivative of polynomial growth. The right
-side is minus the Dirichlet form `∫ ⟪∇ f, ∇ g⟫ dγ` of the Ornstein–Uhlenbeck semigroup. In
-particular `L` is symmetric and nonpositive on twice differentiable functions whose second
-derivative grows at most polynomially, and `∫ L g dγ = 0`, the infinitesimal form of the
-invariance of `γ`.
+Let $`\gamma` be the standard Gaussian law on {forward_lean}`EuclideanSpace ℝ ι` and
+$`L f = \Delta f - \langle x, \nabla f \rangle` the Ornstein–Uhlenbeck generator. This file proves
+the Gaussian Green formula
+$`\int f \cdot L g \, d\gamma = -\int \langle \nabla f, \nabla g \rangle \, d\gamma`, for $`f`
+differentiable with derivative of polynomial growth and $`g` with differentiable derivative and
+second derivative of polynomial growth. The right side is minus the Dirichlet form
+$`\int \langle \nabla f, \nabla g \rangle \, d\gamma` of the Ornstein–Uhlenbeck semigroup. In
+particular $`L` is symmetric and nonpositive on twice differentiable functions whose second
+derivative grows at most polynomially, and $`\int L g \, d\gamma = 0`, the infinitesimal form of the
+invariance of $`\gamma`.
 
-"Of polynomial growth" means a bound `C (1 + ‖x‖) ^ m` for all `x`. Such a bound on the top
+"Of polynomial growth" means a bound $`C (1 + \|x\|)^m` for all $`x`. Such a bound on the top
 derivative bounds the lower ones and the function itself polynomially, by the mean value
-inequality (`Differentiable.norm_le_mul_one_add_norm_pow_succ`), so every integral below is
-finite: `γ` has moments of every order.
+inequality ({name}`Differentiable.norm_le_mul_one_add_norm_pow_succ`), so every integral below is
+finite: $`\gamma` has moments of every order.
 
-The proof is Gaussian integration by parts in each coordinate, `∫ xᵢ h dγ = ∫ ∂ᵢ h dγ`, applied
-to `h = f ∂ᵢ g`. Summing over `i`, `∫ f ⟪x, ∇ g⟫ dγ = ∫ ⟪∇ f, ∇ g⟫ dγ + ∫ f Δ g dγ`.
+The proof is Gaussian integration by parts in each coordinate,
+$`\int x_i h \, d\gamma = \int \partial_i h \, d\gamma`, applied to $`h = f \partial_i g`. Summing
+over $`i`,
+$`\int f \langle x, \nabla g \rangle \, d\gamma = \int \langle \nabla f, \nabla g \rangle \, d\gamma + \int f \Delta g \, d\gamma`.
 
 ## Main statements
 
-* `TauCeti.Probability.integral_mul_ouGenerator`: `∫ f · L g dγ = -∫ ⟪∇ f, ∇ g⟫ dγ`.
-* `TauCeti.Probability.integral_ouGenerator_eq_zero`: `∫ L g dγ = 0`.
-* `TauCeti.Probability.integral_mul_ouGenerator_comm`: `∫ f · L g dγ = ∫ g · L f dγ`.
-* `TauCeti.Probability.integral_mul_ouGenerator_self_nonpos`: `∫ f · L f dγ ≤ 0`.
+* {forward}`TauCeti.Probability.integral_mul_ouGenerator`:
+  $`\int f \cdot L g \, d\gamma = -\int \langle \nabla f, \nabla g \rangle \, d\gamma`.
+* {forward}`TauCeti.Probability.integral_ouGenerator_eq_zero`: $`\int L g \, d\gamma = 0`.
+* {forward}`TauCeti.Probability.integral_mul_ouGenerator_comm`:
+  $`\int f \cdot L g \, d\gamma = \int g \cdot L f \, d\gamma`.
+* {forward}`TauCeti.Probability.integral_mul_ouGenerator_self_nonpos`:
+  $`\int f \cdot L f \, d\gamma \le 0`.
 
 ## References
 
-* R. van Handel, *Probability in High Dimension*, APC 550 lecture notes, Princeton University
+* R. van Handel, _Probability in High Dimension_, APC 550 lecture notes, Princeton University
   (2016), Lemma 2.22 and Example 8.13.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press (2014),
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press (2014),
   Proposition 11.28.
 -/
 
@@ -55,9 +65,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- One coordinate of the Gaussian Green formula: Gaussian integration by parts along the `i`-th
-standard basis vector `eᵢ`, applied to `f ∂ᵢ g`, gives
-`∫ (f ∂ᵢ² g - xᵢ f ∂ᵢ g) dγ = -∫ ∂ᵢ f ∂ᵢ g dγ`. -/
+/-- One coordinate of the Gaussian Green formula: Gaussian integration by parts along the
+{lean}`i`-th standard basis vector $`e_i`, applied to $`f \partial_i g`, gives
+$`\int (f \partial_i^2 g - x_i f \partial_i g) \, d\gamma = -\int \partial_i f \, \partial_i g \, d\gamma`.
+-/
 private theorem integral_mul_fderiv_fderiv_sub_apply_mul [DecidableEq ι]
     {f g : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f) (hg : Differentiable ℝ (fderiv ℝ g))
     (i : ι)
@@ -89,9 +100,10 @@ private theorem integral_mul_fderiv_fderiv_sub_apply_mul [DecidableEq ι]
   rw [integral_sub hA hB, hstein hB (hC.add hA), integral_add hC hA]
   ring
 
-/-- The terms of the coordinate expansion of `∫ f · L g dγ` and `∫ ⟪∇ f, ∇ g⟫ dγ` are integrable
-when `Df` and `D²g` grow at most polynomially: by the mean value inequality so do `f` and `Dg`, and
-`γ` has moments of every order. -/
+/-- The terms of the coordinate expansion of $`\int f \cdot L g \, d\gamma` and
+$`\int \langle \nabla f, \nabla g \rangle \, d\gamma` are integrable when $`Df` and $`D^2g` grow at
+most polynomially: by the mean value inequality so do {lean}`f` and $`Dg`, and $`\gamma` has moments
+of every order. -/
 private theorem integrable_mul_fderiv_fderiv_apply [DecidableEq ι] {f g : EuclideanSpace ℝ ι → ℝ}
     (hf : Differentiable ℝ f) {C₁ : ℝ} {m₁ : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C₁ * (1 + ‖x‖) ^ m₁)
     (hg : Differentiable ℝ (fderiv ℝ g)) {C₂ : ℝ} {m₂ : ℕ}
@@ -138,10 +150,11 @@ private theorem integrable_mul_fderiv_fderiv_apply [DecidableEq ι] {f g : Eucli
       ((measurable_fderiv_apply_const ℝ f e).aestronglyMeasurable.mul hmdg)
       (TauCeti.norm_mul_le_mul_one_add_norm_pow_add hdf hdg)⟩
 
-/-- **The Dirichlet form of the Ornstein–Uhlenbeck generator.** Let `f` be differentiable with
-`‖Df(x)‖ ≤ C₁ (1 + ‖x‖) ^ m₁`, and let `g` have a differentiable derivative with
-`‖D²g(x)‖ ≤ C₂ (1 + ‖x‖) ^ m₂`. Then `∫ f · L g dγ = -∫ ⟪∇ f, ∇ g⟫ dγ` for the standard Gaussian
-law `γ`. -/
+/-- *The Dirichlet form of the Ornstein–Uhlenbeck generator.* Let {lean}`f` be differentiable with
+$`\|Df(x)\| \le C_1 (1 + \|x\|)^{m_1}`, and let {lean}`g` have a differentiable derivative with
+$`\|D^2g(x)\| \le C_2 (1 + \|x\|)^m_2`. Then
+$`\int f \cdot L g \, d\gamma = -\int \langle \nabla f, \nabla g \rangle \, d\gamma` for the
+standard Gaussian law $`\gamma`. -/
 theorem integral_mul_ouGenerator {f g : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C₁ : ℝ} {m₁ : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C₁ * (1 + ‖x‖) ^ m₁)
     (hg : Differentiable ℝ (fderiv ℝ g)) {C₂ : ℝ} {m₂ : ℕ}
@@ -170,8 +183,10 @@ theorem integral_mul_ouGenerator {f g : EuclideanSpace ℝ ι → ℝ} (hf : Dif
   exact Finset.sum_congr rfl fun i _ ↦
     integral_mul_fderiv_fderiv_sub_apply_mul hf hg i (hI i).1 (hI i).2.1 (hI i).2.2
 
-/-- **The Gaussian law is infinitesimally invariant**: if `g` has a differentiable derivative and
-`‖D²g(x)‖ ≤ C (1 + ‖x‖) ^ m`, then `∫ L g dγ = 0` for the standard Gaussian law `γ`. -/
+/-- *The Gaussian law is infinitesimally invariant*: if {lean}`g` has a differentiable derivative
+and $`\|D^2g(x)\| \le C (1 + \|x\|)^m`, then $`\int L g \, d\gamma = 0` for the standard Gaussian
+law $`\gamma`.
+-/
 theorem integral_ouGenerator_eq_zero {g : EuclideanSpace ℝ ι → ℝ}
     (hg : Differentiable ℝ (fderiv ℝ g)) {C : ℝ} {m : ℕ}
     (hg'' : ∀ x, ‖iteratedFDeriv ℝ 2 g x‖ ≤ C * (1 + ‖x‖) ^ m) :
@@ -180,9 +195,9 @@ theorem integral_ouGenerator_eq_zero {g : EuclideanSpace ℝ ι → ℝ}
     (differentiable_const _) (fun x ↦ by simp) hg hg''
   simpa using h
 
-/-- **The Ornstein–Uhlenbeck generator is symmetric** in `L²` of the standard Gaussian law `γ`:
-`∫ f · L g dγ = ∫ g · L f dγ` for twice differentiable `f` and `g` whose second derivatives grow
-at most polynomially. -/
+/-- *The Ornstein–Uhlenbeck generator is symmetric* in $`L^2` of the standard Gaussian law
+$`\gamma`: $`\int f \cdot L g \, d\gamma = \int g \cdot L f \, d\gamma` for twice differentiable
+{lean}`f` and {lean}`g` whose second derivatives grow at most polynomially. -/
 theorem integral_mul_ouGenerator_comm {f g : EuclideanSpace ℝ ι → ℝ}
     (hf : Differentiable ℝ f) (hf₂ : Differentiable ℝ (fderiv ℝ f)) {C₁ : ℝ} {m₁ : ℕ}
     (hf'' : ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C₁ * (1 + ‖x‖) ^ m₁)
@@ -194,9 +209,9 @@ theorem integral_mul_ouGenerator_comm {f g : EuclideanSpace ℝ ι → ℝ}
     integral_mul_ouGenerator hg (hg₂.norm_fderiv_le_mul_one_add_norm_pow_succ hg'') hf₂ hf'']
   simp_rw [real_inner_comm]
 
-/-- **The Ornstein–Uhlenbeck generator is nonpositive** in `L²` of the standard Gaussian law `γ`:
-`∫ f · L f dγ ≤ 0` for a twice differentiable `f` whose second derivative grows at most
-polynomially. -/
+/-- *The Ornstein–Uhlenbeck generator is nonpositive* in $`L^2` of the standard Gaussian law
+$`\gamma`: $`\int f \cdot L f \, d\gamma \le 0` for a twice differentiable {lean}`f` whose second
+derivative grows at most polynomially. -/
 theorem integral_mul_ouGenerator_self_nonpos {f : EuclideanSpace ℝ ι → ℝ}
     (hf : Differentiable ℝ f) (hf₂ : Differentiable ℝ (fderiv ℝ f)) {C : ℝ} {m : ℕ}
     (hf'' : ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C * (1 + ‖x‖) ^ m) :

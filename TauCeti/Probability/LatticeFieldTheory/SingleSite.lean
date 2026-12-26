@@ -13,45 +13,69 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.Probability.Distributions.GeneralizedNormal.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The φ⁴, Gaussian and Ising single-site measures
 
-The φ⁴ lattice field has single-site measure `ρ_{λ,b}`, with density proportional to
-`exp (-λ φ⁴ + b φ²)` with respect to Lebesgue measure. This file defines it as Mathlib's
-exponential tilt of Lebesgue measure and develops the facts that the finite-volume Gibbs measures
-of φ⁴ systems use: it is a probability measure exactly when the weight is integrable, it is even,
-and for `λ > 0` it is admissible, so that every pair coupling gives a finite partition function.
-The degenerate members of the family are the Gaussian single-site measures `γ_b = ρ_{0,b}`,
-`b < 0`, which are not admissible. The Ising single-site measure `½ (δ₋₁ + δ₁)` is the
-Rademacher law `TauCeti.Probability.rademacherMeasure`; it is even and admissible, and it is the
-weak limit of the double-well measures `ρ_{λ,2λ}` as `λ → ∞`, with uniformly bounded quadratic
-exponential moments. That limit is what carries statements about φ⁴ systems over to Ising systems.
+The φ⁴ lattice field has single-site measure $`\rho_{\lambda,b}`, with density proportional to
+$`\exp(-\lambda \varphi^4 + b \varphi^2)` with respect to Lebesgue measure. This file defines it as
+Mathlib's exponential tilt of Lebesgue measure and develops the facts that the finite-volume Gibbs
+measures of φ⁴ systems use: it is a probability measure exactly when the weight is integrable, it is
+even, and for $`\lambda > 0` it is admissible, so that every pair coupling gives a finite partition
+function. The degenerate members of the family are the Gaussian single-site measures
+$`\gamma_b = \rho_{0,b}`, $`b < 0`, which are not admissible. The Ising single-site measure
+$`\tfrac{1}{2} (\delta_{-1} + \delta_1)` is the Rademacher law
+{name}`TauCeti.Probability.rademacherMeasure`; it is even and admissible, and it is the weak limit
+of the double-well measures $`\rho_{\lambda,2\lambda}` as $`\lambda \to \infty`, with uniformly
+bounded quadratic exponential moments. That limit is what carries statements about φ⁴ systems over
+to Ising systems.
 
 ## Main declarations
 
-* `TauCeti.LatticeFieldTheory.phi4Measure lam b`: the tilt of Lebesgue measure by
-  `φ ↦ -lam φ⁴ + b φ²`. The sign of `b` follows Aizenman–Duminil-Copin: `b > 0` is a double well.
-* `isProbabilityMeasure_phi4Measure_iff`: since the weight is integrable exactly when `0 < λ`, or
-  `λ = 0` and `b < 0` (`TauCeti.integrable_exp_neg_mul_pow_four_add_mul_sq_iff`), `phi4Measure`
-  is a probability measure in these cases (and `isProbabilityMeasure_phi4Measure` for `0 < λ`)
-  and the zero measure otherwise (`phi4Measure_eq_zero_iff`).
-* `isNegInvariant_phi4Measure`: every `ρ_{λ,b}` is even.
-* `isAdmissible_phi4Measure_iff`: `ρ_{λ,b}` is admissible unless it is a Gaussian, `λ = 0 < -b`.
-* `phi4Measure_map_const_mul`: scaling, the image of `ρ_{λ,b}` under `φ ↦ s φ` is
-  `ρ_{λ / s⁴, b / s²}`.
-* `integral_phi4Measure`: integration against `ρ_{λ,b}` as a Lebesgue integral with its density.
-* `phi4Measure_zero_left`: `γ_b = ρ_{0,b}` is the centred Gaussian of variance `1 / (2 |b|)`.
-* `phi4Measure_zero_right` and `integral_pow_two_mul_phi4Measure_zero_right`: `ρ_{λ,0}` is the
-  generalized normal law of shape `4` and scale `λ^{-1/4}`, so its even moments are
-  `∫ φ^{2k} dρ_{λ,0} = λ^{-k/2} Γ ((2k + 1) / 4) / Γ (1 / 4)`.
-* `integral_pow_four_phi4Measure_zero_right`: `∫ φ⁴ dρ_{λ,0} = 1 / (4 λ)`.
-* `isAdmissible_rademacherMeasure`: the Ising single-site measure is admissible.
-* `tendsto_integral_phi4Measure_two_mul`: the hard limit, `ρ_{λ,2λ}`, proportional to
-  `exp (-λ (φ² - 1)²) dφ`, converges weakly to `½ (δ₋₁ + δ₁)` as `λ → ∞`, integral by integral
-  and, in `MeasureTheory.ProbabilityMeasure ℝ`, as `tendsto_phi4Measure_two_mul`, and
-  `bddAbove_integral_exp_mul_sq_phi4Measure_two_mul`: along it the quadratic exponential moments
-  `∫ exp (c φ²) dρ_{λ,2λ}`, `λ ≥ 1`, stay bounded for every real `c`.
+* {forward}`TauCeti.LatticeFieldTheory.phi4Measure` lam b: the tilt of Lebesgue measure by
+  $`\varphi \mapsto -\operatorname{lam} \varphi^4 + b \varphi^2`. The sign of $`b` follows
+  Aizenman–Duminil-Copin: $`b > 0` is a double well.
+* {forward (full := TauCeti.LatticeFieldTheory.isProbabilityMeasure_phi4Measure_iff)}`isProbabilityMeasure_phi4Measure_iff`:
+  since the weight is integrable exactly when $`0 < \lambda`, or $`\lambda = 0` and $`b < 0`
+  ({name}`TauCeti.integrable_exp_neg_mul_pow_four_add_mul_sq_iff`),
+  {forward (full := TauCeti.LatticeFieldTheory.phi4Measure)}`phi4Measure` is a probability measure
+  in these cases (and
+  {forward (full := TauCeti.LatticeFieldTheory.isProbabilityMeasure_phi4Measure)}`isProbabilityMeasure_phi4Measure`
+  for $`0 < \lambda`) and the zero measure otherwise
+  ({forward (full := TauCeti.LatticeFieldTheory.phi4Measure_eq_zero_iff)}`phi4Measure_eq_zero_iff`).
+* {forward (full := TauCeti.LatticeFieldTheory.isNegInvariant_phi4Measure)}`isNegInvariant_phi4Measure`:
+  every $`\rho_{\lambda,b}` is even.
+* {forward (full := TauCeti.LatticeFieldTheory.isAdmissible_phi4Measure_iff)}`isAdmissible_phi4Measure_iff`:
+  $`\rho_{\lambda,b}` is admissible unless it is a Gaussian, $`\lambda = 0 < -b`.
+* {forward (full := TauCeti.LatticeFieldTheory.phi4Measure_map_const_mul)}`phi4Measure_map_const_mul`:
+  scaling, the image of $`\rho_{\lambda,b}` under $`\varphi \mapsto s \varphi` is
+  $`\rho_{\lambda / s^4, b / s^2}`.
+* {forward (full := TauCeti.LatticeFieldTheory.integral_phi4Measure)}`integral_phi4Measure`:
+  integration against $`\rho_{\lambda,b}` as a Lebesgue integral with its density.
+* {forward (full := TauCeti.LatticeFieldTheory.phi4Measure_zero_left)}`phi4Measure_zero_left`:
+  $`\gamma_b = \rho_{0,b}` is the centred Gaussian of variance $`1 / (2 |b|)`.
+* {forward (full := TauCeti.LatticeFieldTheory.phi4Measure_zero_right)}`phi4Measure_zero_right` and
+  {forward (full := TauCeti.LatticeFieldTheory.integral_pow_two_mul_phi4Measure_zero_right)}`integral_pow_two_mul_phi4Measure_zero_right`:
+  $`\rho_{\lambda,0}` is the generalized normal law of shape $`4` and scale $`\lambda^{-1/4}`, so
+  its even moments are
+  $`\int \varphi^{2k} \, d\rho_{\lambda,0} = \lambda^{-k/2} \Gamma((2k + 1) / 4) / \Gamma(1 / 4)`.
+* {forward (full := TauCeti.LatticeFieldTheory.integral_pow_four_phi4Measure_zero_right)}`integral_pow_four_phi4Measure_zero_right`:
+  $`\int \varphi^4 \, d\rho_{\lambda,0} = 1 / (4 \lambda)`.
+* {forward (full := TauCeti.LatticeFieldTheory.isAdmissible_rademacherMeasure)}`isAdmissible_rademacherMeasure`:
+  the Ising single-site measure is admissible.
+* {forward (full := TauCeti.LatticeFieldTheory.tendsto_integral_phi4Measure_two_mul)}`tendsto_integral_phi4Measure_two_mul`:
+  the hard limit, $`\rho_{\lambda,2\lambda}`, proportional to
+  $`\exp(-\lambda (\varphi^2 - 1)^2) \, d\varphi`, converges weakly to
+  $`\tfrac{1}{2} (\delta_{-1} + \delta_1)` as $`\lambda \to \infty`, integral by integral and, in
+  {lean}`MeasureTheory.ProbabilityMeasure ℝ`, as
+  {forward (full := TauCeti.LatticeFieldTheory.tendsto_phi4Measure_two_mul)}`tendsto_phi4Measure_two_mul`,
+  and
+  {forward (full := TauCeti.LatticeFieldTheory.bddAbove_integral_exp_mul_sq_phi4Measure_two_mul)}`bddAbove_integral_exp_mul_sq_phi4Measure_two_mul`:
+  along it the quadratic exponential moments $`\int \exp(c \varphi^2) \, d\rho_{\lambda,2\lambda}`,
+  $`\lambda \ge 1`, stay bounded for every real $`c`.
 
 ## References
 
@@ -68,30 +92,34 @@ open scoped ENNReal NNReal Topology BoundedContinuousFunction
 
 namespace TauCeti.LatticeFieldTheory
 
-/-- The φ⁴ single-site measure `ρ_{λ,b}`: the exponential tilt of Lebesgue measure by
-`φ ↦ -λ φ⁴ + b φ²`, with density `exp (-λ φ⁴ + b φ²) / ∫ exp (-λ ψ⁴ + b ψ²) dψ`. It is a
-probability measure for `λ > 0`, the centred Gaussian of variance `1 / (2 |b|)` for `λ = 0` and
-`b < 0`, and the zero measure otherwise, where the weight is not integrable. -/
+/-- The φ⁴ single-site measure $`\rho_{\lambda,b}`: the exponential tilt of Lebesgue measure by
+$`\varphi \mapsto -\lambda \varphi^4 + b \varphi^2`, with density
+$`\exp(-\lambda \varphi^4 + b \varphi^2) / \int \exp(-\lambda \psi^4 + b \psi^2) \, d\psi`. It is a
+probability measure for $`\lambda > 0`, the centred Gaussian of variance $`1 / (2 |b|)` for
+$`\lambda = 0` and $`b < 0`, and the zero measure otherwise, where the weight is not integrable. -/
 def phi4Measure (lam b : ℝ) : Measure ℝ :=
   volume.tilted fun φ ↦ -lam * φ ^ 4 + b * φ ^ 2
 
 variable {lam b : ℝ}
 
-/-- The φ⁴ measure is the tilt of Lebesgue measure by `φ ↦ -λ φ⁴ + b φ²`. -/
+/-- The φ⁴ measure is the tilt of Lebesgue measure by
+$`\varphi \mapsto -\lambda \varphi^4 + b \varphi^2`. -/
 theorem phi4Measure_def (lam b : ℝ) :
     phi4Measure lam b = volume.tilted fun φ ↦ -lam * φ ^ 4 + b * φ ^ 2 := by
   rw [phi4Measure]
 
-/-- The φ⁴ measure has density `exp (-λ φ⁴ + b φ²) / ∫ exp (-λ ψ⁴ + b ψ²) dψ` with respect to
-Lebesgue measure. The normalizer is positive when the weight is integrable
-(`MeasureTheory.integral_exp_pos`). -/
+/-- The φ⁴ measure has density
+$`\exp(-\lambda \varphi^4 + b \varphi^2) / \int \exp(-\lambda \psi^4 + b \psi^2) \, d\psi` with
+respect to Lebesgue measure. The normalizer is positive when the weight is integrable
+({name}`MeasureTheory.integral_exp_pos`). -/
 theorem phi4Measure_eq_withDensity (lam b : ℝ) :
     phi4Measure lam b = volume.withDensity fun φ ↦ ENNReal.ofReal
       (Real.exp (-lam * φ ^ 4 + b * φ ^ 2) / ∫ ψ, Real.exp (-lam * ψ ^ 4 + b * ψ ^ 2)) := by
   rw [phi4Measure, Measure.tilted]
 
 /-- Integration against the φ⁴ measure:
-`∫ f dρ_{λ,b} = ∫ (exp (-λ φ⁴ + b φ²) / ∫ exp (-λ ψ⁴ + b ψ²) dψ) • f φ dφ`. -/
+$`\int f \, d\rho_{\lambda,b} = \int \left(\exp(-\lambda \varphi^4 + b \varphi^2) / \int \exp(-\lambda \psi^4 + b \psi^2) \, d\psi\right) \bullet f(\varphi) \, d\varphi`.
+-/
 theorem integral_phi4Measure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (lam b : ℝ)
     (f : ℝ → E) :
     ∫ φ, f φ ∂phi4Measure lam b = ∫ φ, (Real.exp (-lam * φ ^ 4 + b * φ ^ 2) /
@@ -100,7 +128,8 @@ theorem integral_phi4Measure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 /-! ### Integrability of the weight -/
 
-/-- For `λ > 0`, the weight `exp (-λ φ⁴ + b φ²)` times `exp (a φ²)` is integrable. -/
+/-- For $`\lambda > 0`, the weight $`\exp(-\lambda \varphi^4 + b \varphi^2)` times
+$`\exp(a(\varphi^2))` is integrable. -/
 private theorem integrable_exp_neg_mul_pow_four_add_mul_sq_mul_exp (hlam : 0 < lam) (b a : ℝ) :
     Integrable fun φ : ℝ ↦ Real.exp (-lam * φ ^ 4 + b * φ ^ 2) * Real.exp (a * φ ^ 2) :=
   (integrable_exp_neg_mul_pow_four_add_mul_sq hlam (b + a)).congr
@@ -108,8 +137,8 @@ private theorem integrable_exp_neg_mul_pow_four_add_mul_sq_mul_exp (hlam : 0 < l
 
 /-! ### Total mass -/
 
-/-- The φ⁴ measure is a probability measure exactly when its weight is integrable: `0 < λ`, or
-`λ = 0` and `b < 0`. -/
+/-- The φ⁴ measure is a probability measure exactly when its weight is integrable: $`0 < \lambda`,
+or $`\lambda = 0` and $`b < 0`. -/
 theorem isProbabilityMeasure_phi4Measure_iff :
     IsProbabilityMeasure (phi4Measure lam b) ↔ 0 < lam ∨ lam = 0 ∧ b < 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -119,13 +148,13 @@ theorem isProbabilityMeasure_phi4Measure_iff :
     exact IsProbabilityMeasure.ne_zero (0 : Measure ℝ) rfl
   · exact isProbabilityMeasure_tilted (integrable_exp_neg_mul_pow_four_add_mul_sq_iff.mpr h)
 
-/-- For `λ > 0`, the φ⁴ measure `ρ_{λ,b}` is a probability measure. -/
+/-- For $`\lambda > 0`, the φ⁴ measure $`\rho_{\lambda,b}` is a probability measure. -/
 theorem isProbabilityMeasure_phi4Measure (hlam : 0 < lam) (b : ℝ) :
     IsProbabilityMeasure (phi4Measure lam b) :=
   isProbabilityMeasure_phi4Measure_iff.mpr (Or.inl hlam)
 
-/-- The φ⁴ measure is the zero measure exactly when its weight is not integrable: `λ < 0`, or
-`λ = 0` and `b ≥ 0`. -/
+/-- The φ⁴ measure is the zero measure exactly when its weight is not integrable: $`\lambda < 0`, or
+$`\lambda = 0` and $`b \ge 0`. -/
 @[simp]
 theorem phi4Measure_eq_zero_iff : phi4Measure lam b = 0 ↔ lam < 0 ∨ lam = 0 ∧ 0 ≤ b := by
   have hiff : (lam < 0 ∨ lam = 0 ∧ 0 ≤ b) ↔ ¬ (0 < lam ∨ lam = 0 ∧ b < 0) := by
@@ -139,7 +168,8 @@ theorem phi4Measure_eq_zero_iff : phi4Measure lam b = 0 ↔ lam < 0 ∨ lam = 0 
 
 /-! ### Scaling and evenness -/
 
-/-- **Scaling.** For `s ≠ 0`, the image of `ρ_{λ,b}` under `φ ↦ s φ` is `ρ_{λ / s⁴, b / s²}`. -/
+/-- *Scaling.* For $`s \ne 0`, the image of $`\rho_{\lambda,b}` under $`\varphi \mapsto s \varphi`
+is $`\rho_{\lambda / s^4, b / s^2}`. -/
 theorem phi4Measure_map_const_mul {s : ℝ} (hs : s ≠ 0) (lam b : ℝ) :
     (phi4Measure lam b).map (s * ·) = phi4Measure (lam / s ^ 4) (b / s ^ 2) := by
   have hpot : (fun φ ↦ -(lam / s ^ 4) * φ ^ 4 + b / s ^ 2 * φ ^ 2) ∘ (s * ·) =
@@ -151,8 +181,8 @@ theorem phi4Measure_map_const_mul {s : ℝ} (hs : s ≠ 0) (lam b : ℝ) :
     (by fun_prop), Real.map_volume_mul_left hs, Measure.tilted_smul_measure _ _ (by simpa using hs)
     ENNReal.ofReal_ne_top]
 
-/-- **Evenness.** Every φ⁴ measure, including the Gaussian and zero members of the family, is
-invariant under `φ ↦ -φ`. -/
+/-- *Evenness.* Every φ⁴ measure, including the Gaussian and zero members of the family, is
+invariant under $`\varphi \mapsto -\varphi`. -/
 instance isNegInvariant_phi4Measure (lam b : ℝ) : (phi4Measure lam b).IsNegInvariant := by
   constructor
   have h := phi4Measure_map_const_mul (s := -1) (by norm_num) lam b
@@ -163,13 +193,13 @@ instance isNegInvariant_phi4Measure (lam b : ℝ) : (phi4Measure lam b).IsNegInv
 
 /-! ### Gaussian and quartic members of the family -/
 
-/-- For `b < 0`, the variance `1 / (2 |b|)` of the Gaussian single-site measure is nonzero. -/
+/-- For $`b < 0`, the variance $`1 / (2 |b|)` of the Gaussian single-site measure is nonzero. -/
 private theorem toNNReal_one_div_two_mul_abs_ne_zero (hb : b < 0) :
     (1 / (2 * |b|)).toNNReal ≠ 0 := by
   simpa using abs_pos.mpr hb.ne
 
-/-- **The Gaussian single-site measure.** For `b < 0`, `γ_b = ρ_{0,b}`, with density proportional
-to `exp (b φ²)`, is the centred Gaussian of variance `1 / (2 |b|)`. -/
+/-- *The Gaussian single-site measure.* For $`b < 0`, $`\gamma_b = \rho_{0,b}`, with density
+proportional to $`\exp(b(\varphi^2))`, is the centred Gaussian of variance $`1 / (2 |b|)`. -/
 theorem phi4Measure_zero_left (hb : b < 0) :
     phi4Measure 0 b = gaussianReal 0 (1 / (2 * |b|)).toNNReal := by
   set v : ℝ≥0 := (1 / (2 * |b|)).toNNReal
@@ -189,13 +219,14 @@ theorem phi4Measure_zero_left (hb : b < 0) :
   rw [phi4Measure, Measure.tilted_eq_withDensity_of_isProbabilityMeasure (by fun_prop)
     (c := (√(2 * Real.pi * v))⁻¹), hpdf, gaussianReal_of_var_ne_zero 0 hv0]
 
-/-- The Gaussian single-site measures `γ_b = ρ_{0,b}`, `b < 0`, are not admissible. -/
+/-- The Gaussian single-site measures $`\gamma_b = \rho_{0,b}`, $`b < 0`, are not admissible. -/
 theorem not_isAdmissible_phi4Measure_zero_left (hb : b < 0) : ¬ IsAdmissible (phi4Measure 0 b) := by
   rw [phi4Measure_zero_left hb]
   exact not_isAdmissible_gaussianReal 0 (toNNReal_one_div_two_mul_abs_ne_zero hb)
 
-/-- **The quartic measure.** For `λ > 0`, `ρ_{λ,0}`, with density proportional to `exp (-λ φ⁴)`, is
-the generalized normal law with location `0`, scale `λ^{-1/4}` and shape `4`. -/
+/-- *The quartic measure.* For $`\lambda > 0`, $`\rho_{\lambda,0}`, with density proportional to
+$`\exp(-\lambda \varphi^4)`, is the generalized normal law with location $`0`, scale
+$`\lambda^{-1/4}` and shape $`4`. -/
 theorem phi4Measure_zero_right (hlam : 0 < lam) :
     phi4Measure lam 0 = Probability.generalizedNormalMeasure 0 (lam ^ (-(1 / 4 : ℝ))) 4 := by
   set s := lam ^ (-(1 / 4 : ℝ))
@@ -220,8 +251,8 @@ theorem phi4Measure_zero_right (hlam : 0 < lam) :
   rw [phi4Measure, Measure.tilted_eq_withDensity_of_isProbabilityMeasure (by fun_prop)
     (c := 4 / (2 * s * Real.Gamma 4⁻¹)), hpdf, Probability.generalizedNormalMeasure_eq_withDensity]
 
-/-- **Moments of the quartic measure.** For `λ > 0`,
-`∫ φ^{2k} dρ_{λ,0} = λ^{-k/2} Γ ((2k + 1) / 4) / Γ (1 / 4)`. -/
+/-- *Moments of the quartic measure.* For $`\lambda > 0`,
+$`\int \varphi^{2k} \, d\rho_{\lambda,0} = \lambda^{-k/2} \Gamma((2k + 1) / 4) / \Gamma(1 / 4)`. -/
 theorem integral_pow_two_mul_phi4Measure_zero_right (hlam : 0 < lam) (k : ℕ) :
     ∫ φ, φ ^ (2 * k) ∂phi4Measure lam 0 =
       lam ^ (-(k : ℝ) / 2) * Real.Gamma ((2 * k + 1) / 4) / Real.Gamma (1 / 4) := by
@@ -232,7 +263,8 @@ theorem integral_pow_two_mul_phi4Measure_zero_right (hlam : 0 < lam) (k : ℕ) :
   push_cast
   congr 3 <;> ring
 
-/-- For `λ > 0`, the fourth moment of the quartic measure is `∫ φ⁴ dρ_{λ,0} = 1 / (4 λ)`. -/
+/-- For $`\lambda > 0`, the fourth moment of the quartic measure is
+$`\int \varphi^4 \, d\rho_{\lambda,0} = 1 / (4 \lambda)`. -/
 theorem integral_pow_four_phi4Measure_zero_right (hlam : 0 < lam) :
     ∫ φ, φ ^ 4 ∂phi4Measure lam 0 = 1 / (4 * lam) := by
   have h := integral_pow_two_mul_phi4Measure_zero_right hlam 2
@@ -245,9 +277,9 @@ theorem integral_pow_four_phi4Measure_zero_right (hlam : 0 < lam) :
 
 /-! ### Admissibility -/
 
-/-- The φ⁴ measure is admissible unless it is a Gaussian single-site measure, `λ = 0` and
-`b < 0`. For `λ > 0` this is the integrability of `exp (-λ φ⁴ + (b + c) φ²)`; in the remaining
-cases the measure is zero. -/
+/-- The φ⁴ measure is admissible unless it is a Gaussian single-site measure, $`\lambda = 0` and
+$`b < 0`. For $`\lambda > 0` this is the integrability of
+$`\exp(-\lambda \varphi^4 + (b + c) \varphi^2)`; in the remaining cases the measure is zero. -/
 @[simp]
 theorem isAdmissible_phi4Measure_iff : IsAdmissible (phi4Measure lam b) ↔ lam ≠ 0 ∨ 0 ≤ b := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -267,7 +299,8 @@ theorem isAdmissible_phi4Measure_iff : IsAdmissible (phi4Measure lam b) ↔ lam 
 
 /-! ### The Ising single-site measure -/
 
-/-- The Ising single-site measure `½ (δ₋₁ + δ₁)`, the Rademacher law, is admissible. -/
+/-- The Ising single-site measure $`\tfrac{1}{2} (\delta_{-1} + \delta_1)`, the Rademacher law, is
+admissible. -/
 @[simp]
 theorem isAdmissible_rademacherMeasure : IsAdmissible Probability.rademacherMeasure := by
   rw [Probability.rademacherMeasure_eq]
@@ -276,24 +309,28 @@ theorem isAdmissible_rademacherMeasure : IsAdmissible Probability.rademacherMeas
 
 /-! ### The hard limit to the Ising measure
 
-Since `-λ φ⁴ + 2 λ φ² = λ - λ (φ² - 1)²`, the measure `ρ_{λ,2λ}` is proportional to
-`exp (-λ (φ² - 1)²) dφ`. Its normalizer is at least `e^{λ - 9} / √λ`, while its weight away from
-`±1` is at most `e^{λ - λ δ²}` times a Gaussian, so it concentrates on `±1` as `λ → ∞`. -/
+Since $`-\lambda \varphi^4 + 2 \lambda \varphi^2 = \lambda - \lambda (\varphi^2 - 1)^2`, the measure
+$`\rho_{\lambda,2\lambda}` is proportional to $`\exp(-\lambda (\varphi^2 - 1)^2) \, d\varphi`. Its
+normalizer is at least $`e^{\lambda - 9} / \sqrt{\lambda}`, while its weight away from $`\pm1` is at
+most $`e^{\lambda - \lambda \delta^2}` times a Gaussian, so it concentrates on $`\pm1` as
+$`\lambda \to \infty`. -/
 
-/-- The double-well form of the φ⁴ exponent at `b = 2 λ`. -/
+/-- The double-well form of the φ⁴ exponent at $`b = 2 \lambda`. -/
 private theorem neg_mul_pow_four_add_two_mul_mul_sq (lam φ : ℝ) :
     -lam * φ ^ 4 + 2 * lam * φ ^ 2 = lam - lam * (φ ^ 2 - 1) ^ 2 := by
   ring
 
-/-- The factorization `(φ² - 1)² = (|φ| - 1)² (|φ| + 1)²`. -/
+/-- The factorization $`(\varphi^2 - 1)^2 = (|\varphi| - 1)^2 (|\varphi| + 1)^2`. -/
 private theorem sq_sub_one_sq_eq_abs (φ : ℝ) :
     (φ ^ 2 - 1) ^ 2 = (|φ| - 1) ^ 2 * (|φ| + 1) ^ 2 := by
   rw [← sq_abs φ]
   ring
 
-/-- Comparing a φ⁴ integral with the double-well normalizer: if `N ≤ e^λ B` and `λ ≥ 1`, then
-`N / ∫ exp (-λ φ⁴ + 2 λ φ²) dφ ≤ B e⁹ √λ`, because the normalizer is at least `e^{λ - 9} / √λ`
-(its weight is at least `e^{λ - 9}` on `[1, 1 + λ^{-1/2}]`). -/
+/-- Comparing a φ⁴ integral with the double-well normalizer: if $`N \le e^{\lambda} B` and
+$`\lambda \ge 1`, then
+$`N / \int \exp(-\lambda \varphi^4 + 2 \lambda \varphi^2) \, d\varphi \le B e^9 \sqrt{\lambda}`,
+because the normalizer is at least $`e^{\lambda - 9} / \sqrt{\lambda}` (its weight is at least
+$`e^{\lambda - 9}` on $`[1, 1 + \lambda^{-1/2}]`). -/
 private theorem div_integral_exp_double_well_le (hlam : 1 ≤ lam) {N B : ℝ} (hB : 0 ≤ B)
     (hN : N ≤ Real.exp lam * B) :
     N / ∫ φ, Real.exp (-lam * φ ^ 4 + 2 * lam * φ ^ 2) ≤ B * Real.exp 9 * √lam := by
@@ -329,8 +366,10 @@ private theorem div_integral_exp_double_well_le (hlam : 1 ≤ lam) {N B : ℝ} (
         rw [Real.exp_sub]
         field_simp
 
-/-- Away from `±1` the double-well exponent is small: if `δ ≤ ||φ| - 1|` and `λ ≥ 1`, then
-`-λ φ⁴ + 2 λ φ² ≤ λ - λ δ² - δ² φ²`, since `(φ² - 1)² = (|φ| - 1)² (|φ| + 1)² ≥ δ² (1 + φ²)`. -/
+/-- Away from $`\pm1` the double-well exponent is small: if $`\delta \le ||\varphi| - 1|` and
+$`\lambda \ge 1`, then
+$`-\lambda \varphi^4 + 2 \lambda \varphi^2 \le \lambda - \lambda \delta^2 - \delta^2 \varphi^2`,
+since $`(\varphi^2 - 1)^2 = (|\varphi| - 1)^2 (|\varphi| + 1)^2 \ge \delta^2 (1 + \varphi^2)`. -/
 private theorem neg_mul_pow_four_add_le_of_le_abs (hlam : 1 ≤ lam) {δ φ : ℝ} (hδ : 0 ≤ δ)
     (hφ : δ ≤ |(|φ| - 1)|) :
     -lam * φ ^ 4 + 2 * lam * φ ^ 2 ≤ lam - lam * δ ^ 2 - δ ^ 2 * φ ^ 2 := by
@@ -344,8 +383,9 @@ private theorem neg_mul_pow_four_add_le_of_le_abs (hlam : 1 ≤ lam) {δ φ : �
   have h4 : δ ^ 2 * φ ^ 2 ≤ lam * (δ ^ 2 * φ ^ 2) := le_mul_of_one_le_left (by positivity) hlam
   nlinarith [mul_le_mul_of_nonneg_left h3 (zero_le_one.trans hlam)]
 
-/-- **Concentration on `±1`.** For every `δ > 0`, the mass that `ρ_{λ,2λ}` gives to
-`{φ | δ ≤ ||φ| - 1|}` tends to `0` as `λ → ∞`; it is at most `K e⁹ √λ e^{-δ² λ}`. -/
+/-- *Concentration on $`\pm1`.* For every $`\delta > 0`, the mass that $`\rho_{\lambda,2\lambda}`
+gives to $`\{\varphi \mid \delta \le \bigl||\varphi| - 1\bigr|\}` tends to $`0` as
+$`\lambda \to \infty`; it is at most $`K e^9 \sqrt{\lambda} e^{-\delta^2 \lambda}`. -/
 private theorem tendsto_measureReal_phi4Measure_two_mul_far {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun lam ↦ (phi4Measure lam (2 * lam)).real {φ | δ ≤ |(|φ| - 1)|}) atTop (𝓝 0) := by
   have hS : MeasurableSet {φ : ℝ | δ ≤ |(|φ| - 1)|} := measurableSet_le (by fun_prop) (by fun_prop)
@@ -380,8 +420,9 @@ private theorem tendsto_measureReal_phi4Measure_two_mul_far {δ : ℝ} (hδ : 0 
   rw [Real.sqrt_eq_rpow]
   ring_nf
 
-/-- The hard limit for an even bounded continuous function `g`: `∫ g dρ_{λ,2λ} → g 1`. Near `±1`,
-`|g φ - g 1|` is small by continuity; the remaining mass tends to `0` by concentration. -/
+/-- The hard limit for an even bounded continuous function {lean}`g`:
+$`\int g \, d\rho_{\lambda,2\lambda} \to g(1)`. Near $`\pm1`, $`|g \varphi - g 1|` is small by
+continuity; the remaining mass tends to $`0` by concentration. -/
 private theorem tendsto_integral_phi4Measure_two_mul_of_abs (g : ℝ →ᵇ ℝ)
     (hg_abs : ∀ φ, g |φ| = g φ) :
     Tendsto (fun lam ↦ ∫ φ, g φ ∂phi4Measure lam (2 * lam)) atTop (𝓝 (g 1)) := by
@@ -429,8 +470,9 @@ private theorem tendsto_integral_phi4Measure_two_mul_of_abs (g : ℝ →ᵇ ℝ)
         have h3 : 2 * (C + 1) * (ε / (4 * (C + 1))) = ε / 2 := by field_simp; ring
         linarith
 
-/-- **The hard limit.** As `λ → ∞`, the double-well φ⁴ measures `ρ_{λ,2λ}`, proportional to
-`exp (-λ (φ² - 1)²) dφ`, converge weakly to the Ising single-site measure `½ (δ₋₁ + δ₁)`: the
+/-- *The hard limit.* As $`\lambda \to \infty`, the double-well φ⁴ measures
+$`\rho_{\lambda,2\lambda}`, proportional to $`\exp(-\lambda (\varphi^2 - 1)^2) \, d\varphi`,
+converge weakly to the Ising single-site measure $`\tfrac{1}{2} (\delta_{-1} + \delta_1)`: the
 integral of every bounded continuous function converges. -/
 theorem tendsto_integral_phi4Measure_two_mul (f : ℝ →ᵇ ℝ) :
     Tendsto (fun lam ↦ ∫ φ, f φ ∂phi4Measure lam (2 * lam)) atTop
@@ -460,9 +502,10 @@ theorem tendsto_integral_phi4Measure_two_mul (f : ℝ →ᵇ ℝ) :
     by rw [hg, smul_eq_mul, smul_eq_mul]; ring]
   exact (tendsto_integral_phi4Measure_two_mul_of_abs g hg_abs).congr' hsymm
 
-/-- **The hard limit, as weak convergence of probability measures.** As `λ → ∞` through
-`λ > 0`, the double-well φ⁴ probability measures `ρ_{λ,2λ}` converge in
-`MeasureTheory.ProbabilityMeasure ℝ` to the Ising single-site measure `½ (δ₋₁ + δ₁)`. -/
+/-- *The hard limit, as weak convergence of probability measures.* As $`\lambda \to \infty` through
+$`\lambda > 0`, the double-well φ⁴ probability measures $`\rho_{\lambda,2\lambda}` converge in
+{lean}`MeasureTheory.ProbabilityMeasure ℝ` to the Ising single-site measure
+$`\tfrac{1}{2} (\delta_{-1} + \delta_1)`. -/
 theorem tendsto_phi4Measure_two_mul :
     Tendsto (β := ProbabilityMeasure ℝ) (fun lam : Ioi (0 : ℝ) ↦
       ⟨phi4Measure lam (2 * lam), isProbabilityMeasure_phi4Measure lam.property _⟩) atTop
@@ -470,9 +513,11 @@ theorem tendsto_phi4Measure_two_mul :
   ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mpr fun f ↦
     tendsto_comp_val_Ioi_atTop.mpr (tendsto_integral_phi4Measure_two_mul f)
 
-/-- For `λ ≥ 4 a ≥ 0`, the double-well weight times `exp (a φ²)` is dominated by `e^{λ + 2a}`
-times two Gaussian weights of variance `1 / λ` centred at `±1`: with `u = |φ| - 1`,
-`-λ φ⁴ + 2 λ φ² + a φ² ≤ λ - λ u² + 2 a + 2 a u² ≤ λ + 2 a - λ u² / 2`. -/
+/-- For $`\lambda \ge 4 a \ge 0`, the double-well weight times $`\exp(a(\varphi^2))` is dominated by
+$`e^{\lambda + 2a}` times two Gaussian weights of variance $`1 / \lambda` centred at $`\pm1`: with
+$`u = |\varphi| - 1`,
+$`-\lambda \varphi^4 + 2 \lambda \varphi^2 + a \varphi^2 \le \lambda - \lambda u^2 + 2 a + 2 a u^2 \le \lambda + 2 a - \lambda u^2 / 2`.
+-/
 private theorem exp_double_well_mul_exp_le {a : ℝ} (ha : 0 ≤ a) (hbig : 4 * a ≤ lam) (φ : ℝ) :
     Real.exp (-lam * φ ^ 4 + 2 * lam * φ ^ 2) * Real.exp (a * φ ^ 2) ≤
       Real.exp lam * (Real.exp (2 * a) * (Real.exp (-(lam / 2) * (φ - 1) ^ 2) +
@@ -501,8 +546,10 @@ private theorem exp_double_well_mul_exp_le {a : ℝ} (ha : 0 ≤ a) (hbig : 4 * 
         rw [Real.exp_add, Real.exp_add, mul_assoc]
     _ ≤ _ := by gcongr
 
-/-- For `λ > 0` and `λ ≥ 4 a ≥ 0`, integrating the Gaussian domination of
-`exp_double_well_mul_exp_le`: `∫ exp (-λ φ⁴ + 2 λ φ²) exp (a φ²) dφ ≤ e^λ e^{2a} 2 √(2π) / √λ`. -/
+/-- For $`\lambda > 0` and $`\lambda \ge 4 a \ge 0`, integrating the Gaussian domination of
+{name}`exp_double_well_mul_exp_le`:
+$`\int \exp(-\lambda \varphi^4 + 2 \lambda \varphi^2) \exp(a \varphi^2) \, d\varphi \le e^{\lambda} e^{2a} \, 2 \sqrt{2\pi} / \sqrt{\lambda}`.
+-/
 private theorem integral_exp_double_well_mul_exp_le {a : ℝ} (ha : 0 ≤ a) (hbig : 4 * a ≤ lam)
     (hlam0 : 0 < lam) :
     ∫ φ, Real.exp (-lam * φ ^ 4 + 2 * lam * φ ^ 2) * Real.exp (a * φ ^ 2) ≤
@@ -522,8 +569,9 @@ private theorem integral_exp_double_well_mul_exp_le {a : ℝ} (ha : 0 ≤ a) (hb
     integral_add_right_eq_self (fun φ ↦ Real.exp (-(lam / 2) * φ ^ 2)) 1, hgauss]
   ring
 
-/-- **Uniform quadratic exponential moments along the hard limit.** For every real `c`, the
-integrals `∫ exp (c φ²) dρ_{λ,2λ}`, `λ ≥ 1`, are bounded above. -/
+/-- *Uniform quadratic exponential moments along the hard limit.* For every real {lean}`c`, the
+integrals $`\int \exp(c \varphi^2) \, d\rho_{\lambda,2\lambda}`, $`\lambda \ge 1`, are bounded
+above. -/
 theorem bddAbove_integral_exp_mul_sq_phi4Measure_two_mul (c : ℝ) :
     BddAbove ((fun lam ↦ ∫ φ, Real.exp (c * φ ^ 2) ∂phi4Measure lam (2 * lam)) '' Ici 1) := by
   set a := |c|

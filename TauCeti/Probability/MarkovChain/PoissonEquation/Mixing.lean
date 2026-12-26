@@ -8,36 +8,42 @@ module
 public import TauCeti.Probability.MarkovChain.AsymptoticVariance
 public import TauCeti.Probability.MarkovChain.Mixing.Matrix
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson solution under a mixing-time bound
 
-Let `κ` be a Markov kernel on a finite state space with transition matrix `P`, `π` a stationary
-probability with stationary matrix `Π`, and suppose the mixing time `t_mix(1/4)` is at most `T`.
-The distance between starts `D(t)` then decays geometrically over blocks of length `T`:
-`D(k T) ≤ D(T) ^ k ≤ (2 d(T)) ^ k ≤ 2⁻ᵏ`, so `Σ_t D(t) ≤ 2 T`. The entries of `P ^ t - Π` are
-at most `d(t) ≤ D(t)`, so the series `W = Σ_t (P ^ t - Π)` converges, and telescoping gives
-`(1 - P + Π) (W + Π) = 1`. Hence `1 - P + Π` is invertible, without any irreducibility or
-aperiodicity assumption, and the fundamental matrix `Z = (1 - P + Π)⁻¹ - Π` is the sum `W`.
+Let $`\kappa` be a Markov kernel on a finite state space with transition matrix $`P`, $`\pi` a
+stationary probability with stationary matrix $`\Pi`, and suppose the mixing time
+$`t_{\operatorname{mix}}(1/4)` is at most $`T`. The distance between starts $`D(t)` then decays
+geometrically over blocks of length $`T`: $`D(k T) \le D(T)^k \le (2 d(T))^k \le 2^{-k}`, so
+$`\Sigma_t D(t) \le 2 T`. The entries of $`P^t - \Pi` are at most $`d(t) \le D(t)`, so the series
+$`W = \Sigma_t (P^t - \Pi)` converges, and telescoping gives $`(1 - P + \Pi) (W + \Pi) = 1`. Hence
+$`1 - P + \Pi` is invertible, without any irreducibility or aperiodicity assumption, and the
+fundamental matrix $`Z = (1 - P + \Pi)^{-1} - \Pi` is the sum $`W`.
 
-For a function `f` of oscillation at most `c`, each term of `g = Z f = Σ_t (P ^ t - Π) f` is at
-most `c d(t)` in absolute value, and each term of `g x - g y` at most `c D(t)`, so `|g x| ≤ 2 T c`
-and `|g x - g y| ≤ 2 T c`. With the results of `TauCeti.Probability.MarkovChain.FundamentalMatrix`
-and `TauCeti.Probability.MarkovChain.AsymptoticVariance`, `g` solves the Poisson equation
-`g - P g = f - E_π f` and `σ²(f) = Σ_x π {x} (g x ^ 2 - (P g) x ^ 2)`.
+For a function $`f` of oscillation at most $`c`, each term of $`g = Z f = \Sigma_t (P^t - \Pi) f` is
+at most $`c\, d(t)` in absolute value, and each term of $`g x - g y` at most $`c\, D(t)`, so
+$`|g x| \le 2 T c` and $`|g x - g y| \le 2 T c`. With the results of
+{module}`TauCeti.Probability.MarkovChain.FundamentalMatrix` and
+{module}`TauCeti.Probability.MarkovChain.AsymptoticVariance`, $`g` solves the Poisson equation
+$`g - P g = f - E_{\pi} f` and $`\sigma^2(f) = \Sigma_x \pi\{x\} (g x^2 - (P g) x^2)`.
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.hasSum_transitionMatrix_pow_sub_stationaryMatrix`: under
-  `t_mix(1/4) ≤ T`, `1 - P + Π` is invertible and `Σ_t (P ^ t - Π) = Z`.
-* `ProbabilityTheory.Kernel.fundamentalMatrix_of_mixingTime_le`: the Poisson solution `Z f`,
-  its sup and oscillation bounds `2 T c`, and the asymptotic variance in terms of it.
+* {forward}`ProbabilityTheory.Kernel.hasSum_transitionMatrix_pow_sub_stationaryMatrix`: under
+  $`t_{\operatorname{mix}}(1/4) \le T`, $`1 - P + \Pi` is invertible and
+  $`\Sigma_t (P^t - \Pi) = Z`.
+* {forward}`ProbabilityTheory.Kernel.fundamentalMatrix_of_mixingTime_le`: the Poisson solution
+  $`Z f`, its sup and oscillation bounds $`2 T c`, and the asymptotic variance in terms of it.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 2,
-  Section 2.2.2, (2.6), for the fundamental matrix as the sum `Σ_t (P ^ t - Π)`.
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 2,
+  Section 2.2.2, (2.6), for the fundamental matrix as the sum $`\Sigma_t (P^t - \Pi)`.
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, §4.5, for the submultiplicativity of the
   distance between starts.
 -/
@@ -56,7 +62,7 @@ variable {S : Type*} [MeasurableSpace S] [MeasurableSingletonClass S] [Fintype S
 
 /-! ### The fundamental matrix as a series -/
 
-/-- `(1 - P + Π) (P ^ t - Π) = (P ^ t - Π) - (P ^ (t + 1) - Π)` for a stationary probability. -/
+/-- $`(1 - P + \Pi) (P^t - \Pi) = (P^t - \Pi) - (P^{t + 1} - \Pi)` for a stationary probability. -/
 private theorem one_sub_add_mul_pow_sub (hπ : κ.Invariant π) (t : ℕ) :
     (1 - κ.transitionMatrix + π.stationaryMatrix) *
         (κ.transitionMatrix ^ t - π.stationaryMatrix) =
@@ -70,9 +76,10 @@ private theorem one_sub_add_mul_pow_sub (hπ : κ.Invariant π) (t : ℕ) :
     transitionMatrix_mul_stationaryMatrix, Measure.stationaryMatrix_mul_self, hPiP, ← pow_succ']
   abel
 
-/-- **The fundamental matrix as a series.** For a stationary probability `π` with
-`t_mix(1/4) ≤ T`, the matrix `1 - P + Π` is invertible and the series `Σ_t (P ^ t - Π)` converges
-to the fundamental matrix `Z`. Neither irreducibility nor aperiodicity is assumed. -/
+/-- *The fundamental matrix as a series.* For a stationary probability {lean}`π` with
+$`t_{\operatorname{mix}}(1/4) \le T`, the matrix $`1 - P + \Pi` is invertible and the series
+$`\Sigma_t (P^t - \Pi)` converges to the fundamental matrix $`Z`. Neither irreducibility nor
+aperiodicity is assumed. -/
 theorem hasSum_transitionMatrix_pow_sub_stationaryMatrix (hπ : κ.Invariant π)
     (hT : κ.mixingTime π (1 / 4) ≤ T) :
     IsUnit (1 - κ.transitionMatrix + π.stationaryMatrix) ∧
@@ -102,12 +109,13 @@ theorem hasSum_transitionMatrix_pow_sub_stationaryMatrix (hπ : κ.Invariant π)
   rw [fundamentalMatrix_def, ← hA, Matrix.inv_eq_right_inv hinv, add_sub_cancel_right]
   exact hsum.hasSum
 
-/-- **The Poisson solution under a mixing-time bound.** Let `π` be a stationary probability of a
-Markov kernel on a finite state space with `t_mix(1/4) ≤ T`, and let `|f x - f y| ≤ c` for all
-states. Then `1 - P + Π` is invertible, the series `Σ_t (P ^ t - Π)` converges to the
-fundamental matrix `Z`, `g = Z f` solves `g - P g = f - E_π f`, `|g x| ≤ 2 T c` and
-`|g x - g y| ≤ 2 T c` for all states, and `σ²(f) = Σ_x π {x} (g x ^ 2 - (P g) x ^ 2)`. Neither
-irreducibility nor aperiodicity is assumed. -/
+/-- *The Poisson solution under a mixing-time bound.* Let {lean}`π` be a stationary probability of a
+Markov kernel on a finite state space with $`t_{\operatorname{mix}}(1/4) \le T`, and let
+$`|f x - f y| \le c` for all states. Then $`1 - P + \Pi` is invertible, the series
+$`\Sigma_t (P^t - \Pi)` converges to the fundamental matrix $`Z`, $`g = Z f` solves
+$`g - P g = f - E_{\pi} f`, $`|g x| \le 2 T c` and $`|g x - g y| \le 2 T c` for all states, and
+$`\sigma^2(f) = \Sigma_x \pi\{x\} (g x^2 - (P g) x^2)`. Neither irreducibility nor aperiodicity is
+assumed. -/
 theorem fundamentalMatrix_of_mixingTime_le (κ : Kernel S S) [IsMarkovKernel κ] (π : Measure S)
     [IsProbabilityMeasure π] (hπ : κ.Invariant π) {T : ℕ} (hT : κ.mixingTime π (1 / 4) ≤ T)
     (f : S → ℝ) {c : ℝ} (hf : ∀ x y, |f x - f y| ≤ c) :

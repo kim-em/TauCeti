@@ -10,53 +10,61 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic estimates for local limit theorems
 
-Fourier-analytic proofs of local limit theorems, for lattice laws as well as for densities,
-compare `χ(u / √n)ⁿ`, where `χ` is the characteristic function of a centred summand, with the
-characteristic function `g` of the limiting normal law. On the central window `|u| ≤ δ √n` a
-Gaussian bound `‖χ(v)‖ ≤ exp (-c v²)` for `|v| ≤ δ` dominates the powers by `exp (-c u²)`, so
-dominated convergence gives
+Fourier-analytic proofs of local limit theorems, for lattice laws as well as for densities, compare
+$`\chi(u / \sqrt{n})^n`, where $`\chi` is the characteristic function of a centred summand, with the
+characteristic function $`g` of the limiting normal law. On the central window
+$`|u| \le \delta \sqrt{n}` a Gaussian bound $`\|\chi(v)\| \le \exp (-c v^2)` for $`|v| \le \delta`
+dominates the powers by $`\exp(-c(u^2))`, so dominated convergence gives
 
-`∫ ‖1_{|u| ≤ δ√n} χ(u / √n)ⁿ - g(u)‖ du → 0`
+$`\int \|1_{|u| \le \delta\sqrt{n}}\, \chi(u / \sqrt{n})^n - g(u)\| \, du \to 0`
 
-as soon as `χ(u / √n)ⁿ → g(u)` pointwise. The frequencies outside the window are handled
-separately, by bounds specific to the lattice or density case. When `χ` is moreover bounded by
-some `η < 1` on `δ ≤ |v| ≤ T`, as for a lattice law of maximal span one with `T = π`, the same
-holds on the wider window `|u| ≤ T √n`, since the extra piece contributes at most
-`2 T √n ηⁿ → 0`.
+as soon as $`\chi(u / \sqrt{n})^n \to g(u)` pointwise. The frequencies outside the window are
+handled separately, by bounds specific to the lattice or density case. When $`\chi` is moreover
+bounded by some $`\eta < 1` on $`\delta \le |v| \le T`, as for a lattice law of maximal span one
+with $`T = \pi`, the same holds on the wider window $`|u| \le T \sqrt{n}`, since the extra piece
+contributes at most $`2 T \sqrt{n} \eta^n \to 0`.
 
 When the summands have an infinite second moment there is no Gaussian limit to compare with, and
-`‖χ(v)‖² ≤ 1 - M v²` holds near `0` for every `M`. Then
-`√n ∫_{-T}^{T} ‖χ‖ⁿ ≤ √(2π / M) + 2 T √n ηⁿ`, which is as small as we like for large `n`: this
-is how the local probabilities `√n · P(Sₙ = k)` are shown to tend to `0` uniformly in that case.
+$`\|\chi(v)\|^2 \le 1 - M v^2` holds near $`0` for every $`M`. Then
+$`\sqrt{n} \int_{-T}^{T} \|\chi\|^n \le \sqrt{2\pi / M} + 2 T \sqrt{n}\, \eta^n`, which is as small
+as we like for large $`n`: this is how the local probabilities $`\sqrt{n} \cdot P(S_n = k)` are
+shown to tend to $`0` uniformly in that case.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_norm_indicator_Icc_pow_sub`: the integrand above is
-  integrable for each `n`.
-* `TauCeti.Probability.tendsto_integral_norm_indicator_Icc_pow_sub`: its integral tends to `0`.
-* `TauCeti.Probability.tendsto_integral_norm_indicator_Ioc_pow_sub`: the same on the window
-  `|u| ≤ T √n`, given a bound `‖χ‖ ≤ η < 1` on `δ ≤ |v| ≤ T`.
-* `TauCeti.Probability.integral_norm_pow_le_sqrt_add`: if instead `‖χ(v)‖² ≤ 1 - M v²` for
-  `|v| < δ`, then `∫_{-T}^{T} ‖χ‖ⁿ ≤ √(2π / (n M)) + 2 T ηⁿ`.
-* `TauCeti.Probability.inv_two_pi_mul_sqrt_mul_sqrt_eq`: for `M = 2 / (π ε²)`, the Gaussian part
-  `(2π)⁻¹ √n √(2π / (n M))` of these bounds is `ε / 2`.
-* `TauCeti.Probability.integrable_pow_comp_div_sqrt`: `χ(t / √n)ⁿ` is integrable for `n ≥ ν`
-  when `‖χ‖ ≤ 1` and `‖χ‖^ν` is integrable.
-* `TauCeti.Probability.integrable_of_tendsto_pow_comp_div_sqrt`: the pointwise limit `g` of
-  `χ(u / √n)ⁿ` is integrable under the Gaussian bound near `0`.
-* `TauCeti.Probability.tendsto_integral_norm_pow_sub`: `∫ ‖χ(u / √n)ⁿ - g(u)‖ du → 0` on the whole
-  line, given in addition a bound `‖χ‖ ≤ η < 1` on `δ ≤ |v|` and an integrable power `‖χ‖^ν`.
-* `TauCeti.Probability.integral_norm_pow_le_sqrt_add_pow_sub_mul`: the bound of
-  `TauCeti.Probability.integral_norm_pow_le_sqrt_add` on the whole line,
-  `∫ ‖χ‖ⁿ ≤ √(2π / (n M)) + 2 δ ηⁿ + η^(n - ν) ∫ ‖χ‖^ν`.
+* {forward}`TauCeti.Probability.integrable_norm_indicator_Icc_pow_sub`: the integrand above is
+  integrable for each $`n`.
+* {forward}`TauCeti.Probability.tendsto_integral_norm_indicator_Icc_pow_sub`: its integral tends to
+  $`0`.
+* {forward}`TauCeti.Probability.tendsto_integral_norm_indicator_Ioc_pow_sub`: the same on the window
+  $`|u| \le T \sqrt{n}`, given a bound $`\|\chi\| \le \eta < 1` on $`\delta \le |v| \le T`.
+* {forward}`TauCeti.Probability.integral_norm_pow_le_sqrt_add`: if instead
+  $`\|\chi(v)\|^2 \le 1 - M v^2` for $`|v| < \delta`, then
+  $`\int_{-T}^{T} \|\chi\|^n \le \sqrt{2\pi / (n M)} + 2 T \eta^n`.
+* {forward}`TauCeti.Probability.inv_two_pi_mul_sqrt_mul_sqrt_eq`: for
+  $`M = 2 / (\pi \varepsilon^2)`, the Gaussian part $`(2\pi)^{-1} \sqrt{n} \sqrt{2\pi / (n M)}` of
+  these bounds is $`\varepsilon / 2`.
+* {forward}`TauCeti.Probability.integrable_pow_comp_div_sqrt`: $`\chi(t / \sqrt{n})^n` is integrable
+  for $`n \ge \nu` when $`\|\chi\| \le 1` and $`\|\chi\|^{\nu}` is integrable.
+* {forward}`TauCeti.Probability.integrable_of_tendsto_pow_comp_div_sqrt`: the pointwise limit $`g`
+  of $`\chi(u / \sqrt{n})^n` is integrable under the Gaussian bound near $`0`.
+* {forward}`TauCeti.Probability.tendsto_integral_norm_pow_sub`:
+  $`\int \|\chi(u / \sqrt{n})^n - g(u)\| \, du \to 0` on the whole line, given in addition a bound
+  $`\|\chi\| \le \eta < 1` on $`\delta \le |v|` and an integrable power $`\|\chi\|^{\nu}`.
+* {forward}`TauCeti.Probability.integral_norm_pow_le_sqrt_add_pow_sub_mul`: the bound of
+  {forward}`TauCeti.Probability.integral_norm_pow_le_sqrt_add` on the whole line,
+  $`\int \|\chi\|^n \le \sqrt{2\pi / (n M)} + 2 \delta \eta^n + \eta^{n - \nu} \int \|\chi\|^{\nu}`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, the proof of Theorem 3.5.3.
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, the proof of Theorem 3.5.3.
 -/
 
 public section
@@ -68,8 +76,8 @@ namespace TauCeti.Probability
 
 variable {χ g : ℝ → ℂ} {δ c η T : ℝ}
 
-/-- On the window `|u| ≤ δ √n`, a bound `‖χ v‖ ≤ exp (-c v²)` for `|v| ≤ δ` gives
-`‖χ (u / √n) ^ n‖ ≤ exp (-c u²)`. -/
+/-- On the window $`|u| \le \delta \sqrt{n}`, a bound $`\|\chi v\| \le \exp (-c v^2)` for
+$`|v| \le \delta` gives $`\|\chi (u / \sqrt{n})^n\| \le \exp (-c u^2)`. -/
 private theorem norm_indicator_Icc_pow_le
     (hsmall : ∀ v, |v| ≤ δ → ‖χ v‖ ≤ Real.exp (-c * v ^ 2)) (n : ℕ) (u : ℝ) :
     ‖(Set.Icc (-(δ * √n)) (δ * √n)).indicator (fun u ↦ χ (u / √n) ^ n) u‖ ≤
@@ -94,15 +102,16 @@ private theorem norm_indicator_Icc_pow_le
         rw [← Real.exp_natCast_mul, div_pow, Real.sq_sqrt (by positivity)]
         field_simp
 
-/-- The pointwise domination of the central-window integrand by `exp (-c u²) + ‖g u‖`. -/
+/-- The pointwise domination of the central-window integrand by $`\exp (-c u^2) + \|g u\|`. -/
 private theorem norm_indicator_Icc_pow_sub_le
     (hsmall : ∀ v, |v| ≤ δ → ‖χ v‖ ≤ Real.exp (-c * v ^ 2)) (n : ℕ) (u : ℝ) :
     ‖(Set.Icc (-(δ * √n)) (δ * √n)).indicator (fun u ↦ χ (u / √n) ^ n) u - g u‖ ≤
       Real.exp (-c * u ^ 2) + ‖g u‖ :=
   (norm_sub_le _ _).trans (add_le_add_left (norm_indicator_Icc_pow_le hsmall n u) _)
 
-/-- If `χ` is measurable with `‖χ v‖ ≤ exp (-c v²)` for `|v| ≤ δ`, where `c > 0`, and `g` is
-integrable, then `u ↦ ‖1_{|u| ≤ δ√n} χ(u / √n)ⁿ - g(u)‖` is integrable. -/
+/-- If {lean}`χ` is measurable with $`\|\chi v\| \le \exp (-c v^2)` for $`|v| \le \delta`, where
+$`c > 0`, and {lean}`g` is integrable, then
+$`u \mapsto \|1_{|u| \le \delta\sqrt{n}} \chi(u / \sqrt{n})^n - g(u)\|` is integrable. -/
 theorem integrable_norm_indicator_Icc_pow_sub (hχ : Measurable χ) (hg : Integrable g)
     (hc : 0 < c) (hsmall : ∀ v, |v| ≤ δ → ‖χ v‖ ≤ Real.exp (-c * v ^ 2)) (n : ℕ) :
     Integrable fun u ↦ ‖(Set.Icc (-(δ * √n)) (δ * √n)).indicator
@@ -114,9 +123,10 @@ theorem integrable_norm_indicator_Icc_pow_sub (hχ : Measurable χ) (hg : Integr
       rw [norm_norm]
       exact norm_indicator_Icc_pow_sub_le hsmall n u)
 
-/-- **Dominated convergence on the central window.** Let `χ` be measurable with
-`χ(u / √n)ⁿ → g(u)` pointwise, for an integrable `g`, and `‖χ(v)‖ ≤ exp (-c v²)` for `|v| ≤ δ`,
-where `δ, c > 0`. Then `∫ ‖1_{|u| ≤ δ√n} χ(u / √n)ⁿ - g(u)‖ du → 0`. -/
+/-- *Dominated convergence on the central window.* Let {lean}`χ` be measurable with
+$`\chi(u / \sqrt{n})^n \to g(u)` pointwise, for an integrable {lean}`g`, and
+$`\|\chi(v)\| \le \exp (-c v^2)` for $`|v| \le \delta`, where $`\delta, c > 0`. Then
+$`\int \|1_{|u| \le \delta\sqrt{n}}\, \chi(u / \sqrt{n})^n - g(u)\| \, du \to 0`. -/
 theorem tendsto_integral_norm_indicator_Icc_pow_sub (hχ : Measurable χ)
     (hg : Integrable g) (hlim : ∀ u, Tendsto (fun n : ℕ ↦ χ (u / √n) ^ n) atTop (𝓝 (g u)))
     (hδ : 0 < δ) (hc : 0 < c) (hsmall : ∀ v, |v| ≤ δ → ‖χ v‖ ≤ Real.exp (-c * v ^ 2)) :
@@ -140,7 +150,8 @@ theorem tendsto_integral_norm_indicator_Icc_pow_sub (hχ : Measurable χ)
     refine h.congr' ((hlarge.eventually_ge_atTop |u|).mono fun n hn ↦ ?_)
     simp only [Set.indicator_of_mem (show u ∈ Set.Icc _ _ from abs_le.1 hn)]
 
-/-- The pointwise comparison between the windows `|u| ≤ T √n` and `|u| ≤ δ √n`. -/
+/-- The pointwise comparison between the windows $`|u| \le T \sqrt{n}` and
+$`|u| \le \delta \sqrt{n}`. -/
 private theorem norm_indicator_Ioc_pow_sub_le (hδT : δ < T)
     (hη₀ : 0 ≤ η) (hfar : ∀ v, δ ≤ |v| → |v| ≤ T → ‖χ v‖ ≤ η) {n : ℕ} (hn : n ≠ 0) (u : ℝ) :
     ‖(Set.Ioc (-(T * √n)) (T * √n)).indicator (fun u ↦ χ (u / √n) ^ n) u - g u‖ ≤
@@ -169,10 +180,11 @@ private theorem norm_indicator_Ioc_pow_sub_le (hδT : δ < T)
     rw [Set.indicator_of_notMem hT, Set.indicator_of_notMem hS, Set.indicator_of_notMem hT,
       add_zero]
 
-/-- **Dominated convergence on a lattice window.** Let `χ` be measurable with
-`χ(u / √n)ⁿ → g(u)` pointwise, for an integrable `g`, with `‖χ(v)‖ ≤ exp (-c v²)` for `|v| ≤ δ`,
-and `‖χ(v)‖ ≤ η < 1` for `δ ≤ |v| ≤ T`, where `0 < δ < T` and `c > 0`. Then
-`∫ ‖1_{|u| ≤ T√n} χ(u / √n)ⁿ - g(u)‖ du → 0`. -/
+/-- *Dominated convergence on a lattice window.* Let {lean}`χ` be measurable with
+$`\chi(u / \sqrt{n})^n \to g(u)` pointwise, for an integrable {lean}`g`, with
+$`\|\chi(v)\| \le \exp (-c v^2)` for $`|v| \le \delta`, and $`\|\chi(v)\| \le \eta < 1` for
+$`\delta \le |v| \le T`, where $`0 < \delta < T` and $`c > 0`. Then
+$`\int \|1_{|u| \le T\sqrt{n}}\, \chi(u / \sqrt{n})^n - g(u)\| \, du \to 0`. -/
 theorem tendsto_integral_norm_indicator_Ioc_pow_sub (hχ : Measurable χ)
     (hg : Integrable g) (hlim : ∀ u, Tendsto (fun n : ℕ ↦ χ (u / √n) ^ n) atTop (𝓝 (g u)))
     (hδ : 0 < δ) (hδT : δ < T) (hc : 0 < c)
@@ -203,9 +215,10 @@ theorem tendsto_integral_norm_indicator_Ioc_pow_sub (hχ : Measurable χ)
           smul_eq_mul]
         ring
 
-/-- **The bound behind the local limit theorem with an infinite second moment.** Let `χ` be
-measurable, with `‖χ v‖ ^ 2 ≤ 1 - M v²` for `|v| < δ` and `‖χ v‖ ≤ η` for `δ ≤ |v| ≤ T`, where
-`M > 0` and `η ≥ 0`. Then for `n ≥ 1`, `∫_{-T}^{T} ‖χ v‖ⁿ dv ≤ √(2π / (n M)) + 2 T ηⁿ`. -/
+/-- *The bound behind the local limit theorem with an infinite second moment.* Let {lean}`χ` be
+measurable, with $`\|\chi v\|^2 \le 1 - M v^2` for $`|v| < \delta` and $`\|\chi v\| \le \eta` for
+$`\delta \le |v| \le T`, where $`M > 0` and $`\eta \ge 0`. Then for $`n \ge 1`,
+$`\int_{-T}^{T} \|\chi v\|^n \, dv \le \sqrt{2\pi / (n M)} + 2 T \eta^n`. -/
 theorem integral_norm_pow_le_sqrt_add {M : ℝ} (hχ : Measurable χ) (hM : 0 < M) (hT : 0 ≤ T)
     (hη : 0 ≤ η) (hsmall : ∀ v, |v| < δ → M * v ^ 2 ≤ 1 - ‖χ v‖ ^ 2)
     (hfar : ∀ v, δ ≤ |v| → |v| ≤ T → ‖χ v‖ ≤ η) {n : ℕ} (hn : n ≠ 0) :
@@ -247,8 +260,8 @@ theorem integral_norm_pow_le_sqrt_add {M : ℝ} (hχ : Measurable χ) (hM : 0 < 
         exact setIntegral_le_integral (integrable_exp_neg_mul_sq hb)
           (ae_of_all _ fun _ ↦ (Real.exp_pos _).le)
 
-/-- The Gaussian part of the bound with an infinite second moment: for `M = 2 / (π ε²)`,
-`(2π)⁻¹ √n √(2π / (n M)) = ε / 2`. -/
+/-- The Gaussian part of the bound with an infinite second moment: for
+$`M = 2 / (\pi \varepsilon^2)`, $`(2\pi)^{-1} \sqrt{n} \sqrt{2\pi / (n M)} = \varepsilon / 2`. -/
 theorem inv_two_pi_mul_sqrt_mul_sqrt_eq {ε : ℝ} (hε : 0 < ε) {n : ℕ} (hn : n ≠ 0) :
     (2 * Real.pi)⁻¹ * (√(n : ℝ) * √(2 * Real.pi / (n * (2 / (Real.pi * ε ^ 2))))) = ε / 2 := by
   have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hn
@@ -260,8 +273,8 @@ theorem inv_two_pi_mul_sqrt_mul_sqrt_eq {ε : ℝ} (hε : 0 < ε) {n : ℕ} (hn 
 
 /-! ### Estimates on the whole line -/
 
-/-- For `ν ≤ n`, the powers `χ(t / √n)ⁿ` are integrable when `‖χ‖ ≤ 1` and `‖χ‖^ν` is
-integrable. -/
+/-- For $`\nu \le n`, the powers $`\chi(t / \sqrt{n})^n` are integrable when $`\|\chi\| \le 1` and
+$`\|\chi\|^{\nu}` is integrable. -/
 theorem integrable_pow_comp_div_sqrt (hχ : Measurable χ) (hχ1 : ∀ v, ‖χ v‖ ≤ 1) {ν n : ℕ}
     (hν : Integrable fun v ↦ ‖χ v‖ ^ ν) (hνn : ν ≤ n) :
     Integrable fun t ↦ χ (t / √(n : ℝ)) ^ n := by
@@ -274,13 +287,14 @@ theorem integrable_pow_comp_div_sqrt (hχ : Measurable χ) (hχ1 : ∀ v, ‖χ 
   rw [norm_pow]
   exact pow_le_pow_of_le_one (norm_nonneg _) (hχ1 _) hνn
 
-/-- Outside a window, `‖z‖ ≤ η` gives `‖z‖ⁿ ≤ η^(n - ν) ‖z‖^ν` for `ν ≤ n`. -/
+/-- Outside a window, $`\|z\| \le \eta` gives $`\|z\|^n \le \eta^{n - \nu} \|z\|^{\nu}` for
+$`\nu \le n`. -/
 private theorem norm_pow_le_pow_sub_mul {z : ℂ} (hz : ‖z‖ ≤ η) {ν n : ℕ} (hνn : ν ≤ n) :
     ‖z‖ ^ n ≤ η ^ (n - ν) * ‖z‖ ^ ν := by
   calc ‖z‖ ^ n = ‖z‖ ^ (n - ν) * ‖z‖ ^ ν := by rw [← pow_add, Nat.sub_add_cancel hνn]
     _ ≤ η ^ (n - ν) * ‖z‖ ^ ν := by gcongr
 
-/-- The pointwise comparison between the whole line and the window `|u| ≤ δ √n`. -/
+/-- The pointwise comparison between the whole line and the window $`|u| \le \delta \sqrt{n}`. -/
 private theorem norm_pow_sub_le_indicator (hη : 0 ≤ η) (hfar : ∀ v, δ ≤ |v| → ‖χ v‖ ≤ η)
     {ν n : ℕ} (hνn : ν ≤ n) (hsn : 0 < √(n : ℝ)) (u : ℝ) :
     ‖χ (u / √n) ^ n - g u‖ ≤
@@ -299,8 +313,9 @@ private theorem norm_pow_sub_le_indicator (hη : 0 ≤ η) (hfar : ∀ v, δ ≤
         rw [norm_pow]
         exact add_le_add_left (norm_pow_le_pow_sub_mul (hfar _ hv) hνn) _
 
-/-- If `χ` is measurable with `‖χ(v)‖ ≤ exp (-c v²)` for `|v| ≤ δ`, where `δ, c > 0`, and
-`χ(u / √n)ⁿ → g(u)` pointwise, then `‖g(u)‖ ≤ exp (-c u²)`, so `g` is integrable. -/
+/-- If {lean}`χ` is measurable with $`\|\chi(v)\| \le \exp (-c v^2)` for $`|v| \le \delta`, where
+$`\delta, c > 0`, and $`\chi(u / \sqrt{n})^n \to g(u)` pointwise, then
+$`\|g(u)\| \le \exp (-c u^2)`, so {lean}`g` is integrable. -/
 theorem integrable_of_tendsto_pow_comp_div_sqrt (hχ : Measurable χ)
     (hlim : ∀ u, Tendsto (fun n : ℕ ↦ χ (u / √n) ^ n) atTop (𝓝 (g u))) (hδ : 0 < δ)
     (hc : 0 < c) (hsmall : ∀ v, |v| ≤ δ → ‖χ v‖ ≤ Real.exp (-c * v ^ 2)) : Integrable g := by
@@ -315,7 +330,7 @@ theorem integrable_of_tendsto_pow_comp_div_sqrt (hχ : Measurable χ)
   have h := norm_indicator_Icc_pow_le hsmall n u
   rwa [Set.indicator_of_mem (abs_le.1 hn)] at h
 
-/-- The case `δ > 0` and `g` integrable of `tendsto_integral_norm_pow_sub`. -/
+/-- The case $`\delta > 0` and {lean}`g` integrable of {forward}`tendsto_integral_norm_pow_sub`. -/
 private theorem tendsto_integral_norm_pow_sub_of_pos {ν : ℕ} (hχ : Measurable χ)
     (hν : Integrable fun v ↦ ‖χ v‖ ^ ν) (hg : Integrable g)
     (hlim : ∀ u, Tendsto (fun n : ℕ ↦ χ (u / √n) ^ n) atTop (𝓝 (g u))) (hδ : 0 < δ)
@@ -352,10 +367,10 @@ private theorem tendsto_integral_norm_pow_sub_of_pos {ν : ℕ} (hχ : Measurabl
           pow_sub₀ _ hη₀.ne' hνn]
         ring
 
-/-- **Dominated convergence on the whole line.** Let `χ` be measurable with
-`χ(u / √n)ⁿ → g(u)` pointwise, `‖χ(v)‖ ≤ exp (-c v²)` for `|v| ≤ δ`, where `c > 0`, and
-`‖χ(v)‖ ≤ η < 1` for `δ ≤ |v|`, and let `‖χ‖^ν` be integrable for some `ν`. Then
-`∫ ‖χ(u / √n)ⁿ - g(u)‖ du → 0`. -/
+/-- *Dominated convergence on the whole line.* Let {lean}`χ` be measurable with
+$`\chi(u / \sqrt{n})^n \to g(u)` pointwise, $`\|\chi(v)\| \le \exp (-c v^2)` for $`|v| \le \delta`,
+where $`c > 0`, and $`\|\chi(v)\| \le \eta < 1` for $`\delta \le |v|`, and let $`\|\chi\|^{\nu}` be
+integrable for some {lean}`ν`. Then $`\int \|\chi(u / \sqrt{n})^n - g(u)\| \, du \to 0`. -/
 theorem tendsto_integral_norm_pow_sub {ν : ℕ} (hχ : Measurable χ)
     (hν : Integrable fun v ↦ ‖χ v‖ ^ ν)
     (hlim : ∀ u, Tendsto (fun n : ℕ ↦ χ (u / √n) ^ n) atTop (𝓝 (g u))) (hc : 0 < c)
@@ -381,10 +396,11 @@ theorem tendsto_integral_norm_pow_sub {ν : ℕ} (hχ : Measurable χ)
     (integrable_of_tendsto_pow_comp_div_sqrt hχ hlim one_pos hc' hsmall') hlim one_pos hc'
     hsmall' hm1 fun v _ ↦ hle v
 
-/-- **The bound with an infinite second moment.** Let `χ` be measurable with
-`‖χ v‖² ≤ 1 - M v²` for `|v| < δ`, `‖χ v‖ ≤ η` for `δ ≤ |v|`, and `‖χ‖^ν` integrable. Then for
-`ν ≤ n`,
-`∫ ‖χ‖ⁿ ≤ √(2π / (n M)) + 2 δ ηⁿ + η^(n - ν) ∫ ‖χ‖^ν`. -/
+/-- *The bound with an infinite second moment.* Let {lean}`χ` be measurable with
+$`\|\chi v\|^2 \le 1 - M v^2` for $`|v| < \delta`, $`\|\chi v\| \le \eta` for $`\delta \le |v|`, and
+$`\|\chi\|^{\nu}` integrable. Then for $`\nu \le n`,
+$`\int \|\chi\|^n \le \sqrt{2\pi / (n M)} + 2 \delta \eta^n + \eta^{n - \nu} \int \|\chi\|^{\nu}`.
+-/
 theorem integral_norm_pow_le_sqrt_add_pow_sub_mul {M : ℝ} {ν n : ℕ} (hχ : Measurable χ)
     (hM : 0 < M) (hδ : 0 ≤ δ)
     (hsmall : ∀ v, |v| < δ → M * v ^ 2 ≤ 1 - ‖χ v‖ ^ 2) (hfar : ∀ v, δ ≤ |v| → ‖χ v‖ ≤ η)

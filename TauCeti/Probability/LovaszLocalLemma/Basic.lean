@@ -8,48 +8,54 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lopsided Lovász local lemma
 
-Let `A : ι → Set Ω` be finitely many measurable events in a probability space, let
-`Γ : ι → Finset ι` assign to every index a set of neighbours, and let `x : ι → ℝ` be weights
-with `x i ≤ 1`. The *lopsided local lemma* says that if, for every `i` and every finite set `S`
-of indices avoiding `i` and `Γ i`,
+Let {forward_lean (ns := TauCeti.Probability)}`A : ι → Set Ω` be finitely many measurable events in
+a probability space, let {forward_lean (ns := TauCeti.Probability)}`Γ : ι → Finset ι` assign to
+every index a set of neighbours, and let $`x : \iota \to \mathbb{R}` be weights with $`x i \le 1`.
+The _lopsided local lemma_ says that if, for every $`i` and every finite set $`S` of indices
+avoiding $`i` and $`\Gamma i`,
 
-  `μ.real (A i ∩ ⋂ j ∈ S, (A j)ᶜ) ≤ x i * (∏ j ∈ Γ i, (1 - x j)) * μ.real (⋂ j ∈ S, (A j)ᶜ)`,
+  $`\mu(A(i) \cap \bigcap_{j \in S} A(j)^c) \le x(i) \cdot \left(\prod_{j \in \Gamma(i)} (1 - x(j))\right) \cdot \mu(\bigcap_{j \in S} A(j)^c)`,
 
-then the probability that no event occurs is at least `∏ i, (1 - x i)`. This is the form of the
-local lemma due to Erdős and Spencer. Its symmetric form, with a constant bound `p` in place of
-`x i * ∏ j ∈ Γ i, (1 - x j)`, is proved here too; the general and symmetric local lemmas for events
-with a dependency digraph follow from these in
-`TauCeti.Probability.LovaszLocalLemma.DependencyDigraph`.
+then the probability that no event occurs is at least $`\prod_i (1 - x(i))`. This is the form of the
+local lemma due to Erdős and Spencer. Its symmetric form, with a constant bound $`p` in place of
+$`x(i) \cdot \prod_{j \in \Gamma(i)} (1 - x(j))`, is proved here too; the general and symmetric
+local lemmas for events with a dependency digraph follow from these in
+{module -checked}`TauCeti.Probability.LovaszLocalLemma.DependencyDigraph`.
 
-The hypothesis is stated multiplicatively, without conditional probabilities, and the proof
-never divides by a probability, so no positivity of the intersections `⋂ j ∈ S, (A j)ᶜ` has to
+The hypothesis is stated multiplicatively, without conditional probabilities, and the proof never
+divides by a probability, so no positivity of the intersections $`\bigcap j \in S, (A j)^c` has to
 be established along the way.
 
 ## Main results
 
-* `TauCeti.Probability.prod_one_sub_le_measureReal_iInter_compl_of_lopsided`: the lopsided
-  local lemma, with the lower bound `∏ i, (1 - x i)`.
-* `TauCeti.Probability.measure_iInter_compl_pos`: the symmetric local lemma in lopsided form; if
-  every `Γ i` has at most `d` elements and the bound `x i * ∏ j ∈ Γ i, (1 - x j)` is replaced by a
-  constant `p` with `e · p · (d + 1) ≤ 1`, the probability that no event occurs is positive.
+* {forward}`TauCeti.Probability.prod_one_sub_le_measureReal_iInter_compl_of_lopsided`: the lopsided
+  local lemma, with the lower bound $`\prod_i (1 - x(i))`.
+* {forward}`TauCeti.Probability.measure_iInter_compl_pos`: the symmetric local lemma in lopsided
+  form; if every $`\Gamma i` has at most $`d` elements and the bound
+  $`x(i) \cdot \prod_{j \in \Gamma(i)} (1 - x(j))` is replaced by a constant $`p` with
+  $`e \cdot p \cdot (d + 1) \le 1`, the probability that no event occurs is positive.
 
 ## Implementation notes
 
-The weights are only assumed to satisfy `x i ≤ 1`. If some `x i = 1` the bound is `0`; if all
-weights are below `1`, the case `S = ∅` of the hypothesis forces them to be nonnegative. For
-weights in `[0, 1]` one proves, by strong induction on `S`, the conditional bound
-`μ.real (A i ∩ ⋂ j ∈ S, (A j)ᶜ) ≤ x i * μ.real (⋂ j ∈ S, (A j)ᶜ)` for `i ∉ S`, splitting `S` into
-its part inside `Γ i` and its part outside `Γ i`; the conclusion then follows by the chain rule.
+The weights are only assumed to satisfy $`x i \le 1`. If some $`x(i) = 1` the bound is $`0`; if all
+weights are below $`1`, the case $`S = \emptyset` of the hypothesis forces them to be nonnegative.
+For weights in $`[0, 1]` one proves, by strong induction on $`S`, the conditional bound
+$`\mu(A(i) \cap \bigcap_{j \in S} A(j)^c) \le x(i) \cdot \mu(\bigcap_{j \in S} A(j)^c)` for
+$`i \notin S`, splitting $`S` into its part inside $`\Gamma i` and its part outside $`\Gamma i`; the
+conclusion then follows by the chain rule.
 
 ## References
 
-* Yufei Zhao, *Probabilistic Methods in Combinatorics*, MIT 18.226 lecture notes (2022),
+* Yufei Zhao, _Probabilistic Methods in Combinatorics_, MIT 18.226 lecture notes (2022),
   Theorem 6.1.9 and its proof, Remark 6.1.11, and Theorem 6.5.1.
-* P. Erdős and J. Spencer, *Lopsided Lovász local lemma and Latin transversals*, Discrete Appl.
+* P. Erdős and J. Spencer, _Lopsided Lovász local lemma and Latin transversals_, Discrete Appl.
   Math. 30 (1991).
 -/
 
@@ -61,8 +67,8 @@ namespace TauCeti.Probability
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {A : ι → Set Ω}
 
-/-- One step of the chain rule: avoiding `A i` and all `A j` with `j ∈ S` has the probability of
-avoiding the `A j` minus that of meeting `A i` while avoiding them. -/
+/-- One step of the chain rule: avoiding {lean}`A i` and all $`A(j)` with $`j \in S` has the
+probability of avoiding the $`A(j)` minus that of meeting {lean}`A i` while avoiding them. -/
 private lemma measureReal_biInter_compl_insert [DecidableEq ι] [IsFiniteMeasure μ]
     (hA : MeasurableSet (A i)) (S : Finset ι) :
     μ.real (⋂ j ∈ insert i S, (A j)ᶜ) =
@@ -71,10 +77,11 @@ private lemma measureReal_biInter_compl_insert [DecidableEq ι] [IsFiniteMeasure
   rw [set_biInter_insert, ← Set.sdiff_eq_compl_inter, Set.inter_comm (A i)]
   linarith
 
-/-- The chain rule, relative to a fixed set `W` of avoided events: if every event `A j` with
-`j ∈ U` meets each intersection `⋂ k ∈ W ∪ V, (A k)ᶜ`, `V ⊆ U`, `j ∉ V`, with at most `x j`
-times its probability, then avoiding all `A k` with `k ∈ W ∪ U` has probability at least
-`∏ j ∈ U, (1 - x j)` times that of avoiding the `A k` with `k ∈ W`. -/
+/-- The chain rule, relative to a fixed set {lean}`W` of avoided events: if every event $`A(j)` with
+$`j \in U` meets each intersection $`\bigcap k \in W \cup V, (A k)^c`, $`V \subseteq U`,
+$`j \notin V`, with at most $`x(j)` times its probability, then avoiding all $`A(k)` with
+$`k \in W \cup U` has probability at least {lean}`∏ j ∈ U, (1 - x j)` times that of avoiding the
+$`A(k)` with $`k \in W`. -/
 private lemma prod_mul_le_measureReal_biInter_compl_union [DecidableEq ι] [IsFiniteMeasure μ]
     (hA : ∀ i, MeasurableSet (A i)) {x : ι → ℝ} (W : Finset ι) {U : Finset ι}
     (hx : ∀ j ∈ U, x j ≤ 1)
@@ -90,9 +97,9 @@ private lemma prod_mul_le_measureReal_biInter_compl_union [DecidableEq ι] [IsFi
     rw [prod_insert hj, mul_assoc, union_insert, measureReal_biInter_compl_insert (hA j)]
     nlinarith [hx j (mem_insert_self j U)]
 
-/-- The conditional bound of the lopsided local lemma for weights in `[0, 1]`: under its
-hypothesis, every event `A i` meets each intersection `⋂ j ∈ S, (A j)ᶜ` with `i ∉ S` with at
-most `x i` times the probability of that intersection. -/
+/-- The conditional bound of the lopsided local lemma for weights in $`[0, 1]`: under its
+hypothesis, every event {lean}`A i` meets each intersection {lean}`⋂ j ∈ S, (A j)ᶜ` with
+$`i \notin S` with at most {lean}`x i` times the probability of that intersection. -/
 private lemma measureReal_inter_biInter_compl_le_of_lopsided [IsFiniteMeasure μ]
     (hA : ∀ i, MeasurableSet (A i)) {Γ : ι → Finset ι} {x : ι → ℝ} (hx₀ : ∀ i, 0 ≤ x i)
     (hx₁ : ∀ i, x i ≤ 1)
@@ -129,11 +136,11 @@ private lemma measureReal_inter_biInter_compl_le_of_lopsided [IsFiniteMeasure μ
         gcongr
     _ ≤ x i * μ.real (⋂ j ∈ S, (A j)ᶜ) := mul_le_mul_of_nonneg_left hchain (hx₀ i)
 
-/-- **The lopsided Lovász local lemma** (Erdős–Spencer). Let `A i` be measurable events in a
-probability space, `Γ : ι → Finset ι`, and `x i ≤ 1` weights such that for every `i` and every
-finite set `S` of indices with `i ∉ S` and `S` disjoint from `Γ i`,
-`μ.real (A i ∩ ⋂ j ∈ S, (A j)ᶜ) ≤ x i * (∏ j ∈ Γ i, (1 - x j)) * μ.real (⋂ j ∈ S, (A j)ᶜ)`.
-Then the probability that no `A i` occurs is at least `∏ i, (1 - x i)`. -/
+/-- *The lopsided Lovász local lemma* (Erdős–Spencer). Let $`A(i)` be measurable events in a
+probability space, {lean}`Γ : ι → Finset ι`, and $`x i \le 1` weights such that for every $`i` and
+every finite set $`S` of indices with $`i \notin S` and $`S` disjoint from $`\Gamma i`,
+$`\mu(A(i) \cap \bigcap_{j \in S} A(j)^c) \le x(i) \cdot \left(\prod_{j \in \Gamma(i)} (1 - x(j))\right) \cdot \mu(\bigcap_{j \in S} A(j)^c)`.
+Then the probability that no $`A(i)` occurs is at least {lean}`∏ i, (1 - x i)`. -/
 theorem prod_one_sub_le_measureReal_iInter_compl_of_lopsided [Fintype ι] [IsProbabilityMeasure μ]
     (hA : ∀ i, MeasurableSet (A i)) {Γ : ι → Finset ι} {x : ι → ℝ}
     (hx : ∀ i, x i ≤ 1)
@@ -160,9 +167,9 @@ theorem prod_one_sub_le_measureReal_iInter_compl_of_lopsided [Fintype ι] [IsPro
       measureReal_inter_biInter_compl_le_of_lopsided hA hx₀ hx h _ (by simpa using hjV)
   simpa using hchain
 
-/-- The symmetric local lemma for a constant weight `y ∈ [0, 1)`: if every `Γ i` has at most `d`
-elements and `p ≤ y * (1 - y) ^ d`, the lopsided hypothesis with bound `p` makes the probability
-that no event occurs positive. -/
+/-- The symmetric local lemma for a constant weight $`y \in [0, 1)`: if every $`\Gamma i` has at
+most {lean}`d` elements and $`p \le y \cdot (1 - y)^d`, the lopsided hypothesis with bound {lean}`p`
+makes the probability that no event occurs positive. -/
 private lemma measure_iInter_compl_pos_of_le_mul_pow [Finite ι] [IsProbabilityMeasure μ]
     (hA : ∀ i, MeasurableSet (A i)) {Γ : ι → Finset ι} {p y : ℝ}
     {d : ℕ} (hd : ∀ i, #(Γ i) ≤ d) (hy₀ : 0 ≤ y) (hy₁ : y < 1) (hpy : p ≤ y * (1 - y) ^ d)
@@ -181,10 +188,11 @@ private lemma measure_iInter_compl_pos_of_le_mul_pow [Finite ι] [IsProbabilityM
   rw [measureReal_def] at hpos
   exact (ENNReal.toReal_pos_iff.1 hpos).1
 
-/-- **The symmetric Lovász local lemma**, in lopsided form. If every `Γ i` has at most `d`
-elements, `μ.real (A i ∩ ⋂ j ∈ S, (A j)ᶜ) ≤ p * μ.real (⋂ j ∈ S, (A j)ᶜ)` for every `i` and every
-finite set `S` of indices with `i ∉ S` and `S` disjoint from `Γ i`, and `e · p · (d + 1) ≤ 1`,
-then with positive probability no event `A i` occurs. -/
+/-- *The symmetric Lovász local lemma*, in lopsided form. If every $`\Gamma i` has at most {lean}`d`
+elements, $`\mu(A(i) \cap \bigcap_{j \in S} A(j)^c) \le p \cdot \mu(\bigcap_{j \in S} A(j)^c)` for
+every $`i` and every finite set $`S` of indices with $`i \notin S` and $`S` disjoint from
+$`\Gamma i`, and $`e \cdot p \cdot (d + 1) \le 1`, then with positive probability no event $`A(i)`
+occurs. -/
 theorem measure_iInter_compl_pos [Finite ι] [IsProbabilityMeasure μ]
     (hA : ∀ i, MeasurableSet (A i)) {Γ : ι → Finset ι} {p : ℝ} {d : ℕ}
     (hd : ∀ i, #(Γ i) ≤ d)

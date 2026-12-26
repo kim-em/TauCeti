@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Differences of discrete processes
 
@@ -20,12 +22,12 @@ namespace TauCeti
 
 variable {Ω : Type*}
 
-/-- The `j`-th difference of a sequence of functions: `jumpDiff f 0 = f 0` and
-`jumpDiff f (j + 1) = f (j + 1) - f j`. The initial value is included. -/
+/-- The {lean}`j`-th difference of a sequence of functions: {lean}`jumpDiff f 0 = f 0` and
+{lean}`jumpDiff f (j + 1) = f (j + 1) - f j`. The initial value is included. -/
 def jumpDiff {G : Type*} [AddGroup G] (f : ℕ → Ω → G) (j : ℕ) (ω : Ω) : G :=
   f j ω - if j = 0 then 0 else f (j - 1) ω
 
-/-- Unfolding lemma for `TauCeti.jumpDiff`. -/
+/-- Unfolding lemma for {name}`TauCeti.jumpDiff`. -/
 theorem jumpDiff_def {G : Type*} [AddGroup G] (f : ℕ → Ω → G) (j : ℕ) (ω : Ω) :
     jumpDiff f j ω = f j ω - if j = 0 then 0 else f (j - 1) ω :=
   (rfl)
@@ -36,13 +38,13 @@ theorem jumpDiff_zero {G : Type*} [AddGroup G] (f : ℕ → Ω → G) (ω : Ω) 
     jumpDiff f 0 ω = f 0 ω := by
   simp [jumpDiff]
 
-/-- The difference of index `j + 1` is `f (j + 1) - f j`. -/
+/-- The difference of index $`j + 1` is {lean}`f (j + 1) - f j`. -/
 @[simp]
 theorem jumpDiff_succ {G : Type*} [AddGroup G] (f : ℕ → Ω → G) (j : ℕ) (ω : Ω) :
     jumpDiff f (j + 1) ω = f (j + 1) ω - f j ω := by
   simp [jumpDiff]
 
-/-- The differences of a sequence up to time `n` add up to its value at time `n`. -/
+/-- The differences of a sequence up to time {lean}`n` add up to its value at time {lean}`n`. -/
 theorem sum_jumpDiff {G : Type*} [AddCommGroup G] (f : ℕ → Ω → G) (n : ℕ) (ω : Ω) :
     ∑ j : Fin (n + 1), jumpDiff f j ω = f n ω := by
   rw [Fin.sum_univ_eq_sum_range (fun j ↦ jumpDiff f j ω)]

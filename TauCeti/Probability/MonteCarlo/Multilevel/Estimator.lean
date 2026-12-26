@@ -8,36 +8,42 @@ module
 public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Probability.MonteCarlo.Multilevel.Budget
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multilevel Monte Carlo estimator
 
-For level corrections `D l n` (the `n`-th sample on level `l`) and sample sizes `N l`, the
-multilevel estimator `∑_{l ≤ L} (N l)⁻¹ ∑_{n < N l} D l n` (`TauCeti.multilevelEstimator`) sums
-the sample means of the corrections over the levels `l ≤ L`. If the level-`l` corrections have
-mean `m l - m (l - 1)` (with `m (-1) = 0`) and variance `V l`, all samples are square-integrable
-and pairwise independent, and every level `l ≤ L` has at least one sample, then the estimator has
-mean `m L`, by telescoping, and variance `∑_{l ≤ L} V l / N l`, since pairwise independent
-samples are uncorrelated. By the bias–variance decomposition its mean square error about any `z`
-is `(m L - z)² + ∑_{l ≤ L} V l / N l`, the quantity that the deterministic complexity theorem
-`TauCeti.exists_multilevel_sampleBudget` controls; so the estimator itself reaches mean square
-error `ε²` at the costs of that theorem.
+For level corrections $`D(l, n)` (the $`n`-th sample on level $`l`) and sample sizes $`N(l)`, the
+multilevel estimator $`\sum_{l \le L} (N l)^{-1} \sum_{n < N l} D l n`
+({forward}`TauCeti.multilevelEstimator`) sums the sample means of the corrections over the levels
+$`l \le L`. If the level-$`l` corrections have mean $`m(l) - m(l - 1)` (with $`m(-1) = 0`) and
+variance $`V(l)`, all samples are square-integrable and pairwise independent, and every level
+$`l \le L` has at least one sample, then the estimator has mean $`m(L)`, by telescoping, and
+variance $`\sum_{l \le L} V l / N l`, since pairwise independent samples are uncorrelated. By the
+bias–variance decomposition its mean square error about any $`z` is
+$`(m L - z)^2 + \sum_{l \le L} V l / N l`, the quantity that the deterministic complexity theorem
+{name}`TauCeti.exists_multilevel_sampleBudget` controls; so the estimator itself reaches mean square
+error $`\varepsilon^2` at the costs of that theorem.
 
 ## Main definitions
 
-* `TauCeti.multilevelEstimator D N L`: the multilevel estimator with finest level `L`.
+* {forward_lean}`TauCeti.multilevelEstimator D N L`: the multilevel estimator with finest level
+  $`L`.
 
 ## Main results
 
-* `TauCeti.multilevelEstimator_mean_and_meanSquareError`: the mean `m L` and the mean square
-  error `(m L - z)² + ∑_{l ≤ L} V l / N l` about `z`.
-* `TauCeti.exists_multilevelEstimator`: the multilevel complexity theorem for the estimator.
+* {forward}`TauCeti.multilevelEstimator_mean_and_meanSquareError`: the mean $`m(L)` and the mean
+  square error $`(m L - z)^2 + \sum_{l \le L} V l / N l` about $`z`.
+* {forward}`TauCeti.exists_multilevelEstimator`: the multilevel complexity theorem for the
+  estimator.
 
 ## References
 
-* M. B. Giles, *Multilevel Monte Carlo methods*, Acta Numerica 24 (2015), 259–328: the
+* M. B. Giles, _Multilevel Monte Carlo methods_, Acta Numerica 24 (2015), 259–328: the
   two-level estimator, p. 261; (2.1)–(2.3), p. 264; Theorem 2.1, pp. 264–265.
-* G. J. Lord, C. E. Powell and T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
+* G. J. Lord, C. E. Powell and T. Shardlow, _An Introduction to Computational Stochastic PDEs_,
   Cambridge University Press, 2014, (8.86)–(8.88), pp. 353–354.
 -/
 
@@ -51,25 +57,25 @@ namespace TauCeti
 
 variable {Ω : Type*}
 
-/-- **The multilevel estimator** `∑_{l ≤ L} (N l)⁻¹ ∑_{n < N l} D l n`, where `D l n` is the
-`n`-th sample of the level-`l` correction. A level with `N l = 0` contributes `0`. -/
+/-- *The multilevel estimator* $`\sum_{l \le L} (N l)^{-1} \sum_{n < N l} D l n`, where $`D(l, n)`
+is the $`n`-th sample of the level-$`l` correction. A level with $`N(l) = 0` contributes $`0`. -/
 def multilevelEstimator (D : ℕ → ℕ → Ω → ℝ) (N : ℕ → ℕ) (L : ℕ) (ω : Ω) : ℝ :=
   ∑ l ∈ range (L + 1), (N l : ℝ)⁻¹ * ∑ n ∈ range (N l), D l n ω
 
-/-- The defining formula of `TauCeti.multilevelEstimator`. -/
+/-- The defining formula of {name}`TauCeti.multilevelEstimator`. -/
 theorem multilevelEstimator_def (D : ℕ → ℕ → Ω → ℝ) (N : ℕ → ℕ) (L : ℕ) (ω : Ω) :
     multilevelEstimator D N L ω =
       ∑ l ∈ range (L + 1), (N l : ℝ)⁻¹ * ∑ n ∈ range (N l), D l n ω :=
   (rfl)
 
-/-- With the single level `0`, the multilevel estimator is the sample mean of the level-`0`
+/-- With the single level $`0`, the multilevel estimator is the sample mean of the level-$`0`
 samples. -/
 @[simp]
 theorem multilevelEstimator_zero (D : ℕ → ℕ → Ω → ℝ) (N : ℕ → ℕ) (ω : Ω) :
     multilevelEstimator D N 0 ω = (N 0 : ℝ)⁻¹ * ∑ n ∈ range (N 0), D 0 n ω := by
   rw [multilevelEstimator_def, sum_range_one]
 
-/-- Adding the level `L + 1` adds the sample mean of its corrections. -/
+/-- Adding the level $`L + 1` adds the sample mean of its corrections. -/
 @[simp]
 theorem multilevelEstimator_succ (D : ℕ → ℕ → Ω → ℝ) (N : ℕ → ℕ) (L : ℕ) (ω : Ω) :
     multilevelEstimator D N (L + 1) ω = multilevelEstimator D N L ω +
@@ -78,10 +84,11 @@ theorem multilevelEstimator_succ (D : ℕ → ℕ → Ω → ℝ) (N : ℕ → �
 
 variable [MeasurableSpace Ω]
 
-/-- **Mean and mean square error of the multilevel estimator.** If the level-`l` samples are
-square-integrable, pairwise independent, of mean `m l - m (l - 1)` (with `m (-1) = 0`) and of
-variance `V l`, and every level `l ≤ L` has at least one sample, then the estimator has mean `m L`
-and, for every `z`, mean square error about `z` equal to `(m L - z)² + ∑_{l ≤ L} V l / N l`. -/
+/-- *Mean and mean square error of the multilevel estimator.* If the level-$`l` samples are
+square-integrable, pairwise independent, of mean $`m(l) - m(l - 1)` (with $`m(-1) = 0`) and of
+variance $`V(l)`, and every level $`l \le L` has at least one sample, then the estimator has mean
+{lean}`m L` and, for every {lean}`z`, mean square error about {lean}`z` equal to
+$`(m L - z)^2 + \sum_{l \le L} V l / N l`. -/
 theorem multilevelEstimator_mean_and_meanSquareError (P : Measure Ω) [IsProbabilityMeasure P]
     (D : ℕ → ℕ → Ω → ℝ) (hD : ∀ l n, MemLp (D l n) 2 P)
     (hind : Pairwise fun p q : ℕ × ℕ => D p.1 p.2 ⟂ᵢ[P] D q.1 q.2) (m V : ℕ → ℝ)
@@ -122,13 +129,15 @@ theorem multilevelEstimator_mean_and_meanSquareError (P : Measure Ω) [IsProbabi
   rw [integral_sub_sq_eq_variance_add (hY ▸ memLp_finsetSum S fun x _ ↦ hX x), hvarY, hmeanY,
     add_comm]
 
-/-- **The multilevel complexity theorem for the estimator** (Giles, Theorem 2.1). Under the
-hypotheses of `TauCeti.multilevelEstimator_mean_and_meanSquareError`, with the bias
-`m l - z` decaying like `2^(-α l)`, the level variances like `2^(-β l)` and the level costs
-growing like `2^(γ l)`, where `β, γ > 0` and `α ≥ min β γ / 2`, there is `c₄ > 0` such that for
-every `ε ∈ (0, e⁻¹)` some finest level `L` and sample sizes `N l ≥ 1` make the mean square error
-of the multilevel estimator about `z` less than `ε²` at a cost at most `c₄ ε⁻²` for `γ < β`,
-`c₄ ε⁻² (log ε)²` for `β = γ` and `c₄ ε^(-2 - (γ - β) / α)` for `β < γ`. -/
+/-- *The multilevel complexity theorem for the estimator* (Giles, Theorem 2.1). Under the hypotheses
+of {name}`TauCeti.multilevelEstimator_mean_and_meanSquareError`, with the bias $`m(l) - z` decaying
+like $`2^{-\alpha l}`, the level variances like $`2^{-\beta l}` and the level costs growing like
+$`2^{\gamma l}`, where $`\beta, \gamma > 0` and {lean}`α ≥ min β γ / 2`, there is $`c_4 > 0` such
+that for every $`\varepsilon \in (0, e^{-1})` some finest level $`L` and sample sizes $`N l \ge 1`
+make the mean square error of the multilevel estimator about {lean}`z` less than $`\varepsilon^2` at
+a cost at most $`c_4 \varepsilon^{-2}` for $`\gamma < \beta`,
+$`c_4 \varepsilon^{-2} (\log \varepsilon)^2` for $`\beta = \gamma` and
+$`c_4 \varepsilon^{-2 - (\gamma - \beta) / \alpha}` for $`\beta < \gamma`. -/
 theorem exists_multilevelEstimator (P : Measure Ω) [IsProbabilityMeasure P]
     (D : ℕ → ℕ → Ω → ℝ) (hD : ∀ l n, MemLp (D l n) 2 P)
     (hind : Pairwise fun p q : ℕ × ℕ => D p.1 p.2 ⟂ᵢ[P] D q.1 q.2) (m V C : ℕ → ℝ) (z : ℝ)

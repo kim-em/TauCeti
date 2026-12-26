@@ -14,6 +14,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Gaussian tail bounds after a sphere-net union bound
 
@@ -25,13 +27,13 @@ the cost of finite union bounds in sub-Gaussian matrix concentration.
 ## Provenance
 
 prove2me-import: extracted from the net argument in
-`TauCeti.Probability.Moments.SubGaussian.Matrix`, adapted from Nickrobbins95's accepted
-Prove2Me solution `d2ecdbeb-62c5-49cf-a7d1-91479ac18e8b`:
+{module -checked}`TauCeti.Probability.Moments.SubGaussian.Matrix`, adapted from Nickrobbins95's
+accepted Prove2Me solution d2ecdbeb-62c5-49cf-a7d1-91479ac18e8b:
 https://prove2.me/submissions/d2ecdbeb-62c5-49cf-a7d1-91479ac18e8b
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §4.4.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §4.4.
 -/
 
 public section

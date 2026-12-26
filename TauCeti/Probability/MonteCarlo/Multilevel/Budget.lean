@@ -11,41 +11,50 @@ public import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Algebra.Order.Field.GeomSum
 import TauCeti.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multilevel Monte Carlo complexity theorem
 
-Multilevel Monte Carlo estimates the expectation of a fine-level quantity by a telescoping sum
-of level corrections, each estimated by an independent sample mean of `N l` samples. With level
-biases `bias l`, level variances `V l` and level costs `C l`, the finest level `L` and the sample
-sizes give the mean square error `bias L ^ 2 + ∑_{l ≤ L} V l / N l` at the cost
-`∑_{l ≤ L} N l C l`. Giles' complexity theorem bounds the cost needed to reach mean square error
-`ε²` when the three quantities decay or grow geometrically, with the rates `α`, `β`, `γ`. This file
-proves the deterministic form of that theorem, with level ratio `2`.
+Multilevel Monte Carlo estimates the expectation of a fine-level quantity by a telescoping sum of
+level corrections, each estimated by an independent sample mean of $`N l` samples. With level biases
+$`\operatorname{bias}(l)`, level variances $`V l` and level costs $`C l`, the finest level $`L` and
+the sample sizes give the mean square error $`\operatorname{bias}(L)^2 + \sum_{l \le L} V l / N l`
+at the cost $`\sum_{l \le L} N l C l`. Giles' complexity theorem bounds the cost needed to reach
+mean square error $`\varepsilon^2` when the three quantities decay or grow geometrically, with the
+rates $`\alpha`, $`\beta`, $`\gamma`. This file proves the deterministic form of that theorem, with
+level ratio $`2`.
 
 ## Main results
 
-* `TauCeti.multilevel_cost_ge_and_optimal`: the least cost under a variance budget for positive
-  real sample sizes, by finite-sum Cauchy–Schwarz.
-* `TauCeti.exists_multilevel_sampleSizes`: for `V l ≤ K 2^(-β l)` and `C l ≤ K 2^(γ l)` at the
-  levels `l ≤ L`, some sample sizes `N l ≥ 1` give variance at most `ε² / 4` at cost at most
-  `K ∑ 2^(γ l) + 4 ε⁻² (K ∑ 2^((γ - β) l / 2))²`.
-* `TauCeti.exists_multilevel_sampleSizes_of_bias`: with the finest level chosen from the bias
-  decay, the mean square error is below `ε²`.
-* `TauCeti.exists_multilevel_sampleBudget_of_lt`, `TauCeti.exists_multilevel_sampleBudget_of_eq`,
-  `TauCeti.exists_multilevel_sampleBudget_of_gt`: the cost bounds `ε⁻²`, `ε⁻² (log ε)²` and
-  `ε ^ (-2 - (γ - β) / α)` in the three regimes `γ < β`, `β = γ`, `β < γ`.
-* `TauCeti.exists_multilevel_sampleBudget`: the complexity theorem, all three regimes at once.
-* `TauCeti.exists_multilevel_sampleBudget_of_bias_eq_zero`: if the bias vanishes at some level,
-  the cost is at most `c₄ ε⁻²`, with no hypothesis on the variances and costs.
+* {forward}`TauCeti.multilevel_cost_ge_and_optimal`: the least cost under a variance budget for
+  positive real sample sizes, by finite-sum Cauchy–Schwarz.
+* {forward}`TauCeti.exists_multilevel_sampleSizes`: for $`V l \le K 2^{-\beta l}` and
+  $`C l \le K 2^{\gamma l}` at the levels $`l \le L`, some sample sizes $`N l \ge 1` give variance
+  at most $`\varepsilon^2 / 4` at cost at most
+  $`K \sum 2^{\gamma l} + 4 \varepsilon^{-2} (K \sum 2^{(\gamma - \beta) l / 2})^2`.
+* {forward}`TauCeti.exists_multilevel_sampleSizes_of_bias`: with the finest level chosen from the
+  bias decay, the mean square error is below $`\varepsilon^2`.
+* {forward}`TauCeti.exists_multilevel_sampleBudget_of_lt`,
+  {forward}`TauCeti.exists_multilevel_sampleBudget_of_eq`,
+  {forward}`TauCeti.exists_multilevel_sampleBudget_of_gt`: the cost bounds $`\varepsilon^{-2}`,
+  $`\varepsilon^{-2} (\log \varepsilon)^2` and $`\varepsilon^{-2 - (\gamma - \beta) / \alpha}` in
+  the three regimes $`\gamma < \beta`, $`\beta = \gamma`, $`\beta < \gamma`.
+* {forward}`TauCeti.exists_multilevel_sampleBudget`: the complexity theorem, all three regimes at
+  once.
+* {forward}`TauCeti.exists_multilevel_sampleBudget_of_bias_eq_zero`: if the bias vanishes at some
+  level, the cost is at most $`c_4 \varepsilon^{-2}`, with no hypothesis on the variances and costs.
 
-The structure of the proof (bias cutoff, rounded optimal allocation, geometric sums in each
-regime) follows lean-NASC (https://github.com/bjbraams/lean-NASC), file
-`NASC/MonteCarlo/Multilevel.lean` (`exists_multilevel_sample_budget`).
+The structure of the proof (bias cutoff, rounded optimal allocation, geometric sums in each regime)
+follows lean-NASC (https://github.com/bjbraams/lean-NASC), file
+[NASC/MonteCarlo/Multilevel.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/MonteCarlo/Multilevel.lean)
+(its multilevel sample budget theorem).
 
 ## References
 
-* M. B. Giles, *Multilevel Monte Carlo methods*, Acta Numerica 24 (2015), 259–328, Theorem 2.1.
+* M. B. Giles, _Multilevel Monte Carlo methods_, Acta Numerica 24 (2015), 259–328, Theorem 2.1.
 -/
 
 public section
@@ -56,8 +65,8 @@ open Finset Real
 
 namespace TauCeti
 
-/-- At the level `L = ⌈log x / (α log 2)⌉₊` with `α > 0` and `x > 0`, the factor `2 ^ (-α L)` is
-at most `x⁻¹`. -/
+/-- At the level $`L = \lceil\log x / (\alpha \log 2)\rceil_+` with $`\alpha > 0` and $`x > 0`, the
+factor $`2^{-\alpha L}` is at most $`x^{-1}`. -/
 private theorem two_rpow_neg_mul_natCeil_le {α x : ℝ} (hα : 0 < α) (hx : 0 < x) :
     (2 : ℝ) ^ (-α * ⌈log x / (α * log 2)⌉₊) ≤ x⁻¹ := by
   have hpow : x ≤ (2 : ℝ) ^ (α * ⌈log x / (α * log 2)⌉₊) := by
@@ -68,9 +77,10 @@ private theorem two_rpow_neg_mul_natCeil_le {α x : ℝ} (hα : 0 < α) (hx : 0 
   rw [neg_mul, rpow_neg zero_le_two]
   exact inv_anti₀ hx hpow
 
-/-- At the level `L = ⌈log (2 K / ε) / (α log 2)⌉₊` with `α > 0` and `0 < ε ≤ 2 K`, the geometric
-sum `∑_{l ≤ L} 2 ^ (ρ l)` with `ρ > 0` is at most `2 ^ (2ρ) / (2 ^ ρ - 1) · (2 K) ^ (ρ / α) ·
-ε ^ (-ρ / α)`. -/
+/-- At the level $`L = \lceil\log (2 K / \varepsilon) / (\alpha \log 2)\rceil_+` with $`\alpha > 0`
+and $`0 < \varepsilon \le 2 K`, the geometric sum $`\sum_{l \le L} 2^{\rho l}` with $`\rho > 0` is
+at most
+$`2^{2\rho} / (2^{\rho} - 1) \cdot (2 K)^{\rho / \alpha} \cdot \varepsilon^{-\rho / \alpha}`. -/
 private theorem sum_range_two_rpow_natCeil_le {α ρ K ε : ℝ} (hα : 0 < α) (hρ : 0 < ρ) (hε : 0 < ε)
     (hεK : ε ≤ 2 * K) :
     ∑ l ∈ range (⌈log (2 * K / ε) / (α * log 2)⌉₊ + 1), (2 : ℝ) ^ (ρ * l) ≤
@@ -96,9 +106,11 @@ private theorem sum_range_two_rpow_natCeil_le {α ρ K ε : ℝ} (hα : 0 < α) 
   push_cast
   nlinarith
 
-/-- At the level `L = ⌈log (2 K / ε) / (α log 2)⌉₊` with `α > 0` and `0 < ε ≤ min 1 (2 K)`, the
-first cost term `K ∑_{l ≤ L} 2 ^ (ρ l)` with `ρ > 0` is at most
-`K · 2 ^ (2ρ) / (2 ^ ρ - 1) · (2 K) ^ (ρ / α) · ε ^ q` for every exponent `q ≤ -ρ / α`. -/
+/-- At the level $`L = \lceil\log (2 K / \varepsilon) / (\alpha \log 2)\rceil_+` with $`\alpha > 0`
+and $`0 < \varepsilon \le \min 1 (2 K)`, the first cost term $`K \sum_{l \le L} 2^{\rho l}` with
+$`\rho > 0` is at most
+$`K \cdot 2^{2\rho} / (2^{\rho} - 1) \cdot (2 K)^{\rho / \alpha} \cdot \varepsilon^q` for every
+exponent $`q \le -\rho / \alpha`. -/
 private theorem mul_sum_range_two_rpow_natCeil_le {α ρ q K ε : ℝ} (hα : 0 < α) (hρ : 0 < ρ)
     (hq : q ≤ -(ρ / α)) (hε : 0 < ε) (hε1 : ε ≤ 1) (hεK : ε ≤ 2 * K) :
     K * ∑ l ∈ range (⌈log (2 * K / ε) / (α * log 2)⌉₊ + 1), (2 : ℝ) ^ (ρ * l) ≤
@@ -114,8 +126,9 @@ private theorem mul_sum_range_two_rpow_natCeil_le {α ρ q K ε : ℝ} (hα : 0 
           (rpow_le_rpow_of_exponent_ge hε hε1 hq) hc) hK
     _ = _ := by ring
 
-/-- At the level `L = ⌈log (2 K / ε) / (α log 2)⌉₊` with `α > 0`, `2 K ≥ 1` and `0 < ε ≤ e⁻¹`,
-the number of levels `L + 1` is at most `((log (2 K) + 1) / (α log 2) + 2) |log ε|`. -/
+/-- At the level $`L = \lceil\log (2 K / \varepsilon) / (\alpha \log 2)\rceil_+` with $`\alpha > 0`,
+$`2 K \ge 1` and $`0 < \varepsilon \le e^{-1}`, the number of levels $`L + 1` is at most
+$`((\log (2 K) + 1) / (\alpha \log 2) + 2) |\log \varepsilon|`. -/
 private theorem natCeil_add_one_le_mul_neg_log {α K ε : ℝ} (hα : 0 < α) (hK : 1 ≤ 2 * K)
     (hε : 0 < ε) (hεe : ε ≤ exp (-1)) :
     (⌈log (2 * K / ε) / (α * log 2)⌉₊ : ℝ) + 1 ≤
@@ -135,10 +148,11 @@ private theorem natCeil_add_one_le_mul_neg_log {α K ε : ℝ} (hα : 0 < α) (h
     nlinarith
   linarith [add_mul ((log (2 * K) + 1) / (α * log 2)) 2 (-log ε)]
 
-/-- For a nonempty finite set `s` of levels with positive variances `V` and costs `C`, every
-positive real allocation with variance at most `ε ^ 2` for `ε ≠ 0` costs at least
-`(ε ^ 2)⁻¹ * (∑ l ∈ s, √(V l * C l)) ^ 2`. The allocation proportional to `√(V l / C l)`
-has variance exactly `ε ^ 2` and attains that cost. See Giles (2015), §1.3, (1.1). -/
+/-- For a nonempty finite set {lean}`s` of levels with positive variances {lean}`V` and costs
+{lean}`C`, every positive real allocation with variance at most $`\varepsilon^2` for
+$`\varepsilon \ne 0` costs at least {lean}`(ε ^ 2)⁻¹ * (∑ l ∈ s, √(V l * C l)) ^ 2`. The allocation
+proportional to $`\sqrt{V l / C l}` has variance exactly $`\varepsilon^2` and attains that cost. See
+Giles (2015), §1.3, (1.1). -/
 theorem multilevel_cost_ge_and_optimal {ι : Type*} (V C : ι → ℝ) {s : Finset ι}
     (hs : s.Nonempty) (hV : ∀ l ∈ s, 0 < V l) (hC : ∀ l ∈ s, 0 < C l) {ε : ℝ}
     (hε : ε ≠ 0) :
@@ -189,11 +203,13 @@ theorem multilevel_cost_ge_and_optimal {ι : Type*} (V C : ι → ℝ) {s : Fins
           ring
         _ = (ε ^ 2)⁻¹ * S ^ 2 := by rw [← mul_sum, ← hSdef]; ring
 
-/-- **Multilevel sample sizes.** Let `ε > 0`, let `L` be a finest level, and let the level
-variances and costs satisfy `V l ≤ K 2^(-β l)` and `C l ≤ K 2^(γ l)` for `l ≤ L`, with a constant
-`K` of any sign. Then there are sample sizes `N l ≥ 1` that make the variance
-`∑_{l ≤ L} V l / N l` at most `ε² / 4` at a cost at most `K ∑_{l ≤ L} 2^(γ l) + 4 ε⁻² (K σ)²`,
-where `σ = ∑_{l ≤ L} 2^((γ - β) l / 2)`. -/
+/-- *Multilevel sample sizes.* Let $`\varepsilon > 0`, let {lean}`L` be a finest level, and let the
+level variances and costs satisfy $`V l \le K 2^{-\beta l}` and $`C l \le K 2^{\gamma l}` for
+$`l \le L`, with a constant {lean}`K` of any sign. Then there are sample sizes $`N l \ge 1` that
+make the variance $`\sum_{l \le L} V l / N l` at most $`\varepsilon^2 / 4` at a cost at most
+$`K \sum_{l \le L} 2^{\gamma l} + 4 \varepsilon^{-2} (K \sigma)^2`, where
+$`\sigma = \sum_{l \le L} 2^{(\gamma - \beta) l / 2}`.
+-/
 theorem exists_multilevel_sampleSizes (V C : ℕ → ℝ) {β γ K ε : ℝ} (hε : 0 < ε) (L : ℕ)
     (hV : ∀ l ≤ L, V l ≤ K * (2 : ℝ) ^ (-β * l)) (hC : ∀ l ≤ L, C l ≤ K * (2 : ℝ) ^ (γ * l)) :
     ∃ N : ℕ → ℕ, (∀ l ≤ L, 1 ≤ N l) ∧ ∑ l ∈ range (L + 1), V l / N l ≤ ε ^ 2 / 4 ∧
@@ -246,11 +262,14 @@ theorem exists_multilevel_sampleSizes (V C : ℕ → ℝ) {β γ K ε : ℝ} (h�
           rw [sum_add_distrib, ← mul_sum, ← mul_sum, ← hσdef]
           ring
 
-/-- **Bias cutoff and sample sizes.** Under `|bias l| ≤ K 2^(-α l)`, `V l ≤ K 2^(-β l)` and
-`C l ≤ K 2^(γ l)` with `α > 0` and `K` of any sign, for `ε > 0` the level
-`L = ⌈log (2 K / ε) / (α log 2)⌉₊` and suitable sample sizes `N l ≥ 1` give
-`bias L ^ 2 + ∑_{l ≤ L} V l / N l < ε ^ 2` at a cost at most
-`K ∑_{l ≤ L} 2^(γ l) + 4 ε⁻² (K ∑_{l ≤ L} 2^((γ - β) l / 2))²`. -/
+/-- *Bias cutoff and sample sizes.* Under $`|\operatorname{bias}(l)| \le K 2^{-\alpha l}`,
+$`V l \le K 2^{-\beta l}` and $`C l \le K 2^{\gamma l}` with $`\alpha > 0` and {lean}`K` of any
+sign, for $`\varepsilon > 0` the level
+$`L = \lceil\log (2 K / \varepsilon) / (\alpha \log 2)\rceil_+` and suitable sample sizes
+$`N l \ge 1` give $`\operatorname{bias}(L)^2 + \sum_{l \le L} V l / N l < \varepsilon^2` at a cost
+at most
+$`K \sum_{l \le L} 2^{\gamma l} + 4 \varepsilon^{-2} (K \sum_{l \le L} 2^{(\gamma - \beta) l / 2})^2`.
+-/
 theorem exists_multilevel_sampleSizes_of_bias (bias V C : ℕ → ℝ) {α β γ K ε : ℝ} (hα : 0 < α)
     (hε : 0 < ε) (hbias : ∀ l : ℕ, |bias l| ≤ K * (2 : ℝ) ^ (-α * l))
     (hV : ∀ l : ℕ, V l ≤ K * (2 : ℝ) ^ (-β * l)) (hC : ∀ l : ℕ, C l ≤ K * (2 : ℝ) ^ (γ * l)) :
@@ -275,10 +294,10 @@ theorem exists_multilevel_sampleSizes_of_bias (bias V C : ℕ → ℝ) {α β γ
   have : bias L ^ 2 ≤ (ε / 2) ^ 2 := sq_le_sq' (abs_le.mp hbL).1 (abs_le.mp hbL).2
   nlinarith
 
-/-- **Bias cutoff and sample sizes, with an enlarged constant.** If the bias, the level variances
-and the level costs are bounded with a constant `K`, then the conclusion of
-`exists_multilevel_sampleSizes_of_bias` holds for every constant `K' ≥ K`, with the level
-`L = ⌈log (2 K' / ε) / (α log 2)⌉₊`. -/
+/-- *Bias cutoff and sample sizes, with an enlarged constant.* If the bias, the level variances
+and the level costs are bounded with a constant {lean}`K`, then the conclusion of
+{name}`exists_multilevel_sampleSizes_of_bias` holds for every constant $`K' \ge K`, with the level
+$`L = \lceil\log (2 K' / \varepsilon) / (\alpha \log 2)\rceil_+`. -/
 private theorem exists_multilevel_sampleSizes_of_bias_of_le (bias V C : ℕ → ℝ) {α β γ K K' ε : ℝ}
     (hKK' : K ≤ K') (hα : 0 < α) (hε : 0 < ε)
     (hbias : ∀ l : ℕ, |bias l| ≤ K * (2 : ℝ) ^ (-α * l))
@@ -295,10 +314,13 @@ private theorem exists_multilevel_sampleSizes_of_bias_of_le (bias V C : ℕ → 
   exact exists_multilevel_sampleSizes_of_bias bias V C hα hε (fun l => (hbias l).trans (hle l _))
     (fun l => (hV l).trans (hle l _)) (fun l => (hC l).trans (hle l _))
 
-/-- **The multilevel complexity theorem, case `γ < β`.** Under `|bias l| ≤ K 2^(-α l)`,
-`V l ≤ K 2^(-β l)` and `C l ≤ K 2^(γ l)` with `0 < γ < β`, `γ ≤ 2 α` and `K` of any sign, there is
-`c₄ > 0` such that for every `ε ∈ (0, 1]` some level `L` and sample sizes `N l ≥ 1` give mean
-square error `bias L ^ 2 + ∑_{l ≤ L} V l / N l < ε ^ 2` at a cost at most `c₄ ε⁻²`. -/
+/-- *The multilevel complexity theorem, case $`\gamma < \beta`.* Under
+$`|\operatorname{bias}(l)| \le K 2^{-\alpha l}`, $`V l \le K 2^{-\beta l}` and
+$`C l \le K 2^{\gamma l}` with $`0 < \gamma < \beta`, $`\gamma \le 2 \alpha` and {lean}`K` of any
+sign, there is $`c_4 > 0` such that for every $`\varepsilon \in (0, 1]` some level $`L` and sample
+sizes $`N l \ge 1` give mean square error
+$`\operatorname{bias}(L)^2 + \sum_{l \le L} V l / N l < \varepsilon^2` at a cost at most
+$`c_4 \varepsilon^{-2}`. -/
 theorem exists_multilevel_sampleBudget_of_lt (bias V C : ℕ → ℝ) {α β γ K : ℝ}
     (hγ : 0 < γ) (hγα : γ ≤ 2 * α) (hlt : γ < β)
     (hbias : ∀ l : ℕ, |bias l| ≤ K * (2 : ℝ) ^ (-α * l))
@@ -338,10 +360,13 @@ theorem exists_multilevel_sampleBudget_of_lt (bias V C : ℕ → ℝ) {α β γ 
           ((1 - (2 : ℝ) ^ ((γ - β) / 2))⁻¹) ^ 2) := by gcongr
       _ = cB * (ε ^ 2)⁻¹ := by ring
 
-/-- **The multilevel complexity theorem, case `β = γ`.** Under `|bias l| ≤ K 2^(-α l)`,
-`V l ≤ K 2^(-β l)` and `C l ≤ K 2^(β l)` with `0 < β ≤ 2 α` and `K` of any sign, there is
-`c₄ > 0` such that for every `ε ∈ (0, e⁻¹]` some level `L` and sample sizes `N l ≥ 1` give mean
-square error `bias L ^ 2 + ∑_{l ≤ L} V l / N l < ε ^ 2` at a cost at most `c₄ ε⁻² (log ε)²`. -/
+/-- *The multilevel complexity theorem, case $`\beta = \gamma`.* Under
+$`|\operatorname{bias}(l)| \le K 2^{-\alpha l}`, $`V l \le K 2^{-\beta l}` and
+$`C l \le K 2^{\beta l}` with $`0 < \beta \le 2 \alpha` and {lean}`K` of any sign, there is
+$`c_4 > 0` such that for every $`\varepsilon \in (0, e^{-1}]` some level $`L` and sample sizes
+$`N l \ge 1` give mean square error
+$`\operatorname{bias}(L)^2 + \sum_{l \le L} V l / N l < \varepsilon^2` at a cost at most
+$`c_4 \varepsilon^{-2} (\log \varepsilon)^2`. -/
 theorem exists_multilevel_sampleBudget_of_eq (bias V C : ℕ → ℝ) {α β K : ℝ}
     (hβ : 0 < β) (hβα : β ≤ 2 * α) (hbias : ∀ l : ℕ, |bias l| ≤ K * (2 : ℝ) ^ (-α * l))
     (hV : ∀ l : ℕ, V l ≤ K * (2 : ℝ) ^ (-β * l)) (hC : ∀ l : ℕ, C l ≤ K * (2 : ℝ) ^ (β * l)) :
@@ -382,11 +407,13 @@ theorem exists_multilevel_sampleBudget_of_eq (bias V C : ℕ → ℝ) {α β K :
           gcongr
       _ = 4 * K' ^ 2 * cL ^ 2 * ((ε ^ 2)⁻¹ * log ε ^ 2) := by ring
 
-/-- **The multilevel complexity theorem, case `β < γ`.** Under `|bias l| ≤ K 2^(-α l)`,
-`V l ≤ K 2^(-β l)` and `C l ≤ K 2^(γ l)` with `0 < β < γ`, `β ≤ 2 α` and `K` of any sign, there is
-`c₄ > 0` such that for every `ε ∈ (0, 1]` some level `L` and sample sizes `N l ≥ 1` give mean
-square error `bias L ^ 2 + ∑_{l ≤ L} V l / N l < ε ^ 2` at a cost at most
-`c₄ ε ^ (-2 - (γ - β) / α)`. -/
+/-- *The multilevel complexity theorem, case $`\beta < \gamma`.* Under
+$`|\operatorname{bias}(l)| \le K 2^{-\alpha l}`, $`V l \le K 2^{-\beta l}` and
+$`C l \le K 2^{\gamma l}` with $`0 < \beta < \gamma`, $`\beta \le 2 \alpha` and {lean}`K` of any
+sign, there is $`c_4 > 0` such that for every $`\varepsilon \in (0, 1]` some level $`L` and sample
+sizes $`N l \ge 1` give mean square error
+$`\operatorname{bias}(L)^2 + \sum_{l \le L} V l / N l < \varepsilon^2` at a cost at most
+$`c_4 \varepsilon^{-2 - (\gamma - \beta) / \alpha}`. -/
 theorem exists_multilevel_sampleBudget_of_gt (bias V C : ℕ → ℝ) {α β γ K : ℝ}
     (hβ : 0 < β) (hβα : β ≤ 2 * α) (hgt : β < γ)
     (hbias : ∀ l : ℕ, |bias l| ≤ K * (2 : ℝ) ^ (-α * l))
@@ -432,14 +459,16 @@ theorem exists_multilevel_sampleBudget_of_gt (bias V C : ℕ → ℝ) {α β γ 
           exact mul_nonneg (by linarith) (sum_nonneg fun _ _ => by positivity)
       _ = 4 * K' ^ 2 * cσ ^ 2 * (ε ^ (-2 : ℝ) * (ε ^ (-((γ - β) / 2 / α))) ^ 2) := by ring
 
-/-- **The multilevel Monte Carlo complexity theorem** (Giles, deterministic form, level ratio
-`2`). Suppose the bias, the level variances and the level costs satisfy
-`|bias l| ≤ c₁ 2^(-α l)`, `V l ≤ c₂ 2^(-β l)` and `C l ≤ c₃ 2^(γ l)`, with `β, γ > 0` and
-`α ≥ min(β, γ) / 2`; the constants `c₁, c₂, c₃` may have any sign. Then there is `c₄ > 0` such
-that for every `ε ∈ (0, e⁻¹)` some finest level `L` and sample sizes `N l ≥ 1` make the mean square
-error `bias L ^ 2 + ∑_{l ≤ L} V l / N l` less than `ε ^ 2` at a cost `∑_{l ≤ L} N l C l` at most
-`c₄ ε⁻²` for `γ < β`, `c₄ ε⁻² (log ε)²` for `β = γ` and `c₄ ε ^ (-2 - (γ - β) / α)` for
-`β < γ`. -/
+/-- *The multilevel Monte Carlo complexity theorem* (Giles, deterministic form, level ratio $`2`).
+Suppose the bias, the level variances and the level costs satisfy
+$`|\operatorname{bias}(l)| \le c_1 2^{-\alpha l}`, $`V l \le c_2 2^{-\beta l}` and
+$`C l \le c_3 2^{\gamma l}`, with $`\beta, \gamma > 0` and $`\alpha \ge \min(\beta, \gamma) / 2`;
+the constants $`c_1, c_2, c_3` may have any sign. Then there is $`c_4 > 0` such that for every
+$`\varepsilon \in (0, e^{-1})` some finest level $`L` and sample sizes $`N l \ge 1` make the mean
+square error $`\operatorname{bias}(L)^2 + \sum_{l \le L} V l / N l` less than $`\varepsilon^2` at a
+cost $`\sum_{l \le L} N l C l` at most $`c_4 \varepsilon^{-2}` for $`\gamma < \beta`,
+$`c_4 \varepsilon^{-2} (\log \varepsilon)^2` for $`\beta = \gamma` and
+$`c_4 \varepsilon^{-2 - (\gamma - \beta) / \alpha}` for $`\beta < \gamma`. -/
 theorem exists_multilevel_sampleBudget (bias V C : ℕ → ℝ) {α β γ c₁ c₂ c₃ : ℝ}
     (hβ : 0 < β) (hγ : 0 < γ) (hαβγ : min β γ / 2 ≤ α)
     (hbias : ∀ l : ℕ, |bias l| ≤ c₁ * (2 : ℝ) ^ (-α * l))
@@ -470,10 +499,11 @@ theorem exists_multilevel_sampleBudget (bias V C : ℕ → ℝ) {α β γ c₁ c
     exact ⟨c₄, hc₄, fun ε hε hεe => by
       simpa only [not_lt.mpr hgt.le, hgt.ne, ↓reduceIte] using h ε hε (hε1 hεe)⟩
 
-/-- **A level without bias.** If the bias vanishes at the level `L`, then for every `ε ∈ (0, 1]`
-some sample sizes `N l ≥ 1` at the levels `l ≤ L` give a mean square error less than `ε ^ 2` at a
-cost at most `c₄ ε⁻²`. Nothing is assumed about the variances `V` and the costs `C`: the constant
-`c₄` depends on their values at the levels `l ≤ L`. -/
+/-- *A level without bias.* If the bias vanishes at the level {lean}`L`, then for every
+$`\varepsilon \in (0, 1]` some sample sizes $`N l \ge 1` at the levels $`l \le L` give a mean square
+error less than $`\varepsilon^2` at a cost at most $`c_4 \varepsilon^{-2}`. Nothing is assumed about
+the variances {lean}`V` and the costs {lean}`C`: the constant $`c_4` depends on their values at the
+levels $`l \le L`. -/
 theorem exists_multilevel_sampleBudget_of_bias_eq_zero (bias V C : ℕ → ℝ) {L : ℕ}
     (hL : bias L = 0) :
     ∃ c₄ > 0, ∀ ε : ℝ, 0 < ε → ε ≤ 1 →

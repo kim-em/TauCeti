@@ -10,29 +10,30 @@ import Mathlib.Probability.Martingale.OptionalSampling
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Process.HittingTime.Basic
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional optional sampling for supermartingales and norms of stopped martingales
 
-`MeasureTheory.Supermartingale.stoppedProcess` shows that stopping a real supermartingale
+{forward}`MeasureTheory.Supermartingale.stoppedProcess` shows that stopping a real supermartingale
 at a stopping time preserves the supermartingale property for a sigma-finite filtration.
-`MeasureTheory.Supermartingale.condExp_stoppedValue_ae_le` compares the conditional
-expectation of a bounded stopped value with the process at a deterministic lower time.
-The bounds on the stopping time need only hold almost surely, and no sigma-finiteness
-assumption is needed.
-`MeasureTheory.IsStoppingTime.integrable_stoppedValue_of_ae_le` gives integrability
-of a stopped value using only integrability up to its almost-sure bound.
-`MeasureTheory.integrable_stoppedValue_hittingBtwn` gives integrability of the value of a
-process at its first entrance into a measurable set between two times, assuming only
-integrability of the process at the times this hitting time can take, not that it is adapted or
-measurable.
-`MeasureTheory.Martingale.setLIntegral_eNorm_stoppedValue_le` shows that, on every set of the
-stopped σ-algebra, the integrated norm of a Banach-valued martingale at a bounded stopping time
+{forward}`MeasureTheory.Supermartingale.condExp_stoppedValue_ae_le` compares the conditional
+expectation of a bounded stopped value with the process at a deterministic lower time. The bounds on
+the stopping time need only hold almost surely, and no sigma-finiteness assumption is needed.
+{forward}`MeasureTheory.IsStoppingTime.integrable_stoppedValue_of_ae_le` gives integrability of a
+stopped value using only integrability up to its almost-sure bound.
+{forward}`MeasureTheory.integrable_stoppedValue_hittingBtwn` gives integrability of the value of a
+process at its first entrance into a measurable set between two times, assuming only integrability
+of the process at the times this hitting time can take, not that it is adapted or measurable.
+{forward}`MeasureTheory.Martingale.setLIntegral_eNorm_stoppedValue_le` shows that, on every set of
+the stopped σ-algebra, the integrated norm of a Banach-valued martingale at a bounded stopping time
 is at most the integrated norm at the bound.
-`MeasureTheory.IsStoppingTime.integral_stoppedValue_eq_of_condExp_ae_eq` shows that the expected
-value of a process at a bounded stopping time depends only on the conditional expectations of its
-values given the filtration at the same time, so a reward that is not adapted can be replaced by
-an adapted one with the same expected value at every bounded stopping time.
+{forward}`MeasureTheory.IsStoppingTime.integral_stoppedValue_eq_of_condExp_ae_eq` shows that the
+expected value of a process at a bounded stopping time depends only on the conditional expectations
+of its values given the filtration at the same time, so a reward that is not adapted can be replaced
+by an adapted one with the same expected value at every bounded stopping time.
 -/
 
 public section
@@ -44,8 +45,8 @@ namespace MeasureTheory
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {ℱ : Filtration ℕ m} {V : ℕ → Ω → ℝ} {τ : Ω → WithTop ℕ} {n N : ℕ}
 
-/-- For a sigma-finite filtration, stopping a real supermartingale `V` at a stopping time `τ`
-preserves the supermartingale property. -/
+/-- For a sigma-finite filtration, stopping a real supermartingale {lean}`V` at a stopping time
+{lean}`τ` preserves the supermartingale property. -/
 protected theorem Supermartingale.stoppedProcess [SigmaFiniteFiltration μ ℱ]
     (hV : Supermartingale V ℱ μ) (hτ : IsStoppingTime ℱ τ) :
     Supermartingale (stoppedProcess V τ) ℱ μ := by
@@ -53,11 +54,11 @@ protected theorem Supermartingale.stoppedProcess [SigmaFiniteFiltration μ ℱ]
     stoppedProcess_comp (τ := τ) (u := V) Neg.neg
   simpa only [hneg, neg_neg] using (hV.neg.stoppedProcess hτ).neg
 
-/-- If a stopping time `τ` lies almost surely between deterministic times `n` and `N`,
-then the conditional expected stopped value of a supermartingale `V` given `ℱ n`
-is almost surely at most `V n`.
+/-- If a stopping time {lean}`τ` lies almost surely between deterministic times {lean}`n` and
+{lean}`N`, then the conditional expected stopped value of a supermartingale {lean}`V` given
+{lean}`ℱ n` is almost surely at most {lean}`V n`.
 
-See Bingham, *M3A22 Mathematical Finance*, Lecture 13, §6, Proposition (ii),
+See Bingham, _M3A22 Mathematical Finance_, Lecture 13, §6, Proposition (ii),
 for the stopped-supermartingale property on a finite sample space. -/
 theorem Supermartingale.condExp_stoppedValue_ae_le (hV : Supermartingale V ℱ μ)
     (hτ : IsStoppingTime ℱ τ) (hn : ∀ᵐ ω ∂μ, (n : WithTop ℕ) ≤ τ ω)
@@ -88,8 +89,8 @@ theorem Supermartingale.condExp_stoppedValue_ae_le (hV : Supermartingale V ℱ �
       hEq ▸ hVal ▸ hω
   · simpa only [condExp_of_not_sigmaFinite (ℱ.le n) hfin] using hV.condExp_ae_le (le_refl n)
 
-/-- The value at a stopping time `τ` almost surely bounded by `N` is integrable if
-the process `u` is integrable at every time up to `N`. -/
+/-- The value at a stopping time {lean}`τ` almost surely bounded by {lean}`N` is integrable if
+the process {lean}`u` is integrable at every time up to {lean}`N`. -/
 theorem IsStoppingTime.integrable_stoppedValue_of_ae_le {E : Type*} [NormedAddCommGroup E]
     {u : ℕ → Ω → E} (hτ : IsStoppingTime ℱ τ) (hint : ∀ k ≤ N, Integrable (u k) μ)
     (hN : ∀ᵐ ω ∂μ, τ ω ≤ (N : WithTop ℕ)) : Integrable (stoppedValue u τ) μ := by
@@ -100,10 +101,11 @@ theorem IsStoppingTime.integrable_stoppedValue_of_ae_le {E : Type*} [NormedAddCo
   rw [stoppedProcess_eq_of_ge (i := N) hω, stoppedValue]
   exact congrArg (fun k ↦ u k ω) (min_eq_left (WithTop.untopA_le hω))
 
-/-- The value of a process `u` at the first time in `[n, N]` at which it enters a measurable set,
-or at time `N` if there is none, is integrable as soon as `u k` is integrable at every time `k`
-between `min n N` and `N`, the only times this hitting time can take. No measurability of `u` is
-assumed beyond the almost everywhere strong measurability that integrability gives. -/
+/-- The value of a process {lean}`u` at the first time in $`[n, N]` at which it enters a measurable
+set, or at time {lean}`N` if there is none, is integrable as soon as $`u(k)` is integrable at every
+time $`k` between {lean}`min n N` and {lean}`N`, the only times this hitting time can take. No
+measurability of {lean}`u` is assumed beyond the almost everywhere strong measurability that
+integrability gives. -/
 theorem integrable_stoppedValue_hittingBtwn {E : Type*} [NormedAddCommGroup E]
     [MeasurableSpace E] [BorelSpace E] {u : ℕ → Ω → E}
     (hint : ∀ k, min n N ≤ k → k ≤ N → Integrable (u k) μ) {s : Set E} (hs : MeasurableSet s) :
@@ -144,8 +146,8 @@ theorem integrable_stoppedValue_hittingBtwn {E : Type*} [NormedAddCommGroup E]
   · exact (min_le_left n N).trans (Function.start_le_hittingBtwn hnN)
   · exact (Function.hittingBtwn_of_le hNn).symm ▸ min_le_right n N
 
-/-- On a set `s` of the σ-algebra of a stopping time `τ` bounded by `n`, the integrated norm of a
-martingale at `τ` is at most its integrated norm at time `n`. -/
+/-- On a set {lean}`s` of the σ-algebra of a stopping time {lean}`τ` bounded by {lean}`n`, the
+integrated norm of a martingale at {lean}`τ` is at most its integrated norm at time {lean}`n`. -/
 theorem Martingale.setLIntegral_eNorm_stoppedValue_le {ι E : Type*} [LinearOrder ι]
     [TopologicalSpace ι] [OrderTopology ι] [Countable ι] [Nonempty ι] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {ℱ : Filtration ι m} [SigmaFiniteFiltration μ ℱ]
@@ -161,9 +163,10 @@ theorem Martingale.setLIntegral_eNorm_stoppedValue_le {ι E : Type*} [LinearOrde
     ← ofReal_integral_norm_eq_lintegral_eNorm (hf.integrable n).integrableOn]
   exact ENNReal.ofReal_le_ofReal (setIntegral_norm_condExp_le hs _)
 
-/-- The expected value of a process `Z` at a stopping time `τ` bounded by `N` depends only on the
-conditional expectations of `Z i` given `ℱ i`: if `μ[Z i | ℱ i] = Y i` almost everywhere for every
-`i ≤ N`, then `Z` and `Y` have the same expected value at `τ`. -/
+/-- The expected value of a process {lean}`Z` at a stopping time {lean}`τ` bounded by {lean}`N`
+depends only on the conditional expectations of $`Z(i)` given $`\mathcal{F} i`: if
+$`\mu[Z i | \mathcal{F} i] = Y i` almost everywhere for every $`i \le N`, then {lean}`Z` and
+{lean}`Y` have the same expected value at {lean}`τ`. -/
 theorem IsStoppingTime.integral_stoppedValue_eq_of_condExp_ae_eq {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
     {Z Y : ℕ → Ω → E} (hτ : IsStoppingTime ℱ τ) (hτN : ∀ ω, τ ω ≤ N)

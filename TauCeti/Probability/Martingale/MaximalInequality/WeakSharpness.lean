@@ -10,31 +10,35 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Collapse
 public import TauCeti.MeasureTheory.Function.Lorentz
 public import TauCeti.Probability.Process.Filtration.HalfLineAtom
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharpness of the weak-type Doob inequality
 
-Doob's maximal inequality bounds the weak `Lᵖ` norm of the running maximum of a martingale by
-`p' = p / (p - 1)` times the weak `Lᵖ` norm of its terminal value, for `1 < p < ∞`. This file
-shows that the constant `p'` cannot be improved, by comparing martingales with Hardy averages on
-the half-line.
+Doob's maximal inequality bounds the weak $`L^p` norm of the running maximum of a martingale by
+$`p' = p / (p - 1)` times the weak $`L^p` norm of its terminal value, for $`1 < p < \infty`. This
+file shows that the constant $`p'` cannot be improved, by comparing martingales with Hardy averages
+on the half-line.
 
-For a step `δ > 0`, level `-k ≤ 0` of `TauCeti.halfLineAtomFiltration δ` (from
-`TauCeti.Probability.Process.Filtration.HalfLineAtom`) treats the interval
-`(0, k δ]` as a single atom and keeps all Borel sets of its complement, and the levels `n ≥ 0`
-are Borel. Conditioning a nonnegative `h` at level `-⌈t / δ⌉` averages it over an interval
-`(0, a]` with `t ≤ a < t + δ`, which dominates the Hardy average `(t + δ)⁻¹ ∫₀ᵗ h`. For
-`h(t) = 1_{(0,1]}(t) t^(-1/p)`, of weak `Lᵖ` norm at most one, the Hardy average at `t ∈ (0, 1]`
-is `p' h(t)`, so the running maximum of the generated martingale has weak norm at least nearly
-`p'` once `δ` is small.
+For a step $`\delta > 0`, level $`-k \le 0` of {forward_lean}`TauCeti.halfLineAtomFiltration δ`
+(from {module}`TauCeti.Probability.Process.Filtration.HalfLineAtom`) treats the interval
+$`(0, k \delta]` as a single atom and keeps all Borel sets of its complement, and the levels
+$`n \ge 0` are Borel. Conditioning a nonnegative $`h` at level $`-\lceil t / \delta\rceil` averages
+it over an interval $`(0, a]` with $`t \le a < t + \delta`, which dominates the Hardy average
+$`(t + \delta)^{-1} \int_0^t h`. For $`h(t) = 1_{(0,1]}(t) t^{-1/p}`, of weak $`L^p` norm at most
+one, the Hardy average at $`t \in (0, 1]` is $`p' h(t)`, so the running maximum of the generated
+martingale has weak norm at least nearly $`p'` once $`\delta` is small.
 
 ## Main declarations
 
-* `TauCeti.inv_mul_setIntegral_le_condExp_halfLineAtomFiltration`: for `t > 0`, the conditional
-  expectation at level `-⌈t / δ⌉` dominates the averaged integral `(t + δ)⁻¹ ∫₀ᵗ h`.
-* `TauCeti.exists_weak_doob_counterexample`: for every `C < p'` there is a martingale on the
-  half-line whose terminal value has weak `Lᵖ` norm at most one and whose running maximum has
-  weak `Lᵖ` norm larger than `C` times it.
+* {forward}`TauCeti.inv_mul_setIntegral_le_condExp_halfLineAtomFiltration`: for $`t > 0`, the
+  conditional expectation at level $`-\lceil t / \delta\rceil` dominates the averaged integral
+  $`(t + \delta)^{-1} \int_0^t h`.
+* {forward}`TauCeti.exists_weak_doob_counterexample`: for every $`C < p'` there is a martingale on
+  the half-line whose terminal value has weak $`L^p` norm at most one and whose running maximum has
+  weak $`L^p` norm larger than $`C` times it.
 
 ## References
 
@@ -49,9 +53,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- **Martingale averages dominate Hardy averages.** For a nonnegative integrable `h` on the
-half-line and `t > 0`, the conditional expectation of `h` at level `-⌈t / δ⌉` of the half-line
-atom filtration is, at `t`, at least `(t + δ)⁻¹ ∫₀ᵗ h`. -/
+/-- *Martingale averages dominate Hardy averages.* For a nonnegative integrable {lean}`h` on the
+half-line and $`t > 0`, the conditional expectation of {lean}`h` at level
+$`-\lceil t / \delta\rceil` of the half-line atom filtration is, at {lean}`t`, at least
+$`(t + \delta)^{-1} \int_0^t h`. -/
 theorem inv_mul_setIntegral_le_condExp_halfLineAtomFiltration {δ : ℝ≥0} (hδ : 0 < δ)
     {h : ℝ → ℝ} (hint : Integrable h (volume.restrict (Ioi 0)))
     (hnn : 0 ≤ᵐ[volume.restrict (Ioi 0)] h) {t : ℝ} (ht : 0 < t) :
@@ -89,7 +94,7 @@ theorem inv_mul_setIntegral_le_condExp_halfLineAtomFiltration {δ : ℝ≥0} (h�
   exact mul_le_mul (inv_anti₀ ha hat.le) hmono (integral_nonneg_of_ae (hnn' t))
     (inv_nonneg.2 ha.le)
 
-/-- The test function `1_{(0,1]}(t) t^(-r)`. -/
+/-- The test function $`1_{(0,1]}(t) t^{-r}`. -/
 private noncomputable def powIndicator (r : ℝ) : ℝ → ℝ :=
   (Ioc 0 1).indicator fun s => s ^ (-r)
 
@@ -104,7 +109,7 @@ private theorem integrable_powIndicator {r : ℝ} (hr : r < 1) :
 private theorem powIndicator_nonneg (r : ℝ) (s : ℝ) : 0 ≤ powIndicator r s :=
   indicator_nonneg (fun s (hs : s ∈ Ioc (0 : ℝ) 1) => Real.rpow_nonneg hs.1.le _) s
 
-/-- For `0 < t ≤ 1`, `∫₀ᵗ s^(-r) ds = t^(1 - r) / (1 - r)` when `r < 1`. -/
+/-- For $`0 < t \le 1`, $`\int_0^t s^{-r} \, ds = t^{1 - r} / (1 - r)` when $`r < 1`. -/
 private theorem setIntegral_powIndicator {r : ℝ} (hr : r < 1) {t : ℝ} (ht : 0 < t)
     (ht1 : t ≤ 1) : ∫ s in Ioc 0 t, powIndicator r s = t ^ (1 - r) / (1 - r) := by
   unfold powIndicator
@@ -113,8 +118,8 @@ private theorem setIntegral_powIndicator {r : ℝ} (hr : r < 1) {t : ℝ} (ht : 
     ← intervalIntegral.integral_of_le ht.le, integral_rpow (Or.inl (by linarith)),
     Real.zero_rpow (by linarith), sub_zero, neg_add_eq_sub]
 
-/-- The test function `1_{(0,1]}(t) t^(-1/p)` has weak `Lᵖ` norm at most one, the weak norm of
-`t^(-1/p)` on the half-line. -/
+/-- The test function $`1_{(0,1]}(t) t^{-1/p}` has weak $`L^p` norm at most one, the weak norm of
+$`t^{-1/p}` on the half-line. -/
 private theorem eLorentzNorm_powIndicator_le_one {p : ℝ} (hp : 0 < p) :
     eLorentzNorm (powIndicator p⁻¹) (ENNReal.ofReal p) ∞ (volume.restrict (Ioi 0)) ≤ 1 := by
   have h1 := eLorentzNorm_rpow_neg_inv_Ioi (p := ENNReal.ofReal p)
@@ -122,8 +127,9 @@ private theorem eLorentzNorm_powIndicator_le_one {p : ℝ} (hp : 0 < p) :
   rw [ENNReal.toReal_inv, ENNReal.toReal_ofReal hp.le] at h1
   exact (eLorentzNorm_indicator_le _ measurableSet_Ioc.nullMeasurableSet).trans h1.le
 
-/-- With a step `0 < δ ≤ ε²`, on `[ε, 1]` the running maximum of the martingale generated by
-`1_{(0,1]}(t) t^(-1/p)` is at least `(1 - ε) p'`, where `1 / p' = 1 - 1/p`. -/
+/-- With a step $`0 < \delta \le \varepsilon^2`, on $`[\varepsilon, 1]` the running maximum of the
+martingale generated by $`1_{(0,1]}(t) t^{-1/p}` is at least $`(1 - \varepsilon) p'`, where
+$`1 / p' = 1 - 1/p`. -/
 private theorem ofReal_le_iSup_enorm_condExp_powIndicator {p ε : ℝ} (hp : 1 < p) (hε : 0 < ε)
     {δ : ℝ≥0} (hδ : 0 < δ) (hδε : (δ : ℝ) ≤ ε ^ 2) {t : ℝ} (ht : t ∈ Icc ε 1) :
     ENNReal.ofReal ((1 - ε) / (1 - p⁻¹)) ≤ ⨆ n : {n : ℤ // n ≤ 0},
@@ -151,8 +157,9 @@ private theorem ofReal_le_iSup_enorm_condExp_powIndicator {p ε : ℝ} (hp : 1 <
   calc (1 - ε) / q ≤ t ^ q / (t + δ) / q := div_le_div_of_nonneg_right hle hq.le
     _ = (t + δ)⁻¹ * (t ^ q / q) := by ring
 
-/-- With a step `0 < δ ≤ ε²`, the running maximum of the martingale generated by
-`1_{(0,1]}(t) t^(-1/p)` has weak `Lᵖ` norm at least `(1 - ε) p' (1 - ε)^(1/p)`. -/
+/-- With a step $`0 < \delta \le \varepsilon^2`, the running maximum of the martingale generated by
+$`1_{(0,1]}(t) t^{-1/p}` has weak $`L^p` norm at least
+$`(1 - \varepsilon) p' (1 - \varepsilon)^{1/p}`. -/
 private theorem ofReal_le_eLorentzNorm_iSup_condExp_powIndicator {p ε : ℝ} (hp : 1 < p)
     (hε : 0 < ε) (hε1 : ε < 1) {δ : ℝ≥0} (hδ : 0 < δ) (hδε : (δ : ℝ) ≤ ε ^ 2) :
     ENNReal.ofReal ((1 - ε) / (1 - p⁻¹) * (1 - ε) ^ p⁻¹) ≤
@@ -180,10 +187,11 @@ private theorem ofReal_le_eLorentzNorm_iSup_condExp_powIndicator {p ε : ℝ} (h
     exact ofReal_le_iSup_enorm_condExp_powIndicator hp hε hδ hδε ht
   · simp [indicator_of_notMem ht]
 
-/-- **The weak-type Doob constant `p'` is sharp.** For `1 < p < ∞` and every `C < p / (p - 1)`,
-there are a σ-finite filtration on the half-line and a martingale `f` whose terminal value `f 0`
-has weak `Lᵖ` norm at most one, while the running maximum `sup_{n ≤ 0} ‖f n‖` has weak `Lᵖ` norm
-strictly larger than `C` times that of `f 0`. -/
+/-- *The weak-type Doob constant $`p'` is sharp.* For $`1 < p < \infty` and every
+$`C < p / (p - 1)`, there are a σ-finite filtration on the half-line and a martingale $`f` whose
+terminal value $`f(0)` has weak $`L^p` norm at most one, while the running maximum
+$`\sup_{n \le 0} \|f n\|` has weak $`L^p` norm strictly larger than {lean}`C` times that of $`f(0)`.
+-/
 theorem exists_weak_doob_counterexample {p : ℝ} (hp : 1 < p) {C : ℝ≥0}
     (hC : (C : ℝ) < p / (p - 1)) :
     ∃ (F : Filtration ℤ (inferInstance : MeasurableSpace ℝ)) (f : ℤ → ℝ → ℝ),

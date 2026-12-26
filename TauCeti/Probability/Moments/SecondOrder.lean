@@ -16,53 +16,67 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Random vectors with mean zero and a covariance operator
 
-A random vector `ε : Ω → F` in a real inner product space is *centred with covariance operator*
-`S : F →ₗ[ℝ] F` (`TauCeti.IsCenteredWithCovariance ε S P`) when it is square integrable, every
-coordinate `⟪u, ε⟫` has mean zero, and `∫ ⟪u, ε⟫ ⟪v, ε⟫ ∂P = ⟪u, S v⟫` for all `u`, `v`. This
-is the second-order description of an error vector: it asks for no independence and no law.
-White noise of variance `σ²` is the case `S = σ ^ 2 • LinearMap.id`.
+A random vector $`\varepsilon : \Omega \to F` in a real inner product space is _centred with
+covariance operator_ $`S`, a real-linear map from $`F` to $`F`, (the predicate
+{forward}`TauCeti.IsCenteredWithCovariance` applied to ε, S and P) when it is square integrable,
+every coordinate $`\langle u, \varepsilon \rangle` has mean zero, and
+$`\int \langle u, \varepsilon \rangle \langle v, \varepsilon \rangle \, dP = \langle u, S v \rangle`
+for all $`u`, $`v`. This is the second-order description of an error vector: it asks for no
+independence and no law. White noise of variance $`\sigma^2` is the case
+$`S = \sigma^2 \operatorname{id}`.
 
-For an observation `Y = μ + ε` with a fixed mean `μ`, the coordinates of `Y` then have means
-`⟪u, μ⟫`, covariances `⟪u, S v⟫` and variances `⟪u, S u⟫`, and the mean of a quadratic form
-is `∫ ⟪Y, A Y⟫ ∂P = tr (A S) + ⟪μ, A μ⟫`. For white noise and the orthogonal projection onto a
-subspace `K` this gives `∫ ‖P_K Y‖² ∂P = σ² dim K + ‖P_K μ‖²`. The consequences for the residual
-sum of squares of a linear model are in `TauCeti.Statistics.LinearModel.ResidualVariance`.
+For an observation $`Y = \mu + \varepsilon` with a fixed mean $`\mu`, the coordinates of $`Y` then
+have means $`\langle u, \mu \rangle`, covariances $`\langle u, S v \rangle` and variances
+$`\langle u, S u \rangle`, and the mean of a quadratic form is
+$`\int \langle Y, A Y \rangle \, dP = \operatorname{tr}(A S) + \langle \mu, A \mu \rangle`. For
+white noise and the orthogonal projection onto a subspace $`K` this gives
+$`\int \|P_K Y\|^2 \, dP = \sigma^2 \dim K + \|P_K \mu\|^2`. The consequences for the residual sum
+of squares of a linear model are in
+{module -checked}`TauCeti.Statistics.LinearModel.ResidualVariance`.
 
 ## Main definitions
 
-* `TauCeti.IsCenteredWithCovariance ε S P`: `ε` is square integrable, centred, and has
-  covariance operator `S` under `P`.
+* the predicate {forward}`TauCeti.IsCenteredWithCovariance` applied to ε, S and P: $`\varepsilon` is
+  square integrable, centred, and has covariance operator $`S` under $`P`.
 
 ## Main results
 
-* `TauCeti.IsCenteredWithCovariance.unique`, `TauCeti.IsCenteredWithCovariance.isPositive`: the
-  covariance operator is determined by `ε`, and it is symmetric and positive semidefinite.
-* `TauCeti.IsCenteredWithCovariance.integral_inner_add`,
-  `TauCeti.IsCenteredWithCovariance.integral_inner_add_add_const`,
-  `TauCeti.IsCenteredWithCovariance.covariance_inner_add`,
-  `TauCeti.IsCenteredWithCovariance.variance_inner_add`: means, covariances and variances of the
-  coordinates of `μ + ε`, and the mean of an affine function of `μ + ε`.
-* `TauCeti.IsCenteredWithCovariance.comp`: a linear image `B ε` is centred with covariance
-  operator `B S B†`.
-* `TauCeti.isCenteredWithCovariance_iff_covarianceBilin`: agreement with Mathlib's covariance
-  bilinear form `ProbabilityTheory.covarianceBilin` of the law of `ε`; and
-  `TauCeti.IsCenteredWithCovariance.eq_covarianceOperator`: `S` is Mathlib's
-  `ProbabilityTheory.covarianceOperator` of the law of `ε`.
-* `ProbabilityTheory.HasLaw.isCenteredWithCovariance_smul_stdGaussian`: `σ • Z`, for `Z` standard
-  Gaussian, is white noise of variance `σ²`.
-* `TauCeti.IsCenteredWithCovariance.integral_inner_apply_add`: the mean of a quadratic form,
-  `∫ ⟪μ + ε, A (μ + ε)⟫ ∂P = tr (A S) + ⟪μ, A μ⟫`; and
-  `TauCeti.IsCenteredWithCovariance.integral_norm_sq`: `∫ ‖ε‖² ∂P = tr S`.
-* `TauCeti.IsCenteredWithCovariance.integral_norm_starProjection_add_sq`: for white noise of
-  variance `σ²`, `∫ ‖P_K (μ + ε)‖² ∂P = σ² dim K + ‖P_K μ‖²`.
+* {forward}`TauCeti.IsCenteredWithCovariance.unique`,
+  {forward}`TauCeti.IsCenteredWithCovariance.isPositive`: the covariance operator is determined by
+  $`\varepsilon`, and it is symmetric and positive semidefinite.
+* {forward}`TauCeti.IsCenteredWithCovariance.integral_inner_add`,
+  {forward}`TauCeti.IsCenteredWithCovariance.integral_inner_add_add_const`,
+  {forward}`TauCeti.IsCenteredWithCovariance.covariance_inner_add`,
+  {forward}`TauCeti.IsCenteredWithCovariance.variance_inner_add`: means, covariances and variances
+  of the coordinates of $`\mu + \varepsilon`, and the mean of an affine function of
+  $`\mu + \varepsilon`.
+* {forward}`TauCeti.IsCenteredWithCovariance.comp`: a linear image $`B \varepsilon` is centred with
+  covariance operator $`B S B^\dagger`.
+* {forward}`TauCeti.isCenteredWithCovariance_iff_covarianceBilin`: agreement with Mathlib's
+  covariance bilinear form {name}`ProbabilityTheory.covarianceBilin` of the law of $`\varepsilon`;
+  and {forward}`TauCeti.IsCenteredWithCovariance.eq_covarianceOperator`: $`S` is Mathlib's
+  {name}`ProbabilityTheory.covarianceOperator` of the law of $`\varepsilon`.
+* {forward}`ProbabilityTheory.HasLaw.isCenteredWithCovariance_smul_stdGaussian`: $`\sigma \cdot Z`,
+  for $`Z` standard Gaussian, is white noise of variance $`\sigma^2`.
+* {forward}`TauCeti.IsCenteredWithCovariance.integral_inner_apply_add`: the mean of a quadratic
+  form,
+  $`\int \langle \mu + \varepsilon, A(\mu + \varepsilon) \rangle \, dP = \operatorname{tr}(A S) + \langle \mu, A \mu \rangle`;
+  and {forward}`TauCeti.IsCenteredWithCovariance.integral_norm_sq`:
+  $`\int \|\varepsilon\|^2 \, dP = \operatorname{tr} S`.
+* {forward}`TauCeti.IsCenteredWithCovariance.integral_norm_starProjection_add_sq`: for white noise
+  of variance $`\sigma^2`,
+  $`\int \|P_K (\mu + \varepsilon)\|^2 \, dP = \sigma^2 \dim K + \|P_K \mu\|^2`.
 
 ## References
 
-* C. R. Shalizi, *The Truth About Linear Regression*, draft of 20 October 2025, eq. (11.96)
+* C. R. Shalizi, _The Truth About Linear Regression_, draft of 20 October 2025, eq. (11.96)
   for the mean of a quadratic form.
 -/
 
@@ -78,16 +92,17 @@ namespace TauCeti
 variable {Ω F G : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] {P : Measure Ω} {ε : Ω → F} {S : F →ₗ[ℝ] F}
 
-/-- The random vector `ε` is square integrable, has mean zero, and has covariance operator `S`
-under `P`: `∫ ⟪u, ε⟫ ∂P = 0` and `∫ ⟪u, ε⟫ ⟪v, ε⟫ ∂P = ⟪u, S v⟫` for all `u`, `v`. No
-independence and no law is asked for. White noise of variance `σ²` is the case
-`S = σ ^ 2 • LinearMap.id`. -/
+/-- The random vector {lean}`ε` is square integrable, has mean zero, and has covariance operator
+{lean}`S` under {lean}`P`: $`\int \langle u, \varepsilon \rangle \, dP = 0` and
+$`\int \langle u, \varepsilon \rangle \langle v, \varepsilon \rangle \, dP = \langle u, S v \rangle`
+for all $`u`, $`v`. No independence and no law is asked for. White noise of variance $`\sigma^2` is
+the case $`S = \sigma^2 \operatorname{id}`. -/
 structure IsCenteredWithCovariance (ε : Ω → F) (S : F →ₗ[ℝ] F) (P : Measure Ω) : Prop where
   /-- The random vector is square integrable. -/
   memLp : MemLp ε 2 P
   /-- Every coordinate has mean zero. -/
   integral_inner : ∀ u : F, ∫ ω, ⟪u, ε ω⟫ ∂P = 0
-  /-- The second moments of the coordinates are given by `S`. -/
+  /-- The second moments of the coordinates are given by {lean}`S`. -/
   integral_inner_mul_inner : ∀ u v : F, ∫ ω, ⟪u, ε ω⟫ * ⟪v, ε ω⟫ ∂P = ⟪u, S v⟫
 
 namespace IsCenteredWithCovariance
@@ -101,7 +116,7 @@ theorem unique {S' : F →ₗ[ℝ] F} (h : IsCenteredWithCovariance ε S P)
     rw [← h.integral_inner_mul_inner, h'.integral_inner_mul_inner]
 
 /-- The quadratic form of the covariance operator is the second moment of the coordinate:
-`⟪u, S u⟫ = ∫ ⟪u, ε⟫² ∂P`. -/
+$`\langle u, S u \rangle = \int \langle u, \varepsilon \rangle^2 \, dP`. -/
 theorem inner_apply_self (h : IsCenteredWithCovariance ε S P) (u : F) :
     ⟪u, S u⟫ = ∫ ω, ⟪u, ε ω⟫ ^ 2 ∂P := by
   simp_rw [← h.integral_inner_mul_inner, sq]
@@ -117,8 +132,8 @@ theorem isPositive (h : IsCenteredWithCovariance ε S P) : S.IsPositive :=
     rw [real_inner_comm, h.inner_apply_self]
     exact integral_nonneg fun _ ↦ sq_nonneg _⟩
 
-/-- A random vector almost surely equal to a centred one with covariance operator `S` is centred
-with covariance operator `S`. -/
+/-- A random vector almost surely equal to a centred one with covariance operator {lean}`S` is
+centred with covariance operator {lean}`S`. -/
 theorem congr_ae {ε' : Ω → F} (h : IsCenteredWithCovariance ε S P) (hε : ε =ᵐ[P] ε') :
     IsCenteredWithCovariance ε' S P where
   memLp := h.memLp.ae_eq hε
@@ -129,20 +144,20 @@ theorem congr_ae {ε' : Ω → F} (h : IsCenteredWithCovariance ε S P) (hε : �
     rw [← h.integral_inner_mul_inner u v]
     exact integral_congr_ae (hε.mono fun ω hω ↦ by simp only [hω])
 
-/-! ### Coordinates of `μ + ε` -/
+/-! ### Coordinates of $`\mu + \varepsilon` -/
 
 /-- Every coordinate of a centred random vector is square integrable. -/
 theorem memLp_inner (h : IsCenteredWithCovariance ε S P) (u : F) :
     MemLp (fun ω ↦ ⟪u, ε ω⟫) 2 P :=
   h.memLp.const_inner u
 
-/-- Every coordinate of `μ + ε` is square integrable. -/
+/-- Every coordinate of $`\mu + \varepsilon` is square integrable. -/
 theorem memLp_inner_add [IsFiniteMeasure P] (h : IsCenteredWithCovariance ε S P) (μ u : F) :
     MemLp (fun ω ↦ ⟪u, μ + ε ω⟫) 2 P := by
   simp_rw [inner_add_right]
   exact (memLp_const _).add (h.memLp_inner u)
 
-/-- The coordinate `⟪u, μ + ε⟫` has mean `⟪u, μ⟫`. -/
+/-- The coordinate $`\langle u, \mu + \varepsilon \rangle` has mean {lean}`⟪u, μ⟫`. -/
 theorem integral_inner_add [IsProbabilityMeasure P] (h : IsCenteredWithCovariance ε S P)
     (μ u : F) : ∫ ω, ⟪u, μ + ε ω⟫ ∂P = ⟪u, μ⟫ := by
   simp_rw [inner_add_right]
@@ -150,15 +165,17 @@ theorem integral_inner_add [IsProbabilityMeasure P] (h : IsCenteredWithCovarianc
     h.integral_inner]
   simp
 
-/-- The affine function `⟪u, μ + ε⟫ + t` of `μ + ε` has mean `⟪u, μ⟫ + t`. -/
+/-- The affine function $`\langle u, \mu + \varepsilon \rangle + t` of $`\mu + \varepsilon` has mean
+{lean}`⟪u, μ⟫ + t`. -/
 theorem integral_inner_add_add_const [IsProbabilityMeasure P] (h : IsCenteredWithCovariance ε S P)
     (μ u : F) (t : ℝ) : ∫ ω, (⟪u, μ + ε ω⟫ + t) ∂P = ⟪u, μ⟫ + t := by
   rw [integral_add ((h.memLp_inner_add μ u).integrable one_le_two) (integrable_const t),
     h.integral_inner_add]
   simp
 
-/-- The second moments of the coordinates of `μ + ε`:
-`∫ ⟪u, μ + ε⟫ ⟪v, μ + ε⟫ ∂P = ⟪u, μ⟫ ⟪v, μ⟫ + ⟪u, S v⟫`. -/
+/-- The second moments of the coordinates of $`\mu + \varepsilon`:
+$`\int \langle u, \mu + \varepsilon \rangle \langle v, \mu + \varepsilon \rangle \, dP = \langle u, \mu \rangle \langle v, \mu \rangle + \langle u, S v \rangle`.
+-/
 theorem integral_inner_add_mul_inner_add [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε S P) (μ u v : F) :
     ∫ ω, ⟪u, μ + ε ω⟫ * ⟪v, μ + ε ω⟫ ∂P = ⟪u, μ⟫ * ⟪v, μ⟫ + ⟪u, S v⟫ := by
@@ -179,17 +196,19 @@ theorem integral_inner_add_mul_inner_add [IsProbabilityMeasure P]
     integral_add (hv.const_mul _) (hu.const_mul _)]
   simp [integral_const_mul, h.integral_inner, h.integral_inner_mul_inner]
 
-/-- The covariance of the coordinates `⟪u, ε⟫` and `⟪v, ε⟫` is `⟪u, S v⟫`. -/
+/-- The covariance of the coordinates $`\langle u, \varepsilon \rangle` and
+$`\langle v, \varepsilon \rangle` is {lean}`⟪u, S v⟫`. -/
 theorem covariance_inner (h : IsCenteredWithCovariance ε S P) (u v : F) :
     cov[fun ω ↦ ⟪u, ε ω⟫, fun ω ↦ ⟪v, ε ω⟫; P] = ⟪u, S v⟫ := by
   simp [covariance, h.integral_inner, h.integral_inner_mul_inner]
 
-/-- The variance of the coordinate `⟪u, ε⟫` is `⟪u, S u⟫`. -/
+/-- The variance of the coordinate $`\langle u, \varepsilon \rangle` is {lean}`⟪u, S u⟫`. -/
 theorem variance_inner (h : IsCenteredWithCovariance ε S P) (u : F) :
     Var[fun ω ↦ ⟪u, ε ω⟫; P] = ⟪u, S u⟫ := by
   rw [← covariance_self (h.memLp_inner u).aemeasurable, h.covariance_inner]
 
-/-- The covariance of the coordinates `⟪u, μ + ε⟫` and `⟪v, μ + ε⟫` is `⟪u, S v⟫`. -/
+/-- The covariance of the coordinates $`\langle u, \mu + \varepsilon \rangle` and
+$`\langle v, \mu + \varepsilon \rangle` is {lean}`⟪u, S v⟫`. -/
 theorem covariance_inner_add [IsProbabilityMeasure P] (h : IsCenteredWithCovariance ε S P)
     (μ u v : F) :
     cov[fun ω ↦ ⟪u, μ + ε ω⟫, fun ω ↦ ⟪v, μ + ε ω⟫; P] = ⟪u, S v⟫ := by
@@ -197,14 +216,14 @@ theorem covariance_inner_add [IsProbabilityMeasure P] (h : IsCenteredWithCovaria
   rw [covariance_const_add_left ((h.memLp_inner u).integrable one_le_two),
     covariance_const_add_right ((h.memLp_inner v).integrable one_le_two), h.covariance_inner]
 
-/-- The variance of the coordinate `⟪u, μ + ε⟫` is `⟪u, S u⟫`. -/
+/-- The variance of the coordinate $`\langle u, \mu + \varepsilon \rangle` is {lean}`⟪u, S u⟫`. -/
 theorem variance_inner_add [IsProbabilityMeasure P] (h : IsCenteredWithCovariance ε S P)
     (μ u : F) : Var[fun ω ↦ ⟪u, μ + ε ω⟫; P] = ⟪u, S u⟫ := by
   rw [← covariance_self (h.memLp_inner_add μ u).aemeasurable, h.covariance_inner_add]
 
 /-! ### Linear images -/
 
-/-- A scalar multiple `c • ε` is centred with covariance operator `c ^ 2 • S`. -/
+/-- A scalar multiple $`c \cdot \varepsilon` is centred with covariance operator $`c^2 \cdot S`. -/
 theorem const_smul (h : IsCenteredWithCovariance ε S P) (c : ℝ) :
     IsCenteredWithCovariance (c • ε) (c ^ 2 • S) P where
   memLp := h.memLp.const_smul c
@@ -216,8 +235,8 @@ theorem const_smul (h : IsCenteredWithCovariance ε S P) (c : ℝ) :
     congr 1 with ω
     ring
 
-/-- The image of a centred random vector under a linear map `B` is centred with covariance
-operator `B S B†`. -/
+/-- The image of a centred random vector under a linear map {lean}`B` is centred with covariance
+operator $`B S B^\dagger`. -/
 theorem comp [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
     (h : IsCenteredWithCovariance ε S P) (B : F →ₗ[ℝ] G) :
     IsCenteredWithCovariance (fun ω ↦ B (ε ω)) (B ∘ₗ S ∘ₗ B.adjoint) P where
@@ -230,9 +249,10 @@ theorem comp [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
 
 /-! ### Means of quadratic forms -/
 
-/-- **The mean of a quadratic form.** For a centred random vector `ε` with covariance operator
-`S`, a mean `μ` and any linear map `A`,
-`∫ ⟪μ + ε, A (μ + ε)⟫ ∂P = tr (A S) + ⟪μ, A μ⟫`. -/
+/-- *The mean of a quadratic form.* For a centred random vector {lean}`ε` with covariance operator
+{lean}`S`, a mean {lean}`μ` and any linear map {lean}`A`,
+$`\int \langle \mu + \varepsilon, A(\mu + \varepsilon) \rangle \, dP = \operatorname{tr}(A S) + \langle \mu, A \mu \rangle`.
+-/
 theorem integral_inner_apply_add [FiniteDimensional ℝ F] [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε S P) (A : F →ₗ[ℝ] F) (μ : F) :
     ∫ ω, ⟪μ + ε ω, A (μ + ε ω)⟫ ∂P = LinearMap.trace ℝ F (A ∘ₗ S) + ⟪μ, A μ⟫ := by
@@ -253,13 +273,13 @@ theorem integral_inner_apply_add [FiniteDimensional ℝ F] [IsProbabilityMeasure
   rw [← h.isSymmetric, LinearMap.adjoint_inner_right, real_inner_comm]
 
 /-- The mean squared norm of a centred random vector is the trace of its covariance operator:
-`∫ ‖ε‖² ∂P = tr S`. -/
+$`\int \|\varepsilon\|^2 \, dP = \operatorname{tr} S`. -/
 theorem integral_norm_sq [FiniteDimensional ℝ F] [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε S P) :
     ∫ ω, ‖ε ω‖ ^ 2 ∂P = LinearMap.trace ℝ F S := by
   simpa [real_inner_self_eq_norm_sq] using h.integral_inner_apply_add LinearMap.id 0
 
-/-- A centred random vector with covariance operator `0` vanishes almost surely. -/
+/-- A centred random vector with covariance operator $`0` vanishes almost surely. -/
 theorem ae_eq_zero [FiniteDimensional ℝ F] [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε 0 P) : ε =ᵐ[P] 0 := by
   have h0 : ∫ ω, ‖ε ω‖ ^ 2 ∂P = 0 := by simpa using h.integral_norm_sq
@@ -275,9 +295,9 @@ section Measurable
 
 variable [MeasurableSpace F] [BorelSpace F] [CompleteSpace F] [SecondCountableTopology F]
 
-/-- A random vector is centred with covariance operator `S` exactly when it is square
+/-- A random vector is centred with covariance operator {lean}`S` exactly when it is square
 integrable, its Bochner integral vanishes, and Mathlib's covariance bilinear form of its law is
-`(u, v) ↦ ⟪u, S v⟫`. -/
+$`(u, v) \mapsto \langle u, S v \rangle`. -/
 theorem isCenteredWithCovariance_iff_covarianceBilin [IsFiniteMeasure P] :
     IsCenteredWithCovariance ε S P ↔ MemLp ε 2 P ∧ ∫ ω, ε ω ∂P = 0 ∧
       ∀ u v, covarianceBilin (P.map ε) u v = ⟪u, S v⟫ := by
@@ -303,8 +323,8 @@ theorem isCenteredWithCovariance_iff_covarianceBilin [IsFiniteMeasure P] :
     · rw [← hcov hε h0, hS]
 
 /-- The covariance operator of a centred random vector is Mathlib's covariance operator
-`ProbabilityTheory.covarianceOperator` of its law, which is the uncentred second-moment operator
-and agrees with the covariance here because the mean is zero. -/
+{name}`ProbabilityTheory.covarianceOperator` of its law, which is the uncentred second-moment
+operator and agrees with the covariance here because the mean is zero. -/
 theorem IsCenteredWithCovariance.eq_covarianceOperator (h : IsCenteredWithCovariance ε S P) :
     S = (covarianceOperator (P.map ε) : F →ₗ[ℝ] F) := by
   have hmeas : AEMeasurable ε P := h.memLp.aestronglyMeasurable.aemeasurable
@@ -335,8 +355,9 @@ theorem isCenteredWithCovariance_stdGaussian (hZ : HasLaw Z (stdGaussian F) P) :
   · rw [hZ.integral_eq, integral_id_stdGaussian]
   · simp [hZ.map_eq, covarianceBilin_stdGaussian, innerSL_apply_apply ℝ]
 
-/-- **Gaussian errors.** For a standard Gaussian vector `Z` and a real `σ`, the error `σ • Z` is
-white noise of variance `σ²`: it is centred with covariance operator `σ ^ 2 • LinearMap.id`. -/
+/-- *Gaussian errors.* For a standard Gaussian vector {lean}`Z` and a real {lean}`σ`, the error
+$`\sigma \cdot Z` is white noise of variance $`\sigma^2`: it is centred with covariance operator
+{lean}`σ ^ 2 • (LinearMap.id : F →ₗ[ℝ] F)`. -/
 theorem isCenteredWithCovariance_smul_stdGaussian (hZ : HasLaw Z (stdGaussian F) P) (σ : ℝ) :
     IsCenteredWithCovariance (σ • Z) (σ ^ 2 • LinearMap.id) P :=
   hZ.isCenteredWithCovariance_stdGaussian.const_smul σ
@@ -350,8 +371,8 @@ namespace TauCeti.IsCenteredWithCovariance
 variable {Ω F : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] {P : Measure Ω} [IsProbabilityMeasure P] {ε : Ω → F} {σ : ℝ}
 
-/-- For white noise `ε` of variance `σ²` and a subspace `K`, the projection of `μ + ε` onto `K`
-has mean squared norm `σ² dim K + ‖P_K μ‖²`. -/
+/-- For white noise {lean}`ε` of variance $`\sigma^2` and a subspace {lean}`K`, the projection of
+$`\mu + \varepsilon` onto {lean}`K` has mean squared norm $`\sigma^2 \dim K + \|P_K \mu\|^2`. -/
 theorem integral_norm_starProjection_add_sq
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P) (K : Submodule ℝ F) (μ : F) :
     ∫ ω, ‖K.starProjection (μ + ε ω)‖ ^ 2 ∂P = σ ^ 2 * finrank ℝ K + ‖K.starProjection μ‖ ^ 2 := by

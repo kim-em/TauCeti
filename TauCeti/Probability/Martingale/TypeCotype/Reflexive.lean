@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.TypeCotype.Duality
 public import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import TauCeti.Probability.Martingale.TreeAverage.SeparatedHulls
 
+set_option doc.verso true
+
 /-!
 # Reflexivity from martingale type and cotype
 
@@ -23,13 +25,13 @@ dual implies reflexivity of the original Banach space. Both results hold over th
 and complex fields, and reflexivity is stated as surjectivity of the canonical bidual map.
 
 The binary martingales come from
-`TauCeti.exists_bounded_binary_martingale_of_not_surjective_inclusionInDoubleDual`;
+{name}`TauCeti.exists_bounded_binary_martingale_of_not_surjective_inclusionInDoubleDual`;
 the type-to-dual-cotype step uses
-`TauCeti.MartingaleTypeBound.martingaleCotypeBound_strongDual`.
+{name}`TauCeti.MartingaleTypeBound.martingaleCotypeBound_strongDual`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, especially Theorem 4.3.5, p. 307.
 -/
 

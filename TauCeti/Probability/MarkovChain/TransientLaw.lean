@@ -10,26 +10,30 @@ public import TauCeti.Probability.Distributions.Geometric.HasLaw
 public import Mathlib.MeasureTheory.MeasurableSpace.NCard
 
 import TauCeti.Probability.MarkovChain.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric law of visits to a transient state
 
-A chain started at `y` makes a geometrically distributed number of positive-time visits to `y`.
+A chain started at $`y` makes a geometrically distributed number of positive-time visits to $`y`.
 The parameter is the probability of never returning. Mathlib's
-`geometricMeasure p` counts failures before the first success: here a failure is a return and a
-success is the first nonreturn. Thus the total number of visits, including time zero, is one
-plus this geometric variable.
+{forward_lean (ns := ProbabilityTheory.Kernel)}`geometricMeasure p` counts failures before the first
+success: here a failure is a return and a success is the first nonreturn. Thus the total number of
+visits, including time zero, is one plus this geometric variable.
 
-We use `Set.ncard` for the positive-time visit count. It assigns zero to infinite sets; this
+We use {name}`Set.ncard` for the positive-time visit count. It assigns zero to infinite sets; this
 choice does not affect the law at a transient state, whose visits are almost surely finite. At a
 recurrent state, where the parameter is zero, the visits are almost surely infinite, so their
-`Set.ncard` is almost surely zero and has the law `geometricMeasure 0`, the point mass at zero.
-The law is also transferred to processes on arbitrary sample spaces, using their path law.
-No countability assumption on the state space or finite-mean return-time assumption is needed.
+{name}`Set.ncard` is almost surely zero and has the law
+{forward_lean (ns := ProbabilityTheory.Kernel)}`geometricMeasure 0`, the point mass at zero. The law
+is also transferred to processes on arbitrary sample spaces, using their path law. No countability
+assumption on the state space or finite-mean return-time assumption is needed.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.5, Lemma 1.5.1.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.5, Lemma 1.5.1.
 -/
 
 public section
@@ -42,10 +46,10 @@ namespace ProbabilityTheory.Kernel
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   (κ : Kernel α α) [IsMarkovKernel κ] (y : α) {p : unitInterval}
 
-/-- The positive-time visit count has the geometric law with parameter equal to the
-nonreturn probability. The case `p = 1`, where there are no returns, is included. So is the
-recurrent case `p = 0`: the visits are then almost surely infinite, their `Set.ncard` is zero,
-and `geometricMeasure 0` is the point mass at zero. -/
+/-- The positive-time visit count has the geometric law with parameter equal to the nonreturn
+probability. The case $`p = 1`, where there are no returns, is included. So is the recurrent case
+$`p = 0`: the visits are then almost surely infinite, their {name}`Set.ncard` is zero, and
+{lean}`geometricMeasure 0` is the point mass at zero. -/
 theorem hasLaw_ncard_setOf_succ_eq_geometricMeasure
     (hy : markovChainLaw (Measure.dirac y) κ
       {x | Function.hittingAfter x {y} 1 ≠ ⊤} = ENNReal.ofReal (1 - (p : ℝ))) :
@@ -89,7 +93,7 @@ theorem hasLaw_ncard_setOf_succ_eq_geometricMeasure
   rw [ENNReal.toReal_pow, ENNReal.toReal_ofReal (sub_nonneg.mpr p.property.2)]
   exact (geometricMeasure_real_Ici hp k).symm
 
-/-- The probability of exactly `k` positive-time visits to a transient starting state. -/
+/-- The probability of exactly {lean}`k` positive-time visits to a transient starting state. -/
 theorem markovChainLaw_setOf_ncard_setOf_succ_eq_eq (hp : p ≠ 0)
     (hy : markovChainLaw (Measure.dirac y) κ
       {x | Function.hittingAfter x {y} 1 ≠ ⊤} = ENNReal.ofReal (1 - (p : ℝ))) (k : ℕ) :
@@ -100,7 +104,7 @@ theorem markovChainLaw_setOf_ncard_setOf_succ_eq_eq (hp : p ≠ 0)
     (hlaw.measure_eq (measurableSet_singleton k)).trans (geometricMeasure_singleton hp k)
 
 /-- The positive-time visit count is integrable for every chain. It is geometric with parameter
-the nonreturn probability; at a recurrent state it is almost surely zero, because `Set.ncard`
+the nonreturn probability; at a recurrent state it is almost surely zero, because {name}`Set.ncard`
 assigns zero to infinite sets. -/
 theorem integrable_ncard_setOf_succ_eq :
     Integrable (fun x : ℕ → α => ({n | x (n + 1) = y}.ncard : ℝ))
@@ -113,8 +117,8 @@ theorem integrable_ncard_setOf_succ_eq :
   simp
 
 /-- The expected positive-time visit count is the return probability divided by the
-nonreturn probability. Integrability is supplied by `integrable_ncard_setOf_succ_eq`. At a
-recurrent state, where `p = 0`, both sides are zero, by the junk values of `Set.ncard` and of
+nonreturn probability. Integrability is supplied by {name}`integrable_ncard_setOf_succ_eq`. At a
+recurrent state, where $`p = 0`, both sides are zero, by the junk values of {name}`Set.ncard` and of
 real division. -/
 theorem integral_ncard_setOf_succ_eq
     (hy : markovChainLaw (Measure.dirac y) κ

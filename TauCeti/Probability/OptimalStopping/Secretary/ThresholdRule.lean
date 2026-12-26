@@ -10,46 +10,50 @@ public import TauCeti.Probability.OptimalStopping.Secretary.RelativeRanks
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Probability.Process.HittingTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Threshold rules for the secretary problem
 
-A *threshold rule* with threshold `r` passes over the first `r - 1` candidates, numbered
-`0, …, r - 2`, and stops at the first relatively best candidate after them, or at the last
-candidate `n - 1` if there is none. It is the hitting time `TauCeti.thresholdRule n r R` of the
-set `{0}` by the relative ranks between the times `r - 1` and `n - 1`, and so a stopping time of the
-rank filtration.
+A _threshold rule_ with threshold $`r` passes over the first $`r - 1` candidates, numbered
+$`0, \ldots, r - 2`, and stops at the first relatively best candidate after them, or at the last
+candidate $`n - 1` if there is none. It is the hitting time
+{forward_lean}`TauCeti.thresholdRule n r R` of the set {lean}`({0} : Set ℕ)` by the relative ranks
+between the times $`r - 1` and $`n - 1`, and so a stopping time of the rank filtration.
 
-When the candidates arrive in a uniformly random order (`TauCeti.IsRelativeRanks`) and
-`1 ≤ r ≤ n`, the threshold rule selects the best candidate with probability
-`TauCeti.thresholdWinProb n r`, which is `1 / n` for `r = 1` and
-`(r - 1) / n * ∑_{k = r}^{n} 1 / (k - 1)` otherwise. The forced stop at the last candidate does not
-change this probability: when it happens, the last candidate is not relatively best, and so not
-the best of all. The increments `p (r + 1) - p r = (∑_{k = r + 1}^{n} 1 / (k - 1) - 1) / n` of
-`p = TauCeti.thresholdWinProb n` hold for `1 ≤ r ≤ n`. For `r < n` they compare the winning
-probabilities of the thresholds `r` and `r + 1`, and so locate the best threshold: they are positive
-exactly while the tail sum exceeds `1`. Outside `1 ≤ r ≤ n`, `p r` is only a formula, not a winning
-probability; in particular `p (n + 1) = 0`.
+When the candidates arrive in a uniformly random order ({name}`TauCeti.IsRelativeRanks`) and
+$`1 \le r \le n`, the threshold rule selects the best candidate with probability
+{forward_lean}`TauCeti.thresholdWinProb n r`, which is $`1 / n` for $`r = 1` and
+$`(r - 1) / n \cdot \sum_{k = r}^n 1 / (k - 1)` otherwise. The forced stop at the last candidate
+does not change this probability: when it happens, the last candidate is not relatively best, and so
+not the best of all. The increments $`p (r + 1) - p r = (\sum_{k = r + 1}^n 1 / (k - 1) - 1) / n` of
+{forward_lean}`p = TauCeti.thresholdWinProb n` hold for $`1 \le r \le n`. For $`r < n` they compare
+the winning probabilities of the thresholds $`r` and $`r + 1`, and so locate the best threshold:
+they are positive exactly while the tail sum exceeds $`1`. Outside $`1 \le r \le n`, $`p(r)` is only
+a formula, not a winning probability; in particular $`p(n + 1) = 0`.
 
 ## Main definitions
 
-* `TauCeti.thresholdRule n r R`: the first `i ∈ [r - 1, n - 1]` with `R i = 0`, and `n - 1` if
-  there is none.
-* `TauCeti.thresholdWinProb n r`: `1 / n` for `r = 1`, and `(r - 1) / n * ∑_{k = r}^{n} 1 / (k - 1)`
-  otherwise.
+* {forward_lean}`TauCeti.thresholdRule n r R`: the first $`i \in [r - 1, n - 1]` with $`R(i) = 0`,
+  and $`n - 1` if there is none.
+* {forward_lean}`TauCeti.thresholdWinProb n r`: $`1 / n` for $`r = 1`, and
+  $`(r - 1) / n \cdot \sum_{k = r}^n 1 / (k - 1)` otherwise.
 
 ## Main results
 
-* `TauCeti.isStoppingTime_thresholdRule`: a threshold rule is a stopping time of the rank
+* {forward}`TauCeti.isStoppingTime_thresholdRule`: a threshold rule is a stopping time of the rank
   filtration.
-* `TauCeti.integral_stoppedValue_thresholdRule`: for relative ranks of `n` candidates in uniformly
-  random order and `1 ≤ r ≤ n`, the threshold rule with threshold `r` selects the best candidate
-  with probability `TauCeti.thresholdWinProb n r`.
-* `TauCeti.thresholdWinProb_add_one_sub`: the increments of `TauCeti.thresholdWinProb n`.
+* {forward}`TauCeti.integral_stoppedValue_thresholdRule`: for relative ranks of $`n` candidates in
+  uniformly random order and $`1 \le r \le n`, the threshold rule with threshold $`r` selects the
+  best candidate with probability {forward_lean}`TauCeti.thresholdWinProb n r`.
+* {forward}`TauCeti.thresholdWinProb_add_one_sub`: the increments of
+  {forward_lean}`TauCeti.thresholdWinProb n`.
 
 ## References
 
-* T. S. Ferguson, *Optimal Stopping and Applications*, Chapter 2, §2.1, equation (3), p. 2.3.
+* T. S. Ferguson, _Optimal Stopping and Applications_, Chapter 2, §2.1, equation (3), p. 2.3.
 -/
 
 public section
@@ -60,16 +64,17 @@ namespace TauCeti
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {n r : ℕ} {R : ℕ → Ω → ℕ}
 
-/-- The threshold rule with threshold `r` for `n` candidates: the first candidate
-`i ∈ [r - 1, n - 1]` that is relatively best (`R i = 0`), and the last candidate `n - 1` if there
-is none. It passes over the candidates `0, …, r - 2`. -/
+/-- The threshold rule with threshold {lean}`r` for {lean}`n` candidates: the first candidate
+$`i \in [r - 1, n - 1]` that is relatively best ($`R(i) = 0`), and the last candidate $`n - 1` if
+there is none. It passes over the candidates $`0, \ldots, r - 2`. -/
 noncomputable def thresholdRule (n r : ℕ) (R : ℕ → Ω → ℕ) : Ω → WithTop ℕ :=
   fun ω ↦ (Function.hittingBtwn (R · ω) {0} (r - 1) (n - 1) : ℕ)
 
-/-- The formula `1 / n` for `r = 1`, and `(r - 1) / n * ∑_{k = r}^{n} 1 / (k - 1)` otherwise. For
-`1 ≤ r ≤ n` it is the probability that the threshold rule with threshold `r` selects the best of `n`
-candidates (`TauCeti.integral_stoppedValue_thresholdRule`); outside this range it has no such
-meaning. -/
+/-- The formula $`1 / n` for $`r = 1`, and $`(r - 1) / n \cdot \sum_{k = r}^n 1 / (k - 1)`
+otherwise. For $`1 \le r \le n` it is the probability that the threshold rule with threshold
+{lean}`r` selects the best of {lean}`n` candidates
+({forward}`TauCeti.integral_stoppedValue_thresholdRule`); outside this range it has no such meaning.
+-/
 noncomputable def thresholdWinProb (n r : ℕ) : ℝ :=
   if r = 1 then 1 / n else ((r : ℝ) - 1) / n * ∑ k ∈ Finset.Icc r n, 1 / ((k : ℝ) - 1)
 
@@ -83,7 +88,7 @@ theorem thresholdRule_le (ω : Ω) : thresholdRule n r R ω ≤ (n - 1 : ℕ) :=
   rw [thresholdRule_apply, Nat.cast_le]
   exact Function.hittingBtwn_le _ _ _ _
 
-/-- The threshold rule with threshold `r ≤ n` passes over the first `r - 1` candidates. -/
+/-- The threshold rule with threshold $`r \le n` passes over the first $`r - 1` candidates. -/
 theorem le_thresholdRule (hrn : r ≤ n) (ω : Ω) :
     ((r - 1 : ℕ) : WithTop ℕ) ≤ thresholdRule n r R ω := by
   rw [thresholdRule_apply, Nat.cast_le]
@@ -95,8 +100,8 @@ theorem isStoppingTime_thresholdRule (hR : ∀ i, Measurable (R i)) :
   Adapted.isStoppingTime_hittingBtwn (fun _ ↦ measurable_rankFiltration hR le_rfl)
     (measurableSet_singleton 0)
 
-/-- The threshold rule stops at a relatively best candidate `i ∈ [r - 1, n - 1]` exactly when
-no candidate in `[r - 1, i)` is relatively best. -/
+/-- The threshold rule stops at a relatively best candidate $`i \in [r - 1, n - 1]` exactly when
+no candidate in $`[r - 1, i)` is relatively best. -/
 private theorem setOf_thresholdRule_eq_and_eq_zero {i : ℕ} (hri : r - 1 ≤ i) (hin : i < n) :
     {ω | thresholdRule n r R ω = i ∧ R i ω = 0} =
       ⋂ j ∈ Finset.Icc (r - 1) i, R j ⁻¹' (if j < i then {0}ᶜ else {0}) := by
@@ -115,7 +120,7 @@ private theorem setOf_thresholdRule_eq_and_eq_zero {i : ℕ} (hri : r - 1 ≤ i)
     simpa [hji] using h j ⟨hrj, hji.le⟩
 
 /-- The probability that the threshold rule stops at the relatively best candidate
-`i ∈ [r - 1, n - 1]` is `(∏_{j = r - 1}^{i - 1} j / (j + 1)) / (i + 1)`. -/
+$`i \in [r - 1, n - 1]` is $`(\prod_{j = r - 1}^{i - 1} j / (j + 1)) / (i + 1)`. -/
 private theorem measureReal_thresholdRule_eq_and_eq_zero (hR : ∀ j, Measurable (R j))
     (h : IsRelativeRanks μ n R) {i : ℕ} (hri : r - 1 ≤ i) (hin : i < n) :
     μ.real {ω | thresholdRule n r R ω = i ∧ R i ω = 0} =
@@ -133,17 +138,18 @@ private theorem measureReal_thresholdRule_eq_and_eq_zero (hR : ∀ j, Measurable
   · simp only [← measureReal_def, Set.preimage, Set.mem_singleton_iff]
     exact h.measureReal_rank_eq hin (Nat.zero_le i)
 
-/-- The threshold rule with threshold `1` wins with probability `1 / n`. -/
+/-- The threshold rule with threshold $`1` wins with probability $`1 / n`. -/
 @[simp]
 theorem thresholdWinProb_one : thresholdWinProb n 1 = 1 / n :=
   ite_eq_left rfl
 
-/-- The winning probability of a threshold rule with threshold `r ≠ 1`. -/
+/-- The winning probability of a threshold rule with threshold $`r \ne 1`. -/
 theorem thresholdWinProb_of_ne_one (hr : r ≠ 1) :
     thresholdWinProb n r = ((r : ℝ) - 1) / n * ∑ k ∈ Finset.Icc r n, 1 / ((k : ℝ) - 1) :=
   ite_eq_right hr
 
-/-- For `r ≥ 2`, `TauCeti.thresholdWinProb n r` is `(r - 1) / n * ∑_{k = r - 1}^{n - 1} 1 / k`. -/
+/-- For $`r \ge 2`, {lean}`TauCeti.thresholdWinProb n r` is
+$`(r - 1) / n \cdot \sum_{k = r - 1}^{n - 1} 1 / k`. -/
 theorem thresholdWinProb_eq_sum_Ico (hr : 2 ≤ r) :
     thresholdWinProb n r = ((r : ℝ) - 1) / n * ∑ k ∈ Finset.Ico (r - 1) n, (k : ℝ)⁻¹ := by
   obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le' (show 1 ≤ r by omega)
@@ -152,10 +158,11 @@ theorem thresholdWinProb_eq_sum_Ico (hr : 2 ≤ r) :
   push_cast
   simp
 
-/-- **The increments of the winning probability.** For `1 ≤ r ≤ n`,
-`thresholdWinProb n (r + 1) - thresholdWinProb n r = (∑_{k = r + 1}^{n} 1 / (k - 1) - 1) / n`.
-For `r < n` this is the change in the winning probability when the threshold is raised from `r` to
-`r + 1`; at `r = n`, `thresholdWinProb n (n + 1) = 0` is not a winning probability. -/
+/-- *The increments of the winning probability.* For $`1 \le r \le n`,
+$`\operatorname{thresholdWinProb}(n, r + 1) - \operatorname{thresholdWinProb}(n, r) = (\sum_{k = r + 1}^n 1 / (k - 1) - 1) / n`.
+For $`r < n` this is the change in the winning probability when the threshold is raised from
+{lean}`r` to $`r + 1`; at $`r = n`, {lean}`thresholdWinProb n (n + 1) = 0` is not a winning
+probability. -/
 theorem thresholdWinProb_add_one_sub (hr : 1 ≤ r) (hrn : r ≤ n) :
     thresholdWinProb n (r + 1) - thresholdWinProb n r =
       (∑ k ∈ Finset.Icc (r + 1) n, 1 / ((k : ℝ) - 1) - 1) / n := by
@@ -170,10 +177,11 @@ theorem thresholdWinProb_add_one_sub (hr : 1 ≤ r) (hrn : r ≤ n) :
   field_simp
   ring
 
-/-- The expected adapted reward of the threshold rule with threshold `r ≤ n` is
-`1 / n * ∑_{i = r - 1}^{n - 1} ∏_{j = r - 1}^{i - 1} j / (j + 1)`: the rule stops at the
-relatively best candidate `i ∈ [r - 1, n - 1]` with probability
-`(∏_{j = r - 1}^{i - 1} j / (j + 1)) / (i + 1)`, and the adapted reward there is `(i + 1) / n`. -/
+/-- The expected adapted reward of the threshold rule with threshold $`r \le n` is
+$`1 / n \cdot \sum_{i = r - 1}^{n - 1} \prod_{j = r - 1}^{i - 1} j / (j + 1)`: the rule stops at the
+relatively best candidate $`i \in [r - 1, n - 1]` with probability
+$`(\prod_{j = r - 1}^{i - 1} j / (j + 1)) / (i + 1)`, and the adapted reward there is
+$`(i + 1) / n`. -/
 private theorem integral_stoppedValue_secretaryAdaptedReward_thresholdRule
     (hR : ∀ i, Measurable (R i)) (h : IsRelativeRanks μ n R) (hr : 1 ≤ r) (hrn : r ≤ n) :
     ∫ ω, stoppedValue (secretaryAdaptedReward n R) (thresholdRule n r R) ω ∂μ =
@@ -204,11 +212,11 @@ private theorem integral_stoppedValue_secretaryAdaptedReward_thresholdRule
     measureReal_thresholdRule_eq_and_eq_zero hR h hri hin]
   field_simp
 
-/-- **The winning probability of a threshold rule.** For relative ranks of `n` candidates in
-uniformly random order and a threshold `1 ≤ r ≤ n`, the threshold rule with threshold `r` selects
-the best candidate with probability `TauCeti.thresholdWinProb n r`.
+/-- *The winning probability of a threshold rule.* For relative ranks of {lean}`n` candidates in
+uniformly random order and a threshold $`1 \le r \le n`, the threshold rule with threshold {lean}`r`
+selects the best candidate with probability {lean}`TauCeti.thresholdWinProb n r`.
 
-See Ferguson, *Optimal Stopping and Applications*, §2.1, equation (3). -/
+See Ferguson, _Optimal Stopping and Applications_, §2.1, equation (3). -/
 theorem integral_stoppedValue_thresholdRule (hR : ∀ i, Measurable (R i))
     (h : IsRelativeRanks μ n R) (hr : 1 ≤ r) (hrn : r ≤ n) :
     ∫ ω, stoppedValue (secretaryReward n R) (thresholdRule n r R) ω ∂μ = thresholdWinProb n r := by

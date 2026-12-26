@@ -7,42 +7,49 @@ module
 
 public import TauCeti.Probability.MarkovChain.Coupling.Basic
 import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coalescing Markovian couplings
 
-Any Markovian coupling `η` of a kernel `κ` can be modified so that its two coordinates stay
-together once they meet. The modification `Kernel.coalescingCoupling κ η` moves both coordinates
-by the same `κ`-step from a pair on the diagonal and follows `η` off the diagonal. It is again a
-Markovian coupling of `κ`, and along almost every path of its chain, `X s = Y s` implies `X t = Y t`
-for every `t ≥ s`.
+Any Markovian coupling $`\eta` of a kernel $`\kappa` can be modified so that its two coordinates
+stay together once they meet. The modification
+{forward}`ProbabilityTheory.Kernel.coalescingCoupling` of $`\kappa` and $`\eta` moves both
+coordinates by the same $`\kappa`-step from a pair on the diagonal and follows $`\eta` off the
+diagonal. It is again a Markovian coupling of $`\kappa`, and along almost every path of its chain,
+$`X(s) = Y(s)` implies $`X(t) = Y(t)` for every $`t \ge s`.
 
-For such a coupling the event that the coordinates differ at time `t` is, up to a null set, the
-event that they have not met by time `t`. The bound by the probability of being apart at time `t`
-(`ProbabilityTheory.Kernel.tvDist_pow_apply_div_two_le_of_isMarkovCoupling`) is therefore the
-bound by the probability that the coupling time exceeds `t`
-(`ProbabilityTheory.Kernel.tvDist_pow_comp_le_of_isCoupling`). Taking `η = κ ∥ₖ κ` gives the
-coupling that moves the coordinates independently until they meet and together afterwards.
+For such a coupling the event that the coordinates differ at time $`t` is, up to a null set, the
+event that they have not met by time $`t`. The bound by the probability of being apart at time $`t`
+({name}`ProbabilityTheory.Kernel.tvDist_pow_apply_div_two_le_of_isMarkovCoupling`) is therefore the
+bound by the probability that the coupling time exceeds $`t`
+({name}`ProbabilityTheory.Kernel.tvDist_pow_comp_le_of_isCoupling`). Taking
+{forward_lean (ns := ProbabilityTheory)}`η = κ ∥ₖ κ` gives the coupling that moves the coordinates
+independently until they meet and together afterwards.
 
 ## Main definitions
 
-* `ProbabilityTheory.Kernel.coalescingCoupling κ η`: the transition `(κ x).diagonalCoupling` from a
-  pair `(x, x)` and `η p` from a pair `p` off the diagonal.
+* {forward}`ProbabilityTheory.Kernel.coalescingCoupling` of $`\kappa` and $`\eta`: the transition
+  $`\operatorname{diagonalCoupling}(\kappa(x))` from a pair $`(x, x)` and $`\eta p` from a pair $`p`
+  off the diagonal.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.IsMarkovCoupling.coalescingCoupling`: the modification of a Markovian
-  coupling is a Markovian coupling.
-* `ProbabilityTheory.Kernel.coalescingCoupling_pow_apply_self`: from a pair on the diagonal, the
-  coordinates move together, as one chain of `κ`.
-* `ProbabilityTheory.Kernel.ae_fst_eq_snd_of_le_markovChainLaw_coalescingCoupling`: once the
-  coordinates of the chain agree, they agree at every later time, almost surely.
-* `ProbabilityTheory.Kernel.markovChainLaw_coalescingCoupling_setOf_forall_ne`: the probability that
-  the coordinates have not met by time `t` is the probability that they differ at time `t`.
+* {forward}`ProbabilityTheory.Kernel.IsMarkovCoupling.coalescingCoupling`: the modification of a
+  Markovian coupling is a Markovian coupling.
+* {forward}`ProbabilityTheory.Kernel.coalescingCoupling_pow_apply_self`: from a pair on the
+  diagonal, the coordinates move together, as one chain of $`\kappa`.
+* {forward}`ProbabilityTheory.Kernel.ae_fst_eq_snd_of_le_markovChainLaw_coalescingCoupling`: once
+  the coordinates of the chain agree, they agree at every later time, almost surely.
+* {forward}`ProbabilityTheory.Kernel.markovChainLaw_coalescingCoupling_setOf_forall_ne`: the
+  probability that the coordinates have not met by time $`t` is the probability that they differ at
+  time $`t`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 5.1, (5.2).
 -/
 
@@ -56,10 +63,11 @@ variable {α : Type*} [MeasurableSpace α] [MeasurableEq α] {κ : Kernel α α}
   {η : Kernel (α × α) (α × α)}
 
 open Classical in
-/-- The **coalescing modification** of a kernel `η` on pairs: from a pair `(x, x)` on the diagonal
-both coordinates move to the same `κ`-step, with law `(κ x).diagonalCoupling`, and from a pair off
-the diagonal the transition is `η`. If `η` is a Markovian coupling of `κ`, so is this kernel, and
-its coordinates stay together once they meet. -/
+/-- The *coalescing modification* of a kernel {lean}`η` on pairs: from a pair $`(x, x)` on the
+diagonal both coordinates move to the same {lean}`κ`-step, with law
+$`\operatorname{diagonalCoupling}(\kappa(x))`, and from a pair off the diagonal the transition is
+{lean}`η`. If {lean}`η` is a Markovian coupling of {lean}`κ`, so is this kernel, and its coordinates
+stay together once they meet. -/
 noncomputable def coalescingCoupling (κ : Kernel α α) (η : Kernel (α × α) (α × α)) :
     Kernel (α × α) (α × α) :=
   piecewise measurableSet_diagonal ((κ.map fun y => (y, y)).comap Prod.fst measurable_fst) η
@@ -72,7 +80,7 @@ theorem coalescingCoupling_apply_self (κ : Kernel α α) (η : Kernel (α × α
   simp only [coalescingCoupling, piecewise_apply, mem_diagonal, ite_true, comap_apply]
   rw [map_apply _ (by fun_prop), (Measure.measurePreserving_diagonal _).map_eq]
 
-/-- From a pair off the diagonal, the coalescing modification of `η` follows `η`. -/
+/-- From a pair off the diagonal, the coalescing modification of {lean}`η` follows {lean}`η`. -/
 @[simp]
 theorem coalescingCoupling_apply_of_ne (κ : Kernel α α) (η : Kernel (α × α) (α × α))
     {p : α × α} (hp : p.1 ≠ p.2) : κ.coalescingCoupling η p = η p := by
@@ -84,8 +92,8 @@ instance [IsMarkovKernel κ] [IsMarkovKernel η] : IsMarkovKernel (κ.coalescing
   have := IsMarkovKernel.map κ (f := fun y : α => (y, y)) (by fun_prop)
   infer_instance
 
-/-- **Coalescing a Markovian coupling.** The coalescing modification of a Markovian coupling of
-`κ` is a Markovian coupling of `κ`. -/
+/-- *Coalescing a Markovian coupling.* The coalescing modification of a Markovian coupling of
+{lean}`κ` is a Markovian coupling of {lean}`κ`. -/
 theorem IsMarkovCoupling.coalescingCoupling (hη : κ.IsMarkovCoupling η) :
     κ.IsMarkovCoupling (κ.coalescingCoupling η) := by
   refine ⟨fun ⟨x, y⟩ => ?_⟩
@@ -95,8 +103,9 @@ theorem IsMarkovCoupling.coalescingCoupling (hη : κ.IsMarkovCoupling η) :
   · rw [coalescingCoupling_apply_of_ne _ _ hxy]
     exact hη.isCoupling _
 
-/-- From a pair `(x, x)` on the diagonal, the `n`-step transition of a coalescing modification is
-the diagonal coupling of `(κ ^ n) x`: the two coordinates move together as one chain of `κ`. -/
+/-- From a pair $`(x, x)` on the diagonal, the {lean}`n`-step transition of a coalescing
+modification is the diagonal coupling of $`(\kappa^n) x`: the two coordinates move together as one
+chain of {lean}`κ`. -/
 @[simp]
 theorem coalescingCoupling_pow_apply_self (κ : Kernel α α) (η : Kernel (α × α) (α × α)) (n : ℕ)
     (x : α) : (κ.coalescingCoupling η ^ n) (x, x) = ((κ ^ n) x).diagonalCoupling := by
@@ -105,10 +114,10 @@ theorem coalescingCoupling_pow_apply_self (κ : Kernel α α) (η : Kernel (α �
   refine (map_pow_apply_of_map_apply (f := fun y => (y, y)) (by fun_prop) (fun y => ?_) n x).symm
   rw [(Measure.measurePreserving_diagonal _).map_eq, coalescingCoupling_apply_self]
 
-/-- **Coalescing chains stay together.** Along almost every path `ω = (X, Y)` of the chain of a
-coalescing modification, started from any s-finite initial measure, `X s = Y s` implies
-`X t = Y t` for every `t ≥ s`. The modification is a Markov kernel, as the path law requires,
-whenever `κ` and `η` are. -/
+/-- *Coalescing chains stay together.* Along almost every path $`\omega = (X, Y)` of the chain of a
+coalescing modification, started from any s-finite initial measure, $`X(s) = Y(s)` implies
+$`X(t) = Y(t)` for every $`t \ge s`. The modification is a Markov kernel, as the path law requires,
+whenever {lean}`κ` and {lean}`η` are. -/
 theorem ae_fst_eq_snd_of_le_markovChainLaw_coalescingCoupling
     [IsMarkovKernel (κ.coalescingCoupling η)] (ρ : Measure (α × α)) [SFinite ρ] :
     ∀ᵐ ω ∂markovChainLaw ρ (κ.coalescingCoupling η),
@@ -138,10 +147,10 @@ theorem ae_fst_eq_snd_of_le_markovChainLaw_coalescingCoupling
   filter_upwards [key s (t - s)] with ω hω hst hs
   simpa [Nat.add_sub_cancel' hst] using hω hs
 
-/-- **The coupling time of a coalescing coupling.** For the chain of a coalescing modification
-started from an s-finite initial measure `ρ`, the probability that the coordinates have not met
-by time `t` is the probability `((η' ^ t) ∘ₘ ρ) {z | z.1 ≠ z.2}` that they differ at time `t`,
-where `η' = κ.coalescingCoupling η`. -/
+/-- *The coupling time of a coalescing coupling.* For the chain of a coalescing modification started
+from an s-finite initial measure {lean}`ρ`, the probability that the coordinates have not met by
+time {lean}`t` is the probability $`((\eta'^t) \circ \rho)(\{z \mid z_1 \ne z_2\})` that they differ
+at time {lean}`t`, where $`\eta' =` {lean}`κ.coalescingCoupling η`. -/
 theorem markovChainLaw_coalescingCoupling_setOf_forall_ne
     [IsMarkovKernel (κ.coalescingCoupling η)] (ρ : Measure (α × α)) [SFinite ρ] (t : ℕ) :
     markovChainLaw ρ (κ.coalescingCoupling η) {ω | ∀ k ≤ t, (ω k).1 ≠ (ω k).2} =

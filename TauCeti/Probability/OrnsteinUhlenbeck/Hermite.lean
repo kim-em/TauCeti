@@ -18,43 +18,53 @@ import TauCeti.Analysis.Calculus.FDeriv.Pi.SeparatedProduct
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Hermite.Rotation
 import TauCeti.RingTheory.Polynomial.Hermite.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermite polynomials are eigenfunctions of the Ornstein–Uhlenbeck semigroup
 
-For a multi-index `α : ι → ℕ` the multivariate Hermite polynomial on `EuclideanSpace ℝ ι` is
-`H_α x = ∏ i, Heₐᵢ(x i)`, a product of probabilists' Hermite polynomials `Heₙ = hermite n` in
-the separate coordinates; its total degree is `|α| = ∑ i, α i`. This file proves that `H_α` is an
-eigenfunction of the Ornstein–Uhlenbeck generator `L f = Δ f - ⟪x, ∇ f⟫`, with eigenvalue `-|α|`,
-and of the Ornstein–Uhlenbeck semigroup at every time `t ≥ 0`, with eigenvalue `e^(-|α| t)`.
-After normalization by `√(α!)` the `H_α` are the vectors of the Hermite basis of `L²` of the
-standard Gaussian law (`TauCeti.gaussianHermitePiBasis`, stated for the product of real
-Gaussians), which is how these eigenvalues enter the spectral analysis of the semigroup.
+For a multi-index $`\alpha : \iota \to \mathbb{N}` the multivariate Hermite polynomial on
+{forward_lean}`EuclideanSpace ℝ ι` is $`H_{\alpha}(x) = \prod_i \operatorname{He}_{\alpha_i}(x_i)`,
+a product of probabilists' Hermite polynomials $`\operatorname{He}_n` = {name}`Polynomial.hermite`
+$`n` in the separate coordinates; its total degree is $`|\alpha| = \sum_i \alpha_i`. This file
+proves that $`H_{\alpha}` is an eigenfunction of the Ornstein–Uhlenbeck generator
+$`L f = \Delta f - \langle x, \nabla f \rangle`, with eigenvalue $`-|\alpha|`, and of the
+Ornstein–Uhlenbeck semigroup at every time $`t \ge 0`, with eigenvalue $`e^{-|\alpha| t}`. After
+normalization by $`\sqrt{\alpha!}` the $`H_{\alpha}` are the vectors of the Hermite basis of $`L^2`
+of the standard Gaussian law
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Pi.Basis")}`TauCeti.gaussianHermitePiBasis`,
+stated for the product of real Gaussians), which is how these eigenvalues enter the spectral
+analysis of the semigroup.
 
 The generator acts on a product of functions of distinct coordinates factor by factor, so
-`L H_α = -|α| H_α` reduces to the Hermite differential equation `Heₙ'' - X Heₙ' = -n Heₙ`. The
-semigroup statement is proved without the generator: the standard Gaussian law on
-`EuclideanSpace ℝ ι` is a product of standard real Gaussians, so `P_t H_α x` factors over the
-coordinates into the one-dimensional averages `E Heₙ(e^(-t) a + √(1 - e^(-2t)) Z) = e^(-n t) Heₙ(a)`
-of `TauCeti.integral_aeval_hermite_mul_add_mul_gaussianReal`.
+$`L H_{\alpha} = -|\alpha| H_{\alpha}` reduces to the Hermite differential equation
+$`\operatorname{He}_n'' - X \operatorname{He}_n' = -n \operatorname{He}_n`. The semigroup statement
+is proved without the generator: the standard Gaussian law on {forward_lean}`EuclideanSpace ℝ ι` is
+a product of standard real Gaussians, so $`P_t H_{\alpha} x` factors over the coordinates into the
+one-dimensional averages
+$`E\, \operatorname{He}_n(e^{-t} a + \sqrt{1 - e^{-2t}} Z) = e^{-n t} \operatorname{He}_n(a)` of
+{name}`TauCeti.integral_aeval_hermite_mul_add_mul_gaussianReal`.
 
-For `t < 0` the semigroup statement fails: there `P_t H_α x = H_α (e^(-t) • x)`, and for instance
-`He₂(e^(1/2) · 0.7) ≠ e · He₂(0.7)`.
+For $`t < 0` the semigroup statement fails: there $`P_t H_{\alpha} x = H_{\alpha} (e^{-t} \cdot x)`,
+and for instance $`\operatorname{He}_2(e^{1/2} \cdot 0.7) \ne e \cdot \operatorname{He}_2(0.7)`.
 
 ## Main definitions
 
-* `TauCeti.Probability.hermiteProd`: the multivariate Hermite polynomial `H_α`.
+* {forward}`TauCeti.Probability.hermiteProd`: the multivariate Hermite polynomial $`H_{\alpha}`.
 
 ## Main statements
 
-* `TauCeti.Probability.ouGenerator_hermiteProd`: `L H_α = -|α| H_α`.
-* `TauCeti.Probability.ouSemigroup_hermiteProd`: for `t ≥ 0`, `P_t H_α = e^(-|α| t) H_α`.
+* {forward}`TauCeti.Probability.ouGenerator_hermiteProd`: $`L H_{\alpha} = -|\alpha| H_{\alpha}`.
+* {forward}`TauCeti.Probability.ouSemigroup_hermiteProd`: for $`t \ge 0`,
+  $`P_t H_{\alpha} = e^{-|\alpha| t} H_{\alpha}`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press (2014), Exercise 11.10,
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press (2014), Exercise 11.10,
   Propositions 11.33 and 11.37.
-* R. van Handel, *Probability in High Dimension*, APC 550 lecture notes, Princeton University
+* R. van Handel, _Probability in High Dimension_, APC 550 lecture notes, Princeton University
   (2016), Example 8.13.
 -/
 
@@ -66,8 +76,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The multivariate Hermite polynomial `H_α x = ∏ i, Heₐᵢ(x i)` of multi-index `α`, a product of
-probabilists' Hermite polynomials in the separate coordinates. -/
+/-- The multivariate Hermite polynomial $`H_{\alpha}(x) = \prod_i \operatorname{He}_{\alpha_i}(x_i)`
+of multi-index {lean}`α`, a product of probabilists' Hermite polynomials in the separate
+coordinates. -/
 noncomputable def hermiteProd (α : ι → ℕ) (x : EuclideanSpace ℝ ι) : ℝ :=
   ∏ i, aeval (x i) (hermite (α i))
 
@@ -76,15 +87,18 @@ the coordinates. -/
 theorem hermiteProd_def (α : ι → ℕ) (x : EuclideanSpace ℝ ι) :
     hermiteProd α x = ∏ i, aeval (x i) (hermite (α i)) := (rfl)
 
-/-- The multivariate Hermite polynomial of multi-index `0` is the constant `1`. -/
+/-- The multivariate Hermite polynomial of multi-index $`0` is the constant $`1`. -/
 @[simp]
 theorem hermiteProd_zero : hermiteProd (0 : ι → ℕ) = fun _ ↦ 1 := by
   ext x
   simp [hermiteProd_def]
 
-/-- The multivariate Hermite polynomial is the separated product `z ↦ ∏ i, Heₐᵢ(z i)` on `ι → ℝ`,
-read in the coordinates of `EuclideanSpace ℝ ι` through `WithLp.ofLp`. The `CoeFun` instance of
-`PiLp` elaborates `y i` as `y.ofLp i`, so the two sides agree on unfolding `Function.comp`. -/
+/-- The multivariate Hermite polynomial is the separated product
+$`z \mapsto \prod_i \operatorname{He}_{\alpha_i}(z_i)` on $`\iota \to \mathbb{R}`, read in the
+coordinates of {lean}`EuclideanSpace ℝ ι` through {name}`WithLp.ofLp`. The {name}`CoeFun` instance
+of {name}`PiLp` elaborates the application in {lean}`fun (y : EuclideanSpace ℝ ι) (i : ι) ↦ y i` as
+{name}`WithLp.ofLp` applied to $`y` and then to $`i` (written y.ofLp i), so the two sides agree on
+unfolding {name}`Function.comp`. -/
 private theorem hermiteProd_eq_comp (α : ι → ℕ) :
     hermiteProd α = (fun z : ι → ℝ ↦ ∏ i, aeval (z i) (hermite (α i))) ∘ WithLp.ofLp :=
   (rfl)
@@ -115,7 +129,7 @@ private theorem laplacian_hermiteProd [DecidableEq ι] (α : ι → ℕ) (x : Eu
     simp only [hd]
   · exact Finset.prod_congr rfl fun j hj ↦ by rw [update_of_ne (Finset.ne_of_mem_erase hj)]
 
-/-- The derivative of a multivariate Hermite polynomial at `x` in the direction `x`. -/
+/-- The derivative of a multivariate Hermite polynomial at {lean}`x` in the direction {lean}`x`. -/
 private theorem fderiv_hermiteProd_apply_self [DecidableEq ι] (α : ι → ℕ)
     (x : EuclideanSpace ℝ ι) :
     fderiv ℝ (hermiteProd α) x x = ∑ i, x i * aeval (x i) (derivative (hermite (α i))) *
@@ -129,8 +143,8 @@ private theorem fderiv_hermiteProd_apply_self [DecidableEq ι] (α : ι → ℕ)
     ContinuousLinearMap.proj_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **The Hermite polynomials are eigenfunctions of the Ornstein–Uhlenbeck generator**:
-`L H_α = -|α| H_α`, where `|α| = ∑ i, α i`. -/
+/-- *The Hermite polynomials are eigenfunctions of the Ornstein–Uhlenbeck generator*:
+$`L H_{\alpha} = -|\alpha| H_{\alpha}`, where $`|\alpha| = \sum_i \alpha_i`. -/
 theorem ouGenerator_hermiteProd (α : ι → ℕ) (x : EuclideanSpace ℝ ι) :
     ouGenerator (hermiteProd α) x = -(∑ i, (α i : ℝ)) * hermiteProd α x := by
   classical
@@ -143,8 +157,8 @@ theorem ouGenerator_hermiteProd (α : ι → ℕ) (x : EuclideanSpace ℝ ι) :
     at hode
   linear_combination (∏ j ∈ Finset.univ.erase i, aeval (x j) (hermite (α j))) * hode
 
-/-- **The Hermite polynomials are eigenfunctions of the Ornstein–Uhlenbeck semigroup**: for
-`t ≥ 0`, `P_t H_α = e^(-|α| t) H_α`, where `|α| = ∑ i, α i`. -/
+/-- *The Hermite polynomials are eigenfunctions of the Ornstein–Uhlenbeck semigroup*: for
+$`t \ge 0`, $`P_t H_{\alpha} = e^{-|\alpha| t} H_{\alpha}`, where $`|\alpha| = \sum_i \alpha_i`. -/
 theorem ouSemigroup_hermiteProd {t : ℝ} (ht : 0 ≤ t) (α : ι → ℕ) (x : EuclideanSpace ℝ ι) :
     ouSemigroup t (hermiteProd α) x = Real.exp (-(∑ i, (α i : ℝ)) * t) * hermiteProd α x := by
   have hρσ : Real.exp (-t) ^ 2 + √(1 - Real.exp (-2 * t)) ^ 2 = 1 := by

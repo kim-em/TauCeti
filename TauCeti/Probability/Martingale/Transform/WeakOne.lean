@@ -10,60 +10,65 @@ public import TauCeti.MeasureTheory.Function.Lorentz
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 import TauCeti.Probability.Martingale.Gundy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak `L¹` bounds for martingale transforms
+# Weak $`L^1` bounds for martingale transforms
 
-Let `f` be a martingale indexed by `ℕ` with values in a real Banach space `E`, and let
-`z : Ω → E →L[ℝ] Y` and `v : ℕ → Ω → E →L[ℝ] Y` be operator-valued coefficient fields. The
-transform of `f` at time `n` is
+Let $`f` be a martingale indexed by $`\mathbb{N}` with values in a real Banach space $`E`, and let
+$`z`, a function on $`\Omega` whose values are continuous $`\mathbb{R}`-linear maps from $`E` to
+$`Y`, and $`v`, a function on $`\mathbb{N} \times \Omega` whose values are continuous
+$`\mathbb{R}`-linear maps from $`E` to $`Y`, be operator-valued coefficient fields. The transform of
+$`f` at time $`n` is
 
-`T f = z (f 0) + ∑_{k < n} v (k + 1) (f (k + 1) - f k)`.
+$`T f = z (f 0) + \sum_{k < n} v (k + 1) (f (k + 1) - f k)`.
 
-If the transform satisfies a weak-type `(q, q)` estimate `‖T g‖_{q, ∞} ≤ K ‖g n‖_q` for every
-martingale `g` on the same filtration with `g n ∈ Lᵠ`, for some `1 ≤ q < ∞`, and the coefficients
-`v (k + 1)`, `k < n`, satisfy `‖v (k + 1) x‖ ≤ L ‖x‖` almost everywhere for every vector `x`, then
-it satisfies the weak-type `(1, 1)` estimate
+If the transform satisfies a weak-type $`(q, q)` estimate $`\|T g\|_{q, \infty} \le K \|g n\|_q` for
+every martingale $`g` on the same filtration with $`g(n) \in L^q`, for some $`1 \le q < \infty`, and
+the coefficients $`v(k + 1)`, $`k < n`, satisfy $`\|v (k + 1) x\| \le L \|x\|` almost everywhere for
+every vector $`x`, then it satisfies the weak-type $`(1, 1)` estimate
 
-`‖T f‖_{1, ∞} ≤ (18 K + 8 L) ‖f n‖₁`
+$`\|T f\|_{1, \infty} \le (18 K + 8 L) \|f(n)\|_1`
 
-for every martingale `f` with integrable values. No predictability of the coefficients is needed:
-the weak `(q, q)` hypothesis is only applied to martingales on the same filtration, and the
+for every martingale $`f` with integrable values. No predictability of the coefficients is needed:
+the weak $`(q, q)` hypothesis is only applied to martingales on the same filtration, and the
 coefficients enter only through their essential bounds. The exceptional set of each bound may
-depend on the vector, so that no separability of `E` is needed. When the coefficients are
-normalized so that `L ≤ 2 ^ (1 / q) K ≤ 2 K`, the constant is at most `34 K`.
+depend on the vector, so that no separability of $`E` is needed. When the coefficients are
+normalized so that $`L \le 2^{1 / q} K \le 2 K`, the constant is at most $`34 K`.
 
-The weak `(q, q)` hypothesis is only needed for martingales `g` whose initial value is measurable
-for a σ-algebra `m₀` for which `f 0` is measurable. With `m₀` the initial σ-algebra this is no
-restriction. For a filtration indexed by `ℤ` whose window starts at time `a`, the choice
-`m₀ = ⨅ j, ℱ j` restricts the hypothesis to the martingales that extend, constant before `a`, to
-the whole filtration.
+The weak $`(q, q)` hypothesis is only needed for martingales $`g` whose initial value is measurable
+for a σ-algebra $`m_0` for which $`f(0)` is measurable. With $`m_0` the initial σ-algebra this is no
+restriction. For a filtration indexed by $`\mathbb{Z}` whose window starts at time $`a`, the choice
+$`m_0 = \inf_j \mathcal{F}(j)` restricts the hypothesis to the martingales that extend, constant
+before $`a`, to the whole filtration.
 
 ## Main result
 
-* `MeasureTheory.Martingale.eLorentzNorm_transform_le`: the weak `L¹` bound.
+* {forward}`MeasureTheory.Martingale.eLorentzNorm_transform_le`: the weak $`L^1` bound.
 
-The form for windows of a filtration indexed by `ℤ`, for arbitrary predictable coefficients and
-with constant `34 K`, is `TauCeti.MartingaleOnCover.eLorentzNorm_transform_le` in
-`TauCeti.Probability.Martingale.Transform.WeakOne.TwoSided`.
+The form for windows of a filtration indexed by $`\mathbb{Z}`, for arbitrary predictable
+coefficients and with constant $`34 K`, is
+{name (scope := "TauCeti.Probability.Martingale.Transform.WeakOne.TwoSided")}`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le`
+in {module -checked}`TauCeti.Probability.Martingale.Transform.WeakOne.TwoSided`.
 
 ## Implementation notes
 
-At a height `t > 0` the martingale is split by its Gundy decomposition
-(`MeasureTheory.Martingale.exists_gundy_decomposition`) at the height `t / (4 K)`. The bounded
-good part is controlled in `Lᵠ` by `L¹`–`L^∞` interpolation
-(`MeasureTheory.setLIntegral_enorm_le_rpow_le`) and then by the weak `(q, q)` hypothesis, the bad
-part by the measure of the set where it has moved, and the part of small variation by Markov's
-inequality. These contribute `6 K`, `12 K` and `8 L` to the constant. The initial value of the
-bounded good part is `1_{‖f 0‖ < t} f 0`, which is `m₀`-measurable when `f 0` is. The
-choice of height needs `K > 0`; the case `K = 0` follows by letting a positive bound decrease to
-zero.
+At a height $`t > 0` the martingale is split by its Gundy decomposition
+({name}`MeasureTheory.Martingale.exists_gundy_decomposition`) at the height $`t / (4 K)`. The
+bounded good part is controlled in $`L^q` by $`L^1`–$`L^{\infty}` interpolation
+({name}`MeasureTheory.setLIntegral_enorm_le_rpow_le`) and then by the weak $`(q, q)` hypothesis, the
+bad part by the measure of the set where it has moved, and the part of small variation by Markov's
+inequality. These contribute $`6 K`, $`12 K` and $`8 L` to the constant. The initial value of the
+bounded good part is $`1_{\|f 0\| < t} f 0`, which is $`m_0`-measurable when $`f(0)` is. The choice
+of height needs $`K > 0`; the case $`K = 0` follows by letting a positive bound decrease to zero.
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Springer (2016), Section 3.5.c, pp. 229–235.
-* R. F. Gundy, *A decomposition for `L¹`-bounded martingales*, Ann. Math. Statist. 39 (1968),
+* R. F. Gundy, _A decomposition for $`L^1`-bounded martingales_, Ann. Math. Statist. 39 (1968),
   134–138.
 -/
 
@@ -80,8 +85,8 @@ variable {Ω E Y : Type*} {m₀ m : MeasurableSpace Ω} {μ : Measure Ω} {ℱ :
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   {z : Ω → E →L[ℝ] Y} {v : ℕ → Ω → E →L[ℝ] Y} {n : ℕ}
 
-/-- The transform of a process `g` at time `n` by the initial coefficient `z` and the coefficients
-`v`: `z (g 0) + ∑_{k < n} v (k + 1) (g (k + 1) - g k)`. -/
+/-- The transform of a process {lean}`g` at time {lean}`n` by the initial coefficient {lean}`z` and
+the coefficients {lean}`v`: $`z (g 0) + \sum_{k < n} v (k + 1) (g (k + 1) - g k)`. -/
 private def transform (z : Ω → E →L[ℝ] Y) (v : ℕ → Ω → E →L[ℝ] Y) (n : ℕ) (g : ℕ → Ω → E)
     (ω : Ω) : Y :=
   z ω (g 0 ω) + ∑ k ∈ range n, v (k + 1) ω (g (k + 1) ω - g k ω)
@@ -96,7 +101,7 @@ private theorem transform_add (g b : ℕ → Ω → E) :
   simp only [transform, Pi.add_apply, map_add, add_sub_add_comm, sum_add_distrib]
   abel
 
-/-- The transform vanishes at a point where the process has vanished up to time `n`. -/
+/-- The transform vanishes at a point where the process has vanished up to time {lean}`n`. -/
 private theorem transform_eq_zero {g : ℕ → Ω → E} {ω : Ω} (hg : ∀ j ≤ n, g j ω = 0) :
     transform z v n g ω = 0 := by
   rw [transform, hg 0 n.zero_le, map_zero, zero_add]
@@ -112,8 +117,8 @@ private theorem aestronglyMeasurable_transform
   ((hg 0).clm_apply_of_forall hz).add <| Finset.aestronglyMeasurable_fun_sum _ fun k hk ↦
     ((hg (k + 1)).sub (hg k)).clm_apply_of_forall (hv k (mem_range.1 hk))
 
-/-- A transform of a process starting at zero is bounded in `L¹` by the essential bound of the
-coefficients times the total `L¹` variation. -/
+/-- A transform of a process starting at zero is bounded in $`L^1` by the essential bound of the
+coefficients times the total $`L^1` variation. -/
 private theorem lintegral_eNorm_transform_le {L : ℝ≥0}
     (hvL : ∀ k < n, ∀ x, ∀ᵐ ω ∂μ, ‖v (k + 1) ω x‖ₑ ≤ L * ‖x‖ₑ)
     {h : ℕ → Ω → E} (hh : ∀ k, AEStronglyMeasurable (h k) μ) (h0 : h 0 = 0) :
@@ -133,7 +138,8 @@ private theorem lintegral_eNorm_transform_le {L : ℝ≥0}
         rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, eLpNorm_one_eq_lintegral_eNorm (hdiff k)]
         simp only [Pi.sub_apply]
 
-/-- The constant of the good part: with `c = s / K`, the factor in front of `‖g n‖₁` is `2 K`. -/
+/-- The constant of the good part: with $`c = s / K`, the factor in front of $`\|g(n)\|_1` is
+$`2 K`. -/
 private theorem ofReal_mul_rpow_mul_rpow_eq {q : ℝ} {K : ℝ≥0} (hK0 : 0 < K) {s : ℝ} (hs : 0 < s)
     {c : ℝ≥0} (hc : (c : ℝ) = s / K) :
     ENNReal.ofReal (2 * s) * ENNReal.ofReal (s ^ (-q)) * (K : ℝ≥0∞) ^ q * (c : ℝ≥0∞) ^ (q - 1) =
@@ -150,8 +156,8 @@ private theorem ofReal_mul_rpow_mul_rpow_eq {q : ℝ} {K : ℝ≥0} (hK0 : 0 < K
   rw [← ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)]
   simpa [ENNReal.toReal_ofReal, ← ENNReal.toReal_rpow, hs.le, Real.rpow_nonneg] using h
 
-/-- The good part: a process bounded by `s / K` at time `n` whose transform satisfies the weak
-`(q, q)` bound with constant `K` has `2 s μ {‖T g‖ > s} ≤ 2 K ‖g n‖₁`. -/
+/-- The good part: a process bounded by $`s / K` at time {lean}`n` whose transform satisfies the
+weak $`(q, q)` bound with constant {lean}`K` has $`2 s \mu\{\|T g\| > s\} \le 2 K \|g(n)\|_1`. -/
 private theorem mul_measure_lt_eNorm_transform_le_of_bounded {q : ℝ} (hq : 1 ≤ q) {K : ℝ≥0}
     (hK0 : 0 < K) {s : ℝ} (hs : 0 < s) {c : ℝ≥0} (hc : (c : ℝ) = s / K) {g : ℕ → Ω → E}
     (hgm : AEStronglyMeasurable (g n) μ) (hgle : ∀ᵐ ω ∂μ, ‖g n ω‖ ≤ c)
@@ -194,7 +200,7 @@ private theorem mul_measure_lt_eNorm_transform_le_of_bounded {q : ℝ} (hq : 1 �
     _ = 2 * K * eLpNorm (g n) 1 μ := by rw [ofReal_mul_rpow_mul_rpow_eq hK0 hs hc]
 
 /-- The part of small variation: a process starting at zero has
-`2 s μ {‖T h‖ > s} ≤ 2 L ∑_{k < n} ‖h (k + 1) - h k‖₁`. -/
+$`2 s \mu\{\|T h\| > s\} \le 2 L \sum_{k < n} \|h(k + 1) - h(k)\|_1`. -/
 private theorem mul_measure_lt_eNorm_transform_le_of_variation
     (hz : ∀ x, AEStronglyMeasurable (fun ω ↦ z ω x) μ)
     (hv : ∀ k < n, ∀ x, AEStronglyMeasurable (fun ω ↦ v (k + 1) ω x) μ) {L : ℝ≥0}
@@ -212,8 +218,8 @@ private theorem mul_measure_lt_eNorm_transform_le_of_variation
     (mul_meas_ge_le_lintegral₀ (aestronglyMeasurable_transform hz hv hh).eNorm _).trans
       (lintegral_eNorm_transform_le hvL hh h0)
 
-/-- Off the set where the bad part has moved, a large transform of `f = g + b + h` forces a large
-transform of `g` or of `h`. -/
+/-- Off the set where the bad part has moved, a large transform of $`f = g + b + h` forces a large
+transform of {lean}`g` or of {lean}`h`. -/
 private theorem setOf_lt_eNorm_transform_subset {f g b h : ℕ → Ω → E}
     (hfgbh : ∀ k, f k = g k + b k + h k) {s : ℝ} (hs : 0 ≤ s) :
     {ω | ENNReal.ofReal (2 * s) < ‖transform z v n f ω‖ₑ} ⊆
@@ -233,8 +239,8 @@ private theorem setOf_lt_eNorm_transform_subset {f g b h : ℕ → Ω → E}
     _ ≤ ENNReal.ofReal s + ENNReal.ofReal s := add_le_add hA hC
     _ = ENNReal.ofReal (2 * s) := by rw [← ENNReal.ofReal_add hs hs, two_mul]
 
-/-- The distribution estimate behind the weak `L¹` bound, for a positive weak `(q, q)` constant
-`K`: at every height `2 s > 0`, `2 s μ {‖T f‖ > 2 s} ≤ (18 K + 8 L) ‖f n‖₁`. -/
+/-- The distribution estimate behind the weak $`L^1` bound, for a positive weak $`(q, q)` constant
+{lean}`K`: at every height $`2 s > 0`, $`2 s \mu\{\|T f\| > 2 s\} \le (18 K + 8 L) \|f(n)\|_1`. -/
 private theorem mul_measure_lt_eNorm_transform_le [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
     {f : ℕ → Ω → E} (hf : Martingale f ℱ μ) (hf₀ : StronglyMeasurable[m₀] (f 0))
     (hz : ∀ x, AEStronglyMeasurable (fun ω ↦ z ω x) μ)
@@ -286,18 +292,19 @@ private theorem mul_measure_lt_eNorm_transform_le [CompleteSpace E] [SigmaFinite
         add_le_add (add_le_add (hA.trans (by gcongr)) (by gcongr)) (hC.trans (by gcongr))
     _ = (18 * K + 8 * L) * N := by ring
 
-/-- **Weak `L¹` bound for martingale transforms.** Let `f` be a martingale indexed by `ℕ` with
-values in a real Banach space, on a filtration with σ-finite levels, and transform it at time `n`
-by an initial coefficient field `z` and coefficient fields `v` whose fixed-vector orbits are
-almost everywhere strongly measurable:
+/-- *Weak $`L^1` bound for martingale transforms.* Let {lean}`f` be a martingale indexed by
+$`\mathbb{N}` with values in a real Banach space, on a filtration with σ-finite levels, and
+transform it at time {lean}`n` by an initial coefficient field {lean}`z` and coefficient fields
+{lean}`v` whose fixed-vector orbits are almost everywhere strongly measurable:
 
-`T f = z (f 0) + ∑_{k < n} v (k + 1) (f (k + 1) - f k)`.
+$`T f = z (f 0) + \sum_{k < n} v (k + 1) (f (k + 1) - f k)`.
 
-Let `m₀` be a σ-algebra for which `f 0` is strongly measurable, for instance `ℱ 0`. If, for every
-`k < n` and every vector `x`, `‖v (k + 1) x‖ ≤ L ‖x‖` almost everywhere, and for some `1 ≤ q` the
-transform satisfies the weak-type bound `‖T g‖_{q, ∞} ≤ K ‖g n‖_q` for every martingale `g` on
-the same filtration with `m₀`-measurable initial value and `g n ∈ Lᵠ`, then
-`‖T f‖_{1, ∞} ≤ (18 K + 8 L) ‖f n‖₁`. -/
+Let {lean}`m₀` be a σ-algebra for which {lean}`f 0` is strongly measurable, for instance
+{lean}`ℱ 0`. If, for every $`k < n` and every vector $`x`, $`\|v (k + 1) x\| \le L \|x\|` almost
+everywhere, and for some $`1 \le q` the transform satisfies the weak-type bound
+$`\|T g\|_{q, \infty} \le K \|g n\|_q` for every martingale $`g` on the same filtration with
+{lean}`m₀`-measurable initial value and $`g(n) \in L^q`, then
+$`\|T f\|_{1, \infty} \le (18 K + 8 L) \|f(n)\|_1`. -/
 theorem eLorentzNorm_transform_le [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
     {f : ℕ → Ω → E} (hf : Martingale f ℱ μ) (hf₀ : StronglyMeasurable[m₀] (f 0))
     (hz : ∀ x, AEStronglyMeasurable (fun ω ↦ z ω x) μ)

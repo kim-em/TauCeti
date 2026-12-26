@@ -10,52 +10,57 @@ public import TauCeti.Probability.Kernel.AuxiliaryVariable
 public import TauCeti.Probability.Kernel.MetropolisHastings
 public import TauCeti.Statistics.Bayes.Leapfrog
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian Monte Carlo kernel
 
-Let `E` be a finite-dimensional real inner product space, `U : E → ℝ` a potential and
-`g : E → E` a drift field standing for the gradient of `U`. The target is the measure
-`targetMeasure U` with density `exp (-U)` against Lebesgue measure; it is not assumed to be
-finite. On phase space `E × E` the Hamiltonian is `hamiltonian U (q, p) = U q + ‖p‖² / 2`
-(`TauCeti.hamiltonian`, from the leapfrog module).
+Let $`E` be a finite-dimensional real inner product space, $`U : E \to \mathbb{R}` a potential and
+$`g : E \to E` a drift field standing for the gradient of $`U`. The target is the measure
+{forward}`TauCeti.targetMeasure` of $`U` with density $`\exp (-U)` against Lebesgue measure; it is
+not assumed to be finite. On phase space $`E \times E` the Hamiltonian is
+$`\operatorname{hamiltonian}(U, (q, p)) = U(q) + \|p\|^2 / 2` ({name}`TauCeti.hamiltonian`, from the
+leapfrog module).
 
-For a measurable potential and a measurable drift, one step of **Hamiltonian Monte Carlo** with step
-size `h` and `n` leapfrog steps, `hmcKernel U g h n`, starts at a position `q`, draws a momentum `p`
-from the standard Gaussian law, runs `n` leapfrog steps from `(q, p)` to `(q', p')`, and moves to
-`q'` with probability `min 1 (exp (H (q, p) - H (q', p')))`, staying at `q` otherwise
-(`TauCeti.hmcKernel_apply`). It is assembled from two general
-constructions: the Metropolis–Hastings kernel on phase space with the deterministic proposal
-`momentumFlip ∘ (leapfrogStep g h)^[n]`, and the auxiliary-variable kernel that draws the momentum
-and forgets it afterwards.
+For a measurable potential and a measurable drift, one step of *Hamiltonian Monte Carlo* with step
+size $`h` and $`n` leapfrog steps, {forward}`TauCeti.hmcKernel` with $`U`, $`g`, $`h` and $`n`,
+starts at a position $`q`, draws a momentum $`p` from the standard Gaussian law, runs $`n` leapfrog
+steps from $`(q, p)` to $`(q', p')`, and moves to $`q'` with probability
+$`\min(1, \exp(H(q, p) - H(q', p')))`, staying at $`q` otherwise
+({forward}`TauCeti.hmcKernel_apply`). It is assembled from two general constructions: the
+Metropolis–Hastings kernel on phase space with the deterministic proposal
+$`\operatorname{momentumFlip} \circ (\operatorname{leapfrogStep}(g, h))^{[n]}`, and the
+auxiliary-variable kernel that draws the momentum and forgets it afterwards.
 
-The main result is that this kernel satisfies detailed balance with respect to the target, for
-every measurable potential and every measurable drift, every step size and every number of steps.
-The drift need not be the gradient of `U`; it affects the acceptance rate, not reversibility.
-The proof combines three facts. The product of the target with the standard Gaussian law is a
-constant multiple of the measure with density `exp (-H)` on phase space. The proposal is a
-measurable involution preserving Lebesgue measure. For such a proposal, the acceptance probability
-`min 1 (p (f z) / p z)` gives detailed balance for the density `p`, and detailed balance passes from
-phase space to positions by forgetting the momentum.
+The main result is that this kernel satisfies detailed balance with respect to the target, for every
+measurable potential and every measurable drift, every step size and every number of steps. The
+drift need not be the gradient of $`U`; it affects the acceptance rate, not reversibility. The proof
+combines three facts. The product of the target with the standard Gaussian law is a constant
+multiple of the measure with density $`\exp (-H)` on phase space. The proposal is a measurable
+involution preserving Lebesgue measure. For such a proposal, the acceptance probability
+$`\min(1, p(f(z)) / p(z))` gives detailed balance for the density $`p`, and detailed balance passes
+from phase space to positions by forgetting the momentum.
 
 ## Main definitions
 
-* `TauCeti.targetMeasure U`: Lebesgue measure with density `exp (-U)`.
-* `TauCeti.hmcKernel U g h n`: the Hamiltonian Monte Carlo kernel.
+* {forward}`TauCeti.targetMeasure` of $`U`: Lebesgue measure with density $`\exp (-U)`.
+* {forward}`TauCeti.hmcKernel` with $`U`, $`g`, $`h` and $`n`: the Hamiltonian Monte Carlo kernel.
 
 ## Main results
 
-* `TauCeti.targetMeasure_prod_stdGaussian`: the joint law of position and momentum has density
-  `(2π)^(-d/2) exp (-H)` against Lebesgue measure on phase space.
-* `TauCeti.hmcKernel_apply`: the law of one step from `q`.
-* `TauCeti.isReversible_hmcKernel`: the kernel is reversible with respect to the target.
-* `TauCeti.invariant_hmcKernel`: the kernel leaves the target invariant.
-* `TauCeti.hmcKernel_numSteps_zero`, `TauCeti.hmcKernel_stepSize_zero`: with no leapfrog step,
-  or with step size `0`, the kernel is the identity.
+* {forward}`TauCeti.targetMeasure_prod_stdGaussian`: the joint law of position and momentum has
+  density $`(2\pi)^{-d/2} \exp (-H)` against Lebesgue measure on phase space.
+* {forward}`TauCeti.hmcKernel_apply`: the law of one step from $`q`.
+* {forward}`TauCeti.isReversible_hmcKernel`: the kernel is reversible with respect to the target.
+* {forward}`TauCeti.invariant_hmcKernel`: the kernel leaves the target invariant.
+* {forward}`TauCeti.hmcKernel_numSteps_zero`, {forward}`TauCeti.hmcKernel_stepSize_zero`: with no
+  leapfrog step, or with step size $`0`, the kernel is the identity.
 
 ## References
 
-* R. M. Neal, *MCMC using Hamiltonian dynamics*, in *Handbook of Markov Chain Monte Carlo*,
+* R. M. Neal, _MCMC using Hamiltonian dynamics_, in _Handbook of Markov Chain Monte Carlo_,
   Chapman & Hall/CRC (2011), §3.2.
 * N. Bou-Rabee and J. M. Sanz-Serna, *Geometric integrators and the Hamiltonian Monte Carlo
   method*, Acta Numerica 27 (2018), Algorithm 5.3 and Theorem 5.2.
@@ -72,8 +77,8 @@ namespace TauCeti
 
 variable {E : Type*}
 
-/-- The **target measure** of a potential `U`: Lebesgue measure with density `exp (-U)`. It need
-not be finite, and it is not normalized. -/
+/-- The *target measure* of a potential {lean}`U`: Lebesgue measure with density $`\exp (-U)`. It
+need not be finite, and it is not normalized. -/
 def targetMeasure [MeasureSpace E] (U : E → ℝ) : Measure E :=
   volume.withDensity fun x ↦ ENNReal.ofReal (exp (-U x))
 
@@ -89,11 +94,11 @@ instance sigmaFinite_targetMeasure [MeasureSpace E] [SigmaFinite (volume : Measu
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E]
 
-/-- The **Hamiltonian Monte Carlo kernel** for the potential `U`, the drift `g`, the step size `h`
-and `n` leapfrog steps. For a measurable potential and a measurable drift, from `q` it draws a
-momentum `p` from the standard Gaussian law, runs `n` leapfrog steps from `(q, p)` to `(q', p')`,
-and moves to `q'` with probability `min 1 (exp (H (q, p) - H (q', p')))`, staying at `q` otherwise
-(`TauCeti.hmcKernel_apply`). -/
+/-- The *Hamiltonian Monte Carlo kernel* for the potential {lean}`U`, the drift {lean}`g`, the step
+size {lean}`h` and {lean}`n` leapfrog steps. For a measurable potential and a measurable drift, from
+$`q` it draws a momentum $`p` from the standard Gaussian law, runs {lean}`n` leapfrog steps from
+$`(q, p)` to $`(q', p')`, and moves to $`q'` with probability $`\min(1, \exp(H(q, p) - H(q', p')))`,
+staying at $`q` otherwise ({forward}`TauCeti.hmcKernel_apply`). -/
 def hmcKernel (U : E → ℝ) (g : E → E) (h : ℝ) (n : ℕ) : Kernel E E :=
   (Kernel.deterministicMetropolisHastings (momentumFlip ∘ (leapfrogStep g h)^[n]) fun z ↦
     ENNReal.ofReal (min 1 (exp (hamiltonian U z - hamiltonian U ((leapfrogStep g h)^[n] z))))
@@ -101,7 +106,7 @@ def hmcKernel (U : E → ℝ) (g : E → E) (h : ℝ) (n : ℕ) : Kernel E E :=
 
 /-- The Hamiltonian Monte Carlo kernel draws the momentum as an auxiliary variable and applies
 the Metropolis–Hastings kernel on phase space with the deterministic proposal
-`momentumFlip ∘ (leapfrogStep g h)^[n]`. -/
+{lean}`momentumFlip ∘ (leapfrogStep g h)^[n]`. -/
 theorem hmcKernel_def (U : E → ℝ) (g : E → E) (h : ℝ) (n : ℕ) :
     hmcKernel U g h n =
       (Kernel.deterministicMetropolisHastings (momentumFlip ∘ (leapfrogStep g h)^[n]) fun z ↦
@@ -111,8 +116,8 @@ theorem hmcKernel_def (U : E → ℝ) (g : E → E) (h : ℝ) (n : ℕ) :
 variable [BorelSpace E]
 
 /-- The joint law of a position drawn from the target and an independent standard Gaussian
-momentum is `(2π)^(-d/2)` times the measure with density `exp (-H)` against Lebesgue measure on
-phase space, where `d` is the dimension of `E`. -/
+momentum is $`(2\pi)^{-d/2}` times the measure with density $`\exp (-H)` against Lebesgue measure on
+phase space, where $`d` is the dimension of {lean}`E`. -/
 theorem targetMeasure_prod_stdGaussian {U : E → ℝ} (hU : Measurable U) :
     (targetMeasure U).prod (stdGaussian E) =
       ENNReal.ofReal ((2 * π) ^ (-(Module.finrank ℝ E : ℝ) / 2)) •
@@ -137,10 +142,10 @@ instance isMarkovKernel_hmcKernel (U : E → ℝ) (g : E → E) (h : ℝ) (n : �
   rw [hmcKernel_def]
   infer_instance
 
-/-- **The law of one Hamiltonian Monte Carlo step.** For a measurable potential and a measurable
-drift, the step from `q` gives a measurable set `B` the Gaussian average over the momentum `p` of
-the acceptance probability times the indicator that the proposed position lies in `B`, plus the
-rejection probability times the indicator that `q` lies in `B`. -/
+/-- *The law of one Hamiltonian Monte Carlo step.* For a measurable potential and a measurable
+drift, the step from {lean}`q` gives a measurable set {lean}`B` the Gaussian average over the
+momentum $`p` of the acceptance probability times the indicator that the proposed position lies in
+{lean}`B`, plus the rejection probability times the indicator that {lean}`q` lies in {lean}`B`. -/
 theorem hmcKernel_apply {U : E → ℝ} (hU : Measurable U) {g : E → E} (hg : Measurable g) (h : ℝ)
     (n : ℕ) (q : E) {B : Set E} (hB : MeasurableSet B) :
     hmcKernel U g h n q B = ∫⁻ p, (ENNReal.ofReal (min 1 (exp (hamiltonian U (q, p) -
@@ -162,10 +167,10 @@ theorem hmcKernel_apply {U : E → ℝ} (hU : Measurable U) {g : E → E} (hg : 
     smul_apply, smul_eq_mul, Measure.dirac_apply' _ (hB.prod .univ), Function.comp_apply,
     momentumFlip_apply, Set.indicator_prod_one, Set.indicator_univ, Pi.one_apply, mul_one]
 
-/-- **Reversibility of Hamiltonian Monte Carlo.** For a measurable potential `U` and a measurable
-drift `g`, every step size and every number of leapfrog steps, the Hamiltonian Monte Carlo kernel
-satisfies detailed balance with respect to the measure with density `exp (-U)`. The drift need not
-be the gradient of `U`, and the target need not be finite. -/
+/-- *Reversibility of Hamiltonian Monte Carlo.* For a measurable potential {lean}`U` and a
+measurable drift {lean}`g`, every step size and every number of leapfrog steps, the Hamiltonian
+Monte Carlo kernel satisfies detailed balance with respect to the measure with density $`\exp (-U)`.
+The drift need not be the gradient of {lean}`U`, and the target need not be finite. -/
 theorem isReversible_hmcKernel {U : E → ℝ} (hU : Measurable U) {g : E → E} (hg : Measurable g)
     (h : ℝ) (n : ℕ) : (hmcKernel U g h n).IsReversible (targetMeasure U) := by
   have hK := Kernel.isReversible_deterministicMetropolisHastings_of_measurePreserving
@@ -189,14 +194,14 @@ theorem isReversible_hmcKernel {U : E → ℝ} (hU : Measurable U) {g : E → E}
   rw [targetMeasure_prod_stdGaussian hU]
   exact hK.smul _
 
-/-- **Invariance of the target under Hamiltonian Monte Carlo.** For a measurable potential and a
-measurable drift, the Hamiltonian Monte Carlo kernel leaves the measure with density `exp (-U)`
+/-- *Invariance of the target under Hamiltonian Monte Carlo.* For a measurable potential and a
+measurable drift, the Hamiltonian Monte Carlo kernel leaves the measure with density $`\exp (-U)`
 invariant. -/
 theorem invariant_hmcKernel {U : E → ℝ} (hU : Measurable U) {g : E → E} (hg : Measurable g)
     (h : ℝ) (n : ℕ) : (hmcKernel U g h n).Invariant (targetMeasure U) :=
   (isReversible_hmcKernel hU hg h n).invariant
 
-/-- If `n` leapfrog steps are the identity, every proposal is the current position with the
+/-- If {lean}`n` leapfrog steps are the identity, every proposal is the current position with the
 momentum flipped and is accepted, so the Hamiltonian Monte Carlo kernel stays put. -/
 private theorem hmcKernel_of_iterate_eq_id {U : E → ℝ} {g : E → E} {h : ℝ} {n : ℕ}
     (hid : (leapfrogStep g h)^[n] = id) : hmcKernel U g h n = Kernel.id := by
@@ -219,7 +224,7 @@ theorem hmcKernel_numSteps_zero (U : E → ℝ) (g : E → E) (h : ℝ) :
     hmcKernel U g h 0 = Kernel.id :=
   hmcKernel_of_iterate_eq_id (Function.iterate_zero _)
 
-/-- With step size `0` the Hamiltonian Monte Carlo kernel is the identity. -/
+/-- With step size $`0` the Hamiltonian Monte Carlo kernel is the identity. -/
 @[simp]
 theorem hmcKernel_stepSize_zero (U : E → ℝ) (g : E → E) (n : ℕ) :
     hmcKernel U g 0 n = Kernel.id :=

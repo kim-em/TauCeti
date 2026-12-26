@@ -11,40 +11,46 @@ public import Mathlib.Topology.Order.Cadlag
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Measure.Update
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lévy processes
 
-A real process `X : ℝ≥0 → Ω → ℝ` on a measure space `(Ω, P)` is a **Lévy process in law** if
-every `X t` is measurable, `X 0 = 0` almost surely, its increments are independent (Mathlib's
-`ProbabilityTheory.HasIndepIncrements`), the increment `X (s + t) - X s` has the law of `X t`, and
-`X s → X t` in probability as `s → t`. No condition is put on the paths. A **Lévy process** is a
-Lévy process in law whose paths are almost surely càdlàg (Mathlib's `IsCadlag`).
+A real process $`X : \mathbb{R}\ge0 \to \Omega \to \mathbb{R}` on a measure space $`(\Omega, P)` is
+a *Lévy process in law* if every $`X(t)` is measurable, $`X(0) = 0` almost surely, its increments
+are independent (Mathlib's {name}`ProbabilityTheory.HasIndepIncrements`), the increment
+$`X(s + t) - X(s)` has the law of $`X(t)`, and $`X s \to X t` in probability as $`s \to t`. No
+condition is put on the paths. A *Lévy process* is a Lévy process in law whose paths are almost
+surely càdlàg (Mathlib's {name}`IsCadlag`).
 
 The two notions differ: changing a Poisson process at an independent uniform time gives a Lévy
 process in law with the same finite-dimensional laws, whose paths are not right-continuous.
 
 ## Main definitions and results
 
-* `TauCeti.IsLevyProcessInLaw`, `TauCeti.IsLevyProcess`: the two notions.
-* `TauCeti.IsLevyProcessInLaw.isProbabilityMeasure`: independent increments force `P` to be a
-  probability measure.
-* `TauCeti.IsLevyProcessInLaw.map_eval_add_sub`, `TauCeti.IsLevyProcessInLaw.indepFun_eval_sub`:
-  `X (s + t) - X s` has the law of `X t` and is independent of `X s`.
-* `TauCeti.IsLevyProcessInLaw.congr`: a process with measurable coordinates that agrees almost
-  surely at every time with a Lévy process in law is one.
-* `TauCeti.IsLevyProcessInLaw.update`: changing a Lévy process in law at an atomless random time
-  gives a Lévy process in law.
-* `TauCeti.IsLevyProcessInLaw.affine`, `TauCeti.IsLevyProcess.affine`: `t ↦ b t + c X t` is again
-  a Lévy process (in law).
-* `TauCeti.IsLevyProcess.zero`, `TauCeti.IsLevyProcess.drift`: the zero process and the
-  deterministic drift `t ↦ b t` are Lévy processes.
-* `TauCeti.IsLevyProcessInLaw.of_isPreBrownianReal`, `TauCeti.IsLevyProcess.of_isBrownianReal`: a
-  (pre-)Brownian motion with measurable coordinates is a Lévy process (in law).
+* {forward}`TauCeti.IsLevyProcessInLaw`, {forward}`TauCeti.IsLevyProcess`: the two notions.
+* {forward}`TauCeti.IsLevyProcessInLaw.isProbabilityMeasure`: independent increments force $`P` to
+  be a probability measure.
+* {forward}`TauCeti.IsLevyProcessInLaw.map_eval_add_sub`,
+  {forward}`TauCeti.IsLevyProcessInLaw.indepFun_eval_sub`: $`X(s + t) - X(s)` has the law of $`X(t)`
+  and is independent of $`X(s)`.
+* {forward}`TauCeti.IsLevyProcessInLaw.congr`: a process with measurable coordinates that agrees
+  almost surely at every time with a Lévy process in law is one.
+* {forward}`TauCeti.IsLevyProcessInLaw.update`: changing a Lévy process in law at an atomless random
+  time gives a Lévy process in law.
+* {forward}`TauCeti.IsLevyProcessInLaw.affine`, {forward}`TauCeti.IsLevyProcess.affine`:
+  $`t \mapsto b t + c X t` is again a Lévy process (in law).
+* {forward}`TauCeti.IsLevyProcess.zero`, {forward}`TauCeti.IsLevyProcess.drift`: the zero process
+  and the deterministic drift $`t \mapsto b t` are Lévy processes.
+* {forward}`TauCeti.IsLevyProcessInLaw.of_isPreBrownianReal`,
+  {forward}`TauCeti.IsLevyProcess.of_isBrownianReal`: a (pre-)Brownian motion with measurable
+  coordinates is a Lévy process (in law).
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge Studies in
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge Studies in
   Advanced Mathematics 68, Cambridge University Press, 1999, Definition 1.6.
 -/
 
@@ -57,22 +63,23 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ}
 
-/-- A **Lévy process in law** (Sato, Definition 1.6): every `X t` is measurable, `X 0 = 0` almost
-surely, the increments are independent, the increment `X (s + t) - X s` has the law of `X t`, and
-`X` is continuous in probability. No condition is put on the paths; see `TauCeti.IsLevyProcess`. -/
+/-- A *Lévy process in law* (Sato, Definition 1.6): every $`X(t)` is measurable, {lean}`X 0 = 0`
+almost surely, the increments are independent, the increment $`X(s + t) - X(s)` has the law of
+$`X(t)`, and {lean}`X` is continuous in probability. No condition is put on the paths; see
+{forward}`TauCeti.IsLevyProcess`. -/
 structure IsLevyProcessInLaw (X : ℝ≥0 → Ω → ℝ) (P : Measure Ω) : Prop where
   /-- Every coordinate is measurable. -/
   measurable : ∀ t, Measurable (X t)
-  /-- The process starts at `0` almost surely. -/
+  /-- The process starts at $`0` almost surely. -/
   ae_eval_zero : ∀ᵐ ω ∂P, X 0 ω = 0
   /-- The increments over monotone times are independent. -/
   hasIndepIncrements : HasIndepIncrements X P
-  /-- The increments are stationary: `X (s + t) - X s` has the law of `X t`. -/
+  /-- The increments are stationary: {lean}`X (s + t) - X s` has the law of {lean}`X t`. -/
   identDistrib_eval_add_sub : ∀ s t, IdentDistrib (fun ω ↦ X (s + t) ω - X s ω) (X t) P P
   /-- The process is continuous in probability. -/
   tendstoInMeasure : ∀ t, TendstoInMeasure P X (𝓝 t) (X t)
 
-/-- A **Lévy process**: a Lévy process in law whose paths are almost surely càdlàg. -/
+/-- A *Lévy process*: a Lévy process in law whose paths are almost surely càdlàg. -/
 structure IsLevyProcess (X : ℝ≥0 → Ω → ℝ) (P : Measure Ω) : Prop
     extends IsLevyProcessInLaw X P where
   /-- Almost every path is càdlàg. -/
@@ -89,22 +96,22 @@ lemma isProbabilityMeasure (hX : IsLevyProcessInLaw X P) : IsProbabilityMeasure 
 lemma aemeasurable (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) : AEMeasurable (X t) P :=
   (hX.measurable t).aemeasurable
 
-/-- The law of the increment `X (s + t) - X s` is the law of `X t`. -/
+/-- The law of the increment {lean}`X (s + t) - X s` is the law of {lean}`X t`. -/
 lemma map_eval_add_sub (hX : IsLevyProcessInLaw X P) (s t : ℝ≥0) :
     P.map (X (s + t) - X s) = P.map (X t) :=
   (hX.identDistrib_eval_add_sub s t).map_eq
 
-/-- The value `X s` is independent of the increment `X t - X s` for `s ≤ t`. -/
+/-- The value {lean}`X s` is independent of the increment {lean}`X t - X s` for $`s \le t`. -/
 lemma indepFun_eval_sub (hX : IsLevyProcessInLaw X P) {s t : ℝ≥0} (hst : s ≤ t) :
     (X s) ⟂ᵢ[P] (X t - X s) :=
   hX.hasIndepIncrements.indepFun_eval_sub zero_le hst hX.ae_eval_zero
 
-/-- The law of `X 0` is the Dirac mass at `0`. -/
+/-- The law of {lean}`X 0` is the Dirac mass at $`0`. -/
 lemma map_eval_zero (hX : IsLevyProcessInLaw X P) : P.map (X 0) = Measure.dirac 0 := by
   have := hX.isProbabilityMeasure
   rw [Measure.map_congr hX.ae_eval_zero, Measure.map_const, measure_univ, one_smul]
 
-/-- **Modifications.** A process with measurable coordinates that agrees almost surely at every
+/-- *Modifications.* A process with measurable coordinates that agrees almost surely at every
 time with a Lévy process in law is a Lévy process in law. Nothing is assumed of its paths. -/
 theorem congr (hX : IsLevyProcessInLaw X P) {Y : ℝ≥0 → Ω → ℝ} (hY : ∀ t, Measurable (Y t))
     (hXY : ∀ t, X t =ᵐ[P] Y t) : IsLevyProcessInLaw Y P where
@@ -120,10 +127,10 @@ theorem congr (hX : IsLevyProcessInLaw X P) {Y : ℝ≥0 → Ω → ℝ} (hY : �
       (IdentDistrib.of_ae_eq (hX.aemeasurable t) (hXY t))
   tendstoInMeasure t := (hX.tendstoInMeasure t).congr hXY (hXY t)
 
-/-- **Changing a Lévy process in law at a random time.** If `U` is a random time whose law has no
-atoms and `V` is a random variable, then the process equal to `X` except at the time `U`, where it
-is `V`, is again a Lévy process in law: at each time `t` it differs from `X t` only on the null
-event `{U = t}`. -/
+/-- *Changing a Lévy process in law at a random time.* If {lean}`U` is a random time whose law has
+no atoms and {lean}`V` is a random variable, then the process equal to {lean}`X` except at the time
+{lean}`U`, where it is {lean}`V`, is again a Lévy process in law: at each time $`t` it differs from
+$`X(t)` only on the null event $`\{U = t\}`. -/
 theorem update (hX : IsLevyProcessInLaw X P) {U : Ω → ℝ≥0} (hU : Measurable U)
     (hU₀ : ∀ t, P (U ⁻¹' {t}) = 0) {V : Ω → ℝ} (hV : Measurable V) :
     IsLevyProcessInLaw (fun t ω ↦ Function.update (X · ω) (U ω) (V ω) t) P := by
@@ -131,8 +138,8 @@ theorem update (hX : IsLevyProcessInLaw X P) {U : Ω → ℝ≥0} (hU : Measurab
   simp_rw [Function.update_apply, eq_comm (a := t)]
   exact Measurable.ite (hU (measurableSet_singleton t)) hV (hX.measurable t)
 
-/-- **Affine images.** If `X` is a Lévy process in law, so is `t ↦ b t + c X t`, for all real `b`
-and `c`. -/
+/-- *Affine images.* If {lean}`X` is a Lévy process in law, so is $`t \mapsto b t + c X t`, for all
+real {lean}`b` and {lean}`c`. -/
 theorem affine (hX : IsLevyProcessInLaw X P) (b c : ℝ) :
     IsLevyProcessInLaw (fun t ω ↦ b * t + c * X t ω) P where
   measurable t := by
@@ -164,8 +171,8 @@ theorem affine (hX : IsLevyProcessInLaw X P) (b c : ℝ) :
 
 end IsLevyProcessInLaw
 
-/-- **Affine images.** If `X` is a Lévy process, so is `t ↦ b t + c X t`, for all real `b` and
-`c`. -/
+/-- *Affine images.* If {lean}`X` is a Lévy process, so is $`t \mapsto b t + c X t`, for all real
+{lean}`b` and {lean}`c`. -/
 theorem IsLevyProcess.affine (hX : IsLevyProcess X P) (b c : ℝ) :
     IsLevyProcess (fun t ω ↦ b * t + c * X t ω) P where
   toIsLevyProcessInLaw := hX.toIsLevyProcessInLaw.affine b c
@@ -173,7 +180,7 @@ theorem IsLevyProcess.affine (hX : IsLevyProcess X P) (b c : ℝ) :
     h.continuous_comp₂ (g := fun t : ℝ≥0 ↦ (t : ℝ)) NNReal.continuous_coe.isCadlag
       (φ := fun x s ↦ b * s + c * x) (by fun_prop)
 
-/-- **The zero process.** Under a probability measure, the zero process is a Lévy process. -/
+/-- *The zero process.* Under a probability measure, the zero process is a Lévy process. -/
 theorem IsLevyProcess.zero [IsProbabilityMeasure P] : IsLevyProcess (0 : ℝ≥0 → Ω → ℝ) P where
   measurable _ := measurable_const
   ae_eval_zero := ae_of_all _ fun _ ↦ rfl
@@ -185,7 +192,7 @@ theorem IsLevyProcess.zero [IsProbabilityMeasure P] : IsLevyProcess (0 : ℝ≥0
   tendstoInMeasure _ := tendstoInMeasure_const 0
   ae_isCadlag := ae_of_all _ fun _ ↦ continuous_const.isCadlag
 
-/-- **Deterministic drift.** Under a probability measure, `t ↦ b t` is a Lévy process. -/
+/-- *Deterministic drift.* Under a probability measure, $`t \mapsto b t` is a Lévy process. -/
 theorem IsLevyProcess.drift [IsProbabilityMeasure P] (b : ℝ) :
     IsLevyProcess (fun t (_ : Ω) ↦ b * t) P := by
   simpa using (IsLevyProcess.zero (P := P)).affine b 0

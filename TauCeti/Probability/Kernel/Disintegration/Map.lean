@@ -16,54 +16,63 @@ import Mathlib.Probability.Kernel.MeasurableIntegral
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Kernel.Composition.IntegralCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disintegration along a measurable map
 
 This file develops generic measure- and kernel-theoretic identities for a disintegration of the
-graph pushforward along a measurable map `T : X → S`, i.e. a relation
-`μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K` for a measure `μ : Measure X` and an s-finite
-kernel `K : Kernel S X`.
+graph pushforward along a measurable map $`T : X \to S`, i.e. a relation
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \operatorname{map}_T(\mu) \otimes_m K` for a
+measure $`\mu : \operatorname{Measure}(X)` and an s-finite kernel
+$`K : \operatorname{Kernel}(S, X)`.
 
-It builds directly on Mathlib's `MeasureTheory.Measure.compProd`,
-`MeasureTheory.Measure.integral_compProd`, and `MeasureTheory.Measure.withDensity_compProd`,
-together with Tau Ceti's `MeasureTheory.Measure.map_withDensity_comp` and
-`MeasureTheory.Integrable.integral_measure_compProd`.
+It builds directly on Mathlib's {name}`MeasureTheory.Measure.compProd`,
+{name}`MeasureTheory.Measure.integral_compProd`, and
+{name}`MeasureTheory.Measure.withDensity_compProd`, together with Tau Ceti's
+{name}`MeasureTheory.Measure.map_withDensity_comp` and
+{name}`MeasureTheory.Integrable.integral_measure_compProd`.
 
 ## Main statements
 
-* `ProbabilityTheory.sfinite_of_map_prodMk_eq_compProd`: projecting a graph disintegration
-  `μ.map (T, id) = ν ⊗ₘ K` onto the second coordinate shows `μ` is s-finite.
-* `ProbabilityTheory.comp_map_eq_self_of_map_prodMk_eq_compProd`: marginal reconstruction
-  `K ∘ₘ μ.map T = μ`.
-* `ProbabilityTheory.map_prodMk_eq_compProd_iff`: rectangle characterization of disintegration
-  for a finite measure `μ`.
-* `ProbabilityTheory.lintegral_eq_lintegral_lintegral_of_map_prodMk_eq_compProd`: Lebesgue iterated
-  integral identity.
-* `ProbabilityTheory.integrable_integral_of_map_prodMk_eq_compProd`: averaging an integrable
-  function against `K` along `T` gives an integrable function.
-* `ProbabilityTheory.integral_eq_integral_integral_of_map_prodMk_eq_compProd`,
-  `ProbabilityTheory.integral_smul_eq_integral_smul_integral_of_map_prodMk_eq_compProd`, and
-  `ProbabilityTheory.integral_mul_eq_integral_mul_integral_of_map_prodMk_eq_compProd`: Bochner
-  iterated integral identities.
-* `ProbabilityTheory.condExp_ae_eq_integral_of_map_prodMk_eq_compProd`: conditional expectation
-  given `σ(T)` as fiberwise integration against `K`.
-* `ProbabilityTheory.setIntegral_fst_map_prodMk_eq_measureReal_of_condExp_ae_eq`: rectangle mass
-  identity for a conditional-expectation version `ψ ∘ T` of an indicator `1_{e ∈ B}`.
-* `ProbabilityTheory.map_prodMk_comp_eq_compProd`: preservation of disintegrations under mixtures
-  `P ∘ₘ Λ`.
-* `ProbabilityTheory.eq_withDensity_rnDeriv_map_of_map_prodMk_eq_compProd`: if `P ≪ L` share a
-  disintegrating kernel `K` given `T`, then `P = L.withDensity ((P.map T).rnDeriv (L.map T) ∘ T)`.
-* `ProbabilityTheory.map_prodMk_withDensity_comp_eq_compProd`: tilting `L` by a measurable weight
-  `q ∘ T` preserves any disintegrating kernel `K` given `T`.
-* `ProbabilityTheory.map_prodMk_eq_compProd_comap_of_ae_eq`: transporting a graph disintegration
-  along measurable maps `f` and `g` that are almost-everywhere inverses on the observed values.
-* `ProbabilityTheory.ae_ae_of_map_prodMk_eq_compProd`: a disintegrating kernel is concentrated on
-  the fibres of `T`.
-* `ProbabilityTheory.map_prodMk_comp_eq_compProd_of_ae_ae`: conversely, a kernel concentrated on
-  the fibres of `T` disintegrates its own average.
-* `ProbabilityTheory.condDistrib_id_ae_eq_of_ae_ae`: uniqueness of the disintegration among finite
-  kernels concentrated on the fibres of `T` and averaging to `μ`.
+* {forward}`ProbabilityTheory.sfinite_of_map_prodMk_eq_compProd`: projecting a graph disintegration
+  $`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \nu \otimes_m K` onto the second coordinate
+  shows $`\mu` is s-finite.
+* {forward}`ProbabilityTheory.comp_map_eq_self_of_map_prodMk_eq_compProd`: marginal reconstruction
+  $`K \circ_m \operatorname{map}_T(\mu) = \mu`.
+* {forward}`ProbabilityTheory.map_prodMk_eq_compProd_iff`: rectangle characterization of
+  disintegration for a finite measure $`\mu`.
+* {forward}`ProbabilityTheory.lintegral_eq_lintegral_lintegral_of_map_prodMk_eq_compProd`: Lebesgue
+  iterated integral identity.
+* {forward}`ProbabilityTheory.integrable_integral_of_map_prodMk_eq_compProd`: averaging an
+  integrable function against $`K` along $`T` gives an integrable function.
+* {forward}`ProbabilityTheory.integral_eq_integral_integral_of_map_prodMk_eq_compProd`,
+  {forward}`ProbabilityTheory.integral_smul_eq_integral_smul_integral_of_map_prodMk_eq_compProd`,
+  and {forward}`ProbabilityTheory.integral_mul_eq_integral_mul_integral_of_map_prodMk_eq_compProd`:
+  Bochner iterated integral identities.
+* {forward}`ProbabilityTheory.condExp_ae_eq_integral_of_map_prodMk_eq_compProd`: conditional
+  expectation given $`\sigma(T)` as fiberwise integration against $`K`.
+* {forward}`ProbabilityTheory.setIntegral_fst_map_prodMk_eq_measureReal_of_condExp_ae_eq`: rectangle
+  mass identity for a conditional-expectation version $`\psi \circ T` of an indicator
+  $`1_{e \in B}`.
+* {forward}`ProbabilityTheory.map_prodMk_comp_eq_compProd`: preservation of disintegrations under
+  mixtures $`P \circ_m \Lambda`.
+* {forward}`ProbabilityTheory.eq_withDensity_rnDeriv_map_of_map_prodMk_eq_compProd`: if $`P \ll L`
+  share a disintegrating kernel $`K` given $`T`, then
+  $`P = \operatorname{withDensity}(L, \operatorname{rnDeriv}(\operatorname{map}_T(P), \operatorname{map}_T(L)) \circ T)`.
+* {forward}`ProbabilityTheory.map_prodMk_withDensity_comp_eq_compProd`: tilting $`L` by a measurable
+  weight $`q \circ T` preserves any disintegrating kernel $`K` given $`T`.
+* {forward}`ProbabilityTheory.map_prodMk_eq_compProd_comap_of_ae_eq`: transporting a graph
+  disintegration along measurable maps $`f` and $`g` that are almost-everywhere inverses on the
+  observed values.
+* {forward}`ProbabilityTheory.ae_ae_of_map_prodMk_eq_compProd`: a disintegrating kernel is
+  concentrated on the fibres of $`T`.
+* {forward}`ProbabilityTheory.map_prodMk_comp_eq_compProd_of_ae_ae`: conversely, a kernel
+  concentrated on the fibres of $`T` disintegrates its own average.
+* {forward}`ProbabilityTheory.condDistrib_id_ae_eq_of_ae_ae`: uniqueness of the disintegration among
+  finite kernels concentrated on the fibres of $`T` and averaging to $`\mu`.
 -/
 
 public section
@@ -75,8 +84,9 @@ open scoped ENNReal
 
 namespace ProbabilityTheory
 
-/-- A measure whose graph pushforward along an almost-everywhere measurable map `T` equals a
-composition-product `ν ⊗ₘ K` is s-finite, obtained by projecting onto the second coordinate. -/
+/-- A measure whose graph pushforward along an almost-everywhere measurable map {lean}`T` equals a
+composition-product {lean}`ν ⊗ₘ K` is s-finite, obtained by projecting onto the second coordinate.
+-/
 theorem sfinite_of_map_prodMk_eq_compProd {X S : Type*} [MeasurableSpace X] [MeasurableSpace S]
     {μ : Measure X} {T : X → S} {ν : Measure S} {K : Kernel S X}
     (hT : AEMeasurable T μ) (h : μ.map (fun x ↦ (T x, x)) = ν ⊗ₘ K) :
@@ -87,17 +97,19 @@ theorem sfinite_of_map_prodMk_eq_compProd {X S : Type*} [MeasurableSpace X] [Mea
 variable {Θ X S F : Type*} [MeasurableSpace X] [MeasurableSpace S]
   {μ : Measure X} {T : X → S} {K : Kernel S X} [IsSFiniteKernel K]
 
-/-- Reconstructing `μ` from a disintegration `μ.map (T, id) = μ.map T ⊗ₘ K`: composing the kernel
-with the marginal law `μ.map T` recovers `μ`. -/
+/-- Reconstructing {lean}`μ` from a disintegration
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \operatorname{map}_T(\mu) \otimes_m K`:
+composing the kernel with the marginal law {lean}`μ.map T` recovers {lean}`μ`. -/
 theorem comp_map_eq_self_of_map_prodMk_eq_compProd (hT : Measurable T)
     (h : μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K) :
     K ∘ₘ μ.map T = μ := by
   have : SFinite μ := sfinite_of_map_prodMk_eq_compProd hT.aemeasurable h
   rw [← Measure.snd_compProd, ← h, Measure.snd_map_prodMk_id hT]
 
-/-- Rectangle characterization of graph disintegration for a finite measure `μ`:
-`μ.map (T, id) = μ.map T ⊗ₘ K` holds if and only if for all measurable `A : Set S` and
-`B : Set X`, `∫⁻ x in T ⁻¹' A, K (T x) B ∂μ = μ (T ⁻¹' A ∩ B)`. -/
+/-- Rectangle characterization of graph disintegration for a finite measure {lean}`μ`:
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \operatorname{map}_T(\mu) \otimes_m K` holds if
+and only if for all measurable $`A \subseteq S` and $`B \subseteq X`,
+{lean}`∀ {A : Set S} {B : Set X}, ∫⁻ x in T ⁻¹' A, K (T x) B ∂μ = μ (T ⁻¹' A ∩ B)`. -/
 theorem map_prodMk_eq_compProd_iff [IsFiniteMeasure μ] (hT : Measurable T) :
     μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K ↔
       ∀ {A : Set S} {B : Set X}, MeasurableSet A → MeasurableSet B →
@@ -108,7 +120,8 @@ theorem map_prodMk_eq_compProd_iff [IsFiniteMeasure μ] (hT : Measurable T) :
     Set.preimage_id', Measure.compProd_apply_prod hA hB,
     setLIntegral_map hA (Kernel.measurable_coe K hB) hT, eq_comm]
 
-/-- Lebesgue integral disintegration identity for `μ.map (T, id) = μ.map T ⊗ₘ K`. -/
+/-- Lebesgue integral disintegration identity for
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \operatorname{map}_T(\mu) \otimes_m K`. -/
 theorem lintegral_eq_lintegral_lintegral_of_map_prodMk_eq_compProd (hT : Measurable T)
     (h : μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K) {f : S × X → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x, f (T x, x) ∂μ = ∫⁻ x, ∫⁻ y, f (T x, y) ∂K (T x) ∂μ := by
@@ -122,7 +135,8 @@ section Bochner
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Bochner integral disintegration identity for `μ.map (T, id) = μ.map T ⊗ₘ K`. -/
+/-- Bochner integral disintegration identity for
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \operatorname{map}_T(\mu) \otimes_m K`. -/
 theorem integral_eq_integral_integral_of_map_prodMk_eq_compProd (hT : Measurable T)
     (h : μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K) {f : S × X → F}
     (hfm : AEStronglyMeasurable f (μ.map (fun x ↦ (T x, x))))
@@ -138,8 +152,8 @@ theorem integral_eq_integral_integral_of_map_prodMk_eq_compProd (hT : Measurable
   rw [← MeasureTheory.integral_map hpair.aemeasurable hfm, h, Measure.integral_compProd hf_cp,
     MeasureTheory.integral_map hT.aemeasurable hinner]
 
-/-- Averaging an integrable function against a kernel disintegrating `μ` along `T` gives an
-integrable function. -/
+/-- Averaging an integrable function against a kernel disintegrating {lean}`μ` along {lean}`T` gives
+an integrable function. -/
 theorem integrable_integral_of_map_prodMk_eq_compProd (hT : Measurable T)
     (h : μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K) {φ : X → F} (hφ : Integrable φ μ) :
     Integrable (fun x ↦ ∫ y, φ y ∂K (T x)) μ := by
@@ -155,8 +169,9 @@ theorem integrable_integral_of_map_prodMk_eq_compProd (hT : Measurable T)
   exact (integrable_map_measure hφcp.integral_measure_compProd.aestronglyMeasurable
     hT.aemeasurable).mp hφcp.integral_measure_compProd
 
-/-- Product-form Bochner integration identity under a disintegration `μ.map (T, id) = μ.map T ⊗ₘ K`,
-with scalar multiplication `g (T x) • φ x`. -/
+/-- Product-form Bochner integration identity under a disintegration
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \operatorname{map}_T(\mu) \otimes_m K`, with
+scalar multiplication {lean}`fun x ↦ g (T x) • φ x`. -/
 theorem integral_smul_eq_integral_smul_integral_of_map_prodMk_eq_compProd (hT : Measurable T)
     (h : μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K) {g : S → ℝ} (hg : Measurable g)
     {φ : X → F} (hφ : StronglyMeasurable φ) (hint : Integrable (fun x ↦ g (T x) • φ x) μ) :
@@ -184,7 +199,8 @@ theorem integral_mul_eq_integral_mul_integral_of_map_prodMk_eq_compProd [IsFinit
     integral_smul_eq_integral_smul_integral_of_map_prodMk_eq_compProd hT h hg
       hφ.stronglyMeasurable hint
 
-/-- Conditional expectation given `σ(T)` equals integration against a disintegrating kernel `K`. -/
+/-- Conditional expectation given $`\sigma(T)` equals integration against a disintegrating kernel
+{lean}`K`. -/
 theorem condExp_ae_eq_integral_of_map_prodMk_eq_compProd [CompleteSpace F]
     (hT : Measurable T) [SigmaFinite (μ.trim hT.comap_le)]
     (h : μ.map (fun x ↦ (T x, x)) = μ.map T ⊗ₘ K)
@@ -227,9 +243,10 @@ theorem condExp_ae_eq_integral_of_map_prodMk_eq_compProd [CompleteSpace F]
 
 end Bochner
 
-/-- Set-integral identity for a conditional-expectation version `ψ ∘ T` of the indicator
-`1_{e ∈ B}`: integrating `ψ` over `A` under the first marginal of `μ.map (T, e)` gives the
-real joint mass `(μ.map (T, e)).real (A ×ˢ B)`. -/
+/-- Set-integral identity for a conditional-expectation version $`\psi \circ T` of the indicator
+$`1_{e \in B}`: integrating {lean}`ψ` over {lean}`A` under the first marginal of
+$`\operatorname{map}_{(T, e)}(\mu)` gives the real joint mass
+$`\operatorname{real}(\operatorname{map}_{(T, e)}(\mu))(A \times B)`. -/
 theorem setIntegral_fst_map_prodMk_eq_measureReal_of_condExp_ae_eq {Y : Type*}
     [MeasurableSpace Y] {μ : Measure X} {T : X → S} (hT : Measurable T)
     [SigmaFinite (μ.trim hT.comap_le)] {e : X → Y} (he : Measurable e)
@@ -258,8 +275,9 @@ theorem setIntegral_fst_map_prodMk_eq_measureReal_of_condExp_ae_eq {Y : Type*}
         rw [Measure.real, Measure.real,
           Measure.map_apply (hT.prodMk he) (hA.prod hB), Set.mk_preimage_prod]
 
-/-- Disintegration is preserved under mixtures `P ∘ₘ Λ`: if `K` disintegrates `(P θ).map (T, id)`
-for `Λ`-almost every `θ`, then `K` disintegrates `(P ∘ₘ Λ).map (T, id)`. -/
+/-- Disintegration is preserved under mixtures {lean}`P ∘ₘ Λ`: if {lean}`K` disintegrates
+$`\operatorname{map}_{(T, \operatorname{id})}(P(\theta))` for {lean}`Λ`-almost every $`\theta`, then
+{lean}`K` disintegrates $`\operatorname{map}_{(T, \operatorname{id})}(P \circ_m \Lambda)`. -/
 theorem map_prodMk_comp_eq_compProd [MeasurableSpace Θ] {P : Kernel Θ X} [IsSFiniteKernel P]
     {Λ : Measure Θ} [SFinite Λ] (hT : Measurable T)
     (h : ∀ᵐ θ ∂Λ, (P θ).map (fun x ↦ (T x, x)) = (P θ).map T ⊗ₘ K) :
@@ -274,8 +292,8 @@ theorem map_prodMk_comp_eq_compProd [MeasurableSpace Θ] {P : Kernel Θ X} [IsSF
   dsimp only
   rw [Kernel.map_apply _ hpair, Kernel.map_apply _ hT, hθ, Measure.compProd_apply hA]
 
-/-- Reweighting a measure `L` by a measurable density `q ∘ T` factoring through `T` preserves any
-disintegrating kernel `K` given `T`. -/
+/-- Reweighting a measure {lean}`L` by a measurable density $`q \circ T` factoring through {lean}`T`
+preserves any disintegrating kernel {lean}`K` given {lean}`T`. -/
 theorem map_prodMk_withDensity_comp_eq_compProd {L : Measure X} {T : X → S}
     (hT : Measurable T) {K : Kernel S X} [IsSFiniteKernel K]
     (hL : L.map (fun x ↦ (T x, x)) = L.map T ⊗ₘ K) {q : S → ℝ≥0∞} (hq : Measurable q) :
@@ -290,8 +308,8 @@ theorem map_prodMk_withDensity_comp_eq_compProd {L : Measure X} {T : X → S}
     _ = (L.withDensity (q ∘ T)).map T ⊗ₘ K := by
         rw [← Measure.map_withDensity_comp hT.aemeasurable hq.aemeasurable]
 
-/-- If `P ≪ L` share a disintegrating kernel `K` given a measurable map `T`, then `P` has
-`L`-density `((P.map T).rnDeriv (L.map T)) ∘ T`. -/
+/-- If $`P \ll L` share a disintegrating kernel {lean}`K` given a measurable map {lean}`T`, then
+{lean}`P` has {lean}`L`-density {lean}`((P.map T).rnDeriv (L.map T)) ∘ T`. -/
 theorem eq_withDensity_rnDeriv_map_of_map_prodMk_eq_compProd {P L : Measure X}
     {T : X → S} (hT : Measurable T) [(P.map T).HaveLebesgueDecomposition (L.map T)]
     {K : Kernel S X} [IsSFiniteKernel K] (hPL : P ≪ L)
@@ -309,10 +327,11 @@ theorem eq_withDensity_rnDeriv_map_of_map_prodMk_eq_compProd {P L : Measure X}
   have hsnd := congrArg Measure.snd hjoint
   rwa [Measure.snd_map_prodMk_id hT, Measure.snd_map_prodMk_id hT] at hsnd
 
-/-- Transporting a graph disintegration `μ.map (U₁, id) = μ.map U₁ ⊗ₘ K` along measurable
-maps `f : S₁ → S₂` and `g : S₂ → S₁` that are almost-everywhere inverses on the observed values:
-if `f ∘ U₁ =ᵐ[μ] U₂` and `g ∘ U₂ =ᵐ[μ] U₁`, then `K.comap g hg` disintegrates
-`μ.map (U₂, id)`. -/
+/-- Transporting a graph disintegration
+$`\operatorname{map}_{(U_1, \operatorname{id})}(\mu) = \operatorname{map}_{U_1}(\mu) \otimes_m K`
+along measurable maps $`f : S_1 \to S_2` and $`g : S_2 \to S_1` that are almost-everywhere inverses
+on the observed values: if {lean}`f ∘ U₁ =ᵐ[μ] U₂` and {lean}`g ∘ U₂ =ᵐ[μ] U₁`, then
+{lean}`K.comap g hg` disintegrates $`\operatorname{map}_{(U_2, \operatorname{id})}(\mu)`. -/
 theorem map_prodMk_eq_compProd_comap_of_ae_eq {S₁ S₂ : Type*} [MeasurableSpace S₁]
     [MeasurableSpace S₂] {μ : Measure X} {U₁ : X → S₁} (hU₁ : Measurable U₁)
     {U₂ : X → S₂} (hU₂ : Measurable U₂) {f : S₁ → S₂} (hf : Measurable f)
@@ -348,8 +367,10 @@ section Fibres
 
 variable [MeasurableEq S]
 
-/-- A kernel `K` disintegrating `μ.map (T, id) = ν ⊗ₘ K` along a measurable map `T` is concentrated
-on the fibres of `T`: for `ν`-almost every `s`, `T x = s` for `K s`-almost every `x`. -/
+/-- A kernel {lean}`K` disintegrating
+$`\operatorname{map}_{(T, \operatorname{id})}(\mu) = \nu \otimes_m K` along a measurable map
+{lean}`T` is concentrated on the fibres of {lean}`T`: for {lean}`ν`-almost every $`s`, $`T(x) = s`
+for $`K(s)`-almost every $`x`. -/
 theorem ae_ae_of_map_prodMk_eq_compProd {ν : Measure S} [SFinite ν] (hT : Measurable T)
     (h : μ.map (fun x ↦ (T x, x)) = ν ⊗ₘ K) :
     ∀ᵐ s ∂ν, ∀ᵐ x ∂K s, T x = s := by
@@ -358,8 +379,9 @@ theorem ae_ae_of_map_prodMk_eq_compProd {ν : Measure S} [SFinite ν] (hT : Meas
   exact (ae_map_iff (hT.prodMk measurable_id).aemeasurable
     (measurableSet_eq_fun (hT.comp measurable_snd) measurable_fst)).2 (.of_forall fun _ ↦ rfl)
 
-/-- If a kernel `K` is concentrated on the fibres of a measurable map `T` for `ν`-almost every
-point, then `ν ⊗ₘ K` is the graph pushforward along `T` of the average `K ∘ₘ ν`. -/
+/-- If a kernel {lean}`K` is concentrated on the fibres of a measurable map {lean}`T` for
+{lean}`ν`-almost every point, then {lean}`ν ⊗ₘ K` is the graph pushforward along {lean}`T` of the
+average {lean}`K ∘ₘ ν`. -/
 theorem map_prodMk_comp_eq_compProd_of_ae_ae {ν : Measure S} [SFinite ν] (hT : Measurable T)
     (h : ∀ᵐ s ∂ν, ∀ᵐ x ∂K s, T x = s) :
     (K ∘ₘ ν).map (fun x ↦ (T x, x)) = ν ⊗ₘ K := by
@@ -371,9 +393,10 @@ theorem map_prodMk_comp_eq_compProd_of_ae_ae {ν : Measure S} [SFinite ν] (hT :
     Measure.map_map (hT.prodMk measurable_id') measurable_snd, Function.comp_def,
     Measure.map_congr hae, Measure.map_id]
 
-/-- **Uniqueness of the disintegration along a map.** If a finite kernel `η` is concentrated on the
-fibres of a measurable map `T` and averages to `μ` over the law of `T`, then the conditional
-distribution `condDistrib id T μ` agrees with `η` almost everywhere for the law of `T`. -/
+/-- *Uniqueness of the disintegration along a map.* If a finite kernel {lean}`η` is concentrated on
+the fibres of a measurable map {lean}`T` and averages to {lean}`μ` over the law of {lean}`T`, then
+the conditional distribution {lean}`condDistrib id T μ` agrees with {lean}`η` almost everywhere for
+the law of {lean}`T`. -/
 theorem condDistrib_id_ae_eq_of_ae_ae [StandardBorelSpace X] [Nonempty X] [IsFiniteMeasure μ]
     (hT : Measurable T) {η : Kernel S X} [IsFiniteKernel η]
     (hfib : ∀ᵐ s ∂μ.map T, ∀ᵐ x ∂η s, T x = s) (hcomp : η ∘ₘ μ.map T = μ) :

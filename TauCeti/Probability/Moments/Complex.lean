@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex moments through degree two
@@ -17,13 +20,15 @@ A finite second absolute moment gives all mixed moments of degree at most two. F
 probability measures, the complex mean, complex second moment and second absolute moment
 determine these mixed moments.
 
-For a finite measure `ρ` on `ℂ` with finite second moment and mean `m`, the integral of the square
-`Re(z x - w)²` of the real part of an affine image splits into the centred part
-`(‖z‖² ∫ ‖x - m‖² + Re(z² ∫ (x - m)²)) / 2` and `ρ(ℂ) Re(z m - w)²`
-(`TauCeti.Probability.integral_re_mul_sub_sq`). Choosing the phase `exp(i θ)` that makes
-`exp(2 i θ) ∫ (x - m)²` a nonnegative real puts at least half of the centred second moment
-`S = ∫ ‖x - m‖²` into the real direction: `Re(z)² S / 2 ≤ ∫ Re(z exp(i θ) x - w)²` for all
-`z w : ℂ` (`TauCeti.Probability.exists_forall_sq_re_mul_le_integral`).
+For a finite measure $`\rho` on $`\mathbb{C}` with finite second moment and mean $`m`, the integral
+of the square $`\operatorname{Re}(z x - w)^2` of the real part of an affine image splits into the
+centred part $`(\|z\|^2 \int \|x - m\|^2 + \operatorname{Re}(z^2 \int (x - m)^2)) / 2` and
+$`\rho(\mathbb{C}) \operatorname{Re}(z m - w)^2`
+({forward}`TauCeti.Probability.integral_re_mul_sub_sq`). Choosing the phase $`\exp(i \theta)` that
+makes $`\exp(2 i \theta) \int (x - m)^2` a nonnegative real puts at least half of the centred second
+moment $`S = \int \|x - m\|^2` into the real direction:
+$`\operatorname{Re}(z)^2 S / 2 \le \int \operatorname{Re}(z \exp(i \theta) x - w)^2` for all
+$`z w : \mathbb{C}` ({forward}`TauCeti.Probability.exists_forall_sq_re_mul_le_integral`).
 -/
 
 public section
@@ -34,7 +39,7 @@ open scoped ComplexConjugate
 namespace TauCeti.Probability
 
 /-- A finite second absolute moment makes every mixed monomial of total degree at most two
-integrable under a finite measure on `ℂ`. -/
+integrable under a finite measure on $`\mathbb{C}`. -/
 theorem integrable_pow_mul_conj_pow {μ : Measure ℂ} [IsFiniteMeasure μ]
     (hμ : Integrable (fun w : ℂ ↦ ‖w‖ ^ 2) μ) {p q : ℕ} (h : p + q ≤ 2) :
     Integrable (fun w : ℂ ↦ w ^ p * conj w ^ q) μ := by
@@ -42,7 +47,7 @@ theorem integrable_pow_mul_conj_pow {μ : Measure ℂ} [IsFiniteMeasure μ]
   simpa only [id_eq, norm_mul, norm_pow, Complex.norm_conj, ← pow_add] using
     integrable_norm_pow_of_le (f := id) aestronglyMeasurable_id h hμ
 
-/-- Probability laws on `ℂ` with the same mean, second moment and second absolute moment
+/-- Probability laws on $`\mathbb{C}` with the same mean, second moment and second absolute moment
 have the same mixed moments of total degree at most two. -/
 theorem integral_pow_mul_conj_pow_eq {μ ν : Measure ℂ}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
@@ -65,9 +70,11 @@ theorem integral_pow_mul_conj_pow_eq {μ ν : Measure ℂ}
   · simpa using hsq
 
 open Complex in
-/-- For a finite measure `ρ` on `ℂ` with finite second moment and mean `m = ⨍ x ∂ρ`, the integral
-of `Re(z x - w)²` is the centred part `(‖z‖² ∫ ‖x - m‖² + Re(z² ∫ (x - m)²)) / 2` plus
-`ρ(ℂ) Re(z m - w)²`. -/
+/-- For a finite measure {lean}`ρ` on $`\mathbb{C}` with finite second moment and mean
+$`m = ⨍ x \, \partial\rho`, the integral of $`\operatorname{Re}(z x - w)^2` is the centred part
+$`(\|z\|^2 \int \|x - m\|^2 + \operatorname{Re}(z^2 \int (x - m)^2)) / 2` plus
+$`\rho(\mathbb{C}) \operatorname{Re}(z m - w)^2`.
+-/
 theorem integral_re_mul_sub_sq {ρ : Measure ℂ} [IsFiniteMeasure ρ] (hρ : MemLp id 2 ρ)
     (z w : ℂ) :
     ∫ x, (z * x - w).re ^ 2 ∂ρ =
@@ -112,11 +119,13 @@ theorem integral_re_mul_sub_sq {ρ : Measure ℂ} [IsFiniteMeasure ρ] (hρ : Me
   rw [integral_congr_ae (ae_of_all ρ hpt), integral_add i1 i2, hA, hB]
 
 open Complex in
-/-- **A phase carrying half of the variance into the real direction.** For a finite measure `ρ`
-on `ℂ` with mean `m = ⨍ x ∂ρ` and centred second moment `S = ∫ ‖x - m‖² dρ`, some `θ : ℝ` gives
-`Re(z)² S / 2 ≤ ∫ Re(z exp(i θ) x - w)² dρ` for all `z w : ℂ`. When `ρ` has finite second moment
-one may take `θ = -arg(T) / 2` with `T = ∫ (x - m)² dρ`, which turns `exp(2 i θ) T` into
-`‖T‖ ≤ S`; otherwise `S` is the junk value `0`. -/
+/-- *A phase carrying half of the variance into the real direction.* For a finite measure {lean}`ρ`
+on $`\mathbb{C}` with mean $`m = ⨍ x \, \partial\rho` and centred second moment
+$`S = \int \|x - m\|^2 \, d\rho`, some $`\theta : \mathbb{R}` gives
+$`\operatorname{Re}(z)^2 S / 2 \le \int \operatorname{Re}(z \exp(i \theta) x - w)^2 \, d\rho` for
+all $`z w : \mathbb{C}`. When {lean}`ρ` has finite second moment one may take
+$`\theta = -\arg(T) / 2` with $`T = \int (x - m)^2 \, d\rho`, which turns $`\exp(2 i \theta) T` into
+$`\|T\| \le S`; otherwise $`S` is the junk value $`0`. -/
 theorem exists_forall_sq_re_mul_le_integral (ρ : Measure ℂ) [IsFiniteMeasure ρ] :
     ∃ θ : ℝ, ∀ z w : ℂ, z.re ^ 2 * (∫ x, ‖x - ⨍ y, y ∂ρ‖ ^ 2 ∂ρ) / 2 ≤
       ∫ x, (z * (cexp (θ * I) * x) - w).re ^ 2 ∂ρ := by

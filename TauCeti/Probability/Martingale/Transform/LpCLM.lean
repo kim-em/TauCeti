@@ -8,10 +8,12 @@ module
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.CondexpLp
 public import TauCeti.Probability.Martingale.Transform.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded finite deterministic martingale transforms
 
-Deterministic scalar multipliers define bounded operators on Bochner `Lᵖ` over a
+Deterministic scalar multipliers define bounded operators on Bochner $`L^p` over a
 finite measure space by transforming the conditional expectations of the input.
 The operator includes the initial expectation and agrees almost everywhere with the
 function-level scalar transform. Its basic equations describe time zero, each new
@@ -19,7 +21,7 @@ step, and the zero and unit coefficient sequences.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 292–294.
 -/
 
@@ -39,7 +41,7 @@ variable {Ω 𝕜 X : Type*} [RCLike 𝕜] {m : MeasurableSpace Ω}
   [Fact (1 ≤ p)]
 
 /-- The finite deterministic scalar transform of the conditional expectations of a
-Bochner `Lᵖ` input, including a multiplier on the initial conditional expectation. -/
+Bochner $`L^p` input, including a multiplier on the initial conditional expectation. -/
 def scalarTransformLpCLM (F : Filtration ℕ m) (μ : Measure Ω) [IsFiniteMeasure μ]
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (c : ℕ → 𝕜) (n : ℕ) : Lp X p μ →L[𝕜] Lp X p μ :=
   c 0 • condExpLpCLM 𝕜 p (F 0) μ +

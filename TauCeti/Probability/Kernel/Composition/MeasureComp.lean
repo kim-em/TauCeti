@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.CompNotation
 
+set_option doc.verso true
+
 /-!
 # Composition of a measure with a kernel
 

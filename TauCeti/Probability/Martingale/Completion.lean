@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Process.Filtration.Completion
 public import Mathlib.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # Raw martingales across ambient completion
 
@@ -24,8 +26,8 @@ times. No path regularity, completeness of the original space, or right continui
 of the filtration is assumed.
 
 The conditional-expectation comparison is
-`TauCeti.MeasureTheory.condExp_completion`. For the completion and local-martingale
-conventions, see Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, second
+{name}`TauCeti.MeasureTheory.condExp_completion`. For the completion and local-martingale
+conventions, see Karatzas–Shreve, _Brownian Motion and Stochastic Calculus_, second
 edition, Chapter 1, §§2 and 5.
 -/
 

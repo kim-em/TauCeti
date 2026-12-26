@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Integral.Bochner.Lp
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.CountablyValued
 
+set_option doc.verso true
+
 /-!
 # Sections of Bochner-valued martingale differences
 
@@ -20,11 +22,12 @@ The measure of the Bochner variable is arbitrary. This permits finite randomized
 estimates to pass to Bochner spaces at the matching exponent.
 
 The argument extends the finite-space section argument for
-`MeasureTheory.Martingale.ae_martingale_coeFn` to a.e. adapted difference sequences.
+{name (scope := "TauCeti.Probability.Martingale.LpValued")}`MeasureTheory.Martingale.ae_martingale_coeFn`
+to a.e. adapted difference sequences.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294.
 -/
 

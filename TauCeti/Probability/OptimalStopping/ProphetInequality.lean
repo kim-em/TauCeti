@@ -13,45 +13,51 @@ import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Martingale.OptionalSampling
 import TauCeti.Probability.Process.Stopping
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prophet inequality
 
-Let `X 0, …, X n` be independent integrable real rewards, observed one at a time, with `X n ≥ 0`
-almost surely, and let `M` be their pointwise maximum, the reward of a prophet who sees the whole
-sequence in advance. The *prophet inequality* of Krengel, Sucheston and Garling says that a
-gambler who must decide when to stop using only the rewards already seen can collect at least
-half of the prophet's expected reward. A single threshold achieves this: stop at the first `X i`
-exceeding `t = μ[M] / 2`, or at the last reward if there is none.
+Let $`X 0, \ldots, X n` be independent integrable real rewards, observed one at a time, with
+$`X n \ge 0` almost surely, and let $`M` be their pointwise maximum, the reward of a prophet who
+sees the whole sequence in advance. The _prophet inequality_ of Krengel, Sucheston and Garling says
+that a gambler who must decide when to stop using only the rewards already seen can collect at least
+half of the prophet's expected reward. A single threshold achieves this: stop at the first $`X i`
+exceeding $`t = \mu[M] / 2`, or at the last reward if there is none.
 
-The proof is Samuel-Cahn's. For an arbitrary threshold `t`, write `q` for the probability that
-no reward exceeds `t` and `cᵢ = μ[(X i - t)⁺]`. On the event that the threshold rule stops at
-`i` because `X i > t`, the reward is `t + (X i - t)⁺`, and independence of `X i` from the rewards
-before it gives the lower bound `t + q * (∑ cᵢ - t)` for the expected reward of the rule
-(`ProbabilityTheory.iIndepFun.add_measureReal_mul_le_integral_stoppedValue_hittingBtwn`). Since
-`∑ cᵢ ≥ μ[(M - t)⁺] ≥ μ[M] - t`, the choice `t = μ[M] / 2` makes the bound at least `t`.
+The proof is Samuel-Cahn's. For an arbitrary threshold $`t`, write $`q` for the probability that no
+reward exceeds $`t` and $`c_i = \mu[(X i - t)^+]`. On the event that the threshold rule stops at
+$`i` because $`X i > t`, the reward is $`t + (X i - t)^+`, and independence of $`X i` from the
+rewards before it gives the lower bound $`t + q \cdot (\sum_i c_i - t)` for the expected reward of
+the rule
+({forward}`ProbabilityTheory.iIndepFun.add_measureReal_mul_le_integral_stoppedValue_hittingBtwn`).
+Since $`\sum_i c_i \ge \mu[(M - t)^+] \ge \mu[M] - t`, the choice $`t = \mu[M] / 2` makes the bound
+at least $`t`.
 
-The constant `2` cannot be lowered: with `X 0 = 1` and `X 1` equal to `B` with probability `1/B`
-and to `0` otherwise, every stopping rule earns `1` in expectation, while the expected maximum is
-`2 - 1/B`.
+The constant $`2` cannot be lowered: with $`X 0 = 1` and $`X 1` equal to $`B` with probability
+$`1/B` and to $`0` otherwise, every stopping rule earns $`1` in expectation, while the expected
+maximum is $`2 - 1/B`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.add_measureReal_mul_le_integral_stoppedValue_hittingBtwn`: the
-  lower bound `t + q * (∑ cᵢ - t)` for the expected reward of the rule with threshold `t`.
-* `ProbabilityTheory.iIndepFun.prophet_inequality`: the rule with threshold `μ[M] / 2` earns at
-  least half the expected maximum.
-* `TauCeti.exists_isStoppingTime_prophet_inequality`: for measurable rewards, some stopping time
-  of the natural filtration bounded by `n` earns at least half the expected maximum.
-* `TauCeti.prophet_inequality_sharp`: for every `c < 2` there are two independent nonnegative
-  rewards whose expected maximum exceeds `c` times the expected reward of every stopping time
-  bounded by `1` of their natural filtration.
+* {forward}`ProbabilityTheory.iIndepFun.add_measureReal_mul_le_integral_stoppedValue_hittingBtwn`:
+  the lower bound $`t + q \cdot (\sum_i c_i - t)` for the expected reward of the rule with threshold
+  $`t`.
+* {forward}`ProbabilityTheory.iIndepFun.prophet_inequality`: the rule with threshold $`\mu[M] / 2`
+  earns at least half the expected maximum.
+* {forward}`TauCeti.exists_isStoppingTime_prophet_inequality`: for measurable rewards, some stopping
+  time of the natural filtration bounded by $`n` earns at least half the expected maximum.
+* {forward}`TauCeti.prophet_inequality_sharp`: for every $`c < 2` there are two independent
+  nonnegative rewards whose expected maximum exceeds $`c` times the expected reward of every
+  stopping time bounded by $`1` of their natural filtration.
 
 ## References
 
-* T. S. Ferguson, *Optimal Stopping and Applications*, Chapter 3, §3.4, equation (21) and
+* T. S. Ferguson, _Optimal Stopping and Applications_, Chapter 3, §3.4, equation (21) and
   Theorem 5 with the remark after its proof, pp. 3.9–3.11, and the example on p. 3.10.
-* R. Kleinberg and S. M. Weinberg, *Matroid prophet inequalities*, arXiv:1201.4764 (2012), §1,
+* R. Kleinberg and S. M. Weinberg, _Matroid prophet inequalities_, arXiv:1201.4764 (2012), §1,
   for the threshold half the expected maximum.
 -/
 
@@ -64,8 +70,9 @@ namespace TauCeti
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {X : ℕ → Ω → ℝ} {n : ℕ}
 
 /-- The pointwise inequality behind Samuel-Cahn's bound: the reward of the rule with threshold
-`t` is at least `t`, plus the excess `(X i - t)⁺` of the reward `X i` at each time `i` before
-which no reward exceeds `t`, minus `t` on the event that no reward exceeds `t`. -/
+{lean}`t` is at least {lean}`t`, plus the excess $`(X i - t)^+` of the reward $`X i` at each time
+$`i` before which no reward exceeds {lean}`t`, minus {lean}`t` on the event that no reward exceeds
+{lean}`t`. -/
 private lemma add_sum_indicator_sub_le_stoppedValue {t : ℝ} (ω : Ω) (hω : 0 ≤ X n ω) :
     t + ∑ i : Fin (n + 1),
         {ω | ∀ j < i, X j ω ≤ t}.indicator (fun ω ↦ max (X i ω - t) 0) ω -
@@ -107,8 +114,9 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {X : ℕ → Ω → ℝ} {n : ℕ}
 
-/-- For independent rewards, the expectation of the excess `(X i - t)⁺` on the event that no
-earlier reward exceeds `t` factors as the probability of that event times the expected excess. -/
+/-- For independent rewards, the expectation of the excess $`(X i - t)^+` on the event that no
+earlier reward exceeds {lean}`t` factors as the probability of that event times the expected excess.
+-/
 private lemma integral_indicator_max_sub_eq (hindep : iIndepFun (fun i : Fin (n + 1) ↦ X i) μ)
     (hint : ∀ i : Fin (n + 1), Integrable (X i) μ) {t : ℝ} {i : Fin (n + 1)}
     (hnull : NullMeasurableSet {ω | ∀ j < i, X j ω ≤ t} μ) :
@@ -140,10 +148,11 @@ private lemma integral_indicator_max_sub_eq (hindep : iIndepFun (fun i : Fin (n 
   · exact hφA ▸ (aestronglyMeasurable_const.indicator₀ hnull)
   · exact ((hint i).sub (integrable_const t)).pos_part.aestronglyMeasurable
 
-/-- **Samuel-Cahn's bound for a single threshold.** Let `X 0, …, X n` be independent integrable
-rewards with `X n ≥ 0` almost surely, and let `t` be any threshold. The rule that stops at the
-first `X i` exceeding `t`, or at `n` if there is none, has expected reward at least
-`t + q * (∑ i ≤ n, μ[(X i - t)⁺] - t)`, where `q` is the probability that no reward exceeds `t`. -/
+/-- *Samuel-Cahn's bound for a single threshold.* Let $`X 0, \ldots, X n` be independent integrable
+rewards with {lean}`X n ≥ 0` almost surely, and let {lean}`t` be any threshold. The rule that stops
+at the first $`X i` exceeding {lean}`t`, or at {lean}`n` if there is none, has expected reward at
+least $`t + q \cdot (\sum_{i \le n} \mu[(X i - t)^+] - t)`, where $`q` is the probability that no
+reward exceeds {lean}`t`. -/
 theorem add_measureReal_mul_le_integral_stoppedValue_hittingBtwn
     (hindep : iIndepFun (fun i : Fin (n + 1) ↦ X i) μ) (hint : ∀ i ≤ n, Integrable (X i) μ)
     (hnonneg : 0 ≤ᵐ[μ] X n) (t : ℝ) :
@@ -202,10 +211,10 @@ theorem add_measureReal_mul_le_integral_stoppedValue_hittingBtwn
     _ ≤ _ := integral_mono_ae (hadd.sub hI)
       (integrable_stoppedValue_hittingBtwn (fun k _ hk ↦ hint k hk) measurableSet_Ioi) hpt
 
-/-- **The prophet inequality.** Let `X 0, …, X n` be independent integrable rewards with
-`X n ≥ 0` almost surely, and let `M` be their pointwise maximum. The rule that stops at the first
-`X i` exceeding half the expected maximum, or at `n` if there is none, has expected reward at
-least half the expected maximum. -/
+/-- *The prophet inequality.* Let $`X 0, \ldots, X n` be independent integrable rewards with
+{lean}`X n ≥ 0` almost surely, and let $`M` be their pointwise maximum. The rule that stops at the
+first $`X i` exceeding half the expected maximum, or at {lean}`n` if there is none, has expected
+reward at least half the expected maximum. -/
 theorem prophet_inequality (hindep : iIndepFun (fun i : Fin (n + 1) ↦ X i) μ)
     (hint : ∀ i ≤ n, Integrable (X i) μ) (hnonneg : 0 ≤ᵐ[μ] X n) :
     μ[(Finset.range (n + 1)).sup' Finset.nonempty_range_add_one X] ≤
@@ -249,10 +258,10 @@ namespace TauCeti
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {X : ℕ → Ω → ℝ} {n : ℕ}
 
-/-- **The prophet inequality for stopping times.** If `X 0, …, X n` are independent integrable
-rewards with `X n ≥ 0` almost surely and every `X i` is strongly measurable, some stopping time
-of the natural filtration of `X`, bounded by `n`, has expected reward at least half the expected
-maximum of `X 0, …, X n`. -/
+/-- *The prophet inequality for stopping times.* If $`X 0, \ldots, X n` are independent integrable
+rewards with {lean}`X n ≥ 0` almost surely and every $`X i` is strongly measurable, some stopping
+time of the natural filtration of {lean}`X`, bounded by {lean}`n`, has expected reward at least half
+the expected maximum of $`X 0, \ldots, X n`. -/
 theorem exists_isStoppingTime_prophet_inequality (hmeas : ∀ i, StronglyMeasurable (X i))
     (hindep : iIndepFun (fun i : Fin (n + 1) ↦ X i) μ) (hint : ∀ i ≤ n, Integrable (X i) μ)
     (hnonneg : 0 ≤ᵐ[μ] X n) :
@@ -263,12 +272,13 @@ theorem exists_isStoppingTime_prophet_inequality (hmeas : ∀ i, StronglyMeasura
     measurableSet_Ioi, fun _ ↦ WithTop.coe_le_coe.2 (Function.hittingBtwn_le _ _ _ _),
     hindep.prophet_inequality hint hnonneg⟩
 
-/-- **The constant `2` in the prophet inequality cannot be lowered.** For every `c < 2` there are
-a probability measure on `Bool` and two independent nonnegative rewards `X 0` and `X 1` (with
-`X i = 0` for `i ≥ 2`) such that, for every stopping time of their natural filtration bounded by
-`1`, `c` times its expected reward is less than the expected maximum of `X 0` and `X 1`. Here
-`X 0 = 1`, and `X 1` is `B` with probability `1 / B` and `0` otherwise, for `B = 1 + 1 / (2 - c)`:
-every such stopping time earns `1` in expectation, while the expected maximum is `2 - 1 / B`. -/
+/-- *The constant $`2` in the prophet inequality cannot be lowered.* For every $`c < 2` there are a
+probability measure on {name}`Bool` and two independent nonnegative rewards $`X 0` and $`X 1` (with
+$`X i = 0` for $`i \ge 2`) such that, for every stopping time of their natural filtration bounded by
+$`1`, {lean}`c` times its expected reward is less than the expected maximum of $`X 0` and $`X 1`.
+Here $`X 0 = 1`, and $`X 1` is $`B` with probability $`1 / B` and $`0` otherwise, for
+$`B = 1 + 1 / (2 - c)`: every such stopping time earns $`1` in expectation, while the expected
+maximum is $`2 - 1 / B`. -/
 theorem prophet_inequality_sharp {c : ℝ} (hc : c < 2) :
     ∃ (μ : Measure Bool) (_ : IsProbabilityMeasure μ) (X : ℕ → Bool → ℝ)
       (hX : ∀ i, StronglyMeasurable (X i)),

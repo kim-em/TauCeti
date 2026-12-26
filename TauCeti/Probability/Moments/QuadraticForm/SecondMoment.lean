@@ -15,21 +15,23 @@ import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Second-moment bounds for independent quadratic forms
 
-For independent coordinates with zero totalized Bochner integrals, quadratic monomials on
-distinct unordered off-diagonal pairs have zero integrated real inner product when their
-`𝕜`-valued inner product is integrable. For the off-diagonal quadratic form, the coordinate
-second moments suffice for square integrability.
-The diagonal contribution is a sum of centered squared norms. A truncation estimate for
-pairwise independent real variables bounds this fluctuation by the cutoff and the discarded tails.
-The two estimates give a mean absolute bound for a quadratic form after subtracting its mean.
-For independent random coefficients, the centering holds the coefficient matrix fixed.
+For independent coordinates with zero totalized Bochner integrals, quadratic monomials on distinct
+unordered off-diagonal pairs have zero integrated real inner product when their $`\mathbb{k}`-valued
+inner product is integrable. For the off-diagonal quadratic form, the coordinate second moments
+suffice for square integrability. The diagonal contribution is a sum of centered squared norms. A
+truncation estimate for pairwise independent real variables bounds this fluctuation by the cutoff
+and the discarded tails. The two estimates give a mean absolute bound for a quadratic form after
+subtracting its mean. For independent random coefficients, the centering holds the coefficient
+matrix fixed.
 
 ## References
 
-* Z. D. Bai and J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. D. Bai and J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   second edition, Appendix B, Lemma B.26.
 -/
 
@@ -46,7 +48,7 @@ variable {Ω ι 𝕜 : Type*} [MeasurableSpace Ω] [Fintype ι] [RCLike 𝕜]
 omit [Fintype ι] in
 /-- For independent coordinates with zero totalized Bochner integrals, quadratic monomials on
 distinct unordered off-diagonal pairs have zero integrated real inner product if their
-`𝕜`-valued inner product is integrable. -/
+{lean}`𝕜`-valued inner product is integrable. -/
 theorem integral_real_inner_star_mul_eq_zero_of_distinct_unordered_pairs {i j k l : ι}
     (hX : iIndepFun (fun d : ({i, j, k, l} : Set ι) ↦ X d) P)
     (hm : ∀ d ∈ ({i, j, k, l} : Set ι), AEMeasurable (X d) P)

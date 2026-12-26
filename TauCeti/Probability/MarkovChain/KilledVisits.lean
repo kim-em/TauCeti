@@ -11,21 +11,23 @@ public import TauCeti.Probability.MarkovChain.StrongMarkov.Basic
 import TauCeti.Probability.Process.HittingTime.Basic
 import TauCeti.Probability.Process.SuccessiveVisits
 
+set_option doc.verso true
+
 /-!
 # Visits before hitting a set
 
-The mass of paths that visit `a` more than `k` times before hitting a set factors into
-the mass of paths reaching `a` first and the `k`th power of the probability of returning
-before entrance. For initial measure `dirac a`, summing these tails yields the diagonal
-Green function of the killed walk at `a`.
-Both times can be infinite, and a tie at infinity counts as neither event.
+The mass of paths that visit $`a` more than $`k` times before hitting a set factors into the mass of
+paths reaching $`a` first and the $`k`th power of the probability of returning before entrance. For
+initial measure $`\operatorname{dirac}(a)`, summing these tails yields the diagonal Green function
+of the killed walk at $`a`. Both times can be infinite, and a tie at infinity counts as neither
+event.
 
 The proof adapts the successive-visit strong Markov argument to a random horizon by
 restricting at each visit to the event that the killing set has not yet been reached;
-specializing to `B = ∅` recovers the unrestricted visit tail in
-`TauCeti.Probability.MarkovChain.Visits`.
+specializing to $`B = \emptyset` recovers the unrestricted visit tail in
+{module -checked}`TauCeti.Probability.MarkovChain.Visits`.
 
-See Levin and Peres, *Markov chains and mixing times*, second edition, Lemma 9.6.
+See Levin and Peres, _Markov chains and mixing times_, second edition, Lemma 9.6.
 -/
 
 public section
@@ -33,8 +35,8 @@ public section
 open ProbabilityTheory TauCeti.Probability
 open scoped ENNReal
 
-/-- The number of visits to `a` strictly before the first hit of `B` at or after time `m`
-is measurable on path space. -/
+/-- The number of visits to {lean}`a` strictly before the first hit of {lean}`B` at or after time
+{lean}`m` is measurable on path space. -/
 theorem TauCeti.Probability.measurable_encard_before_hittingAfter {α : Type*}
     [MeasurableSpace α] {a : α} {B : Set α} (ha : MeasurableSet ({a} : Set α))
     (hB : MeasurableSet B) (m : ℕ) :
@@ -69,9 +71,9 @@ private theorem next_visit_before_hitting (a : α) (B : Set α) (k : ℕ) :
 variable [MeasurableSpace α] (ν : Measure α) (κ : Kernel α α)
   [IsMarkovKernel κ] {a : α} {B : Set α}
 
-/-- The mass of paths that visit `a` more than `k` times before hitting `B` is the mass
-of paths reaching `a` first times the `k`th power of the probability of returning before
-hitting `B`. Time zero counts, and a visit at the killing time does not. -/
+/-- The mass of paths that visit {lean}`a` more than {lean}`k` times before hitting {lean}`B` is the
+mass of paths reaching {lean}`a` first times the {lean}`k`th power of the probability of returning
+before hitting {lean}`B`. Time zero counts, and a visit at the killing time does not. -/
 theorem markovChainLaw_setOf_lt_encard_before_hittingAfter
     (ha : MeasurableSet ({a} : Set α)) (hB : MeasurableSet B) (k : ℕ) :
     markovChainLaw ν κ {x | (k : ℕ∞) <

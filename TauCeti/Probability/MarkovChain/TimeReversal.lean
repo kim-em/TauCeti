@@ -7,31 +7,39 @@ module
 
 public import TauCeti.Probability.Kernel.Posterior
 public import TauCeti.Probability.MarkovChain.ChainPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reversal by posterior kernels
 
-Consider a Markov chain with finite initial law on a nonempty standard Borel space.
-At step `n < T` of the reversed path, write `t = T - n`. The kernel `reversedKernel μ P T n`
-is Mathlib's `ProbabilityTheory.posterior` of the transition from `t - 1` to `t` with the
-law at `t - 1` as prior. The joint law of these two states determines the reverse transition
-up to a null set for the law at `t` (`chainPath_map_pair_pred_eq_compProd_iff`).
+Consider a Markov chain with finite initial law on a nonempty standard Borel space. At step $`n < T`
+of the reversed path, write $`t = T - n`. The kernel
+{forward (full := TauCeti.Probability.reversedKernel)}`reversedKernel` of $`\mu`, $`P`, $`T` and
+$`n` is Mathlib's {name}`ProbabilityTheory.posterior` of the transition from $`t - 1` to $`t` with
+the law at $`t - 1` as prior. The joint law of these two states determines the reverse transition
+up to a null set for the law at $`t`
+({forward (full := TauCeti.Probability.chainPath_map_pair_pred_eq_compProd_iff)}`chainPath_map_pair_pred_eq_compProd_iff`).
 
-The reverse Markov property `chainPath_map_reverseIndex` from
-`TauCeti.Probability.MarkovChain.ChainPath` gives the path law started from the terminal
-marginal with these transitions (`chainPath_map_reverseIndex_eq_chainPath_reversedKernel`).
+The reverse Markov property {name}`TauCeti.Probability.chainPath_map_reverseIndex` from
+{module}`TauCeti.Probability.MarkovChain.ChainPath` gives the path law started from the terminal
+marginal with these transitions
+({forward (full := TauCeti.Probability.chainPath_map_reverseIndex_eq_chainPath_reversedKernel)}`chainPath_map_reverseIndex_eq_chainPath_reversedKernel`).
 Any Markov versions of the posteriors give the same law
-(`chainPath_map_reverseIndex_of_ae_eq_posterior`). Here `R t` takes the chain from `t` to
-`t - 1`, following the convention of `TauCeti.Probability.forwardPath_reverse` for the
-Gaussian noising chain.
+({forward (full := TauCeti.Probability.chainPath_map_reverseIndex_of_ae_eq_posterior)}`chainPath_map_reverseIndex_of_ae_eq_posterior`).
+Here $`R(t)` takes the chain from $`t` to $`t - 1`, following the convention of
+{name (scope := "TauCeti.Probability.DenoisingDiffusion.VariationalBound")}`TauCeti.Probability.forwardPath_reverse`
+for the Gaussian noising chain.
 
-If the same Markov kernel `κ` preserves the initial law `π` at every step, all marginals
-are `π`. The reversed chain starts from `π` and uses the same posterior `κ†π` at every step
-(`ProbabilityTheory.Kernel.chainPath_map_reverseIndex_of_invariant`). Indeed, the joint law
-`π ⊗ₘ κ†π` is the forward joint law with the coordinates swapped.
+If the same Markov kernel $`\kappa` preserves the initial law $`\pi` at every step, all marginals
+are $`\pi`. The reversed chain starts from $`\pi` and uses the same posterior $`\kappa^{\dagger}\pi`
+at every step ({forward}`ProbabilityTheory.Kernel.chainPath_map_reverseIndex_of_invariant`). Indeed,
+the joint law $`\pi \otimes_m \kappa^{\dagger}\pi` is the forward joint law with the coordinates
+swapped.
 
 For the finite stationary irreducible case see D. A. Levin and Y. Peres, with contributions
-by E. L. Wilmer, *Markov Chains and Mixing Times*, second edition, §1.6, equation (1.32)
+by E. L. Wilmer, _Markov Chains and Mixing Times_, second edition, §1.6, equation (1.32)
 and Proposition 1.23, p. 14.
 -/
 
@@ -48,9 +56,9 @@ section Finite
 
 variable [∀ n, IsFiniteKernel (P n)]
 
-/-- The posterior of the forward kernel at `T - n - 1` under the marginal at that time.
-For a Markov chain and `n < T`, it draws the state at `T - n - 1` given the state at `T - n`.
-For `n ≥ T` the index truncates to zero and the path law does not use the kernel. -/
+/-- The posterior of the forward kernel at $`T - n - 1` under the marginal at that time.
+For a Markov chain and $`n < T`, it draws the state at $`T - n - 1` given the state at $`T - n`.
+For $`n \ge T` the index truncates to zero and the path law does not use the kernel. -/
 noncomputable def reversedKernel (T n : ℕ) : Kernel E E :=
   (P (T - n - 1))†(chainMarginal μ P (T - n - 1))
 
@@ -67,9 +75,9 @@ end Finite
 
 variable [∀ n, IsMarkovKernel (P n)]
 
-/-- For `1 ≤ t ≤ T`, a finite kernel gives the joint law at times `t` and `t - 1` from the
-time-`t` marginal exactly when it agrees almost everywhere for that marginal with the
-posterior of the transition out of time `t - 1`. -/
+/-- For $`1 \le t \le T`, a finite kernel gives the joint law at times {lean}`t` and $`t - 1` from
+the time-{lean}`t` marginal exactly when it agrees almost everywhere for that marginal with the
+posterior of the transition out of time $`t - 1`. -/
 theorem chainPath_map_pair_pred_eq_compProd_iff {T t : ℕ} (ht : 1 ≤ t) (hT : t ≤ T)
     {R : Kernel E E} [IsFiniteKernel R] :
     (chainPath μ P T).map (fun x ↦ (pathEval t hT x, pathEval (t - 1) ((t.sub_le 1).trans hT) x)) =
@@ -81,8 +89,8 @@ theorem chainPath_map_pair_pred_eq_compProd_iff {T t : ℕ} (ht : 1 ≤ t) (hT :
     ← chainPath_map_pair_succ_swap μ P hT, eq_comm]
   simp only [pathEval_apply, Nat.add_sub_cancel]
 
-/-- Markov kernels `R t` indexed by forward time can run the chain backwards if, for
-`1 ≤ t ≤ T`, each agrees with the posterior almost everywhere for the law at time `t`. -/
+/-- Markov kernels $`R(t)` indexed by forward time can run the chain backwards if, for
+$`1 \le t \le T`, each agrees with the posterior almost everywhere for the law at time $`t`. -/
 theorem chainPath_map_reverseIndex_of_ae_eq_posterior (R : ℕ → Kernel E E)
     [∀ t, IsMarkovKernel (R t)] {T : ℕ}
     (hR : ∀ t, 1 ≤ t → t ≤ T →
@@ -97,7 +105,7 @@ theorem chainPath_map_reverseIndex_of_ae_eq_posterior (R : ℕ → Kernel E E)
   -- The two indices `T - 1 - n + 1` and `T - n` agree only for steps before the horizon.
   · exact chainPath_congr _ fun n hn ↦ congrArg R (by omega)
 
-/-- **The reverse Markov property.** The path read backwards from time `T` is distributed
+/-- *The reverse Markov property.* The path read backwards from time {lean}`T` is distributed
 as the chain started from its terminal marginal with the posterior transitions. -/
 theorem chainPath_map_reverseIndex_eq_chainPath_reversedKernel (T : ℕ) :
     (chainPath μ P T).map (reverseIndex T) =
@@ -114,9 +122,9 @@ namespace ProbabilityTheory.Kernel
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- **Time reversal of a stationary Markov chain.** On a nonempty standard Borel space,
-if a Markov kernel `κ` preserves a finite measure `π`, the path law from `π` read backwards
-through any horizon is the path law from `π` with transition kernel `κ†π`. -/
+/-- *Time reversal of a stationary Markov chain.* On a nonempty standard Borel space, if a Markov
+kernel {lean}`κ` preserves a finite measure {lean}`π`, the path law from {lean}`π` read backwards
+through any horizon is the path law from {lean}`π` with transition kernel {lean}`κ†π`. -/
 theorem chainPath_map_reverseIndex_of_invariant [StandardBorelSpace E] [Nonempty E]
     (κ : Kernel E E) [IsMarkovKernel κ] (π : Measure E) [IsFiniteMeasure π]
     (hκ : κ.Invariant π) (T : ℕ) :

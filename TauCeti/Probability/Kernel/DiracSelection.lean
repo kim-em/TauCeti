@@ -8,14 +8,16 @@ module
 public import Mathlib.Probability.Kernel.Basic
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
+set_option doc.verso true
+
 /-!
 # Selecting the point of an almost surely Dirac kernel
 
-A kernel into a nonempty, countably generated measurable space that is Dirac almost
-everywhere for a given source measure agrees almost everywhere with the deterministic kernel
-of a measurable map. This is the measure-relative version of Mathlib's
-`ProbabilityTheory.Kernel.IsDeterministic.exists_eq_deterministic`, which assumes a
-deterministic kernel at every source point.
+A kernel into a nonempty, countably generated measurable space that is Dirac almost everywhere for a
+given source measure agrees almost everywhere with the deterministic kernel of a measurable map.
+This is the measure-relative version of Mathlib's
+{name (scope := "Mathlib.Probability.Kernel.Deterministic")}`ProbabilityTheory.Kernel.IsDeterministic.exists_eq_deterministic`,
+which assumes a deterministic kernel at every source point.
 -/
 
 public section

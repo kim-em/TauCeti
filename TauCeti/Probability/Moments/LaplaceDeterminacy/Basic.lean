@@ -9,46 +9,54 @@ public import TauCeti.Probability.Moments.Determinacy
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Probability.Moments.ComplexMGF
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A finite measure on `ℝ≥0` is determined by its Laplace transform
+# A finite measure on $`\mathbb{R}\ge0` is determined by its Laplace transform
 
 ## Main results
 
-* `TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq` — the sharp form: the transform's
-  values at the natural numbers already determine the measure.
-* `TauCeti.Measure.ext_of_forall_integral_exp_neg_mul_eq` — the convenience form, hypothesis at
-  every nonnegative real.
-* `TauCeti.Measure.ext_of_mgf_eqOn_Iio` — the same determinacy for finite measures on `ℝ` carried
-  by `[0, ∞)`, from the moment-generating function on the open half-line `(-∞, 0)` alone: the
-  total mass, the value at `0`, is not assumed equal.
+* {forward}`TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq` — the sharp form: the
+  transform's values at the natural numbers already determine the measure.
+* {forward}`TauCeti.Measure.ext_of_forall_integral_exp_neg_mul_eq` — the convenience form,
+  hypothesis at every nonnegative real.
+* {forward}`TauCeti.Measure.ext_of_mgf_eqOn_Iio` — the same determinacy for finite measures on
+  $`\mathbb{R}` carried by $`[0, \infty)`, from the moment-generating function on the open half-line
+  $`(-\infty, 0)` alone: the total mass, the value at $`0`, is not assumed equal.
 
 ## Implementation
 
-The substitution `y = e^{-x}` converts the Laplace transform into a moment sequence: at a natural
-argument `n`, `∫ e^{-n x} dμ = ∫ yⁿ d(μ.map (x ↦ e^{-x}))`. So matching Laplace transforms give
-pushforwards with matching moments, and the pushforwards are moment-determinate because they are
-carried by `(0, 1]` — bounded support makes the exponential-moment hypothesis of
-`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp` automatic. Finally `x ↦ e^{-x}` is
-injective and measurable between standard Borel spaces, hence a measurable embedding by
-Lusin–Souslin, and `MeasurableEmbedding.map_injective` recovers `μ = ν` from the equal pushforwards.
+The substitution $`y = e^{-x}` converts the Laplace transform into a moment sequence: at a natural
+argument $`n`,
+$`\int e^{-n x} \, d\mu = \int y^n \, d\big(\operatorname{map}(x \mapsto e^{-x}, \mu)\big)`. So
+matching Laplace transforms give pushforwards with matching moments, and the pushforwards are
+moment-determinate because they are carried by $`(0, 1]` — bounded support makes the
+exponential-moment hypothesis of
+{name (full := TauCeti.Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp)}`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp`
+automatic. Finally $`x \mapsto e^{-x}` is injective and measurable between standard Borel spaces,
+hence a measurable embedding by Lusin–Souslin, and {name}`MeasurableEmbedding.map_injective`
+recovers $`\mu = \nu` from the equal pushforwards.
 
-Only the transform's values at *natural* arguments are used, which is why the primary statement
-quantifies over `ℕ`; the real-argument form is a one-line corollary for callers that have it.
+Only the transform's values at _natural_ arguments are used, which is why the primary statement
+quantifies over $`\mathbb{N}`; the real-argument form is a one-line corollary for callers that have
+it.
 
-The half-line form on `ℝ` instead continues the two complex moment-generating functions
-analytically from `(-∞, 0)` to the open left half-plane (`TauCeti.eqOn_complexMGF_of_eqOn_mgf`),
-passes to its closure by continuity (`TauCeti.continuousOn_complexMGF_of_nonneg`), and reads off the
-characteristic functions on the imaginary axis.
+The half-line form on $`\mathbb{R}` instead continues the two complex moment-generating functions
+analytically from $`(-\infty, 0)` to the open left half-plane
+({name}`TauCeti.eqOn_complexMGF_of_eqOn_mgf`), passes to its closure by continuity
+({name}`TauCeti.continuousOn_complexMGF_of_nonneg`), and reads off the characteristic functions on
+the imaginary axis.
 
 This is the uniqueness half of Bernstein's theorem on completely monotone functions. The existence
 half is a separate, independent development, and the two are combined in the
 Hausdorff--Bernstein--Widder theorem
-(`TauCeti.hausdorff_bernstein_widder_existsUnique` in
-`Analysis/CompletelyMonotone/Bernstein/HausdorffBernsteinWidder.lean`).
-Nothing here mentions complete monotonicity — the statement is about two arbitrary
-finite measures — which is why it lives beside the other determinacy results rather than under
-`Analysis/CompletelyMonotone/`.
+({name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.hausdorff_bernstein_widder_existsUnique`
+in {module -checked}`TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder`).
+Nothing here mentions complete monotonicity — the statement is about two arbitrary finite measures —
+which is why it lives beside the other determinacy results rather than under the
+Analysis/CompletelyMonotone directory.
 -/
 
 public section
@@ -60,7 +68,7 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The substitution `x ↦ e^{-x}`, which turns Laplace transforms into moments. -/
+/-- The substitution $`x \mapsto e^{-x}`, which turns Laplace transforms into moments. -/
 private def expNeg (x : ℝ≥0) : ℝ := Real.exp (-(x : ℝ))
 
 @[simp]
@@ -80,9 +88,9 @@ private theorem abs_expNeg_le_one (x : ℝ≥0) : |expNeg x| ≤ 1 := by
   rw [expNeg_apply, abs_of_pos (Real.exp_pos _), Real.exp_le_one_iff]
   simp
 
-/-- The pushforward under `x ↦ e^{-x}` has a finite exponential moment: it is carried by `(0, 1]`,
-so `e^{|y|}` is bounded on it. This is the hypothesis
-`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp` consumes. -/
+/-- The pushforward under $`x \mapsto e^{-x}` has a finite exponential moment: it is carried by
+$`(0, 1]`, so $`e^{|y|}` is bounded on it. This is the hypothesis
+{name}`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp` consumes. -/
 private theorem exists_integrable_exp_map_expNeg (μ : Measure ℝ≥0) [IsFiniteMeasure μ] :
     ∃ a : ℝ, 0 < a ∧ Integrable (fun y => Real.exp (a * |y|)) (μ.map expNeg) := by
   refine ⟨1, one_pos, ?_⟩
@@ -97,10 +105,11 @@ private theorem exists_integrable_exp_map_expNeg (μ : Measure ℝ≥0) [IsFinit
   rw [Function.comp_apply, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), one_mul]
   exact Real.exp_le_exp.mpr (abs_expNeg_le_one x)
 
-/-- **A finite measure on `ℝ≥0` is determined by its Laplace transform at the natural numbers.**
+/-- *A finite measure on $`\mathbb{R}\ge0` is determined by its Laplace transform at the natural
+numbers.*
 
-Substituting `y = e^{-x}` turns the value at `n` into the `n`-th moment of the pushforward, which is
-carried by `(0, 1]` and so is moment-determinate. -/
+Substituting $`y = e^{-x}` turns the value at $`n` into the $`n`-th moment of the pushforward, which
+is carried by $`(0, 1]` and so is moment-determinate. -/
 theorem Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq {μ ν : Measure ℝ≥0}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] (h : ∀ n : ℕ, ∫ x, Real.exp (-(n : ℝ) * (x : ℝ)) ∂μ
       = ∫ x, Real.exp (-(n : ℝ) * (x : ℝ)) ∂ν) :
@@ -120,18 +129,18 @@ theorem Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq {μ ν : Measure �
   rw [hpow, hpow]
   exact h n
 
-/-- **A finite measure on `ℝ≥0` is determined by its Laplace transform.** The convenience form
-taking the hypothesis at every nonnegative real; the proof needs only the natural numbers, so
-`Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq` is the sharper statement. -/
+/-- *A finite measure on $`\mathbb{R}\ge0` is determined by its Laplace transform.* The convenience
+form taking the hypothesis at every nonnegative real; the proof needs only the natural numbers, so
+{name}`Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq` is the sharper statement. -/
 theorem Measure.ext_of_forall_integral_exp_neg_mul_eq {μ ν : Measure ℝ≥0}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] (h : ∀ t : ℝ, 0 ≤ t →
       ∫ x, Real.exp (-t * (x : ℝ)) ∂μ = ∫ x, Real.exp (-t * (x : ℝ)) ∂ν) :
     μ = ν :=
   Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq fun n => h n (Nat.cast_nonneg n)
 
-/-- **A finite measure on `ℝ` carried by `[0, ∞)` is determined by its moment-generating function
-on `(-∞, 0)`**, that is, by its Laplace transform at positive arguments. The total masses are not
-assumed equal: they are the common boundary value at `0`. -/
+/-- *A finite measure on $`\mathbb{R}` carried by $`[0, \infty)` is determined by its
+moment-generating function on $`(-\infty, 0)`*, that is, by its Laplace transform at positive
+arguments. The total masses are not assumed equal: they are the common boundary value at $`0`. -/
 theorem Measure.ext_of_mgf_eqOn_Iio {μ ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hμ : ∀ᵐ x ∂μ, 0 ≤ x) (hν : ∀ᵐ x ∂ν, 0 ≤ x)
     (h : EqOn (mgf id μ) (mgf id ν) (Iio 0)) :

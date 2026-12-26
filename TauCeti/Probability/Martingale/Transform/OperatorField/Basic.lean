@@ -11,22 +11,28 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Data.Int.Interval
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Apply
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Martingale transforms with operator-valued coefficients
 
-For a process `f : ℤ → Ω → E` and operator fields `z : Ω → E →L[𝕜] Y` and
-`v : ℤ → Ω → E →L[𝕜] Y`, the transform of `f` started at time `a` is
+For a process $`f : \mathbb{Z} \to \Omega \to E` and operator fields $`z`, sending each
+$`\omega \in \Omega` to a continuous $`\Bbbk`-linear map from $`E` to $`Y`, and $`v`, a map from
+$`\mathbb{Z} \times \Omega` to continuous $`\Bbbk`-linear maps from $`E` to $`Y`, the transform of
+$`f` started at time $`a` is
 
-  `T_n f = z (f a) + ∑_{a < j ≤ n} v j (f j - f (j - 1))`
+  $`T_n f = z(f(a)) + \sum_{a < j \le n} v(j)(f(j) - f(j - 1))`
 
-(`TauCeti.martingaleTransform`). Before time `a` it is `z (f a)`. The coefficient `z` acts on the
-initial value and each `v j` on the `j`-th martingale difference. In applications `z` is measurable
-at time `a`, or at the tail σ-algebra, and `v` is predictable: the orbits `ω ↦ v j ω x` are strongly
-measurable at time `j - 1`. Only the orbits are assumed measurable, never the operator-valued maps
-themselves, and the essential bounds `‖v j ω x‖ ≤ C ‖x‖` may have an exceptional null set
-depending on `x`. Changing the coefficients on such null sets changes the transform of an almost
-everywhere strongly measurable process only on a null set.
+({forward}`TauCeti.martingaleTransform`). Before time $`a` it is $`z(f(a))`. The coefficient $`z`
+acts on the initial value and each $`v(j)` on the $`j`-th martingale difference. In applications
+$`z` is measurable at time $`a`, or at the tail σ-algebra, and $`v` is predictable: the orbits
+$`\omega \mapsto v j \omega x` are strongly measurable at time $`j - 1`. Only the orbits are assumed
+measurable, never the operator-valued maps themselves, and the essential bounds
+$`\|v j \omega x\| \le C \|x\|` may have an exceptional null set depending on $`x`. Changing the
+coefficients on such null sets changes the transform of an almost everywhere strongly measurable
+process only on a null set.
 
 The transform is linear in the process and local: it commutes with indicators of sets. Starting
 earlier while the process is constant, or continuing after it has become constant, leaves it
@@ -34,29 +40,30 @@ unchanged. For fixed coefficients, the starting value and the differences in the
 determine the terminal transform, which is invariant under zero padding.
 
 The adjoint pairing of the transform with a dual-valued martingale is proved in
-`TauCeti.Probability.Martingale.Transform.OperatorField.Adjoint`.
+{module -checked}`TauCeti.Probability.Martingale.Transform.OperatorField.Adjoint`.
 
 ## Main definitions and results
 
-* `TauCeti.martingaleTransform`: the transform started at `a`, evaluated at time `n`.
-* `TauCeti.stronglyMeasurable_martingaleTransform`,
-  `MeasureTheory.AEStronglyMeasurable.martingaleTransform`, `TauCeti.memLp_martingaleTransform`:
-  measurability at time `n`, almost everywhere strong measurability and membership in `Lᵖ`.
-* `TauCeti.martingaleTransform_ae_eq`: coefficients with almost everywhere equal orbits give
-  almost everywhere equal transforms of an almost everywhere strongly measurable process.
-* `TauCeti.martingaleTransform_congr_ae`: almost everywhere equal process levels give almost
-  everywhere equal transforms.
-* `TauCeti.martingaleTransform_eq_of_constant_before`,
-  `TauCeti.martingaleTransform_eq_of_constant_after`: padding by zero differences does not change
-  the transform; `TauCeti.martingaleTransform_ae_eq_of_constant_before` and
-  `TauCeti.martingaleTransform_ae_eq_of_constant_after` are the almost everywhere versions.
-* `TauCeti.martingaleTransform_add_sub_min`: at any time `n ≤ b`, the transform of a process
-  started at `a`, stopped at `b` and shifted by `c` is `z c` plus the weighted differences over
-  `(a, n]`.
+* {forward}`TauCeti.martingaleTransform`: the transform started at $`a`, evaluated at time $`n`.
+* {forward}`TauCeti.stronglyMeasurable_martingaleTransform`,
+  {forward}`MeasureTheory.AEStronglyMeasurable.martingaleTransform`,
+  {forward}`TauCeti.memLp_martingaleTransform`: measurability at time $`n`, almost everywhere strong
+  measurability and membership in $`L^p`.
+* {forward}`TauCeti.martingaleTransform_ae_eq`: coefficients with almost everywhere equal orbits
+  give almost everywhere equal transforms of an almost everywhere strongly measurable process.
+* {forward}`TauCeti.martingaleTransform_congr_ae`: almost everywhere equal process levels give
+  almost everywhere equal transforms.
+* {forward}`TauCeti.martingaleTransform_eq_of_constant_before`,
+  {forward}`TauCeti.martingaleTransform_eq_of_constant_after`: padding by zero differences does not
+  change the transform; {forward}`TauCeti.martingaleTransform_ae_eq_of_constant_before` and
+  {forward}`TauCeti.martingaleTransform_ae_eq_of_constant_after` are the almost everywhere versions.
+* {forward}`TauCeti.martingaleTransform_add_sub_min`: at any time $`n \le b`, the transform of a
+  process started at $`a`, stopped at $`b` and shifted by $`c` is $`z(c)` plus the weighted
+  differences over $`(a, n]`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5.a (martingale transforms with operator-valued coefficients).
 -/
 
@@ -77,9 +84,9 @@ variable {𝕜 : Type*} [NormedField 𝕜]
   {z : Ω → E →L[𝕜] Y} {v : ℤ → Ω → E →L[𝕜] Y} {a b n : ℤ} {f g : ℤ → Ω → E}
 
 variable (z v a) in
-/-- The **martingale transform** of `f` with initial coefficient `z` and difference coefficients
-`v`, started at time `a` and evaluated at time `n`:
-`z (f a) + ∑_{a < j ≤ n} v j (f j - f (j - 1))`. Before time `a` it is `z (f a)`. -/
+/-- The *martingale transform* of {lean}`f` with initial coefficient {lean}`z` and difference
+coefficients {lean}`v`, started at time {lean}`a` and evaluated at time {lean}`n`:
+$`z(f(a)) + \sum_{a < j \le n} v(j)(f(j) - f(j - 1))`. Before time {lean}`a` it is $`z(f(a))`. -/
 def martingaleTransform (f : ℤ → Ω → E) (n : ℤ) (ω : Ω) : Y :=
   z ω (f a ω) + ∑ j ∈ Ioc a n, v j ω (f j ω - f (j - 1) ω)
 
@@ -98,8 +105,8 @@ theorem martingaleTransform_of_le (h : n ≤ a) (f : ℤ → Ω → E) (ω : Ω)
     martingaleTransform z v a f n ω = z ω (f a ω) := by
   simp [martingaleTransform_apply, Ioc_eq_empty_of_le h]
 
-/-- Before its starting time `a` the transform repeats its starting value, so its maximum up to a
-time `b ≥ a` is its maximum over `[a, b]`. -/
+/-- Before its starting time {lean}`a` the transform repeats its starting value, so its maximum up
+to a time $`b \ge a` is its maximum over $`[a, b]`. -/
 theorem iSup_le_eNorm_martingaleTransform_eq_iSup_Icc (hab : a ≤ b) (f : ℤ → Ω → E) :
     (fun ω ↦ ⨆ j ≤ b, ‖martingaleTransform z v a f j ω‖ₑ) =
       fun ω ↦ ⨆ j ∈ Icc a b, ‖martingaleTransform z v a f j ω‖ₑ := by
@@ -115,8 +122,8 @@ theorem iSup_le_eNorm_martingaleTransform_eq_iSup_Icc (hab : a ≤ b) (f : ℤ �
       j (mem_Icc.2 ⟨haj, hj⟩) le_rfl
 
 variable (z v a) in
-/-- From a time `n` at or after the starting time `a`, one more step of the transform adds the
-next coefficient applied to the next difference. -/
+/-- From a time {lean}`n` at or after the starting time {lean}`a`, one more step of the transform
+adds the next coefficient applied to the next difference. -/
 theorem martingaleTransform_add_one (h : a ≤ n) (f : ℤ → Ω → E) (ω : Ω) :
     martingaleTransform z v a f (n + 1) ω =
       martingaleTransform z v a f n ω + v (n + 1) ω (f (n + 1) ω - f n ω) := by
@@ -161,7 +168,7 @@ theorem martingaleTransform_sub (f g : ℤ → Ω → E) (n : ℤ) :
       martingaleTransform z v a f n - martingaleTransform z v a g n := by
   simp [sub_eq_add_neg]
 
-/-- **Locality.** Restricting the process to a set restricts its transform to that set. -/
+/-- *Locality.* Restricting the process to a set restricts its transform to that set. -/
 @[simp]
 theorem martingaleTransform_indicator (s : Set Ω) (f : ℤ → Ω → E) (n : ℤ) :
     martingaleTransform z v a (fun j ↦ s.indicator (f j)) n =
@@ -169,8 +176,8 @@ theorem martingaleTransform_indicator (s : Set Ω) (f : ℤ → Ω → E) (n : �
   ext ω
   by_cases hω : ω ∈ s <;> simp [martingaleTransform_apply, hω]
 
-/-- Restricting the scalars of the coefficients, for instance from `ℂ` to `ℝ`, does not change
-the transform. -/
+/-- Restricting the scalars of the coefficients, for instance from $`\mathbb{C}` to $`\mathbb{R}`,
+does not change the transform. -/
 @[simp]
 theorem martingaleTransform_restrictScalars (𝕜' : Type*) [NormedField 𝕜'] [NormedSpace 𝕜' E]
     [NormedSpace 𝕜' Y] [LinearMap.CompatibleSMul E Y 𝕜' 𝕜] (f : ℤ → Ω → E) (n : ℤ) :
@@ -182,9 +189,10 @@ theorem martingaleTransform_restrictScalars (𝕜' : Type*) [NormedField 𝕜'] 
 end Linear
 
 variable (z v) in
-/-- The transform at a time `n ≤ b` of `g` started at time `a ≤ b`, stopped at time `b` and
-shifted by `c`, namely `k ↦ c + (g (min k b) - g (min k a))`, is the initial coefficient applied
-to `c` plus the weighted differences of `g` over `(a, n]`. -/
+/-- The transform at a time $`n \le b` of {lean}`g` started at time $`a \le b`, stopped at time
+{lean}`b` and shifted by {lean}`c`, namely {lean}`fun k ↦ c + (g (min k b) - g (min k a))`, is the
+initial coefficient applied to {lean}`c` plus the weighted differences of {lean}`g` over $`(a, n]`.
+-/
 theorem martingaleTransform_add_sub_min (c : Ω → E) (hab : a ≤ b) (hnb : n ≤ b) (ω : Ω) :
     martingaleTransform z v a (fun k ↦ c + (g (min k b) - g (min k a))) n ω =
       z ω (c ω) + ∑ j ∈ Ioc a n, v j ω (g j ω - g (j - 1) ω) := by
@@ -203,8 +211,8 @@ private theorem clm_apply_sub_eq_zero_of_constant {ω : Ω} {c d : ℤ} {x : E}
   rw [hf j (mem_Icc.2 ⟨h₁.le, h₂⟩), hf (j - 1) (sub_one_mem_Icc_of_mem_Ioc hj), sub_self,
     map_zero]
 
-/-- **Padding before the start.** If the process is constant on the times from `b` to `a`, the
-transforms started at `b` and at `a` agree. -/
+/-- *Padding before the start.* If the process is constant on the times from {lean}`b` to {lean}`a`,
+the transforms started at {lean}`b` and at {lean}`a` agree. -/
 theorem martingaleTransform_eq_of_constant_before {ω : Ω} (hba : b ≤ a)
     (hf : ∀ j ∈ Icc b a, f j ω = f a ω) :
     martingaleTransform z v b f n ω = martingaleTransform z v a f n ω := by
@@ -215,8 +223,8 @@ theorem martingaleTransform_eq_of_constant_before {ω : Ω} (hba : b ≤ a)
   simp only [mem_Ioc] at hj hja ⊢
   omega
 
-/-- **Padding after the end.** If the process is constant on the times from `b` to `n`, the
-transform at time `n` equals the transform at time `b`. -/
+/-- *Padding after the end.* If the process is constant on the times from {lean}`b` to {lean}`n`,
+the transform at time {lean}`n` equals the transform at time {lean}`b`. -/
 theorem martingaleTransform_eq_of_constant_after {ω : Ω} (hbn : b ≤ n)
     (hf : ∀ j ∈ Icc b n, f j ω = f b ω) :
     martingaleTransform z v a f n ω = martingaleTransform z v a f b ω := by
@@ -227,27 +235,27 @@ theorem martingaleTransform_eq_of_constant_after {ω : Ω} (hbn : b ≤ n)
   simp only [mem_Ioc] at hj hjb ⊢
   omega
 
-/-- **Padding before the start, almost everywhere.** If the process is almost everywhere equal to
-its value at time `a` at each time from `b` to `a`, the transforms started at `b` and at `a` agree
-almost everywhere. -/
+/-- *Padding before the start, almost everywhere.* If the process is almost everywhere equal to its
+value at time {lean}`a` at each time from {lean}`b` to {lean}`a`, the transforms started at
+{lean}`b` and at {lean}`a` agree almost everywhere. -/
 theorem martingaleTransform_ae_eq_of_constant_before (hba : b ≤ a)
     (hf : ∀ j ∈ Icc b a, f j =ᵐ[μ] f a) :
     martingaleTransform z v b f n =ᵐ[μ] martingaleTransform z v a f n := by
   filter_upwards [(Filter.eventually_all_finset _).2 hf] with ω hω
   exact martingaleTransform_eq_of_constant_before hba hω
 
-/-- **Padding after the end, almost everywhere.** If the process is almost everywhere equal to its
-value at time `b` at each time from `b` to `n`, the transform at time `n` equals the transform at
-time `b` almost everywhere. -/
+/-- *Padding after the end, almost everywhere.* If the process is almost everywhere equal to its
+value at time {lean}`b` at each time from {lean}`b` to {lean}`n`, the transform at time {lean}`n`
+equals the transform at time {lean}`b` almost everywhere. -/
 theorem martingaleTransform_ae_eq_of_constant_after (hbn : b ≤ n)
     (hf : ∀ j ∈ Icc b n, f j =ᵐ[μ] f b) :
     martingaleTransform z v a f n =ᵐ[μ] martingaleTransform z v a f b := by
   filter_upwards [(Filter.eventually_all_finset _).2 hf] with ω hω
   exact martingaleTransform_eq_of_constant_after hbn hω
 
-/-- The transform at a time `n` after its start is strongly measurable at time `n` when each level
-of the process in the window is strongly measurable at its own time, the orbits of `z` are strongly
-measurable at the starting time and those of each `v j` at time `j`. -/
+/-- The transform at a time {lean}`n` after its start is strongly measurable at time {lean}`n` when
+each level of the process in the window is strongly measurable at its own time, the orbits of
+{lean}`z` are strongly measurable at the starting time and those of each $`v(j)` at time $`j`. -/
 theorem stronglyMeasurable_martingaleTransform {ℱ : Filtration ℤ m}
     (hf : ∀ j ∈ Icc a n, StronglyMeasurable[ℱ j] (f j)) (han : a ≤ n)
     (hz : ∀ x, StronglyMeasurable[ℱ a] fun ω ↦ z ω x)
@@ -260,7 +268,7 @@ theorem stronglyMeasurable_martingaleTransform {ℱ : Filtration ℤ m}
   exact ((hf j (mem_Icc.2 ⟨h₁.le, h₂⟩)).sub ((hf (j - 1) (sub_one_mem_Icc_of_mem_Ioc hj)).mono
     (ℱ.mono (Order.sub_one_wcovBy j).le))).clm_apply_of_forall (hv j hj) |>.mono (ℱ.mono h₂)
 
-/-- **Changing the process on null sets.** Almost everywhere equal process levels at the start
+/-- *Changing the process on null sets.* Almost everywhere equal process levels at the start
 and throughout the active window give almost everywhere equal transforms with fixed coefficients.
 No measurability assumptions are needed. -/
 theorem martingaleTransform_congr_ae (hfa : f a =ᵐ[μ] g a)
@@ -283,7 +291,7 @@ variable {𝕜 : Type*} [NormedField 𝕜]
   {z z' : Ω → E →L[𝕜] Y} {v v' : ℤ → Ω → E →L[𝕜] Y} {a n : ℤ}
   {f : ℤ → Ω → E}
 
-/-- The transform of a process in `Lᵖ` is in `Lᵖ` when the coefficients have almost everywhere
+/-- The transform of a process in $`L^p` is in $`L^p` when the coefficients have almost everywhere
 strongly measurable orbits with essential bounds, tested on each vector separately. -/
 theorem memLp_martingaleTransform {p : ℝ≥0∞} (hfa : MemLp (f a) p μ)
     (hf : ∀ j ∈ Ioc a n, MemLp (f j) p μ) (hz : ∀ x, AEStronglyMeasurable (fun ω ↦ z ω x) μ)
@@ -298,9 +306,9 @@ theorem memLp_martingaleTransform {p : ℝ≥0∞} (hfa : MemLp (f a) p μ)
   obtain ⟨Cj, hCj⟩ := hvC j hj
   exact ((hf j hj).sub (hf' j hj)).clm_apply_of_forall (hv j hj) hCj
 
-/-- The transform of a process whose levels used up to time `n` are almost everywhere strongly
-measurable is almost everywhere strongly measurable when the coefficients used up to time `n` have
-almost everywhere strongly measurable orbits, with exceptional null sets that may depend on the
+/-- The transform of a process whose levels used up to time {lean}`n` are almost everywhere strongly
+measurable is almost everywhere strongly measurable when the coefficients used up to time {lean}`n`
+have almost everywhere strongly measurable orbits, with exceptional null sets that may depend on the
 vector. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.martingaleTransform
     (hfa : AEStronglyMeasurable (f a) μ)
@@ -313,10 +321,10 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.martingaleTransform
   exact (hfa.clm_apply_of_forall hz).add (Finset.aestronglyMeasurable_fun_sum _ fun j hj ↦
     ((hf j hj).sub (hf' j hj)).clm_apply_of_forall (hv j hj))
 
-/-- **Changing coefficients on null sets.** If the orbits of the initial coefficients and of each
-difference coefficient used up to time `n` agree almost everywhere, with exceptional null sets that
-may depend on the vector, then so do the transforms of a process whose levels used up to time `n`
-are almost everywhere strongly measurable. -/
+/-- *Changing coefficients on null sets.* If the orbits of the initial coefficients and of each
+difference coefficient used up to time {lean}`n` agree almost everywhere, with exceptional null sets
+that may depend on the vector, then so do the transforms of a process whose levels used up to time
+{lean}`n` are almost everywhere strongly measurable. -/
 theorem martingaleTransform_ae_eq (hfa : AEStronglyMeasurable (f a) μ)
     (hf : ∀ j ∈ Ioc a n, AEStronglyMeasurable (f j) μ)
     (hz : ∀ x, (fun ω ↦ z ω x) =ᵐ[μ] fun ω ↦ z' ω x)

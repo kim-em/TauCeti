@@ -9,46 +9,52 @@ public import TauCeti.Probability.Martingale.Transform.Boundedness
 import TauCeti.Probability.Martingale.Transform.OperatorField.IntervalSum
 import TauCeti.Probability.Martingale.Transform.OperatorField.LpExtension
 import TauCeti.Probability.Martingale.Transform.OperatorField.OrderedLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered limits of bounded martingale transforms
 
-Fix a predictable operator field `z`, `v` on a filtration `ℱ` indexed by `ℤ` with σ-finite
-levels, and suppose that the maximal martingale transforms of finite tests satisfy the weak `L¹`
-bound
+Fix a predictable operator field $`z`, $`v` on a filtration $`\mathcal{F}` indexed by $`\mathbb{Z}`
+with σ-finite levels, and suppose that the maximal martingale transforms of finite tests satisfy the
+weak $`L^1` bound
 
-`‖sup_{j ≤ b} ‖z (f a) + ∑_{a < k ≤ j} v k (f k - f (k - 1))‖‖_{1, ∞} ≤ K ‖f b‖_1`
+$`\left\| \sup_{j \le b} \left\| z(f(a)) + \sum_{a < k \le j} v(k) (f(k) - f(k - 1)) \right\| \right\|_{1, \infty} \le K \|f(b)\|_1`
 
-uniformly over the windows `[a, b]`. Let `1 ≤ p < ∞`, let `u ∈ Lᵖ`, and let `f j` be relative
-conditional expectations of `u` with respect to the levels `ℱ j`, with an almost everywhere
-backward limit `c`. Then the truncations
+uniformly over the windows $`[a, b]`. Let $`1 \le p < \infty`, let $`u \in L^p`, and let $`f(j)` be
+relative conditional expectations of $`u` with respect to the levels $`\mathcal{F} j`, with an
+almost everywhere backward limit $`c`. Then the truncations
 
-`z c + ∑_{a < k ≤ b} v k (f k - f (k - 1))`
+$`z c + \sum_{a < k \le b} v k (f k - f (k - 1))`
 
-converge almost everywhere, as `a → -∞` and `b → +∞` independently, to an almost everywhere
-strongly measurable limit. For `1 < p` the limit lies in `Lᵖ` and the truncations converge to it
-in `Lᵖ` as well. At `p = 1` only almost everywhere convergence is asserted.
+converge almost everywhere, as $`a \to -\infty` and $`b \to +\infty` independently, to an almost
+everywhere strongly measurable limit. For $`1 < p` the limit lies in $`L^p` and the truncations
+converge to it in $`L^p` as well. At $`p = 1` only almost everywhere convergence is asserted.
 
-* `TauCeti.ae_exists_tendsto_sum_Ioc_of_eLorentzNorm_iSup_le`: the interval sums alone converge
-  almost everywhere.
-* `TauCeti.memLp_and_tendsto_eLpNorm_add_sum_Ioc_sub_of_eLpNorm_martingaleTransform_le`: for
-  `1 < p`, if the transforms of finite tests are bounded in `Lᵖ` relative to the terminal norm,
-  every almost everywhere limit of the truncations lies in `Lᵖ`, and the truncations converge to it
-  in `Lᵖ`.
-* `TauCeti.exists_tendsto_add_sum_Ioc_of_eLorentzNorm_iSup_le`: the truncations, including the
-  transformed backward value, converge almost everywhere to an almost everywhere strongly
-  measurable function, and for `1 < p` also in `Lᵖ`.
+* {forward}`TauCeti.ae_exists_tendsto_sum_Ioc_of_eLorentzNorm_iSup_le`: the interval sums alone
+  converge almost everywhere.
+* {forward}`TauCeti.memLp_and_tendsto_eLpNorm_add_sum_Ioc_sub_of_eLpNorm_martingaleTransform_le`:
+  for $`1 < p`, if the transforms of finite tests are bounded in $`L^p` relative to the terminal
+  norm, every almost everywhere limit of the truncations lies in $`L^p`, and the truncations
+  converge to it in $`L^p`.
+* {forward}`TauCeti.exists_tendsto_add_sum_Ioc_of_eLorentzNorm_iSup_le`: the truncations, including
+  the transformed backward value, converge almost everywhere to an almost everywhere strongly
+  measurable function, and for $`1 < p` also in $`L^p`.
 
-The interval-sum results of `TauCeti.Probability.Martingale.Transform.OperatorField.IntervalSum`
-need weak bounds for the interval sums of finite tests at the exponent `p`, and for `p = 1` also
-at some exponent above `1`. On a test vanishing up to time `a` the interval sums are the transform
-truncations. At `p = 1` the hypothesis is the required bound; for `p > 1` the equivalence
-`TauCeti.transform_boundedness_finite_tests_iff` turns it into a strong, hence weak, maximal bound.
+The interval-sum results of
+{module}`TauCeti.Probability.Martingale.Transform.OperatorField.IntervalSum` need weak bounds for
+the interval sums of finite tests at the exponent $`p`, and for $`p = 1` also at some exponent above
+$`1`. On a test vanishing up to time $`a` the interval sums are the transform truncations. At
+$`p = 1` the hypothesis is the required bound; for $`p > 1` the equivalence
+{name}`TauCeti.transform_boundedness_finite_tests_iff` turns it into a strong, hence weak, maximal
+bound.
 
-For `1 < p` the strong maximal bound also bounds the transforms of finite tests in `Lᵖ`, so the
-transform extends to a bounded operator `T` on `Lᵖ` whose value at `u` is the `Lᵖ` limit of the
-truncations (`TauCeti.exists_Lp_extension_martingaleTransform`). A subsequence of the truncations
-converges almost everywhere to `T u`, which therefore agrees with the almost everywhere limit.
+For $`1 < p` the strong maximal bound also bounds the transforms of finite tests in $`L^p`, so the
+transform extends to a bounded operator $`T` on $`L^p` whose value at $`u` is the $`L^p` limit of
+the truncations ({name}`TauCeti.exists_Lp_extension_martingaleTransform`). A subsequence of the
+truncations converges almost everywhere to $`T(u)`, which therefore agrees with the almost
+everywhere limit.
 
 ## References
 
@@ -69,8 +75,8 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {ℱ : Filtration ℤ m} [SigmaFiniteFiltration μ ℱ]
   {z : Ω → E →L[ℝ] Y} {v : ℤ → Ω → E →L[ℝ] Y} {K : ℝ≥0}
 
-/-- A maximal weak `L¹` bound for the transforms of finite tests gives, for every `1 < p < ∞`,
-a strong maximal `Lᵖ` bound for them relative to the terminal `Lᵖ` norm. -/
+/-- A maximal weak $`L^1` bound for the transforms of finite tests gives, for every
+$`1 < p < \infty`, a strong maximal $`L^p` bound for them relative to the terminal $`L^p` norm. -/
 private theorem exists_eLpNorm_iSup_le_of_eLorentzNorm_iSup_le
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
     (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x)
@@ -90,9 +96,9 @@ private theorem exists_eLpNorm_iSup_le_of_eLorentzNorm_iSup_le
   rw [ENNReal.ofReal_toReal hp'] at hL
   exact ⟨L, hL⟩
 
-/-- A maximal weak `L¹` bound for the transforms of finite tests gives, for every `1 ≤ p < ∞`,
-a weak `Lᵖ` bound for the maximal interval sums of finite tests vanishing up to their starting
-time. -/
+/-- A maximal weak $`L^1` bound for the transforms of finite tests gives, for every
+$`1 \le p < \infty`, a weak $`L^p` bound for the maximal interval sums of finite tests vanishing up
+to their starting time. -/
 private theorem exists_eLorentzNorm_iSup_sum_Ioc_le
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
     (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x)
@@ -132,12 +138,13 @@ private theorem exists_eLorentzNorm_iSup_sum_Ioc_le
   rw [htrunc hga, hwindow]
   exact eLorentzNorm_top_le_eLpNorm.trans (hL hab hg (hconst hga) hgb hgp)
 
-/-- **Almost everywhere convergence of the interval sums of a bounded transform.** Suppose the
-maximal transforms of finite tests satisfy a weak `L¹` bound relative to the terminal `L¹` norm,
-uniformly over the windows, and the coefficients are predictable. Let `1 ≤ p < ∞` and let `f` be a
-family of relative conditional expectations of `u ∈ Lᵖ` with respect to the levels `ℱ j`. Then the
-interval sums `∑_{a < k ≤ b} v k (f k - f (k - 1))` converge almost everywhere as `a → -∞` and
-`b → +∞` independently. No measurability of `f` is assumed. -/
+/-- *Almost everywhere convergence of the interval sums of a bounded transform.* Suppose the maximal
+transforms of finite tests satisfy a weak $`L^1` bound relative to the terminal $`L^1` norm,
+uniformly over the windows, and the coefficients are predictable. Let $`1 \le p < \infty` and let
+{lean}`f` be a family of relative conditional expectations of $`u \in L^p` with respect to the
+levels $`\mathcal{F} j`. Then the interval sums $`\sum_{a < k \le b} v k (f k - f (k - 1))` converge
+almost everywhere as $`a \to -\infty` and $`b \to +\infty` independently. No measurability of
+{lean}`f` is assumed. -/
 theorem ae_exists_tendsto_sum_Ioc_of_eLorentzNorm_iSup_le [CompleteSpace Y]
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
     (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x)
@@ -158,12 +165,13 @@ theorem ae_exists_tendsto_sum_Ioc_of_eLorentzNorm_iSup_le [CompleteSpace Y]
   · obtain ⟨L, hL⟩ := exists_eLorentzNorm_iSup_sum_Ioc_le hz hv hK hp hp'
     exact ae_exists_tendsto_sum_Ioc_of_isRelativeCondExp hp1 hp' hL hu hfu
 
-/-- **`Lᵖ` convergence of the ordered limits of a bounded transform.** Let `1 < p < ∞` and
-suppose the transforms of finite tests satisfy an `Lᵖ` bound relative to the terminal `Lᵖ` norm,
-uniformly over the windows. Let `f` be a family of relative conditional expectations of `u ∈ Lᵖ`
-with respect to the levels `ℱ j`, with almost everywhere backward limit `c`. If the truncations
-`z c + ∑_{a < k ≤ b} v k (f k - f (k - 1))` converge almost everywhere to `g`, as `a → -∞` and
-`b → +∞` independently, then `g ∈ Lᵖ` and the truncations converge to `g` in `Lᵖ`. -/
+/-- *$`L^p` convergence of the ordered limits of a bounded transform.* Let $`1 < p < \infty` and
+suppose the transforms of finite tests satisfy an $`L^p` bound relative to the terminal $`L^p` norm,
+uniformly over the windows. Let {lean}`f` be a family of relative conditional expectations of
+$`u \in L^p` with respect to the levels $`\mathcal{F} j`, with almost everywhere backward limit
+{lean}`c`. If the truncations $`z c + \sum_{a < k \le b} v k (f k - f (k - 1))` converge almost
+everywhere to {lean}`g`, as $`a \to -\infty` and $`b \to +\infty` independently, then $`g \in L^p`
+and the truncations converge to {lean}`g` in $`L^p`. -/
 theorem memLp_and_tendsto_eLpNorm_add_sum_Ioc_sub_of_eLpNorm_martingaleTransform_le
     [CompleteSpace Y] {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞)
     (hK : ∀ ⦃a b : ℤ⦄, a ≤ b → ∀ ⦃f : ℤ → Ω → E⦄, MartingaleOnCover f ℱ μ →
@@ -191,13 +199,14 @@ theorem memLp_and_tendsto_eLpNorm_add_sum_Ioc_sub_of_eLpNorm_martingaleTransform
   filter_upwards [hgT] with ω hω
   rw [hω]
 
-/-- **Ordered limits of a bounded transform.** Suppose the maximal transforms of finite tests
-satisfy a weak `L¹` bound relative to the terminal `L¹` norm, uniformly over the windows, and the
-coefficients are predictable. Let `1 ≤ p < ∞` and let `f` be a family of relative conditional
-expectations of `u ∈ Lᵖ` with respect to the levels `ℱ j`, with almost everywhere backward limit
-`c`. Then the truncations `z c + ∑_{a < k ≤ b} v k (f k - f (k - 1))` converge almost everywhere,
-as `a → -∞` and `b → +∞` independently, to an almost everywhere strongly measurable function `g`.
-For `1 < p` the limit `g` lies in `Lᵖ` and the truncations also converge to it in `Lᵖ`. -/
+/-- *Ordered limits of a bounded transform.* Suppose the maximal transforms of finite tests satisfy
+a weak $`L^1` bound relative to the terminal $`L^1` norm, uniformly over the windows, and the
+coefficients are predictable. Let $`1 \le p < \infty` and let {lean}`f` be a family of relative
+conditional expectations of $`u \in L^p` with respect to the levels $`\mathcal{F} j`, with almost
+everywhere backward limit {lean}`c`. Then the truncations
+$`z c + \sum_{a < k \le b} v k (f k - f (k - 1))` converge almost everywhere, as $`a \to -\infty`
+and $`b \to +\infty` independently, to an almost everywhere strongly measurable function $`g`. For
+$`1 < p` the limit $`g` lies in $`L^p` and the truncations also converge to it in $`L^p`. -/
 theorem exists_tendsto_add_sum_Ioc_of_eLorentzNorm_iSup_le [CompleteSpace Y]
     (hz : ∀ x, StronglyMeasurable[⨅ j, ℱ j] fun ω ↦ z ω x)
     (hv : ∀ j x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ v j ω x)

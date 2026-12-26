@@ -7,40 +7,47 @@ module
 
 public import TauCeti.Probability.LittlewoodOfford.LevelSet
 public import TauCeti.Probability.LittlewoodOfford.ProgressionLevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The forward Littlewood–Offord theorem
 
-Let `x` be a complex random variable whose law `ν` has `κ`-controlled second moment, let
-`0 ≤ μ ≤ 2`, and let `v : ι → ℂ` be weights, the weight `vᵢ` being repeated once for every element
-of a finite type `η i`. For natural numbers `Nᵢ` with `Nᵢ² ≤ μ #(η i)`, consider the symmetric
-progression `Q = Q(v, N) = {∑ᵢ nᵢ vᵢ : |nᵢ| ≤ Nᵢ}` and its dispersion
-`D(Q) = #Q / #(Q ∩ B(0, 1))`. Tao and Vu's forward Littlewood–Offord theorem (Theorem 6.6) says
-that the concentration probability of the repeated weights is at most `C D(Q)^{-1 + ε}`, with `C`
-depending only on `ε`, the rank `r = #ι` and `κ`. In Tao and Vu's notation, `#(η i) = Lᵢ²` and
-`Nᵢ = ⌊√μ Lᵢ⌋`, so that `Q = GAP(v, √μ L)`.
+Let $`x` be a complex random variable whose law $`\nu` has $`\kappa`-controlled second moment, let
+$`0 \le \mu \le 2`, and let $`v : \iota \to \mathbb{C}` be weights, the weight $`v_i` being repeated
+once for every element of a finite type $`\eta i`. For natural numbers $`N_i` with
+$`N_i^2 \le \mu \, \#(\eta\, i)`, consider the symmetric progression
+$`Q = Q(v, N) = \{\sum_i n_i v_i : |n_i| \le N_i\}` and its dispersion
+$`D(Q) = \#Q / \#(Q \cap B(0, 1))`. Tao and Vu's forward Littlewood–Offord theorem (Theorem 6.6)
+says that the concentration probability of the repeated weights is at most
+$`C D(Q)^{-1 + \varepsilon}`, with $`C` depending only on $`\varepsilon`, the rank $`r = \#\iota`
+and $`\kappa`. In Tao and Vu's notation, $`\#(\eta\, i) = L_i^2` and
+$`N_i = \lfloor\sqrt{\mu} L_i\rfloor`, so that $`Q = \operatorname{GAP}(v, \sqrt{\mu} L)`.
 
 The proof follows Tao and Vu. The concentration probability is at most
-`(2 e^π / π) (m + π e^{-4 K²})`, where `m` is the largest volume of the part of a closed unit disc
-on which `μ #(η i) ‖ξ vᵢ‖ₓ² ≤ K²` for every `i`
-(`TauCeti.Probability.ofReal_concentrationProb_comp_sigmaFst_le_mul_iSup_volume_add`). On that
-set `Nᵢ ‖ξ vᵢ‖ₓ ≤ K`, so the level-set estimate
-`TauCeti.Probability.HasControlledSecondMoment.measureReal_pow_mul_card_pow_le_of_mul_xNorm_le`
-bounds `m`. Choosing `a ≥ 3 / ε` and `K` a large multiple of `D(Q)^{1 / e}` with
-`e = 3 r a + 2 r + 1` makes `m ≪ D(Q)^{-1 + 3 / (a + 2)}` and `e^{-4 K²} ≤ D(Q)⁻¹`.
+$`(2 e^{\pi} / \pi) (m + \pi e^{-4 K^2})`, where $`m` is the largest volume of the part of a closed
+unit disc on which $`\mu \, \#(\eta\, i) \, \|\xi v_i\|_x^2 \le K^2` for every $`i`
+({name}`TauCeti.Probability.ofReal_concentrationProb_comp_sigmaFst_le_mul_iSup_volume_add`). On that
+set $`N_i \|\xi v_i\|_x \le K`, so the level-set estimate
+{name}`TauCeti.Probability.HasControlledSecondMoment.measureReal_pow_mul_card_pow_le_of_mul_xNorm_le`
+bounds $`m`. Choosing $`a \ge 3 / \varepsilon` and $`K` a large multiple of $`D(Q)^{1 / e}` with
+$`e = 3 r a + 2 r + 1` makes $`m \ll D(Q)^{-1 + 3 / (a + 2)}` and $`e^{-4 K^2} \le D(Q)^{-1}`.
 
 ## Main results
 
-* `TauCeti.Probability.HasControlledSecondMoment.concentrationProb_comp_sigmaFst_le`: the
-  explicit form. If `K`, `k` and `a` satisfy the hypotheses of the level-set estimate and
-  `X ≥ 0` has `(3 k)^{r a} (4 π)^{a + 2} 324² K^{2 r + 1} #(Q ∩ B(0, 1))^a ≤ X^{a + 2} #Q^a`,
-  then the concentration probability is at most `(2 e^π / π) (X + π e^{-4 K²})`.
-* `TauCeti.Probability.exists_concentrationProb_comp_sigmaFst_le_mul_rpow`: the forward
-  Littlewood–Offord theorem, `P_μ(v ∘ Sigma.fst) ≤ C D(Q)^{ε - 1}`.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.concentrationProb_comp_sigmaFst_le`: the
+  explicit form. If $`K`, $`k` and $`a` satisfy the hypotheses of the level-set estimate and
+  $`X \ge 0` has
+  $`(3 k)^{r a} (4 \pi)^{a + 2} 324^2 K^{2 r + 1} \#(Q \cap B(0, 1))^a \le X^{a + 2} \#Q^a`, then
+  the concentration probability is at most $`(2 e^{\pi} / \pi) (X + \pi e^{-4 K^2})`.
+* {forward}`TauCeti.Probability.exists_concentrationProb_comp_sigmaFst_le_mul_rpow`: the forward
+  Littlewood–Offord theorem, $`P_\mu(v \circ \operatorname{fst}) \le C D(Q)^{\varepsilon - 1}`, with
+  {name}`Sigma.fst`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, §6 (Theorem 6.6 and its proof assuming Lemma 6.7), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -53,12 +60,14 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ν : Measure ℂ} {κ : ℝ}
 
-/-- **Forward Littlewood–Offord bound, explicit form** (Tao–Vu, proof of Theorem 6.6). Let `ν`
-be a probability law with `κ`-controlled second moment, `μ ≤ 2`, and let the weight `vᵢ` be
-repeated once for every element of `η i`. Let `Q = Q(v, N)` with `Nᵢ² ≤ μ #(η i)`. If `K ≥ 2 κ`,
-`K ≥ M^{a + 2}` with `M = 10⁴ · 2^{2 (r + 5)²}`, `k ≥ 4 κ² K³ r` and `X ≥ 0` satisfies
-`(3 k)^{r a} (4 π)^{a + 2} 324² K^{2 r + 1} #(Q ∩ B(0, 1))^a ≤ X^{a + 2} #Q^a`, then
-`P_μ(v ∘ Sigma.fst) ≤ (2 e^π / π) (X + π e^{-4 K²})`. -/
+/-- *Forward Littlewood–Offord bound, explicit form* (Tao–Vu, proof of Theorem 6.6). Let {lean}`ν`
+be a probability law with {lean}`κ`-controlled second moment, $`\mu \le 2`, and let the weight
+$`v_i` be repeated once for every element of $`\eta i`. Let $`Q = Q(v, N)` with
+$`N_i^2 \le \mu \, \#(\eta\, i)`. If $`K \ge 2 \kappa`, $`K \ge M^{a + 2}` with
+$`M = 10^4 \cdot 2^{2 (r + 5)^2}`, $`k \ge 4 \kappa^2 K^3 r` and $`X \ge 0` satisfies
+$`(3 k)^{r a} (4 \pi)^{a + 2} 324^2 K^{2 r + 1} \#(Q \cap B(0, 1))^a \le X^{a + 2} \#Q^a`, then
+$`P_\mu(v \circ \operatorname{fst}) \le (2 e^{\pi} / \pi) (X + \pi e^{-4 K^2})`, with
+{name}`Sigma.fst`. -/
 theorem HasControlledSecondMoment.concentrationProb_comp_sigmaFst_le
     (h : HasControlledSecondMoment ν κ) [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2)
     {η : ι → Type*} [∀ i, Fintype (η i)] (v : ι → ℂ) {N : ι → ℕ}
@@ -99,9 +108,9 @@ theorem HasControlledSecondMoment.concentrationProb_comp_sigmaFst_le
   gcongr
   exact iSup_le hvol
 
-/-- The error term in the proof of the forward Littlewood–Offord theorem. If `D ≥ 1`, `e ≥ 1`,
-`K₁ ≥ e` and `ε ≥ 0`, then `K = K₁ D^{1 / e}` has `e^{-4 K²} ≤ D^{ε - 1}`, since
-`log D ≤ (e / 2) D^{2 / e} ≤ 4 K²`. -/
+/-- The error term in the proof of the forward Littlewood–Offord theorem. If $`D \ge 1`, $`e \ge 1`,
+$`K_1 \ge e` and $`\varepsilon \ge 0`, then $`K = K_1 D^{1 / e}` has
+$`e^{-4 K^2} \le D^{\varepsilon - 1}`, since $`\log D \le (e / 2) D^{2 / e} \le 4 K^2`. -/
 private theorem exp_neg_four_mul_sq_le_rpow {D K₁ ε : ℝ} {e : ℕ} (hD : 1 ≤ D) (he : 1 ≤ (e : ℝ))
     (hK₁ : (e : ℝ) ≤ K₁) (hε : 0 ≤ ε) :
     rexp (-(4 * (K₁ * D ^ (e : ℝ)⁻¹) ^ 2)) ≤ D ^ (ε - 1) := by
@@ -121,12 +130,12 @@ private theorem exp_neg_four_mul_sq_le_rpow {D K₁ ε : ℝ} {e : ℕ} (hD : 1 
     _ = D ^ (-1 : ℝ) := by rw [Real.exp_neg, Real.exp_log hD0, Real.rpow_neg_one]
     _ ≤ D ^ (ε - 1) := Real.rpow_le_rpow_of_exponent_le hD (by linarith)
 
-/-- The choice of parameters in the proof of the forward Littlewood–Offord theorem. For `ε > 0`
-there are `a` and `C ≥ 0` such that every `D ≥ 1` admits `K` and `k` satisfying the hypotheses of
-the level-set estimate, with
-`(3 k)^{r a} (4 π)^{a + 2} 324² K^{2 r + 1} ≤ (C D^{ε - 1})^{a + 2} D^a` and
-`e^{-4 K²} ≤ D^{ε - 1}`. Here `a = ⌈3 / ε⌉` and `K = K₁ D^{1 / e}` with
-`e = 3 r a + 2 r + 1` and `K₁ = max (2 κ) (M^{a + 2}) + e`. -/
+/-- The choice of parameters in the proof of the forward Littlewood–Offord theorem. For
+$`\varepsilon > 0` there are $`a` and $`C \ge 0` such that every $`D \ge 1` admits $`K` and $`k`
+satisfying the hypotheses of the level-set estimate, with
+$`(3 k)^{r a} (4 \pi)^{a + 2} 324^2 K^{2 r + 1} \le (C D^{\varepsilon - 1})^{a + 2} D^a` and
+$`e^{-4 K^2} \le D^{\varepsilon - 1}`. Here $`a = \lceil3 / \varepsilon\rceil` and
+$`K = K_1 D^{1 / e}` with $`e = 3 r a + 2 r + 1` and $`K_1 = \max (2 \kappa) (M^{a + 2}) + e`. -/
 private theorem exists_forall_one_le_exists_params (r : ℕ) (κ : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (a : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ D : ℝ, 1 ≤ D → ∃ (K : ℝ) (k : ℕ), 2 * κ ≤ K ∧
       ((10 : ℝ) ^ 4 * 2 ^ (2 * (r + 5) ^ 2)) ^ (a + 2) ≤ K ∧ 4 * κ ^ 2 * K ^ 3 * r ≤ k ∧
@@ -175,13 +184,14 @@ private theorem exists_forall_one_le_exists_params (r : ℕ) (κ : ℝ) {ε : �
         ring
   · exact exp_neg_four_mul_sq_le_rpow hD he1 hK₁e hε.le
 
-/-- **Forward Littlewood–Offord theorem** (Tao–Vu, Theorem 6.6). For every rank `r`, every
-`κ` and every `ε > 0` there is a constant `C` with the following property. Let `ν` be a
-probability law with `κ`-controlled second moment, let `μ ≤ 2`, let `v : ι → ℂ` be weights indexed
-by a type with `#ι = r`, and repeat the weight `vᵢ` once for every element of a finite type
-`η i`. If `Nᵢ² ≤ μ #(η i)` for every `i`, then the concentration probability is bounded by the
-dispersion `D(Q) = #Q / #(Q ∩ B(0, 1))` of `Q = Q(v, N)`:
-`P_μ(v ∘ Sigma.fst) ≤ C D(Q)^{ε - 1}`. -/
+/-- *Forward Littlewood–Offord theorem* (Tao–Vu, Theorem 6.6). For every rank {lean}`r`, every
+{lean}`κ` and every $`\varepsilon > 0` there is a constant $`C` with the following property. Let
+$`\nu` be a probability law with {lean}`κ`-controlled second moment, let $`\mu \le 2`, let
+$`v : \iota \to \mathbb{C}` be weights indexed by a type with {forward_lean}`#ι = r`, and repeat the
+weight $`v_i` once for every element of a finite type $`\eta i`. If $`N_i^2 \le \mu \, \#(\eta\, i)`
+for every $`i`, then the concentration probability is bounded by the dispersion
+$`D(Q) = \#Q / \#(Q \cap B(0, 1))` of $`Q = Q(v, N)`:
+$`P_\mu(v \circ \operatorname{fst}) \le C D(Q)^{\varepsilon - 1}`, with {name}`Sigma.fst`. -/
 theorem exists_concentrationProb_comp_sigmaFst_le_mul_rpow (r : ℕ) (κ : ℝ) {ε : ℝ}
     (hε : 0 < ε) : ∃ C, ∀ {ι : Type*} [Fintype ι] [DecidableEq ι], Fintype.card ι = r →
       ∀ {ν : Measure ℂ} [IsProbabilityMeasure ν], HasControlledSecondMoment ν κ →

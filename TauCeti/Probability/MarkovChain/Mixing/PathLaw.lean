@@ -9,30 +9,34 @@ public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.MarkovChain.Mixing
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.MeasureTheory.Measure.TotalVariation.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance to stationarity of path laws
 
 Two Markov chains with the same kernel are as far apart in total variation as their initial laws:
 the path law is the image of the initial law under a Markov kernel, and the initial law is the
-image of the path law under the coordinate at time `0`.
+image of the path law under the coordinate at time $`0`.
 
-The path of a chain after time `r` is a chain started from the time-`r` law. So, after a burn-in of
-`r` steps from a state `x`, the probability that the future path lies in a measurable set of paths
-is within the distance to stationarity `d(r) = Kernel.tvToStationary κ π r` of its probability for
-the chain started from a probability measure `π`. No finiteness of the state space is needed.
+The path of a chain after time $`r` is a chain started from the time-$`r` law. So, after a burn-in
+of $`r` steps from a state $`x`, the probability that the future path lies in a measurable set of
+paths is within the distance to stationarity $`d(r) = \operatorname{tvToStationary}(\kappa, \pi, r)`
+of its probability for the chain started from a probability measure $`\pi`. No finiteness of the
+state space is needed.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.tvDist_markovChainLaw`: the total variation distance between the path
-  laws of two chains with the same kernel is that of their initial laws.
-* `ProbabilityTheory.Kernel.abs_measureReal_preimage_shift_iterate_sub_le_tvToStationary`: after
-  a burn-in of `r` steps, path probabilities are within `d(r)` of those of the chain started from
-  `π`.
+* {forward}`ProbabilityTheory.Kernel.tvDist_markovChainLaw`: the total variation distance between
+  the path laws of two chains with the same kernel is that of their initial laws.
+* {forward}`ProbabilityTheory.Kernel.abs_measureReal_preimage_shift_iterate_sub_le_tvToStationary`:
+  after a burn-in of $`r` steps, path probabilities are within $`d(r)` of those of the chain started
+  from $`\pi`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, proof of Theorem 12.21.
 -/
 
@@ -51,7 +55,7 @@ variable {α : Type*} [MeasurableSpace α] (κ : Kernel α α) [IsMarkovKernel �
 /-- The total variation distance between the path laws of two chains with the same kernel is the
 total variation distance between their initial laws: the path law is the image of the initial law
 under a Markov kernel, and the initial law is the image of the path law under the coordinate at
-time `0`. -/
+time $`0`. -/
 theorem tvDist_markovChainLaw (μ ν : Measure α) :
     tvDist (markovChainLaw μ κ) (markovChainLaw ν κ) = tvDist μ ν := by
   refine le_antisymm ?_ ?_
@@ -65,9 +69,11 @@ theorem tvDist_markovChainLaw (μ ν : Measure α) :
 
 variable {κ} {π : Measure α} [IsProbabilityMeasure π]
 
-/-- **Burn-in.** After `r` steps from a state `x`, the probability that the future path lies in a
-measurable set `B` of paths differs from the probability of `B` for the chain started from `π` by
-at most the distance to stationarity `d(r) = Kernel.tvToStationary κ π r`. -/
+/-- *Burn-in.* After {lean}`r` steps from a state {lean}`x`, the probability that the future path
+lies in a measurable set {lean}`B` of paths differs from the probability of {lean}`B` for the chain
+started from {lean}`π` by at most the distance to stationarity $`d(r)` =
+{name}`ProbabilityTheory.Kernel.tvToStationary` of $`\kappa`, $`\pi` and $`r`.
+-/
 theorem abs_measureReal_preimage_shift_iterate_sub_le_tvToStationary {B : Set (ℕ → α)}
     (hB : MeasurableSet B) (x : α) (r : ℕ) :
     |(markovChainLaw (Measure.dirac x) κ).real ((shift α)^[r] ⁻¹' B) -

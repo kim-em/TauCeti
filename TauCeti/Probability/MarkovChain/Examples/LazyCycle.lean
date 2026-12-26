@@ -13,50 +13,59 @@ public import TauCeti.Probability.MarkovChain.Coupling.Coalescing
 public import TauCeti.Probability.MarkovChain.Coupling.Mixing
 public import TauCeti.Probability.MarkovChain.Mixing
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lazy walk on the cycle
 
-For `n ≥ 1` and `p` in the unit interval, `cycleWalk n p` is the lazy walk on `ZMod n`: from `x`
-it stays put with probability `1/2`, steps to `x + 1` with probability `p/2` and to `x - 1` with
-probability `(1 - p)/2`. It is the lazy version `ProbabilityTheory.Kernel.lazyKernel` of the
-nearest-neighbour walk `cycleStep n p`, which steps to `x + 1` with probability `p` and to `x - 1`
-with probability `1 - p`. Every row is a probability measure and the uniform law is stationary,
-whatever `p` is. Once `n ≥ 3`, the walk is reversible for the uniform law only when `p = 1/2`.
+For $`n \ge 1` and $`p` in the unit interval, {forward}`TauCeti.Probability.cycleWalk` applied to
+$`n` and $`p` is the lazy walk on {forward_lean}`ZMod n`: from $`x` it stays put with probability
+$`1/2`, steps to $`x + 1` with probability $`p/2` and to $`x - 1` with probability $`(1 - p)/2`. It
+is the lazy version {name}`ProbabilityTheory.Kernel.lazyKernel` of the nearest-neighbour walk
+{forward}`TauCeti.Probability.cycleStep` applied to $`n` and $`p`, which steps to $`x + 1` with
+probability $`p` and to $`x - 1` with probability $`1 - p`. Every row is a probability measure and
+the uniform law is stationary, whatever $`p` is. Once $`n \ge 3`, the walk is reversible for the
+uniform law only when $`p = 1/2`.
 
-The main result is the coupling bound `4 t d(t) ≤ n²` on the distance `d(t)` to the uniform law,
-for every `t`, and its consequence `t_mix(1/4) ≤ n²`. The coupling `cycleWalkCoupling n p` moves
-one of the two walkers, chosen by a fair coin, by a step of the walk, until they meet, after
-which they move together. Under it the clockwise distance `y - x` performs a simple symmetric
-walk until it is absorbed at `0`, so the potential `d (n - d)` of the distance `d = (y - x).val`
-decreases by exactly `1` in expectation at every step before the walkers meet. Summing over the
-first `t` steps, `t` times the probability that the walkers have not met by time `t` is at most
-the initial potential, which is at most `n² / 4`.
+The main result is the coupling bound $`4 t d(t) \le n^2` on the distance $`d(t)` to the uniform
+law, for every $`t`, and its consequence $`t_{\operatorname{mix}}(1/4) \le n^2`. The coupling
+{forward}`TauCeti.Probability.cycleWalkCoupling` applied to $`n` and $`p` moves one of the two
+walkers, chosen by a fair coin, by a step of the walk, until they meet, after which they move
+together. Under it the clockwise distance $`y - x` performs a simple symmetric walk until it is
+absorbed at $`0`, so the potential $`d(n - d)` of the distance $`d`, the representative in
+$`\{0, \dots, n - 1\}` of $`y - x` decreases by exactly $`1` in expectation at every step before the
+walkers meet. Summing over the first $`t` steps, $`t` times the probability that the walkers have
+not met by time $`t` is at most the initial potential, which is at most $`n^2 / 4`.
 
 ## Main declarations
 
-* `TauCeti.Probability.cycleStep`: the nearest-neighbour walk on `ZMod n` with drift parameter `p`.
-* `TauCeti.Probability.cycleWalk`: its lazy version, the lazy walk on `ZMod n`.
-* `TauCeti.Probability.cycleWalk_eq_lazyKernel`: `cycleWalk n p` is the lazy version of
-  `cycleStep n p`.
-* `TauCeti.Probability.cycleWalk_apply_singleton`: the transition probabilities.
-* `TauCeti.Probability.cycleWalk_invariant_uniformOn`: the uniform law is stationary.
-* `TauCeti.Probability.cycleWalk_isReversible_uniformOn_iff`: for `n ≥ 3`, the walk is reversible
-  for the uniform law exactly when `p = 1/2`.
-* `TauCeti.Probability.cycleWalkCoupling`: the coupling that moves one walker chosen by a fair
-  coin, until the walkers meet.
-* `TauCeti.Probability.isMarkovCoupling_cycleWalkCoupling`: it is a Markovian coupling.
-* `TauCeti.Probability.natCast_mul_measureReal_pow_cycleWalkCoupling_le`: from `(x, y)`, `t`
-  times the probability that the walkers differ at time `t` is at most `d (n - d)`, where
-  `d = (y - x).val`.
-* `TauCeti.Probability.tvToStationary_cycleWalk_le`: `4 t d(t) ≤ n²`.
-* `TauCeti.Probability.mixingTime_cycleWalk_le`: `t_mix(1/4) ≤ n²`.
-* `TauCeti.Probability.tvToStationary_cycleWalk_eq_zero_of_le_two`: for `n ≤ 2`, `d(t) = 0` for
-  every `t ≥ 1`.
+* {forward}`TauCeti.Probability.cycleStep`: the nearest-neighbour walk on {forward_lean}`ZMod n`
+  with drift parameter $`p`.
+* {forward}`TauCeti.Probability.cycleWalk`: its lazy version, the lazy walk on
+  {forward_lean}`ZMod n`.
+* {forward}`TauCeti.Probability.cycleWalk_eq_lazyKernel`: {forward}`TauCeti.Probability.cycleWalk`
+  applied to $`n` and $`p` is the lazy version of {forward}`TauCeti.Probability.cycleStep` applied
+  to $`n` and $`p`.
+* {forward}`TauCeti.Probability.cycleWalk_apply_singleton`: the transition probabilities.
+* {forward}`TauCeti.Probability.cycleWalk_invariant_uniformOn`: the uniform law is stationary.
+* {forward}`TauCeti.Probability.cycleWalk_isReversible_uniformOn_iff`: for $`n \ge 3`, the walk is
+  reversible for the uniform law exactly when $`p = 1/2`.
+* {forward}`TauCeti.Probability.cycleWalkCoupling`: the coupling that moves one walker chosen by a
+  fair coin, until the walkers meet.
+* {forward}`TauCeti.Probability.isMarkovCoupling_cycleWalkCoupling`: it is a Markovian coupling.
+* {forward}`TauCeti.Probability.natCast_mul_measureReal_pow_cycleWalkCoupling_le`: from $`(x, y)`,
+  $`t` times the probability that the walkers differ at time $`t` is at most $`d(n - d)`, where
+  $`d`, the representative in $`\{0, \dots, n - 1\}` of $`y - x`.
+* {forward}`TauCeti.Probability.tvToStationary_cycleWalk_le`: $`4 t d(t) \le n^2`.
+* {forward}`TauCeti.Probability.mixingTime_cycleWalk_le`: $`t_{\operatorname{mix}}(1/4) \le n^2`.
+* {forward}`TauCeti.Probability.tvToStationary_cycleWalk_eq_zero_of_le_two`: for $`n \le 2`,
+  $`d(t) = 0` for every $`t \ge 1`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 5.3.2 and Proposition 2.1.
 -/
 
@@ -71,14 +80,14 @@ namespace TauCeti.Probability
 
 variable (n : ℕ) [NeZero n]
 
-/-- The nearest-neighbour walk on the `n`-cycle `ZMod n`: from `x` it steps to `x + 1` with
-probability `p` and to `x - 1` with probability `1 - p`. -/
+/-- The nearest-neighbour walk on the {lean}`n`-cycle {lean}`ZMod n`: from $`x` it steps to $`x + 1`
+with probability {lean}`p` and to $`x - 1` with probability $`1 - p`. -/
 def cycleStep (p : I) : Kernel (ZMod n) (ZMod n) :=
   Kernel.ofFunOfCountable fun x ↦ bernoulliMeasure (x + 1) (x - 1) p
 
-/-- The lazy walk on the `n`-cycle `ZMod n`: from `x` it stays put with probability `1/2`, steps
-to `x + 1` with probability `p/2` and to `x - 1` with probability `(1 - p)/2`. It is the lazy
-version of the nearest-neighbour walk `cycleStep n p`. -/
+/-- The lazy walk on the {lean}`n`-cycle {lean}`ZMod n`: from $`x` it stays put with probability
+$`1/2`, steps to $`x + 1` with probability $`p/2` and to $`x - 1` with probability $`(1 - p)/2`. It
+is the lazy version of the nearest-neighbour walk {lean}`cycleStep n p`. -/
 def cycleWalk (p : I) : Kernel (ZMod n) (ZMod n) :=
   (cycleStep n p).lazyKernel
 
@@ -111,14 +120,15 @@ instance (p : I) : IsMarkovKernel (cycleWalk n p) :=
   inferInstanceAs (IsMarkovKernel (cycleStep n p).lazyKernel)
 
 /-- The transition probabilities of the lazy walk on the cycle. The three terms are added, so the
-formula also covers `n ≤ 2`, where some of the states `x - 1`, `x` and `x + 1` coincide. -/
+formula also covers $`n \le 2`, where some of the states $`x - 1`, {lean}`x` and $`x + 1` coincide.
+-/
 theorem cycleWalk_apply_singleton (p : I) (x y : ZMod n) :
     cycleWalk n p x {y} = (if x = y then 2⁻¹ else 0) +
       (if x + 1 = y then (2⁻¹ : ℝ≥0∞) * toNNReal p else 0) +
         (if x - 1 = y then (2⁻¹ : ℝ≥0∞) * toNNReal (σ p) else 0) := by
   simp [cycleWalk_apply, bernoulliMeasure_def, Pi.single_apply, eq_comm, add_assoc]
 
-/-- The total mass that a translate `x ↦ x + c` of the cycle sends to a state is `1`. -/
+/-- The total mass that a translate $`x \mapsto x + c` of the cycle sends to a state is $`1`. -/
 private theorem sum_dirac_add_apply_singleton (c y : ZMod n) :
     ∑ x : ZMod n, Measure.dirac (x + c) {y} = 1 := by
   have h := Equiv.sum_comp (Equiv.addRight c) fun z ↦ Measure.dirac z {y}
@@ -126,7 +136,7 @@ private theorem sum_dirac_add_apply_singleton (c y : ZMod n) :
   rw [h]
   simp [Set.indicator_apply]
 
-/-- The uniform law on the cycle is stationary for the lazy walk, for every drift `p`. -/
+/-- The uniform law on the cycle is stationary for the lazy walk, for every drift {lean}`p`. -/
 theorem cycleWalk_invariant_uniformOn (p : I) :
     (cycleWalk n p).Invariant (uniformOn (Set.univ : Set (ZMod n))) := by
   rw [cycleWalk_eq_lazyKernel, Kernel.invariant_lazyKernel_iff]
@@ -138,9 +148,9 @@ theorem cycleWalk_invariant_uniformOn (p : I) :
     rw [← add_smul, toNNReal_add_toNNReal_symm, one_smul]
   simp [uniformOn_univ, tsum_fintype, ← Finset.mul_sum, hsum, -cycleStep_apply]
 
-/-- **Reversibility of the lazy walk on the cycle.** Once `n ≥ 3`, the lazy walk on the cycle is
-reversible for the uniform law exactly when it has no drift, that is when `p = 1/2`. For other
-`p` the uniform law is stationary without being reversible. -/
+/-- *Reversibility of the lazy walk on the cycle.* Once $`n \ge 3`, the lazy walk on the cycle is
+reversible for the uniform law exactly when it has no drift, that is when $`p = 1/2`. For other
+{lean}`p` the uniform law is stationary without being reversible. -/
 theorem cycleWalk_isReversible_uniformOn_iff (hn : 3 ≤ n) (p : I) :
     (cycleWalk n p).IsReversible (uniformOn (Set.univ : Set (ZMod n))) ↔ (p : ℝ) = 2⁻¹ := by
   have hc (x : ZMod n) :
@@ -179,7 +189,7 @@ theorem cycleWalk_isReversible_uniformOn_iff (hn : 3 ≤ n) (p : I) :
 
 variable (n) in
 /-- The coupling of two lazy walks on the cycle in which, until the walkers meet, a fair coin
-chooses one of them, and the chosen walker steps to the right with probability `p` and to the
+chooses one of them, and the chosen walker steps to the right with probability {lean}`p` and to the
 left otherwise while the other stays put. Once the walkers meet, they move together. -/
 def cycleWalkCoupling (p : I) : Kernel (ZMod n × ZMod n) (ZMod n × ZMod n) :=
   (cycleWalk n p).coalescingCoupling <| Kernel.ofFunOfCountable fun z ↦
@@ -218,12 +228,13 @@ theorem isMarkovCoupling_cycleWalkCoupling (p : I) :
 instance (p : I) : IsMarkovKernel (cycleWalkCoupling n p) :=
   (isMarkovCoupling_cycleWalkCoupling p).isMarkovKernel_iff.2 inferInstance
 
-/-- The potential `d (n - d)` of the clockwise distance `d = (y - x).val` between the walkers. -/
+/-- The potential $`d(n - d)` of the clockwise distance $`d`, the representative in
+$`\{0, \dots, n - 1\}` of $`y - x` between the walkers. -/
 private def gapPotential (z : ZMod n × ZMod n) : ℕ :=
   (z.2 - z.1).val * (n - (z.2 - z.1).val)
 
 /-- The potential is discrete-concave in the position of the second walker, with second
-difference `-2` as long as the walkers are apart. -/
+difference $`-2` as long as the walkers are apart. -/
 private theorem gapPotential_add_one_add_gapPotential_sub_one {x y : ZMod n} (hxy : x ≠ y) :
     gapPotential (x, y + 1) + gapPotential (x, y - 1) + 2 = 2 * gapPotential (x, y) := by
   have h₁ : y + 1 - x = y - x + 1 := by ring
@@ -253,7 +264,7 @@ omit [NeZero n] in
 private theorem gapPotential_self (x : ZMod n) : gapPotential (x, x) = 0 := by
   simp [gapPotential]
 
-/-- **The potential is a supermartingale.** One step of the coupling lowers the expected
+/-- *The potential is a supermartingale.* One step of the coupling lowers the expected
 potential by exactly one before the walkers meet, and keeps it at zero afterwards. -/
 private theorem lintegral_gapPotential_cycleWalkCoupling_add (p : I) (z : ZMod n × ZMod n) :
     ∫⁻ w, (gapPotential w : ℝ≥0∞) ∂(cycleWalkCoupling n p z) +
@@ -285,8 +296,8 @@ private theorem lintegral_gapPotential_cycleWalkCoupling_add (p : I) (z : ZMod n
     _ = gapPotential (x, y) := by
       rw [← mul_assoc, ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul]
 
-/-- Summed over the first `t` steps, the probabilities that the walkers have not yet met, plus the
-expected potential at time `t`, equal the initial potential. -/
+/-- Summed over the first {lean}`t` steps, the probabilities that the walkers have not yet met, plus
+the expected potential at time {lean}`t`, equal the initial potential. -/
 private theorem lintegral_gapPotential_pow_add_sum (p : I) (t : ℕ) (z : ZMod n × ZMod n) :
     ∫⁻ w, (gapPotential w : ℝ≥0∞) ∂((cycleWalkCoupling n p ^ t) z) +
         ∑ s ∈ Finset.range t, (cycleWalkCoupling n p ^ s) z {w | w.1 ≠ w.2} = gapPotential z := by
@@ -300,7 +311,7 @@ private theorem lintegral_gapPotential_pow_add_sum (p : I) (t : ℕ) (z : ZMod n
     simp only [lintegral_gapPotential_cycleWalkCoupling_add]
 
 /-- Once the walkers have met they stay together, so the probability that they differ at time
-`t` is antitone in `t`. -/
+{lean}`t` is antitone in {lean}`t`. -/
 private theorem pow_succ_apply_ne_le (p : I) (t : ℕ) (z : ZMod n × ZMod n) :
     (cycleWalkCoupling n p ^ (t + 1)) z {w | w.1 ≠ w.2} ≤
       (cycleWalkCoupling n p ^ t) z {w | w.1 ≠ w.2} := by
@@ -313,9 +324,9 @@ private theorem pow_succ_apply_ne_le (p : I) (t : ℕ) (z : ZMod n × ZMod n) :
   · simpa [Set.indicator_of_mem (show (x, y) ∈ {w : ZMod n × ZMod n | w.1 ≠ w.2} from hxy)]
       using prob_le_one
 
-/-- **The coin coupling meets fast.** Started from walkers at `x` and `y`, at clockwise distance
-`d = (y - x).val`, the probability that they have not met by time `t` is at most
-`d (n - d) / t`. -/
+/-- *The coin coupling meets fast.* Started from walkers at $`x` and $`y`, at clockwise distance
+$`d = \operatorname{val}(y - x)`, the probability that they have not met by time {lean}`t` is
+at most $`d(n - d) / t`. -/
 theorem natCast_mul_measureReal_pow_cycleWalkCoupling_le (p : I) (t : ℕ) (z : ZMod n × ZMod n) :
     t * ((cycleWalkCoupling n p ^ t) z).real {w | w.1 ≠ w.2} ≤
       (z.2 - z.1).val * (n - (z.2 - z.1).val : ℝ) := by
@@ -334,9 +345,9 @@ theorem natCast_mul_measureReal_pow_cycleWalkCoupling_le (p : I) (t : ℕ) (z : 
     Nat.cast_mul, Nat.cast_sub (z.2 - z.1).val_lt.le] at h'
   exact h'
 
-/-- **Coupling bound for the lazy walk on the cycle.** For every drift `p` and every time `t`,
-the distance `d(t)` of the lazy walk on the `n`-cycle to its uniform stationary law satisfies
-`4 t d(t) ≤ n²`. -/
+/-- *Coupling bound for the lazy walk on the cycle.* For every drift {lean}`p` and every time
+{lean}`t`, the distance $`d(t)` of the lazy walk on the {lean}`n`-cycle to its uniform stationary
+law satisfies $`4 t d(t) \le n^2`. -/
 theorem tvToStationary_cycleWalk_le (p : I) (t : ℕ) :
     4 * t * (cycleWalk n p).tvToStationary (uniformOn (Set.univ : Set (ZMod n))) t ≤
       (n : ℝ) ^ 2 := by
@@ -352,7 +363,8 @@ theorem tvToStationary_cycleWalk_le (p : I) (t : ℕ) :
   -- `4 d (n - d) ≤ n²`, since `n² - 4 d (n - d) = (n - 2 d)²`.
   nlinarith [sq_nonneg ((n : ℝ) - 2 * (y - x).val)]
 
-/-- **Mixing time of the lazy walk on the cycle.** For every drift `p`, `t_mix(1/4) ≤ n²`. -/
+/-- *Mixing time of the lazy walk on the cycle.* For every drift {lean}`p`,
+$`t_{\operatorname{mix}}(1/4) \le n^2`. -/
 theorem mixingTime_cycleWalk_le (p : I) :
     (cycleWalk n p).mixingTime (uniformOn (Set.univ : Set (ZMod n))) (1 / 4) ≤ (n ^ 2 : ℕ) := by
   rw [Kernel.mixingTime_le_iff]
@@ -361,9 +373,9 @@ theorem mixingTime_cycleWalk_le (p : I) :
   push_cast at h
   nlinarith
 
-/-- **The cycle of at most two states.** For `n ≤ 2` the coin coupling brings two distinct walkers
+/-- *The cycle of at most two states.* For $`n \le 2` the coin coupling brings two distinct walkers
 together in one step, so the lazy walk is at its uniform stationary law after every positive
-number of steps, for every drift `p`. -/
+number of steps, for every drift {lean}`p`. -/
 theorem tvToStationary_cycleWalk_eq_zero_of_le_two (hn : n ≤ 2) (p : I) {t : ℕ} (ht : 1 ≤ t) :
     (cycleWalk n p).tvToStationary (uniformOn (Set.univ : Set (ZMod n))) t = 0 := by
   have hD : MeasurableSet {w : ZMod n × ZMod n | w.1 ≠ w.2} := measurableSet_diagonal.compl

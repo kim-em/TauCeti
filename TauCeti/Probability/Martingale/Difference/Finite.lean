@@ -10,20 +10,22 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Probability.Martingale.Basic
 public import TauCeti.Probability.Process.Filtration.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Lᵖ martingale difference sequences
 
-`TauCeti.LpDifferences` expresses adaptedness, Lᵖ membership and local mean zero for a finite
-sequence in a Banach space over a σ-finite filtration. Local integrability and zero integral
-are tested on finite-measure events at the preceding level, so the differences need not be
-globally integrable.
-Continuous real linear maps between Banach spaces preserve these conditions, as do
+{forward}`TauCeti.LpDifferences` expresses adaptedness, Lᵖ membership and local mean zero for a
+finite sequence in a Banach space over a σ-finite filtration. Local integrability and zero integral
+are tested on finite-measure events at the preceding level, so the differences need not be globally
+integrable. Continuous real linear maps between Banach spaces preserve these conditions, as do
 measure-preserving maps when the filtration is pulled back.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 281–286.
 -/
 
@@ -40,8 +42,8 @@ variable {Ω E G : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {F : Filtration ℕ m} {p : ℝ≥0∞} {n : ℕ} {d : Fin n → Ω → E}
 
 /-- A finite sequence of Lᵖ martingale differences in a Banach space over a σ-finite filtration:
-term `i` is measurable at level `i + 1` and is integrable with zero integral on every
-finite-measure event at level `i`. -/
+term $`i` is measurable at level $`i + 1` and is integrable with zero integral on every
+finite-measure event at level $`i`. -/
 def LpDifferences [CompleteSpace E] (μ : Measure Ω) (F : Filtration ℕ m) (p : ℝ≥0∞)
     {n : ℕ} (d : Fin n → Ω → E) : Prop :=
   SigmaFiniteFiltration μ F ∧
@@ -87,8 +89,8 @@ theorem LpDifferences.smul (hd : LpDifferences μ F p d) (c : Fin n → ℝ) :
   simpa only [smul_apply, ContinuousLinearMap.id_apply] using
     (lpDifferences_iff.mp (hd.map (c i • ContinuousLinearMap.id ℝ E))) i
 
-/-- The first `n` increments of a martingale form an Lᵖ difference sequence whenever its
-levels through time `n` belong to Lᵖ and its filtration is sigma-finite. -/
+/-- The first {lean}`n` increments of a martingale form an Lᵖ difference sequence whenever its
+levels through time {lean}`n` belong to Lᵖ and its filtration is sigma-finite. -/
 theorem _root_.MeasureTheory.Martingale.lpDifferences [SigmaFiniteFiltration μ F]
     {f : ℕ → Ω → E} (hf : Martingale f F μ)
     (hL : ∀ j ≤ n, MemLp (f j) p μ) :

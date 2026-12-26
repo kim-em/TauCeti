@@ -7,18 +7,21 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import TauCeti.Probability.LargeDeviations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The large deviation principle for a constant family of Dirac masses
 
-The constant family `δ_{x₀}` satisfies the large deviation principle at every inverse speed that is
-eventually positive along the filter, with the rate function that is `0` at `x₀` and `∞` elsewhere.
-The case of a point not in a closed set `F` shows why logarithms must be extended-real: `log 0 = ⊥`,
-not `0`.
+The constant family $`\delta_{x_0}` satisfies the large deviation principle at every inverse speed
+that is eventually positive along the filter, with the rate function that is $`0` at $`x_0` and
+$`\infty` elsewhere. The case of a point not in a closed set $`F` shows why logarithms must be
+extended-real: $`\log 0 = \bot`, not $`0`.
 
 ## Main results
 
-* `TauCeti.Probability.hasLDP_dirac`: the large deviation principle for `δ_{x₀}`.
+* {forward}`TauCeti.Probability.hasLDP_dirac`: the large deviation principle for $`\delta_{x_0}`.
 -/
 
 public section
@@ -31,8 +34,9 @@ namespace TauCeti.Probability
 variable {ι X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [T1Space X] [DecidableEq X]
 
-/-- The constant family `δ_{x₀}` satisfies a large deviation principle at any inverse speed that is
-eventually positive along `l`, with rate `0` at `x₀` and `∞` elsewhere. -/
+/-- The constant family $`\delta_{x_0}` satisfies a large deviation principle at any inverse speed
+that is eventually positive along {lean}`l`, with rate $`0` at {lean}`x₀` and $`\infty` elsewhere.
+-/
 theorem hasLDP_dirac (l : Filter ι) [l.NeBot] {ε : ι → ℝ≥0}
     (hε : ∀ᶠ i in l, 0 < ε i) (x₀ : X) :
     HasLDP l ε (fun _ => Measure.dirac x₀) (fun x => if x = x₀ then 0 else ∞) := by

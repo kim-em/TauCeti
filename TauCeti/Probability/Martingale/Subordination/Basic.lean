@@ -12,13 +12,16 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential subordination in Hilbert spaces
 
 For two Hilbert-valued martingales on a cover, domination of the initial norm and
 the jump norms gives the terminal Lᵖ estimate with coefficient
-`max p (Real.conjExponent p) - 1`, for every real `p > 1`.
+{forward_lean}`max p (Real.conjExponent p) - 1`, for every real $`p > 1`.
 The Hilbert spaces may differ and the measure may be infinite. No Lᵖ membership
 or finite-range assumption is made.
 
@@ -30,14 +33,14 @@ natural or integer time.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–353, with the corrected jump comparison in the authors' errata.
-* D. L. Burkholder, *Sharp inequalities for martingales and stochastic integrals*,
+* D. L. Burkholder, _Sharp inequalities for martingales and stochastic integrals_,
   Astérisque 157–158 (1988), pp. 75–94.
-* The Tau Ceti contributors, [Finite-range Hilbert subordination]
+* The Tau Ceti contributors, \[Finite-range Hilbert subordination\]
   (https://github.com/TauCetiProject/TauCeti/pull/59003), source of the integrated
-  affine-support argument, extended here using `MeasureTheory.MemLp.burkholderSlope`
-  and `MeasureTheory.MemLp.integrable_burkholderU`.
+  affine-support argument, extended here using {name}`MeasureTheory.MemLp.burkholderSlope`
+  and {name}`MeasureTheory.MemLp.integrable_burkholderU`.
 -/
 
 public section
@@ -116,9 +119,9 @@ theorem integral_burkholderU_le_initial_of_subordinate_increments
     (hf.memLp_of_le hjb hp1 hfb) (hg.memLp_of_le hjb hp1 hgb)
     (hsub j haj hjb)).trans (ih ((le_succ j).trans hjb))
 
-/-- **Hilbert-space differential subordination.** On a finite discrete time interval,
+/-- *Hilbert-space differential subordination.* On a finite discrete time interval,
 domination of the initial norm and every jump norm implies the terminal Lᵖ estimate
-with coefficient `max p (Real.conjExponent p) - 1`. The martingales may take values
+with coefficient {lean}`max p (Real.conjExponent p) - 1`. The martingales may take values
 in different Hilbert spaces and need not be globally integrable or have terminal
 values in Lᵖ. -/
 theorem eLpNorm_le_of_differential_subordination [SigmaFiniteFiltration μ ℱ]

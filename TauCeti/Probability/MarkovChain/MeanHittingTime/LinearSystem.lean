@@ -8,55 +8,61 @@ module
 public import TauCeti.Probability.MarkovChain.MeanHittingTime.Basic
 public import TauCeti.Probability.Kernel.Composition.Power
 public import TauCeti.Probability.Kernel.Matrix.Transition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real linear system for mean hitting times
 
-On a finite state space `S`, let `A` be a set of states that is reachable from every state: for
-every `x` some power of the kernel charges `A`, `0 < κ^n(x, A)`. Then every mean hitting time
-`E_x τ_A` is finite, and `x ↦ E_x τ_A`, read in `ℝ`, is the unique real solution `h : S → ℝ` of the
-first-step equations
+On a finite state space $`S`, let $`A` be a set of states that is reachable from every state: for
+every $`x` some power of the kernel charges $`A`, $`0 < \kappa^n(x, A)`. Then every mean hitting
+time $`E_x \tau_A` is finite, and $`x \mapsto E_x \tau_A`, read in $`\mathbb{R}`, is the unique real
+solution $`h : S \to \mathbb{R}` of the first-step equations
 
-* `h a = 0` for `a ∈ A`, and
-* `h x = 1 + ∑ y, κ(x, y) h y` for `x ∉ A`.
+* $`h(a) = 0` for $`a \in A`, and
+* $`h(x) = 1 + \sum_y \kappa(x, y) h(y)` for $`x \notin A`.
 
 This turns the least-solution characterization of mean hitting times
-(`ProbabilityTheory.Kernel.isLeast_meanHittingTime`) into a square linear system over `ℝ`, the form
-in which mean hitting times are computed and compared with the fundamental matrix of the chain.
+({name}`ProbabilityTheory.Kernel.isLeast_meanHittingTime`) into a square linear system over
+$`\mathbb{R}`, the form in which mean hitting times are computed and compared with the fundamental
+matrix of the chain.
 
-*Finiteness.* By the least-solution characterization, it suffices to exhibit a finite real
-supersolution (`ProbabilityTheory.Kernel.meanHittingTime_dirac_le_ofReal`). Let `d y` be the least
-number of steps after which the chain started at `y` charges `A`. From `y ∉ A` some state charged
-in one step has a smaller `d`; if every such step has probability at least `p > 0`, then with
-`q = p / 2` and `N` the largest value of `d`, the function `(1 - q ^ d y) / q ^ N` is a
-supersolution.
+_Finiteness._ By the least-solution characterization, it suffices to exhibit a finite real
+supersolution ({forward}`ProbabilityTheory.Kernel.meanHittingTime_dirac_le_ofReal`). Let $`d(y)` be
+the least number of steps after which the chain started at $`y` charges $`A`. From $`y \notin A`
+some state charged in one step has a smaller $`d`; if every such step has probability at least
+$`p > 0`, then with $`q = p / 2` and $`N` the largest value of $`d`, the function
+$`(1 - q^d y) / q^N` is a supersolution.
 
-*Uniqueness.* The difference of two real solutions vanishes on `A` and is harmonic off `A`. By the
-maximum principle (`ProbabilityTheory.Kernel.nonpos_of_forall_le_sum_measureReal_mul`), a function
-that is nonpositive on `A` and subharmonic off `A` is nonpositive: its positive part is subharmonic
-everywhere, so at a maximum it is at most its average over the law of the chain after `n` steps,
-which charges `A`, where the positive part vanishes.
+_Uniqueness._ The difference of two real solutions vanishes on $`A` and is harmonic off $`A`. By the
+maximum principle ({name}`ProbabilityTheory.Kernel.nonpos_of_forall_le_sum_measureReal_mul`), a
+function that is nonpositive on $`A` and subharmonic off $`A` is nonpositive: its positive part is
+subharmonic everywhere, so at a maximum it is at most its average over the law of the chain after
+$`n` steps, which charges $`A`, where the positive part vanishes.
 
-Reachability cannot be dropped: for a chain absorbed at a state outside `A`, the mean hitting time
-from that state is `⊤` (`ProbabilityTheory.Kernel.meanHittingTime_dirac_eq_top_of_apply_eq_dirac`),
-and the first-step equation there, `h x = 1 + h x`, has no real solution.
+Reachability cannot be dropped: for a chain absorbed at a state outside $`A`, the mean hitting time
+from that state is {lean}`(⊤ : ENNReal)`
+({name}`ProbabilityTheory.Kernel.meanHittingTime_dirac_eq_top_of_apply_eq_dirac`), and the
+first-step equation there, $`h(x) = 1 + h(x)`, has no real solution.
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.meanHittingTime_dirac_le_ofReal`: a real function, nonnegative on `A`,
-  that satisfies `1 + ∑ y, κ(x, y) h y ≤ h x` off `A` bounds the mean hitting times.
-* `ProbabilityTheory.Kernel.meanHittingTime_dirac_ne_top`: if `A` is reachable from every state,
-  every `E_x τ_A` is finite.
-* `ProbabilityTheory.Kernel.toReal_meanHittingTime_dirac_of_notMem`: the first-step equation for
-  the real number `E_x τ_A`, when it is finite.
-* `ProbabilityTheory.Kernel.eq_toReal_meanHittingTime_iff`: the real mean hitting times are the
-  unique real solution of the first-step equations;
-  `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff` combines it with finiteness.
+* {forward}`ProbabilityTheory.Kernel.meanHittingTime_dirac_le_ofReal`: a real function, nonnegative
+  on $`A`, that satisfies $`1 + \sum_y \kappa(x, y) h(y) \le h(x)` off $`A` bounds the mean hitting
+  times.
+* {forward}`ProbabilityTheory.Kernel.meanHittingTime_dirac_ne_top`: if $`A` is reachable from every
+  state, every $`E_x \tau_A` is finite.
+* {forward}`ProbabilityTheory.Kernel.toReal_meanHittingTime_dirac_of_notMem`: the first-step
+  equation for the real number $`E_x \tau_A`, when it is finite.
+* {forward}`ProbabilityTheory.Kernel.eq_toReal_meanHittingTime_iff`: the real mean hitting times are
+  the unique real solution of the first-step equations;
+  {forward}`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff` combines it with finiteness.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.3.
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.3.
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Exercise 10.22.
 -/
 
@@ -70,9 +76,10 @@ namespace ProbabilityTheory.Kernel
 variable {S : Type*} [MeasurableSpace S] [Fintype S] [MeasurableSingletonClass S]
   {κ : Kernel S S} [IsMarkovKernel κ] {A : Set S}
 
-/-- **Real supersolutions bound the mean hitting times.** On a finite state space, if
-`h : S → ℝ` is nonnegative on `A` and `1 + ∑ y, κ(x, y) h y ≤ h x` for every state `x ∉ A`, then
-`E_x τ_A ≤ h x` for every state `x`. In particular every `E_x τ_A` is then finite. -/
+/-- *Real supersolutions bound the mean hitting times.* On a finite state space, if
+$`h : S \to \mathbb{R}` is nonnegative on {lean}`A` and $`1 + \sum_y \kappa(x, y) h(y) \le h(x)` for
+every state $`x \notin A`, then $`E_x \tau_A \le h x` for every state {lean}`x`. In particular every
+$`E_x \tau_A` is then finite. -/
 theorem meanHittingTime_dirac_le_ofReal {h : S → ℝ} (hA0 : ∀ a ∈ A, 0 ≤ h a)
     (hh : ∀ x ∉ A, 1 + ∑ y, (κ x).real {y} * h y ≤ h x) (x : S) :
     κ.meanHittingTime (Measure.dirac x) A ≤ ENNReal.ofReal (h x) := by
@@ -100,10 +107,10 @@ theorem meanHittingTime_dirac_le_ofReal {h : S → ℝ} (hA0 : ∀ a ∈ A, 0 �
         rw [ENNReal.ofReal_mul measureReal_nonneg, ofReal_measureReal (μ := κ y), mul_comm]
     _ ≤ ENNReal.ofReal (h y) := ENNReal.ofReal_le_ofReal (hh y hy)
 
-/-- **A supersolution from a lower bound on the steps.** Let `d : S → ℕ` be bounded by `N` and
-`0 < q ≤ 1`. If from `y` the chain moves with probability at least `2 q` to a state `z` with
-`d z < d y`, then the function `(1 - q ^ d ·) / q ^ N` satisfies the first-step inequality at
-`y`. -/
+/-- *A supersolution from a lower bound on the steps.* Let $`d : S \to \mathbb{N}` be bounded by
+{lean}`N` and $`0 < q \le 1`. If from {lean}`y` the chain moves with probability at least $`2 q` to
+a state {lean}`z` with {lean}`d z < d y`, then the function $`(1 - q^d \cdot) / q^N` satisfies the
+first-step inequality at {lean}`y`. -/
 private theorem one_add_sum_le_of_lt {d : S → ℕ} {N : ℕ} (hdN : ∀ y, d y ≤ N) {q : ℝ}
     (hq0 : 0 < q) (hq1 : q ≤ 1) {y z : S} (hz : 2 * q ≤ (κ y).real {z}) (hzy : d z < d y) :
     1 + ∑ w, (κ y).real {w} * ((1 - q ^ d w) / q ^ N) ≤ (1 - q ^ d y) / q ^ N := by
@@ -131,9 +138,9 @@ private theorem one_add_sum_le_of_lt {d : S → ℕ} {N : ℕ} (hdN : ∀ y, d y
     _ ≤ (1 - q ^ d y) / q ^ N := by gcongr
 
 omit [Fintype S] in
-/-- **Mean hitting times are finite when the target is reachable.** On a finite state space, if
-some power of the kernel charges `A` from every state, then `E_x τ_A` is finite for every state
-`x`. -/
+/-- *Mean hitting times are finite when the target is reachable.* On a finite state space, if some
+power of the kernel charges {lean}`A` from every state, then $`E_x \tau_A` is finite for every state
+{lean}`x`. -/
 theorem meanHittingTime_dirac_ne_top [Finite S] (hA : ∀ x, ∃ n : ℕ, 0 < (κ ^ n) x A) (x : S) :
     κ.meanHittingTime (Measure.dirac x) A ≠ ⊤ := by
   classical
@@ -175,8 +182,8 @@ theorem meanHittingTime_dirac_ne_top [Finite S] (hA : ∀ x, ∃ n : ℕ, 0 < (�
       (fun y hy => one_add_sum_le_of_lt (fun y => Finset.le_sup (Finset.mem_univ y)) hq0
         (by linarith) (by linarith [hp y hy]) (hs y hy).2) x)
 
-/-- **The real first-step equation.** If the mean hitting time of `A` from a state `x ∉ A` is
-finite, then, read in `ℝ`, `E_x τ_A = 1 + ∑ y, κ(x, y) E_y τ_A`. -/
+/-- *The real first-step equation.* If the mean hitting time of {lean}`A` from a state $`x \notin A`
+is finite, then, read in $`\mathbb{R}`, $`E_x \tau_A = 1 + \sum_y \kappa(x, y) E_y \tau_A`. -/
 theorem toReal_meanHittingTime_dirac_of_notMem {x : S} (hx : x ∉ A)
     (hfin : κ.meanHittingTime (Measure.dirac x) A ≠ ⊤) :
     (κ.meanHittingTime (Measure.dirac x) A).toReal =
@@ -188,10 +195,10 @@ theorem toReal_meanHittingTime_dirac_of_notMem {x : S} (hx : x ∉ A)
   refine congrArg _ (Finset.sum_congr rfl fun y _ => ?_)
   rw [ENNReal.toReal_mul, mul_comm, measureReal_def]
 
-/-- **The real mean hitting times are the unique real solution of the first-step equations.** On
-a finite state space, if `A` is reachable from every state, a function `h : S → ℝ` is
-`x ↦ E_x τ_A`, read in `ℝ`, exactly when `h a = 0` for `a ∈ A` and
-`h x = 1 + ∑ y, κ(x, y) h y` for `x ∉ A`. -/
+/-- *The real mean hitting times are the unique real solution of the first-step equations.* On a
+finite state space, if {lean}`A` is reachable from every state, a function $`h : S \to \mathbb{R}`
+is $`x \mapsto E_x \tau_A`, read in $`\mathbb{R}`, exactly when $`h(a) = 0` for $`a \in A` and
+$`h(x) = 1 + \sum_y \kappa(x, y) h(y)` for $`x \notin A`. -/
 theorem eq_toReal_meanHittingTime_iff (hA : ∀ x, ∃ n : ℕ, 0 < (κ ^ n) x A) {h : S → ℝ} :
     h = (fun x => (κ.meanHittingTime (Measure.dirac x) A).toReal) ↔
       (∀ a ∈ A, h a = 0) ∧ ∀ x ∉ A, h x = 1 + ∑ y, (κ x).real {y} * h y := by
@@ -210,9 +217,10 @@ theorem eq_toReal_meanHittingTime_iff (hA : ∀ x, ∃ n : ℕ, 0 < (κ ^ n) x A
   refine ⟨fun h => h ▸ ⟨hmA, hm⟩, fun ⟨hhA, hh⟩ => funext fun x => ?_⟩
   exact le_antisymm (hdiff hhA hh hmA hm x) (hdiff hmA hm hhA hh x)
 
-/-- **The linear system for mean hitting times.** On a finite state space, if `A` is reachable
-from every state, every `E_x τ_A` is finite, and `x ↦ E_x τ_A`, read in `ℝ`, is the unique real
-function vanishing on `A` with `h x = 1 + ∑ y, κ(x, y) h y` for every state `x ∉ A`. -/
+/-- *The linear system for mean hitting times.* On a finite state space, if {lean}`A` is reachable
+from every state, every $`E_x \tau_A` is finite, and $`x \mapsto E_x \tau_A`, read in $`\mathbb{R}`,
+is the unique real function vanishing on {lean}`A` with $`h(x) = 1 + \sum_y \kappa(x, y) h(y)` for
+every state $`x \notin A`. -/
 theorem meanHittingTime_ne_top_and_eq_iff (hA : ∀ x, ∃ n : ℕ, 0 < (κ ^ n) x A) :
     (∀ x, κ.meanHittingTime (Measure.dirac x) A ≠ ⊤) ∧
       ∀ h : S → ℝ, ((∀ a ∈ A, h a = 0) ∧ ∀ x ∉ A, h x = 1 + ∑ y, (κ x).real {y} * h y) ↔

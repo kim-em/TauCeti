@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.PointProcess.Finite.Poisson.ConfigLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalised laws of finite configurations
 
-`TauCeti.configLaw μ W h` is the measure with density `h / Z` against the Poisson reference
-law of the window `W`, where `Z = ∫ h`. It is a probability measure when `0 < Z < ∞`,
-and is zero when `Z = ∞`, or when `Z = 0` and `h` is a.e. measurable.
+{forward}`TauCeti.configLaw` $`\mu\ W\ h` is the measure with density $`h / Z` against the Poisson reference
+law of the window $`W`, where $`Z = \int h`. It is a probability measure when $`0 < Z < \infty`,
+and is zero when $`Z = \infty`, or when $`Z = 0` and $`h` is a.e. measurable.
 
 ## Main statements
 
-* `TauCeti.configLaw_apply`: evaluation on null-measurable events.
-* `TauCeti.lintegral_configLaw`: integration for an a.e. measurable density.
-* `TauCeti.isProbabilityMeasure_configLaw`: normalisation when `0 < Z < ∞`.
+* {forward}`TauCeti.configLaw_apply`: evaluation on null-measurable events.
+* {forward}`TauCeti.lintegral_configLaw`: integration for an a.e. measurable density.
+* {forward}`TauCeti.isProbabilityMeasure_configLaw`: normalisation when $`0 < Z < \infty`.
 
 ## References
 
@@ -35,23 +38,23 @@ namespace TauCeti
 
 variable {S : Type*} [MeasurableSpace S] {μ : Measure S} {W : Set S} {h : Finset S → ℝ≥0}
 
-/-- The measure on finite configurations with unnormalised density `h` against the Poisson law
-of the window `W` with intensity `μ`: its density is `h / Z`, where `Z = ∫ h` is the
-normalising constant. It is a probability measure when `0 < Z < ∞`
-(`TauCeti.isProbabilityMeasure_configLaw`) and the zero measure when `Z = ∞`, or when `Z = 0`
-and `h` is a.e. measurable. -/
+/-- The measure on finite configurations with unnormalised density {lean}`h` against the Poisson law
+of the window {lean}`W` with intensity {lean}`μ`: its density is $`h / Z`, where $`Z = \int h` is
+the normalising constant. It is a probability measure when $`0 < Z < \infty`
+({forward}`TauCeti.isProbabilityMeasure_configLaw`) and the zero measure when $`Z = \infty`, or when
+$`Z = 0` and {lean}`h` is a.e. measurable. -/
 noncomputable def configLaw (μ : Measure S) (W : Set S) (h : Finset S → ℝ≥0) :
     Measure (Finset S) :=
   (poissonConfigLaw μ W).withDensity fun x => (h x : ℝ≥0∞) / ∫⁻ y, h y ∂poissonConfigLaw μ W
 
-/-- The defining formula of `TauCeti.configLaw`. -/
+/-- The defining formula of {name}`TauCeti.configLaw`. -/
 theorem configLaw_def (μ : Measure S) (W : Set S) (h : Finset S → ℝ≥0) :
     configLaw μ W h = (poissonConfigLaw μ W).withDensity
       fun x => (h x : ℝ≥0∞) / ∫⁻ y, h y ∂poissonConfigLaw μ W :=
   (rfl)
 
-/-- The mass that `configLaw μ W h` gives a null-measurable set `s` is the integral of `h` over `s`
-divided by the normalising constant, when that constant is not `0`. -/
+/-- The mass that {lean}`configLaw μ W h` gives a null-measurable set {lean}`s` is the integral of
+{lean}`h` over {lean}`s` divided by the normalising constant, when that constant is not $`0`. -/
 theorem configLaw_apply (hZ : ∫⁻ x, (h x : ℝ≥0∞) ∂poissonConfigLaw μ W ≠ 0) {s : Set (Finset S)}
     (hs : NullMeasurableSet s (poissonConfigLaw μ W)) :
     configLaw μ W h s =
@@ -74,7 +77,7 @@ theorem configLaw_apply (hZ : ∫⁻ x, (h x : ℝ≥0∞) ∂poissonConfigLaw �
   simp [configLaw_def, hZ]
 
 /-- For an a.e. measurable density, integration against the configuration law is integration
-against the Poisson law with weight `h`, divided by the normalising constant.
+against the Poisson law with weight {lean}`h`, divided by the normalising constant.
 No measurability of the integrand is needed. -/
 theorem lintegral_configLaw (hh : AEMeasurable h (poissonConfigLaw μ W))
     (f : Finset S → ℝ≥0∞) :
@@ -97,8 +100,8 @@ theorem lintegral_configLaw (hh : AEMeasurable h (poissonConfigLaw μ W))
 @[simp] theorem configLaw_zero (μ : Measure S) (W : Set S) : configLaw μ W 0 = 0 := by
   exact configLaw_eq_zero_of_lintegral_eq_zero aemeasurable_const (by simp)
 
-/-- If the normalising constant `∫ h` is neither `0` nor `∞`, then `configLaw μ W h` is a
-probability measure. No measurability of `h` is needed. -/
+/-- If the normalising constant $`\int h` is neither $`0` nor $`\infty`, then
+{lean}`configLaw μ W h` is a probability measure. No measurability of {lean}`h` is needed. -/
 theorem isProbabilityMeasure_configLaw (hZ : ∫⁻ x, (h x : ℝ≥0∞) ∂poissonConfigLaw μ W ≠ 0)
     (hZ' : ∫⁻ x, (h x : ℝ≥0∞) ∂poissonConfigLaw μ W ≠ ∞) :
     IsProbabilityMeasure (configLaw μ W h) :=

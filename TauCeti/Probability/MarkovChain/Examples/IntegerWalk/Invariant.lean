@@ -11,30 +11,37 @@ public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Basic
 import TauCeti.Probability.Kernel.Invariance
 import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Classification
 import TauCeti.Probability.MarkovChain.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant measures of nearest-neighbor integer walks
 
-Counting measure is invariant for every nearest-neighbor integer walk `integerWalk p`
-(`TauCeti.Probability.integerWalk_invariant_count`): each integer receives mass `p` from its left
-neighbor and `1 - p` from its right neighbor. This holds for the biased walks as well, which are
-transient, so a nonzero invariant measure does not force recurrence. For an irreducible chain it
-is an invariant probability that characterizes positive recurrence
-(`ProbabilityTheory.Kernel.exists_invariant_probability_iff_forall_isPositiveRecurrent`).
+Counting measure is invariant for every nearest-neighbor integer walk
+{forward_lean (ns := TauCeti.Probability)}`integerWalk p`
+({forward}`TauCeti.Probability.integerWalk_invariant_count`): each integer receives mass $`p` from
+its left neighbor and $`1 - p` from its right neighbor. This holds for the biased walks as well,
+which are transient, so a nonzero invariant measure does not force recurrence. For an irreducible
+chain it is an invariant probability that characterizes positive recurrence
+({name}`ProbabilityTheory.Kernel.exists_invariant_probability_iff_forall_isPositiveRecurrent`).
 
-For any kernel on `ℤ` taking a unit step in either direction with equal probability, every finite
-invariant measure is zero (`ProbabilityTheory.Kernel.Invariant.eq_zero_of_symmetric_int_steps`);
-this row-level criterion applies to any construction of the symmetric walk directly from integer
-harmonicity.
+For any kernel on $`\mathbb{Z}` taking a unit step in either direction with equal probability, every
+finite invariant measure is zero
+({forward}`ProbabilityTheory.Kernel.Invariant.eq_zero_of_symmetric_int_steps`); this row-level
+criterion applies to any construction of the symmetric walk directly from integer harmonicity.
 
-More generally, because every nearest-neighbor integer walk `integerWalk p` (`p : unitInterval`)
-has no positive recurrent states (`TauCeti.Probability.integerWalk_not_isPositiveRecurrent`),
-every finite `(integerWalk p)`-invariant measure is zero
-(`ProbabilityTheory.Kernel.Invariant.eq_zero_of_integerWalk`) and no `integerWalk p` admits an
-invariant probability law (`TauCeti.Probability.integerWalk_not_invariant_of_isProbabilityMeasure`),
-for symmetric and biased parameters alike (including the deterministic endpoints `0` and `1`).
+More generally, because every nearest-neighbor integer walk
+{forward_lean (ns := TauCeti.Probability)}`integerWalk p`
+({forward_lean (ns := TauCeti.Probability)}`(p : unitInterval)`) has no positive recurrent states
+({name}`TauCeti.Probability.integerWalk_not_isPositiveRecurrent`), every finite
+{forward_lean (ns := TauCeti.Probability)}`(integerWalk p)`-invariant measure is zero
+({forward}`ProbabilityTheory.Kernel.Invariant.eq_zero_of_integerWalk`) and no
+{forward_lean (ns := TauCeti.Probability)}`integerWalk p` admits an invariant probability law
+({forward}`TauCeti.Probability.integerWalk_not_invariant_of_isProbabilityMeasure`), for symmetric
+and biased parameters alike (including the deterministic endpoints $`0` and $`1`).
 
-See J. R. Norris, *Markov Chains* (1997), §§1.6–1.7.
+See J. R. Norris, _Markov Chains_ (1997), §§1.6–1.7.
 -/
 
 public section
@@ -44,7 +51,7 @@ open scoped ENNReal
 
 namespace ProbabilityTheory.Kernel.Invariant
 
-/-- A finite invariant measure for symmetric nearest-neighbor walk on `ℤ` is zero.
+/-- A finite invariant measure for symmetric nearest-neighbor walk on $`\mathbb{Z}` is zero.
 Consequently an invariant probability cannot exist. No normalization of the
 candidate invariant measure is required. -/
 theorem eq_zero_of_symmetric_int_steps {κ : Kernel ℤ ℤ} {μ : Measure ℤ}
@@ -76,9 +83,9 @@ end ProbabilityTheory.Kernel.Invariant
 
 namespace TauCeti.Probability
 
-/-- Counting measure is invariant for every nearest-neighbor integer walk: each integer `y`
-receives mass `p` from `y - 1` and `1 - p` from `y + 1`, so every column of the walk sums to one.
-This includes the biased and deterministic walks, which are transient. -/
+/-- Counting measure is invariant for every nearest-neighbor integer walk: each integer $`y`
+receives mass {lean}`p` from $`y - 1` and $`1 - p` from $`y + 1`, so every column of the walk sums
+to one. This includes the biased and deterministic walks, which are transient. -/
 @[simp]
 theorem integerWalk_invariant_count (p : unitInterval) :
     (integerWalk p).Invariant Measure.count := by

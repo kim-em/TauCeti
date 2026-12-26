@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.PaleyWalsh.TypeCotype
 public import TauCeti.Probability.Distributions.Rademacher.Moment
 public import TauCeti.Analysis.Normed.Module.RademacherSum.TypeCotype
 
+set_option doc.verso true
+
 /-!
 # Rademacher bounds from martingale type and cotype
 
@@ -25,7 +27,7 @@ Complex Banach spaces are covered through their underlying real structure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§3.5 and 4.3, especially Theorems 4.3.12–4.3.13.
 -/
 
@@ -85,7 +87,7 @@ theorem MartingaleTypeBound.rademacherMoment_le {s r : ℝ} {C : ℝ≥0}
   exact (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg C.coe_nonneg (PiLp.norm_nonneg' _))).mp hb
 
-/-- Martingale cotype bounds the finite `ℓˢ` norm by the Rademacher moment at the same
+/-- Martingale cotype bounds the finite $`\mathcal{l}^s` norm by the Rademacher moment at the same
 positive outer exponent, with no loss in the constant. -/
 theorem MartingaleCotypeBound.norm_toLp_le_mul_rademacherMoment {s r : ℝ} {C : ℝ≥0}
     (h : MartingaleCotypeBound E s r C) (hs : 0 < s) (hr : 0 < r)

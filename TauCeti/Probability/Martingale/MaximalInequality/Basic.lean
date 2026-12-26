@@ -15,91 +15,96 @@ public import TauCeti.Probability.Process.RunningMax
 
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import TauCeti.Probability.Martingale.MaximalInequality.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doob's maximal inequality over finite and countable sets and in continuous time
 
-Mathlib's `MeasureTheory.maximal_ineq` is Doob's maximal inequality for a nonnegative submartingale
-indexed by `ℕ`. This file transfers it to a general linearly ordered time set. For a nonnegative
-submartingale `f`, a time `T` and `ε : ℝ≥0`:
+Mathlib's {name}`MeasureTheory.maximal_ineq` is Doob's maximal inequality for a nonnegative
+submartingale indexed by $`\mathbb{N}`. This file transfers it to a general linearly ordered time
+set. For a nonnegative submartingale $`f`, a time $`T` and $`\varepsilon : \mathbb{R}\ge0`:
 
-* over any finite or countable set `F` of times `≤ T`,
-  `ε P(∃ t ∈ F, ε ≤ f_t) ≤ E[f_T 1_{∃ t ∈ F, ε ≤ f_t}] ≤ E[f_T]`;
-* if every path is right-continuous before `T` (almost surely), and the time set is second
-  countable (for instance `ℝ≥0`),
-  `ε P(∃ t ≤ T, ε < f_t) ≤ E[f_T 1_{∃ t ≤ T, ε < f_t}] ≤ E[f_T]`.
+* over any finite or countable set $`F` of times $`\le T`,
+  $`\varepsilon P(\exists t \in F, \varepsilon \le f_t) \le E[f_T 1_{\{\exists t \in F, \varepsilon \le f_t\}}] \le E[f_T]`;
+* if every path is right-continuous before $`T` (almost surely), and the time set is second
+  countable (for instance $`\mathbb{R}\ge0`),
+  $`\varepsilon P(\exists t \le T, \varepsilon < f_t) \le E[f_T 1_{\{\exists t \le T, \varepsilon < f_t\}}] \le E[f_T]`.
 
-The event `{∃ t ≤ T, ε < f_t}` need not be measurable; `P` is applied to it as an outer measure.
-Under the same right-continuity hypothesis the running maximum `sup_{t ≤ T} f_t` is almost
-everywhere measurable (`MeasureTheory.aemeasurable_iSup_le_ofReal`).
+The event $`\{\exists t \le T, \varepsilon < f_t\}` need not be measurable; $`P` is applied to it as
+an outer measure. Under the same right-continuity hypothesis the running maximum
+$`\sup_{t \le T} f_t` is almost everywhere measurable
+({name}`MeasureTheory.aemeasurable_iSup_le_ofReal`).
 
-A weak-type bound of this kind controls the running maximum in every `Lᵖ` with `p < 1`. The file
-records the case `p = 1 / 2`, `E[sup_{t ≤ T} √f_t] ≤ μ(Ω) + 2 E[f_T]`, as a bound on the extended
-integral that is informative for a finite measure. Applied to `f = g²` over a probability space, it
-bounds the expected running maximum of a nonnegative process `g` whose square is a submartingale;
-this is how the running maximum of an exponential martingale is shown to be integrable.
+A weak-type bound of this kind controls the running maximum in every $`L^p` with $`p < 1`. The file
+records the case $`p = 1 / 2`, $`E[\sup_{t \le T} \sqrt{f}_t] \le \mu(\Omega) + 2 E[f_T]`, as a
+bound on the extended integral that is informative for a finite measure. Applied to $`f = g^2` over
+a probability space, it bounds the expected running maximum of a nonnegative process $`g` whose
+square is a submartingale; this is how the running maximum of an exponential martingale is shown to
+be integrable.
 
 ## Main declarations
 
-* `MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_setIntegral`,
-  `MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_setIntegral_posPart`: the finite-set
-  inequalities retaining the crossing event in the terminal expectation, for nonnegative and
-  general real submartingales.
-* `MeasureTheory.Submartingale.mul_measure_exists_mem_le_le`,
-  `MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_integral_posPart`: the maximal
+* {forward}`MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_setIntegral`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_setIntegral_posPart`: the
+  finite-set inequalities retaining the crossing event in the terminal expectation, for nonnegative
+  and general real submartingales.
+* {forward}`MeasureTheory.Submartingale.mul_measure_exists_mem_le_le`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_integral_posPart`: the maximal
   inequalities over a finite set of times.
-* `MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_setIntegral_of_countable`,
-  `MeasureTheory.Submartingale.mul_measure_exists_mem_lt_le_setIntegral_posPart_of_countable`: the
-  event-refined inequalities over a countable set of times.
-* `MeasureTheory.Submartingale.ae_biSup_ofReal_lt_top`,
-  `MeasureTheory.Martingale.ae_biSup_eNorm_lt_top`: almost sure finiteness of the supremum over a
-  countable set of times `≤ T`.
-* `MeasureTheory.Submartingale.aemeasurable_iSup_ofReal`,
-  `MeasureTheory.Martingale.aemeasurable_iSup_eNorm`: almost everywhere measurability of the running
-  supremum for right-continuous submartingales and martingales.
-* `MeasureTheory.Submartingale.mul_measure_exists_le_lt_le_setIntegral`,
-  `MeasureTheory.Submartingale.mul_measure_exists_le_lt_le_setIntegral_posPart`: the event-refined
-  inequalities over all times `t ≤ T`, for right-continuous paths.
-* `MeasureTheory.Submartingale.mul_measure_exists_le_lt_le`,
-  `MeasureTheory.Submartingale.mul_measure_exists_le_lt_le_integral_posPart`: the maximal
-  inequalities over all times `t ≤ T`, for right-continuous paths.
-* `MeasureTheory.Submartingale.sq_mul_measure_lt_iSup_sqrt_le`: the level sets of
-  `sup_{t ≤ T} √f_t` satisfy `c² μ{c < sup √f} ≤ E[f_T]`.
-* `MeasureTheory.Submartingale.lintegral_iSup_sqrt_le`,
-  `MeasureTheory.Submartingale.lintegral_iSup_sqrt_le_integral_posPart`: the bound on
-  `E[sup_{t ≤ T} √f_t]`, for nonnegative and general real submartingales.
-* `MeasureTheory.Martingale.submartingale_norm`: the norm of a Banach-valued martingale is a
-  submartingale, using Mathlib's conditional Jensen inequality `norm_condExp_le`.
-* `MeasureTheory.Submartingale.tsum_setLIntegral_ofReal_le`: the submartingale inequality for
-  positive parts summed over countably many disjoint events, each known at its own time before
-  `n`; the finite and norm forms below are derived from it.
-* `MeasureTheory.Submartingale.sum_setIntegral_le_integral`,
-  `MeasureTheory.Submartingale.mul_measure_exists_le_le_le`: the submartingale inequality summed
-  over disjoint adapted events and the weak maximal inequality for a submartingale indexed by `ℕ`
-  with almost everywhere nonnegative terminal value, on a filtration with σ-finite levels, split
-  along the first-crossing events `MeasureTheory.firstCrossingSet`.
-* `MeasureTheory.Martingale.sum_setIntegral_firstCrossingSet_norm_le`: Jensen's inequality on the
-  first-crossing events of the norm of a martingale indexed by `ℕ`.
-* `MeasureTheory.Martingale.mul_measure_exists_le_norm_le_le`: the weak maximal inequality for
-  the norm of a martingale indexed by `ℕ` on a filtration with σ-finite levels.
-* `MeasureTheory.Martingale.tsum_setLIntegral_eNorm_le`: Jensen's inequality on countably many
-  disjoint events, each known at its own time before `n`, for the norm of a martingale.
-* `MeasureTheory.Martingale.mul_measure_le_runningMax_le`: the weak maximal inequality for the
-  running maximum `TauCeti.runningMax` of the norm of a martingale indexed by `ℤ`, over the whole
-  past, on a filtration with σ-finite levels, derived from the countable-time first-crossing
-  inequality `TauCeti.mul_measure_lt_iSup_le_setLIntegral`.
-* `MeasureTheory.Martingale.mul_measure_exists_le_norm_lt_le`: the weak maximal inequality for
-  martingale norms.
-* `MeasureTheory.Martingale.measure_exists_le_norm_lt_le`: a terminal L¹ bound gives an outer
-  probability bound for the path-error event.
-* `MeasureTheory.Martingale.tendsto_measure_exists_le_norm_sub_lt`: terminal L¹ convergence
+* {forward}`MeasureTheory.Submartingale.mul_measure_exists_mem_le_le_setIntegral_of_countable`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_exists_mem_lt_le_setIntegral_posPart_of_countable`:
+  the event-refined inequalities over a countable set of times.
+* {forward}`MeasureTheory.Submartingale.ae_biSup_ofReal_lt_top`,
+  {forward}`MeasureTheory.Martingale.ae_biSup_eNorm_lt_top`: almost sure finiteness of the supremum
+  over a countable set of times $`\le T`.
+* {forward}`MeasureTheory.Submartingale.aemeasurable_iSup_ofReal`,
+  {forward}`MeasureTheory.Martingale.aemeasurable_iSup_eNorm`: almost everywhere measurability of
+  the running supremum for right-continuous submartingales and martingales.
+* {forward}`MeasureTheory.Submartingale.mul_measure_exists_le_lt_le_setIntegral`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_exists_le_lt_le_setIntegral_posPart`: the
+  event-refined inequalities over all times $`t \le T`, for right-continuous paths.
+* {forward}`MeasureTheory.Submartingale.mul_measure_exists_le_lt_le`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_exists_le_lt_le_integral_posPart`: the maximal
+  inequalities over all times $`t \le T`, for right-continuous paths.
+* {forward}`MeasureTheory.Submartingale.sq_mul_measure_lt_iSup_sqrt_le`: the level sets of
+  $`\sup_{t \le T} \sqrt{f}_t` satisfy $`c^2 \mu\{c < \sup \sqrt{f}\} \le E[f_T]`.
+* {forward}`MeasureTheory.Submartingale.lintegral_iSup_sqrt_le`,
+  {forward}`MeasureTheory.Submartingale.lintegral_iSup_sqrt_le_integral_posPart`: the bound on
+  $`E[\sup_{t \le T} \sqrt{f}_t]`, for nonnegative and general real submartingales.
+* {forward}`MeasureTheory.Martingale.submartingale_norm`: the norm of a Banach-valued martingale is
+  a submartingale, using Mathlib's conditional Jensen inequality {name}`norm_condExp_le`.
+* {forward}`MeasureTheory.Submartingale.tsum_setLIntegral_ofReal_le`: the submartingale inequality
+  for positive parts summed over countably many disjoint events, each known at its own time before
+  $`n`; the finite and norm forms below are derived from it.
+* {forward}`MeasureTheory.Submartingale.sum_setIntegral_le_integral`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_exists_le_le_le`: the submartingale inequality
+  summed over disjoint adapted events and the weak maximal inequality for a submartingale indexed by
+  $`\mathbb{N}` with almost everywhere nonnegative terminal value, on a filtration with σ-finite
+  levels, split along the first-crossing events {name}`MeasureTheory.firstCrossingSet`.
+* {forward}`MeasureTheory.Martingale.sum_setIntegral_firstCrossingSet_norm_le`: Jensen's inequality
+  on the first-crossing events of the norm of a martingale indexed by $`\mathbb{N}`.
+* {forward}`MeasureTheory.Martingale.mul_measure_exists_le_norm_le_le`: the weak maximal inequality
+  for the norm of a martingale indexed by $`\mathbb{N}` on a filtration with σ-finite levels.
+* {forward}`MeasureTheory.Martingale.tsum_setLIntegral_eNorm_le`: Jensen's inequality on countably
+  many disjoint events, each known at its own time before $`n`, for the norm of a martingale.
+* {forward}`MeasureTheory.Martingale.mul_measure_le_runningMax_le`: the weak maximal inequality for
+  the running maximum {name}`TauCeti.runningMax` of the norm of a martingale indexed by
+  $`\mathbb{Z}`, over the whole past, on a filtration with σ-finite levels, derived from the
+  countable-time first-crossing inequality {name}`TauCeti.mul_measure_lt_iSup_le_setLIntegral`.
+* {forward}`MeasureTheory.Martingale.mul_measure_exists_le_norm_lt_le`: the weak maximal inequality
+  for martingale norms.
+* {forward}`MeasureTheory.Martingale.measure_exists_le_norm_lt_le`: a terminal L¹ bound gives an
+  outer probability bound for the path-error event.
+* {forward}`MeasureTheory.Martingale.tendsto_measure_exists_le_norm_sub_lt`: terminal L¹ convergence
   implies uniform convergence in outer probability on the same horizon.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991,
   Theorem 1.3.8.
-* D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, Springer, 1999,
+* D. Revuz, M. Yor, _Continuous Martingales and Brownian Motion_, Springer, 1999,
   Theorem II.1.7.
 -/
 
@@ -115,7 +120,7 @@ namespace MeasureTheory.Submartingale
 variable {Ω ι : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι]
   {ℱ : Filtration ι m0} {f : ι → Ω → ℝ}
 
-/-- **Event-refined Doob inequality on a finite set.** The terminal expectation is restricted
+/-- *Event-refined Doob inequality on a finite set.* The terminal expectation is restricted
 to the same crossing event, even when the terminal time does not belong to the sampled set. -/
 theorem mul_measure_exists_mem_le_le_setIntegral [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (hnonneg : 0 ≤ f) (ε : ℝ≥0) {F : Finset ι} {T : ι}
@@ -160,8 +165,9 @@ theorem mul_measure_exists_mem_le_le_setIntegral [IsFiniteMeasure μ]
         exact maximal_ineq hg (fun _ ↦ hnonneg _) n
     _ ≤ _ := ENNReal.ofReal_le_ofReal (hf.setIntegral_le (hF _ (hmem n)) hmeas)
 
-/-- **Doob's maximal inequality over a finite set of times.** For a nonnegative submartingale `f`
-and a finite set `F` of times `≤ T`, `ε P(∃ t ∈ F, ε ≤ f_t) ≤ E[f_T]`. -/
+/-- *Doob's maximal inequality over a finite set of times.* For a nonnegative submartingale
+{lean}`f` and a finite set {lean}`F` of times $`\le T`,
+$`\varepsilon P(\exists t \in F, \varepsilon \le f_t) \le E[f_T]`. -/
 theorem mul_measure_exists_mem_le_le [IsFiniteMeasure μ] (hf : Submartingale f ℱ μ)
     (hnonneg : 0 ≤ f) (ε : ℝ≥0) {F : Finset ι} {T : ι} (hF : ∀ t ∈ F, t ≤ T) :
     ε * μ {ω | ∃ t ∈ F, (ε : ℝ) ≤ f t ω} ≤ ENNReal.ofReal (∫ ω, f T ω ∂μ) :=
@@ -169,7 +175,7 @@ theorem mul_measure_exists_mem_le_le [IsFiniteMeasure μ] (hf : Submartingale f 
     (ENNReal.ofReal_le_ofReal
       (setIntegral_le_integral (hf.integrable T) (Eventually.of_forall (hnonneg T))))
 
-/-- **Event-refined Doob inequality on a countable set.** Sampling need not include the
+/-- *Event-refined Doob inequality on a countable set.* Sampling need not include the
 terminal time; the expectation is restricted to exactly the sampled crossing event. -/
 theorem mul_measure_exists_mem_le_le_setIntegral_of_countable [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (hnonneg : 0 ≤ f) (ε : ℝ≥0)
@@ -231,8 +237,8 @@ theorem mul_measure_exists_mem_lt_le_setIntegral_of_countable [IsFiniteMeasure �
       (hf.integrable T).integrableOn (Eventually.of_forall (fun _ ↦ hnonneg T _))
       (Eventually.of_forall (by rw [hUnion]; exact hsub n)))
 
-/-- **Event-refined positive-part Doob inequality on a finite set.** No sign assumption on `f` or
-positivity side condition on `ε` is needed. -/
+/-- *Event-refined positive-part Doob inequality on a finite set.* No sign assumption on {lean}`f`
+or positivity side condition on {lean}`ε` is needed. -/
 theorem mul_measure_exists_mem_le_le_setIntegral_posPart [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (ε : ℝ≥0) {F : Finset ι} {T : ι} (hF : ∀ t ∈ F, t ≤ T) :
     ε * μ {ω | ∃ t ∈ F, (ε : ℝ) ≤ f t ω} ≤
@@ -248,7 +254,7 @@ theorem mul_measure_exists_mem_le_le_setIntegral_posPart [IsFiniteMeasure μ]
   rw [hset]
   exact hf.pos.mul_measure_exists_mem_le_le_setIntegral (fun _ _ ↦ posPart_nonneg _) ε hF
 
-/-- **Positive-part Doob maximal inequality on a finite set.** -/
+/-- *Positive-part Doob maximal inequality on a finite set.* -/
 theorem mul_measure_exists_mem_le_le_integral_posPart [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (ε : ℝ≥0) {F : Finset ι} {T : ι} (hF : ∀ t ∈ F, t ≤ T) :
     ε * μ {ω | ∃ t ∈ F, (ε : ℝ) ≤ f t ω} ≤ ENNReal.ofReal (∫ ω, (f⁺) T ω ∂μ) :=
@@ -256,7 +262,7 @@ theorem mul_measure_exists_mem_le_le_integral_posPart [IsFiniteMeasure μ]
     (ENNReal.ofReal_le_ofReal (setIntegral_le_integral (hf.pos.integrable T)
       (Eventually.of_forall fun _ ↦ posPart_nonneg _)))
 
-/-- **Event-refined positive-part Doob inequality for strict crossings on a countable set.** -/
+/-- *Event-refined positive-part Doob inequality for strict crossings on a countable set.* -/
 theorem mul_measure_exists_mem_lt_le_setIntegral_posPart_of_countable [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (ε : ℝ≥0) {S : Set ι} (hS : S.Countable) {T : ι}
     (hST : ∀ t ∈ S, t ≤ T) :
@@ -271,9 +277,10 @@ theorem mul_measure_exists_mem_lt_le_setIntegral_posPart_of_countable [IsFiniteM
   exact hf.pos.mul_measure_exists_mem_lt_le_setIntegral_of_countable
     (fun _ _ ↦ posPart_nonneg _) ε hS hST
 
-/-- **Almost sure finiteness of the supremum of a submartingale on a countable set.** Any real
+/-- *Almost sure finiteness of the supremum of a submartingale on a countable set.* Any real
 submartingale on a finite measure space has almost everywhere finite supremum
-`⨆ t ∈ S, ENNReal.ofReal (f t ω) < ∞` over any countable set `S` of times `≤ T`. -/
+$`\sup_{t \in S} \operatorname{ofReal}(f(t, \omega)) < \infty` over any countable set {lean}`S` of
+times $`\le T`. -/
 theorem ae_biSup_ofReal_lt_top [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) {S : Set ι} (hS : S.Countable) {T : ι} (hST : ∀ t ∈ S, t ≤ T) :
     ∀ᵐ ω ∂μ, (⨆ t ∈ S, ENNReal.ofReal (f t ω)) < ∞ := by
@@ -301,15 +308,15 @@ section ContinuousTime
 
 variable [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
 
-/-- **Almost everywhere measurability of the running positive-part supremum of a right-continuous
-submartingale.** -/
+/-- *Almost everywhere measurability of the running positive-part supremum of a right-continuous
+submartingale.* -/
 theorem aemeasurable_iSup_ofReal (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) :
     AEMeasurable (fun ω ↦ ⨆ t ≤ T, ENNReal.ofReal (f t ω)) μ :=
   aemeasurable_iSup_le_ofReal
     (fun t ↦ ((hf.stronglyAdapted t).measurable.mono (ℱ.le t) le_rfl).aemeasurable) hcont
 
-/-- **Event-refined Doob inequality in continuous time.** Almost surely right-continuous paths
+/-- *Event-refined Doob inequality in continuous time.* Almost surely right-continuous paths
 allow all times before the terminal time, retaining the same strict crossing event in the
 terminal expectation. The measure need not be complete and the filtration need not be usual. -/
 theorem mul_measure_exists_le_lt_le_setIntegral [IsFiniteMeasure μ]
@@ -331,9 +338,10 @@ theorem mul_measure_exists_le_lt_le_setIntegral [IsFiniteMeasure μ]
   exact hf.mul_measure_exists_mem_lt_le_setIntegral_of_countable hnonneg ε hSc
     (fun _ ht ↦ hST ht)
 
-/-- **Doob's maximal inequality in continuous time.** Let `f` be a nonnegative submartingale
-indexed by a second countable time set, such as `ℝ≥0`, whose paths are almost surely
-right-continuous at every time before `T`. Then `ε P(∃ t ≤ T, ε < f_t) ≤ E[f_T]`. -/
+/-- *Doob's maximal inequality in continuous time.* Let {lean}`f` be a nonnegative submartingale
+indexed by a second countable time set, such as $`\mathbb{R}\ge0`, whose paths are almost surely
+right-continuous at every time before {lean}`T`. Then
+$`\varepsilon P(\exists t \le T, \varepsilon < f_t) \le E[f_T]`. -/
 theorem mul_measure_exists_le_lt_le [IsFiniteMeasure μ] (hf : Submartingale f ℱ μ)
     (hnonneg : 0 ≤ f) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) (ε : ℝ≥0) :
@@ -342,7 +350,7 @@ theorem mul_measure_exists_le_lt_le [IsFiniteMeasure μ] (hf : Submartingale f �
     (ENNReal.ofReal_le_ofReal
       (setIntegral_le_integral (hf.integrable T) (Eventually.of_forall (hnonneg T))))
 
-/-- **Event-refined positive-part Doob inequality for strict crossings in continuous time.** -/
+/-- *Event-refined positive-part Doob inequality for strict crossings in continuous time.* -/
 theorem mul_measure_exists_le_lt_le_setIntegral_posPart [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) (ε : ℝ≥0) :
@@ -358,7 +366,7 @@ theorem mul_measure_exists_le_lt_le_setIntegral_posPart [IsFiniteMeasure μ]
     (hcont.mono fun _ hω t ht ↦ ?_) ε
   simpa only [Pi.posPart_apply, posPart_def] using (hω t ht).sup continuousWithinAt_const
 
-/-- **Positive-part Doob maximal inequality for strict crossings in continuous time.** -/
+/-- *Positive-part Doob maximal inequality for strict crossings in continuous time.* -/
 theorem mul_measure_exists_le_lt_le_integral_posPart [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) (ε : ℝ≥0) :
@@ -367,10 +375,10 @@ theorem mul_measure_exists_le_lt_le_integral_posPart [IsFiniteMeasure μ]
     (ENNReal.ofReal_le_ofReal (setIntegral_le_integral (hf.pos.integrable T)
       (Eventually.of_forall fun _ ↦ posPart_nonneg _)))
 
-/-- **Level sets of the running maximum of `√f`.** For a nonnegative submartingale `f` whose
-paths are almost surely right-continuous before `T`, and any level `c ≥ 0`, the set where
-`sup_{t ≤ T} √f_t` exceeds `c` is the set where some `f_t` with `t ≤ T` exceeds `c²`, so
-`c² μ{c < sup √f} ≤ E[f_T]`. -/
+/-- *Level sets of the running maximum of $`\sqrt{f}`.* For a nonnegative submartingale {lean}`f`
+whose paths are almost surely right-continuous before {lean}`T`, and any level $`c \ge 0`, the set
+where $`\sup_{t \le T} \sqrt{f}_t` exceeds {lean}`c` is the set where some $`f_t` with $`t \le T`
+exceeds $`c^2`, so $`c^2 \mu\{c < \sup \sqrt{f}\} \le E[f_T]`. -/
 theorem sq_mul_measure_lt_iSup_sqrt_le [IsFiniteMeasure μ] (hf : Submartingale f ℱ μ)
     (hnonneg : 0 ≤ f) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) (c : ℝ≥0) :
@@ -388,12 +396,12 @@ theorem sq_mul_measure_lt_iSup_sqrt_le [IsFiniteMeasure μ] (hf : Submartingale 
   have hmax := hf.mul_measure_exists_le_lt_le hnonneg hcont (c ^ 2)
   rwa [← hset, ENNReal.coe_pow] at hmax
 
-/-- **The running maximum of the square root of a submartingale, in `L¹`.** For a nonnegative
-submartingale `f` whose paths are almost surely right-continuous before `T`, the extended integral
-satisfies `∫⁻ sup_{t ≤ T} √f_t ≤ μ(Ω) + 2 E[f_T]`. For a finite measure the right-hand side is
-finite, so the running maximum is integrable; for an infinite measure it is `∞` and the bound is
-vacuous. The integrand is almost everywhere measurable by
-`MeasureTheory.aemeasurable_iSup_le_ofReal`. -/
+/-- *The running maximum of the square root of a submartingale, in $`L^1`.* For a nonnegative
+submartingale {lean}`f` whose paths are almost surely right-continuous before {lean}`T`, the
+extended integral satisfies $`\int^{-} \sup_{t \le T} \sqrt{f}_t \le \mu(\Omega) + 2 E[f_T]`. For a
+finite measure the right-hand side is finite, so the running maximum is integrable; for an infinite
+measure it is $`\infty` and the bound is vacuous. The integrand is almost everywhere measurable by
+{name}`MeasureTheory.aemeasurable_iSup_le_ofReal`. -/
 theorem lintegral_iSup_sqrt_le (hf : Submartingale f ℱ μ)
     (hnonneg : 0 ≤ f) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) :
@@ -436,9 +444,10 @@ theorem lintegral_iSup_sqrt_le (hf : Submartingale f ℱ μ)
     _ = μ univ + 2 * E := by
         rw [ENNReal.tsum_mul_right, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
 
-/-- **The running maximum of the square root of a real submartingale, in `L¹`.** For a
-submartingale `f` whose paths are almost surely right-continuous before `T`, the extended integral
-satisfies `∫⁻ sup_{t ≤ T} √f_t ≤ μ(Ω) + 2 E[f_T⁺]`, where `√x = 0` for `x ≤ 0`. -/
+/-- *The running maximum of the square root of a real submartingale, in $`L^1`.* For a submartingale
+{lean}`f` whose paths are almost surely right-continuous before {lean}`T`, the extended integral
+satisfies $`\int^{-} \sup_{t \le T} \sqrt{f}_t \le \mu(\Omega) + 2 E[f_T^+]`, where $`\sqrt{x} = 0`
+for $`x \le 0`. -/
 theorem lintegral_iSup_sqrt_le_integral_posPart (hf : Submartingale f ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ f u ω) (Ioi t) t) :
     ∫⁻ ω, ⨆ t ≤ T, ENNReal.ofReal √(f t ω) ∂μ ≤
@@ -463,9 +472,9 @@ section FirstCrossing
 
 variable {Ω β : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- **Submartingale inequality on countably many disjoint adapted events**, for positive parts:
-if the events `C k` are pairwise disjoint and each `C k` is known at a time `τ k ≤ n`, then
-`∑ₖ E[(f_{τ k})⁺ 1_{C k}] ≤ E[f_n⁺]`. The measure need not be finite. -/
+/-- *Submartingale inequality on countably many disjoint adapted events*, for positive parts: if the
+events $`C(k)` are pairwise disjoint and each $`C(k)` is known at a time $`\tau k \le n`, then
+$`\sum_k E[(f_{\tau(k)})^+ 1_{C(k)}] \le E[f_n^+]`. The measure need not be finite. -/
 theorem Submartingale.tsum_setLIntegral_ofReal_le {ι κ : Type*} [Preorder ι] [Countable κ]
     {μ : Measure Ω} {ℱ : Filtration ι mΩ} [SigmaFiniteFiltration μ ℱ] {f : ι → Ω → ℝ}
     (hf : Submartingale f ℱ μ) {n : ι} (τ : κ → ι) (hτ : ∀ k, τ k ≤ n) {C : κ → Set Ω}
@@ -478,10 +487,11 @@ theorem Submartingale.tsum_setLIntegral_ofReal_le {ι κ : Type*} [Preorder ι] 
         (lintegral_iUnion (fun k ↦ ℱ.le _ _ (hC k)) hdisj _).symm
     _ ≤ ∫⁻ ω, ENNReal.ofReal (f n ω) ∂μ := setLIntegral_le_lintegral _ _
 
-/-- **Submartingale inequality on disjoint adapted events** for a submartingale indexed by `ℕ`: if
-`C_j` is `ℱ j`-measurable for each `j`, the `C_j` are pairwise disjoint and `f_n ≥ 0` almost
-everywhere, then `∑_{j ≤ n} E[f_j 1_{C_j}] ≤ E[f_n]`. The first-crossing events
-`firstCrossingSet` are the main example. The measure need not be finite. -/
+/-- *Submartingale inequality on disjoint adapted events* for a submartingale indexed by
+$`\mathbb{N}`: if $`C_j` is $`\mathcal{F} j`-measurable for each $`j`, the $`C_j` are pairwise
+disjoint and $`f_n \ge 0` almost everywhere, then $`\sum_{j \le n} E[f_j 1_{C_j}] \le E[f_n]`. The
+first-crossing events {name}`firstCrossingSet` are the main example. The measure need not be finite.
+-/
 theorem Submartingale.sum_setIntegral_le_integral {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
     [SigmaFiniteFiltration μ ℱ] {f : ℕ → Ω → ℝ} (hf : Submartingale f ℱ μ) {n : ℕ}
     (hnonneg : 0 ≤ᵐ[μ] f n) {C : ℕ → Set Ω} (hC : ∀ j, MeasurableSet[ℱ j] (C j))
@@ -507,9 +517,10 @@ theorem Submartingale.sum_setIntegral_le_integral {μ : Measure Ω} {ℱ : Filtr
     _ = ∫ ω, f n ω ∂μ :=
         (integral_eq_lintegral_of_nonneg_ae hnonneg (hf.integrable n).aestronglyMeasurable).symm
 
-/-- **Doob's weak maximal inequality for a submartingale indexed by `ℕ`** on a filtration with
-σ-finite levels: if `f_n ≥ 0` almost everywhere, then `ε μ(∃ j ≤ n, ε ≤ f_j) ≤ E[f_n]`. The
-measure need not be finite. -/
+/-- *Doob's weak maximal inequality for a submartingale indexed by $`\mathbb{N}`* on a filtration
+with σ-finite levels: if $`f_n \ge 0` almost everywhere, then
+$`\varepsilon \mu(\exists j \le n, \varepsilon \le f_j) \le E[f_n]`. The measure need not be finite.
+-/
 theorem Submartingale.mul_measure_exists_le_le_le {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
     [SigmaFiniteFiltration μ ℱ] {f : ℕ → Ω → ℝ} (hf : Submartingale f ℱ μ) (ε : ℝ≥0) (n : ℕ)
     (hnonneg : 0 ≤ᵐ[μ] f n) :
@@ -559,8 +570,8 @@ theorem submartingale_norm [Preorder ι] {ℱ : Filtration ι mΩ}
   filter_upwards [norm_condExp_le (m := ℱ s) (M t), hM.condExp_ae_eq hst] with ω h₁ h₂
   simpa only [h₂] using h₁
 
-/-- **Almost sure finiteness of the supremum of a martingale's extended norm on a countable set.**
-Requires no `MemLp` assumption beyond martingale integrability. -/
+/-- *Almost sure finiteness of the supremum of a martingale's extended norm on a countable set.*
+Requires no {name}`MemLp` assumption beyond martingale integrability. -/
 theorem ae_biSup_eNorm_lt_top [LinearOrder ι] [IsFiniteMeasure μ] {ℱ : Filtration ι mΩ}
     {M : ι → Ω → E} (hM : Martingale M ℱ μ) {S : Set ι} (hS : S.Countable) {T : ι}
     (hST : ∀ t ∈ S, t ≤ T) :
@@ -568,9 +579,9 @@ theorem ae_biSup_eNorm_lt_top [LinearOrder ι] [IsFiniteMeasure μ] {ℱ : Filtr
   simp_rw [← ofReal_norm]
   exact hM.submartingale_norm.ae_biSup_ofReal_lt_top hS hST
 
-/-- **Jensen's inequality on the first-crossing events** of the norm of a martingale indexed by
-`ℕ`: `∑_{j ≤ n} E[‖M_j‖ 1_{C_j}] ≤ E[‖M_n‖]`, where `C_j` is the event that `‖M‖` first reaches `ε`
-at time `j`. The measure need not be finite. -/
+/-- *Jensen's inequality on the first-crossing events* of the norm of a martingale indexed by
+$`\mathbb{N}`: $`\sum_{j \le n} E[\|M_j\| 1_{C_j}] \le E[\|M_n\|]`, where $`C_j` is the event that
+$`\|M\|` first reaches {lean}`ε` at time $`j`. The measure need not be finite. -/
 theorem sum_setIntegral_firstCrossingSet_norm_le {ℱ : Filtration ℕ mΩ}
     [SigmaFiniteFiltration μ ℱ] {M : ℕ → Ω → E} (hM : Martingale M ℱ μ) (ε : ℝ) (n : ℕ) :
     ∑ j ∈ Finset.range (n + 1), ∫ ω in firstCrossingSet (fun j ω ↦ ‖M j ω‖) ε j, ‖M j ω‖ ∂μ ≤
@@ -579,16 +590,18 @@ theorem sum_setIntegral_firstCrossingSet_norm_le {ℱ : Filtration ℕ mΩ}
     (hM.stronglyAdapted.norm.adapted.measurableSet_firstCrossingSet ε)
     (pairwise_disjoint_firstCrossingSet _ ε)
 
-/-- **Doob's weak maximal inequality for the norm of a martingale indexed by `ℕ`** on a filtration
-with σ-finite levels: `ε μ(∃ j ≤ n, ε ≤ ‖M_j‖) ≤ E[‖M_n‖]`. The measure need not be finite. -/
+/-- *Doob's weak maximal inequality for the norm of a martingale indexed by $`\mathbb{N}`* on a
+filtration with σ-finite levels:
+$`\varepsilon \mu(\exists j \le n, \varepsilon \le \|M_j\|) \le E[\|M_n\|]`. The measure need not be
+finite. -/
 theorem mul_measure_exists_le_norm_le_le {ℱ : Filtration ℕ mΩ} [SigmaFiniteFiltration μ ℱ]
     {M : ℕ → Ω → E} (hM : Martingale M ℱ μ) (ε : ℝ≥0) (n : ℕ) :
     ε * μ {ω | ∃ j ≤ n, (ε : ℝ) ≤ ‖M j ω‖} ≤ ENNReal.ofReal (∫ ω, ‖M n ω‖ ∂μ) :=
   hM.submartingale_norm.mul_measure_exists_le_le_le ε n (ae_of_all _ fun _ ↦ norm_nonneg _)
 
-/-- **Jensen's inequality on disjoint adapted events** for the norm of a martingale: if the
-events `C k` are pairwise disjoint and each `C k` is known at a time `τ k ≤ n`, then
-`∑ₖ E[‖M_{τ k}‖ 1_{C k}] ≤ E[‖M_n‖]`. The measure need not be finite. -/
+/-- *Jensen's inequality on disjoint adapted events* for the norm of a martingale: if the
+events $`C(k)` are pairwise disjoint and each $`C(k)` is known at a time $`\tau k \le n`, then
+$`\sum_k E[\|M_{\tau(k)}\| 1_{C(k)}] \le E[\|M_n\|]`. The measure need not be finite. -/
 theorem tsum_setLIntegral_eNorm_le {κ : Type*} [Preorder ι] [Countable κ]
     {ℱ : Filtration ι mΩ} [SigmaFiniteFiltration μ ℱ] {M : ι → Ω → E} (hM : Martingale M ℱ μ)
     {n : ι} (τ : κ → ι) (hτ : ∀ k, τ k ≤ n) {C : κ → Set Ω}
@@ -596,9 +609,10 @@ theorem tsum_setLIntegral_eNorm_le {κ : Type*} [Preorder ι] [Countable κ]
     ∑' k, ∫⁻ ω in C k, ‖M (τ k) ω‖ₑ ∂μ ≤ ∫⁻ ω, ‖M n ω‖ₑ ∂μ := by
   simpa only [ofReal_norm] using hM.submartingale_norm.tsum_setLIntegral_ofReal_le τ hτ hC hdisj
 
-/-- **Doob's weak maximal inequality for the running maximum** of the norm of a martingale indexed
-by `ℤ`, on a filtration with σ-finite levels: `ε μ(ε ≤ sup_{j ≤ n} ‖M_j‖) ≤ E[‖M_n‖]`. The supremum
-over the unbounded past need not be attained. The measure need not be finite. -/
+/-- *Doob's weak maximal inequality for the running maximum* of the norm of a martingale indexed by
+$`\mathbb{Z}`, on a filtration with σ-finite levels:
+$`\varepsilon \mu(\varepsilon \le \sup_{j \le n} \|M_j\|) \le E[\|M_n\|]`. The supremum over the
+unbounded past need not be attained. The measure need not be finite. -/
 theorem mul_measure_le_runningMax_le {ℱ : Filtration ℤ mΩ} [SigmaFiniteFiltration μ ℱ]
     {M : ℤ → Ω → E} (hM : Martingale M ℱ μ) (ε : ℝ≥0) (n : ℤ) :
     ε * μ {ω | (ε : ℝ≥0∞) ≤ TauCeti.runningMax M n ω} ≤ ENNReal.ofReal (∫ ω, ‖M n ω‖ ∂μ) := by
@@ -622,15 +636,15 @@ variable [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] [SecondCounta
   [IsFiniteMeasure μ] {ℱ : Filtration ι mΩ} {M : ι → Ω → E}
 
 omit [CompleteSpace E] [IsFiniteMeasure μ] in
-/-- **Almost everywhere measurability of the running extended norm of a right-continuous
-martingale.** -/
+/-- *Almost everywhere measurability of the running extended norm of a right-continuous
+martingale.* -/
 theorem aemeasurable_iSup_eNorm (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t) :
     AEMeasurable (fun ω ↦ ⨆ t ≤ T, ‖M t ω‖ₑ) μ :=
   aemeasurable_iSup_le_eNorm
     (fun t _ ↦ ((hM.stronglyAdapted t).mono (ℱ.le t)).aestronglyMeasurable.eNorm) hcont
 
-/-- **Doob's weak maximal inequality for the norm of a martingale.** A terminal L¹
+/-- *Doob's weak maximal inequality for the norm of a martingale.* A terminal L¹
 bound controls the outer probability of a uniform path error. -/
 theorem mul_measure_exists_le_norm_lt_le (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
@@ -640,9 +654,9 @@ theorem mul_measure_exists_le_norm_lt_le (hM : Martingale M ℱ μ) {T : ι}
   exact hM.submartingale_norm.mul_measure_exists_le_lt_le (fun _ _ ↦ norm_nonneg _)
     (hcont.mono fun ω hω t ht ↦ (hω t ht).norm) ε
 
-/-- A terminal L¹ bound of `ε * δ` bounds by `δ` the outer probability that a martingale's
-norm exceeds the threshold `ε` before `T`. Apply this to a difference of martingales
-to control their uniform path error. -/
+/-- A terminal L¹ bound of $`\varepsilon \cdot \delta` bounds by {lean}`δ` the outer probability
+that a martingale's norm exceeds the threshold {lean}`ε` before {lean}`T`. Apply this to a
+difference of martingales to control their uniform path error. -/
 theorem measure_exists_le_norm_lt_le (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t)
     {ε δ : ℝ≥0} (hterminal : ∫ ω, ‖M T ω‖ ∂μ ≤ (ε : ℝ) * δ) :

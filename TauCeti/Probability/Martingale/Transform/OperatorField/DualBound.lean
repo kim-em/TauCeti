@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Transform.OperatorField.Adjoint
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Function.Lp.BochnerDual
 
+set_option doc.verso true
+
 /-!
 # Bounds for the adjoint martingale transform
 
@@ -20,13 +22,13 @@ vector-dependent exceptional null sets.
 
 The proof uses simple primal functions to norm the dual-valued output, conditions these tests
 onto the terminal level, and applies
-`TauCeti.integral_martingaleTransform_adjoint_pairing_of_memLp`. Integrability of the scalar
+{name}`TauCeti.integral_martingaleTransform_adjoint_pairing_of_memLp`. Integrability of the scalar
 pairings follows directly from the primal coefficient bounds, without first establishing a
 norm bound for the adjoint coefficients.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §3.5.a, especially Proposition 3.5.5.
 -/
 

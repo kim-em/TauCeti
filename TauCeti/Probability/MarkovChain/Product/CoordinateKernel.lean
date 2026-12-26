@@ -8,19 +8,22 @@ module
 public import TauCeti.Probability.MarkovChain.DirichletForm
 import TauCeti.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # The coordinate-update kernel on a finite product
 
-On a finite product of countable state spaces, the coordinate kernel updates coordinate `i`
-with the kernel `κ i` at rate `w i`, keeping the other coordinates fixed. Under a product of
+On a finite product of countable state spaces, the coordinate kernel updates coordinate $`i`
+with the kernel $`\kappa_i` at rate $`w_i`, keeping the other coordinates fixed. Under a product of
 probability measures on finite factors, its Dirichlet form is the weighted sum of the mean
 Dirichlet forms of its coordinate sections; for a function of one coordinate it is the
 rate-scaled Dirichlet form of that factor.
 
 ## References
 
-* P. Diaconis and L. Saloff-Coste, [*Logarithmic Sobolev inequalities for finite Markov
-  chains*][diaconis-saloff-coste], Ann. Appl. Probab. 6 (1996), product lemma.
+* P. Diaconis and L. Saloff-Coste,
+  [*Logarithmic Sobolev inequalities for finite Markov chains*][diaconis-saloff-coste],
+  Ann. Appl. Probab. 6 (1996), product lemma.
 * C. Defant, [CycleCutoff tensorization][cyclecutoff], the finite uniform case.
 
 [cyclecutoff]: https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/LsiTensorization.lean#L97-L212
@@ -50,7 +53,7 @@ private def updateKernel (i : ι) (κ : Kernel (T i) (T i)) :
 private theorem updateKernel_apply (i : ι) (κ : Kernel (T i) (T i)) (x : ∀ i, T i) :
     updateKernel i κ x = (κ (x i)).map (Function.update x i) := rfl
 
-/-- At each step, the kernel updates coordinate `i` using `κ i` at rate `w i`, keeping all
+/-- At each step, the kernel updates coordinate $`i` using $`\kappa i` at rate $`w(i)`, keeping all
 other coordinates fixed. -/
 def coordinateKernel (w : ι → ℝ≥0) (κ : ∀ i, Kernel (T i) (T i)) :
     Kernel (∀ i, T i) (∀ i, T i) :=
@@ -140,8 +143,8 @@ theorem dirichletForm_coordinateKernel (w : ι → ℝ≥0) (κ : ∀ i, Kernel 
     (fun x ↦ by simp only [coordinateKernel_apply, updateKernel_apply])]
   simp_rw [dirichletForm_updateKernel]
 
-/-- For a function of coordinate `i` alone, the product Dirichlet form equals the marginal
-Dirichlet form multiplied by the update rate `w i`. -/
+/-- For a function of coordinate {lean}`i` alone, the product Dirichlet form equals the marginal
+Dirichlet form multiplied by the update rate {lean}`w i`. -/
 theorem dirichletForm_coordinateKernel_comp_eval (w : ι → ℝ≥0)
     (κ : ∀ i, Kernel (T i) (T i)) [∀ i, IsFiniteKernel (κ i)]
     (π : ∀ i, Measure (T i)) [∀ i, IsProbabilityMeasure (π i)] (i : ι) (g : T i → ℝ) :

@@ -15,69 +15,75 @@ import TauCeti.Probability.Martingale.OnCover
 import TauCeti.Probability.Process.Adapted
 import TauCeti.Probability.Process.LimitAtBot
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gundy decomposition of a martingale indexed by `ℤ`
+# The Gundy decomposition of a martingale indexed by $`\mathbb{Z}`
 
-Let `f` be a martingale indexed by `ℤ` with values in a real Banach space, on a filtration whose
-levels are σ-finite, with an almost everywhere limit `u` at `-∞`, and let `a ≥ 0` be a height.
-The Gundy decomposition writes `f = g + b + h` as a sum of three martingales for the same
-filtration. At `-∞` the backward limit is split at the height: `g → 1_{‖u‖ < a} u`,
-`b → 1_{‖u‖ ≥ a} u` and `h → 0`. At every time `n`,
+Let $`f` be a martingale indexed by $`\mathbb{Z}` with values in a real Banach space, on a
+filtration whose levels are σ-finite, with an almost everywhere limit $`u` at $`-\infty`, and let
+$`a \ge 0` be a height. The Gundy decomposition writes $`f = g + b + h` as a sum of three
+martingales for the same filtration. At $`-\infty` the backward limit is split at the height:
+$`g \to 1_{\|u\| < a} u`, $`b \to 1_{\|u\| \ge a} u` and $`h \to 0`. At every time $`n`,
 
-* the good part is bounded: `‖gₙ‖ ≤ 2a` almost everywhere, and `‖gₙ‖₁ ≤ 3‖fₙ‖₁`;
-* the bad part vanishes off a small set: `a · μ {b★ₙ > 0} ≤ 3‖fₙ‖₁`, where
-  `b★ₙ = sup_{j ≤ n} ‖bⱼ‖` is `TauCeti.runningMax`;
-* the third part has small variation: `∑_{j ≤ n} ‖hⱼ - hⱼ₋₁‖₁ ≤ 4‖fₙ‖₁`.
+* the good part is bounded: $`\|g_n\| \le 2a` almost everywhere, and $`\|g_n\|_1 \le 3\|f_n\|_1`;
+* the bad part vanishes off a small set: $`a \cdot \mu\{b^\star_n > 0\} \le 3\|f_n\|_1`, where
+  $`b^\star_n = \sup_{j \le n} \|b_j\|` is {name}`TauCeti.runningMax`;
+* the third part has small variation: $`\sum_{j \le n} \|h_j - h_{j-1}\|_1 \le 4\|f_n\|_1`.
 
-A step at which `f` does not move almost everywhere is a step at which none of the three parts
-moves. The form for martingales indexed by `ℕ`,
-`MeasureTheory.Martingale.exists_gundy_decomposition`, is derived from this one in
-`TauCeti.Probability.Martingale.Gundy`.
+A step at which $`f` does not move almost everywhere is a step at which none of the three parts
+moves. The form for martingales indexed by $`\mathbb{N}`,
+{name (scope := "TauCeti.Probability.Martingale.Gundy")}`MeasureTheory.Martingale.exists_gundy_decomposition`,
+is derived from this one in {module -checked}`TauCeti.Probability.Martingale.Gundy`.
 
 ## Implementation notes
 
-This is Gundy's construction, run over the whole past. Let
-`Jₖ = 1_{Cₖ₊₁} (fₖ₊₁ - fₖ)` be the jump of `f` at its first crossing of the height, where `Cₖ` is
-the event that `‖f‖` reaches `a` for the first time at `k`; at most one `Cₖ` contains a given
-point. The compensator `Aₙ = ∑_{k < n} ‖E[Jₖ | ℱₖ]‖` is a series over the past, valued in
-`ℝ≥0∞`. The predictable event `{k < σ}` is the run set: `‖u‖ < a`, `‖fⱼ‖ < a` for all `j ≤ k`,
-and `Aₖ₊₁ < a`. It decreases in `k`, and almost every point with `‖u‖ < a` lies in a run set,
-because `‖fⱼ‖ → ‖u‖` and `Aₖ → 0` at `-∞`. Then
+This is Gundy's construction, run over the whole past. Let $`J_k = 1_{C_{k+1}} (f_{k+1} - f_k)` be
+the jump of $`f` at its first crossing of the height, where $`C_k` is the event that $`\|f\|`
+reaches $`a` for the first time at $`k`; at most one $`C_k` contains a given point. The compensator
+$`A_n = \sum_{k < n} \|E[J_k | \mathcal{F}_k]\|` is a series over the past, valued in
+$`\mathbb{R}\ge0\infty`. The predictable event $`\{k < \sigma\}` is the run set: $`\|u\| < a`,
+$`\|f_j\| < a` for all $`j \le k`, and $`A_{k+1} < a`. It decreases in $`k`, and almost every point
+with $`\|u\| < a` lies in a run set, because $`\|f_j\| \to \|u\|` and $`A_k \to 0` at $`-\infty`.
+Then
 
-* `hₙ = ∑_{k < n} 1_{k < σ} (Jₖ - E[Jₖ | ℱₖ])`,
-* `bₙ = 1_{‖u‖ ≥ a} fₙ + ∑_{k < n} 1_{-∞ < σ ≤ k} (fₖ₊₁ - fₖ)`,
-* `gₙ = fₙ - bₙ - hₙ`.
+* $`h_n = \sum_{k < n} 1_{k < \sigma} (J_k - E[J_k | \mathcal{F}_k])`,
+* $`b_n = 1_{\|u\| \ge a} f_n + \sum_{k < n} 1_{-\infty < \sigma \le k} (f_{k+1} - f_k)`,
+* $`g_n = f_n - b_n - h_n`.
 
-All three series converge at every point: the first has at most one jump and compensators of
-total norm at most `a`, and the second has finitely many nonzero terms. Before `σ ∧ n` the good
-part is `f_{σ ∧ n}` with the crossing jump removed, of norm at most `min(a, ‖f_{σ ∧ n}‖)`, plus
-compensators of total norm at most `a`. The events `{σ ∧ n = j}` are disjoint and known at time
-`j`, so the norm of `f_{σ ∧ n}` integrates to at most `‖fₙ‖₁`; the same holds for the crossing
-events, which bounds `∑_{k < n} ‖Jₖ‖₁` by `2‖fₙ‖₁`. The weak maximal inequality over the whole
-past, `MeasureTheory.Martingale.mul_measure_le_runningMax_le`, dominates `‖u‖` by the running
+All three series converge at every point: the first has at most one jump and compensators of total
+norm at most $`a`, and the second has finitely many nonzero terms. Before $`\sigma \land n` the good
+part is $`f_{\sigma \land n}` with the crossing jump removed, of norm at most
+$`\min(a, \|f_{\sigma \land n}\|)`, plus compensators of total norm at most $`a`. The events
+$`\{\sigma \land n = j\}` are disjoint and known at time $`j`, so the norm of $`f_{\sigma \land n}`
+integrates to at most $`\|f_n\|_1`; the same holds for the crossing events, which bounds
+$`\sum_{k < n} \|J_k\|_1` by $`2\|f_n\|_1`. The weak maximal inequality over the whole past,
+{name}`MeasureTheory.Martingale.mul_measure_le_runningMax_le`, dominates $`\|u\|` by the running
 maximum and gives the bound on the bad part.
 
 ## Main result
 
-* `MeasureTheory.Martingale.exists_gundy_decomposition_int`: the Gundy decomposition of a
-  Banach-valued martingale indexed by `ℤ` on a σ-finite filtration.
+* {forward}`MeasureTheory.Martingale.exists_gundy_decomposition_int`: the Gundy decomposition of a
+  Banach-valued martingale indexed by $`\mathbb{Z}` on a σ-finite filtration.
 
 ## References
 
-* R. F. Gundy, *A decomposition for `L¹`-bounded martingales*, Ann. Math. Statist. 39 (1968),
+* R. F. Gundy, _A decomposition for $`L^1`-bounded martingales_, Ann. Math. Statist. 39 (1968),
   134–138, Theorem 3.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Theorem 3.4.1.
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31,
   Theorem 6.2.
 
 ## Provenance
 
-The construction and its supporting declarations elsewhere (the first-crossing events, the
-σ-finite weak maximal inequality and the transform by predictable events) adapt, to the whole
-past, the formalization by jmamvanneerven in Tau Ceti pull request 56237,
-<https://github.com/TauCetiProject/TauCeti/pull/56237>, branch head `d4c1d7c`.
+The construction and its supporting declarations elsewhere (the first-crossing events, the σ-finite
+weak maximal inequality and the transform by predictable events) adapt, to the whole past, the
+formalization by jmamvanneerven in Tau Ceti pull request 56237,
+{url}`https://github.com/TauCetiProject/TauCeti/pull/56237`, branch head
+[d4c1d7c](https://github.com/TauCetiProject/TauCeti/commit/d4c1d7c).
 -/
 
 public section
@@ -91,7 +97,8 @@ namespace MeasureTheory.Martingale
 
 /-! ### Sums over the whole past -/
 
-/-- The sum `∑_{k < n} x k` over the whole past of `n`, counted backwards from `n - 1`. -/
+/-- The sum $`\sum_{k < n} x k` over the whole past of {lean}`n`, counted backwards from $`n - 1`.
+-/
 private def pastSum {M : Type*} [AddCommMonoid M] [TopologicalSpace M] (x : ℤ → M) (n : ℤ) : M :=
   ∑' i : ℕ, x (n - 1 - i)
 
@@ -103,7 +110,8 @@ private theorem pastSum_succ {M : Type*} [AddCommMonoid M] [TopologicalSpace M] 
   simp only [h]
   simp only [Nat.cast_zero, sub_zero, add_sub_cancel_right, pastSum, add_comm]
 
-/-- The sum over the past of `n` is a tail of the sum over the past of any later `n'`. -/
+/-- The sum over the past of {lean}`n` is a tail of the sum over the past of any later {lean}`n'`.
+-/
 private theorem pastSum_eq_tsum_add {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     {x : ℤ → M} {n n' : ℤ} (h : n ≤ n') :
     pastSum x n = ∑' i : ℕ, x (n' - 1 - ((i + (n' - n).toNat : ℕ) : ℤ)) := by
@@ -121,10 +129,11 @@ section Defs
 
 variable (μ ℱ f a)
 
-/-- The backward limit of `f`, where it exists. -/
+/-- The backward limit of {lean}`f`, where it exists. -/
 private def backLim (ω : Ω) : E := limUnder atBot fun n ↦ f n ω
 
-/-- The jump of `f` from time `k` to `k + 1` when `k + 1` is the first crossing time. -/
+/-- The jump of {lean}`f` from time {lean}`k` to $`k + 1` when $`k + 1` is the first crossing time.
+-/
 private def crossingJump (k : ℤ) : Ω → E :=
   (firstCrossingSet (fun j ω ↦ ‖f j ω‖) a (k + 1)).indicator (f (k + 1) - f k)
 
@@ -132,7 +141,7 @@ end Defs
 
 /-! ### Crossing events -/
 
-/-- Unless `f` reaches the height at time `k + 1`, there is no crossing jump at `k`. -/
+/-- Unless {lean}`f` reaches the height at time $`k + 1`, there is no crossing jump at {lean}`k`. -/
 private theorem crossingJump_apply_eq_zero (h : ‖f (k + 1) ω‖ < a) :
     crossingJump f a k ω = 0 :=
   Set.indicator_of_notMem (s := firstCrossingSet (fun j ω ↦ ‖f j ω‖) a _)
@@ -149,19 +158,21 @@ section Defs
 
 variable (μ ℱ f a)
 
-/-- The predictable sum `Aₙ = ∑_{k < n} ‖E[Jₖ | ℱₖ]‖` of the conditional crossing jumps. -/
+/-- The predictable sum $`A_n = \sum_{k < n} \|E[J_k | \mathcal{F}_k]\|` of the conditional crossing
+jumps. -/
 private def compensator (n : ℤ) (ω : Ω) : ℝ≥0∞ :=
   pastSum (fun k ↦ ‖μ[crossingJump f a k | ℱ k] ω‖ₑ) n
 
-/-- The predictable event `{k < σ}`: the backward limit and `f` up to time `k` lie below the height,
-and so does the compensator at time `k + 1`. -/
+/-- The predictable event $`\{k < \sigma\}`: the backward limit and {lean}`f` up to time {lean}`k`
+lie below the height, and so does the compensator at time $`k + 1`. -/
 private def runSet (k : ℤ) : Set Ω :=
   {ω | ‖backLim f ω‖ < a ∧ (∀ j ≤ k, ‖f j ω‖ < a) ∧ compensator μ ℱ f a (k + 1) ω < a}
 
-/-- The event `{σ > -∞}`. -/
+/-- The event $`\{\sigma > -\infty\}`. -/
 private def runStarted : Set Ω := ⋃ k, runSet μ ℱ f a k
 
-/-- The difference of the bad part at time `k + 1`, apart from the part where `‖f_{-∞}‖ ≥ a`. -/
+/-- The difference of the bad part at time $`k + 1`, apart from the part where
+$`\|f_{-\infty}\| \ge a`. -/
 private def badStep (k : ℤ) : Ω → E :=
   (runStarted μ ℱ f a \ runSet μ ℱ f a k).indicator (f (k + 1) - f k)
 
@@ -169,7 +180,7 @@ private def badStep (k : ℤ) : Ω → E :=
 private def badPart (n : ℤ) (ω : Ω) : E :=
   {x | (a : ℝ) ≤ ‖backLim f x‖}.indicator (f n) ω + pastSum (fun k ↦ badStep μ ℱ f a k ω) n
 
-/-- The crossing jumps collected before `σ ∧ n`. -/
+/-- The crossing jumps collected before $`\sigma \land n`. -/
 private def jumpSum (n : ℤ) (ω : Ω) : E :=
   pastSum (fun k ↦ (runSet μ ℱ f a k).indicator (crossingJump f a k) ω) n
 
@@ -283,7 +294,7 @@ private theorem summable_indicator_crossingJump (n : ℤ) (ω : Ω) :
   exact (pairwise_disjoint_firstCrossingSet _ _ hij').mono Set.inter_subset_right
     Set.inter_subset_right
 
-/-- Before `σ ∧ n` the compensators sum to at most `a`. -/
+/-- Before $`\sigma \land n` the compensators sum to at most {lean}`a`. -/
 private theorem tsum_eNorm_indicator_condExp_le (n : ℤ) (ω : Ω) :
     ∑' i : ℕ, ‖(runSet μ ℱ f a (n - 1 - i)).indicator
       (μ[crossingJump f a (n - 1 - i) | ℱ (n - 1 - i)]) ω‖ₑ ≤ a := by
@@ -357,7 +368,7 @@ private theorem jumpPart_succ (n : ℤ) :
   abel
 
 omit [CompleteSpace E] in
-/-- After the run has started, the good part without compensators moves with `f`, minus the
+/-- After the run has started, the good part without compensators moves with {lean}`f`, minus the
 crossing jump, as long as the run lasts. -/
 private theorem goodMain_succ (hω : ω ∈ runStarted μ ℱ f a) (n : ℤ) :
     goodMain μ ℱ f a (n + 1) ω = goodMain μ ℱ f a n ω +
@@ -390,8 +401,8 @@ private theorem jumpSum_eq (hω : ω ∈ runSet μ ℱ f a (n - 1)) :
   exact fun _ ↦ crossingJump_apply_eq_zero (hω.2.1 _ (by omega))
 
 omit [NormedSpace ℝ E] in
-/-- Removing the crossing jump at `k + 1` from `f (k + 1)` leaves a vector of norm below `a` and at
-most `‖f (k + 1)‖`. -/
+/-- Removing the crossing jump at $`k + 1` from {lean}`f (k + 1)` leaves a vector of norm below
+{lean}`a` and at most $`\|f (k + 1)\|`. -/
 private theorem norm_sub_crossingJump_le (hlt : ∀ j ≤ k, ‖f j ω‖ < a) :
     ‖f (k + 1) ω - crossingJump f a k ω‖ ≤ ‖f (k + 1) ω‖ ∧
       ‖f (k + 1) ω - crossingJump f a k ω‖ < a := by
@@ -423,8 +434,9 @@ section Defs
 
 variable (μ ℱ f a)
 
-/-- The event `{σ ∧ n = n - i}`: for `i = 0` the event `{n ≤ σ}`, and for `i > 0` the event
-`{σ = n - i}`. It is the disjointification of the run sets counted backwards from `n - 1`. -/
+/-- The event $`\{\sigma \land n = n - i\}`: for $`i = 0` the event $`\{n \le \sigma\}`, and for
+$`i > 0` the event $`\{\sigma = n - i\}`. It is the disjointification of the run sets counted
+backwards from $`n - 1`. -/
 private def stopSet (n : ℤ) : ℕ → Set Ω := disjointed fun i : ℕ ↦ runSet μ ℱ f a (n - 1 - i)
 
 end Defs
@@ -473,7 +485,7 @@ private theorem exists_mem_stopSet (hω : ω ∈ runStarted μ ℱ f a) (n : ℤ
     exact norm_goodMain_le hi.1
 
 omit [CompleteSpace E] in
-/-- Where `‖f_{-∞}‖ ≥ a`, the bad part is `f` and the other parts vanish. -/
+/-- Where $`\|f_{-\infty}\| \ge a`, the bad part is {lean}`f` and the other parts vanish. -/
 private theorem parts_of_le_norm_backLim (h : (a : ℝ) ≤ ‖backLim f ω‖) (n : ℤ) :
     badPart μ ℱ f a n ω = f n ω ∧ jumpSum μ ℱ f a n ω = 0 ∧ compSum μ ℱ f a n ω = 0 := by
   have hrun (k : ℤ) : ω ∉ runSet μ ℱ f a k := fun hk ↦ not_lt.2 h hk.1
@@ -539,7 +551,7 @@ private theorem stronglyMeasurable_compSum (hf : StronglyAdapted ℱ f) (n : ℤ
 
 variable [SigmaFiniteFiltration μ ℱ]
 
-/-- The crossing jumps before time `n` have total `L¹` norm at most `2‖fₙ‖₁`. -/
+/-- The crossing jumps before time {lean}`n` have total $`L^1` norm at most $`2\|f_n\|_1`. -/
 private theorem tsum_lintegral_crossingJump_le (hf : Martingale f ℱ μ) (n : ℤ) :
     ∑' i : ℕ, ∫⁻ ω, ‖crossingJump f a (n - 1 - i) ω‖ₑ ∂μ ≤ 2 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by
   have hC (k : ℤ) := hf.stronglyAdapted.norm.adapted.measurableSet_firstCrossingSet a k
@@ -567,7 +579,7 @@ private theorem tsum_lintegral_crossingJump_le (hf : Martingale f ℱ μ) (n : �
             have hij' : n - (i : ℤ) ≠ n - j := by omega
             exact pairwise_disjoint_firstCrossingSet _ _ hij'
 
-/-- Markov's inequality for the compensator rests on `‖Aₙ‖₁ ≤ 2‖fₙ‖₁`. -/
+/-- Markov's inequality for the compensator rests on $`\|A_n\|_1 \le 2\|f_n\|_1`. -/
 private theorem lintegral_compensator_le (hf : Martingale f ℱ μ) (n : ℤ) :
     ∫⁻ ω, compensator μ ℱ f a n ω ∂μ ≤ 2 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by
   simp only [compensator, pastSum]
@@ -602,7 +614,7 @@ private theorem integrable_compSum (hf : Martingale f ℱ μ) (n : ℤ) :
       (ENNReal.mul_lt_top (by simp) (hf.integrable n).hasFiniteIntegral))
 
 omit [NormedSpace ℝ E] [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] in
-/-- The backward limit of `f` exists almost everywhere. -/
+/-- The backward limit of {lean}`f` exists almost everywhere. -/
 private theorem ae_tendsto_backLim {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) :
     ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (backLim f ω)) ∧ backLim f ω = u ω := by
@@ -610,7 +622,7 @@ private theorem ae_tendsto_backLim {u : Ω → E}
   have h : backLim f ω = u ω := hω.limUnder_eq
   exact ⟨h ▸ hω, h⟩
 
-/-- Almost every path with `‖f_{-∞}‖ < a` lies in some run set. -/
+/-- Almost every path with $`\|f_{-\infty}\| < a` lies in some run set. -/
 private theorem ae_le_norm_backLim_or_mem_runStarted (hf : Martingale f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) :
     ∀ᵐ ω ∂μ, (a : ℝ) ≤ ‖backLim f ω‖ ∨ ω ∈ runStarted μ ℱ f a := by
@@ -630,7 +642,8 @@ private theorem ae_le_norm_backLim_or_mem_runStarted (hf : Martingale f ℱ μ) 
     exact Set.mem_iUnion.2 ⟨min k₁ (k₂ - 1), hb, fun j hj ↦ hk₁ j (by omega), hk₂ _ (by omega)⟩
   · exact Or.inl (not_lt.1 hb)
 
-/-- Off a null set, the good part without compensators is bounded by `f` at time `σ ∧ n`. -/
+/-- Off a null set, the good part without compensators is bounded by {lean}`f` at time
+$`\sigma \land n`. -/
 private theorem ae_eNorm_goodMain_le (hf : Martingale f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) (n : ℤ) :
     ∀ᵐ ω ∂μ, ‖goodMain μ ℱ f a n ω‖ₑ ≤
@@ -765,7 +778,7 @@ private theorem ae_norm_goodPart_le (hf : Martingale f ℱ μ) {u : Ω → E}
     rw [goodPart_eq, Pi.add_apply, two_mul]
     exact (norm_add_le _ _).trans (add_le_add hlt.le hc)
 
-/-- `‖gₙ‖₁ ≤ ‖f_{σ ∧ n}‖₁ + ‖Aₙ‖₁ ≤ ‖fₙ‖₁ + 2‖fₙ‖₁`. -/
+/-- $`\|g_n\|_1 \le \|f_{\sigma \land n}\|_1 + \|A_n\|_1 \le \|f_n\|_1 + 2\|f_n\|_1`. -/
 private theorem lintegral_goodPart_le (hf : Martingale f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) (n : ℤ) :
     ∫⁻ ω, ‖goodPart μ ℱ f a n ω‖ₑ ∂μ ≤ 3 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by
@@ -786,8 +799,9 @@ private theorem lintegral_goodPart_le (hf : Martingale f ℱ μ) {u : Ω → E}
         add_le_add (lintegral_tsum_stopSet_le hf n) (lintegral_compensator_le hf n)
     _ = 3 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by ring
 
-/-- `a · μ {b★ₙ > 0} ≤ a · μ {f★ₙ ≥ a} + a · μ {Aₙ ≥ a} ≤ ‖fₙ‖₁ + 2‖fₙ‖₁`; the backward limit is
-dominated by the running maximum. -/
+/-- $`a \cdot \mu\{b^\star_n > 0\} \le a \cdot \mu\{f^\star_n \ge a\} + a \cdot \mu\{A_n \ge a\}`
+$`{} \le \|f_n\|_1 + 2\|f_n\|_1`;
+the backward limit is dominated by the running maximum. -/
 private theorem mul_measure_runningMax_badPart_le (hf : Martingale f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) (n : ℤ) :
     (a : ℝ≥0∞) * μ {ω | 0 < TauCeti.runningMax (badPart μ ℱ f a) n ω} ≤
@@ -826,7 +840,8 @@ private theorem mul_measure_runningMax_badPart_le (hf : Martingale f ℱ μ) {u 
           ((mul_meas_ge_le_lintegral₀ hA.aemeasurable _).trans (lintegral_compensator_le hf n))
     _ = 3 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by ring
 
-/-- `‖hₖ - hₖ₋₁‖₁ ≤ 2‖Jₖ₋₁‖₁`, and the crossing jumps have total norm at most `2‖fₙ‖₁`. -/
+/-- $`\|h_k - h_{k-1}\|_1 \le 2\|J_{k-1}\|_1`, and the crossing jumps have total norm at most
+$`2\|f_n\|_1`. -/
 private theorem tsum_eLpNorm_jumpPart_sub_le (hf : Martingale f ℱ μ) (n : ℤ) :
     ∑' j : {k : ℤ // k ≤ n}, eLpNorm (jumpPart μ ℱ f a j - jumpPart μ ℱ f a (j - 1)) 1 μ ≤
       4 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by
@@ -856,7 +871,7 @@ private theorem tsum_eLpNorm_jumpPart_sub_le (hf : Martingale f ℱ μ) (n : ℤ
     _ = 4 * ∫⁻ ω, ‖f n ω‖ₑ ∂μ := by ring
 
 omit [SigmaFiniteFiltration μ ℱ] in
-/-- A step at which `f` does not move almost everywhere is a step at which none of the three
+/-- A step at which {lean}`f` does not move almost everywhere is a step at which none of the three
 parts moves. -/
 private theorem parts_ae_eq_of_ae_eq {n : ℤ} (hn : f (n + 1) =ᵐ[μ] f n) :
     goodPart μ ℱ f a (n + 1) =ᵐ[μ] goodPart μ ℱ f a n ∧
@@ -879,7 +894,7 @@ private theorem parts_ae_eq_of_ae_eq {n : ℤ} (hn : f (n + 1) =ᵐ[μ] f n) :
   filter_upwards [hn, hb, hh] with ω h₁ h₂ h₃
   simp only [goodPart, Pi.sub_apply, h₁, h₂, h₃]
 
-/-- The backward limits of the three parts split the backward limit of `f` at the height. -/
+/-- The backward limits of the three parts split the backward limit of {lean}`f` at the height. -/
 private theorem ae_tendsto_parts (hf : Martingale f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) :
     ∀ᵐ ω ∂μ, Tendsto (fun n ↦ goodPart μ ℱ f a n ω) atBot
@@ -937,17 +952,19 @@ private theorem ae_tendsto_parts (hf : Martingale f ℱ μ) {u : Ω → E}
 
 /-! ### The two-sided Gundy decomposition -/
 
-/-- **The Gundy decomposition of a martingale indexed by `ℤ`.** Let `f` be a martingale indexed by
-`ℤ` with values in a real Banach space, on a filtration with σ-finite levels, and let `u` be its
-almost everywhere limit at `-∞`. At any height `a ≥ 0`, `f = g + b + h` is a sum of three
-martingales for the same filtration. At `-∞` the backward limit is split at the height:
-`g_{-∞} = 1_{‖u‖ < a} u`, `b_{-∞} = 1_{‖u‖ ≥ a} u` and `h_{-∞} = 0`, as almost everywhere limits.
-A step at which `f` does not move almost everywhere is a step at which none of the three parts
-moves. At every time `n`:
+/-- *The Gundy decomposition of a martingale indexed by $`\mathbb{Z}`.* Let {lean}`f` be a
+martingale indexed by $`\mathbb{Z}` with values in a real Banach space, on a filtration with
+σ-finite levels, and let {lean}`u` be its almost everywhere limit at $`-\infty`. At any height
+$`a \ge 0`, $`f = g + b + h` is a sum of three martingales for the same filtration. At $`-\infty`
+the backward limit is split at the height: $`g_{-\infty} = 1_{\|u\| < a} u`,
+$`b_{-\infty} = 1_{\|u\| \ge a} u` and $`h_{-\infty} = 0`, as almost everywhere limits. A step at
+which {lean}`f` does not move almost everywhere is a step at which none of the three parts moves. At
+every time $`n`:
 
-* `‖gₙ‖ ≤ 2a` almost everywhere and `‖gₙ‖₁ ≤ 3‖fₙ‖₁`;
-* `a · μ {ω | 0 < b★ₙ ω} ≤ 3‖fₙ‖₁`, where `b★ₙ = sup_{j ≤ n} ‖bⱼ‖` is `TauCeti.runningMax`;
-* `∑_{j ≤ n} ‖hⱼ - hⱼ₋₁‖₁ ≤ 4‖fₙ‖₁`. -/
+* $`\|g_n\| \le 2a` almost everywhere and $`\|g_n\|_1 \le 3\|f_n\|_1`;
+* $`a \cdot \mu\{\omega \mid 0 < b^\star_n(\omega)\} \le 3\|f_n\|_1`, where
+  $`b^\star_n = \sup_{j \le n} \|b_j\|` is {name}`TauCeti.runningMax`;
+* $`\sum_{j \le n} \|h_j - h_{j-1}\|_1 \le 4\|f_n\|_1`. -/
 theorem exists_gundy_decomposition_int (hf : Martingale f ℱ μ) {u : Ω → E}
     (hu : ∀ᵐ ω ∂μ, Tendsto (fun n ↦ f n ω) atBot (𝓝 (u ω))) (a : ℝ≥0) :
     ∃ g b h : ℤ → Ω → E, Martingale g ℱ μ ∧ Martingale b ℱ μ ∧ Martingale h ℱ μ ∧

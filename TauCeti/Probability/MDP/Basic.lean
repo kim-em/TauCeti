@@ -10,20 +10,25 @@ public import Mathlib.Probability.ProbabilityMassFunction.Monad
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import TauCeti.MeasureTheory.Integral.BoundedFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov decision processes with bounded rewards
 
-An `MDP` specifies transition probabilities and uniformly bounded real rewards.
-`MDP.expect` integrates a next-state value against a transition law. Bounded value
-functions live in `BoundedFn S`, Mathlib's `lp` at exponent infinity, so their sup norm controls
-every transition expectation. These estimates allow Bellman operators to act on a Banach space.
+An {forward (full := TauCeti.MDP)}`MDP` specifies transition probabilities and uniformly bounded
+real rewards. {forward (full := TauCeti.MDP.expect)}`MDP.expect` integrates a next-state value
+against a transition law. Bounded value functions live in
+{forward_lean (ns := TauCeti.MDP)}`BoundedFn S`, Mathlib's {name}`lp` at exponent infinity, so their
+sup norm controls every transition expectation. These estimates allow Bellman operators to act on a
+Banach space.
 
 The expected next value is linear and monotone on integrable functions, and on a countable state
 space with measurable singletons every bounded function is integrable for every transition law
-(`MDP.integrable_trans`).
+({forward (full := TauCeti.MDP.integrable_trans)}`MDP.integrable_trans`).
 
-The conventions follow M. L. Puterman, *Markov Decision Processes* (1994), §§2.1 and 6.2.
+The conventions follow M. L. Puterman, _Markov Decision Processes_ (1994), §§2.1 and 6.2.
 -/
 
 public section
@@ -55,7 +60,7 @@ omit [MeasurableSpace S] in
 theorem rewardBound_nonneg [Nonempty S] [Nonempty A] : 0 ≤ M.rewardBound :=
   (abs_nonneg _).trans (M.abs_reward_le (Classical.arbitrary S) (Classical.arbitrary A))
 
-/-- The expected next-state value after choosing action `a` at state `s`. -/
+/-- The expected next-state value after choosing action {lean}`a` at state {lean}`s`. -/
 def expect (v : S → ℝ) (s : S) (a : A) : ℝ :=
   ∫ t, v t ∂(M.trans s a).toMeasure
 
@@ -68,12 +73,12 @@ theorem expect_eq_integral (v : S → ℝ) (s : S) (a : A) :
 theorem expect_const (c : ℝ) (s : S) (a : A) : M.expect (fun _ => c) s a = c := by
   simp [expect]
 
-/-- The expected next value of `0` is `0`. -/
+/-- The expected next value of $`0` is $`0`. -/
 @[simp]
 theorem expect_zero (s : S) (a : A) : M.expect 0 s a = 0 :=
   M.expect_const 0 s a
 
-/-- The expected next value of `1` is `1`. -/
+/-- The expected next value of $`1` is $`1`. -/
 @[simp]
 theorem expect_one (s : S) (a : A) : M.expect 1 s a = 1 :=
   M.expect_const 1 s a
@@ -148,7 +153,8 @@ theorem expect_eq_tsum (v : BoundedFn S) (s : S) (a : A) :
   simp only [expect_eq_integral, PMF.integral_eq_tsum _ _ (M.integrable_trans v s a),
     smul_eq_mul]
 
-/-- Raising a bounded function by the constant `c` raises its expected next value by `c`. -/
+/-- Raising a bounded function by the constant {lean}`c` raises its expected next value by
+{lean}`c`. -/
 theorem expect_add_smul_one (v : BoundedFn S) (c : ℝ) (s : S) (a : A) :
     M.expect ⇑(v + c • 1) s a = M.expect v s a + c := by
   rw [lp.infty_coeFn_add_smul_one, M.expect_add_const (M.integrable_trans v s a)]
@@ -159,7 +165,7 @@ theorem abs_expect_sub_le (v w : BoundedFn S) (s : S) (a : A) :
   rw [← M.expect_sub (M.integrable_trans v s a) (M.integrable_trans w s a), ← FunLike.coe_sub]
   exact M.abs_expect_le (v - w) s a
 
-/-- The expected next value is `1`-Lipschitz in the bounded value function. -/
+/-- The expected next value is $`1`-Lipschitz in the bounded value function. -/
 theorem lipschitzWith_expect (s : S) (a : A) :
     LipschitzWith 1 fun v : BoundedFn S ↦ M.expect v s a :=
   LipschitzWith.of_dist_le_mul fun v w ↦ by

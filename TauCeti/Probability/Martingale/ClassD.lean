@@ -13,45 +13,51 @@ public import TauCeti.Probability.Process.Filtration.Comp
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.UniformIntegrable
 import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.Probability.Martingale.ContinuousStopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Processes of class D and class DL
 
-A process `X` is of class D when its values `X_τ` at bounded stopping times `τ` form a uniformly
-integrable family, and of class DL when, for every horizon `T`, its values at stopping times
-`τ ≤ T` do. Class D implies class DL. On a filtration satisfying the usual conditions, class DL is
-the hypothesis under which a right-continuous submartingale has a Doob–Meyer decomposition, and
-the compactness step of that construction uses it in the form that values at stopping times
-bounded by one horizon are uniformly integrable.
+A process $`X` is of class D when its values $`X_{\tau}` at bounded stopping times $`\tau` form a
+uniformly integrable family, and of class DL when, for every horizon $`T`, its values at stopping
+times $`\tau \le T` do. Class D implies class DL. On a filtration satisfying the usual conditions,
+class DL is the hypothesis under which a right-continuous submartingale has a Doob–Meyer
+decomposition, and the compactness step of that construction uses it in the form that values at
+stopping times bounded by one horizon are uniformly integrable.
 
-Stopping times take values in `WithTop ι`; only bounded ones are used, so the junk value of
-`MeasureTheory.stoppedValue` at an infinite time never enters. Class D is defined here over
-bounded stopping times, for every time domain; Karatzas and Shreve use all almost surely finite
-stopping times on `[0, ∞)`.
+Stopping times take values in {forward_lean}`WithTop ι`; only bounded ones are used, so the junk
+value of {name}`MeasureTheory.stoppedValue` at an infinite time never enters. Class D is defined
+here over bounded stopping times, for every time domain; Karatzas and Shreve use all almost surely
+finite stopping times on $`[0, \infty)`.
 
-* `TauCeti.BoundedStoppingTime`: stopping times bounded by a horizon `T`, the index set of the
-  class DL family, with deterministic times `TauCeti.BoundedStoppingTime.const`, at which a
-  process stops at its value there (`TauCeti.BoundedStoppingTime.stoppedValue_const`).
-* `TauCeti.BoundedStoppingTime.ofComp`: a stopping time `σ ≤ N` of a filtration sampled along a
-  monotone grid `g` with `g N ≤ T`, read through `g`, as a stopping time bounded by `T`. Stopping
-  a process there gives the sampled process stopped at `σ`
-  (`TauCeti.BoundedStoppingTime.stoppedValue_ofComp`).
-* `TauCeti.FiniteHorizonStoppingTime`: stopping times bounded by some horizon, the index set of
-  the class D family, with the inclusion
-  `TauCeti.BoundedStoppingTime.toFiniteHorizonStoppingTime`.
-* `TauCeti.IsClassD`, `TauCeti.IsClassDL`: the two classes, with the characterizations
-  `TauCeti.isClassD_iff` and `TauCeti.isClassDL_iff` and the eliminations
-  `TauCeti.IsClassD.uniformIntegrable`, `TauCeti.IsClassDL.uniformIntegrable` and
-  `TauCeti.IsClassDL.integrable_stoppedValue`.
-* `TauCeti.IsClassD.isClassDL`: class D implies class DL.
-* `MeasureTheory.Martingale.isClassDL_of_ae_isRightContinuous`: a strongly progressive martingale
-  indexed by `ℝ≥0` with almost surely right-continuous paths is of class DL.
-* `TauCeti.isClassD_of_ae_eq_condExp`: a strongly progressive process with almost surely
-  right-continuous paths of the form `M_t = E[ξ | ℱ_t]` for an integrable `ξ` is of class D.
+* {forward}`TauCeti.BoundedStoppingTime`: stopping times bounded by a horizon $`T`, the index set of
+  the class DL family, with deterministic times {forward}`TauCeti.BoundedStoppingTime.const`, at
+  which a process stops at its value there
+  ({forward}`TauCeti.BoundedStoppingTime.stoppedValue_const`).
+* {forward}`TauCeti.BoundedStoppingTime.ofComp`: a stopping time $`\sigma \le N` of a filtration
+  sampled along a monotone grid $`g` with $`g N \le T`, read through $`g`, as a stopping time
+  bounded by $`T`. Stopping a process there gives the sampled process stopped at $`\sigma`
+  ({forward}`TauCeti.BoundedStoppingTime.stoppedValue_ofComp`).
+* {forward}`TauCeti.FiniteHorizonStoppingTime`: stopping times bounded by some horizon, the index
+  set of the class D family, with the inclusion
+  {forward}`TauCeti.BoundedStoppingTime.toFiniteHorizonStoppingTime`.
+* {forward}`TauCeti.IsClassD`, {forward}`TauCeti.IsClassDL`: the two classes, with the
+  characterizations {forward}`TauCeti.isClassD_iff` and {forward}`TauCeti.isClassDL_iff` and the
+  eliminations {forward}`TauCeti.IsClassD.uniformIntegrable`,
+  {forward}`TauCeti.IsClassDL.uniformIntegrable` and
+  {forward}`TauCeti.IsClassDL.integrable_stoppedValue`.
+* {forward}`TauCeti.IsClassD.isClassDL`: class D implies class DL.
+* {forward}`MeasureTheory.Martingale.isClassDL_of_ae_isRightContinuous`: a strongly progressive
+  martingale indexed by $`\mathbb{R}\ge0` with almost surely right-continuous paths is of class DL.
+* {forward}`TauCeti.isClassD_of_ae_eq_condExp`: a strongly progressive process with almost surely
+  right-continuous paths of the form $`M_t = E[\xi | \mathcal{F}_t]` for an integrable $`\xi` is of
+  class D.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §1.4, Definition 1.4.8.
 -/
 
@@ -67,30 +73,31 @@ open MeasureTheory
 variable {Ω ι E : Type*} {mΩ : MeasurableSpace Ω} [Preorder ι] [Nonempty ι]
   [NormedAddCommGroup E] {X : ι → Ω → E} {ℱ : Filtration ι mΩ} {μ : Measure Ω}
 
-/-- Stopping times bounded by `T`, the index set of the class DL family at horizon `T`. -/
+/-- Stopping times bounded by {lean}`T`, the index set of the class DL family at horizon {lean}`T`.
+-/
 abbrev BoundedStoppingTime (ℱ : Filtration ι mΩ) (T : ι) :=
   {τ : Ω → WithTop ι // IsStoppingTime ℱ τ ∧ ∀ ω, τ ω ≤ T}
 
-/-- A deterministic time bounded by `T`, as a stopping time bounded by `T`. -/
+/-- A deterministic time bounded by {lean}`T`, as a stopping time bounded by {lean}`T`. -/
 def BoundedStoppingTime.const {T t : ι} (ht : t ≤ T) : BoundedStoppingTime ℱ T :=
   ⟨fun _ ↦ t, isStoppingTime_const ℱ t, fun _ ↦ WithTop.coe_le_coe.2 ht⟩
 
 omit [Nonempty ι] in
-/-- The stopping time underlying a deterministic time `t` is constantly `t`. -/
+/-- The stopping time underlying a deterministic time {lean}`t` is constantly {lean}`t`. -/
 @[simp]
 theorem BoundedStoppingTime.val_const {T t : ι} (ht : t ≤ T) :
     (BoundedStoppingTime.const (ℱ := ℱ) ht).val = fun _ : Ω ↦ (t : WithTop ι) :=
   (rfl)
 
 omit [NormedAddCommGroup E] in
-/-- Stopping a process at a deterministic time `t ≤ T` gives its value at `t`. -/
+/-- Stopping a process at a deterministic time $`t \le T` gives its value at {lean}`t`. -/
 theorem BoundedStoppingTime.stoppedValue_const {T t : ι} (ht : t ≤ T) :
     stoppedValue X (BoundedStoppingTime.const (ℱ := ℱ) ht).val = X t := by
   rw [val_const, MeasureTheory.stoppedValue_const]
 
 omit [Nonempty ι] in
-/-- A stopping time `σ ≤ N` of the filtration sampled along a monotone grid `g` with `g N ≤ T`,
-read through `g`, as a stopping time bounded by `T`. -/
+/-- A stopping time $`\sigma \le N` of the filtration sampled along a monotone grid {lean}`g` with
+{lean}`g N ≤ T`, read through {lean}`g`, as a stopping time bounded by {lean}`T`. -/
 def BoundedStoppingTime.ofComp {T : ι} {g : ℕ → ι} (hg : Monotone g) {N : ℕ} (hgN : g N ≤ T)
     {σ : Ω → WithTop ℕ} (hσ : IsStoppingTime (ℱ.comp hg) σ) (hσN : ∀ ω, σ ω ≤ N) :
     BoundedStoppingTime ℱ T :=
@@ -100,7 +107,7 @@ def BoundedStoppingTime.ofComp {T : ι} {g : ℕ → ι} (hg : Monotone g) {N : 
     simpa [← hk] using (hg hkN).trans hgN⟩
 
 omit [Nonempty ι] in
-/-- The stopping time underlying `BoundedStoppingTime.ofComp` is the grid stopping time read
+/-- The stopping time underlying {name}`BoundedStoppingTime.ofComp` is the grid stopping time read
 through the grid. -/
 @[simp]
 theorem BoundedStoppingTime.val_ofComp {T : ι} {g : ℕ → ι} (hg : Monotone g) {N : ℕ}
@@ -110,8 +117,8 @@ theorem BoundedStoppingTime.val_ofComp {T : ι} {g : ℕ → ι} (hg : Monotone 
   (rfl)
 
 omit [NormedAddCommGroup E] in
-/-- Stopping a process at `BoundedStoppingTime.ofComp` is stopping the process sampled along the
-grid at the grid stopping time. -/
+/-- Stopping a process at {name}`BoundedStoppingTime.ofComp` is stopping the process sampled along
+the grid at the grid stopping time. -/
 theorem BoundedStoppingTime.stoppedValue_ofComp {T : ι} {g : ℕ → ι} (hg : Monotone g) {N : ℕ}
     (hgN : g N ≤ T) {σ : Ω → WithTop ℕ} (hσ : IsStoppingTime (ℱ.comp hg) σ)
     (hσN : ∀ ω, σ ω ≤ N) :
@@ -125,7 +132,7 @@ theorem BoundedStoppingTime.stoppedValue_ofComp {T : ι} {g : ℕ → ι} (hg : 
 abbrev FiniteHorizonStoppingTime (ℱ : Filtration ι mΩ) :=
   {τ : Ω → WithTop ι // IsStoppingTime ℱ τ ∧ ∃ T : ι, ∀ ω, τ ω ≤ T}
 
-/-- A stopping time bounded by `T` is bounded by some horizon. -/
+/-- A stopping time bounded by {lean}`T` is bounded by some horizon. -/
 def BoundedStoppingTime.toFiniteHorizonStoppingTime {T : ι}
     (τ : BoundedStoppingTime ℱ T) : FiniteHorizonStoppingTime ℱ :=
   ⟨τ.val, τ.property.1, T, τ.property.2⟩
@@ -137,14 +144,14 @@ theorem BoundedStoppingTime.val_toFiniteHorizonStoppingTime {T : ι}
     (τ : BoundedStoppingTime ℱ T) : τ.toFiniteHorizonStoppingTime.val = τ.val :=
   (rfl)
 
-/-- A process is of **class D** when its values at bounded stopping times form a uniformly
+/-- A process is of *class D* when its values at bounded stopping times form a uniformly
 integrable family. -/
 def IsClassD (X : ι → Ω → E) (ℱ : Filtration ι mΩ) (μ : Measure Ω) : Prop :=
   UniformIntegrable
     (fun τ : FiniteHorizonStoppingTime ℱ ↦ stoppedValue X τ.val) 1 μ
 
-/-- A process is of **class DL** when, for every horizon `T`, its values at stopping times
-bounded by `T` form a uniformly integrable family. -/
+/-- A process is of *class DL* when, for every horizon $`T`, its values at stopping times
+bounded by $`T` form a uniformly integrable family. -/
 def IsClassDL (X : ι → Ω → E) (ℱ : Filtration ι mΩ) (μ : Measure Ω) : Prop :=
   ∀ T : ι, UniformIntegrable (fun τ : BoundedStoppingTime ℱ T ↦ stoppedValue X τ.val) 1 μ
 
@@ -164,7 +171,7 @@ theorem IsClassD.uniformIntegrable (h : IsClassD X ℱ μ) :
     UniformIntegrable (fun τ : FiniteHorizonStoppingTime ℱ ↦ stoppedValue X τ.val) 1 μ :=
   h
 
-/-- The values of a process of class DL at stopping times bounded by `T` are uniformly
+/-- The values of a process of class DL at stopping times bounded by {lean}`T` are uniformly
 integrable. -/
 theorem IsClassDL.uniformIntegrable (h : IsClassDL X ℱ μ) (T : ι) :
     UniformIntegrable (fun τ : BoundedStoppingTime ℱ T ↦ stoppedValue X τ.val) 1 μ :=
@@ -190,8 +197,9 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMe
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {ℱ : Filtration ℝ≥0 mΩ} {M : ℝ≥0 → Ω → E}
 
-/-- A strongly progressive martingale with almost surely right-continuous paths is of class DL:
-at a stopping time `τ ≤ T` its value is the conditional expectation of `M_T` given `ℱ_τ`. -/
+/-- A strongly progressive martingale with almost surely right-continuous paths is of class DL: at a
+stopping time $`\tau \le T` its value is the conditional expectation of $`M_T` given
+$`\mathcal{F}_{\tau}`. -/
 theorem isClassDL_of_ae_isRightContinuous (hM : Martingale M ℱ μ)
     (hprog : IsStronglyProgressive ℱ M)
     (hcont : ∀ᵐ ω ∂μ, IsRightContinuous (fun t ↦ M t ω)) : IsClassDL M ℱ μ := by
@@ -211,8 +219,8 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMe
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {ℱ : Filtration ℝ≥0 mΩ} {M : ℝ≥0 → Ω → E}
 
-/-- A strongly progressive process with almost surely right-continuous paths that is the
-conditional expectation `M_t = E[ξ | ℱ_t]` of one integrable variable `ξ` is of class D. -/
+/-- A strongly progressive process with almost surely right-continuous paths that is the conditional
+expectation $`M_t = E[\xi | \mathcal{F}_t]` of one integrable variable {lean}`ξ` is of class D. -/
 theorem isClassD_of_ae_eq_condExp (hprog : IsStronglyProgressive ℱ M)
     (hcont : ∀ᵐ ω ∂μ, IsRightContinuous (fun t ↦ M t ω)) {ξ : Ω → E}
     (hξ : Integrable ξ μ) (hMξ : ∀ t, M t =ᵐ[μ] μ[ξ | ℱ t]) : IsClassD M ℱ μ := by

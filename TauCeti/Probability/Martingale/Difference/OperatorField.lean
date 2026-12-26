@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Difference.OnCover
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Apply
 
+set_option doc.verso true
+
 /-!
 # Predictable operator fields on finite martingale differences
 
@@ -22,7 +24,7 @@ comes from the difference-sequence hypothesis rather than from the exponent.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§3.5 and 4.4.
 -/
 

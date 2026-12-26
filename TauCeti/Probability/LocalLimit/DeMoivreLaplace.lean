@@ -12,45 +12,52 @@ import TauCeti.Probability.Distributions.Bernoulli.Basic
 import TauCeti.Probability.Distributions.Binomial.Basic
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.LocalLimit.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local de Moivre–Laplace theorem
 
-For `0 < p < 1` the binomial probabilities `P(Bin(n, p) = k)` are uniformly close to the normal
-density with the same mean `n p` and variance `n p (1 - p)`: the error is `o(n^(-1/2))` uniformly
-in `k`, and, on every window `|k - n p| ≤ A √n`, the ratio of the two tends to `1` uniformly.
-For a fair coin this gives the asymptotics of the probability that the simple random walk sits at a
-point at distance of order `√n` from the origin at time `2n`.
+For $`0 < p < 1` the binomial probabilities $`P(\operatorname{Bin}(n, p) = k)` are uniformly close
+to the normal density with the same mean $`n p` and variance $`n p (1 - p)`: the error is
+$`o(n^{-1/2})` uniformly in $`k`, and, on every window $`|k - n p| \le A \sqrt{n}`, the ratio of the
+two tends to $`1` uniformly. For a fair coin this gives the asymptotics of the probability that the
+simple random walk sits at a point at distance of order $`\sqrt{n}` from the origin at time $`2n`.
 
 ## Proof
 
-On the infinite product of Bernoulli laws `Ber(p)` on `ℕ`, the coordinates are independent and
-identically distributed, and their partial sums have the law `Bin(n, p)`. Their casts to `ℤ` have
-a common law of maximal span one, with mean `p` and variance `σ² = p (1 - p)`, so Gnedenko's lattice
-local limit theorem gives, uniformly in `k`,
+On the infinite product of Bernoulli laws $`\operatorname{Ber}(p)` on $`\mathbb{N}`, the coordinates
+are independent and identically distributed, and their partial sums have the law
+$`\operatorname{Bin}(n, p)`. Their casts to $`\mathbb{Z}` have a common law of maximal span one,
+with mean $`p` and variance $`\sigma^2 = p (1 - p)`, so Gnedenko's lattice local limit theorem
+gives, uniformly in $`k`,
 
-`√n · P(Bin(n, p) = k) - n_σ²((k - n p) / √n) → 0`,
+$`\sqrt{n} \cdot P(\operatorname{Bin}(n, p) = k) - n_{\sigma}^2((k - n p) / \sqrt{n}) \to 0`,
 
-where `n_σ²` is the normal density with mean `0` and variance `σ²`. By the scaling of the normal
-density, `n_σ²((k - n p) / √n) / √n` is the normal density with mean `n p` and variance `n σ²`
-at `k`. On the window `|k - n p| ≤ A √n` the value `n_σ²((k - n p) / √n)` is at least
-`n_σ²(A) > 0`, so an additive error `o(1)` becomes a relative error `o(1)`.
+where $`n_{\sigma}^2` is the normal density with mean $`0` and variance $`\sigma^2`. By the scaling
+of the normal density, $`n_{\sigma}^2((k - n p) / \sqrt{n}) / \sqrt{n}` is the normal density with
+mean $`n p` and variance $`n \sigma^2` at $`k`. On the window $`|k - n p| \le A \sqrt{n}` the value
+$`n_{\sigma}^2((k - n p) / \sqrt{n})` is at least $`n_{\sigma}^2(A) > 0`, so an additive error
+$`o(1)` becomes a relative error $`o(1)`.
 
 ## Main results
 
-* `TauCeti.Probability.binomial_localLimit`: uniformly in `k`,
-  `√n · P(Bin(n, p) = k) - n_σ²((k - n p) / √n) → 0`.
-* `TauCeti.Probability.binomial_localLimit_ratio`: **the local de Moivre–Laplace theorem**,
-  uniformly over the integers `k` with `|k - n p| ≤ A √n`, the ratio of `P(Bin(n, p) = k)` to the
-  normal density with mean `n p` and variance `n p (1 - p)` at `k` tends to `1`.
-* `TauCeti.Probability.tendsto_sqrt_mul_map_cast_binomial_two_mul`: fair coin tossing, if
-  `2 kₙ / √(2n) → x` then `√(π n) · P(Bin(2n, 1/2) = n + kₙ) → exp (-x² / 2)`.
+* {forward}`TauCeti.Probability.binomial_localLimit`: uniformly in $`k`,
+  $`\sqrt{n} \cdot P(\operatorname{Bin}(n, p) = k) - n_{\sigma}^2((k - n p) / \sqrt{n}) \to 0`.
+* {forward}`TauCeti.Probability.binomial_localLimit_ratio`: *the local de Moivre–Laplace theorem*,
+  uniformly over the integers $`k` with $`|k - n p| \le A \sqrt{n}`, the ratio of
+  $`P(\operatorname{Bin}(n, p) = k)` to the normal density with mean $`n p` and variance
+  $`n p (1 - p)` at $`k` tends to $`1`.
+* {forward}`TauCeti.Probability.tendsto_sqrt_mul_map_cast_binomial_two_mul`: fair coin tossing, if
+  $`2 k_n / \sqrt{2n} \to x` then
+  $`\sqrt{\pi n} \cdot P(\operatorname{Bin}(2n, 1/2) = n + k_n) \to \exp(-x^2 / 2)`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Theorem 3.1.2 (p. 114) for
-  `p = 1/2`, and Theorem 3.5.3 (p. 162).
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, Vol. I, third edition,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Theorem 3.1.2 (p. 114) for
+  $`p = 1/2`, and Theorem 3.5.3 (p. 162).
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, Vol. I, third edition,
   Chapter VII, Theorem 1.
 -/
 
@@ -61,9 +68,9 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- **The binomial local limit theorem.** For `0 < p < 1`, uniformly in the natural number `k`,
-`√n · P(Bin(n, p) = k) - n_σ²((k - n p) / √n) → 0`, where `n_σ²` is the normal density with
-mean `0` and variance `σ² = p (1 - p)`. -/
+/-- *The binomial local limit theorem.* For $`0 < p < 1`, uniformly in the natural number $`k`,
+$`\sqrt{n} \cdot P(\operatorname{Bin}(n, p) = k) - n_{\sigma}^2((k - n p) / \sqrt{n}) \to 0`, where
+$`n_{\sigma}^2` is the normal density with mean $`0` and variance $`\sigma^2 = p (1 - p)`. -/
 theorem binomial_localLimit {p : I} (hp₀ : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1) :
     ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ k : ℕ,
       |√(n : ℝ) * Bin(n, p).real {k} -
@@ -104,9 +111,9 @@ theorem binomial_localLimit {p : I} (hp₀ : 0 < (p : ℝ)) (hp₁ : (p : ℝ) <
   rwa [integral_of_hasLaw_bernoulliMeasure hreal, variance_of_hasLaw_bernoulliMeasure hreal,
     hbin, Int.cast_natCast] at h
 
-/-- The normal density with mean `n p` and variance `n p (1 - p)` at `y` is
-`n_σ²((y - n p) / √n) / √n`, where `n_σ²` is the normal density with mean `0` and variance
-`σ² = p (1 - p)`. -/
+/-- The normal density with mean $`n p` and variance $`n p (1 - p)` at {lean}`y` is
+$`n_{\sigma}^2((y - n p) / \sqrt{n}) / \sqrt{n}`, where $`n_{\sigma}^2` is the normal density with
+mean $`0` and variance $`\sigma^2 = p (1 - p)`. -/
 private theorem gaussianPDFReal_mul_mul_one_sub {n : ℕ} (hn : n ≠ 0) {p : ℝ} (hp₀ : 0 ≤ p)
     (hp₁ : p ≤ 1) (y : ℝ) :
     gaussianPDFReal (n * p) (n * p * (1 - p)).toNNReal y =
@@ -120,10 +127,10 @@ private theorem gaussianPDFReal_mul_mul_one_sub {n : ℕ} (hn : n ≠ 0) {p : �
     simp [hpq, mul_assoc, mul_nonneg (Nat.cast_nonneg n) hpq]
   rw [hvar, gaussianPDFReal_mk_sq_mul hsn.ne', abs_of_pos hsn]
 
-/-- **The local de Moivre–Laplace theorem.** For `0 < p < 1`, every real `A` and every `ε > 0`,
-eventually in `n`, every natural number `k` with `|k - n p| ≤ A √n` satisfies
-`|P(Bin(n, p) = k) / g(k) - 1| ≤ ε`, where `g` is the normal density with mean `n p` and variance
-`n p (1 - p)`. -/
+/-- *The local de Moivre–Laplace theorem.* For $`0 < p < 1`, every real {lean}`A` and every
+$`\varepsilon > 0`, eventually in $`n`, every natural number $`k` with $`|k - n p| \le A \sqrt{n}`
+satisfies $`|P(\operatorname{Bin}(n, p) = k) / g(k) - 1| \le \varepsilon`, where $`g` is the normal
+density with mean $`n p` and variance $`n p (1 - p)`. -/
 theorem binomial_localLimit_ratio {p : I} (hp₀ : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1) (A : ℝ) :
     ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, |(k : ℝ) - n * p| ≤ A * √(n : ℝ) →
       |Bin(n, p).real {k} / gaussianPDFReal (n * p) (n * p * (1 - p) : ℝ).toNNReal k - 1| ≤
@@ -152,8 +159,8 @@ theorem binomial_localLimit_ratio {p : I} (hp₀ : 0 < (p : ℝ)) (hp₁ : (p : 
     gaussianPDFReal_le_of_sq_le (sq_le_sq.2 (by simpa using hx.trans (le_abs_self A)))
   exact (hn k).trans (by gcongr)
 
-/-- If `2 kₙ / √(2n) → x`, then eventually `kₙ` lies in the window `|kₙ| ≤ A √(2n)` with
-`A = |x| / 2 + 1`, and `|kₙ| ≤ n`, so that `n + kₙ ≥ 0`. -/
+/-- If $`2 k_n / \sqrt{2n} \to x`, then eventually $`k_n` lies in the window
+$`|k_n| \le A \sqrt{2n}` with $`A = |x| / 2 + 1`, and $`|k_n| \le n`, so that $`n + k_n \ge 0`. -/
 private theorem eventually_abs_le_of_tendsto {k : ℕ → ℤ} {x : ℝ}
     (hk : Tendsto (fun n : ℕ ↦ 2 * k n / √(2 * n : ℝ)) atTop (𝓝 x)) :
     ∀ᶠ n : ℕ in atTop, |(k n : ℝ)| ≤ (|x| / 2 + 1) * √(2 * n : ℝ) ∧ |(k n : ℝ)| ≤ n := by
@@ -173,8 +180,8 @@ private theorem eventually_abs_le_of_tendsto {k : ℕ → ℤ} {x : ℝ}
   exact (Real.sqrt_le_sqrt (by nlinarith [Nat.cast_nonneg (α := ℝ) n])).trans_eq
     (Real.sqrt_sq (Nat.cast_nonneg n))
 
-/-- The normal density with mean `2n · 1/2 = n` and variance `2n · 1/2 · 1/2 = n / 2` at `n + j`
-is `(π n)^(-1/2) exp (-j² / n)`. -/
+/-- The normal density with mean $`2n \cdot 1/2 = n` and variance $`2n \cdot 1/2 \cdot 1/2 = n / 2`
+at $`n + j` is $`(\pi n)^{-1/2} \exp (-j^2 / n)`. -/
 private theorem sqrt_mul_gaussianPDFReal_half {n : ℕ} (hn : n ≠ 0) (j : ℝ) :
     √(π * n) * gaussianPDFReal (((2 * n : ℕ) : ℝ) * (1 / 2))
       (((2 * n : ℕ) : ℝ) * (1 / 2) * (1 - 1 / 2)).toNNReal (n + j) = exp (-j ^ 2 / n) := by
@@ -202,8 +209,8 @@ private theorem sqrt_mul_gaussianPDFReal_half {n : ℕ} (hn : n ≠ 0) (j : ℝ)
     hexp, hs2, Real.sqrt_mul pi_pos.le]
   field_simp
 
-/-- If `2 kₙ / √(2n) → x`, then `exp (-kₙ² / n) → exp (-x² / 2)`, since
-`kₙ² / n = (2 kₙ / √(2n))² / 2`. -/
+/-- If $`2 k_n / \sqrt{2n} \to x`, then $`\exp (-k_n^2 / n) \to \exp (-x^2 / 2)`, since
+$`k_n^2 / n = (2 k_n / \sqrt{2n})^2 / 2`. -/
 private theorem tendsto_exp_neg_sq_div {k : ℕ → ℤ} {x : ℝ}
     (hk : Tendsto (fun n : ℕ ↦ 2 * k n / √(2 * n : ℝ)) atTop (𝓝 x)) :
     Tendsto (fun n : ℕ ↦ exp (-(k n : ℝ) ^ 2 / n)) atTop (𝓝 (exp (-x ^ 2 / 2))) := by
@@ -218,10 +225,10 @@ private theorem tendsto_exp_neg_sq_div {k : ℕ → ℤ} {x : ℝ}
   rw [heq]
   exact (Real.continuous_exp.tendsto _).comp ((hk.pow 2).neg.div_const 2)
 
-/-- **Fair coin tossing.** If the integers `kₙ` satisfy `2 kₙ / √(2n) → x`, then
-`√(π n) · P(Bin(2n, 1/2) = n + kₙ) → exp (-x² / 2)`. In terms of the simple random walk `S`,
-whose position `S_{2n}` is `2 Bin(2n, 1/2) - 2n`, this says
-`P(S_{2n} = 2 kₙ) ∼ (π n)^(-1/2) exp (-x² / 2)`. -/
+/-- *Fair coin tossing.* If the integers $`k_n` satisfy $`2 k_n / \sqrt{2n} \to x`, then
+$`\sqrt{\pi n} \cdot P(\operatorname{Bin}(2n, 1/2) = n + k_n) \to \exp(-x^2 / 2)`. In terms of the
+simple random walk $`S`, whose position $`S_{2n}` is $`2 \operatorname{Bin}(2n, 1/2) - 2n`, this
+says $`P(S_{2n} = 2 k_n) \sim (\pi n)^{-1/2} \exp (-x^2 / 2)`. -/
 theorem tendsto_sqrt_mul_map_cast_binomial_two_mul {k : ℕ → ℤ} {x : ℝ}
     (hk : Tendsto (fun n : ℕ ↦ 2 * k n / √(2 * n : ℝ)) atTop (𝓝 x)) :
     Tendsto (fun n : ℕ ↦ √(π * n) *

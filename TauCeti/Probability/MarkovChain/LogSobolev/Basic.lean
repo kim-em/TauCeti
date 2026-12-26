@@ -11,6 +11,8 @@ public import TauCeti.Probability.MarkovChain.DirichletForm
 import Mathlib.Basic.Real.Pointwise
 import TauCeti.MeasureTheory.Integral.Entropy.Finite.Perturbation
 
+set_option doc.verso true
+
 /-!
 # The finite-chain logarithmic Sobolev constant
 
@@ -19,11 +21,11 @@ Rayleigh infimum supplies the coefficient in the logarithmic Sobolev inequality.
 Strictly positive tests give the same infimum. Linearizing the inequality at the constant
 function one gives a Poincaré bound, which yields the comparison with the spectral gap.
 
-The perturbation follows Colin Defant's
-[CycleCutoff proof](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/LsiImpliesPoincare.lean#L60-L130).
-The classical comparison is due to Aldous and Fill, *Reversible Markov Chains and Random
-Walks on Graphs*, [Chapter 8, Lemma 22](https://www.stat.berkeley.edu/~aldous/RWG/Chap08.pdf#page=27).
-The comparison here allows kernels without reversibility or irreducibility assumptions.
+The perturbation follows Colin Defant's [CycleCutoff
+proof](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/LsiImpliesPoincare.lean#L60-L130).
+The classical comparison is due to Aldous and Fill, *Reversible Markov Chains and Random Walks on
+Graphs*, [Chapter 8, Lemma 22](https://www.stat.berkeley.edu/~aldous/RWG/Chap08.pdf#page=27). The
+comparison here allows kernels without reversibility or irreducibility assumptions.
 -/
 
 public section
@@ -39,9 +41,10 @@ private noncomputable abbrev entropyRayleighSet (κ : Kernel S S) (μ : Measure 
     (tests : Set (S → ℝ)) : Set ℝ :=
   (fun f => κ.dirichletForm μ f / μ.entropy (fun x => f x ^ 2)) '' tests
 
-/-- The real `sInf` of the quotients `E(f) / Ent_μ(f²)` over functions with nonzero squared
-entropy. The value is zero when the quotient set is empty or unbounded below. The quotient set
-is bounded below for a probability measure on a finite state space with measurable singletons. -/
+/-- The real {name}`sInf` of the quotients $`\mathcal{E}(f) / \operatorname{Ent}_\mu(f^2)` over
+functions with nonzero squared entropy. The value is zero when the quotient set is empty or
+unbounded below. The quotient set is bounded below for a probability measure on a finite state space
+with measurable singletons. -/
 noncomputable def logSobolevConstant (κ : Kernel S S) (μ : Measure S) : ℝ :=
   sInf (entropyRayleighSet κ μ {f | μ.entropy (fun x => f x ^ 2) ≠ 0})
 

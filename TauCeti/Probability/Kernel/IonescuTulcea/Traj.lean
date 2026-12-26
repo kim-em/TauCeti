@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 public import TauCeti.Probability.Kernel.IonescuTulcea.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectory measures with s-finite initial laws, and their uniqueness
@@ -16,16 +19,17 @@ finite prefix and the following coordinate is the composition-product of the pre
 next transition kernel. This identity lets finite transport plans be glued without normalization.
 
 This generalizes Mathlib's
-`ProbabilityTheory.Kernel.map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure`, which assumes
-a probability initial law.
+{name}`ProbabilityTheory.Kernel.map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure`, which
+assumes a probability initial law.
 
-Conversely, `ProbabilityTheory.Kernel.eq_trajMeasure` shows that these identities characterize the
-trajectory measure: a measure with initial law `μ₀` whose prefix laws follow the kernels `κ` is
-`trajMeasure μ₀ κ`, for a σ-finite initial law. Since a composition-product sees a kernel only
-almost everywhere, the trajectory measure is unchanged when each kernel is modified on a null set
-of prefixes (`ProbabilityTheory.Kernel.trajMeasure_congr`), for any initial law: this follows by
-uniqueness from almost every starting point. The splitting of a prefix through time `n + 1`
-into its prefix through time `n` and its last coordinate is `MeasurableEquiv.IicProdSucc`.
+Conversely, {forward}`ProbabilityTheory.Kernel.eq_trajMeasure` shows that these identities
+characterize the trajectory measure: a measure with initial law $`\mu_0` whose prefix laws follow
+the kernels $`\kappa` is $`\operatorname{trajMeasure}(\mu_0, \kappa)`, for a σ-finite initial law.
+Since a composition-product sees a kernel only almost everywhere, the trajectory measure is
+unchanged when each kernel is modified on a null set of prefixes
+({forward}`ProbabilityTheory.Kernel.trajMeasure_congr`), for any initial law: this follows by
+uniqueness from almost every starting point. The splitting of a prefix through time $`n + 1` into
+its prefix through time $`n` and its last coordinate is {name}`MeasurableEquiv.IicProdSucc`.
 -/
 
 public section
@@ -61,8 +65,8 @@ theorem trajMeasure_map_eval_zero : (trajMeasure μ₀ κ).map (fun x ↦ x 0) =
     ← Measure.map_map (MeasurableEquiv.measurable _) (measurable_frestrictLe 0), hprefix,
     MeasurableEquiv.map_map_symm]
 
-/-- For an s-finite initial law, the joint law of the prefix through time `n` and the next
-coordinate is the composition-product of the prefix law and the transition kernel at `n`. -/
+/-- For an s-finite initial law, the joint law of the prefix through time {lean}`n` and the next
+coordinate is the composition-product of the prefix law and the transition kernel at {lean}`n`. -/
 theorem map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure_of_sFinite [SFinite μ₀] (n : ℕ) :
     (trajMeasure μ₀ κ).map (frestrictLe n) ⊗ₘ κ n =
       (trajMeasure μ₀ κ).map (fun x ↦ (frestrictLe n x, x (n + 1))) := by
@@ -78,10 +82,10 @@ theorem map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure_of_sFinite [SFin
     Measure.map_comp _ _ (measurable_frestrictLe n), traj_map_frestrictLe, Measure.comp_assoc,
     hstep]
 
-/-- **Uniqueness of the trajectory measure.** A measure on trajectories whose time-zero marginal is
-the σ-finite measure `μ₀`, and whose law of each prefix and the following coordinate is the
+/-- *Uniqueness of the trajectory measure.* A measure on trajectories whose time-zero marginal is
+the σ-finite measure {lean}`μ₀`, and whose law of each prefix and the following coordinate is the
 composition-product of the prefix law with the transition kernel, is the trajectory measure
-`trajMeasure μ₀ κ`. -/
+{lean}`trajMeasure μ₀ κ`. -/
 theorem eq_trajMeasure [SigmaFinite μ₀] {P : Measure ((n : ℕ) → X n)}
     (h₀ : P.map (fun x ↦ x 0) = μ₀)
     (hsucc : ∀ n, P.map (fun x ↦ (frestrictLe n x, x (n + 1))) = P.map (frestrictLe n) ⊗ₘ κ n) :

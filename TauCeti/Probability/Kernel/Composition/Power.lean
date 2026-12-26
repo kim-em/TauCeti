@@ -8,27 +8,31 @@ module
 public import Mathlib.Probability.Kernel.Composition.CompMap
 public import Mathlib.Probability.Kernel.Invariance
 import TauCeti.MeasureTheory.Measure.GiryMonad
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of s-finite, finite and Markov kernels
 
-Iterating an s-finite kernel remains s-finite; iterating a uniformly finite kernel remains
-uniformly finite. The latter permits taking finite transition masses, and thus nonnegative real
-transition matrices, for every iterate.
-Iterating a Markov kernel also preserves the probability normalization of every row.
-Every power of a kernel preserves each of its invariant measures. Consequently, for an invariant
-measure `π` of a Markov kernel, the chain started from `π` restricted to a measurable set `A` has
-mass at most `t` times the one-step flow out of `A` outside `A` after `t` steps. If the law of a
-measurable map `f` under each transition `η s` is `κ (f s)`, the same holds for all powers of `η`
-and `κ`.
+Iterating an s-finite kernel remains s-finite; iterating a uniformly finite kernel remains uniformly
+finite. The latter permits taking finite transition masses, and thus nonnegative real transition
+matrices, for every iterate. Iterating a Markov kernel also preserves the probability normalization
+of every row. Every power of a kernel preserves each of its invariant measures. Consequently, for an
+invariant measure $`\pi` of a Markov kernel, the chain started from $`\pi` restricted to a
+measurable set $`A` has mass at most $`t` times the one-step flow out of $`A` outside $`A` after
+$`t` steps. If the law of a measurable map $`f` under each transition $`\eta s` is $`\kappa(f(s))`,
+the same holds for all powers of $`\eta` and $`\kappa`.
 
-The powers of a deterministic kernel are the deterministic kernels of the iterates, and a state
-that one step keeps fixed is kept fixed by every power. Restricting
-the Chapman–Kolmogorov integral to one intermediate state bounds `(κ ^ (m + n)) x s` below by
-`(κ ^ m) x {y} * (κ ^ n) y s`; this is how positivity of multi-step transition masses propagates
-along paths of states. On a countable space with measurable singletons, the discrete
-Chapman–Kolmogorov identities `pow_add_apply_eq_sum` and `pow_add_apply_eq_tsum` expand
-`(κ ^ (m + n)) a` as a weighted sum over the intermediate state.
+The powers of a deterministic kernel are the deterministic kernels of the iterates, and a state that
+one step keeps fixed is kept fixed by every power. Restricting the Chapman–Kolmogorov integral to
+one intermediate state bounds $`(\kappa^{m + n}) x s` below by
+$`(\kappa^m)(x, \{y\}) \cdot (\kappa^n)(y, s)`; this is how positivity of multi-step transition
+masses propagates along paths of states. On a countable space with measurable singletons, the
+discrete Chapman–Kolmogorov identities
+{forward (full := ProbabilityTheory.Kernel.pow_add_apply_eq_sum)}`pow_add_apply_eq_sum` and
+{forward (full := ProbabilityTheory.Kernel.pow_add_apply_eq_tsum)}`pow_add_apply_eq_tsum` expand
+$`(\kappa^{m + n}) a` as a weighted sum over the intermediate state.
 -/
 
 public section
@@ -68,18 +72,18 @@ open MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The unit of the monoid of kernels `Kernel α α` is the identity kernel. -/
+/-- The unit of the monoid of kernels {lean}`Kernel α α` is the identity kernel. -/
 theorem one_def : (1 : Kernel α α) = Kernel.id := (rfl)
 
 /-- The unit kernel returns the Dirac measure at the starting state. -/
 @[simp] theorem one_apply (x : α) : (1 : Kernel α α) x = Measure.dirac x := by
   rw [one_def, id_apply]
 
-/-- Multiplication in the monoid of kernels `Kernel α α` is composition. -/
+/-- Multiplication in the monoid of kernels {lean}`Kernel α α` is composition. -/
 theorem mul_def (κ η : Kernel α α) : κ * η = κ ∘ₖ η := (rfl)
 
 variable (α) in
-/-- Markov kernels form a submonoid of the monoid `Kernel α α`, whose multiplication is
+/-- Markov kernels form a submonoid of the monoid {lean}`Kernel α α`, whose multiplication is
 composition. -/
 def markovSubmonoid : Submonoid (Kernel α α) where
   carrier := {κ | IsMarkovKernel κ}
@@ -90,12 +94,12 @@ def markovSubmonoid : Submonoid (Kernel α α) where
     rw [Set.mem_ofPred_eq, one_def]
     infer_instance
 
-/-- Membership in `markovSubmonoid` is being a Markov kernel. -/
+/-- Membership in {name}`markovSubmonoid` is being a Markov kernel. -/
 @[simp]
 theorem mem_markovSubmonoid {κ : Kernel α α} : κ ∈ markovSubmonoid α ↔ IsMarkovKernel κ :=
   Iff.rfl
 
-/-- An element of `markovSubmonoid` is a Markov kernel. -/
+/-- An element of {name}`markovSubmonoid` is a Markov kernel. -/
 instance (κ : markovSubmonoid α) : IsMarkovKernel (κ : Kernel α α) := κ.property
 
 /-- Every power of a kernel preserves each of its invariant measures. -/
@@ -108,9 +112,9 @@ theorem Invariant.pow_comp {κ : Kernel α α} {ν : Measure α} (hν : κ.Invar
     simpa only [Nat.add_comm n 1, pow_add, pow_one, ← Measure.comp_assoc, ih]
       using hν.def
 
-/-- For an invariant measure `π` of a Markov kernel `κ` and a measurable set `A`, the chain
-started from `π` restricted to `A` carries mass at most `t` times the one-step flow
-`∫⁻ x in A, κ x Aᶜ ∂π` outside `A` after `t` steps. -/
+/-- For an invariant measure {lean}`π` of a Markov kernel {lean}`κ` and a measurable set {lean}`A`,
+the chain started from {lean}`π` restricted to {lean}`A` carries mass at most {lean}`t` times the
+one-step flow {lean}`∫⁻ x in A, κ x Aᶜ ∂π` outside {lean}`A` after {lean}`t` steps. -/
 theorem Invariant.pow_comp_restrict_apply_compl_le {κ : Kernel α α} [IsMarkovKernel κ]
     {π : Measure α} (hπ : κ.Invariant π) {A : Set α} (hA : MeasurableSet A) (t : ℕ) :
     ((κ ^ t) ∘ₘ π.restrict A) Aᶜ ≤ t * ∫⁻ x in A, κ x Aᶜ ∂π := by
@@ -147,9 +151,9 @@ theorem comp_pow_eq_pow_comp_of_comp_eq {β : Type*} [MeasurableSpace β]
     simp only [Nat.add_comm n 1, pow_add, pow_one]
     rw [← comp_assoc, h, comp_assoc, ih, comp_assoc]
 
-/-- If the law of `f` under every transition `η s` is `κ (f s)`, then the law of `f` under every
-`n`-step transition `(η ^ n) s` is `(κ ^ n) (f s)`: the map `f` intertwines `η` with `κ`, hence
-also their powers. -/
+/-- If the law of {lean}`f` under every transition {lean}`η s` is {lean}`κ (f s)`, then the law of
+{lean}`f` under every {lean}`n`-step transition $`(\eta^n) s` is {lean}`(κ ^ n) (f s)`: the map
+{lean}`f` intertwines {lean}`η` with {lean}`κ`, hence also their powers. -/
 theorem map_pow_apply_of_map_apply {β : Type*} [MeasurableSpace β] {η : Kernel β β}
     {κ : Kernel α α} {f : β → α} (hf : Measurable f) (h : ∀ s, (η s).map f = κ (f s)) (n : ℕ)
     (s : β) : ((η ^ n) s).map f = (κ ^ n) (f s) := by
@@ -166,8 +170,8 @@ theorem Invariant.pow {κ : Kernel α α} {μ : Measure α} (hκ : κ.Invariant 
   | zero => exact Measure.id_comp
   | succ n ih => exact ih.comp hκ
 
-/-- The `n`-th power of the deterministic kernel of `f` is the deterministic kernel of the
-`n`-th iterate of `f`. -/
+/-- The {lean}`n`-th power of the deterministic kernel of {lean}`f` is the deterministic kernel of
+the {lean}`n`-th iterate of {lean}`f`. -/
 @[simp]
 theorem deterministic_pow {f : α → α} (hf : Measurable f) (n : ℕ) :
     deterministic f hf ^ n = deterministic f^[n] (hf.iterate n) := by
@@ -179,22 +183,23 @@ theorem deterministic_pow {f : α → α} (hf : Measurable f) (n : ℕ) :
     rw [pow_add, pow_one, ih, deterministic_comp_deterministic]
     simp_rw [Function.iterate_succ]
 
-/-- An absorbing state stays put: if one step of `κ` keeps `a` fixed, so does every power. -/
+/-- An absorbing state stays put: if one step of {lean}`κ` keeps {lean}`a` fixed, so does every
+power. -/
 theorem pow_apply_eq_dirac_of_apply_eq_dirac {κ : Kernel α α} {a : α}
     (ha : κ a = Measure.dirac a) (n : ℕ) : (κ ^ n) a = Measure.dirac a := by
   induction n with
   | zero => rw [pow_zero, one_apply]
   | succ n ih => rw [pow_succ, mul_def, comp_apply, ha, Measure.dirac_bind (κ ^ n).measurable, ih]
 
-/-- The constant kernel sending every state to `Measure.dirac b` is the deterministic kernel of
-the constant map `fun _ => b`. -/
+/-- The constant kernel sending every state to {lean}`Measure.dirac b` is the deterministic kernel
+of the constant map {lean}`fun _ => b`. -/
 theorem const_dirac_eq_deterministic {β : Type*} [MeasurableSpace β] (b : β) :
     const α (Measure.dirac b) = deterministic (fun _ : α => b) measurable_const := by
   ext1 _
   simp [deterministic_apply]
 
-/-- **Chapman–Kolmogorov lower bound.** The `m + n`-step mass of a set `s` is at least the mass of
-the paths that sit at the intermediate state `y` at time `m`. -/
+/-- *Chapman–Kolmogorov lower bound.* The $`m + n`-step mass of a set {lean}`s` is at least the mass
+of the paths that sit at the intermediate state {lean}`y` at time {lean}`m`. -/
 theorem pow_apply_singleton_mul_le_pow_add_apply (κ : Kernel α α) (m n : ℕ) (x y : α)
     {s : Set α} :
     (κ ^ m) x {y} * (κ ^ n) y s ≤ (κ ^ (m + n)) x s := by
@@ -210,24 +215,24 @@ theorem pow_apply_singleton_mul_le_pow_add_apply (κ : Kernel α α) (m n : ℕ)
         exact setLIntegral_le_lintegral _ _
     _ = (κ ^ (m + n)) x s := hts
 
-/-- Positive multi-step masses compose: if `x` reaches `y` with positive probability in `m` steps
-and `y` reaches `s` with positive probability in `n` steps, then `x` reaches `s` with positive
-probability in `m + n` steps. -/
+/-- Positive multi-step masses compose: if {lean}`x` reaches {lean}`y` with positive probability in
+{lean}`m` steps and {lean}`y` reaches {lean}`s` with positive probability in {lean}`n` steps, then
+{lean}`x` reaches {lean}`s` with positive probability in $`m + n` steps. -/
 theorem pow_add_apply_pos {κ : Kernel α α} {m n : ℕ} {x y : α} {s : Set α}
     (hxy : 0 < (κ ^ m) x {y}) (hy : 0 < (κ ^ n) y s) :
     0 < (κ ^ (m + n)) x s :=
   (ENNReal.mul_pos hxy.ne' hy.ne').trans_le
     (pow_apply_singleton_mul_le_pow_add_apply κ m n x y)
 
-/-- **Discrete Chapman–Kolmogorov equation.** On a countable space with measurable singletons,
-the `(m + n)`-step transition measure is the sum of the `n`-step rows weighted by the `m`-step
-singleton masses. -/
+/-- *Discrete Chapman–Kolmogorov equation.* On a countable space with measurable singletons, the
+$`(m + n)`-step transition measure is the sum of the {lean}`n`-step rows weighted by the
+{lean}`m`-step singleton masses. -/
 theorem pow_add_apply_eq_sum [Countable α] [MeasurableSingletonClass α]
     (κ : Kernel α α) (m n : ℕ) (a : α) :
     (κ ^ (m + n)) a = Measure.sum fun c => (κ ^ m) a {c} • (κ ^ n) c := by
   rw [add_comm, pow_add, comp_apply, Measure.comp_eq_sum_of_countable]
 
-/-- **Discrete Chapman–Kolmogorov equation**, set evaluation form: sum over the intermediate
+/-- *Discrete Chapman–Kolmogorov equation*, set evaluation form: sum over the intermediate
 state. -/
 theorem pow_add_apply_eq_tsum [Countable α] [MeasurableSingletonClass α]
     (κ : Kernel α α) (m n : ℕ) (a : α) (s : Set α) :

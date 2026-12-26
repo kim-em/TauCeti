@@ -11,82 +11,91 @@ public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.Process.HittingTime.Meeting
 import TauCeti.MeasureTheory.Measure.TotalVariation.Coupling
 import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markovian couplings and the meeting-time coupling inequality
 
-A *Markovian coupling* of a transition kernel `κ` on `α` with itself
-(`ProbabilityTheory.Kernel.IsMarkovCoupling`) is a transition kernel `η` on `α × α` such that every
-`η (a, b)` is a coupling of `κ a` and `κ b`, in the sense of `TauCeti.IsCoupling`. The independent
-product `κ ∥ₖ κ` is the basic example. The powers of a Markovian coupling are Markovian couplings
-of the powers of `κ`, so `(η ^ n) (a, b)` couples `(κ ^ n) a` and `(κ ^ n) b`, and the total
-variation distance between these rows is at most twice the probability `(η ^ n) (a, b)` gives to
+A _Markovian coupling_ of a transition kernel $`\kappa` on $`\alpha` with itself
+({forward}`ProbabilityTheory.Kernel.IsMarkovCoupling`) is a transition kernel $`\eta` on
+$`\alpha \times \alpha` such that every $`\eta (a, b)` is a coupling of $`\kappa a` and $`\kappa b`,
+in the sense of {name}`TauCeti.IsCoupling`. The independent product $`\kappa \parallel_k \kappa` is
+the basic example. The powers of a Markovian coupling are Markovian couplings of the powers of
+$`\kappa`, so $`(\eta^n) (a, b)` couples $`(\kappa^n) a` and $`(\kappa^n) b`, and the total
+variation distance between these rows is at most twice the probability $`(\eta^n) (a, b)` gives to
 the coordinates being different.
 
-Run the chain of `η` from an initial coupling `ρ` of two laws `ν` and `ν'`, and write
-`ω n = (X n, Y n)` for its path. Then `X` is a `κ`-chain started from `ν` and `Y` is a `κ`-chain
-started from `ν'`.
+Run the chain of $`\eta` from an initial coupling $`\rho` of two laws $`\nu` and $`\nu'`, and write
+$`\omega n = (X n, Y n)` for its path. Then $`X` is a $`\kappa`-chain started from $`\nu` and $`Y`
+is a $`\kappa`-chain started from $`\nu'`.
 
-The *meeting-time coupling* follows `X` until the first time `X` and `Y` meet and follows `Y` from
-then on: `spliceAtMeeting ω n` is `Y n` if `X k = Y k` for some `k ≤ n`, and `X n` otherwise. In
-terms of the first meeting time `τ ω := Function.hittingAfter (fun n ↦ ω n) (Set.diagonal α) 0`,
-which is a stopping time of the natural filtration of path space
-(`MeasureTheory.Adapted.isStoppingTime_hittingAfter`), the splice is `X n` for `n < τ` and `Y n`
-for `τ ≤ n`. Since both coordinates move according to `κ` and they agree at the switching time, the
-spliced path is again a `κ`-chain started from `ν`. Comparing it with `Y` at time `n` gives the
-**coupling inequality**
+The _meeting-time coupling_ follows $`X` until the first time $`X` and $`Y` meet and follows $`Y`
+from then on: {forward_lean (ns := TauCeti.Probability)}`spliceAtMeeting ω n` is $`Y(n)` if
+$`X(k) = Y(k)` for some $`k \le n`, and $`X(n)` otherwise. In terms of the first meeting time
+$`\tau`, the function
+{forward_lean (ns := TauCeti.Probability)}`fun ω : ℕ → α × α ↦ Function.hittingAfter (fun n ↦ ω n) (Set.diagonal α) 0`,
+which is a stopping time of the
+natural filtration of path space ({name}`MeasureTheory.Adapted.isStoppingTime_hittingAfter`), the
+splice is $`X(n)` for $`n < \tau` and $`Y(n)` for $`\tau \le n`. Since both coordinates move
+according to $`\kappa` and they agree at the switching time, the spliced path is again a
+$`\kappa`-chain started from $`\nu`. Comparing it with $`Y` at time $`n` gives the *coupling
+inequality*
 
-```text
+```
 tvDist ((κ ^ n) ∘ₘ ν) ((κ ^ n) ∘ₘ ν') ≤ 2 * ℙ(X k ≠ Y k for every k ≤ n) = 2 * ℙ(n < τ),
 ```
 
-and its form for events, `|ℙ(X n ∈ B) - ℙ(Y n ∈ B)| ≤ ℙ(n < τ)`.
+and its form for events,
+$`|\mathbb{P}(X n \in B) - \mathbb{P}(Y n \in B)| \le \mathbb{P}(n < \tau)`.
 
-The factor two comes from Mathlib's normalization of `MeasureTheory.tvDist`, under which the
-distance between probability measures lies in `[0, 2]`. This inequality reduces convergence to
+The factor two comes from Mathlib's normalization of {name}`MeasureTheory.tvDist`, under which the
+distance between probability measures lies in $`[0, 2]`. This inequality reduces convergence to
 equilibrium to the almost sure meeting of two independent copies of the chain.
 
 The coordinate laws are instances of a general fact
-(`MeasureTheory.Measure.markovChainLaw_map_comp`): if the law of `f` under every transition `η s`
-is `κ (f s)`, then the image of an `η`-chain under `f` is a `κ`-chain. No countability is
-assumed on the state space; the meeting events only need a measurable diagonal
-(`MeasurableEq α`).
+({name}`MeasureTheory.Measure.markovChainLaw_map_comp`): if the law of $`f` under every transition
+$`\eta s` is $`\kappa(f(s))`, then the image of an $`\eta`-chain under $`f` is a $`\kappa`-chain. No
+countability is assumed on the state space; the meeting events only need a measurable diagonal
+(the class {name}`MeasurableEq` for $`\alpha`).
 
 ## Main definitions
 
-* `ProbabilityTheory.Kernel.IsMarkovCoupling κ η`: every transition `η p` couples `κ p.1` and
-  `κ p.2`.
-* `TauCeti.Probability.spliceAtMeeting ω`: the path following the first coordinate of `ω` until
-  the coordinates first agree, and the second coordinate from then on.
+* $`\eta` is a {forward}`ProbabilityTheory.Kernel.IsMarkovCoupling` of $`\kappa`: every transition
+  $`\eta p` couples $`\kappa(p_1)` and $`\kappa(p_2)`.
+* {forward_lean}`TauCeti.Probability.spliceAtMeeting ω`: the path following the first coordinate of
+  $`\omega` until the coordinates first agree, and the second coordinate from then on.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.IsMarkovCoupling.pow`: the powers of a Markovian coupling are Markovian
-  couplings of the powers of the kernel.
-* `ProbabilityTheory.Kernel.tvDist_pow_apply_div_two_le_of_isMarkovCoupling`: the coupling
+* {forward}`ProbabilityTheory.Kernel.IsMarkovCoupling.pow`: the powers of a Markovian coupling are
+  Markovian couplings of the powers of the kernel.
+* {forward}`ProbabilityTheory.Kernel.tvDist_pow_apply_div_two_le_of_isMarkovCoupling`: the coupling
   inequality for the rows of the powers, with the probability that the coordinates differ at
-  time `n`.
-* `MeasureTheory.Measure.markovChainLaw_map_fst_of_isCoupling`,
-  `MeasureTheory.Measure.markovChainLaw_map_snd_of_isCoupling`: each coordinate of a Markovian
-  coupling is a chain.
-* `TauCeti.Probability.spliceAtMeeting_of_lt_hittingAfter_diagonal`,
-  `TauCeti.Probability.spliceAtMeeting_of_hittingAfter_diagonal_le`: the splice follows the first
-  coordinate before the first meeting time and the second one from then on.
-* `MeasureTheory.Measure.markovChainLaw_map_spliceAtMeeting`: the meeting-time coupling has the
-  law of the first coordinate. `ProbabilityTheory.HasLaw.spliceAtMeeting_markovChainLaw` is its
-  form for a pair process on an arbitrary probability space.
-* `ProbabilityTheory.Kernel.tvDist_pow_comp_le_of_isCoupling`: the coupling inequality for a
-  Markovian coupling.
-* `ProbabilityTheory.Kernel.tvDist_pow_comp_le_parallelComp`: the coupling inequality for two
-  independent copies of the chain.
-* `ProbabilityTheory.Kernel.abs_measureReal_pow_comp_sub_le_of_isCoupling`: the coupling inequality
-  for events, bounded by the probability that the first meeting time is larger than `n`.
+  time $`n`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_map_fst_of_isCoupling`,
+  {forward}`MeasureTheory.Measure.markovChainLaw_map_snd_of_isCoupling`: each coordinate of a
+  Markovian coupling is a chain.
+* {forward}`TauCeti.Probability.spliceAtMeeting_of_lt_hittingAfter_diagonal`,
+  {forward}`TauCeti.Probability.spliceAtMeeting_of_hittingAfter_diagonal_le`: the splice follows the
+  first coordinate before the first meeting time and the second one from then on.
+* {forward}`MeasureTheory.Measure.markovChainLaw_map_spliceAtMeeting`: the meeting-time coupling has
+  the law of the first coordinate.
+  {forward}`ProbabilityTheory.HasLaw.spliceAtMeeting_markovChainLaw` is its form for a pair process
+  on an arbitrary probability space.
+* {forward}`ProbabilityTheory.Kernel.tvDist_pow_comp_le_of_isCoupling`: the coupling inequality for
+  a Markovian coupling.
+* {forward}`ProbabilityTheory.Kernel.tvDist_pow_comp_le_parallelComp`: the coupling inequality for
+  two independent copies of the chain.
+* {forward}`ProbabilityTheory.Kernel.abs_measureReal_pow_comp_sub_le_of_isCoupling`: the coupling
+  inequality for events, bounded by the probability that the first meeting time is larger than $`n`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8, proof of Theorem 1.8.3.
-* T. Lindvall, *Lectures on the Coupling Method*, Wiley (1992), Chapter II.
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8, proof of Theorem 1.8.3.
+* T. Lindvall, _Lectures on the Coupling Method_, Wiley (1992), Chapter II.
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 5.1 and Theorem 5.4.
 -/
 
@@ -99,10 +108,10 @@ namespace TauCeti.Probability
 
 variable {α : Type*}
 
-/-- The *meeting-time splice* of a path `ω = (X, Y)` in `α × α`: at time `n` it is `Y n` if the
-coordinates have met by time `n` (`X k = Y k` for some `k ≤ n`), and `X n` otherwise. Under a
-Markovian coupling it is again a chain with the law of `X`
-(`MeasureTheory.Measure.markovChainLaw_map_spliceAtMeeting`). -/
+/-- The _meeting-time splice_ of a path $`\omega = (X, Y)` in $`\alpha \times \alpha`: at time
+{lean}`n` it is $`Y(n)` if the coordinates have met by time {lean}`n` ($`X(k) = Y(k)` for some
+$`k \le n`), and $`X(n)` otherwise. Under a Markovian coupling it is again a chain with the law of
+$`X` ({forward}`MeasureTheory.Measure.markovChainLaw_map_spliceAtMeeting`). -/
 noncomputable def spliceAtMeeting (ω : ℕ → α × α) (n : ℕ) : α :=
   open Classical in if ∃ k ≤ n, (ω k).1 = (ω k).2 then (ω n).2 else (ω n).1
 
@@ -119,8 +128,8 @@ theorem spliceAtMeeting_of_forall_ne {ω : ℕ → α × α} {n : ℕ} (h : ∀ 
   have : ¬∃ k ≤ n, (ω k).1 = (ω k).2 := by simpa using h
   simp [spliceAtMeeting, this]
 
-/-- Before the coordinates have met by time `n`, the splice at `n + 1` is the first coordinate,
-also when they meet at time `n + 1`. -/
+/-- Before the coordinates have met by time {lean}`n`, the splice at $`n + 1` is the first
+coordinate, also when they meet at time $`n + 1`. -/
 @[simp]
 theorem spliceAtMeeting_succ_of_forall_ne {ω : ℕ → α × α} {n : ℕ}
     (h : ∀ k ≤ n, (ω k).1 ≠ (ω k).2) : spliceAtMeeting ω (n + 1) = (ω (n + 1)).1 := by
@@ -138,8 +147,8 @@ theorem spliceAtMeeting_zero (ω : ℕ → α × α) : spliceAtMeeting ω 0 = (�
   · rw [spliceAtMeeting_of_exists ⟨0, le_rfl, h⟩, h]
   · exact spliceAtMeeting_of_forall_ne fun k hk => by rwa [Nat.le_zero.1 hk]
 
-/-- Having met by time `n`, the event that the splice at time `n + 1` lies in `C` is the event
-that the second coordinate at time `n + 1` does. -/
+/-- Having met by time {lean}`n`, the event that the splice at time $`n + 1` lies in {lean}`C` is
+the event that the second coordinate at time $`n + 1` does. -/
 theorem inter_preimage_spliceAtMeeting_succ_inter_exists (n : ℕ) (B : Set (ℕ → α × α))
     (C : Set α) :
     B ∩ (fun ω => spliceAtMeeting ω (n + 1)) ⁻¹' C ∩ {ω | ∃ k ≤ n, (ω k).1 = (ω k).2} =
@@ -151,8 +160,8 @@ theorem inter_preimage_spliceAtMeeting_succ_inter_exists (n : ℕ) (B : Set (ℕ
     spliceAtMeeting_of_exists (Exists.imp (fun k hk => ⟨hk.1.trans n.le_succ, hk.2⟩) hω.2)
   exact hEq.inter_preimage_eq C
 
-/-- Not having met by time `n`, the event that the splice at time `n + 1` lies in `C` is the event
-that the first coordinate at time `n + 1` does. -/
+/-- Not having met by time {lean}`n`, the event that the splice at time $`n + 1` lies in {lean}`C`
+is the event that the first coordinate at time $`n + 1` does. -/
 theorem inter_preimage_spliceAtMeeting_succ_sdiff_exists (n : ℕ) (B : Set (ℕ → α × α))
     (C : Set α) :
     (B ∩ (fun ω => spliceAtMeeting ω (n + 1)) ⁻¹' C) \ {ω | ∃ k ≤ n, (ω k).1 = (ω k).2} =
@@ -164,15 +173,15 @@ theorem inter_preimage_spliceAtMeeting_succ_sdiff_exists (n : ℕ) (B : Set (ℕ
     spliceAtMeeting_succ_of_forall_ne fun k hk he => hω.2 ⟨k, hk, he⟩
   exact hEq.inter_preimage_eq C
 
-/-- From the first meeting time `τ` of the two coordinates on, the meeting-time splice is the
+/-- From the first meeting time $`\tau` of the two coordinates on, the meeting-time splice is the
 second coordinate. -/
 theorem spliceAtMeeting_of_hittingAfter_diagonal_le {ω : ℕ → α × α} {n : ℕ}
     (h : Function.hittingAfter (fun k ↦ ω k) (diagonal α) 0 ≤ n) :
     spliceAtMeeting ω n = (ω n).2 :=
   spliceAtMeeting_of_exists (hittingAfter_diagonal_le_iff (u := fun k (ω : ℕ → α × α) ↦ ω k) |>.1 h)
 
-/-- Before the first meeting time `τ` of the two coordinates, the meeting-time splice is the first
-coordinate. -/
+/-- Before the first meeting time $`\tau` of the two coordinates, the meeting-time splice is the
+first coordinate. -/
 theorem spliceAtMeeting_of_lt_hittingAfter_diagonal {ω : ℕ → α × α} {n : ℕ}
     (h : (n : WithTop ℕ) < Function.hittingAfter (fun k ↦ ω k) (diagonal α) 0) :
     spliceAtMeeting ω n = (ω n).1 :=
@@ -181,7 +190,7 @@ theorem spliceAtMeeting_of_lt_hittingAfter_diagonal {ω : ℕ → α × α} {n :
 
 variable [MeasurableSpace α] [MeasurableEq α]
 
-/-- Having met by time `n` is an event of the history up to time `n`. -/
+/-- Having met by time {lean}`n` is an event of the history up to time {lean}`n`. -/
 theorem measurableSet_piLE_exists_le_fst_eq_snd (n : ℕ) :
     MeasurableSet[Filtration.piLE n] {ω : ℕ → α × α | ∃ k ≤ n, (ω k).1 = (ω k).2} := by
   have hset : {ω : ℕ → α × α | ∃ k ≤ n, (ω k).1 = (ω k).2} =
@@ -214,42 +223,45 @@ open TauCeti
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- A **Markovian coupling** of a kernel `κ` on `α` is a kernel `η` on `α × α` whose transition
-from every pair `p` is a coupling of the transitions `κ p.1` and `κ p.2`: the chain of `η` moves
-each coordinate according to `κ`, while the joint moves may be correlated. -/
+/-- A *Markovian coupling* of a kernel {lean}`κ` on {lean}`α` is a kernel {lean}`η` on
+$`\alpha \times \alpha` whose transition from every pair $`p` is a coupling of the transitions
+$`\kappa(p_1)` and $`\kappa(p_2)`: the chain of {lean}`η` moves each coordinate according to
+{lean}`κ`, while the joint moves may be correlated. -/
 structure IsMarkovCoupling (κ : Kernel α α) (η : Kernel (α × α) (α × α)) : Prop where
   /-- Each transition of a Markovian coupling couples the transitions of the two coordinates. -/
   isCoupling (p : α × α) : IsCoupling (η p) (κ p.1) (κ p.2)
 
 variable {κ : Kernel α α} {η : Kernel (α × α) (α × α)}
 
-/-- A Markovian coupling of `κ` is a Markov kernel exactly when `κ` is: the transition from `p`
-has the mass of `κ p.1`, and `κ x` has the mass of the transition from `(x, x)`. -/
+/-- A Markovian coupling of {lean}`κ` is a Markov kernel exactly when {lean}`κ` is: the transition
+from $`p` has the mass of $`\kappa(p_1)`, and $`\kappa x` has the mass of the transition from
+$`(x, x)`. -/
 theorem IsMarkovCoupling.isMarkovKernel_iff (hη : κ.IsMarkovCoupling η) :
     IsMarkovKernel η ↔ IsMarkovKernel κ :=
   ⟨fun _ => ⟨fun x => ⟨by rw [(hη.isCoupling (x, x)).measure_univ_left, measure_univ]⟩⟩,
     fun _ => ⟨fun p => ⟨by rw [← (hη.isCoupling p).measure_univ_left, measure_univ]⟩⟩⟩
 
-/-- **The independent coupling.** Moving the two coordinates independently is a Markovian
+/-- *The independent coupling.* Moving the two coordinates independently is a Markovian
 coupling of a Markov kernel. -/
 theorem isMarkovCoupling_parallelComp (κ : Kernel α α) [IsMarkovKernel κ] :
     κ.IsMarkovCoupling (κ ∥ₖ κ) :=
   ⟨fun p => by rw [parallelComp_apply]; exact isCoupling_prod _ _⟩
 
-/-- The powers of a Markovian coupling of `κ` are Markovian couplings of the powers of `κ`: the
-`n`-step transition `(η ^ n) p` couples `(κ ^ n) p.1` and `(κ ^ n) p.2`. -/
+/-- The powers of a Markovian coupling of {lean}`κ` are Markovian couplings of the powers of
+{lean}`κ`: the {lean}`n`-step transition $`(\eta^n) p` couples $`(\kappa^n)(p_1)` and
+$`(\kappa^n)(p_2)`. -/
 theorem IsMarkovCoupling.pow (hη : κ.IsMarkovCoupling η) (n : ℕ) :
     (κ ^ n).IsMarkovCoupling (η ^ n) :=
   -- Each coordinate projection intertwines `η` with `κ`, hence also their powers.
   ⟨fun p => ⟨map_pow_apply_of_map_apply measurable_fst (fun q => (hη.isCoupling q).fst_eq) n p,
     map_pow_apply_of_map_apply measurable_snd (fun q => (hη.isCoupling q).snd_eq) n p⟩⟩
 
-/-- **The coupling inequality for the powers of a Markovian coupling.** The normalized total
-variation distance between the rows of `κ ^ t` at `x` and `y` is at most the probability that the
-two coordinates of the chain of `η` started from `(x, y)` differ at time `t`.
+/-- *The coupling inequality for the powers of a Markovian coupling.* The normalized total variation
+distance between the rows of $`\kappa^t` at {lean}`x` and {lean}`y` is at most the probability that
+the two coordinates of the chain of {lean}`η` started from $`(x, y)` differ at time {lean}`t`.
 
-`ProbabilityTheory.Kernel.tvDist_pow_comp_le_of_isCoupling` bounds the same distance by the
-probability that the coordinates have not met by time `t`. -/
+{forward}`ProbabilityTheory.Kernel.tvDist_pow_comp_le_of_isCoupling` bounds the same distance by the
+probability that the coordinates have not met by time {lean}`t`. -/
 theorem tvDist_pow_apply_div_two_le_of_isMarkovCoupling (hη : κ.IsMarkovCoupling η) (t : ℕ)
     (x y : α) :
     tvDist ((κ ^ t) x) ((κ ^ t) y) / 2 ≤ ((η ^ t) (x, y)).real {z | z.1 ≠ z.2} := by
@@ -264,26 +276,26 @@ open TauCeti TauCeti.Probability
 variable {α : Type*} [MeasurableSpace α] {β : Type*} [MeasurableSpace β]
   {κ : Kernel α α} {κ' : Kernel β β} {η : Kernel (α × β) (α × β)} [IsMarkovKernel η]
 
-/-- **The first coordinate of a Markovian coupling is a chain.** If every transition `η p` couples
-`κ p.1` and `κ' p.2`, the first coordinates of the chain of `η` form the chain of `κ` started from
-the first marginal of the initial law. -/
+/-- *The first coordinate of a Markovian coupling is a chain.* If every transition $`\eta p` couples
+$`\kappa(p_1)` and $`\kappa'(p_2)`, the first coordinates of the chain of {lean}`η` form the chain
+of {lean}`κ` started from the first marginal of the initial law. -/
 theorem markovChainLaw_map_fst_of_isCoupling [IsMarkovKernel κ] (ρ : Measure (α × β))
     (hη : ∀ p, IsCoupling (η p) (κ p.1) (κ' p.2)) :
     (markovChainLaw ρ η).map (fun ω n => (ω n).1) = markovChainLaw ρ.fst κ :=
   markovChainLaw_map_comp ρ η κ measurable_fst fun p => (hη p).fst_eq
 
-/-- **The second coordinate of a Markovian coupling is a chain.** If every transition `η p` couples
-`κ p.1` and `κ' p.2`, the second coordinates of the chain of `η` form the chain of `κ'` started
-from the second marginal of the initial law. -/
+/-- *The second coordinate of a Markovian coupling is a chain.* If every transition $`\eta p`
+couples $`\kappa(p_1)` and $`\kappa'(p_2)`, the second coordinates of the chain of {lean}`η` form
+the chain of {lean}`κ'` started from the second marginal of the initial law. -/
 theorem markovChainLaw_map_snd_of_isCoupling [IsMarkovKernel κ'] (ρ : Measure (α × β))
     (hη : ∀ p, IsCoupling (η p) (κ p.1) (κ' p.2)) :
     (markovChainLaw ρ η).map (fun ω n => (ω n).2) = markovChainLaw ρ.snd κ' :=
   markovChainLaw_map_comp ρ η κ' measurable_snd fun p => (hη p).snd_eq
 
-/-- **The meeting-time coupling.** Let every transition `η p` couple `κ p.1` and `κ p.2`. Under the
-chain of `η` started from `ρ`, the path that follows the first coordinate until the coordinates
-first meet and the second coordinate from then on is the chain of `κ` started from the first
-marginal of `ρ`. -/
+/-- *The meeting-time coupling.* Let every transition $`\eta p` couple $`\kappa(p_1)` and
+$`\kappa(p_2)`. Under the chain of {lean}`η` started from {lean}`ρ`, the path that follows the first
+coordinate until the coordinates first meet and the second coordinate from then on is the chain of
+{lean}`κ` started from the first marginal of {lean}`ρ`. -/
 theorem markovChainLaw_map_spliceAtMeeting [MeasurableEq α] [IsMarkovKernel κ]
     (ρ : Measure (α × α))
     [IsFiniteMeasure ρ] {η : Kernel (α × α) (α × α)} [IsMarkovKernel η]
@@ -343,11 +355,11 @@ variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableEq
   {κ : Kernel α α} [IsMarkovKernel κ] {η : Kernel (α × α) (α × α)} [IsMarkovKernel η]
   {ρ : Measure (α × α)} [IsFiniteMeasure ρ]
 
-/-- **The meeting-time coupling on an arbitrary probability space.** Let `η` be a Markovian
-coupling of `κ` and let the path `W` of a pair process have the law of the chain of `η` started
-from `ρ`. The process that follows the first coordinate of `W` until the two coordinates first
-meet, and the second coordinate from then on, is a `κ`-chain started from the first marginal
-of `ρ`. -/
+/-- *The meeting-time coupling on an arbitrary probability space.* Let {lean}`η` be a Markovian
+coupling of {lean}`κ` and let the path {lean}`W` of a pair process have the law of the chain of
+{lean}`η` started from {lean}`ρ`. The process that follows the first coordinate of {lean}`W` until
+the two coordinates first meet, and the second coordinate from then on, is a {lean}`κ`-chain started
+from the first marginal of {lean}`ρ`. -/
 theorem spliceAtMeeting_markovChainLaw {W : Ω → ℕ → α × α}
     (hW : HasLaw W (markovChainLaw ρ η) P) (hη : κ.IsMarkovCoupling η) :
     HasLaw (fun ω => spliceAtMeeting (W ω)) (markovChainLaw ρ.fst κ) P :=
@@ -362,10 +374,11 @@ open TauCeti TauCeti.Probability
 
 variable {α : Type*} [MeasurableSpace α] [MeasurableEq α]
 
-/-- **The coupling inequality, in `ℝ≥0∞`.** Let every transition `η p` couple `κ p.1` and `κ p.2`
-and let `ρ` couple `ν` and `ν'`. Then the total variation distance between the laws at time `n` of
-the chains of `κ` started from `ν` and from `ν'` is at most twice the probability that the two
-coordinates of the chain of `η` started from `ρ` have not met by time `n`. -/
+/-- *The coupling inequality, in $`\mathbb{R}\ge0\infty`.* Let every transition $`\eta p` couple
+$`\kappa(p_1)` and $`\kappa(p_2)` and let {lean}`ρ` couple {lean}`ν` and {lean}`ν'`. Then the total
+variation distance between the laws at time {lean}`n` of the chains of {lean}`κ` started from
+{lean}`ν` and from {lean}`ν'` is at most twice the probability that the two coordinates of the chain
+of {lean}`η` started from {lean}`ρ` have not met by time {lean}`n`. -/
 theorem etvDist_pow_comp_le_of_isCoupling (κ : Kernel α α)
     {η : Kernel (α × α) (α × α)} [IsMarkovKernel η] (hη : κ.IsMarkovCoupling η)
     {ρ : Measure (α × α)} [IsFiniteMeasure ρ] {ν ν' : Measure α} (hρ : IsCoupling ρ ν ν')
@@ -414,10 +427,11 @@ theorem etvDist_pow_comp_le_of_isCoupling (κ : Kernel α α)
         rintro ω ⟨hω, hm⟩
         simpa [mem_preimage, spliceAtMeeting_of_exists hm] using hω
 
-/-- **The coupling inequality.** Let every transition `η p` couple `κ p.1` and `κ p.2` and let `ρ`
-couple `ν` and `ν'`. Then the total variation distance between the laws at time `n` of the chains
-of `κ` started from `ν` and from `ν'` is at most twice the probability that the two coordinates of
-the chain of `η` started from `ρ` have not met by time `n`. -/
+/-- *The coupling inequality.* Let every transition $`\eta p` couple $`\kappa(p_1)` and
+$`\kappa(p_2)` and let {lean}`ρ` couple {lean}`ν` and {lean}`ν'`. Then the total variation distance
+between the laws at time {lean}`n` of the chains of {lean}`κ` started from {lean}`ν` and from
+{lean}`ν'` is at most twice the probability that the two coordinates of the chain of {lean}`η`
+started from {lean}`ρ` have not met by time {lean}`n`. -/
 theorem tvDist_pow_comp_le_of_isCoupling (κ : Kernel α α)
     {η : Kernel (α × α) (α × α)} [IsMarkovKernel η] (hη : κ.IsMarkovCoupling η)
     {ρ : Measure (α × α)} [IsFiniteMeasure ρ] {ν ν' : Measure α} (hρ : IsCoupling ρ ν ν')
@@ -427,10 +441,11 @@ theorem tvDist_pow_comp_le_of_isCoupling (κ : Kernel α α)
   rw [tvDist, measureReal_def, ← ENNReal.toReal_ofNat 2, ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (by finiteness) (etvDist_pow_comp_le_of_isCoupling κ hη hρ n)
 
-/-- **The coupling inequality for independent copies.** For probability measures `ν` and `ν'`,
-the total variation distance between the laws at time `n` of the chains of `κ` started from `ν`
-and from `ν'` is at most twice the probability that two independent copies of the chain, started
-from `ν` and `ν'`, have not met by time `n`. -/
+/-- *The coupling inequality for independent copies.* For probability measures {lean}`ν` and
+{lean}`ν'`, the total variation distance between the laws at time {lean}`n` of the chains of
+{lean}`κ` started from {lean}`ν` and from {lean}`ν'` is at most twice the probability that two
+independent copies of the chain, started from {lean}`ν` and {lean}`ν'`, have not met by time
+{lean}`n`. -/
 theorem tvDist_pow_comp_le_parallelComp (κ : Kernel α α) [IsMarkovKernel κ] (ν ν' : Measure α)
     [IsProbabilityMeasure ν] [IsProbabilityMeasure ν'] (n : ℕ) :
     tvDist ((κ ^ n : Kernel α α) ∘ₘ ν) ((κ ^ n : Kernel α α) ∘ₘ ν') ≤
@@ -438,10 +453,11 @@ theorem tvDist_pow_comp_le_parallelComp (κ : Kernel α α) [IsMarkovKernel κ] 
   exact tvDist_pow_comp_le_of_isCoupling κ (isMarkovCoupling_parallelComp κ)
     (isCoupling_prod ν ν') n
 
-/-- **The coupling inequality for events.** Let `η` be a Markovian coupling of `κ` and let `ρ`
-couple `ν` and `ν'`. Run the chain of `η` from `ρ` and let `τ` be the first time its two
-coordinates agree. Then for every set `B`, the probabilities that the chains of `κ` started from
-`ν` and from `ν'` are in `B` at time `n` differ by at most `ℙ(n < τ)`. -/
+/-- *The coupling inequality for events.* Let {lean}`η` be a Markovian coupling of {lean}`κ` and let
+{lean}`ρ` couple {lean}`ν` and {lean}`ν'`. Run the chain of {lean}`η` from {lean}`ρ` and let $`\tau`
+be the first time its two coordinates agree. Then for every set {lean}`B`, the probabilities that
+the chains of {lean}`κ` started from {lean}`ν` and from {lean}`ν'` are in {lean}`B` at time
+{lean}`n` differ by at most $`\mathbb{P}(n < \tau)`. -/
 theorem abs_measureReal_pow_comp_sub_le_of_isCoupling (κ : Kernel α α)
     {η : Kernel (α × α) (α × α)} [IsMarkovKernel η] (hη : κ.IsMarkovCoupling η)
     {ρ : Measure (α × α)} [IsFiniteMeasure ρ] {ν ν' : Measure α} (hρ : IsCoupling ρ ν ν')

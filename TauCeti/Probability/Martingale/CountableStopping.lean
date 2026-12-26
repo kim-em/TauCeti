@@ -10,6 +10,8 @@ public import Mathlib.Probability.Process.LocalProperty
 public import TauCeti.Probability.Martingale.Basic
 public import TauCeti.Probability.Process.StoppedValue
 
+set_option doc.verso true
+
 /-!
 # Countable-range stopping on raw filtrations
 
@@ -18,27 +20,26 @@ even when the time index itself is uncountable. No path regularity, completeness
 continuity of the filtration is required. In particular this applies to discrete-grid stopping
 times of continuous-time processes, as used in localization.
 
-We first prove bounded optional sampling with conditioning at another countable-range time.
-The stopped-process theorem follows by capping the stopping time at a deterministic horizon.
-The martingale indicator-stopping theorem gives the form appearing in `ProbabilityTheory.IsStable`
-and `ProbabilityTheory.Locally`, so countable-range stopping times can be used for localization:
-paths stopped at the bottom time contribute zero, rather than their possibly nonzero initial value.
-Countable-range stopping also preserves native local martingales, without assuming path
-regularity. The proof commutes the two stops and their positive-time indicators, as in
-Mathlib's `ProbabilityTheory.IsStable.locally`, using stability only at the given
-countable-range stopping time.
-All stopped values in the bounded sampling statements are at finite times; no terminal value
-at infinity is asserted.
+We first prove bounded optional sampling with conditioning at another countable-range time. The
+stopped-process theorem follows by capping the stopping time at a deterministic horizon. The
+martingale indicator-stopping theorem gives the form appearing in {name}`ProbabilityTheory.IsStable`
+and {name}`ProbabilityTheory.Locally`, so countable-range stopping times can be used for
+localization: paths stopped at the bottom time contribute zero, rather than their possibly nonzero
+initial value. Countable-range stopping also preserves native local martingales, without assuming
+path regularity. The proof commutes the two stops and their positive-time indicators, as in
+Mathlib's {name}`ProbabilityTheory.IsStable.locally`, using stability only at the given
+countable-range stopping time. All stopped values in the bounded sampling statements are at finite
+times; no terminal value at infinity is asserted.
 
 The optional-sampling argument adapts Rémy Degenne's
-`MeasureTheory.Martingale.stoppedValue_min_ae_eq_condExp` in Mathlib's
-`Probability/Martingale/OptionalSampling.lean`: countable-range measurable gluing replaces
-its discrete-time measurability and integrability inputs. The existing countable-range
+{name}`MeasureTheory.Martingale.stoppedValue_min_ae_eq_condExp` in Mathlib's
+{module}`Mathlib.Probability.Martingale.OptionalSampling`: countable-range measurable gluing
+replaces its discrete-time measurability and integrability inputs. The existing countable-range
 conditional-expectation identities remain the sampling engine.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §1.3.
 -/
 
@@ -71,9 +72,9 @@ end Integrability
 
 variable [SecondCountableTopology ι]
 
-/-- Once `τ ≤ σ`, the value at a bounded countable-range stopping time `τ` is already
-known at `σ`. This is the restricted conditional-expectation identity, without any path
-regularity assumption on the martingale. -/
+/-- Once $`\tau \le \sigma`, the value at a bounded countable-range stopping time {lean}`τ` is
+already known at {lean}`σ`. This is the restricted conditional-expectation identity, without any
+path regularity assumption on the martingale. -/
 theorem Martingale.condExp_stoppedValue_stopping_time_ae_eq_restrict_le_of_countable_range
     (hX : Martingale X ℱ μ) (hτ : IsStoppingTime ℱ τ) (hσ : IsStoppingTime ℱ σ)
     (hc : (range τ).Countable) {T : ι} (hb : ∀ ω, τ ω ≤ T) :
@@ -93,9 +94,9 @@ theorem Martingale.condExp_stoppedValue_stopping_time_ae_eq_restrict_le_of_count
     IsStoppingTime.measurableSet_min_iff hτ hσ] at ht
   simpa only [Set.inter_comm] using ht.2
 
-/-- Bounded optional sampling at two countable-range times on a possibly uncountable time
-index: conditioning the value at `τ` on the information at `σ` gives the value at `σ ∧ τ`.
-Only `τ` is required to be bounded. -/
+/-- Bounded optional sampling at two countable-range times on a possibly uncountable time index:
+conditioning the value at {lean}`τ` on the information at {lean}`σ` gives the value at
+$`\sigma \land \tau`. Only {lean}`τ` is required to be bounded. -/
 theorem Martingale.stoppedValue_min_ae_eq_condExp_of_countable_range (hX : Martingale X ℱ μ)
     (hτ : IsStoppingTime ℱ τ) (hσ : IsStoppingTime ℱ σ)
     (hcτ : (range τ).Countable) (hcσ : (range σ).Countable) {T : ι}
@@ -149,9 +150,9 @@ theorem Martingale.stoppedProcess_of_countable_range (hX : Martingale X ℱ μ)
       ((isStoppingTime_const ℱ t).min hτ) (isStoppingTime_const ℱ s) hct hcs
       (fun _ ↦ min_le_left _ _)).symm
 
-/-- The indicator-stopped form appearing in `ProbabilityTheory.IsStable` and
-`ProbabilityTheory.Locally` for a countable-range stopping time. On paths stopped at the bottom
-time the whole process is zero. -/
+/-- The indicator-stopped form appearing in {name}`ProbabilityTheory.IsStable` and
+{name}`ProbabilityTheory.Locally` for a countable-range stopping time. On paths stopped at the
+bottom time the whole process is zero. -/
 theorem Martingale.stoppedProcess_indicator_of_countable_range [OrderBot ι]
     (hX : Martingale X ℱ μ) (hτ : IsStoppingTime ℱ τ) (hc : (range τ).Countable) :
     Martingale (stoppedProcess (fun t ↦ {ω | ⊥ < τ ω}.indicator (X t)) τ) ℱ μ := by

@@ -7,26 +7,35 @@ module
 
 public import TauCeti.Probability.Martingale.Crossings.TimeReversal
 import TauCeti.Probability.Process.HittingTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossings: pathwise reversal lemmas
 
 Pathwise reversal lemmas relating upcrossings of a process to upcrossings of its negated time
-reversal. Downcrossings are not reintroduced here: Mathlib's `upcrossings (-b) (-a) (-X)` already
-*is* the downcrossing count, so we phrase everything through Mathlib's `upcrossings` /
-`upcrossingsBefore` of the negated process. No filtration / integrability content here — this is the
-purely combinatorial / pathwise layer.
+reversal. Downcrossings are not reintroduced here: Mathlib's
+$`\operatorname{upcrossings}(-b, -a, -X)` already _is_ the downcrossing count, so we phrase
+everything through Mathlib's {name}`MeasureTheory.upcrossings` /
+{name}`MeasureTheory.upcrossingsBefore` of the negated process. No filtration / integrability
+content here — this is the purely combinatorial / pathwise layer.
 
 ## Main results
 
-- `upcrossingsBefore_congr` / `upcrossingsBefore_succ_congr`: `upcrossingsBefore` (at horizon `N`,
-  resp. the free-boundary horizon `N + 1`) depends only on the path values on `[0, N]`.
-- `upcrossingsBefore_le_upcrossingsBefore_neg_revProcess_succ`: the reversal bound — upcrossings of
-  `X` on `[a, b]` before time `N` are bounded by upcrossings of the negated time reversal
-  `-(revProcess X N)` on `[-b, -a]` before time `N + 1`.
+- {forward (full := MeasureTheory.upcrossingsBefore_congr)}`upcrossingsBefore_congr` /
+  {forward (full := MeasureTheory.upcrossingsBefore_succ_congr)}`upcrossingsBefore_succ_congr`:
+  {name}`MeasureTheory.upcrossingsBefore` (at horizon $`N`, resp. the free-boundary horizon
+  $`N + 1`) depends only on the path values on $`[0, N]`.
+- {forward (full := MeasureTheory.upcrossingsBefore_le_upcrossingsBefore_neg_revProcess_succ)}`upcrossingsBefore_le_upcrossingsBefore_neg_revProcess_succ`:
+  the reversal bound — upcrossings of $`X` on $`[a, b]` before time $`N` are bounded by upcrossings
+  of the negated time reversal $`-(\operatorname{revProcess}(X, N))` on $`[-b, -a]` before time
+  $`N + 1`.
 
-Adapted from `cameronfreer/exchangeability` (`Probability/Martingale/Crossings/Pathwise.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`). Written Mathlib-shaped for eventual upstreaming.
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+({module}`TauCeti.Probability.Martingale.Crossings.Pathwise`, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
+Written Mathlib-shaped for eventual upstreaming.
 -/
 
 public section
@@ -40,7 +49,7 @@ namespace MeasureTheory
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 variable {𝔽 : ℕ → MeasurableSpace Ω}
 
-/-- Helper: `upperCrossingTime` respects pointwise equality on `[0, N]`. -/
+/-- Helper: {name}`upperCrossingTime` respects pointwise equality on $`[0, N]`. -/
 private lemma upperCrossingTime_congr {Ω ι : Type*} [Preorder ι] [OrderBot ι] [InfSet ι]
     {a b : ℝ} {f g : ι → Ω → ℝ} {N : ι} {ω : Ω} (h : ∀ n ≤ N, f n ω = g n ω) :
     ∀ k, upperCrossingTime a b f N k ω = upperCrossingTime a b g N k ω := by
@@ -61,15 +70,16 @@ private lemma upperCrossingTime_congr {Ω ι : Type*} [Preorder ι] [OrderBot ι
     intros k _ hk_ub
     exact h k hk_ub
 
-/-- Helper: `upcrossingsBefore` is invariant under pointwise equality on `[0, N]`. -/
+/-- Helper: {name}`upcrossingsBefore` is invariant under pointwise equality on $`[0, N]`. -/
 lemma upcrossingsBefore_congr {Ω ι : Type*} [Preorder ι] [OrderBot ι] [InfSet ι]
     {a b : ℝ} {f g : ι → Ω → ℝ} {N : ι} {ω : Ω} (h : ∀ n ≤ N, f n ω = g n ω) :
     upcrossingsBefore a b f N ω = upcrossingsBefore a b g N ω := by
   simp [upcrossingsBefore, upperCrossingTime_congr h]
 
-/-- Free-boundary hitting congruence: at horizon `N + 1`, agreement of `u` and `v` on `[n, N]`
-already forces equal hitting times. A hit at the free top index `N + 1` yields the horizon value
-`N + 1`, exactly as the no-hit default does, so the value at `N + 1` never matters. -/
+/-- Free-boundary hitting congruence: at horizon $`N + 1`, agreement of {lean}`u` and {lean}`v` on
+$`[n, N]` already forces equal hitting times. A hit at the free top index $`N + 1` yields the
+horizon value $`N + 1`, exactly as the no-hit default does, so the value at $`N + 1` never matters.
+-/
 private lemma hittingBtwn_succ_congr {Ω β : Type*} {u v : ℕ → Ω → β} {s : Set β} {n N : ℕ}
     {ω : Ω} (h : ∀ k, n ≤ k → k ≤ N → u k ω = v k ω) :
     Function.hittingBtwn (u · ω) s n (N + 1) = Function.hittingBtwn (v · ω) s n (N + 1) := by
@@ -94,7 +104,8 @@ private lemma hittingBtwn_succ_congr {Ω β : Type*} {u v : ℕ → Ω → β} {
       exact hw ⟨j, Set.mem_Icc.mpr ⟨hj.1, Nat.lt_succ_iff.mp hj.2⟩, hjs⟩
     rw [key hex, key hexv]
 
-/-- Helper: `upperCrossingTime` at horizon `N + 1` respects pointwise equality on `[0, N]`. -/
+/-- Helper: {name}`upperCrossingTime` at horizon $`N + 1` respects pointwise equality on $`[0, N]`.
+-/
 private lemma upperCrossingTime_succ_congr {Ω : Type*} {a b : ℝ} {f g : ℕ → Ω → ℝ} {N : ℕ}
     {ω : Ω} (h : ∀ n ≤ N, f n ω = g n ω) :
     ∀ k, upperCrossingTime a b f (N + 1) k ω = upperCrossingTime a b g (N + 1) k ω := by
@@ -110,17 +121,17 @@ private lemma upperCrossingTime_succ_congr {Ω : Type*} {a b : ℝ} {f g : ℕ �
     rw [lct_eq]
     exact hittingBtwn_succ_congr fun k _ hk_ub => h k hk_ub
 
-/-- Helper: `upcrossingsBefore` at horizon `N + 1` is invariant under pointwise equality on
-`[0, N]`. The extra index `N + 1` is a "free boundary" that never affects the crossing count. -/
+/-- Helper: {name}`upcrossingsBefore` at horizon $`N + 1` is invariant under pointwise equality on
+$`[0, N]`. The extra index $`N + 1` is a "free boundary" that never affects the crossing count. -/
 lemma upcrossingsBefore_succ_congr {Ω : Type*} {a b : ℝ} {f g : ℕ → Ω → ℝ} {N : ℕ} {ω : Ω}
     (h : ∀ n ≤ N, f n ω = g n ω) :
     upcrossingsBefore a b f (N + 1) ω = upcrossingsBefore a b g (N + 1) ω := by
   simp [upcrossingsBefore, upperCrossingTime_succ_congr h]
 
-/-- Reversed-crossing bound: the upcrossings of `X` on `[a, b]` before time `N` are bounded by the
-upcrossings of the negated time-reversed process `-(revProcess X N)` on `[-b, -a]` before time
-`N + 1`. The extra `N + 1` horizon on the reversed side is what makes crossings completing exactly
-at time `N` count. -/
+/-- Reversed-crossing bound: the upcrossings of {lean}`X` on $`[a, b]` before time {lean}`N` are
+bounded by the upcrossings of the negated time-reversed process {lean}`-(revProcess X N)` on
+$`[-b, -a]` before time $`N + 1`. The extra $`N + 1` horizon on the reversed side is what makes
+crossings completing exactly at time {lean}`N` count. -/
 -- Via the bijection `(τ, σ) ↦ (N - σ, N - τ)` mapping `X` upcrossings to reversed-process
 -- upcrossings (packaged in `upperCrossingTime_neg_revProcess_le`): when `τ = 0` the reversed
 -- crossing completes at time `N`, which the `N + 1` horizon includes since `N < N + 1`.

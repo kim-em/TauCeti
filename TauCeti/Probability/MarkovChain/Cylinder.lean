@@ -6,45 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.MarkovChain.MarkovProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-time cylinder probabilities of a homogeneous chain
 
-The path law `markovChainLaw ν κ` is characterized by its consecutive prefix laws. This file
-computes its laws at arbitrary finite sets of times `t 0 ≤ t 1 ≤ … ≤ t k`, which need not be
-consecutive: between two observed times, the chain moves by the kernel power `κ ^ d` over the
-gap `d`.
+The path law $`\operatorname{markovChainLaw}(\nu, \kappa)` is characterized by its consecutive
+prefix laws. This file computes its laws at arbitrary finite sets of times
+$`t 0 \le t 1 \le \ldots \le t k`, which need not be consecutive: between two observed times, the
+chain moves by the kernel power $`\kappa^d` over the gap $`d`.
 
-The input is the `k`-step Markov property of `TauCeti.Probability.MarkovChain.MarkovProperty`:
-`MeasureTheory.Measure.markovChainLaw_map_prefix_eval_add_eq_compProd` (the joint law of the prefix
-`(X 0, …, X n)` and of `X (n + k)`) and its event form
-`MeasureTheory.Measure.markovChainLaw_inter_preimage_eval_add`. Taking for the history event a
-cylinder `{X (t 0) ∈ A 0, …, X (t j) ∈ A j}` with `t j ≤ n` and measurable sets `A i` reduces each
-cylinder probability to an integral over a cylinder with one fewer time. This file proves:
+The input is the $`k`-step Markov property of
+{module}`TauCeti.Probability.MarkovChain.MarkovProperty`:
+{name}`MeasureTheory.Measure.markovChainLaw_map_prefix_eval_add_eq_compProd` (the joint law of the
+prefix $`(X 0, \ldots, X n)` and of $`X(n + k)`) and its event form
+{name}`MeasureTheory.Measure.markovChainLaw_inter_preimage_eval_add`. Taking for the history event a
+cylinder $`\{X(t(0)) \in A(0), \ldots, X(t(j)) \in A(j)\}` with $`t j \le n` and measurable sets
+$`A(i)` reduces each cylinder probability to an integral over a cylinder with one fewer time. This
+file proves:
 
-* `MeasureTheory.Measure.markovChainLaw_map_pair_add`: the pair `(X n, X (n + k))` has law
-  `((κ ^ n) ∘ₘ ν) ⊗ₘ κ ^ k`.
-* `MeasureTheory.Measure.markovChainLaw_map_comp_init_last_eq_compProd`: for nondecreasing times
-  `t : Fin (k + 2) → ℕ`, the law of `(X (t 0), …, X (t (k + 1)))` is obtained from the law of its
-  first `k + 1` coordinates by one `κ ^ (t (k + 1) - t k)`-step out of the last one. Together with
-  the time-`n` marginals this determines every finite-dimensional law of the chain.
-* `MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`: with measurable singletons, the
-  product formula
+* {forward}`MeasureTheory.Measure.markovChainLaw_map_pair_add`: the pair $`(X(n), X(n + k))` has law
+  $`((\kappa^n) \circ_m \nu) \otimes_m \kappa^k`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_map_comp_init_last_eq_compProd`: for nondecreasing
+  times $`t \colon \operatorname{Fin}(k + 2) \to \mathbb{N}`, the law of
+  $`(X (t 0), \ldots, X (t (k + 1)))` is obtained from the law of its first $`k + 1` coordinates by
+  one $`\kappa^{t (k + 1) - t k}`-step out of the last one. Together with the time-$`n` marginals
+  this determines every finite-dimensional law of the chain.
+* {forward}`MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`: with measurable singletons,
+  the product formula
 
-  ```text
+  ```
   ℙ(X (t 0) = w 0, …, X (t k) = w k)
     = ((κ ^ t 0) ∘ₘ ν) {w 0} * ∏ i, (κ ^ (t (i + 1) - t i)) (w i) {w (i + 1)},
   ```
 
-  for every initial measure `ν`.
+  for every initial measure $`\nu`.
 
-The forms for a process on an arbitrary measure space whose path has law `markovChainLaw ν κ` are
-`ProbabilityTheory.HasLaw.pair_add_markovChainLaw` and
-`ProbabilityTheory.HasLaw.measure_setOf_forall_eq_markovChainLaw`.
+The forms for a process on an arbitrary measure space whose path has law
+$`\operatorname{markovChainLaw}(\nu, \kappa)` are
+{forward}`ProbabilityTheory.HasLaw.pair_add_markovChainLaw` and
+{forward}`ProbabilityTheory.HasLaw.measure_setOf_forall_eq_markovChainLaw`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1, Theorem 1.1.3, for
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1, Theorem 1.1.3, for
   multi-step transition probabilities and the finite-dimensional distributions of a chain.
 -/
 
@@ -56,8 +63,8 @@ namespace TauCeti.Probability
 
 variable {α : Type*} [MeasurableSpace α] (ν : Measure α) (κ : Kernel α α) [IsMarkovKernel κ]
 
-/-- **The `k`-step transition law of the chain.** The joint law of the states at times `n` and
-`n + k` is the time-`n` law extended by the `k`-step kernel `κ ^ k`. -/
+/-- *The {lean}`k`-step transition law of the chain.* The joint law of the states at times {lean}`n`
+and $`n + k` is the time-{lean}`n` law extended by the {lean}`k`-step kernel $`\kappa^k`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_map_pair_add [SFinite ν] (n k : ℕ) :
     (markovChainLaw ν κ).map (fun x => (x n, x (n + k))) =
       ((κ ^ n : Kernel α α) ∘ₘ ν) ⊗ₘ (κ ^ k : Kernel α α) := by
@@ -81,11 +88,13 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_map_pair_add [SFinite ν] (n
         -- The last coordinate of the prefix `(x 0, …, x n)` is `x n`.
         rfl
 
-/-- **The finite-dimensional laws of the chain at arbitrary times.** For nondecreasing times
-`t 0 ≤ … ≤ t (k + 1)`, the joint law of `(X (t 0), …, X (t k))` and of `X (t (k + 1))` is the law
-of the first `k + 1` observations extended by the kernel `κ ^ (t (k + 1) - t k)` of the last gap,
-out of the last of them. With `MeasureTheory.Measure.markovChainLaw_map_eval` for the first
-observation, this recursion determines the law of the chain at every finite set of times. -/
+/-- *The finite-dimensional laws of the chain at arbitrary times.* For nondecreasing times
+$`t 0 \le \ldots \le t (k + 1)`, the joint law of $`(X(t(0)), \ldots, X(t(k)))` and of
+$`X(t(k + 1))` is the law of the first $`k + 1` observations extended by the kernel
+$`\kappa^{t (k + 1) - t k}` of the last gap, out of the last of them. With
+{name}`MeasureTheory.Measure.markovChainLaw_map_eval` for the first observation, this recursion
+determines the law of the chain at every finite set of times.
+-/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_map_comp_init_last_eq_compProd [SFinite ν]
     {k : ℕ} {t : Fin (k + 2) → ℕ} (ht : Monotone t) :
     (markovChainLaw ν κ).map
@@ -167,10 +176,11 @@ private theorem markovChainLaw_setOf_forall_apply_eq_of_sFinite [SFinite ν]
     simp only [Fin.castSucc_zero, Fin.succ_last, Fin.succ_castSucc, n]
     ring
 
-/-- **Cylinder probabilities of the chain.** On a state space with measurable singletons, for
-nondecreasing times `t 0 ≤ … ≤ t k`, the probability that the chain visits `w 0, …, w k` at those
-times is the time-`t 0` weight of `w 0` times the product of the multi-step transition weights
-over the gaps. This holds for every initial measure `ν`. -/
+/-- *Cylinder probabilities of the chain.* On a state space with measurable singletons, for
+nondecreasing times $`t 0 \le \ldots \le t k`, the probability that the chain visits
+$`w 0, \ldots, w k` at those times is the time-{lean}`t 0` weight of {lean}`w 0` times the product
+of the multi-step transition weights over the gaps. This holds for every initial measure {lean}`ν`.
+-/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq
     [MeasurableSingletonClass α] (k : ℕ) {t : Fin (k + 1) → ℕ} (ht : Monotone t)
     (w : Fin (k + 1) → α) :
@@ -192,8 +202,9 @@ section Process
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → α}
 
-/-- **The `k`-step transition law of a Markov chain.** If the path of `X` has law
-`markovChainLaw ν κ`, then the pair `(X n, X (n + k))` has law `((κ ^ n) ∘ₘ ν) ⊗ₘ κ ^ k`. -/
+/-- *The {lean}`k`-step transition law of a Markov chain.* If the path of {lean}`X` has law
+{lean}`markovChainLaw ν κ`, then the pair {lean}`(X n, X (n + k))` has law
+{lean}`((κ ^ n : Kernel α α) ∘ₘ ν) ⊗ₘ (κ ^ k : Kernel α α)`. -/
 theorem _root_.ProbabilityTheory.HasLaw.pair_add_markovChainLaw [SFinite ν]
     (h : HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ) (n k : ℕ) :
     HasLaw (fun ω => (X n ω, X (n + k) ω))
@@ -202,10 +213,11 @@ theorem _root_.ProbabilityTheory.HasLaw.pair_add_markovChainLaw [SFinite ν]
   exact (hasLaw_map
     ((measurable_pi_apply n).prodMk (measurable_pi_apply (n + k))).aemeasurable).comp h
 
-/-- **Cylinder probabilities of a Markov chain.** If the path of `X` has law
-`markovChainLaw ν κ` on a state space with measurable singletons, then for nondecreasing times
-`t 0 ≤ … ≤ t k` the probability that `X` visits `w 0, …, w k` at those times is given by the
-product formula of `MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`. -/
+/-- *Cylinder probabilities of a Markov chain.* If the path of {lean}`X` has law
+{lean}`markovChainLaw ν κ` on a state space with measurable singletons, then for nondecreasing times
+$`t 0 \le \ldots \le t k` the probability that {lean}`X` visits $`w 0, \ldots, w k` at those times
+is given by the product formula of
+{name}`MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`. -/
 theorem _root_.ProbabilityTheory.HasLaw.measure_setOf_forall_eq_markovChainLaw
     [MeasurableSingletonClass α] (h : HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ) (k : ℕ)
     {t : Fin (k + 1) → ℕ} (ht : Monotone t) (w : Fin (k + 1) → α) :

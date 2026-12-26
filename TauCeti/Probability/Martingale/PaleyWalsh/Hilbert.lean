@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 
+set_option doc.verso true
+
 /-!
 # Hilbert-valued Paley–Walsh paths in L²
 
@@ -21,7 +23,7 @@ since the argument takes place on finite cubes.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, especially the Hilbert-space case on p. 291.
 -/
 

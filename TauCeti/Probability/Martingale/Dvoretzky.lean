@@ -11,46 +11,54 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import TauCeti.Probability.Moments.Chebyshev
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dvoretzky's inequality and the maxima of arrays
 
-Let `𝒢 0 ≤ 𝒢 1 ≤ ⋯` be a filtration, `A 0, …, A (N - 1)` events, and `p j = P(A j | 𝒢 j)` the
-conditional probability of the `j`-th event given the `j`-th σ-algebra. Dvoretzky's inequality
-bounds the conditional probability of the union of the events through the sum of the conditional
-probabilities: for every nonnegative `𝒢 0`-measurable `δ`,
-`P(A 0 ∪ ⋯ ∪ A (N - 1) | 𝒢 0) ≤ δ + P(∑_{j < N} p j > δ | 𝒢 0)` almost everywhere.
-Taking expectations with a constant `δ` gives
-`P(A 0 ∪ ⋯ ∪ A (N - 1)) ≤ δ + P(∑_{j < N} p j > δ)`. In the usual application `A j` lies in
-`𝒢 (j + 1)`, but the inequality needs no adaptedness of the events.
+Let $`\mathcal{G} 0 \le \mathcal{G} 1 \le \cdots` be a filtration, $`A 0, \ldots, A (N - 1)` events,
+and $`p j = P(A j | \mathcal{G} j)` the conditional probability of the $`j`-th event given the
+$`j`-th σ-algebra. Dvoretzky's inequality bounds the conditional probability of the union of the
+events through the sum of the conditional probabilities: for every nonnegative
+$`\mathcal{G} 0`-measurable $`\delta`,
+$`P(A 0 \cup \cdots \cup A (N - 1) | \mathcal{G} 0) \le \delta + P(\sum_{j < N} p j > \delta | \mathcal{G} 0)`
+almost everywhere. Taking expectations with a constant $`\delta` gives
+$`P(A 0 \cup \cdots \cup A (N - 1)) \le \delta + P(\sum_{j < N} p j > \delta)`. In the usual
+application $`A j` lies in $`\mathcal{G} (j + 1)`, but the inequality needs no adaptedness of the
+events.
 
-The proof stops the sum at the predictable time when it first exceeds `δ`: the event
-`B j = {∑_{i ≤ j} p i ≤ δ}` lies in `𝒢 j`, so `P(A j ∩ B j | 𝒢 0) = E[p j 1_{B j} | 𝒢 0]`, the
-union is covered by the events `A j ∩ B j` together with `{∑_{j < N} p j > δ}`, and
-`∑_j p j 1_{B j} ≤ δ` (`TauCeti.sum_range_ite_sum_le_le`). That `B j` lies in `𝒢 j` is
-`TauCeti.MeasureTheory.measurableSet_sum_range_le`.
+The proof stops the sum at the predictable time when it first exceeds $`\delta`: the event
+$`B j = \{\sum_{i \le j} p i \le \delta\}` lies in $`\mathcal{G} j`, so
+$`P(A j \cap B j | \mathcal{G} 0) = E[p j 1_{B j} | \mathcal{G} 0]`, the union is covered by the
+events $`A j \cap B j` together with $`\{\sum_{j < N} p j > \delta\}`, and
+$`\sum_j p j 1_{B j} \le \delta` ({name}`TauCeti.sum_range_ite_sum_le_le`). That $`B j` lies in
+$`\mathcal{G} j` is {name}`TauCeti.MeasureTheory.measurableSet_sum_range_le`.
 
-The application is to an array of square-integrable random variables `X n j`, `j < k n`, with row
-filtrations `ℱ n`, as in the central limit theorems for martingale difference arrays. With
-`A j = {|X n j| > ε}` and the conditional Chebyshev inequality
-`P(|X n j| > ε | ℱ n j) ≤ ε⁻² E[(X n j)² 1{|X n j| > ε} | ℱ n j]` summed over the row
-(`TauCeti.sum_condExp_indicator_lt_abs_le`), Dvoretzky's inequality shows
-that the conditional Lindeberg condition forces the row maxima `maxⱼ |X n j|` to tend to `0` in
+The application is to an array of square-integrable random variables $`X n j`, $`j < k n`, with row
+filtrations $`\mathcal{F} n`, as in the central limit theorems for martingale difference arrays.
+With $`A j = \{|X n j| > \varepsilon\}` and the conditional Chebyshev inequality
+$`P(|X n j| > \varepsilon | \mathcal{F} n j) \le \varepsilon^{-2} E[(X n j)^2 1\{|X n j| > \varepsilon\} | \mathcal{F} n j]`
+summed over the row ({name}`TauCeti.sum_condExp_indicator_lt_abs_le`), Dvoretzky's inequality shows
+that the conditional Lindeberg condition forces the row maxima $`\max_j |X n j|` to tend to $`0` in
 probability.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.condExp_indicator_biUnion_le`: Dvoretzky's inequality for conditional
-  probabilities given `𝒢 0`.
-* `TauCeti.MeasureTheory.measureReal_biUnion_le_add`: its unconditional form for a constant `δ`.
-* `TauCeti.MeasureTheory.tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg`: if the conditional
-  Lindeberg sums tend to `0` in probability for every `ε > 0`, so do the row maxima.
+* {forward}`TauCeti.MeasureTheory.condExp_indicator_biUnion_le`: Dvoretzky's inequality for
+  conditional probabilities given $`\mathcal{G} 0`.
+* {forward}`TauCeti.MeasureTheory.measureReal_biUnion_le_add`: its unconditional form for a constant
+  $`\delta`.
+* {forward}`TauCeti.MeasureTheory.tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg`: if the
+  conditional Lindeberg sums tend to $`0` in probability for every $`\varepsilon > 0`, so do the row
+  maxima.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Lemma 8.2.7 (after Dvoretzky)
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Lemma 8.2.7 (after Dvoretzky)
   and the proof of (8.2.3), §8.2.
-* A. Dvoretzky, *Asymptotic normality for sums of dependent random variables*, Proc. Sixth
+* A. Dvoretzky, _Asymptotic normality for sums of dependent random variables_, Proc. Sixth
   Berkeley Symp. Math. Statist. Probab. 2 (1972), 513–535.
 -/
 
@@ -65,8 +73,9 @@ namespace MeasureTheory
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {𝒢 : Filtration ℕ m₀}
   {A : ℕ → Set Ω} {N : ℕ}
 
-/-- The union of the events `A j`, `j < N`, is covered by the events `A j ∩ {∑_{i ≤ j} p i ≤ δ}`
-together with `{δ < ∑_{j < N} p j}`, as soon as the `p j` are nonnegative at the point. -/
+/-- The union of the events $`A j`, $`j < N`, is covered by the events
+$`A j \cap \{\sum_{i \le j} p i \le \delta\}` together with $`\{\delta < \sum_{j < N} p j\}`, as
+soon as the $`p j` are nonnegative at the point. -/
 private lemma indicator_biUnion_le_sum_add (A : ℕ → Set Ω) (p : ℕ → Ω → ℝ) (δ : Ω → ℝ)
     (N : ℕ) {ω : Ω} (hp : ∀ j, 0 ≤ p j ω) :
     (⋃ j ∈ range N, A j).indicator 1 ω ≤
@@ -97,9 +106,10 @@ private lemma indicator_biUnion_le_sum_add (A : ℕ → Set Ω) (p : ℕ → Ω 
             ((A j).indicator 1) ω) (fun j _ ↦ hind j) hj
       _ ≤ _ := le_add_of_nonneg_right hC
 
-/-- For an integrable sequence `p` adapted to `𝒢` with values in `[0, 1]` and a nonnegative
-`𝒢 0`-measurable `δ`, the conditional expectation given `𝒢 0` of the sum stopped before the partial
-sums exceed `δ`, `∑_{j < N} p j 1{∑_{i ≤ j} p i ≤ δ}`, is at most `δ`. -/
+/-- For an integrable sequence {lean}`p` adapted to {lean}`𝒢` with values in $`[0, 1]` and a
+nonnegative {lean}`𝒢 0`-measurable {lean}`δ`, the conditional expectation given {lean}`𝒢 0` of the
+sum stopped before the partial sums exceed {lean}`δ`,
+$`\sum_{j < N} p j 1\{\sum_{i \le j} p i \le \delta\}`, is at most {lean}`δ`. -/
 private lemma condExp_sum_indicator_sum_range_le [IsFiniteMeasure μ] {p : ℕ → Ω → ℝ}
     (hp : ∀ j, StronglyMeasurable[𝒢 j] (p j)) (hpint : ∀ j, Integrable (p j) μ)
     (hp₀ : ∀ᵐ ω ∂μ, ∀ j, 0 ≤ p j ω) (hp₁ : ∀ᵐ ω ∂μ, ∀ j ∈ range N, p j ω ≤ 1)
@@ -134,10 +144,12 @@ private lemma condExp_sum_indicator_sum_range_le [IsFiniteMeasure μ] {p : ℕ �
   rw [condExp_of_stronglyMeasurable (𝒢.le 0) hg_meas hg_int] at hω
   exact hω.trans (min_le_left _ _)
 
-/-- **Dvoretzky's inequality.** Let `𝒢` be a filtration, `A 0, …, A (N - 1)` null-measurable
-events and `δ` a nonnegative `𝒢 0`-measurable function. Then, almost everywhere,
-`P(A 0 ∪ ⋯ ∪ A (N - 1) | 𝒢 0) ≤ δ + P(∑_{j < N} P(A j | 𝒢 j) > δ | 𝒢 0)`, where a conditional
-probability `P(A | 𝒢 j)` is the conditional expectation `μ[A.indicator 1 | 𝒢 j]`. -/
+/-- *Dvoretzky's inequality.* Let {lean}`𝒢` be a filtration, $`A 0, \ldots, A (N - 1)`
+null-measurable events and {lean}`δ` a nonnegative {lean}`𝒢 0`-measurable function. Then, almost
+everywhere,
+$`P(A 0 \cup \cdots \cup A (N - 1) | \mathcal{G} 0) \le \delta + P(\sum_{j < N} P(A j | \mathcal{G} j) > \delta | \mathcal{G} 0)`,
+where a conditional probability $`P(A | \mathcal{G} j)` is the conditional expectation
+{lean}`fun (A : Set Ω) (j : ℕ) ↦ μ[A.indicator (1 : Ω → ℝ) | 𝒢 j]`. -/
 theorem condExp_indicator_biUnion_le [IsFiniteMeasure μ]
     (hA : ∀ j < N, NullMeasurableSet (A j) μ)
     {δ : Ω → ℝ} (hδm : StronglyMeasurable[𝒢 0] δ) (hδ : 0 ≤ᵐ[μ] δ) :
@@ -190,9 +202,11 @@ theorem condExp_indicator_biUnion_le [IsFiniteMeasure μ]
   refine h₁.trans (add_le_add_left (le_of_eq_of_le ?_ h₆) _)
   exact sum_congr rfl h₄
 
-/-- **Dvoretzky's inequality**, unconditional form. For null-measurable events
-`A 0, …, A (N - 1)`, a filtration `𝒢` of a probability space and a constant `δ ≥ 0`,
-`P(A 0 ∪ ⋯ ∪ A (N - 1)) ≤ δ + P(∑_{j < N} P(A j | 𝒢 j) > δ)`. -/
+/-- *Dvoretzky's inequality*, unconditional form. For null-measurable events
+$`A 0, \ldots, A (N - 1)`, a filtration {lean}`𝒢` of a probability space and a constant
+$`\delta \ge 0`,
+$`P(A 0 \cup \cdots \cup A (N - 1)) \le \delta + P(\sum_{j < N} P(A j | \mathcal{G} j) > \delta)`.
+-/
 theorem measureReal_biUnion_le_add [IsProbabilityMeasure μ]
     (hA : ∀ j < N, NullMeasurableSet (A j) μ)
     {δ : ℝ} (hδ : 0 ≤ δ) :
@@ -217,8 +231,8 @@ theorem measureReal_biUnion_le_add [IsProbabilityMeasure μ]
 
 /-! ### The conditional Lindeberg condition controls the maxima -/
 
-/-- If the maximum of `|Y j|`, `j < K`, is at least `ε` and `0 ≤ a < ε`, then some `|Y j|`
-exceeds `a`. -/
+/-- If the maximum of $`|Y j|`, $`j < K`, is at least {lean}`ε` and $`0 \le a < \varepsilon`, then
+some $`|Y j|` exceeds {lean}`a`. -/
 private lemma setOf_le_norm_sup_nnnorm_subset {K : ℕ} {Y : ℕ → Ω → ℝ} {ε a : ℝ} (ha : 0 ≤ a)
     (haε : a < ε) :
     {ω | ε ≤ ‖(((range K).sup fun j ↦ ‖Y j ω‖₊ : NNReal) : ℝ) - (0 : Ω → ℝ) ω‖} ⊆
@@ -230,8 +244,8 @@ private lemma setOf_le_norm_sup_nnnorm_subset {K : ℕ} {Y : ℕ → Ω → ℝ}
   exact Set.mem_iUnion₂.2 ⟨j, hj, by simpa [Real.toNNReal_lt_iff_lt_coe ha] using hjlt⟩
 
 /-- Summing the conditional Chebyshev inequality over a row: the sum of the conditional
-probabilities `P(|Y j| > a | ℱ j)` exceeds `d` only where the conditional Lindeberg sum at level `a`
-is at least `d a²`. -/
+probabilities $`P(|Y j| > a | \mathcal{F} j)` exceeds {lean}`d` only where the conditional Lindeberg
+sum at level {lean}`a` is at least $`d a^2`. -/
 private lemma measure_lt_sum_condExp_indicator_le {ℱ : Filtration ℕ m₀}
     {K : ℕ} {Y : ℕ → Ω → ℝ} (hY : ∀ j < K, MemLp (Y j) 2 μ) {a : ℝ} (ha : 0 < a) (d : ℝ) :
     μ {ω | d < ∑ j ∈ range K, μ[{ω | a < |Y j ω|}.indicator 1 | ℱ j] ω} ≤
@@ -248,12 +262,12 @@ private lemma measure_lt_sum_condExp_indicator_le {ℱ : Filtration ℕ m₀}
   rw [lt_inv_mul_iff₀ (by positivity)] at this
   linarith
 
-/-- **The conditional Lindeberg condition controls the maxima.** Let `X` be an array of
-square-integrable random variables on a probability space, with rows `X n 0, …, X n (k n - 1)` and
-row filtrations `ℱ n`. If for every `ε > 0` the conditional Lindeberg sums
-`∑_{j < k n} E[(X n j)² 1{|X n j| > ε} | ℱ n j]` tend to `0` in probability, then so do the row
-maxima `maxⱼ |X n j|`, written as the real number underlying the `ℝ≥0` supremum of the
-`‖X n j‖₊`. -/
+/-- *The conditional Lindeberg condition controls the maxima.* Let {lean}`X` be an array of
+square-integrable random variables on a probability space, with rows $`X n 0, \ldots, X n (k n - 1)`
+and row filtrations $`\mathcal{F} n`. If for every $`\varepsilon > 0` the conditional Lindeberg sums
+$`\sum_{j < k n} E[(X n j)^2 1\{|X n j| > \varepsilon\} | \mathcal{F} n j]` tend to $`0` in
+probability, then so do the row maxima $`\max_j |X n j|`, written as the real number underlying the
+$`\mathbb{R}\ge0` supremum of the $`\|X n j\|_+`. -/
 theorem tendstoInMeasure_sup_nnnorm_of_condExp_lindeberg [IsProbabilityMeasure μ]
     {ℱ : ℕ → Filtration ℕ m₀} {k : ℕ → ℕ} {X : ℕ → ℕ → Ω → ℝ}
     (hX : ∀ n, ∀ j < k n, MemLp (X n j) 2 μ)

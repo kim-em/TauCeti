@@ -8,54 +8,63 @@ module
 public import TauCeti.Probability.Martingale.Transform.StartedDistribution
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The good-λ inequality for martingale transforms
 
-Let `f` be a martingale on a cover (`TauCeti.MartingaleOnCover`) of a filtration `ℱ` indexed by
-`ℤ`, with values in a Banach space `E`, and let `v j : Ω → E →L[𝕜] Y` be operator-valued
-coefficients. A martingale transform of `f` started at time `a` is a process `g` whose increments
-are `g j - g (j - 1) = v j (f j - f (j - 1))` for `a < j`.
+Let $`f` be a martingale on a cover ({name}`TauCeti.MartingaleOnCover`) of a filtration
+$`\mathcal{F}` indexed by $`\mathbb{Z}`, with values in a Banach space $`E`, and let $`v j`, a
+function on $`\Omega` whose values are continuous $`\Bbbk`-linear maps from $`E` to $`Y`, be
+operator-valued coefficients. A martingale transform of $`f` started at time $`a` is a process $`g`
+whose increments are $`g(j) - g(j - 1) = v(j)(f(j) - f(j - 1))` for $`a < j`.
 
-The coefficients satisfy a **started distribution bound** with constants `α` and `η`
-(`TauCeti.StartedDistributionBound`) if, for every martingale on a cover `f`, all times `k ≤ b`
-and every `ℱ k`-measurable set `A` of finite measure, the transform of the differences of `f` on
-`(k, b]` exceeds `α ‖f b - f k‖_∞` on at most the fraction `η` of `A`. This is the form in which a
-weak-type bound for the transform enters Burkholder's good-λ method: on a σ-finite filtration, a
-weak-type bound from `H^q` to `L^{q, ∞}` with constant `K` gives a started distribution bound with
-`η = (K / α) ^ q` (`TauCeti.startedDistributionBound_of_eLorentzNorm_le`).
+The coefficients satisfy a *started distribution bound* with constants $`\alpha` and $`\eta`
+({name}`TauCeti.StartedDistributionBound`) if, for every martingale on a cover $`f`, all times
+$`k \le b` and every $`\mathcal{F} k`-measurable set $`A` of finite measure, the transform of the
+differences of $`f` on $`(k, b]` exceeds $`\alpha \|f b - f k\|_{\infty}` on at most the fraction
+$`\eta` of $`A`. This is the form in which a weak-type bound for the transform enters Burkholder's
+good-λ method: on a σ-finite filtration, a weak-type bound from $`H^q` to $`L^{q, \infty}` with
+constant $`K` gives a started distribution bound with $`\eta = (K / \alpha)^q`
+({name}`TauCeti.startedDistributionBound_of_eLorentzNorm_le`).
 
-The main result is **Burkholder's good-λ inequality** for the maximal function
-`M = max_{a ≤ j ≤ b} ‖g j‖` of such a transform
-(`TauCeti.StartedDistributionBound.goodLambda`). Let `w j` be an `ℱ (j - 1)`-measurable majorant
-of `‖f j - f (j - 1)‖`, let the coefficients satisfy `‖v j (f j - f (j - 1))‖ ≤ L ‖f j - f (j - 1)‖`
-and the initial value `‖g a‖ ≤ L ‖f a‖`, and put
-`B = max (max_{a ≤ j ≤ b} ‖f j‖) (max_{a < j ≤ b} w j)`. If the coefficients satisfy a started
-distribution bound with constants `α` and `η ≠ 0`, and `1 + δ (3 α + L) ≤ θ`, then for every
-`t ≥ 0`
+The main result is *Burkholder's good-λ inequality* for the maximal function
+$`M = \max_{a \le j \le b} \|g j\|` of such a transform
+({forward}`TauCeti.StartedDistributionBound.goodLambda`). Let $`w(j)` be an
+$`\mathcal{F} (j - 1)`-measurable majorant of $`\|f j - f (j - 1)\|`, let the coefficients satisfy
+$`\|v j (f j - f (j - 1))\| \le L \|f j - f (j - 1)\|` and the initial value
+$`\|g a\| \le L \|f a\|`, and put
+$`B = \max (\max_{a \le j \le b} \|f j\|) (\max_{a < j \le b} w j)`. If the coefficients satisfy a
+started distribution bound with constants $`\alpha` and $`\eta \ne 0`, and
+$`1 + \delta (3 \alpha + L) \le \theta`, then for every $`t \ge 0`
 
-`μ {θ t < M, B ≤ δ t} ≤ η μ {t < M}`.
+$`\mu \{\theta t < M, B \le \delta t\} \le \eta \mu \{t < M\}`.
 
-Integrating over `t` (`TauCeti.eLpNorm_le_of_goodLambda`) turns this, when `η θ^p < 1`
-and `‖M‖_p < ∞`, into a bound of `‖M‖_p` by a multiple of `‖B‖_p`. The filtration need not be
-σ-finite and the levels need not be integrable.
+Integrating over $`t`
+({name (scope := "TauCeti.MeasureTheory.Integral.LayerCake")}`TauCeti.eLpNorm_le_of_goodLambda`)
+turns this, when $`\eta \theta^p < 1` and $`\|M\|_p < \infty`, into a bound of $`\|M\|_p` by a
+multiple of $`\|B\|_p`. The filtration need not be σ-finite and the levels need not be integrable.
 
 ## Implementation notes
 
-On the event, let `k` be the first time with `‖g k‖ > t`. Up to that time `‖g‖ ≤ t`, and the jump at
-time `k` is at most `L w k ≤ L δ t`, so `‖g k‖ ≤ t + L δ t`. The martingale `f`, started at `k`
-on the `ℱ k`-measurable set `A_k` of such first crossings and stopped at the first time at which
-`‖g‖ > θ t`, `‖f‖ > δ t` or the next majorant exceeds `δ t`, is a martingale on a cover
-(`TauCeti.MartingaleOnCover.sum_Ioc_indicator_sub`) bounded by `3 δ t`. On the event its transform
-from `k` to `b` is `g σ - g k`, where `σ` is the first time with `‖g σ‖ > θ t`, and so has norm
-greater than `(θ - 1 - L δ) t ≥ 3 α δ t`. The started distribution bound then controls each first
-crossing, and the sets `A_k` are disjoint and contained in `{t < M}`.
+On the event, let $`k` be the first time with $`\|g k\| > t`. Up to that time $`\|g\| \le t`, and
+the jump at time $`k` is at most $`L w k \le L \delta t`, so $`\|g k\| \le t + L \delta t`. The
+martingale $`f`, started at $`k` on the $`\mathcal{F} k`-measurable set $`A_k` of such first
+crossings and stopped at the first time at which $`\|g\| > \theta t`, $`\|f\| > \delta t` or the
+next majorant exceeds $`\delta t`, is a martingale on a cover
+({name}`TauCeti.MartingaleOnCover.sum_Ioc_indicator_sub`) bounded by $`3 \delta t`. On the event its
+transform from $`k` to $`b` is $`g \sigma - g k`, where $`\sigma` is the first time with
+$`\|g \sigma\| > \theta t`, and so has norm greater than
+$`(\theta - 1 - L \delta) t \ge 3 \alpha \delta t`. The started distribution bound then controls
+each first crossing, and the sets $`A_k` are disjoint and contained in $`\{t < M\}`.
 
 ## References
 
-* D. L. Burkholder, *Distribution function inequalities for martingales*, Ann. Probab. 1 (1973),
+* D. L. Burkholder, _Distribution function inequalities for martingales_, Ann. Probab. 1 (1973),
   19–42.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.5, 3.5.13–3.5.16, pp. 229–235.
 -/
 
@@ -71,8 +80,9 @@ variable {Ω 𝕜 E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
 
 section Pathwise
 
-/-- If `‖x k‖ ≤ c`, `‖x i‖ ≤ c` and `W (i + 1) ≤ c` for every `i ∈ [k, m)`, and `W m` majorizes the
-last increment `‖x m - x (m - 1)‖`, then `‖x m - x k‖ ≤ 3 c`. -/
+/-- If {lean}`‖x k‖ ≤ c`, $`\|x i\| \le c` and $`W (i + 1) \le c` for every $`i \in [k, m)`, and
+{lean}`W m` majorizes the last increment {lean}`‖x m - x (m - 1)‖`, then $`\|x m - x k\| \le 3 c`.
+-/
 private theorem norm_sub_le_three_mul {x : ℤ → E} {W : ℤ → ℝ} {k m : ℤ} {c : ℝ} (hkm : k ≤ m)
     (hk : ‖x k‖ ≤ c) (hP : ∀ i ∈ Ico k m, ‖x i‖ ≤ c ∧ W (i + 1) ≤ c)
     (hW : k < m → ‖x m - x (m - 1)‖ ≤ W m) : ‖x m - x k‖ ≤ 3 * c := by
@@ -91,8 +101,8 @@ section Measurability
 
 variable {f : ℤ → Ω → E} {g : ℤ → Ω → Y} {w : ℤ → Ω → ℝ≥0} {a b k : ℤ}
 
-/-- The event that `‖g‖` first exceeds `s` at time `k`, at which `‖f k‖ ≤ c`, is measurable at
-time `k`. -/
+/-- The event that $`\|g\|` first exceeds {lean}`s` at time {lean}`k`, at which $`\|f k\| \le c`, is
+measurable at time {lean}`k`. -/
 private theorem measurableSet_firstCrossing (hf : StronglyAdapted ℱ f)
     (hg : ∀ j ∈ Icc a b, StronglyMeasurable[ℱ j] (g j)) (hk : k ∈ Icc a b) (s c : ℝ) :
     MeasurableSet[ℱ k] {ω | s < ‖g k ω‖ ∧ (∀ i ∈ Ico a k, ‖g i ω‖ ≤ s) ∧ ‖f k ω‖ ≤ c} := by
@@ -107,8 +117,9 @@ private theorem measurableSet_firstCrossing (hf : StronglyAdapted ℱ f)
   exact measurableSet_le ((hg i (mem_Icc.2 ⟨hi.1, by omega⟩)).mono
     (ℱ.mono hi.2.le)).norm.measurable measurable_const
 
-/-- The event that, at every time `i` from `k` until before `j ≤ b`, `‖g i‖ ≤ s`, `‖f i‖ ≤ c`
-and `w (i + 1) ≤ c`, is measurable at time `j - 1` when each `w (i + 1)` is predictable. -/
+/-- The event that, at every time $`i` from {lean}`k` until before $`j \le b`, $`\|g i\| \le s`,
+$`\|f i\| \le c` and $`w (i + 1) \le c`, is measurable at time $`j - 1` when each $`w(i + 1)` is
+predictable. -/
 private theorem measurableSet_forall_Ico (hf : StronglyAdapted ℱ f)
     (hg : ∀ j ∈ Icc a b, StronglyMeasurable[ℱ j] (g j))
     (hw : ∀ j ∈ Ioc a b, StronglyMeasurable[ℱ (j - 1)] (w j)) (hak : a ≤ k) {j : ℤ}
@@ -132,11 +143,13 @@ private theorem measurableSet_forall_Ico (hf : StronglyAdapted ℱ f)
 
 end Measurability
 
-/-- **The crossing estimate**, along one path. Let `‖y‖` first exceed `t` at time `k ∈ [a, b]` and
-exceed `θ t ≥ t` at some time of `[a, b]`, and let `m ∈ [k, b]` be such that for every `i ∈ [k, m)`
-`‖y i‖ ≤ θ t`, `‖x i‖ ≤ δ t` and `W (i + 1) ≤ δ t`, and these fail together at `m` if `m < b`. If
-`‖x‖ ≤ δ t` on `[a, b]`, `W ≤ δ t` on `(a, b]`, the increments of `y` on `(a, b]` are at most `L W`
-and `‖y a‖ ≤ L ‖x a‖`, then `‖y m - y k‖ > θ t - t - L δ t`. -/
+/-- *The crossing estimate*, along one path. Let $`\|y\|` first exceed {lean}`t` at time
+$`k \in [a, b]` and exceed $`\theta t \ge t` at some time of $`[a, b]`, and let $`m \in [k, b]` be
+such that for every $`i \in [k, m)` $`\|y i\| \le \theta t`, $`\|x i\| \le \delta t` and
+$`W (i + 1) \le \delta t`, and these fail together at {lean}`m` if $`m < b`. If
+$`\|x\| \le \delta t` on $`[a, b]`, $`W \le \delta t` on $`(a, b]`, the increments of {lean}`y` on
+$`(a, b]` are at most $`L W` and $`\|y a\| \le L \|x a\|`, then
+$`\|y m - y k\| > \theta t - t - L \delta t`. -/
 private theorem lt_norm_sub_of_crossing {x : ℤ → E} {y : ℤ → Y} {W : ℤ → ℝ} {a b k m : ℤ}
     {θ δ L t : ℝ} (hθ : 1 ≤ θ) (ht : 0 ≤ t) (hL : 0 ≤ L) (hk : k ∈ Icc a b) (hm : m ∈ Icc k b)
     (hcross : ∃ j ∈ Icc a b, θ * t < ‖y j‖) (hx : ∀ j ∈ Icc a b, ‖x j‖ ≤ δ * t)
@@ -195,9 +208,11 @@ section StartedStopped
 variable {f : ℤ → Ω → E} {A : Set Ω} {P : ℤ → Ω → Prop} {k b : ℤ}
 
 variable (f A P k b) in
-/-- The process `f` started at time `k` on the set `A` and stopped at the first time `j` at which
-`P j` fails, or at time `b`: `n ↦ ∑_{k < j ≤ n} 1_{C j} (f j - f (j - 1))`, where `C j` is the set
-of points of `A` at which `P i` holds for all `k ≤ i < j`, for `j ≤ b`, and empty after `b`. -/
+/-- The process {lean}`f` started at time {lean}`k` on the set {lean}`A` and stopped at the first
+time $`j` at which $`P(j)` fails, or at time {lean}`b`:
+$`n \mapsto \sum_{k < j \le n} 1_{C j} (f j - f (j - 1))`, where $`C(j)` is the set of points of
+{lean}`A` at which $`P(i)` holds for all $`k \le i < j`, for $`j \le b`, and empty after {lean}`b`.
+-/
 private noncomputable def startedStopped : ℤ → Ω → E := fun n ↦
   ∑ j ∈ Ioc k n, (if j ≤ b then A ∩ {ω | ∀ i ∈ Ico k j, P i ω} else ∅).indicator (f j - f (j - 1))
 
@@ -214,8 +229,8 @@ private theorem startedStopped_of_notMem {ω : Ω} (hω : ω ∉ A) (n : ℤ) :
   · simp [hjb] at h
 
 open scoped Classical in
-/-- On `A`, up to time `b`, the event of the `j`-th summand of the started and stopped process is
-the event that `P` has held since time `k`. -/
+/-- On {lean}`A`, up to time {lean}`b`, the event of the {lean}`j`-th summand of the started and
+stopped process is the event that {lean}`P` has held since time {lean}`k`. -/
 private theorem indicator_apply_of_mem {ω : Ω} (hω : ω ∈ A) {j : ℤ} (hjb : j ≤ b) :
     (if j ≤ b then A ∩ {ω | ∀ i ∈ Ico k j, P i ω} else ∅).indicator (f j - f (j - 1)) ω =
       if ∀ i ∈ Ico k j, P i ω then f j ω - f (j - 1) ω else 0 := by
@@ -227,8 +242,8 @@ private theorem indicator_apply_of_mem {ω : Ω} (hω : ω ∈ A) {j : ℤ} (hjb
       (fun h ↦ hP h.2 : ω ∉ A ∩ {ω | ∀ i ∈ Ico k j, P i ω})]
 
 open scoped Classical in
-/-- On `A`, the increments of the started and stopped process are those of `f` for as long as `P`
-has held since time `k`. -/
+/-- On {lean}`A`, the increments of the started and stopped process are those of {lean}`f` for as
+long as {lean}`P` has held since time {lean}`k`. -/
 private theorem startedStopped_sub_sub_one {ω : Ω} (hω : ω ∈ A) {j : ℤ} (hj : j ∈ Ioc k b) :
     startedStopped f A P k b j ω - startedStopped f A P k b (j - 1) ω =
       if ∀ i ∈ Ico k j, P i ω then f j ω - f (j - 1) ω else 0 := by
@@ -242,8 +257,8 @@ private theorem startedStopped_sub_sub_one {ω : Ω} (hω : ω ∈ A) {j : ℤ} 
   exact indicator_apply_of_mem hω hj.2
 
 open scoped Classical in
-/-- On `A`, the started and stopped process at time `b` is `f m - f k`, where `m` is the first
-time from `k` on at which `P` fails, or `b`. -/
+/-- On {lean}`A`, the started and stopped process at time {lean}`b` is {lean}`f m - f k`, where
+{lean}`m` is the first time from {lean}`k` on at which {lean}`P` fails, or {lean}`b`. -/
 private theorem startedStopped_eq_sub {ω : Ω} (hω : ω ∈ A) {m : ℤ} (hm : m ∈ Icc k b)
     (hP : ∀ i ∈ Ico k m, P i ω) (hPm : m < b → ¬ P m ω) :
     startedStopped f A P k b b ω = f m ω - f k ω := by
@@ -255,8 +270,9 @@ end StartedStopped
 
 variable [NormedSpace ℝ E] [Semiring 𝕜] [Module 𝕜 E] [Module 𝕜 Y] {v : ℤ → Ω → E →L[𝕜] Y}
 
-/-- The started and stopped process is a martingale on a cover when `A` is measurable at time `k`
-and the event that `P` has held on `[k, j)` is measurable at time `j - 1` for `k < j ≤ b`. -/
+/-- The started and stopped process is a martingale on a cover when {lean}`A` is measurable at time
+{lean}`k` and the event that {lean}`P` has held on $`[k, j)` is measurable at time $`j - 1` for
+$`k < j \le b`. -/
 private theorem martingaleOnCover_startedStopped [CompleteSpace E] {f : ℤ → Ω → E}
     (hf : MartingaleOnCover f ℱ μ) {A : Set Ω} {P : ℤ → Ω → Prop} {k b : ℤ}
     (hA : MeasurableSet[ℱ k] A)
@@ -269,9 +285,10 @@ private theorem martingaleOnCover_startedStopped [CompleteSpace E] {f : ℤ → 
   · rw [ite_eq_right hjb]
     exact @MeasurableSet.empty _ (ℱ (j - 1))
 
-/-- If `0 ≤ c`, `‖f k‖ ≤ c` on `A`, `P i` forces `‖f i‖ ≤ c` and `W (i + 1) ≤ c`, and `W j`
-majorizes `‖f j - f (j - 1)‖` almost everywhere for `k < j ≤ b`, then the started and stopped
-process is essentially bounded by `3 c` at time `b`. -/
+/-- If $`0 \le c`, $`\|f k\| \le c` on {lean}`A`, $`P(i)` forces $`\|f i\| \le c` and
+$`W (i + 1) \le c`, and $`W(j)` majorizes $`\|f j - f (j - 1)\|` almost everywhere for
+$`k < j \le b`, then the started and stopped process is essentially bounded by {lean}`3 * c` at time
+{lean}`b`. -/
 private theorem eLpNorm_startedStopped_le {f : ℤ → Ω → E} {A : Set Ω}
     {P : ℤ → Ω → Prop} {k b : ℤ} (hF : MartingaleOnCover (startedStopped f A P k b) ℱ μ)
     (hkb : k ≤ b) {W : ℤ → Ω → ℝ} {c : ℝ} (hc : 0 ≤ c) (hA : ∀ ω ∈ A, ‖f k ω‖ ≤ c)
@@ -309,8 +326,8 @@ private theorem ae_increments_le {L : ℝ≥0} {a b : ℤ} {f : ℤ → Ω → E
   have h : ‖f j ω - f (j - 1) ω‖ ≤ w j ω := by exact_mod_cast h₃ j hj
   exact ⟨h₁ j hj, (h₁ j hj ▸ h₂ j hj).trans (by gcongr), h⟩
 
-/-- **One first crossing.** On the set `A` where `‖g‖` first exceeds `t` at time `k`, with
-`‖f k‖ ≤ δ t`, the part of the good-λ event has measure at most `η μ(A)`. -/
+/-- *One first crossing.* On the set $`A` where $`\|g\|` first exceeds {lean}`t` at time {lean}`k`,
+with $`\|f k\| \le \delta t`, the part of the good-λ event has measure at most $`\eta \mu(A)`. -/
 private theorem measure_inter_firstCrossing_le [CompleteSpace E] {η : ℝ≥0∞} {α δ θ L t : ℝ≥0}
     (hd : StartedDistributionBound μ ℱ v α η) (hscale : 1 + δ * (3 * α + L) ≤ θ) {a b k : ℤ}
     (hk : k ∈ Icc a b) {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ) {g : ℤ → Ω → Y}
@@ -366,14 +383,16 @@ private theorem measure_inter_firstCrossing_le [CompleteSpace E] {η : ℝ≥0�
     _ < ENNReal.ofReal ‖g m ω - g k ω‖ :=
       (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 (by linarith)
 
-/-- **Burkholder's good-λ inequality** for a martingale transform with a predictable majorant.
-Let `f` be a martingale on a cover and let `g` be strongly adapted on `[a, b]` with increments
-`g j - g (j - 1) = v j (f j - f (j - 1))` for `a < j ≤ b`, where
-`‖v j (f j - f (j - 1))‖ ≤ L ‖f j - f (j - 1)‖` and `‖g a‖ ≤ L ‖f a‖`. Let `w j` be
-`ℱ (j - 1)`-measurable with `‖f j - f (j - 1)‖ ≤ w j`. If the coefficients satisfy a started
-distribution bound with constants `α` and `η ≠ 0`, and `1 + δ (3 α + L) ≤ θ`, then the maximal
-function `M = max_{a ≤ j ≤ b} ‖g j‖` and `B = max (max_{a ≤ j ≤ b} ‖f j‖) (max_{a < j ≤ b} w j)`
-satisfy `μ {θ t < M, B ≤ δ t} ≤ η μ {t < M}`. -/
+/-- *Burkholder's good-λ inequality* for a martingale transform with a predictable majorant. Let
+{lean}`f` be a martingale on a cover and let {lean}`g` be strongly adapted on $`[a, b]` with
+increments $`g(j) - g(j - 1) = v(j)(f(j) - f(j - 1))` for $`a < j \le b`, where
+$`\|v j (f j - f (j - 1))\| \le L \|f j - f (j - 1)\|` and $`\|g a\| \le L \|f a\|`. Let $`w(j)` be
+$`\mathcal{F} (j - 1)`-measurable with $`\|f j - f (j - 1)\| \le w j`. If the coefficients satisfy a
+started distribution bound with constants {lean}`α` and $`\eta \ne 0`, and
+$`1 + \delta (3 \alpha + L) \le \theta`, then the maximal function
+$`M = \max_{a \le j \le b} \|g j\|` and
+$`B = \max (\max_{a \le j \le b} \|f j\|) (\max_{a < j \le b} w j)` satisfy
+$`\mu \{\theta t < M, B \le \delta t\} \le \eta \mu \{t < M\}`. -/
 theorem StartedDistributionBound.goodLambda {η : ℝ≥0∞} {α δ θ L t : ℝ≥0}
     (hd : StartedDistributionBound μ ℱ v α η) (hη : η ≠ 0) (hscale : 1 + δ * (3 * α + L) ≤ θ)
     [CompleteSpace E] {a b : ℤ} {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ) {g : ℤ → Ω → Y}

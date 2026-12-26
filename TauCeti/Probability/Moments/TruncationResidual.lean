@@ -10,33 +10,35 @@ import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import TauCeti.Analysis.SpecificLimits.NormalizedSum
 import TauCeti.Probability.Moments.Tail.Sum
 
+set_option doc.verso true
+
 /-!
 # Partial sums of truncation residuals
 
-Let `X k` be identically distributed random vectors with a finite second moment, and
-truncate the `k`-th of them at a level `r k` by `TauCeti.Probability.centeredTruncation`. The
-residual `X k - E[X k] - centeredTruncation (X k) P (r k)` is the recentred part of `X k` above
-the level. This file shows that, almost surely, the partial sums of the residuals are
-negligible against a scale `d n`, provided that the reciprocal scale is controlled by the
-growth of the levels: `(d (k + 1))⁻¹ ≤ A * (r (k + 1) - r k)` from some index on.
+Let $`X(k)` be identically distributed random vectors with a finite second moment, and truncate the
+$`k`-th of them at a level $`r(k)` by {name}`TauCeti.Probability.centeredTruncation`. The residual
+$`X(k) - E[X(k)] - \operatorname{centeredTruncation}(X(k), P, r(k))` is the recentred part of
+$`X(k)` above the level. This file shows that, almost surely, the partial sums of the residuals are
+negligible against a scale $`d(n)`, provided that the reciprocal scale is controlled by the growth
+of the levels: $`(d(k + 1))^{-1} \le A \cdot (r(k + 1) - r(k))` from some index on.
 
 The argument needs no independence. By that hypothesis the series
-`∑ k, (d k)⁻¹ * E[‖X 0‖; ‖X 0‖ > r k]` is at most `E[‖X 0‖ * (C + A * ‖X 0‖)]`, which is
-finite (`TauCeti.Probability.summable_inv_mul_integral_indicator_norm`). Since the residual's
-mean norm is at most twice the tail integral, the series
-`∑ k, ‖residual k‖ / d k` converges almost surely, and the partial sums are then `o(d n)` by
-the absolutely convergent case of Kronecker's lemma,
-`TauCeti.tendsto_inv_smul_sum_range_of_summable_norm_div`.
+$`\sum_k (d(k))^{-1} \cdot E[\|X(0)\|; \|X(0)\| > r(k)]` is at most
+$`E[\|X(0)\| \cdot (C + A \cdot \|X(0)\|)]`, which is finite
+({name}`TauCeti.Probability.summable_inv_mul_integral_indicator_norm`). Since the residual's mean
+norm is at most twice the tail integral, the series $`\sum_k \|\operatorname{residual}(k)\| / d(k)`
+converges almost surely, and the partial sums are then $`o(d(n))` by the absolutely convergent case
+of Kronecker's lemma, {name}`TauCeti.tendsto_inv_smul_sum_range_of_summable_norm_div`.
 
-In the Hartman–Wintner law of the iterated logarithm, with levels `η * √(k / log (log k))` and
-scale `√(n * log (log n))`, this disposes of the unbounded parts of the summands, leaving
-bounded truncated variables.
+In the Hartman–Wintner law of the iterated logarithm, with levels
+$`\eta \cdot \sqrt{k / \log(\log(k))}` and scale $`\sqrt{n \cdot \log(\log(n))}`, this disposes of
+the unbounded parts of the summands, leaving bounded truncated variables.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), §2.5 (truncation and
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), §2.5 (truncation and
   Kronecker's lemma in the strong law) and §8.5.
-* P. Hartman and A. Wintner, *On the law of the iterated logarithm*, American Journal of
+* P. Hartman and A. Wintner, _On the law of the iterated logarithm_, American Journal of
   Mathematics 63 (1941).
 -/
 
@@ -89,11 +91,11 @@ private theorem ae_tendsto_inv_smul_sum_residual_of_nonneg {X : ℕ → Ω → E
   refine TauCeti.tendsto_inv_smul_sum_range_of_summable_norm_div hd hd_top (hω.congr fun k ↦ ?_)
   rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hd0 k)), inv_mul_eq_div]
 
-/-- **Truncation residuals are negligible.** Let `X k` be identically distributed with
-`E[‖X 0‖ ^ 2] < ∞`, and truncate `X k` at the level `r k`. If the scale `d` is monotone and
-tends to infinity, and from some index on `(d (k + 1))⁻¹ ≤ A * (r (k + 1) - r k)` with `A ≥ 0`,
-then almost surely
-`(d n)⁻¹ • ∑ k < n, (X k - E[X k] - centeredTruncation (X k) P (r k)) → 0`.
+/-- *Truncation residuals are negligible.* Let $`X(k)` be identically distributed with
+$`E[\|X 0\|^2] < \infty`, and truncate $`X(k)` at the level $`r(k)`. If the scale {lean}`d` is
+monotone and tends to infinity, and from some index on
+$`(d(k + 1))^{-1} \le A \cdot (r(k + 1) - r(k))` with $`A \ge 0`, then almost surely
+$`(d(n))^{-1} \cdot \sum_{k < n} (X(k) - E[X(k)] - \operatorname{centeredTruncation}(X(k), P, r(k))) \to 0`.
 No independence is assumed. -/
 theorem ae_tendsto_inv_smul_sum_sub_integral_sub_centeredTruncation {X : ℕ → Ω → E}
     (hident : ∀ k, IdentDistrib (X k) (X 0) P P) (hX : MemLp (X 0) 2 P) {r : ℕ → ℝ≥0}

@@ -14,15 +14,17 @@ public import TauCeti.Probability.Process.Occupation
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 public import TauCeti.Analysis.SpecificLimits.MovingAverage
 
+set_option doc.verso true
+
 /-!
 # Pointwise decay at states with infinite mean return time
 
-For an irreducible aperiodic chain, an infinite extended mean positive
-return time at `y` implies that the time-`n` mass of `y` tends to zero from every initial
-probability law. This includes null recurrent states and states with a positive chance
-of never returning: the hypothesis uses an `ℝ≥0∞`-valued mean, with infinity on nonreturn.
+For an irreducible aperiodic chain, an infinite extended mean positive return time at $`y` implies
+that the time-$`n` mass of $`y` tends to zero from every initial probability law. This includes null
+recurrent states and states with a positive chance of never returning: the hypothesis uses an
+$`\mathbb{R}\ge0\infty`-valued mean, with infinity on nonreturn.
 
-The independent square chain gives two alternatives. Transience of `(y, y)` already
+The independent square chain gives two alternatives. Transience of $`(y, y)` already
 implies decay by summability of squared transition masses. In the recurrent case,
 meeting-time coupling makes every fixed time shift asymptotically indistinguishable.
 The uniform occupation bound and the occupation strong law then force pointwise decay.
@@ -35,7 +37,7 @@ their path laws.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8,
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8,
   the independent-product and averaged-occupation proof of convergence.
 -/
 
@@ -49,8 +51,8 @@ namespace ProbabilityTheory.Kernel
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   (κ : Kernel α α) [IsMarkovKernel κ]
 
-/-- If the square chain is irreducible and recurrent, vanishing Cesàro return masses at `y`
-force the singleton mass at `y` to vanish from every initial probability law. -/
+/-- If the square chain is irreducible and recurrent, vanishing Cesàro return masses at {lean}`y`
+force the singleton mass at {lean}`y` to vanish from every initial probability law. -/
 theorem tendsto_pow_comp_real_singleton_of_parallelComp_isRecurrent
     [MeasurableEq α] [IsIrreducible Measure.count (κ ∥ₖ κ)]
     {z : α × α} (hz : (κ ∥ₖ κ).IsRecurrent z) {y : α}
@@ -72,10 +74,10 @@ theorem tendsto_pow_comp_real_singleton_of_parallelComp_isRecurrent
     (fun _ => measureReal_nonneg) hshift hb
     (fun n k _ => κ.sum_range_pow_comp_real_singleton_div_le ν y n k)
 
-/-- **Pointwise decay at an infinite-mean state.** For an irreducible
-aperiodic Markov kernel, if the expected first positive return time to `y` is infinite,
-then the time-`n` mass of `{y}` tends to zero from every initial probability law `ν`.
-The mean assigns infinity to nonreturn, so no recurrence assumption is needed. -/
+/-- *Pointwise decay at an infinite-mean state.* For an irreducible aperiodic Markov kernel, if the
+expected first positive return time to {lean}`y` is infinite, then the time-$`n` mass of
+{lean}`({y} : Set α)` tends to zero from every initial probability law {lean}`ν`. The mean assigns
+infinity to nonreturn, so no recurrence assumption is needed. -/
 theorem tendsto_pow_comp_real_singleton_of_isAperiodic_of_lintegral_return_eq_top
     [IsIrreducible Measure.count κ] (hκ : κ.IsAperiodic) {y : α}
     (hy : (∫⁻ x, (Function.hittingAfter x {y} 1).recTopCoe ⊤

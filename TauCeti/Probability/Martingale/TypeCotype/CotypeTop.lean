@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Probability.Martingale.MaximalInequality.Lp
 public import TauCeti.Probability.Martingale.TypeCotype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Martingale cotype `∞`
+# Martingale cotype $`\infty`
 
-Martingale cotype `∞` bounds the maximal jump `TauCeti.jumpMax f N`, the largest of `‖f 0‖` and
-the norms of the differences `f (j + 1) - f j` for `j < N`, by the terminal value `f N`. Every
-Banach space has martingale cotype `∞`, with constant `2` for the outer exponent `∞` and
-`2 p / (p - 1)` for the outer exponents `1 < p < ∞`.
+Martingale cotype $`\infty` bounds the maximal jump {name}`TauCeti.jumpMax` of $`f` and $`N`, the
+largest of $`\|f 0\|` and the norms of the differences $`f(j + 1) - f(j)` for $`j < N`, by the
+terminal value $`f(N)`. Every Banach space has martingale cotype $`\infty`, with constant $`2` for
+the outer exponent $`\infty` and $`2 p / (p - 1)` for the outer exponents $`1 < p < \infty`.
 
-Both bounds rest on the pointwise estimate `TauCeti.jumpMax_le_two_mul`: each difference is at
-most twice the largest of the norms `‖f j‖`, `j ≤ N`.
+Both bounds rest on the pointwise estimate {name}`TauCeti.jumpMax_le_two_mul`: each difference is at
+most twice the largest of the norms $`\|f j\|`, $`j \le N`.
 
-* For the outer exponent `∞`, conditional expectation contracts the essential supremum, so each
-  level `f j = E[f N | ℱ j]` has essential supremum at most that of `f N`. This needs no
-  finiteness of the measure.
-* For `1 < p < ∞`, Doob's `Lᵖ` maximal inequality
-  (`MeasureTheory.Martingale.eLpNorm_partialSups_norm_le`) bounds the running maximum of the norms
-  in `Lᵖ` by `p / (p - 1)` times the terminal value.
+* For the outer exponent $`\infty`, conditional expectation contracts the essential supremum, so
+  each level $`f j = E[f N | \mathcal{F} j]` has essential supremum at most that of $`f(N)`. This
+  needs no finiteness of the measure.
+* For $`1 < p < \infty`, Doob's $`L^p` maximal inequality
+  ({name}`MeasureTheory.Martingale.eLpNorm_partialSups_norm_le`) bounds the running maximum of the
+  norms in $`L^p` by $`p / (p - 1)` times the terminal value.
 
-A martingale cotype bound with a finite exponent `q` gives the bound for the maximal jump with
-the same constant (`TauCeti.MartingaleCotypeBound.eLpNorm_jumpMax_le`), as the `ℓ^∞` norm is at
-most the `ℓ^q` norm.
+A martingale cotype bound with a finite exponent $`q` gives the bound for the maximal jump with the
+same constant ({name}`TauCeti.MartingaleCotypeBound.eLpNorm_jumpMax_le`), as the
+$`\mathcal{l}^{\infty}` norm is at most the $`\mathcal{l}^q` norm.
 
 ## Main results
 
-* `MeasureTheory.Martingale.eLpNorm_jumpMax_top_le`: the maximal jump of a martingale has
+* {forward}`MeasureTheory.Martingale.eLpNorm_jumpMax_top_le`: the maximal jump of a martingale has
   essential supremum at most twice that of the terminal value.
-* `MeasureTheory.Martingale.eLpNorm_jumpMax_le`: for a finite measure and `1 < p < ∞`, the
-  maximal jump has `Lᵖ` norm at most `2 p / (p - 1)` times that of the terminal value.
+* {forward}`MeasureTheory.Martingale.eLpNorm_jumpMax_le`: for a finite measure and
+  $`1 < p < \infty`, the maximal jump has $`L^p` norm at most $`2 p / (p - 1)` times that of the
+  terminal value.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.5, pp. 238–244.
 -/
 
@@ -54,9 +58,9 @@ variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {ℱ : Filtration ℕ m}
   {f : ℕ → Ω → E}
 
-/-- **Every Banach space has martingale cotype `∞`, outer exponent `∞`.** The maximal jump of a
-martingale up to time `N` has essential supremum at most twice that of the terminal value `f N`.
-The measure need not be finite. -/
+/-- *Every Banach space has martingale cotype $`\infty`, outer exponent $`\infty`.* The maximal jump
+of a martingale up to time {lean}`N` has essential supremum at most twice that of the terminal value
+{lean}`f N`. The measure need not be finite. -/
 theorem eLpNorm_jumpMax_top_le (hf : Martingale f ℱ μ) (N : ℕ) :
     eLpNorm (TauCeti.jumpMax f N) ∞ μ ≤ 2 * eLpNorm (f N) ∞ μ := by
   have hm (j : ℕ) : AEStronglyMeasurable (f j) μ :=
@@ -79,9 +83,9 @@ theorem eLpNorm_jumpMax_top_le (hf : Martingale f ℱ μ) (N : ℕ) :
   rw [eNorm_eq_self]
   exact TauCeti.jumpMax_le_two_mul hω
 
-/-- **Every Banach space has martingale cotype `∞`, outer exponents `1 < p < ∞`.** For a finite
-measure, the maximal jump of a martingale up to time `N` has `Lᵖ` norm at most `2 p / (p - 1)`
-times that of the terminal value `f N`. -/
+/-- *Every Banach space has martingale cotype $`\infty`, outer exponents $`1 < p < \infty`.* For a
+finite measure, the maximal jump of a martingale up to time {lean}`N` has $`L^p` norm at most
+$`2 p / (p - 1)` times that of the terminal value {lean}`f N`. -/
 theorem eLpNorm_jumpMax_le [IsFiniteMeasure μ] (hf : Martingale f ℱ μ) (N : ℕ) {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     eLpNorm (TauCeti.jumpMax f N) p μ ≤ 2 * (p / (p - 1)) * eLpNorm (f N) p μ := by

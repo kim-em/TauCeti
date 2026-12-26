@@ -11,41 +11,47 @@ public import TauCeti.Probability.MarkovRandomField.HammersleyClifford
 
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Besag's auto-model theorem
 
-Let `π` be an everywhere positive Markov random field for a graph `G` on finitely many sites,
-with nonzero finite site normalizers, whose canonical potential relative to the configuration
-`0` vanishes on every set of more than two sites. Suppose that every full conditional is a
-one-parameter exponential family,
-`log π_i(x_i ∣ x_{-i}) = A_i(x) B_i(x_i) + C_i(x_i) + D_i(x)`, where `A_i` and `D_i` do not depend
-on `x_i`, `B_i(0) = C_i(0) = 0` and `B_i` is not identically zero. Then there are site parameters
-`α_i` and symmetric pair parameters `β_{ij}`, zero unless `i` and `j` are neighbours, such that
-`A_i(x) = α_i + ∑_{j ≠ i} β_{ij} B_j(x_j)` and `π(x) = π(0) exp(autoModel α β B C x)`
-(`TauCeti.exists_autoModel`).
+Let $`\pi` be an everywhere positive Markov random field for a graph $`G` on finitely many sites,
+with nonzero finite site normalizers, whose canonical potential relative to the configuration $`0`
+vanishes on every set of more than two sites. Suppose that every full conditional is a one-parameter
+exponential family, $`\log \pi_i(x_i \mid x_{-i}) = A_i(x) B_i(x_i) + C_i(x_i) + D_i(x)`, where
+$`A_i` and $`D_i` do not depend on $`x_i`, $`B_i(0) = C_i(0) = 0` and $`B_i` is not identically
+zero. Then there are site parameters $`\alpha_i` and symmetric pair parameters $`\beta_{ij}`, zero
+unless $`i` and $`j` are neighbours, such that
+$`A_i(x) = \alpha_i + \sum_{j \ne i} \beta_{ij} B_j(x_j)` and
+$`\pi(x) = \pi(0) \exp(\operatorname{autoModel}(\alpha, \beta, B, C, x))`
+({forward}`TauCeti.exists_autoModel`).
 
-The proof follows Besag: the exponential family gives the change of `log π` along one site; the
-pair potentials `V_{ij}` are then `(A_i(x^{\{j\}}) - A_i(0)) B_i(x_i)`, and their symmetry in
-`i, j` forces the form `β_{ij} B_i(x_i) B_j(x_j)` with `β` symmetric. With higher-order
-potentials zero, the change of `log π` along a site is the change of its singleton and pair
-potentials, which identifies the natural parameter `A_i`. The Hammersley–Clifford theorem makes
-`β_{ij}` vanish off the edges, and summing one-site changes gives the density.
+The proof follows Besag: the exponential family gives the change of $`\log \pi` along one site; the
+pair potentials $`V_{ij}` are then $`(A_i(x^{\{j\}}) - A_i(0)) B_i(x_i)`, and their symmetry in
+$`i, j` forces the form $`\beta_{ij} B_i(x_i) B_j(x_j)` with $`\beta` symmetric. With higher-order
+potentials zero, the change of $`\log \pi` along a site is the change of its singleton and pair
+potentials, which identifies the natural parameter $`A_i`. The Hammersley–Clifford theorem makes
+$`\beta_{ij}` vanish off the edges, and summing one-site changes gives the density.
 
 ## Main statements
 
-* `TauCeti.exists_autoModel`: Besag's auto-model theorem.
+* {forward}`TauCeti.exists_autoModel`: Besag's auto-model theorem.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §4.1, (4.1)–(4.3), pp. 199–200.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, Theorem 2.2(1),
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, Theorem 2.2(1),
   p. 67.
 
-The proof is adapted from B. Braams, `lean-MSSS`, `MSSS/Lattice/MarkovField.lean`
-(<https://github.com/bjbraams/lean-MSSS>; `exists_autoModel` and its auxiliary lemmas), recast
-for densities against a product of reference measures with full conditionals in `ℝ≥0∞`.
+The proof is adapted from B. Braams, [bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS),
+[MSSS/Lattice/MarkovField.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/Lattice/MarkovField.lean)
+({url}`https://github.com/bjbraams/lean-MSSS`;
+{forward (full := TauCeti.exists_autoModel)}`exists_autoModel` and its auxiliary lemmas), recast for
+densities against a product of reference measures with full conditionals in $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -63,7 +69,8 @@ variable [∀ i, Zero (E i)]
 
 omit [Fintype S] in
 /-- The pair potentials of a density with given one-site log-changes
-`log π(x with x_i := y) - log π(x with x_i := 0) = A_i(x) B_i(y) + C_i(y)`. -/
+$`\log \pi(x \text{ with } x_i := y) - \log \pi(x \text{ with } x_i := 0) = A_i(x) B_i(y) + C_i(y)`.
+-/
 private theorem canonicalPotential_pair_eq_of_log_update_sub {π : (∀ i, E i) → ℝ≥0}
     (A : S → (∀ i, E i) → ℝ) (B C : ∀ i, E i → ℝ)
     (hlog : ∀ i x y, Real.log (π (Function.update x i y)) -
@@ -80,8 +87,8 @@ private theorem canonicalPotential_pair_eq_of_log_update_sub {π : (∀ i, E i) 
   ring
 
 omit [Fintype S] in
-/-- Pair potentials of the form `(A_i(x^{\{j\}}) - A_i(0)) B_i(x_i)`, with each `B_i` not
-identically zero, are `β_{ij} B_i(x_i) B_j(x_j)` for a symmetric `β`. -/
+/-- Pair potentials of the form $`(A_i(x^{\{j\}}) - A_i(0)) B_i(x_i)`, with each $`B_i` not
+identically zero, are $`\beta_{ij} B_i(x_i) B_j(x_j)` for a symmetric $`\beta`. -/
 private theorem exists_pair_coefficients {π : (∀ i, E i) → ℝ≥0}
     (A : S → (∀ i, E i) → ℝ) (B : ∀ i, E i → ℝ) (hBne : ∀ i, ∃ e, B i e ≠ 0)
     (hpair : ∀ x : ∀ i, E i, ∀ i j, i ≠ j →
@@ -109,9 +116,9 @@ private theorem exists_pair_coefficients {π : (∀ i, E i) → ℝ≥0}
   rw [hpair x i j hij, hcoef]
   ring
 
-/-- With the canonical potential zero on sets of more than two sites, the change of `log π`
-along the site `i` is the change of the singleton potential of `i` and of the pair potentials
-of `i`. -/
+/-- With the canonical potential zero on sets of more than two sites, the change of $`\log \pi`
+along the site {lean}`i` is the change of the singleton potential of {lean}`i` and of the pair
+potentials of {lean}`i`. -/
 private theorem log_update_sub_eq_canonicalPotential {π : (∀ i, E i) → ℝ≥0}
     (hpair : ∀ T : Finset S, 2 < T.card → ∀ x, canonicalPotential π 0 T x = 0)
     (i : S) (x : ∀ i, E i) (y z : E i) :
@@ -133,7 +140,7 @@ private theorem log_update_sub_eq_canonicalPotential {π : (∀ i, E i) → ℝ�
   · rw [hpair T h, hpair T h, sub_self]
 
 /-- The singleton and pair potentials determine the natural parameter:
-`A_i(x) = A_i(0) + ∑_{j ≠ i} β_{ij} B_j(x_j)`. -/
+$`A_i(x) = A_i(0) + \sum_{j \ne i} \beta_{ij} B_j(x_j)`. -/
 private theorem eq_site_parameter_of_pair_potential {π : (∀ i, E i) → ℝ≥0}
     (A : S → (∀ i, E i) → ℝ) (B C : ∀ i, E i → ℝ)
     (hB0 : ∀ i, B i 0 = 0) (hC0 : ∀ i, C i 0 = 0) (hBne : ∀ i, ∃ e, B i e ≠ 0)
@@ -166,13 +173,14 @@ private theorem eq_site_parameter_of_pair_potential {π : (∀ i, E i) → ℝ�
 
 variable [∀ i, MeasurableSpace (E i)]
 
-/-- **Besag's auto-model theorem.** Let `π` be an everywhere positive Markov random field with
-nonzero finite site normalizers whose canonical potential relative to `0` vanishes on sets of
-more than two sites, and whose full conditionals are one-parameter exponential families
-`log π_i(x_i ∣ x_{-i}) = A_i(x) B_i(x_i) + C_i(x_i) + D_i(x)`, with `A_i` and `D_i` independent
-of `x_i`, `B_i(0) = C_i(0) = 0` and `B_i` not identically zero. Then there are `α_i` and
-symmetric `β_{ij}`, zero for distinct non-adjacent `i` and `j`, with
-`A_i(x) = α_i + ∑_{j ≠ i} β_{ij} B_j(x_j)` and `π(x) = π(0) exp(autoModel α β B C x)`. -/
+/-- *Besag's auto-model theorem.* Let {lean}`π` be an everywhere positive Markov random field with
+nonzero finite site normalizers whose canonical potential relative to $`0` vanishes on sets of more
+than two sites, and whose full conditionals are one-parameter exponential families
+$`\log \pi_i(x_i \mid x_{-i}) = A_i(x) B_i(x_i) + C_i(x_i) + D_i(x)`, with $`A_i` and $`D_i`
+independent of $`x_i`, $`B_i(0) = C_i(0) = 0` and $`B_i` not identically zero. Then there are
+$`\alpha_i` and symmetric $`\beta_{ij}`, zero for distinct non-adjacent $`i` and $`j`, with
+$`A_i(x) = \alpha_i + \sum_{j \ne i} \beta_{ij} B_j(x_j)` and
+$`\pi(x) = \pi(0) \exp(\operatorname{autoModel}(\alpha, \beta, B, C, x))`. -/
 theorem exists_autoModel (ρ : ∀ i, Measure (E i)) (G : SimpleGraph S)
     {π : (∀ i, E i) → ℝ≥0} (hπ : ∀ x, π x ≠ 0)
     (hZ : ∀ i x, siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞)

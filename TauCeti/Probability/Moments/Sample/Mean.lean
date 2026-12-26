@@ -11,58 +11,68 @@ public import TauCeti.Analysis.Convex.FiniteMean
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of sample means
 
-Let `X₁, …, X_r` be pairwise independent, square-integrable random vectors in a real Hilbert space
-with a common mean `m`. Their sample mean `S = r⁻¹ ∑ₖ Xₖ` has mean-square error
+Let $`X_1, \ldots, X_r` be pairwise independent, square-integrable random vectors in a real Hilbert
+space with a common mean $`m`. Their sample mean $`S = r^{-1} \sum_k X_k` has mean-square error
 
-`∫ ‖S - m‖² dP = r⁻² ∑ₖ ∫ ‖Xₖ - m‖² dP`,
+$`\int \|S - m\|^2 \, dP = r^{-2} \sum_k \int \|X_k - m\|^2 \, dP`,
 
-so that averaging `r` samples with a common per-sample error `γ` divides it by `r`. Together with
-Chebyshev's inequality for the second moment, `TauCeti.meas_ge_le_integral_sq_div_sq` in
-`TauCeti.Probability.Moments.Chebyshev`, this is the scale `1 / r` behind the elementary
-concentration of empirical moments.
+so that averaging $`r` samples with a common per-sample error $`\gamma` divides it by $`r`. Together
+with Chebyshev's inequality for the second moment,
+{name (scope := "TauCeti.Probability.Moments.Chebyshev")}`TauCeti.meas_ge_le_integral_sq_div_sq` in
+{module -checked}`TauCeti.Probability.Moments.Chebyshev`, this is the scale $`1 / r` behind the
+elementary concentration of empirical moments.
 
-The identity rests on Bienaymé's identity for random vectors: the squared norm of a sum of
-pairwise independent, centered, square-integrable random vectors has expectation equal to the
-sum of the expected squared norms. Only pairwise independence is used, through the factorization
-`∫ ⟪Xᵢ, Xⱼ⟫ = ⟪∫ Xᵢ, ∫ Xⱼ⟫` of `ProbabilityTheory.IndepFun.integral_bilin`, which makes every
-cross term vanish. The sample mean is `TauCeti.finiteMean`, and the scalar statement is the
-case `E = ℝ`.
+The identity rests on Bienaymé's identity for random vectors: the squared norm of a sum of pairwise
+independent, centered, square-integrable random vectors has expectation equal to the sum of the
+expected squared norms. Only pairwise independence is used, through the factorization
+$`\int \langle X_i, X_j \rangle = \langle \int X_i, \int X_j \rangle` of
+{name}`ProbabilityTheory.IndepFun.integral_bilin`, which makes every cross term vanish. The sample
+mean is {name}`TauCeti.finiteMean`, and the scalar statement is the case $`E = \mathbb{R}`.
 
 For real variables, the sum of squared deviations from the sample mean then has expectation
-`(1 - r⁻¹) ∑ₖ ∫ (Xₖ - m)² dP`, by the König–Huygens identity `TauCeti.sum_sub_finiteMean_sq`.
-For a sample `z` of size `r` drawn independently from one law `ν`, that is under
-`Measure.pi fun _ ↦ ν`, the sample mean of `f (z i)` has expectation `∫ f dν` for integrable `f`
-and `r ≥ 1`, and variance `r⁻¹ Var_ν(f)` for square-integrable real `f`. For square-integrable
-real `f` and `r ≥ 1` the sum of the squared deviations from the sample mean has expectation
-`(r - 1) Var_ν(f)`, so for `r ≥ 2` the sample variance with divisor `r - 1` is unbiased for
-`Var_ν(f)`.
+$`(1 - r^{-1}) \sum_k \int (X_k - m)^2 \, dP`, by the König–Huygens identity
+{name}`TauCeti.sum_sub_finiteMean_sq`. For a sample $`z` of size $`r` drawn independently from one
+law $`\nu`, that is under the product measure
+{name}`MeasureTheory.Measure.pi` of copies of $`\nu`, the sample mean of $`f(z(i))` has expectation
+$`\int f \, d\nu` for integrable $`f` and $`r \ge 1`, and variance
+$`r^{-1} \operatorname{Var}_\nu(f)` for square-integrable real $`f`. For square-integrable real $`f`
+and $`r \ge 1` the sum of the squared deviations from the sample mean has expectation
+$`(r - 1) \operatorname{Var}_\nu(f)`, so for $`r \ge 2` the sample variance with divisor $`r - 1` is
+unbiased for $`\operatorname{Var}_\nu(f)`.
 
 ## Main statements
 
-* `TauCeti.integral_norm_sum_sq_of_pairwise_indepFun`: Bienaymé's identity for random vectors.
-* `TauCeti.integral_norm_finiteMean_sub_sq`: the mean-square error of a sample mean.
-* `TauCeti.integral_finiteMean_sub_sq`: the same identity for real random variables.
-* `TauCeti.integral_norm_finiteMean_sub_sq_of_forall_eq` and
-  `TauCeti.integral_norm_finiteMean_sub_sq_le_of_forall_le`: the mean-square error is `γ / r`
-  when every per-sample error equals `γ`, and at most `γ / r` when every one is at most `γ`.
-* `TauCeti.integral_sum_sub_finiteMean_sq`: the expected sum of squared deviations from the
+* {forward}`TauCeti.integral_norm_sum_sq_of_pairwise_indepFun`: Bienaymé's identity for random
+  vectors.
+* {forward}`TauCeti.integral_norm_finiteMean_sub_sq`: the mean-square error of a sample mean.
+* {forward}`TauCeti.integral_finiteMean_sub_sq`: the same identity for real random variables.
+* {forward}`TauCeti.integral_norm_finiteMean_sub_sq_of_forall_eq` and
+  {forward}`TauCeti.integral_norm_finiteMean_sub_sq_le_of_forall_le`: the mean-square error is
+  $`\gamma / r` when every per-sample error equals $`\gamma`, and at most $`\gamma / r` when every
+  one is at most $`\gamma`.
+* {forward}`TauCeti.integral_sum_sub_finiteMean_sq`: the expected sum of squared deviations from the
   sample mean.
-* `MeasureTheory.MemLp.finiteMean_pi`, `TauCeti.integral_finiteMean_pi` and
-  `TauCeti.variance_finiteMean_pi`: integrability, mean and variance of the sample mean of an
-  independent sample from one law.
-* `TauCeti.integral_sum_sub_finiteMean_sq_pi`: the expected sum of squared deviations of a
-  nonempty sample, `(r - 1) Var_ν(f)`; for `r ≥ 2` the sample variance is unbiased.
-* `TauCeti.integral_inv_mul_sum_comp` and `TauCeti.integral_inv_mul_sum_comp_le`: the average
-  `n⁻¹ ∑_{i<n} g (X i)` over samples `X i` of one law `q`, not necessarily independent, has mean
-  `(n⁻¹ n) ∫ g dq`, which is at most `∫ g dq` when `∫ g dq ≥ 0`.
+* {forward}`MeasureTheory.MemLp.finiteMean_pi`, {forward}`TauCeti.integral_finiteMean_pi` and
+  {forward}`TauCeti.variance_finiteMean_pi`: integrability, mean and variance of the sample mean of
+  an independent sample from one law.
+* {forward}`TauCeti.integral_sum_sub_finiteMean_sq_pi`: the expected sum of squared deviations of a
+  nonempty sample, $`(r - 1) \operatorname{Var}_\nu(f)`; for $`r \ge 2` the sample variance is
+  unbiased.
+* {forward}`TauCeti.integral_inv_mul_sum_comp` and {forward}`TauCeti.integral_inv_mul_sum_comp_le`:
+  the average $`n^{-1} \sum_{i<n} g(X(i))` over samples $`X(i)` of one law $`q`, not necessarily
+  independent, has mean $`(n^{-1} n) \int g \, dq`, which is at most $`\int g \, dq` when
+  $`\int g \, dq \ge 0`.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §1.3: the variance of sums of independent
+* R. Vershynin, _High-Dimensional Probability_ (2018), §1.3: the variance of sums of independent
   random variables.
 -/
 
@@ -79,7 +89,7 @@ variable [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Bienaymé's identity for random vectors.** If the random vectors `X i`, `i ∈ s`, in a real
+/-- *Bienaymé's identity for random vectors.* If the random vectors $`X(i)`, $`i \in s`, in a real
 Hilbert space are square-integrable, centered and pairwise independent, then the expected squared
 norm of their sum is the sum of their expected squared norms. -/
 theorem integral_norm_sum_sq_of_pairwise_indepFun [IsFiniteMeasure μ] {X : ι → Ω → E}
@@ -126,9 +136,10 @@ theorem integral_sq_sum_mul_of_pairwise_indepFun [Fintype ι] [IsFiniteMeasure �
 
 variable [Fintype ι] [Nonempty ι]
 
-/-- **The mean-square error of a sample mean.** If the random vectors `X i` in a real Hilbert space
-are square-integrable, pairwise independent and have a common mean `m`, then their sample mean
-`S` satisfies `∫ ‖S - m‖² = r⁻² ∑ᵢ ∫ ‖X i - m‖²`, where `r` is the number of samples. -/
+/-- *The mean-square error of a sample mean.* If the random vectors $`X(i)` in a real Hilbert space
+are square-integrable, pairwise independent and have a common mean {lean}`m`, then their sample mean
+$`S` satisfies $`\int \|S - m\|^2 = r^{-2} \sum_i \int \|X(i) - m\|^2`, where $`r` is the number of
+samples. -/
 theorem integral_norm_finiteMean_sub_sq [IsProbabilityMeasure μ] {X : ι → Ω → E} {m : E}
     (hX : ∀ i, MemLp (X i) 2 μ) (hmean : ∀ i, μ[X i] = m)
     (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[μ] X j) :
@@ -142,10 +153,11 @@ theorem integral_norm_finiteMean_sub_sq [IsProbabilityMeasure μ] {X : ι → Ω
     (fun i _ j _ hij ↦ (hindep hij).comp (measurable_sub_const m) (measurable_sub_const m))]
   simp [integral_sub ((hX i).integrable one_le_two) (integrable_const m), hmean i]
 
-/-- **The mean-square error of a sample mean of real random variables.** If the real random
-variables `Z i` are square-integrable, pairwise independent and have a common mean `c`, then their
-sample mean `S` satisfies `∫ (S - c)² = r⁻² ∑ᵢ ∫ (Z i - c)²`, where `r` is the number of
-samples. -/
+/-- *The mean-square error of a sample mean of real random variables.* If the real random variables
+$`Z(i)` are square-integrable, pairwise independent and have a common mean {lean}`c`, then their
+sample mean $`S` satisfies $`\int (S - c)^2 = r^{-2} \sum_i \int (Z(i) - c)^2`, where $`r` is the
+number of samples.
+-/
 theorem integral_finiteMean_sub_sq [IsProbabilityMeasure μ] {Z : ι → Ω → ℝ} {c : ℝ}
     (hZ : ∀ i, MemLp (Z i) 2 μ) (hmean : ∀ i, μ[Z i] = c)
     (hindep : Pairwise fun i j ↦ Z i ⟂ᵢ[μ] Z j) :
@@ -154,11 +166,11 @@ theorem integral_finiteMean_sub_sq [IsProbabilityMeasure μ] {Z : ι → Ω → 
   simpa only [Real.norm_eq_abs, sq_abs] using integral_norm_finiteMean_sub_sq hZ hmean hindep
 
 omit [Nonempty ι] in
-/-- **The expected sum of squared deviations from the sample mean.** If the real random variables
-`Z i` are square-integrable, pairwise independent and have a common mean `c`, then the sum of the
-squared deviations of the `Z i` from their sample mean has expectation
-`(1 - r⁻¹) ∑ᵢ ∫ (Z i - c)²`, where `r` is the number of samples. For no samples both sides
-are `0`. -/
+/-- *The expected sum of squared deviations from the sample mean.* If the real random variables
+$`Z(i)` are square-integrable, pairwise independent and have a common mean {lean}`c`, then the sum
+of the squared deviations of the $`Z(i)` from their sample mean has expectation
+$`(1 - r^{-1}) \sum_i \int (Z(i) - c)^2`, where $`r` is the number of samples. For no samples both
+sides are $`0`. -/
 theorem integral_sum_sub_finiteMean_sq [IsProbabilityMeasure μ] {Z : ι → Ω → ℝ} {c : ℝ}
     (hZ : ∀ i, MemLp (Z i) 2 μ) (hmean : ∀ i, μ[Z i] = c)
     (hindep : Pairwise fun i j ↦ Z i ⟂ᵢ[μ] Z j) :
@@ -180,9 +192,9 @@ theorem integral_sum_sub_finiteMean_sq [IsProbabilityMeasure μ] {Z : ι → Ω 
     integral_finiteMean_sub_sq hZ hmean hindep]
   field_simp
 
-/-- If, in addition to the hypotheses of `TauCeti.integral_norm_finiteMean_sub_sq`, every sample
-has the same mean-square error `γ`, then the sample mean has mean-square error `γ / r`, where `r`
-is the number of samples. -/
+/-- If, in addition to the hypotheses of {name}`TauCeti.integral_norm_finiteMean_sub_sq`, every
+sample has the same mean-square error {lean}`γ`, then the sample mean has mean-square error
+$`\gamma / r`, where $`r` is the number of samples. -/
 theorem integral_norm_finiteMean_sub_sq_of_forall_eq [IsProbabilityMeasure μ] {X : ι → Ω → E}
     {m : E} (hX : ∀ i, MemLp (X i) 2 μ) (hmean : ∀ i, μ[X i] = m)
     (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[μ] X j) {γ : ℝ}
@@ -193,9 +205,9 @@ theorem integral_norm_finiteMean_sub_sq_of_forall_eq [IsProbabilityMeasure μ] {
     card_univ, nsmul_eq_mul]
   field_simp
 
-/-- If, in addition to the hypotheses of `TauCeti.integral_norm_finiteMean_sub_sq`, every sample
-has mean-square error at most `γ`, then the sample mean has mean-square error at most `γ / r`,
-where `r` is the number of samples. -/
+/-- If, in addition to the hypotheses of {name}`TauCeti.integral_norm_finiteMean_sub_sq`, every
+sample has mean-square error at most {lean}`γ`, then the sample mean has mean-square error at most
+$`\gamma / r`, where $`r` is the number of samples. -/
 theorem integral_norm_finiteMean_sub_sq_le_of_forall_le [IsProbabilityMeasure μ]
     {X : ι → Ω → E} {m : E} (hX : ∀ i, MemLp (X i) 2 μ) (hmean : ∀ i, μ[X i] = m)
     (hindep : Pairwise fun i j ↦ X i ⟂ᵢ[μ] X j) {γ : ℝ}
@@ -217,8 +229,8 @@ variable {M : Type*} [MeasurableSpace M] {ν : Measure M} [IsProbabilityMeasure 
 
 omit [Nonempty ι] [InnerProductSpace ℝ E] [CompleteSpace E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- The sample mean of a function in `Lᵖ(ν)` over a sample drawn independently from `ν` is in
-`Lᵖ` of the product law. -/
+/-- The sample mean of a function in $`L^p(\nu)` over a sample drawn independently from {lean}`ν` is
+in $`L^p` of the product law. -/
 theorem _root_.MeasureTheory.MemLp.finiteMean_pi [NormedSpace ℝ E] {p : ℝ≥0∞} {f : M → E}
     (hf : MemLp f p ν) :
     MemLp (fun z : ι → M ↦ finiteMean ℝ (fun i ↦ f (z i))) p (Measure.pi fun _ : ι ↦ ν) := by
@@ -227,8 +239,8 @@ theorem _root_.MeasureTheory.MemLp.finiteMean_pi [NormedSpace ℝ E] {p : ℝ≥
     hf.comp_measurePreserving (measurePreserving_eval _ i)).const_smul (Fintype.card ι : ℝ)⁻¹
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] in
-/-- The sample mean of an integrable `f` over a nonempty sample drawn independently from `ν` has
-expectation `∫ f dν`. -/
+/-- The sample mean of an integrable {lean}`f` over a nonempty sample drawn independently from
+{lean}`ν` has expectation $`\int f \, d\nu`. -/
 theorem integral_finiteMean_pi [NormedSpace ℝ E] {f : M → E} (hf : Integrable f ν) :
     ∫ z, finiteMean ℝ (fun i ↦ f (z i)) ∂(Measure.pi fun _ : ι ↦ ν) = ∫ x, f x ∂ν := by
   have hr : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
@@ -240,8 +252,9 @@ theorem integral_finiteMean_pi [NormedSpace ℝ E] {f : M → E} (hf : Integrabl
     inv_mul_cancel₀ hr, one_smul]
 
 omit [Nonempty ι] in
-/-- The sample mean of a square-integrable real `f` over a sample of size `r` drawn independently
-from `ν` has variance `r⁻¹ Var_ν(f)`. For `r = 0` both sides are `0`. -/
+/-- The sample mean of a square-integrable real {lean}`f` over a sample of size $`r` drawn
+independently from {lean}`ν` has variance $`r^{-1} \operatorname{Var}_\nu(f)`. For $`r = 0` both
+sides are $`0`. -/
 theorem variance_finiteMean_pi {f : M → ℝ} (hf : MemLp f 2 ν) :
     variance (fun z ↦ finiteMean ℝ (fun i ↦ f (z i))) (Measure.pi fun _ : ι ↦ ν) =
       (Fintype.card ι : ℝ)⁻¹ * variance f ν := by
@@ -255,10 +268,11 @@ theorem variance_finiteMean_pi {f : M → ℝ} (hf : MemLp f 2 ν) :
   · simp [hr]
   · field_simp
 
-/-- **Unbiasedness of the sample variance.** For a square-integrable real `f` and a sample of
-size `r ≥ 1` drawn independently from `ν`, the sum of the squared deviations of the `f (z i)` from
-their sample mean has expectation `(r - 1) Var_ν(f)`. Hence for `r ≥ 2` the sample variance with
-divisor `r - 1` is unbiased for `Var_ν(f)`; for `r = 1` both sides are `0`. -/
+/-- *Unbiasedness of the sample variance.* For a square-integrable real {lean}`f` and a sample of
+size $`r \ge 1` drawn independently from {lean}`ν`, the sum of the squared deviations of the
+$`f(z(i))` from their sample mean has expectation $`(r - 1) \operatorname{Var}_\nu(f)`. Hence for
+$`r \ge 2` the sample variance with divisor $`r - 1` is unbiased for $`\operatorname{Var}_\nu(f)`;
+for $`r = 1` both sides are $`0`. -/
 theorem integral_sum_sub_finiteMean_sq_pi {f : M → ℝ} (hf : MemLp f 2 ν) :
     ∫ z, ∑ i, (f (z i) - finiteMean ℝ (fun i ↦ f (z i))) ^ 2 ∂(Measure.pi fun _ : ι ↦ ν) =
       ((Fintype.card ι : ℝ) - 1) * variance f ν := by
@@ -285,9 +299,9 @@ section HasLaw
 
 variable {α : Type*} [MeasurableSpace α] {q : Measure α} {P : Measure Ω}
 
-/-- The mean of the average `(1/n) ∑_{i<n} g(X i)` of an integrand `g` over `n` samples `X i` of
-law `q` is `(n⁻¹ n) ∫ g dq`: it is `∫ g dq` for `n ≠ 0` and `0` for `n = 0`. The samples need not
-be independent. -/
+/-- The mean of the average $`(1/n) \sum_{i<n} g(X i)` of an integrand {lean}`g` over {lean}`n`
+samples $`X(i)` of law {lean}`q` is $`(n^{-1} n) \int g \, dq`: it is $`\int g \, dq` for $`n \ne 0`
+and $`0` for $`n = 0`. The samples need not be independent. -/
 theorem integral_inv_mul_sum_comp {X : ℕ → Ω → α} (hX : ∀ i, HasLaw (X i) q P)
     {g : α → ℝ} (hg : Integrable g q) (n : ℕ) :
     ∫ ω, (n : ℝ)⁻¹ * ∑ i ∈ range n, g (X i ω) ∂P = (n : ℝ)⁻¹ * n * ∫ x, g x ∂q := by
@@ -296,8 +310,8 @@ theorem integral_inv_mul_sum_comp {X : ℕ → Ω → α} (hX : ∀ i, HasLaw (X
   rw [integral_const_mul, integral_finsetSum _ fun i _ ↦ (hX i).integrable_fun_comp hg]
   simp_rw [hi, sum_const, card_range, nsmul_eq_mul, mul_assoc]
 
-/-- If `∫ g dq ≥ 0`, the mean of the average `(1/n) ∑_{i<n} g(X i)` of `g` over `n` samples `X i`
-of law `q` is at most `∫ g dq`, including for `n = 0`. -/
+/-- If $`\int g \, dq \ge 0`, the mean of the average $`(1/n) \sum_{i<n} g(X i)` of {lean}`g` over
+{lean}`n` samples $`X(i)` of law {lean}`q` is at most $`\int g \, dq`, including for $`n = 0`. -/
 theorem integral_inv_mul_sum_comp_le {X : ℕ → Ω → α}
     (hX : ∀ i, HasLaw (X i) q P) {g : α → ℝ} (hg : Integrable g q) (hg0 : 0 ≤ ∫ x, g x ∂q)
     (n : ℕ) : ∫ ω, (n : ℝ)⁻¹ * ∑ i ∈ range n, g (X i ω) ∂P ≤ ∫ x, g x ∂q := by

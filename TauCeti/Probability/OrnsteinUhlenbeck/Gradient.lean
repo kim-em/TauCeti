@@ -12,41 +12,50 @@ import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Calculus.MeanValue.PolynomialGrowth
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Probability.Distributions.Gaussian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient commutes with the Ornstein–Uhlenbeck semigroup
 
-Let `f` be a differentiable function on `EuclideanSpace ℝ ι` whose derivative grows at most
-polynomially, `‖Df(x)‖ ≤ C (1 + ‖x‖) ^ m`. Then for every real time `t` the function `P_t f` is
-differentiable, and its derivative is the average of `Df` against the kernel, scaled by `e^(-t)`:
+Let $`f` be a differentiable function on {forward_lean}`EuclideanSpace ℝ ι` whose derivative grows
+at most polynomially, $`\|Df(x)\| \le C (1 + \|x\|)^m`. Then for every real time $`t` the function
+$`P_t f` is differentiable, and its derivative is the average of $`Df` against the kernel, scaled by
+$`e^{-t}`:
 
-  `D(P_t f)(x) = e^(-t) ∫ Df d(ouKernel t x)`,  `∇ (P_t f) x = e^(-t) ∫ ∇ f d(ouKernel t x)`.
+  $`D(P_t f)(x) = e^{-t} \int Df \, d(\operatorname{ouKernel}(t, x))`,
+  $`\nabla (P_t f)(x) = e^{-t} \int \nabla f \, d(\operatorname{ouKernel}(t, x))`.
 
-In coordinates, every directional derivative commutes with the semigroup up to the factor
-`e^(-t)`: `D(P_t f)(x) v = e^(-t) P_t (Df(·) v) x`. For `t ≥ 0` this is the identity
-`∇ P_t f = e^(-t) P_t ∇ f`, in which `e^(-t)` damps the gradient; it is the source of the gradient
-bounds behind the decay of variance and of entropy. For `t < 0` the factor `e^(-t)` exceeds `1`,
-and the identity is the chain rule for `x ↦ f (e^(-t) • x)`.
+In coordinates, every directional derivative commutes with the semigroup up to the factor $`e^{-t}`:
+$`D(P_t f)(x)(v) = e^{-t} P_t(Df(\cdot)(v))(x)`. For $`t \ge 0` this is the identity
+$`\nabla P_t f = e^{-t} P_t \nabla f`, in which $`e^{-t}` damps the gradient; it is the source of
+the gradient bounds behind the decay of variance and of entropy. For $`t < 0` the factor $`e^{-t}`
+exceeds $`1`, and the identity is the chain rule for $`x \mapsto f (e^{-t} \cdot x)`.
 
-The growth hypothesis makes `f`, `Df` and `∇ f` integrable against every kernel law
-`ouKernel t x`, so the integrals above are genuine averages.
+The growth hypothesis makes $`f`, $`Df` and $`\nabla f` integrable against every kernel law
+$`\operatorname{ouKernel}(t, x)`, so the integrals above are genuine averages.
 
 ## Main statements
 
-* `TauCeti.Probability.hasFDerivAt_integral_ouKernel`: for `g` differentiable with values in a
-  separable Banach space and `Dg` of polynomial growth, `x ↦ ∫ g d(ouKernel t x)` has derivative
-  `e^(-t) ∫ Dg d(ouKernel t x)`.
-* `TauCeti.Probability.hasFDerivAt_ouSemigroup`: `P_t f` has derivative
-  `e^(-t) ∫ Df d(ouKernel t x)` at every `x`.
-* `TauCeti.Probability.differentiable_ouSemigroup`: `P_t f` is differentiable.
-* `TauCeti.Probability.fderiv_ouSemigroup`: `D(P_t f)(x) = e^(-t) ∫ Df d(ouKernel t x)`.
-* `TauCeti.Probability.hasGradientAt_ouSemigroup`,
-  `TauCeti.Probability.gradient_ouSemigroup`: `∇ (P_t f) x = e^(-t) ∫ ∇ f d(ouKernel t x)`.
-* `TauCeti.Probability.fderiv_ouSemigroup_apply`: `D(P_t f)(x) v = e^(-t) P_t (Df(·) v) x`.
+* {forward}`TauCeti.Probability.hasFDerivAt_integral_ouKernel`: for $`g` differentiable with values
+  in a separable Banach space and $`Dg` of polynomial growth,
+  $`x \mapsto \int g \, d(\operatorname{ouKernel}(t, x))` has derivative
+  $`e^{-t} \int Dg \, d(\operatorname{ouKernel}(t, x))`.
+* {forward}`TauCeti.Probability.hasFDerivAt_ouSemigroup`: $`P_t f` has derivative
+  $`e^{-t} \int Df \, d(\operatorname{ouKernel}(t, x))` at every $`x`.
+* {forward}`TauCeti.Probability.differentiable_ouSemigroup`: $`P_t f` is differentiable.
+* {forward}`TauCeti.Probability.fderiv_ouSemigroup`:
+  $`D(P_t f)(x) = e^{-t} \int Df \, d(\operatorname{ouKernel}(t, x))`.
+* {forward}`TauCeti.Probability.hasGradientAt_ouSemigroup`,
+  {forward}`TauCeti.Probability.gradient_ouSemigroup`:
+  $`\nabla (P_t f)(x) = e^{-t} \int \nabla f \, d(\operatorname{ouKernel}(t, x))`.
+* {forward}`TauCeti.Probability.fderiv_ouSemigroup_apply`:
+  $`D(P_t f)(x)(v) = e^{-t} P_t(Df(\cdot)(v))(x)`.
 
 ## References
 
-* R. van Handel, *Probability in High Dimension*, APC 550 lecture notes, Princeton University
+* R. van Handel, _Probability in High Dimension_, APC 550 lecture notes, Princeton University
   (2016), proof of Theorem 2.25.
 -/
 
@@ -59,10 +68,11 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Differentiation under the Ornstein–Uhlenbeck kernel.** If `g` is differentiable, with values
-in a separable Banach space, and `‖Dg(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then for every real
-time `t` the function `x ↦ ∫ g d(ouKernel t x)` has derivative `e^(-t) ∫ Dg d(ouKernel t x)` at
-`x`. Allowing vector values lets this apply to `Df` as well as to `f`. -/
+/-- *Differentiation under the Ornstein–Uhlenbeck kernel.* If {lean}`g` is differentiable, with
+values in a separable Banach space, and $`\|Dg(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then
+for every real time {lean}`t` the function $`x \mapsto \int g \, d(\operatorname{ouKernel}(t, x))`
+has derivative $`e^{-t} \int Dg \, d(\operatorname{ouKernel}(t, x))` at {lean}`x`. Allowing vector
+values lets this apply to $`Df` as well as to $`f`. -/
 theorem hasFDerivAt_integral_ouKernel {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] [SecondCountableTopology F] {g : EuclideanSpace ℝ ι → F}
     (hg : Differentiable ℝ g) {C : ℝ} {m : ℕ} (hg' : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
@@ -109,9 +119,10 @@ theorem hasFDerivAt_integral_ouKernel {F : Type*} [NormedAddCommGroup F] [Normed
     funext fun y ↦ (integral_ouKernel_eq_integral_stdGaussian t g y).symm
   rwa [hfun, integral_smul, ← integral_ouKernel_eq_integral_stdGaussian] at h
 
-/-- **The derivative of the Ornstein–Uhlenbeck semigroup.** If `f` is differentiable and
-`‖Df(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then for every real time `t` the function `P_t f` has
-derivative `e^(-t) ∫ Df d(ouKernel t x)` at `x`. -/
+/-- *The derivative of the Ornstein–Uhlenbeck semigroup.* If {lean}`f` is differentiable and
+$`\|Df(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then for every real time {lean}`t` the
+function $`P_t f` has derivative $`e^{-t} \int Df \, d(\operatorname{ouKernel}(t, x))` at {lean}`x`.
+-/
 theorem hasFDerivAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C : ℝ} {m : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ m) (t : ℝ)
     (x : EuclideanSpace ℝ ι) :
@@ -119,25 +130,26 @@ theorem hasFDerivAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Differ
   rw [show ouSemigroup t f = fun x ↦ ∫ y, f y ∂ouKernel t x from funext (ouSemigroup_def t f)]
   exact hasFDerivAt_integral_ouKernel hf hf' t x
 
-/-- If `f` is differentiable with derivative of at most polynomial growth, then `P_t f` is
-differentiable for every real time `t`. -/
+/-- If {lean}`f` is differentiable with derivative of at most polynomial growth, then $`P_t f` is
+differentiable for every real time {lean}`t`. -/
 theorem differentiable_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C : ℝ} {m : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ m) (t : ℝ) :
     Differentiable ℝ (ouSemigroup t f) :=
   fun x ↦ (hasFDerivAt_ouSemigroup hf hf' t x).differentiableAt
 
-/-- **The derivative commutes with the Ornstein–Uhlenbeck semigroup.** If `f` is differentiable
-and `‖Df(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then for every real time `t`,
-`D(P_t f)(x) = e^(-t) ∫ Df d(ouKernel t x)` as continuous linear maps. -/
+/-- *The derivative commutes with the Ornstein–Uhlenbeck semigroup.* If {lean}`f` is differentiable
+and $`\|Df(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then for every real time {lean}`t`,
+$`D(P_t f)(x) = e^{-t} \int Df \, d(\operatorname{ouKernel}(t, x))` as continuous linear maps. -/
 theorem fderiv_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C : ℝ} {m : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ m) (t : ℝ)
     (x : EuclideanSpace ℝ ι) :
     fderiv ℝ (ouSemigroup t f) x = Real.exp (-t) • ∫ y, fderiv ℝ f y ∂ouKernel t x :=
   (hasFDerivAt_ouSemigroup hf hf' t x).fderiv
 
-/-- **The gradient of the Ornstein–Uhlenbeck semigroup.** If `f` is differentiable and
-`‖Df(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then for every real time `t` the function `P_t f` has
-gradient `e^(-t) ∫ ∇ f d(ouKernel t x)` at `x`. -/
+/-- *The gradient of the Ornstein–Uhlenbeck semigroup.* If {lean}`f` is differentiable and
+$`\|Df(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then for every real time {lean}`t` the
+function $`P_t f` has gradient $`e^{-t} \int \nabla f \, d(\operatorname{ouKernel}(t, x))` at
+{lean}`x`. -/
 theorem hasGradientAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C : ℝ} {m : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ m) (t : ℝ)
     (x : EuclideanSpace ℝ ι) :
@@ -154,18 +166,18 @@ theorem hasGradientAt_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Diff
   simp_rw [← hdual, toDual_gradient]
   exact hasFDerivAt_ouSemigroup hf hf' t x
 
-/-- **The gradient commutes with the Ornstein–Uhlenbeck semigroup.** If `f` is differentiable
-and `‖Df(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then for every real time `t`,
-`∇ (P_t f) x = e^(-t) ∫ ∇ f d(ouKernel t x)`. -/
+/-- *The gradient commutes with the Ornstein–Uhlenbeck semigroup.* If {lean}`f` is differentiable
+and $`\|Df(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then for every real time {lean}`t`,
+$`\nabla (P_t f)(x) = e^{-t} \int \nabla f \, d(\operatorname{ouKernel}(t, x))`. -/
 theorem gradient_ouSemigroup {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C : ℝ} {m : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ m) (t : ℝ)
     (x : EuclideanSpace ℝ ι) :
     ∇ (ouSemigroup t f) x = Real.exp (-t) • ∫ y, ∇ f y ∂ouKernel t x :=
   (hasGradientAt_ouSemigroup hf hf' t x).gradient
 
-/-- **Directional derivatives commute with the Ornstein–Uhlenbeck semigroup.** If `f` is
-differentiable and `‖Df(x)‖ ≤ C (1 + ‖x‖) ^ m` for every `x`, then for every real time `t` and
-every direction `v`, `D(P_t f)(x) v = e^(-t) P_t (Df(·) v) x`. -/
+/-- *Directional derivatives commute with the Ornstein–Uhlenbeck semigroup.* If {lean}`f` is
+differentiable and $`\|Df(x)\| \le C (1 + \|x\|)^m` for every {lean}`x`, then for every real time
+{lean}`t` and every direction {lean}`v`, $`D(P_t f)(x)(v) = e^{-t} P_t(Df(\cdot)(v))(x)`. -/
 theorem fderiv_ouSemigroup_apply {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f)
     {C : ℝ} {m : ℕ} (hf' : ∀ x, ‖fderiv ℝ f x‖ ≤ C * (1 + ‖x‖) ^ m) (t : ℝ)
     (x v : EuclideanSpace ℝ ι) :

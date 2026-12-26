@@ -10,19 +10,21 @@ public import TauCeti.Probability.Process.StoppedValue
 
 import TauCeti.Probability.MarkovChain.Returns
 
+set_option doc.verso true
+
 /-!
 # The last visit in an absorbing two-state chain
 
-Let `p` be the one-step probability of staying at `false`. From `false`, the probability
-that the last visit to `false` exceeds `n` is `p ^ (n + 1)`. For `p < 1` the last visit is
-finite almost surely, and the path from it starts at `false` and moves immediately and
-permanently to `true`.
+Let $`p` be the one-step probability of staying at {name}`false`. From {name}`false`, the
+probability that the last visit to {name}`false` exceeds $`n` is $`p^{n + 1}`. For $`p < 1` the last
+visit is finite almost surely, and the path from it starts at {name}`false` and moves immediately
+and permanently to {name}`true`.
 
 This gives a counterexample to extending the strong Markov property to arbitrary measurable
-times. The last visit cannot be detected from the history at that time. For `0 < p < 1`,
-the path from the last visit differs in law from a fresh chain started at `false`.
+times. The last visit cannot be detected from the history at that time. For $`0 < p < 1`,
+the path from the last visit differs in law from a fresh chain started at {name}`false`.
 
-See Vincent Tassion, *Applied Stochastic Processes* (2025), §2.3, Theorem 2.6, for the
+See Vincent Tassion, _Applied Stochastic Processes_ (2025), §2.3, Theorem 2.6, for the
 strong Markov property at stopping times.
 -/
 
@@ -33,16 +35,18 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The last index where a Boolean path is `false`, with value `⊤` for infinitely many such
-indices. The supremum is zero if there is no visit. -/
+/-- The last index where a Boolean path is {name}`false`, with value {lean}`(⊤ : WithTop ℕ)` for
+infinitely many such indices. The supremum is zero if there is no visit. -/
 noncomputable def lastVisitFalse (ω : ℕ → Bool) : WithTop ℕ :=
   ⨆ n : ℕ, if ω n = false then (n : WithTop ℕ) else 0
 
-/-- The last index at `false` is the supremum of the visit indices, with zero as the default. -/
+/-- The last index at {name}`false` is the supremum of the visit indices, with zero as the default.
+-/
 theorem lastVisitFalse_def (ω : ℕ → Bool) :
     lastVisitFalse ω = ⨆ n : ℕ, if ω n = false then (n : WithTop ℕ) else 0 := (rfl)
 
-/-- The last visit is at most `n` exactly when the path is `true` at every later time. -/
+/-- The last visit is at most {lean}`n` exactly when the path is {name}`true` at every later time.
+-/
 theorem lastVisitFalse_le_iff (ω : ℕ → Bool) (n : ℕ) :
     lastVisitFalse ω ≤ (n : WithTop ℕ) ↔ ∀ k > n, ω k = true := by
   rw [lastVisitFalse_def, iSup_le_iff]
@@ -60,14 +64,15 @@ theorem lastVisitFalse_le_iff (ω : ℕ → Bool) (n : ℕ) :
       exact (WithTop.coe_le_coe.mpr hle : (k : WithTop ℕ) ≤ (n : WithTop ℕ))
     · simp [hω]
 
-/-- The last visit is zero exactly when the path is `true` at all positive times, including
-the case where there is no visit to `false`. -/
+/-- The last visit is zero exactly when the path is {name}`true` at all positive times, including
+the case where there is no visit to {name}`false`. -/
 @[simp] theorem lastVisitFalse_eq_zero_iff (ω : ℕ → Bool) :
     lastVisitFalse ω = 0 ↔ ∀ k > 0, ω k = true := by
   simpa only [Nat.cast_zero, nonpos_iff_eq_zero] using lastVisitFalse_le_iff ω 0
 
-/-- The last visit is `n` exactly when the path is `false` at `n` and `true` at every later
-time. At `n = 0`, a visit must exist to distinguish a visit at zero from the default value. -/
+/-- The last visit is {lean}`n` exactly when the path is {name}`false` at {lean}`n` and {name}`true`
+at every later time. At $`n = 0`, a visit must exist to distinguish a visit at zero from the default
+value. -/
 theorem lastVisitFalse_eq_coe_iff {ω : ℕ → Bool} (n : ℕ) (hvisit : n = 0 → ∃ k, ω k = false) :
     lastVisitFalse ω = (n : WithTop ℕ) ↔ ω n = false ∧ ∀ k > n, ω k = true := by
   rw [le_antisymm_iff, lastVisitFalse_le_iff]
@@ -92,13 +97,14 @@ theorem lastVisitFalse_eq_coe_iff {ω : ℕ → Bool} (n : ℕ) (hvisit : n = 0 
     rw [lastVisitFalse_def]
     simpa [hn] using (le_iSup (fun k : ℕ => if ω k = false then (k : WithTop ℕ) else 0) n)
 
-/-- A successor is the last visit exactly when the path is `false` there and `true`
+/-- A successor is the last visit exactly when the path is {name}`false` there and {name}`true`
 at every later time. -/
 theorem lastVisitFalse_eq_coe_succ_iff (ω : ℕ → Bool) (n : ℕ) :
     lastVisitFalse ω = (↑(n + 1) : WithTop ℕ) ↔ ω (n + 1) = false ∧ ∀ k > n + 1, ω k = true :=
   lastVisitFalse_eq_coe_iff (n + 1) fun h => (Nat.succ_ne_zero n h).elim
 
-/-- The last-visit time is infinite exactly when there are arbitrarily late visits to `false`. -/
+/-- The last-visit time is infinite exactly when there are arbitrarily late visits to {name}`false`.
+-/
 @[simp] theorem lastVisitFalse_eq_top_iff (ω : ℕ → Bool) :
     lastVisitFalse ω = ⊤ ↔ ∀ n : ℕ, ∃ k > n, ω k = false := by
   rw [lastVisitFalse_def, iSup_eq_top, WithTop.forall]
@@ -106,8 +112,8 @@ theorem lastVisitFalse_eq_coe_succ_iff (ω : ℕ → Bool) (n : ℕ) :
   exact forall_congr' fun n => exists_congr fun k => by
     by_cases hk : ω k = false <;> simp [hk]
 
-/-- On nondecreasing paths, the last visit is at most `n` exactly when the next state is
-`true`. -/
+/-- On nondecreasing paths, the last visit is at most {lean}`n` exactly when the next state is
+{name}`true`. -/
 theorem lastVisitFalse_le_iff_of_monotone {ω : ℕ → Bool} (hω : Monotone ω) (n : ℕ) :
     lastVisitFalse ω ≤ (n : WithTop ℕ) ↔ ω (n + 1) = true := by
   rw [lastVisitFalse_le_iff]
@@ -125,8 +131,8 @@ theorem measurable_lastVisitFalse : Measurable lastVisitFalse := by
   exact Measurable.ite (measurableSet_eq_fun (measurable_pi_apply n) measurable_const)
     measurable_const measurable_const
 
-/-- The last visit to `false` is not a stopping time for the canonical path filtration.
-Paths first entering `true` at times one and two have the same time-zero history. -/
+/-- The last visit to {name}`false` is not a stopping time for the canonical path filtration.
+Paths first entering {name}`true` at times one and two have the same time-zero history. -/
 theorem not_isStoppingTime_lastVisitFalse :
     ¬ IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => Bool)) lastVisitFalse := by
   intro h
@@ -153,8 +159,8 @@ theorem not_isStoppingTime_lastVisitFalse :
 
 variable (p : unitInterval)
 
-/-- The mass of paths whose last visit to `false` exceeds `n` is the initial mass at `false`
-times `p ^ (n + 1)`. -/
+/-- The mass of paths whose last visit to {name}`false` exceeds {lean}`n` is the initial mass at
+{name}`false` times $`p^{n + 1}`. -/
 theorem measure_lt_lastVisitFalse_absorbingChain (ν : Measure Bool) (n : ℕ) :
     markovChainLaw ν (absorbingChain p) {ω | (n : WithTop ℕ) < lastVisitFalse ω} =
       ν {false} * (unitInterval.toNNReal p : ℝ≥0∞) ^ (n + 1) := by
@@ -165,7 +171,8 @@ theorem measure_lt_lastVisitFalse_absorbingChain (ν : Measure Bool) (n : ℕ) :
       simp [lt_iff_not_ge, lastVisitFalse_le_iff_of_monotone hω]
     _ = _ := absorbingChain_measure_setOf_apply_eq_false p ν (n + 1)
 
-/-- For `p < 1` the last visit to `false` is finite almost surely under every initial measure. -/
+/-- For $`p < 1` the last visit to {name}`false` is finite almost surely under every initial
+measure. -/
 theorem ae_lastVisitFalse_ne_top_absorbingChain (ν : Measure Bool) (hp : p < 1) :
     ∀ᵐ ω ∂markovChainLaw ν (absorbingChain p), lastVisitFalse ω ≠ ⊤ := by
   have hfinite := Measure.ae_finite_setOf_eq_markovChainLaw ν (absorbingChain p)
@@ -178,8 +185,8 @@ theorem ae_lastVisitFalse_ne_top_absorbingChain (ν : Measure Bool) (hp : p < 1)
   obtain ⟨k, hnk, hk⟩ := (lastVisitFalse_eq_top_iff ω).mp htop n
   exact ⟨k, hk, hnk⟩
 
-/-- For `p < 1`, the path from the last visit in the chain started at `false` has Dirac law
-at the path that moves from `false` to `true` at its first step and stays there. -/
+/-- For $`p < 1`, the path from the last visit in the chain started at {name}`false` has Dirac law
+at the path that moves from {name}`false` to {name}`true` at its first step and stays there. -/
 theorem hasLaw_stoppedValue_processShift_lastVisitFalse_dirac (hp : p < 1) :
     HasLaw (stoppedValue (processShift (fun n (ω : ℕ → Bool) => ω n)) lastVisitFalse)
       (Measure.dirac (fun k : ℕ => decide (0 < k)))
@@ -198,8 +205,8 @@ theorem hasLaw_stoppedValue_processShift_lastVisitFalse_dirac (hp : p < 1) :
   | zero => simpa using hfalse
   | succ k => simpa using hlater (n + (k + 1)) (by omega)
 
-/-- For `0 < p < 1`, the path from the last visit differs in law from a fresh chain started
-at `false`, the almost-sure stopped state. -/
+/-- For $`0 < p < 1`, the path from the last visit differs in law from a fresh chain started
+at {name}`false`, the almost-sure stopped state. -/
 theorem not_hasLaw_stoppedValue_processShift_lastVisitFalse_markovChainLaw
     (hpos : 0 < p) (hp : p < 1) :
     ¬ HasLaw (stoppedValue (processShift (fun n (ω : ℕ → Bool) => ω n)) lastVisitFalse)

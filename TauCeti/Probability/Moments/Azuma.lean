@@ -11,39 +11,42 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Chord
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.Tail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Azuma-Hoeffding inequality
 
-This file proves the Azuma-Hoeffding tail bound for a finite sum of bounded martingale
-differences, on an arbitrary probability space. A conditional form of Hoeffding's lemma bounds the
-conditional exponential moment of each bounded, conditionally centered increment, using a chord
-bound and the two-point law rather than regular conditional distributions. Induction on the
-partial sums then shows that the sum is sub-Gaussian, and the Chernoff bound gives the tail.
-Only `hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero`, whose conclusion is Mathlib's kernel
-predicate, needs a standard Borel space.
+This file proves the Azuma-Hoeffding tail bound for a finite sum of bounded martingale differences,
+on an arbitrary probability space. A conditional form of Hoeffding's lemma bounds the conditional
+exponential moment of each bounded, conditionally centered increment, using a chord bound and the
+two-point law rather than regular conditional distributions. Induction on the partial sums then
+shows that the sum is sub-Gaussian, and the Chernoff bound gives the tail. Only
+{forward (full := TauCeti.Probability.hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero)}`hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero`,
+whose conclusion is Mathlib's kernel predicate, needs a standard Borel space.
 
 ## Main results
 
-* `MeasureTheory.Measure.integral_exp_mul_sub_integral_le_of_abs_sub_le` — Hoeffding's lemma in
-  oscillation form: a real function of oscillation at most `C` on a probability space has centered
-  exponential moment at most `exp ((C / 2) ^ 2 * t ^ 2 / 2)`;
-* `TauCeti.Probability.hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero` — conditional
+* {forward}`MeasureTheory.Measure.integral_exp_mul_sub_integral_le_of_abs_sub_le` — Hoeffding's
+  lemma in oscillation form: a real function of oscillation at most $`C` on a probability space has
+  centered exponential moment at most $`\exp ((C / 2)^2 \cdot t^2 / 2)`;
+* {forward}`TauCeti.Probability.hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero` — conditional
   Hoeffding's lemma for an arbitrary interval;
-* `TauCeti.Probability.measureReal_sum_range_ge_le_of_mem_Icc_martingale_differences` — the
+* {forward}`TauCeti.Probability.measureReal_sum_range_ge_le_of_mem_Icc_martingale_differences` — the
   one-sided Azuma-Hoeffding inequality with interval bounds;
-* `TauCeti.Probability.measureReal_sum_range_ge_le_of_bounded_martingale_differences` — the
-  one-sided Azuma-Hoeffding inequality for increments with `|Y i| ≤ b i`;
-* `TauCeti.Probability.measureReal_abs_sum_range_ge_le_of_mem_Icc_martingale_differences` — its
-  two-sided interval-bounded form;
-* `TauCeti.Probability.measureReal_abs_sum_range_ge_le_of_bounded_martingale_differences` — the
-  two-sided bounded-increment form.
+* {forward}`TauCeti.Probability.measureReal_sum_range_ge_le_of_bounded_martingale_differences` — the
+  one-sided Azuma-Hoeffding inequality for increments with $`|Y i| \le b i`;
+* {forward}`TauCeti.Probability.measureReal_abs_sum_range_ge_le_of_mem_Icc_martingale_differences` —
+  its two-sided interval-bounded form;
+* {forward}`TauCeti.Probability.measureReal_abs_sum_range_ge_le_of_bounded_martingale_differences` —
+  the two-sided bounded-increment form.
 
 ## References
 
-* K. Azuma, *Weighted sums of certain dependent random variables*, Tohoku Mathematical Journal 19
+* K. Azuma, _Weighted sums of certain dependent random variables_, Tohoku Mathematical Journal 19
   (1967), 357-367.
-* C. McDiarmid, *On the method of bounded differences*, in *Surveys in Combinatorics*, 1989,
+* C. McDiarmid, _On the method of bounded differences_, in _Surveys in Combinatorics_, 1989,
   London Math. Soc. Lecture Note Ser. 141, Cambridge Univ. Press (1989), 148-188.
 -/
 
@@ -59,9 +62,9 @@ open MeasureTheory
 
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- **Hoeffding's lemma, oscillation form.** If an almost everywhere measurable real function on a
-probability space has oscillation at most `C`, then its centered exponential moment is at most
-`exp ((C / 2) ^ 2 * t ^ 2 / 2)`. -/
+/-- *Hoeffding's lemma, oscillation form.* If an almost everywhere measurable real function on a
+probability space has oscillation at most {lean}`C`, then its centered exponential moment is at most
+{lean}`exp ((C / 2) ^ 2 * t ^ 2 / 2)`. -/
 theorem _root_.MeasureTheory.Measure.integral_exp_mul_sub_integral_le_of_abs_sub_le
     {β : Type*} [MeasurableSpace β] (ν : Measure β) [IsProbabilityMeasure ν] {X : β → ℝ}
     (hX : AEMeasurable X ν) {C : ℝ} (hosc : ∀ a a', |X a - X a'| ≤ C) (t : ℝ) :
@@ -94,8 +97,8 @@ theorem _root_.MeasureTheory.Measure.integral_exp_mul_sub_integral_le_of_abs_sub
   rw [ProbabilityTheory.mgf, hexp] at hml
   exact hml
 
-/-- A conditionally centered random variable whose values lie in `[a, b]` is conditionally
-sub-Gaussian with parameter `((‖b - a‖₊ / 2) ^ 2)`. -/
+/-- A conditionally centered random variable whose values lie in $`[a, b]` is conditionally
+sub-Gaussian with parameter {lean}`((‖b - a‖₊ / 2) ^ 2)`. -/
 theorem hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero [StandardBorelSpace Ω]
     [IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (hm : m ≤ mΩ) {X : Ω → ℝ} {a b : ℝ}
     (hX : Measurable[mΩ] X) (hbound : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc a b)
@@ -131,9 +134,9 @@ theorem hasCondSubgaussianMGF_of_mem_Icc_of_condExp_eq_zero [StandardBorelSpace 
       hX.aemeasurable hω hzero
     exact hsub.mgf_le q
 
-/-- The chord value `(b e^{ta} - a e^{tb}) / (b - a)` is at most `exp (((b - a) / 2) ^ 2 t ^ 2 / 2)`
-for `a < b` with `a ≤ 0 ≤ b`, by Hoeffding's lemma applied to the mean-zero two-point law on
-`{a, b}`. -/
+/-- The chord value $`(b e^{ta} - a e^{tb}) / (b - a)` is at most $`\exp (((b - a) / 2)^2 t^2 / 2)`
+for $`a < b` with $`a \le 0 \le b`, by Hoeffding's lemma applied to the mean-zero two-point law on
+{lean}`({a, b} : Set ℝ)`. -/
 private theorem chord_exp_mul_le_exp_of_nonpos_of_nonneg {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b)
     (hab : a < b) (t : ℝ) :
     (b * exp (t * a) - a * exp (t * b)) / (b - a) ≤ exp ((‖b - a‖₊ / 2) ^ 2 * t ^ 2 / 2) := by
@@ -159,9 +162,9 @@ private theorem chord_exp_mul_le_exp_of_nonpos_of_nonneg {a b : ℝ} (ha : a ≤
   · field_simp; ring_nf
   · push_cast; rfl
 
-/-- The chord value `(b e^{ta} - a e^{tb}) / (b - a)` is at most `exp (((b - a) / 2) ^ 2 t ^ 2 / 2)`
-for `a < b`: for `a ≤ 0 ≤ b` by Hoeffding's lemma, and when `0` lies outside `[a, b]` already by
-`1` (`Real.chord_exp_mul_le_one`). -/
+/-- The chord value $`(b e^{ta} - a e^{tb}) / (b - a)` is at most $`\exp (((b - a) / 2)^2 t^2 / 2)`
+for $`a < b`: for $`a \le 0 \le b` by Hoeffding's lemma, and when $`0` lies outside $`[a, b]`
+already by $`1` ({name}`Real.chord_exp_mul_le_one`). -/
 private theorem chord_exp_mul_le_exp_of_lt {a b : ℝ} (hab : a < b) (t : ℝ) :
     (b * exp (t * a) - a * exp (t * b)) / (b - a) ≤ exp ((‖b - a‖₊ / 2) ^ 2 * t ^ 2 / 2) := by
   by_cases h : a ≤ 0 ∧ 0 ≤ b
@@ -173,10 +176,11 @@ private theorem chord_exp_mul_le_exp_of_lt {a b : ℝ} (hab : a < b) (t : ℝ) :
     · have hb := not_le.1 hb
       exact mul_nonneg_of_nonpos_of_nonpos (hab.le.trans hb.le) hb.le
 
-/-- The chord value `(b e^{ta} - a e^{tb}) / (b - a)` is at most `exp (((b - a) / 2) ^ 2 t ^ 2 / 2)`
-for all real `a`, `b` and `t`: for `a ≤ 0 ≤ b` by Hoeffding's lemma applied to the mean-zero
-two-point law on `{a, b}`, and when `0` lies outside the interval between them already by `1` and
-convexity of `exp`. For `a = b` the left side is `0 / 0 = 0`. -/
+/-- The chord value $`(b e^{ta} - a e^{tb}) / (b - a)` is at most $`\exp (((b - a) / 2)^2 t^2 / 2)`
+for all real {lean}`a`, {lean}`b` and {lean}`t`: for $`a \le 0 \le b` by Hoeffding's lemma applied
+to the mean-zero two-point law on {lean}`({a, b} : Set ℝ)`, and when $`0` lies outside the interval
+between them already by $`1` and convexity of {name}`exp`. For $`a = b` the left side is
+$`0 / 0 = 0`. -/
 theorem _root_.Real.chord_exp_mul_le_exp (a b t : ℝ) :
     (b * exp (t * a) - a * exp (t * b)) / (b - a) ≤ exp ((‖b - a‖₊ / 2) ^ 2 * t ^ 2 / 2) := by
   wlog hle : a ≤ b generalizing a b
@@ -188,7 +192,7 @@ theorem _root_.Real.chord_exp_mul_le_exp (a b t : ℝ) :
   · exact chord_exp_mul_le_exp_of_lt hab t
 
 /-- Conditional Hoeffding's lemma without regular conditional distributions: the conditional
-exponential moment of a conditionally centered random variable with values in `[a, b]`. -/
+exponential moment of a conditionally centered random variable with values in $`[a, b]`. -/
 theorem condExp_exp_mul_le [IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
     {X : Ω → ℝ} {a b : ℝ} (hX : AEMeasurable X μ) (hbound : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc a b)
     (hmean : μ[X | m] =ᵐ[μ] 0) (t : ℝ) :
@@ -225,7 +229,7 @@ theorem condExp_exp_mul_le [IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (h
     simp
 
 /-- A conditionally centered bounded increment adds its Hoeffding variance proxy to a
-sub-Gaussian `m`-measurable random variable. -/
+sub-Gaussian {lean}`m`-measurable random variable. -/
 theorem hasSubgaussianMGF_add_of_condExp_eq_zero [IsProbabilityMeasure μ] {m : MeasurableSpace Ω}
     (hm : m ≤ mΩ) {S X : Ω → ℝ} {c : ℝ≥0} {a b : ℝ} (hS : HasSubgaussianMGF S c μ)
     (hSm : AEStronglyMeasurable[m] S μ) (hX : AEMeasurable X μ)
@@ -285,14 +289,15 @@ theorem hasSubgaussianMGF_sum_range_of_mem_Icc [IsProbabilityMeasure μ] {ℱ : 
         ((h_adapted (n + 1)).mono (ℱ.le (n + 1))).measurable.aemeasurable (hbound (n + 1) (by lia))
         (hmean n (by lia))
 
-/-- **Azuma-Hoeffding inequality for interval-bounded martingale differences.** Let `Y i` be a
-strongly adapted sequence with conditionally centered increments in `[a i, b i]` almost surely.
+/-- *Azuma-Hoeffding inequality for interval-bounded martingale differences.* Let $`Y_i` be a
+strongly adapted sequence with conditionally centered increments in $`[a(i), b(i)]` almost surely.
 Then the upper tail is bounded using Hoeffding's variance proxy
-`∑ i < n, ((‖b i - a i‖₊ / 2) ^ 2)`.
+{lean}`∑ i < n, ((‖b i - a i‖₊ / 2) ^ 2)`.
 
-The hypothesis `StandardBorelSpace Ω` is not needed for the classical inequality; it is inherited
-from Mathlib's `HasCondSubgaussianMGF`, which is defined through the conditional expectation kernel
-`condExpKernel`, and from `measure_sum_ge_le_of_hasCondSubgaussianMGF`. -/
+The hypothesis {lean}`StandardBorelSpace Ω` is not needed for the classical inequality; it is
+inherited from Mathlib's {name}`HasCondSubgaussianMGF`, which is defined through the conditional
+expectation kernel {name}`condExpKernel`, and from
+{name}`measure_sum_ge_le_of_hasCondSubgaussianMGF`. -/
 theorem measureReal_sum_range_ge_le_of_mem_Icc_martingale_differences
     [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ}
     {Y : ℕ → Ω → ℝ} {a b : ℕ → ℝ}
@@ -307,10 +312,10 @@ theorem measureReal_sum_range_ge_le_of_mem_Icc_martingale_differences
   simpa using (hasSubgaussianMGF_sum_range_of_mem_Icc h_adapted n hbound hmean0 hmean).measure_ge_le
     hε
 
-/-- **Azuma-Hoeffding inequality.** Let `Y i` be a strongly adapted sequence of martingale
-differences with `|Y i| ≤ b i` almost surely, mean zero at time zero, and conditional mean zero at
-each later step. Then the upper tail of the sum of its first `n` terms is bounded by
-`exp (-ε ^ 2 / (2 * ∑ i < n, b i ^ 2))`. -/
+/-- *Azuma-Hoeffding inequality.* Let $`Y_i` be a strongly adapted sequence of martingale
+differences with $`|Y i| \le b i` almost surely, mean zero at time zero, and conditional mean zero
+at each later step. Then the upper tail of the sum of its first {lean}`n` terms is bounded by
+{lean}`exp (-ε ^ 2 / (2 * ∑ i < n, b i ^ 2))`. -/
 theorem measureReal_sum_range_ge_le_of_bounded_martingale_differences
     [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ}
     {Y : ℕ → Ω → ℝ} {b : ℕ → ℝ≥0}
@@ -336,8 +341,8 @@ theorem measureReal_sum_range_ge_le_of_bounded_martingale_differences
   simp_rw [hterm] at hbound'
   exact hbound'
 
-/-- **Two-sided Azuma-Hoeffding inequality for interval-bounded martingale differences.** Under
-the assumptions of the one-sided interval theorem, the absolute value of the sum exceeds `ε` with
+/-- *Two-sided Azuma-Hoeffding inequality for interval-bounded martingale differences.* Under the
+assumptions of the one-sided interval theorem, the absolute value of the sum exceeds {lean}`ε` with
 probability at most twice its one-sided bound. -/
 theorem measureReal_abs_sum_range_ge_le_of_mem_Icc_martingale_differences
     [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ}
@@ -384,9 +389,9 @@ theorem measureReal_abs_sum_range_ge_le_of_mem_Icc_martingale_differences
         TauCeti.measureReal_le_abs_le_add
     _ ≤ _ := (add_le_add hupper hlower').trans (le_of_eq (by ring))
 
-/-- **Two-sided Azuma-Hoeffding inequality.** Under the assumptions of
-`measureReal_sum_range_ge_le_of_bounded_martingale_differences`, the absolute value of the sum
-exceeds `ε` with probability at most twice the one-sided bound. -/
+/-- *Two-sided Azuma-Hoeffding inequality.* Under the assumptions of
+{name}`measureReal_sum_range_ge_le_of_bounded_martingale_differences`, the absolute value of the sum
+exceeds {lean}`ε` with probability at most twice the one-sided bound. -/
 theorem measureReal_abs_sum_range_ge_le_of_bounded_martingale_differences
     [IsProbabilityMeasure μ] {ℱ : Filtration ℕ mΩ}
     {Y : ℕ → Ω → ℝ} {b : ℕ → ℝ≥0}

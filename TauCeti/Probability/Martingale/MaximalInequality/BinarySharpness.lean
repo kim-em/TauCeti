@@ -11,34 +11,39 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.MeasureTheory.Constructions.UnitInterval.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doob's constant is sharp on the dyadic filtration of the unit interval
 
-Doob's maximal inequality (`MeasureTheory.Martingale.eLpNorm_biSup_eNorm_le`) bounds the `Lᵖ`
-norm of the running maximum of a martingale by `p / (p - 1)` times the `Lᵖ` norm of its terminal
-value, for `1 < p < ∞`. This file shows that no smaller constant works, even on the single
-filtration of the full binary generations `TauCeti.unitInterval.dyadicFiltration (2 ^ j)` of
-`[0, 1]` (the cells of length `2 ^ (-j)`).
+Doob's maximal inequality
+({name (scope := "TauCeti.Probability.Martingale.MaximalInequality.Lp")}`MeasureTheory.Martingale.eLpNorm_biSup_eNorm_le`)
+bounds the $`L^p` norm of the running maximum of a martingale by $`p / (p - 1)` times the $`L^p`
+norm of its terminal value, for $`1 < p < \infty`. This file shows that no smaller constant works,
+even on the single filtration of the full binary generations
+{forward_lean}`TauCeti.unitInterval.dyadicFiltration (2 ^ j)` of $`[0, 1]` (the cells of length
+$`2^{-j}`).
 
-`TauCeti.unitInterval.exists_binary_doob_counterexample`: for `1 < p` and `C < p / (p - 1)` there
-are a horizon `N` and a real martingale `g` for the dyadic filtration, with terminal value
-`g (2 ^ N)` in `Lᵖ`, such that `C ‖g (2 ^ N)‖ₚ` is strictly smaller than the `Lᵖ` norm of
-`⨆ j ≤ N, ‖g (2 ^ j)‖`.
+{forward}`TauCeti.unitInterval.exists_binary_doob_counterexample`: for $`1 < p` and
+$`C < p / (p - 1)` there are a horizon $`N` and a real martingale $`g` for the dyadic filtration,
+with terminal value $`g (2^N)` in $`L^p`, such that $`C \|g(2^N)\|_p` is strictly smaller than the
+$`L^p` norm of $`\sup_{j \le N} \|g(2^j)\|`.
 
 ## Construction
 
-Group the binary digits of a point into blocks of `m`, the base `M = 2 ^ m` digits of the point. On
-`K` such digits let `T` be the number of leading digits before the first digit `M - 1`, so that `T`
-is a truncated geometric variable: `T ≥ t` with probability `r ^ t`, `r = 1 - 1 / M`. Put
-`ρ = r ^ (-1 / p)` and take the terminal value `ρ ^ T`, except `λ ρ ^ K` on `{T = K}`, where
-`λ = (1 - r) / (1 - r ρ)`. Since the digits are independent, the conditional expectation at the
-`m T`-th binary generation is `λ ρ ^ T`, while `r ^ t ρ ^ (t p) = 1` makes the `p`-th moments of the
-terminal value and of `λ ρ ^ T` equal to `K (1 - r) + λ ^ p` and `λ ^ p (K (1 - r) + 1)`. As
-`K → ∞` their ratio tends to `λ ^ p`, and Bernoulli's inequality gives
-`λ ≥ (1 - 1 / M) p / (p - 1)`, which exceeds `C` once `M` is large. This is a discrete version of
-the extremal functions `t ^ (-1 / p)` of Hardy's inequality, which also govern the sharpness of
-Doob's inequality.
+Group the binary digits of a point into blocks of $`m`, the base $`M = 2^m` digits of the point. On
+$`K` such digits let $`T` be the number of leading digits before the first digit $`M - 1`, so that
+$`T` is a truncated geometric variable: $`T \ge t` with probability $`r^t`, $`r = 1 - 1 / M`. Put
+$`\rho = r^{-1 / p}` and take the terminal value $`\rho^T`, except $`\lambda \rho^K` on
+$`\{T = K\}`, where $`\lambda = (1 - r) / (1 - r \rho)`. Since the digits are independent, the
+conditional expectation at the $`m T`-th binary generation is $`\lambda \rho^T`, while
+$`r^t \rho^{t p} = 1` makes the $`p`-th moments of the terminal value and of $`\lambda \rho^T` equal
+to $`K (1 - r) + \lambda^p` and $`\lambda^p (K (1 - r) + 1)`. As $`K \to \infty` their ratio tends
+to $`\lambda^p`, and Bernoulli's inequality gives $`\lambda \ge (1 - 1 / M) p / (p - 1)`, which
+exceeds $`C` once $`M` is large. This is a discrete version of the extremal functions $`t^{-1 / p}`
+of Hardy's inequality, which also govern the sharpness of Doob's inequality.
 
 ## References
 
@@ -59,8 +64,8 @@ namespace TauCeti.unitInterval
 
 /-! ### Leading digits below the top digit -/
 
-/-- For a base `M` and an index `n < M ^ d` written with `d` base-`M` digits, the number of leading
-digits before the first digit equal to `M - 1`, or `d` when there is none. -/
+/-- For a base {lean}`M` and an index $`n < M^d` written with $`d` base-{lean}`M` digits, the number
+of leading digits before the first digit equal to $`M - 1`, or $`d` when there is none. -/
 private def leadLength (M : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 0
   | d + 1, n => if n / M ^ d = M - 1 then 0 else leadLength M d (n % M ^ d) + 1
@@ -73,7 +78,7 @@ private theorem leadLength_le (M : ℕ) : ∀ d n, leadLength M d n ≤ d
     · exact Nat.zero_le _
     · exact Nat.succ_le_succ (leadLength_le M d _)
 
-/-- Reading off the top digit `q` of a `d + 1`-digit index. -/
+/-- Reading off the top digit {lean}`q` of a $`d + 1`-digit index. -/
 private theorem leadLength_succ_mul_add {M : ℕ} (d q : ℕ) {s : ℕ}
     (hs : s < M ^ d) :
     leadLength M (d + 1) (q * M ^ d + s) =
@@ -81,8 +86,8 @@ private theorem leadLength_succ_mul_add {M : ℕ} (d q : ℕ) {s : ℕ}
   rw [leadLength, Nat.mul_add_mod_of_lt hs, Nat.add_comm,
     Nat.add_mul_div_right _ _ (Nat.zero_lt_of_lt hs), Nat.div_eq_of_lt hs, Nat.zero_add]
 
-/-- The leading digits of an index with prefix `i` and suffix `j`: they continue into the suffix
-exactly when no digit of the prefix is `M - 1`. -/
+/-- The leading digits of an index with prefix {lean}`i` and suffix {lean}`j`: they continue into
+the suffix exactly when no digit of the prefix is $`M - 1`. -/
 private theorem leadLength_mul_add {M : ℕ} (hM : 0 < M) (b : ℕ) {j : ℕ} (hj : j < M ^ b) :
     ∀ a i, i < M ^ a → leadLength M (a + b) (i * M ^ b + j) =
       if leadLength M a i = a then a + leadLength M b j else leadLength M a i
@@ -108,9 +113,9 @@ private theorem leadLength_mul_add {M : ℕ} (hM : 0 < M) (b : ℕ) {j : ℕ} (h
     clear hsplit hlt hi
     split_ifs <;> first | contradiction | omega
 
-/-- **Averages over the digits.** The average over all `d`-digit indices of a function of the number
-of leading digits below `M - 1` is its expectation for a geometric variable with success
-probability `1 / M`, truncated at `d`. -/
+/-- *Averages over the digits.* The average over all {lean}`d`-digit indices of a function of the
+number of leading digits below $`M - 1` is its expectation for a geometric variable with success
+probability $`1 / M`, truncated at {lean}`d`. -/
 private theorem sum_leadLength {M : ℕ} (hM : 0 < M) (d : ℕ) (φ : ℕ → ℝ) :
     ((M : ℝ) ^ d)⁻¹ * ∑ n ∈ range (M ^ d), φ (leadLength M d n) =
       ∑ t ∈ range d, (M : ℝ)⁻¹ * (1 - (M : ℝ)⁻¹) ^ t * φ t + (1 - (M : ℝ)⁻¹) ^ d * φ d := by
@@ -148,9 +153,10 @@ private theorem sum_leadLength {M : ℕ} (hM : 0 < M) (d : ℕ) (φ : ℕ → �
 
 /-! ### The parameters -/
 
-/-- **Choosing the base.** For `1 < p` and `C < p / (p - 1)` there is a base `M = 2 ^ m` such that,
-for `r = 1 - 1 / M` and `ρ = r ^ (-1 / p)`, `r ρ < 1` and `λ = (1 - r) / (1 - r ρ)` exceeds `C`. The
-lower bound on `λ` is Bernoulli's inequality `r ^ (1 / p) ≤ 1 + (r - 1) / p`. -/
+/-- *Choosing the base.* For $`1 < p` and $`C < p / (p - 1)` there is a base $`M = 2^m` such that,
+for $`r = 1 - 1 / M` and $`\rho = r^{-1 / p}`, $`r \rho < 1` and $`\lambda = (1 - r) / (1 - r \rho)`
+exceeds {lean}`C`. The lower bound on $`\lambda` is Bernoulli's inequality
+$`r^{1 / p} \le 1 + (r - 1) / p`. -/
 private theorem exists_base {p : ℝ} (hp : 1 < p) (C : ℝ≥0) (hC : (C : ℝ) < p / (p - 1)) :
     ∃ m : ℕ, 0 < 1 - ((2 ^ m : ℕ) : ℝ)⁻¹ ∧
       (1 - ((2 ^ m : ℕ) : ℝ)⁻¹) * ((1 - ((2 ^ m : ℕ) : ℝ)⁻¹) ^ p⁻¹)⁻¹ < 1 ∧
@@ -194,9 +200,9 @@ private theorem exists_base {p : ℝ} (hp : 1 < p) (C : ℝ≥0) (hC : (C : ℝ)
     _ < u * (1 - r) := mul_lt_mul_of_pos_right hru (by linarith)
     _ = (1 - r) * u := by ring
 
-/-- The expectation of a nonnegative function of the number of leading base-`M` digits below
-`M - 1` of a uniform point: the weighted sum for a geometric variable with success probability
-`1 / M`, truncated at `K`. -/
+/-- The expectation of a nonnegative function of the number of leading base-{lean}`M` digits below
+$`M - 1` of a uniform point: the weighted sum for a geometric variable with success probability
+$`1 / M`, truncated at {lean}`K`. -/
 private theorem lintegral_ofReal_leadLength {M : ℕ} (hM : 0 < M) (K : ℕ) (φ : ℕ → ℝ)
     (hφ : ∀ t, 0 ≤ φ t) :
     ∫⁻ x, ENNReal.ofReal (φ (leadLength M K (cellIdx (M ^ K) x))) =
@@ -210,9 +216,10 @@ private theorem lintegral_ofReal_leadLength {M : ℕ} (hM : 0 < M) (K : ℕ) (φ
 
 /-! ### The extremal martingale -/
 
-/-- The parameters of the extremal martingale: a base `2 ^ m`, a number `K` of digits, `ρ` and `λ`
-with `λ (1 - r ρ) = 1 - r` and `r ^ t ρ ^ (t p) = 1` for `r = 1 - 2 ^ (-m)`, and a strict
-comparison of the `p`-th roots of the two `p`-th moments, one scaled by `C`. -/
+/-- The parameters of the extremal martingale: a base $`2^m`, a number $`K` of digits, $`\rho` and
+$`\lambda` with $`\lambda (1 - r \rho) = 1 - r` and $`r^t \rho^{t p} = 1` for $`r = 1 - 2^{-m}`, and
+a strict comparison of the {lean}`p`-th roots of the two {lean}`p`-th moments, one scaled by
+{lean}`C`. -/
 private theorem exists_parameters {p : ℝ} (hp : 1 < p) (C : ℝ≥0) (hC : (C : ℝ) < p / (p - 1)) :
     ∃ (m K : ℕ) (ρ lam : ℝ), 0 < ρ ∧ 0 < lam ∧
       lam * (1 - (1 - ((2 ^ m : ℕ) : ℝ)⁻¹) * ρ) = ((2 ^ m : ℕ) : ℝ)⁻¹ ∧
@@ -246,8 +253,8 @@ private theorem exists_parameters {p : ℝ} (hp : 1 < p) (C : ℝ≥0) (hC : (C 
     ← ENNReal.ofReal_mul (by positivity)]
   exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).2 hmoment
 
-/-- The terminal value of the extremal martingale as a function of the number of leading base-`M`
-digits below `M - 1`: `ρ ^ t` below the full length `K`, and `λ ρ ^ K` at it. -/
+/-- The terminal value of the extremal martingale as a function of the number of leading base-$`M`
+digits below $`M - 1`: $`\rho^t` below the full length {lean}`K`, and $`\lambda \rho^K` at it. -/
 private def extremalValue (K : ℕ) (ρ lam : ℝ) (t : ℕ) : ℝ :=
   if t < K then ρ ^ t else lam * ρ ^ K
 
@@ -264,7 +271,8 @@ private theorem extremalValue_nonneg (K : ℕ) {ρ lam : ℝ} (hρ : 0 ≤ ρ) (
   split_ifs <;> positivity
 
 /-- The conditional expectations of a function of the leading digits at the binary generations
-`m k`, `k ≤ K`, are averages over the `M ^ (K - k)` finer cells of the cell of generation `m k`. -/
+$`m k`, $`k \le K`, are averages over the $`M^{K - k}` finer cells of the cell of generation $`m k`.
+-/
 private theorem condExp_leadLength_ae_eq {M m : ℕ} (hM : M = 2 ^ m) (K : ℕ) (c : ℕ → ℝ) :
     ∀ᵐ x, ∀ k ≤ K,
       volume[fun y => c (leadLength M K (cellIdx (M ^ K) y)) | dyadicFiltration (2 ^ (m * k))] x =
@@ -283,8 +291,9 @@ private theorem condExp_leadLength_ae_eq {M m : ℕ} (hM : M = 2 ^ m) (K : ℕ) 
     exact hx
   · exact ae_of_all _ fun x hk' => absurd hk' hk
 
-/-- If `x` has `k` leading base-`M` digits below `M - 1`, the cell of generation `m k` containing
-`x` has no digit `M - 1`, so the leading digits of its finer cells continue into the suffix. -/
+/-- If {lean}`x` has {lean}`k` leading base-{lean}`M` digits below $`M - 1`, the cell of generation
+$`m k` containing {lean}`x` has no digit $`M - 1`, so the leading digits of its finer cells continue
+into the suffix. -/
 private theorem leadLength_cellIdx_mul_add {M m : ℕ} (hM : M = 2 ^ m) {K k : ℕ} {x : I}
     (hk : leadLength M K (cellIdx (M ^ K) x) = k) {j : ℕ} (hj : j < M ^ (K - k)) :
     leadLength M K (cellIdx (2 ^ (m * k)) x * M ^ (K - k) + j) = k + leadLength M (K - k) j := by
@@ -307,8 +316,8 @@ private theorem leadLength_cellIdx_mul_add {M m : ℕ} (hM : M = 2 ^ m) {K k : �
     · exact hpre.symm
   simp [leadLength_mul_add hM0 d hj k _ hi_lt, hlead]
 
-/-- On the cell of `x`, with `k` leading digits below `M - 1`, the conditional expectation of the
-extremal terminal value at the binary generation `m k` is `λ ρ ^ k`. -/
+/-- On the cell of {lean}`x`, with {lean}`k` leading digits below $`M - 1`, the conditional
+expectation of the extremal terminal value at the binary generation $`m k` is $`\lambda \rho^k`. -/
 private theorem average_extremalValue {M m : ℕ} (hM : M = 2 ^ m) {K k : ℕ} {x : I}
     (hk : leadLength M K (cellIdx (M ^ K) x) = k) {ρ lam : ℝ}
     (hlam : lam * (1 - (1 - (M : ℝ)⁻¹) * ρ) = (M : ℝ)⁻¹) :
@@ -336,12 +345,13 @@ private theorem average_extremalValue {M m : ℕ} (hM : M = 2 ^ m) {K k : ℕ} {
   linear_combination (lam * ρ ^ k) * geom_sum_mul_neg (r * ρ) (K - k) -
     ρ ^ k * (∑ i ∈ range (K - k), (r * ρ) ^ i) * hlam
 
-/-- The weight `r ^ t` cancels the `p`-th power of `ρ ^ t` in the `p`-th power of `λ ρ ^ t`. -/
+/-- The weight $`r^t` cancels the {lean}`p`-th power of $`\rho^t` in the {lean}`p`-th power of
+$`\lambda \rho^t`. -/
 private theorem pow_mul_mul_pow_rpow {r ρ lam p : ℝ} (hρ : 0 ≤ ρ) (hlam : 0 ≤ lam)
     (hnorm : ∀ t : ℕ, r ^ t * (ρ ^ t) ^ p = 1) (t : ℕ) : r ^ t * (lam * ρ ^ t) ^ p = lam ^ p := by
   rw [Real.mul_rpow hlam (pow_nonneg hρ t), mul_left_comm, hnorm, mul_one]
 
-/-- The `p`-th moment of the extremal terminal value is `K (1 - r) + λ ^ p`. -/
+/-- The {lean}`p`-th moment of the extremal terminal value is $`K (1 - r) + \lambda^p`. -/
 private theorem lintegral_extremalValue {M : ℕ} (hM : 0 < M) (K : ℕ) {p ρ lam : ℝ} (hp : 0 ≤ p)
     (hρ : 0 ≤ ρ) (hlam : 0 ≤ lam) (hnorm : ∀ t : ℕ, (1 - (M : ℝ)⁻¹) ^ t * (ρ ^ t) ^ p = 1) :
     ∫⁻ x, ‖extremalValue K ρ lam (leadLength M K (cellIdx (M ^ K) x))‖ₑ ^ p =
@@ -357,8 +367,8 @@ private theorem lintegral_extremalValue {M : ℕ} (hM : 0 < M) (K : ℕ) {p ρ l
       hnorm, mul_one], extremalValue_self, pow_mul_mul_pow_rpow hρ hlam hnorm]
   simp
 
-/-- The `p`-th moment of the maximal function of the extremal martingale over the binary
-generations is at least `λ ^ p (K (1 - r) + 1)`. -/
+/-- The {lean}`p`-th moment of the maximal function of the extremal martingale over the binary
+generations is at least $`\lambda^p (K (1 - r) + 1)`. -/
 private theorem le_lintegral_iSup_condExp_extremalValue {M m : ℕ} (hM : M = 2 ^ m) (K : ℕ)
     {p ρ lam : ℝ} (hp : 0 ≤ p) (hρ : 0 ≤ ρ) (hlam : 0 ≤ lam)
     (hlam_eq : lam * (1 - (1 - (M : ℝ)⁻¹) * ρ) = (M : ℝ)⁻¹)
@@ -390,10 +400,10 @@ private theorem le_lintegral_iSup_condExp_extremalValue {M m : ℕ} (hM : M = 2 
 
 /-! ### The counterexample -/
 
-/-- **Doob's constant `p / (p - 1)` is sharp on the binary generations of the unit interval.**
-For `1 < p` and `C < p / (p - 1)` there are a horizon `N` and a real martingale `g` for the dyadic
-filtration of `[0, 1]`, with terminal value `g (2 ^ N)` in `Lᵖ`, whose maximal function over the
-full binary generations `2 ^ j`, `j ≤ N`, has `Lᵖ` norm larger than `C ‖g (2 ^ N)‖ₚ`. -/
+/-- *Doob's constant $`p / (p - 1)` is sharp on the binary generations of the unit interval.* For
+$`1 < p` and $`C < p / (p - 1)` there are a horizon $`N` and a real martingale $`g` for the dyadic
+filtration of $`[0, 1]`, with terminal value $`g (2^N)` in $`L^p`, whose maximal function over the
+full binary generations $`2^j`, $`j \le N`, has $`L^p` norm larger than $`C \|g(2^N)\|_p`. -/
 theorem exists_binary_doob_counterexample (p : ℝ) (hp : 1 < p) (C : ℝ≥0)
     (hC : (C : ℝ) < p / (p - 1)) :
     ∃ (N : ℕ) (g : ℕ → I → ℝ),

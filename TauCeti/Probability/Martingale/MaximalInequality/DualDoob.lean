@@ -12,51 +12,55 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Function.ConditionalLExpectation
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual Doob inequality
 
-Let `ℱ` be a filtration on a linearly ordered index set such that the restriction of `μ` to each
-`ℱ i` is σ-finite, and let `gᵢ ≥ 0`. For `1 ≤ p < ∞`, the **dual Doob inequality** states
+Let $`\mathcal{F}` be a filtration on a linearly ordered index set such that the restriction of
+$`\mu` to each $`\mathcal{F} i` is σ-finite, and let $`g_i \ge 0`. For $`1 \le p < \infty`, the
+*dual Doob inequality* states
 
-`‖∑ᵢ E[gᵢ | ℱ i]‖ₚ ≤ p ‖∑ᵢ gᵢ‖ₚ`
+$`\left\|\sum_i E[g_i | \mathcal{F} i]\right\|_p \le p \left\|\sum_i g_i\right\|_p`
 
-for finite and for countable families. The statements also allow `p = ∞`, but there the constant
-is infinite and the inequality only asserts that the left side vanishes when `∑ᵢ gᵢ` does. The
-ambient measure may be infinite and no integrability
-of the summands is assumed: the conditional expectations are Mathlib's nonnegative conditional
-expectations `MeasureTheory.condLExp`. For real summands the same bound holds for relative
-conditional expectations `TauCeti.IsRelativeCondExp`, which agree with `condLExp` by
-`TauCeti.IsRelativeCondExp.ofReal_ae_eq_condLExp`. The inequality is dual to Doob's maximal
+for finite and for countable families. The statements also allow $`p = \infty`, but there the
+constant is infinite and the inequality only asserts that the left side vanishes when $`\sum_i g_i`
+does. The ambient measure may be infinite and no integrability of the summands is assumed: the
+conditional expectations are Mathlib's nonnegative conditional expectations
+{name}`MeasureTheory.condLExp`. For real summands the same bound holds for relative conditional
+expectations {name}`TauCeti.IsRelativeCondExp`, which agree with {name}`MeasureTheory.condLExp` by
+{name}`TauCeti.IsRelativeCondExp.ofReal_ae_eq_condLExp`. The inequality is dual to Doob's maximal
 inequality at the conjugate exponent; it bounds compensators of increasing adapted processes and
-conditional projections of sequences in `Lᵖ(ℓ¹)`.
+conditional projections of sequences in $`L^p(\mathcal{l}^1)`.
 
 ## Main results
 
-* `TauCeti.setLIntegral_min_sum_condLExp_rpow_mul_le`: Garsia's inequality tested against a weight,
-  on a set measurable for every conditioning σ-algebra of the family.
-* `TauCeti.eLpNorm_sum_condLExp_le`: the dual Doob inequality for a finite family.
-* `TauCeti.eLpNorm_tsum_condLExp_le`: the dual Doob inequality for a countable family.
-* `TauCeti.eLpNorm_sum_le_of_isRelativeCondExp`: the finite real form for relative conditional
-  expectations.
-* `TauCeti.eLpNorm_tsum_ofReal_le_of_isRelativeCondExp`: the countable form for relative
-  conditional expectations, with both series summed in `ℝ≥0∞`.
+* {forward}`TauCeti.setLIntegral_min_sum_condLExp_rpow_mul_le`: Garsia's inequality tested against a
+  weight, on a set measurable for every conditioning σ-algebra of the family.
+* {forward}`TauCeti.eLpNorm_sum_condLExp_le`: the dual Doob inequality for a finite family.
+* {forward}`TauCeti.eLpNorm_tsum_condLExp_le`: the dual Doob inequality for a countable family.
+* {forward}`TauCeti.eLpNorm_sum_le_of_isRelativeCondExp`: the finite real form for relative
+  conditional expectations.
+* {forward}`TauCeti.eLpNorm_tsum_ofReal_le_of_isRelativeCondExp`: the countable form for relative
+  conditional expectations, with both series summed in $`\mathbb{R}\ge0\infty`.
 
 ## Implementation notes
 
-Instead of dualizing Doob's inequality we follow Garsia's argument for increasing adapted
-processes, which needs no maximal inequality. Write `aᵢ = E[gᵢ | ℱ i]` and `Aⱼ = ∑_{i ≤ j} aᵢ`.
-Telescoping the convex power `x ↦ x ^ p` along the partial sums gives
-`A ^ p ≤ p ∑ⱼ aⱼ Aⱼ ^ (p - 1)` pointwise. Since `Aⱼ` is `ℱ j`-measurable, the factor `aⱼ`
-may be replaced by `gⱼ` under the integral, and `Aⱼ ≤ A` together with Hölder's inequality gives
-`∫ A ^ p ≤ p ‖∑ᵢ gᵢ‖ₚ ‖A‖ₚ ^ (p - 1)`. To divide by the last factor we truncate `A` at a finite
-height and integrate over a set of finite measure in the first conditioning σ-algebra, and then
-remove both truncations by monotone convergence.
+Instead of dualizing Doob's inequality we follow Garsia's argument for increasing adapted processes,
+which needs no maximal inequality. Write $`a_i = E[g_i | \mathcal{F} i]` and
+$`A_j = \sum_{i \le j} a_i`. Telescoping the convex power $`x \mapsto x^p` along the partial sums
+gives $`A^p \le p \sum_j a_j A_j^{p - 1}` pointwise. Since $`A_j` is $`\mathcal{F} j`-measurable,
+the factor $`a_j` may be replaced by $`g_j` under the integral, and $`A_j \le A` together with
+Hölder's inequality gives $`\int A^p \le p \left\|\sum_i g_i\right\|_p \|A\|_p^{p - 1}`. To divide
+by the last factor we truncate $`A` at a finite height and integrate over a set of finite measure in
+the first conditioning σ-algebra, and then remove both truncations by monotone convergence.
 
 ## References
 
-* A. M. Garsia, *Martingale Inequalities: Seminar Notes on Recent Progress*, W. A. Benjamin, 1973.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* A. M. Garsia, _Martingale Inequalities: Seminar Notes on Recent Progress_, W. A. Benjamin, 1973.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.2.
 -/
 
@@ -70,15 +74,15 @@ namespace TauCeti
 variable {Ω ι : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι]
   {ℱ : Filtration ι m₀} [SigmaFiniteFiltration μ ℱ] {g : ι → Ω → ℝ≥0∞}
 
-/-- **Garsia's inequality with a weight.** Let `S` be measurable for every conditioning σ-algebra
-of a finite family of times, `M` a truncation height, `1 ≤ r` and `w` a nonnegative weight. Write
-`A = ∑ᵢ E[gᵢ | ℱ i]`. Then
+/-- *Garsia's inequality with a weight.* Let {lean}`S` be measurable for every conditioning
+σ-algebra of a finite family of times, {lean}`M` a truncation height, $`1 \le r` and {lean}`w` a
+nonnegative weight. Write $`A = \sum_i E[g_i | \mathcal{F} i]`. Then
 
-`∫_S min (A, M) ^ r · w ≤ r ∫_S (∑ᵢ gᵢ) · min (A, M) ^ (r - 1) · ⨆ᵢ E[w | ℱ i]`.
+$`\int_S \min(A, M)^r \cdot w \le r \int_S \left(\sum_i g_i\right) \cdot \min(A, M)^{r - 1} \cdot \sup_i E[w | \mathcal{F} i]`.
 
-The height `M` may be `∞`. For `w = 1` the last factor is at most one (it is one when the family
-is nonempty). The dual Doob inequality in mixed norms takes `w = (1_S Φ) ^ (r - 1)`, where `Φ` is
-the sum over the coordinates of the `q`-th powers of the truncated sums. -/
+The height {lean}`M` may be $`\infty`. For $`w = 1` the last factor is at most one (it is one when
+the family is nonempty). The dual Doob inequality in mixed norms takes $`w = (1_S \Phi)^{r - 1}`,
+where $`\Phi` is the sum over the coordinates of the $`q`-th powers of the truncated sums. -/
 theorem setLIntegral_min_sum_condLExp_rpow_mul_le {s : Finset ι}
     (hg : ∀ i ∈ s, AEMeasurable (g i) μ) {S : Set Ω} (hS : ∀ i ∈ s, MeasurableSet[ℱ i] S)
     (M : ℝ≥0∞) {r : ℝ} (hr : 1 ≤ r) {w : Ω → ℝ≥0∞} (hw : AEMeasurable w μ) :
@@ -190,8 +194,8 @@ private theorem lintegral_sum_condLExp_rpow_le (s : Finset ι) (hg : ∀ i ∈ s
   exact (setLIntegral_min_sum_condLExp_rpow_le hg (fun i hi ↦ ℱ.mono (s.min'_le i hi) _ hS) hSμ
     (ENNReal.natCast_ne_top n) hr).trans (mul_le_mul_right (setLIntegral_le_lintegral _ _) _)
 
-/-- Passage from the integrated form to `Lᵖ` seminorms, including the exponent `∞`, at which the
-inequality only asserts that `F` vanishes almost everywhere when `G` does. -/
+/-- Passage from the integrated form to $`L^p` seminorms, including the exponent $`\infty`, at which
+the inequality only asserts that {lean}`F` vanishes almost everywhere when {lean}`G` does. -/
 private theorem eLpNorm_le_mul_eLpNorm_of_lintegral_rpow_le {F G : Ω → ℝ≥0∞}
     (hF : AEMeasurable F μ)
     (h : ∀ r : ℝ, 1 ≤ r → ∫⁻ ω, F ω ^ r ∂μ ≤ ENNReal.ofReal r ^ r * ∫⁻ ω, G ω ^ r ∂μ)
@@ -211,11 +215,11 @@ private theorem eLpNorm_le_mul_eLpNorm_of_lintegral_rpow_le {F G : Ω → ℝ≥
     (by simpa [ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg] using h _ hr)
   rwa [ENNReal.ofReal_toReal hp_top] at h'
 
-/-- **The dual Doob inequality.** For a finite family of nonnegative functions `gᵢ` and
-`1 ≤ p ≤ ∞`, the sum of the conditional expectations `E[gᵢ | ℱ i]` has `Lᵖ` seminorm at most `p`
-times that of `∑ᵢ gᵢ`. The measure need not be finite and the `gᵢ` need not be integrable. At
-`p = ∞` the factor `p` is infinite, so the bound only asserts that the left side vanishes when
-`∑ᵢ gᵢ` does. -/
+/-- *The dual Doob inequality.* For a finite family of nonnegative functions $`g_i` and
+$`1 \le p \le \infty`, the sum of the conditional expectations $`E[g_i | \mathcal{F} i]` has $`L^p`
+seminorm at most {lean}`p` times that of $`\sum_i g_i`. The measure need not be finite and the
+$`g_i` need not be integrable. At $`p = \infty` the factor {lean}`p` is infinite, so the bound only
+asserts that the left side vanishes when $`\sum_i g_i` does. -/
 theorem eLpNorm_sum_condLExp_le {s : Finset ι} (hg : ∀ i ∈ s, AEMeasurable (g i) μ) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
     eLpNorm (fun ω ↦ ∑ i ∈ s, μ⁻[g i | ℱ i] ω) p μ ≤ p * eLpNorm (fun ω ↦ ∑ i ∈ s, g i ω) p μ := by
@@ -231,10 +235,11 @@ theorem eLpNorm_sum_condLExp_le {s : Finset ι} (hg : ∀ i ∈ s, AEMeasurable 
   filter_upwards [(eventually_all_finset s).2 hgi] with ω hω
   exact Finset.sum_eq_zero hω
 
-/-- **The dual Doob inequality for countable families.** For a countable family of nonnegative
-functions `gᵢ` and `1 ≤ p ≤ ∞`, the sum of the conditional expectations `E[gᵢ | ℱ i]` has `Lᵖ`
-seminorm at most `p` times that of `∑ᵢ gᵢ`. At `p = ∞` the factor `p` is infinite, so the bound
-only asserts that the left side vanishes when `∑ᵢ gᵢ` does. -/
+/-- *The dual Doob inequality for countable families.* For a countable family of nonnegative
+functions $`g_i` and $`1 \le p \le \infty`, the sum of the conditional expectations
+$`E[g_i | \mathcal{F} i]` has $`L^p` seminorm at most {lean}`p` times that of $`\sum_i g_i`. At
+$`p = \infty` the factor {lean}`p` is infinite, so the bound only asserts that the left side
+vanishes when $`\sum_i g_i` does. -/
 theorem eLpNorm_tsum_condLExp_le [Countable ι] (hg : ∀ i, AEMeasurable (g i) μ) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
     eLpNorm (fun ω ↦ ∑' i, μ⁻[g i | ℱ i] ω) p μ ≤ p * eLpNorm (fun ω ↦ ∑' i, g i ω) p μ := by
@@ -256,11 +261,12 @@ theorem eLpNorm_tsum_condLExp_le [Countable ι] (hg : ∀ i, AEMeasurable (g i) 
     filter_upwards [ae_all_iff.2 hgi] with ω hω
     simp [hω]
 
-/-- **The dual Doob inequality for relative conditional expectations.** If `hᵢ` is a relative
-conditional expectation of an almost everywhere nonnegative real function `fᵢ` with respect to
-`ℱ i` for each `i` in a finite set, and `1 ≤ p ≤ ∞`, then `‖∑ᵢ hᵢ‖ₚ ≤ p ‖∑ᵢ fᵢ‖ₚ`. No
-integrability of the `fᵢ` is assumed. At `p = ∞` the factor `p` is infinite, so the bound only
-asserts that `∑ᵢ hᵢ` vanishes almost everywhere when `∑ᵢ fᵢ` does. -/
+/-- *The dual Doob inequality for relative conditional expectations.* If $`h_i` is a relative
+conditional expectation of an almost everywhere nonnegative real function $`f_i` with respect to
+$`\mathcal{F} i` for each $`i` in a finite set, and $`1 \le p \le \infty`, then
+$`\left\|\sum_i h_i\right\|_p \le p \left\|\sum_i f_i\right\|_p`. No integrability of the $`f_i` is
+assumed. At $`p = \infty` the factor {lean}`p` is infinite, so the bound only asserts that
+$`\sum_i h_i` vanishes almost everywhere when $`\sum_i f_i` does. -/
 theorem eLpNorm_sum_le_of_isRelativeCondExp {s : Finset ι} {f h : ι → Ω → ℝ}
     (hf : ∀ i ∈ s, AEStronglyMeasurable (f i) μ) (hf0 : ∀ i ∈ s, 0 ≤ᵐ[μ] f i)
     (hh : ∀ i ∈ s, IsRelativeCondExp (ℱ.le i) μ (f i) (h i)) {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -290,12 +296,13 @@ theorem eLpNorm_sum_le_of_isRelativeCondExp {s : Finset ι} {f h : ι → Ω →
     _ = p * eLpNorm (fun ω ↦ ∑ i ∈ s, f i ω) p μ := by
         rw [eLpNorm_sum_ofReal hf0]
 
-/-- **The dual Doob inequality for countable families of relative conditional expectations.** If
-`hᵢ` is a relative conditional expectation of an almost everywhere nonnegative real function `fᵢ`
-with respect to `ℱ i` for each `i` in a countable index set, and `1 ≤ p ≤ ∞`, then
-`‖∑ᵢ hᵢ‖ₚ ≤ p ‖∑ᵢ fᵢ‖ₚ`, where both series are summed in `ℝ≥0∞`, so no summability is
-assumed. No integrability of the `fᵢ` is assumed either. At `p = ∞` the factor `p` is infinite, so
-the bound only asserts that `∑ᵢ hᵢ` vanishes almost everywhere when `∑ᵢ fᵢ` does. -/
+/-- *The dual Doob inequality for countable families of relative conditional expectations.* If
+$`h_i` is a relative conditional expectation of an almost everywhere nonnegative real function
+$`f_i` with respect to $`\mathcal{F} i` for each $`i` in a countable index set, and
+$`1 \le p \le \infty`, then $`\left\|\sum_i h_i\right\|_p \le p \left\|\sum_i f_i\right\|_p`, where
+both series are summed in $`\mathbb{R}\ge0\infty`, so no summability is assumed. No integrability of
+the $`f_i` is assumed either. At $`p = \infty` the factor {lean}`p` is infinite, so the bound only
+asserts that $`\sum_i h_i` vanishes almost everywhere when $`\sum_i f_i` does. -/
 theorem eLpNorm_tsum_ofReal_le_of_isRelativeCondExp [Countable ι] {f h : ι → Ω → ℝ}
     (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hf0 : ∀ i, 0 ≤ᵐ[μ] f i)
     (hh : ∀ i, IsRelativeCondExp (ℱ.le i) μ (f i) (h i)) {p : ℝ≥0∞} (hp : 1 ≤ p) :

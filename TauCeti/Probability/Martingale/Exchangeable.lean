@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.OnCover
 public import TauCeti.Probability.IdentDistrib.Exchangeable
 import TauCeti.Probability.Process.Filtration.Interleave
 
+set_option doc.verso true
+
 /-!
 # Interleaving conditionally exchangeable martingale increments
 
@@ -26,7 +28,7 @@ next increments.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, Theorems 4.4.9–4.4.14, pp. 324–328.
 -/
 

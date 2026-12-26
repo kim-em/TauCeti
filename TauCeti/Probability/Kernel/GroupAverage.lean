@@ -7,38 +7,44 @@ module
 
 public import Mathlib.MeasureTheory.Group.Pointwise
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging a kernel over a finite group
 
-Let a finite group `G` act measurably on measurable spaces `X` and `A`. A kernel `κ : Kernel X A`
-is *equivariant* if `κ (g • x) = (κ x).map (g • ·)` for all `g` and `x`. The group average
+Let a finite group $`G` act measurably on measurable spaces $`X` and $`A`. A kernel
+$`\kappa : \operatorname{Kernel}(X, A)` is _equivariant_ if
+$`\kappa(g \cdot x) = \operatorname{map}(g \cdot \cdot)(\kappa(x))` for all $`g` and $`x`. The group
+average
 
-  `groupAverage G κ x = |G|⁻¹ • ∑ g, (κ (g⁻¹ • x)).map (g • ·)`
+  $`\operatorname{groupAverage}(G, \kappa)(x) = |G|^{-1} \cdot \sum_g \operatorname{map}(g \cdot \cdot)(\kappa(g^{-1} \cdot x))`
 
-of any kernel is equivariant, it is Markov if `κ` is, and it fixes exactly the equivariant
-kernels. Composed with a measure `μ` on `X`, it is the average over `g` of the images under
-`g • ·` of `κ ∘ₘ μ.map (g⁻¹ • ·)`.
+of any kernel is equivariant, it is Markov if $`\kappa` is, and it fixes exactly the equivariant
+kernels. Composed with a measure $`\mu` on $`X`, it is the average over $`g` of the images under
+$`g \cdot \cdot` of $`\kappa \circ_m \operatorname{map}(g^{-1} \cdot \cdot)(\mu)`.
 
 ## Main definitions
 
-* `ProbabilityTheory.Kernel.groupAverage G κ`: the average of the translates of `κ`.
+* {forward}`ProbabilityTheory.Kernel.groupAverage` applied to G and κ: the average of the translates
+  of $`\kappa`.
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.groupAverage_smul_apply`: the group average is equivariant.
-* `ProbabilityTheory.Kernel.groupAverage_eq_self_iff`: a kernel is its own group average
+* {forward}`ProbabilityTheory.Kernel.groupAverage_smul_apply`: the group average is equivariant.
+* {forward}`ProbabilityTheory.Kernel.groupAverage_eq_self_iff`: a kernel is its own group average
   exactly when it is equivariant; in particular averaging is idempotent
-  (`ProbabilityTheory.Kernel.groupAverage_groupAverage`).
-* `ProbabilityTheory.Kernel.groupAverage_comp`: the composition of the group average with a
+  ({forward}`ProbabilityTheory.Kernel.groupAverage_groupAverage`).
+* {forward}`ProbabilityTheory.Kernel.groupAverage_comp`: the composition of the group average with a
   measure.
 
-The construction is adapted from the proof of `CKSD.exists_equivariant_rule_risk_eq_average` in
-lean-CKSD, `CKSD/Inference/Decision.lean`.
+The construction is adapted from the proof of the source's theorem that an equivariant rule has the
+same risk as the average in lean-CKSD, its decision-theory file under Inference.
 
 ## References
 
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press
   (1967), §4.3.
 -/
 
@@ -52,8 +58,9 @@ namespace ProbabilityTheory.Kernel
 variable (G : Type*) {X A : Type*} [Group G] [Fintype G] [MeasurableSpace X] [MeasurableSpace A]
   [MulAction G X] [MulAction G A] [MeasurableConstSMul G X] [MeasurableConstSMul G A]
 
-/-- The average over a finite group `G` of the translates `x ↦ (κ (g⁻¹ • x)).map (g • ·)` of a
-kernel `κ`. It is an equivariant kernel (`groupAverage_smul_apply`). -/
+/-- The average over a finite group {lean}`G` of the translates
+$`x \mapsto \operatorname{map}(g \cdot \cdot)(\kappa(g^{-1} \cdot x))` of a kernel {lean}`κ`. It is
+an equivariant kernel ({forward}`groupAverage_smul_apply`). -/
 noncomputable def groupAverage (κ : Kernel X A) : Kernel X A where
   toFun x := (Fintype.card G : ℝ≥0∞)⁻¹ • ∑ g : G, (κ (g⁻¹ • x)).map (g • ·)
   measurable' := by
@@ -109,8 +116,8 @@ theorem groupAverage_groupAverage (κ : Kernel X A) :
     groupAverage G (groupAverage G κ) = groupAverage G κ :=
   (groupAverage_eq_self_iff G).2 (groupAverage_smul_apply G κ)
 
-/-- Composing the group average of `κ` with a measure `μ` averages the images under `g • ·` of
-`κ ∘ₘ μ.map (g⁻¹ • ·)`. -/
+/-- Composing the group average of {lean}`κ` with a measure {lean}`μ` averages the images under
+$`g \cdot \cdot` of $`\kappa \circ_m \operatorname{map}(g^{-1} \cdot \cdot)(\mu)`. -/
 theorem groupAverage_comp (κ : Kernel X A) (μ : Measure X) :
     groupAverage G κ ∘ₘ μ =
       (Fintype.card G : ℝ≥0∞)⁻¹ • ∑ g : G, (κ ∘ₘ μ.map (g⁻¹ • ·)).map (g • ·) := by

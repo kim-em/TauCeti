@@ -19,14 +19,17 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Operator norms of matrices with independent sub-Gaussian entries
 
 If the entries of a real rectangular random matrix are independent and have sub-Gaussian
-moment-generating functions with variance proxy `K²`, then for every `t ≥ 0` its Euclidean
-operator norm exceeds `8 K (√(card m) + √(card n) + t)` with probability at most `2 exp(-t²)`.
-The same bound holds when the entries are coordinates of an independent sub-Gaussian array,
-reindexed by an injective map and multiplied by weights of absolute value at most one.
+moment-generating functions with variance proxy $`K^2`, then for every $`t \ge 0` its Euclidean
+operator norm exceeds $`8 K (\sqrt{\operatorname{card} m} + \sqrt{\operatorname{card} n} + t)` with
+probability at most $`2 \exp(-t^2)`. The same bound holds when the entries are coordinates of an
+independent sub-Gaussian array, reindexed by an injective map and multiplied by weights of absolute
+value at most one.
 
 The proof evaluates the matrix on two quarter-nets of unit spheres and applies the scalar
 sub-Gaussian tail bound and a finite union bound. The nets, their cardinality estimates, and
@@ -35,14 +38,16 @@ index types and the zero variance proxy are allowed.
 
 ## Provenance
 
-prove2me-import: the net and union-bound argument is adapted from Nickrobbins95's accepted
-Prove2Me solution `d2ecdbeb-62c5-49cf-a7d1-91479ac18e8b` for
-`HighDimProb.RandomMatrices.norm_of_subgaussian_matrix_v2`, exported in
-`prove2me/formalpedia` at revision `483b17acc03144d875bd376cffb4e6d96aca8971`.
-The source uses an Orlicz norm; here the hypotheses use Mathlib's `HasSubgaussianMGF` directly.
+prove2me-import: the net and union-bound argument is adapted from Nickrobbins95's accepted [Prove2Me
+solution](https://prove2.me/submissions/d2ecdbeb-62c5-49cf-a7d1-91479ac18e8b) for
+the source's theorem on the operator norm of a sub-Gaussian random matrix, exported in
+[prove2me/formalpedia](https://github.com/prove2me/formalpedia) at revision
+[483b17acc03144d875bd376cffb4e6d96aca8971](https://github.com/prove2me/formalpedia/commit/483b17acc03144d875bd376cffb4e6d96aca8971).
+The source uses an Orlicz norm; here the hypotheses use Mathlib's
+{name (full := ProbabilityTheory.HasSubgaussianMGF)}`HasSubgaussianMGF` directly.
 
 * https://prove2.me/submissions/d2ecdbeb-62c5-49cf-a7d1-91479ac18e8b
-* R. Vershynin, *High-Dimensional Probability* (2018), Theorem 4.4.5.
+* R. Vershynin, _High-Dimensional Probability_ (2018), Theorem 4.4.5.
 -/
 
 public section
@@ -164,9 +169,10 @@ private lemma matrix_l2_opNorm_gt_subset_bilinear_net_events [DecidableEq n]
   exact (not_lt_of_ge hnorm) hω
 
 /-- The Euclidean operator norm of a real random matrix with independent sub-Gaussian entries
-has a Gaussian tail above the dimension-dependent scale. Each entry has variance proxy `K²`
-in Mathlib's MGF convention. The matrix norm is the Euclidean operator norm supplied by
-`Matrix.Norms.L2Operator`; no positivity assumptions on the dimensions or `K` are needed. -/
+has a Gaussian tail above the dimension-dependent scale. Each entry has variance proxy $`K^2`
+in Mathlib's MGF convention. The matrix norm is the Euclidean operator norm
+({name}`Matrix.instL2OpNormedAddCommGroup`, scoped in Matrix.Norms.L2Operator); no positivity
+assumptions on the dimensions or {lean}`K` are needed. -/
 theorem iIndepFun.measureReal_matrix_l2_opNorm_gt_le [DecidableEq n] [IsProbabilityMeasure μ]
     (hindep : iIndepFun (fun p : m × n ↦ fun ω ↦ A ω p.1 p.2) μ)
     {K : ℝ≥0} (hA : ∀ i j, HasSubgaussianMGF (fun ω ↦ A ω i j) (K ^ 2) μ)
@@ -228,13 +234,13 @@ theorem iIndepFun.measureReal_matrix_l2_opNorm_gt_le [DecidableEq n] [IsProbabil
         (TauCeti.net_card_mul_exp_le hNc' hMc'
           (Nat.cast_nonneg _) ht) (by norm_num)
 
-/-- The operator-norm tail of `ProbabilityTheory.iIndepFun.measureReal_matrix_l2_opNorm_gt_le`
-for a matrix whose entries are reindexed and weighted coordinates of an array `G` of independent
-random variables, each sub-Gaussian with variance proxy `K²`: the `(i, j)` entry is
-`c (i, j) * G (σ (i, j))` for an injective reindexing `σ` and weights `c` of absolute value at
-most `1`. The matrix is real. For instance, a symmetric or Hermitian random matrix built from one
-independent array is assembled from real triangular matrices of this form, which carry, up to
-scaling, the real and the imaginary parts of its upper-triangular entries. -/
+/-- The operator-norm tail of {name}`ProbabilityTheory.iIndepFun.measureReal_matrix_l2_opNorm_gt_le`
+for a matrix whose entries are reindexed and weighted coordinates of an array {lean}`G` of
+independent random variables, each sub-Gaussian with variance proxy $`K^2`: the $`(i, j)` entry is
+$`c(i, j) \cdot G(\sigma(i, j))` for an injective reindexing {lean}`σ` and weights {lean}`c` of
+absolute value at most $`1`. The matrix is real. For instance, a symmetric or Hermitian random
+matrix built from one independent array is assembled from real triangular matrices of this form,
+which carry, up to scaling, the real and the imaginary parts of its upper-triangular entries. -/
 theorem iIndepFun.measureReal_weighted_matrix_l2_opNorm_gt_le [DecidableEq n] {ι : Type*}
     {G : Ω → ι → ℝ} (hind : iIndepFun (fun p ω ↦ G ω p) μ) {K : ℝ≥0}
     (hsub : ∀ p, HasSubgaussianMGF (fun ω ↦ G ω p) (K ^ 2) μ) {σ : m × n → ι}
@@ -251,8 +257,8 @@ theorem iIndepFun.measureReal_weighted_matrix_l2_opNorm_gt_le [DecidableEq n] {�
   exact NNReal.coe_le_one.1 ((sq_le_one_iff_abs_le_one _).2 (hc (i, j)))
 
 /-- For a matrix with at least half as many rows as columns and independent sub-Gaussian
-entries of variance proxy `L²`, the probability that its Euclidean operator norm exceeds
-`28 L √(card m)` is at most `2 exp(-card m)`. -/
+entries of variance proxy $`L^2`, the probability that its Euclidean operator norm exceeds
+$`28 L \sqrt{\operatorname{card} m}` is at most $`2 \exp(-\operatorname{card} m)`. -/
 theorem iIndepFun.measureReal_l2_opNorm_gt_le_of_card_le_two_mul [DecidableEq n]
     (hind : iIndepFun (fun ij : m × n ↦ fun ω ↦ A ω ij.1 ij.2) μ)
     {L : ℝ≥0} (hA : ∀ i j, HasSubgaussianMGF (fun ω ↦ A ω i j) (L ^ 2) μ)

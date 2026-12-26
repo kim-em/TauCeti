@@ -13,68 +13,76 @@ import TauCeti.Analysis.MeanInequalities.Holder
 import TauCeti.MeasureTheory.Function.ConditionalLExpectation
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.Probability.Martingale.MaximalInequality.DualDoob
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conditional differences in mixed `Lʳ(ℓˢ)` norms
+# Conditional differences in mixed $`L^r(\mathcal{l}^s)` norms
 
-Let `ℱ` be a filtration, on a countable linearly ordered index set, such that the restriction of
-`μ` to each `ℱ i` is σ-finite, and let `uᵢ` be Banach-valued functions. Writing `Eᵢ` for the
-relative conditional expectation with respect to `ℱ i` (`TauCeti.IsRelativeCondExp`), the
-diagonal map `(uᵢ) ↦ (Eᵢ uᵢ)` is bounded on the mixed norm space `Lʳ(ℓˢ)` for `1 ≤ s ≤ r`:
+Let $`\mathcal{F}` be a filtration, on a countable linearly ordered index set, such that the
+restriction of $`\mu` to each $`\mathcal{F} i` is σ-finite, and let $`u_i` be Banach-valued
+functions. Writing $`E_i` for the relative conditional expectation with respect to $`\mathcal{F} i`
+({name}`TauCeti.IsRelativeCondExp`), the diagonal map $`(u_i) \mapsto (E_i u_i)` is bounded on the
+mixed norm space $`L^r(\mathcal{l}^s)` for $`1 \le s \le r`:
 
-`‖(∑ᵢ ‖Eᵢ uᵢ‖ ^ s) ^ (1 / s)‖ᵣ ≤ (r / s) ^ (1 / s) ‖(∑ᵢ ‖uᵢ‖ ^ s) ^ (1 / s)‖ᵣ`
+$`\|(\sum_i \|E_i u_i\|^s)^{1/s}\|_r \le (r / s)^{1/s} \|(\sum_i \|u_i\|^s)^{1/s}\|_r`
 
-(`TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp`). Conditional Jensen bounds `‖Eᵢ uᵢ‖`
-by the nonnegative conditional expectation `E[‖uᵢ‖ | ℱ i]`, so it suffices to treat nonnegative
-functions `aᵢ` and their nonnegative conditional expectations `E[aᵢ | ℱ i]`
-(`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le`). There conditional Jensen bounds
-`E[aᵢ | ℱ i] ^ s` by `E[aᵢ ^ s | ℱ i]`, and the dual Doob inequality
-(`TauCeti.eLpNorm_tsum_condLExp_le`) at the exponent `r / s ≥ 1` bounds the sum of these.
+({forward}`TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp`). Conditional Jensen bounds
+$`\|E_i u_i\|` by the nonnegative conditional expectation $`E[\|u_i\| | \mathcal{F} i]`, so it
+suffices to treat nonnegative functions $`a_i` and their nonnegative conditional expectations
+$`E[a_i | \mathcal{F} i]` ({forward}`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le`). There conditional
+Jensen bounds $`E[a_i | \mathcal{F} i]^s` by $`E[a_i^s | \mathcal{F} i]`, and the dual Doob
+inequality ({name}`TauCeti.eLpNorm_tsum_condLExp_le`) at the exponent $`r / s \ge 1` bounds the sum
+of these.
 
-Below the diagonal, for Hölder conjugate pairs `(r, r')` and `(s, s')` with `1 < r ≤ s < ∞`, the
-same map satisfies
+Below the diagonal, for Hölder conjugate pairs $`(r, r')` and $`(s, s')` with
+$`1 < r \le s < \infty`, the same map satisfies
 
-`‖(∑ᵢ ‖Eᵢ uᵢ‖ ^ s) ^ (1 / s)‖ᵣ ≤ (r' / s') ^ (1 / s') ‖(∑ᵢ ‖uᵢ‖ ^ s) ^ (1 / s)‖ᵣ`
+$`\|(\sum_i \|E_i u_i\|^s)^{1/s}\|_r \le (r' / s')^{1/s'} \|(\sum_i \|u_i\|^s)^{1/s}\|_r`
 
-(`TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp_of_le_exponent`), by duality. The
-nonnegative conditional expectations are self-adjoint, `∫ E[a | ℱ i] c = ∫ a E[c | ℱ i]`, so
-Hölder's inequality in `ℓˢ` and in `Lʳ` pairs the left side with the diagonal bound at the
-exponents `s' ≤ r'` (`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le_of_le_exponent`). The test
-sequences are built from the extremal weights `gᵢ ^ (s - 1)` of `ℓˢ` on finitely many terms, each
-truncated at a finite height, and the norm of the left side is recovered by monotone convergence
-and by norming `Lʳ` with nonnegative functions of `Lʳ'`.
+({forward}`TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp_of_le_exponent`), by duality. The
+nonnegative conditional expectations are self-adjoint,
+$`\int E[a \mid \mathcal{F} i]\, c = \int a\, E[c \mid \mathcal{F} i]`, so Hölder's inequality in
+$`\mathcal{l}^s` and in $`L^r` pairs the left side with the diagonal bound at the exponents
+$`s' \le r'` ({forward}`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le_of_le_exponent`). The test
+sequences are built from the extremal weights $`g_i^{s - 1}` of $`\mathcal{l}^s` on finitely many
+terms, each truncated at a finite height, and the norm of the left side is recovered by monotone
+convergence and by norming $`L^r` with nonnegative functions of $`L^{r'}`.
 
-For a filtration indexed by `ℕ` the coordinatewise conditional differences
+For a filtration indexed by $`\mathbb{N}` the coordinatewise conditional differences
 
-`(u₀, u₁, u₂, …) ↦ (E₀ u₀, (E₁ - E₀) u₁, (E₂ - E₁) u₂, …)`
+$`(u_0, u_1, u_2, \ldots) \mapsto (E_0 u_0, (E_1 - E_0) u_1, (E_2 - E_1) u_2, \ldots)`
 
-therefore satisfy the same bounds with the constants `2 (r / s) ^ (1 / s)` for `s ≤ r` and
-`2 (r' / s') ^ (1 / s')` for `r ≤ s`, by Minkowski's inequality in `ℓˢ` and in `Lʳ`
-(`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp` and
-`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent`). These are the
-estimates behind the conditional difference projection on `Lʳ(S; ℓˢ(X))`, which compares
-martingale type and cotype at different exponents.
+therefore satisfy the same bounds with the constants $`2 (r / s)^{1 / s}` for $`s \le r` and
+$`2 (r' / s')^{1 / s'}` for $`r \le s`, by Minkowski's inequality in $`\mathcal{l}^s` and in $`L^r`
+({forward}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp` and
+{forward}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent`). These are
+the estimates behind the conditional difference projection on $`L^r(S; \mathcal{l}^s(X))`, which
+compares martingale type and cotype at different exponents.
 
-The ambient measure may be infinite, and the `uᵢ` are only assumed to be almost everywhere
+The ambient measure may be infinite, and the $`u_i` are only assumed to be almost everywhere
 strongly measurable: conditional Jensen holds for relative conditional expectations of such
-functions without any integrability. All sums are taken in `ℝ≥0∞`, so no summability is assumed
-either. At `r = ∞` the constant of the first range is infinite.
+functions without any integrability. All sums are taken in $`\mathbb{R}\ge0\infty`, so no
+summability is assumed either. At $`r = \infty` the constant of the first range is infinite.
 
 ## Main results
 
-* `TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le`,
-  `TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le_of_le_exponent`: the nonnegative diagonal map
-  `(aᵢ) ↦ (E[aᵢ | ℱ i])` on `Lʳ(ℓˢ)`, for `1 ≤ s ≤ r` and for `1 < r ≤ s < ∞`.
-* `TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp`,
-  `TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp_of_le_exponent`: the diagonal map
-  `(uᵢ) ↦ (Eᵢ uᵢ)` on `Lʳ(ℓˢ)` in the two ranges.
-* `TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp`,
-  `TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent`: the
-  conditional differences `(E₀ u₀, (E₁ - E₀) u₁, …)` on `Lʳ(ℓˢ)` in the two ranges.
+* {forward}`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le`,
+  {forward}`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le_of_le_exponent`: the nonnegative diagonal map
+  $`(a_i) \mapsto (E[a_i | \mathcal{F} i])` on $`L^r(\mathcal{l}^s)`, for $`1 \le s \le r` and for
+  $`1 < r \le s < \infty`.
+* {forward}`TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp`,
+  {forward}`TauCeti.eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp_of_le_exponent`: the diagonal map
+  $`(u_i) \mapsto (E_i u_i)` on $`L^r(\mathcal{l}^s)` in the two ranges.
+* {forward}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp`,
+  {forward}`TauCeti.eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent`: the
+  conditional differences $`(E_0 u_0, (E_1 - E_0) u_1, \ldots)` on $`L^r(\mathcal{l}^s)` in the two
+  ranges.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.2 (dual Doob inequality) and §3.5, pp. 238–244 (martingale type and
   cotype, including the duality argument for the conditional difference projection).
 -/
@@ -93,15 +101,15 @@ section Diagonal
 
 variable [LinearOrder ι] [Countable ι] {ℱ : Filtration ι m₀} [SigmaFiniteFiltration μ ℱ]
 
-/-- **Conditional expectations on mixed norm sequence spaces, nonnegative form.** For a countable
-family of nonnegative functions `aᵢ` and `1 ≤ s ≤ r ≤ ∞`,
+/-- *Conditional expectations on mixed norm sequence spaces, nonnegative form.* For a countable
+family of nonnegative functions $`a_i` and $`1 \le s \le r \le \infty`,
 
-`‖(∑ᵢ E[aᵢ | ℱ i] ^ s) ^ (1 / s)‖ᵣ ≤ (r / s) ^ (1 / s) ‖(∑ᵢ aᵢ ^ s) ^ (1 / s)‖ᵣ`,
+$`\|(\sum_i E[a_i \mid \mathcal{F} i]^s)^{1/s}\|_r \le (r / s)^{1/s} \|(\sum_i a_i^s)^{1/s}\|_r`,
 
-with both series summed in `ℝ≥0∞` and `E[· | ℱ i]` the nonnegative conditional expectation
-`MeasureTheory.condLExp`. The measure may be infinite and the `aᵢ` need not be integrable. At
-`r = ∞` the constant is infinite, so the bound only asserts that the left side vanishes when the
-right side does. -/
+with both series summed in $`\mathbb{R}\ge0\infty` and $`E[\cdot | \mathcal{F} i]` the nonnegative
+conditional expectation {name}`MeasureTheory.condLExp`. The measure may be infinite and the $`a_i`
+need not be integrable. At $`r = \infty` the constant is infinite, so the bound only asserts that
+the left side vanishes when the right side does. -/
 theorem eLpNorm_rpow_tsum_condLExp_rpow_le {a : ι → Ω → ℝ≥0∞} (ha : ∀ i, AEMeasurable (a i) μ)
     {s : ℝ} (hs : 1 ≤ s) {r : ℝ≥0∞} (hsr : ENNReal.ofReal s ≤ r) :
     eLpNorm (fun ω ↦ (∑' i, μ⁻[a i | ℱ i] ω ^ s) ^ (1 / s)) r μ ≤
@@ -130,8 +138,8 @@ theorem eLpNorm_rpow_tsum_condLExp_rpow_le {a : ι → Ω → ℝ≥0∞} (ha : 
   refine tsum_le_tsum fun i ↦ ?_
   grw [hω i, ← ENNReal.rpow_mul, inv_mul_cancel₀ hs0.ne', ENNReal.rpow_one]
 
-/-- Conditional Jensen at the exponent `1` compares the Banach-valued mixed norm with the
-nonnegative one: `‖Eᵢ uᵢ‖ ≤ E[‖uᵢ‖ | ℱ i]` almost everywhere. -/
+/-- Conditional Jensen at the exponent $`1` compares the Banach-valued mixed norm with the
+nonnegative one: $`\|E_i u_i\| \le E[\|u_i\| | \mathcal{F} i]` almost everywhere. -/
 private theorem eLpNorm_rpow_tsum_rpow_le_eLpNorm_rpow_tsum_condLExp_rpow {u h : ι → Ω → E}
     (hu : ∀ i, AEStronglyMeasurable (u i) μ) (hh : ∀ i, IsRelativeCondExp (ℱ.le i) μ (u i) (h i))
     {s : ℝ} (hs : 0 < s) (r : ℝ≥0∞) :
@@ -144,15 +152,15 @@ private theorem eLpNorm_rpow_tsum_rpow_le_eLpNorm_rpow_tsum_condLExp_rpow {u h :
   gcongr with i
   exact hω i
 
-/-- **Conditional expectations on mixed norm sequence spaces.** Let `hᵢ` be a relative conditional
-expectation of `uᵢ` with respect to `ℱ i` for each `i` of a countable index set. For
-`1 ≤ s ≤ r ≤ ∞`,
+/-- *Conditional expectations on mixed norm sequence spaces.* Let $`h_i` be a relative conditional
+expectation of $`u_i` with respect to $`\mathcal{F} i` for each $`i` of a countable index set. For
+$`1 \le s \le r \le \infty`,
 
-`‖(∑ᵢ ‖hᵢ‖ ^ s) ^ (1 / s)‖ᵣ ≤ (r / s) ^ (1 / s) ‖(∑ᵢ ‖uᵢ‖ ^ s) ^ (1 / s)‖ᵣ`,
+$`\|(\sum_i \|h_i\|^s)^{1/s}\|_r \le (r / s)^{1/s} \|(\sum_i \|u_i\|^s)^{1/s}\|_r`,
 
-with both series summed in `ℝ≥0∞`. The measure may be infinite and the `uᵢ` need not be
-integrable. At `r = ∞` the constant is infinite, so the bound only asserts that the left side
-vanishes when the right side does. -/
+with both series summed in $`\mathbb{R}\ge0\infty`. The measure may be infinite and the $`u_i` need
+not be integrable. At $`r = \infty` the constant is infinite, so the bound only asserts that the
+left side vanishes when the right side does. -/
 theorem eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp {u h : ι → Ω → E}
     (hu : ∀ i, AEStronglyMeasurable (u i) μ) (hh : ∀ i, IsRelativeCondExp (ℱ.le i) μ (u i) (h i))
     {s : ℝ} (hs : 1 ≤ s) {r : ℝ≥0∞} (hsr : ENNReal.ofReal s ≤ r) :
@@ -162,11 +170,13 @@ theorem eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp {u h : ι → Ω → E}
     (zero_lt_one.trans_le hs) r).trans
     (eLpNorm_rpow_tsum_condLExp_rpow_le (fun i ↦ (hu i).eNorm) hs hsr)
 
-/-! ### The range `r ≤ s`, by duality -/
+/-! ### The range $`r \le s`, by duality -/
 
-/-- Self-adjointness of the nonnegative conditional expectations, followed by Hölder's inequality
-in `ℓˢ` and in `Lʳ`: the pairing of `(E[aᵢ | ℱ i])` with `(cᵢ)` is at most the `Lʳ(ℓˢ)` norm of
-`(aᵢ)` times the `Lʳ'(ℓˢ')` norm of `(E[cᵢ | ℱ i])`. -/
+/-- Self-adjointness of the nonnegative conditional expectations, followed by Hölder's inequality in
+$`\mathcal{l}^s` and in $`L^r`: the pairing of $`(E[a_i | \mathcal{F} i])` with $`(c_i)` is at most
+the $`L^r(\mathcal{l}^s)` norm of $`(a_i)` times the $`L^{r'}(\mathcal{l}^{s'})` norm of
+$`(E[c_i | \mathcal{F} i])`.
+-/
 private theorem lintegral_tsum_condLExp_mul_le {a c : ι → Ω → ℝ≥0∞}
     (ha : ∀ i, AEMeasurable (a i) μ) (hc : ∀ i, AEMeasurable (c i) μ) {r s r' s' : ℝ}
     (hr : r.HolderConjugate r') (hs : s.HolderConjugate s') :
@@ -196,8 +206,8 @@ private theorem lintegral_tsum_condLExp_mul_le {a c : ι → Ω → ℝ≥0∞}
         rw [hnorm hr.pos hA, hnorm hr.symm.pos hB]
         exact ENNReal.lintegral_mul_le_Lp_mul_Lq μ hr hA hB
 
-/-- The duality step at a finite truncation: the `ℓˢ` norm of finitely many conditional
-expectations, each truncated at height `N`, paired with `f ∈ Lʳ'`. -/
+/-- The duality step at a finite truncation: the $`\mathcal{l}^s` norm of finitely many conditional
+expectations, each truncated at height {lean}`N`, paired with $`f \in L^{r'}`. -/
 private theorem lintegral_rpow_sum_min_condLExp_rpow_mul_le {a : ι → Ω → ℝ≥0∞}
     (ha : ∀ i, AEMeasurable (a i) μ) {f : Ω → ℝ≥0∞} (hf : AEMeasurable f μ) {r s r' s' : ℝ}
     (hr : r.HolderConjugate r') (hs : s.HolderConjugate s') (hsr' : s' ≤ r') (T : Finset ι)
@@ -258,15 +268,15 @@ private theorem lintegral_rpow_sum_min_condLExp_rpow_mul_le {a : ι → Ω → �
             simpa only [eNorm_eq_self] using hcf ω)
     _ = _ := by ring
 
-/-- **Conditional expectations on mixed norm sequence spaces below the diagonal, nonnegative
-form.** For a countable family of nonnegative functions `aᵢ`, Hölder conjugate pairs `(r, r')`
-and `(s, s')` with `r ≤ s`,
+/-- *Conditional expectations on mixed norm sequence spaces below the diagonal, nonnegative
+form.* For a countable family of nonnegative functions $`a_i`, Hölder conjugate pairs $`(r, r')`
+and $`(s, s')` with $`r \le s`,
 
-`‖(∑ᵢ E[aᵢ | ℱ i] ^ s) ^ (1 / s)‖ᵣ ≤ (r' / s') ^ (1 / s') ‖(∑ᵢ aᵢ ^ s) ^ (1 / s)‖ᵣ`,
+$`\|(\sum_i E[a_i \mid \mathcal{F} i]^s)^{1/s}\|_r \le (r' / s')^{1/s'} \|(\sum_i a_i^s)^{1/s}\|_r`,
 
-with both series summed in `ℝ≥0∞`. The conditional expectations are self-adjoint, so this is the
-dual of `TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le` at the exponents `s' ≤ r'`. The measure may
-be infinite and the `aᵢ` need not be integrable. -/
+with both series summed in $`\mathbb{R}\ge0\infty`. The conditional expectations are self-adjoint,
+so this is the dual of {name}`TauCeti.eLpNorm_rpow_tsum_condLExp_rpow_le` at the exponents
+$`s' \le r'`. The measure may be infinite and the $`a_i` need not be integrable. -/
 theorem eLpNorm_rpow_tsum_condLExp_rpow_le_of_le_exponent {a : ι → Ω → ℝ≥0∞}
     (ha : ∀ i, AEMeasurable (a i) μ) {r s r' s' : ℝ} (hr : r.HolderConjugate r')
     (hs : s.HolderConjugate s') (hrs : r ≤ s) :
@@ -312,14 +322,14 @@ theorem eLpNorm_rpow_tsum_condLExp_rpow_le_of_le_exponent {a : ι → Ω → ℝ
             _).aemeasurable.mul hf) hmono.directed_le
     _ ≤ _ := iSup_le fun p ↦ lintegral_rpow_sum_min_condLExp_rpow_mul_le ha hf hr hs hsr' p.1 p.2
 
-/-- **Conditional expectations on mixed norm sequence spaces below the diagonal.** Let `hᵢ` be a
-relative conditional expectation of `uᵢ` with respect to `ℱ i` for each `i` of a countable index
-set. For Hölder conjugate pairs `(r, r')` and `(s, s')` with `r ≤ s`,
+/-- *Conditional expectations on mixed norm sequence spaces below the diagonal.* Let $`h_i` be a
+relative conditional expectation of $`u_i` with respect to $`\mathcal{F} i` for each $`i` of a
+countable index set. For Hölder conjugate pairs $`(r, r')` and $`(s, s')` with $`r \le s`,
 
-`‖(∑ᵢ ‖hᵢ‖ ^ s) ^ (1 / s)‖ᵣ ≤ (r' / s') ^ (1 / s') ‖(∑ᵢ ‖uᵢ‖ ^ s) ^ (1 / s)‖ᵣ`,
+$`\|(\sum_i \|h_i\|^s)^{1/s}\|_r \le (r' / s')^{1/s'} \|(\sum_i \|u_i\|^s)^{1/s}\|_r`,
 
-with both series summed in `ℝ≥0∞`. The measure may be infinite and the `uᵢ` need not be
-integrable. -/
+with both series summed in $`\mathbb{R}\ge0\infty`. The measure may be infinite and the $`u_i` need
+not be integrable. -/
 theorem eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp_of_le_exponent {u h : ι → Ω → E}
     (hu : ∀ i, AEStronglyMeasurable (u i) μ) (hh : ∀ i, IsRelativeCondExp (ℱ.le i) μ (u i) (h i))
     {r s r' s' : ℝ} (hr : r.HolderConjugate r') (hs : s.HolderConjugate s') (hrs : r ≤ s) :
@@ -336,8 +346,9 @@ section Differences
 variable {ℱ : Filtration ℕ m₀} [SigmaFiniteFiltration μ ℱ]
 
 omit [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] in
-/-- Minkowski's inequality in `ℓˢ` and in `Lʳ` reduces the conditional differences to two
-instances of a diagonal bound with constant `C`, one for `(uⱼ)` and one for `(uⱼ₊₁)`. -/
+/-- Minkowski's inequality in $`\mathcal{l}^s` and in $`L^r` reduces the conditional differences to
+two instances of a diagonal bound with constant {lean}`C`, one for $`(u_j)` and one for
+$`(u_{j+1})`. -/
 private theorem eLpNorm_rpow_add_tsum_rpow_sub_le_two_mul {u h k : ℕ → Ω → E}
     (hu : ∀ j, AEStronglyMeasurable (u j) μ)
     (hh : ∀ j, IsRelativeCondExp (ℱ.le j) μ (u j) (h j))
@@ -390,15 +401,16 @@ private theorem eLpNorm_rpow_add_tsum_rpow_sub_le_two_mul {u h k : ℕ → Ω �
         · exact (hdiag (fun j ↦ hu (j + 1)) hk).trans (by gcongr)
     _ = _ := by rw [← two_mul, mul_assoc]
 
-/-- **Conditional differences on mixed norm sequence spaces.** Let `ℱ` be a filtration indexed by
-`ℕ`. For each `j` let `hⱼ` be a relative conditional expectation of `uⱼ` with respect to `ℱ j` and
-`kⱼ` one of `uⱼ₊₁` with respect to `ℱ j`, so that `hⱼ₊₁ - kⱼ = (Eⱼ₊₁ - Eⱼ) uⱼ₊₁`. For
-`1 ≤ s ≤ r ≤ ∞` the sequence `(h₀, h₁ - k₀, h₂ - k₁, …)` of conditional differences satisfies
+/-- *Conditional differences on mixed norm sequence spaces.* Let {lean}`ℱ` be a filtration indexed
+by $`\mathbb{N}`. For each $`j` let $`h_j` be a relative conditional expectation of $`u_j` with
+respect to $`\mathcal{F} j` and $`k_j` one of $`u_{j+1}` with respect to $`\mathcal{F} j`, so that
+$`h_{j+1} - k_j = (E_{j+1} - E_j) u_{j+1}`. For $`1 \le s \le r \le \infty` the sequence
+$`(h_0, h_1 - k_0, h_2 - k_1, \ldots)` of conditional differences satisfies
 
-`‖(‖h₀‖ ^ s + ∑ⱼ ‖hⱼ₊₁ - kⱼ‖ ^ s) ^ (1 / s)‖ᵣ ≤ 2 (r / s) ^ (1 / s) ‖(∑ⱼ ‖uⱼ‖ ^ s) ^ (1 / s)‖ᵣ`,
+$`\|(\|h_0\|^s + \sum_j \|h_{j+1} - k_j\|^s)^{1/s}\|_r \le 2 (r / s)^{1/s} \|(\sum_j \|u_j\|^s)^{1/s}\|_r`,
 
-with both series summed in `ℝ≥0∞`. The measure may be infinite and the `uⱼ` need not be
-integrable. At `r = ∞` the constant is infinite. -/
+with both series summed in $`\mathbb{R}\ge0\infty`. The measure may be infinite and the $`u_j` need
+not be integrable. At $`r = \infty` the constant is infinite. -/
 theorem eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp {u h k : ℕ → Ω → E}
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) (hh : ∀ j, IsRelativeCondExp (ℱ.le j) μ (u j) (h j))
     (hk : ∀ j, IsRelativeCondExp (ℱ.le j) μ (u (j + 1)) (k j)) {s : ℝ} (hs : 1 ≤ s) {r : ℝ≥0∞}
@@ -410,16 +422,16 @@ theorem eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp {u h k : ℕ → 
     (le_trans (by simpa using ENNReal.ofReal_le_ofReal hs) hsr)
     fun hv hw ↦ eLpNorm_rpow_tsum_rpow_le_of_isRelativeCondExp hv hw hs hsr
 
-/-- **Conditional differences on mixed norm sequence spaces below the diagonal.** Let `ℱ` be a
-filtration indexed by `ℕ`. For each `j` let `hⱼ` be a relative conditional expectation of `uⱼ` with
-respect to `ℱ j` and `kⱼ` one of `uⱼ₊₁` with respect to `ℱ j`. For Hölder conjugate pairs
-`(r, r')` and `(s, s')` with `r ≤ s`, the sequence `(h₀, h₁ - k₀, h₂ - k₁, …)` of conditional
-differences satisfies
+/-- *Conditional differences on mixed norm sequence spaces below the diagonal.* Let {lean}`ℱ` be a
+filtration indexed by $`\mathbb{N}`. For each $`j` let $`h_j` be a relative conditional expectation
+of $`u_j` with respect to $`\mathcal{F} j` and $`k_j` one of $`u_{j+1}` with respect to
+$`\mathcal{F} j`. For Hölder conjugate pairs $`(r, r')` and $`(s, s')` with $`r \le s`, the sequence
+$`(h_0, h_1 - k_0, h_2 - k_1, \ldots)` of conditional differences satisfies
 
-`‖(‖h₀‖ ^ s + ∑ⱼ ‖hⱼ₊₁ - kⱼ‖ ^ s) ^ (1 / s)‖ᵣ ≤ 2 (r' / s') ^ (1 / s') ‖(∑ⱼ ‖uⱼ‖ ^ s) ^ (1 / s)‖ᵣ`,
+$`\|(\|h_0\|^s + \sum_j \|h_{j+1} - k_j\|^s)^{1/s}\|_r \le 2 (r' / s')^{1/s'} \|(\sum_j \|u_j\|^s)^{1/s}\|_r`,
 
-with both series summed in `ℝ≥0∞`. The measure may be infinite and the `uⱼ` need not be
-integrable. -/
+with both series summed in $`\mathbb{R}\ge0\infty`. The measure may be infinite and the $`u_j` need
+not be integrable. -/
 theorem eLpNorm_rpow_add_tsum_rpow_sub_le_of_isRelativeCondExp_of_le_exponent {u h k : ℕ → Ω → E}
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) (hh : ∀ j, IsRelativeCondExp (ℱ.le j) μ (u j) (h j))
     (hk : ∀ j, IsRelativeCondExp (ℱ.le j) μ (u (j + 1)) (k j)) {r s r' s' : ℝ}

@@ -8,39 +8,47 @@ module
 public import TauCeti.Probability.Martingale.Transform.OperatorField.Basic
 import TauCeti.Data.Int.Interval
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Apply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variation estimate for martingale transforms
 
-For operator fields `z : Ω → E →L[𝕜] Y` and `v : ℤ → Ω → E →L[𝕜] Y` bounded by `L`, the transform
-`T_n f = z (f a) + ∑_{a < j ≤ n} v j (f j - f (j - 1))` of `TauCeti.martingaleTransform` is
-controlled on a window `[a, b]` by the variation of the path:
+For operator fields $`z : \Omega \to (E \to Y)`, a map sending each point of $`\Omega` to a
+continuous $`\Bbbk`-linear map from $`E` to $`Y`, and $`v : \mathbb{Z} \to \Omega \to (E \to Y)`, a
+family indexed by $`\mathbb{Z}` of maps sending each point of $`\Omega` to a continuous
+$`\Bbbk`-linear map from $`E` to $`Y`, bounded by $`L`, the transform
+$`T_n f = z(f(a)) + \sum_{a < j \le n} v(j)(f(j) - f(j - 1))` of {name}`TauCeti.martingaleTransform`
+is controlled on a window $`[a, b]` by the variation of the path:
 
-  `max_{a ≤ n ≤ b} ‖T_n f‖ ≤ L (‖f a‖ + ∑_{a < j ≤ b} ‖f j - f (j - 1)‖)`.
+  $`\max_{a \le n \le b} \|T_n f\| \le L (\|f a\| + \sum_{a < j \le b} \|f j - f (j - 1)\|)`.
 
-This needs no martingale property. It is the estimate used for the part of controlled variation
-in a Davis decomposition `f = g + h`
-(`TauCeti.MartingaleOnCover.exists_davis_decomposition_Icc`): the maximal function of the
-transform of `f` is at most that of `g` plus `L` times the variation of `h`, and the latter has
-`Lᵖ` seminorm at most `(p + 1)` times that of the maximal function of `f`. The good part `g` has
-predictably bounded jumps and is handled by Burkholder's good-λ inequality.
+This needs no martingale property. It is the estimate used for the part of controlled variation in a
+Davis decomposition $`f = g + h`
+({name (scope := "TauCeti.Probability.Martingale.Davis.TwoSided")}`TauCeti.MartingaleOnCover.exists_davis_decomposition_Icc`):
+the maximal function of the transform of $`f` is at most that of $`g` plus $`L` times the variation
+of $`h`, and the latter has $`L^p` seminorm at most $`(p + 1)` times that of the maximal function of
+$`f`. The good part $`g` has predictably bounded jumps and is handled by Burkholder's good-λ
+inequality.
 
 The coefficient bounds are tested on each vector separately, with exceptional null sets that may
 depend on the vector. They pass to the strongly measurable differences of the path by
-`MeasureTheory.AEStronglyMeasurable.ae_norm_clm_apply_le_of_forall`.
+{name}`MeasureTheory.AEStronglyMeasurable.ae_norm_clm_apply_le_of_forall`.
 
 ## Main results
 
-* `TauCeti.iSup_eNorm_martingaleTransform_le_mul`: the pathwise variation bound.
-* `TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_le_mul`: its `Lᵖ` form.
-* `TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_add_le`: the maximal function of the transform
-  of `g + h` in `Lᵖ`, `1 ≤ p`, is at most that of `g` plus `L` times the variation of `h`.
-* `TauCeti.aestronglyMeasurable_iSup_eNorm_martingaleTransform`: measurability of the maximal
-  function of the transform over a window.
+* {forward}`TauCeti.iSup_eNorm_martingaleTransform_le_mul`: the pathwise variation bound.
+* {forward}`TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_le_mul`: its $`L^p` form.
+* {forward}`TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_add_le`: the maximal function of the
+  transform of $`g + h` in $`L^p`, $`1 \le p`, is at most that of $`g` plus $`L` times the variation
+  of $`h`.
+* {forward}`TauCeti.aestronglyMeasurable_iSup_eNorm_martingaleTransform`: measurability of the
+  maximal function of the transform over a window.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5, the proof of 3.5.4, pp. 232–234.
 -/
 
@@ -60,9 +68,9 @@ variable {𝕜 : Type*} [NormedField 𝕜]
   [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   {z : Ω → E →L[𝕜] Y} {v : ℤ → Ω → E →L[𝕜] Y} {a b : ℤ} {f : ℤ → Ω → E}
 
-/-- **Transforms of paths of bounded variation.** If the coefficients are bounded by `L` on the
-starting value and on the differences in the window `(a, b]`, then throughout the window `[a, b]`
-the transform is at most `L` times the variation of the path, including its starting value. -/
+/-- *Transforms of paths of bounded variation.* If the coefficients are bounded by {lean}`L` on the
+starting value and on the differences in the window $`(a, b]`, then throughout the window $`[a, b]`
+the transform is at most {lean}`L` times the variation of the path, including its starting value. -/
 theorem iSup_eNorm_martingaleTransform_le_mul {L : ℝ≥0∞} {ω : Ω}
     (hz : ‖z ω (f a ω)‖ₑ ≤ L * ‖f a ω‖ₑ)
     (hv : ∀ j ∈ Ioc a b, ‖v j ω (f j ω - f (j - 1) ω)‖ₑ ≤ L * ‖f j ω - f (j - 1) ω‖ₑ) :
@@ -75,8 +83,8 @@ theorem iSup_eNorm_martingaleTransform_le_mul {L : ℝ≥0∞} {ω : Ω}
   exact (eNorm_sum_le _ _).trans ((sum_le_sum fun j hj ↦ hv j (hsub hj)).trans
     (sum_le_sum_of_subset hsub))
 
-/-- The maximal function of the transform of `g + h` over a window is at most the sum of those of
-`g` and of `h`. -/
+/-- The maximal function of the transform of $`g + h` over a window is at most the sum of those of
+{lean}`g` and of {lean}`h`. -/
 private theorem iSup_eNorm_martingaleTransform_add_le {g h : ℤ → Ω → E} (ω : Ω) :
     ⨆ n ∈ Icc a b, ‖martingaleTransform z v a (g + h) n ω‖ₑ ≤
       (⨆ n ∈ Icc a b, ‖martingaleTransform z v a g n ω‖ₑ) +
@@ -108,11 +116,12 @@ theorem aestronglyMeasurable_iSup_eNorm_martingaleTransform
   exact (hfa.martingaleTransform (fun j hj ↦ hf j (hsub hj)) hz
     fun j hj ↦ hv j (hsub hj)).eNorm
 
-/-- **The variation estimate for martingale transforms.** Let the orbits `ω ↦ z ω x` and
-`ω ↦ v j ω x`, `a < j ≤ b`, be almost everywhere strongly measurable and bounded by `L ‖x‖`
-almost everywhere, with exceptional null sets that may depend on `x`. Then the maximal function
-of the transform over the window `[a, b]` has `Lᵖ` seminorm at most `L` times that of the
-variation `‖f a‖ + ∑_{a < j ≤ b} ‖f j - f (j - 1)‖` of the path. -/
+/-- *The variation estimate for martingale transforms.* Let the orbits $`\omega \mapsto z \omega x`
+and $`\omega \mapsto v j \omega x`, $`a < j \le b`, be almost everywhere strongly measurable and
+bounded by $`L \|x\|` almost everywhere, with exceptional null sets that may depend on $`x`. Then
+the maximal function of the transform over the window $`[a, b]` has $`L^p` seminorm at most
+{lean}`L` times that of the variation $`\|f a\| + \sum_{a < j \le b} \|f j - f (j - 1)\|` of the
+path. -/
 theorem eLpNorm_iSup_eNorm_martingaleTransform_le_mul {p : ℝ≥0∞} {L : ℝ≥0}
     (hfa : AEStronglyMeasurable (f a) μ) (hf : ∀ j ∈ Ioc a b, AEStronglyMeasurable (f j) μ)
     (hz : ∀ x, AEStronglyMeasurable (fun ω ↦ z ω x) μ) (hzL : ∀ x, ∀ᵐ ω ∂μ, ‖z ω x‖ ≤ L * ‖x‖)
@@ -138,10 +147,11 @@ theorem eLpNorm_iSup_eNorm_martingaleTransform_le_mul {p : ℝ≥0∞} {L : ℝ�
   simp only [eNorm_eq_self]
   exact iSup_eNorm_martingaleTransform_le_mul (hL hzω) fun j hj ↦ hL (hvω j hj)
 
-/-- **Transforms of a split path.** Under the coefficient bounds of
-`TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_le_mul`, for `1 ≤ p` the maximal function over the
-window `[a, b]` of the transform of `g + h` has `Lᵖ` seminorm at most that of the transform of `g`
-plus `L` times that of the variation `‖h a‖ + ∑_{a < j ≤ b} ‖h j - h (j - 1)‖` of `h`. -/
+/-- *Transforms of a split path.* Under the coefficient bounds of
+{name}`TauCeti.eLpNorm_iSup_eNorm_martingaleTransform_le_mul`, for $`1 \le p` the maximal function
+over the window $`[a, b]` of the transform of $`g + h` has $`L^p` seminorm at most that of the
+transform of {lean}`g` plus {lean}`L` times that of the variation
+$`\|h a\| + \sum_{a < j \le b} \|h j - h (j - 1)\|` of {lean}`h`. -/
 theorem eLpNorm_iSup_eNorm_martingaleTransform_add_le {p : ℝ≥0∞} (hp : 1 ≤ p) {L : ℝ≥0}
     (hga : AEStronglyMeasurable (g a) μ) (hg : ∀ j ∈ Ioc a b, AEStronglyMeasurable (g j) μ)
     (hha : AEStronglyMeasurable (h a) μ) (hh : ∀ j ∈ Ioc a b, AEStronglyMeasurable (h j) μ)

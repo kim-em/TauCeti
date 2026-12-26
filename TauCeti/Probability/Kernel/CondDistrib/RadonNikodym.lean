@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.CondDistrib
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
+set_option doc.verso true
+
 /-!
 # Conditional probabilities as Radon–Nikodym derivatives
 

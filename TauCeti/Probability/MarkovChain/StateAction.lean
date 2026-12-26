@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Probability.Process.MarkovChain
 public import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The state process of a chain driven by a stationary randomized control
 
-Let `τ : Kernel (α × β) α` give the law of the next state from a state and an action, and let
-`ρ : Kernel α β` choose an action at random from the current state. Alternating the two gives a
-Markov chain on state-action pairs: from `(s, a)` the next state `s'` is drawn from `τ (s, a)`,
-and then the next action from `ρ s'`. Its transition kernel is `τ ⊗ₖ ρ.comap Prod.snd _`.
+Let $`\tau : \operatorname{Kernel}(\alpha \times \beta, \alpha)` give the law of the next state from
+a state and an action, and let $`\rho : \operatorname{Kernel}(\alpha, \beta)` choose an action at
+random from the current state. Alternating the two gives a Markov chain on state-action pairs: from
+$`(s, a)` the next state $`s'` is drawn from $`\tau (s, a)`, and then the next action from
+$`\rho s'`. Its transition kernel is $`\tau \otimes_k` ({name}`ProbabilityTheory.Kernel.comap` of
+$`\rho` along {name}`Prod.snd`).
 
-The states alone form a Markov chain, whose kernel `(ρ ⊗ₖ τ).snd` averages `τ (s, ·)` over the
-actions drawn from `ρ s`. This is not an instance of the lumping criterion
-`MeasureTheory.Measure.markovChainLaw_map_comp`: the law of the next state depends on the current
-action and not only on the current state. The point is that, given the states up to time `n`,
-the action at time `n` is drawn from `ρ` at the state at time `n`, once the earlier actions are
-integrated out.
+The states alone form a Markov chain, whose kernel $`\operatorname{snd}(\rho \otimes_k \tau)`
+averages $`\tau (s, \cdot)` over the actions drawn from $`\rho s`. This is not an instance of the
+lumping criterion
+{name (scope := "TauCeti.Probability.MarkovChain.MarkovProperty")}`MeasureTheory.Measure.markovChainLaw_map_comp`:
+the law of the next state depends on the current action and not only on the current state. The point
+is that, given the states up to time $`n`, the action at time $`n` is drawn from $`\rho` at the
+state at time $`n`, once the earlier actions are integrated out.
 
 This is how a stationary randomized policy of a Markov decision process turns its trajectory law
 into a Markov chain on the states.
 
 ## Main statements
 
-* `MeasureTheory.Measure.markovChainLaw_compProd_map_prefix` — given the states up to time `n`,
-  the action at time `n` has law `ρ` at the state at time `n`.
-* `MeasureTheory.Measure.markovChainLaw_compProd_map_fst` — the states form the Markov chain of
-  `(ρ ⊗ₖ τ).snd`, started from the initial law of the states.
-* `MeasureTheory.Measure.markovChainLaw_compProd_map_eval` — the state-action pair at time `n`
-  has law `(((ρ ⊗ₖ τ).snd ^ n) ∘ₘ ν) ⊗ₘ ρ`.
-* `MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_state_succ` — given the state-action
-  pairs up to time `n`, the state at time `n + 1` has law `τ` at the pair at time `n`.
-* `MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_action_succ` — given in addition the
-  state at time `n + 1`, the action at time `n + 1` has law `ρ` at that state.
+* {forward}`MeasureTheory.Measure.markovChainLaw_compProd_map_prefix` — given the states up to time
+  $`n`, the action at time $`n` has law $`\rho` at the state at time $`n`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_compProd_map_fst` — the states form the Markov
+  chain of $`\operatorname{snd}(\rho \otimes_k \tau)`, started from the initial law of the states.
+* {forward}`MeasureTheory.Measure.markovChainLaw_compProd_map_eval` — the state-action pair at time
+  $`n` has law $`((\operatorname{snd}(\rho \otimes_k \tau)^n) \circ_m \nu) \otimes_m \rho`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_state_succ` — given the
+  state-action pairs up to time $`n`, the state at time $`n + 1` has law $`\tau` at the pair at time
+  $`n`.
+* {forward}`MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_action_succ` — given in
+  addition the state at time $`n + 1`, the action at time $`n + 1` has law $`\rho` at that state.
 
 ## References
 
-* M. L. Puterman, *Markov decision processes: discrete stochastic dynamic programming*, Wiley
+* M. L. Puterman, _Markov decision processes: discrete stochastic dynamic programming_, Wiley
   (1994), §2.1.6 and §5.3.
 -/
 
@@ -56,21 +63,23 @@ namespace TauCeti.Probability
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   (ν : Measure α) (τ : Kernel (α × β) α) (ρ : Kernel α β) [IsMarkovKernel τ] [IsMarkovKernel ρ]
 
-/-- The law of the chain of state-action pairs that draws the next state from `τ` and then the
-next action from `ρ` at that state, started from `ν ⊗ₘ ρ`. -/
+/-- The law of the chain of state-action pairs that draws the next state from {lean}`τ` and then the
+next action from {lean}`ρ` at that state, started from {lean}`ν ⊗ₘ ρ`. -/
 private abbrev stateActionLaw : Measure (ℕ → α × β) :=
   markovChainLaw (ν ⊗ₘ ρ) (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)
 
-/-- Under `stateActionLaw`, given the states up to time `n`, the action at time `n` has law `ρ` at
-the state at time `n`: the induction hypothesis of `markovChainLaw_compProd_map_prefix`. -/
+/-- Under {name}`stateActionLaw`, given the states up to time {lean}`n`, the action at time
+{lean}`n` has law {lean}`ρ` at the state at time {lean}`n`: the induction hypothesis of
+{forward (full := MeasureTheory.Measure.markovChainLaw_compProd_map_prefix)}`markovChainLaw_compProd_map_prefix`.
+-/
 private def ActionGivenStates (n : ℕ) : Prop :=
   (stateActionLaw ν τ ρ).map (fun x ↦ ((fun i : Fin (n + 1) ↦ (x i).1), (x n).2)) =
     ((stateActionLaw ν τ ρ).map fun x (i : Fin (n + 1)) ↦ (x i).1) ⊗ₘ
       ρ.comap (fun w : Fin (n + 1) → α ↦ w (Fin.last n)) (measurable_pi_apply _)
 
-/-- If, given the states up to time `n`, the action at time `n` has law `ρ` at the state at time
-`n`, then forgetting the actions in the one-step extension of the state-action prefix by `τ`
-leaves the state prefix extended by `(ρ ⊗ₖ τ).snd`. -/
+/-- If, given the states up to time {lean}`n`, the action at time {lean}`n` has law {lean}`ρ` at the
+state at time {lean}`n`, then forgetting the actions in the one-step extension of the state-action
+prefix by {lean}`τ` leaves the state prefix extended by {lean}`(ρ ⊗ₖ τ).snd`. -/
 private theorem map_prefix_fst_succ (n : ℕ) (hA : ActionGivenStates ν τ ρ n) :
     (((stateActionLaw ν τ ρ).map fun x (i : Fin (n + 1)) ↦ x i) ⊗ₘ
         τ.comap (fun z : Fin (n + 1) → α × β ↦ z (Fin.last n)) (measurable_pi_apply _)).map
@@ -103,9 +112,9 @@ private theorem map_prefix_fst_succ (n : ℕ) (hA : ActionGivenStates ν τ ρ n
     (ρ.comap (fun w : Fin (n + 1) → α ↦ w (Fin.last n)) hlast) _ (by rw [hprefix, hprefixF, hA]),
     hprefixF, ← Kernel.comap_compProd, Kernel.snd_comap]
 
-/-- If, given the states up to time `n`, the action at time `n` has law `ρ` at the state at time
-`n`, then, given the same states, the state at time `n + 1` has law `(ρ ⊗ₖ τ).snd` at the state
-at time `n`. -/
+/-- If, given the states up to time {lean}`n`, the action at time {lean}`n` has law {lean}`ρ` at the
+state at time {lean}`n`, then, given the same states, the state at time $`n + 1` has law
+{lean}`(ρ ⊗ₖ τ).snd` at the state at time {lean}`n`. -/
 private theorem map_prefix_fst_succ_eq_compProd (n : ℕ) (hA : ActionGivenStates ν τ ρ n) :
     (stateActionLaw ν τ ρ).map (fun x ↦ ((fun i : Fin (n + 1) ↦ (x i).1), (x (n + 1)).1)) =
       ((stateActionLaw ν τ ρ).map fun x (i : Fin (n + 1)) ↦ (x i).1) ⊗ₘ
@@ -127,8 +136,8 @@ private theorem map_prefix_fst_succ_eq_compProd (n : ℕ) (hA : ActionGivenState
           Kernel.fst_compProd]
     _ = _ := map_prefix_fst_succ ν τ ρ n hA
 
-/-- The inductive step: if the action at time `n` has law `ρ` at the state at time `n` given the
-states up to time `n`, then the same holds at time `n + 1`. -/
+/-- The inductive step: if the action at time {lean}`n` has law {lean}`ρ` at the state at time
+{lean}`n` given the states up to time {lean}`n`, then the same holds at time $`n + 1`. -/
 private theorem map_prefix_succ_eq_compProd (n : ℕ) (hA : ActionGivenStates ν τ ρ n) :
     ActionGivenStates ν τ ρ (n + 1) := by
   unfold ActionGivenStates stateActionLaw
@@ -180,8 +189,8 @@ private theorem map_prefix_succ_eq_compProd (n : ℕ) (hA : ActionGivenStates ν
         rw [← hρ, Measure.map_prodMap_compProd_comap _ _ hsnoc,
           map_finSnoc_map_prefix_eval μ (fun k ↦ (measurable_pi_apply k).fst.aemeasurable)]
 
-/-- The initial state-action pair has law `ν ⊗ₘ ρ`, so the initial action has law `ρ` at the
-initial state. -/
+/-- The initial state-action pair has law {lean}`ν ⊗ₘ ρ`, so the initial action has law {lean}`ρ` at
+the initial state. -/
 private theorem map_prefix_zero_eq_compProd [SFinite ν] : ActionGivenStates ν τ ρ 0 := by
   unfold ActionGivenStates stateActionLaw
   set μ := markovChainLaw (ν ⊗ₘ ρ) (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)
@@ -204,11 +213,11 @@ private theorem map_prefix_zero_eq_compProd [SFinite ν] : ActionGivenStates ν 
   refine Prod.ext (funext fun i ↦ ?_) rfl
   simp [Fin.fin_one_eq_zero i]
 
-/-- **The action given the states.** Under the chain of state-action pairs that draws the next
-state from `τ` and then the next action from `ρ` at that state, the joint law of the states up to
-time `n` and of the action at time `n` is the law of the states extended by `ρ` at the state at
-time `n`. That is, given the states up to time `n`, the action at time `n` has law `ρ` at the
-current state, once the earlier actions are integrated out. -/
+/-- *The action given the states.* Under the chain of state-action pairs that draws the next state
+from {lean}`τ` and then the next action from {lean}`ρ` at that state, the joint law of the states up
+to time {lean}`n` and of the action at time {lean}`n` is the law of the states extended by {lean}`ρ`
+at the state at time {lean}`n`. That is, given the states up to time {lean}`n`, the action at time
+{lean}`n` has law {lean}`ρ` at the current state, once the earlier actions are integrated out. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_prefix [SFinite ν]
     (n : ℕ) :
     (markovChainLaw (ν ⊗ₘ ρ) (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)).map
@@ -220,11 +229,11 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_prefix [SFinite
   | zero => exact map_prefix_zero_eq_compProd ν τ ρ
   | succ n ih => exact map_prefix_succ_eq_compProd ν τ ρ n ih
 
-/-- **The states of a chain driven by a stationary randomized control form a Markov chain.**
-Under the chain of state-action pairs that draws the next state from `τ` and then the next action
-from `ρ` at that state, started from `ν ⊗ₘ ρ`, the states form the Markov chain of
-`(ρ ⊗ₖ τ).snd` started from `ν`. Its transition from `s` draws an action from `ρ s` and then the
-next state from `τ` at `s` and that action. -/
+/-- *The states of a chain driven by a stationary randomized control form a Markov chain.* Under the
+chain of state-action pairs that draws the next state from {lean}`τ` and then the next action from
+{lean}`ρ` at that state, started from {lean}`ν ⊗ₘ ρ`, the states form the Markov chain of
+{lean}`(ρ ⊗ₖ τ).snd` started from {lean}`ν`. Its transition from $`s` draws an action from $`\rho s`
+and then the next state from {lean}`τ` at $`s` and that action. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_fst [IsFiniteMeasure ν] :
     (markovChainLaw (ν ⊗ₘ ρ) (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)).map
@@ -242,10 +251,11 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_fst [IsFiniteMe
     exact map_prefix_fst_succ_eq_compProd ν τ ρ n
       (Measure.markovChainLaw_compProd_map_prefix ν τ ρ n)
 
-/-- **The state-action pair at time `n`.** Under the chain of state-action pairs that draws the
-next state from `τ` and then the next action from `ρ` at that state, started from `ν ⊗ₘ ρ`, the
-pair at time `n` has law `(((ρ ⊗ₖ τ).snd ^ n) ∘ₘ ν) ⊗ₘ ρ`: the state follows `n` steps of the
-averaged kernel, and the action is drawn from `ρ` at that state. -/
+/-- *The state-action pair at time {lean}`n`.* Under the chain of state-action pairs that draws the
+next state from {lean}`τ` and then the next action from {lean}`ρ` at that state, started from
+{lean}`ν ⊗ₘ ρ`, the pair at time {lean}`n` has law {lean}`(((ρ ⊗ₖ τ).snd ^ n) ∘ₘ ν) ⊗ₘ ρ`: the state
+follows {lean}`n` steps of the averaged kernel, and the action is drawn from {lean}`ρ` at that
+state. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_eval [IsFiniteMeasure ν]
     (n : ℕ) :
     (markovChainLaw (ν ⊗ₘ ρ) (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)).map (fun x ↦ x n) =
@@ -266,10 +276,10 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_eval [IsFiniteM
         rw [Measure.markovChainLaw_compProd_map_prefix,
           Measure.map_prodMap_compProd_comap _ _ hlast, hstate]
 
-/-- **The next state given the state-action pairs.** Under the chain of state-action pairs that
-draws the next state from `τ` and then the next action from `ρ` at that state, from any initial
-law `μ`, the joint law of the pairs up to time `n` and of the state at time `n + 1` is the law of
-the pairs extended by `τ` at the pair at time `n`. -/
+/-- *The next state given the state-action pairs.* Under the chain of state-action pairs that draws
+the next state from {lean}`τ` and then the next action from {lean}`ρ` at that state, from any
+initial law {lean}`μ`, the joint law of the pairs up to time {lean}`n` and of the state at time
+$`n + 1` is the law of the pairs extended by {lean}`τ` at the pair at time {lean}`n`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_state_succ
     (μ : Measure (α × β)) [SFinite μ] (n : ℕ) :
     (markovChainLaw μ (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)).map
@@ -284,11 +294,11 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_state_su
     Measure.map_map (by fun_prop) (by fun_prop)]
   simp [Function.comp_def]
 
-/-- **The next action given the state-action pairs and the next state.** Under the chain of
-state-action pairs that draws the next state from `τ` and then the next action from `ρ` at that
-state, from any initial law `μ`, the joint law of the pairs up to time `n`, the state at time
-`n + 1` and the action at time `n + 1` is the law of the first two extended by `ρ` at the state at
-time `n + 1`. -/
+/-- *The next action given the state-action pairs and the next state.* Under the chain of
+state-action pairs that draws the next state from {lean}`τ` and then the next action from {lean}`ρ`
+at that state, from any initial law {lean}`μ`, the joint law of the pairs up to time {lean}`n`, the
+state at time $`n + 1` and the action at time $`n + 1` is the law of the first two extended by
+{lean}`ρ` at the state at time $`n + 1`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_compProd_map_prefix_action_succ
     (μ : Measure (α × β)) [SFinite μ] (n : ℕ) :
     (markovChainLaw μ (τ ⊗ₖ ρ.comap Prod.snd measurable_snd)).map

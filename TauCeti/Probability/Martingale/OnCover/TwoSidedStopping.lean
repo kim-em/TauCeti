@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Probability.Martingale.StoppingNorm
 import TauCeti.Probability.Process.Filtration.BackwardLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided stopping for martingales on a cover
 
-Consider a martingale on a cover indexed by a countable discrete linear order with no first
-time, such as `ℤ`, on a σ-finite filtration. A two-sided stopping time may equal `−∞`. On this
-event the stopped process is constant in time, so any tail-measurable value gives a martingale
+Consider a martingale on a cover indexed by a countable discrete linear order with no first time,
+such as $`\mathbb{Z}`, on a σ-finite filtration. A two-sided stopping time may equal $`-\infty`. On
+this event the stopped process is constant in time, so any tail-measurable value gives a martingale
 on a cover. Indeed the event belongs to every level, and on its complement
-`TauCeti.MartingaleOnCover.stoppedProcess` applies after replacing `−∞` by `+∞`. This needs no
-global integrability of the levels or of the tail value.
+{name}`TauCeti.MartingaleOnCover.stoppedProcess` applies after replacing $`-\infty` by $`+\infty`.
+This needs no global integrability of the levels or of the tail value.
 
-For norm estimates the value at `−∞` must be tied to the original process. Given an a.e.
-backward limit on the events where either time equals `−∞`, `TauCeti.MartingaleOnCover.stop_start`
-gives strongly adapted martingale versions of the stopped, started and started stopped processes
-with simultaneous bounds for all `1 ≤ p ≤ ∞`. The supplied limit need not itself be measurable:
-we use the tail-measurable representative from
-`MeasureTheory.StronglyAdapted.stronglyMeasurable_iInf_limUnder_atBot`.
+For norm estimates the value at $`-\infty` must be tied to the original process. Given an a.e.
+backward limit on the events where either time equals $`-\infty`,
+{forward}`TauCeti.MartingaleOnCover.stop_start` gives strongly adapted martingale versions of the
+stopped, started and started stopped processes with simultaneous bounds for all
+$`1 \le p \le \infty`. The supplied limit need not itself be measurable: we use the tail-measurable
+representative from {name}`MeasureTheory.StronglyAdapted.stronglyMeasurable_iInf_limUnder_atBot`.
 
-A martingale on a cover that is almost everywhere constant up to a time `a` has a version whose
-value at `a` is tail-measurable (`TauCeti.MartingaleOnCover.exists_ae_eq_stronglyMeasurable_iInf`):
-replace it up to time `a` by this backward limit. Holding this version constant before `a` and
-stopping it at a time `b ≥ a` gives a martingale on a cover that is constant up to time `a` and
-from time `b` on and agrees with the original one almost everywhere on `[a, b]`
-(`TauCeti.MartingaleOnCover.exists_ae_eq_window`).
+A martingale on a cover that is almost everywhere constant up to a time $`a` has a version whose
+value at $`a` is tail-measurable
+({forward}`TauCeti.MartingaleOnCover.exists_ae_eq_stronglyMeasurable_iInf`): replace it up to time
+$`a` by this backward limit. Holding this version constant before $`a` and stopping it at a time
+$`b \ge a` gives a martingale on a cover that is constant up to time $`a` and from time $`b` on and
+agrees with the original one almost everywhere on $`[a, b]`
+({forward}`TauCeti.MartingaleOnCover.exists_ae_eq_window`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §3.1, in particular Proposition 3.1.14.
 -/
 
@@ -50,9 +54,10 @@ variable {Ω ι E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [LinearOrder ι] [Countable ι] [Nonempty ι] {ℱ : Filtration ι m} {f : ι → Ω → E} {u : Ω → E}
   {τ σ : Ω → WithBot (WithTop ι)}
 
-/-- A martingale on a cover that is almost everywhere constant up to time `a` has a version that
-is a martingale on a cover and whose value at time `a` is measurable for the tail σ-algebra:
-replace it up to time `a` by its backward limit `limUnder atBot (f · ω)`. -/
+/-- A martingale on a cover that is almost everywhere constant up to time {lean}`a` has a version
+that is a martingale on a cover and whose value at time {lean}`a` is measurable for the tail
+σ-algebra: replace it up to time {lean}`a` by its backward limit
+{lean}`fun ω ↦ limUnder atBot (f · ω)`. -/
 theorem exists_ae_eq_stronglyMeasurable_iInf (hf : MartingaleOnCover f ℱ μ) {a : ι}
     (hfa : ∀ j ≤ a, f j =ᵐ[μ] f a) :
     ∃ g : ι → Ω → E, MartingaleOnCover g ℱ μ ∧ (∀ j, f j =ᵐ[μ] g j) ∧
@@ -81,8 +86,8 @@ theorem exists_ae_eq_stronglyMeasurable_iInf (hf : MartingaleOnCover f ℱ μ) {
 variable [NoMinOrder ι] [SuccOrder ι] [IsSuccArchimedean ι] [SigmaFiniteFiltration μ ℱ]
 
 /-- On a σ-finite discrete filtration with no first time, stopping a martingale on a cover at a
-two-sided stopping time preserves the martingale property for any tail-measurable value at `−∞`.
-No convergence at `−∞` is required. -/
+two-sided stopping time preserves the martingale property for any tail-measurable value at
+$`-\infty`. No convergence at $`-\infty` is required. -/
 protected theorem stoppedPath (hf : MartingaleOnCover f ℱ μ) (hτ : IsTwoSidedStoppingTime ℱ τ)
     (hu : StronglyMeasurable[⨅ i, ℱ i] u) : MartingaleOnCover (stoppedPath τ u f) ℱ μ := by
   let A := {ω | τ ω = ⊥}
@@ -108,8 +113,8 @@ protected theorem stoppedPath (hf : MartingaleOnCover f ℱ μ) (hτ : IsTwoSide
     exact ((hi i).isRelativeCondExp_self (hm i)).add
       ((hg.isRelativeCondExp hij).indicator (hA i).compl) (hi i) (hj hij)
 
-/-- If the supplied value is the a.e. backward limit on `{τ = ⊥}`, the stopped path has a
-martingale version on a cover, without a measurability assumption on that value. -/
+/-- If the supplied value is the a.e. backward limit on {lean}`{ω | τ ω = ⊥}`, the stopped path has
+a martingale version on a cover, without a measurability assumption on that value. -/
 theorem exists_martingaleOnCover_ae_eq_stoppedPath (hf : MartingaleOnCover f ℱ μ)
     (hτ : IsTwoSidedStoppingTime ℱ τ)
     (hu : ∀ᵐ ω ∂μ, τ ω = ⊥ → Tendsto (fun j ↦ f j ω) atBot (𝓝 (u ω))) :
@@ -117,11 +122,12 @@ theorem exists_martingaleOnCover_ae_eq_stoppedPath (hf : MartingaleOnCover f ℱ
   ⟨_, hf.stoppedPath hτ hf.stronglyAdapted.stronglyMeasurable_iInf_limUnder_atBot,
     fun i ↦ (stoppedPath_ae_eq_stoppedPath_limUnder_atBot hu i).symm⟩
 
-/-- **Stopping and starting on a cover.** For two stopping times in either order, the stopped
-process `f^τ`, the started process `f - f^σ` and the started stopped process `f^τ - f^(τ ∧ σ)`
-have martingale versions. At each earlier time their `Lᵖ` seminorms are bounded by the terminal
-seminorm with factors `1`, `2` and `2`, respectively. The same versions work for all exponents
-and horizons, and the backward limit is required only where at least one time equals `−∞`. -/
+/-- *Stopping and starting on a cover.* For two stopping times in either order, the stopped process
+$`f^{\tau}`, the started process $`f - f^{\sigma}` and the started stopped process
+$`f^{\tau} - f^{\tau \land \sigma}` have martingale versions. At each earlier time their $`L^p`
+seminorms are bounded by the terminal seminorm with factors $`1`, $`2` and $`2`, respectively. The
+same versions work for all exponents and horizons, and the backward limit is required only where at
+least one time equals $`-\infty`. -/
 theorem stop_start (hf : MartingaleOnCover f ℱ μ) (hτ : IsTwoSidedStoppingTime ℱ τ)
     (hσ : IsTwoSidedStoppingTime ℱ σ)
     (hu : ∀ᵐ ω ∂μ, τ ω = ⊥ ∨ σ ω = ⊥ → Tendsto (fun j ↦ f j ω) atBot (𝓝 (u ω))) :
@@ -148,9 +154,9 @@ theorem stop_start (hf : MartingaleOnCover f ℱ μ) (hτ : IsTwoSidedStoppingTi
       (hu.mono fun _ h h' ↦ h (h'.elim .inl min_eq_bot.mp)) hij hp)⟩
 
 
-/-- **Finite tests from a window.** A martingale on a cover that is almost everywhere constant
-up to time `a` agrees almost everywhere on the window `[a, b]` with a martingale on a cover that
-is constant up to time `a` and from time `b` on. No integrability is required. -/
+/-- *Finite tests from a window.* A martingale on a cover that is almost everywhere constant up to
+time {lean}`a` agrees almost everywhere on the window $`[a, b]` with a martingale on a cover that is
+constant up to time {lean}`a` and from time {lean}`b` on. No integrability is required. -/
 theorem exists_ae_eq_window (hf : MartingaleOnCover f ℱ μ) {a b : ι} (hab : a ≤ b)
     (hfa : ∀ j ≤ a, f j =ᵐ[μ] f a) :
     ∃ G : ι → Ω → E, MartingaleOnCover G ℱ μ ∧ (∀ j ≤ a, G j = G a) ∧

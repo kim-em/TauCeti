@@ -10,21 +10,24 @@ import Mathlib.Probability.Moments.MGFAnalytic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of sub-Gaussian moment-generating functions
 
-A sub-Gaussian moment-generating function bound forces the total mass to be at most `1`, so the
+A sub-Gaussian moment-generating function bound forces the total mass to be at most $`1`, so the
 measure is finite; the zero random variable satisfies the bound exactly when the total mass is at
-most `1`, and a random variable has variance proxy `0` exactly when, in addition, it vanishes
+most $`1`, and a random variable has variance proxy $`0` exactly when, in addition, it vanishes
 almost everywhere.
 
-Under a zero or probability measure, the quadratic MGF bound forces a sub-Gaussian random
-variable to have mean zero and bounds its second moment by the variance proxy. The bound is
-monotone in the proxy and, under any measure, bounds the first absolute moment by `√(2c)`. By
-Fatou's lemma, an almost everywhere limit of sub-Gaussian random variables with a common variance
-proxy is sub-Gaussian with the same proxy; in particular a fixed proxy survives uniform
-approximation (`ProbabilityTheory.HasSubgaussianMGF.of_forall_exists_abs_sub_le`), so a Lipschitz
+Under a zero or probability measure, the quadratic MGF bound forces a sub-Gaussian random variable
+to have mean zero and bounds its second moment by the variance proxy. The bound is monotone in the
+proxy and, under any measure, bounds the first absolute moment by $`\sqrt{2c}`. By Fatou's lemma, an
+almost everywhere limit of sub-Gaussian random variables with a common variance proxy is
+sub-Gaussian with the same proxy; in particular a fixed proxy survives uniform approximation
+({forward}`ProbabilityTheory.HasSubgaussianMGF.of_forall_exists_abs_sub_le`), so a Lipschitz
 function inherits the concentration of its smooth approximations.
 -/
 
@@ -35,12 +38,12 @@ open scoped NNReal Topology
 
 namespace ProbabilityTheory.HasSubgaussianMGF
 
-/-- Monotonicity of `HasSubgaussianMGF` in the variance proxy. -/
+/-- Monotonicity of {name}`HasSubgaussianMGF` in the variance proxy. -/
 theorem mono {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ} {c₁ c₂ : ℝ≥0}
     (h : HasSubgaussianMGF X c₁ μ) (hle : c₁ ≤ c₂) : HasSubgaussianMGF X c₂ μ :=
   ⟨h.integrable_exp_mul, fun t ↦ (h.mgf_le t).trans <| by gcongr⟩
 
-/-- A sub-Gaussian moment-generating function bound forces the total mass to be at most `1`. -/
+/-- A sub-Gaussian moment-generating function bound forces the total mass to be at most $`1`. -/
 theorem measure_univ_le_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
     {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) : μ Set.univ ≤ 1 := by
   simpa using (HasSubgaussianMGF_iff_kernel.1 h).measure_univ_le_one
@@ -52,7 +55,7 @@ theorem isFiniteMeasure {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X :
   ⟨h.measure_univ_le_one.trans_lt ENNReal.one_lt_top⟩
 
 /-- A sub-Gaussian moment-generating function bound forces the real-valued total mass to be at
-most `1`: it is the moment-generating function at `0`. -/
+most $`1`: it is the moment-generating function at $`0`. -/
 theorem measureReal_univ_le_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
     {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) : μ.real Set.univ ≤ 1 := by
   simpa using h.mgf_le 0
@@ -116,7 +119,7 @@ theorem integral_sq_le {Ω : Type*} [MeasurableSpace Ω]
   rw [hsecond.deriv] at hnonneg
   linarith
 
-/-- The first absolute moment of a sub-Gaussian random variable is at most `√(2c)`. -/
+/-- The first absolute moment of a sub-Gaussian random variable is at most $`\sqrt{2c}`. -/
 theorem integral_abs_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
     {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) : ∫ x, |X x| ∂μ ≤ sqrt (2 * c) := by
   by_cases hc : c = 0
@@ -159,7 +162,8 @@ theorem integral_abs_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X :
   exact (mul_le_mul_iff_right₀ ht).1 (hbound.trans_eq hts.symm)
 
 /-- An almost everywhere limit, along a countably generated filter, of random variables that are
-frequently sub-Gaussian with variance proxy `c` is sub-Gaussian with variance proxy `c`. -/
+frequently sub-Gaussian with variance proxy {lean}`c` is sub-Gaussian with variance proxy {lean}`c`.
+-/
 theorem of_tendsto {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {l : Filter ι}
     [l.IsCountablyGenerated] {X : ι → Ω → ℝ} {Y : Ω → ℝ} {c : ℝ≥0}
     (h : ∃ᶠ i in l, HasSubgaussianMGF (X i) c μ)
@@ -183,9 +187,9 @@ theorem of_tendsto {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {l : F
   rw [mgf]
   exact TauCeti.integral_le_of_tendsto_of_integral_le (hint t) (hpos t) (hexp t) (hbound t)
 
-/-- Sub-Gaussianity with a fixed variance proxy is stable under uniform approximation: if for
-every `ε > 0` some `c`-sub-Gaussian variable is within `ε` of `X` almost everywhere, then `X` is
-`c`-sub-Gaussian. -/
+/-- Sub-Gaussianity with a fixed variance proxy is stable under uniform approximation: if for every
+$`\varepsilon > 0` some {lean}`c`-sub-Gaussian variable is within $`\varepsilon` of {lean}`X` almost
+everywhere, then {lean}`X` is {lean}`c`-sub-Gaussian. -/
 theorem of_forall_exists_abs_sub_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X : Ω → ℝ} {c : ℝ≥0}
     (h : ∀ ε > 0, ∃ Y : Ω → ℝ, HasSubgaussianMGF Y c μ ∧ ∀ᵐ ω ∂μ, |X ω - Y ω| ≤ ε) :
@@ -205,7 +209,7 @@ end ProbabilityTheory.HasSubgaussianMGF
 namespace ProbabilityTheory
 
 /-- The zero random variable has a sub-Gaussian moment-generating function bound, with any
-variance proxy, exactly when the total mass is at most `1`. -/
+variance proxy, exactly when the total mass is at most $`1`. -/
 @[simp]
 theorem hasSubgaussianMGF_fun_zero_iff {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {c : ℝ≥0} : HasSubgaussianMGF (fun _ : Ω ↦ (0 : ℝ)) c μ ↔ μ Set.univ ≤ 1 := by
@@ -217,8 +221,8 @@ theorem hasSubgaussianMGF_fun_zero_iff {Ω : Type*} [MeasurableSpace Ω] {μ : M
     _ ≤ 1 := hreal
     _ ≤ exp ((c : ℝ) * t ^ 2 / 2) := Real.one_le_exp (by positivity)
 
-/-- A random variable has a sub-Gaussian moment-generating function bound with variance proxy `0`
-exactly when it vanishes almost everywhere and the total mass is at most `1`. -/
+/-- A random variable has a sub-Gaussian moment-generating function bound with variance proxy $`0`
+exactly when it vanishes almost everywhere and the total mass is at most $`1`. -/
 @[simp]
 theorem hasSubgaussianMGF_zero_proxy_iff {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X : Ω → ℝ} : HasSubgaussianMGF X 0 μ ↔ (∀ᵐ ω ∂μ, X ω = 0) ∧ μ Set.univ ≤ 1 :=

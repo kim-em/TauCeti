@@ -9,24 +9,29 @@ public import TauCeti.Probability.Moments.SubExponential
 public import TauCeti.Probability.Moments.SubGaussian.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.Probability.Moments.SubGaussian.ExponentialMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-Gaussian and sub-exponential moment bounds
 
-A centered sub-Gaussian variable with variance proxy `c` is sub-exponential with any positive
-parameter `K` such that `c / 2 ≤ K ^ 2`. In particular the standard Gaussian is sub-exponential
-with parameter `1`. Products of two sub-Gaussian variables with proxy `c > 0`
-are sub-exponential with parameter `40 * c`, including when the factors are dependent.
+A centered sub-Gaussian variable with variance proxy $`c` is sub-exponential with any positive
+parameter $`K` such that $`c / 2 \le K^2`. In particular the standard Gaussian is sub-exponential
+with parameter $`1`. Products of two sub-Gaussian variables with proxy $`c > 0`
+are sub-exponential with parameter $`40 \cdot c`, including when the factors are dependent.
 
 ## Main results
 
-* `ProbabilityTheory.HasSubgaussianMGF.hasSubexponentialMGF` compares the two MGF conventions.
-* `hasSubexponentialMGF_fun_id_gaussianReal` treats Gaussian laws of any mean and variance.
-* `ProbabilityTheory.HasSubgaussianMGF.hasSubexponentialMGF_mul` controls products.
+* {forward}`ProbabilityTheory.HasSubgaussianMGF.hasSubexponentialMGF` compares the two MGF
+  conventions.
+* {forward (full := TauCeti.Probability.hasSubexponentialMGF_fun_id_gaussianReal)}`hasSubexponentialMGF_fun_id_gaussianReal`
+  treats Gaussian laws of any mean and variance.
+* {forward}`ProbabilityTheory.HasSubgaussianMGF.hasSubexponentialMGF_mul` controls products.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), Lemma 2.7.7 and Exercise 2.7.10.
+* R. Vershynin, _High-Dimensional Probability_ (2018), Lemma 2.7.7 and Exercise 2.7.10.
 -/
 
 public section
@@ -92,8 +97,8 @@ private theorem mgf_sq_sub_sq_centered_le {Ω : Type*} [MeasurableSpace Ω]
   obtain ⟨hint, hle⟩ := TauCeti.mgf_add_le_of_mgf_two_mul_le hXi hYneg hXm hYmgf
   exact ⟨hint, hle.trans_eq (by rw [add_self_div_two]; congr 1; ring)⟩
 
-/-- The product of two random variables with common positive sub-Gaussian proxy `c` is
-sub-exponential with parameter `40 * c`. The factors may be dependent. -/
+/-- The product of two random variables with common positive sub-Gaussian proxy {lean}`c` is
+sub-exponential with parameter $`40 \cdot c`. The factors may be dependent. -/
 theorem hasSubexponentialMGF_mul {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {U V : Ω → ℝ} {c : ℝ≥0}
     (hU : HasSubgaussianMGF U c μ) (hV : HasSubgaussianMGF V c μ) (hc : 0 < c) :

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.Basic
 public import TauCeti.Probability.Process.LocalProperty
 public import TauCeti.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Centering local martingales at their initial values
 
@@ -24,8 +26,9 @@ needed. This gives the centering dictionary used when constructing integrals aga
 local martingales; no path regularity, completeness or right continuity of the filtration is
 required.
 
-The construction uses Mathlib's `Locally`, `martingale_const_fun` and martingale indicator
-restriction. See Karatzas–Shreve, *Brownian Motion and Stochastic Calculus*, Chapter 1, §5.
+The construction uses Mathlib's {name}`ProbabilityTheory.Locally`,
+{name (full := MeasureTheory.martingale_const_fun)}`martingale_const_fun` and martingale indicator
+restriction. See Karatzas–Shreve, _Brownian Motion and Stochastic Calculus_, Chapter 1, §5.
 -/
 
 public section

@@ -9,23 +9,27 @@ public import TauCeti.Probability.Kernel.Reachability
 public import TauCeti.Probability.Kernel.Composition.Power
 public import Mathlib.Probability.Kernel.Composition.CompMap
 
+set_option doc.verso true
+
 /-!
 # Closed sets of states and communicating classes
-
-`Kernel.subtype κ hs` restricts both the starting and destination states to a measurable
-set `s`. It is a Markov kernel exactly when `κ x s = 1` for every `x ∈ s`.
-For a Markov kernel this is equivalent to `Kernel.IsClosedSet κ s`: no probability
-leaves `s` in one step.
+{forward}`ProbabilityTheory.Kernel.subtype` restricts both the starting and destination states of a
+kernel $`\kappa` to a measurable set $`s`. It is a Markov kernel exactly when $`\kappa x s = 1` for
+every $`x \in s`. For a Markov kernel this is equivalent to
+{forward}`ProbabilityTheory.Kernel.IsClosedSet` for $`\kappa` and $`s`: no probability leaves $`s`
+in one step.
 
 Under this closure condition, pushing the restricted kernel back into the ambient space
-recovers the original transitions from states in `s`, at every time. Consequently
+recovers the original transitions from states in $`s`, at every time. Consequently
 reachability and communication in the restricted chain agree with their ambient versions.
 On a countable space, closure is equivalent to containing every state reachable from one
 of its members. In particular, a closed communicating class carries an irreducible
 Markov kernel, with the same transition probabilities as the original chain.
 
-The construction uses Mathlib's `Kernel.comapRight` and `Kernel.comap`, rather than
-choosing a retraction onto the set of states. Empty sets are allowed.
+The construction uses Mathlib's
+{name (full := ProbabilityTheory.Kernel.comapRight)}`Kernel.comapRight` and
+{name (full := ProbabilityTheory.Kernel.comap)}`Kernel.comap`, rather than choosing a retraction
+onto the set of states. Empty sets are allowed.
 
 Every state with only finitely many reachable states reaches a closed communicating class.
 In particular, every nonempty finite closed set contains a closed communicating class, and
@@ -36,7 +40,7 @@ entrance into a class.
 
 ## References
 
-* J. R. Norris, *Markov Chains* (1997), §1.2, communicating classes and closed classes.
+* J. R. Norris, _Markov Chains_ (1997), §1.2, communicating classes and closed classes.
 -/
 
 public section
@@ -214,8 +218,8 @@ theorem isClosedSet_communicatingClass_iff [Countable S]
     have hxy' := (communicates_def x y).mp hxy
     exact (communicates_def x z).mpr ⟨hxy'.1.trans hyz, h z (hxy'.1.trans hyz)⟩
 
-/-- The communicating class of `x` supports a Markov restriction exactly when every
-state reachable from `x` can reach `x` again. This is the closed-class criterion. -/
+/-- The communicating class of {lean}`x` supports a Markov restriction exactly when every
+state reachable from {lean}`x` can reach {lean}`x` again. This is the closed-class criterion. -/
 theorem isMarkovKernel_subtype_communicatingClass_iff [Countable S]
     [MeasurableSingletonClass S] [IsMarkovKernel κ] (x : S) :
     IsMarkovKernel (κ.subtype (κ.measurableSet_communicatingClass x)) ↔

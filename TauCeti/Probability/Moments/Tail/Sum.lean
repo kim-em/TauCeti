@@ -9,14 +9,16 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import TauCeti.Analysis.SpecificLimits.NormalizedSum
 
+set_option doc.verso true
+
 /-!
 # Weighted sums of tail integrals
 
-For a square-integrable function `Y` on a finite measure space, a sequence of levels `r k` and
-weights `(d k)⁻¹` with `(d (k + 1))⁻¹ ≤ A * (r (k + 1) - r k)` from some index on, the tail
-integrals `∫ ‖Y‖ over {‖Y‖ > r k}`, weighted by `(d k)⁻¹`, are summable. Exchanging the sum
-and the integral, the weighted sum is at most `∫ ‖Y‖ * (C + A * ‖Y‖)`, by the discrete bound
-`TauCeti.sum_range_indicator_lt_le`.
+For a square-integrable function $`Y` on a finite measure space, a sequence of levels $`r(k)` and
+weights $`(d k)^{-1}` with $`(d(k + 1))^{-1} \le A \cdot (r(k + 1) - r(k))` from some index on, the
+tail integrals $`\int_{\{\|Y\| > r(k)\}} \|Y\|`, weighted by $`(d k)^{-1}`, are summable. Exchanging
+the sum and the integral, the weighted sum is at most $`\int \|Y\| \cdot (C + A \cdot \|Y\|)`, by
+the discrete bound {name}`TauCeti.sum_range_indicator_lt_le`.
 
 This is the summability step of truncation arguments for sums of identically distributed
 variables, as in the strong law of large numbers and the Hartman–Wintner law of the iterated
@@ -24,7 +26,7 @@ logarithm.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), §2.5.
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), §2.5.
 -/
 
 public section
@@ -37,9 +39,9 @@ namespace TauCeti.Probability
 variable {Ω E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
   [NormedAddCommGroup E]
 
-/-- If `(d (k + 1))⁻¹ ≤ A * (r (k + 1) - r k)` from the index `N` on, with `A ≥ 0` and `d ≥ 0`,
-then the tail integrals `∫ ‖Y‖ over {‖Y‖ > r k}` of a square-integrable `Y`, weighted by
-`(d k)⁻¹`, are summable. -/
+/-- If $`(d(k + 1))^{-1} \le A \cdot (r(k + 1) - r(k))` from the index {lean}`N` on, with $`A \ge 0`
+and $`d \ge 0`, then the tail integrals $`\int_{\{\|Y\| > r(k)\}} \|Y\|` of a square-integrable
+{lean}`Y`, weighted by $`(d k)^{-1}`, are summable. -/
 theorem summable_inv_mul_integral_indicator_norm {Y : Ω → E} (hY : MemLp Y 2 μ)
     {r : ℕ → ℝ≥0} {d : ℕ → ℝ} (hd0 : ∀ k, 0 ≤ d k) {A : ℝ} {N : ℕ} (hA : 0 ≤ A)
     (hrd : ∀ k ≥ N, (d (k + 1))⁻¹ ≤ A * (r (k + 1) - r k)) :

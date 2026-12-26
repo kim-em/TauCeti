@@ -11,110 +11,123 @@ public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import TauCeti.MeasureTheory.Integral.Bind
 import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant measures and detailed balance for kernels
 
-Every measure is invariant under `Kernel.id`, the zero measure is invariant under every kernel,
-a probability measure is invariant under the constant kernel all of whose rows are that measure,
-and the `κ`-invariant measures are closed under scalar multiplication and binary addition. Holding
-with a fixed weight below one does not change the finite invariant measures: a kernel that stays
-put with weight `a` and otherwise moves by `κ` with weight `1 - a` has the same ones as `κ`.
+Every measure is invariant under {name (full := ProbabilityTheory.Kernel.id)}`Kernel.id`, the zero
+measure is invariant under every kernel, a probability measure is invariant under the constant
+kernel all of whose rows are that measure, and the $`\kappa`-invariant measures are closed under
+scalar multiplication and binary addition. Holding with a fixed weight below one does not change the
+finite invariant measures: a kernel that stays put with weight $`a` and otherwise moves by $`\kappa`
+with weight $`1 - a` has the same ones as $`\kappa`.
 
 On a countable space with measurable singletons, Mathlib's set-level notions
-`Kernel.Invariant` and `Kernel.IsReversible` reduce to identities between singleton masses.
-A measure `π` is invariant under `κ` exactly when every state receives its own mass,
-`∑' x, π {x} * κ x {y} = π {y}`, and `κ` satisfies detailed balance with respect to `π`
-exactly when the flux between every two states is the same in both directions,
-`π {x} * κ x {y} = π {y} * κ y {x}`.
+{name (full := ProbabilityTheory.Kernel.Invariant)}`Kernel.Invariant` and
+{name (full := ProbabilityTheory.Kernel.IsReversible)}`Kernel.IsReversible` reduce to identities
+between singleton masses. A measure $`\pi` is invariant under $`\kappa` exactly when every state
+receives its own mass, $`\sum'_{x} \pi(\{x\}) \cdot \kappa(x)(\{y\}) = \pi(\{y\})`, and $`\kappa`
+satisfies detailed balance with respect to $`\pi` exactly when the flux between every two states is
+the same in both directions,
+$`\pi(\{x\}) \cdot \kappa(x)(\{y\}) = \pi(\{y\}) \cdot \kappa(y)(\{x\})`.
 
-Neither characterization needs the measure to be finite or the kernel to be Markov, and
-the state space may be infinite. For a Markov kernel, the singleton form of detailed balance
-therefore gives invariance through Mathlib's `Kernel.IsReversible.invariant`. The deterministic
-kernel of a bijection `e` leaves `π` invariant exactly when `e` preserves the singleton masses.
-Detailed balance is much more restrictive for deterministic kernels: the kernel of a map `f`
-satisfies it exactly when `f` is an involution preserving the singleton masses on the support of
-`π`.
+Neither characterization needs the measure to be finite or the kernel to be Markov, and the state
+space may be infinite. For a Markov kernel, the singleton form of detailed balance therefore gives
+invariance through Mathlib's
+{name (full := ProbabilityTheory.Kernel.IsReversible.invariant)}`Kernel.IsReversible.invariant`. The
+deterministic kernel of a bijection $`e` leaves $`\pi` invariant exactly when $`e` preserves the
+singleton masses. Detailed balance is much more restrictive for deterministic kernels: the kernel of
+a map $`f` satisfies it exactly when $`f` is an involution preserving the singleton masses on the
+support of $`\pi`.
 
-On a general measurable space, a measure `μ` invariant under a Markov kernel `κ` makes the
-averaging operator `f ↦ (x ↦ ∫ y, f y ∂κ x)` a contraction of every `L^p(μ)` with `1 ≤ p ≤ ∞`,
-and it preserves `μ`-integrals: `∫ x, ∫ y, f y ∂κ x ∂μ = ∫ x, f x ∂μ`. A measurable map that
-sends the rows of `κ` to the rows of a kernel `η` sends `κ`-invariant measures to `η`-invariant
-measures. A kernel whose rows have a symmetric density with respect to `π` satisfies detailed
-balance, and detailed balance with respect to a finite `π` makes the averaging operator symmetric
-on `L²(π)` and carries a law `f · π` to the law with the averaged density.
+On a general measurable space, a measure $`\mu` invariant under a Markov kernel $`\kappa` makes the
+averaging operator $`f \mapsto \left(x \mapsto \int f(y) \, d\kappa(x)(y)\right)` a contraction of
+every $`L^p(\mu)` with $`1 \le p \le \infty`, and it preserves $`\mu`-integrals:
+$`\int \int f(y) \, d\kappa(x)(y) \, d\mu(x) = \int f(x) \, d\mu(x)`. A measurable map that sends
+the rows of $`\kappa` to the rows of a kernel $`\eta` sends $`\kappa`-invariant measures to
+$`\eta`-invariant measures. A kernel whose rows have a symmetric density with respect to $`\pi`
+satisfies detailed balance, and detailed balance with respect to a finite $`\pi` makes the averaging
+operator symmetric on $`L^2(\pi)` and carries a law $`f \cdot \pi` to the law with the averaged
+density.
 
 On a finite space, a finite invariant measure also satisfies the balance equation in real masses,
-`∑ x, π.real {x} * (κ x).real {y} = π.real {y}`. Summed against weights `w` on the target
-states, this gives `∑ x, ∑ y, w y * π.real {x} * (κ x).real {y} = ∑ y, w y * π.real {y}`; for a
-Markov kernel, weights on the starting states are preserved in the same way, since the rows sum
-to `1`.
+$`\sum_{x} \pi(\{x\}) \cdot \kappa(x)(\{y\}) = \pi(\{y\})`. Summed against weights $`w` on the
+target states, this gives
+$`\sum_{x} \sum_{y} w(y) \cdot \pi(\{x\}) \cdot \kappa(x)(\{y\}) = \sum_{y} w(y) \cdot \pi(\{y\})`;
+for a Markov kernel, weights on the starting states are preserved in the same way, since the rows
+sum to $`1`.
 
-For kernels given by transition weights, `Kernel.ofPMF p`, and laws given by a probability
-mass function, the same criteria are stated in terms of the weights alone. The finite
-row-vector and symmetric-matrix forms are in `TauCeti.Probability.Kernel.Matrix.Invariance`.
+For kernels given by transition weights,
+{name (full := ProbabilityTheory.Kernel.ofPMF)}`Kernel.ofPMF` $`p`, and laws given by a probability
+mass function, the same criteria are stated in terms of the weights alone. The finite row-vector and
+symmetric-matrix forms are in {module -checked}`TauCeti.Probability.Kernel.Matrix.Invariance`.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.Invariant.id`, `ProbabilityTheory.Kernel.Invariant.zero`,
-  `ProbabilityTheory.Kernel.Invariant.smul`, `ProbabilityTheory.Kernel.Invariant.add`:
-  invariance under `Kernel.id` and closure of `κ`-invariant measures under `0`, scalar
-  multiples, and binary sums.
-* `ProbabilityTheory.Kernel.IsReversible.smul`: detailed balance passes to scalar multiples of
-  the measure.
-* `ProbabilityTheory.Kernel.invariant_const`: a probability measure is invariant under the
+* {forward}`ProbabilityTheory.Kernel.Invariant.id`,
+  {forward}`ProbabilityTheory.Kernel.Invariant.zero`,
+  {forward}`ProbabilityTheory.Kernel.Invariant.smul`,
+  {forward}`ProbabilityTheory.Kernel.Invariant.add`: invariance under
+  {name (full := ProbabilityTheory.Kernel.id)}`Kernel.id` and closure of $`\kappa`-invariant
+  measures under $`0`, scalar multiples, and binary sums.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.smul`: detailed balance passes to scalar multiples
+  of the measure.
+* {forward}`ProbabilityTheory.Kernel.invariant_const`: a probability measure is invariant under the
   constant kernel with that measure as its rows.
-* `ProbabilityTheory.Kernel.invariant_iff_of_apply_eq_smul_dirac_add_smul`: a kernel that
-  stays put with weight `a` and otherwise moves by `κ` has the same finite invariant measures
-  as `κ`.
-* `ProbabilityTheory.Kernel.Invariant.integral_integral` and
-  `ProbabilityTheory.Kernel.Invariant.eLpNorm_integral_le_eLpNorm`: averaging against a kernel
-  preserves the integrals of an invariant measure and contracts its `L^p` seminorms for
-  `1 ≤ p`.
-* `ProbabilityTheory.Kernel.Invariant.map_of_map_apply`: a measurable map intertwining two
+* {forward}`ProbabilityTheory.Kernel.invariant_iff_of_apply_eq_smul_dirac_add_smul`: a kernel that
+  stays put with weight $`a` and otherwise moves by $`\kappa` has the same finite invariant measures
+  as $`\kappa`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.integral_integral` and
+  {forward}`ProbabilityTheory.Kernel.Invariant.eLpNorm_integral_le_eLpNorm`: averaging against a
+  kernel preserves the integrals of an invariant measure and contracts its $`L^p` seminorms for
+  $`1 \le p`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.map_of_map_apply`: a measurable map intertwining two
   kernels transports invariant measures.
-* `ProbabilityTheory.Kernel.invariant_iff_singleton`: invariance as a balance equation at
+* {forward}`ProbabilityTheory.Kernel.invariant_iff_singleton`: invariance as a balance equation at
   each state.
-* `ProbabilityTheory.Kernel.Invariant.sum_measureReal_mul_measureReal`: on a finite space, the
-  balance equation of a finite invariant measure in real masses.
-* `ProbabilityTheory.Kernel.Invariant.sum_sum_mul_measureReal_right` and
-  `ProbabilityTheory.Kernel.sum_sum_mul_measureReal_left`: weighted sums over the transitions
-  of an invariant measure and of a Markov kernel.
-* `ProbabilityTheory.Kernel.isReversible_iff_map_swap_compProd_eq`: detailed balance as
+* {forward}`ProbabilityTheory.Kernel.Invariant.sum_measureReal_mul_measureReal`: on a finite space,
+  the balance equation of a finite invariant measure in real masses.
+* {forward}`ProbabilityTheory.Kernel.Invariant.sum_sum_mul_measureReal_right` and
+  {forward}`ProbabilityTheory.Kernel.sum_sum_mul_measureReal_left`: weighted sums over the
+  transitions of an invariant measure and of a Markov kernel.
+* {forward}`ProbabilityTheory.Kernel.isReversible_iff_map_swap_compProd_eq`: detailed balance as
   symmetry of the two-time law under exchanging coordinates.
-* `ProbabilityTheory.Kernel.IsReversible.measurePreserving_swap`: under detailed balance,
+* {forward}`ProbabilityTheory.Kernel.IsReversible.measurePreserving_swap`: under detailed balance,
   exchanging the coordinates preserves the two-time law.
-* `ProbabilityTheory.Kernel.isReversible_iff_on_disjoint`: detailed balance can be checked on
-  disjoint measurable sets.
-* `ProbabilityTheory.Kernel.isReversible_id`: every measure satisfies detailed balance for the
-  identity kernel.
-* `ProbabilityTheory.Kernel.isReversible_of_ae_eq_withDensity`: a kernel whose rows have a
-  symmetric density with respect to `π` satisfies detailed balance with respect to `π`.
-* `ProbabilityTheory.Kernel.IsReversible.withDensity_bind`: under detailed balance, the law
-  `f · π` moves to the law whose density is `f` averaged against the kernel.
-* `ProbabilityTheory.Kernel.IsReversible.withDensity_ofReal_bind`: the same for a Markov kernel and
-  an integrable, almost everywhere nonnegative real density.
-* `ProbabilityTheory.Kernel.IsReversible.integral_mul_integral_comm`: a Markov kernel satisfying
-  detailed balance with respect to a finite measure `π` is symmetric on `L²(π)`.
-* `ProbabilityTheory.Kernel.Invariant.compProd_prod_compl_comm`: for an invariant finite measure
-  `π` of a Markov kernel `κ`, the edge measure `π ⊗ₘ κ` gives the transitions out of a measurable
-  set the same mass as the transitions into it.
-* `ProbabilityTheory.Kernel.isReversible_iff_singleton`: detailed balance as equality of the
-  two directed fluxes between each pair of states.
-* `ProbabilityTheory.Kernel.IsReversible.pow`: on a countable space, detailed balance passes to
-  every power of the kernel.
-* `ProbabilityTheory.Kernel.invariant_deterministic_equiv_iff`: the deterministic kernel of a
-  bijection leaves a measure invariant exactly when the bijection preserves the singleton masses.
-* `ProbabilityTheory.Kernel.isReversible_deterministic_iff`: a deterministic kernel satisfies
-  detailed balance exactly when its map is a mass-preserving involution on the support of the
-  measure.
-* `ProbabilityTheory.Kernel.invariant_ofPMF_toMeasure_iff` and
-  `ProbabilityTheory.Kernel.isReversible_ofPMF_toMeasure_iff`: the same criteria for
+* {forward}`ProbabilityTheory.Kernel.isReversible_iff_on_disjoint`: detailed balance can be checked
+  on disjoint measurable sets.
+* {forward}`ProbabilityTheory.Kernel.isReversible_id`: every measure satisfies detailed balance for
+  the identity kernel.
+* {forward}`ProbabilityTheory.Kernel.isReversible_of_ae_eq_withDensity`: a kernel whose rows have a
+  symmetric density with respect to $`\pi` satisfies detailed balance with respect to $`\pi`.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.withDensity_bind`: under detailed balance, the law
+  $`f \cdot \pi` moves to the law whose density is $`f` averaged against the kernel.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.withDensity_ofReal_bind`: the same for a Markov
+  kernel and an integrable, almost everywhere nonnegative real density.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.integral_mul_integral_comm`: a Markov kernel
+  satisfying detailed balance with respect to a finite measure $`\pi` is symmetric on $`L^2(\pi)`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.compProd_prod_compl_comm`: for an invariant finite
+  measure $`\pi` of a Markov kernel $`\kappa`, the edge measure $`\pi \otimes_{m} \kappa` gives the
+  transitions out of a measurable set the same mass as the transitions into it.
+* {forward}`ProbabilityTheory.Kernel.isReversible_iff_singleton`: detailed balance as equality of
+  the two directed fluxes between each pair of states.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.pow`: on a countable space, detailed balance
+  passes to every power of the kernel.
+* {forward}`ProbabilityTheory.Kernel.invariant_deterministic_equiv_iff`: the deterministic kernel of
+  a bijection leaves a measure invariant exactly when the bijection preserves the singleton masses.
+* {forward}`ProbabilityTheory.Kernel.isReversible_deterministic_iff`: a deterministic kernel
+  satisfies detailed balance exactly when its map is a mass-preserving involution on the support of
+  the measure.
+* {forward}`ProbabilityTheory.Kernel.invariant_ofPMF_toMeasure_iff` and
+  {forward}`ProbabilityTheory.Kernel.isReversible_ofPMF_toMeasure_iff`: the same criteria for
   transition weights and a probability mass function.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.7 and 1.9.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.7 and 1.9.
 -/
 
 public section
@@ -138,34 +151,34 @@ theorem Invariant.id (μ : Measure α) : Kernel.id.Invariant μ :=
 theorem Invariant.zero (κ : Kernel α α) : κ.Invariant 0 :=
   Measure.bind_zero_left κ
 
-/-- A probability measure `μ` is invariant under the constant kernel all of whose rows are `μ`,
-the kernel of independent draws from `μ`. -/
+/-- A probability measure {lean}`μ` is invariant under the constant kernel all of whose rows are
+{lean}`μ`, the kernel of independent draws from {lean}`μ`. -/
 @[simp]
 theorem invariant_const (μ : Measure α) [IsProbabilityMeasure μ] :
     (Kernel.const α μ).Invariant μ := by
   rw [Invariant, Measure.const_comp, measure_univ, one_smul]
 
-/-- Scalar multiples of a `κ`-invariant measure remain `κ`-invariant. -/
+/-- Scalar multiples of a {lean}`κ`-invariant measure remain {lean}`κ`-invariant. -/
 theorem Invariant.smul {κ : Kernel α α} {μ : Measure α} (h : κ.Invariant μ) (c : ℝ≥0∞) :
     κ.Invariant (c • μ) := by
   rw [Invariant, Measure.comp_smul, h.def]
 
-/-- The sum of two `κ`-invariant measures is `κ`-invariant. -/
+/-- The sum of two {lean}`κ`-invariant measures is {lean}`κ`-invariant. -/
 theorem Invariant.add {κ : Kernel α α} {μ ν : Measure α}
     (hμ : κ.Invariant μ) (hν : κ.Invariant ν) :
     κ.Invariant (μ + ν) := by
   rw [Invariant, Measure.comp_add, hμ.def, hν.def]
 
-/-- Detailed balance with respect to `π` gives detailed balance with respect to every scalar
-multiple of `π`, in particular with respect to a normalization of `π`. -/
+/-- Detailed balance with respect to {lean}`π` gives detailed balance with respect to every scalar
+multiple of {lean}`π`, in particular with respect to a normalization of {lean}`π`. -/
 theorem IsReversible.smul {κ : Kernel α α} {π : Measure α} (h : κ.IsReversible π) (c : ℝ≥0∞) :
     κ.IsReversible (c • π) := fun A B hA hB ↦ by
   rw [Measure.restrict_smul, Measure.restrict_smul, lintegral_smul_measure,
     lintegral_smul_measure, h hA hB]
 
-/-- A kernel `η` that stays put with weight `a` and otherwise moves by `κ` with weight `b`, where
-`a + b = 1` and `b ≠ 0`, has the same finite invariant measures as `κ`. For `a = b = 1 / 2`,
-`η` is the lazy version of `κ`. -/
+/-- A kernel {lean}`η` that stays put with weight {lean}`a` and otherwise moves by {lean}`κ` with
+weight {lean}`b`, where $`a + b = 1` and $`b \ne 0`, has the same finite invariant measures as
+{lean}`κ`. For $`a = b = 1 / 2`, {lean}`η` is the lazy version of {lean}`κ`. -/
 theorem invariant_iff_of_apply_eq_smul_dirac_add_smul {κ η : Kernel α α} {a b : ℝ≥0∞}
     (hab : a + b = 1) (hb : b ≠ 0) (hη : ∀ x, η x = a • Measure.dirac x + b • κ x)
     {μ : Measure α} [IsFiniteMeasure μ] : η.Invariant μ ↔ κ.Invariant μ := by
@@ -197,7 +210,7 @@ theorem isReversible_iff_map_swap_compProd_eq {κ : Kernel α α} [IsFiniteKerne
     Measure.compProd_apply_prod hB hA, Measure.compProd_apply_prod hA hB, eq_comm]
 
 /-- Under detailed balance for a finite kernel and a finite measure, exchanging the coordinates
-preserves the two-time law `π ⊗ₘ κ`. -/
+preserves the two-time law {lean}`π ⊗ₘ κ`. -/
 theorem IsReversible.measurePreserving_swap {κ : Kernel α α} [IsFiniteKernel κ]
     {π : Measure α} [IsFiniteMeasure π] (h : κ.IsReversible π) :
     MeasurePreserving Prod.swap (π ⊗ₘ κ) (π ⊗ₘ κ) :=
@@ -213,8 +226,8 @@ theorem Invariant.integral_integral (h : κ.Invariant μ) (hf : Integrable f μ)
     ∫ x, ∫ y, f y ∂κ x ∂μ = ∫ x, f x ∂μ := by
   rw [← Measure.integral_bind κ.measurable.aemeasurable (by rwa [h.def]), h.def]
 
-/-- Averaging against a Markov kernel is a contraction of `L^p(μ)` for `1 ≤ p ≤ ∞` when `μ` is
-invariant under the kernel. -/
+/-- Averaging against a Markov kernel is a contraction of $`L^p(\mu)` for $`1 \le p \le \infty` when
+{lean}`μ` is invariant under the kernel. -/
 theorem Invariant.eLpNorm_integral_le_eLpNorm [IsMarkovKernel κ] (h : κ.Invariant μ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fun x ↦ ∫ y, f y ∂κ x) p μ ≤ eLpNorm f p μ := by
@@ -251,8 +264,9 @@ theorem isReversible_iff_on_disjoint {κ : Kernel α α} {π : Measure α} :
     h (hA.diff hB) (hB.diff hA) hAB]
   ac_rfl
 
-/-- For an invariant finite measure `π` of a Markov kernel `κ`, the edge measure `π ⊗ₘ κ` gives
-the transitions out of a measurable set `A` the same mass as the transitions into it. -/
+/-- For an invariant finite measure {lean}`π` of a Markov kernel {lean}`κ`, the edge measure
+{lean}`π ⊗ₘ κ` gives the transitions out of a measurable set {lean}`A` the same mass as the
+transitions into it. -/
 theorem Invariant.compProd_prod_compl_comm {κ : Kernel α α} [IsMarkovKernel κ] {π : Measure α}
     [IsFiniteMeasure π] (hπ : κ.Invariant π) {A : Set α} (hA : MeasurableSet A) :
     (π ⊗ₘ κ) (A ×ˢ Aᶜ) = (π ⊗ₘ κ) (Aᶜ ×ˢ A) := by
@@ -266,8 +280,8 @@ theorem Invariant.compProd_prod_compl_comm {κ : Kernel α α} [IsMarkovKernel �
       Measure.snd_compProd, hπ.def]
   exact (ENNReal.add_right_inj (measure_ne_top _ _)).1 (hout.trans hin.symm)
 
-/-- A measurable map `f` that sends every row `κ x` to the row `η (f x)` sends `κ`-invariant
-measures to `η`-invariant measures. -/
+/-- A measurable map {lean}`f` that sends every row $`\kappa x` to the row $`\eta(f(x))` sends
+{lean}`κ`-invariant measures to {lean}`η`-invariant measures. -/
 theorem Invariant.map_of_map_apply {β : Type*} [MeasurableSpace β] {κ : Kernel α α}
     {η : Kernel β β} {μ : Measure α} {f : α → β} (hf : Measurable f)
     (h : ∀ x, (κ x).map f = η (f x)) (hμ : κ.Invariant μ) : η.Invariant (μ.map f) := by
@@ -283,8 +297,9 @@ theorem isReversible_id (π : Measure α) : Kernel.id.IsReversible π := by
     lintegral_indicator_one hA, lintegral_indicator_one hB, Measure.restrict_apply hA,
     Measure.restrict_apply hB, Set.inter_comm]
 
-/-- A kernel whose rows have a symmetric density with respect to `π`, `κ x = π.withDensity (k x)`
-for `π`-almost every `x` with `k x y = k y x`, satisfies detailed balance with respect to `π`. -/
+/-- A kernel whose rows have a symmetric density with respect to {lean}`π`,
+$`\kappa(x) = k(x) \cdot \pi` for {lean}`π`-almost every $`x` with {lean}`∀ x y, k x y = k y x`,
+satisfies detailed balance with respect to {lean}`π`. -/
 theorem isReversible_of_ae_eq_withDensity {κ : Kernel α α} {π : Measure α} [SFinite π]
     {k : α → α → ℝ≥0∞} (hk : Measurable (Function.uncurry k)) (hsymm : ∀ x y, k x y = k y x)
     (hκ : ∀ᵐ x ∂π, κ x = π.withDensity (k x)) : κ.IsReversible π := by
@@ -297,8 +312,9 @@ theorem isReversible_of_ae_eq_withDensity {κ : Kernel α α} {π : Measure α} 
   rw [hflux hB, hflux hA, lintegral_lintegral_swap hk.aemeasurable]
   exact lintegral_congr fun y ↦ lintegral_congr fun x ↦ hsymm x y
 
-/-- Under a kernel satisfying detailed balance with respect to a finite measure `π`, the law
-`f · π` moves to `(x ↦ ∫⁻ y, f y ∂κ x) · π`: the density is averaged against the kernel. -/
+/-- Under a kernel satisfying detailed balance with respect to a finite measure {lean}`π`, the law
+$`f \cdot \pi` moves to $`\left(x \mapsto \int^{-} f(y) \, d\kappa(x)(y)\right) \cdot \pi`: the
+density is averaged against the kernel. -/
 theorem IsReversible.withDensity_bind {κ : Kernel α α} [IsFiniteKernel κ] {π : Measure α}
     [IsFiniteMeasure π] (h : κ.IsReversible π) {f : α → ℝ≥0∞} (hf : Measurable f) :
     (π.withDensity f).bind κ = π.withDensity fun x ↦ ∫⁻ y, f y ∂κ x := by
@@ -324,9 +340,10 @@ theorem IsReversible.withDensity_bind {κ : Kernel α α} [IsFiniteKernel κ] {�
   rw [hleft, hright, ← h.measurePreserving_swap.lintegral_comp hfB]
   simp only [Prod.fst_swap, Prod.snd_swap, mul_comm]
 
-/-- Under a Markov kernel satisfying detailed balance with respect to a finite measure `π`, the
-law `h · π`, for an integrable `h` that is almost everywhere nonnegative, moves to
-`(x ↦ ∫ y, h y ∂κ x) · π`: the real density is averaged against the kernel. -/
+/-- Under a Markov kernel satisfying detailed balance with respect to a finite measure {lean}`π`,
+the law $`h \cdot \pi`, for an integrable {lean}`h` that is almost everywhere nonnegative, moves to
+$`\left(x \mapsto \int h(y) \, d\kappa(x)(y)\right) \cdot \pi`: the real density is averaged against
+the kernel. -/
 theorem IsReversible.withDensity_ofReal_bind {κ : Kernel α α} [IsMarkovKernel κ]
     {π : Measure α} [IsFiniteMeasure π] (h : κ.IsReversible π) {f : α → ℝ}
     (hf : Integrable f π) (hf0 : 0 ≤ᵐ[π] f) :
@@ -350,8 +367,9 @@ theorem IsReversible.withDensity_ofReal_bind {κ : Kernel α α} [IsMarkovKernel
   rw [ofReal_integral_eq_lintegral_ofReal hxi hx0]
   exact lintegral_congr_ae (hx.mono fun y hy ↦ by simp only [hy])
 
-/-- A Markov kernel satisfying detailed balance with respect to a finite measure `π` is symmetric
-on `L²(π)`: `∫ f · Kg dπ = ∫ g · Kf dπ`, where `Kf x = ∫ y, f y ∂κ x`. -/
+/-- A Markov kernel satisfying detailed balance with respect to a finite measure {lean}`π` is
+symmetric on $`L^2(\pi)`: $`\int f \cdot Kg \, d\pi = \int g \cdot Kf \, d\pi`, where
+$`Kf(x) = \int f(y) \, d\kappa(x)(y)`. -/
 theorem IsReversible.integral_mul_integral_comm {κ : Kernel α α} [IsMarkovKernel κ]
     {π : Measure α} [IsFiniteMeasure π] (h : κ.IsReversible π) {f g : α → ℝ}
     (hf : MemLp f 2 π) (hg : MemLp g 2 π) :
@@ -372,8 +390,9 @@ theorem IsReversible.integral_mul_integral_comm {κ : Kernel α α} [IsMarkovKer
     ← h.measurePreserving_swap.integral_comp MeasurableEquiv.prodComm.measurableEmbedding]
   simp only [Prod.fst_swap, Prod.snd_swap, mul_comm]
 
-/-- Pushing a reversible measure forward along a measurable map `f` intertwining the rows
-`(κ x).map f = η (f x)` produces a measure with respect to which `η` is reversible. -/
+/-- Pushing a reversible measure forward along a measurable map {lean}`f` intertwining the rows
+{lean}`∀ x, (κ x).map f = η (f x)` produces a measure with respect to which {lean}`η` is reversible.
+-/
 theorem IsReversible.map_of_map_apply {β : Type*} [MeasurableSpace β] {κ : Kernel α α}
     {η : Kernel β β} {π : Measure α} (hrev : κ.IsReversible π) {f : α → β} (hf : Measurable f)
     (h : ∀ x, (κ x).map f = η (f x)) :
@@ -400,10 +419,10 @@ theorem invariant_iff_singleton {κ : Kernel α α} {π : Measure α} :
   rw [Measure.bind_apply (measurableSet_singleton y) κ.aemeasurable, lintegral_countable']
   simp_rw [mul_comm]
 
-/-- On a countable space, a kernel satisfies detailed balance with respect to a measure
-exactly when, for every two states, the flux `π {x} * κ x {y}` from `x` to `y` equals the
-flux from `y` to `x`. Neither finiteness of the measure nor the Markov property of the
-kernel is needed. -/
+/-- On a countable space, a kernel satisfies detailed balance with respect to a measure exactly
+when, for every two states, the flux $`\pi(\{x\}) \cdot \kappa(x)(\{y\})` from $`x` to $`y` equals
+the flux from $`y` to $`x`. Neither finiteness of the measure nor the Markov property of the kernel
+is needed. -/
 theorem isReversible_iff_singleton {κ : Kernel α α} {π : Measure α} :
     κ.IsReversible π ↔ ∀ x y, π {x} * κ x {y} = π {y} * κ y {x} := by
   -- The flux from `A` to `B` is the double sum of the singleton fluxes over `A × B`.
@@ -450,8 +469,9 @@ theorem IsReversible.pow {κ : Kernel α α} {π : Measure α} (h : κ.IsReversi
       _ = (κ ^ n) z {x} * (π {y} * κ y {z}) := by rw [h z y]
       _ = π {y} * ((κ ^ n) z {x} * κ y {z}) := by ring
 
-/-- On a countable space, the deterministic kernel of a bijection `e` leaves `π` invariant exactly
-when `e` preserves the singleton masses, `π {e x} = π {x}` for every state `x`. -/
+/-- On a countable space, the deterministic kernel of a bijection {lean}`e` leaves {lean}`π`
+invariant exactly when {lean}`e` preserves the singleton masses, $`\pi(\{e(x)\}) = \pi(\{x\})` for
+every state $`x`. -/
 @[simp]
 theorem invariant_deterministic_equiv_iff (e : α ≃ α) (he : Measurable e) {π : Measure α} :
     (deterministic e he).Invariant π ↔ ∀ x, π {e x} = π {x} := by
@@ -467,10 +487,10 @@ theorem invariant_deterministic_equiv_iff (e : α ≃ α) (he : Measurable e) {�
   rw [hmap, ← e.forall_congr_right]
   simp only [hmap_apply, eq_comm]
 
-/-- On a countable space, the deterministic kernel of `f` satisfies detailed balance with respect
-to `π` exactly when every state `x` with `f (f x) = x` has the mass of its image `f x` and every
-other state has mass zero. So on the support of `π`, the map `f` is an involution that preserves
-the singleton masses. -/
+/-- On a countable space, the deterministic kernel of {lean}`f` satisfies detailed balance with
+respect to {lean}`π` exactly when every state $`x` with $`f(f(x)) = x` has the mass of its image
+$`f(x)` and every other state has mass zero. So on the support of {lean}`π`, the map {lean}`f` is an
+involution that preserves the singleton masses. -/
 @[simp]
 theorem isReversible_deterministic_iff [DecidableEq α] {f : α → α} (hf : Measurable f)
     {π : Measure α} :
@@ -489,14 +509,15 @@ theorem isReversible_deterministic_iff [DecidableEq α] {f : α → α} (hf : Me
       simpa [hxy] using (h y).symm
     · simp [hxy, hyx]
 
-/-- Transition weights `p` leave a probability mass function `π` invariant exactly when
-`∑' x, π x * p x y = π y` for every state `y`. -/
+/-- Transition weights {lean}`p` leave a probability mass function {lean}`π` invariant exactly when
+$`\sum'_{x} \pi(x) \cdot p(x, y) = \pi(y)` for every state $`y`. -/
 theorem invariant_ofPMF_toMeasure_iff (p : α → PMF α) (π : PMF α) :
     (ofPMF p).Invariant π.toMeasure ↔ ∀ y, ∑' x, π x * p x y = π y := by
   simp [invariant_iff_singleton, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
 
-/-- Transition weights `p` satisfy detailed balance with respect to a probability mass
-function `π` exactly when `π x * p x y = π y * p y x` for every two states. -/
+/-- Transition weights {lean}`p` satisfy detailed balance with respect to a probability mass
+function {lean}`π` exactly when $`\pi(x) \cdot p(x, y) = \pi(y) \cdot p(y, x)` for every two states.
+-/
 theorem isReversible_ofPMF_toMeasure_iff (p : α → PMF α) (π : PMF α) :
     (ofPMF p).IsReversible π.toMeasure ↔ ∀ x y, π x * p x y = π y * p y x := by
   simp [isReversible_iff_singleton,
@@ -506,8 +527,8 @@ section Fintype
 
 variable {S : Type*} [Fintype S] [MeasurableSpace S] [MeasurableSingletonClass S]
 
-/-- On a finite space, a finite measure `π` invariant under a kernel gives every state its own
-real mass: `∑ x, π {x} * κ x {y} = π {y}`. The kernel need not be finite. -/
+/-- On a finite space, a finite measure {lean}`π` invariant under a kernel gives every state its own
+real mass: {lean}`∑ x, π {x} * κ x {y} = π {y}`. The kernel need not be finite. -/
 theorem Invariant.sum_measureReal_mul_measureReal {κ : Kernel S S} {π : Measure S}
     [IsFiniteMeasure π] (hπ : κ.Invariant π) (y : S) :
     ∑ x, π.real {x} * (κ x).real {y} = π.real {y} := by
@@ -521,16 +542,19 @@ theorem Invariant.sum_measureReal_mul_measureReal {κ : Kernel S S} {π : Measur
   simp only [measureReal_def, ← ENNReal.toReal_mul]
   rw [← ENNReal.toReal_sum fun x _ => hfin x, h]
 
-/-- On a finite space, a finite measure `π` invariant under a kernel preserves weights attached to
-the target states: `∑ x, ∑ y, w y * π {x} * κ x {y} = ∑ y, w y * π {y}`. -/
+/-- On a finite space, a finite measure {lean}`π` invariant under a kernel preserves weights
+attached to the target states:
+$`\sum_{x} \sum_{y} w(y) \cdot \pi(\{x\}) \cdot \kappa(x)(\{y\}) = \sum_{y} w(y) \cdot \pi(\{y\})`.
+-/
 theorem Invariant.sum_sum_mul_measureReal_right {κ : Kernel S S} {π : Measure S}
     [IsFiniteMeasure π] (hπ : κ.Invariant π) (w : S → ℝ) :
     ∑ x, ∑ y, w y * π.real {x} * (κ x).real {y} = ∑ y, w y * π.real {y} := by
   rw [Finset.sum_comm]
   simp_rw [mul_assoc, ← Finset.mul_sum, hπ.sum_measureReal_mul_measureReal]
 
-/-- The transition probabilities of a Markov kernel into a finite space sum to `1`, so weights
-attached to the starting states are preserved: `∑ x, ∑ y, w x * κ x {y} = ∑ x, w x`. -/
+/-- The transition probabilities of a Markov kernel into a finite space sum to $`1`, so weights
+attached to the starting states are preserved:
+$`\sum_{x} \sum_{y} w(x) \cdot \kappa(x)(\{y\}) = \sum_{x} w(x)`. -/
 theorem sum_sum_mul_measureReal_left {T : Type*} [Fintype T] [MeasurableSpace T]
     (κ : Kernel T S) [IsMarkovKernel κ] (w : T → ℝ) :
     ∑ x, ∑ y, w x * (κ x).real {y} = ∑ x, w x := by

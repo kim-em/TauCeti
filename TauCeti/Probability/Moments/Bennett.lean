@@ -10,32 +10,39 @@ public import TauCeti.Analysis.SpecialFunctions.Log.Bennett
 import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bennett's inequality
 
-Let `X₁, …, Xₙ` be independent square-integrable real random variables satisfying `Xᵢ ≤ b` almost
-surely for some `b : ℝ`, and let `∑ᵢ E Xᵢ² ≤ v`. When `b ≠ 0`, Bennett's inequality bounds the
-moment-generating function of the centred sum `S = ∑ᵢ (Xᵢ - E Xᵢ)` at `t ≥ 0` by
-`exp (v / b² * (exp (b * t) - b * t - 1))`. Its upper tail bound holds for every `b : ℝ` and `ε ≥ 0`
-as `exp (-(v / b² * bennettH (b * ε / v)))`, where `Real.bennettH` is defined in
-`TauCeti.Analysis.SpecialFunctions.Log.Bennett`. At `ε = 0` (for `b ≠ 0` and `v > 0`),
-`bennettH 0 = 0` yields `1` without division by zero; when `b = 0` (for `v, ε > 0`) or `v = 0`
-(for `b, ε > 0`), division by zero makes the bound degenerate to `≤ 1` rather than the
-sub-Gaussian limit (`b → 0`) or `0` (`v → 0⁺`). When `b < 0` and `1 + b * ε / v ≤ 0` with
-`v, ε > 0`, the tail event is null; `Real.bennettH` is evaluated outside `[-1, ∞)` under
-Mathlib's `Real.log` convention only when `1 + b * ε / v < 0` (where the right-hand side can
-exceed `1`).
+Let $`X_1, \ldots, X_n` be independent square-integrable real random variables satisfying
+$`X_i \le b` almost surely for some $`b : \mathbb{R}`, and let $`\sum_i E X_i^2 \le v`. When
+$`b \ne 0`, Bennett's inequality bounds the moment-generating function of the centred sum
+$`S = \sum_i (X_i - E X_i)` at $`t \ge 0` by
+$`\exp (v / b^2 \cdot (\exp (b \cdot t) - b \cdot t - 1))`. Its upper tail bound holds for every
+$`b : \mathbb{R}` and $`\varepsilon \ge 0` as
+$`\exp(-(v / b^2 \cdot \operatorname{bennettH}(b \cdot \varepsilon / v)))`, where
+{name}`Real.bennettH` is defined in {module}`TauCeti.Analysis.SpecialFunctions.Log.Bennett`. At
+$`\varepsilon = 0` (for $`b \ne 0` and $`v > 0`), $`\operatorname{bennettH}(0) = 0` yields $`1`
+without division by zero; when $`b = 0` (for $`v, \varepsilon > 0`) or $`v = 0` (for
+$`b, \varepsilon > 0`), division by zero makes the bound degenerate to $`\le 1` rather than the
+sub-Gaussian limit ($`b \to 0`) or $`0` ($`v \to 0^+`). When $`b < 0` and
+$`1 + b \cdot \varepsilon / v \le 0` with $`v, \varepsilon > 0`, the tail event is null;
+{name}`Real.bennettH` is evaluated outside $`[-1, \infty)` under Mathlib's {name}`Real.log`
+convention only when $`1 + b \cdot \varepsilon / v < 0` (where the right-hand side can exceed $`1`).
 
 ## Main results
 
-* `MeasureTheory.MemLp.mgf_sub_integral_le_bennett`: single-variable Bennett MGF bound;
-* `ProbabilityTheory.iIndepFun.mgf_sum_sub_le_bennett`: Bennett's MGF bound;
-* `ProbabilityTheory.iIndepFun.measureReal_sum_sub_ge_le_bennett`: Bennett's tail inequality.
+* {forward}`MeasureTheory.MemLp.mgf_sub_integral_le_bennett`: single-variable Bennett MGF bound;
+* {forward}`ProbabilityTheory.iIndepFun.mgf_sum_sub_le_bennett`: Bennett's MGF bound;
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_sum_sub_ge_le_bennett`: Bennett's tail
+  inequality.
 
 ## References
 
-* G. Bennett, *Probability inequalities for the sum of independent random variables*,
+* G. Bennett, _Probability inequalities for the sum of independent random variables_,
   J. Amer. Statist. Assoc. 57 (1962), 33–45.
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press (2013), §2.7.
@@ -49,10 +56,11 @@ open MeasureTheory ProbabilityTheory Real
 
 namespace MeasureTheory.MemLp
 
-/-- **Bennett's single-variable moment-generating-function bound.** For a square-integrable
-real variable `Y` bounded above by `b ≠ 0` almost surely on a measure space with `μ Set.univ ≤ 1`,
-and for any `t ≥ 0`, `mgf (fun ω ↦ Y ω - ∫ ω', Y ω' ∂μ) μ t ≤ exp ((E Y²) / b ^ 2 *
-(exp (b * t) - b * t - 1))`. -/
+/-- *Bennett's single-variable moment-generating-function bound.* For a square-integrable real
+variable {lean}`Y` bounded above by $`b \ne 0` almost surely on a measure space with
+{lean}`μ Set.univ ≤ 1`, and for any $`t \ge 0`,
+$`\operatorname{mgf}(\omega \mapsto Y(\omega) - \int Y \, d\mu, \mu, t) \le \exp((E Y^2) / b^2 \cdot (\exp(b \cdot t) - b \cdot t - 1))`.
+-/
 theorem mgf_sub_integral_le_bennett {Ω : Type*} {_ : MeasurableSpace Ω} {μ : Measure Ω}
     {Y : Ω → ℝ} {b t : ℝ} (hY : MemLp Y 2 μ) (hμ : μ Set.univ ≤ 1) (hb : b ≠ 0) (ht : 0 ≤ t)
     (hle : ∀ᵐ ω ∂μ, Y ω ≤ b) :
@@ -157,11 +165,13 @@ private theorem ae_sum_sub_lt_of_nonpos {ι : Type*} {X : ι → Ω → ℝ} {μ
     nlinarith [div_mul_cancel₀ (b * ε) hvpos.ne']
   linarith
 
-/-- Bennett's upper tail inequality. At `ε = 0` (for `b ≠ 0` and `v > 0`), `bennettH 0 = 0`
-yields `1` without division by zero; when `b = 0` or `v = 0`, division by zero makes the
-right-hand side degenerate to `1`. When `b < 0` and `1 + b * ε / v ≤ 0` with `v, ε > 0`, the tail
-event is null; `Real.bennettH` is evaluated outside `[-1, ∞)` under Mathlib's `Real.log`
-convention only when `1 + b * ε / v < 0` (where the right-hand side can exceed `1`). -/
+/-- Bennett's upper tail inequality. At $`\varepsilon = 0` (for $`b \ne 0` and $`v > 0`),
+{lean}`bennettH 0 = 0` yields $`1` without division by zero; when $`b = 0` or $`v = 0`, division by
+zero makes the right-hand side degenerate to $`1`. When $`b < 0` and
+$`1 + b \cdot \varepsilon / v \le 0` with $`v, \varepsilon > 0`, the tail event is null;
+{name}`Real.bennettH` is evaluated outside $`[-1, \infty)` under Mathlib's {name}`Real.log`
+convention only when $`1 + b \cdot \varepsilon / v < 0` (where the right-hand side can exceed $`1`).
+-/
 theorem measureReal_sum_sub_ge_le_bennett {ι : Type*} {X : ι → Ω → ℝ} {μ : Measure Ω}
     (h_indep : iIndepFun X μ) {s : Finset ι} {b v : ℝ} (hX : ∀ i ∈ s, MemLp (X i) 2 μ)
     (hle : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ≤ b) (hv : ∑ i ∈ s, ∫ ω, X i ω ^ 2 ∂μ ≤ v) {ε : ℝ}

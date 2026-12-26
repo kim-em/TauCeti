@@ -12,6 +12,8 @@ import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
+set_option doc.verso true
+
 /-!
 # State-action trajectories under a history-dependent policy
 
@@ -27,7 +29,7 @@ function of the current state. Under a stationary policy, the trajectory law is 
 on state-action pairs that draws the next state from the kernel and then the next action from the
 policy at that state.
 
-See Puterman, *Markov Decision Processes* (1994), §2.1.6, for the history-dependent trajectory law.
+See Puterman, _Markov Decision Processes_ (1994), §2.1.6, for the history-dependent trajectory law.
 -/
 
 public section
@@ -60,7 +62,7 @@ instance (n : ℕ) : IsMarkovKernel (π.step κ n) := by
 
 variable (s : S)
 
-/-- The state-action trajectory law from initial state `s` under the policy `π`. -/
+/-- The state-action trajectory law from initial state {lean}`s` under the policy {lean}`π`. -/
 def trajLaw : Measure (ℕ → S × A) :=
   Kernel.trajMeasure (X := fun _ ↦ S × A) (Measure.dirac s ⊗ₘ π.first) (π.step κ)
 
@@ -128,7 +130,7 @@ theorem trajLaw_map_history_state_action_succ (n : ℕ) :
     Measure.compProd_assoc, ← trajLaw_map_history_state_succ] at h
   exact h
 
-/-- Given the history through time `n`, the next state's conditional law is the transition
+/-- Given the history through time {lean}`n`, the next state's conditional law is the transition
 kernel evaluated at the last state-action pair. -/
 theorem condDistrib_state_succ [StandardBorelSpace S] [Nonempty S] (n : ℕ) :
     condDistrib (fun x ↦ (x (n + 1)).1) (frestrictLe n) (π.trajLaw κ s)
@@ -137,8 +139,8 @@ theorem condDistrib_state_succ [StandardBorelSpace S] [Nonempty S] (n : ℕ) :
   condDistrib_ae_eq_of_measure_eq_compProd_of_measurable (by fun_prop) (by fun_prop)
     (π.trajLaw_map_history_state_succ κ s n)
 
-/-- Given the history through time `n` and the next state, the next action has the policy's
-conditional law at time `n + 1`. -/
+/-- Given the history through time {lean}`n` and the next state, the next action has the policy's
+conditional law at time $`n + 1`. -/
 theorem condDistrib_action_succ [StandardBorelSpace A] [Nonempty A] (n : ℕ) :
     condDistrib (fun x ↦ (x (n + 1)).2) (fun x ↦ (frestrictLe n x, (x (n + 1)).1)) (π.trajLaw κ s)
       =ᵐ[(π.trajLaw κ s).map (fun x ↦ (frestrictLe n x, (x (n + 1)).1))] π.next n :=
@@ -151,8 +153,8 @@ theorem trajLaw_ae_state_zero [MeasurableSingletonClass S] :
   HasLaw.ae_eq_of_dirac ⟨(measurable_fst.comp (measurable_pi_apply 0)).aemeasurable,
     π.trajLaw_map_state_zero κ s⟩
 
-/-- The joint law of the pair at time `n` and the state at time `n + 1` is the law of that pair
-followed by the transition kernel. -/
+/-- The joint law of the pair at time {lean}`n` and the state at time $`n + 1` is the law of that
+pair followed by the transition kernel. -/
 theorem trajLaw_map_eval_state_succ (n : ℕ) :
     (π.trajLaw κ s).map (fun x ↦ (x n, (x (n + 1)).1)) =
       (π.trajLaw κ s).map (fun x ↦ x n) ⊗ₘ κ := by
@@ -164,8 +166,9 @@ theorem trajLaw_map_eval_state_succ (n : ℕ) :
     Measure.map_prodMap_compProd_comap _ _ hlast,
     Measure.map_map hlast (measurable_frestrictLe n)] at h
 
-/-- Under the Markov policy `ofMarkov π`, the pair at every time `n` has the law of the state at
-time `n` followed by `π n`: given that state, the action is drawn from `π n`. -/
+/-- Under the Markov policy {lean}`ofMarkov π`, the pair at every time {lean}`n` has the law of the
+state at time {lean}`n` followed by {lean}`π n`: given that state, the action is drawn from
+{lean}`π n`. -/
 theorem trajLaw_ofMarkov_map_eval [Countable S] [MeasurableSingletonClass S]
     {π : ℕ → S → PMF A} (n : ℕ) :
     ((ofMarkov π).trajLaw κ s).map (fun x ↦ x n) =
@@ -182,8 +185,9 @@ theorem trajLaw_ofMarkov_map_eval [Countable S] [MeasurableSingletonClass S]
       Measure.map_prodMap_compProd_comap _ _ measurable_snd,
       Measure.map_map measurable_snd (by fun_prop)] at h
 
-/-- Under a deterministic Markov policy, playing `PMF.pure (d n s)` at time `n` in the state `s`,
-the action at every time `n` is almost surely `d n` of the state at time `n`. -/
+/-- Under a deterministic Markov policy, playing {name}`PMF.pure` applied to $`d(n, s)` at time $`n`
+in the state {lean}`s`, the action at every time $`n` is almost surely $`d(n)` of the state at time
+$`n`. -/
 theorem trajLaw_ofMarkov_ae_action_eq [Countable S] [MeasurableSingletonClass S]
     [MeasurableSingletonClass A] {π : ℕ → S → PMF A} {d : ℕ → S → A}
     (hπ : ∀ n s, π n s = PMF.pure (d n s)) :
@@ -197,9 +201,9 @@ theorem trajLaw_ofMarkov_ae_action_eq [Countable S] [MeasurableSingletonClass S]
   rw [← trajLaw_ofMarkov_map_eval κ s n] at h
   exact ae_of_ae_map (measurable_pi_apply n).aemeasurable h
 
-/-- Under the Markov policy `ofMarkov π`, the expected value of a bounded function of the pair at
-time `n` is the expected value of its average over the actions drawn from `π n` at the state at
-time `n`. -/
+/-- Under the Markov policy {lean}`ofMarkov π`, the expected value of a bounded function of the pair
+at time {lean}`n` is the expected value of its average over the actions drawn from {lean}`π n` at
+the state at time {lean}`n`. -/
 theorem integral_comp_eval_ofMarkov [Countable S] [MeasurableSingletonClass S] [Fintype A]
     [MeasurableSingletonClass A] (π : ℕ → S → PMF A) (n : ℕ) {f : S × A → ℝ} {C : ℝ}
     (hf : ∀ x, |f x| ≤ C) :
@@ -216,8 +220,8 @@ theorem integral_comp_eval_ofMarkov [Countable S] [MeasurableSingletonClass S] [
       (measurable_of_countable _).aestronglyMeasurable]
   simp only [Kernel.ofPMF_apply, PMF.integral_eq_sum, smul_eq_mul]
 
-/-- Under a stationary policy, the joint step from a history applies to its last pair the
-kernel that draws the next state from `κ` and then the next action from `π` at that state. -/
+/-- Under a stationary policy, the joint step from a history applies to its last pair the kernel
+that draws the next state from {lean}`κ` and then the next action from {lean}`π` at that state. -/
 theorem step_ofStationary [Countable S] [MeasurableSingletonClass S] (π : S → PMF A) (n : ℕ) :
     (ofStationary π).step κ n =
       chainStep (fun _ ↦ κ ⊗ₖ (Kernel.ofPMF π).comap Prod.snd measurable_snd) n := by
@@ -226,9 +230,9 @@ theorem step_ofStationary [Countable S] [MeasurableSingletonClass S] (π : S →
     Kernel.compProd_apply ht]
   simp [Kernel.comap_apply, ofStationary_next]
 
-/-- **The trajectory law of a stationary policy** is the law of the Markov chain on state-action
-pairs started from `dirac s ⊗ₘ π` that draws the next state from `κ` and then the next action
-from `π` at that state. -/
+/-- *The trajectory law of a stationary policy* is the law of the Markov chain on state-action pairs
+started from {lean}`Measure.dirac s ⊗ₘ Kernel.ofPMF π` that draws the next state from {lean}`κ` and
+then the next action from {lean}`π` at that state. -/
 theorem trajLaw_ofStationary [Countable S] [MeasurableSingletonClass S] (π : S → PMF A) :
     (ofStationary π).trajLaw κ s =
       markovChainLaw (Measure.dirac s ⊗ₘ Kernel.ofPMF π)

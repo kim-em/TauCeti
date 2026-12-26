@@ -9,12 +9,14 @@ import Mathlib.Probability.Distributions.Bernoulli
 import TauCeti.Probability.MarkovChain.Filtered.Event
 import TauCeti.Probability.Process.Filtration.Comp
 
+set_option doc.verso true
+
 /-!
 # Boundary cases for conditional event tests of the Markov property
 
 Revealing the next fair bit changes its conditional probability, even though the bit process
 is still adapted. For counting measure on the natural numbers, each singleton test is
-integrable while the constant test function `1` fails to be integrable.
+integrable while the constant test function $`1` fails to be integrable.
 -/
 
 open MeasureTheory ProbabilityTheory Set

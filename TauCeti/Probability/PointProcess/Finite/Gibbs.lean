@@ -9,66 +9,78 @@ public import TauCeti.Probability.PointProcess.Finite.Papangelou
 public import TauCeti.Probability.PointProcess.Finite.Poisson.ConfigLaw
 public import TauCeti.Probability.PointProcess.Gibbs.LocalEnergy
 import TauCeti.Probability.PointProcess.Finite.Normalisability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energies and the partition function of a finite Gibbs point process
 
-An energy is a function `H : Finset S → WithTop ℝ` on finite configurations; the value `⊤`
-forbids a configuration. It is *non-degenerate* if `H ∅ < ∞`, *hereditary* if a configuration of
-finite energy keeps finite energy when a point is removed, *stable* if `H x ≥ A n(x)` for a
-constant `A`, and *measurable* if its finite part and the set where it is infinite are measurable
+An energy is a function `H : Finset S → WithTop ℝ` on finite configurations; the value `⊤` forbids a
+configuration. It is _non-degenerate_ if $`H \emptyset < \infty`, _hereditary_ if a configuration of
+finite energy keeps finite energy when a point is removed, _stable_ if $`H x \ge A n(x)` for a
+constant $`A`, and _measurable_ if its finite part and the set where it is infinite are measurable
 for the σ-algebra of finite configurations.
 
-At inverse temperature `β` the Boltzmann weight `TauCeti.Probability.gibbsWeight β H x` is
-`e^{-β H x}` where `H x < ∞`; where `H x = ⊤` it is `0` for `β ≠ 0` and `1` for `β = 0`, so that at
-`β = 0` every configuration has weight `1`. The partition function with activity `z` on a window
-`Λ` is `Z = ∫ z^{n(x)} e^{-β H x}` against the Poisson reference law `poissonConfigLaw μ Λ`.
+At inverse temperature $`\beta` the Boltzmann weight
+{forward_lean}`TauCeti.Probability.gibbsWeight β H x` is $`e^{-\beta H x}` where $`H x < \infty`;
+where $`H x = \top` it is $`0` for $`\beta \ne 0` and $`1` for $`\beta = 0`, so that at $`\beta = 0`
+every configuration has weight $`1`. The partition function with activity $`z` on a window
+$`\Lambda` is `Z = ∫ z^{n(x)} e^{-β H x}` against the Poisson reference law
+$`\operatorname{poissonConfigLaw}(\mu, \Lambda)`.
 
-On a space with a measurable diagonal, for a non-degenerate energy with `H x ≥ A n(x)`,
-`z ≥ 0`, `β ≥ 0` and a window of finite mass on which `μ` has no atoms,
-`e^{-μ(Λ)} e^{-β H ∅} ≤ Z ≤ e^{μ(Λ)(z e^{-β A} - 1)}`, so `0 < Z < ∞`. The lower bound is the
+On a space with a measurable diagonal, for a non-degenerate energy with $`H x \ge A n(x)`,
+$`z \ge 0`, $`\beta \ge 0` and a window of finite mass on which $`\mu` has no atoms,
+`e^{-μ(Λ)} e^{-β H ∅} ≤ Z ≤ e^{μ(Λ)(z e^{-β A} - 1)}`, so $`0 < Z < \infty`. The lower bound is the
 contribution of the empty configuration, and the upper bound is the Poisson series of
-`(z e^{-β A})^{n(x)}`; no measurability of `H` is needed for either. At `β = 0`,
-`Z = e^{(z - 1) μ(Λ)}` on such a window.
+$`(z e^{-\beta A})^{n(x)}`; no measurability of $`H` is needed for either. At $`\beta = 0`,
+$`Z = e^{(z - 1) \mu(\Lambda)}` on such a window.
 
 ## Main definitions
 
-* `TauCeti.Probability.IsNonDegenerate`, `TauCeti.Probability.IsHereditaryEnergy`,
-  `TauCeti.Probability.IsStableEnergy`, `TauCeti.Probability.IsEnergyMeasurable`: properties of
-  an energy.
-* `TauCeti.Probability.gibbsWeight β H x`: the Boltzmann weight `e^{-β H x}`.
+* {forward}`TauCeti.Probability.IsNonDegenerate`, {forward}`TauCeti.Probability.IsHereditaryEnergy`,
+  {forward}`TauCeti.Probability.IsStableEnergy`, {forward}`TauCeti.Probability.IsEnergyMeasurable`:
+  properties of an energy.
+* {forward_lean}`TauCeti.Probability.gibbsWeight β H x`: the Boltzmann weight $`e^{-\beta H x}`.
 * `TauCeti.Probability.partitionFunction μ Λ z β H`: the partition function.
 
 ## Main statements
 
-* `TauCeti.Probability.coe_gibbsWeight`: as a real number, the weight is the Boltzmann factor
-  `TauCeti.Probability.boltzmann β (H x)`; and
-  `TauCeti.Probability.coe_gibbsWeight_mul_gibbsWeight`: a product of two weights is the
+* {forward}`TauCeti.Probability.coe_gibbsWeight`: as a real number, the weight is the Boltzmann
+  factor `TauCeti.Probability.boltzmann β (H x)`; and
+  {forward}`TauCeti.Probability.coe_gibbsWeight_mul_gibbsWeight`: a product of two weights is the
   Boltzmann factor of the sum of the energies.
-* `TauCeti.Probability.IsHereditaryEnergy.ne_top_of_subset`: a hereditary energy is finite on the
-  subconfigurations of a configuration of finite energy; and
-  `TauCeti.Probability.IsHereditaryEnergy.add_localEnergy`: for a hereditary energy,
-  `H x + localEnergy H x ξ = H (x ∪ {ξ})` also where `H x = ⊤`.
-* `TauCeti.Probability.measurable_gibbsWeight`: the weight of a measurable energy is measurable.
-* `TauCeti.Probability.gibbsWeight_le_pow`: for `β ≥ 0` the weight of a configuration with
-  `H x ≥ A n(x)` is at most `(e^{-β A})^{n(x)}`.
-* `TauCeti.Probability.ofReal_exp_le_partitionFunction`,
-  `TauCeti.Probability.partitionFunction_le`: the lower and the upper bound.
-* `TauCeti.Probability.partitionFunction_pos_lt_top`: the bounds
-  `e^{-μ(Λ)} e^{-β H ∅} ≤ Z ≤ e^{μ(Λ)(z e^{-β A} - 1)}`, and `0 < Z < ∞`.
-* `TauCeti.Probability.partitionFunction_zero`: at `β = 0`, `Z = e^{(z - 1) μ(Λ)}`.
+* {forward}`TauCeti.Probability.IsHereditaryEnergy.ne_top_of_subset`: a hereditary energy is finite
+  on the subconfigurations of a configuration of finite energy; and
+  {forward}`TauCeti.Probability.IsHereditaryEnergy.add_localEnergy`: for a hereditary energy,
+  `H x + localEnergy H x ξ = H (x ∪ {ξ})` also where $`H x = \top`.
+* {forward}`TauCeti.Probability.measurable_gibbsWeight`: the weight of a measurable energy is
+  measurable.
+* {forward}`TauCeti.Probability.gibbsWeight_le_pow`: for $`\beta \ge 0` the weight of a
+  configuration with $`H x \ge A n(x)` is at most $`(e^{-\beta A})^{n(x)}`.
+* {forward}`TauCeti.Probability.ofReal_exp_le_partitionFunction`,
+  {forward}`TauCeti.Probability.partitionFunction_le`: the lower and the upper bound.
+* {forward}`TauCeti.Probability.partitionFunction_pos_lt_top`: the bounds
+  `e^{-μ(Λ)} e^{-β H ∅} ≤ Z ≤ e^{μ(Λ)(z e^{-β A} - 1)}`, and $`0 < Z < \infty`.
+* {forward}`TauCeti.Probability.partitionFunction_zero`: at $`\beta = 0`,
+  $`Z = e^{(z - 1) \mu(\Lambda)}`.
 
 ## References
 
-* David Dereudre, *Introduction to the theory of Gibbs point processes*, in *Stochastic
+* David Dereudre, _Introduction to the theory of Gibbs point processes_, in *Stochastic
   Geometry*, Lecture Notes in Mathematics 2237, Springer, 2019, Definitions 5.1 and 5.2,
   pp. 185 and 188, and p. 188.
 
 The definitions and the finiteness of the partition function are adapted from B. Braams,
-`lean-MSSS`, `MSSS/GibbsPointProcesses/Finite.lean` (<https://github.com/bjbraams/lean-MSSS>;
-`gibbsWeight`, `partitionFunction`, `IsNonDegenerate`, `IsHereditaryEnergy`, `IsStableEnergy`,
-`IsEnergyMeasurable`, `partitionFunction_pos_lt_top`), recast for a general intensity measure and
-`ℝ≥0`-valued weights.
+`lean-MSSS`, `MSSS/GibbsPointProcesses/Finite.lean` ({url}`https://github.com/bjbraams/lean-MSSS`;
+{forward (full := TauCeti.Probability.gibbsWeight)}`gibbsWeight`,
+{forward (full := TauCeti.Probability.partitionFunction)}`partitionFunction`,
+{forward (full := TauCeti.Probability.IsNonDegenerate)}`IsNonDegenerate`,
+{forward (full := TauCeti.Probability.IsHereditaryEnergy)}`IsHereditaryEnergy`,
+{forward (full := TauCeti.Probability.IsStableEnergy)}`IsStableEnergy`,
+{forward (full := TauCeti.Probability.IsEnergyMeasurable)}`IsEnergyMeasurable`,
+`partitionFunction_pos_lt_top`), recast for a general intensity measure and $`\mathbb{R}\ge0`-valued
+weights.
 -/
 
 public section
@@ -101,7 +113,7 @@ theorem isHereditaryEnergy_iff [DecidableEq S] {H : Finset S → WithTop ℝ} :
   unfold IsHereditaryEnergy
   congr!
 
-/-- An energy is stable when `H x ≥ A n(x)` for a constant `A` and every configuration `x`. -/
+/-- An energy is stable when $`H x \ge A n(x)` for a constant $`A` and every configuration $`x`. -/
 def IsStableEnergy (H : Finset S → WithTop ℝ) : Prop :=
   ∃ A : ℝ, ∀ x, ((A * x.card : ℝ) : WithTop ℝ) ≤ H x
 
@@ -123,8 +135,8 @@ theorem isEnergyMeasurable_iff {H : Finset S → WithTop ℝ} :
   Iff.rfl
 
 omit [MeasurableSpace S] in
-/-- The Boltzmann weight `e^{-β H x}`; where `H x = ⊤` it is `0` for `β ≠ 0` and `1` for
-`β = 0`. -/
+/-- The Boltzmann weight $`e^{-\beta H x}`; where {lean}`H x = ⊤` it is $`0` for $`\beta \ne 0` and
+$`1` for $`\beta = 0`. -/
 def gibbsWeight (β : ℝ) (H : Finset S → WithTop ℝ) (x : Finset S) : ℝ≥0 :=
   if h : H x = ⊤ then (if β = 0 then 1 else 0) else Real.toNNReal (Real.exp (-β * (H x).untop h))
 
@@ -137,7 +149,7 @@ theorem gibbsWeight_def (β : ℝ) (H : Finset S → WithTop ℝ) (x : Finset S)
   (rfl)
 
 omit [MeasurableSpace S] in
-/-- As a real number, the Boltzmann weight is the Boltzmann factor `boltzmann β (H x)`. -/
+/-- As a real number, the Boltzmann weight is the Boltzmann factor {lean}`boltzmann β (H x)`. -/
 theorem coe_gibbsWeight (β : ℝ) (H : Finset S → WithTop ℝ) (x : Finset S) :
     (gibbsWeight β H x : ℝ) = boltzmann β (H x) := by
   rw [gibbsWeight_def, boltzmann_def]
@@ -151,20 +163,20 @@ theorem coe_gibbsWeight_mul_gibbsWeight (β : ℝ) (H : Finset S → WithTop ℝ
   rw [NNReal.coe_mul, coe_gibbsWeight, coe_gibbsWeight, boltzmann_add]
 
 omit [MeasurableSpace S] in
-/-- At `β = 0` every configuration has weight `1`, also where the energy is infinite. -/
+/-- At $`\beta = 0` every configuration has weight $`1`, also where the energy is infinite. -/
 @[simp]
 theorem gibbsWeight_zero_left (H : Finset S → WithTop ℝ) (x : Finset S) :
     gibbsWeight 0 H x = 1 := by
   rw [← NNReal.coe_eq_one, coe_gibbsWeight, boltzmann_zero_left]
 
 omit [MeasurableSpace S] in
-/-- Where the energy is finite, the weight is `e^{-β H x}`. -/
+/-- Where the energy is finite, the weight is $`e^{-\beta H x}`. -/
 theorem gibbsWeight_of_ne_top {β : ℝ} {H : Finset S → WithTop ℝ} {x : Finset S} (h : H x ≠ ⊤) :
     gibbsWeight β H x = Real.toNNReal (Real.exp (-β * (H x).untop h)) := by
   simp [gibbsWeight_def, h]
 
 omit [MeasurableSpace S] in
-/-- Where the energy is infinite, the weight is `0` for `β ≠ 0`. -/
+/-- Where the energy is infinite, the weight is $`0` for $`\beta \ne 0`. -/
 theorem gibbsWeight_of_eq_top {β : ℝ} {H : Finset S → WithTop ℝ} {x : Finset S} (h : H x = ⊤)
     (hβ : β ≠ 0) : gibbsWeight β H x = 0 := by
   rw [← NNReal.coe_eq_zero, coe_gibbsWeight, h, boltzmann_top_of_ne_zero hβ]
@@ -217,7 +229,7 @@ theorem IsHereditaryEnergy.add_localEnergy [DecidableEq S] {H : Finset S → Wit
   · exact TauCeti.Probability.add_localEnergy hx ξ
 
 omit [MeasurableSpace S] in
-/-- The weight of a finite energy value `a` is `e^{-β a}`. -/
+/-- The weight of a finite energy value {lean}`a` is $`e^{-\beta a}`. -/
 @[simp]
 theorem gibbsWeight_of_eq_coe {β : ℝ} {H : Finset S → WithTop ℝ} {x : Finset S} {a : ℝ}
     (h : H x = a) : gibbsWeight β H x = Real.toNNReal (Real.exp (-β * a)) := by
@@ -239,8 +251,8 @@ theorem measurable_gibbsWeight {H : Finset S → WithTop ℝ} (hH : IsEnergyMeas
     (Real.measurable_exp.comp (measurable_const.mul hH.1)).real_toNNReal
 
 omit [MeasurableSpace S] in
-/-- For `β ≥ 0`, the weight of a configuration with `H x ≥ A n(x)` is at most
-`(e^{-β A})^{n(x)}`. -/
+/-- For $`\beta \ge 0`, the weight of a configuration with $`H x \ge A n(x)` is at most
+$`(e^{-\beta A})^{n(x)}`. -/
 theorem gibbsWeight_le_pow {β : ℝ} (hβ : 0 ≤ β) {H : Finset S → WithTop ℝ} {A : ℝ}
     {x : Finset S} (hA : ((A * x.card : ℝ) : WithTop ℝ) ≤ H x) :
     gibbsWeight β H x ≤ Real.toNNReal (Real.exp (-β * A)) ^ x.card := by
@@ -254,7 +266,7 @@ theorem gibbsWeight_le_pow {β : ℝ} (hβ : 0 ≤ β) {H : Finset S → WithTop
     nlinarith
 
 /-- The partition function `Z = ∫ z^{n(x)} e^{-β H x}` against the Poisson reference law with
-intensity `μ` on the window `Λ`. -/
+intensity {lean}`μ` on the window {lean}`Λ`. -/
 def partitionFunction (μ : Measure S) (Λ : Set S) (z : ℝ≥0) (β : ℝ)
     (H : Finset S → WithTop ℝ) : ℝ≥0∞ :=
   ∫⁻ x, ((z ^ x.card * gibbsWeight β H x : ℝ≥0) : ℝ≥0∞) ∂poissonConfigLaw μ Λ
@@ -266,8 +278,8 @@ theorem partitionFunction_def (μ : Measure S) (Λ : Set S) (z : ℝ≥0) (β : 
       ∫⁻ x, ((z ^ x.card * gibbsWeight β H x : ℝ≥0) : ℝ≥0∞) ∂poissonConfigLaw μ Λ :=
   (rfl)
 
-/-- The empty configuration contributes `e^{-μ(Λ)} e^{-β H ∅}` to the partition function of a
-non-degenerate energy on a window of finite mass. -/
+/-- The empty configuration contributes $`e^{-\mu(\Lambda)} e^{-\beta H \emptyset}` to the partition
+function of a non-degenerate energy on a window of finite mass. -/
 theorem ofReal_exp_le_partitionFunction (μ : Measure S) {Λ : Set S} (hΛ : μ Λ ≠ ∞)
     {H : Finset S → WithTop ℝ} (hnd : IsNonDegenerate H) (z : ℝ≥0) (β : ℝ) :
     ENNReal.ofReal (Real.exp (-(μ Λ).toReal - β * (H ∅).untopD 0)) ≤
@@ -280,9 +292,9 @@ theorem ofReal_exp_le_partitionFunction (μ : Measure S) {Λ : Set S} (hΛ : μ 
     ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
   ring_nf
 
-/-- For an energy with `H x ≥ A n(x)`, `β ≥ 0` and a window on which `μ` has no atoms, the
-partition function is at most `e^{μ(Λ)(z e^{-β A} - 1)}`. On a window of infinite mass the
-Poisson reference law, hence the partition function, is `0`. -/
+/-- For an energy with $`H x \ge A n(x)`, $`\beta \ge 0` and a window on which {lean}`μ` has no
+atoms, the partition function is at most `e^{μ(Λ)(z e^{-β A} - 1)}`. On a window of infinite mass
+the Poisson reference law, hence the partition function, is $`0`. -/
 theorem partitionFunction_le [MeasurableEq S] (μ : Measure S) {Λ : Set S}
     [NullSingletonClass (μ.restrict Λ)] {H : Finset S → WithTop ℝ} {A : ℝ}
     (hA : ∀ x, ((A * x.card : ℝ) : WithTop ℝ) ≤ H x) (z : ℝ≥0) {β : ℝ} (hβ : 0 ≤ β) :
@@ -301,9 +313,9 @@ theorem partitionFunction_le [MeasurableEq S] (μ : Measure S) {Λ : Set S}
         rw [lintegral_pow_card_poissonConfigLaw μ hΛ, NNReal.coe_mul,
           Real.coe_toNNReal _ (Real.exp_pos _).le, mul_comm ((μ Λ).toReal)]
 
-/-- **Bounds on the partition function.** For a non-degenerate energy with `H x ≥ A n(x)`,
-`z ≥ 0`, `β ≥ 0` and a window `Λ` of finite mass on which `μ` has no atoms,
-`e^{-μ(Λ)} e^{-β H ∅} ≤ Z ≤ e^{μ(Λ)(z e^{-β A} - 1)}`, so `0 < Z < ∞`. -/
+/-- *Bounds on the partition function.* For a non-degenerate energy with $`H x \ge A n(x)`,
+$`z \ge 0`, $`\beta \ge 0` and a window {lean}`Λ` of finite mass on which {lean}`μ` has no atoms,
+`e^{-μ(Λ)} e^{-β H ∅} ≤ Z ≤ e^{μ(Λ)(z e^{-β A} - 1)}`, so $`0 < Z < \infty`. -/
 theorem partitionFunction_pos_lt_top [MeasurableEq S] (μ : Measure S) {Λ : Set S}
     [NullSingletonClass (μ.restrict Λ)] (hΛ : μ Λ ≠ ∞) {H : Finset S → WithTop ℝ}
     (hnd : IsNonDegenerate H) {A : ℝ} (hA : ∀ x, ((A * x.card : ℝ) : WithTop ℝ) ≤ H x)
@@ -338,8 +350,8 @@ theorem IsStableEnergy.partitionFunction_pos_lt_top
     simp only [one_mul, Finset.prod_const, mul_pow]
     exact mul_le_mul_right (gibbsWeight_le_pow hβ (hA x)) _
 
-/-- At `β = 0` the partition function is `e^{(z - 1) μ(Λ)}`, for every energy, on a window of
-finite mass on which `μ` has no atoms. -/
+/-- At $`\beta = 0` the partition function is $`e^{(z - 1) \mu(\Lambda)}`, for every energy, on a
+window of finite mass on which {lean}`μ` has no atoms. -/
 theorem partitionFunction_zero [MeasurableEq S] (μ : Measure S) {Λ : Set S}
     [NullSingletonClass (μ.restrict Λ)] (hΛ : μ Λ ≠ ∞) (z : ℝ≥0) (H : Finset S → WithTop ℝ) :
     partitionFunction μ Λ z 0 H = ENNReal.ofReal (Real.exp (((z : ℝ) - 1) * (μ Λ).toReal)) := by

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Moments.CenteredTruncation
 import TauCeti.Probability.Moments.Sample.Mean
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Weighted sums of centered truncations
 

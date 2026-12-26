@@ -7,19 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import TauCeti.Probability.LargeDeviations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contraction principle
 
-If a family `μ i` satisfies a large deviation principle with a good rate function `I` and
-`f` is continuous, then the pushforwards `(μ i).map f` satisfy a large deviation principle with
-the good rate function `J y = inf {I x | f x = y}`
+If a family $`\mu i` satisfies a large deviation principle with a good rate function $`I` and
+$`f` is continuous, then the pushforwards $`f_*(\mu i)` satisfy a large deviation principle with
+the good rate function $`J(y) = \inf \{ I(x) \mid f(x) = y \}`
 (Dembo–Zeitouni, Theorem 4.2.1).
 
 ## Main results
 
-* `TauCeti.Probability.HasLDP.map`: the contraction principle.
-* `TauCeti.Probability.IsGoodRateFunction.contractedRate`: `J` is a good rate function.
+* {forward}`TauCeti.Probability.HasLDP.map`: the contraction principle.
+* {forward}`TauCeti.Probability.IsGoodRateFunction.contractedRate`: $`J` is a good rate function.
 -/
 
 public section
@@ -112,9 +115,9 @@ end IsGoodRateFunction
 variable [MeasurableSpace X] [MeasurableSpace Y] [OpensMeasurableSpace X] [BorelSpace Y] [T2Space Y]
   {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X} {I : X → ℝ≥0∞} {f : X → Y}
 
-/-- **The contraction principle.** If `μ i` satisfies a large deviation principle with the good
-rate function `I` and `f` is continuous, then `(μ i).map f` satisfies one with the good rate
-function `y ↦ inf {I x | f x = y}`. -/
+/-- *The contraction principle.* If $`\mu i` satisfies a large deviation principle with the good
+rate function {lean}`I` and {lean}`f` is continuous, then $`f_*(\mu i)` satisfies one with the good
+rate function $`y \mapsto \inf \{ I(x) \mid f(x) = y \}`. -/
 theorem HasLDP.map (h : HasLDP l ε μ I) (hI : IsGoodRateFunction I) (hf : Continuous f) :
     HasLDP l ε (fun i => (μ i).map f) (contractedRate f I) := by
   refine ⟨(hI.contractedRate hf).lowerSemicontinuous, fun G hG => ?_, fun F hF => ?_⟩

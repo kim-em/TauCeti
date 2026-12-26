@@ -15,22 +15,27 @@ import TauCeti.LinearAlgebra.Matrix.Gram.Basic
 import TauCeti.Probability.Independence.Matrix
 import TauCeti.Probability.Moments.SubGaussian.LinearForms
 import TauCeti.Probability.Moments.SubGaussian.Net
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices with independent isotropic sub-Gaussian rows
 
 For a real rectangular matrix with independent rows, isotropic second moments, and a uniform
-sub-Gaussian bound on all unit linear forms, the Gram matrix concentrates about `card m • 1`.
-Consequently all source singular values lie within `C * c * (sqrt (card n) + t)` of
-`sqrt (card m)`, except on a set of probability at most `2 * exp (-t²)`. Here `c` is the
-variance proxy, so `c = K²` in the usual sub-Gaussian norm convention. Independence of the
-coordinates within a row and identical distribution of the rows are not required.
+sub-Gaussian bound on all unit linear forms, the Gram matrix concentrates about
+$`\operatorname{card} m \cdot 1`. Consequently all source singular values lie within
+$`C \cdot c \cdot (\operatorname{sqrt}(\operatorname{card} n) + t)` of
+$`\operatorname{sqrt}(\operatorname{card} m)`, except on a set of probability at most
+$`2 \cdot \exp (-t^2)`. Here $`c` is the variance proxy, so $`c = K^2` in the usual sub-Gaussian
+norm convention. Independence of the coordinates within a row and identical distribution of the rows
+are not required.
 
-A matrix whose entries are independent, sub-Gaussian with variance proxy `K²` and of second
-moment `1` has such rows, with proxy `K²`
-(`ProbabilityTheory.iIndepFun.measureReal_gram_sub_smul_one_gt_le_of_entries`), using the
-row lemmas `ProbabilityTheory.iIndepFun.hasSubgaussianMGF_matrix_dotProduct` and
-`ProbabilityTheory.iIndepFun.integral_matrix_dotProduct_sq`.
+A matrix whose entries are independent, sub-Gaussian with variance proxy $`K^2` and of second
+moment $`1` has such rows, with proxy $`K^2`
+({forward}`ProbabilityTheory.iIndepFun.measureReal_gram_sub_smul_one_gt_le_of_entries`), using the
+row lemmas {name}`ProbabilityTheory.iIndepFun.hasSubgaussianMGF_matrix_dotProduct` and
+{name}`ProbabilityTheory.iIndepFun.integral_matrix_dotProduct_sq`.
 
 The matrix norms in this file are Euclidean operator norms. Singular values include zero
 values when the matrix has fewer rows than columns; a negative lower bound does not imply
@@ -38,7 +43,7 @@ injectivity. Empty row and column types are included.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), Theorem 4.6.1.
+* R. Vershynin, _High-Dimensional Probability_ (2018), Theorem 4.6.1.
 -/
 
 public section
@@ -156,7 +161,7 @@ private lemma gram_bad_subset_net {N : Finset (EuclideanSpace ℝ n)}
 
 omit [IsProbabilityMeasure P] in
 /-- Concentration of the unnormalized Gram matrix of independent isotropic sub-Gaussian rows.
-The proxy `c` bounds every unit linear form; the two terms in the threshold give the usual
+The proxy {lean}`c` bounds every unit linear form; the two terms in the threshold give the usual
 square-root and linear sample-size regimes. -/
 theorem measureReal_gram_sub_smul_one_gt_le
     (hindep : iIndepFun (fun i ω ↦ A ω i) P)
@@ -270,7 +275,7 @@ private lemma singularValues_bad_subset_gram [Nonempty m]
 omit [IsProbabilityMeasure P] in
 /-- All source singular values of a matrix with independent isotropic sub-Gaussian rows
 concentrate simultaneously about the square root of the number of rows. The absolute constant
-is explicit and no independence within a row is assumed. In the usual convention `c = K²`.
+is explicit and no independence within a row is assumed. In the usual convention $`c = K^2`.
 The event includes zero singular values when there are fewer rows than columns. -/
 theorem measureReal_exists_abs_singularValues_sub_sqrt_gt_le
     (hindep : iIndepFun (fun i ω ↦ A ω i) P)
@@ -300,9 +305,9 @@ theorem measureReal_exists_abs_singularValues_sub_sqrt_gt_le
     (hindep.measureReal_gram_sub_smul_one_gt_le hsub hiso ht)
 
 omit [IsProbabilityMeasure P] in
-/-- Concentration of the unnormalized Gram matrix of a matrix whose entries are independent,
-have variance proxy `K²` and second moment `1`. Such a matrix has independent isotropic rows whose
-unit linear forms have proxy `K²`, so `measureReal_gram_sub_smul_one_gt_le` applies. -/
+/-- Concentration of the unnormalized Gram matrix of a matrix whose entries are independent, have
+variance proxy $`K^2` and second moment $`1`. Such a matrix has independent isotropic rows whose
+unit linear forms have proxy $`K^2`, so {name}`measureReal_gram_sub_smul_one_gt_le` applies. -/
 theorem measureReal_gram_sub_smul_one_gt_le_of_entries {K : ℝ≥0}
     (hindep : iIndepFun (fun ij : m × n ↦ fun ω ↦ A ω ij.1 ij.2) P)
     (hsub : ∀ i j, HasSubgaussianMGF (fun ω ↦ A ω i j) (K ^ 2) P)

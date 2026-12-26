@@ -12,48 +12,54 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariances and covariance matrices
 
 Covariance is unchanged by almost-everywhere changes to either observable. For integrable
-observables with integrable product, for instance two square-integrable ones, under a finite
-measure of mass `m` it is `∫ XY + (m - 2) (∫ X) (∫ Y)`, which for a probability measure is
-Mathlib's `covariance_eq_sub`. This file also packages the coordinate
-covariances of a measure on a finite-dimensional Euclidean space as a matrix and connects that
-matrix to Mathlib's basis-free `covarianceBilin`.
+observables with integrable product, for instance two square-integrable ones, under a finite measure
+of mass $`m` it is $`\int XY + (m - 2) \left(\int X\right) \left(\int Y\right)`, which for a
+probability measure is Mathlib's
+{name (full := ProbabilityTheory.covariance_eq_sub)}`covariance_eq_sub`. This file also packages the
+coordinate covariances of a measure on a finite-dimensional Euclidean space as a matrix and connects
+that matrix to Mathlib's basis-free {name}`ProbabilityTheory.covarianceBilin`.
 
-The `MemLp id 2 μ` hypothesis in the comparison theorem is essential. Mathlib deliberately sets
-`covarianceBilin μ` to zero when this hypothesis fails, whereas its scalar `covariance` is
-totalized coordinate by coordinate.
+The $`\operatorname{MemLp}(\operatorname{id}, 2, \mu)` hypothesis in the comparison theorem is
+essential. Mathlib deliberately sets $`\operatorname{covarianceBilin}(\mu)` to zero when this
+hypothesis fails, whereas its scalar {name}`ProbabilityTheory.covariance` is totalized coordinate by
+coordinate.
 
 ## Main results
 
-* `TauCeti.inner_toLp_sub_integral` identifies the `L²` inner product of centred observables
-  with their covariance.
-* `TauCeti.covariance_sub_sub_sum_mul_right` expands covariance with a finite affine
+* {forward}`TauCeti.inner_toLp_sub_integral` identifies the $`L^2` inner product of centred
+  observables with their covariance.
+* {forward}`TauCeti.covariance_sub_sub_sum_mul_right` expands covariance with a finite affine
   combination.
-* `TauCeti.variance_inner_eq_inner_integral_rankOne` expresses the variance of a projection as
-  the quadratic form of an integrated centered rank-one operator.
-* `TauCeti.covMatrix` is the matrix of coordinate covariances of a measure.
-* `TauCeti.covarianceBilin_eq_covMatrix` identifies the matrix and bilinear-form views of
+* {forward}`TauCeti.variance_inner_eq_inner_integral_rankOne` expresses the variance of a projection
+  as the quadratic form of an integrated centered rank-one operator.
+* {forward}`TauCeti.covMatrix` is the matrix of coordinate covariances of a measure.
+* {forward}`TauCeti.covarianceBilin_eq_covMatrix` identifies the matrix and bilinear-form views of
   covariance when the measure has a finite second moment.
-* `TauCeti.posSemidef_covMatrix` and `TauCeti.posSemidef_covMatrix_map` prove that covariance
-  matrices of finite measures and laws of random vectors are positive semidefinite under the same
-  moment hypotheses.
-* `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix` computes the mean
-  of a quadratic form of the centred variable as a trace against the covariance matrix.
-* `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix_map` is the same
-  identity for a square-integrable random vector and the covariance matrix of its law.
-* `TauCeti.integral_norm_sub_sq_eq_norm_integral_sub_sq_add_trace_covMatrix` decomposes the
+* {forward}`TauCeti.posSemidef_covMatrix` and {forward}`TauCeti.posSemidef_covMatrix_map` prove that
+  covariance matrices of finite measures and laws of random vectors are positive semidefinite under
+  the same moment hypotheses.
+* {forward}`TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix` computes the
+  mean of a quadratic form of the centred variable as a trace against the covariance matrix.
+* {forward}`TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix_map` is the
+  same identity for a square-integrable random vector and the covariance matrix of its law.
+* {forward}`TauCeti.integral_norm_sub_sq_eq_norm_integral_sub_sq_add_trace_covMatrix` decomposes the
   second moment about a point into the squared distance from the mean to that point and the trace
   of the covariance matrix.
-* `TauCeti.covMatrix_map_smul_const` computes the rank-one covariance matrix of a pushforward
-  along scalar multiplication `u ↦ u • v`.
-* `TauCeti.covariance_inner_eq_inner_covMatrix` and `TauCeti.variance_inner_eq_inner_covMatrix`
-  (together with their `map` forms) express directional scalar covariances and variances as
-  quadratic forms of `covMatrix`.
-* `TauCeti.covarianceBilin_eq_smul_innerSL` shows that a law invariant under every linear
+* {forward}`TauCeti.covMatrix_map_smul_const` computes the rank-one covariance matrix of a
+  pushforward along scalar multiplication $`u \mapsto u \cdot v`.
+* {forward}`TauCeti.covariance_inner_eq_inner_covMatrix` and
+  {forward}`TauCeti.variance_inner_eq_inner_covMatrix` (together with their {attr}`map` forms)
+  express directional scalar covariances and variances as quadratic forms of
+  {forward (full := TauCeti.covMatrix)}`covMatrix`.
+* {forward}`TauCeti.covarianceBilin_eq_smul_innerSL` shows that a law invariant under every linear
   isometry has covariance equal to its second moment divided by the dimension, times the inner
   product.
 -/
@@ -76,7 +82,7 @@ theorem MeasureTheory.MemLp.inner_toLp_eq_covariance_of_integral_eq_zero
 
 namespace TauCeti
 
-/-- In `L²(P)`, the inner product of the centred versions of two square-integrable random
+/-- In $`L^2(P)`, the inner product of the centred versions of two square-integrable random
 variables is their covariance. -/
 theorem inner_toLp_sub_integral {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsFiniteMeasure P] {X Y : Ω → ℝ} (hX : MemLp X 2 P)
@@ -88,8 +94,8 @@ theorem inner_toLp_sub_integral {Ω : Type*} [MeasurableSpace Ω] {P : Measure �
     (hY.sub (memLp_const P[Y])).coeFn_toLp] with ω h₁ h₂
   rw [h₁, h₂, Pi.sub_apply, Pi.sub_apply, Real.inner_apply]
 
-/-- The covariance of `X` with the error `ψ − c − ∑ wⱼ Yⱼ` of an affine predictor is
-`Cov(X, ψ) − ∑ wⱼ Cov(X, Yⱼ)`. -/
+/-- The covariance of {lean}`X` with the error $`\psi - c - \sum_j w_j Y_j` of an affine predictor
+is $`\operatorname{Cov}(X, \psi) - \sum_j w_j \operatorname{Cov}(X, Y_j)`. -/
 theorem covariance_sub_sub_sum_mul_right {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
     {P : Measure Ω} [IsProbabilityMeasure P] {X ψ : Ω → ℝ}
     {Y : ι → Ω → ℝ} (hX : MemLp X 2 P) (hψ : MemLp ψ 2 P) (hY : ∀ j, MemLp (Y j) 2 P) (c : ℝ)
@@ -103,8 +109,9 @@ theorem covariance_sub_sub_sum_mul_right {Ω ι : Type*} [MeasurableSpace Ω] [F
   simp only [covariance_const_mul_right]
   rw [← covariance_sub_const_right (hψ.integrable one_le_two) c]
 
-/-- The variance of the projection of `f` along `w` is the quadratic form of the integrated
-centered rank-one operator, provided `f` and that operator-valued function are integrable. -/
+/-- The variance of the projection of {lean}`f` along {lean}`w` is the quadratic form of the
+integrated centered rank-one operator, provided {lean}`f` and that operator-valued function are
+integrable. -/
 theorem variance_inner_eq_inner_integral_rankOne {Ω E : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     {μ : Measure Ω} {f : Ω → E} (w : E) (hf : Integrable f μ)
@@ -135,9 +142,9 @@ theorem covariance_congr_ae {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 /-- Mathlib's covariance of two integrable observables with integrable product under a finite
 measure, expanded in terms of the total mass: it is the integral of the product plus the mass
-minus `2`, times the product of the integrals. This covers two square-integrable observables, and
+minus $`2`, times the product of the integrals. This covers two square-integrable observables, and
 an integrable observable paired with an essentially bounded one. For a probability measure this is
-`covariance_eq_sub`. -/
+{name}`covariance_eq_sub`. -/
 theorem covariance_eq_integral_mul_add {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω}
     [IsFiniteMeasure ν] {X Y : Ω → ℝ} (hX : Integrable X ν) (hY : Integrable Y ν)
     (hXY : Integrable (X * Y) ν) :
@@ -181,12 +188,12 @@ theorem variance_map_inner {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
 variable {ι : Type*}
 
 
-/-- The covariance matrix of a measure on a finite-dimensional Euclidean space. Its `(i, j)`
-entry is the scalar covariance of the `i`th and `j`th coordinate projections. -/
+/-- The covariance matrix of a measure on a finite-dimensional Euclidean space. Its $`(i, j)`
+entry is the scalar covariance of the $`i`th and $`j`th coordinate projections. -/
 def covMatrix (μ : Measure (EuclideanSpace ℝ ι)) : Matrix ι ι ℝ :=
   fun i j => cov[fun z => z i, fun z => z j; μ]
 
-/-- An entry of `covMatrix` is the covariance of the corresponding coordinate projections. -/
+/-- An entry of {name}`covMatrix` is the covariance of the corresponding coordinate projections. -/
 @[simp]
 theorem covMatrix_apply (μ : Measure (EuclideanSpace ℝ ι)) (i j : ι) :
     covMatrix μ i j = cov[fun z => z i, fun z => z j; μ] := (rfl)
@@ -196,7 +203,7 @@ theorem covMatrix_apply_comm (μ : Measure (EuclideanSpace ℝ ι)) (i j : ι) :
     covMatrix μ i j = covMatrix μ j i := by
   rw [covMatrix_apply, covMatrix_apply, covariance_comm]
 
-/-- A covariance matrix is Hermitian (equivalently, symmetric over `ℝ`). -/
+/-- A covariance matrix is Hermitian (equivalently, symmetric over $`\mathbb{R}`). -/
 theorem isHermitian_covMatrix (μ : Measure (EuclideanSpace ℝ ι)) :
     (covMatrix μ).IsHermitian := by
   rw [Matrix.isHermitian_iff_isSymm, Matrix.IsSymm.ext_iff]
@@ -247,8 +254,8 @@ theorem posSemidef_covMatrix_map [Fintype ι] {Ω : Type*} [MeasurableSpace Ω] 
     (covMatrix (P.map X)).PosSemidef :=
   posSemidef_covMatrix _ hX.id_map
 
-/-- Pushing forward a real measure along `u ↦ u • v` yields the rank-one covariance matrix
-`Var[id; μ] • Matrix.vecMulVec v v`. -/
+/-- Pushing forward a real measure along $`u \mapsto u \cdot v` yields the rank-one covariance
+matrix {lean}`Var[id; μ] • Matrix.vecMulVec v v`. -/
 @[simp]
 theorem covMatrix_map_smul_const (μ : Measure ℝ) (v : EuclideanSpace ℝ ι) :
     covMatrix (μ.map (fun u : ℝ ↦ u • v)) = Var[id; μ] • Matrix.vecMulVec v v := by
@@ -263,26 +270,27 @@ theorem covMatrix_map_smul_const (μ : Measure ℝ) (v : EuclideanSpace ℝ ι) 
   rw [← Function.id_def, covariance_self aemeasurable_id]
   ring
 
-/-- For a finite measure on `EuclideanSpace ℝ ι` with finite second moment, the scalar covariance
-of two inner-product projections `z ↦ ⟪x, z⟫` and `z ↦ ⟪y, z⟫` equals the bilinear form of
-`covMatrix μ`. -/
+/-- For a finite measure on {lean}`EuclideanSpace ℝ ι` with finite second moment, the scalar
+covariance of two inner-product projections {lean}`fun z ↦ ⟪x, z⟫` and {lean}`fun z ↦ ⟪y, z⟫` equals
+the bilinear form of {lean}`covMatrix μ`. -/
 theorem covariance_inner_eq_inner_covMatrix [Fintype ι] [DecidableEq ι]
     (μ : Measure (EuclideanSpace ℝ ι)) [IsFiniteMeasure μ] (hμ : MemLp id 2 μ)
     (x y : EuclideanSpace ℝ ι) :
     cov[fun z ↦ ⟪x, z⟫, fun z ↦ ⟪y, z⟫; μ] = ⟪x, (covMatrix μ).toEuclideanLin y⟫ := by
   rw [← covarianceBilin_apply_eq_cov hμ, covarianceBilin_eq_covMatrix μ hμ]
 
-/-- For a finite measure on `EuclideanSpace ℝ ι` with finite second moment, the variance of the
-inner-product projection `z ↦ ⟪x, z⟫` equals `⟪x, (covMatrix μ).toEuclideanLin x⟫`. -/
+/-- For a finite measure on {lean}`EuclideanSpace ℝ ι` with finite second moment, the variance of
+the inner-product projection {lean}`fun z ↦ ⟪x, z⟫` equals
+{lean}`⟪x, (covMatrix μ).toEuclideanLin x⟫`. -/
 theorem variance_inner_eq_inner_covMatrix [Fintype ι] [DecidableEq ι]
     (μ : Measure (EuclideanSpace ℝ ι)) [IsFiniteMeasure μ] (hμ : MemLp id 2 μ)
     (x : EuclideanSpace ℝ ι) :
     Var[fun z ↦ ⟪x, z⟫; μ] = ⟪x, (covMatrix μ).toEuclideanLin x⟫ := by
   rw [← covariance_self (by fun_prop), covariance_inner_eq_inner_covMatrix μ hμ]
 
-/-- For a square-integrable random vector `X` on a finite measure space, the covariance of two
-scalar projections `ω ↦ ⟪x, X ω⟫` and `ω ↦ ⟪y, X ω⟫` is
-`⟪x, (covMatrix (P.map X)).toEuclideanLin y⟫`. -/
+/-- For a square-integrable random vector {lean}`X` on a finite measure space, the covariance of two
+scalar projections {lean}`fun ω ↦ ⟪x, X ω⟫` and {lean}`fun ω ↦ ⟪y, X ω⟫` is
+{lean}`⟪x, (covMatrix (P.map X)).toEuclideanLin y⟫`. -/
 theorem covariance_inner_eq_inner_covMatrix_map [Fintype ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
     {X : Ω → EuclideanSpace ℝ ι} (hX : MemLp X 2 P) (x y : EuclideanSpace ℝ ι) :
@@ -291,8 +299,9 @@ theorem covariance_inner_eq_inner_covMatrix_map [Fintype ι] [DecidableEq ι]
   rw [← covariance_inner_eq_inner_covMatrix _ hX.id_map,
     covariance_map_fun (by fun_prop) (by fun_prop) hX.aestronglyMeasurable.aemeasurable]
 
-/-- For a square-integrable random vector `X` on a finite measure space, the variance of the
-scalar projection `ω ↦ ⟪x, X ω⟫` is `⟪x, (covMatrix (P.map X)).toEuclideanLin x⟫`. -/
+/-- For a square-integrable random vector {lean}`X` on a finite measure space, the variance of the
+scalar projection {lean}`fun ω ↦ ⟪x, X ω⟫` is {lean}`⟪x, (covMatrix (P.map X)).toEuclideanLin x⟫`.
+-/
 theorem variance_inner_eq_inner_covMatrix_map [Fintype ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
     {X : Ω → EuclideanSpace ℝ ι} (hX : MemLp X 2 P) (x : EuclideanSpace ℝ ι) :
@@ -300,8 +309,9 @@ theorem variance_inner_eq_inner_covMatrix_map [Fintype ι] [DecidableEq ι]
   have hXm : AEMeasurable X P := hX.aestronglyMeasurable.aemeasurable
   rw [← covariance_self (by fun_prop), covariance_inner_eq_inner_covMatrix_map hX]
 
-/-- The mean of the quadratic form of a matrix `B` on the centred variable of a Euclidean-valued
-probability measure with finite second moment is the trace of `B` times the covariance matrix. -/
+/-- The mean of the quadratic form of a matrix {lean}`B` on the centred variable of a
+Euclidean-valued probability measure with finite second moment is the trace of {lean}`B` times the
+covariance matrix. -/
 theorem integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix [Fintype ι]
     [DecidableEq ι] (μ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) (B : Matrix ι ι ℝ) :
@@ -331,9 +341,9 @@ theorem integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix [Finty
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [integral_const_mul, covMatrix_apply, covariance, hmean, hmean]
 
-/-- The mean of the quadratic form of a matrix `B` on the centred variable of a square-integrable
-Euclidean-valued random vector `X` is the trace of `B` times the covariance matrix of the law of
-`X`. -/
+/-- The mean of the quadratic form of a matrix {lean}`B` on the centred variable of a
+square-integrable Euclidean-valued random vector {lean}`X` is the trace of {lean}`B` times the
+covariance matrix of the law of {lean}`X`. -/
 theorem integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix_map [Fintype ι]
     [DecidableEq ι] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X : Ω → EuclideanSpace ℝ ι} (hX : MemLp X 2 P) (B : Matrix ι ι ℝ) :
@@ -344,8 +354,8 @@ theorem integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix_map [F
   rw [← integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix _ hX.id_map,
     hmean, integral_map hXm (by fun_prop)]
 
-/-- The second moment of a Euclidean-valued probability measure about a point `c` is the squared
-distance from its mean to `c` plus the trace of its covariance matrix. -/
+/-- The second moment of a Euclidean-valued probability measure about a point {lean}`c` is the
+squared distance from its mean to {lean}`c` plus the trace of its covariance matrix. -/
 theorem integral_norm_sub_sq_eq_norm_integral_sub_sq_add_trace_covMatrix [Fintype ι]
     (μ : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ)
     (c : EuclideanSpace ℝ ι) :
@@ -396,7 +406,7 @@ private lemma covarianceBilin_self_eq_of_norm_eq [IsFiniteMeasure μ]
   simp only [LinearIsometryEquiv.adjoint_eq_symm] at this
   simpa [hμ f, hfy] using this.symm
 
-/-- **Covariance of an isotropic law.** A finite measure on a finite-dimensional real inner
+/-- *Covariance of an isotropic law.* A finite measure on a finite-dimensional real inner
 product space that is invariant under every linear isometry has covariance a multiple of the inner
 product, the multiple being the second moment divided by the dimension. No moment hypothesis is
 needed: without a finite second moment both sides vanish. -/

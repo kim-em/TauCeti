@@ -10,21 +10,24 @@ import TauCeti.MeasureTheory.Integral.Average.Partition
 import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
 import TauCeti.Probability.Process.Filtration.Atom
 public import TauCeti.MeasureTheory.MeasurableSpace.OneSplitPartitions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-split refinements of scalar martingale transforms
 
-The scalar transform `TauCeti.scalarTransform` is defined in
-`TauCeti.Probability.Martingale.Transform.Basic`.
+The scalar transform {name}`TauCeti.scalarTransform` is defined in
+{module}`TauCeti.Probability.Martingale.Transform.Basic`.
 
-A sequence of finite partitions is *one-split* (`TauCeti.OneSplitPartitions`) when each refines
-the previous one and has exactly one more part, so that each step splits a single part into two.
-The main result, `MeasureTheory.Martingale.exists_oneSplitPartitions_scalarTransform`, refines a
-martingale with respect to a filtration by finite σ-algebras into a martingale along a one-split
-sequence of partitions. The original martingale and its scalar transform by a predictable
+A sequence of finite partitions is _one-split_ ({name}`TauCeti.OneSplitPartitions`) when each
+refines the previous one and has exactly one more part, so that each step splits a single part into
+two. The main result, {forward}`MeasureTheory.Martingale.exists_oneSplitPartitions_scalarTransform`,
+refines a martingale with respect to a filtration by finite σ-algebras into a martingale along a
+one-split sequence of partitions. The original martingale and its scalar transform by a predictable
 multiplier are recovered exactly, almost everywhere, at an increasing sequence of selected times.
-The new multiplier is constant on the whole space at every time after the initial one, and each
-of its values is a value of the original multiplier. If the initial multiplier is constant, the
+The new multiplier is constant on the whole space at every time after the initial one, and each of
+its values is a value of the original multiplier. If the initial multiplier is constant, the
 refinement starts from the trivial partition.
 
 For filtrations by finite σ-algebras, testing an inequality for martingale transforms therefore
@@ -34,11 +37,11 @@ initial partition (a constant scalar when the original initial multiplier is con
 
 ## Implementation notes
 
-The atoms of each level of the filtration are split into the atoms of the next level one at a
-time, along the chains of single splits of `Setoid.IsPartition.exists_isSplit_chain`. The refined
+The atoms of each level of the filtration are split into the atoms of the next level one at a time,
+along the chains of single splits of {name}`Setoid.IsPartition.exists_isSplit_chain`. The refined
 martingale is the average of the terminal value over the part containing a point
-(`TauCeti.partitionAverage`). The predictable multiplier is constant on each atom being split, so
-its value there is the constant multiplier of that step.
+({name}`TauCeti.partitionAverage`). The predictable multiplier is constant on each atom being split,
+so its value there is the constant multiplier of that step.
 
 ## References
 
@@ -62,14 +65,14 @@ variable [MeasurableSpace Ω]
 
 /-! ### Chains of splits between two finite partitions -/
 
-/-- Local shorthand: `P` is a partition of the whole space (`Setoid.IsPartition`) into measurable
-sets. -/
+/-- Local shorthand: {lean}`P` is a partition of the whole space ({name}`Setoid.IsPartition`) into
+measurable sets. -/
 private def IsPartition (P : Finset (Set Ω)) : Prop :=
   (∀ A ∈ P, MeasurableSet A) ∧ Setoid.IsPartition (P : Set (Set Ω))
 
-/-- A partition `P` is joined to any partition `Q` refining it by a chain of single splits of
-measurable partitions. If `u` is constant on the parts of `P`, it is constant on each set being
-split, with value `a i` at step `i`. -/
+/-- A partition {lean}`P` is joined to any partition {lean}`Q` refining it by a chain of single
+splits of measurable partitions. If {lean}`u` is constant on the parts of {lean}`P`, it is constant
+on each set being split, with value $`a(i)` at step $`i`. -/
 private theorem exists_split_chain [Zero 𝕜] {P Q : Finset (Set Ω)} (hP : IsPartition P)
     (hQ : IsPartition Q) (hQP : ∀ A ∈ Q, ∃ B ∈ P, A ⊆ B) {u : Ω → 𝕜}
     (hu : ∀ A ∈ P, ∀ x ∈ A, ∀ y ∈ A, u x = u y) :
@@ -91,7 +94,8 @@ private theorem exists_split_chain [Zero 𝕜] {P Q : Finset (Set Ω)} (hP : IsP
     simp only [hi, ↓reduceDIte]
     exact ⟨⟨_, rfl⟩, fun x hx => hu B hB x (hSB hx) _ (hSB (hS i hi).1.some_mem)⟩
 
-/-- Appending a chain of single splits `R'` to a chain `R` that ends where `R'` starts. -/
+/-- Appending a chain of single splits {lean}`R'` to a chain {lean}`R` that ends where {lean}`R'`
+starts. -/
 private theorem split_chain_append {N L : ℕ} {R R' R'' : ℕ → Finset (Set Ω)}
     {S S' S'' : ℕ → Set Ω} (hR : ∀ i ≤ N, IsPartition (R i))
     (hRs : ∀ i < N, IsSplit (R i) (R (i + 1)) (S i)) (hR' : ∀ i ≤ L, IsPartition (R' i))
@@ -111,9 +115,9 @@ private theorem split_chain_append {N L : ℕ} {R R' R'' : ℕ → Finset (Set �
       rw [hhigh j, add_assoc, hhigh (j + 1), hShigh j]
       exact hR's j (by omega)
 
-/-- Chains of single splits through a sequence of refining partitions `Q 0, …, Q K`, reached at
-the times `t 0, …, t K`. The steps between `t k` and `t (k + 1)` split sets on which `u k` is
-constant, with value `c i` at step `i`. -/
+/-- Chains of single splits through a sequence of refining partitions $`Q 0, \ldots, Q K`, reached
+at the times $`t 0, \ldots, t K`. The steps between $`t(k)` and $`t(k + 1)` split sets on which
+$`u(k)` is constant, with value $`c(i)` at step $`i`. -/
 private theorem exists_split_chain_stages [Zero 𝕜] (Q : ℕ → Finset (Set Ω)) (u : ℕ → Ω → 𝕜)
     (K : ℕ) (hQ : ∀ k ≤ K, IsPartition (Q k))
     (hQQ : ∀ k < K, ∀ A ∈ Q (k + 1), ∃ B ∈ Q k, A ⊆ B)
@@ -186,8 +190,8 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] {m : MeasurableSpace Ω} {μ
 
 variable [NormedField 𝕜] [Module 𝕜 E]
 
-/-- On a part `A` of a measurable finite partition, the partition average of `h` is constant and
-has the same integral over `A` as `h`. -/
+/-- On a part {lean}`A` of a measurable finite partition, the partition average of {lean}`h` is
+constant and has the same integral over {lean}`A` as {lean}`h`. -/
 private theorem partitionAverage_const_setIntegral [IsFiniteMeasure μ] [CompleteSpace E]
     {P : Finset (Set Ω)} (hP : IsPartition P) {A : Set Ω} (hA : A ∈ P) (h : Ω → E) :
     (∃ x, ∀ ω ∈ A, partitionAverage μ P h ω = x) ∧
@@ -195,9 +199,9 @@ private theorem partitionAverage_const_setIntegral [IsFiniteMeasure μ] [Complet
   ⟨⟨_, fun _ hω => partitionAverage_eq_of_mem hP.2.pairwiseDisjoint hA hω h⟩,
     setIntegral_partitionAverage hP.2.pairwiseDisjoint hA (hP.1 A hA) (measure_ne_top μ A) h⟩
 
-/-- The refinement theorem for a martingale `f`, given the partitions `Q 0, …, Q (n + 1)` that it
-passes through: `Q (k + 1)` consists of sets of the `k`-th level on which `f k` is constant, and
-`v k` is constant on the parts of `Q k`. -/
+/-- The refinement theorem for a martingale {lean}`f`, given the partitions
+$`Q 0, \ldots, Q (n + 1)` that it passes through: $`Q(k + 1)` consists of sets of the $`k`-th level
+on which $`f(k)` is constant, and $`v(k)` is constant on the parts of $`Q(k)`. -/
 private theorem exists_oneSplitPartitions_of_stages [IsFiniteMeasure μ] [CompleteSpace E]
     {F : Filtration ℕ m} {f : ℕ → Ω → E} (hf : Martingale f F μ) {n : ℕ} {v : ℕ → Ω → 𝕜}
     (Q : ℕ → Finset (Set Ω)) (hQ : ∀ k ≤ n + 1, IsPartition (Q k))
@@ -267,7 +271,7 @@ private theorem exists_oneSplitPartitions_of_stages [IsFiniteMeasure μ] [Comple
 omit [NormedSpace ℝ E] [Module 𝕜 E] in
 /-- The partitions passed through by the refinement: the trivial partition if the initial
 multiplier is constant and the atoms of the initial level otherwise, followed by the atoms of the
-levels up to `n`. -/
+levels up to {lean}`n`. -/
 private theorem exists_stage_partitions [Nonempty Ω] {F : Filtration ℕ m} {f : ℕ → Ω → E}
     (hf : StronglyAdapted F f) {n : ℕ} (hfin : ∀ j ≤ n, {A : Set Ω | MeasurableSet[F j] A}.Finite)
     {v : ℕ → Ω → 𝕜} (hv0 : StronglyMeasurable[F 0] (v 0))
@@ -329,18 +333,19 @@ variable {Ω E 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complet
   [NormedField 𝕜] [Module 𝕜 E] {m : MeasurableSpace Ω} [Nonempty Ω] {μ : Measure Ω}
   [IsFiniteMeasure μ] {F : Filtration ℕ m} {f : ℕ → Ω → E} {n : ℕ} {v : ℕ → Ω → 𝕜}
 
-/-- **One-split refinement of a martingale transform.** Let `f` be a martingale for a filtration
-whose levels up to `n` are finite σ-algebras, and let `v` be a predictable scalar multiplier.
-Then there are partitions `P 0, …, P N` of the space, each splitting one part of the previous one,
-a process `g` that is constant on the parts of `P j` and is a martingale along them, multipliers
-`w` and increasing times `t 0 ≤ ⋯ ≤ t n = N` with the following properties:
+/-- *One-split refinement of a martingale transform.* Let {lean}`f` be a martingale for a filtration
+whose levels up to {lean}`n` are finite σ-algebras, and let {lean}`v` be a predictable scalar
+multiplier. Then there are partitions $`P 0, \ldots, P N` of the space, each splitting one part of
+the previous one, a process $`g` that is constant on the parts of $`P(j)` and is a martingale along
+them, multipliers $`w` and increasing times $`t 0 \le \cdots \le t n = N` with the following
+properties:
 
-* `f j = g (t j)` almost everywhere, and the scalar transforms of `f` by `v` and of `g` by `w`
-  agree almost everywhere at the times `j` and `t j`;
-* `w 0` is constant on the parts of `P 0`, and every later `w (j + 1)` is a constant function;
-  each of these constants is a value of `v k` for some `k ≤ n`;
-* if `f 0 = 0` almost everywhere then `g 0 = 0` almost everywhere, and if `v 0` is constant then
-  `P 0` is the trivial partition `{univ}`. -/
+* $`f(j) = g(t(j))` almost everywhere, and the scalar transforms of {lean}`f` by {lean}`v` and of
+  $`g` by $`w` agree almost everywhere at the times $`j` and $`t(j)`;
+* $`w(0)` is constant on the parts of $`P(0)`, and every later $`w(j + 1)` is a constant function;
+  each of these constants is a value of $`v(k)` for some $`k \le n`;
+* if {lean}`f 0 = 0` almost everywhere then $`g(0) = 0` almost everywhere, and if {lean}`v 0` is
+  constant then $`P(0)` is the trivial partition {lean}`({univ} : Finset (Set Ω))`. -/
 theorem MeasureTheory.Martingale.exists_oneSplitPartitions_scalarTransform
     (hf : Martingale f F μ) (hfin : ∀ j ≤ n, {A : Set Ω | MeasurableSet[F j] A}.Finite)
     (hv0 : StronglyMeasurable[F 0] (v 0)) (hv : ∀ j < n, StronglyMeasurable[F j] (v (j + 1))) :

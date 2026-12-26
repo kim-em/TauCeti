@@ -16,38 +16,43 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.PDF
 import TauCeti.Probability.Distributions.Gaussian.SmallBall
 import TauCeti.Probability.Distributions.Gaussian.Sum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large deviations of Gaussian laws with vanishing variance
 
-The Gaussian laws `gaussianReal m (ε i * v)`, with `v ≠ 0` and an eventually positive inverse speed
-`ε i` tending to `0`, satisfy a large deviation principle at inverse speed `ε` with the good rate
-function `x ↦ (x - m)² / (2v)`. They are exponentially tight at every eventually positive inverse
-speed.
+The Gaussian laws $`\operatorname{gaussianReal}(m, \varepsilon(i) \cdot v)`, with $`v \ne 0` and an
+eventually positive inverse speed $`\varepsilon i` tending to $`0`, satisfy a large deviation
+principle at inverse speed $`\varepsilon` with the good rate function $`x \mapsto (x - m)^2 / (2v)`.
+They are exponentially tight at every eventually positive inverse speed.
 
-In particular, the sample means `(X 0 + ⋯ + X (n - 1)) / n` of independent random variables with
-common law `gaussianReal m v`, `v ≠ 0`, whose law is `gaussianReal m (v / n)` for `n ≥ 1`, satisfy
-the large deviation principle at speed `n`, that is at inverse speed `ε n = 1 / n`, with rate
-`x ↦ (x - m)² / (2v)`. This is Cramér's theorem for Gaussian laws; for standard Gaussians the rate
-is `x ↦ x² / 2`.
+In particular, the sample means $`(X 0 + \cdots + X (n - 1)) / n` of independent random variables
+with common law {forward_lean (ns := ProbabilityTheory.iIndepFun)}`gaussianReal m v`, $`v \ne 0`,
+whose law is {forward_lean (ns := ProbabilityTheory.iIndepFun)}`gaussianReal m (v / n)` for
+$`n \ge 1`, satisfy the large deviation principle at speed $`n`, that is at inverse speed
+$`\varepsilon n = 1 / n`, with rate $`x \mapsto (x - m)^2 / (2v)`. This is Cramér's theorem for
+Gaussian laws; for standard Gaussians the rate is $`x \mapsto x^2 / 2`.
 
 ## Main results
 
-* `TauCeti.Probability.coe_mul_log_gaussianReal_le`: at a positive multiplier `e`, a set on which
-  the rate `(x - m)² / (2v)` is at least `s` satisfies `e * log (gaussianReal m (e * v) A) ≤ -s`.
-* `TauCeti.Probability.hasLDP_gaussianReal`: the large deviation principle for
-  `gaussianReal m (ε i * v)`.
-* `TauCeti.Probability.limsup_coe_mul_log_gaussianReal_le`: the upper bound holds for every set,
-  closed or not, at every eventually positive inverse speed.
-* `TauCeti.Probability.isExponentiallyTight_gaussianReal`: these laws are exponentially tight at
-  every eventually positive inverse speed.
-* `TauCeti.Probability.isGoodRateFunction_ofReal_sub_sq_div`: the rate function is good.
-* `ProbabilityTheory.iIndepFun.hasLDP_map_sum_range_div_of_hasLaw_gaussianReal`: the large
+* {forward}`TauCeti.Probability.coe_mul_log_gaussianReal_le`: at a positive multiplier $`e`, a set
+  on which the rate $`(x - m)^2 / (2v)` is at least $`s` satisfies
+  $`e \cdot \log(\operatorname{gaussianReal}(m, e \cdot v, A)) \le -s`.
+* {forward}`TauCeti.Probability.hasLDP_gaussianReal`: the large deviation principle for
+  $`\operatorname{gaussianReal}(m, \varepsilon(i) \cdot v)`.
+* {forward}`TauCeti.Probability.limsup_coe_mul_log_gaussianReal_le`: the upper bound holds for every
+  set, closed or not, at every eventually positive inverse speed.
+* {forward}`TauCeti.Probability.isExponentiallyTight_gaussianReal`: these laws are exponentially
+  tight at every eventually positive inverse speed.
+* {forward}`TauCeti.Probability.isGoodRateFunction_ofReal_sub_sq_div`: the rate function is good.
+* {forward}`ProbabilityTheory.iIndepFun.hasLDP_map_sum_range_div_of_hasLaw_gaussianReal`: the large
   deviation principle for the sample means of independent Gaussians with a common law.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), §2.2.
 -/
 
@@ -60,10 +65,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} {l : Filter ι} {ε : ι → ℝ≥0}
 
-/-- At a positive multiplier `e`, a set on which the Gaussian rate `(x - m)² / (2v)` is at least
-`s` has Gaussian measure decaying at rate `s`: `e * log (gaussianReal m (e * v) A) ≤ -s`. This is
-the scaled form of `measureReal_gaussianReal_abs_sub_ge_le` used for large deviations of Gaussian
-laws. -/
+/-- At a positive multiplier {lean}`e`, a set on which the Gaussian rate $`(x - m)^2 / (2v)` is at
+least {lean}`s` has Gaussian measure decaying at rate {lean}`s`:
+$`e \cdot \log(\operatorname{gaussianReal}(m, e \cdot v, A)) \le -s`. This is the scaled form of
+{name}`measureReal_gaussianReal_abs_sub_ge_le` used for large deviations of Gaussian laws. -/
 theorem coe_mul_log_gaussianReal_le (m : ℝ) (v : ℝ≥0) {e : ℝ≥0} (he : 0 < e) {s : ℝ}
     {A : Set ℝ} (hA : ∀ x ∈ A, s ≤ (x - m) ^ 2 / (2 * v)) :
     ((e : ℝ) : EReal) * ENNReal.log (gaussianReal m (e * v) A) ≤ ((-s : ℝ) : EReal) := by
@@ -101,8 +106,9 @@ theorem coe_mul_log_gaussianReal_le (m : ℝ) (v : ℝ≥0) {e : ℝ≥0} (he : 
       congr 1
       field_simp
 
-/-- The Gaussian upper bound at an eventually positive inverse speed `ε` holds for every set `A`,
-closed or not, and for every variance parameter `v`; it needs no vanishing inverse speed. -/
+/-- The Gaussian upper bound at an eventually positive inverse speed {lean}`ε` holds for every set
+{lean}`A`, closed or not, and for every variance parameter {lean}`v`; it needs no vanishing inverse
+speed. -/
 theorem limsup_coe_mul_log_gaussianReal_le (m : ℝ) (v : ℝ≥0) (hpos : ∀ᶠ i in l, 0 < ε i)
     (A : Set ℝ) :
     limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (gaussianReal m (ε i * v) A)) l ≤
@@ -114,7 +120,7 @@ theorem limsup_coe_mul_log_gaussianReal_le (m : ℝ) (v : ℝ≥0) (hpos : ∀�
   exact (limsup_le_of_le (by isBoundedDefault) (hpos.mono fun i hi =>
     coe_mul_log_gaussianReal_le m v hi hA)).trans_eq (EReal.coe_neg s)
 
-/-- The Gaussian lower bound near `x`, up to the radius `δ` of the interval used. -/
+/-- The Gaussian lower bound near {lean}`x`, up to the radius {lean}`δ` of the interval used. -/
 private theorem coe_le_liminf_coe_mul_log_gaussianReal [l.NeBot] (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0)
     (hε : Tendsto ε l (𝓝 0)) (hpos : ∀ᶠ i in l, 0 < ε i) {x δ : ℝ} (hδ : 0 < δ) {U : Set ℝ}
     (hU : Icc (x - δ) (x + δ) ⊆ U) :
@@ -158,8 +164,8 @@ private theorem coe_le_liminf_coe_mul_log_gaussianReal [l.NeBot] (m : ℝ) {v : 
   rw [← hlim.liminf_eq]
   exact liminf_le_liminf hlow
 
-/-- The Gaussian lower bound: every neighbourhood of `x` has liminf rate at least
-`-(x - m)² / (2v)`. -/
+/-- The Gaussian lower bound: every neighbourhood of {lean}`x` has liminf rate at least
+$`-(x - m)^2 / (2v)`. -/
 private theorem neg_le_liminf_coe_mul_log_gaussianReal [l.NeBot] (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0)
     (hε : Tendsto ε l (𝓝 0)) (hpos : ∀ᶠ i in l, 0 < ε i) {x : ℝ} {U : Set ℝ} (hU : U ∈ 𝓝 x) :
     -(ENNReal.ofReal ((x - m) ^ 2 / (2 * v)) : EReal) ≤
@@ -178,9 +184,9 @@ private theorem neg_le_liminf_coe_mul_log_gaussianReal [l.NeBot] (m : ℝ) {v : 
   rw [← Real.closedBall_eq_Icc]
   exact (Metric.closedBall_subset_ball hδ.2).trans hball
 
-/-- **Large deviations of Gaussian laws.** At an eventually positive inverse speed `ε` tending to
-`0`, the Gaussian laws `gaussianReal m (ε i * v)`, `v ≠ 0`, satisfy a large deviation principle with
-rate function `x ↦ (x - m)² / (2v)`. -/
+/-- *Large deviations of Gaussian laws.* At an eventually positive inverse speed {lean}`ε` tending
+to $`0`, the Gaussian laws $`\operatorname{gaussianReal}(m, \varepsilon(i) \cdot v)`, $`v \ne 0`,
+satisfy a large deviation principle with rate function $`x \mapsto (x - m)^2 / (2v)`. -/
 theorem hasLDP_gaussianReal (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (hε : Tendsto ε l (𝓝 0))
     (hpos : ∀ᶠ i in l, 0 < ε i) :
     HasLDP l ε (fun i => gaussianReal m (ε i * v))
@@ -194,8 +200,8 @@ theorem hasLDP_gaussianReal (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (hε : Tendst
       neg_le_liminf_coe_mul_log_gaussianReal m hv hε hpos (hG.mem_nhds hx),
     fun F _ => limsup_coe_mul_log_gaussianReal_le m v hpos F⟩
 
-/-- At an eventually positive inverse speed `ε`, the Gaussian laws `gaussianReal m (ε i * v)` are
-exponentially tight. -/
+/-- At an eventually positive inverse speed {lean}`ε`, the Gaussian laws
+$`\operatorname{gaussianReal}(m, \varepsilon(i) \cdot v)` are exponentially tight. -/
 theorem isExponentiallyTight_gaussianReal (m : ℝ) (v : ℝ≥0) (hpos : ∀ᶠ i in l, 0 < ε i) :
     IsExponentiallyTight l ε (fun i => gaussianReal m (ε i * v)) := by
   refine isExponentiallyTight_iff.2 fun L => ?_
@@ -220,7 +226,8 @@ theorem isExponentiallyTight_gaussianReal (m : ℝ) (v : ℝ≥0) (hpos : ∀ᶠ
   rw [← EReal.coe_neg, EReal.coe_le_coe_iff]
   exact neg_le_neg (le_max_left L 0)
 
-/-- The Gaussian rate function `x ↦ (x - m)² / (2v)`, `v ≠ 0`, is a good rate function. -/
+/-- The Gaussian rate function $`x \mapsto (x - m)^2 / (2v)`, $`v \ne 0`, is a good rate function.
+-/
 theorem isGoodRateFunction_ofReal_sub_sq_div (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     IsGoodRateFunction fun x => ENNReal.ofReal ((x - m) ^ 2 / (2 * v)) := by
   have hpos : ∀ᶠ n : ℕ in atTop, 0 < (n : ℝ≥0)⁻¹ :=
@@ -235,10 +242,10 @@ namespace ProbabilityTheory.iIndepFun
 
 open TauCeti.Probability
 
-/-- **Cramér's theorem for Gaussian laws.** The sample means `(X 0 + ⋯ + X (n - 1)) / n` of
-independent random variables with common law `gaussianReal m v`, `v ≠ 0`, satisfy a large
-deviation principle at speed `n`, that is at inverse speed `ε n = 1 / n`, with rate function
-`x ↦ (x - m)² / (2v)`. -/
+/-- *Cramér's theorem for Gaussian laws.* The sample means $`(X 0 + \cdots + X (n - 1)) / n` of
+independent random variables with common law {lean}`gaussianReal m v`, $`v \ne 0`, satisfy a large
+deviation principle at speed $`n`, that is at inverse speed $`\varepsilon n = 1 / n`, with rate
+function $`x \mapsto (x - m)^2 / (2v)`. -/
 theorem hasLDP_map_sum_range_div_of_hasLaw_gaussianReal {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : ℕ → Ω → ℝ} (hind : iIndepFun X P) {m : ℝ} {v : ℝ≥0} (hv : v ≠ 0)
     (hX : ∀ i, HasLaw (X i) (gaussianReal m v) P) :

@@ -8,25 +8,27 @@ module
 public import TauCeti.Probability.McDiarmid.Basic
 import TauCeti.MeasureTheory.Measure.Tail
 
+set_option doc.verso true
+
 /-!
 # Bounded differences for independent random variables
 
-If changing only coordinate `i` changes a measurable real function `f` by at most `c i`, then
-`f(X) - E f(X)` is sub-Gaussian with variance proxy `∑ i, (c i)² / 4` for independent `X i`.
+If changing only coordinate $`i` changes a measurable real function $`f` by at most $`c(i)`, then
+$`f(X) - E\,f(X)` is sub-Gaussian with variance proxy $`\sum_i c(i)^2 / 4` for independent $`X(i)`.
 The variables may take values in different measurable spaces and have different laws; almost
 everywhere measurability of each coordinate suffices.
 
-The one-sided and two-sided McDiarmid inequalities have exponent `-2 t² / ∑ i, (c i)²`.
-When this denominator vanishes,
-`MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_sq_eq_zero` applied to
-`fun ω i => X i ω` proves that the statistic equals its mean at every point, including for an
-empty coordinate family. No moment assumptions on the coordinates are needed.
+The one-sided and two-sided McDiarmid inequalities have exponent $`-2 t^2 / \sum_i c(i)^2`. When
+this denominator vanishes,
+{name}`MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_sq_eq_zero` applied to
+$`\omega \mapsto (i \mapsto X(i)(\omega))` proves that the statistic equals its mean at every point,
+including for an empty coordinate family. No moment assumptions on the coordinates are needed.
 
 ## References
 
-* C. McDiarmid, *On the method of bounded differences*, Surveys in Combinatorics 141 (1989),
+* C. McDiarmid, _On the method of bounded differences_, Surveys in Combinatorics 141 (1989),
   148–188.
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press
   (2013), Theorem 6.2.
 -/
 
@@ -43,9 +45,9 @@ variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
   {β : ι → Type*} [∀ i, MeasurableSpace (β i)]
   {P : Measure Ω} {X : ∀ i, Ω → β i}
 
-/-- **McDiarmid's MGF bound for independent coordinates.** A measurable function with coordinate
-oscillations bounded by `c i` is sub-Gaussian about its mean, with variance proxy
-`∑ i, (c i)² / 4`. The coordinates need only be almost everywhere measurable. -/
+/-- *McDiarmid's MGF bound for independent coordinates.* A measurable function with coordinate
+oscillations bounded by $`c(i)` is sub-Gaussian about its mean, with variance proxy
+$`\sum_i c(i)^2 / 4`. The coordinates need only be almost everywhere measurable. -/
 theorem hasSubgaussianMGF_of_bounded_differences (h : iIndepFun X P)
     (hX : ∀ i, AEMeasurable (X i) P) (f : (∀ i, β i) → ℝ) (hf : Measurable f)
     (c : ι → ℝ≥0)
@@ -76,9 +78,9 @@ private theorem exponent_variance_proxy (c : ι → ℝ≥0) (t : ℝ) :
   simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
   ring
 
-/-- **One-sided McDiarmid inequality.** For independent coordinates and bounded differences
-`c i`, the probability of an upward deviation of at least `t ≥ 0` is at most
-`exp (-2 t² / ∑ i, (c i)²)`. -/
+/-- *One-sided McDiarmid inequality.* For independent coordinates and bounded differences
+$`c(i)`, the probability of an upward deviation of at least $`t \ge 0` is at most
+$`\exp(-2 t^2 / \sum_i c(i)^2)`. -/
 theorem measureReal_sub_integral_ge_le_of_bounded_differences (h : iIndepFun X P)
     (hX : ∀ i, AEMeasurable (X i) P) (f : (∀ i, β i) → ℝ) (hf : Measurable f)
     (c : ι → ℝ≥0)
@@ -90,11 +92,11 @@ theorem measureReal_sub_integral_ge_le_of_bounded_differences (h : iIndepFun X P
   have htail := (h.hasSubgaussianMGF_of_bounded_differences hX f hf c hbd).measure_ge_le ht
   rwa [exponent_variance_proxy] at htail
 
-/-- **Two-sided McDiarmid inequality.** For independent coordinates and bounded differences
-`c i`, the probability of an absolute deviation of at least `t ≥ 0` is at most
-`2 exp (-2 t² / ∑ i, (c i)²)`. When the denominator is zero, use
-`MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_sq_eq_zero`
-with the map `fun ω i => X i ω` for pointwise equality to the mean. -/
+/-- *Two-sided McDiarmid inequality.* For independent coordinates and bounded differences
+$`c(i)`, the probability of an absolute deviation of at least $`t \ge 0` is at most
+$`2 \exp(-2 t^2 / \sum_i c(i)^2)`. When the denominator is zero, use
+{name}`MeasureTheory.Measure.eq_integral_of_bounded_differences_of_sum_sq_eq_zero`
+with the map {lean}`fun ω i => X i ω` for pointwise equality to the mean. -/
 theorem measureReal_abs_sub_integral_ge_le_of_bounded_differences (h : iIndepFun X P)
     (hX : ∀ i, AEMeasurable (X i) P) (f : (∀ i, β i) → ℝ) (hf : Measurable f)
     (c : ι → ℝ≥0)

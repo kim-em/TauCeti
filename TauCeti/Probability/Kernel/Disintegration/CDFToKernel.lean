@@ -10,34 +10,47 @@ public import Mathlib.Probability.Kernel.Disintegration.CDFToKernel
 
 import Mathlib.Probability.Kernel.Disintegration.CondCDF
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov kernels and disintegration from rational conditional CDFs
 
-This file complements Mathlib's `Mathlib/Probability/Kernel/Disintegration/CDFToKernel.lean`,
-`MeasurableStieltjes.lean`, and `CondCDF.lean` with tools for building a single Markov kernel
-directly from a measurable rational family `f : α → ℚ → ℝ` and verifying that it disintegrates a
-given kernel or finite measure.
+This file complements Mathlib's {module}`Mathlib.Probability.Kernel.Disintegration.CDFToKernel`,
+{module}`Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes`, and Mathlib's conditional
+CDF file with tools for building a single Markov kernel directly from a measurable rational family
+$`f : \alpha \to \mathbb{Q} \to \mathbb{R}`
+and verifying that it disintegrates a given kernel or finite measure.
 
-In Mathlib, `ProbabilityTheory.IsCondKernelCDF.toKernel` constructs a kernel from an
-`IsCondKernelCDF` witness tied to a specific joint kernel `κ`. Here
-`ProbabilityTheory.kernelOfMeasurableRat` builds the Markov kernel from `stieltjesOfMeasurableRat`
-alone, so the same kernel can be verified to disintegrate a whole family of measures simultaneously.
+In Mathlib, {name}`ProbabilityTheory.IsCondKernelCDF.toKernel` constructs a kernel from an
+{forward_lean (ns := ProbabilityTheory)}`IsCondKernelCDF` witness tied to a specific joint kernel
+$`\kappa`. Here {forward}`ProbabilityTheory.kernelOfMeasurableRat` builds the Markov kernel from
+{name}`ProbabilityTheory.stieltjesOfMeasurableRat` alone, so the same kernel can be verified to
+disintegrate a whole family of measures simultaneously.
 
 ## Main definitions
 
-* `ProbabilityTheory.kernelOfMeasurableRat`: Markov kernel `Kernel α ℝ` sending `a` to the
-  Stieltjes measure of `stieltjesOfMeasurableRat f hf a`.
+* {forward}`ProbabilityTheory.kernelOfMeasurableRat`: Markov kernel
+  $`\operatorname{Kernel}(\alpha, \mathbb{R})` sending $`a` to the Stieltjes measure of
+  {name}`ProbabilityTheory.stieltjesOfMeasurableRat` applied to $`f`, $`hf` and $`a`.
 
 ## Main statements
 
-* `ProbabilityTheory.isRatCondKernelCDF_of_forall_setIntegral_eq`: a measurable rational family
-  matching the set integrals `(κ a).real (s ×ˢ Iic q)` for a slicewise-finite kernel `κ` agrees
-  `(κ.fst a)`-almost everywhere with `preCDF (κ a)` and is therefore an `IsRatCondKernelCDF`.
-* `ProbabilityTheory.compProd_kernelOfMeasurableRat`: if `hf : IsRatCondKernelCDF f κ ν`, then
-  `ν ⊗ₖ kernelOfMeasurableRat f hf.measurable = κ`.
-* `ProbabilityTheory.compProd_fst_kernelOfMeasurableRat_of_forall_setIntegral_eq`: measure-level
-  disintegration `ρ.fst ⊗ₘ kernelOfMeasurableRat f hf = ρ` from the rational set-integral identity.
+* {forward}`ProbabilityTheory.isRatCondKernelCDF_of_forall_setIntegral_eq`: a measurable rational
+  family matching the set integrals
+  $`\operatorname{real}(\kappa(a))(s \times \operatorname{Iic}(q))` for a slicewise-finite kernel
+  $`\kappa` agrees $`\operatorname{fst}(\kappa)(a)`-almost everywhere with
+  $`\operatorname{preCDF}(\kappa(a))` and is therefore an
+  {forward_lean (ns := ProbabilityTheory)}`IsRatCondKernelCDF`.
+* {forward}`ProbabilityTheory.compProd_kernelOfMeasurableRat`: if
+  $`hf : \operatorname{IsRatCondKernelCDF}(f, \kappa, \nu)`, then
+  $`\nu \otimes_k \operatorname{kernelOfMeasurableRat}(f, hf_{\operatorname{measurable}}) = \kappa`,
+  using the measurability of $`f` given by $`hf`.
+* {forward}`ProbabilityTheory.compProd_fst_kernelOfMeasurableRat_of_forall_setIntegral_eq`:
+  measure-level disintegration
+  $`\operatorname{fst}(\rho) \otimes_m \operatorname{kernelOfMeasurableRat}(f, hf) = \rho` from the
+  rational set-integral identity.
 -/
 
 public section
@@ -50,29 +63,30 @@ namespace ProbabilityTheory
 
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
-/-- Markov kernel into `ℝ` built from a measurable rational family `f : α → ℚ → ℝ` via
-`stieltjesOfMeasurableRat`, without requiring an `IsCondKernelCDF` witness for a specific joint
-kernel or measure. -/
+/-- Markov kernel into $`\mathbb{R}` built from a measurable rational family
+$`f : \alpha \to \mathbb{Q} \to \mathbb{R}` via {name}`stieltjesOfMeasurableRat`, without requiring
+an {name}`IsCondKernelCDF` witness for a specific joint kernel or measure. -/
 def kernelOfMeasurableRat (f : α → ℚ → ℝ) (hf : Measurable f) : Kernel α ℝ where
   toFun a := (stieltjesOfMeasurableRat f hf a).measure
   measurable' := measurable_measure_stieltjesOfMeasurableRat hf
 
-/-- Evaluating `kernelOfMeasurableRat f hf` at a point `a` gives the Stieltjes measure of
-`stieltjesOfMeasurableRat f hf a`. -/
+/-- Evaluating {lean}`kernelOfMeasurableRat f hf` at a point {lean}`a` gives the Stieltjes measure
+of {lean}`stieltjesOfMeasurableRat f hf a`. -/
 @[simp]
 theorem kernelOfMeasurableRat_apply (f : α → ℚ → ℝ) (hf : Measurable f) (a : α) :
     kernelOfMeasurableRat f hf a = (stieltjesOfMeasurableRat f hf a).measure :=
   (rfl)
 
-/-- `kernelOfMeasurableRat f hf` is a Markov kernel. -/
+/-- {lean}`kernelOfMeasurableRat f hf` is a Markov kernel. -/
 instance instIsMarkovKernel_kernelOfMeasurableRat (f : α → ℚ → ℝ) (hf : Measurable f) :
     IsMarkovKernel (kernelOfMeasurableRat f hf) :=
   ⟨instIsProbabilityMeasure_stieltjesOfMeasurableRat hf⟩
 
-/-- A measurable rational family `f : α × β → ℚ → ℝ` matching the set integrals of
-`(κ a).real (s ×ˢ Iic q)` for a slicewise-finite kernel `κ : Kernel α (β × ℝ)` agrees
-`(κ.fst a)`-almost everywhere with `preCDF (κ a)` and therefore defines an `IsRatCondKernelCDF`
-of `κ` with respect to `κ.fst`. -/
+/-- A measurable rational family $`f : \alpha \times \beta \to \mathbb{Q} \to \mathbb{R}` matching
+the set integrals of $`\operatorname{real}(\kappa(a))(s \times \operatorname{Iic}(q))` for a
+slicewise-finite kernel {lean}`κ : Kernel α (β × ℝ)` agrees $`\operatorname{fst}(\kappa)(a)`-almost
+everywhere with $`\operatorname{preCDF}(\kappa(a))` and therefore defines an
+{name}`IsRatCondKernelCDF` of {lean}`κ` with respect to {lean}`κ.fst`. -/
 theorem isRatCondKernelCDF_of_forall_setIntegral_eq {κ : Kernel α (β × ℝ)}
     [∀ a, IsFiniteMeasure (κ a)] {f : α × β → ℚ → ℝ} (hf : Measurable f)
     (hint : ∀ a q, Integrable (fun b ↦ f (a, b) q) (κ.fst a))
@@ -114,9 +128,9 @@ theorem isRatCondKernelCDF_of_forall_setIntegral_eq {κ : Kernel α (β × ℝ)}
     hf_eq ▸ hsp.tendsto_atBot_zero, fun t ↦ ?_⟩
   simpa only [hbeq] using hsp.iInf_rat_gt_eq t
 
-/-- If `f : α × β → ℚ → ℝ` is a rational conditional kernel CDF of a finite kernel `κ` with
-respect to an s-finite kernel `ν`, then `kernelOfMeasurableRat f hf.measurable` disintegrates `κ`
-over `ν`. -/
+/-- If $`f : \alpha \times \beta \to \mathbb{Q} \to \mathbb{R}` is a rational conditional kernel CDF
+of a finite kernel {lean}`κ` with respect to an s-finite kernel {lean}`ν`, then
+{lean}`kernelOfMeasurableRat f hf.measurable` disintegrates {lean}`κ` over {lean}`ν`. -/
 theorem compProd_kernelOfMeasurableRat {κ : Kernel α (β × ℝ)} [IsFiniteKernel κ]
     {ν : Kernel α β} [IsSFiniteKernel ν] {f : α × β → ℚ → ℝ}
     (hf : IsRatCondKernelCDF f κ ν) :
@@ -129,10 +143,11 @@ theorem compProd_kernelOfMeasurableRat {κ : Kernel α (β × ℝ)} [IsFiniteKer
   rw [← htoK]
   exact compProd_toKernel hCond
 
-/-- For a finite measure `ρ : Measure (β × ℝ)`, if a measurable rational family `f : β → ℚ → ℝ`
-is `ρ.fst`-integrable and satisfies `∫ b in s, f b q ∂ρ.fst = ρ.real (s ×ˢ Iic q)` for every
-measurable `s` and rational `q`, then `kernelOfMeasurableRat f hf` disintegrates `ρ` over
-`ρ.fst`. -/
+/-- For a finite measure {lean}`ρ : Measure (β × ℝ)`, if a measurable rational family
+$`f : \beta \to \mathbb{Q} \to \mathbb{R}` is {lean}`ρ.fst`-integrable and satisfies
+{lean}`∀ (s : Set β) (q : ℚ), ∫ b in s, f b q ∂ρ.fst = ρ.real (s ×ˢ Iic (q : ℝ))` for every
+measurable $`s` and rational $`q`, then {lean}`kernelOfMeasurableRat f hf` disintegrates {lean}`ρ`
+over {lean}`ρ.fst`. -/
 theorem compProd_fst_kernelOfMeasurableRat_of_forall_setIntegral_eq {ρ : Measure (β × ℝ)}
     [IsFiniteMeasure ρ] {f : β → ℚ → ℝ} (hf : Measurable f)
     (hint : ∀ q, Integrable (fun b ↦ f b q) ρ.fst)

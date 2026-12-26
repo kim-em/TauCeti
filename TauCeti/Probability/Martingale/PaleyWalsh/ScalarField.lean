@@ -9,23 +9,24 @@ public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 import Mathlib.Analysis.Normed.Ring.Int
 import TauCeti.MeasureTheory.Function.LpSeminorm.ComplexSign
 
+set_option doc.verso true
+
 /-!
 # Real and complex Paley–Walsh transform bounds
 
-On a complex seminormed space, for `1 ≤ p ≤ ∞`, a deterministic real-sign bound `C`
-for Paley–Walsh paths started at zero gives a bound `(π / 2) * C` for complex coefficients
-in the closed unit disk.
-Conversely, a complex unit-disk bound includes all real signs without loss. Thus the
-existence of a finite bound is independent of whether the scalar multipliers are real
-signs or complex contractions. The real-sign test uses `ℤˣ`, acting by `±1`; it depends
-only on the underlying real space.
+On a complex seminormed space, for $`1 \le p \le \infty`, a deterministic real-sign bound $`C` for
+Paley–Walsh paths started at zero gives a bound $`(\pi / 2) \cdot C` for complex coefficients in the
+closed unit disk. Conversely, a complex unit-disk bound includes all real signs without loss. Thus
+the existence of a finite bound is independent of whether the scalar multipliers are real signs or
+complex contractions. The real-sign test uses $`\mathbb{Z}^x`, acting by $`\pm1`; it depends only on
+the underlying real space.
 
 These are comparisons of finite path tests. They do not assert transfer to general
 filtrations or identify the individual one-sided randomized dyadic constants.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, especially the real/complex comparison on p. 301.
 -/
 
@@ -39,8 +40,8 @@ namespace TauCeti
 variable {Ω E : Type*} [MeasurableSpace Ω] [SeminormedAddCommGroup E] [NormedSpace ℂ E]
   {μ : Measure Ω} {r : ℕ → Ω → Bool} {p C : ℝ≥0∞}
 
-/-- For a fixed finite Paley–Walsh path started at zero and `1 ≤ p ≤ ∞`, a real-sign
-transform bound implies the complex unit-disk transform bound at cost `π / 2`.
+/-- For a fixed finite Paley–Walsh path started at zero and $`1 \le p \le \infty`, a real-sign
+transform bound implies the complex unit-disk transform bound at cost $`\pi / 2`.
 No hypothesis on the law of the bits is needed. -/
 theorem eLpNorm_paleyWalshProcess_smul_le_pi_div_two_mul
     (hp : 1 ≤ p) (n : ℕ) (v : (k : ℕ) → (Fin k → Bool) → E)
@@ -77,8 +78,8 @@ theorem eLpNorm_paleyWalshProcess_units_smul_le_of_forall_complex_smul_le
     hC (fun k ↦ ((ε k : ℤ) : ℂ)) hc
 
 /-- Finite real-sign Paley–Walsh transform bounds exist if and only if finite complex
-unit-disk transform bounds exist, for paths started at zero and `1 ≤ p ≤ ∞`.
-The forward implication costs at most `π / 2`, while
+unit-disk transform bounds exist, for paths started at zero and $`1 \le p \le \infty`.
+The forward implication costs at most $`\pi / 2`, while
 the reverse implication preserves the bound. This applies to any fixed realization of
 the bits, in particular independent fair bits. -/
 theorem paleyWalshProcess_exists_transform_bound_units_iff_complex (hp : 1 ≤ p) :

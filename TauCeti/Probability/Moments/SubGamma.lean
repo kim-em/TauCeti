@@ -10,51 +10,60 @@ public import TauCeti.Probability.Moments.Bernstein.Basic
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.Pi
 import TauCeti.Probability.Moments.Variance.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-gamma random variables
 
-A real random variable `X` is *sub-gamma on the right* with variance factor `v` and scale
-parameter `c` when, for every `t ≥ 0` with `c t < 1`, `exp (t X)` is integrable and
-`E exp (t X) ≤ exp (v t² / (2 (1 - c t)))`. With `c = 0` this is the one-sided form of the
-sub-Gaussian condition `ProbabilityTheory.HasSubgaussianMGF`; for `c > 0` it allows the
+A real random variable $`X` is _sub-gamma on the right_ with variance factor $`v` and scale
+parameter $`c` when, for every $`t \ge 0` with $`c t < 1`, $`\exp(t(X))` is integrable and
+$`E \exp(t X) \le \exp(v t^2 / (2 (1 - c t)))`. With $`c = 0` this is the one-sided form of the
+sub-Gaussian condition {name}`ProbabilityTheory.HasSubgaussianMGF`; for $`c > 0` it allows the
 exponential right tails of gamma, chi-squared and Poisson-type variables, and it is the form in
 which Bernstein-type inequalities and the bounds of the entropy method are stated. The
-definition does not centre `X`: statements about fluctuations apply it to `X - E X`.
+definition does not centre $`X`: statements about fluctuations apply it to $`X - E X`.
 
 ## Main definitions
 
-* `TauCeti.HasSubgammaMGF X v c μ`: `X` is sub-gamma on the right with variance factor `v` and
-  scale parameter `c` under `μ`.
+* {forward_lean}`TauCeti.HasSubgammaMGF X v c μ`: $`X` is sub-gamma on the right with variance
+  factor $`v` and scale parameter $`c` under $`\mu`.
 
 ## Main results
 
-* `TauCeti.hasSubgammaMGF_iff`: the defining moment generating function condition;
-* `TauCeti.HasSubgammaMGF.measure_univ_le_one` and `TauCeti.HasSubgammaMGF.measureReal_le_one`:
-  a measure carrying a sub-gamma variable is a subprobability measure;
-* `TauCeti.HasSubgammaMGF.measureReal_gt_sqrt_add_le`: `P(X > √(2 v t) + c t) ≤ e^{-t}` for
-  `t ≥ 0`;
-* `TauCeti.HasSubgammaMGF.measureReal_ge_le`: `P(X ≥ ε) ≤ exp (-ε² / (2 (v + c ε)))` for `ε ≥ 0`;
-* `TauCeti.HasSubgammaMGF.sum_of_iIndepFun`: a finite sum of independent sub-gamma variables is
-  sub-gamma, with the sum of the variance factors and any common bound of the scale parameters;
-* `TauCeti.HasSubgammaMGF.sum_pi`: the sum `∑ᵢ X (z i)` of a sub-gamma variable over the `n`
-  coordinates of `Measure.pi fun _ ↦ μ` (for a probability measure, `n` independent draws) is
-  sub-gamma, with `n` times the variance factor and the same scale;
-* `TauCeti.HasSubgammaMGF.integral_sup'_le`: the expected maximum of `N ≥ 1` sub-gamma variables
-  with common parameters under a zero or probability measure, without any independence, is at
-  most `√(2 v log N) + c log N`;
-* `ProbabilityTheory.HasSubgaussianMGF.hasSubgammaMGF` and
-  `MeasureTheory.MemLp.hasSubgammaMGF_of_ae_le`: sub-Gaussian variables, and centred square
-  integrable variables bounded above by `b`, are sub-gamma (the latter with scale `b / 3`);
-* `MeasureTheory.Measure.hasSubgammaMGF_sub_integral`: for a probability measure `μ` and a.e.
-  measurable `g` with `0 ≤ g ≤ b` a.e. and `∫ g dμ ≤ m`, the centred variables
-  `± (g - ∫ g dμ)` are sub-gamma with variance factor `b m` and scale `b / 3`;
-* `TauCeti.HasSubgammaMGF.const_mul`: scaling by `r ≥ 0` multiplies the variance factor by `r²`
-  and the scale by `r`;
-* `TauCeti.hasSubgaussianMGF_iff_hasSubgammaMGF`: a variable is sub-Gaussian exactly when it and
-  its negative are sub-gamma with scale parameter `0`;
-* `TauCeti.hasSubgammaMGF_zero_measure` and `TauCeti.hasSubgammaMGF_zero_iff`: `@[simp]` normal
-  forms for the zero measure and the zero variable.
+* {forward}`TauCeti.hasSubgammaMGF_iff`: the defining moment generating function condition;
+* {forward}`TauCeti.HasSubgammaMGF.measure_univ_le_one` and
+  {forward}`TauCeti.HasSubgammaMGF.measureReal_le_one`: a measure carrying a sub-gamma variable is a
+  subprobability measure;
+* {forward}`TauCeti.HasSubgammaMGF.measureReal_gt_sqrt_add_le`:
+  $`P(X > \sqrt{2 v t} + c t) \le e^{-t}` for $`t \ge 0`;
+* {forward}`TauCeti.HasSubgammaMGF.measureReal_ge_le`:
+  $`P(X \ge \varepsilon) \le \exp (-\varepsilon^2 / (2 (v + c \varepsilon)))` for
+  $`\varepsilon \ge 0`;
+* {forward}`TauCeti.HasSubgammaMGF.sum_of_iIndepFun`: a finite sum of independent sub-gamma
+  variables is sub-gamma, with the sum of the variance factors and any common bound of the scale
+  parameters;
+* {forward}`TauCeti.HasSubgammaMGF.sum_pi`: the sum $`\sum_i X(z(i))` of a sub-gamma variable over
+  the $`n` coordinates of the product measure
+  {name (full := MeasureTheory.Measure.pi)}`Measure.pi` $`\mu^{\otimes n}` (for a probability
+  measure, $`n` independent draws) is sub-gamma, with $`n` times the variance factor and the same
+  scale;
+* {forward}`TauCeti.HasSubgammaMGF.integral_sup'_le`: the expected maximum of $`N \ge 1` sub-gamma
+  variables with common parameters under a zero or probability measure, without any independence, is
+  at most $`\sqrt{2 v \log N} + c \log N`;
+* {forward}`ProbabilityTheory.HasSubgaussianMGF.hasSubgammaMGF` and
+  {forward}`MeasureTheory.MemLp.hasSubgammaMGF_of_ae_le`: sub-Gaussian variables, and centred square
+  integrable variables bounded above by $`b`, are sub-gamma (the latter with scale $`b / 3`);
+* {forward}`MeasureTheory.Measure.hasSubgammaMGF_sub_integral`: for a probability measure $`\mu` and
+  a.e. measurable $`g` with $`0 \le g \le b` a.e. and $`\int g \, d\mu \le m`, the centred variables
+  $`\pm (g - \int g \, d\mu)` are sub-gamma with variance factor $`b m` and scale $`b / 3`;
+* {forward}`TauCeti.HasSubgammaMGF.const_mul`: scaling by $`r \ge 0` multiplies the variance factor
+  by $`r^2` and the scale by $`r`;
+* {forward}`TauCeti.hasSubgaussianMGF_iff_hasSubgammaMGF`: a variable is sub-Gaussian exactly when
+  it and its negative are sub-gamma with scale parameter $`0`;
+* {forward}`TauCeti.hasSubgammaMGF_zero_measure` and {forward}`TauCeti.hasSubgammaMGF_zero_iff`:
+  {attr}`@[simp]` normal forms for the zero measure and the zero variable.
 
 ## References
 
@@ -71,17 +80,17 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X Y : Ω → ℝ} {v c : ℝ≥0}
 
-/-- `X` is *sub-gamma on the right* under `μ` with variance factor `v` and scale parameter `c`:
-for every `t ≥ 0` with `c t < 1`, `exp (t X)` is integrable and
-`E exp (t X) ≤ exp (v t² / (2 (1 - c t)))`. The variable is not centred by the definition.
-For `c = 0` it is the one-sided sub-Gaussian condition with variance proxy `v`. -/
+/-- {lean}`X` is _sub-gamma on the right_ under {lean}`μ` with variance factor {lean}`v` and scale
+parameter {lean}`c`: for every $`t \ge 0` with $`c t < 1`, $`\exp(t(X))` is integrable and
+$`E \exp(t X) \le \exp(v t^2 / (2 (1 - c t)))`. The variable is not centred by the definition. For
+$`c = 0` it is the one-sided sub-Gaussian condition with variance proxy {lean}`v`. -/
 structure HasSubgammaMGF (X : Ω → ℝ) (v c : ℝ≥0) (μ : Measure Ω) : Prop where
   integrable_exp_mul ⦃t : ℝ⦄ (ht : 0 ≤ t) (hct : c * t < 1) :
     Integrable (fun ω ↦ exp (t * X ω)) μ
   mgf_le ⦃t : ℝ⦄ (ht : 0 ≤ t) (hct : c * t < 1) :
     mgf X μ t ≤ exp (v * t ^ 2 / (2 * (1 - c * t)))
 
-/-- Characterization of `TauCeti.HasSubgammaMGF` by its defining moment generating function
+/-- Characterization of {name}`TauCeti.HasSubgammaMGF` by its defining moment generating function
 inequality. -/
 theorem hasSubgammaMGF_iff :
     HasSubgammaMGF X v c μ ↔
@@ -92,28 +101,28 @@ theorem hasSubgammaMGF_iff :
 
 namespace HasSubgammaMGF
 
-/-- A measure carrying a sub-gamma variable is finite: `exp (0 * X) = 1` is integrable. -/
+/-- A measure carrying a sub-gamma variable is finite: $`\exp (0 \cdot X) = 1` is integrable. -/
 lemma isFiniteMeasure (h : HasSubgammaMGF X v c μ) : IsFiniteMeasure μ := by
   simpa [integrable_const_iff] using h.integrable_exp_mul le_rfl (by simp)
 
-/-- A measure carrying a sub-gamma variable has total mass at most `1`: this is the bound on the
-moment generating function at `t = 0`. -/
+/-- A measure carrying a sub-gamma variable has total mass at most $`1`: this is the bound on the
+moment generating function at $`t = 0`. -/
 lemma measureReal_univ_le_one (h : HasSubgammaMGF X v c μ) : μ.real Set.univ ≤ 1 := by
   simpa [mgf_zero'] using h.mgf_le le_rfl (by simp)
 
-/-- A measure carrying a sub-gamma variable has total mass at most `1`. -/
+/-- A measure carrying a sub-gamma variable has total mass at most $`1`. -/
 lemma measure_univ_le_one (h : HasSubgammaMGF X v c μ) : μ Set.univ ≤ 1 := by
   have := h.isFiniteMeasure
   rw [← ofReal_measureReal]
   exact ENNReal.ofReal_le_one.2 h.measureReal_univ_le_one
 
-/-- Every set has real measure at most `1` under a measure carrying a sub-gamma variable. -/
+/-- Every set has real measure at most $`1` under a measure carrying a sub-gamma variable. -/
 lemma measureReal_le_one (h : HasSubgammaMGF X v c μ) (s : Set Ω) : μ.real s ≤ 1 := by
   have := h.isFiniteMeasure
   exact (measureReal_mono (Set.subset_univ s)).trans h.measureReal_univ_le_one
 
-/-- A sub-gamma variable is almost everywhere measurable, since `exp (t X)` is integrable for
-some `t > 0`. -/
+/-- A sub-gamma variable is almost everywhere measurable, since $`\exp(t(X))` is integrable for
+some $`t > 0`. -/
 lemma aemeasurable (h : HasSubgammaMGF X v c μ) : AEMeasurable X μ := by
   have ht : (0 : ℝ) < 1 / (c + 1) := by positivity
   have hct : (c : ℝ) * (1 / (c + 1)) < 1 := by
@@ -158,8 +167,8 @@ lemma mono {v' c' : ℝ≥0} (h : HasSubgammaMGF X v c μ) (hv : v ≤ v') (hc :
   have hcc' : (c : ℝ) * t ≤ c' * t := by gcongr
   exact div_le_div₀ (by positivity) (by gcongr) hc't (by linarith)
 
-/-- **Chernoff's bound** for a sub-gamma variable: for `0 ≤ t` with `c t < 1`,
-`P(X ≥ ε) ≤ exp (-t ε + v t² / (2 (1 - c t)))`. -/
+/-- *Chernoff's bound* for a sub-gamma variable: for $`0 \le t` with $`c t < 1`,
+$`P(X \ge \varepsilon) \le \exp (-t \varepsilon + v t^2 / (2 (1 - c t)))`. -/
 lemma measureReal_ge_le_exp_add (h : HasSubgammaMGF X v c μ) (ε : ℝ) {t : ℝ} (ht : 0 ≤ t)
     (hct : c * t < 1) :
     μ.real {ω | ε ≤ X ω} ≤ exp (-t * ε + v * t ^ 2 / (2 * (1 - c * t))) := by
@@ -171,23 +180,24 @@ lemma measureReal_ge_le_exp_add (h : HasSubgammaMGF X v c μ) (ε : ℝ) {t : �
         exact h.mgf_le ht hct
     _ = exp (-t * ε + v * t ^ 2 / (2 * (1 - c * t))) := (exp_add _ _).symm
 
-/-- The step size `u / (w + c u)` used to optimise Chernoff-type bounds satisfies
-`c (u / (w + c u)) = 1 - w / (w + c u)`. -/
+/-- The step size $`u / (w + c u)` used to optimise Chernoff-type bounds satisfies
+$`c (u / (w + c u)) = 1 - w / (w + c u)`. -/
 private lemma mul_div_add_mul_eq_one_sub (c : ℝ≥0) {w u : ℝ} (hw : 0 < w) (hu : 0 ≤ u) :
     c * (u / (w + c * u)) = 1 - w / (w + c * u) := by
   have : 0 < w + c * u := by positivity
   field_simp
   ring
 
-/-- The step size `u / (w + c u)` is admissible: `c (u / (w + c u)) < 1`. -/
+/-- The step size $`u / (w + c u)` is admissible: $`c (u / (w + c u)) < 1`. -/
 private lemma mul_div_add_mul_lt_one (c : ℝ≥0) {w u : ℝ} (hw : 0 < w) (hu : 0 ≤ u) :
     c * (u / (w + c * u)) < 1 := by
   have hD : 0 < w + c * u := by positivity
   rw [mul_div_add_mul_eq_one_sub c hw hu]
   linarith [div_pos hw hD]
 
-/-- **Sub-gamma tail bound**: for `ε ≥ 0`, `P(X ≥ ε) ≤ exp (-ε² / (2 (v + c ε)))`. When
-`v + c ε = 0` the right-hand side is `1` by the convention `x / 0 = 0`. -/
+/-- *Sub-gamma tail bound*: for $`\varepsilon \ge 0`,
+$`P(X \ge \varepsilon) \le \exp (-\varepsilon^2 / (2 (v + c \varepsilon)))`. When
+$`v + c \varepsilon = 0` the right-hand side is $`1` by the convention $`x / 0 = 0`. -/
 theorem measureReal_ge_le (h : HasSubgammaMGF X v c μ) {ε : ℝ} (hε : 0 ≤ ε) :
     μ.real {ω | ε ≤ X ω} ≤ exp (-(ε ^ 2 / (2 * (v + c * ε)))) := by
   -- Optimise Chernoff's bound over `t` as in Bernstein's inequality, with `b = 3 c`.
@@ -199,7 +209,7 @@ theorem measureReal_ge_le (h : HasSubgammaMGF X v c μ) {ε : ℝ} (hε : 0 ≤ 
     ring
 
 /-- The non-strict form of the first tail bound when the variance factor is positive:
-`P(X ≥ √(2 v t) + c t) ≤ e^{-t}`. -/
+$`P(X \ge \sqrt{2 v t} + c t) \le e^{-t}`. -/
 private lemma measureReal_ge_sqrt_add_le_of_pos (h : HasSubgammaMGF X v c μ) (hv : 0 < v)
     {t : ℝ} (ht : 0 ≤ t) :
     μ.real {ω | √(2 * v * t) + c * t ≤ X ω} ≤ exp (-t) := by
@@ -216,9 +226,9 @@ private lemma measureReal_ge_sqrt_add_le_of_pos (h : HasSubgammaMGF X v c μ) (h
   field_simp
   linear_combination -hu
 
-/-- **Sub-gamma tail bound**, quantile form: `P(X > √(2 v t) + c t) ≤ e^{-t}`. The bound is
-trivial for `t ≤ 0`. The exceedance is strict: for `v = c = 0` and `X = 0` the event `{X ≥ 0}`
-has probability `1`. -/
+/-- *Sub-gamma tail bound*, quantile form: $`P(X > \sqrt{2 v t} + c t) \le e^{-t}`. The bound is
+trivial for $`t \le 0`. The exceedance is strict: for $`v = c = 0` and $`X = 0` the event
+$`\{X \ge 0\}` has probability $`1`. -/
 theorem measureReal_gt_sqrt_add_le (h : HasSubgammaMGF X v c μ) (t : ℝ) :
     μ.real {ω | √(2 * v * t) + c * t < X ω} ≤ exp (-t) := by
   have := h.isFiniteMeasure
@@ -294,7 +304,7 @@ private lemma sum_of_iIndepFun_of_forall_aemeasurable {ι : Type*} {X : ι → �
     simp
 
 /-- A finite sum of independent sub-gamma variables is sub-gamma, with the sum of the variance
-factors and any common upper bound `c₀` of the scale parameters. -/
+factors and any common upper bound {lean}`c₀` of the scale parameters. -/
 theorem sum_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ) {s : Finset ι}
     {v c : ι → ℝ≥0} {c₀ : ℝ≥0} (h : ∀ i ∈ s, HasSubgammaMGF (X i) (v i) (c i) μ)
     (hc : ∀ i ∈ s, c i ≤ c₀) :
@@ -307,10 +317,12 @@ theorem sum_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepF
   rw [Finset.sum_coe_sort] at this
   exact this.congr (ae_of_all _ fun ω ↦ Finset.sum_coe_sort s fun i ↦ X i ω)
 
-/-- For a variable `X` that is sub-gamma under `μ` with variance factor `v` and scale `c`, the sum
-`∑ᵢ X (z i)` over a finite index type `ι` is sub-gamma under the product measure
-`Measure.pi fun _ ↦ μ` with variance factor `Fintype.card ι * v` and scale `c`. For a probability
-measure `μ` this is the sum over independent draws `z i` from `μ`; no normalization is needed. -/
+/-- For a variable {lean}`X` that is sub-gamma under {lean}`μ` with variance factor {lean}`v` and
+scale {lean}`c`, the sum $`\sum_i X(z(i))` over a finite index type {lean}`ι` is sub-gamma under the
+product measure {lean}`Measure.pi fun _ : ι ↦ μ`
+with variance factor {lean}`Fintype.card ι * v` and scale
+{lean}`c`. For a probability measure {lean}`μ` this is the sum over independent draws $`z(i)` from
+{lean}`μ`; no normalization is needed. -/
 theorem sum_pi {ι : Type*} [Fintype ι] (h : HasSubgammaMGF X v c μ) :
     HasSubgammaMGF (fun z : ι → Ω ↦ ∑ i, X (z i)) (Fintype.card ι * v) c
       (Measure.pi fun _ ↦ μ) := by
@@ -330,8 +342,8 @@ theorem sum_pi {ι : Type*} [Fintype ι] (h : HasSubgammaMGF X v c μ) :
           push_cast
           ring_nf
 
-/-- The expected maximum of sub-gamma variables, at a fixed admissible `l`:
-`E maxᵢ Zᵢ ≤ (log #s + v l² / (2 (1 - c l))) / l`. -/
+/-- The expected maximum of sub-gamma variables, at a fixed admissible {lean}`l`:
+$`E \max_i Z_i \le (\log \#s + v l^2 / (2 (1 - c l))) / l`. -/
 private lemma integral_sup'_le_div [IsProbabilityMeasure μ] {ι : Type*} {s : Finset ι}
     (hs : s.Nonempty) {Z : ι → Ω → ℝ} (h : ∀ i ∈ s, HasSubgammaMGF (Z i) v c μ) {l : ℝ}
     (hl : 0 < l) (hcl : c * l < 1) :
@@ -371,8 +383,8 @@ private lemma integral_sup'_le_div [IsProbabilityMeasure μ] {ι : Type*} {s : F
   calc l * ∫ ω, M ω ∂μ ≤ log (#s * exp ψ) := (le_log_iff_exp_le (by positivity)).2 hJ
     _ = log #s + ψ := by rw [log_mul hcard.ne' (exp_pos _).ne', log_exp]
 
-/-- The expected maximum of sub-gamma variables, with the variance factor raised to `w > 0` and
-`log #s` raised to `L > 0`: `E maxᵢ Zᵢ ≤ √(2 w L) + c L`. -/
+/-- The expected maximum of sub-gamma variables, with the variance factor raised to $`w > 0` and
+{lean}`log #s` raised to $`L > 0`: $`E \max_i Z_i \le \sqrt{2 w L} + c L`. -/
 private lemma integral_sup'_le_of_pos [IsProbabilityMeasure μ] {ι : Type*} {s : Finset ι}
     (hs : s.Nonempty) {Z : ι → Ω → ℝ} (h : ∀ i ∈ s, HasSubgammaMGF (Z i) v c μ) {w L : ℝ}
     (hvw : v ≤ w) (hw : 0 < w) (hL : log #s ≤ L) (hL0 : 0 < L) :
@@ -393,11 +405,12 @@ private lemma integral_sup'_le_of_pos [IsProbabilityMeasure μ] {ι : Type*} {s 
         linear_combination -hu
     _ = √(2 * w * L) + c * L := rfl
 
-/-- **Expected maximum of sub-gamma variables** (Boucheron–Lugosi–Massart, Corollary 2.6): if
-`Zᵢ`, `i ∈ s`, are finitely many sub-gamma variables with common parameters `(v, c)` under a zero
-or probability measure, then `E maxᵢ Zᵢ ≤ √(2 v log #s) + c log #s`. No independence is assumed.
-When the maximum is not integrable, its Bochner integral is `0`, below the nonnegative right-hand
-side. -/
+/-- *Expected maximum of sub-gamma variables* (Boucheron–Lugosi–Massart, Corollary 2.6): if $`Z_i`,
+$`i \in s`, are finitely many sub-gamma variables with common parameters $`(v, c)` under a zero or
+probability measure, then $`E \max_i Z_i \le \sqrt{2 v \log \#s} + c \log \#s`. No independence is
+assumed. When the maximum is not integrable, its Bochner integral is $`0`, below the nonnegative
+right-hand side.
+-/
 theorem integral_sup'_le [IsZeroOrProbabilityMeasure μ] {ι : Type*} {s : Finset ι}
     (hs : s.Nonempty) {Z : ι → Ω → ℝ} (h : ∀ i ∈ s, HasSubgammaMGF (Z i) v c μ) :
     ∫ ω, s.sup' hs (fun i ↦ Z i ω) ∂μ ≤ √(2 * v * log #s) + c * log #s := by
@@ -415,16 +428,16 @@ theorem integral_sup'_le [IsZeroOrProbabilityMeasure μ] {ι : Type*} {s : Finse
 
 end HasSubgammaMGF
 
-/-- A sub-Gaussian variable with variance proxy `v` is sub-gamma with variance factor `v` and
-scale parameter `0`. -/
+/-- A sub-Gaussian variable with variance proxy {lean}`v` is sub-gamma with variance factor
+{lean}`v` and scale parameter $`0`. -/
 lemma _root_.ProbabilityTheory.HasSubgaussianMGF.hasSubgammaMGF (h : HasSubgaussianMGF X v μ) :
     HasSubgammaMGF X v 0 μ where
   integrable_exp_mul t _ _ := h.integrable_exp_mul t
   mgf_le t _ _ := (h.mgf_le t).trans_eq (by simp)
 
-/-- A variable is sub-Gaussian with variance proxy `v` exactly when it and its negative are
-sub-gamma with variance factor `v` and scale parameter `0`: the sub-gamma condition bounds the
-moment generating function at nonnegative arguments only. -/
+/-- A variable is sub-Gaussian with variance proxy {lean}`v` exactly when it and its negative are
+sub-gamma with variance factor {lean}`v` and scale parameter $`0`: the sub-gamma condition bounds
+the moment generating function at nonnegative arguments only. -/
 theorem hasSubgaussianMGF_iff_hasSubgammaMGF :
     HasSubgaussianMGF X v μ ↔ HasSubgammaMGF X v 0 μ ∧ HasSubgammaMGF (-X) v 0 μ := by
   refine ⟨fun h ↦ ⟨h.hasSubgammaMGF, h.neg.hasSubgammaMGF⟩, fun h ↦ ⟨fun t ↦ ?_, fun t ↦ ?_⟩⟩
@@ -435,9 +448,9 @@ theorem hasSubgaussianMGF_iff_hasSubgammaMGF :
     · simpa using h.1.mgf_le ht (by simp)
     · simpa [mgf_neg] using h.2.mgf_le (neg_nonneg.2 ht) (by simp)
 
-/-- **Bernstein's condition for bounded variables**: a centred square integrable variable with
-`X ≤ b` almost surely and `E X² ≤ v` is sub-gamma with variance factor `v` and scale parameter
-`b / 3`. -/
+/-- *Bernstein's condition for bounded variables*: a centred square integrable variable with
+$`X \le b` almost surely and $`E X^2 \le v` is sub-gamma with variance factor {lean}`v` and scale
+parameter $`b / 3`. -/
 theorem _root_.MeasureTheory.MemLp.hasSubgammaMGF_of_ae_le [IsProbabilityMeasure μ] {b : ℝ≥0}
     (hX : MemLp X 2 μ) (hmean : μ[X] = 0) (hb : ∀ᵐ ω ∂μ, X ω ≤ b)
     (hv : ∫ ω, X ω ^ 2 ∂μ ≤ v) : HasSubgammaMGF X v (b / 3) μ := by
@@ -454,9 +467,10 @@ theorem _root_.MeasureTheory.MemLp.hasSubgammaMGF_of_ae_le [IsProbabilityMeasure
   gcongr
 
 variable (μ) in
-/-- **Bernstein's condition for a bounded function.** If `g` is a.e. strongly measurable,
-`0 ≤ g ≤ b` almost everywhere and `∫ g dμ ≤ m` for a probability law `μ`, then the centred variables
-`± (g - ∫ g dμ)` are sub-gamma with variance factor `b m` and scale `b / 3`. -/
+/-- *Bernstein's condition for a bounded function.* If {lean}`g` is a.e. strongly measurable,
+$`0 \le g \le b` almost everywhere and $`\int g \, d\mu \le m` for a probability law {lean}`μ`, then
+the centred variables $`\pm (g - \int g \, d\mu)` are sub-gamma with variance factor $`b m` and
+scale $`b / 3`. -/
 theorem _root_.MeasureTheory.Measure.hasSubgammaMGF_sub_integral [IsProbabilityMeasure μ]
     {g : Ω → ℝ} {b : ℝ} (hgm : AEStronglyMeasurable g μ) (hg : ∀ᵐ u ∂μ, g u ∈ Set.Icc 0 b)
     {m : ℝ} (hm : ∫ u, g u ∂μ ≤ m) :
@@ -493,7 +507,7 @@ theorem hasSubgammaMGF_zero_measure : HasSubgammaMGF X v c (0 : Measure Ω) wher
   mgf_le _ _ _ := by simp [(exp_pos _).le]
 
 /-- The zero function is sub-gamma on the right with any parameters exactly when the total mass
-is at most `1`. -/
+is at most $`1`. -/
 @[simp]
 theorem hasSubgammaMGF_fun_zero_iff :
     HasSubgammaMGF (fun _ : Ω ↦ (0 : ℝ)) v c μ ↔ μ Set.univ ≤ 1 := by
@@ -507,7 +521,7 @@ theorem hasSubgammaMGF_fun_zero_iff :
       one_le_exp (div_nonneg (by positivity) (mul_nonneg two_pos.le (sub_nonneg.2 hct.le)))
 
 /-- The zero random variable is sub-gamma on the right with any parameters exactly when the total
-mass is at most `1`. -/
+mass is at most $`1`. -/
 @[simp]
 theorem hasSubgammaMGF_zero_iff : HasSubgammaMGF (0 : Ω → ℝ) v c μ ↔ μ Set.univ ≤ 1 :=
   hasSubgammaMGF_fun_zero_iff

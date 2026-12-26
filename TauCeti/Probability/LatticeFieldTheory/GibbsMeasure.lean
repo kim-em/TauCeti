@@ -11,54 +11,79 @@ import TauCeti.Algebra.BigOperators.Sym
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-volume Gibbs measures of lattice scalar fields
 
-A lattice scalar field on a finite set `V` of sites is a random configuration `φ : V → ℝ`. Its law
-is built from a single-site measure `ρ` on `ℝ` and a *coupling* `J : Sym2 V → ℝ`, a real number
-`J_{xy}` for each unordered pair `{x, y}` of sites. The Hamiltonian is
-`H_{V,J}(φ) = -∑_{{x,y}, x ≠ y} J_{xy} φ_x φ_y`, the sum over unordered pairs of distinct sites, so
-the diagonal values `J_{xx}` play no role. The partition function is
-`Z_{V,J}(ρ) = ∫ exp (-H_{V,J}) dρ^{⊗V} ∈ [0, ∞]`, positive for a nonzero σ-finite `ρ`, and the
-finite-volume Gibbs measure
-`μ_{V,J,ρ} = Z⁻¹ exp (-H_{V,J}) · ρ^{⊗V}` is the exponential tilt of the product measure by `-H`.
-These are the finite-volume φ⁴ and Ising measures when `ρ` is the φ⁴ or the Ising single-site
-measure; correlation inequalities and infinite-volume limits are statements about them.
+A lattice scalar field on a finite set $`V` of sites is a random configuration
+$`\varphi : V \to \mathbb{R}`. Its law is built from a single-site measure $`\rho` on $`\mathbb{R}`
+and a _coupling_ $`J : \operatorname{Sym2}(V) \to \mathbb{R}`, a real number $`J_{xy}` for each
+unordered pair $`\{x, y\}` of sites. The Hamiltonian is
+$`H_{V,J}(\varphi) = -\sum_{\{x,y\},\, x \ne y} J_{xy} \varphi_x \varphi_y`, the sum over unordered
+pairs of distinct sites, so the diagonal values $`J_{xx}` play no role. The partition function is
+$`Z_{V,J}(\rho) = \int \exp(-H_{V,J}) \, d\rho^{\otimes V} \in [0, \infty]`, positive for a nonzero
+σ-finite $`\rho`, and the finite-volume Gibbs measure
+$`\mu_{V,J,\rho} = Z^{-1} \exp (-H_{V,J}) \cdot \rho^{\otimes V}` is the exponential tilt of the
+product measure by $`-H`. These are the finite-volume φ⁴ and Ising measures when $`\rho` is the φ⁴
+or the Ising single-site measure; correlation inequalities and infinite-volume limits are statements
+about them.
 
-When `Z` is finite (the triple `(V, J, ρ)` is *stable*) and `ρ` is a nonzero σ-finite measure, the
-Gibbs measure is a probability measure; when `Z = ∞` it is the zero measure. Since
-`-H_{V,J}(φ) ≤ (K / 2) ∑_x φ_x²` whenever every row sum `∑_{y ≠ x} |J_{xy}|` is at most `K`, an
-admissible single-site measure makes every coupling stable, with
-`Z ≤ (∫ exp (K φ² / 2) dρ)^{|V|}`.
+When $`Z` is finite (the triple $`(V, J, \rho)` is _stable_) and $`\rho` is a nonzero σ-finite
+measure, the Gibbs measure is a probability measure; when $`Z = \infty` it is the zero measure.
+Since $`-H_{V,J}(\varphi) \le (K / 2) \sum_x \varphi_x^2` whenever every row sum
+$`\sum_{y \ne x} |J_{xy}|` is at most $`K`, an admissible single-site measure makes every coupling
+stable, with $`Z \le \left(\int \exp(K \varphi^2 / 2) \, d\rho\right)^{|V|}`.
 
 ## Main declarations
 
-* `TauCeti.LatticeFieldTheory.hamiltonian J φ`: the pair Hamiltonian, a sum over the
-  non-diagonal unordered pairs; `hamiltonian_eq_sum_sum` writes it as minus one half of the sum
-  over ordered pairs of distinct sites.
-* `TauCeti.LatticeFieldTheory.partitionFunction J ρ`: the partition function, in `ℝ≥0∞`.
-  It is positive for a nonzero σ-finite `ρ` (`partitionFunction_pos`), finite exactly when
-  `exp (-H)` is integrable (`partitionFunction_ne_top_iff`), and its real part is the Bochner
-  integral of `exp (-H)` (`toReal_partitionFunction`).
-* `TauCeti.LatticeFieldTheory.gibbsMeasure J ρ`: the tilt of `ρ^{⊗V}` by `-H`; it has density
-  `exp (-H) / Z` (`gibbsMeasure_eq_withDensity`) and is a probability measure for stable triples
-  (`isProbabilityMeasure_gibbsMeasure`).
-* Stability: `neg_hamiltonian_le` bounds `-H` by the row sums of `|J|`,
-  `partitionFunction_le_ofReal` bounds `Z`, and `IsAdmissible.partitionFunction_ne_top` makes
-  every coupling stable for an admissible single-site measure.
-* Degenerate cases: for `J = 0`, or at most one site, the Gibbs measure of a probability measure
-  is the product measure (`gibbsMeasure_zero_left`, `gibbsMeasure_of_subsingleton`); for one site
-  it is `ρ` (`gibbsMeasure_map_eval_of_unique`); for no site it is a Dirac measure
-  (`gibbsMeasure_of_isEmpty`).
-* Relabelling: for a bijection `e : W ≃ V`, the image of `μ_{V,J,ρ}` under `φ ↦ φ ∘ e` is the
-  Gibbs measure on `W` of the coupling `J ∘ Sym2.map e` (`gibbsMeasure_map_comp_equiv`), with the
-  same partition function (`partitionFunction_comp_equiv`).
-* Diagonal terms: for admissible `ρ`, tilting `ρ` by `φ ↦ a φ²` tilts the Gibbs measure by
-  `φ ↦ a ∑_x φ_x²` (`IsAdmissible.gibbsMeasure_tilted_mul_sq`).
-* Decoupling: if `J` vanishes between `V₁` and `V₂`, the Gibbs measure on `V₁ ⊕ V₂` is the product
-  of the Gibbs measures on `V₁` and `V₂` (`gibbsMeasure_map_sumPiEquivProdPi`), and the partition
-  function is the product of theirs (`partitionFunction_eq_mul_of_forall_inl_inr`).
+* {forward (full := TauCeti.LatticeFieldTheory.hamiltonian)}`hamiltonian` of $`J` and $`\varphi`:
+  the pair Hamiltonian, a sum over the non-diagonal unordered pairs;
+  {forward (full := TauCeti.LatticeFieldTheory.hamiltonian_eq_sum_sum)}`hamiltonian_eq_sum_sum`
+  writes it as minus one half of the sum over ordered pairs of distinct sites.
+* {forward (full := TauCeti.LatticeFieldTheory.partitionFunction)}`partitionFunction` of $`J` and
+  $`\rho`: the partition function, in $`\mathbb{R}\ge0\infty`. It is positive for a nonzero
+  σ-finite $`\rho`
+  ({forward (full := TauCeti.LatticeFieldTheory.partitionFunction_pos)}`partitionFunction_pos`),
+  finite exactly when $`\exp (-H)` is integrable
+  ({forward (full := TauCeti.LatticeFieldTheory.partitionFunction_ne_top_iff)}`partitionFunction_ne_top_iff`),
+  and its real part is the Bochner integral of $`\exp (-H)`
+  ({forward (full := TauCeti.LatticeFieldTheory.toReal_partitionFunction)}`toReal_partitionFunction`).
+* {forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure)}`gibbsMeasure` of $`J` and $`\rho`:
+  the tilt of $`\rho^{\otimes V}` by $`-H`; it has density $`\exp (-H) / Z`
+  ({forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_eq_withDensity)}`gibbsMeasure_eq_withDensity`)
+  and is a probability measure for stable triples
+  ({forward (full := TauCeti.LatticeFieldTheory.isProbabilityMeasure_gibbsMeasure)}`isProbabilityMeasure_gibbsMeasure`).
+* Stability: {forward (full := TauCeti.LatticeFieldTheory.neg_hamiltonian_le)}`neg_hamiltonian_le`
+  bounds $`-H` by the row sums of $`|J|`,
+  {forward (full := TauCeti.LatticeFieldTheory.partitionFunction_le_ofReal)}`partitionFunction_le_ofReal`
+  bounds $`Z`, and
+  {forward (full := TauCeti.LatticeFieldTheory.IsAdmissible.partitionFunction_ne_top)}`IsAdmissible.partitionFunction_ne_top`
+  makes every coupling stable for an admissible single-site measure.
+* Degenerate cases: for $`J = 0`, or at most one site, the Gibbs measure of a probability measure is
+  the product measure
+  ({forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_zero_left)}`gibbsMeasure_zero_left`,
+  {forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_of_subsingleton)}`gibbsMeasure_of_subsingleton`);
+  for one site it is $`\rho`
+  ({forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_map_eval_of_unique)}`gibbsMeasure_map_eval_of_unique`);
+  for no site it is a Dirac measure
+  ({forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_of_isEmpty)}`gibbsMeasure_of_isEmpty`).
+* Relabelling: for a bijection $`e : W \simeq V`, the image of $`\mu_{V,J,\rho}` under
+  $`\varphi \mapsto \varphi \circ e` is the Gibbs measure on $`W` of the coupling
+  {forward_lean}`J ∘ Sym2.map e`
+  ({forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_map_comp_equiv)}`gibbsMeasure_map_comp_equiv`),
+  with the same partition function
+  ({forward (full := TauCeti.LatticeFieldTheory.partitionFunction_comp_equiv)}`partitionFunction_comp_equiv`).
+* Diagonal terms: for admissible $`\rho`, tilting $`\rho` by $`\varphi \mapsto a \varphi^2` tilts
+  the Gibbs measure by $`\varphi \mapsto a \sum_x \varphi_x^2`
+  ({forward (full := TauCeti.LatticeFieldTheory.IsAdmissible.gibbsMeasure_tilted_mul_sq)}`IsAdmissible.gibbsMeasure_tilted_mul_sq`).
+* Decoupling: if $`J` vanishes between $`V_1` and $`V_2`, the Gibbs measure on $`V_1 \oplus V_2` is
+  the product of the Gibbs measures on $`V_1` and $`V_2`
+  ({forward (full := TauCeti.LatticeFieldTheory.gibbsMeasure_map_sumPiEquivProdPi)}`gibbsMeasure_map_sumPiEquivProdPi`),
+  and the partition function is the product of theirs
+  ({forward (full := TauCeti.LatticeFieldTheory.partitionFunction_eq_mul_of_forall_inl_inr)}`partitionFunction_eq_mul_of_forall_inl_inr`).
 
 ## References
 
@@ -81,9 +106,9 @@ variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
 
 /-! ### The Hamiltonian -/
 
-/-- The Hamiltonian of a pair coupling `J` on the unordered pairs of `V`:
-`H(φ) = -∑_{{x,y}, x ≠ y} J_{xy} φ_x φ_y`, the sum over the unordered pairs of distinct sites. The
-diagonal values `J s(x, x)` play no role. -/
+/-- The Hamiltonian of a pair coupling {lean}`J` on the unordered pairs of {lean}`V`:
+$`H(\varphi) = -\sum_{\{x,y\},\, x \ne y} J_{xy} \varphi_x \varphi_y`, the sum over the unordered
+pairs of distinct sites. The diagonal values $`J(s(x, x))` play no role. -/
 def hamiltonian (J : Sym2 V → ℝ) (φ : V → ℝ) : ℝ :=
   -∑ e with ¬ e.IsDiag, J e * (e.map φ).mul
 
@@ -93,7 +118,7 @@ theorem hamiltonian_def (J : Sym2 V → ℝ) (φ : V → ℝ) :
   rw [hamiltonian]
 
 /-- The Hamiltonian is minus one half of the sum over ordered pairs of distinct sites,
-`H(φ) = -½ ∑_{x ≠ y} J_{xy} φ_x φ_y`. -/
+$`H(\varphi) = -\frac{1}{2} \sum_{x \ne y} J_{xy} \varphi_x \varphi_y`. -/
 theorem hamiltonian_eq_sum_sum (J : Sym2 V → ℝ) (φ : V → ℝ) :
     hamiltonian J φ = -(∑ x, ∑ y, if x = y then 0 else J s(x, y) * (φ x * φ y)) / 2 := by
   have h := sum_sum_ite_eq_two_nsmul_sum_sym2 univ fun e : Sym2 V ↦ J e * (e.map φ).mul
@@ -125,7 +150,7 @@ theorem continuous_hamiltonian (J : Sym2 V → ℝ) : Continuous (hamiltonian J)
 theorem measurable_hamiltonian (J : Sym2 V → ℝ) : Measurable (hamiltonian J) :=
   (continuous_hamiltonian J).measurable
 
-/-- Relabelling the sites along a bijection `e : W ≃ V` does not change the Hamiltonian. -/
+/-- Relabelling the sites along a bijection $`e : W \simeq V` does not change the Hamiltonian. -/
 theorem hamiltonian_comp_equiv (e : W ≃ V) (J : Sym2 V → ℝ) (φ : V → ℝ) :
     hamiltonian (J ∘ Sym2.map e) (φ ∘ e) = hamiltonian J φ := by
   simp only [hamiltonian_eq_sum_sum, Function.comp_apply, Sym2.map_mk]
@@ -133,8 +158,8 @@ theorem hamiltonian_comp_equiv (e : W ≃ V) (J : Sym2 V → ℝ) (φ : V → �
   refine Fintype.sum_equiv e _ _ fun x ↦ Fintype.sum_equiv e _ _ fun y ↦ ?_
   simp [e.injective.eq_iff]
 
-/-- If the coupling vanishes between `V₁` and `V₂`, the Hamiltonian on `V₁ ⊕ V₂` is the sum of the
-Hamiltonians on `V₁` and on `V₂`. -/
+/-- If the coupling vanishes between {lean}`V₁` and {lean}`V₂`, the Hamiltonian on $`V_1 \oplus V_2`
+is the sum of the Hamiltonians on {lean}`V₁` and on {lean}`V₂`. -/
 theorem hamiltonian_eq_add_of_forall_inl_inr {V₁ V₂ : Type*} [Fintype V₁] [DecidableEq V₁]
     [Fintype V₂] [DecidableEq V₂] {J : Sym2 (V₁ ⊕ V₂) → ℝ} (hJ : ∀ x y, J s(.inl x, .inr y) = 0)
     (φ : V₁ ⊕ V₂ → ℝ) :
@@ -146,8 +171,9 @@ theorem hamiltonian_eq_add_of_forall_inl_inr {V₁ V₂ : Type*} [Fintype V₁] 
     Function.comp_apply, Sym2.map_mk]
   ring
 
-/-- The bound on the Hamiltonian behind stability: if every row sum `∑_{y ≠ x} |J_{xy}|` is at
-most `K`, then `-H(φ) ≤ (K / 2) ∑_x φ_x²`, from `2 |φ_x φ_y| ≤ φ_x² + φ_y²`. -/
+/-- The bound on the Hamiltonian behind stability: if every row sum $`\sum_{y \ne x} |J_{xy}|` is at
+most {lean}`K`, then $`-H(\varphi) \le (K / 2) \sum_x \varphi_x^2`, from
+$`2 |\varphi_x \varphi_y| \le \varphi_x^2 + \varphi_y^2`. -/
 theorem neg_hamiltonian_le {J : Sym2 V → ℝ} {K : ℝ}
     (hK : ∀ x, ∑ y ∈ univ.erase x, |J s(x, y)| ≤ K) (φ : V → ℝ) :
     -hamiltonian J φ ≤ K / 2 * ∑ x, φ x ^ 2 := by
@@ -190,8 +216,8 @@ theorem neg_hamiltonian_le {J : Sym2 V → ℝ} {K : ℝ}
 
 /-! ### The partition function -/
 
-/-- The partition function `Z_{V,J}(ρ) = ∫ exp (-H_{V,J}) dρ^{⊗V}`, with values in `[0, ∞]`. The
-triple `(V, J, ρ)` is stable when it is finite. -/
+/-- The partition function $`Z_{V,J}(\rho) = \int \exp(-H_{V,J}) \, d\rho^{\otimes V}`, with values
+in $`[0, \infty]`. The triple $`(V, J, \rho)` is stable when it is finite. -/
 def partitionFunction (J : Sym2 V → ℝ) (ρ : Measure ℝ) : ℝ≥0∞ :=
   ∫⁻ φ, ENNReal.ofReal (Real.exp (-hamiltonian J φ)) ∂Measure.pi fun _ : V ↦ ρ
 
@@ -204,7 +230,7 @@ theorem partitionFunction_def (J : Sym2 V → ℝ) (ρ : Measure ℝ) :
 variable {J : Sym2 V → ℝ} {ρ : Measure ℝ}
 
 /-- The partition function vanishes exactly when the product measure does, since the Boltzmann
-weight `exp (-H)` is positive. -/
+weight $`\exp (-H)` is positive. -/
 theorem partitionFunction_eq_zero_iff :
     partitionFunction J ρ = 0 ↔ Measure.pi (fun _ : V ↦ ρ) = 0 := by
   rw [partitionFunction_def, lintegral_eq_zero_iff (by fun_prop), ← Measure.measure_univ_eq_zero,
@@ -219,8 +245,8 @@ theorem partitionFunction_pos [SigmaFinite ρ] [NeZero ρ] : 0 < partitionFuncti
   obtain ⟨x, -, hx⟩ := prod_eq_zero_iff.mp (Measure.pi_univ (fun _ : V ↦ ρ) ▸ h')
   exact Measure.measure_univ_eq_zero.mp hx
 
-/-- The triple `(V, J, ρ)` is stable exactly when the Boltzmann weight `exp (-H)` is integrable
-for the product measure. -/
+/-- The triple $`(V, J, \rho)` is stable exactly when the Boltzmann weight $`\exp (-H)` is
+integrable for the product measure. -/
 theorem partitionFunction_ne_top_iff : partitionFunction J ρ ≠ ∞ ↔
     Integrable (fun φ ↦ Real.exp (-hamiltonian J φ)) (Measure.pi fun _ : V ↦ ρ) := by
   rw [← lt_top_iff_ne_top, partitionFunction_def, Integrable,
@@ -235,8 +261,10 @@ theorem toReal_partitionFunction :
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun _ ↦ (Real.exp_pos _).le) (by fun_prop),
     partitionFunction_def]
 
-/-- **Stability bound.** If every row sum `∑_{y ≠ x} |J_{xy}|` is at most `K` and `exp (K φ² / 2)`
-is `ρ`-integrable, then `Z_{V,J}(ρ) ≤ (∫ exp (K φ² / 2) dρ)^{|V|}`. -/
+/-- *Stability bound.* If every row sum $`\sum_{y \ne x} |J_{xy}|` is at most {lean}`K` and
+$`\exp(K(\varphi^2) / 2)` is {lean}`ρ`-integrable, then
+$`Z_{V,J}(\rho) \le \left(\int \exp(K \varphi^2 / 2) \, d\rho\right)^{|V|}`.
+-/
 theorem partitionFunction_le_ofReal [SigmaFinite ρ] {K : ℝ}
     (hK : ∀ x, ∑ y ∈ univ.erase x, |J s(x, y)| ≤ K)
     (hρ : Integrable (fun φ : ℝ ↦ Real.exp (K / 2 * φ ^ 2)) ρ) :
@@ -251,7 +279,7 @@ theorem partitionFunction_le_ofReal [SigmaFinite ρ] {K : ℝ}
   exact lintegral_mono fun φ ↦ ENNReal.ofReal_le_ofReal
     (Real.exp_le_exp.mpr (neg_hamiltonian_le hK φ))
 
-/-- **Stability.** For an admissible single-site measure every coupling has a finite partition
+/-- *Stability.* For an admissible single-site measure every coupling has a finite partition
 function. -/
 theorem IsAdmissible.partitionFunction_ne_top (hρ : IsAdmissible ρ) (J : Sym2 V → ℝ) :
     partitionFunction J ρ ≠ ∞ := by
@@ -272,13 +300,14 @@ theorem partitionFunction_of_subsingleton [Subsingleton V] [SigmaFinite ρ] (J :
     partitionFunction J ρ = ρ Set.univ ^ Fintype.card V := by
   simp [partitionFunction_def, Measure.pi_univ]
 
-/-- On no site, the partition function is `1`. -/
+/-- On no site, the partition function is $`1`. -/
 @[simp]
 theorem partitionFunction_of_isEmpty [IsEmpty V] (J : Sym2 V → ℝ) (ρ : Measure ℝ) :
     partitionFunction J ρ = 1 := by
   simp [partitionFunction_def]
 
-/-- Relabelling the sites along a bijection `e : W ≃ V` does not change the partition function. -/
+/-- Relabelling the sites along a bijection $`e : W \simeq V` does not change the partition
+function. -/
 theorem partitionFunction_comp_equiv (e : W ≃ V) (J : Sym2 V → ℝ) :
     partitionFunction (J ∘ Sym2.map e) ρ = partitionFunction J ρ := by
   have hmp : MeasurePreserving (· ∘ e) (Measure.pi fun _ : V ↦ ρ) (Measure.pi fun _ : W ↦ ρ) :=
@@ -288,9 +317,11 @@ theorem partitionFunction_comp_equiv (e : W ≃ V) (J : Sym2 V → ℝ) :
 
 /-! ### The Gibbs measure -/
 
-/-- The finite-volume Gibbs measure `μ_{V,J,ρ} = Z⁻¹ exp (-H_{V,J}) · ρ^{⊗V}` on `V → ℝ`: the
-exponential tilt of the product measure `ρ^{⊗V}` by `-H_{V,J}`. It is a probability measure for a
-stable triple and a nonzero σ-finite `ρ`, and the zero measure when `Z = ∞`. -/
+/-- The finite-volume Gibbs measure
+$`\mu_{V,J,\rho} = Z^{-1} \exp (-H_{V,J}) \cdot \rho^{\otimes V}` on $`V \to \mathbb{R}`: the
+exponential tilt of the product measure $`\rho^{\otimes V}` by $`-H_{V,J}`. It is a probability
+measure for a stable triple and a nonzero σ-finite {lean}`ρ`, and the zero measure when
+$`Z = \infty`. -/
 def gibbsMeasure (J : Sym2 V → ℝ) (ρ : Measure ℝ) : Measure (V → ℝ) :=
   (Measure.pi fun _ : V ↦ ρ).tilted fun φ ↦ -hamiltonian J φ
 
@@ -299,8 +330,8 @@ theorem gibbsMeasure_def (J : Sym2 V → ℝ) (ρ : Measure ℝ) :
     gibbsMeasure J ρ = (Measure.pi fun _ : V ↦ ρ).tilted fun φ ↦ -hamiltonian J φ := by
   rw [gibbsMeasure]
 
-/-- The Gibbs measure has density `exp (-H) / Z` with respect to the product measure. This holds
-for every triple: for `Z = ∞` both sides are the zero measure. -/
+/-- The Gibbs measure has density $`\exp (-H) / Z` with respect to the product measure. This holds
+for every triple: for $`Z = \infty` both sides are the zero measure. -/
 theorem gibbsMeasure_eq_withDensity (J : Sym2 V → ℝ) (ρ : Measure ℝ) :
     gibbsMeasure J ρ = (Measure.pi fun _ : V ↦ ρ).withDensity
       fun φ ↦ ENNReal.ofReal (Real.exp (-hamiltonian J φ)) / partitionFunction J ρ := by
@@ -325,7 +356,8 @@ theorem gibbsMeasure_apply (J : Sym2 V → ℝ) (ρ : Measure ℝ) {s : Set (V �
   simp_rw [div_eq_mul_inv]
   exact lintegral_mul_const _ (by fun_prop)
 
-/-- Expectations under the Gibbs measure: `⟨g⟩ = Z⁻¹ ∫ exp (-H) g dρ^{⊗V}`. -/
+/-- Expectations under the Gibbs measure:
+$`\langle g \rangle = Z^{-1} \int \exp(-H) \, g \, d\rho^{\otimes V}`. -/
 theorem integral_gibbsMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (J : Sym2 V → ℝ) (ρ : Measure ℝ) (g : (V → ℝ) → E) :
     ∫ φ, g φ ∂gibbsMeasure J ρ =
@@ -353,9 +385,11 @@ theorem IsAdmissible.isProbabilityMeasure_gibbsMeasure (hρ : IsAdmissible ρ) [
   have := hρ.isFiniteMeasure
   exact LatticeFieldTheory.isProbabilityMeasure_gibbsMeasure (hρ.partitionFunction_ne_top J)
 
-/-- **A diagonal term is a tilt of the single-site measure.** For an admissible `ρ` and real `a`,
-the Gibbs measure with single-site measure `ρ.tilted (φ ↦ a φ²)` is the tilt of `μ_{V,J,ρ}` by
-`φ ↦ a ∑_x φ_x²`; both are the tilt of `ρ^{⊗V}` by `-H_{V,J} + a ∑_x φ_x²`. -/
+/-- *A diagonal term is a tilt of the single-site measure.* For an admissible {lean}`ρ` and real
+{lean}`a`, the Gibbs measure with single-site measure the tilt of $`\rho` by
+$`\varphi \mapsto a \varphi^2` is the tilt of $`\mu_{V,J,\rho}` by
+$`\varphi \mapsto a \sum_x \varphi_x^2`; both are the tilt of $`\rho^{\otimes V}` by
+$`-H_{V,J} + a \sum_x \varphi_x^2`. -/
 theorem IsAdmissible.gibbsMeasure_tilted_mul_sq (hρ : IsAdmissible ρ) (J : Sym2 V → ℝ) (a : ℝ) :
     gibbsMeasure J (ρ.tilted fun φ ↦ a * φ ^ 2) =
       (gibbsMeasure J ρ).tilted fun φ ↦ a * ∑ x, φ x ^ 2 := by
@@ -390,8 +424,9 @@ theorem gibbsMeasure_of_isEmpty [IsEmpty V] (J : Sym2 V → ℝ) (ρ : Measure �
     gibbsMeasure J ρ = Measure.dirac isEmptyElim := by
   rw [gibbsMeasure_def, Measure.pi_of_empty, TauCeti.tilted_dirac]
 
-/-- **Relabelling.** For a bijection `e : W ≃ V`, the image of the Gibbs measure on `V` under
-`φ ↦ φ ∘ e` is the Gibbs measure on `W` of the coupling `J ∘ Sym2.map e`. -/
+/-- *Relabelling.* For a bijection $`e : W \simeq V`, the image of the Gibbs measure on {lean}`V`
+under $`\varphi \mapsto \varphi \circ e` is the Gibbs measure on {lean}`W` of the coupling
+{lean}`J ∘ Sym2.map e`. -/
 theorem gibbsMeasure_map_comp_equiv (e : W ≃ V) (J : Sym2 V → ℝ) :
     (gibbsMeasure J ρ).map (fun φ ↦ φ ∘ e) = gibbsMeasure (J ∘ Sym2.map e) ρ := by
   have hmp : MeasurePreserving (· ∘ e) (Measure.pi fun _ : V ↦ ρ) (Measure.pi fun _ : W ↦ ρ) :=
@@ -409,8 +444,8 @@ section Decoupling
 variable {V₁ V₂ : Type*} [Fintype V₁] [DecidableEq V₁] [Fintype V₂] [DecidableEq V₂]
   {J : Sym2 (V₁ ⊕ V₂) → ℝ}
 
-/-- The Hamiltonian of a coupling that vanishes between `V₁` and `V₂`, read on a pair of
-configurations on `V₁` and on `V₂`. -/
+/-- The Hamiltonian of a coupling that vanishes between {lean}`V₁` and {lean}`V₂`, read on a pair of
+configurations on {lean}`V₁` and on {lean}`V₂`. -/
 private theorem hamiltonian_sumPiEquivProdPi_symm (hJ : ∀ x y, J s(.inl x, .inr y) = 0)
     (p : (V₁ → ℝ) × (V₂ → ℝ)) :
     hamiltonian J ((MeasurableEquiv.sumPiEquivProdPi fun _ : V₁ ⊕ V₂ ↦ ℝ).symm p) =
@@ -418,8 +453,9 @@ private theorem hamiltonian_sumPiEquivProdPi_symm (hJ : ∀ x y, J s(.inl x, .in
   rw [hamiltonian_eq_add_of_forall_inl_inr hJ, MeasurableEquiv.coe_sumPiEquivProdPi_symm]
   simp [Function.comp_def]
 
-/-- **Decoupling of the partition function.** If the coupling vanishes between `V₁` and `V₂`, the
-partition function on `V₁ ⊕ V₂` is the product of the partition functions on `V₁` and on `V₂`. -/
+/-- *Decoupling of the partition function.* If the coupling vanishes between {lean}`V₁` and
+{lean}`V₂`, the partition function on $`V_1 \oplus V_2` is the product of the partition functions on
+{lean}`V₁` and on {lean}`V₂`. -/
 theorem partitionFunction_eq_mul_of_forall_inl_inr [SigmaFinite ρ]
     (hJ : ∀ x y, J s(.inl x, .inr y) = 0) :
     partitionFunction J ρ =
@@ -432,9 +468,9 @@ theorem partitionFunction_eq_mul_of_forall_inl_inr [SigmaFinite ρ]
   rw [hamiltonian_sumPiEquivProdPi_symm hJ, neg_add, Real.exp_add,
     ENNReal.ofReal_mul (Real.exp_pos _).le]
 
-/-- **Decoupling of the Gibbs measure.** If the coupling vanishes between `V₁` and `V₂`, the
-Gibbs measure on `V₁ ⊕ V₂`, read on `(V₁ → ℝ) × (V₂ → ℝ)`, is the product of the Gibbs measures on
-`V₁` and on `V₂`. -/
+/-- *Decoupling of the Gibbs measure.* If the coupling vanishes between {lean}`V₁` and {lean}`V₂`,
+the Gibbs measure on $`V_1 \oplus V_2`, read on $`(V_1 \to \mathbb{R}) \times (V_2 \to \mathbb{R})`,
+is the product of the Gibbs measures on {lean}`V₁` and on {lean}`V₂`. -/
 theorem gibbsMeasure_map_sumPiEquivProdPi [SigmaFinite ρ] [NeZero ρ]
     (hJ : ∀ x y, J s(.inl x, .inr y) = 0) :
     (gibbsMeasure J ρ).map (MeasurableEquiv.sumPiEquivProdPi fun _ : V₁ ⊕ V₂ ↦ ℝ) =

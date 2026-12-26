@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.Transform.Maximal.Extrapolation
 import TauCeti.Probability.Martingale.Transform.Normalization
 
+set_option doc.verso true
+
 /-!
 # Maximal extrapolation from a weak Hardy bound
 
@@ -40,9 +42,9 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {ℱ : Filtration ℤ m} [SigmaFiniteFiltration μ ℱ]
   {z : Ω → E →L[ℝ] Y} {v : ℤ → Ω → E →L[ℝ] Y}
 
-/-- A weak `H^q → L^{q,∞}` bound on all finite tests gives the strong maximal
-`Hᵖ → Lᵖ` bound `113 p (1 + p / q) K`, for every `1 ≤ p < ∞`. This includes the
-strong `H¹ → L¹` endpoint. Only predictability of the evaluations of the original coefficients
+/-- A weak $`H^q \to L^{q,\infty}` bound on all finite tests gives the strong maximal
+$`H^p \to L^p` bound $`113 p (1 + p / q) K`, for every $`1 \le p < \infty`. This includes the
+strong $`H^1 \to L^1` endpoint. Only predictability of the evaluations of the original coefficients
 is assumed: the weak bound supplies the effective coefficient bounds by normalization. -/
 theorem MartingaleOnCover.eLpNorm_iSup_eNorm_martingaleTransform_le_of_weak_hardy
     {q p : ℝ≥0∞} (hq : 1 ≤ q) (hq_top : q ≠ ∞) (hp : 1 ≤ p) (hp_top : p ≠ ∞)

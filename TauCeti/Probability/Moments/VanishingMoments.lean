@@ -11,38 +11,43 @@ public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing moments force a function to be zero
 
-Under an exponential-moment hypothesis, a function on `ℝ` all of whose polynomial moments vanish is
-a.e. zero. This is the step behind completeness of polynomials in weighted `L²` spaces
-(`TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness`).
-`TauCeti.Probability.Moments.Determinacy` pins down a *measure* from its moments; this file
-transfers that to *functions*.
+Under an exponential-moment hypothesis, a function on $`\mathbb{R}` all of whose polynomial moments
+vanish is a.e. zero. This is the step behind completeness of polynomials in weighted $`L^2` spaces
+({module -checked}`TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness`).
+{module}`TauCeti.Probability.Moments.Determinacy` pins down a _measure_ from its moments; this file
+transfers that to _functions_.
 
 Both forms assume exponential control at a single positive rate; they differ in what carries it.
 
-* `TauCeti.ae_eq_zero_of_forall_moment_eq_zero` (function level) assumes the *product*
-  `e^{a|x|} · g` is integrable for some `a > 0`, and concludes for a real `g`.
-* `TauCeti.ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp` (measure level) assumes
-  it of the *weight* alone -- `e^{a|x|} ∈ L¹(ν)` for some `a > 0` -- and of `g` only that it lies
-  in `L²(ν)`, for scalars in any `RCLike` field.  Cauchy-Schwarz bridges the two.  The variant
-  `ae_eq_zero_of_forall_moment_eq_zero_of_finite_expMoments`, taking the stronger *all-rates*
-  hypothesis its name implies, is provided as a public wrapper.
+* {forward}`TauCeti.ae_eq_zero_of_forall_moment_eq_zero` (function level) assumes the _product_
+  $`e^{a|x|} \cdot g` is integrable for some $`a > 0`, and concludes for a real $`g`.
+* {forward}`TauCeti.ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp` (measure level)
+  assumes it of the _weight_ alone -- $`e^{a|x|} \in L^1(\nu)` for some $`a > 0` -- and of $`g` only
+  that it lies in $`L^2(\nu)`, for scalars in any {name}`RCLike` field. Cauchy-Schwarz bridges the
+  two. The variant
+  {forward (full := TauCeti.ae_eq_zero_of_forall_moment_eq_zero_of_finite_expMoments)}`ae_eq_zero_of_forall_moment_eq_zero_of_finite_expMoments`,
+  taking the stronger _all-rates_ hypothesis its name implies, is provided as a public wrapper.
 
-The measure-level form is the usable one: `hexp` becomes a statement about the weight alone
-(Gaussian decay, or automatic for a *finite* compactly supported measure), independent of `g`.
-Compact support alone does not suffice: on a compactly supported measure of infinite mass even the
-constant `1` fails to be integrable.  In the measure-level form finiteness of `ν` is not a separate
-hypothesis: there `hexp` integrates the weight `e^{a|x|} ≥ 1` itself, which dominates the constant
-`1`.  The function-level form carries no such implication -- its `hexp` integrates the *product*
-`e^{a|x|} · g`, which `g = 0` satisfies over any measure, finite or infinite.
+The measure-level form is the usable one: the exponential hypothesis becomes a statement about the
+weight alone (Gaussian decay, or automatic for a _finite_ compactly supported measure), independent
+of $`g`. Compact support alone does not suffice: on a compactly supported measure of infinite mass
+even the constant $`1` fails to be integrable. In the measure-level form finiteness of $`\nu` is not
+a separate hypothesis: there the exponential hypothesis integrates the weight $`e^{a|x|} \ge 1`
+itself, which dominates the constant $`1`. The function-level form carries no such implication --
+its the exponential hypothesis integrates the _product_ $`e^{a|x|} \cdot g`, which $`g = 0`
+satisfies over any measure, finite or infinite.
 
-The same exponential-moment hypothesis also makes every polynomial moment finite, so the result
-that records this -- `TauCeti.integrable_pow_of_exp_moment`, a symmetric-moment adaptation of
-`ProbabilityTheory.integrable_pow_of_integrable_exp_mul` -- lives here with it rather than with
-any one consumer.
+The same exponential-moment hypothesis also makes every polynomial moment finite, so the result that
+records this -- {forward}`TauCeti.integrable_pow_of_exp_moment`, a symmetric-moment adaptation of
+{name}`ProbabilityTheory.integrable_pow_of_integrable_exp_mul` -- lives here with it rather than
+with any one consumer.
 -/
 
 public section
@@ -57,17 +62,17 @@ variable {ν : Measure ℝ}
 
 /-! ## Exponential moments control polynomial moments -/
 
-/-- **One finite exponential moment makes every polynomial moment finite.**
+/-- *One finite exponential moment makes every polynomial moment finite.*
 
-The two-sided moment hypothesis of `ProbabilityTheory.integrable_pow_of_integrable_exp_mul` is
-what a *single* symmetric moment `e^{a|x|} ∈ L¹(ν)` supplies: `±x ≤ |x|` makes `e^{a|x|}`
-dominate both `e^{ax}` and `e^{-ax}`.
+The two-sided moment hypothesis of {name}`ProbabilityTheory.integrable_pow_of_integrable_exp_mul` is
+what a _single_ symmetric moment $`e^{a|x|} \in L^1(\nu)` supplies: $`\pm x \le |x|` makes
+$`e^{a|x|}` dominate both $`e^{ax}` and $`e^{-ax}`.
 
 This is the bridge to the family-agnostic polynomial interface of
-`TauCeti.MeasureTheory.Function.PolynomialMemLp`, whose hypothesis is exactly "every polynomial
-moment is finite"; the `MemLp` statements of
-`TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness` are that interface applied through
-this. -/
+{module}`TauCeti.MeasureTheory.Function.PolynomialMemLp`, whose hypothesis is exactly "every
+polynomial moment is finite"; the {name (full := MeasureTheory.MemLp)}`MemLp` statements of
+{module -checked}`TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness` are that interface
+applied through this. -/
 theorem integrable_pow_of_exp_moment
     (hexp : ∃ a : ℝ, 0 < a ∧ Integrable (fun x : ℝ => Real.exp (a * |x|)) ν) (k : ℕ) :
     Integrable (fun x : ℝ => x ^ k) ν := by
@@ -89,9 +94,9 @@ section Densities
 
 variable {a : ℝ} {g f : ℝ → ℝ}
 
-/-- Shared step for the positive and negative parts. If the truncation `f⁺` is pointwise dominated
-by `|g|` and `e^{a|x|}·g` is integrable, every polynomial moment of the density `ofReal ∘ f` is
-integrable. Applied below to `f = g` and `f = -g`. -/
+/-- Shared step for the positive and negative parts. If the truncation $`f^+` is pointwise dominated
+by $`|g|` and $`e^{a|x|}\cdot g` is integrable, every polynomial moment of the density
+{lean}`ofReal ∘ f` is integrable. Applied below to $`f = g` and $`f = -g`. -/
 private theorem integrable_toReal_ofReal_smul_pow (ha : 0 < a)
     (hexp : Integrable (fun x : ℝ => Real.exp (a * |x|) * g x) ν)
     (hfm : AEMeasurable (fun x : ℝ => ENNReal.ofReal (f x)) ν)
@@ -114,7 +119,8 @@ private theorem integrable_toReal_ofReal_smul_pow (ha : 0 < a)
     nlinarith [hle x, hdom x, abs_nonneg (g x),
       abs_nonneg (max (f x) 0), pow_nonneg (abs_nonneg x) n, hE.le, hc.le]
 
-/-- Shared step: the density measure `(ofReal ∘ f) · ν` inherits the finite exponential moment. -/
+/-- Shared step: the density measure $`(\operatorname{ofReal} \circ f) \cdot \nu` inherits the
+finite exponential moment. -/
 private theorem integrable_exp_withDensity_ofReal
     (hexp : Integrable (fun x : ℝ => Real.exp (a * |x|) * g x) ν)
     (hfm : AEMeasurable (fun x : ℝ => ENNReal.ofReal (f x)) ν)
@@ -130,8 +136,8 @@ private theorem integrable_exp_withDensity_ofReal
       abs_of_pos hE]
     nlinarith [hle x, abs_nonneg (g x), hE.le]
 
-/-- An exponentially-weighted product bounds the function itself: since `e^{a|x|} ≥ 1` for
-`a ≥ 0`, integrability of `e^{a|x|} · g` already gives integrability of `g`. -/
+/-- An exponentially-weighted product bounds the function itself: since $`e^{a|x|} \ge 1` for
+$`a \ge 0`, integrability of $`e^{a|x|} \cdot g` already gives integrability of {lean}`g`. -/
 private theorem integrable_of_integrable_exp_mul_abs_mul (ha : 0 ≤ a)
     (hexp : Integrable (fun x : ℝ => Real.exp (a * |x|) * g x) ν) : Integrable g ν := by
   have hgm : AEStronglyMeasurable g ν := by
@@ -147,8 +153,8 @@ private theorem integrable_of_integrable_exp_mul_abs_mul (ha : 0 ≤ a)
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _)]
   nlinarith [abs_nonneg (g x)]
 
-/-- If `∫ xⁿ g` vanishes then the two truncations `g⁺` and `g⁻`, taken as densities against `ν`,
-have the same `n`-th moment: their difference is `g` pointwise. -/
+/-- If $`\int x^n g` vanishes then the two truncations $`g^+` and $`g^-`, taken as densities against
+{lean}`ν`, have the same {lean}`n`-th moment: their difference is {lean}`g` pointwise. -/
 private theorem integral_pow_withDensity_ofReal_eq {n : ℕ}
     (hmeasp : AEMeasurable (fun x : ℝ => ENNReal.ofReal (g x)) ν)
     (hmeasn : AEMeasurable (fun x : ℝ => ENNReal.ofReal (-g x)) ν)
@@ -175,9 +181,9 @@ private theorem integral_pow_withDensity_ofReal_eq {n : ℕ}
 
 end Densities
 
-/-- The positive and negative parts of `g`, as densities against `ν`, define the same measure once
-all the moments of `g` vanish: both are finite measures with an exponential moment, so determinacy
-identifies them. -/
+/-- The positive and negative parts of {lean}`g`, as densities against {lean}`ν`, define the same
+measure once all the moments of {lean}`g` vanish: both are finite measures with an exponential
+moment, so determinacy identifies them. -/
 private theorem withDensity_ofReal_eq_withDensity_ofReal_neg {g : ℝ → ℝ} {a : ℝ} (ha : 0 < a)
     (hexpa : Integrable (fun x : ℝ => Real.exp (a * |x|) * g x) ν)
     (hmom : ∀ n : ℕ, ∫ x : ℝ, x ^ n * g x ∂ν = 0) :
@@ -209,26 +215,28 @@ private theorem withDensity_ofReal_eq_withDensity_ofReal_neg {g : ℝ → ℝ} {
       (integrable_toReal_ofReal_smul_pow ha hexpa hmeasp hlep n)
       (integrable_toReal_ofReal_smul_pow ha hexpa hmeasn hlen n) (hmom n)
 
-/-- **Vanishing moments, function level.** A real function on `ℝ` whose exponentially-weighted
-product `e^{a|x|} · g` is integrable for some `a > 0`, and all of whose polynomial moments `∫ xⁿ g`
-vanish, is a.e. zero.
+/-- *Vanishing moments, function level.* A real function on $`\mathbb{R}` whose
+exponentially-weighted product $`e^{a|x|} \cdot g` is integrable for some $`a > 0`, and all of whose
+polynomial moments $`\int x^n g` vanish, is a.e. zero.
 
 This is the internal transfer step, not the form the completeness step consumes — that is the
-measure-level `ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp` below, which wraps this
-one. `Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp` in
-`TauCeti.Probability.Moments.Determinacy` pins down a *measure* from its moments, and this transfers
-that to a *function* by applying it to the positive and negative parts of `g` as densities
-against `ν`.
+measure-level {forward}`ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp` below, which
+wraps this one. {name}`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp` in
+{module}`TauCeti.Probability.Moments.Determinacy` pins down a _measure_ from its moments, and this
+transfers that to a _function_ by applying it to the positive and negative parts of {lean}`g` as
+densities against {lean}`ν`.
 
-The exponential hypothesis is the existential `∃ a > 0`, matching the engine's convention; a caller
-holding a bound at every rate supplies it at any single one.
+The exponential hypothesis is the existential $`\exists a > 0`, matching the engine's convention; a
+caller holding a bound at every rate supplies it at any single one.
 
-The reference measure is arbitrary, not just `volume`, and carries no σ-finiteness hypothesis: the
-argument splits `g` into `g⁺`/`g⁻` as densities, and integrability of `g` already bounds the
-positive density's lintegral, which is what lets equality of the two `withDensity` measures be read
-back as equality of the densities. That generality is what lets weighted orthogonal families against
-a measure other than Lebesgue (Hermite against a Gaussian, Chebyshev against `(1-x²)^{-1/2}` on
-`[-1,1]`) reach the completeness step, through the measure-level form below. -/
+The reference measure is arbitrary, not just
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, and carries no σ-finiteness hypothesis:
+the argument splits {lean}`g` into $`g^+`/$`g^-` as densities, and integrability of {lean}`g`
+already bounds the positive density's lintegral, which is what lets equality of the two
+{name (full := MeasureTheory.Measure.withDensity)}`withDensity` measures be read back as equality of
+the densities. That generality is what lets weighted orthogonal families against a measure other
+than Lebesgue (Hermite against a Gaussian, Chebyshev against $`(1-x^2)^{-1/2}` on $`[-1,1]`) reach
+the completeness step, through the measure-level form below. -/
 theorem ae_eq_zero_of_forall_moment_eq_zero (g : ℝ → ℝ)
     (hexp : ∃ a : ℝ, 0 < a ∧ Integrable (fun x : ℝ => Real.exp (a * |x|) * g x) ν)
     (hmom : ∀ n : ℕ, ∫ x : ℝ, x ^ n * g x ∂ν = 0) :
@@ -246,9 +254,9 @@ theorem ae_eq_zero_of_forall_moment_eq_zero (g : ℝ → ℝ)
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- Every monomial, cast into `𝕜`, is square-integrable against a measure carrying an integrable
-weight `e^{b|x|}` at a positive rate: that weight dominates `e^{±bx}`, which makes every polynomial
-moment finite. -/
+/-- Every monomial, cast into {lean}`𝕜`, is square-integrable against a measure carrying an
+integrable weight $`e^{b|x|}` at a positive rate: that weight dominates $`e^{\pm bx}`, which makes
+every polynomial moment finite. -/
 private theorem memLp_two_algebraMap_pow_of_integrable_exp_mul_abs {b : ℝ} (hb : 0 < b)
     (hexp : Integrable (fun x : ℝ => Real.exp (b * |x|)) ν) (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜 x) ^ n) 2 ν := by
@@ -256,8 +264,9 @@ private theorem memLp_two_algebraMap_pow_of_integrable_exp_mul_abs {b : ℝ} (hb
     (memLp_pow_of_forall_integrable_pow (fun x _ _ => norm_pow x _) ENNReal.ofNat_ne_top
       (integrable_pow_of_exp_moment ⟨b, hb, hexp⟩) n).ofReal (K := 𝕜)
 
-/-- A real-linear functional passes through a vanishing monomial moment.  The monomial `xⁿ` is
-real, so `L` commutes with multiplication by it, and `∫ xⁿ · L(g)` is `L` applied to the moment. -/
+/-- A real-linear functional passes through a vanishing monomial moment. The monomial $`x^n` is
+real, so {lean}`L` commutes with multiplication by it, and $`\int x^n \cdot L(g)` is {lean}`L`
+applied to the moment. -/
 private theorem integral_pow_mul_clm_eq_zero (L : 𝕜 →L[ℝ] ℝ) {g : ℝ → 𝕜} {n : ℕ}
     (hint : Integrable (fun x : ℝ => (algebraMap ℝ 𝕜 x) ^ n * g x) ν)
     (hmom : ∫ x, (algebraMap ℝ 𝕜 x) ^ n * g x ∂ν = 0) :
@@ -269,19 +278,21 @@ private theorem integral_pow_mul_clm_eq_zero (L : 𝕜 →L[ℝ] ℝ) {g : ℝ �
       L.map_smul, smul_eq_mul]
   rw [hfun, L.integral_comp_comm hint, hmom, map_zero]
 
-/-- **Vanishing moments, measure level.** A measure `ν` on `ℝ` carrying one finite exponential
-moment is moment-determinate, so a `g ∈ L²(ν)` orthogonal to every monomial is a.e. `0`.
+/-- *Vanishing moments, measure level.* A measure {lean}`ν` on $`\mathbb{R}` carrying one finite
+exponential moment is moment-determinate, so a $`g \in L^2(\nu)` orthogonal to every monomial is
+a.e. $`0`.
 
 The rate is existential, matching the convention of the engine this wraps and of the function-level
-form above; a caller holding a bound at every rate supplies it at any single one.  Requiring it at
-*every* rate would exclude exponentially-tailed weights such as `e^{-|x|}`, for which
-`∫ e^{a|x|} dν` is finite only for `a < 1`, even though they are moment-determinate all the same.
-The `_of_exists_integrable_exp` suffix names the hypothesis exactly — *existence* of one positive
-rate with `e^{a|x|}` integrable — and matches the adjacent determinacy API
-(`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp`).  The variant
-`_of_finite_expMoments`, with the matching *all-rates* hypothesis, wraps this one immediately below.
+form above; a caller holding a bound at every rate supplies it at any single one. Requiring it at
+_every_ rate would exclude exponentially-tailed weights such as $`e^{-|x|}`, for which
+$`\int e^{a|x|} \, d\nu` is finite only for $`a < 1`, even though they are moment-determinate all
+the same. The {lit}`_of_exists_integrable_exp` suffix names the hypothesis exactly — _existence_
+of one positive rate with $`e^{a|x|}` integrable — and matches the adjacent determinacy API
+({name}`Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp`). The variant
+{forward}`ae_eq_zero_of_forall_moment_eq_zero_of_finite_expMoments`, with the matching _all-rates_
+hypothesis, wraps this one immediately below.
 
-Finiteness of `ν` is not a separate hypothesis: `e^{a|x|} ≥ 1`. -/
+Finiteness of {lean}`ν` is not a separate hypothesis: $`e^{a|x|} \ge 1`. -/
 theorem ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp
     (hexp : ∃ a : ℝ, 0 < a ∧ Integrable (fun x : ℝ => Real.exp (a * |x|)) ν)
     {g : ℝ → 𝕜} (hg : MemLp g 2 ν) (hmom : ∀ n : ℕ, ∫ x, (algebraMap ℝ 𝕜 x) ^ n * g x ∂ν = 0) :
@@ -325,11 +336,12 @@ theorem ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp
   simp only [Pi.zero_apply] at hx1 hx2 ⊢
   exact RCLike.ext (by simp [hx1]) (by simp [hx2])
 
-/-- **Vanishing moments, measure level, all-rates form.**  The name `_of_finite_expMoments` is
-accurate here: the hypothesis is that *every* exponential moment is finite -- `e^{a|x|}` is
-integrable at every rate `a ≥ 0`.  This hypothesis is strictly stronger than that of the primary
-`_of_exists_integrable_exp`, and the result follows from it immediately by using the moment at any
-single positive rate. -/
+/-- *Vanishing moments, measure level, all-rates form.*  The name suffix
+{lit}`_of_finite_expMoments` is accurate here: the hypothesis is that _every_ exponential moment
+is finite -- $`e^{a|x|}` is integrable at every rate $`a \ge 0`.  This hypothesis is strictly
+stronger than that of the primary
+{name}`ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp`, and the result follows from
+it immediately by using the moment at any single positive rate. -/
 theorem ae_eq_zero_of_forall_moment_eq_zero_of_finite_expMoments
     (hexp : ∀ a : ℝ, 0 ≤ a → Integrable (fun x : ℝ => Real.exp (a * |x|)) ν)
     {g : ℝ → 𝕜} (hg : MemLp g 2 ν) (hmom : ∀ n : ℕ, ∫ x, (algebraMap ℝ 𝕜 x) ^ n * g x ∂ν = 0) :

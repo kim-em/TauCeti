@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Probability.Martingale.Transform.OperatorField.LpExtension
 import TauCeti.Probability.Martingale.Convergence.Generated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of transforms with scalar-linear coefficients
 
-Let `ℱ` be a filtration indexed by `ℤ` that generates the σ-algebra of `Ω`, with σ-finite
-levels, and let `1 < p < ∞`. A bound on the martingale transform on finite tests extends it to a
-unique real-linear operator `T` on `Lᵖ`
-(`TauCeti.exists_Lp_extension_martingaleTransform_of_iSup_eq`). Here
-`E` and `Y` are also vector spaces over a second normed field `𝕜`, typically `ℂ`, and the
-coefficients `z` and `v j` are `𝕜`-linear. The transform of `c • g` is then `c` times the transform
-of `g`, so `T (c • u) = c • T u` on the terminal values of finite tests, and by density and
-continuity on all of `Lᵖ`. In other words, `T` is `𝕜`-linear.
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{Z}` that generates the σ-algebra of
+$`\Omega`, with σ-finite levels, and let $`1 < p < \infty`. A bound on the martingale transform on
+finite tests extends it to a unique real-linear operator $`T` on $`L^p`
+({name}`TauCeti.exists_Lp_extension_martingaleTransform_of_iSup_eq`). Here $`E` and $`Y` are also
+vector spaces over a second normed field $`\mathbb{k}`, typically $`\mathbb{C}`, and the
+coefficients $`z` and $`v(j)` are $`\mathbb{k}`-linear. The transform of $`c \cdot g` is then $`c`
+times the transform of $`g`, so $`T (c \cdot u) = c \cdot T u` on the terminal values of finite
+tests, and by density and continuity on all of $`L^p`. In other words, $`T` is $`\mathbb{k}`-linear.
 
-* `TauCeti.map_smul_of_ae_eq_martingaleTransform`: a continuous real-linear operator on `Lᵖ` that
-  agrees with the transform on finite tests commutes with multiplication by every `c : 𝕜`.
-* `TauCeti.exists_Lp_extension_martingaleTransform_restrictScalars`: for `𝕜`-linear coefficients
-  the extension of `TauCeti.exists_Lp_extension_martingaleTransform_of_iSup_eq` is a `𝕜`-linear
-  operator of norm at most `K`, and every continuous real-linear operator that agrees with the
-  transform on finite tests is this operator with its scalars restricted to `ℝ`.
+* {forward}`TauCeti.map_smul_of_ae_eq_martingaleTransform`: a continuous real-linear operator on
+  $`L^p` that agrees with the transform on finite tests commutes with multiplication by every
+  $`c : \mathbb{k}`.
+* {forward}`TauCeti.exists_Lp_extension_martingaleTransform_restrictScalars`: for
+  $`\mathbb{k}`-linear coefficients the extension of
+  {name}`TauCeti.exists_Lp_extension_martingaleTransform_of_iSup_eq` is a $`\mathbb{k}`-linear
+  operator of norm at most $`K`, and every continuous real-linear operator that agrees with the
+  transform on finite tests is this operator with its scalars restricted to $`\mathbb{R}`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5.a, pp. 223–226 (the extension of martingale transforms from finite
   martingales).
 -/
@@ -45,12 +50,12 @@ variable {Ω E Y 𝕜 : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] {ℱ : Filtration ℤ m} {p : ℝ≥0∞}
 
-/-- **Scalar linearity of the extension.** Let the measure be σ-finite on every level of a
-filtration `ℱ` indexed by `ℤ` that generates the σ-algebra of `Ω`, let `1 < p < ∞`, and let
-`z`, `v` be `𝕜`-linear coefficient fields. If a continuous real-linear operator `T` on `Lᵖ`
-agrees with the martingale transform on every finite test `g` on a window `[a, b]` (a martingale
-on a cover, constant up to time `a` and from time `b` on), then `T (c • u) = c • T u` for every
-`c : 𝕜` and `u ∈ Lᵖ`. -/
+/-- *Scalar linearity of the extension.* Let the measure be σ-finite on every level of a filtration
+{lean}`ℱ` indexed by $`\mathbb{Z}` that generates the σ-algebra of {lean}`Ω`, let $`1 < p < \infty`,
+and let {lean}`z`, {lean}`v` be {lean}`𝕜`-linear coefficient fields. If a continuous real-linear
+operator {lean}`T` on $`L^p` agrees with the martingale transform on every finite test $`g` on a
+window $`[a, b]` (a martingale on a cover, constant up to time $`a` and from time $`b` on), then
+{lean}`T (c • u) = c • T u` for every $`c : \mathbb{k}` and $`u \in L^p`. -/
 theorem map_smul_of_ae_eq_martingaleTransform [NormedField 𝕜] [NormedSpace 𝕜 E]
     [NormedSpace 𝕜 Y] [SMulCommClass ℝ 𝕜 E] {z : Ω → E →L[𝕜] Y} {v : ℤ → Ω → E →L[𝕜] Y}
     [SigmaFiniteFiltration μ ℱ] [Fact (1 ≤ p)] (hgen : ⨆ j, ℱ j = m) (hp : 1 < p) (hp_top : p ≠ ∞)
@@ -73,21 +78,22 @@ theorem map_smul_of_ae_eq_martingaleTransform [NormedField 𝕜] [NormedSpace �
   filter_upwards [hcw, Lp.coeFn_smul c (T w), hT hab hg hga hgb w hw] with ω h₁ h₂ h₃
   simp only [Function.comp_apply, h₁, h₂, Pi.smul_apply, h₃]
 
-/-- **Extension of a transform with scalar-linear coefficients to `Lᵖ`.** Let the measure be
-σ-finite on every level of a filtration `ℱ` indexed by `ℤ` that generates the σ-algebra of `Ω`,
-let `1 < p < ∞`, and let `z`, `v` be `𝕜`-linear coefficient fields whose martingale transform
-satisfies `‖T g‖_p ≤ K ‖g b‖_p` on every finite test `g` on a window `[a, b]`. Then there is a
-continuous `𝕜`-linear operator `T` on `Lᵖ` such that
+/-- *Extension of a transform with scalar-linear coefficients to $`L^p`.* Let the measure be
+σ-finite on every level of a filtration {lean}`ℱ` indexed by $`\mathbb{Z}` that generates the
+σ-algebra of {lean}`Ω`, let $`1 < p < \infty`, and let {lean}`z`, {lean}`v` be {lean}`𝕜`-linear
+coefficient fields whose martingale transform satisfies $`\|T g\|_p \le K \|g b\|_p` on every finite
+test $`g` on a window $`[a, b]`. Then there is a continuous {lean}`𝕜`-linear operator $`T` on $`L^p`
+such that
 
-* `T` agrees with the martingale transform on every finite test, even one that is only almost
+* $`T` agrees with the martingale transform on every finite test, even one that is only almost
   everywhere constant outside its window;
 * every continuous real-linear operator that agrees with the martingale transform on finite tests
-  is `T` with its scalars restricted to `ℝ`;
-* `‖T‖ ≤ K`;
-* for every `u ∈ Lᵖ`, every family `f` of relative conditional expectations of `u` with respect to
-  the levels `ℱ j`, and every almost everywhere limit `c` of `f j` as `j → -∞`, the truncations
-  `z c + ∑_{a < j ≤ b} v j (f j - f (j - 1))` converge to `T u` in `Lᵖ` as `a → -∞` and `b → ∞`
-  independently. -/
+  is $`T` with its scalars restricted to $`\mathbb{R}`;
+* $`\|T\| \le K`;
+* for every $`u \in L^p`, every family $`f` of relative conditional expectations of $`u` with
+  respect to the levels $`\mathcal{F} j`, and every almost everywhere limit $`c` of $`f(j)` as
+  $`j \to -\infty`, the truncations $`z c + \sum_{a < j \le b} v j (f j - f (j - 1))` converge to
+  $`T u` in $`L^p` as $`a \to -\infty` and $`b \to \infty` independently. -/
 theorem exists_Lp_extension_martingaleTransform_restrictScalars [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 E] [NormedSpace 𝕜 Y] [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 E] [IsScalarTower ℝ 𝕜 Y]
     {z : Ω → E →L[𝕜] Y} {v : ℤ → Ω → E →L[𝕜] Y} [SigmaFiniteFiltration μ ℱ] [CompleteSpace Y]

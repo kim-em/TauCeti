@@ -9,11 +9,13 @@ public import TauCeti.Probability.McDiarmid.Independent
 
 import TauCeti.Analysis.RCLike.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded differences for complex-valued functions
 
 Applying
-`ProbabilityTheory.iIndepFun.measureReal_abs_sub_integral_ge_le_of_bounded_differences`
+{name}`ProbabilityTheory.iIndepFun.measureReal_abs_sub_integral_ge_le_of_bounded_differences`
 to the real and imaginary parts gives a tail bound for the norm of a centered complex statistic.
 -/
 
@@ -24,10 +26,10 @@ open scoped NNReal
 
 namespace ProbabilityTheory.iIndepFun
 
-/-- McDiarmid's inequality for the norm of a centered statistic of independent coordinates.
-If changing coordinate `i` moves the statistic by at most `c i`, the tail at `t ≥ 0` is at most
-`4 exp (-t² / (2 ∑ i, (c i)²))`. When all coordinate bounds vanish, the displayed bound is
-the trivial bound `4`. -/
+/-- McDiarmid's inequality for the norm of a centered statistic of independent coordinates. If
+changing coordinate $`i` moves the statistic by at most $`c(i)`, the tail at $`t \ge 0` is at most
+$`4 \exp\left(-t^2 / \left(2 \sum_i c(i)^2\right)\right)`. When all coordinate bounds vanish, the
+displayed bound is the trivial bound $`4`. -/
 theorem measureReal_norm_sub_integral_ge_le_of_bounded_differences
     {Ω ι 𝕜 : Type*} [MeasurableSpace Ω] [Fintype ι] [RCLike 𝕜]
     [MeasurableSpace 𝕜] [BorelSpace 𝕜] {β : ι → Type*} [∀ i, MeasurableSpace (β i)]

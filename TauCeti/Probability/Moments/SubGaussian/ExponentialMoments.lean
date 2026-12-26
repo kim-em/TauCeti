@@ -16,19 +16,25 @@ import TauCeti.Probability.Distributions.Gaussian.QuadraticForm.Basic
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.Moments.SubExponential
 import TauCeti.Probability.Moments.SubGaussian.Vector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared and directional exponential moments of sub-Gaussian variables
 
 We develop squared-variable exponential moment bounds for
-`ProbabilityTheory.HasSubgaussianMGF` (`integrable_exp_mul_sq`, `integral_exp_mul_sq_le`,
-`mgf_sq_sub_integral_le`), the fourth-moment bound `E X⁴ ≤ 32 √2 c²` they imply
-(`integral_pow_four_le`), complex directional sub-Gaussianity, and
-Gaussianization and decoupled bilinear MGF bounds for jointly sub-Gaussian vectors
-(`TauCeti.integral_exp_half_mul_sum_mulVec_sq_le`,
-`TauCeti.mgf_dotProduct_mulVec_prod_le`; Vershynin 2018, §2.5–2.7, §6.2; Rudelson–Vershynin 2013).
-The exponential moment bounds for dot products of independent real and complex coordinates are in
-`TauCeti.Probability.Moments.SubGaussian.LinearForms`.
+{name}`ProbabilityTheory.HasSubgaussianMGF`
+({forward (full := ProbabilityTheory.HasSubgaussianMGF.integrable_exp_mul_sq)}`integrable_exp_mul_sq`,
+{forward (full := ProbabilityTheory.HasSubgaussianMGF.integral_exp_mul_sq_le)}`integral_exp_mul_sq_le`,
+{forward (full := ProbabilityTheory.HasSubgaussianMGF.mgf_sq_sub_integral_le)}`mgf_sq_sub_integral_le`),
+the fourth-moment bound $`E X^4 \le 32 \sqrt{2} c^2` they imply
+({forward (full := ProbabilityTheory.HasSubgaussianMGF.integral_pow_four_le)}`integral_pow_four_le`),
+complex directional sub-Gaussianity, and Gaussianization and decoupled bilinear MGF bounds for
+jointly sub-Gaussian vectors ({forward}`TauCeti.integral_exp_half_mul_sum_mulVec_sq_le`,
+{forward}`TauCeti.mgf_dotProduct_mulVec_prod_le`; Vershynin 2018, §2.5–2.7, §6.2; Rudelson–Vershynin
+2013). The exponential moment bounds for dot products of independent real and complex coordinates
+are in {module -checked}`TauCeti.Probability.Moments.SubGaussian.LinearForms`.
 -/
 
 public section
@@ -85,7 +91,8 @@ private theorem lintegral_ofReal_exp_mul_sq_le (h : HasSubgaussianMGF X c μ) {s
           exact congrArg ENNReal.ofReal
             (by simpa [γ, mgf, mul_assoc] using TauCeti.Probability.mgf_mul_sq_gaussianReal hw)
 
-/-- For `c`-sub-Gaussian `X`, `exp (s * X ^ 2)` is integrable whenever `2 * c * s < 1`. -/
+/-- For {lean}`c`-sub-Gaussian {lean}`X`, $`\exp (s \cdot X^2)` is integrable whenever
+$`2 \cdot c \cdot s < 1`. -/
 theorem integrable_exp_mul_sq (h : HasSubgaussianMGF X c μ) {s : ℝ} (hs : 2 * (c : ℝ) * s < 1) :
     Integrable (fun ω ↦ exp (s * X ω ^ 2)) μ := by
   have : IsFiniteMeasure μ := h.isFiniteMeasure
@@ -102,7 +109,7 @@ theorem integrable_exp_mul_sq (h : HasSubgaussianMGF X c μ) {s : ℝ} (hs : 2 *
     rw [Real.norm_of_nonneg (exp_pos _).le, Real.exp_le_one_iff]
     exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hs0) (sq_nonneg _)
 
-/-- **Gaussian-comparison bound for squared sub-Gaussian exponential moments.** -/
+/-- *Gaussian-comparison bound for squared sub-Gaussian exponential moments.* -/
 theorem integral_exp_mul_sq_le (h : HasSubgaussianMGF X c μ) {s : ℝ}
     (hs0 : 0 ≤ s) (hs : 2 * (c : ℝ) * s < 1) :
     ∫ ω, exp (s * X ω ^ 2) ∂μ ≤ (1 - 2 * (c : ℝ) * s) ^ (-1 / 2 : ℝ) := by
@@ -111,8 +118,8 @@ theorem integral_exp_mul_sq_le (h : HasSubgaussianMGF X c μ) {s : ℝ}
       (.of_forall fun _ ↦ (exp_pos _).le)]
   exact h.lintegral_ofReal_exp_mul_sq_le hs0 hs
 
-/-- **Fourth moment of a sub-Gaussian variable.** For `c`-sub-Gaussian `X`,
-`E X⁴ ≤ 32 √2 c²`. -/
+/-- *Fourth moment of a sub-Gaussian variable.* For {lean}`c`-sub-Gaussian {lean}`X`,
+$`E X^4 \le 32 \sqrt{2} c^2`. -/
 theorem integral_pow_four_le (h : HasSubgaussianMGF X c μ) :
     ∫ ω, X ω ^ 4 ∂μ ≤ 32 * √2 * (c : ℝ) ^ 2 := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -142,7 +149,7 @@ theorem integral_pow_four_le (h : HasSubgaussianMGF X c μ) :
     _ ≤ 2 / s ^ 2 * √2 := mul_le_mul_of_nonneg_left hexp (by positivity)
     _ = 32 * √2 * (c : ℝ) ^ 2 := by simp only [s]; field_simp; ring
 
-/-- **Sub-exponential MGF bound for a centred squared sub-Gaussian variable.** -/
+/-- *Sub-exponential MGF bound for a centred squared sub-Gaussian variable.* -/
 theorem mgf_sq_sub_integral_le [IsZeroOrProbabilityMeasure μ] (h : HasSubgaussianMGF X c μ)
     {θ : ℝ} (hθ : (c : ℝ) * |θ| ≤ 1 / 8) :
     Integrable (fun ω ↦ exp (θ * (X ω ^ 2 - μ[fun ω' ↦ X ω' ^ 2]))) μ ∧
@@ -185,12 +192,12 @@ section ComplexSubGaussian
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {Z : Ω → ℂ} {K : ℝ≥0}
 
-/-- Real-part projection of a directionally `K`-sub-Gaussian complex random variable. -/
+/-- Real-part projection of a directionally {lean}`K`-sub-Gaussian complex random variable. -/
 theorem hasSubgaussianMGF_re_of_star_mul
     (hZ : ∀ u : ℂ, HasSubgaussianMGF (fun ω ↦ (star u * Z ω).re) (‖u‖₊ ^ 2 * K) μ) :
     HasSubgaussianMGF (fun ω ↦ (Z ω).re) K μ := by simpa using hZ 1
 
-/-- Imaginary-part projection of a directionally `K`-sub-Gaussian complex random variable. -/
+/-- Imaginary-part projection of a directionally {lean}`K`-sub-Gaussian complex random variable. -/
 theorem hasSubgaussianMGF_im_of_star_mul
     (hZ : ∀ u : ℂ, HasSubgaussianMGF (fun ω ↦ (star u * Z ω).re) (‖u‖₊ ^ 2 * K) μ) :
     HasSubgaussianMGF (fun ω ↦ (Z ω).im) K μ := by
@@ -211,8 +218,8 @@ theorem integral_eq_zero_of_hasSubgaussianMGF_re_star_mul [IsZeroOrProbabilityMe
     ∫ ω, Z ω ∂μ = 0 :=
   (TauCeti.isSubgaussianVector_iff_hasSubgaussianMGF_re_star_mul.2 hZ).integral_eq_zero
 
-/-- **Sub-exponential MGF bound for the centred squared norm of a directionally `K`-sub-Gaussian
-complex variable.** -/
+/-- *Sub-exponential MGF bound for the centred squared norm of a directionally
+{lean}`K`-sub-Gaussian complex variable.* -/
 theorem mgf_norm_sq_sub_integral_le_of_hasSubgaussianMGF_re_star_mul [IsZeroOrProbabilityMeasure μ]
     (hZ : ∀ u : ℂ, HasSubgaussianMGF (fun ω ↦ (star u * Z ω).re) (‖u‖₊ ^ 2 * K) μ)
     {θ : ℝ} (hθ : (K : ℝ) * |θ| ≤ 1 / 16) :
@@ -230,7 +237,7 @@ theorem mgf_norm_sq_sub_integral_le_of_hasSubgaussianMGF_re_star_mul [IsZeroOrPr
   obtain ⟨hint, hle⟩ := TauCeti.mgf_add_le_of_mgf_two_mul_le hre_int him_int hre_mgf him_mgf
   exact ⟨hint, hle.trans_eq (by rw [add_self_div_two]; congr 1; ring)⟩
 
-/-- **Hoeffding directional sub-Gaussianity for bounded mean-zero complex random variables.** -/
+/-- *Hoeffding directional sub-Gaussianity for bounded mean-zero complex random variables.* -/
 theorem hasSubgaussianMGF_re_star_mul_of_norm_le [IsProbabilityMeasure μ]
     (hZ_meas : AEMeasurable Z μ) {b : ℝ≥0} (hZ_norm : ∀ᵐ ω ∂μ, ‖Z ω‖ ≤ b)
     (hZ_mean : ∫ ω, Z ω ∂μ = 0) (u : ℂ) :
@@ -250,7 +257,8 @@ theorem hasSubgaussianMGF_re_star_mul_of_norm_le [IsProbabilityMeasure μ]
     rw [Real.norm_of_nonneg (by linarith [mul_nonneg (norm_nonneg u) b.coe_nonneg])]; ring
   rwa [hparam] at hsub
 
-/-- Independent `K`-sub-Gaussian real and imaginary parts yield directional `K`-sub-Gaussianity. -/
+/-- Independent {lean}`K`-sub-Gaussian real and imaginary parts yield directional
+{lean}`K`-sub-Gaussianity. -/
 theorem hasSubgaussianMGF_re_star_mul_of_indepFun_re_im
     (hre : HasSubgaussianMGF (fun ω ↦ (Z ω).re) K μ)
     (him : HasSubgaussianMGF (fun ω ↦ (Z ω).im) K μ)
@@ -271,7 +279,7 @@ end ProbabilityTheory
 
 namespace TauCeti
 
-/-- **Gaussianization bound for Euclidean norms of sub-Gaussian linear images** (Vershynin 2018,
+/-- *Gaussianization bound for Euclidean norms of sub-Gaussian linear images* (Vershynin 2018,
 Lemma 6.2.3). -/
 theorem integral_exp_half_mul_sum_mulVec_sq_le {Ω γ κ : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] [Fintype γ] [Fintype κ] [DecidableEq κ]
@@ -317,11 +325,12 @@ theorem integral_exp_half_mul_sum_mulVec_sq_le {Ω γ κ : Type*} [MeasurableSpa
   exact (hFs_le.trans hg_le).trans_eq
     (by congr 1; simp only [Matrix.transpose_apply]; rw [Finset.sum_comm]; ring)
 
-/-- **Bilinear MGF bound for independent jointly sub-Gaussian vectors** (Vershynin 2018,
-Lemma 6.2.2): if `V₁` and `V₂` have `K₁`- and `K₂`-sub-Gaussian linear-form exponential moments
-under `P₁` and `P₂`, then for `B : Matrix γ κ ℝ` and `K₁ * K₂ * u ^ 2 * ‖B‖ ^ 2 ≤ 1 / 2`, the
-bilinear form `p ↦ V₁ p.1 ⬝ᵥ B *ᵥ V₂ p.2` on `P₁.prod P₂` has MGF at most
-`exp (K₁ * K₂ * u ^ 2 * ∑ i, ∑ j, B i j ^ 2)`. -/
+/-- *Bilinear MGF bound for independent jointly sub-Gaussian vectors* (Vershynin 2018, Lemma 6.2.2):
+if {lean}`V₁` and {lean}`V₂` have {lean}`K₁`- and {lean}`K₂`-sub-Gaussian linear-form exponential
+moments under {lean}`P₁` and {lean}`P₂`, then for {lean}`B : Matrix γ κ ℝ` and
+$`K_1 \cdot K_2 \cdot u^2 \cdot \|B\|^2 \le 1 / 2`, the bilinear form
+{lean}`fun p : Ω₁ × Ω₂ ↦ V₁ p.1 ⬝ᵥ B *ᵥ V₂ p.2` on {lean}`P₁.prod P₂` has MGF at most
+{lean}`exp (K₁ * K₂ * u ^ 2 * ∑ i, ∑ j, B i j ^ 2)`. -/
 theorem mgf_dotProduct_mulVec_prod_le {Ω₁ Ω₂ γ κ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
     {P₁ : Measure Ω₁} {P₂ : Measure Ω₂} [IsProbabilityMeasure P₁] [IsProbabilityMeasure P₂]
     [Fintype γ] [Fintype κ] [DecidableEq κ]

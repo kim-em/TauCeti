@@ -10,41 +10,49 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.Bochner.Markov
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev's inequality for the second moment
 
-For any measure `μ` and any real function `Y` whose square is integrable, the set where `Y` is at
-least `c > 0` has measure at most `(∫ Y²) / c²`. This is the case `k = 2` of Markov's inequality
-for a natural power, `TauCeti.meas_ge_le_integral_pow_div_pow`.
-Taking `Y = ‖Z‖` bounds the set where the norm of a function `Z` is at least `c`. Unlike
-`ProbabilityTheory.meas_ge_le_variance_div_sq`, `Y` is not centered at its mean, so the bound
-applies directly to a deviation such as the error of an estimator.
+For any measure $`\mu` and any real function $`Y` whose square is integrable, the set where $`Y` is
+at least $`c > 0` has measure at most $`(\int Y^2) / c^2`. This is the case $`k = 2` of Markov's
+inequality for a natural power, {name}`TauCeti.meas_ge_le_integral_pow_div_pow`. Taking $`Y = \|Z\|`
+bounds the set where the norm of a function $`Z` is at least $`c`. Unlike
+{name (scope := "Mathlib.Probability.Moments.Variance")}`ProbabilityTheory.meas_ge_le_variance_div_sq`,
+$`Y` is not centered at its mean, so the bound applies directly to a deviation such as the error of
+an estimator.
 
-For a sequence `Z` whose second moments, normalized by `b`, are summable, the bound and the first
-Borel–Cantelli lemma give `Z k / b k → 0` almost everywhere.
+For a sequence $`Z` whose second moments, normalized by $`b`, are summable, the bound and the first
+Borel–Cantelli lemma give $`Z k / b k \to 0` almost everywhere.
 
-The conditional form bounds the conditional probability of the tail of a square-integrable `Y`
-given any σ-algebra `m`, `P(|Y| > ε | m) ≤ ε⁻² E[Y² 1{|Y| > ε} | m]`, and summing it over a finite
-family of σ-algebras bounds a sum of conditional tail probabilities by the corresponding sum of
-conditional truncated second moments, as in conditional Lindeberg conditions.
+The conditional form bounds the conditional probability of the tail of a square-integrable $`Y`
+given any σ-algebra $`m`,
+$`P(|Y| > \varepsilon \mid m) \le \varepsilon^{-2} E[Y^2 1\{|Y| > \varepsilon\} \mid m]`, and
+summing it over a finite family of σ-algebras bounds a sum of conditional tail probabilities by the
+corresponding sum of conditional truncated second moments, as in conditional Lindeberg conditions.
 
 ## Main statements
 
-* `TauCeti.meas_ge_le_integral_sq_div_sq`: Chebyshev's inequality for the second moment,
-  `μ {c ≤ Y} ≤ (∫ Y²) / c²`, for any measure and without centering.
-* `TauCeti.meas_gt_le_div_sq_of_integral_sq_le`: the uncentered Chebyshev inequality
-  `μ {η < Y} ≤ v / η²` for a real `Y` with `∫ Y² ≤ v`.
-* `TauCeti.ae_tendsto_div_of_summable_integral_sq_div`: if `∑ₖ (∫ Z_k²) / b_k² < ∞`, then
-  `Z_k / b_k → 0` almost everywhere, for any measure.
-* `TauCeti.condExp_indicator_lt_abs_le`: the conditional Chebyshev inequality on the tail,
-  `P(|Y| > ε | m) ≤ ε⁻² E[Y² 1{|Y| > ε} | m]` almost everywhere.
-* `TauCeti.sum_condExp_indicator_lt_abs_le`: its sum over a finite family of σ-algebras,
-  `∑ⱼ P(|Y j| > ε | m j) ≤ ε⁻² ∑ⱼ E[(Y j)² 1{|Y j| > ε} | m j]` almost everywhere.
+* {forward}`TauCeti.meas_ge_le_integral_sq_div_sq`: Chebyshev's inequality for the second moment,
+  $`\mu\{c \le Y\} \le (\int Y^2) / c^2`, for any measure and without centering.
+* {forward}`TauCeti.meas_gt_le_div_sq_of_integral_sq_le`: the uncentered Chebyshev inequality
+  $`\mu\{\eta < Y\} \le v / \eta^2` for a real $`Y` with $`\int Y^2 \le v`.
+* {forward}`TauCeti.ae_tendsto_div_of_summable_integral_sq_div`: if
+  $`\sum_k (\int Z_k^2) / b_k^2 < \infty`, then $`Z_k / b_k \to 0` almost everywhere, for any
+  measure.
+* {forward}`TauCeti.condExp_indicator_lt_abs_le`: the conditional Chebyshev inequality on the tail,
+  $`P(|Y| > \varepsilon \mid m) \le \varepsilon^{-2} E[Y^2 1\{|Y| > \varepsilon\} \mid m]` almost
+  everywhere.
+* {forward}`TauCeti.sum_condExp_indicator_lt_abs_le`: its sum over a finite family of σ-algebras,
+  $`\sum_j P(|Y_j| > \varepsilon \mid m_j) \le \varepsilon^{-2} \sum_j E[Y_j^2 1\{|Y_j| > \varepsilon\} \mid m_j]`
+  almost everywhere.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §1.2: Chebyshev's inequality.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §1.2: Chebyshev's inequality.
 -/
 
 public section
@@ -56,17 +64,18 @@ namespace TauCeti
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Chebyshev's inequality for the second moment.** For any measure, if `Y²` is integrable and
-`0 < c`, the set where `Y` is at least `c` has measure at most `(∫ Y²) / c²`. Taking `Y = ‖Z‖`
-gives the bound for the set where `‖Z‖` is at least `c`. Unlike
-`ProbabilityTheory.meas_ge_le_variance_div_sq`, `Y` is not centered at its mean. -/
+/-- *Chebyshev's inequality for the second moment.* For any measure, if $`Y^2` is integrable and
+$`0 < c`, the set where {lean}`Y` is at least {lean}`c` has measure at most $`(\int Y^2) / c^2`.
+Taking $`Y = \|Z\|` gives the bound for the set where $`\|Z\|` is at least {lean}`c`. Unlike
+{name (scope := "Mathlib.Probability.Moments.Variance")}`ProbabilityTheory.meas_ge_le_variance_div_sq`,
+{lean}`Y` is not centered at its mean. -/
 theorem meas_ge_le_integral_sq_div_sq {Y : Ω → ℝ} (hY : Integrable (fun ω ↦ Y ω ^ 2) μ)
     {c : ℝ} (hc : 0 < c) :
     μ {ω | c ≤ Y ω} ≤ ENNReal.ofReal ((∫ ω, Y ω ^ 2 ∂μ) / c ^ 2) :=
   meas_ge_le_integral_pow_div_pow 2 hY (.of_forall fun _ ↦ sq_nonneg _) hc
 
-/-- **The uncentered Chebyshev inequality.** If `Y²` is integrable with `∫ Y² ≤ v` and `0 < η`,
-then the set where `Y` exceeds `η` has measure at most `v / η²`. -/
+/-- *The uncentered Chebyshev inequality.* If $`Y^2` is integrable with $`\int Y^2 \le v` and
+$`0 < \eta`, then the set where {lean}`Y` exceeds {lean}`η` has measure at most $`v / \eta^2`. -/
 theorem meas_gt_le_div_sq_of_integral_sq_le {Y : Ω → ℝ} (hY : Integrable (fun ω ↦ Y ω ^ 2) μ)
     {v η : ℝ} (hv : ∫ ω, Y ω ^ 2 ∂μ ≤ v) (hη : 0 < η) :
     μ {ω | η < Y ω} ≤ ENNReal.ofReal (v / η ^ 2) :=
@@ -75,9 +84,9 @@ theorem meas_gt_le_div_sq_of_integral_sq_le {Y : Ω → ℝ} (hY : Integrable (f
     _ ≤ ENNReal.ofReal ((∫ ω, Y ω ^ 2 ∂μ) / η ^ 2) := meas_ge_le_integral_sq_div_sq hY hη
     _ ≤ ENNReal.ofReal (v / η ^ 2) := by gcongr
 
-/-- If every `Z_k²` is integrable and `∑ₖ (∫ Z_k²) / b_k² < ∞`, then `Z_k / b_k → 0` almost
-everywhere (Chebyshev's inequality and the Borel–Cantelli lemma). Indices with `b_k = 0` contribute
-`0` on both sides. -/
+/-- If every $`Z_k^2` is integrable and $`\sum_k (\int Z_k^2) / b_k^2 < \infty`, then
+$`Z_k / b_k \to 0` almost everywhere (Chebyshev's inequality and the Borel–Cantelli lemma). Indices
+with $`b_k = 0` contribute $`0` on both sides. -/
 theorem ae_tendsto_div_of_summable_integral_sq_div {Z : ℕ → Ω → ℝ} {b : ℕ → ℝ}
     (hZ : ∀ k, Integrable (fun ω ↦ Z k ω ^ 2) μ)
     (hsum : Summable fun k ↦ (∫ ω, Z k ω ^ 2 ∂μ) / b k ^ 2) :
@@ -92,8 +101,10 @@ theorem ae_tendsto_div_of_summable_integral_sq_div {Z : ℕ → Ω → ℝ} {b :
 
 /-! ### The conditional form -/
 
-/-- **Conditional Chebyshev inequality on the tail.** For a square-integrable `Y`, a σ-algebra `m`
-and `ε > 0`, `P(|Y| > ε | m) ≤ ε⁻² E[Y² 1{|Y| > ε} | m]` almost everywhere. -/
+/-- *Conditional Chebyshev inequality on the tail.* For a square-integrable {lean}`Y`, a σ-algebra
+{lean}`m` and $`\varepsilon > 0`,
+$`P(|Y| > \varepsilon \mid m) \le \varepsilon^{-2} E[Y^2 1\{|Y| > \varepsilon\} \mid m]` almost
+everywhere. -/
 theorem condExp_indicator_lt_abs_le {Y : Ω → ℝ}
     (hY : MemLp Y 2 μ) {ε : ℝ} (hε : 0 < ε) :
     μ[{ω | ε < |Y ω|}.indicator 1 | m] ≤ᵐ[μ]
@@ -121,9 +132,10 @@ theorem condExp_indicator_lt_abs_le {Y : Ω → ℝ}
     with ω h₁ h₂
   rwa [h₂] at h₁
 
-/-- **Summed conditional Chebyshev inequality on the tails.** For square-integrable `Y j`,
-σ-algebras `m j`, `j ∈ s`, and `ε > 0`,
-`∑_{j ∈ s} P(|Y j| > ε | m j) ≤ ε⁻² ∑_{j ∈ s} E[(Y j)² 1{|Y j| > ε} | m j]` almost everywhere. -/
+/-- *Summed conditional Chebyshev inequality on the tails.* For square-integrable $`Y_j`, σ-algebras
+$`m_j`, $`j \in s`, and $`\varepsilon > 0`,
+$`\sum_{j \in s} P(|Y_j| > \varepsilon \mid m_j) \le \varepsilon^{-2} \sum_{j \in s} E[Y_j^2 1\{|Y_j| > \varepsilon\} \mid m_j]`
+almost everywhere. -/
 theorem sum_condExp_indicator_lt_abs_le {ι : Type*} {m : ι → MeasurableSpace Ω} {s : Finset ι}
     {Y : ι → Ω → ℝ} (hY : ∀ j ∈ s, MemLp (Y j) 2 μ) {ε : ℝ} (hε : 0 < ε) :
     ∑ j ∈ s, μ[{ω | ε < |Y j ω|}.indicator 1 | m j] ≤ᵐ[μ]

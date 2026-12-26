@@ -14,17 +14,21 @@ import TauCeti.Analysis.Matrix.DotProduct
 import TauCeti.Probability.Independence.Integration
 import TauCeti.Probability.Moments.SubGaussian.LinearForms
 import TauCeti.Probability.Moments.SubExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hanson–Wright inequality for sub-Gaussian quadratic forms
 
-For independent `K`-sub-Gaussian real coordinates `(Xᵢ)_{i : ι}` on `(Ω, P)` and `A : Matrix ι ι ℝ`,
-the **Hanson–Wright inequality** (Hanson–Wright 1971; Rudelson–Vershynin 2013; Vershynin 2018,
-Theorem 6.2.1) bounds `P(|Xᵀ A X - P[Xᵀ A X]| > t)` by
-`2 * exp (-c * min (t ^ 2 / (K ^ 2 * ∑ i, ∑ j, A i j ^ 2)) (t / (K * ‖A‖)))` for `t ≥ 0`.
-We prove the real inequality with explicit constant `1 / 3200`, conditional versions for an
-independent random matrix `A`, complex Hanson–Wright bounds via `Matrix.realify`, and Rademacher
-sharpness `c ≤ 2 * Real.log 2`.
+For independent $`K`-sub-Gaussian real coordinates $`(X_i)_{i : \iota}` on $`(\Omega, P)` and $`A` a
+real {name}`Matrix` indexed by $`\iota \times \iota`, the *Hanson–Wright inequality* (Hanson–Wright
+1971; Rudelson–Vershynin 2013; Vershynin 2018, Theorem 6.2.1) bounds
+$`P(|X^T A X - P[X^T A X]| > t)` by
+$`2 \exp\left(-c \min\left(\frac{t^2}{K^2 \sum_i \sum_j A_{ij}^2}, \frac{t}{K \|A\|}\right)\right)`
+for $`t \ge 0`. We prove the real inequality with explicit constant $`1 / 3200`, conditional
+versions for an independent random matrix $`A`, complex Hanson–Wright bounds via
+{name}`Matrix.realify`, and Rademacher sharpness {forward_lean}`c ≤ 2 * Real.log 2`.
 -/
 
 public section
@@ -77,7 +81,7 @@ variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω} {X :
   (hindep : iIndepFun X P) {K : ℝ≥0} (hX : ∀ i, HasSubgaussianMGF (X i) K P)
 include hindep hX
 
-/-- Expectation of `Xᵀ A X` for independent `K`-sub-Gaussian real coordinates. -/
+/-- Expectation of $`X^T A X` for independent {lean}`K`-sub-Gaussian real coordinates. -/
 theorem integral_dotProduct_mulVec_eq_sum_diag (A : Matrix ι ι ℝ) :
     Integrable (fun ω ↦ (fun i ↦ X i ω) ⬝ᵥ A *ᵥ (fun i ↦ X i ω)) P ∧
       ∫ ω, (fun i ↦ X i ω) ⬝ᵥ A *ᵥ (fun i ↦ X i ω) ∂P = ∑ i, A i i * ∫ ω, X i ω ^ 2 ∂P := by
@@ -88,7 +92,7 @@ theorem integral_dotProduct_mulVec_eq_sum_diag (A : Matrix ι ι ℝ) :
 
 variable [DecidableEq ι]
 
-/-- **Decoupled bilinear MGF bound (real case).** -/
+/-- *Decoupled bilinear MGF bound (real case).* -/
 theorem mgf_decoupled_dotProduct_mulVec_le (B : Matrix ι ι ℝ) {u : ℝ}
     (hu : (K : ℝ) * |u| * ‖B‖ ≤ 1 / 2) :
     Integrable (fun p : Ω × Ω ↦
@@ -103,7 +107,7 @@ theorem mgf_decoupled_dotProduct_mulVec_le (B : Matrix ι ι ℝ) {u : ℝ}
     (hindep.integral_exp_mul_dotProduct_le hX) (hindep.integral_exp_mul_dotProduct_le hX) B hu2
   exact ⟨hint, hle.trans_eq (by congr 1; ring)⟩
 
-/-- **Sub-exponential MGF bound for centred sub-Gaussian quadratic forms.** -/
+/-- *Sub-exponential MGF bound for centred sub-Gaussian quadratic forms.* -/
 theorem mgf_dotProduct_mulVec_sub_integral_le (A : Matrix ι ι ℝ) {θ : ℝ}
     (hθ : 32 * ((K : ℝ) * ‖A‖) * |θ| ≤ 1) :
     Integrable (fun ω ↦ exp (θ * ((fun i ↦ X i ω) ⬝ᵥ A *ᵥ (fun i ↦ X i ω) -
@@ -157,7 +161,7 @@ theorem mgf_dotProduct_mulVec_sub_integral_le (A : Matrix ι ι ℝ) {θ : ℝ}
   obtain ⟨hint, hle⟩ := TauCeti.mgf_add_le_exp_half_add hD_sum_int hoff_int hD_bound hoff_bound
   exact ⟨hint, hle.trans_eq (by congr 1; ring)⟩
 
-/-- **One-sided Hanson–Wright inequality** (Rudelson–Vershynin 2013) with constant `1 / 3200`. -/
+/-- *One-sided Hanson–Wright inequality* (Rudelson–Vershynin 2013) with constant $`1 / 3200`. -/
 theorem measureReal_dotProduct_mulVec_sub_integral_gt_le (A : Matrix ι ι ℝ) {t : ℝ} (ht : 0 ≤ t) :
     P.real {ω | t < (fun i ↦ X i ω) ⬝ᵥ A *ᵥ (fun i ↦ X i ω) -
         ∫ ω', (fun i ↦ X i ω') ⬝ᵥ A *ᵥ (fun i ↦ X i ω') ∂P} ≤
@@ -169,8 +173,8 @@ theorem measureReal_dotProduct_mulVec_sub_integral_gt_le (A : Matrix ι ι ℝ) 
   exact TauCeti.measureReal_gt_le_exp_min_of_mgf_le (by norm_num) (by norm_num) (by positivity)
     (by positivity) (fun _ hθ ↦ hindep.mgf_dotProduct_mulVec_sub_integral_le hX A hθ) ht
 
-/-- **Two-sided Hanson–Wright inequality** (Rudelson–Vershynin 2013, Theorem 1.1) with constant
-`1 / 3200`. -/
+/-- *Two-sided Hanson–Wright inequality* (Rudelson–Vershynin 2013, Theorem 1.1) with constant
+$`1 / 3200`. -/
 theorem measureReal_abs_dotProduct_mulVec_sub_integral_gt_le (A : Matrix ι ι ℝ) {t : ℝ}
     (ht : 0 ≤ t) :
     P.real {ω | t < |(fun i ↦ X i ω) ⬝ᵥ A *ᵥ (fun i ↦ X i ω) -
@@ -244,7 +248,7 @@ private lemma measureReal_abs_dotProduct_mulVec_sub_sum_diag_gt_le_integral_if
     (integral_mono_ae (hind_int.integral_prod_left.congr (.of_forall hslice_eq))
       hψ_int (.of_forall hslice_le))).trans_eq (integral_map hA_meas hψ_meas.aestronglyMeasurable)
 
-/-- **Integrated conditional Hanson–Wright inequality** for an independent random matrix `A`. -/
+/-- *Integrated conditional Hanson–Wright inequality* for an independent random matrix {lean}`A`. -/
 theorem measureReal_abs_dotProduct_mulVec_sub_sum_diag_gt_le_integral
     {A : Ω → Matrix ι ι ℝ} (hA_meas : AEMeasurable A P) (hAX : IndepFun A (fun ω i ↦ X i ω) P)
     {t : ℝ} (ht : 0 ≤ t) :
@@ -260,7 +264,7 @@ theorem measureReal_abs_dotProduct_mulVec_sub_sum_diag_gt_le_integral
       (.of_forall fun _ ↦ ⟨le_min zero_le_one (by positivity), min_le_left _ _⟩)
   · dsimp [hwClipped]; split_ifs <;> [exact le_min zero_le_one (by positivity); exact le_rfl]
 
-/-- **Conditional Hanson–Wright inequality under a.s. norm bounds.** -/
+/-- *Conditional Hanson–Wright inequality under a.s. norm bounds.* -/
 theorem measureReal_abs_dotProduct_mulVec_sub_sum_diag_gt_le_of_ae_bound
     {A : Ω → Matrix ι ι ℝ} (hA_meas : AEMeasurable A P) (hAX : IndepFun A (fun ω i ↦ X i ω) P)
     {F op : ℝ} (hA_frob : ∀ᵐ ω ∂P, ∑ i, ∑ j, A ω i j ^ 2 ≤ F) (hA_op : ∀ᵐ ω ∂P, ‖A ω‖ ≤ op)
@@ -294,9 +298,9 @@ theorem measureReal_abs_dotProduct_mulVec_sub_sum_diag_gt_le_of_ae_bound
       (div_le_div_of_nonneg_left ht (by positivity) (mul_le_mul_of_nonneg_left hMop hK_pos.le))
     linarith
 
-/-- If the squared Frobenius norm and operator norm are almost surely bounded by `r⁻¹`,
-deviations `0 ≤ u ≤ K` lie in the quadratic regime of Hanson–Wright, with exponent proportional
-to `r`. -/
+/-- If the squared Frobenius norm and operator norm are almost surely bounded by $`r^{-1}`,
+deviations $`0 \le u \le K` lie in the quadratic regime of Hanson–Wright, with exponent proportional
+to {lean}`r`. -/
 theorem measureReal_abs_dotProduct_mulVec_sub_sum_diag_gt_le_of_ae_inv_bound
     {A : Ω → Matrix ι ι ℝ} (hA_meas : AEMeasurable A P)
     (hAX : IndepFun A (fun ω i ↦ X i ω) P) {r : ℝ}
@@ -343,7 +347,9 @@ variable {K : ℝ≥0}
   (hZ : ∀ i (u : ℂ), HasSubgaussianMGF (fun ω ↦ (star u * Z i ω).re) (‖u‖₊ ^ 2 * K) P)
 include hZ
 
-/-- Expectation of `star Z ⬝ᵥ A *ᵥ Z` for independent directionally sub-Gaussian complex `Z`. -/
+/-- Expectation of {lean}`fun ω => star (fun i ↦ Z i ω) ⬝ᵥ A *ᵥ (fun i ↦ Z i ω)` for independent
+directionally sub-Gaussian complex {lean}`Z`.
+-/
 theorem integral_star_dotProduct_mulVec_eq_sum_diag (A : Matrix ι ι ℂ) :
     Integrable (fun ω ↦ star (fun i ↦ Z i ω) ⬝ᵥ A *ᵥ (fun i ↦ Z i ω)) P ∧
       ∫ ω, star (fun i ↦ Z i ω) ⬝ᵥ A *ᵥ (fun i ↦ Z i ω) ∂P =
@@ -359,7 +365,7 @@ theorem integral_star_dotProduct_mulVec_eq_sum_diag (A : Matrix ι ι ℂ) :
 
 variable [DecidableEq ι]
 
-/-- **Decoupled sesquilinear MGF bound (complex case).** -/
+/-- *Decoupled sesquilinear MGF bound (complex case).* -/
 theorem mgf_decoupled_re_star_dotProduct_mulVec_le (B : Matrix ι ι ℂ) {u : ℝ}
     (hu : (K : ℝ) * |u| * ‖B‖ ≤ 1 / 2) :
     Integrable (fun p : Ω × Ω ↦
@@ -390,7 +396,7 @@ theorem mgf_decoupled_re_star_dotProduct_mulVec_le (B : Matrix ι ι ℂ) {u : �
     (hindep.integral_exp_mul_sum_elim_re_im_dotProduct_le hZ) B.realify hu2
   exact ⟨hint, hle.trans_eq (by congr 1; rw [Matrix.sum_sq_realify]; ring)⟩
 
-/-- **Centred MGF bound for the real part of a complex sub-Gaussian sesquilinear form.** -/
+/-- *Centred MGF bound for the real part of a complex sub-Gaussian sesquilinear form.* -/
 theorem mgf_re_star_dotProduct_mulVec_sub_integral_le (A : Matrix ι ι ℂ) {θ : ℝ}
     (hθ : 32 * ((K : ℝ) * ‖A‖) * |θ| ≤ 1) :
     Integrable (fun ω ↦ exp (θ * ((star (fun i ↦ Z i ω) ⬝ᵥ A *ᵥ (fun i ↦ Z i ω)).re -
@@ -454,7 +460,7 @@ theorem mgf_re_star_dotProduct_mulVec_sub_integral_le (A : Matrix ι ι ℂ) {θ
   obtain ⟨hint, hle⟩ := TauCeti.mgf_add_le_exp_half_add hD_sum_int hoff_int hD_bound hoff_bound
   exact ⟨hint, hle.trans_eq (by congr 1; ring)⟩
 
-/-- **Complex Hanson–Wright inequality (real part)** with constant `1 / 12544`. -/
+/-- *Complex Hanson–Wright inequality (real part)* with constant $`1 / 12544`. -/
 theorem measureReal_abs_re_star_dotProduct_mulVec_sub_integral_gt_le
     (A : Matrix ι ι ℂ) {t : ℝ} (ht : 0 ≤ t) :
     P.real {ω | t < |(star (fun i ↦ Z i ω) ⬝ᵥ A *ᵥ (fun i ↦ Z i ω)).re -
@@ -468,7 +474,7 @@ theorem measureReal_abs_re_star_dotProduct_mulVec_sub_integral_gt_le
     (by positivity) (by positivity)
     (fun _ hθ ↦ hindep.mgf_re_star_dotProduct_mulVec_sub_integral_le hZ A hθ) ht
 
-/-- **Complex Hanson–Wright inequality (full complex norm)** with constant `1 / 150528`. -/
+/-- *Complex Hanson–Wright inequality (full complex norm)* with constant $`1 / 150528`. -/
 theorem measureReal_norm_star_dotProduct_mulVec_sub_integral_gt_le
     (A : Matrix ι ι ℂ) {t : ℝ} (ht : 0 ≤ t) :
     P.real {ω | t < ‖star (fun i ↦ Z i ω) ⬝ᵥ A *ᵥ (fun i ↦ Z i ω) -
@@ -569,7 +575,7 @@ private lemma complex_hw_slice_bound (M : Matrix ι ι ℂ) {F op t : ℝ}
       (mul_le_mul_of_nonneg_left hop hKpos.le))
   linarith
 
-/-- **Complex conditional Hanson–Wright inequality.** The random matrix is independent of the
+/-- *Complex conditional Hanson–Wright inequality.* The random matrix is independent of the
 whole coordinate vector. Its squared Frobenius norm and Euclidean operator norm need only be
 bounded almost everywhere. The center is expressed using the coordinate second moments; no
 integrability of the random matrix is required. -/
@@ -604,7 +610,7 @@ theorem measureReal_norm_star_dotProduct_mulVec_sub_sum_diag_gt_le_of_ae_bound
 
 end SubGaussian
 
-/-- **Complex Hanson–Wright inequality for bounded mean-zero coordinates.** -/
+/-- *Complex Hanson–Wright inequality for bounded mean-zero coordinates.* -/
 theorem measureReal_norm_star_dotProduct_mulVec_sub_integral_gt_le_of_norm_le [DecidableEq ι]
     (hZ_meas : ∀ i, AEMeasurable (Z i) P) {b : ℝ≥0} (hZ_norm : ∀ i, ∀ᵐ ω ∂P, ‖Z i ω‖ ≤ b)
     (hZ_mean : ∀ i, ∫ ω, Z i ω ∂P = 0) (A : Matrix ι ι ℂ) {t : ℝ} (ht : 0 ≤ t) :
@@ -620,7 +626,7 @@ end ProbabilityTheory.iIndepFun
 
 namespace TauCeti
 
-/-- **Hanson–Wright inequality** (Rudelson–Vershynin 2013, Theorem 1.1). -/
+/-- *Hanson–Wright inequality* (Rudelson–Vershynin 2013, Theorem 1.1). -/
 theorem hanson_wright :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] {n : ℕ}
@@ -633,7 +639,7 @@ theorem hanson_wright :
   ⟨1 / 3200, by norm_num, fun {_} _ _ _ {_} _ _ hindep hX A _ ht ↦
     hindep.measureReal_abs_dotProduct_mulVec_sub_integral_gt_le hX A ht⟩
 
-/-- **Rademacher sharpness of the Hanson–Wright exponent** (`c ≤ 2 * Real.log 2`). -/
+/-- *Rademacher sharpness of the Hanson–Wright exponent* ({lean}`c ≤ 2 * Real.log 2`). -/
 theorem le_two_mul_log_two_of_hanson_wright {c : ℝ}
     (hc : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] {n : ℕ}
       (X : Fin n → Ω → ℝ) (K : ℝ≥0), iIndepFun X P → (∀ i, HasSubgaussianMGF (X i) K P) →

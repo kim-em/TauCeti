@@ -10,31 +10,36 @@ public import TauCeti.Probability.MonteCarlo.Multilevel.Budget
 
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Integral.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz functionals of strong approximations
 
-Let the level outputs `Sl l` approximate a random variable `S` in mean square,
-`E ‖S - Sl l‖² ≤ c h l`, and let `φ` be a `K`-Lipschitz functional. Then the bias of `φ (Sl l)`
-and the second moments of the differences `φ (Sl l) - φ (Sl k)` are controlled by the mean square
+Let the level outputs $`\operatorname{Sl}(l)` approximate a random variable $`S` in mean square,
+$`E \|S - \operatorname{Sl}(l)\|^2 \le c\, h(l)`, and let $`\varphi` be a $`K`-Lipschitz functional.
+Then the bias of $`\varphi(\operatorname{Sl}(l))` and the second moments of the differences
+$`\varphi(\operatorname{Sl}(l)) - \varphi(\operatorname{Sl}(k))` are controlled by the mean square
 errors, which is how a strong order of convergence of a discretization gives the bias and variance
-rates of the multilevel Monte Carlo complexity theorem. With `h l = 2⁻ˡ` the rates are `α = 1/2`
-and `β = 1`.
+rates of the multilevel Monte Carlo complexity theorem. With $`h l = 2^{-l}` the rates are
+$`\alpha = 1/2` and $`\beta = 1`.
 
 ## Main results
 
-* `TauCeti.lipschitz_level_bias_and_variance`: the bias is at most `K √(c h l)`, and
-  `E (φ (Sl l) - φ (Sl k))² ≤ K² (√(c h l) + √(c h k))²`.
-* `LipschitzWith.integral_succ_sub_sq_le`: for `h l = 2⁻ˡ`, the second moment of the level
-  correction is at most `K² (√c)² (1 + √2)² 2^(-(l + 1))`.
-* `TauCeti.exists_multilevel_sampleBudget_of_meanSquare_halving`: with level costs at most
-  `c₃ 2ˡ`, mean square error `ε²` at cost `O(ε⁻² (log ε)²)`.
+* {forward}`TauCeti.lipschitz_level_bias_and_variance`: the bias is at most $`K \sqrt{c h l}`, and
+  $`E (\varphi(\operatorname{Sl}(l)) - \varphi(\operatorname{Sl}(k)))^2 \le K^2 (\sqrt{c\, h(l)} + \sqrt{c\, h(k)})^2`.
+* {forward}`LipschitzWith.integral_succ_sub_sq_le`: for $`h l = 2^{-l}`, the second moment of the
+  level correction is at most $`K^2 (\sqrt{c})^2 (1 + \sqrt{2})^2 2^{-(l + 1)}`.
+* {forward}`TauCeti.exists_multilevel_sampleBudget_of_meanSquare_halving`: with level costs at most
+  $`c_3 2^l`, mean square error $`\varepsilon^2` at cost
+  $`O(\varepsilon^{-2} (\log \varepsilon)^2)`.
 
 ## References
 
-* M. B. Giles, *Multilevel Monte Carlo methods*, Acta Numerica 24 (2015), 259–328, Section 5.1,
+* M. B. Giles, _Multilevel Monte Carlo methods_, Acta Numerica 24 (2015), 259–328, Section 5.1,
   p. 287.
-* G. J. Lord, C. E. Powell and T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
+* G. J. Lord, C. E. Powell and T. Shardlow, _An Introduction to Computational Stochastic PDEs_,
   Cambridge University Press, 2014, Lemma 8.46 and (8.93), p. 355, and Lemma 8.47, p. 356.
 -/
 
@@ -49,11 +54,13 @@ namespace TauCeti
 
 variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} [SeminormedAddCommGroup E]
 
-/-- **Bias and coupled second moments of a Lipschitz functional.** If `φ` is `K`-Lipschitz and
-the level outputs `Sl l` approximate `S` with `E ‖S - Sl l‖² ≤ c h l`, then the bias of `φ (Sl l)`
-is at most `K √(c h l)`, and `E (φ (Sl l) - φ (Sl k))² ≤ K² (√(c h l) + √(c h k))²`, provided
-`‖φ S - φ (Sl l)‖ₑ` is almost everywhere measurable at each level. The levels are indexed by an
-arbitrary type. -/
+/-- *Bias and coupled second moments of a Lipschitz functional.* If {lean}`φ` is {lean}`K`-Lipschitz
+and the level outputs $`\operatorname{Sl}(l)` approximate {lean}`S` with
+$`E \|S - \operatorname{Sl}(l)\|^2 \le c\, h(l)`, then the bias of $`\varphi(\operatorname{Sl}(l))`
+is at most $`K \sqrt{c h l}`, and
+$`E (\varphi(\operatorname{Sl}(l)) - \varphi(\operatorname{Sl}(k)))^2 \le K^2 (\sqrt{c\, h(l)} + \sqrt{c\, h(k)})^2`,
+provided $`\|\varphi(S) - \varphi(\operatorname{Sl}(l))\|_{e}` is almost everywhere measurable at
+each level. The levels are indexed by an arbitrary type. -/
 theorem lipschitz_level_bias_and_variance {ι : Type*}
     (P : Measure Ω) [IsProbabilityMeasure P] (φ : E → ℝ) {K : ℝ≥0} (hφ : LipschitzWith K φ)
     (S : Ω → E) (Sl : ι → Ω → E)
@@ -66,10 +73,11 @@ theorem lipschitz_level_bias_and_variance {ι : Type*}
     hφ.integral_sub_sq_le (hSl k) (herr l) (herr k)⟩
 
 /-- The second moment of a level correction at mean square strong order one-half: if
-`E ‖S - Sl j‖² ≤ c 2⁻ʲ` at `j = l` and `j = l + 1`, then
-`E (φ (Sl (l + 1)) - φ (Sl l))² ≤ K² (√c)² (1 + √2)² 2^(-(l + 1))`
-for a `K`-Lipschitz functional `φ`, provided `‖φ S - φ (Sl l)‖ₑ` is almost everywhere
-measurable. The constant is written with `(√c)²`, which is `max c 0`. -/
+$`E \|S - \operatorname{Sl}(j)\|^2 \le c\, 2^{-j}` at $`j = l` and $`j = l + 1`, then
+$`E (\varphi(\operatorname{Sl}(l + 1)) - \varphi(\operatorname{Sl}(l)))^2 \le K^2 (\sqrt{c})^2 (1 + \sqrt{2})^2 2^{-(l + 1)}`
+for a {lean}`K`-Lipschitz functional {lean}`φ`, provided
+$`\|\varphi(S) - \varphi(\operatorname{Sl}(l))\|_{e}` is almost everywhere measurable. The constant
+is written with $`(\sqrt{c})^2`, which is {lean}`max c 0`. -/
 theorem _root_.LipschitzWith.integral_succ_sub_sq_le {P : Measure Ω} {φ : E → ℝ} {K : ℝ≥0}
     (hφ : LipschitzWith K φ) {S : Ω → E} {Sl : ℕ → Ω → E} {l : ℕ}
     (hl : AEMeasurable (fun ω ↦ ‖φ (S ω) - φ (Sl l ω)‖ₑ) P) {c : ℝ}
@@ -95,12 +103,14 @@ theorem _root_.LipschitzWith.integral_succ_sub_sq_le {P : Measure Ω} {φ : E �
   rw [h1, h2]
   ring
 
-/-- **Multilevel complexity at mean square strong order one-half.** If `E ‖S - Sl l‖² ≤ c 2⁻ˡ`
-and the level costs are at most `c₃ 2ˡ`, then for a `K`-Lipschitz functional `φ` there is
-`c₄ > 0` such that for every `0 < ε < exp (-1)` some level `L` and sample sizes `N l ≥ 1` at the
-levels `l ≤ L` give a mean square error less than `ε²` (squared bias of `φ (Sl L)` plus the sum
-of the variances `V l / N l` of the level corrections) at a cost at most `c₄ ε⁻² (log ε)²`. No
-measurability of `S` or `Sl` is assumed. -/
+/-- *Multilevel complexity at mean square strong order one-half.* If
+$`E \|S - \operatorname{Sl}(l)\|^2 \le c\, 2^{-l}` and the level costs are at most $`c_3 2^l`, then
+for a {lean}`K`-Lipschitz functional {lean}`φ` there is $`c_4 > 0` such that for every
+$`0 < \varepsilon < \exp (-1)` some level $`L` and sample sizes $`N l \ge 1` at the levels
+$`l \le L` give a mean square error less than $`\varepsilon^2` (squared bias of
+$`\varphi(\operatorname{Sl}(L))` plus the sum of the variances $`V(l) / N(l)` of the level
+corrections) at a cost at most $`c_4 \varepsilon^{-2} (\log \varepsilon)^2`. No measurability of
+{lean}`S` or {lean}`Sl` is assumed. -/
 theorem exists_multilevel_sampleBudget_of_meanSquare_halving
     (P : Measure Ω) [IsProbabilityMeasure P] (φ : E → ℝ) {K : ℝ≥0} (hφ : LipschitzWith K φ)
     (S : Ω → E) (Sl : ℕ → Ω → E)

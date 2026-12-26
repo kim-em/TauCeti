@@ -12,68 +12,76 @@ public import Mathlib.Probability.StrongLaw
 public import TauCeti.Probability.Process.Excursion.MarkovChain
 import TauCeti.Data.List.Intervals
 import TauCeti.Probability.MarkovChain.Returns
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over a return cycle and the cycle formula
 
-Write `ℙ_x = markovChainLaw (dirac x) κ` for the path law of a Markov chain started at `x`, and
-`T_x⁺(w) = Function.hittingAfter w {x} 1` for the first return time of a path `w` to `x` at a
-positive time. The *cycle sum* of a function `h` on the state space along a path `w` is
+Write $`\mathbb{P}_x = \operatorname{markovChainLaw}(\operatorname{dirac}(x), \kappa)` for the path
+law of a Markov chain started at $`x`, and
+$`T_x^+(w) = \operatorname{hittingAfter}(w, \{x\}, 1)` (see {name}`Function.hittingAfter`) for the
+first return time of a path $`w` to $`x` at a positive time. The _cycle sum_ of a function $`h` on
+the state space along a path $`w` is
 
-```text
+```
 cycleSum x h w = ∑_{k < T_x⁺(w)} h (w k),
 ```
 
-the sum of `h` over the states visited in the first return cycle, the starting state included and
-the return excluded; where the path never returns it is the empty sum `0`.
+the sum of $`h` over the states visited in the first return cycle, the starting state included and
+the return excluded; where the path never returns it is the empty sum $`0`.
 
-The cycle occupation measure `λ_x = κ.cycleOccupation x` is the expected occupation measure of one
-return cycle, so integrating against it is taking expectations of cycle sums. This file proves
-this **cycle formula** at a recurrent state, both for the lower integral of a function with values
-in `[0, ∞]` and for the Bochner integral of a `λ_x`-integrable function with values in a normed
-space, whose cycle sum is `ℙ_x`-integrable (at any state):
+The cycle occupation measure $`\lambda_x = \operatorname{cycleOccupation}(\kappa, x)` is the
+expected occupation measure of one return cycle, so integrating against it is taking expectations of
+cycle sums. This file proves this *cycle formula* at a recurrent state, both for the lower integral
+of a function with values in $`[0, \infty]` and for the Bochner integral of a
+$`\lambda_x`-integrable function with values in a normed space, whose cycle sum is
+$`\mathbb{P}_x`-integrable (at any state):
 
-```text
+```
 ∫⁻ w, cycleSum x h w ∂ℙ_x = ∫⁻ y, h y ∂λ_x,      ∫ w, cycleSum x h w ∂ℙ_x = ∫ y, h y ∂λ_x.
 ```
 
-On a counting-measure-irreducible chain with `x` recurrent, every invariant measure `μ` with
-`μ {x} ≠ ∞` is `μ {x} • λ_x`, which turns the cycle formula into
-`∫ h ∂μ = μ {x} · E_x[cycleSum x h]` for every invariant measure `μ`, finite or not (if
-`μ {x} = ∞`, then every state has infinite mass and both sides degenerate).
+On a counting-measure-irreducible chain with $`x` recurrent, every invariant measure $`\mu` with
+$`\mu(\{x\}) \ne \infty` is $`\mu(\{x\}) \bullet \lambda_x`, which turns the cycle formula into
+$`\int h \, d\mu = \mu(\{x\}) \cdot E_x[\operatorname{cycleSum}(x, h)]` for every invariant measure
+$`\mu`, finite or not (if $`\mu(\{x\}) = \infty`, then every state has infinite mass and both sides
+degenerate).
 
 These identities are the basic input of the regenerative approach to limit theorems for additive
-functionals `∑_{k < n} h (X_k)`. On a countable state space, the sums of `h` over the successive
-return cycles of the chain started at a recurrent state `x` are independent copies of
-`cycleSum x h`, so by the strong law of large numbers their averages converge almost surely to
-`∫ h ∂λ_x`.
+functionals $`\sum_{k < n} h (X_k)`. On a countable state space, the sums of $`h` over the
+successive return cycles of the chain started at a recurrent state $`x` are independent copies of
+$`\operatorname{cycleSum}(x, h)`, so by the strong law of large numbers their averages converge
+almost surely to $`\int h \, d\lambda_x`.
 
 ## Main definitions
 
-* `TauCeti.Probability.cycleSum`: the sum of a function over the first return cycle of a path.
+* {forward}`TauCeti.Probability.cycleSum`: the sum of a function over the first return cycle of a
+  path.
 
 ## Main statements
 
-* `TauCeti.Probability.hasSum_cycleSum`: on a path that returns, the cycle sum is the sum over all
-  times `n` of `h (w n)` restricted to `{n < T_x⁺}`.
-* `TauCeti.Probability.cycleSum_eq_add_sum_excursion_zero`: on a path started at `x` that returns,
-  the cycle sum is `h x` plus the sum of `h` over the first excursion.
-* `ProbabilityTheory.Kernel.integrable_cycleSum`,
-  `ProbabilityTheory.Kernel.IsRecurrent.lintegral_cycleSum` and
-  `ProbabilityTheory.Kernel.IsRecurrent.integral_cycleSum`: the cycle formula against the cycle
-  occupation measure.
-* `ProbabilityTheory.Kernel.Invariant.lintegral_eq_mul_lintegral_cycleSum`,
-  `ProbabilityTheory.Kernel.Invariant.integrable_cycleSum` and
-  `ProbabilityTheory.Kernel.Invariant.integral_eq_measureReal_smul_integral_cycleSum`: the cycle
-  formula against an invariant measure of an irreducible chain.
-* `ProbabilityTheory.Kernel.IsRecurrent.ae_tendsto_inv_smul_sum_excursion`: the strong law of
-  large numbers for the Banach-valued sums over successive return cycles.
+* {forward}`TauCeti.Probability.hasSum_cycleSum`: on a path that returns, the cycle sum is the sum
+  over all times $`n` of $`h(w(n))` restricted to $`\{n < T_x^+\}`.
+* {forward}`TauCeti.Probability.cycleSum_eq_add_sum_excursion_zero`: on a path started at $`x` that
+  returns, the cycle sum is $`h(x)` plus the sum of $`h` over the first excursion.
+* {forward}`ProbabilityTheory.Kernel.integrable_cycleSum`,
+  {forward}`ProbabilityTheory.Kernel.IsRecurrent.lintegral_cycleSum` and
+  {forward}`ProbabilityTheory.Kernel.IsRecurrent.integral_cycleSum`: the cycle formula against the
+  cycle occupation measure.
+* {forward}`ProbabilityTheory.Kernel.Invariant.lintegral_eq_mul_lintegral_cycleSum`,
+  {forward}`ProbabilityTheory.Kernel.Invariant.integrable_cycleSum` and
+  {forward}`ProbabilityTheory.Kernel.Invariant.integral_eq_measureReal_smul_integral_cycleSum`: the
+  cycle formula against an invariant measure of an irreducible chain.
+* {forward}`ProbabilityTheory.Kernel.IsRecurrent.ae_tendsto_inv_smul_sum_excursion`: the strong law
+  of large numbers for the Banach-valued sums over successive return cycles.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Cambridge University Press, 2019,
   Theorem 5.5.7 and Exercise 5.6.5.
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.7.5.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.7.5.
 -/
 
 public section
@@ -90,11 +98,12 @@ section Algebraic
 
 variable [AddCommMonoid M]
 
-/-- The **cycle sum** of `h : α → M` along a path `w : ℕ → α`: the sum of `h (w k)` over the times
-`k < T_x⁺(w)` before the first return `T_x⁺(w) = Function.hittingAfter w {x} 1` of `w` to `x` at a
-positive time. For a path started at `x` this sums `h` over the first return cycle, the start
-included and the return excluded. Where the path never returns to `x`, the cycle sum is the empty
-sum `0`. -/
+/-- The *cycle sum* of $`h : \alpha \to M` along a path $`w : \mathbb{N} \to \alpha`: the sum of
+$`h(w(k))` over the times $`k < T_x^+(w)` before the first return
+$`T_x^+(w)` = {lean}`Function.hittingAfter w {x} 1` of {lean}`w` to {lean}`x` at a positive time.
+For a path started at {lean}`x` this sums {lean}`h` over the first return cycle, the start included
+and the return excluded. Where the path never returns to {lean}`x`, the cycle sum is the empty sum
+$`0`. -/
 noncomputable def cycleSum (x : α) (h : α → M) (w : ℕ → α) : M :=
   ∑ k ∈ range ((Function.hittingAfter w {x} 1).untopD 0), h (w k)
 
@@ -102,15 +111,15 @@ theorem cycleSum_def (x : α) (h : α → M) (w : ℕ → α) :
     cycleSum x h w = ∑ k ∈ range ((Function.hittingAfter w {x} 1).untopD 0), h (w k) :=
   (rfl)
 
-/-- On a path returning to `x` at time `n`, the cycle sum is the sum of `h` over the times
-before `n`. -/
+/-- On a path returning to {lean}`x` at time {lean}`n`, the cycle sum is the sum of {lean}`h` over
+the times before {lean}`n`. -/
 theorem cycleSum_of_hittingAfter_eq {x : α} {w : ℕ → α} {n : ℕ}
     (hn : Function.hittingAfter w {x} 1 = n) (h : α → M) :
     cycleSum x h w = ∑ k ∈ range n, h (w k) := by
   rw [cycleSum_def, hn]
   norm_cast
 
-/-- On a path that never returns to `x`, the cycle sum is `0`. -/
+/-- On a path that never returns to {lean}`x`, the cycle sum is $`0`. -/
 @[simp]
 theorem cycleSum_of_hittingAfter_eq_top {x : α} {w : ℕ → α}
     (hw : Function.hittingAfter w {x} 1 = ⊤) (h : α → M) :
@@ -141,8 +150,8 @@ theorem eNorm_cycleSum_le {E : Type*} [TopologicalSpace E] [ESeminormedAddCommMo
     ‖cycleSum x h w‖ₑ ≤ cycleSum x (fun y => ‖h y‖ₑ) w :=
   eNorm_sum_le _ _
 
-/-- On a path that returns to `x`, the cycle sum is the sum over all times `n` of `h (w n)`
-restricted to the event `{n < T_x⁺}`. -/
+/-- On a path that returns to {lean}`x`, the cycle sum is the sum over all times $`n` of $`h(w(n))`
+restricted to the event $`\{n < T_x^+\}`. -/
 theorem hasSum_cycleSum [TopologicalSpace M] {x : α} {w : ℕ → α}
     (hw : Function.hittingAfter w {x} 1 ≠ ⊤) (h : α → M) :
     HasSum (fun n : ℕ => {w : ℕ → α | (n : WithTop ℕ) < Function.hittingAfter w {x} 1}.indicator
@@ -160,8 +169,8 @@ theorem hasSum_cycleSum [TopologicalSpace M] {x : α} {w : ℕ → α}
   rw [Set.indicator_of_notMem]
   simpa [← hm] using hn
 
-/-- On a path started at `x` that returns to `x`, the cycle sum of `h` is `h x` plus the sum of `h`
-over the first excursion of the path from `x`. -/
+/-- On a path started at {lean}`x` that returns to {lean}`x`, the cycle sum of {lean}`h` is
+{lean}`h x` plus the sum of {lean}`h` over the first excursion of the path from {lean}`x`. -/
 theorem cycleSum_eq_add_sum_excursion_zero {x : α} {w : ℕ → α} (h0 : w 0 = x)
     (hw : Function.hittingAfter w {x} 1 ≠ ⊤) (h : α → M) :
     cycleSum x h w = h x + ((excursion w x 0).map h).sum := by
@@ -228,8 +237,9 @@ variable {α M E : Type*} [MeasurableSpace α] [MeasurableSingletonClass α] {κ
 
 /-! ### The cycle formula against the cycle occupation measure -/
 
-/-- A property holding almost everywhere for the cycle occupation measure at `x` holds, almost
-surely for the chain started at `x`, at every state visited before the first return to `x`. -/
+/-- A property holding almost everywhere for the cycle occupation measure at {lean}`x` holds, almost
+surely for the chain started at {lean}`x`, at every state visited before the first return to
+{lean}`x`. -/
 theorem ae_forall_lt_hittingAfter_of_ae_cycleOccupation {p : α → Prop}
     (hp : ∀ᵐ y ∂κ.cycleOccupation x, p y) :
     ∀ᵐ w ∂markovChainLaw (Measure.dirac x) κ,
@@ -242,8 +252,8 @@ theorem ae_forall_lt_hittingAfter_of_ae_cycleOccupation {p : α → Prop}
   rw [cycleOccupation_eq_occupationMeasure, Measure.occupationMeasure_def] at hp
   exact ae_mono (Measure.le_sum _ n) hp
 
-/-- Functions that agree almost everywhere for the cycle occupation measure at `x` have almost
-surely equal cycle sums under the chain started at `x`. -/
+/-- Functions that agree almost everywhere for the cycle occupation measure at {lean}`x` have almost
+surely equal cycle sums under the chain started at {lean}`x`. -/
 theorem cycleSum_ae_eq_of_ae_eq [AddCommMonoid M] {h g : α → M}
     (hhg : h =ᵐ[κ.cycleOccupation x] g) :
     cycleSum x h =ᵐ[markovChainLaw (Measure.dirac x) κ] cycleSum x g := by
@@ -255,7 +265,7 @@ theorem cycleSum_ae_eq_of_ae_eq [AddCommMonoid M] {h g : α → M}
     exact sum_congr rfl fun k hk => hw k (by simpa [hT] using mem_range.mp hk)
 
 /-- The cycle sum of a function that is almost everywhere strongly measurable for the cycle
-occupation measure is almost everywhere strongly measurable for the chain started at `x`. -/
+occupation measure is almost everywhere strongly measurable for the chain started at {lean}`x`. -/
 theorem aestronglyMeasurable_cycleSum [TopologicalSpace M] [AddCommMonoid M] [ContinuousAdd M]
     [TopologicalSpace.PseudoMetrizableSpace M] {h : α → M}
     (hh : AEStronglyMeasurable h (κ.cycleOccupation x)) :
@@ -263,9 +273,9 @@ theorem aestronglyMeasurable_cycleSum [TopologicalSpace M] [AddCommMonoid M] [Co
   (stronglyMeasurable_cycleSum x hh.stronglyMeasurable_mk).aestronglyMeasurable.congr
     (cycleSum_ae_eq_of_ae_eq hh.ae_eq_mk).symm
 
-/-- At any state `x`, the expected cycle sum of a function with values in `[0, ∞]` under the chain
-started at `x` is at most the integral of the function against the cycle occupation measure; the
-paths that never return contribute to the latter but not to the former. -/
+/-- At any state {lean}`x`, the expected cycle sum of a function with values in $`[0, \infty]` under
+the chain started at {lean}`x` is at most the integral of the function against the cycle occupation
+measure; the paths that never return contribute to the latter but not to the former. -/
 theorem lintegral_cycleSum_le {h : α → ℝ≥0∞} (hh : AEMeasurable h (κ.cycleOccupation x)) :
     ∫⁻ w, cycleSum x h w ∂markovChainLaw (Measure.dirac x) κ ≤
       ∫⁻ y, h y ∂κ.cycleOccupation x := by
@@ -277,9 +287,9 @@ theorem lintegral_cycleSum_le {h : α → ℝ≥0∞} (hh : AEMeasurable h (κ.c
     exact bot_le
   · exact (hasSum_cycleSum hw _).tsum_eq.ge
 
-/-- **The cycle formula** for functions with values in `[0, ∞]`: at a recurrent state `x`, the
-expected cycle sum of `h` under the chain started at `x` is the integral of `h` against the cycle
-occupation measure. -/
+/-- *The cycle formula* for functions with values in $`[0, \infty]`: at a recurrent state {lean}`x`,
+the expected cycle sum of {lean}`h` under the chain started at {lean}`x` is the integral of
+{lean}`h` against the cycle occupation measure. -/
 theorem IsRecurrent.lintegral_cycleSum (hx : κ.IsRecurrent x) {h : α → ℝ≥0∞}
     (hh : AEMeasurable h (κ.cycleOccupation x)) :
     ∫⁻ w, cycleSum x h w ∂markovChainLaw (Measure.dirac x) κ =
@@ -292,8 +302,8 @@ theorem IsRecurrent.lintegral_cycleSum (hx : κ.IsRecurrent x) {h : α → ℝ�
 
 variable [NormedAddCommGroup E]
 
-/-- At any state `x`, the cycle sum of a function integrable for the cycle occupation measure is
-integrable for the chain started at `x`. -/
+/-- At any state {lean}`x`, the cycle sum of a function integrable for the cycle occupation measure
+is integrable for the chain started at {lean}`x`. -/
 theorem integrable_cycleSum {h : α → E} (hh : Integrable h (κ.cycleOccupation x)) :
     Integrable (cycleSum x h) (markovChainLaw (Measure.dirac x) κ) := by
   refine ⟨aestronglyMeasurable_cycleSum hh.1, ?_⟩
@@ -306,9 +316,9 @@ theorem integrable_cycleSum {h : α → E} (hh : Integrable h (κ.cycleOccupatio
 
 variable [NormedSpace ℝ E]
 
-/-- **The cycle formula**: at a recurrent state `x`, for a function `h` integrable for the cycle
-occupation measure, the expected cycle sum of `h` under the chain started at `x` is the integral
-of `h` against the cycle occupation measure. -/
+/-- *The cycle formula*: at a recurrent state {lean}`x`, for a function {lean}`h` integrable for the
+cycle occupation measure, the expected cycle sum of {lean}`h` under the chain started at {lean}`x`
+is the integral of {lean}`h` against the cycle occupation measure. -/
 theorem IsRecurrent.integral_cycleSum (hx : κ.IsRecurrent x) {h : α → E}
     (hh : Integrable h (κ.cycleOccupation x)) :
     ∫ w, cycleSum x h w ∂markovChainLaw (Measure.dirac x) κ = ∫ y, h y ∂κ.cycleOccupation x := by
@@ -350,9 +360,10 @@ section Irreducible
 
 variable [IsIrreducible Measure.count κ] {μ : Measure α}
 
-/-- **The cycle formula against an invariant measure**, for functions with values in `[0, ∞]`: on
-an irreducible chain with `x` recurrent, every invariant measure `μ`, finite or not, integrates `h`
-to `μ {x}` times the expected cycle sum of `h` under the chain started at `x`. -/
+/-- *The cycle formula against an invariant measure*, for functions with values in $`[0, \infty]`:
+on an irreducible chain with {lean}`x` recurrent, every invariant measure {lean}`μ`, finite or not,
+integrates {lean}`h` to {lean}`μ {x}` times the expected cycle sum of {lean}`h` under the chain
+started at {lean}`x`. -/
 theorem Invariant.lintegral_eq_mul_lintegral_cycleSum (hμ : κ.Invariant μ) (hx : κ.IsRecurrent x)
     (h : α → ℝ≥0∞) :
     ∫⁻ y, h y ∂μ = μ {x} * ∫⁻ w, cycleSum x h w ∂markovChainLaw (Measure.dirac x) κ := by
@@ -376,8 +387,9 @@ theorem Invariant.lintegral_eq_mul_lintegral_cycleSum (hμ : κ.Invariant μ) (h
   rw [hμx, ENNReal.top_mul hpos.ne', top_le_iff.mp hle]
 
 omit [NormedSpace ℝ E] in
-/-- On an irreducible chain with `x` recurrent, a function integrable for an invariant measure `μ`
-with `0 < μ {x} < ∞` is integrable for the cycle occupation measure of `x`, which is `μ / μ {x}`. -/
+/-- On an irreducible chain with {lean}`x` recurrent, a function integrable for an invariant measure
+{lean}`μ` with $`0 < \mu(\{x\}) < \infty` is integrable for the cycle occupation measure of
+{lean}`x`, which is $`\mu / \mu(\{x\})`. -/
 theorem Invariant.integrable_cycleOccupation (hμ : κ.Invariant μ) (hx : κ.IsRecurrent x)
     (hμx₀ : μ {x} ≠ 0) (hμx : μ {x} ≠ ∞) {h : α → E} (hh : Integrable h μ) :
     Integrable h (κ.cycleOccupation x) := by
@@ -385,8 +397,9 @@ theorem Invariant.integrable_cycleOccupation (hμ : κ.Invariant μ) (hx : κ.Is
   rwa [← hμ.eq_smul_cycleOccupation hx hμx]
 
 omit [NormedSpace ℝ E] in
-/-- On an irreducible chain with `x` recurrent, the cycle sum of a function integrable for an
-invariant measure `μ` with `μ {x} ≠ 0` is integrable for the chain started at `x`. -/
+/-- On an irreducible chain with {lean}`x` recurrent, the cycle sum of a function integrable for an
+invariant measure {lean}`μ` with {lean}`μ {x} ≠ 0` is integrable for the chain started at {lean}`x`.
+-/
 theorem Invariant.integrable_cycleSum (hμ : κ.Invariant μ) (hx : κ.IsRecurrent x)
     (hμx₀ : μ {x} ≠ 0) {h : α → E} (hh : Integrable h μ) :
     Integrable (cycleSum x h) (markovChainLaw (Measure.dirac x) κ) := by
@@ -394,9 +407,9 @@ theorem Invariant.integrable_cycleSum (hμ : κ.Invariant μ) (hx : κ.IsRecurre
   · simp [hμ.eq_zero_of_integrable_of_apply_singleton_eq_top hμx hh]
   exact Kernel.integrable_cycleSum (hμ.integrable_cycleOccupation hx hμx₀ hμx hh)
 
-/-- **The cycle formula against an invariant measure**: on an irreducible chain with `x`
-recurrent, every invariant measure `μ` integrates a `μ`-integrable function `h` to `μ {x}` times
-the expected cycle sum of `h` under the chain started at `x`. -/
+/-- *The cycle formula against an invariant measure*: on an irreducible chain with {lean}`x`
+recurrent, every invariant measure {lean}`μ` integrates a {lean}`μ`-integrable function {lean}`h` to
+{lean}`μ {x}` times the expected cycle sum of {lean}`h` under the chain started at {lean}`x`. -/
 theorem Invariant.integral_eq_measureReal_smul_integral_cycleSum (hμ : κ.Invariant μ)
     (hx : κ.IsRecurrent x) {h : α → E} (hh : Integrable h μ) :
     ∫ y, h y ∂μ = μ.real {x} • ∫ w, cycleSum x h w ∂markovChainLaw (Measure.dirac x) κ := by
@@ -417,11 +430,12 @@ section Excursion
 
 variable [Countable α] [CompleteSpace E]
 
-/-- **The strong law for excursion sums.** At a recurrent state `x` of a chain on a countable
-state space, let `h`, with values in a Banach space, be integrable for the cycle occupation
-measure. The sums `h x + ∑_{y ∈ excursion w x j} h y` of `h` over the successive return cycles of
-the chain started at `x` are independent copies of the cycle sum of `h`, so their averages converge
-almost surely to `∫ h ∂(κ.cycleOccupation x)`. -/
+/-- *The strong law for excursion sums.* At a recurrent state {lean}`x` of a chain on a countable
+state space, let {lean}`h`, with values in a Banach space, be integrable for the cycle occupation
+measure. The sums $`h(x) + \sum_{y \in \operatorname{excursion}(w, x, j)} h(y)` of {lean}`h` over
+the successive return cycles of the chain started at {lean}`x` are independent copies of the cycle
+sum of {lean}`h`, so their averages converge almost surely to
+{lean}`∫ y, h y ∂(κ.cycleOccupation x)`. -/
 theorem IsRecurrent.ae_tendsto_inv_smul_sum_excursion (hx : κ.IsRecurrent x) {h : α → E}
     (hh : Integrable h (κ.cycleOccupation x)) :
     ∀ᵐ w ∂markovChainLaw (Measure.dirac x) κ,

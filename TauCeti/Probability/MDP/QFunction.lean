@@ -8,53 +8,68 @@ module
 public import TauCeti.Probability.MDP.Bellman
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Probability.MDP.Optimality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Q-functions of a discounted Markov decision process
 
-A bounded Q-function is an element `q` of `BoundedFn (S × A)`: a bounded value for each state and
-action. For a nonempty action space, `MDP.maxQ q s = ⨆ b, q (s, b)` is the supremum of `q` over
-the actions at the state `s`, and the **Q-Bellman operator**
-`M.qBellman γ q (s, a) = M.reward s a + γ * M.expect (maxQ q) s a` is the one-step lookahead of
-`maxQ q`. The **optimal Q-function** `M.optimalQ γ` is the `limUnder` of the iterates of the
-Q-Bellman operator from `0`. This definition is total: it has a value for every state space and
-every `γ`, and this value is a junk value when the iterates do not converge.
+A bounded Q-function is an element $`q` of {forward_lean (ns := TauCeti.MDP)}`BoundedFn (S × A)`: a
+bounded value for each state and action. For a nonempty action space,
+$`\operatorname{maxQ}(q)(s) = \sup_b q(s, b)` is the supremum of $`q` over the actions at the state
+$`s`, and the *Q-Bellman operator*
+$`\operatorname{qBellman}_M(\gamma, q)(s, a) = \operatorname{reward}_M(s, a) + \gamma \cdot \operatorname{expect}_M(\operatorname{maxQ}(q))(s, a)`
+is the one-step lookahead of $`\operatorname{maxQ}(q)`. The *optimal Q-function*
+$`\operatorname{optimalQ}_M(\gamma)` is the {name}`Filter.limUnder` of the iterates of the Q-Bellman
+operator from $`0`. This definition is total: it has a value for every state space and every
+$`\gamma`, and this value is a junk value when the iterates do not converge.
 
 The convergence, contraction and optimality results are for a countable state space with
-measurable singletons and `γ < 1`. With these hypotheses the iterates converge.
+measurable singletons and $`\gamma < 1`. With these hypotheses the iterates converge.
 
 For finitely many actions, the Q-Bellman operator and the Bellman optimality operator
-`MDP.bellman` are related by `maxQ (M.qBellman γ q) = M.bellman γ (maxQ q)`. For a countable state
-space with measurable singletons and `γ < 1`, this identity transports the Bellman optimality
-equation to Q-functions: the optimal Q-function is the one-step lookahead of the optimal value,
-and the optimal value is its maximum over the actions.
+{name (full := TauCeti.MDP.bellman)}`MDP.bellman` are related by
+$`\operatorname{maxQ}(\operatorname{qBellman}_M(\gamma, q)) = \operatorname{bellman}_M(\gamma, \operatorname{maxQ}(q))`.
+For a countable state space with measurable singletons and $`\gamma < 1`, this identity transports
+the Bellman optimality equation to Q-functions: the optimal Q-function is the one-step lookahead of
+the optimal value, and the optimal value is its maximum over the actions.
 
 ## Main results
 
-The results on the contraction and on `MDP.optimalQ` are for a countable state space with
-measurable singletons. The last four also need finitely many actions.
+The results on the contraction and on {forward (full := TauCeti.MDP.optimalQ)}`MDP.optimalQ` are for
+a countable state space with measurable singletons. The last four also need finitely many actions.
 
-* `MDP.norm_maxQ_le`, `MDP.lipschitzWith_maxQ`: `maxQ` does not increase the sup norm and is
-  `1`-Lipschitz.
-* `MDP.maxQ_qBellman`: `maxQ (M.qBellman γ q) = M.bellman γ (maxQ q)`.
-* `MDP.contractingWith_qBellman`: for a countable state space with measurable singletons and
-  `γ < 1`, the Q-Bellman operator is a `γ`-contraction of `BoundedFn (S × A)`.
-* `MDP.qBellman_optimalQ`, `MDP.qBellman_eq_self_iff`: for `γ < 1` the optimal Q-function is the
-  unique fixed point of the Q-Bellman operator; `MDP.tendsto_iterate_qBellman`: the iterates from
-  any bounded Q-function converge to it.
-* `MDP.optimalQ_apply`: `M.optimalQ γ (s, a) = M.reward s a + γ * M.expect (M.optimalValue γ) s a`.
-* `MDP.maxQ_optimalQ`: `maxQ (M.optimalQ γ) = M.optimalValue γ`.
-* `MDP.isGreedy_optimalValue_iff`: a deterministic policy is greedy for the optimal value if and
-  only if each of its actions maximizes the optimal Q-function.
-* `MDP.value_ofDet_eq_optimalValue_iff`: a deterministic policy is optimal if and only if each of
-  its actions maximizes the optimal Q-function.
+* {forward (full := TauCeti.MDP.norm_maxQ_le)}`MDP.norm_maxQ_le`,
+  {forward (full := TauCeti.MDP.lipschitzWith_maxQ)}`MDP.lipschitzWith_maxQ`:
+  {forward (full := TauCeti.MDP.maxQ)}`maxQ` does not increase the sup norm and is $`1`-Lipschitz.
+* {forward (full := TauCeti.MDP.maxQ_qBellman)}`MDP.maxQ_qBellman`:
+  $`\operatorname{maxQ}(\operatorname{qBellman}_M(\gamma, q)) = \operatorname{bellman}_M(\gamma, \operatorname{maxQ}(q))`.
+* {forward (full := TauCeti.MDP.contractingWith_qBellman)}`MDP.contractingWith_qBellman`: for a
+  countable state space with measurable singletons and $`\gamma < 1`, the Q-Bellman operator is a
+  $`\gamma`-contraction of {forward_lean (ns := TauCeti.MDP)}`BoundedFn (S × A)`.
+* {forward (full := TauCeti.MDP.qBellman_optimalQ)}`MDP.qBellman_optimalQ`,
+  {forward (full := TauCeti.MDP.qBellman_eq_self_iff)}`MDP.qBellman_eq_self_iff`: for $`\gamma < 1`
+  the optimal Q-function is the unique fixed point of the Q-Bellman operator;
+  {forward (full := TauCeti.MDP.tendsto_iterate_qBellman)}`MDP.tendsto_iterate_qBellman`: the
+  iterates from any bounded Q-function converge to it.
+* {forward (full := TauCeti.MDP.optimalQ_apply)}`MDP.optimalQ_apply`:
+  $`\operatorname{optimalQ}_M(\gamma)(s, a) = \operatorname{reward}_M(s, a) + \gamma \cdot \operatorname{expect}_M(\operatorname{optimalValue}_M(\gamma))(s, a)`.
+* {forward (full := TauCeti.MDP.maxQ_optimalQ)}`MDP.maxQ_optimalQ`:
+  $`\operatorname{maxQ}(\operatorname{optimalQ}_M(\gamma)) = \operatorname{optimalValue}_M(\gamma)`.
+* {forward (full := TauCeti.MDP.isGreedy_optimalValue_iff)}`MDP.isGreedy_optimalValue_iff`: a
+  deterministic policy is greedy for the optimal value if and only if each of its actions maximizes
+  the optimal Q-function.
+* {forward (full := TauCeti.MDP.value_ofDet_eq_optimalValue_iff)}`MDP.value_ofDet_eq_optimalValue_iff`:
+  a deterministic policy is optimal if and only if each of its actions maximizes the optimal
+  Q-function.
 
 ## References
 
-* C. J. C. H. Watkins and P. Dayan, *Q-learning*, Machine Learning **8** (1992), 279–292,
+* C. J. C. H. Watkins and P. Dayan, _Q-learning_, Machine Learning *8* (1992), 279–292,
   Section 2.
-* J. N. Tsitsiklis, *Asynchronous stochastic approximation and Q-learning*, Machine Learning
-  **16** (1994), 185–202, Section 7.
+* J. N. Tsitsiklis, _Asynchronous stochastic approximation and Q-learning_, Machine Learning
+  *16* (1994), 185–202, Section 7.
 -/
 
 public section
@@ -81,15 +96,15 @@ private theorem abs_iSup_apply_le (q : BoundedFn (S × A)) (s : S) :
   exact (neg_le_of_abs_le (lp.infty_abs_apply_le_norm q (s, b))).trans
     (le_ciSup (lp.infty_bddAbove_range_comp q (Prod.mk s)) b)
 
-/-- The state function `s ↦ ⨆ b, q (s, b)` of a bounded Q-function `q`: the supremum of `q` over
-the actions at each state. -/
+/-- The state function {lean}`fun s ↦ ⨆ b, q (s, b)` of a bounded Q-function {lean}`q`: the supremum
+of {lean}`q` over the actions at each state. -/
 def maxQ (q : BoundedFn (S × A)) : BoundedFn S :=
   ⟨fun s ↦ ⨆ b, q (s, b),
     memℓp_infty ⟨‖q‖, by
       rintro _ ⟨s, rfl⟩
       exact (Real.norm_eq_abs _).trans_le (abs_iSup_apply_le q s)⟩⟩
 
-/-- The value of `maxQ q` at a state is the supremum of `q` over the actions. -/
+/-- The value of {lean}`maxQ q` at a state is the supremum of {lean}`q` over the actions. -/
 theorem maxQ_apply (q : BoundedFn (S × A)) (s : S) : maxQ q s = ⨆ b, q (s, b) := (rfl)
 
 /-- Every action value is below the supremum over the actions. -/
@@ -101,7 +116,8 @@ theorem maxQ_le_iff (q : BoundedFn (S × A)) (s : S) (c : ℝ) :
     maxQ q s ≤ c ↔ ∀ a, q (s, a) ≤ c :=
   ciSup_le_iff (lp.infty_bddAbove_range_comp q (Prod.mk s))
 
-/-- If `q (s, a) = v s` for every state `s` and action `a`, then `maxQ q = v`. -/
+/-- If {lean}`∀ s a, q (s, a) = v s` for every state $`s` and action $`a`, then {lean}`maxQ q = v`.
+-/
 theorem maxQ_eq_of_forall_eq {q : BoundedFn (S × A)} {v : BoundedFn S}
     (h : ∀ s a, q (s, a) = v s) : maxQ q = v :=
   lp.ext (funext fun s ↦ by simp only [maxQ_apply, h, ciSup_const])
@@ -111,13 +127,13 @@ theorem maxQ_eq_of_forall_eq {q : BoundedFn (S × A)} {v : BoundedFn S}
 theorem maxQ_zero : maxQ (0 : BoundedFn (S × A)) = 0 :=
   maxQ_eq_of_forall_eq fun _ _ ↦ by simp only [FunLike.coe_zero, Pi.zero_apply]
 
-/-- The supremum over the actions of the constant Q-function `c` is the constant `c`. -/
+/-- The supremum over the actions of the constant Q-function {lean}`c` is the constant {lean}`c`. -/
 @[simp]
 theorem maxQ_smul_one (c : ℝ) : maxQ (c • 1 : BoundedFn (S × A)) = c • 1 :=
   maxQ_eq_of_forall_eq fun _ _ ↦ by
     simp only [FunLike.coe_smul, FunLike.coe_one, Pi.smul_apply, Pi.one_apply]
 
-/-- The supremum over the actions of the constant Q-function `1` is the constant `1`. -/
+/-- The supremum over the actions of the constant Q-function $`1` is the constant $`1`. -/
 @[simp]
 theorem maxQ_one : maxQ (1 : BoundedFn (S × A)) = 1 :=
   maxQ_eq_of_forall_eq fun _ _ ↦ by simp only [FunLike.coe_one, Pi.one_apply]
@@ -133,7 +149,8 @@ theorem maxQ_mono {q q' : BoundedFn (S × A)} (h : ∀ sa, q sa ≤ q' sa) (s : 
     maxQ q s ≤ maxQ q' s :=
   (maxQ_le_iff q s _).2 fun a ↦ (h (s, a)).trans (le_maxQ q' s a)
 
-/-- Raising a Q-function by a constant `c` raises its supremum over the actions by `c`. -/
+/-- Raising a Q-function by a constant {lean}`c` raises its supremum over the actions by {lean}`c`.
+-/
 theorem maxQ_add_smul_one (q : BoundedFn (S × A)) (c : ℝ) :
     maxQ (q + c • 1) = maxQ q + c • 1 := by
   refine lp.ext (funext fun s ↦ ?_)
@@ -153,7 +170,7 @@ theorem norm_maxQ_sub_le (q q' : BoundedFn (S × A)) : ‖maxQ q - maxQ q'‖ �
   rw [FunLike.coe_sub, Pi.sub_apply, Real.norm_eq_abs, abs_sub_le_iff]
   exact ⟨maxQ_sub_le q q' s, norm_sub_rev q q' ▸ maxQ_sub_le q' q s⟩
 
-/-- The supremum over the actions is `1`-Lipschitz for the sup norms. -/
+/-- The supremum over the actions is $`1`-Lipschitz for the sup norms. -/
 theorem lipschitzWith_maxQ : LipschitzWith 1 (maxQ : BoundedFn (S × A) → BoundedFn S) :=
   LipschitzWith.of_dist_le_mul fun q q' ↦ by
     rw [dist_eq_norm, dist_eq_norm, NNReal.coe_one, one_mul]
@@ -163,8 +180,9 @@ theorem lipschitzWith_maxQ : LipschitzWith 1 (maxQ : BoundedFn (S × A) → Boun
 
 variable [MeasurableSpace S] (M : MDP S A)
 
-/-- The Q-Bellman operator `q ↦ ((s, a) ↦ reward s a + γ * expect (maxQ q) s a)`, acting on bounded
-Q-functions. -/
+/-- The Q-Bellman operator
+$`q \mapsto ((s, a) \mapsto \operatorname{reward}(s, a) + \gamma \cdot \operatorname{expect}(\operatorname{maxQ}(q))(s, a))`,
+acting on bounded Q-functions. -/
 def qBellman (γ : ℝ≥0) (q : BoundedFn (S × A)) : BoundedFn (S × A) :=
   ⟨fun sa ↦ M.reward sa.1 sa.2 + γ * M.expect (maxQ q) sa.1 sa.2,
     memℓp_infty ⟨M.rewardBound + γ * ‖maxQ q‖, by
@@ -181,7 +199,8 @@ theorem qBellman_zero_apply (q : BoundedFn (S × A)) (s : S) (a : A) :
     M.qBellman 0 q (s, a) = M.reward s a := by
   simp
 
-/-- The one-step bound for the Q-Bellman operator: `‖qBellman γ q‖ ≤ rewardBound + γ ‖q‖`. -/
+/-- The one-step bound for the Q-Bellman operator:
+{lean}`‖M.qBellman γ q‖ ≤ M.rewardBound + γ * ‖q‖`. -/
 theorem norm_qBellman_le [Nonempty S] (γ : ℝ≥0) (q : BoundedFn (S × A)) :
     ‖M.qBellman γ q‖ ≤ M.rewardBound + γ * ‖q‖ := by
   refine lp.norm_le_of_forall_le' _ fun ⟨s, a⟩ ↦ ?_
@@ -196,11 +215,11 @@ theorem maxQ_qBellman [Finite A] (γ : ℝ≥0) (q : BoundedFn (S × A)) :
     maxQ (M.qBellman γ q) = M.bellman γ (maxQ q) :=
   lp.ext (funext fun s ↦ by simp only [maxQ_apply, qBellman_apply, bellman_apply])
 
-/-- The optimal Q-function, defined as the `limUnder` of the iterates of the Q-Bellman operator
-from `0`. The definition is total: when the iterates do not converge, its value is a junk value.
-For a countable state space with measurable singletons and `γ < 1`, the iterates converge
-(`MDP.tendsto_iterate_qBellman`) and `optimalQ` is the unique fixed point of the Q-Bellman
-operator (`MDP.qBellman_optimalQ`, `MDP.qBellman_eq_self_iff`). -/
+/-- The optimal Q-function, defined as the {name}`limUnder` of the iterates of the Q-Bellman
+operator from $`0`. The definition is total: when the iterates do not converge, its value is a junk
+value. For a countable state space with measurable singletons and $`\gamma < 1`, the iterates
+converge ({forward}`MDP.tendsto_iterate_qBellman`) and {name}`optimalQ` is the unique fixed point of
+the Q-Bellman operator ({forward}`MDP.qBellman_optimalQ`, {forward}`MDP.qBellman_eq_self_iff`). -/
 def optimalQ (γ : ℝ≥0) : BoundedFn (S × A) :=
   limUnder atTop fun k ↦ (M.qBellman γ)^[k] 0
 
@@ -216,51 +235,51 @@ theorem qBellman_mono (γ : ℝ≥0) {q q' : BoundedFn (S × A)} (h : ∀ sa, q 
   gcongr
   exact M.expect_mono (M.integrable_trans _ s a) (M.integrable_trans _ s a) (maxQ_mono h)
 
-/-- Raising the argument of the Q-Bellman operator by a constant `c` raises its value by
-`γ * c`. -/
+/-- Raising the argument of the Q-Bellman operator by a constant {lean}`c` raises its value by
+$`\gamma \cdot c`. -/
 theorem qBellman_add_smul_one (γ : ℝ≥0) (q : BoundedFn (S × A)) (c : ℝ) :
     M.qBellman γ (q + c • 1) = M.qBellman γ q + ((γ : ℝ) * c) • 1 := by
   refine lp.ext (funext fun ⟨s, a⟩ ↦ ?_)
   rw [lp.infty_coeFn_add_smul_one (M.qBellman γ q)]
   simp only [qBellman_apply, maxQ_add_smul_one, expect_add_smul_one, mul_add, add_assoc]
 
-/-- The Q-Bellman operator is `γ`-Lipschitz for the sup norm, for every `γ`. -/
+/-- The Q-Bellman operator is {lean}`γ`-Lipschitz for the sup norm, for every {lean}`γ`. -/
 theorem lipschitzWith_qBellman (γ : ℝ≥0) : LipschitzWith γ (M.qBellman γ) :=
   lp.lipschitzWith_of_mono_of_le_add_const (fun _ _ h ↦ M.qBellman_mono γ h)
     fun q c _ sa ↦ by rw [qBellman_add_smul_one, lp.infty_coeFn_add_smul_one]
 
-/-- For `γ < 1` the Q-Bellman operator is a `γ`-contraction of the sup norm. -/
+/-- For $`\gamma < 1` the Q-Bellman operator is a {lean}`γ`-contraction of the sup norm. -/
 theorem contractingWith_qBellman {γ : ℝ≥0} (hγ : γ < 1) : ContractingWith γ (M.qBellman γ) :=
   ⟨hγ, M.lipschitzWith_qBellman γ⟩
 
 variable {γ : ℝ≥0}
 
-/-- The optimal Q-function is the fixed point of the contraction `qBellman γ`. -/
+/-- The optimal Q-function is the fixed point of the contraction {lean}`M.qBellman γ`. -/
 private theorem optimalQ_eq_fixedPoint (hγ : γ < 1) :
     M.optimalQ γ = ContractingWith.fixedPoint _ (M.contractingWith_qBellman hγ) :=
   ((M.contractingWith_qBellman hγ).tendsto_iterate_fixedPoint 0).limUnder_eq
 
-/-- For `γ < 1` the iterates of the Q-Bellman operator from any bounded Q-function converge to the
-optimal Q-function. -/
+/-- For $`\gamma < 1` the iterates of the Q-Bellman operator from any bounded Q-function converge to
+the optimal Q-function. -/
 theorem tendsto_iterate_qBellman (hγ : γ < 1) (q : BoundedFn (S × A)) :
     Tendsto (fun k ↦ (M.qBellman γ)^[k] q) atTop (𝓝 (M.optimalQ γ)) := by
   rw [M.optimalQ_eq_fixedPoint hγ]
   exact (M.contractingWith_qBellman hγ).tendsto_iterate_fixedPoint q
 
-/-- **The Bellman optimality equation for Q-functions.** For `γ < 1` the optimal Q-function is a
+/-- *The Bellman optimality equation for Q-functions.* For $`\gamma < 1` the optimal Q-function is a
 fixed point of the Q-Bellman operator. -/
 theorem qBellman_optimalQ (hγ : γ < 1) : M.qBellman γ (M.optimalQ γ) = M.optimalQ γ := by
   rw [M.optimalQ_eq_fixedPoint hγ]
   exact ContractingWith.fixedPoint_isFixedPt _
 
-/-- For `γ < 1` the optimal Q-function is the unique fixed point of the Q-Bellman operator. -/
+/-- For $`\gamma < 1` the optimal Q-function is the unique fixed point of the Q-Bellman operator. -/
 theorem qBellman_eq_self_iff (hγ : γ < 1) {q : BoundedFn (S × A)} :
     M.qBellman γ q = q ↔ q = M.optimalQ γ := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ M.qBellman_optimalQ hγ⟩
   rw [M.optimalQ_eq_fixedPoint hγ]
   exact ContractingWith.fixedPoint_unique _ h
 
-/-- For `γ < 1` the optimal Q-function is bounded by `rewardBound / (1 - γ)`. -/
+/-- For $`\gamma < 1` the optimal Q-function is bounded by {forward_lean}`rewardBound / (1 - γ)`. -/
 theorem norm_optimalQ_le [Nonempty S] (hγ : γ < 1) :
     ‖M.optimalQ γ‖ ≤ M.rewardBound / (1 - γ) :=
   norm_le_div_of_isFixedPt (NNReal.coe_lt_one.2 hγ) (M.norm_qBellman_le γ _)
@@ -277,17 +296,18 @@ section Finite
 variable [Finite A] [Nonempty A] [MeasurableSpace S] (M : MDP S A) [Countable S]
   [MeasurableSingletonClass S] {γ : ℝ≥0}
 
-/-- For `γ < 1` the optimal value is the maximum of the optimal Q-function over the actions. -/
+/-- For $`\gamma < 1` the optimal value is the maximum of the optimal Q-function over the actions.
+-/
 theorem maxQ_optimalQ (hγ : γ < 1) : maxQ (M.optimalQ γ) = M.optimalValue γ :=
   (M.bellman_eq_self_iff hγ).1 (by rw [← maxQ_qBellman, M.qBellman_optimalQ hγ])
 
-/-- For `γ < 1` the optimal Q-function is the one-step lookahead of the optimal value. -/
+/-- For $`\gamma < 1` the optimal Q-function is the one-step lookahead of the optimal value. -/
 theorem optimalQ_apply (hγ : γ < 1) (s : S) (a : A) :
     M.optimalQ γ (s, a) = M.reward s a + γ * M.expect (M.optimalValue γ) s a := by
   rw [← M.qBellman_optimalQ hγ, qBellman_apply, M.maxQ_optimalQ hγ]
 
-/-- For `γ < 1` a deterministic policy is greedy for the optimal value if and only if, at every
-state, its action maximizes the optimal Q-function. -/
+/-- For $`\gamma < 1` a deterministic policy is greedy for the optimal value if and only if, at
+every state, its action maximizes the optimal Q-function. -/
 theorem isGreedy_optimalValue_iff (hγ : γ < 1) (π : S → A) :
     M.IsGreedy γ (M.optimalValue γ) π ↔ ∀ s a, M.optimalQ γ (s, a) ≤ M.optimalQ γ (s, π s) := by
   simp only [isGreedy_iff, M.optimalQ_apply hγ]
@@ -299,7 +319,7 @@ section Fintype
 variable [Fintype A] [Nonempty A] [MeasurableSpace S] (M : MDP S A) [Countable S]
   [MeasurableSingletonClass S] {γ : ℝ≥0}
 
-/-- For `γ < 1` a deterministic policy is optimal if and only if, at every state, its action
+/-- For $`\gamma < 1` a deterministic policy is optimal if and only if, at every state, its action
 maximizes the optimal Q-function. -/
 theorem value_ofDet_eq_optimalValue_iff (hγ : γ < 1) (π : S → A) :
     M.value γ (ofDet π) = M.optimalValue γ ↔

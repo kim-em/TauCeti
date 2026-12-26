@@ -10,25 +10,29 @@ public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Recurrence
 public import TauCeti.Probability.MarkovChain.Occupation
 public import TauCeti.Analysis.SpecificLimits.CentralBinomial
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite mean return time of nearest-neighbor integer walks
 
-Every nearest-neighbor integer walk `integerWalk p` (`p : unitInterval`) has infinite
-extended mean first positive return time, with no symmetry assumption on `p`. For the
-symmetric walk (`p = 1 / 2`), central binomial return probabilities tend to zero, so their
-Cesàro averages vanish whereas the occupation strong law identifies their limit with the
-reciprocal extended mean return time; a finite mean would give a positive reciprocal. For
-every biased walk (`p ≠ 1 / 2`), including the deterministic endpoints `0` and `1`, the
-walk is transient and therefore also has infinite mean return time.
+Every nearest-neighbor integer walk {forward_lean (ns := TauCeti.Probability)}`integerWalk p`
+({forward_lean (ns := TauCeti.Probability)}`(p : unitInterval)`) has infinite extended mean first
+positive return time, with no symmetry assumption on $`p`. For the symmetric walk ($`p = 1 / 2`),
+central binomial return probabilities tend to zero, so their Cesàro averages vanish whereas the
+occupation strong law identifies their limit with the reciprocal extended mean return time; a finite
+mean would give a positive reciprocal. For every biased walk ($`p \ne 1 / 2`), including the
+deterministic endpoints $`0` and $`1`, the walk is transient and therefore also has infinite mean
+return time.
 
-State classification consequences (null recurrence at `p = 1 / 2` and absence of positive
-recurrent states for every `p`) follow in
-`TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Classification`.
+State classification consequences (null recurrence at $`p = 1 / 2` and absence of positive
+recurrent states for every $`p`) follow in
+{module -checked}`TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Classification`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.6, 1.7, and 1.10.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.6, 1.7, and 1.10.
 -/
 
 public section
@@ -97,7 +101,7 @@ namespace ProbabilityTheory.HasLaw
 open TauCeti.Probability
 
 /-- Every realization of any nearest-neighbor integer walk has infinite extended mean first
-positive return. No symmetry assumption on `p` or topology on the sample space is required. -/
+positive return. No symmetry assumption on {lean}`p` or topology on the sample space is required. -/
 theorem lintegral_integerWalk_hittingAfter_eq_top
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℕ → ℤ}
     {p : unitInterval} {x : ℤ}

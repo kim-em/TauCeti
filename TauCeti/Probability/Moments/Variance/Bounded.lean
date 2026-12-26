@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variance bounds for bounded random variables
 
-For an almost everywhere measurable random variable with values in `[0, b]` almost surely under a
-probability measure, `TauCeti.variance_le_mul_integral_of_ae_mem_Icc` bounds its variance by `b`
-times its mean.
+For an almost everywhere measurable random variable with values in $`[0, b]` almost surely under a
+probability measure, {forward}`TauCeti.variance_le_mul_integral_of_ae_mem_Icc` bounds its variance
+by $`b` times its mean.
 -/
 
 public section
@@ -21,8 +24,9 @@ open MeasureTheory ProbabilityTheory
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- **The variance of a variable with values in `[0, b]`.** If `X` is almost everywhere measurable
-and `0 ≤ X ≤ b` almost surely under a probability measure, then `Var X ≤ b E X`. -/
+/-- *The variance of a variable with values in $`[0, b]`.* If {lean}`X` is almost everywhere
+measurable and $`0 \le X \le b` almost surely under a probability measure, then
+$`\operatorname{Var}(X) \le b \, \mathbb{E}[X]`. -/
 theorem TauCeti.variance_le_mul_integral_of_ae_mem_Icc [IsProbabilityMeasure μ] {X : Ω → ℝ}
     {b : ℝ} (hX : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc 0 b) (hXm : AEMeasurable X μ) :
     variance X μ ≤ b * μ[X] := by

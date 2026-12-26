@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Martingale.Difference.Finite
 public import TauCeti.Probability.Martingale.OnCover
 
+set_option doc.verso true
+
 /-!
 # Finite Lᵖ differences as martingales on a cover
 
 Local centering on finite-measure past events gives relative conditional mean zero.
 Taking strongly measurable versions of the differences and then partial sums realizes
-every finite Lᵖ difference sequence, for `p ≥ 1`, as the increments of a zero-start
+every finite Lᵖ difference sequence, for $`p \ge 1`, as the increments of a zero-start
 martingale on a cover. The realization is constant after the last difference and belongs
 to Lᵖ at every time. This permits estimates for martingales on general filtrations to be
 applied directly to the finite difference tests.
@@ -62,7 +64,7 @@ theorem LpDifferences.isRelativeCondExp (hd : LpDifferences μ F p d) (i : Fin n
     ((hd' i).2.2 s hs ((measure_mono hsB).trans_lt
       (measure_spanningSets_trim_lt_top (F.le i) μ k))).2.symm
 
-/-- Every finite Lᵖ difference sequence, `p ≥ 1`, is almost everywhere the increment
+/-- Every finite Lᵖ difference sequence, $`p \ge 1`, is almost everywhere the increment
 sequence of a zero-start martingale on a cover with Lᵖ levels, stopped at its horizon.
 Its terminal value is almost everywhere the sum of the differences. -/
 theorem LpDifferences.exists_martingaleOnCover (hd : LpDifferences μ F p d) (hp : 1 ≤ p) :

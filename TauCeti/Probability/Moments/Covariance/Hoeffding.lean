@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.Probability.Moments.Covariance.Basic
 import TauCeti.MeasureTheory.Integral.LayerCake
 
+set_option doc.verso true
+
 /-!
 # Hoeffding's covariance identity
 
@@ -71,7 +73,7 @@ private lemma covariance_layer (hX : AEMeasurable X P) (hY : AEMeasurable Y P) (
     neg_neg]
   exact covariance_indicator_one hs ht
 
-/-- **Hoeffding's covariance identity**. For integrable variables with integrable product,
+/-- *Hoeffding's covariance identity*. For integrable variables with integrable product,
 the joint CDF minus the product of the marginal CDFs is Lebesgue integrable on the plane
 and its integral is the covariance. -/
 theorem hoeffding_covariance (hX : Integrable X P) (hY : Integrable Y P)

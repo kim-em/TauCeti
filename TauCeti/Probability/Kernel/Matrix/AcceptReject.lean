@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Probability.Kernel.Matrix.Basic
 import TauCeti.Basic.ENNReal.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Accept–reject kernels on a finite state space
 
-Let `ι` be a finite state space, `q` a proposal matrix and `a : ι → ι → ℝ` an acceptance. The
-**accept–reject kernel** `TauCeti.acceptRejectKernel q a` moves from `x` to `y ≠ x` with
-probability `q x y * a x y`, and stays at `x` with the remaining probability; its transition
-matrix is `TauCeti.acceptRejectMatrix q a`. For a nonnegative proposal whose rows sum to at most
-`1` and an acceptance with values in `[0, 1]`, it is Markov. The Metropolis–Hastings and
-Metropolis kernels are accept–reject kernels.
+Let $`\iota` be a finite state space, $`q` a proposal matrix and
+$`a : \iota \to \iota \to \mathbb{R}` an acceptance. The *accept–reject kernel*
+{forward}`TauCeti.acceptRejectKernel` of $`q` and $`a` moves from $`x` to $`y \ne x` with
+probability $`q(x, y) \cdot a(x, y)`, and stays at $`x` with the remaining probability; its
+transition matrix is {forward}`TauCeti.acceptRejectMatrix` of $`q` and $`a`. For a nonnegative
+proposal whose rows sum to at most $`1` and an acceptance with values in $`[0, 1]`, it is Markov.
+The Metropolis–Hastings and Metropolis kernels are accept–reject kernels.
 
 ## Main definitions
 
-* `TauCeti.acceptRejectMatrix q a`: the transition matrix of the accept–reject chain.
-* `TauCeti.acceptRejectKernel q a`: the kernel with that transition matrix (negative entries
-  clipped to `0`).
+* {forward}`TauCeti.acceptRejectMatrix` of $`q` and $`a`: the transition matrix of the accept–reject
+  chain.
+* {forward}`TauCeti.acceptRejectKernel` of $`q` and $`a`: the kernel with that transition matrix
+  (negative entries clipped to $`0`).
 
 ## Main results
 
-* `TauCeti.sum_acceptRejectMatrix`: every row of the accept–reject matrix sums to `1`.
-* `TauCeti.acceptRejectKernel_eq_toKernel`: under the Markov hypotheses, the accept–reject kernel
-  is `Matrix.rowStochastic.toKernel` of the positive part of its matrix.
-* `TauCeti.isMarkovKernel_acceptRejectKernel`: the accept–reject kernel is Markov.
+* {forward}`TauCeti.sum_acceptRejectMatrix`: every row of the accept–reject matrix sums to $`1`.
+* {forward}`TauCeti.acceptRejectKernel_eq_toKernel`: under the Markov hypotheses, the accept–reject
+  kernel is {name}`Matrix.rowStochastic.toKernel` of the positive part of its matrix.
+* {forward}`TauCeti.isMarkovKernel_acceptRejectKernel`: the accept–reject kernel is Markov.
 
-The definitions are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Bayes/MonteCarlo/MetropolisHastings.lean`.
+The definitions are adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Bayes/MonteCarlo/MetropolisHastings.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Bayes/MonteCarlo/MetropolisHastings.lean).
 -/
 
 public section
@@ -46,9 +52,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **accept–reject matrix** of a proposal `q` and an acceptance `a`: off the diagonal,
-`q x y * a x y`; the diagonal also carries the probability `1 - ∑ z, q x z * a x z` of a rejected
-proposal. -/
+/-- The *accept–reject matrix* of a proposal {lean}`q` and an acceptance {lean}`a`: off the
+diagonal, $`q(x, y) \cdot a(x, y)`; the diagonal also carries the probability
+$`1 - \sum_z q(x, z) \cdot a(x, z)` of a rejected proposal. -/
 def acceptRejectMatrix (q : Matrix ι ι ℝ) (a : ι → ι → ℝ) : Matrix ι ι ℝ :=
   Matrix.of fun x y ↦ q x y * a x y + if x = y then 1 - ∑ z, q x z * a x z else 0
 
@@ -56,8 +62,8 @@ theorem acceptRejectMatrix_apply (q : Matrix ι ι ℝ) (a : ι → ι → ℝ) 
     acceptRejectMatrix q a x y = q x y * a x y +
       if x = y then 1 - ∑ z, q x z * a x z else 0 := (rfl)
 
-/-- The diagonal entry of the accept–reject matrix: the accepted proposal to stay at `x` plus the
-probability of a rejected proposal. -/
+/-- The diagonal entry of the accept–reject matrix: the accepted proposal to stay at {lean}`x` plus
+the probability of a rejected proposal. -/
 theorem acceptRejectMatrix_apply_self (q : Matrix ι ι ℝ) (a : ι → ι → ℝ) (x : ι) :
     acceptRejectMatrix q a x x = q x x * a x x + (1 - ∑ z, q x z * a x z) := by
   simp [acceptRejectMatrix_apply]
@@ -67,14 +73,14 @@ theorem acceptRejectMatrix_apply_of_ne (q : Matrix ι ι ℝ) (a : ι → ι →
     (h : x ≠ y) : acceptRejectMatrix q a x y = q x y * a x y := by
   simp [acceptRejectMatrix_apply, h]
 
-/-- Every row of the accept–reject matrix sums to `1`. -/
+/-- Every row of the accept–reject matrix sums to $`1`. -/
 @[simp]
 theorem sum_acceptRejectMatrix (q : Matrix ι ι ℝ) (a : ι → ι → ℝ) (x : ι) :
     ∑ y, acceptRejectMatrix q a x y = 1 := by
   simp [acceptRejectMatrix_apply, Finset.sum_add_distrib]
 
-/-- For a nonnegative row of the proposal summing to at most `1` and an acceptance with values in
-`[0, 1]` on that row, the entries of the accept–reject matrix in that row are nonnegative. -/
+/-- For a nonnegative row of the proposal summing to at most $`1` and an acceptance with values in
+$`[0, 1]` on that row, the entries of the accept–reject matrix in that row are nonnegative. -/
 theorem acceptRejectMatrix_nonneg {q : Matrix ι ι ℝ} {a : ι → ι → ℝ} {x : ι}
     (hq : ∀ y, 0 ≤ q x y) (hq₁ : ∑ y, q x y ≤ 1) (ha₀ : ∀ y, 0 ≤ a x y) (ha₁ : ∀ y, a x y ≤ 1)
     (y : ι) : 0 ≤ acceptRejectMatrix q a x y := by
@@ -85,8 +91,8 @@ theorem acceptRejectMatrix_nonneg {q : Matrix ι ι ℝ} {a : ι → ι → ℝ}
   split_ifs
   exacts [sub_nonneg.mpr hrow, le_rfl]
 
-/-- For a nonnegative proposal whose rows sum to at most `1` and an acceptance with values in
-`[0, 1]`, the positive part of the accept–reject matrix is row-stochastic. -/
+/-- For a nonnegative proposal whose rows sum to at most $`1` and an acceptance with values in
+$`[0, 1]`, the positive part of the accept–reject matrix is row-stochastic. -/
 theorem map_toNNReal_acceptRejectMatrix_mem_rowStochastic {q : Matrix ι ι ℝ} {a : ι → ι → ℝ}
     (hq : ∀ x y, 0 ≤ q x y) (hq₁ : ∀ x, ∑ y, q x y ≤ 1) (ha₀ : ∀ x y, 0 ≤ a x y)
     (ha₁ : ∀ x y, a x y ≤ 1) :
@@ -99,9 +105,9 @@ theorem map_toNNReal_acceptRejectMatrix_mem_rowStochastic {q : Matrix ι ι ℝ}
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
-/-- The **accept–reject kernel** of a proposal `q` and an acceptance `a`, with transition matrix
-`acceptRejectMatrix q a` (negative entries, which do not occur under the hypotheses of
-`isMarkovKernel_acceptRejectKernel`, are replaced by `0`). -/
+/-- The *accept–reject kernel* of a proposal {lean}`q` and an acceptance {lean}`a`, with transition
+matrix {lean}`acceptRejectMatrix q a` (negative entries, which do not occur under the hypotheses of
+{forward}`isMarkovKernel_acceptRejectKernel`, are replaced by $`0`). -/
 def acceptRejectKernel (q : Matrix ι ι ℝ) (a : ι → ι → ℝ) : Kernel ι ι :=
   Kernel.ofFunOfCountable fun x ↦
     ∑ y, ENNReal.ofReal (acceptRejectMatrix q a x y) • Measure.dirac y
@@ -140,7 +146,7 @@ instance (q : Matrix ι ι ℝ) (a : ι → ι → ℝ) : IsFiniteKernel (accept
       (fun _ _ ↦ bot_le) (Finset.mem_univ x)⟩⟩
 
 /-- Under the Markov hypotheses, the accept–reject kernel is the kernel
-`Matrix.rowStochastic.toKernel` of the positive part of the accept–reject matrix. -/
+{name}`Matrix.rowStochastic.toKernel` of the positive part of the accept–reject matrix. -/
 theorem acceptRejectKernel_eq_toKernel {q : Matrix ι ι ℝ} {a : ι → ι → ℝ}
     (hq : ∀ x y, 0 ≤ q x y) (hq₁ : ∀ x, ∑ y, q x y ≤ 1) (ha₀ : ∀ x y, 0 ≤ a x y)
     (ha₁ : ∀ x y, a x y ≤ 1) :
@@ -149,16 +155,16 @@ theorem acceptRejectKernel_eq_toKernel {q : Matrix ι ι ℝ} {a : ι → ι →
   rw [← Kernel.toMatrix_inj, Matrix.rowStochastic.toMatrix_toKernel]
   exact Matrix.ext fun x y ↦ toMatrix_acceptRejectKernel_apply q a x y
 
-/-- For a nonnegative proposal whose rows sum to at most `1` and an acceptance with values in
-`[0, 1]`, the accept–reject kernel is Markov. -/
+/-- For a nonnegative proposal whose rows sum to at most $`1` and an acceptance with values in
+$`[0, 1]`, the accept–reject kernel is Markov. -/
 theorem isMarkovKernel_acceptRejectKernel {q : Matrix ι ι ℝ} {a : ι → ι → ℝ}
     (hq : ∀ x y, 0 ≤ q x y) (hq₁ : ∀ x, ∑ y, q x y ≤ 1) (ha₀ : ∀ x y, 0 ≤ a x y)
     (ha₁ : ∀ x y, a x y ≤ 1) : IsMarkovKernel (acceptRejectKernel q a) := by
   rw [acceptRejectKernel_eq_toKernel hq hq₁ ha₀ ha₁]
   infer_instance
 
-/-- For a nonnegative row of the proposal summing to at most `1` and an acceptance with values in
-`[0, 1]` on that row, the transition probability from `x` to `y` is the entry of the
+/-- For a nonnegative row of the proposal summing to at most $`1` and an acceptance with values in
+$`[0, 1]` on that row, the transition probability from {lean}`x` to {lean}`y` is the entry of the
 accept–reject matrix. -/
 theorem acceptRejectKernel_real_singleton {q : Matrix ι ι ℝ} {a : ι → ι → ℝ} {x : ι}
     (hq : ∀ y, 0 ≤ q x y) (hq₁ : ∑ y, q x y ≤ 1) (ha₀ : ∀ y, 0 ≤ a x y) (ha₁ : ∀ y, a x y ≤ 1)

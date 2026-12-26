@@ -9,50 +9,58 @@ public import TauCeti.MeasureTheory.Integral.Pi
 public import TauCeti.Probability.MarkovRandomField.Block
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Data.Finset.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coding sets and the pseudolikelihood of a Markov random field
 
-For a density `π : (∀ i, E i) → ℝ≥0` against a product of reference measures `ρ i`, the
-pseudolikelihood of `π` at `x` over a finite window `D` of sites is the product
-`TauCeti.pseudoLikelihood ρ π D x = ∏_{i ∈ D} π_i(x_i ∣ x_{-i})` of the full conditionals.
+For a density $`\pi : (\forall i, E(i)) \to \mathbb{R}_{\ge 0}` against a product of reference
+measures $`\rho i`, the pseudolikelihood of $`\pi` at $`x` over a finite window $`D` of sites is the
+product $`\operatorname{pseudoLikelihood}(\rho, \pi, D, x) = \prod_{i \in D} \pi_i(x_i \mid x_{-i})`
+({name}`TauCeti.pseudoLikelihood`) of the full conditionals.
 
-A *coding set* of a graph `G` is a set of pairwise non-adjacent sites, Mathlib's
-`SimpleGraph.IsIndepSet`. For a measurable everywhere positive Markov random field with nonzero
-finite site normalizers, the coordinates in a finite coding set `C` are conditionally
+A _coding set_ of a graph $`G` is a set of pairwise non-adjacent sites, Mathlib's
+{name}`SimpleGraph.IsIndepSet`. For a measurable everywhere positive Markov random field with
+nonzero finite site normalizers, the coordinates in a finite coding set $`C` are conditionally
 independent given the others, with the full conditionals as their laws:
-`π_C(z_C ∣ x_{S ∖ C}) = ∏_{i ∈ C} π_i(z_i ∣ x_{-i})`. In particular the pseudolikelihood over a
-coding set, Besag's coding likelihood, is the conditional density of `x_C` given `x_{S ∖ C}`.
+$`\pi_C(z_C \mid x_{S \setminus C}) = \prod_{i \in C} \pi_i(z_i \mid x_{-i})`. In particular the
+pseudolikelihood over a coding set, Besag's coding likelihood, is the conditional density of $`x_C`
+given $`x_{S \setminus C}`.
 
 The proof uses the Markov property one site at a time instead of a clique factorization: for
-`i ∈ C`, changing the coordinates in `C ∖ {i}` does not change the full conditional at `i`, so
-`π(z on C, x off C) π(x)^{|C|} = π(x) ∏_{i ∈ C} π(x with x_i := z_i)`; the block normalizer then
-factors into site normalizers by Tonelli's theorem. The set of sites may be infinite, and the
-reference measures need not be assumed σ-finite: a finite site normalizer of a positive
-measurable density makes `ρ i` σ-finite
-(`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`).
+$`i \in C`, changing the coordinates in $`C \setminus \{i\}` does not change the full conditional at
+$`i`, so
+$`\pi(z \text{ on } C, x \text{ off } C)\, \pi(x)^{|C|} = \pi(x) \prod_{i \in C} \pi(x \text{ with } x_i := z_i)`;
+the block normalizer then factors into site normalizers by Tonelli's theorem. The set of sites may
+be infinite, and the reference measures need not be assumed σ-finite: a finite site normalizer of a
+positive measurable density makes $`\rho i` σ-finite
+({name}`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`).
 
 ## Main definitions
 
-* `TauCeti.pseudoLikelihood ρ π D x`: the pseudolikelihood over the window `D`.
+* $`\operatorname{pseudoLikelihood}(\rho, \pi, D, x)` ({name}`TauCeti.pseudoLikelihood`): the
+  pseudolikelihood over the window $`D`.
 
 ## Main statements
 
-* `TauCeti.apply_mul_pow_card_eq_of_isIndepSet`: the product identity
-  `π(z on C, x off C) π(x)^{|C|} = π(x) ∏_{i ∈ C} π(x with x_i := z_i)` on a coding set `C`.
-* `TauCeti.setConditional_eq_prod_of_isIndepSet`: on a coding set, the block conditional is the
-  product of the full conditionals, and the coding likelihood is the block conditional at `x`.
+* {forward}`TauCeti.apply_mul_pow_card_eq_of_isIndepSet`: the product identity
+  $`\pi(z \text{ on } C, x \text{ off } C)\, \pi(x)^{|C|} = \pi(x) \prod_{i \in C} \pi(x \text{ with } x_i := z_i)`
+  on a coding set $`C`.
+* {forward}`TauCeti.setConditional_eq_prod_of_isIndepSet`: on a coding set, the block conditional is
+  the product of the full conditionals, and the coding likelihood is the block conditional at $`x`.
 
 ## References
 
 * J. Besag, Spatial interaction and the statistical analysis of lattice systems, *J. Roy.
   Statist. Soc. Ser. B* 36 (1974), 192–236, §6.1, p. 211.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, §5.4.2, pp. 191–194.
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, §5.4.2, pp. 191–194.
 
-The pseudolikelihood and the coding identity are adapted from B. Braams, `lean-MSSS`,
-`MSSS/Lattice/MarkovField.lean` (<https://github.com/bjbraams/lean-MSSS>;
-`setConditional_codingSet`), recast for densities against a product of reference measures with
-values in `ℝ≥0∞`.
+The pseudolikelihood and the coding identity are adapted from B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS), the file MSSS/Lattice/MarkovField.lean
+({url}`https://github.com/bjbraams/lean-MSSS`; the source's lemma on coding sets), recast for
+densities against a product of reference measures with values in $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -66,20 +74,20 @@ namespace TauCeti
 
 variable {S : Type*} [DecidableEq S] {E : S → Type*} [∀ i, MeasurableSpace (E i)]
 
-/-- The pseudolikelihood `∏_{i ∈ D} π_i(x_i ∣ x_{-i})` of `π` at `x` over the window `D`; over a
-coding set it is Besag's coding likelihood. -/
+/-- The pseudolikelihood $`\prod_{i \in D} \pi_i(x_i \mid x_{-i})` of {lean}`π` at {lean}`x` over
+the window {lean}`D`; over a coding set it is Besag's coding likelihood. -/
 def pseudoLikelihood (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0) (D : Finset S)
     (x : ∀ i, E i) : ℝ≥0∞ :=
   ∏ i ∈ D, fullConditional ρ π i x (x i)
 
 variable {ρ : ∀ i, Measure (E i)} {G : SimpleGraph S} {π : (∀ i, E i) → ℝ≥0}
 
-/-- The pseudolikelihood is the product of the full conditionals at the coordinates of `x`. -/
+/-- The pseudolikelihood is the product of the full conditionals at the coordinates of {lean}`x`. -/
 theorem pseudoLikelihood_def (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0) (D : Finset S)
     (x : ∀ i, E i) : pseudoLikelihood ρ π D x = ∏ i ∈ D, fullConditional ρ π i x (x i) :=
   (rfl)
 
-/-- The pseudolikelihood over the empty window is `1`. -/
+/-- The pseudolikelihood over the empty window is $`1`. -/
 @[simp]
 theorem pseudoLikelihood_empty (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i) → ℝ≥0)
     (x : ∀ i, E i) : pseudoLikelihood ρ π ∅ x = 1 :=
@@ -91,9 +99,10 @@ theorem pseudoLikelihood_singleton (ρ : ∀ i, Measure (E i)) (π : (∀ i, E i
     (x : ∀ i, E i) : pseudoLikelihood ρ π {i} x = fullConditional ρ π i x (x i) :=
   prod_singleton _ _
 
-/-- **The product identity on a coding set.** For a Markov random field with nonzero
-finite site normalizers and a finite set `C` of pairwise non-adjacent sites,
-`π(z on C, x off C) π(x)^{|C|} = π(x) ∏_{i ∈ C} π(x with x_i := z_i)`. -/
+/-- *The product identity on a coding set.* For a Markov random field with nonzero finite site
+normalizers and a finite set {lean}`C` of pairwise non-adjacent sites,
+$`\pi(z \text{ on } C, x \text{ off } C)\, \pi(x)^{|C|} = \pi(x) \prod_{i \in C} \pi(x \text{ with } x_i := z_i)`.
+-/
 theorem apply_mul_pow_card_eq_of_isIndepSet (hG : IsMarkovRandomField ρ G π)
     (hZ : ∀ i x, siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞)
     {C : Finset S} (hC : G.IsIndepSet (C : Set S)) (x z : ∀ i, E i) :
@@ -123,12 +132,12 @@ theorem apply_mul_pow_card_eq_of_isIndepSet (hG : IsMarkovRandomField ρ G π)
       _ = π x * (π (Function.update x i (z i)) *
           ∏ j ∈ C, π (Function.update x j (z j))) := by ring
 
-/-- **Coding sets.** For a measurable everywhere positive Markov random field with nonzero
-finite site normalizers and a finite set `C` of pairwise non-adjacent sites, the conditional
-density of the coordinates in `C` given the others is the product of the full conditionals, so
+/-- *Coding sets.* For a measurable everywhere positive Markov random field with nonzero
+finite site normalizers and a finite set {lean}`C` of pairwise non-adjacent sites, the conditional
+density of the coordinates in {lean}`C` given the others is the product of the full conditionals, so
 these coordinates are conditionally independent with the full conditionals as their laws; in
-particular the coding likelihood `pseudoLikelihood ρ π C x` is the conditional density
-`setConditional ρ π C x x`. -/
+particular the coding likelihood {lean}`pseudoLikelihood ρ π C` at $`x` is the conditional density
+$`\operatorname{setConditional}(\rho, \pi, C, x, x)`. -/
 theorem setConditional_eq_prod_of_isIndepSet (ρ : ∀ i, Measure (E i)) (G : SimpleGraph S)
     {π : (∀ i, E i) → ℝ≥0} (hπm : Measurable π) (hπ : ∀ x, π x ≠ 0)
     (hZ : ∀ i x, siteNormalizer ρ π i x ≠ 0 ∧ siteNormalizer ρ π i x ≠ ∞)

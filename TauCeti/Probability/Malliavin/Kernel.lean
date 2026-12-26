@@ -7,26 +7,32 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi.Append
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure space of kernels of multiple Wiener–Itô integrals
 
-For a σ-finite measure space `(T, μ)`, the kernels of order `q` of multiple Wiener–Itô integrals
-on `H = L²(T, μ)` are the elements of `L²(μ^q)`, where `μ^q = TauCeti.kernelMeasure μ q` is the
-product measure on `Fin q → T`.
+For a σ-finite measure space $`(T, \mu)`, the kernels of order $`q` of multiple Wiener–Itô integrals
+on $`H = L^2(T, \mu)` are the elements of $`L^2(\mu^q)`, where $`\mu^q` =
+{forward_lean}`TauCeti.kernelMeasure μ q` is the product measure on {forward_lean}`Fin q → T`.
 
-Concatenation of tuples `(s, u) ↦ Fin.append s u` identifies `μ^m ⊗ μ^k` with `μ^N` for
-`N = m + k` (`TauCeti.measurePreserving_append_kernelMeasure`), so that integrals over `T^N` can be
-computed by Fubini's theorem over the first `m` and the last `k` variables.
+Concatenation of tuples
+{forward_lean}`fun ((s, u) : (Fin m → T) × (Fin k → T)) ↦ Fin.append s u` identifies
+$`\mu^m \otimes \mu^k` with $`\mu^N` for $`N = m + k`
+({forward}`TauCeti.measurePreserving_append_kernelMeasure`), so that integrals over $`T^N` can be
+computed by Fubini's theorem over the first $`m` and the last $`k` variables.
 
 ## Main definitions
 
-* `TauCeti.kernelMeasure μ q`: the product measure `μ^q` on `Fin q → T`.
+* {forward_lean}`TauCeti.kernelMeasure μ q`: the product measure $`\mu^q` on
+  {forward_lean}`Fin q → T`.
 
 ## Main results
 
-* `TauCeti.measurePreserving_append_kernelMeasure`: concatenation of tuples carries
-  `μ^m ⊗ μ^k` to `μ^N` for `N = m + k`.
+* {forward}`TauCeti.measurePreserving_append_kernelMeasure`: concatenation of tuples carries
+  $`\mu^m \otimes \mu^k` to $`\mu^N` for $`N = m + k`.
 -/
 
 public section
@@ -39,7 +45,8 @@ variable {T : Type*} [MeasurableSpace T]
 
 variable (μ : Measure T)
 
-/-- The product measure `μ^q` on `Fin q → T`, on which the kernels of order `q` live. -/
+/-- The product measure $`\mu^q` on {lean}`Fin q → T`, on which the kernels of order {lean}`q` live.
+-/
 noncomputable def kernelMeasure (q : ℕ) : Measure (Fin q → T) :=
   Measure.pi fun _ ↦ μ
 
@@ -49,8 +56,9 @@ instance [SigmaFinite μ] (q : ℕ) : SigmaFinite (kernelMeasure μ q) := by
   rw [kernelMeasure_def]
   infer_instance
 
-/-- For `N = m + k`, concatenation of tuples `(s, u) ↦ Fin.append s u` carries `μ^m ⊗ μ^k` to
-`μ^N`. -/
+/-- For $`N = m + k`, concatenation of tuples
+{lean}`fun ((s, u) : (Fin m → T) × (Fin k → T)) ↦ Fin.append s u` carries
+$`\mu^m \otimes \mu^k` to $`\mu^N`. -/
 theorem measurePreserving_append_kernelMeasure [SigmaFinite μ] {m k N : ℕ} (h : N = m + k) :
     MeasurePreserving (fun z : (Fin m → T) × (Fin k → T) ↦ Fin.append z.1 z.2 ∘ Fin.cast h)
       ((kernelMeasure μ m).prod (kernelMeasure μ k)) (kernelMeasure μ N) := by

@@ -8,38 +8,44 @@ module
 public import Mathlib.Probability.Martingale.Centering
 import Mathlib.Probability.Martingale.OptionalSampling
 import Mathlib.Probability.Process.HittingTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail bounds for discrete Doob compensators
 
-Mathlib's Doob decomposition writes an adapted integrable process `f` indexed by `ℕ` as the sum of
-the martingale `martingalePart f ℱ μ` and the predictable process `A = predictablePart f ℱ μ`,
-the compensator of `f`. This file controls the upper tail of the compensator of a submartingale at
-a fixed index `N` by increments of `f` itself between stopping times and `N`.
+Mathlib's Doob decomposition writes an adapted integrable process $`f` indexed by $`\mathbb{N}` as
+the sum of the martingale $`\operatorname{martingalePart}(f, \mathcal{F}, \mu)` and the predictable
+process $`A = \operatorname{predictablePart}(f, \mathcal{F}, \mu)`, the compensator of $`f`. This
+file controls the upper tail of the compensator of a submartingale at a fixed index $`N` by
+increments of $`f` itself between stopping times and $`N`.
 
-* `MeasureTheory.predictablePart_eq_sub`: the compensator is the process minus its martingale
-  part.
-* `MeasureTheory.integrable_predictablePart`, `MeasureTheory.integral_predictablePart`: the
-  compensator of an integrable process is integrable, with expectation `E[f_N] - E[f_0]`.
-* `MeasureTheory.setIntegral_predictablePart_sub_stoppedValue`: on an event known at a stopping
-  time `σ ≤ N`, the compensator grows from `σ` to `N` by the same amount, on average, as `f`.
-* `MeasureTheory.Submartingale.exists_setIntegral_predictablePart_le`: for a submartingale and
-  `c > 0` there are stopping times `σ, ρ ≤ N` with
-  `∫_{c ≤ A_N} A_N ≤ ∫_{σ < N} (f_N - f_σ) + 2 ∫_{ρ < N} (f_N - f_ρ)`, where the events
-  `{σ < N}` and `{ρ < N}` have probability at most `E[f_N - f_0] / c` and
-  `2 E[f_N - f_0] / c`.
+* {forward}`MeasureTheory.predictablePart_eq_sub`: the compensator is the process minus its
+  martingale part.
+* {forward}`MeasureTheory.integrable_predictablePart`,
+  {forward}`MeasureTheory.integral_predictablePart`: the compensator of an integrable process is
+  integrable, with expectation $`E[f_N] - E[f_0]`.
+* {forward}`MeasureTheory.setIntegral_predictablePart_sub_stoppedValue`: on an event known at a
+  stopping time $`\sigma \le N`, the compensator grows from $`\sigma` to $`N` by the same amount, on
+  average, as $`f`.
+* {forward}`MeasureTheory.Submartingale.exists_setIntegral_predictablePart_le`: for a submartingale
+  and $`c > 0` there are stopping times $`\sigma, \rho \le N` with
+  $`\int_{c \le A_N} A_N \le \int_{\sigma < N} (f_N - f_{\sigma}) + 2 \int_{\rho < N} (f_N - f_{\rho})`,
+  where the events $`\{\sigma < N\}` and $`\{\rho < N\}` have probability at most
+  $`E[f_N - f_0] / c` and $`2 E[f_N - f_0] / c`.
 
-The stopping times are the first indices at which the compensator is about to reach `c` and
-`c / 2`; they are stopping times because the compensator is predictable. When `f` samples a
+The stopping times are the first indices at which the compensator is about to reach $`c` and
+$`c / 2`; they are stopping times because the compensator is predictable. When $`f` samples a
 continuous-time submartingale on a finite grid, the right side involves only values of the process
 at bounded stopping times, which is how the class DL property makes discrete compensators along a
 sequence of grids uniformly integrable.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, proof of Theorem 1.4.10.
-* M. Beiglböck, W. Schachermayer, B. Veliyev, *A short proof of the Doob–Meyer theorem*,
+* M. Beiglböck, W. Schachermayer, B. Veliyev, _A short proof of the Doob–Meyer theorem_,
   Stochastic Process. Appl. 122 (2012), 1204–1209.
 -/
 
@@ -66,7 +72,7 @@ theorem integrable_predictablePart [CompleteSpace E] (hint : ∀ n, Integrable (
   rw [predictablePart_eq_sub]
   exact (hint n).sub (integrable_martingalePart hint n)
 
-/-- The compensator of an integrable process at `n` has expectation `E[f_n] - E[f_0]`. -/
+/-- The compensator of an integrable process at {lean}`n` has expectation $`E[f_n] - E[f_0]`. -/
 theorem integral_predictablePart [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
     (hint : ∀ n, Integrable (f n) μ) (n : ℕ) :
     ∫ ω, predictablePart f ℱ μ n ω ∂μ = ∫ ω, f n ω ∂μ - ∫ ω, f 0 ω ∂μ := by
@@ -77,9 +83,9 @@ theorem integral_predictablePart [CompleteSpace E] [SigmaFiniteFiltration μ ℱ
       integrable_condExp, integral_condExp (ℱ.le n), integral_sub' (hint (n + 1)) (hint n), ih]
     abel
 
-/-- **Optional sampling for the Doob compensator.** On an event known at a stopping time
-`σ ≤ N`, the compensator of an adapted integrable process grows from `σ` to `N` by the same
-amount, on average, as the process itself. -/
+/-- *Optional sampling for the Doob compensator.* On an event known at a stopping time
+$`\sigma \le N`, the compensator of an adapted integrable process grows from {lean}`σ` to {lean}`N`
+by the same amount, on average, as the process itself. -/
 theorem setIntegral_predictablePart_sub_stoppedValue [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
     (hf : StronglyAdapted ℱ f) (hint : ∀ n, Integrable (f n) μ) {σ : Ω → WithTop ℕ}
     (hσ : IsStoppingTime ℱ σ) {N : ℕ} (hσN : ∀ ω, σ ω ≤ N) {s : Set Ω}
@@ -115,8 +121,8 @@ end NormedSpace
 
 variable {f : ℕ → Ω → ℝ}
 
-/-- The first index `k ≤ N` at which the compensator at `k + 1` reaches `c`, or `N` if there is
-none. The compensator at `k + 1` is known at `k`, so this is a stopping time. -/
+/-- The first index $`k \le N` at which the compensator at $`k + 1` reaches {lean}`c`, or {lean}`N`
+if there is none. The compensator at $`k + 1` is known at $`k`, so this is a stopping time. -/
 private noncomputable def compensatorHit (f : ℕ → Ω → ℝ) (ℱ : Filtration ℕ m0) (μ : Measure Ω)
     (c : ℝ) (N : ℕ) (ω : Ω) : WithTop ℕ :=
   (Function.hittingBtwn (fun k ↦ predictablePart f ℱ μ (k + 1) ω) (Ici c) 0 N : ℕ)
@@ -164,8 +170,8 @@ private theorem compensatorHit_lt_ae_eq (hf : Submartingale f ℱ μ) {c : ℝ} 
   filter_upwards [ae_le_of_compensatorHit_lt hf c N] with ω h
   exact ⟨h, fun h' ↦ subset_compensatorHit_lt hc N h'⟩
 
-/-- Between the hit of level `c` and `N`, the compensator exceeds `c` by at most the average
-increment of the submartingale. -/
+/-- Between the hit of level {lean}`c` and {lean}`N`, the compensator exceeds {lean}`c` by at most
+the average increment of the submartingale. -/
 private theorem setIntegral_predictablePart_sub_le [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) {c : ℝ} (hc : 0 < c) (N : ℕ) :
     ∫ ω in {ω | compensatorHit f ℱ μ c N ω < N}, (predictablePart f ℱ μ N ω - c) ∂μ ≤
@@ -182,8 +188,8 @@ private theorem setIntegral_predictablePart_sub_le [IsFiniteMeasure μ]
         (compensatorHit_le c N))).integrableOn fun ω ↦ ?_
   exact sub_le_sub_left (stoppedValue_compensatorHit_lt hc N ω).le _
 
-/-- On the event that the compensator reaches `c` before `N`, its value at `N` is almost
-everywhere at least `c`. -/
+/-- On the event that the compensator reaches {lean}`c` before {lean}`N`, its value at {lean}`N` is
+almost everywhere at least {lean}`c`. -/
 private theorem ae_restrict_sub_nonneg (hf : Submartingale f ℱ μ) (c : ℝ) (N : ℕ) :
     0 ≤ᵐ[μ.restrict {ω | compensatorHit f ℱ μ c N ω < N}]
       fun ω ↦ predictablePart f ℱ μ N ω - c := by
@@ -194,10 +200,11 @@ private theorem ae_restrict_sub_nonneg (hf : Submartingale f ℱ μ) (c : ℝ) (
   filter_upwards [ae_le_of_compensatorHit_lt hf c N] with ω h hω
   simpa using h hω
 
-/-- **Tail bound for the discrete Doob compensator.** For a submartingale `f` with compensator
-`A = predictablePart f ℱ μ` and a level `c > 0`, there are stopping times `σ, ρ ≤ N` with
-`∫_{c ≤ A_N} A_N ≤ ∫_{σ < N} (f_N - f_σ) + 2 ∫_{ρ < N} (f_N - f_ρ)`, where
-`c P(σ < N) ≤ E[f_N - f_0]` and `c P(ρ < N) ≤ 2 E[f_N - f_0]`. -/
+/-- *Tail bound for the discrete Doob compensator.* For a submartingale {lean}`f` with compensator
+$`A = \operatorname{predictablePart}(f, \mathcal{F}, \mu)` and a level $`c > 0`, there are stopping
+times $`\sigma, \rho \le N` with
+$`\int_{c \le A_N} A_N \le \int_{\sigma < N} (f_N - f_{\sigma}) + 2 \int_{\rho < N} (f_N - f_{\rho})`,
+where $`c P(\sigma < N) \le E[f_N - f_0]` and $`c P(\rho < N) \le 2 E[f_N - f_0]`. -/
 theorem Submartingale.exists_setIntegral_predictablePart_le [IsFiniteMeasure μ]
     (hf : Submartingale f ℱ μ) (N : ℕ) {c : ℝ} (hc : 0 < c) :
     ∃ σ ρ : Ω → WithTop ℕ, IsStoppingTime ℱ σ ∧ IsStoppingTime ℱ ρ ∧

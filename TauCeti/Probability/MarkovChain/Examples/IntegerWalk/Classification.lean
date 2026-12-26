@@ -9,17 +9,19 @@ public import TauCeti.Probability.MarkovChain.Classification
 public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Recurrence
 public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.ReturnMean
 
+set_option doc.verso true
+
 /-!
 # Classification of nearest-neighbor integer walks
 
-The nearest-neighbor integer walk is null recurrent exactly when its right-step
-probability is `1 / 2` and has no positive recurrent state for any parameter.
-Together with the transience results in `IntegerWalk.Recurrence`, these results
-complete the state classification, including the deterministic endpoint parameters.
+The nearest-neighbor integer walk is null recurrent exactly when its right-step probability is
+$`1 / 2` and has no positive recurrent state for any parameter. Together with the transience results
+in {module}`TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Recurrence`, these results complete
+the state classification, including the deterministic endpoint parameters.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.5–1.7.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.5–1.7.
 -/
 
 public section

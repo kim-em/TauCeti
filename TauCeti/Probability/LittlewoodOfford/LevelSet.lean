@@ -10,38 +10,46 @@ public import TauCeti.Probability.LittlewoodOfford.XNorm
 import Mathlib.Analysis.Complex.Isometry
 import TauCeti.MeasureTheory.Integral.Lebesgue.BallBound
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration probabilities controlled by level sets of the x-norm
 
-For a law `ν` on `ℂ`, a parameter `0 ≤ μ ≤ 2` and weights `v : ι → ℂ`, the concentration
-probability `P_μ(v)` (`TauCeti.Probability.concentrationProb`) has a Fourier representation as a
-Gaussian average of a product of factors, one for each weight. After the change of variables
-`ξ ↦ conj ξ`, the factor of `vᵢ` at `ξ` is at most `exp (-4 μ ‖ξ vᵢ‖ₓ²)`, where `‖·‖ₓ` is the
-x-norm of `ν` (`TauCeti.Probability.xNorm`). Hence `P_μ(v)` is at most the Gaussian average of
-`exp (-4 μ ∑ᵢ ‖ξ vᵢ‖ₓ²)`.
+For a law $`\nu` on $`\mathbb{C}`, a parameter $`0 \le \mu \le 2` and weights
+$`v : \iota \to \mathbb{C}`, the concentration probability $`P_{\mu}(v)`
+({name}`TauCeti.Probability.concentrationProb`) has a Fourier representation as a Gaussian average
+of a product of factors, one for each weight. After the change of variables
+$`\xi \mapsto \overline{\xi}`, the factor of $`v_i` at $`\xi` is at most
+$`\exp(-4 \mu \|\xi v_i\|_x^2)`, where $`\|\cdot\|_x` is the x-norm of $`\nu`
+({name}`TauCeti.Probability.xNorm`). Hence $`P_{\mu}(v)` is at most the Gaussian average of
+$`\exp(-4 \mu \sum_i \|\xi v_i\|_x^2)`.
 
-Splitting this integrand at a level `s`, and controlling the Gaussian average by the integrals over
-closed unit discs, bounds `P_μ(v)` by the largest volume of the part of a closed unit disc on which
-`μ ∑ᵢ ‖ξ vᵢ‖ₓ² ≤ s`, plus an error `exp (-4 s)`. This is how Tao and Vu reduce their forward
-Littlewood–Offord theorem (Theorem 6.6) to the level set estimate (Lemma 6.7). For `μ > 0`,
-`s ≥ 0` and each weight `vᵢ` repeated `Lᵢ²` times with `Lᵢ > 0`, the condition
-`μ ∑ᵢ Lᵢ² ‖ξ vᵢ‖ₓ² ≤ s` forces `‖ξ vᵢ‖ₓ ≤ √s / (√μ Lᵢ)` for every `i`, which is the level set of
-Lemma 6.7.
+Splitting this integrand at a level $`s`, and controlling the Gaussian average by the integrals over
+closed unit discs, bounds $`P_{\mu}(v)` by the largest volume of the part of a closed unit disc on
+which $`\mu \sum_i \|\xi v_i\|_x^2 \le s`, plus an error $`\exp(-4 s)`. This is how Tao and Vu
+reduce their forward Littlewood–Offord theorem (Theorem 6.6) to the level set estimate (Lemma 6.7).
+For $`\mu > 0`, $`s \ge 0` and each weight $`v_i` repeated $`L_i^2` times with $`L_i > 0`, the
+condition $`\mu \sum_i L_i^2 \|\xi v_i\|_x^2 \le s` forces
+$`\|\xi v_i\|_x \le \sqrt{s} / (\sqrt{\mu} L_i)` for every $`i`, which is the level set of Lemma
+6.7.
 
 ## Main results
 
-* `TauCeti.Probability.ofReal_concentrationProb_le_lintegral_exp_xNorm`: the bound
-  `P_μ(v) ≤ ∫ exp (-4 μ ∑ᵢ ‖ξ vᵢ‖ₓ²) exp (-π |ξ|²) dξ` for `μ ≤ 2` (Tao–Vu, (12)).
-* `TauCeti.Probability.ofReal_concentrationProb_le_mul_iSup_volume_add`: for `μ ≤ 2` and every
-  level `s`, `P_μ(v) ≤ (2 e^π / π) (m + π e^{-4 s})`, where `m` is the supremum over `ξ₀` of the
-  volume of `{ξ | |ξ - ξ₀| ≤ 1, μ ∑ᵢ ‖ξ vᵢ‖ₓ² ≤ s}`.
-* `TauCeti.Probability.ofReal_concentrationProb_comp_sigmaFst_le_mul_iSup_volume_add`: the same
-  bound for repeated weights, with the level set cut out by one condition per distinct weight.
+* {forward}`TauCeti.Probability.ofReal_concentrationProb_le_lintegral_exp_xNorm`: the bound
+  $`P_{\mu}(v) \le \int \exp(-4 \mu \sum_i \|\xi v_i\|_x^2) \exp(-\pi |\xi|^2) \, d\xi` for
+  $`\mu \le 2` (Tao–Vu, (12)).
+* {forward}`TauCeti.Probability.ofReal_concentrationProb_le_mul_iSup_volume_add`: for $`\mu \le 2`
+  and every level $`s`, $`P_{\mu}(v) \le (2 e^{\pi} / \pi) (m + \pi e^{-4 s})`, where $`m` is the
+  supremum over $`\xi_0` of the volume of
+  $`\{\xi \mid |\xi - \xi_0| \le 1, \mu \sum_i \|\xi v_i\|_x^2 \le s\}`.
+* {forward}`TauCeti.Probability.ofReal_concentrationProb_comp_sigmaFst_le_mul_iSup_volume_add`: the
+  same bound for repeated weights, with the level set cut out by one condition per distinct weight.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Lemma 5.2, formula (12) and the proof of Theorem 6.6 assuming Lemma 6.7,
   https://arxiv.org/abs/0708.2895.
 -/
@@ -55,9 +63,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Fourier bound by x-norms** (Tao–Vu, formula (12)). For `μ ≤ 2`, the concentration
-probability is at most the Gaussian average of `exp (-4 μ ∑ᵢ ‖ξ vᵢ‖ₓ²)`:
-`P_μ(v) ≤ ∫ exp (-4 μ ∑ᵢ ‖ξ vᵢ‖ₓ²) exp (-π |ξ|²) dξ`. -/
+/-- *The Fourier bound by x-norms* (Tao–Vu, formula (12)). For $`\mu \le 2`, the concentration
+probability is at most the Gaussian average of $`\exp(-4 \mu \sum_i \|\xi v_i\|_x^2)`:
+$`P_{\mu}(v) \le \int \exp(-4 \mu \sum_i \|\xi v_i\|_x^2) \exp(-\pi |\xi|^2) \, d\xi`. -/
 theorem ofReal_concentrationProb_le_lintegral_exp_xNorm (ν : Measure ℂ) [IsProbabilityMeasure ν]
     {μ : ℝ≥0} (hμ : μ ≤ 2) (v : ι → ℂ) :
     ENNReal.ofReal (concentrationProb ν μ v) ≤ ∫⁻ ξ,
@@ -78,10 +86,11 @@ theorem ofReal_concentrationProb_le_lintegral_exp_xNorm (ν : Measure ℂ) [IsPr
   rw [harg]
   exact one_sub_div_two_add_div_two_mul_norm_charFun_sq_le_exp ν μ (ξ * v i)
 
-/-- **Concentration probabilities are controlled by level sets of the x-norm** (Tao–Vu, proof of
-Theorem 6.6 assuming Lemma 6.7). For `μ ≤ 2` and every level `s`,
-`P_μ(v) ≤ (2 e^π / π) (m + π e^{-4 s})`, where `m` is the supremum over `ξ₀ ∈ ℂ` of the volume of
-the set of `ξ` with `|ξ - ξ₀| ≤ 1` and `μ ∑ᵢ ‖ξ vᵢ‖ₓ² ≤ s`. -/
+/-- *Concentration probabilities are controlled by level sets of the x-norm* (Tao–Vu, proof of
+Theorem 6.6 assuming Lemma 6.7). For $`\mu \le 2` and every level {lean}`s`,
+$`P_{\mu}(v) \le (2 e^{\pi} / \pi) (m + \pi e^{-4 s})`, where $`m` is the supremum over
+$`\xi_0 \in \mathbb{C}` of the volume of the set of $`\xi` with $`|\xi - \xi_0| \le 1` and
+$`\mu \sum_i \|\xi v_i\|_x^2 \le s`. -/
 theorem ofReal_concentrationProb_le_mul_iSup_volume_add (ν : Measure ℂ) [IsProbabilityMeasure ν]
     {μ : ℝ≥0} (hμ : μ ≤ 2) (v : ι → ℂ) (s : ℝ) :
     ENNReal.ofReal (concentrationProb ν μ v) ≤ ENNReal.ofReal (2 * rexp π / π) *
@@ -120,12 +129,14 @@ theorem ofReal_concentrationProb_le_mul_iSup_volume_add (ν : Measure ℂ) [IsPr
         lintegral_mono fun ξ ↦ by gcongr; exact hle ξ
     _ ≤ _ := Complex.lintegral_mul_ofReal_exp_neg_pi_mul_sq_norm_le hg hM
 
-/-- **Level sets for repeated weights.** If the weight `vᵢ` is repeated once for every element of
-a finite type `η i`, then for `μ ≤ 2` and every level `s`, `P_μ(v ∘ Sigma.fst)` is at most
-`(2 e^π / π) (m + π e^{-4 s})`, where `m` is the supremum over `ξ₀ ∈ ℂ` of the volume of the set of
-`ξ` with `|ξ - ξ₀| ≤ 1` and `μ #(η i) ‖ξ vᵢ‖ₓ² ≤ s` for every `i`. When `μ > 0`, `#(η i) = Lᵢ²`
-with `Lᵢ > 0` and `s = t²` with `t ≥ 0`, this is the set of `ξ` with `‖ξ vᵢ‖ₓ ≤ t / (√μ Lᵢ)` for
-every `i`. -/
+/-- *Level sets for repeated weights.* If the weight $`v_i` is repeated once for every element of a
+finite type $`\eta i`, then for $`\mu \le 2` and every level {lean}`s`, $`P_{\mu}` of
+{lean}`(v ∘ Sigma.fst : (i : ι) × η i → ℂ)` is at most $`(2 e^{\pi} / \pi) (m + \pi e^{-4 s})`,
+where $`m` is the supremum over $`\xi_0 \in \mathbb{C}` of the volume of the set of $`\xi` with
+$`|\xi - \xi_0| \le 1` and $`\mu \, \#(\eta(i)) \, \|\xi v_i\|_x^2 \le s` for every $`i`. When
+$`\mu > 0`, $`\#(\eta(i)) = L_i^2` with $`L_i > 0` and $`s = t^2` with $`t \ge 0`, this is the set
+of $`\xi` with $`\|\xi v_i\|_x \le t / (\sqrt{\mu} L_i)` for every $`i`.
+-/
 theorem ofReal_concentrationProb_comp_sigmaFst_le_mul_iSup_volume_add (ν : Measure ℂ)
     [IsProbabilityMeasure ν] {μ : ℝ≥0} (hμ : μ ≤ 2) {η : ι → Type*} [∀ i, Fintype (η i)]
     (v : ι → ℂ) (s : ℝ) :

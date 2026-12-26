@@ -10,55 +10,69 @@ public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 import Mathlib.Probability.ConditionalProbability
 import TauCeti.Probability.Kernel.Composition.Power
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bottleneck ratio of a Markov chain
 
-For a kernel `κ` and a measure `π`, the measure `π ⊗ₘ κ` on pairs of states is the *edge measure*
-`Q` of the chain: `Q(A, B) = (π ⊗ₘ κ) (A ×ˢ B)`, which is `∫⁻ x in A, κ x B ∂π` for measurable
-sets, is the mass of the transitions from `A` into `B` when the chain is started from `π`. The
-*bottleneck ratio* of a set `A` is `Φ(A) = Q(A, Aᶜ) / π(A)`, the probability that the chain
-started from `π` conditioned on `A` leaves `A` in one step, and the bottleneck ratio `Φ⋆` of the
-chain is the infimum of `Φ(A)` over the measurable sets with `0 < π(A) ≤ 1/2`, with value zero if
-there is no such set.
+For a kernel $`\kappa` and a measure $`\pi`, the measure $`\pi \otimes_m \kappa` on pairs of states
+is the _edge measure_ $`Q` of the chain: $`Q(A, B) = (\pi \otimes_m \kappa)(A \times B)`, which is
+$`\int^-_{x \in A} \kappa(x)(B) \, \partial\pi` for measurable sets, is the mass of the transitions
+from $`A` into $`B` when the chain is started from $`\pi`. The _bottleneck ratio_ of a set $`A` is
+$`\Phi(A) = Q(A, A^c) / \pi(A)`, the probability that the chain started from $`\pi` conditioned on
+$`A` leaves $`A` in one step, and the bottleneck ratio $`\Phi_\star` of the chain is the infimum of
+$`\Phi(A)` over the measurable sets with $`0 < \pi(A) \le 1/2`, with value zero if there is no such
+set.
 
-If `π` is invariant, the chain started from `π` restricted to `A` cannot leave `A` faster than
-`Q(A, Aᶜ)` per step. On a finite state space this gives the lower bound
-`d(t) ≥ 1 - t Φ(A) - π(A)` for the distance to stationarity, and hence the lower bound
-`t_mix(1/4) ≥ 1/(4 Φ⋆)` for the mixing time: a set of small bottleneck ratio slows mixing down.
-The mixing-time bounds use `⌈·⌉₊` and the convention `x / 0 = 0`, so they are trivial when
-`Φ⋆ = 0`: when some set `A` with `0 < π(A) ≤ 1/2` has `Q(A, Aᶜ) = 0`, and when no such set exists.
+If $`\pi` is invariant, the chain started from $`\pi` restricted to $`A` cannot leave $`A` faster
+than $`Q(A, A^c)` per step. On a finite state space this gives the lower bound
+$`d(t) \ge 1 - t \Phi(A) - \pi(A)` for the distance to stationarity, and hence the lower bound
+$`t_{\mathrm{mix}}(1/4) \ge 1/(4 \Phi_\star)` for the mixing time: a set of small bottleneck ratio
+slows mixing down. The mixing-time bounds use {name}`Nat.ceil` ($`\lceil \cdot \rceil_+`) and the
+convention $`x / 0 = 0`, so they are trivial when $`\Phi_\star = 0`: when some set $`A` with
+$`0 < \pi(A) \le 1/2` has $`Q(A, A^c) = 0`, and when no such set exists.
 
-The bound on the mass that the chain started from `π` restricted to `A` carries outside `A`,
-`Kernel.Invariant.pow_comp_restrict_apply_compl_le`, is in
-`TauCeti.Probability.Kernel.Composition.Power`, and the balance `Q(A, Aᶜ) = Q(Aᶜ, A)` of the
-edge measure for an invariant finite `π`, `Kernel.Invariant.compProd_prod_compl_comm`, is in
-`TauCeti.Probability.Kernel.Invariance`.
+The bound on the mass that the chain started from $`\pi` restricted to $`A` carries outside $`A`,
+{name (full := ProbabilityTheory.Kernel.Invariant.pow_comp_restrict_apply_compl_le)}`Kernel.Invariant.pow_comp_restrict_apply_compl_le`,
+is in {module}`TauCeti.Probability.Kernel.Composition.Power`, and the balance
+$`Q(A, A^c) = Q(A^c, A)` of the edge measure for an invariant finite $`\pi`,
+{name (scope := "TauCeti.Probability.Kernel.Invariance")}`ProbabilityTheory.Kernel.Invariant.compProd_prod_compl_comm`,
+is in {module -checked}`TauCeti.Probability.Kernel.Invariance`.
 
 ## Main declarations
 
-* `Kernel.bottleneckRatioOf` and `Kernel.bottleneckRatio`: the bottleneck ratios `Φ(A)` and `Φ⋆`.
-* `Kernel.bottleneckRatioOf_le_one`: for a Markov kernel, `Φ(A) ≤ 1`.
-* `Kernel.one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary`: on a finite state
-  space, for an invariant probability measure and `π(A) > 0`, `1 - t Φ(A) - π(A) ≤ d(t)`.
-* `Kernel.ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le`: on a finite state space, for an
-  invariant probability measure and a set `A` with `0 < π(A) ≤ 1/2` and `Φ(A) ≤ b`,
-  `⌈(1/2 - ε)/b⌉₊ ≤ t_mix(ε)`.
-* `Kernel.ceil_sub_div_bottleneckRatio_le_mixingTime` and
-  `Kernel.ceil_one_div_four_mul_bottleneckRatio_le_mixingTime`: on a finite state space, for an
-  invariant probability measure, `⌈(1/2 - ε)/Φ⋆⌉₊ ≤ t_mix(ε)`, and in particular
-  `⌈1/(4 Φ⋆)⌉₊ ≤ t_mix(1/4)`; both are trivial when `Φ⋆ = 0`.
+* {forward (full := ProbabilityTheory.Kernel.bottleneckRatioOf)}`Kernel.bottleneckRatioOf` and
+  {forward (full := ProbabilityTheory.Kernel.bottleneckRatio)}`Kernel.bottleneckRatio`: the
+  bottleneck ratios $`\Phi(A)` and $`\Phi_\star`.
+* {forward (full := ProbabilityTheory.Kernel.bottleneckRatioOf_le_one)}`Kernel.bottleneckRatioOf_le_one`:
+  for a Markov kernel, $`\Phi(A) \le 1`.
+* {forward (full := ProbabilityTheory.Kernel.one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary)}`Kernel.one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary`:
+  on a finite state space, for an invariant probability measure and $`\pi(A) > 0`,
+  $`1 - t \Phi(A) - \pi(A) \le d(t)`.
+* {forward (full := ProbabilityTheory.Kernel.ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le)}`Kernel.ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le`:
+  on a finite state space, for an invariant probability measure and a set $`A` with
+  $`0 < \pi(A) \le 1/2` and $`\Phi(A) \le b`,
+  $`\lceil (1/2 - \varepsilon)/b \rceil_+ \le t_{\mathrm{mix}}(\varepsilon)`.
+* {forward (full := ProbabilityTheory.Kernel.ceil_sub_div_bottleneckRatio_le_mixingTime)}`Kernel.ceil_sub_div_bottleneckRatio_le_mixingTime`
+  and
+  {forward (full := ProbabilityTheory.Kernel.ceil_one_div_four_mul_bottleneckRatio_le_mixingTime)}`Kernel.ceil_one_div_four_mul_bottleneckRatio_le_mixingTime`:
+  on a finite state space, for an invariant probability measure,
+  $`\lceil (1/2 - \varepsilon)/\Phi_\star \rceil_+ \le t_{\mathrm{mix}}(\varepsilon)`, and in
+  particular $`\lceil 1/(4 \Phi_\star) \rceil_+ \le t_{\mathrm{mix}}(1/4)`; both are trivial when
+  $`\Phi_\star = 0`.
 
 ## Implementation notes
 
-The source bounds the distance between the conditioned law `π[|A]` and its image under one step
-by `Φ(A)` and sums over `t` steps. Here the bound on the mass outside `A` is proved by induction
-on `t` instead: the time-`t` law of the chain started from `π` restricted to `A` is at most `π`, so
-the mass it moves from `A` to `Aᶜ` in one step is at most `Q(A, Aᶜ)`.
+The source bounds the distance between the conditioned law $`\pi[|A]` and its image under one step
+by $`\Phi(A)` and sums over $`t` steps. Here the bound on the mass outside $`A` is proved by
+induction on $`t` instead: the time-$`t` law of the chain started from $`\pi` restricted to $`A` is
+at most $`\pi`, so the mass it moves from $`A` to $`A^c` in one step is at most $`Q(A, A^c)`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 7.2, the bound (7.10) and
   Theorem 7.4.
 -/
@@ -74,16 +88,17 @@ variable {α : Type*} [MeasurableSpace α] {κ : Kernel α α} {π : Measure α}
 
 section Ratio
 
-/-- The bottleneck ratio `Φ(A) = Q(A, Aᶜ) / π(A)` of a set `A`, where `Q = π ⊗ₘ κ` is the edge
-measure of the chain. For a finite measure `π` and a measurable set `A` of positive mass, it is
-the probability that the chain started from `π` conditioned on `A` leaves `A` in one step. Its
-value is zero if `π A` is zero or infinite. -/
+/-- The bottleneck ratio $`\Phi(A) = Q(A, A^c) / \pi(A)` of a set {lean}`A`, where
+{forward_lean}`Q = π ⊗ₘ κ` is the edge measure of the chain. For a finite measure {lean}`π` and a
+measurable set {lean}`A` of positive mass, it is the probability that the chain started from
+{lean}`π` conditioned on {lean}`A` leaves {lean}`A` in one step. Its value is zero if {lean}`π A` is
+zero or infinite. -/
 noncomputable def bottleneckRatioOf (κ : Kernel α α) (π : Measure α) (A : Set α) : ℝ :=
   (π ⊗ₘ κ).real (A ×ˢ Aᶜ) / π.real A
 
-/-- The bottleneck ratio `Φ⋆` of `κ` with respect to `π`: the infimum of the bottleneck ratios
-`κ.bottleneckRatioOf π A` of the measurable sets `A` with `0 < π(A) ≤ 1/2`. Its value is zero if
-there is no such set, for instance if `π` is a point mass. -/
+/-- The bottleneck ratio $`\Phi_\star` of {lean}`κ` with respect to {lean}`π`: the infimum of the
+bottleneck ratios $`\Phi(A)` of the measurable sets $`A` with $`0 < \pi(A) \le 1/2`. Its value is
+zero if there is no such set, for instance if {lean}`π` is a point mass. -/
 noncomputable def bottleneckRatio (κ : Kernel α α) (π : Measure α) : ℝ :=
   ⨅ A : {A : Set α // MeasurableSet A ∧ 0 < π.real A ∧ π.real A ≤ 1 / 2},
     κ.bottleneckRatioOf π A
@@ -125,7 +140,8 @@ theorem bottleneckRatioOf_le_one [IsMarkovKernel κ] : κ.bottleneckRatioOf π A
       _ = π A := by rw [Measure.fst_compProd]
   · simp [Measure.compProd_of_not_sfinite _ _ hπ]
 
-/-- The bottleneck ratios of the measurable sets `A` with `0 < π(A) ≤ 1/2` are bounded below. -/
+/-- The bottleneck ratios of the measurable sets $`A` with $`0 < \pi(A) \le 1/2` are bounded below.
+-/
 theorem bddBelow_range_bottleneckRatioOf :
     BddBelow (range fun A : {A : Set α // MeasurableSet A ∧ 0 < π.real A ∧ π.real A ≤ 1 / 2} ↦
       κ.bottleneckRatioOf π A) :=
@@ -135,15 +151,15 @@ theorem bddBelow_range_bottleneckRatioOf :
 theorem bottleneckRatio_nonneg : 0 ≤ κ.bottleneckRatio π :=
   Real.iInf_nonneg fun _ ↦ bottleneckRatioOf_nonneg
 
-/-- The bottleneck ratio of a chain is at most that of each measurable set `A` with
-`0 < π(A) ≤ 1/2`. -/
+/-- The bottleneck ratio of a chain is at most that of each measurable set {lean}`A` with
+$`0 < \pi(A) \le 1/2`. -/
 theorem bottleneckRatio_le_bottleneckRatioOf (hA : MeasurableSet A) (h₀ : 0 < π.real A)
     (h₁ : π.real A ≤ 1 / 2) : κ.bottleneckRatio π ≤ κ.bottleneckRatioOf π A := by
   rw [bottleneckRatio_def]
   exact ciInf_le bddBelow_range_bottleneckRatioOf ⟨A, hA, h₀, h₁⟩
 
-/-- If some measurable set `A` has `0 < π(A) ≤ 1/2`, a lower bound for the bottleneck ratios of
-all such sets bounds the bottleneck ratio of the chain. -/
+/-- If some measurable set $`A` has $`0 < \pi(A) \le 1/2`, a lower bound for the bottleneck ratios
+of all such sets bounds the bottleneck ratio of the chain. -/
 theorem le_bottleneckRatio_iff (h : ∃ A, MeasurableSet A ∧ 0 < π.real A ∧ π.real A ≤ 1 / 2)
     {r : ℝ} :
     r ≤ κ.bottleneckRatio π ↔ ∀ A, MeasurableSet A → 0 < π.real A → π.real A ≤ 1 / 2 →
@@ -153,7 +169,7 @@ theorem le_bottleneckRatio_iff (h : ∃ A, MeasurableSet A ∧ 0 < π.real A ∧
   rw [bottleneckRatio_def, le_ciInf_iff bddBelow_range_bottleneckRatioOf]
   exact ⟨fun h A hA h₀ h₁ ↦ h ⟨A, hA, h₀, h₁⟩, fun h ⟨A, hA, h₀, h₁⟩ ↦ h A hA h₀ h₁⟩
 
-/-- If no measurable set `A` has `0 < π(A) ≤ 1/2`, the bottleneck ratio of the chain takes the
+/-- If no measurable set $`A` has $`0 < \pi(A) \le 1/2`, the bottleneck ratio of the chain takes the
 value zero. -/
 theorem bottleneckRatio_eq_zero_of_forall
     (h : ∀ A, MeasurableSet A → 0 < π.real A → 1 / 2 < π.real A) : κ.bottleneckRatio π = 0 := by
@@ -162,7 +178,7 @@ theorem bottleneckRatio_eq_zero_of_forall
   rw [bottleneckRatio_def, Real.iInf_of_isEmpty]
 
 /-- The bottleneck ratio of a chain with respect to a point mass is zero: every measurable set
-has mass `0` or `1`. -/
+has mass $`0` or $`1`. -/
 @[simp]
 theorem bottleneckRatio_dirac (κ : Kernel α α) (x : α) :
     κ.bottleneckRatio (Measure.dirac x) = 0 := by
@@ -186,9 +202,9 @@ section MixingTime
 
 variable [Finite α] [MeasurableSingletonClass α] [IsMarkovKernel κ] [IsProbabilityMeasure π]
 
-/-- **Bottlenecks slow mixing.** On a finite state space, for an invariant probability measure
-`π` and a set `A` with `π(A) > 0`, the distance to stationarity after `t` steps is at least
-`1 - t Φ(A) - π(A)`. -/
+/-- *Bottlenecks slow mixing.* On a finite state space, for an invariant probability measure
+{lean}`π` and a set {lean}`A` with $`\pi(A) > 0`, the distance to stationarity after {lean}`t` steps
+is at least $`1 - t \Phi(A) - \pi(A)`. -/
 theorem one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary (hπ : κ.Invariant π)
     (hA : 0 < π.real A) (t : ℕ) :
     1 - t * κ.bottleneckRatioOf π A - π.real A ≤ κ.tvToStationary π t := by
@@ -214,9 +230,10 @@ theorem one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary (hπ : �
   have hc : π.real Aᶜ = 1 - π.real A := probReal_compl_eq_one_sub hAm
   linarith [neg_abs_le ((((κ ^ t) ∘ₘ π[|A])).real Aᶜ - π.real Aᶜ)]
 
-/-- On a finite state space, for an invariant probability measure, the mixing time `t_mix(ε)` is
-at least `(1/2 - ε)/Φ⋆`. When `Φ⋆ = 0`, which is also its value when no set has
-`0 < π(A) ≤ 1/2`, the left side is `0` and the bound is trivial. -/
+/-- On a finite state space, for an invariant probability measure, the mixing time
+$`t_{\mathrm{mix}}(\varepsilon)` is at least $`(1/2 - \varepsilon)/\Phi_\star`. When
+$`\Phi_\star = 0`, which is also its value when no set has $`0 < \pi(A) \le 1/2`, the left side is
+$`0` and the bound is trivial. -/
 theorem ceil_sub_div_bottleneckRatio_le_mixingTime (hπ : κ.Invariant π) (ε : ℝ) :
     (⌈(1 / 2 - ε) / κ.bottleneckRatio π⌉₊ : ℕ∞) ≤ κ.mixingTime π ε := by
   rcases eq_or_ne (κ.mixingTime π ε) ⊤ with h | h
@@ -241,11 +258,12 @@ theorem ceil_sub_div_bottleneckRatio_le_mixingTime (hπ : κ.Invariant π) (ε :
     rw [← div_le_iff₀' ht₀']
     exact (le_bottleneckRatio_iff hne).2 fun A hA h₀ h₁ ↦ (div_le_iff₀' ht₀').2 (key A hA h₀ h₁)
 
-/-- **A set of small bottleneck ratio slows mixing.** On a finite state space, for an invariant
-probability measure `π` and a set `A` with `0 < π(A) ≤ 1/2` whose bottleneck ratio is at most
-`b`, the mixing time `t_mix(ε)` is at least `(1/2 - ε)/b`. Unlike
-`Kernel.ceil_sub_div_bottleneckRatio_le_mixingTime`, this bound does not go through `Φ⋆`, so it
-is not trivial when `Φ⋆ = 0` but `b > 0`. -/
+/-- *A set of small bottleneck ratio slows mixing.* On a finite state space, for an invariant
+probability measure {lean}`π` and a set {lean}`A` with $`0 < \pi(A) \le 1/2` whose bottleneck ratio
+is at most {lean}`b`, the mixing time $`t_{\mathrm{mix}}(\varepsilon)` is at least
+$`(1/2 - \varepsilon)/b`. Unlike {name}`Kernel.ceil_sub_div_bottleneckRatio_le_mixingTime`, this
+bound does not go through $`\Phi_\star`, so it is not trivial when $`\Phi_\star = 0` but $`b > 0`.
+-/
 theorem ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le (hπ : κ.Invariant π)
     (h₀ : 0 < π.real A) (h₁ : π.real A ≤ 1 / 2) {b : ℝ} (hb : κ.bottleneckRatioOf π A ≤ b)
     (ε : ℝ) : (⌈(1 / 2 - ε) / b⌉₊ : ℕ∞) ≤ κ.mixingTime π ε := by
@@ -259,9 +277,10 @@ theorem ceil_sub_div_le_mixingTime_of_bottleneckRatioOf_le (hπ : κ.Invariant �
     mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg t)
   exact div_le_of_le_mul₀ (bottleneckRatioOf_nonneg.trans hb) (Nat.cast_nonneg t) (by linarith)
 
-/-- **Bottlenecks slow mixing.** On a finite state space, for an invariant probability measure,
-the mixing time `t_mix(1/4)` is at least `1/(4 Φ⋆)`. When `Φ⋆ = 0`, which is also its value when
-no set has `0 < π(A) ≤ 1/2`, the left side is `0` and the bound is trivial. -/
+/-- *Bottlenecks slow mixing.* On a finite state space, for an invariant probability measure, the
+mixing time $`t_{\mathrm{mix}}(1/4)` is at least $`1/(4 \Phi_\star)`. When $`\Phi_\star = 0`, which
+is also its value when no set has $`0 < \pi(A) \le 1/2`, the left side is $`0` and the bound is
+trivial. -/
 theorem ceil_one_div_four_mul_bottleneckRatio_le_mixingTime (hπ : κ.Invariant π) :
     (⌈1 / (4 * κ.bottleneckRatio π)⌉₊ : ℕ∞) ≤ κ.mixingTime π (1 / 4) := by
   have h := ceil_sub_div_bottleneckRatio_le_mixingTime hπ (1 / 4)

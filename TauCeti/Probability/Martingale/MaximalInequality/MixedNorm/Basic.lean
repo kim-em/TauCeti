@@ -12,57 +12,62 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Process.Adapted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Doob's inequality in mixed norms `Lᵖ(ℓ^q)`
+# Doob's inequality in mixed norms $`L^p(\mathcal{l}^q)`
 
-Let `(u i)` be a countable family of nonnegative processes on a σ-finite filtration indexed by a
-countable linear order, each dominated by its value at a time `n` in the sense of set integrals
-on every conditioning level: nonnegative submartingales, and the norms of Banach-valued
-martingales, are the main examples. Write `u i★ = ⨆ j ≤ n, u i j` for the running maxima. For
-`1 < q ≤ p < ∞` this file proves the vector-valued Doob inequality
+Let $`(u(i))` be a countable family of nonnegative processes on a σ-finite filtration indexed by a
+countable linear order, each dominated by its value at a time $`n` in the sense of set integrals on
+every conditioning level: nonnegative submartingales, and the norms of Banach-valued martingales,
+are the main examples. Write $`u(i)^\star = \sup_{j \le n} u(i, j)` for the running maxima. For
+$`1 < q \le p < \infty` this file proves the vector-valued Doob inequality
 
-`‖(∑ᵢ (u i★) ^ q) ^ (1 / q)‖ₚ ≤ q / (q - 1) · (p / q) ^ (1 / q) · ‖(∑ᵢ (u i n) ^ q) ^ (1 / q)‖ₚ`,
+$`\left\| \left(\sum_i (u(i)^\star)^q\right)^{1 / q} \right\|_p \le q / (q - 1) \cdot (p / q)^{1 / q} \cdot \left\| \left(\sum_i u(i, n)^q\right)^{1 / q} \right\|_p`,
 
 with a constant independent of the family, the filtration and the measure. The measure may be
-infinite, the past before `n` unbounded, and no integrability is assumed.
+infinite, the past before $`n` unbounded, and no integrability is assumed.
 
-At `p = q` the estimate is the sum over `i` of the scalar Doob inequalities. For `p > q` put
-`r = p / q` and let `r'` be its conjugate exponent. Applying the weighted Doob inequality of
-`TauCeti.Probability.Martingale.MaximalInequality.Weighted` to each coordinate at the exponent
-`q` and summing gives, for every weight `w`,
+At $`p = q` the estimate is the sum over $`i` of the scalar Doob inequalities. For $`p > q` put
+$`r = p / q` and let $`r'` be its conjugate exponent. Applying the weighted Doob inequality of
+{module}`TauCeti.Probability.Martingale.MaximalInequality.Weighted` to each coordinate at the
+exponent $`q` and summing gives, for every weight $`w`,
 
-`∫ ∑ᵢ (u i★) ^ q · w ≤ (q / (q - 1)) ^ q ∫ ∑ᵢ (u i n) ^ q · ⨆ j ≤ n, E[w | ℱ j]`.
+$`\int \sum_i (u(i)^\star)^q \cdot w \le (q / (q - 1))^q \int \sum_i u(i, n)^q \cdot \sup_{j \le n} E[w \mid \mathcal{F}(j)]`.
 
-Hölder's inequality at the exponents `r, r'` and Doob's inequality in `L^{r'}`, with constant
-`r' / (r' - 1) = r`, for the conditional expectations of `w`
-(`TauCeti.lintegral_biSup_condLExp_rpow_le`) then bound the right side by
-`(q / (q - 1)) ^ q r ‖∑ᵢ (u i n) ^ q‖ᵣ ‖w‖_{r'}`. Testing with `w = g ^ (r - 1)` for functions
-`g ≤ ∑ᵢ (u i★) ^ q` of finite `Lʳ` seminorm and cancelling gives the bound in `Lʳ` for the sum of
-the `q`-th powers, which is the stated inequality.
+Hölder's inequality at the exponents $`r, r'` and Doob's inequality in $`L^{r'}`, with constant
+$`r' / (r' - 1) = r`, for the conditional expectations of $`w`
+({name}`TauCeti.lintegral_biSup_condLExp_rpow_le`) then bound the right side by
+$`(q / (q - 1))^q \, r \, \left\| \sum_i u(i, n)^q \right\|_r \|w\|_{r'}`. Testing with
+$`w = g^{r - 1}` for functions $`g \le \sum_i (u(i)^\star)^q` of finite $`L^r` seminorm and
+cancelling gives the bound in $`L^r` for the sum of the $`q`-th powers, which is the stated
+inequality.
 
-The remaining range `1 < p < q` needs a different argument, by duality, and is proved in
-`TauCeti.Probability.Martingale.MaximalInequality.MixedNorm.BelowDiagonal`, whose estimate also
-includes the diagonal `p = q` and which combines the two ranges.
+The remaining range $`1 < p < q` needs a different argument, by duality, and is proved in
+{module -checked}`TauCeti.Probability.Martingale.MaximalInequality.MixedNorm.BelowDiagonal`, whose
+estimate also includes the diagonal $`p = q` and which combines the two ranges.
 
 ## Main results
 
-* `TauCeti.lintegral_tsum_biSup_rpow_withDensity_le`: the weighted inequality above, for a family
-  whose members are each dominated by their value at `n` in set integrals over the conditioning
-  sets, between the output measure `w dμ` and the input measure `(⨆ j ≤ n, v j) dμ` for a weight
-  `v j` dominating `w` on each conditioning level.
-* `TauCeti.eLpNorm_tsum_biSup_rpow_rpow_inv_le`: Doob's inequality in `Lᵖ(ℓ^q)` for
-  `1 < q ≤ p`.
-* `TauCeti.eLpNorm_tsum_biSup_ofReal_rpow_rpow_inv_le`: the same for countable families
+* {forward}`TauCeti.lintegral_tsum_biSup_rpow_withDensity_le`: the weighted inequality above, for a
+  family whose members are each dominated by their value at $`n` in set integrals over the
+  conditioning sets, between the output measure $`w \, d\mu` and the input measure
+  $`\left(\sup_{j \le n} v(j)\right) d\mu` for a weight $`v(j)` dominating $`w` on each conditioning
+  level.
+* {forward}`TauCeti.eLpNorm_tsum_biSup_rpow_rpow_inv_le`: Doob's inequality in $`L^p(\mathcal{l}^q)`
+  for $`1 < q \le p`.
+* {forward}`TauCeti.eLpNorm_tsum_biSup_ofReal_rpow_rpow_inv_le`: the same for countable families
   of real submartingales, through their positive parts.
-* `TauCeti.eLpNorm_tsum_biSup_eNorm_rpow_rpow_inv_le`: the same for the norms
+* {forward}`TauCeti.eLpNorm_tsum_biSup_eNorm_rpow_rpow_inv_le`: the same for the norms
   of countable families of Banach-valued martingales on a cover.
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Springer, 2016, Section 3.2, pp. 176–181.
-* C. Fefferman and E. M. Stein, *Some maximal inequalities*, Amer. J. Math. 93 (1971), 107–115.
+* C. Fefferman and E. M. Stein, _Some maximal inequalities_, Amer. J. Math. 93 (1971), 107–115.
 -/
 
 public section
@@ -75,30 +80,33 @@ namespace TauCeti
 variable {Ω ι κ : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι]
   {ℱ : Filtration ι m0} {n : ι}
 
-/-- The sum over a countable family of the `q`-th powers of the running maxima up to `n` is
-measurable. -/
+/-- The sum over a countable family of the {lean}`q`-th powers of the running maxima up to {lean}`n`
+is measurable. -/
 private theorem measurable_tsum_biSup_rpow [Countable ι] [Countable κ] {u : κ → ι → Ω → ℝ≥0∞}
     (hu : ∀ i, ∀ j ≤ n, Measurable[ℱ j] (u i j)) (q : ℝ) :
     Measurable fun ω ↦ ∑' i, (⨆ j ≤ n, u i j ω) ^ q :=
   Measurable.tsum fun i ↦ ((measurable_biSup_le (hu i)).mono (ℱ.le n) le_rfl).pow_const q
 
-/-- The sum over a countable family of the `q`-th powers of the values at `n` is measurable. -/
+/-- The sum over a countable family of the {lean}`q`-th powers of the values at {lean}`n` is
+measurable. -/
 private theorem measurable_tsum_rpow [Countable κ] {u : κ → ι → Ω → ℝ≥0∞}
     (hu : ∀ i, ∀ j ≤ n, Measurable[ℱ j] (u i j)) (q : ℝ) :
     Measurable fun ω ↦ ∑' i, u i n ω ^ q :=
   Measurable.tsum fun i ↦ ((hu i n le_rfl).mono (ℱ.le n) le_rfl).pow_const q
 
-/-- The running supremum up to `n` of the conditional expectations of a function is measurable. -/
+/-- The running supremum up to {lean}`n` of the conditional expectations of a function is
+measurable. -/
 private theorem measurable_biSup_condLExp [Countable ι] (W : Ω → ℝ≥0∞) :
     Measurable fun ω ↦ ⨆ j ≤ n, μ⁻[W | ℱ j] ω :=
   (measurable_biSup_le fun _ _ ↦ measurable_condLExp _ _ _).mono (ℱ.le n) le_rfl
 
-/-- **Weighted Doob inequality for families at the diagonal exponent.** For `1 < q`, the sum over
-a countable family of the `q`-th powers of the running maxima up to `n` integrates against the
-weight `w` to at most `(q / (q - 1)) ^ q` times the integral of the sum of the `q`-th powers of the
-values at `n` against `⨆ j ≤ n, v j`. Here each member `u i` of the family is dominated by its
-value at `n` in set integrals over the conditioning sets of time `j ≤ n`, and each `v j` is
-measurable at time `j` and dominates `w` in set integrals over the conditioning sets of time `j`.
+/-- *Weighted Doob inequality for families at the diagonal exponent.* For $`1 < q`, the sum over a
+countable family of the {lean}`q`-th powers of the running maxima up to {lean}`n` integrates against
+the weight {lean}`w` to at most $`(q / (q - 1))^q` times the integral of the sum of the {lean}`q`-th
+powers of the values at {lean}`n` against {lean}`⨆ j ≤ n, v j`. Here each member $`u(i)` of the
+family is dominated by its value at {lean}`n` in set integrals over the conditioning sets of time
+$`j \le n`, and each $`v(j)` is measurable at time $`j` and dominates {lean}`w` in set integrals
+over the conditioning sets of time $`j`.
 -/
 theorem lintegral_tsum_biSup_rpow_withDensity_le [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {u : κ → ι → Ω → ℝ≥0∞}
@@ -123,7 +131,8 @@ theorem lintegral_tsum_biSup_rpow_withDensity_le [Countable ι] [Countable κ]
     ← ENNReal.mul_rpow_of_nonneg _ _ hq0.le]
   exact ENNReal.rpow_le_rpow (eLpNorm_biSup_withDensity_le (hu i) (hsub i) hv hw hq) hq0.le
 
-/-- Testing the weighted inequality against `g ^ (r - 1)` for a function `g ≤ ∑ᵢ (u i★) ^ q`. -/
+/-- Testing the weighted inequality against $`g^{r - 1}` for a function
+$`g \le \sum_i (u(i)^\star)^q`. -/
 private theorem lintegral_rpow_le_lintegral_tsum_mul_biSup_condLExp [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {u : κ → ι → Ω → ℝ≥0∞}
     (hu : ∀ i, ∀ j ≤ n, Measurable[ℱ j] (u i j))
@@ -153,9 +162,9 @@ private theorem lintegral_rpow_le_lintegral_tsum_mul_biSup_condLExp [Countable �
           (measurable_tsum_rpow hu q)]
         simp only [Pi.mul_apply, mul_comm]
 
-/-- The core estimate for `p > q`: a measurable function `g ≤ ∑ᵢ (u i★) ^ q` with finite `Lʳ`
-integral, `r > 1`, satisfies
-`∫ g ^ r ≤ ((q / (q - 1)) ^ q r) ^ r ∫ (∑ᵢ (u i n) ^ q) ^ r`. -/
+/-- The core estimate for $`p > q`: a measurable function $`g \le \sum_i (u(i)^\star)^q` with finite
+$`L^r` integral, $`r > 1`, satisfies
+$`\int g^r \le \left((q / (q - 1))^q \, r\right)^r \int \left(\sum_i u(i, n)^q\right)^r`. -/
 private theorem lintegral_rpow_le_of_le_tsum_biSup_rpow [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {u : κ → ι → Ω → ℝ≥0∞}
     (hu : ∀ i, ∀ j ≤ n, Measurable[ℱ j] (u i j))
@@ -199,7 +208,8 @@ private theorem lintegral_rpow_le_of_le_tsum_biSup_rpow [Countable ι] [Countabl
         rw [ENNReal.mul_rpow_of_nonneg _ _ hr0.le, ← ENNReal.rpow_mul, one_div_mul_cancel hr0.ne',
           ENNReal.rpow_one]
 
-/-- Doob's inequality in `Lʳ` for the sum of the `q`-th powers of the running maxima, `1 ≤ r`. -/
+/-- Doob's inequality in $`L^r` for the sum of the {lean}`q`-th powers of the running maxima,
+$`1 \le r`. -/
 private theorem eLpNorm_tsum_biSup_rpow_le [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {u : κ → ι → Ω → ℝ≥0∞}
     (hu : ∀ i, ∀ j ≤ n, Measurable[ℱ j] (u i j))
@@ -247,12 +257,13 @@ private theorem eLpNorm_tsum_biSup_rpow_le [Countable ι] [Countable κ]
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul,
           mul_one_div_cancel hr0.ne', ENNReal.rpow_one]
 
-/-- **Doob's inequality in mixed norms `Lᵖ(ℓ^q)`.** Let `(u i)` be a countable family of
-processes with values in `[0, ∞]`, each measurable at every time `j ≤ n` and dominated by its
-value at `n` in set integrals over the conditioning sets of time `j`, on a σ-finite filtration.
-For `1 < q ≤ p < ∞`, the `Lᵖ` seminorm of the `ℓ^q` norm of the running maxima up to `n` is at most
-`q / (q - 1) · (p / q) ^ (1 / q)` times the `Lᵖ` seminorm of the `ℓ^q` norm of the values at `n`.
-The constant does not depend on the family, and the measure may be infinite. -/
+/-- *Doob's inequality in mixed norms $`L^p(\mathcal{l}^q)`.* Let $`(u(i))` be a countable family of
+processes with values in $`[0, \infty]`, each measurable at every time $`j \le n` and dominated by
+its value at {lean}`n` in set integrals over the conditioning sets of time $`j`, on a σ-finite
+filtration. For $`1 < q \le p < \infty`, the $`L^p` seminorm of the $`\mathcal{l}^q` norm of the
+running maxima up to {lean}`n` is at most $`q / (q - 1) \cdot (p / q)^{1 / q}` times the $`L^p`
+seminorm of the $`\mathcal{l}^q` norm of the values at {lean}`n`. The constant does not depend on
+the family, and the measure may be infinite. -/
 theorem eLpNorm_tsum_biSup_rpow_rpow_inv_le [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {u : κ → ι → Ω → ℝ≥0∞}
     (hu : ∀ i, ∀ j ≤ n, Measurable[ℱ j] (u i j))
@@ -284,11 +295,12 @@ theorem eLpNorm_tsum_biSup_rpow_rpow_inv_le [Countable ι] [Countable κ]
   exact ENNReal.rpow_le_rpow (eLpNorm_tsum_biSup_rpow_le hu hsub hq
     ((one_le_div hq0).2 hqp)) hqi
 
-/-- **Doob's inequality in `Lᵖ(ℓ^q)` for submartingales.** For a countable family of real
-submartingales on a σ-finite filtration and `1 < q ≤ p < ∞`, the `Lᵖ` seminorm of the `ℓ^q` norm
-of the running maxima up to `n` of the positive parts is at most `q / (q - 1) · (p / q) ^ (1 / q)`
-times the `Lᵖ` seminorm of the `ℓ^q` norm of the positive parts at time `n`. For nonnegative
-submartingales the positive parts are the submartingales themselves. -/
+/-- *Doob's inequality in $`L^p(\mathcal{l}^q)` for submartingales.* For a countable family of real
+submartingales on a σ-finite filtration and $`1 < q \le p < \infty`, the $`L^p` seminorm of the
+$`\mathcal{l}^q` norm of the running maxima up to {lean}`n` of the positive parts is at most
+$`q / (q - 1) \cdot (p / q)^{1 / q}` times the $`L^p` seminorm of the $`\mathcal{l}^q` norm of the
+positive parts at time {lean}`n`. For nonnegative submartingales the positive parts are the
+submartingales themselves. -/
 theorem eLpNorm_tsum_biSup_ofReal_rpow_rpow_inv_le [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {u : κ → ι → Ω → ℝ} (hu : ∀ i, Submartingale (u i) ℱ μ)
     {p q : ℝ} (hq : 1 < q) (hqp : q ≤ p) :
@@ -300,11 +312,11 @@ theorem eLpNorm_tsum_biSup_ofReal_rpow_rpow_inv_le [Countable ι] [Countable κ]
     (fun i j _ ↦ ((hu i).stronglyAdapted j).measurable.ennreal_ofReal)
     (fun i _ hj _ hs ↦ (hu i).setLIntegral_ofReal_le hj hs) hq hqp
 
-/-- **Doob's inequality in `Lᵖ(ℓ^q)` for Banach-valued martingales.** For a countable family of
-martingales on a cover over a σ-finite filtration and `1 < q ≤ p < ∞`, the `Lᵖ` seminorm of the
-`ℓ^q` norm of the running maxima up to `n` of their norms is at most
-`q / (q - 1) · (p / q) ^ (1 / q)` times the `Lᵖ` seminorm of the `ℓ^q` norm of their norms at
-time `n`. -/
+/-- *Doob's inequality in $`L^p(\mathcal{l}^q)` for Banach-valued martingales.* For a countable
+family of martingales on a cover over a σ-finite filtration and $`1 < q \le p < \infty`, the $`L^p`
+seminorm of the $`\mathcal{l}^q` norm of the running maxima up to {lean}`n` of their norms is at
+most $`q / (q - 1) \cdot (p / q)^{1 / q}` times the $`L^p` seminorm of the $`\mathcal{l}^q` norm of
+their norms at time {lean}`n`. -/
 theorem eLpNorm_tsum_biSup_eNorm_rpow_rpow_inv_le [Countable ι] [Countable κ]
     [SigmaFiniteFiltration μ ℱ] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {f : κ → ι → Ω → E} (hf : ∀ i, MartingaleOnCover (f i) ℱ μ)

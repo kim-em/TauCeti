@@ -9,13 +9,16 @@ public import Mathlib.Probability.Kernel.Disintegration.Unique
 public import TauCeti.MeasureTheory.Measure.Prod.WithDensity
 import Mathlib.Probability.Kernel.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Disintegration of a joint density
 
-A finite joint law given by a density against a product measure has conditional densities
-obtained by normalizing the sections of the joint density. This identifies the pointwise
-formula with Mathlib's disintegration `Measure.condKernel`. The candidate kernel need only be
-finite, not Markov: even on exceptional fibres the mass of a normalized section is at most one.
+A finite joint law given by a density against a product measure has conditional densities obtained
+by normalizing the sections of the joint density. This identifies the pointwise formula with
+Mathlib's disintegration {name (full := MeasureTheory.Measure.condKernel)}`Measure.condKernel`. The
+candidate kernel need only be finite, not Markov: even on exceptional fibres the mass of a
+normalized section is at most one.
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace MeasureTheory.Measure
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure α} {ν : Measure β} {f : α × β → ℝ≥0∞}
 
-/-- For a finite joint law with density `f` against `μ.prod ν`, the conditional law of the
-second coordinate given the first has density `f` divided by its first marginal density,
+/-- For a finite joint law with density {lean}`f` against {lean}`μ.prod ν`, the conditional law of
+the second coordinate given the first has density {lean}`f` divided by its first marginal density,
 almost everywhere for the first marginal. No strict positivity is required. -/
 theorem condKernel_ae_eq_withDensity_of_eq_withDensity_prod [StandardBorelSpace β] [Nonempty β]
     {P : Measure (α × β)} [IsFiniteMeasure P] (hP : P = (μ.prod ν).withDensity f)

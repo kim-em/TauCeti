@@ -12,15 +12,20 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Kernel.Disintegration.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full conditionals are versions of conditional distributions
 
 For a finite law with density against a finite product of σ-finite reference measures,
-`ae_siteNormalizer_ne_zero_and_ne_top` rules out exceptional conditioning configurations
-almost surely. `condDistrib_ae_eq_withDensity_fullConditional` identifies the conditional
-law of one coordinate given all the others with the pointwise prescription of Besag
-(*Spatial interaction and the statistical analysis of lattice systems*, 1974, §2).
+{forward (full := TauCeti.ae_siteNormalizer_ne_zero_and_ne_top)}`ae_siteNormalizer_ne_zero_and_ne_top`
+rules out exceptional conditioning configurations almost surely.
+{forward (full := TauCeti.condDistrib_ae_eq_withDensity_fullConditional)}`condDistrib_ae_eq_withDensity_fullConditional`
+identifies the conditional law of one coordinate given all the others with the pointwise
+prescription of Besag (_Spatial interaction and the statistical analysis of lattice systems_, 1974,
+§2).
 
 Only the coordinate whose law is requested needs to be standard Borel. The result is
 almost everywhere: changing the density on a null set can change a whole conditional
@@ -92,9 +97,10 @@ theorem ae_siteNormalizer_ne_zero_and_ne_top (hπ : AEMeasurable π (Measure.pi 
   filter_upwards [ae_lt_top' hm (isFiniteMeasure_withDensity_iff.mp hfin)] with u hu h0
   exact ⟨h0, hu.ne⟩
 
-/-- Under a finite law with density `π`, the conditional distribution at `i` given all
-other sites has density `fullConditional ρ π i x` with respect to `ρ i`, almost surely.
-Neither pointwise positivity nor a global assumption on the normalizers is necessary. -/
+/-- Under a finite law with density {lean}`π`, the conditional distribution at {lean}`i` given all
+other sites has density $`\operatorname{fullConditional}(\rho, \pi, i, x)` with respect to
+{lean}`ρ i`, almost surely. Neither pointwise positivity nor a global assumption on the normalizers
+is necessary. -/
 theorem condDistrib_ae_eq_withDensity_fullConditional (hπ : AEMeasurable π (Measure.pi ρ))
     (hP : P = (Measure.pi ρ).withDensity fun x ↦ (π x : ℝ≥0∞)) (i : S)
     [StandardBorelSpace (E i)] [Nonempty (E i)] :

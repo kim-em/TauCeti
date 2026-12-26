@@ -11,31 +11,34 @@ import TauCeti.Algebra.BigOperators.Finset.Erase
 import TauCeti.Analysis.MeanInequalities.ProdOneAdd
 import TauCeti.Probability.Cdf
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choosing the maximum of independent observations with full information
 
-A gambler observes real numbers `X 0, …, X n` one at a time and may stop once, irrevocably,
+A gambler observes real numbers $`X 0, \ldots, X n` one at a time and may stop once, irrevocably,
 using everything seen so far; the gambler wins when the observation at the stopping time is the
-largest of all `n + 1`. The laws of the observations are known and may differ from one another.
+largest of all $`n + 1`. The laws of the observations are known and may differ from one another.
 
-For independent observations whose laws, except possibly that of `X 0`, have no atoms, some
-stopping time of the natural filtration wins with probability at least `(n / (n + 1)) ^ n`. The
-proof uses a single-level rule: for a well-chosen level `z`, stop at the first observation above
-`z`, or at the last one if there is none. Such a rule wins whenever exactly one observation
-exceeds `z`. With `F i z = P(X i ≤ z)`, the level is chosen so that the
-odds `(1 - F i z) / F i z` of the observations `X 1, …, X n` sum to one. The probability that
-exactly one of them exceeds `z` then equals the probability `A = ∏ F i z` that none of them does,
-so whatever `X 0` does, exactly one observation of all `n + 1` exceeds `z` with probability `A`.
-Since the odds sum to one, the inequality of arithmetic and geometric means
-(`Real.prod_one_add_le_one_add_div_card_pow`) gives `A ≥ (n / (n + 1)) ^ n`.
+For independent observations whose laws, except possibly that of $`X 0`, have no atoms, some
+stopping time of the natural filtration wins with probability at least $`(n / (n + 1))^n`. The proof
+uses a single-level rule: for a well-chosen level $`z`, stop at the first observation above $`z`, or
+at the last one if there is none. Such a rule wins whenever exactly one observation exceeds $`z`.
+With $`F i z = P(X i \le z)`, the level is chosen so that the odds $`(1 - F i z) / F i z` of the
+observations $`X 1, \ldots, X n` sum to one. The probability that exactly one of them exceeds $`z`
+then equals the probability $`A = \prod F i z` that none of them does, so whatever $`X 0` does,
+exactly one observation of all $`n + 1` exceeds $`z` with probability $`A`. Since the odds sum to
+one, the inequality of arithmetic and geometric means
+({name}`Real.prod_one_add_le_one_add_div_card_pow`) gives $`A \ge (n / (n + 1))^n`.
 
 ## Main results
 
-* `TauCeti.exists_stoppingTime_pow_le_bestChoice`: for independent strongly measurable real
-  observations `X 0, …, X n` such that `X 1, …, X n` have no atoms, some stopping time `τ ≤ n` of
-  the natural filtration selects the largest observation with probability at least
-  `(n / (n + 1)) ^ n`.
+* {forward}`TauCeti.exists_stoppingTime_pow_le_bestChoice`: for independent strongly measurable real
+  observations $`X 0, \ldots, X n` such that $`X 1, \ldots, X n` have no atoms, some stopping time
+  $`\tau \le n` of the natural filtration selects the largest observation with probability at least
+  $`(n / (n + 1))^n`.
 
 ## References
 
@@ -43,7 +46,7 @@ Since the odds sum to one, the inequality of arithmetic and geometric means
   sequence*, arXiv:1511.02211v2 (2016), Theorem 1.1. The proof here does not reduce to two-point
   laws as theirs does: it uses one level, at which the odds of the later observations sum to one,
   as in Bruss's odds theorem.
-* F. T. Bruss, *Sum the odds to one and stop*, Ann. Probab. 28 (2000), 1384–1391.
+* F. T. Bruss, _Sum the odds to one and stop_, Ann. Probab. 28 (2000), 1384–1391.
 -/
 
 public section
@@ -52,8 +55,9 @@ open Filter MeasureTheory ProbabilityTheory Set Topology
 
 namespace TauCeti
 
-/-- When `G i ≤ 1 / 2` for one index `i`, the probability that exactly one of independent events
-of probabilities `1 - G j` occurs is at least the probability that none occurs. -/
+/-- When {lean}`G i ≤ 1 / 2` for one index {lean}`i`, the probability that exactly one of
+independent events of probabilities $`1 - G j` occurs is at least the probability that none occurs.
+-/
 private lemma prod_le_sum_prod_ite {ι : Type*} [Fintype ι] [DecidableEq ι] {G : ι → ℝ}
     (h0 : ∀ j, 0 ≤ G j) (h1 : ∀ j, G j ≤ 1) {i : ι} (hi : G i ≤ 1 / 2) :
     ∏ j, G j ≤ ∑ k, ∏ j, (if j = k then 1 - G j else G j) := by
@@ -64,12 +68,12 @@ private lemma prod_le_sum_prod_ite {ι : Type*} [Fintype ι] [DecidableEq ι] {G
     ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
   exact mul_le_mul_of_nonneg_right (by linarith) (Finset.prod_nonneg fun j _ ↦ h0 j)
 
-/-- **The level.** For continuous functions `G i` with values in `[0, 1]`, all tending to `1` at
-`+∞` and one of them tending to `0` at `-∞`, there is a level `z` at which every `G i z` is at
-least `1 / 2` and
-`∑ k, ∏ j, (if j = k then 1 - G j z else G j z) = ∏ j, G j z`. For distribution functions this
-says that exactly one observation exceeds `z` as often as none does. The level is the largest zero
-of the difference of the two sides. -/
+/-- *The level.* For continuous functions $`G i` with values in $`[0, 1]`, all tending to $`1` at
+$`+\infty` and one of them tending to $`0` at $`-\infty`, there is a level $`z` at which every
+$`G i z` is at least $`1 / 2` and
+$`\sum_k \prod_j (\text{if } j = k \text{ then } 1 - G j z \text{ else } G j z) = \prod_j G j z`.
+For distribution functions this says that exactly one observation exceeds $`z` as often as none
+does. The level is the largest zero of the difference of the two sides. -/
 private lemma exists_level {ι : Type*} [Fintype ι] [DecidableEq ι]
     {G : ι → ℝ → ℝ} (hc : ∀ i, Continuous (G i)) (h0 : ∀ i z, 0 ≤ G i z)
     (h1 : ∀ i z, G i z ≤ 1) {i₀ : ι} (hbot : Tendsto (G i₀) atBot (𝓝 0))
@@ -117,9 +121,10 @@ private lemma exists_level {ι : Type*} [Fintype ι] [DecidableEq ι]
     have hge : 0 ≤ h z := hclosed.csSup_mem hne hbdd
     exact sub_eq_zero.1 (le_antisymm hle hge)
 
-/-- **The arithmetic–geometric mean step.** If the positive numbers `g i` satisfy
-`∑ k, ∏ j, (if j = k then 1 - g j else g j) = ∏ j, g j`, that is if the odds `(1 - g i) / g i`
-sum to one, then their product is at least `(m / (m + 1)) ^ m`, `m` the number of indices. -/
+/-- *The arithmetic–geometric mean step.* If the positive numbers $`g i` satisfy
+{lean}`∑ k, ∏ j, (if j = k then 1 - g j else g j) = ∏ j, g j`, that is if the odds
+$`(1 - g i) / g i` sum to one, then their product is at least $`(m / (m + 1))^m`, $`m` the number of
+indices. -/
 private lemma pow_le_prod_of_sum_prod_ite_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     {g : ι → ℝ} (hg : ∀ i, 0 < g i)
     (h : ∑ k, ∏ j, (if j = k then 1 - g j else g j) = ∏ j, g j) :
@@ -148,9 +153,10 @@ private lemma pow_le_prod_of_sum_prod_ite_eq {ι : Type*} [Fintype ι] [Decidabl
     _ ≤ (1 / ∏ j, g j)⁻¹ := inv_anti₀ (by positivity) hamgm
     _ = ∏ j, g j := by rw [one_div, inv_inv]
 
-/-- The probability that exactly one of independent `X 0, …, X n` exceeds `z`, split according to
-whether `X 0` does. With `F i = P(X i ≤ z)` it is `(1 - F 0) * ∏ k, F (k + 1)` plus `F 0` times the
-probability that exactly one of `X 1, …, X n` exceeds `z`. -/
+/-- The probability that exactly one of independent $`X 0, \ldots, X n` exceeds {lean}`z`, split
+according to whether {lean}`X 0` does. With $`F i = P(X i \le z)` it is
+$`(1 - F 0) \cdot \prod_k F (k + 1)` plus $`F 0` times the probability that exactly one of
+$`X 1, \ldots, X n` exceeds {lean}`z`. -/
 private lemma measureReal_iUnion_iInter_preimage_ite {Ω : Type*} {m0 : MeasurableSpace Ω}
     {μ : Measure Ω} [IsProbabilityMeasure μ] {n : ℕ} {X : ℕ → Ω → ℝ} (hX : ∀ i, Measurable (X i))
     (hindep : iIndepFun (fun i : Fin (n + 1) ↦ X i) μ) (z : ℝ) :
@@ -182,8 +188,8 @@ private lemma measureReal_iUnion_iInter_preimage_ite {Ω : Type*} {m0 : Measurab
   simp only [hE, Fin.prod_univ_succ, Fin.succ_ne_zero, (Fin.succ_ne_zero _).symm, ↓reduceIte,
     Fin.succ_inj, Fin.val_zero, Fin.val_succ, Finset.mul_sum]
 
-/-- The rule that stops at the first of `X 0, …, X n` above `z` selects the largest of them when
-exactly one of them exceeds `z`. -/
+/-- The rule that stops at the first of $`X 0, \ldots, X n` above {lean}`z` selects the largest of
+them when exactly one of them exceeds {lean}`z`. -/
 private lemma stoppedValue_hittingBtwn_eq_sup' {Ω : Type*} {n : ℕ} {X : ℕ → Ω → ℝ} {z : ℝ}
     {ω : Ω} {j : Fin (n + 1)}
     (hω : ω ∈ ⋂ i : Fin (n + 1), X i ⁻¹' (if i = j then Ioi z else Iic z)) :
@@ -209,13 +215,14 @@ private lemma stoppedValue_hittingBtwn_eq_sup' {Ω : Type*} {n : ℕ} {X : ℕ �
   · rw [hij]
   · exact (hother i (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)) hij).trans hj.le
 
-/-- **A lower bound for choosing the maximum with full information** (Allaart and Islas,
-Theorem 1.1). Let `X 0, …, X n` be independent strongly measurable real random variables such that
-`X 1, …, X n` have no atoms. Then some stopping time `τ ≤ n` of the natural filtration of `X`
-selects the largest of `X 0, …, X n` with probability at least `(n / (n + 1)) ^ n`.
+/-- *A lower bound for choosing the maximum with full information* (Allaart and Islas, Theorem 1.1).
+Let $`X 0, \ldots, X n` be independent strongly measurable real random variables such that
+$`X 1, \ldots, X n` have no atoms. Then some stopping time $`\tau \le n` of the natural filtration
+of {lean}`X` selects the largest of $`X 0, \ldots, X n` with probability at least
+$`(n / (n + 1))^n`.
 
-The proof takes the rule that stops at the first observation above a suitable level `z`, or at
-`n`. -/
+The proof takes the rule that stops at the first observation above a suitable level $`z`, or at
+{lean}`n`. -/
 theorem exists_stoppingTime_pow_le_bestChoice {Ω : Type*} {m0 : MeasurableSpace Ω}
     {μ : Measure Ω} {n : ℕ} {X : ℕ → Ω → ℝ} (hX : ∀ i, StronglyMeasurable (X i))
     (hindep : iIndepFun (fun i : Fin (n + 1) ↦ X i) μ)

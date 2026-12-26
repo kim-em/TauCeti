@@ -11,56 +11,67 @@ public import TauCeti.Probability.LittlewoodOfford.ControlledSecondMoment
 import TauCeti.Analysis.Normed.Group.AddCircle.Trigonometric
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The x-norm of a complex number
 
-For a complex random variable `x` with law `ν`, Tao and Vu measure a complex number `w` by its
-*x-norm*
+For a complex random variable $`x` with law $`\nu`, Tao and Vu measure a complex number $`w` by its
+_x-norm_
 
-  `‖w‖ₓ = (E ‖Re(w (x₁ - x₂))‖²_{ℝ/ℤ})^{1/2}`,
+  $`\|w\|_x = (E \|\operatorname{Re}(w (x_1 - x_2))\|^2_{\mathbb{R}/\mathbb{Z}})^{1/2}`,
 
-where `x₁` and `x₂` are independent copies of `x` and `‖t‖_{ℝ/ℤ}` is the distance from `t` to
-the nearest integer (`TauCeti.Probability.xNorm`). It controls the characteristic function of
-`x`: with `e(t) = exp(2 π i t)`, the squared modulus `f(w) = |E e(Re(w x))|²` satisfies
-`f(w) ≤ 1 - 8 ‖w‖ₓ²`. So each factor `(1 - μ/2) + (μ/2) f(w)` in the Fourier representation of
-the concentration probabilities of random walks with steps `x` is at most `exp(-4 μ ‖w‖ₓ²)`.
-This turns lower bounds on concentration probabilities into the statement that many `‖ξ wᵢ‖ₓ` are
-small, which the inverse Littlewood–Offord theorem of Tao and Vu then converts into arithmetic
-structure of the weights `wᵢ`.
+where $`x_1` and $`x_2` are independent copies of $`x` and $`\|t\|_{\mathbb{R}/\mathbb{Z}}` is the
+distance from $`t` to the nearest integer ({forward}`TauCeti.Probability.xNorm`). It controls the
+characteristic function of $`x`: with $`e(t) = \exp(2 \pi i t)`, the squared modulus
+$`f(w) = |E e(\operatorname{Re}(w x))|^2` satisfies $`f(w) \le 1 - 8 \|w\|_x^2`. So each factor
+$`(1 - \mu/2) + (\mu/2) f(w)` in the Fourier representation of the concentration probabilities of
+random walks with steps $`x` is at most $`\exp(-4 \mu \|w\|_x^2)`. This turns lower bounds on
+concentration probabilities into the statement that many $`\|\xi w_i\|_x` are small, which the
+inverse Littlewood–Offord theorem of Tao and Vu then converts into arithmetic structure of the
+weights $`w_i`.
 
-The x-norm is a seminorm-like quantity: it is symmetric, it satisfies the triangle inequality,
-and for a probability measure it lies in `[0, 1/2]`. Near the origin it dominates the real part
-when `x` has `κ`-controlled second moment: `|Re z| ≤ κ² ‖z‖ₓ` whenever `‖z‖ ≤ (4 κ)⁻¹`.
+The x-norm is a seminorm-like quantity: it is symmetric, it satisfies the triangle inequality, and
+for a probability measure it lies in $`[0, 1/2]`. Near the origin it dominates the real part when
+$`x` has $`\kappa`-controlled second moment: $`|\operatorname{Re} z| \le \kappa^2 \|z\|_x` whenever
+$`\|z\| \le (4 \kappa)^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.Probability.xNorm ν w`: the x-norm `‖w‖ₓ` of `w : ℂ` for the law `ν`.
+* {forward_lean}`TauCeti.Probability.xNorm ν w`: the x-norm $`\|w\|_x` of $`w : \mathbb{C}` for the
+  law $`\nu`.
 
 ## Main results
 
-* `TauCeti.Probability.norm_charFun_sq_le_one_sub_mul_xNorm_sq`:
-  `‖charFun ν (2 π conj w)‖² ≤ 1 - 8 ‖w‖ₓ²`, that is `f(w) ≤ 1 - 8 ‖w‖ₓ²`.
-* `TauCeti.Probability.one_sub_div_two_add_div_two_mul_norm_charFun_sq_le_exp`:
-  `(1 - μ/2) + (μ/2) f(w) ≤ exp(-4 μ ‖w‖ₓ²)` for `μ ≥ 0`.
-* `TauCeti.Probability.xNorm_neg`, `TauCeti.Probability.xNorm_add_le` and
-  `TauCeti.Probability.xNorm_le_half`: `‖-w‖ₓ = ‖w‖ₓ`, `‖z + w‖ₓ ≤ ‖z‖ₓ + ‖w‖ₓ` and
-  `0 ≤ ‖w‖ₓ ≤ 1/2`.
-* `TauCeti.Probability.xNorm_sum_le` and `TauCeti.Probability.xNorm_zsmul_le`:
-  `‖∑ᵢ wᵢ‖ₓ ≤ ∑ᵢ ‖wᵢ‖ₓ` and `‖n • w‖ₓ ≤ |n| ‖w‖ₓ` for a finite measure.
-* `TauCeti.Probability.continuous_xNorm`: for a finite measure, `w ↦ ‖w‖ₓ` is continuous.
-* `TauCeti.Probability.HasControlledSecondMoment.abs_re_le_mul_xNorm`: if `ν` has
-  `κ`-controlled second moment and `‖z‖ ≤ (4 κ)⁻¹`, then `|Re z| ≤ κ² ‖z‖ₓ`.
+* {forward}`TauCeti.Probability.norm_charFun_sq_le_one_sub_mul_xNorm_sq`:
+  $`\|\operatorname{charFun}(\nu, 2 \pi \overline{w})\|^2 \le 1 - 8 \|w\|_x^2`, that is
+  $`f(w) \le 1 - 8 \|w\|_x^2`.
+* {forward}`TauCeti.Probability.one_sub_div_two_add_div_two_mul_norm_charFun_sq_le_exp`:
+  $`(1 - \mu/2) + (\mu/2) f(w) \le \exp(-4 \mu \|w\|_x^2)` for $`\mu \ge 0`.
+* {forward}`TauCeti.Probability.xNorm_neg`, {forward}`TauCeti.Probability.xNorm_add_le` and
+  {forward}`TauCeti.Probability.xNorm_le_half`: $`\|-w\|_x = \|w\|_x`,
+  $`\|z + w\|_x \le \|z\|_x + \|w\|_x` and $`0 \le \|w\|_x \le 1/2`.
+* {forward}`TauCeti.Probability.xNorm_sum_le` and {forward}`TauCeti.Probability.xNorm_zsmul_le`:
+  $`\|\sum_i w_i\|_x \le \sum_i \|w_i\|_x` and $`\|n \cdot w\|_x \le |n| \|w\|_x` for a finite
+  measure.
+* {forward}`TauCeti.Probability.continuous_xNorm`: for a finite measure, $`w \mapsto \|w\|_x` is
+  continuous.
+* {forward}`TauCeti.Probability.HasControlledSecondMoment.abs_re_le_mul_xNorm`: if $`\nu` has
+  $`\kappa`-controlled second moment and $`\|z\| \le (4 \kappa)^{-1}`, then
+  $`|\operatorname{Re} z| \le \kappa^2 \|z\|_x`.
 
 ## Implementation notes
 
-Mathlib's `charFun ν t = E exp(i ⟪x, t⟫)` uses the real inner product `⟪x, t⟫ = Re(conj x * t)`
-of `ℂ`, so Tao and Vu's `E e(Re(w x))` is `charFun ν (2 π conj w)`. Distances to the nearest
-integer are norms in `UnitAddCircle = ℝ / ℤ`.
+Mathlib's $`\operatorname{charFun}(\nu, t) = E \exp(i \langle x, t \rangle)` uses the real inner
+product $`\langle x, t \rangle = \operatorname{Re}(\overline{x} t)` of $`\mathbb{C}`, so Tao and
+Vu's $`E e(\operatorname{Re}(w x))` is $`\operatorname{charFun}(\nu, 2 \pi \overline{w})`. Distances
+to the nearest integer are norms in $`\operatorname{UnitAddCircle} = \mathbb{R} / \mathbb{Z}`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, §5 (formula (11), Lemmas 5.2 and 5.3), https://arxiv.org/abs/0708.2895.
 -/
 
@@ -73,9 +84,10 @@ namespace TauCeti.Probability
 
 variable {ν : Measure ℂ}
 
-/-- The **x-norm** of `w : ℂ` for the law `ν` (Tao–Vu, formula (11)):
-`‖w‖ₓ = (E ‖Re(w (x₁ - x₂))‖²_{ℝ/ℤ})^{1/2}`, where `x₁` and `x₂` are independent with law `ν`
-and `‖t‖_{ℝ/ℤ}` is the distance from `t` to the nearest integer. -/
+/-- The *x-norm* of $`w : \mathbb{C}` for the law {lean}`ν` (Tao–Vu, formula (11)):
+$`\|w\|_x = (E \|\operatorname{Re}(w (x_1 - x_2))\|^2_{\mathbb{R}/\mathbb{Z}})^{1/2}`, where $`x_1`
+and $`x_2` are independent with law {lean}`ν` and $`\|t\|_{\mathbb{R}/\mathbb{Z}}` is the distance
+from $`t` to the nearest integer. -/
 noncomputable def xNorm (ν : Measure ℂ) (w : ℂ) : ℝ :=
   √(∫ p, ‖((w * (p.1 - p.2)).re : UnitAddCircle)‖ ^ 2 ∂(ν.prod ν))
 
@@ -93,17 +105,19 @@ theorem xNorm_sq_eq_integral (ν : Measure ℂ) (w : ℂ) :
 theorem xNorm_zero (ν : Measure ℂ) : xNorm ν 0 = 0 := by
   simp [xNorm_def]
 
-/-- The x-norm is symmetric: `‖-w‖ₓ = ‖w‖ₓ` (Tao–Vu, Lemma 5.3(i)). -/
+/-- The x-norm is symmetric: $`\|-w\|_x = \|w\|_x` (Tao–Vu, Lemma 5.3(i)). -/
 @[simp]
 theorem xNorm_neg (ν : Measure ℂ) (w : ℂ) : xNorm ν (-w) = xNorm ν w := by
   simp only [xNorm_def, neg_mul, neg_re, AddCircle.coe_neg, norm_neg]
 
-/-- The distance `‖Re(w (x₁ - x₂))‖_{ℝ/ℤ}` depends continuously on `(x₁, x₂)`. -/
+/-- The distance $`\|\operatorname{Re}(w (x_1 - x_2))\|_{\mathbb{R}/\mathbb{Z}}` depends
+continuously on $`(x_1, x_2)`. -/
 private theorem continuous_norm_coe_re_mul_sub (w : ℂ) :
     Continuous fun p : ℂ × ℂ ↦ ‖((w * (p.1 - p.2)).re : UnitAddCircle)‖ := by
   fun_prop
 
-/-- The squared distance `‖Re(w (x₁ - x₂))‖²_{ℝ/ℤ}` is at most `1 / 4`. -/
+/-- The squared distance $`\|\operatorname{Re}(w (x_1 - x_2))\|^2_{\mathbb{R}/\mathbb{Z}}` is at
+most $`1 / 4`. -/
 private theorem norm_coe_re_mul_sub_sq_le (w : ℂ) (p : ℂ × ℂ) :
     ‖((w * (p.1 - p.2)).re : UnitAddCircle)‖ ^ 2 ≤ 1 / 4 := by
   have h := AddCircle.norm_le_half_period (1 : ℝ) one_ne_zero
@@ -111,7 +125,8 @@ private theorem norm_coe_re_mul_sub_sq_le (w : ℂ) (p : ℂ × ℂ) :
   rw [abs_one] at h
   nlinarith [norm_nonneg ((w * (p.1 - p.2)).re : UnitAddCircle)]
 
-/-- The distance `‖Re(w (x₁ - x₂))‖_{ℝ/ℤ}` is square integrable for every finite measure. -/
+/-- The distance $`\|\operatorname{Re}(w (x_1 - x_2))\|_{\mathbb{R}/\mathbb{Z}}` is square
+integrable for every finite measure. -/
 private theorem memLp_norm_coe_re_mul_sub [IsFiniteMeasure ν] (w : ℂ) :
     MemLp (fun p : ℂ × ℂ ↦ ‖((w * (p.1 - p.2)).re : UnitAddCircle)‖) 2 (ν.prod ν) :=
   MemLp.of_bound (continuous_norm_coe_re_mul_sub w).aestronglyMeasurable (1 / 2)
@@ -119,7 +134,8 @@ private theorem memLp_norm_coe_re_mul_sub [IsFiniteMeasure ν] (w : ℂ) :
       simpa using AddCircle.norm_le_half_period (1 : ℝ) one_ne_zero
         (x := ((w * (p.1 - p.2)).re : UnitAddCircle)))
 
-/-- The squared distance `‖Re(w (x₁ - x₂))‖²_{ℝ/ℤ}` is integrable for every finite measure. -/
+/-- The squared distance $`\|\operatorname{Re}(w (x_1 - x_2))\|^2_{\mathbb{R}/\mathbb{Z}}` is
+integrable for every finite measure. -/
 private theorem integrable_norm_coe_re_mul_sub_sq [IsFiniteMeasure ν] (w : ℂ) :
     Integrable (fun p : ℂ × ℂ ↦ ‖((w * (p.1 - p.2)).re : UnitAddCircle)‖ ^ 2) (ν.prod ν) :=
   Integrable.of_bound ((continuous_norm_coe_re_mul_sub w).pow 2).aestronglyMeasurable (1 / 4)
@@ -139,7 +155,7 @@ theorem continuous_xNorm (ν : Measure ℂ) [IsFiniteMeasure ν] : Continuous (x
       (integrable_const (1 / 4 : ℝ)) (ae_of_all _ fun p ↦ by fun_prop)
   exact h.sqrt.congr fun w ↦ (xNorm_def ν w).symm
 
-/-- For a probability measure the x-norm is at most `1 / 2` (Tao–Vu, Lemma 5.3(i)). -/
+/-- For a probability measure the x-norm is at most $`1 / 2` (Tao–Vu, Lemma 5.3(i)). -/
 theorem xNorm_le_half (ν : Measure ℂ) [IsProbabilityMeasure ν] (w : ℂ) : xNorm ν w ≤ 1 / 2 := by
   rw [xNorm_def, Real.sqrt_le_left (by norm_num)]
   calc ∫ p, ‖((w * (p.1 - p.2)).re : UnitAddCircle)‖ ^ 2 ∂(ν.prod ν)
@@ -148,7 +164,7 @@ theorem xNorm_le_half (ν : Measure ℂ) [IsProbabilityMeasure ν] (w : ℂ) : x
           (norm_coe_re_mul_sub_sq_le w)
     _ = (1 / 2) ^ 2 := by norm_num
 
-/-- **Triangle inequality** for the x-norm (Tao–Vu, Lemma 5.3(ii)). -/
+/-- *Triangle inequality* for the x-norm (Tao–Vu, Lemma 5.3(ii)). -/
 theorem xNorm_add_le (ν : Measure ℂ) [IsFiniteMeasure ν] (z w : ℂ) :
     xNorm ν (z + w) ≤ xNorm ν z + xNorm ν w := by
   -- `ofReal ‖w‖ₓ` is the `L²(ν ⊗ ν)` seminorm of `‖Re(w (x₁ - x₂))‖_{ℝ/ℤ}`.
@@ -168,7 +184,7 @@ theorem xNorm_sum_le (ν : Measure ℂ) [IsFiniteMeasure ν] {α : Type*} (s : F
     (f : α → ℂ) : xNorm ν (∑ i ∈ s, f i) ≤ ∑ i ∈ s, xNorm ν (f i) :=
   Finset.le_sum_of_subadditive (xNorm ν) (xNorm_zero ν).le (xNorm_add_le ν) s f
 
-/-- The x-norm of an integer multiple: `‖n • w‖ₓ ≤ |n| ‖w‖ₓ`. -/
+/-- The x-norm of an integer multiple: $`\|n \cdot w\|_x \le |n| \|w\|_x`. -/
 theorem xNorm_zsmul_le (ν : Measure ℂ) [IsFiniteMeasure ν] (n : ℤ) (w : ℂ) :
     xNorm ν (n • w) ≤ |n| * xNorm ν w := by
   have hnat (k : ℕ) : xNorm ν (k • w) ≤ k * xNorm ν w := by
@@ -177,9 +193,9 @@ theorem xNorm_zsmul_le (ν : Measure ℂ) [IsFiniteMeasure ν] (n : ℤ) (w : �
   · simpa using hnat n.natAbs
   · simpa using hnat n.natAbs
 
-/-- **The characteristic function and the x-norm** (Tao–Vu, Lemma 5.2). For a probability
-measure `ν` on `ℂ`, `f(w) = ‖charFun ν (2 π conj w)‖²`, the squared modulus of `E e(Re(w x))`,
-is at most `1 - 8 ‖w‖ₓ²`. -/
+/-- *The characteristic function and the x-norm* (Tao–Vu, Lemma 5.2). For a probability measure
+{lean}`ν` on $`\mathbb{C}`, $`f(w) =` {lean}`‖charFun ν (2 * Real.pi * conj w)‖ ^ 2`, the squared
+modulus of $`E e(\operatorname{Re}(w x))`, is at most $`1 - 8 \|w\|_x^2`. -/
 theorem norm_charFun_sq_le_one_sub_mul_xNorm_sq (ν : Measure ℂ) [IsProbabilityMeasure ν]
     (w : ℂ) : ‖charFun ν (2 * Real.pi * conj w)‖ ^ 2 ≤ 1 - 8 * xNorm ν w ^ 2 := by
   set t : ℂ := 2 * Real.pi * conj w
@@ -209,9 +225,9 @@ theorem norm_charFun_sq_le_one_sub_mul_xNorm_sq (ν : Measure ℂ) [IsProbabilit
           integral_const_mul]
         simp
 
-/-- The factors of the Fourier representation of concentration probabilities in terms of the
-x-norm (Tao–Vu, Lemma 5.2): `(1 - μ/2) + (μ/2) f(w) ≤ exp(-4 μ ‖w‖ₓ²)` for `μ ≥ 0`, where
-`f(w) = ‖charFun ν (2 π conj w)‖²`. -/
+/-- The factors of the Fourier representation of concentration probabilities in terms of the x-norm
+(Tao–Vu, Lemma 5.2): $`(1 - \mu/2) + (\mu/2) f(w) \le \exp(-4 \mu \|w\|_x^2)` for $`\mu \ge 0`,
+where $`f(w) =` {lean}`‖charFun ν (2 * Real.pi * conj w)‖ ^ 2`. -/
 theorem one_sub_div_two_add_div_two_mul_norm_charFun_sq_le_exp (ν : Measure ℂ)
     [IsProbabilityMeasure ν] (μ : ℝ≥0) (w : ℂ) :
     1 - μ / 2 + μ / 2 * ‖charFun ν (2 * Real.pi * conj w)‖ ^ 2 ≤
@@ -223,8 +239,9 @@ theorem one_sub_div_two_add_div_two_mul_norm_charFun_sq_le_exp (ν : Measure ℂ
     _ ≤ Real.exp (-(4 * μ * xNorm ν w ^ 2)) := by
         linarith [Real.add_one_le_exp (-(4 * μ * xNorm ν w ^ 2))]
 
-/-- **The x-norm dominates the real part near the origin** (Tao–Vu, Lemma 5.3(iii)). If `ν` has
-`κ`-controlled second moment and `‖z‖ ≤ (4 κ)⁻¹`, then `|Re z| ≤ κ² ‖z‖ₓ`. -/
+/-- *The x-norm dominates the real part near the origin* (Tao–Vu, Lemma 5.3(iii)). If {lean}`ν` has
+{lean}`κ`-controlled second moment and $`\|z\| \le (4 \kappa)^{-1}`, then
+$`|\operatorname{Re} z| \le \kappa^2 \|z\|_x`. -/
 theorem HasControlledSecondMoment.abs_re_le_mul_xNorm {κ : ℝ}
     (h : HasControlledSecondMoment ν κ) {z : ℂ} (hz : ‖z‖ ≤ (4 * κ)⁻¹) :
     |z.re| ≤ κ ^ 2 * xNorm ν z := by

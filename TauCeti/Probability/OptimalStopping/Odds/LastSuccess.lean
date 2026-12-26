@@ -10,36 +10,42 @@ public import TauCeti.Probability.Distributions.Bernoulli.UniqueSuccess
 public import TauCeti.Probability.OptimalStopping.LastSuccessReward
 import TauCeti.Probability.Distributions.PoissonBinomial.Count
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopping on the last success from a fixed trial
 
-A gambler watches trials `0, …, n - 1` one at a time, trial `j` being a success when the
-observation `X j` lies in a set `S` (in Bruss's setting, an indicator equal to `1`), and wins by
-stopping on the last success: the reward for stopping at `i` is
-`TauCeti.lastSuccessReward n (fun j ↦ {ω | X j ω ∈ S}) i`.
+A gambler watches trials $`0, \ldots, n - 1` one at a time, trial $`j` being a success when the
+observation $`X(j)` lies in a set $`S` (in Bruss's setting, an indicator equal to $`1`), and wins by
+stopping on the last success: the reward for stopping at $`i` is
+{name}`TauCeti.lastSuccessReward` applied to $`n`, the success events
+$`j \mapsto \{\omega \mid X(j)(\omega) \in S\}` and $`i`.
 
-The rule that stops on the first success from a fixed trial `k < n` on, or at the last trial
-`n - 1` if there is none, wins exactly when there is exactly one success among trials
-`k, …, n - 1`. So, when the success events `{X j ∈ S}`, `k ≤ j < n`, are independent and
-null-measurable with probabilities `p j`, its expected reward is `TauCeti.oneSuccessProb p k n`.
-Bruss's odds theorem assumes more: the success indicators of all trials `0, …, n - 1` are
-independent. Under that assumption it says that one of these rules, started at a threshold
-determined by the odds `p j / (1 - p j)` (a trial with `p j = 1` counts as having infinite odds), is
-optimal among all stopping times for the natural filtration of the success indicators.
+The rule that stops on the first success from a fixed trial $`k < n` on, or at the last trial
+$`n - 1` if there is none, wins exactly when there is exactly one success among trials
+$`k, \ldots, n - 1`. So, when the success events $`\{X(j) \in S\}`, $`k \le j < n`, are independent
+and null-measurable with probabilities $`p(j)`, its expected reward is
+{forward_lean}`TauCeti.oneSuccessProb p k n`. Bruss's odds theorem assumes more: the success
+indicators of all trials $`0, \ldots, n - 1` are independent. Under that assumption it says that one
+of these rules, started at a threshold determined by the odds $`p(j) / (1 - p(j))` (a trial with
+$`p(j) = 1` counts as having infinite odds), is optimal among all stopping times for the natural
+filtration of the success indicators.
 
 ## Main results
 
-* `TauCeti.stoppedValue_lastSuccessReward_hittingBtwn`: pointwise, the rule from trial `k < n`
-  stops on the last success exactly when there is exactly one success among trials
-  `k, …, n - 1`.
-* `TauCeti.integral_stoppedValue_lastSuccessReward_hittingBtwn`: if the success events of trials
-  `k, …, n - 1` are independent and null-measurable with probabilities `p`, the rule from trial
-  `k < n` collects the reward with expectation `oneSuccessProb p k n`.
+* {forward}`TauCeti.stoppedValue_lastSuccessReward_hittingBtwn`: pointwise, the rule from trial
+  $`k < n` stops on the last success exactly when there is exactly one success among trials
+  $`k, \ldots, n - 1`.
+* {forward}`TauCeti.integral_stoppedValue_lastSuccessReward_hittingBtwn`: if the success events of
+  trials $`k, \ldots, n - 1` are independent and null-measurable with probabilities $`p`, the rule
+  from trial $`k < n` collects the reward with expectation
+  {forward_lean (ns := TauCeti)}`oneSuccessProb p k n`.
 
 ## References
 
-* F. T. Bruss, *Sum the odds to one and stop*, Ann. Probab. 28 (2000), 1384–1391, Theorem 1 and
+* F. T. Bruss, _Sum the odds to one and stop_, Ann. Probab. 28 (2000), 1384–1391, Theorem 1 and
   its proof, for the winning probability of the rule from a fixed index and the odds theorem.
 * P. C. Allaart and J. A. Islas, *A sharp lower bound for choosing the maximum of an independent
   sequence*, arXiv:1511.02211v2 (2016), Theorem 2.1, for the odds theorem.
@@ -56,9 +62,9 @@ variable {Ω β : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {n k : ℕ}
   {S : Set β} {p : ℕ → ℝ}
 
 open Classical in
-/-- The rule that stops on the first success from trial `k < n` on, or at trial `n - 1` if there
+/-- The rule that stops on the first success from trial $`k < n` on, or at trial $`n - 1` if there
 is none, stops on the last success exactly when there is exactly one success among trials
-`k, …, n - 1`. -/
+$`k, \ldots, n - 1`. -/
 theorem stoppedValue_lastSuccessReward_hittingBtwn (hk : k < n) (ω : Ω) :
     stoppedValue (lastSuccessReward n fun j ↦ {ω | X j ω ∈ S})
         (fun ω ↦ ((Function.hittingBtwn (X · ω) S k (n - 1) : ℕ) : WithTop ℕ)) ω =
@@ -98,13 +104,13 @@ theorem stoppedValue_lastSuccessReward_hittingBtwn (hk : k < n) (ω : Ω) :
     have hcard : #{j ∈ Finset.Ico k n | X j ω ∈ S} = 0 := Finset.card_filter_eq_zero_iff.2 hnone
     simp [hh', hlast, hcard]
 
-/-- **The winning probability of the rule from a fixed trial.** Let `k < n`, and let the success
-events `{X j ∈ S}` of trials `k, …, n - 1` be independent and null-measurable, with probabilities
-`p j`. The rule that stops on the first success from trial `k` on, or at trial `n - 1` if there is
-none, stops on the last success with probability `oneSuccessProb p k n`, the probability of
-exactly one success among trials `k, …, n - 1`.
+/-- *The winning probability of the rule from a fixed trial.* Let $`k < n`, and let the success
+events $`\{X(j) \in S\}` of trials $`k, \ldots, n - 1` be independent and null-measurable, with
+probabilities $`p(j)`. The rule that stops on the first success from trial {lean}`k` on, or at trial
+$`n - 1` if there is none, stops on the last success with probability {lean}`oneSuccessProb p k n`,
+the probability of exactly one success among trials $`k, \ldots, n - 1`.
 
-See Bruss, *Sum the odds to one and stop*, Theorem 1 and its proof. -/
+See Bruss, _Sum the odds to one and stop_, Theorem 1 and its proof. -/
 theorem integral_stoppedValue_lastSuccessReward_hittingBtwn
     (hindep : iIndepSet (fun j : Finset.Ico k n ↦ {ω | X j ω ∈ S}) μ)
     (hX : ∀ j ∈ Finset.Ico k n, NullMeasurableSet {ω | X j ω ∈ S} μ)

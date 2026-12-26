@@ -8,30 +8,39 @@ module
 public import Mathlib.Probability.Moments.Covariance
 public import TauCeti.Analysis.Matrix.PosSemidef.Block
 public import TauCeti.Probability.RandomField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariance matrix of finitely many observations
 
-For a field `Z : T → Ω → ℝ` observed at sites `x : ι → T`, `obsCov P Z x` is the covariance
-matrix `𝐊 = (Cov(Z(xᵢ), Z(xⱼ)))ᵢⱼ` of the observations. A finite family `Y : ι → Ω → ℝ` of random
-variables is the case `obsCov P Y id`. This matrix is used by simple kriging and by control
-variates.
+For a field $`Z : T \to \Omega \to \mathbb{R}` observed at sites $`x : \iota \to T`,
+$`\operatorname{obsCov}(P, Z, x)` is the covariance matrix
+$`\mathbf{K} = (\operatorname{Cov}(Z(x_i), Z(x_j)))_{ij}` of the observations. A finite family
+$`Y : \iota \to \Omega \to \mathbb{R}` of random variables is the case
+$`\operatorname{obsCov}(P, Y, \operatorname{id})`. This matrix is used by simple kriging and by
+control variates.
 
 ## Main definitions
 
-* `TauCeti.obsCov P Z x`: the covariance matrix `𝐊` of the observations.
+* {forward}`TauCeti.obsCov` applied to $`P`, $`Z` and $`x`: the covariance matrix $`\mathbf{K}` of
+  the observations.
 
 ## Main results
 
-* `TauCeti.posSemidef_obsCov`, `TauCeti.posDef_obsCov_of_isUnit_det`: `𝐊` is positive
-  semidefinite, and positive definite when nonsingular.
-* `TauCeti.dotProduct_obsCov_mulVec`: `wᵀ𝐊w = Var(∑ wᵢ Z(xᵢ))`.
-* `TauCeti.variance_sub_sum_mul`: `Var(ψ − wᵀY) = Var ψ − 2 wᵀc + wᵀ𝐊w`, with
-  `c = (Cov(Yᵢ, ψ))ᵢ`.
-* `TauCeti.variance_sub_sum_mul_eq_add_of_obsCov_mulVec_eq`: completing the square around a
-  solution `v` of `𝐊v = c`, `Var(ψ − wᵀY) = (Var ψ − vᵀc) + (w − v)ᵀ𝐊(w − v)`.
-* `TauCeti.exists_obsCov_mulVec_eq_of_memLp`: `c` lies in the column space of `𝐊`, whatever the
-  rank of `𝐊`.
+* {forward}`TauCeti.posSemidef_obsCov`, {forward}`TauCeti.posDef_obsCov_of_isUnit_det`:
+  $`\mathbf{K}` is positive semidefinite, and positive definite when nonsingular.
+* {forward}`TauCeti.dotProduct_obsCov_mulVec`:
+  $`w^T\mathbf{K}w = \operatorname{Var}(\sum_i w_i Z(x_i))`.
+* {forward}`TauCeti.variance_sub_sum_mul`:
+  $`\operatorname{Var}(\psi - w^TY) = \operatorname{Var}(\psi) - 2 w^Tc + w^T\mathbf{K}w`, with
+  $`c = (\operatorname{Cov}(Y_i, \psi))_i`.
+* {forward}`TauCeti.variance_sub_sum_mul_eq_add_of_obsCov_mulVec_eq`: completing the square around a
+  solution $`v` of $`\mathbf{K}v = c`,
+  $`\operatorname{Var}(\psi - w^TY) = (\operatorname{Var}(\psi) - v^Tc) + (w - v)^T\mathbf{K}(w - v)`.
+* {forward}`TauCeti.exists_obsCov_mulVec_eq_of_memLp`: $`c` lies in the column space of
+  $`\mathbf{K}`, whatever the rank of $`\mathbf{K}`.
 -/
 
 public section
@@ -42,8 +51,8 @@ namespace TauCeti
 
 variable {Ω T ι : Type*} [MeasurableSpace Ω]
 
-/-- The covariance matrix `𝐊 = (Cov(Z(xᵢ), Z(xⱼ)))ᵢⱼ` of the observations of a field `Z` at the
-sites `x`. -/
+/-- The covariance matrix $`\mathbf{K} = (\operatorname{Cov}(Z(x_i), Z(x_j)))_{ij}` of the
+observations of a field {lean}`Z` at the sites {lean}`x`. -/
 noncomputable def obsCov (P : Measure Ω) (Z : T → Ω → ℝ) (x : ι → T) : Matrix ι ι ℝ :=
   Matrix.of fun i j ↦ cov[Z (x i), Z (x j); P]
 
@@ -52,14 +61,14 @@ theorem obsCov_apply (P : Measure Ω) (Z : T → Ω → ℝ) (x : ι → T) (i j
     obsCov P Z x i j = cov[Z (x i), Z (x j); P] :=
   (rfl)
 
-/-- The observations of `Z` at the sites `x` form the finite family `i ↦ Z (x i)`, whose
-covariance matrix is the same. -/
+/-- The observations of {lean}`Z` at the sites {lean}`x` form the finite family
+{lean}`fun i ↦ Z (x i)`, whose covariance matrix is the same. -/
 theorem obsCov_comp_id (P : Measure Ω) (Z : T → Ω → ℝ) (x : ι → T) :
     obsCov P (fun i ↦ Z (x i)) id = obsCov P Z x :=
   (rfl)
 
-/-- If the covariance of `Z` is invariant under the translation by `h`, the observation
-covariance matrix at the sites `xᵢ + h` is the one at the sites `xᵢ`. -/
+/-- If the covariance of {lean}`Z` is invariant under the translation by {lean}`h`, the observation
+covariance matrix at the sites $`x_i + h` is the one at the sites $`x_i`. -/
 theorem obsCov_add_const {G : Type*} [Add G] {P : Measure Ω} {Z : G → Ω → ℝ} {h : G}
     (hcov : ∀ s t, cov[Z (s + h), Z (t + h); P] = cov[Z s, Z t; P]) (x : ι → G) :
     obsCov P Z (fun i ↦ x i + h) = obsCov P Z x := by
@@ -84,7 +93,8 @@ theorem posDef_obsCov_of_isUnit_det [Fintype ι] [DecidableEq ι] {P : Measure �
     (hK : IsUnit (obsCov P Z x).det) : (obsCov P Z x).PosDef :=
   (posSemidef_obsCov hZ x).posDef_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 hK)
 
-/-- The quadratic form of the covariance matrix at `w` is the variance of `∑ wᵢ Z(xᵢ)`. -/
+/-- The quadratic form of the covariance matrix at {lean}`w` is the variance of
+$`\sum_i w_i Z(x_i)`. -/
 theorem dotProduct_obsCov_mulVec [Fintype ι] {P : Measure Ω} [IsFiniteMeasure P]
     {Z : T → Ω → ℝ} (hZ : IsSecondOrderField Z P) (x : ι → T) (w : ι → ℝ) :
     w ⬝ᵥ obsCov P Z x *ᵥ w = Var[fun ω ↦ ∑ i, w i * Z (x i) ω; P] :=
@@ -92,8 +102,9 @@ theorem dotProduct_obsCov_mulVec [Fintype ι] {P : Measure Ω} [IsFiniteMeasure 
 
 variable [Fintype ι] {P : Measure Ω} [IsFiniteMeasure P] {Y : ι → Ω → ℝ} {ψ : Ω → ℝ}
 
-/-- **The variance of `ψ − ∑ wᵢ Yᵢ`** is the quadratic `Var ψ − 2 wᵀc + wᵀ𝐊w`, with
-`𝐊 = (Cov(Yᵢ, Yⱼ))ᵢⱼ` and `c = (Cov(Yᵢ, ψ))ᵢ`. -/
+/-- *The variance of $`\psi - \sum_i w_i Y_i`* is the quadratic
+$`\operatorname{Var}(\psi) - 2 w^Tc + w^T\mathbf{K}w`, with
+$`\mathbf{K} = (\operatorname{Cov}(Y_i, Y_j))_{ij}` and $`c = (\operatorname{Cov}(Y_i, \psi))_i`. -/
 theorem variance_sub_sum_mul (hψ : MemLp ψ 2 P) (hY : ∀ i, MemLp (Y i) 2 P) (w : ι → ℝ) :
     Var[fun ω ↦ ψ ω - ∑ i, w i * Y i ω; P] =
       Var[ψ; P] - 2 * (w ⬝ᵥ fun i ↦ cov[Y i, ψ; P]) + w ⬝ᵥ (obsCov P Y id *ᵥ w) := by
@@ -102,9 +113,10 @@ theorem variance_sub_sum_mul (hψ : MemLp ψ 2 P) (hY : ∀ i, MemLp (Y i) 2 P) 
     covariance_fun_sum_right hYw hψ, dotProduct_obsCov_mulVec (isSecondOrderField_iff.2 hY)]
   simp [covariance_const_mul_left, covariance_comm ψ, dotProduct]
 
-/-- **Completing the square**: if `𝐊v = c`, then
-`Var(ψ − wᵀY) = (Var ψ − vᵀc) + (w − v)ᵀ𝐊(w − v)`, with `𝐊 = (Cov(Yᵢ, Yⱼ))ᵢⱼ` and
-`c = (Cov(Yᵢ, ψ))ᵢ`. -/
+/-- *Completing the square*: if $`\mathbf{K}v = c`, then
+$`\operatorname{Var}(\psi - w^TY) = (\operatorname{Var}(\psi) - v^Tc) + (w - v)^T\mathbf{K}(w - v)`,
+with $`\mathbf{K} = (\operatorname{Cov}(Y_i, Y_j))_{ij}` and
+$`c = (\operatorname{Cov}(Y_i, \psi))_i`. -/
 theorem variance_sub_sum_mul_eq_add_of_obsCov_mulVec_eq (hψ : MemLp ψ 2 P)
     (hY : ∀ i, MemLp (Y i) 2 P) {v : ι → ℝ} (hv : obsCov P Y id *ᵥ v = fun i ↦ cov[Y i, ψ; P])
     (w : ι → ℝ) :
@@ -117,15 +129,17 @@ theorem variance_sub_sum_mul_eq_add_of_obsCov_mulVec_eq (hψ : MemLp ψ 2 P)
     hv]
   ring
 
-/-- At a solution `v` of `𝐊v = c`, the variance of `ψ − vᵀY` is `Var ψ − vᵀc`. -/
+/-- At a solution {lean}`v` of $`\mathbf{K}v = c`, the variance of $`\psi - v^TY` is
+$`\operatorname{Var}(\psi) - v^Tc`. -/
 theorem variance_sub_sum_mul_of_obsCov_mulVec_eq (hψ : MemLp ψ 2 P) (hY : ∀ i, MemLp (Y i) 2 P)
     {v : ι → ℝ} (hv : obsCov P Y id *ᵥ v = fun i ↦ cov[Y i, ψ; P]) :
     Var[fun ω ↦ ψ ω - ∑ i, v i * Y i ω; P] = Var[ψ; P] - v ⬝ᵥ fun i ↦ cov[Y i, ψ; P] := by
   simp [variance_sub_sum_mul_eq_add_of_obsCov_mulVec_eq hψ hY hv]
 
-/-- **The cross-covariance lies in the column space** of the covariance matrix, for
-square-integrable `Y` and `ψ`: `(Cov(Yᵢ, Yⱼ))ᵢⱼ v = (Cov(Yᵢ, ψ))ᵢ` has a solution, whatever the
-rank of the matrix. -/
+/-- *The cross-covariance lies in the column space* of the covariance matrix, for square-integrable
+{lean}`Y` and {lean}`ψ`:
+$`(\operatorname{Cov}(Y_i, Y_j))_{ij} v = (\operatorname{Cov}(Y_i, \psi))_i` has a solution,
+whatever the rank of the matrix. -/
 theorem exists_obsCov_mulVec_eq_of_memLp (hY : ∀ i, MemLp (Y i) 2 P) (hψ : MemLp ψ 2 P) :
     ∃ v, obsCov P Y id *ᵥ v = fun i ↦ cov[Y i, ψ; P] := by
   classical

@@ -9,29 +9,32 @@ public import TauCeti.Probability.Martingale.Basic
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of martingale increment sums
 
-`MeasureTheory.Martingale.integral_sq_sum_mul_sub_of_pairwise_disjoint` is the discrete
+{forward}`MeasureTheory.Martingale.integral_sq_sum_mul_sub_of_pairwise_disjoint` is the discrete
 second-moment isometry for predictably weighted increments on chronologically disjoint
-intervals. Its grid specialization is `MeasureTheory.Martingale.integral_sq_sum_mul_sub`.
-The unweighted form, `MeasureTheory.Martingale.integral_sum_sq_sub`, identifies expected
+intervals. Its grid specialization is {forward}`MeasureTheory.Martingale.integral_sq_sum_mul_sub`.
+The unweighted form, {forward}`MeasureTheory.Martingale.integral_sum_sq_sub`, identifies expected
 quadratic sums with the second moment of the total increment. Bounded predictable heights
-give the transform estimate `MeasureTheory.Martingale.integral_sq_sum_mul_sub_le`.
+give the transform estimate {forward}`MeasureTheory.Martingale.integral_sq_sum_mul_sub_le`.
 
-`MeasureTheory.Martingale.integral_sq_sum_sq_sub_le` bounds the second moment of quadratic
-sums by `10 * C²` times the second moment of the total increment, independently of the grid,
-using only a deterministic bound `C` on that increment, not on the initial value. On a finite
-measure space, `MeasureTheory.Martingale.integral_sq_sum_sq_sub_le_of_isFiniteMeasure`
-bounds it by `10 * C⁴` times the total mass.
+{forward}`MeasureTheory.Martingale.integral_sq_sum_sq_sub_le` bounds the second moment of quadratic
+sums by $`10 \cdot C^2` times the second moment of the total increment, independently of the grid,
+using only a deterministic bound $`C` on that increment, not on the initial value. On a finite
+measure space, {forward}`MeasureTheory.Martingale.integral_sq_sum_sq_sub_le_of_isFiniteMeasure`
+bounds it by $`10 \cdot C^4` times the total mass.
 This estimate establishes uniform integrability of grid families, without constructing a stochastic
 integral. The algebraic second-moment expansion reuses
-`TauCeti.integral_sq_sum_of_pairwise_integral_mul_eq_zero`.
+{name}`TauCeti.integral_sq_sum_of_pairwise_integral_mul_eq_zero`.
 
 ## References
 
-* D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, third edition,
+* D. Revuz and M. Yor, _Continuous Martingales and Brownian Motion_, third edition,
   Chapter IV, §1.
 -/
 
@@ -45,7 +48,7 @@ namespace MeasureTheory.Martingale
 variable {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ℱ : Filtration ι mΩ} {M : ι → Ω → ℝ}
 
-/-- **Discrete martingale isometry.** The second moment of a finite sum of square-integrable
+/-- *Discrete martingale isometry.* The second moment of a finite sum of square-integrable
 predictably weighted martingale increments on chronologically disjoint intervals equals
 the sum of their second moments. Heights need only be a.e. strongly measurable. -/
 theorem integral_sq_sum_mul_sub_of_pairwise_disjoint
@@ -153,7 +156,7 @@ private theorem integrable_sq_sum_mul_sub_and_le (hM : Martingale M ℱ P)
       exact congrArg (C ^ 2 * ·) (hM.integral_sum_sq_sub hτ h₂)
 
 /-- Bounded a.e. predictable heights bound the second moment of a martingale transform by
-`C²` times the second moment of the total increment. Only this increment needs to be
+$`C^2` times the second moment of the total increment. Only this increment needs to be
 square-integrable. -/
 theorem integral_sq_sum_mul_sub_le (hM : Martingale M ℱ P)
     (hτ : MonotoneOn τ (Set.Iic n)) (h₂ : MemLp (M (τ n) - M (τ 0)) 2 P)
@@ -163,8 +166,9 @@ theorem integral_sq_sum_mul_sub_le (hM : Martingale M ℱ P)
       C ^ 2 * ∫ ω, (M (τ n) ω - M (τ 0) ω) ^ 2 ∂P :=
   (hM.integrable_sq_sum_mul_sub_and_le hτ h₂ ha hb).2
 
-/-- On a finite measure space, bounds `C` on the predictable heights and `B` on the total
-martingale increment bound the transform's second moment by `C² * B²` times the total mass. -/
+/-- On a finite measure space, bounds {lean}`C` on the predictable heights and {lean}`B` on the
+total martingale increment bound the transform's second moment by $`C^2 \cdot B^2` times the total
+mass. -/
 theorem integral_sq_sum_mul_sub_le_of_bound [IsFiniteMeasure P] (hM : Martingale M ℱ P)
     (hτ : MonotoneOn τ (Set.Iic n))
     (ha : ∀ i < n, AEStronglyMeasurable[ℱ (τ i)] (a i) P) {B C : ℝ}
@@ -181,8 +185,8 @@ theorem integral_sq_sum_mul_sub_le_of_bound [IsFiniteMeasure P] (hM : Martingale
     (f := fun ω ↦ M (τ n) ω - M (τ 0) ω)
     (by simpa only [Real.norm_eq_abs] using hB)
 
-/-- If a martingale's total grid increment is bounded by `C`, the second moment of its
-quadratic sum is at most `10 * C²` times the second moment of that increment, independently
+/-- If a martingale's total grid increment is bounded by {lean}`C`, the second moment of its
+quadratic sum is at most $`10 \cdot C^2` times the second moment of that increment, independently
 of the grid. The numerical constant is not asserted to be sharp. -/
 theorem integral_sq_sum_sq_sub_le (hM : Martingale M ℱ P)
     (hτ : MonotoneOn τ (Set.Iic n)) {C : ℝ}
@@ -225,9 +229,9 @@ theorem integral_sq_sum_sq_sub_le (hM : Martingale M ℱ P)
         integral_const_mul, integral_const_mul]
     _ ≤ 10 * C ^ 2 * ∫ ω, a n ω ^ 2 ∂P := by linarith
 
-/-- On a finite measure space, the quadratic sum of a martingale whose total grid increment
-is bounded by `C` has second moment at most `10 * C⁴` times the total mass, independently of
-the grid. Families sharing an increment bound can use this estimate to establish uniform
+/-- On a finite measure space, the quadratic sum of a martingale whose total grid increment is
+bounded by {lean}`C` has second moment at most $`10 \cdot C^4` times the total mass, independently
+of the grid. Families sharing an increment bound can use this estimate to establish uniform
 integrability. -/
 theorem integral_sq_sum_sq_sub_le_of_isFiniteMeasure [IsFiniteMeasure P] (hM : Martingale M ℱ P)
     (hτ : MonotoneOn τ (Set.Iic n)) {C : ℝ}

@@ -9,6 +9,8 @@ public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Basic
 public import TauCeti.Probability.MarkovChain.Recurrence
 public import TauCeti.Analysis.SpecificLimits.CentralBinomial
 
+set_option doc.verso true
+
 /-!
 # Recurrence of nearest-neighbor integer walks
 
@@ -17,20 +19,20 @@ Every other parameter, including the deterministic endpoints, gives a transient 
 For such a walk, from any initial measure, almost every path visits each integer
 only finitely often. This statement also holds for arbitrary realizations of the path law.
 
-The diagonal Green function is the central-binomial series with parameter `p * (1 - p)`:
+The diagonal Green function is the central-binomial series with parameter $`p \cdot (1 - p)`:
 odd-time returns have zero mass. Its divergence criterion therefore gives recurrence
 without assuming a return or hitting estimate. The symmetric case returns to its starting
 state infinitely often almost surely; no finite-mean assertion about those returns is made.
 
-Summing the central-binomial series in closed form gives the Green function `1 / |p - q|`,
-with `q = 1 - p`. Since the diagonal Green function is `1 / (1 - ρ)` for the return
-probability `ρ`, the walk returns to its starting state with probability `1 - |p - q|`.
+Summing the central-binomial series in closed form gives the Green function $`1 / |p - q|`,
+with $`q = 1 - p`. Since the diagonal Green function is $`1 / (1 - \rho)` for the return
+probability $`\rho`, the walk returns to its starting state with probability $`1 - |p - q|`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.5–1.6.
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. I, third
-  edition (1968), Chapter XI, for the return probability `1 - |p - q|`.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.5–1.6.
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. I, third
+  edition (1968), Chapter XI, for the return probability $`1 - |p - q|`.
 -/
 
 public section
@@ -57,9 +59,9 @@ theorem integerWalk_tsum_pow_apply_self (p : unitInterval) (x : ℤ) :
     ENNReal.ofReal_mul, ENNReal.ofReal_pow (mul_nonneg p.property.1 (sub_nonneg.mpr p.property.2)),
     ← mul_pow, mul_assoc]
 
-/-- The diagonal Green function of integer walk in closed form: with `q = 1 - p`, it is
-`1 / |p - q| = 1 / |2p - 1|`, which is infinite exactly for the symmetric walk.
-For instance `p = 2 / 3` gives `3`. -/
+/-- The diagonal Green function of integer walk in closed form: with $`q = 1 - p`, it is
+$`1 / |p - q| = 1 / |2p - 1|`, which is infinite exactly for the symmetric walk.
+For instance $`p = 2 / 3` gives $`3`. -/
 theorem integerWalk_tsum_pow_apply_self_eq_inv (p : unitInterval) (x : ℤ) :
     ∑' n : ℕ, (integerWalk p ^ n) x {x} = (ENNReal.ofReal |2 * (p : ℝ) - 1|)⁻¹ := by
   have hp : unitInterval.toNNReal p ≤ 1 := by exact_mod_cast p.property.2
@@ -67,9 +69,9 @@ theorem integerWalk_tsum_pow_apply_self_eq_inv (p : unitInterval) (x : ℤ) :
     NNReal.coe_sub hp, unitInterval.coe_toNNReal, NNReal.coe_one,
     show 1 - 4 * ((p : ℝ) * (1 - p)) = (2 * p - 1) ^ 2 by ring, Real.sqrt_sq_eq_abs]
 
-/-- **The return probability of integer walk.** With `q = 1 - p`, the walk started at `x`
-returns to `x` at a positive time with probability `1 - |p - q| = 1 - |2p - 1|`. This is one
-exactly for the symmetric walk, zero for the deterministic walks, and `2 / 3` for `p = 2 / 3`. -/
+/-- *The return probability of integer walk.* With $`q = 1 - p`, the walk started at {lean}`x`
+returns to {lean}`x` at a positive time with probability $`1 - |p - q| = 1 - |2p - 1|`. This is one
+exactly for the symmetric walk, zero for the deterministic walks, and $`2 / 3` for $`p = 2 / 3`. -/
 theorem integerWalk_markovChainLaw_dirac_setOf_hittingAfter_one_ne_top (p : unitInterval)
     (x : ℤ) :
     markovChainLaw (Measure.dirac x) (integerWalk p)

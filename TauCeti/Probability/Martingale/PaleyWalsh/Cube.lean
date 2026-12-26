@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite cubes for Paley–Walsh processes
 
-`paleyWalshCube x v n` evaluates a Paley–Walsh path at time `n` on its finite bit prefix.
-Its Lᵖ seminorm under the uniform probability on the cube is the terminal seminorm of the
-same process driven by any independent fair bits. Thus finite cube estimates apply on
-arbitrary realizations of the signs, with the same constant and normalization.
+{forward_lean (ns := TauCeti)}`paleyWalshCube x v n` evaluates a Paley–Walsh path at time $`n` on
+its finite bit prefix. Its Lᵖ seminorm under the uniform probability on the cube is the terminal
+seminorm of the same process driven by any independent fair bits. Thus finite cube estimates apply
+on arbitrary realizations of the signs, with the same constant and normalization.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 281–285.
-* The Tau Ceti contributors, [Finite Paley–Walsh cube formalization]
+* The Tau Ceti contributors, \[Finite Paley–Walsh cube formalization\]
   (https://github.com/TauCetiProject/TauCeti/pull/58452), source of the cube evaluation and
   finite-bound construction.
 -/

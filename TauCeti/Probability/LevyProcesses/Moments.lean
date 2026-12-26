@@ -12,32 +12,40 @@ import TauCeti.Basic.NNReal.MonotoneAdditive
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import TauCeti.Probability.Independence.Integration
 import TauCeti.Probability.LevyProcesses.CharFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of a Lévy process
 
-Let `X` be a Lévy process in law. Its moments propagate from any positive time to every time:
-if some `X s`, `s ≠ 0`, is in `Lᵖ`, so is every `X t`. The mean and the variance are linear in
-time: `E[X t] = t E[X 1]` and `Var[X t] = t Var[X 1]`. These identities hold for the totalized
-integral and variance of Mathlib, with no moment hypothesis: without a first (second) moment at
-time `1` there is none at any time `t ≠ 0`, and both sides vanish.
+Let $`X` be a Lévy process in law. Its moments propagate from any positive time to every time: if
+some $`X(s)`, $`s \ne 0`, is in $`L^p`, so is every $`X(t)`. The mean and the variance are linear in
+time: $`E[X(t)] = t\, E[X(1)]` and $`\operatorname{Var}[X(t)] = t \operatorname{Var}[X(1)]`. These
+identities hold for the totalized integral and variance of Mathlib, with no moment hypothesis:
+without a first (second) moment at time $`1` there is none at any time $`t \ne 0`, and both sides
+vanish.
 
-The mean is identified through characteristic functions: `charFun (X t) = exp (t L)` with
-`L = distLog (charFun (X 1))`, and differentiating at `0` gives `i E[X t] = t L'(0) = t i E[X 1]`.
-The variance is additive along time by independence of increments and nonnegative, hence
-monotone and linear in `t` (`Monotone.apply_eq_mul_of_map_add`).
+The mean is identified through characteristic functions:
+$`\operatorname{charFun}(X(t)) = \exp(t(L))` with
+$`L = \operatorname{distLog}(\operatorname{charFun}(X(1)))`, and differentiating at $`0` gives
+$`i E[X(t)] = t L'(0) = t i E[X(1)]`. The variance is additive along time by independence of
+increments and nonnegative, hence monotone and linear in $`t`
+({name}`Monotone.apply_eq_mul_of_map_add`).
 
 ## Main results
 
-* `TauCeti.IsLevyProcessInLaw.memLp_eval`: if `X s` is in `Lᵖ` for some `s ≠ 0`, so is every
-  `X t`.
-* `TauCeti.IsLevyProcessInLaw.integrable_eval`: if `X 1` is integrable, so is every `X t`.
-* `TauCeti.IsLevyProcessInLaw.integral_eval`: `E[X t] = t E[X 1]`.
-* `TauCeti.IsLevyProcessInLaw.variance_eval`: `Var[X t] = t Var[X 1]`.
+* {forward}`TauCeti.IsLevyProcessInLaw.memLp_eval`: if $`X(s)` is in $`L^p` for some $`s \ne 0`, so
+  is every $`X(t)`.
+* {forward}`TauCeti.IsLevyProcessInLaw.integrable_eval`: if $`X(1)` is integrable, so is every
+  $`X(t)`.
+* {forward}`TauCeti.IsLevyProcessInLaw.integral_eval`: $`E[X(t)] = t\, E[X(1)]`.
+* {forward}`TauCeti.IsLevyProcessInLaw.variance_eval`:
+  $`\operatorname{Var}[X(t)] = t \operatorname{Var}[X(1)]`.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge Studies in
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge Studies in
   Advanced Mathematics 68, Cambridge University Press, 1999, Example 25.12.
 -/
 
@@ -50,7 +58,7 @@ namespace TauCeti.IsLevyProcessInLaw
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : ℝ≥0 → Ω → ℝ}
 
-/-- If `X s` is in `Lᵖ` for some `s ≠ 0`, then so is every `X t`. -/
+/-- If {lean}`X s` is in $`L^p` for some $`s \ne 0`, then so is every {lean}`X t`. -/
 theorem memLp_eval (hX : IsLevyProcessInLaw X P) {p : ℝ≥0∞} {s : ℝ≥0} (hs : s ≠ 0)
     (hXs : MemLp (X s) p P) (t : ℝ≥0) : MemLp (X t) p P := by
   have := hX.isProbabilityMeasure
@@ -75,14 +83,14 @@ theorem memLp_eval (hX : IsLevyProcessInLaw X P) {p : ℝ≥0∞} {s : ℝ≥0} 
     · have := hstep (t - s) (ih (t - s) (tsub_le_iff_right.2 (by simpa [add_one_mul] using hn)))
       rwa [tsub_add_cancel_of_le ht] at this
 
-/-- If `X 1` is integrable, then so is every `X t`. -/
+/-- If {lean}`X 1` is integrable, then so is every {lean}`X t`. -/
 theorem integrable_eval (hX : IsLevyProcessInLaw X P) (h1 : Integrable (X 1) P) (t : ℝ≥0) :
     Integrable (X t) P := by
   rw [← memLp_one_iff_integrable] at h1 ⊢
   exact hX.memLp_eval one_ne_zero h1 t
 
-/-- **The mean of a Lévy process.** `E[X t] = t E[X 1]`. Without a first moment both sides are
-`0` (Mathlib's integral convention). -/
+/-- *The mean of a Lévy process.* $`E[X(t)] = t\, E[X(1)]`. Without a first moment both sides are
+$`0` (Mathlib's integral convention). -/
 theorem integral_eval (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) :
     ∫ ω, X t ω ∂P = t * ∫ ω, X 1 ω ∂P := by
   have := hX.isProbabilityMeasure
@@ -128,8 +136,8 @@ theorem integral_eval (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) :
     rw [h]; push_cast; ring
   exact_mod_cast mul_left_cancel₀ I_ne_zero h'
 
-/-- **The variance of a Lévy process.** `Var[X t] = t Var[X 1]`. Without a second moment both
-sides are `0` (Mathlib's variance convention). -/
+/-- *The variance of a Lévy process.* $`\operatorname{Var}[X(t)] = t \operatorname{Var}[X(1)]`.
+Without a second moment both sides are $`0` (Mathlib's variance convention). -/
 theorem variance_eval (hX : IsLevyProcessInLaw X P) (t : ℝ≥0) :
     variance (X t) P = t * variance (X 1) P := by
   have := hX.isProbabilityMeasure

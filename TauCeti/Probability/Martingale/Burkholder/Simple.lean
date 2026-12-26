@@ -10,6 +10,8 @@ public import TauCeti.Probability.Martingale.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
 
+set_option doc.verso true
+
 /-!
 # Zigzag concavity along simple martingale transforms
 
@@ -21,20 +23,20 @@ increments on finite-measure past events are required, and only on the observati
 interval. Neither continuity of the observable nor global integrability of the paths
 is required for this local inequality.
 
-When the observable is integrable and the conditioning levels are sigma-finite,
-it is a supermartingale. A power majorant with nonpositive initial values gives
-the corresponding terminal Lᵖ bound on each finite-measure initial event, and
-exhaustion gives the same bound on the whole space with respect to μ, assuming
-sigma-finiteness of μ trimmed to the earlier observation level.
-The initial pair can be arbitrary. The unimodularity and transform increment
-conditions apply only between the observation times, and in the finite-event
-estimates they need hold only on that event. The bundled simple transform and its
-identification with `TauCeti.scalarTransform` are available by separately importing
-the companion module `TauCeti.Probability.Martingale.Transform.Simple`.
+When the observable is integrable and the conditioning levels are sigma-finite, it is a
+supermartingale. A power majorant with nonpositive initial values gives the corresponding terminal
+Lᵖ bound on each finite-measure initial event, and exhaustion gives the same bound on the whole
+space with respect to μ, assuming sigma-finiteness of μ trimmed to the earlier observation level.
+The initial pair can be arbitrary. The unimodularity and transform increment conditions apply only
+between the observation times, and in the finite-event estimates they need hold only on that event.
+The bundled simple transform and its identification with
+{name (scope := "TauCeti.Probability.Martingale.Transform.Basic")}`TauCeti.scalarTransform` are
+available by separately importing the companion module
+{module -checked}`TauCeti.Probability.Martingale.Transform.Simple`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.5, pp. 329–336.
 -/
 
@@ -173,8 +175,8 @@ theorem eLpNorm_simple_martingale_transform_restrict_le (hU : ZigzagConcave 𝕂
 whole space with respect to μ, assuming sigma-finiteness of μ trimmed to the earlier
 observation level, with the same constant as its power obstacle. No global
 integrability or Lᵖ membership of either path is assumed. The initial observable
-`U (f a) (g a)` need only be a.e. nonpositive. For paths starting at zero,
-`U 0 0 ≤ 0` suffices. -/
+$`U(f(a), g(a))` need only be a.e. nonpositive. For paths starting at zero,
+{lean}`U 0 0 ≤ 0` suffices. -/
 theorem eLpNorm_simple_martingale_transform_le (hU : ZigzagConcave 𝕂 U)
     {p : ℝ≥0∞} (hp : p ≠ ∞) (C : ℝ≥0)
     (hmajorant : ∀ x y, ‖y‖ ^ p.toReal - (C : ℝ) ^ p.toReal * ‖x‖ ^ p.toReal ≤ U x y)

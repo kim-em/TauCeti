@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.Condexp
 import Mathlib.Probability.Kernel.CompProdEqIff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of conditional laws
@@ -19,8 +22,10 @@ the space carrying the conditional laws.
 
 ## Implementation notes
 
-The proof uses Mathlib's kernel uniqueness (`Kernel.ae_eq_of_compProd_eq`): pushing forward
-the second coordinate of the conditional joint law leaves its values on rectangles unchanged.
+The proof uses Mathlib's kernel uniqueness
+({name (full := ProbabilityTheory.Kernel.ae_eq_of_compProd_eq)}`Kernel.ae_eq_of_compProd_eq`):
+pushing forward the second coordinate of the conditional joint law leaves its values on rectangles
+unchanged.
 -/
 
 public section
@@ -29,7 +34,8 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- The case of `map_condExpKernel_ae_eq_of_invariant` where `m` is a sub-σ-algebra. -/
+/-- The case of {forward}`map_condExpKernel_ae_eq_of_invariant` where {lean}`m` is a sub-σ-algebra.
+-/
 private theorem map_condExpKernel_ae_eq_of_invariant_of_le
     {Ω : Type*} {m : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     {μ : Measure Ω} [IsFiniteMeasure μ]

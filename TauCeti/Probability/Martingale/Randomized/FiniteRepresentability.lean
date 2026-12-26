@@ -11,12 +11,14 @@ public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 import TauCeti.Analysis.Normed.Module.FinitelyRepresentable.Lp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 
+set_option doc.verso true
+
 /-!
 # Finite representability and one-sided randomized martingale bounds
 
-A bound holding for every `F`-valued martingale on a fixed filtered measure space transfers
-to an `E`-valued martingale whose joint range spans a finite-dimensional subspace when `E`
-is finitely representable in `F`. Each upper or lower randomized bound transfers separately,
+A bound holding for every $`F`-valued martingale on a fixed filtered measure space transfers
+to an $`E`-valued martingale whose joint range spans a finite-dimensional subspace when $`E`
+is finitely representable in $`F`. Each upper or lower randomized bound transfers separately,
 with the same constant. The measure and filtration are arbitrary. In particular this applies
 to finite probability models with arbitrary atom masses, giving stability of the two one-sided
 finite UMD tests without identifying them with dyadic tests.
@@ -27,7 +29,7 @@ on the initial value is needed, and all extended exponents and constants are all
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 307–309.
 -/
 
@@ -127,10 +129,10 @@ private theorem martingale_randomized_norms_zero_of_not_sFinite
         simpa only [Pi.sub_def, sub_zero] using (hz (Fin.last n)).sub (hz 0))
       _ = 0 := eLpNorm_zero
 
-/-- An upper randomized difference bound for every `F`-valued martingale on the fixed
-filtered measure space transfers to `E` when `E` is finitely representable in `F` and the
-joint range of the `E`-valued martingale spans a finite-dimensional subspace. The constant
-is unchanged; the measure is arbitrary, including finite probability measures. -/
+/-- An upper randomized difference bound for every {lean}`F`-valued martingale on the fixed filtered
+measure space transfers to {lean}`E` when {lean}`E` is finitely representable in {lean}`F` and the
+joint range of the {lean}`E`-valued martingale spans a finite-dimensional subspace. The constant is
+unchanged; the measure is arbitrary, including finite probability measures. -/
 theorem FinitelyRepresentable.martingale_randomized_upper_bound
     (h : FinitelyRepresentable 𝕜 E F) (hf : Martingale f ℱ μ)
     [FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range fun z : Fin (n + 1) × Ω ↦ f z.1 z.2))]
@@ -144,10 +146,10 @@ theorem FinitelyRepresentable.martingale_randomized_upper_bound
   · simp only [(martingale_randomized_norms_zero_of_not_sFinite hf hμ (p := p)).1,
       (martingale_randomized_norms_zero_of_not_sFinite hf hμ (p := p)).2, mul_zero, le_refl]
 
-/-- A lower randomized difference bound for every `F`-valued martingale on the fixed
-filtered measure space transfers to `E` when `E` is finitely representable in `F` and the
-joint range of the `E`-valued martingale spans a finite-dimensional subspace. The measure
-is arbitrary, and the same constant transfers independently of any upper randomized bound. -/
+/-- A lower randomized difference bound for every {lean}`F`-valued martingale on the fixed filtered
+measure space transfers to {lean}`E` when {lean}`E` is finitely representable in {lean}`F` and the
+joint range of the {lean}`E`-valued martingale spans a finite-dimensional subspace. The measure is
+arbitrary, and the same constant transfers independently of any upper randomized bound. -/
 theorem FinitelyRepresentable.martingale_randomized_lower_bound
     (h : FinitelyRepresentable 𝕜 E F) (hf : Martingale f ℱ μ)
     [FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range fun z : Fin (n + 1) × Ω ↦ f z.1 z.2))]

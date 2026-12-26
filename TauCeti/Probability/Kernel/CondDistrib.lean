@@ -9,42 +9,48 @@ public import Mathlib.Probability.Kernel.CondDistrib
 import Mathlib.Probability.HasCondDistrib
 import TauCeti.MeasureTheory.Measure.Real
 import TauCeti.Probability.Kernel.Composition.KernelLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning on part of the conditioning variable
 
-Let `Z`, `X` and `Y` be almost everywhere measurable random variables on a finite measure space,
-where `Y` and `Z` take values in nonempty standard Borel spaces (no condition on the codomain of
-`X` beyond measurability). The conditional distribution of `Z` given `X` is obtained from the
-conditional distribution of `Z` given the pair `(X, Y)` by averaging over the conditional
-distribution of `Y` given `X`:
-`condDistrib Z X = condDistrib Z (X, Y) ∘ₖ (Kernel.id ×ₖ condDistrib Y X)`, almost everywhere
-for the law of `X`.
+Let $`Z`, $`X` and $`Y` be almost everywhere measurable random variables on a finite measure space,
+where $`Y` and $`Z` take values in nonempty standard Borel spaces (no condition on the codomain of
+$`X` beyond measurability). The conditional distribution of $`Z` given $`X` is obtained from the
+conditional distribution of $`Z` given the pair $`(X, Y)` by averaging over the conditional
+distribution of $`Y` given $`X`:
+$$`\operatorname{condDistrib}(Z, X) = \operatorname{condDistrib}(Z, (X, Y)) \circ_k
+(\operatorname{id} \times_k \operatorname{condDistrib}(Y, X))`
+almost everywhere for the law of $`X`.
 
 In Bayesian inference with missing data (Little and Rubin, *Statistical Analysis with Missing
-Data*, 3rd ed., (10.8), p. 233), with `Z` the parameter, `X` the observed data and `Y` the
+Data*, 3rd ed., (10.8), p. 233), with $`Z` the parameter, $`X` the observed data and $`Y` the
 missing data, this says that the observed-data posterior is the complete-data posterior averaged
 over the posterior predictive distribution of the missing data, the identity behind multiple
 imputation.
 
-Conditioning on a constant random variable gives the law of `Z`, normalised by the total mass.
+Conditioning on a constant random variable gives the law of $`Z`, normalised by the total mass.
 Conditioning on a random variable with countably many values evaluates, on atoms, to a ratio of
 masses.
 
 ## Main statements
 
-* `ProbabilityTheory.condDistrib_snd_fst_compProd` — under a joint kernel law `μ ⊗ₘ κ`, the
-  conditional distribution of the second coordinate given the first is `κ`, `μ`-almost everywhere.
-* `ProbabilityTheory.condDistrib_pair_ae_eq_compProd` — the conditional distribution of a pair
-  `(Y, Z)` given `X` is `condDistrib Y X ⊗ₖ condDistrib Z (X, Y)`.
-* `ProbabilityTheory.condDistrib_ae_eq_comp` — the identity above.
-* `ProbabilityTheory.condDistrib_const_right_apply` — the conditional distribution given a
+* {forward}`ProbabilityTheory.condDistrib_snd_fst_compProd` — under a joint kernel law
+  $`\mu \otimes_m \kappa`, the conditional distribution of the second coordinate given the first is
+  $`\kappa`, $`\mu`-almost everywhere.
+* {forward}`ProbabilityTheory.condDistrib_pair_ae_eq_compProd` — the conditional distribution of a
+  pair $`(Y, Z)` given $`X` is
+  $`\operatorname{condDistrib}(Y, X) \otimes_k \operatorname{condDistrib}(Z, (X, Y))`.
+* {forward}`ProbabilityTheory.condDistrib_ae_eq_comp` — the identity above.
+* {forward}`ProbabilityTheory.condDistrib_const_right_apply` — the conditional distribution given a
   constant is the normalised law.
-* `ProbabilityTheory.condDistrib_apply_singleton_of_ne_zero` — the conditional probability
+* {forward}`ProbabilityTheory.condDistrib_apply_singleton_of_ne_zero` — the conditional probability
   of a singleton on a conditioning fiber of nonzero mass.
-* `ProbabilityTheory.condDistrib_apply_singleton_ae_eq` — for a countable label `X`, almost
-  everywhere the conditional probability of the atom of `Z` given `X = X ω` is the ratio of the
-  masses of the cell and of the atom of `X`.
+* {forward}`ProbabilityTheory.condDistrib_apply_singleton_ae_eq` — for a countable label $`X`,
+  almost everywhere the conditional probability of the atom of $`Z` given $`X = X \omega` is the
+  ratio of the masses of the cell and of the atom of $`X`.
 -/
 
 public section
@@ -53,8 +59,8 @@ open MeasureTheory
 
 namespace ProbabilityTheory
 
-/-- Under the joint law of a finite measure `μ` and a Markov kernel `κ`, the conditional
-distribution of the second coordinate given the first is `κ`, `μ`-almost everywhere. -/
+/-- Under the joint law of a finite measure {lean}`μ` and a Markov kernel {lean}`κ`, the conditional
+distribution of the second coordinate given the first is {lean}`κ`, {lean}`μ`-almost everywhere. -/
 theorem condDistrib_snd_fst_compProd {α Ω : Type*} [MeasurableSpace α] [MeasurableSpace Ω]
     [StandardBorelSpace Ω] [Nonempty Ω] (μ : Measure α) [IsFiniteMeasure μ]
     (κ : Kernel α Ω) [IsMarkovKernel κ] :
@@ -69,9 +75,9 @@ theorem condDistrib_snd_fst_compProd {α Ω : Type*} [MeasurableSpace α] [Measu
 variable {Ω β γ δ : Type*} [MeasurableSpace Ω] [MeasurableSpace β] [MeasurableSpace γ]
   [MeasurableSpace δ] [StandardBorelSpace γ] [Nonempty γ] [StandardBorelSpace δ] [Nonempty δ]
 
-/-- **Disintegration of a pair.** The conditional distribution of `(Y, Z)` given `X` is, almost
-everywhere for the law of `X`, the composition-product of the conditional distribution of `Y`
-given `X` with the conditional distribution of `Z` given `(X, Y)`. -/
+/-- *Disintegration of a pair.* The conditional distribution of $`(Y, Z)` given {lean}`X` is, almost
+everywhere for the law of {lean}`X`, the composition-product of the conditional distribution of
+{lean}`Y` given {lean}`X` with the conditional distribution of {lean}`Z` given $`(X, Y)`. -/
 theorem condDistrib_pair_ae_eq_compProd {μ : Measure Ω} [IsFiniteMeasure μ] {Y : Ω → γ}
     {Z : Ω → δ} {X : Ω → β} (hY : AEMeasurable Y μ) (hZ : AEMeasurable Z μ)
     (hX : AEMeasurable X μ) :
@@ -83,10 +89,11 @@ theorem condDistrib_pair_ae_eq_compProd {μ : Measure Ω} [IsFiniteMeasure μ] {
     AEMeasurable.map_map_of_aemeasurable (by fun_prop) ((hX.prodMk hY).prodMk hZ)]
   simp [Function.comp_def, MeasurableEquiv.prodAssoc]
 
-/-- The conditional distribution of `Z` given `X` is the conditional distribution of `Z` given
-`(X, Y)` averaged over the conditional distribution of `Y` given `X`, almost everywhere for the
-law of `X`. Here `μ` is a finite measure, `X`, `Y` and `Z` are almost everywhere measurable, and
-the codomains of `Y` and `Z` (but not necessarily that of `X`) are nonempty standard Borel spaces.
+/-- The conditional distribution of {lean}`Z` given {lean}`X` is the conditional distribution of
+{lean}`Z` given $`(X, Y)` averaged over the conditional distribution of {lean}`Y` given {lean}`X`,
+almost everywhere for the law of {lean}`X`. Here {lean}`μ` is a finite measure, {lean}`X`, {lean}`Y`
+and {lean}`Z` are almost everywhere measurable, and the codomains of {lean}`Y` and {lean}`Z` (but
+not necessarily that of {lean}`X`) are nonempty standard Borel spaces.
 -/
 theorem condDistrib_ae_eq_comp {μ : Measure Ω} [IsFiniteMeasure μ] {Z : Ω → δ} {X : Ω → β}
     {Y : Ω → γ} (hZ : AEMeasurable Z μ) (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
@@ -103,8 +110,8 @@ theorem condDistrib_ae_eq_comp {μ : Measure Ω} [IsFiniteMeasure μ] {Z : Ω �
   rw [Kernel.snd_compProd_eq_comp_id_prod] at hZX
   exact condDistrib_ae_eq_of_measure_eq_compProd hX hZ hZX.map_eq
 
-/-- The conditional distribution of `Z` given a constant random variable is the law of `Z`,
-normalised by the total mass of the nonzero finite measure `μ`. -/
+/-- The conditional distribution of {lean}`Z` given a constant random variable is the law of
+{lean}`Z`, normalised by the total mass of the nonzero finite measure {lean}`μ`. -/
 theorem condDistrib_const_right_apply {μ : Measure Ω} [IsFiniteMeasure μ] [NeZero μ]
     [MeasurableSingletonClass β] {Z : Ω → δ} (hZ : AEMeasurable Z μ) (b : β) :
     condDistrib Z (fun _ ↦ b) μ b = (μ Set.univ)⁻¹ • μ.map Z := by
@@ -128,10 +135,10 @@ theorem condDistrib_apply_singleton_of_ne_zero {μ : Measure Ω} [IsFiniteMeasur
     Measure.map_apply (hX.prodMk hZ) ((measurableSet_singleton _).prod (measurableSet_singleton _)),
     Set.mk_preimage_prod]
 
-/-- **Conditional probabilities of atoms.** For a measurable `Z` with values in a nonempty
-standard Borel space and a measurable `X` with values in a countable type, almost everywhere the
-conditional probability of the atom `{Z ω}` given `X = X ω` is
-`μ (Z ⁻¹' {Z ω} ∩ X ⁻¹' {X ω}) / μ (X ⁻¹' {X ω})`. -/
+/-- *Conditional probabilities of atoms.* For a measurable {lean}`Z` with values in a nonempty
+standard Borel space and a measurable {lean}`X` with values in a countable type, almost everywhere
+the conditional probability of the atom $`\{Z(\omega)\}` given $`X = X \omega` is
+$`\mu(Z^{-1}(\{Z(\omega)\}) \cap X^{-1}(\{X(\omega)\})) / \mu(X^{-1}(\{X(\omega)\}))`. -/
 theorem condDistrib_apply_singleton_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ] [Countable β]
     [MeasurableSingletonClass β] {Z : Ω → δ} {X : Ω → β} (hZ : Measurable Z) (hX : Measurable X) :
     ∀ᵐ ω ∂μ, condDistrib Z X μ (X ω) {Z ω} =

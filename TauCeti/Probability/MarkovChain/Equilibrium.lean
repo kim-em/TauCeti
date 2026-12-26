@@ -9,6 +9,8 @@ public import TauCeti.Probability.MarkovChain.Coupling.Convergence
 public import TauCeti.Probability.MarkovChain.Product.Basic
 public import TauCeti.Probability.MarkovChain.Transient.Occupation
 
+set_option doc.verso true
+
 /-!
 # Convergence to an invariant probability
 
@@ -18,18 +20,18 @@ the coordinate laws of any realization of the chain on an arbitrary measurable s
 space. The theorem assumes an invariant probability, not a finite return-time mean;
 constructing that probability is separate from the convergence argument.
 
-The independent square chain has the invariant probability `π.prod π`. A positive-mass
+The independent square chain has the invariant probability $`\pi \otimes \pi`. A positive-mass
 atom of that probability is recurrent, while irreducibility and aperiodicity of the
 original kernel ensure irreducibility of the square. The square-chain coupling theorem
 then compares the evolving initial law with the unchanged stationary law. Aperiodicity
 is essential: an invariant probability alone does not prevent periodic oscillation.
 
-The distance is Mathlib's `MeasureTheory.tvDist`, with values in `[0, 2]` for probability
-measures, rather than the normalization with values in `[0, 1]`.
+The distance is Mathlib's {name}`MeasureTheory.tvDist`, with values in $`[0, 2]` for probability
+measures, rather than the normalization with values in $`[0, 1]`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8,
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8,
   the independent-square meeting argument for convergence to equilibrium.
 -/
 
@@ -44,7 +46,7 @@ variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
   {κ : Kernel α α} [IsMarkovKernel κ] [IsIrreducible Measure.count κ]
   {π : Measure α} [IsProbabilityMeasure π]
 
-/-- **Convergence to equilibrium.** For an irreducible aperiodic kernel,
+/-- *Convergence to equilibrium.* For an irreducible aperiodic kernel,
 an invariant probability attracts every initial probability in total variation. -/
 theorem Invariant.tendsto_tvDist_pow_comp (hπ : κ.Invariant π) (hκ : κ.IsAperiodic)
     (ν : Measure α) [IsProbabilityMeasure ν] :

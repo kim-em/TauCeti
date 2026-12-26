@@ -11,38 +11,42 @@ import TauCeti.MeasureTheory.Measure.Typeclasses.NoAtoms
 import TauCeti.Probability.Martingale.AtomlessFiltration
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.OnCover.SimpleApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple approximation on a normalized restriction with atomless levels
 
-Let `f` be a Banach-valued martingale on a cover for a filtration `ℱ` indexed by `ℕ`, whose initial
-level is σ-finite, on a nonzero space without atoms, with levels in `Lᵖ` up to a time `n`,
-`1 ≤ p < ∞`. Up to time `n`, `f` is approximated within any `ε > 0` in `Lᵖ(μ)` by a process `g`
-with the following properties
-(`TauCeti.MartingaleOnCover.exists_simple_martingale_forall_noAtoms_trim_eLpNorm_sub_lt`). There
-is an `ℱ 0`-measurable set `s` of positive finite measure off which every level of `g` vanishes,
-each level of `g` takes finitely many values, and `g` is a martingale for the normalized
-restriction `(μ s)⁻¹ • μ.restrict s`, a probability measure, and for a filtration on each level of
-which this probability measure has no atoms. A zero initial value is preserved.
+Let $`f` be a Banach-valued martingale on a cover for a filtration $`\mathcal{F}` indexed by
+$`\mathbb{N}`, whose initial level is σ-finite, on a nonzero space without atoms, with levels in
+$`L^p` up to a time $`n`, $`1 \le p < \infty`. Up to time $`n`, $`f` is approximated within any
+$`\varepsilon > 0` in $`L^p(\mu)` by a process $`g` with the following properties
+({forward}`TauCeti.MartingaleOnCover.exists_simple_martingale_forall_noAtoms_trim_eLpNorm_sub_lt`).
+There is an $`\mathcal{F} 0`-measurable set $`s` of positive finite measure off which every level of
+$`g` vanishes, each level of $`g` takes finitely many values, and $`g` is a martingale for the
+normalized restriction $`(\mu s)^{-1} \cdot \mu|_s`, a probability measure, and for a filtration on
+each level of which this probability measure has no atoms. A zero initial value is preserved.
 
-By Sierpiński's theorem (`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq_trim`),
+By Sierpiński's theorem ({name}`MeasureTheory.NoAtoms.exists_measurable_subset_measure_eq_trim`),
 every set of a level without atoms contains sets of the same level of every smaller measure. Such
-divisible levels can be refined by partitions into sets of equal mass, so this is the starting
-point for approximating a martingale at finitely many times by a dyadic martingale, and then by a
-finite binary (Paley–Walsh) martingale, on a set of positive finite measure. Binary models for the
-normalized restriction are carried back to `s` and `μ` by `TauCeti.binaryModel_indicator_iff`, and
-since `g` vanishes off `s`, its `Lᵖ(μ)` distance to the zero extension of such a model is
-`(μ s) ^ (1 / p)` times its
-distance in `Lᵖ` of the normalized restriction.
+divisible levels can be refined by partitions into sets of equal mass, so this is the starting point
+for approximating a martingale at finitely many times by a dyadic martingale, and then by a finite
+binary (Paley–Walsh) martingale, on a set of positive finite measure. Binary models for the
+normalized restriction are carried back to $`s` and $`\mu` by
+{name (scope := "TauCeti.Probability.Martingale.BinaryModel")}`TauCeti.binaryModel_indicator_iff`,
+and since $`g` vanishes off $`s`, its $`L^p(\mu)` distance to the zero extension of such a model is
+$`(\mu s)^{1 / p}` times its distance in $`L^p` of the normalized restriction.
 
-The set `s` comes from the approximation by a simple martingale for the restriction of `μ` to an
-`ℱ 0`-set of finite measure (`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt`),
-and the atomless levels from adjoining information independent of the finitely many values of the
-stopped martingale (`MeasureTheory.Martingale.exists_filtration_forall_noAtoms_trim`).
+The set $`s` comes from the approximation by a simple martingale for the restriction of $`\mu` to an
+$`\mathcal{F} 0`-set of finite measure
+({name}`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt`), and the atomless levels
+from adjoining information independent of the finitely many values of the stopped martingale
+({name}`MeasureTheory.Martingale.exists_filtration_forall_noAtoms_trim`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, §3.6,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, §3.6,
   pp. 244–249.
 -/
 
@@ -58,9 +62,9 @@ variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {ℱ : Filtration ℕ m} {f : ℕ → Ω → E}
 
 /-- An approximation of a martingale on a cover by a simple martingale for the restriction of the
-measure to an `ℱ 0`-set of positive finite measure. The set of finite measure given by
-`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt` may be null, in which case the
-approximation vanishes almost everywhere and the zero martingale on another set does as well. -/
+measure to an {lean}`ℱ 0`-set of positive finite measure. The set of finite measure given by
+{name}`TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt` may be null, in which case
+the approximation vanishes almost everywhere and the zero martingale on another set does as well. -/
 private theorem exists_simple_martingale_restrict_pos (hf : MartingaleOnCover f ℱ μ)
     [SigmaFinite (μ.trim (ℱ.le 0))] (hμ : μ ≠ 0) {n : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp' : p ≠ ∞) (hL : ∀ j ≤ n, MemLp (f j) p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -86,13 +90,15 @@ private theorem exists_simple_martingale_restrict_pos (hf : MartingaleOnCover f 
   · filter_upwards [hnull] with ω hω
     simp [(hg j).2 ω hω]
 
-/-- **Simple approximation on a normalized restriction with atomless levels.** Let `f` be a
-martingale on a cover for a filtration `ℱ` with σ-finite initial level, on a nonzero space without
-atoms, whose levels up to time `n` lie in `Lᵖ`, `1 ≤ p < ∞`. Then for every `ε > 0` there are an
-`ℱ 0`-measurable set `s` of positive finite measure, a filtration `G` and a martingale `g` for `G`
-and the normalized restriction `(μ s)⁻¹ • μ.restrict s` such that this probability measure has no
-atoms on any level of `G`, every level of `g` takes finitely many values and vanishes off `s`, and
-`‖f j - g j‖_p < ε` in `Lᵖ(μ)` for `j ≤ n`. If `f 0 = 0` almost everywhere, then `g 0 = 0`. -/
+/-- *Simple approximation on a normalized restriction with atomless levels.* Let {lean}`f` be a
+martingale on a cover for a filtration {lean}`ℱ` with σ-finite initial level, on a nonzero space
+without atoms, whose levels up to time {lean}`n` lie in $`L^p`, $`1 \le p < \infty`. Then for every
+$`\varepsilon > 0` there are an {lean}`ℱ 0`-measurable set $`s` of positive finite measure, a
+filtration $`G` and a martingale $`g` for $`G` and the normalized restriction
+$`(\mu s)^{-1} \cdot \mu|_s` such that this probability measure has no atoms on any level of $`G`,
+every level of $`g` takes finitely many values and vanishes off $`s`, and
+$`\|f j - g j\|_p < \varepsilon` in $`L^p(\mu)` for $`j \le n`. If {lean}`f 0 = 0` almost
+everywhere, then {lean}`∀ g : ℕ → Ω → E, g 0 = 0`. -/
 theorem exists_simple_martingale_forall_noAtoms_trim_eLpNorm_sub_lt
     (hf : MartingaleOnCover f ℱ μ) [SigmaFinite (μ.trim (ℱ.le 0))] [NoAtoms μ] (hμ : μ ≠ 0)
     {n : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) (hL : ∀ j ≤ n, MemLp (f j) p μ)

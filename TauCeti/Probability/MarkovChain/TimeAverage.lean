@@ -15,60 +15,69 @@ import TauCeti.Probability.Kernel.Matrix.Spectral
 import TauCeti.Probability.MarkovChain.Mixing.PathLaw
 import TauCeti.Probability.MarkovChain.Cylinder
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The error of time averages of a finite Markov chain
 
-A Markov chain Monte Carlo method estimates the mean `E_π f = ∫ f ∂π` of a function `f` under the
-stationary law `π` of a chain `(X s)` by the time average `(f (X r) + ⋯ + f (X (r + t - 1))) / t`
-after a burn-in of `r` steps. This file bounds the error of this estimate through the spectral gap
-`γ = Kernel.spectralGap κ π` of a chain reversible with respect to `π`.
+A Markov chain Monte Carlo method estimates the mean $`E_{\pi} f = \int f \, d\pi` of a function
+$`f` under the stationary law $`\pi` of a chain $`(X(s))` by the time average
+$`(f(X(r)) + \cdots + f(X(r + t - 1))) / t` after a burn-in of $`r` steps. This file bounds the
+error of this estimate through the spectral gap $`\gamma = \operatorname{spectralGap}(\kappa, \pi)`
+of a chain reversible with respect to $`\pi`.
 
-The first bound concerns the chain started from `π`. Its correlations are
-`E[f (X n) g (X (n + k))] = ⟨f, P ^ k g⟩_π`, where `P` is the transition matrix and
-`⟨u, v⟩_π = Σ_x π {x} u x v x`, so the second moment of the centred sum
-`Y = Σ_{s < t} (f (X s) - E_π f)` is a double sum of these correlations. For a reversible chain,
-the symmetrized transition matrix `A x y = √(π {x}) P x y / √(π {y})` is symmetric and
-intertwines `P` with multiplication by `√π`, so an orthonormal eigenbasis of `A` that contains
-`√π` diagonalizes all the correlations. An eigenvector `φ` orthogonal to `√π`, with eigenvalue
-`λ`, gives the function `u = φ / √π` of `π`-mean zero with Dirichlet form `(1 - λ) Var_π u`. If
-`φ` does not vanish on the support of `π`, so that it can contribute to the expansion, the
-Poincaré inequality gives `γ ≤ 1 - λ`, and the bound of the Dirichlet form by twice the variance
-gives `-1 ≤ λ`. Summing the geometric series `(1 - λ) Σ_{s < t} λ ^ |r - s| ≤ 2` then gives
+The first bound concerns the chain started from $`\pi`. Its correlations are
+$`E[f (X n) g (X (n + k))] = \langle f, P^k g\rangle_{\pi}`, where $`P` is the transition matrix and
+$`\langle u, v\rangle_{\pi} = \Sigma_x \pi\{x\} u(x) v(x)`, so the second moment of the centred sum
+$`Y = \Sigma_{s < t} (f(X(s)) - E_{\pi} f)` is a double sum of these correlations. For a reversible
+chain, the symmetrized transition matrix $`A(x, y) = \sqrt{\pi\{x\}} P(x, y) / \sqrt{\pi\{y\}}` is
+symmetric and intertwines $`P` with multiplication by $`\sqrt{\pi}`, so an orthonormal eigenbasis of
+$`A` that contains $`\sqrt{\pi}` diagonalizes all the correlations. An eigenvector $`\varphi`
+orthogonal to $`\sqrt{\pi}`, with eigenvalue $`\lambda`, gives the function
+$`u = \varphi / \sqrt{\pi}` of $`\pi`-mean zero with Dirichlet form
+$`(1 - \lambda) \operatorname{Var}_{\pi} u`. If $`\varphi` does not vanish on the support of $`\pi`,
+so that it can contribute to the expansion, the Poincaré inequality gives $`\gamma \le 1 - \lambda`,
+and the bound of the Dirichlet form by twice the variance gives $`-1 \le \lambda`. Summing the
+geometric series $`(1 - \lambda) \Sigma_{s < t} \lambda^{|r - s|} \le 2` then gives
 
-  `γ E[Y ^ 2] ≤ 2 t Var_π f`.
+  $`\gamma E[Y^2] \le 2 t \operatorname{Var}_{\pi} f`.
 
-No positivity of `π` is needed: the states with `π {x} = 0` are never visited by the stationary
-chain, and the symmetrized matrix vanishes on their rows and columns.
+No positivity of $`\pi` is needed: the states with $`\pi\{x\} = 0` are never visited by the
+stationary chain, and the symmetrized matrix vanishes on their rows and columns.
 
-The second bound concerns the chain started from a state `x`. The path after time `r` is a chain
-started from `κ ^ r x`, and two chains with the same kernel are as far apart in total variation as
-their initial laws. So after a burn-in of `r` steps the probability of an event of the path
-differs from its probability for the chain started from `π` by at most `d(r)`
-(`ProbabilityTheory.Kernel.abs_measureReal_preimage_shift_iterate_sub_le_tvToStationary`), which
-is at most `ε / 2` when `r ≥ t_mix(ε / 2)`. For the chain started from `π`, Chebyshev's
-inequality for `Y` bounds the probability that the time average misses `E_π f` by `η` or more by
-`2 Var_π f / (γ t η ^ 2)`, which is at most `ε / 2` when `4 Var_π f ≤ η ^ 2 ε γ t`.
+The second bound concerns the chain started from a state $`x`. The path after time $`r` is a chain
+started from $`\kappa^r x`, and two chains with the same kernel are as far apart in total variation
+as their initial laws. So after a burn-in of $`r` steps the probability of an event of the path
+differs from its probability for the chain started from $`\pi` by at most $`d(r)`
+({name}`ProbabilityTheory.Kernel.abs_measureReal_preimage_shift_iterate_sub_le_tvToStationary`),
+which is at most $`\varepsilon / 2` when $`r \ge t_{\mathrm{mix}}(\varepsilon / 2)`. For the chain
+started from $`\pi`, Chebyshev's inequality for $`Y` bounds the probability that the time average
+misses $`E_{\pi} f` by $`\eta` or more by $`2 \operatorname{Var}_{\pi} f / (\gamma t \eta^2)`, which
+is at most $`\varepsilon / 2` when $`4 \operatorname{Var}_{\pi} f \le \eta^2 \varepsilon \gamma t`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.Invariant.integral_mul_markovChainLaw_add`: the correlations
-  `E[f (X n) g (X (n + k))] = ⟨f, P ^ k g⟩_π` of the chain started from an invariant `π`.
-* `ProbabilityTheory.Kernel.Invariant.integral_sq_sum_markovChainLaw`: the second moment of a sum
-  along that chain as a double sum of correlations.
-* `ProbabilityTheory.Kernel.Invariant.integral_sq_sum_markovChainLaw_eq_zero_of_variance_eq_zero`:
+* {forward}`ProbabilityTheory.Kernel.Invariant.integral_mul_markovChainLaw_add`: the correlations
+  $`E[f (X n) g (X (n + k))] = \langle f, P^k g\rangle_{\pi}` of the chain started from an invariant
+  $`\pi`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.integral_sq_sum_markovChainLaw`: the second moment of
+  a sum along that chain as a double sum of correlations.
+* {forward}`ProbabilityTheory.Kernel.Invariant.integral_sq_sum_markovChainLaw_eq_zero_of_variance_eq_zero`:
   a function of variance zero has centred sums of second moment zero along that chain.
-* `ProbabilityTheory.Kernel.IsReversible.spectralGap_mul_integral_sq_sum_le`: the spectral bound
-  `γ E[Y ^ 2] ≤ 2 t Var_π f` for the stationary chain.
-* `ProbabilityTheory.Kernel.IsReversible.spectralGap_mul_measureReal_timeAverage_deviation_le`:
-  Chebyshev's inequality `γ t η ^ 2 P(|time average - E_π f| ≥ η) ≤ 2 Var_π f` for the
-  stationary chain.
-* `ProbabilityTheory.Kernel.IsReversible.measureReal_timeAverage_deviation_le`: the error bound
-  for the time average after a burn-in, from every starting state.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.spectralGap_mul_integral_sq_sum_le`: the spectral
+  bound $`\gamma E[Y^2] \le 2 t \operatorname{Var}_{\pi} f` for the stationary chain.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.spectralGap_mul_measureReal_timeAverage_deviation_le`:
+  Chebyshev's inequality
+  $`\gamma t \eta^2 P(|\text{time average} - E_{\pi} f| \ge \eta) \le 2 \operatorname{Var}_{\pi} f`
+  for the stationary chain.
+* {forward}`ProbabilityTheory.Kernel.IsReversible.measureReal_timeAverage_deviation_le`: the error
+  bound for the time average after a burn-in, from every starting state.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Lemma 12.22 and Theorem 12.21.
 -/
 
@@ -92,9 +101,10 @@ section Correlation
 
 variable [DecidableEq S] [IsFiniteMeasure π]
 
-/-- **Correlations of the stationary chain.** For the chain started from an invariant finite
-measure `π`, the mean of `f (X n) g (X (n + k))` is `⟨f, P ^ k g⟩_π = Σ_x π {x} f x (P ^ k g) x`,
-where `P` is the transition matrix. -/
+/-- *Correlations of the stationary chain.* For the chain started from an invariant finite measure
+{lean}`π`, the mean of $`f(X(n)) g(X(n + k))` is
+$`\langle f, P^k g\rangle_{\pi} = \Sigma_x \pi\{x\} f(x) (P^k g)(x)`, where $`P` is the transition
+matrix. -/
 theorem Invariant.integral_mul_markovChainLaw_add (hπ : κ.Invariant π) (f g : S → ℝ) (n k : ℕ) :
     ∫ ω, f (ω n) * g (ω (n + k)) ∂markovChainLaw π κ =
       ∑ x, π.real {x} * f x * ((κ.transitionMatrix ^ k) *ᵥ g) x := by
@@ -110,9 +120,9 @@ theorem Invariant.integral_mul_markovChainLaw_add (hπ : κ.Invariant π) (f g :
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [integral_const_mul, smul_eq_mul, mul_assoc]
 
-/-- **The second moment of a sum along the stationary chain.** For the chain started from an
-invariant finite measure `π`, the mean square of `g (X 0) + ⋯ + g (X (t - 1))` is the double sum
-of the correlations `⟨g, P ^ |r - s| g⟩_π` over the pairs of times `r, s < t`. -/
+/-- *The second moment of a sum along the stationary chain.* For the chain started from an invariant
+finite measure {lean}`π`, the mean square of $`g (X 0) + \cdots + g (X (t - 1))` is the double sum
+of the correlations $`\langle g, P^{|r - s|} g\rangle_{\pi}` over the pairs of times $`r, s < t`. -/
 theorem Invariant.integral_sq_sum_markovChainLaw (hπ : κ.Invariant π) (g : S → ℝ) (t : ℕ) :
     ∫ ω, (∑ s ∈ range t, g (ω s)) ^ 2 ∂markovChainLaw π κ =
       ∑ r ∈ range t, ∑ s ∈ range t,
@@ -137,9 +147,9 @@ theorem Invariant.integral_sq_sum_markovChainLaw (hπ : κ.Invariant π) (g : S 
   exact Finset.sum_congr rfl fun s _ => hcorr r s
 
 omit [Fintype S] [DecidableEq S] in
-/-- **Centred sums of a function of variance zero.** If `Var_π f = 0` for an invariant finite
-measure `π`, then the chain started from `π` satisfies
-`E[(Σ_{s < t} (f (X s) - E_π f)) ^ 2] = 0`. -/
+/-- *Centred sums of a function of variance zero.* If $`\operatorname{Var}_{\pi} f = 0` for an
+invariant finite measure {lean}`π`, then the chain started from {lean}`π` satisfies
+$`E[(\Sigma_{s < t} (f (X s) - E_{\pi} f))^2] = 0`. -/
 theorem Invariant.integral_sq_sum_markovChainLaw_eq_zero_of_variance_eq_zero [Finite S]
     (hπ : κ.Invariant π) {f : S → ℝ} (hf : Var[f; π] = 0) (t : ℕ) :
     ∫ ω, (∑ s ∈ range t, (f (ω s) - ∫ x, f x ∂π)) ^ 2 ∂markovChainLaw π κ = 0 := by
@@ -161,10 +171,10 @@ end Correlation
 section Spectral
 
 omit [IsMarkovKernel κ] in
-/-- For a complete family `φ` of eigenvectors of the symmetrized transition matrix of a kernel
-reversible for `π` (`Σ_j φ j z φ j y = [z = y]`), with eigenvalues `l`, the correlation
-`⟨g, P ^ k g⟩_π` is `Σ_j (c j) ^ 2 (l j) ^ k`, where `c j = Σ_x φ j x √(π {x}) g x` are the
-coordinates of `√π g`. -/
+/-- For a complete family {lean}`φ` of eigenvectors of the symmetrized transition matrix of a kernel
+reversible for {lean}`π` ($`\Sigma_j \varphi j z \varphi j y = [z = y]`), with eigenvalues
+{lean}`l`, the correlation $`\langle g, P^k g\rangle_{\pi}` is $`\Sigma_j (c j)^2 (l j)^k`, where
+$`c(j) = \Sigma_x \varphi(j, x) \sqrt{\pi\{x\}} g(x)` are the coordinates of $`\sqrt{\pi} g`. -/
 private theorem sum_mul_pow_mulVec_eq_sum_sq_mul_pow [DecidableEq S] (hrev : κ.IsReversible π)
     {l : S → ℝ} {φ : S → S → ℝ} (hφ : ∀ j, κ.symmetrizedTransitionMatrix π *ᵥ φ j = l j • φ j)
     (hcompl : ∀ z y, ∑ j, φ j z * φ j y = if z = y then 1 else 0) (g : S → ℝ) (k : ℕ) :
@@ -206,9 +216,10 @@ private theorem sum_mul_pow_mulVec_eq_sum_sq_mul_pow [DecidableEq S] (hrev : κ.
 
 variable [IsProbabilityMeasure π]
 
-/-- An eigenvector `φ` of the symmetrized transition matrix of a kernel reversible for `π`,
-orthogonal to `√π`, gives the function `u = φ / √π` of `π`-mean zero, of variance
-`N = Σ_x π {x} (u x) ^ 2` and of Dirichlet form `(1 - μ) N`. -/
+/-- An eigenvector {lean}`φ` of the symmetrized transition matrix of a kernel reversible for
+{lean}`π`, orthogonal to $`\sqrt{\pi}`, gives the function $`u = \varphi / \sqrt{\pi}` of
+{lean}`π`-mean zero, of variance $`N = \Sigma_x \pi\{x\} (u(x))^2` and of Dirichlet form
+$`(1 - \mu) N`. -/
 private theorem variance_eq_and_dirichletForm_eq (hrev : κ.IsReversible π) {φ : S → ℝ} {μ : ℝ}
     (hφ : κ.symmetrizedTransitionMatrix π *ᵥ φ = μ • φ) (horth : ∑ x, φ x * √(π.real {x}) = 0) :
     Var[fun x => φ x / √(π.real {x}); π] = ∑ x, π.real {x} * (φ x / √(π.real {x})) ^ 2 ∧
@@ -241,9 +252,10 @@ private theorem variance_eq_and_dirichletForm_eq (hrev : κ.IsReversible π) {φ
     congr 1
     exact Finset.sum_congr rfl fun x _ => by ring
 
-/-- The contribution of one eigenvector to the correlation sums: if `φ` is an eigenvector of the
-symmetrized transition matrix for `μ`, orthogonal to `√π`, and `c = Σ_x φ x √(π {x}) g x`, then
-`γ c ^ 2 Σ_{r, s < t} μ ^ |r - s| ≤ 2 t c ^ 2`. -/
+/-- The contribution of one eigenvector to the correlation sums: if {lean}`φ` is an eigenvector of
+the symmetrized transition matrix for {lean}`μ`, orthogonal to $`\sqrt{\pi}`, and
+$`c = \Sigma_x \varphi(x) \sqrt{\pi\{x\}} g(x)`, then
+$`\gamma c^2 \Sigma_{r, s < t} \mu^{|r - s|} \le 2 t c^2`. -/
 private theorem spectralGap_mul_sq_mul_sum_sum_pow_le (hrev : κ.IsReversible π) {φ : S → ℝ}
     {μ : ℝ} (hφ : κ.symmetrizedTransitionMatrix π *ᵥ φ = μ • φ)
     (horth : ∑ x, φ x * √(π.real {x}) = 0) (g : S → ℝ) (t : ℕ) :
@@ -290,9 +302,10 @@ private theorem spectralGap_mul_sq_mul_sum_sum_pow_le (hrev : κ.IsReversible π
     _ ≤ c ^ 2 * (2 * t) := mul_le_mul_of_nonneg_left hγS (sq_nonneg _)
     _ = 2 * t * c ^ 2 := by ring
 
-/-- **The spectral bound on correlation sums.** For a Markov kernel reversible for a probability
-measure `π` and a function `g` of `π`-mean zero,
-`γ Σ_{r, s < t} ⟨g, P ^ |r - s| g⟩_π ≤ 2 t ⟨g, g⟩_π`. -/
+/-- *The spectral bound on correlation sums.* For a Markov kernel reversible for a probability
+measure {lean}`π` and a function {lean}`g` of {lean}`π`-mean zero,
+$`\gamma \Sigma_{r, s < t} \langle g, P^{|r - s|} g\rangle_{\pi} \le 2 t \langle g, g\rangle_{\pi}`.
+-/
 private theorem spectralGap_mul_sum_sum_le [DecidableEq S] (hrev : κ.IsReversible π) {g : S → ℝ}
     (hg : ∑ x, π.real {x} * g x = 0) (t : ℕ) :
     κ.spectralGap π * ∑ r ∈ range t, ∑ s ∈ range t,
@@ -322,9 +335,10 @@ private theorem spectralGap_mul_sum_sum_le [DecidableEq S] (hrev : κ.IsReversib
         simpa [hφ₀, hj] using horth j j₀
     _ = 2 * t * ∑ x, π.real {x} * (g x) ^ 2 := by rw [hnorm, Finset.mul_sum]
 
-/-- **Second moment of a centred sum along a reversible chain** (Levin–Peres, Lemma 12.22). For a
-Markov kernel reversible for a probability measure `π` with spectral gap `γ`, the chain started
-from `π` satisfies `γ E[(Σ_{s < t} (f (X s) - E_π f)) ^ 2] ≤ 2 t Var_π f`. -/
+/-- *Second moment of a centred sum along a reversible chain* (Levin–Peres, Lemma 12.22). For a
+Markov kernel reversible for a probability measure {lean}`π` with spectral gap $`\gamma`, the chain
+started from {lean}`π` satisfies
+$`\gamma E[(\Sigma_{s < t} (f(X(s)) - E_{\pi} f))^2] \le 2 t \operatorname{Var}_{\pi} f`. -/
 theorem IsReversible.spectralGap_mul_integral_sq_sum_le (hrev : κ.IsReversible π) (f : S → ℝ)
     (t : ℕ) :
     κ.spectralGap π * ∫ ω, (∑ s ∈ range t, (f (ω s) - ∫ x, f x ∂π)) ^ 2 ∂markovChainLaw π κ ≤
@@ -344,9 +358,10 @@ section Deviation
 variable [IsProbabilityMeasure π]
 
 omit [Fintype S] in
-/-- Markov's inequality for the square of the centred sum: for `η ≥ 0` and `t ≥ 1`, the
-probability that the average of `f` over the first `t` steps misses `E_π f` by `η` or more, times
-`(η t) ^ 2`, is at most the second moment of `Σ_{s < t} (f (X s) - E_π f)`. -/
+/-- Markov's inequality for the square of the centred sum: for $`\eta \ge 0` and $`t \ge 1`, the
+probability that the average of {lean}`f` over the first {lean}`t` steps misses $`E_{\pi} f` by
+{lean}`η` or more, times $`(\eta t)^2`, is at most the second moment of
+$`\Sigma_{s < t} (f(X(s)) - E_{\pi} f)`. -/
 private theorem sq_mul_measureReal_timeAverage_deviation_le [Finite S] (f : S → ℝ) {η : ℝ}
     (hη : 0 ≤ η) {t : ℕ} (ht : 0 < t) :
     (η * t) ^ 2 * (markovChainLaw π κ).real
@@ -373,9 +388,11 @@ private theorem sq_mul_measureReal_timeAverage_deviation_le [Finite S] (f : S �
   exact (mul_le_mul_of_nonneg_left (measureReal_mono hsub) (by positivity)).trans
     (mul_meas_ge_le_integral_of_nonneg (Filter.Eventually.of_forall fun ω => sq_nonneg _) hYint _)
 
-/-- **Chebyshev's inequality for the stationary chain.** For a Markov kernel reversible for a
-probability measure `π`, with spectral gap `γ`, the chain started from `π` satisfies
-`γ t η ^ 2 P(|(f (X 0) + ⋯ + f (X (t - 1))) / t - E_π f| ≥ η) ≤ 2 Var_π f` for every `η ≥ 0`. -/
+/-- *Chebyshev's inequality for the stationary chain.* For a Markov kernel reversible for a
+probability measure {lean}`π`, with spectral gap $`\gamma`, the chain started from {lean}`π`
+satisfies
+$`\gamma t \eta^2 P(|(f(X(0)) + \cdots + f(X(t - 1))) / t - E_{\pi} f| \ge \eta) \le 2 \operatorname{Var}_{\pi} f`
+for every $`\eta \ge 0`. -/
 theorem IsReversible.spectralGap_mul_measureReal_timeAverage_deviation_le
     (hrev : κ.IsReversible π) (f : S → ℝ) {η : ℝ} (hη : 0 ≤ η) (t : ℕ) :
     κ.spectralGap π * (t * η ^ 2) * (markovChainLaw π κ).real
@@ -395,11 +412,12 @@ theorem IsReversible.spectralGap_mul_measureReal_timeAverage_deviation_le
     _ ≤ 2 * t * Var[f; π] := hrev.spectralGap_mul_integral_sq_sum_le f t
     _ = t * (2 * Var[f; π]) := by ring
 
-/-- **The error of a Markov chain Monte Carlo average** (Levin–Peres, Theorem 12.21). Let `κ` be a
-Markov kernel reversible for a probability measure `π`, with spectral gap `γ`, and let `η > 0`.
-After a burn-in of `r ≥ t_mix(ε / 2)` steps, the average of `f` over `t ≥ 1` steps misses the
-stationary mean `E_π f` by `η` or more with probability at most `ε`, from every starting state,
-as soon as `4 Var_π f ≤ η ^ 2 ε γ t`. -/
+/-- *The error of a Markov chain Monte Carlo average* (Levin–Peres, Theorem 12.21). Let {lean}`κ` be
+a Markov kernel reversible for a probability measure {lean}`π`, with spectral gap $`\gamma`, and let
+$`\eta > 0`. After a burn-in of $`r \ge t_{\mathrm{mix}}(\varepsilon / 2)` steps, the average of
+{lean}`f` over $`t \ge 1` steps misses the stationary mean $`E_{\pi} f` by {lean}`η` or more with
+probability at most {lean}`ε`, from every starting state, as soon as
+$`4 \operatorname{Var}_{\pi} f \le \eta^2 \varepsilon \gamma t`. -/
 theorem IsReversible.measureReal_timeAverage_deviation_le (hrev : κ.IsReversible π) (f : S → ℝ)
     {η ε : ℝ} (hη : 0 < η) {r t : ℕ} (ht : 0 < t) (hr : κ.mixingTime π (ε / 2) ≤ r)
     (hlen : 4 * Var[f; π] ≤ η ^ 2 * ε * κ.spectralGap π * t) (x : S) :

@@ -9,19 +9,21 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Duality
 public import TauCeti.Probability.Martingale.Transform.LpCLM
 import TauCeti.MeasureTheory.Function.Lp.BochnerDual
 
+set_option doc.verso true
+
 /-!
 # Duality of finite deterministic martingale transforms
 
 On a finite measure space, deterministic scalar multipliers define bounded operators
-on Bochner `Lᵖ` by transforming the conditional expectations of the input. The same
-coefficients on dual-valued `L^q`, for conjugate exponents, give the transposed operator
+on Bochner $`L^p` by transforming the conditional expectations of the input. The same
+coefficients on dual-valued $`L^q`, for conjugate exponents, give the transposed operator
 under the integral pairing. Their operator norms are equal, without any reflexivity
 assumption on the fibre. In particular this applies to all finite probability models,
 with arbitrary atom masses, used to test unconditional martingale differences.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 292–294.
 -/
 

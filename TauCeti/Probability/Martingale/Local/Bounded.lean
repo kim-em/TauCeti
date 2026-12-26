@@ -10,12 +10,14 @@ public import TauCeti.Probability.Process.CountableLevelLocalizer
 public import TauCeti.Probability.Process.LocalProperty
 import TauCeti.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Bounded localization of continuous local martingales on raw filtrations
 
 On a finite measure space, an almost-surely continuous native local martingale admits a
 localizing sequence whose native stopped stages are bounded martingales. The centered stages
-have bound `n + 1`, and the full stages have bound `2 * n + 1`, simultaneously at all times
+have bound $`n + 1`, and the full stages have bound $`2 \cdot n + 1`, simultaneously at all times
 outside one common null set. In particular, each stage has every finite moment.
 
 These stages evaluate the original process on its original filtration, providing bounded
@@ -25,7 +27,7 @@ the filtration is required.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §5.
 -/
 
@@ -82,11 +84,12 @@ private theorem bounded_native_stage {Y : ℝ≥0 → Ω → E}
     constructor <;> positivity
 
 /-- On a finite measure space, an almost-surely continuous native local martingale has bounded
-native martingale stages on its original raw filtration, even without adaptation or moments
-of its initial value. For the
-native stage `Z := stoppedProcess (fun t ↦ {ω | 0 < ρ n ω}.indicator (M t)) (ρ n)`, the
-centered bound `‖Z t ω - Z 0 ω‖ ≤ n + 1` and full bound `‖Z t ω‖ ≤ 2 * n + 1` hold
-simultaneously for all stage indices `n` and times `t`, outside one common null set. -/
+native martingale stages on its original raw filtration, even without adaptation or moments of its
+initial value. For the native stage
+$`Z := \operatorname{stoppedProcess}(t \mapsto \mathbf{1}_{\{\omega \mid 0 < \rho(n, \omega)\}} M(t), \rho(n))`,
+the centered bound $`\|Z t \omega - Z 0 \omega\| \le n + 1` and full bound
+$`\|Z(t, \omega)\| \le 2 n + 1` hold simultaneously for all stage indices $`n` and times $`t`,
+outside one common null set. -/
 theorem exists_isLocalizingSequence_bounded_martingale
     (hM : Locally (fun X ↦ Martingale X ℱ P) ℱ M P)
     (hc : ∀ᵐ ω ∂P, Continuous (M · ω)) :

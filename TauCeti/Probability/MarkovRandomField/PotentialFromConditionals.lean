@@ -9,16 +9,19 @@ public import TauCeti.Probability.MarkovRandomField.CanonicalPotential
 public import TauCeti.Probability.MarkovRandomField.FullConditional
 import TauCeti.Data.Finset.Update
 
+set_option doc.verso true
+
 /-!
 # Canonical potentials through full conditionals
 
-The potential of a set containing `i` is a signed sum of logarithms of ratios of full
-conditionals at `i`. For each `B ⊆ A ∖ {i}`, the density must be positive at both `x^B` and
-`x^{B ∪ {i}}`, where `x^B` agrees with `x` on `B` and with the reference configuration off `B`.
-Their shared fibre at `i` must have a nonzero finite normalizer. This is the identity
-underlying Besag (1974), (3.3), p. 197,
-adapted from B. Braams's `lean-MSSS`, `MSSS/Lattice/MarkovField.lean`
-(<https://github.com/bjbraams/lean-MSSS>).
+The potential of a set containing $`i` is a signed sum of logarithms of ratios of full conditionals
+at $`i`. For each $`B \subseteq A \setminus \{i\}`, the density must be positive at both $`x^B` and
+$`x^{B \cup \{i\}}`, where $`x^B` agrees with $`x` on $`B` and with the reference configuration off
+$`B`. Their shared fibre at $`i` must have a nonzero finite normalizer. This is the identity
+underlying Besag (1974), (3.3), p. 197, adapted from B. Braams's
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS),
+[MSSS/Lattice/MarkovField.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Lattice/MarkovField.lean)
+({url}`https://github.com/bjbraams/lean-MSSS`).
 -/
 
 public section
@@ -32,10 +35,11 @@ namespace TauCeti
 
 variable {S : Type*} [DecidableEq S] {E : S → Type*} [∀ i, MeasurableSpace (E i)]
 
-/-- The canonical potential through the full conditionals at one site `i ∈ A`, assuming for
-each `B ⊆ A ∖ {i}` positive density at both `x^B` and `x^{B ∪ {i}}` and a nonzero finite
-normalizer on their shared fibre at `i`:
-`V_A(x) = ∑_{B ⊆ A ∖ {i}} (-1)^{|A ∖ {i}| - |B|} log (π_i(x_i ∣ x^B) / π_i(a_i ∣ x^B))`. -/
+/-- The canonical potential through the full conditionals at one site $`i \in A`, assuming for each
+$`B \subseteq A \setminus \{i\}` positive density at both $`x^B` and $`x^{B \cup \{i\}}` and a
+nonzero finite normalizer on their shared fibre at {lean}`i`:
+$`V_A(x) = \sum_{B \subseteq A \setminus \{i\}} (-1)^{|A \setminus \{i\}| - |B|} \log \left(\pi_i(x_i \mid x^B) / \pi_i(a_i \mid x^B)\right)`.
+-/
 theorem canonicalPotential_eq_sum_log_fullConditional_div_fullConditional (ρ : ∀ i, Measure (E i))
     {π : (∀ i, E i) → ℝ≥0} (a : ∀ i, E i) {A : Finset S} {i : S} (hi : i ∈ A)
     (x : ∀ i, E i)

@@ -7,54 +7,62 @@ module
 
 public import TauCeti.Probability.Martingale.ConditionalMaximal
 import TauCeti.MeasureTheory.Function.ConditionalLExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotlar's inequality for martingale transforms
 
-Let `F` be a σ-finite filtration on `(Ω, μ)` indexed by a countable set, with conditional
-expectations `Eⱼ`, and let `0 < δ < 1`. A martingale transform `T` of a terminal function `f`
-has truncations `Tⱼ f`, measurable at level `j`, whose differences from the terminal transform
-`Tf` are transforms of the processes `f - Eⱼ f` started at `j`. If `T` is of weak type `(1, 1)`
-with norm `K`, localizing to a set `A` of level `j` bounds the weak `L¹` norm of `1_A (Tf - Tⱼ f)`
-by `K ∫_A ‖f - Eⱼ f‖`. **Cotlar's inequality** turns this localized weak bound into the pointwise
-bound
+Let $`F` be a σ-finite filtration on $`(\Omega, \mu)` indexed by a countable set, with conditional
+expectations $`E_j`, and let $`0 < \delta < 1`. A martingale transform $`T` of a terminal function
+$`f` has truncations $`T_j f`, measurable at level $`j`, whose differences from the terminal
+transform $`Tf` are transforms of the processes $`f - E_j f` started at $`j`. If $`T` is of weak
+type $`(1, 1)` with norm $`K`, localizing to a set $`A` of level $`j` bounds the weak $`L^1` norm of
+$`1_A (Tf - T_j f)` by $`K \int_A \|f - E_j f\|`. *Cotlar's inequality* turns this localized weak
+bound into the pointwise bound
 
-`T★f ≤ 2 ^ (1 / δ - 1) M_δ(Tf) + (2 / (1 - δ)) ^ (1 / δ) K M₁ f`
+$`T^{\star} f \le 2^{1 / \delta - 1} M_{\delta}(Tf) + (2 / (1 - \delta))^{1 / \delta} K M_1 f`
 
-for the maximal truncation `T★f = supⱼ ‖Tⱼ f‖`, where
-`M_δ g = supⱼ (Eⱼ ‖g‖ ^ δ) ^ (1 / δ)` is `TauCeti.conditionalMaxPower`.
+for the maximal truncation $`T^{\star} f = \sup_j \|T_j f\|`, where
+$`M_{\delta} g = \sup_j (E_j \|g\|^{\delta})^{1 / \delta}` is {name}`TauCeti.conditionalMaxPower`.
 
-The statements here are made for an arbitrary terminal function `G` and an arbitrary family `T`
-of functions with `Tⱼ` almost everywhere strongly measurable at level `j`; the transform
+The statements here are made for an arbitrary terminal function $`G` and an arbitrary family $`T`
+of functions with $`T_j` almost everywhere strongly measurable at level $`j`; the transform
 structure enters only through the localized weak bound.
 
-* `TauCeti.ae_iSup_eNorm_le_conditionalMaxPower_add_iSup_condLExp`: if
-  `μ (A ∩ {‖G - Tⱼ‖ > t}) ≤ t⁻¹ ∫_A hⱼ` for all sets `A` of level `j` with finite measure and all
-  `t > 0`, then `supⱼ ‖Tⱼ‖ ≤ 2 ^ (1 / δ - 1) (M_δ G + (1 / (1 - δ)) ^ (1 / δ) supⱼ Eⱼ hⱼ)`
+* {forward}`TauCeti.ae_iSup_eNorm_le_conditionalMaxPower_add_iSup_condLExp`: if
+  $`\mu(A \cap \{\|G - T_j\| > t\}) \le t^{-1} \int_A h_j` for all sets $`A` of level $`j` with
+  finite measure and all $`t > 0`, then
+  $`\sup_j \|T_j\| \le 2^{1 / \delta - 1} (M_{\delta} G + (1 / (1 - \delta))^{1 / \delta} \sup_j E_j h_j)`
   almost everywhere.
-* `TauCeti.ae_iSup_eNorm_le_conditionalMaxPower_add_conditionalMaxPower_one`: **Cotlar's
-  inequality**. If the weak `L¹` norm of `1_A (G - Tⱼ)` is at most `K ∫_A ‖f - Eⱼ f‖`, then
-  `supⱼ ‖Tⱼ‖ ≤ 2 ^ (1 / δ - 1) M_δ G + (2 / (1 - δ)) ^ (1 / δ) K M₁ f` almost everywhere.
-* `TauCeti.eLorentzNorm_iSup_eNorm_le_mul_eLpNorm_of_localized_weak_bound`: if moreover
-  `‖G‖_{1, ∞} ≤ K ‖f‖₁`, then `‖supⱼ ‖Tⱼ‖‖_{1, ∞} ≤ 48 K ‖f‖₁`. For a transform of weak type
-  `(1, 1)` with norm `K` this bounds the maximal truncation `T★` from `L¹` to weak `L¹` by `48 K`.
+* {forward}`TauCeti.ae_iSup_eNorm_le_conditionalMaxPower_add_conditionalMaxPower_one`: *Cotlar's
+  inequality*. If the weak $`L^1` norm of $`1_A (G - T_j)` is at most $`K \int_A \|f - E_j f\|`,
+  then
+  $`\sup_j \|T_j\| \le 2^{1 / \delta - 1} M_{\delta} G + (2 / (1 - \delta))^{1 / \delta} K M_1 f`
+  almost everywhere.
+* {forward}`TauCeti.eLorentzNorm_iSup_eNorm_le_mul_eLpNorm_of_localized_weak_bound`: if moreover
+  $`\|G\|_{1, \infty} \le K \|f\|_1`, then $`\|\sup_j \|T_j\|\|_{1, \infty} \le 48 K \|f\|_1`. For a
+  transform of weak type $`(1, 1)` with norm $`K` this bounds the maximal truncation $`T^{\star}`
+  from $`L^1` to weak $`L^1` by $`48 K`.
 
 ## Implementation notes
 
-The pointwise bound combines two conditional estimates at each level `j`. Since
-`‖Tⱼ‖ ^ δ ≤ ‖G‖ ^ δ + ‖G - Tⱼ‖ ^ δ` and `Tⱼ` is measurable at level `j`,
-`‖Tⱼ‖ ≤ 2 ^ (1 / δ - 1) ((Eⱼ ‖G‖ ^ δ) ^ (1 / δ) + (Eⱼ ‖G - Tⱼ‖ ^ δ) ^ (1 / δ))`
-(`TauCeti.MeasureTheory.ae_eNorm_le_mul_rpow_condLExp_add_rpow_condLExp`). The conditional
-Kolmogorov inequality `TauCeti.MeasureTheory.condLExp_rpow_le_of_measure_lt_le` bounds
-`Eⱼ ‖G - Tⱼ‖ ^ δ` by `(1 - δ)⁻¹ (Eⱼ hⱼ) ^ δ`. For `hⱼ = K ‖f - Eⱼ f‖`,
-`TauCeti.MeasureTheory.condLExp_eNorm_sub_condExp_le` gives `Eⱼ hⱼ ≤ 2 K Eⱼ ‖f‖`. The
-weak-type bound follows at `δ = 1 / 2` from the Doob inequalities
-`TauCeti.eLorentzNorm_conditionalMaxPower_le` and
-`TauCeti.eLorentzNorm_conditionalMaxPower_le_eLpNorm` for `M_δ`.
+The pointwise bound combines two conditional estimates at each level $`j`. Since
+$`\|T_j\|^{\delta} \le \|G\|^{\delta} + \|G - T_j\|^{\delta}` and $`T_j` is measurable at level
+$`j`,
+$`\|T_j\| \le 2^{1 / \delta - 1} ((E_j \|G\|^{\delta})^{1 / \delta} + (E_j \|G - T_j\|^{\delta})^{1 / \delta})`
+({name}`TauCeti.MeasureTheory.ae_eNorm_le_mul_rpow_condLExp_add_rpow_condLExp`). The conditional
+Kolmogorov inequality {name}`TauCeti.MeasureTheory.condLExp_rpow_le_of_measure_lt_le` bounds
+$`E_j \|G - T_j\|^{\delta}` by $`(1 - \delta)^{-1} (E_j h_j)^{\delta}`. For
+$`h_j = K \|f - E_j f\|`, {name}`TauCeti.MeasureTheory.condLExp_eNorm_sub_condExp_le` gives
+$`E_j h_j \le 2 K E_j \|f\|`. The weak-type bound follows at $`\delta = 1 / 2` from the Doob
+inequalities {name}`TauCeti.eLorentzNorm_conditionalMaxPower_le` and
+{name}`TauCeti.eLorentzNorm_conditionalMaxPower_le_eLpNorm` for $`M_{\delta}`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, §3.5, pp. 235–238.
 -/
 
@@ -72,13 +80,15 @@ section Preorder
 
 variable [Preorder ι] {F : Filtration ι m₀} [SigmaFiniteFiltration μ F] {δ : ℝ}
 
-/-- **Pointwise bound for truncations from localized distribution bounds.** Let `0 < δ < 1`, let
-`G` be almost everywhere strongly measurable and let each `T j` be almost everywhere strongly
-measurable for the level `F j`. Suppose that at each level `j` the differences `G - T j` satisfy
-the localized distribution bound `μ (A ∩ {‖G - T j‖ > t}) ≤ t⁻¹ ∫_A h j` for every set `A` of
-level `j` with finite measure and every `t > 0`. Then almost everywhere
+/-- *Pointwise bound for truncations from localized distribution bounds.* Let $`0 < \delta < 1`, let
+{lean}`G` be almost everywhere strongly measurable and let each $`T(j)` be almost everywhere
+strongly measurable for the level $`F(j)`. Suppose that at each level $`j` the differences
+$`G - T(j)` satisfy the localized distribution bound
+$`\mu(A \cap \{\|G - T(j)\| > t\}) \le t^{-1} \int_A h(j)` for every set $`A` of level $`j` with
+finite measure and every $`t > 0`. Then almost everywhere
 
-`supⱼ ‖T j‖ ≤ 2 ^ (1 / δ - 1) (M_δ G + (1 / (1 - δ)) ^ (1 / δ) supⱼ Eⱼ (h j))`. -/
+$`\sup_j \|T j\| \le 2^{1 / \delta - 1} (M_{\delta} G + (1 / (1 - \delta))^{1 / \delta} \sup_j E_j (h j))`.
+-/
 theorem ae_iSup_eNorm_le_conditionalMaxPower_add_iSup_condLExp (hδ : 0 < δ) (hδ1 : δ < 1)
     {G : Ω → Y} {T : ι → Ω → Y} (hG : AEStronglyMeasurable G μ)
     (hT : ∀ j, AEStronglyMeasurable[F j] (T j) μ) (h : ι → Ω → ℝ≥0∞)
@@ -118,7 +128,7 @@ theorem ae_iSup_eNorm_le_conditionalMaxPower_add_iSup_condLExp (hδ : 0 < δ) (h
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
 /-- The constant of Cotlar's inequality:
-`2 ^ (1 / δ - 1) ((1 - δ)⁻¹) ^ (1 / δ) · 2 = (2 / (1 - δ)) ^ (1 / δ)`. -/
+$`2^{1 / \delta - 1} ((1 - \delta)^{-1})^{1 / \delta} \cdot 2 = (2 / (1 - \delta))^{1 / \delta}`. -/
 private theorem two_rpow_mul_ofReal_rpow_mul_two (hδ : 0 < δ) (hδ1 : δ < 1) :
     (2 : ℝ≥0∞) ^ (1 / δ - 1) * ENNReal.ofReal (1 / (1 - δ)) ^ (1 / δ) * 2 =
       ENNReal.ofReal ((2 / (1 - δ)) ^ (1 / δ)) := by
@@ -132,16 +142,16 @@ private theorem two_rpow_mul_ofReal_rpow_mul_two (hδ : 0 < δ) (hδ1 : δ < 1) 
     Real.rpow_sub two_pos, Real.rpow_one]
   field_simp
 
-/-- **Cotlar's inequality.** Let `0 < δ < 1`, let `G` be almost everywhere strongly measurable
-and let each `T j` be almost everywhere strongly measurable for the level `F j`. Suppose that
-for every level `j` and every set `A` of level `j` with finite measure the weak `L¹` norm of
-`1_A (G - T j)` is at most `K ∫_A ‖f - Eⱼ f‖`. Then almost everywhere
+/-- *Cotlar's inequality.* Let $`0 < \delta < 1`, let {lean}`G` be almost everywhere strongly
+measurable and let each $`T(j)` be almost everywhere strongly measurable for the level $`F(j)`.
+Suppose that for every level $`j` and every set $`A` of level $`j` with finite measure the weak
+$`L^1` norm of $`1_A (G - T(j))` is at most $`K \int_A \|f - E_j f\|`. Then almost everywhere
 
-`supⱼ ‖T j‖ ≤ 2 ^ (1 / δ - 1) M_δ G + (2 / (1 - δ)) ^ (1 / δ) K M₁ f`.
+$`\sup_j \|T j\| \le 2^{1 / \delta - 1} M_{\delta} G + (2 / (1 - \delta))^{1 / \delta} K M_1 f`.
 
-For the truncations `T j = Tⱼ f` of a martingale transform `T` of weak type `(1, 1)` with norm
-`K`, and `G = Tf` its terminal value, the hypothesis is the weak bound for the transform of the
-process `1_A (f - Eⱼ f)` started at `j`. -/
+For the truncations $`T j = T_j f` of a martingale transform {lean}`T` of weak type $`(1, 1)` with
+norm {lean}`K`, and $`G = Tf` its terminal value, the hypothesis is the weak bound for the transform
+of the process $`1_A (f - E_j f)` started at $`j`. -/
 theorem ae_iSup_eNorm_le_conditionalMaxPower_add_conditionalMaxPower_one (hδ : 0 < δ)
     (hδ1 : δ < 1) {G : Ω → Y} {T : ι → Ω → Y} (hG : AEStronglyMeasurable G μ)
     (hT : ∀ j, AEStronglyMeasurable[F j] (T j) μ) (f : Ω → E) (K : ℝ≥0)
@@ -197,16 +207,17 @@ section LinearOrder
 variable [LinearOrder ι] {F : Filtration ι m₀} [SigmaFiniteFiltration μ F]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Weak type `(1, 1)` of the maximal truncation.** Let `G` be almost everywhere strongly
-measurable with `‖G‖_{1, ∞} ≤ K ‖f‖₁`, and let each `T j` be almost everywhere strongly
-measurable for the level `F j`. Suppose that for every level `j` and every set `A` of level `j`
-with finite measure the weak `L¹` norm of `1_A (G - T j)` is at most `K ∫_A ‖f - Eⱼ f‖`. Then
+/-- *Weak type $`(1, 1)` of the maximal truncation.* Let {lean}`G` be almost everywhere strongly
+measurable with $`\|G\|_{1, \infty} \le K \|f\|_1`, and let each $`T(j)` be almost everywhere
+strongly measurable for the level $`F(j)`. Suppose that for every level $`j` and every set $`A` of
+level $`j` with finite measure the weak $`L^1` norm of $`1_A (G - T(j))` is at most
+$`K \int_A \|f - E_j f\|`. Then
 
-`‖supⱼ ‖T j‖‖_{1, ∞} ≤ 48 K ‖f‖₁`.
+$`\|\sup_j \|T(j)\|\|_{1, \infty} \le 48 K \|f\|_1`.
 
-For a martingale transform `T` of weak type `(1, 1)` with norm `K`, applied to `f` with
-truncations `T j = Tⱼ f` and terminal value `G = Tf`, this bounds the maximal truncation
-`T★ f = supⱼ ‖Tⱼ f‖` from `L¹` to weak `L¹` by `48 K`. -/
+For a martingale transform {lean}`T` of weak type $`(1, 1)` with norm {lean}`K`, applied to
+{lean}`f` with truncations $`T j = T_j f` and terminal value $`G = Tf`, this bounds the maximal
+truncation $`T^{\star} f = \sup_j \|T_j f\|` from $`L^1` to weak $`L^1` by $`48 K`. -/
 theorem eLorentzNorm_iSup_eNorm_le_mul_eLpNorm_of_localized_weak_bound {G : Ω → Y}
     {T : ι → Ω → Y} (hG : AEStronglyMeasurable G μ)
     (hT : ∀ j, AEStronglyMeasurable[F j] (T j) μ) (f : Ω → E) (K : ℝ≥0)

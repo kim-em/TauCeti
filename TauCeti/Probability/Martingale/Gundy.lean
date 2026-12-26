@@ -10,50 +10,55 @@ import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.Gundy.TwoSided
 import TauCeti.Probability.Process.LimitAtBot
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gundy decomposition of a Banach-valued martingale
 
-Let `f` be a martingale indexed by `ℕ` with values in a real Banach space, on a filtration whose
-levels are σ-finite, and let `a ≥ 0` be a height. The Gundy decomposition writes `f = g + b + h`
-as a sum of three martingales for the same filtration such that, at every time `n`,
+Let $`f` be a martingale indexed by $`\mathbb{N}` with values in a real Banach space, on a
+filtration whose levels are σ-finite, and let $`a \ge 0` be a height. The Gundy decomposition writes
+$`f = g + b + h` as a sum of three martingales for the same filtration such that, at every time
+$`n`,
 
-* the good part is bounded: `‖gₙ‖ ≤ 2a` almost everywhere, and `‖gₙ‖₁ ≤ 3‖fₙ‖₁`;
-* the bad part vanishes off a small set: `a · μ {∃ j ≤ n, bⱼ ≠ 0} ≤ 3‖fₙ‖₁`;
-* the third part has small variation: `∑_{k < n} ‖hₖ₊₁ - hₖ‖₁ ≤ 4‖fₙ‖₁`.
+* the good part is bounded: $`\|g_n\| \le 2a` almost everywhere, and $`\|g_n\|_1 \le 3\|f_n\|_1`;
+* the bad part vanishes off a small set:
+  $`a \cdot \mu\{\exists j \le n,\ b_j \ne 0\} \le 3\|f_n\|_1`;
+* the third part has small variation: $`\sum_{k < n} \|h_{k+1} - h_k\|_1 \le 4\|f_n\|_1`.
 
-The initial value is split at the height: `g₀ = 1_{‖f₀‖ < a} f₀`, `b₀ = 1_{‖f₀‖ ≥ a} f₀` and
-`h₀ = 0`. A step at which `f` does not move almost everywhere is a step at which none of the
-three parts moves, so finitely many nonzero differences of `f` give finitely many nonzero
-differences of each part.
+The initial value is split at the height: $`g_0 = 1_{\|f_0\| < a} f_0`,
+$`b_0 = 1_{\|f_0\| \ge a} f_0` and $`h_0 = 0`. A step at which $`f` does not move almost everywhere
+is a step at which none of the three parts moves, so finitely many nonzero differences of $`f` give
+finitely many nonzero differences of each part.
 
-This is the main tool for passing from strong or weak `Lᵖ` bounds of martingale transforms to
-weak-type `(1, 1)` bounds: the good part is bounded with controlled `L¹` norm, so it is controlled
-in every `Lᵖ`; the bad part is controlled by the measure of the set where it is nonzero, and the
-third part by its variation.
+This is the main tool for passing from strong or weak $`L^p` bounds of martingale transforms to
+weak-type $`(1, 1)` bounds: the good part is bounded with controlled $`L^1` norm, so it is
+controlled in every $`L^p`; the bad part is controlled by the measure of the set where it is
+nonzero, and the third part by its variation.
 
 ## Implementation notes
 
 The decomposition is derived from the two-sided one,
-`MeasureTheory.Martingale.exists_gundy_decomposition_int`, applied to `f` extended by `f 0` before
-time `0`, on the filtration extended by `ℱ 0`. The extension does not move before time `0`, so
-neither do its parts; their limits at `-∞` are therefore almost everywhere their values at time `0`,
-which is the split initial value. Adding to each part a null function known at time `0` makes these
-initial values exact. The running maximum of the bad part dominates its values at the times
-`j ≤ n`, which bounds the set where one of them is nonzero.
+{name}`MeasureTheory.Martingale.exists_gundy_decomposition_int`, applied to $`f` extended by $`f(0)`
+before time $`0`, on the filtration extended by $`\mathcal{F} 0`. The extension does not move before
+time $`0`, so neither do its parts; their limits at $`-\infty` are therefore almost everywhere their
+values at time $`0`, which is the split initial value. Adding to each part a null function known at
+time $`0` makes these initial values exact. The running maximum of the bad part dominates its values
+at the times $`j \le n`, which bounds the set where one of them is nonzero.
 
 ## Main result
 
-* `MeasureTheory.Martingale.exists_gundy_decomposition`: the Gundy decomposition of a Banach-valued
-  martingale on a σ-finite filtration indexed by `ℕ`.
+* {forward}`MeasureTheory.Martingale.exists_gundy_decomposition`: the Gundy decomposition of a
+  Banach-valued martingale on a σ-finite filtration indexed by $`\mathbb{N}`.
 
 ## References
 
-* R. F. Gundy, *A decomposition for `L¹`-bounded martingales*, Ann. Math. Statist. 39 (1968),
+* R. F. Gundy, _A decomposition for $`L^1`-bounded martingales_, Ann. Math. Statist. 39 (1968),
   134–138, Theorem 3.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Theorem 3.4.1.
-* M. Kemppainen, *On the Rademacher maximal function*, Studia Math. 203 (2011), 1–31,
+* M. Kemppainen, _On the Rademacher maximal function_, Studia Math. 203 (2011), 1–31,
   Theorem 6.2.
 -/
 
@@ -68,14 +73,14 @@ namespace MeasureTheory.Martingale
 
 variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [NormedAddCommGroup E]
 
-/-- The level sets of the running maximum contain the events where a value up to time `n` is
+/-- The level sets of the running maximum contain the events where a value up to time {lean}`n` is
 nonzero. -/
 private theorem measure_exists_ne_zero_le (b : ℤ → Ω → E) (n : ℕ) :
     μ {ω | ∃ j ≤ n, b j ω ≠ 0} ≤ μ {ω | 0 < TauCeti.runningMax b n ω} :=
   measure_mono fun _ ⟨j, hj, hne⟩ ↦
     TauCeti.lt_runningMax_iff.2 ⟨j, by exact_mod_cast hj, by simpa using hne⟩
 
-/-- The steps between nonnegative times up to `n` are among the steps up to `n`. -/
+/-- The steps between nonnegative times up to {lean}`n` are among the steps up to {lean}`n`. -/
 private theorem sum_eLpNorm_sub_le_tsum (h : ℤ → Ω → E) (n : ℕ) :
     ∑ k ∈ range n, eLpNorm (h ((k + 1 : ℕ) : ℤ) - h k) 1 μ ≤
       ∑' j : {k : ℤ // k ≤ n}, eLpNorm (h j - h (j - 1)) 1 μ := by
@@ -87,7 +92,7 @@ variable [NormedSpace ℝ E] [CompleteSpace E] {ℱ : Filtration ℕ m}
 variable {f : ℕ → Ω → E}
 
 /-- The Gundy decomposition, with the initial value split at the height almost everywhere. It is
-the two-sided decomposition of `f` extended by `f 0` before time `0`. -/
+the two-sided decomposition of {lean}`f` extended by {lean}`f 0` before time $`0`. -/
 private theorem exists_gundy_decomposition_ae [SigmaFiniteFiltration μ ℱ]
     (hf : Martingale f ℱ μ) (a : ℝ≥0) :
     ∃ g b h : ℕ → Ω → E, Martingale g ℱ μ ∧ Martingale b ℱ μ ∧ Martingale h ℱ μ ∧
@@ -125,17 +130,18 @@ private theorem exists_gundy_decomposition_ae [SigmaFiniteFiltration μ ℱ]
   have hs := hstep n (by rwa [hn', Int.toNat_natCast])
   simpa only [Nat.cast_add, Nat.cast_one] using hs
 
-/-- **The Gundy decomposition.** A martingale `f` indexed by `ℕ` with values in a real Banach space,
-on a filtration with σ-finite levels, splits at any height `a ≥ 0` as `f = g + b + h`, a sum of
-three martingales for the same filtration. The initial value is split at the height,
-`g₀ = 1_{‖f₀‖ < a} f₀`, `b₀ = 1_{‖f₀‖ ≥ a} f₀` and `h₀ = 0`, and a step at which `f` does not
-move almost everywhere is a step at which none of the three parts moves. At every time `n`:
+/-- *The Gundy decomposition.* A martingale {lean}`f` indexed by $`\mathbb{N}` with values in a real
+Banach space, on a filtration with σ-finite levels, splits at any height $`a \ge 0` as
+$`f = g + b + h`, a sum of three martingales for the same filtration. The initial value is split at
+the height, $`g_0 = 1_{\|f_0\| < a} f_0`, $`b_0 = 1_{\|f_0\| \ge a} f_0` and $`h_0 = 0`, and a step
+at which {lean}`f` does not move almost everywhere is a step at which none of the three parts moves.
+At every time $`n`:
 
-* `‖gₙ‖ ≤ 2a` almost everywhere and `‖gₙ‖₁ ≤ 3‖fₙ‖₁`;
-* `a · μ {ω | ∃ j ≤ n, bⱼ ω ≠ 0} ≤ 3‖fₙ‖₁`;
-* `∑_{k < n} ‖hₖ₊₁ - hₖ‖₁ ≤ 4‖fₙ‖₁`.
+* $`\|g_n\| \le 2a` almost everywhere and $`\|g_n\|_1 \le 3\|f_n\|_1`;
+* $`a \cdot \mu\{\omega \mid \exists j \le n,\ b_j(\omega) \ne 0\} \le 3\|f_n\|_1`;
+* $`\sum_{k < n} \|h_{k+1} - h_k\|_1 \le 4\|f_n\|_1`.
 
-It is derived from the two-sided decomposition `exists_gundy_decomposition_int`. -/
+It is derived from the two-sided decomposition {name}`exists_gundy_decomposition_int`. -/
 theorem exists_gundy_decomposition [SigmaFiniteFiltration μ ℱ] (hf : Martingale f ℱ μ)
     (a : ℝ≥0) :
     ∃ g b h : ℕ → Ω → E, Martingale g ℱ μ ∧ Martingale b ℱ μ ∧ Martingale h ℱ μ ∧

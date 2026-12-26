@@ -9,20 +9,22 @@ public import TauCeti.Probability.MarkovChain.Visits
 public import TauCeti.Probability.Process.Occupation
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Transferring occupation limits through first entrance
 
-An almost-sure occupation limit for the chain started at `y` determines the almost-sure limit from
-every initial measure: it is the same on paths that enter `y`, and zero on paths that never
-enter `y`. Bounded convergence gives the corresponding expected-frequency limit from every finite
+An almost-sure occupation limit for the chain started at $`y` determines the almost-sure limit from
+every initial measure: it is the same on paths that enter $`y`, and zero on paths that never
+enter $`y`. Bounded convergence gives the corresponding expected-frequency limit from every finite
 initial measure.
 
 These transfer theorems do not require recurrence, irreducibility or a finite mean return time.
 The candidate frequency is an arbitrary real number; identifying it from return cycles is a
 separate question. Entrance includes time zero, whereas the conclusion counts visits at times
-one through `n`. No convention for a stopped path on nonentrance affects the statements.
+one through $`n`. No convention for a stopped path on nonentrance affects the statements.
 
-The argument is the first-entrance reduction in J. R. Norris, *Markov Chains*, Cambridge
+The argument is the first-entrance reduction in J. R. Norris, _Markov Chains_, Cambridge
 University Press, 1997, §1.10, using the strong Markov property (Theorem 1.4.2).
 -/
 
@@ -91,7 +93,7 @@ theorem ae_tendsto_visitCount_div_of_ae_tendsto_dirac {y : α} {r : ℝ}
     simpa only [hzero, Nat.cast_zero, zero_div] using
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
 
-/-- Expected occupation fractions converge to the measure of paths entering `y` times its
+/-- Expected occupation fractions converge to the measure of paths entering {lean}`y` times its
 point-started limiting frequency. No probability normalization of the initial measure is needed. -/
 theorem tendsto_integral_visitCount_div_of_ae_tendsto_dirac {y : α} {r : ℝ}
     (hy : ∀ᵐ x ∂markovChainLaw (dirac y) κ,

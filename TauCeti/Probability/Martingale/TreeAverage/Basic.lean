@@ -9,6 +9,8 @@ public import TauCeti.Probability.Martingale.LeafDistribution
 public import TauCeti.Probability.Martingale.Basic
 import Mathlib.Analysis.Convex.Combination
 
+set_option doc.verso true
+
 /-!
 # Averages on a finite tree
 
@@ -20,7 +22,7 @@ jumps.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 306–307.
 -/
 
@@ -36,9 +38,9 @@ section Algebra
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- The average of the vectors in the block of leaves containing `ω`, after revealing
-`j` digits in the uniform `b`-ary tree of depth `n`. The process is constant after depth `n`.
-Only the values of `x` at indices below `b ^ n` are used. -/
+/-- The average of the vectors in the block of leaves containing {lean}`ω`, after revealing
+{lean}`j` digits in the uniform {lean}`b`-ary tree of depth {lean}`n`. The process is constant after
+depth {lean}`n`. Only the values of {lean}`x` at indices below $`b^n` are used. -/
 def treeAverage (x : ℕ → E) (b n j : ℕ) (ω : Fin (b ^ n)) : E :=
   (b ^ (n - j) : ℝ)⁻¹ • ∑ i ∈ Ico
     (ω.val / b ^ (n - j) * b ^ (n - j))

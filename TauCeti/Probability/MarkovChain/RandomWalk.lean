@@ -8,19 +8,20 @@ module
 public import TauCeti.Probability.MarkovChain.Simulation
 public import TauCeti.MeasureTheory.Group.Convolution.Power
 
+set_option doc.verso true
+
 /-!
 # Additive random walks as Markov chains
 
-For an s-finite increment law `μ`, `Measure.additiveWalk μ` adds a fresh increment
-with law `μ` to the current state.
-Partial sums of independent increments with common law `μ` have the corresponding
-Markov-chain path law, on any measurable sample space. No cancellation, topology,
-or countability of the state space is needed.
+For an s-finite increment law $`\mu`, {forward}`MeasureTheory.Measure.additiveWalk` μ adds a fresh
+increment with law $`\mu` to the current state. Partial sums of independent increments with common
+law $`\mu` have the corresponding Markov-chain path law, on any measurable sample space. No
+cancellation, topology, or countability of the state space is needed.
 
 This identifies the discrete skeleton of a counting process from its increment laws,
 rather than merely identifying its separate one-time marginals.
 
-See J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.1, for
+See J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.1, for
 random walks viewed as homogeneous Markov chains.
 -/
 
@@ -35,11 +36,11 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α] [AddMonoid α] [MeasurableAdd₂ α]
 
-/-- The transition kernel that adds an independent increment with s-finite law `μ`. -/
+/-- The transition kernel that adds an independent increment with s-finite law {lean}`μ`. -/
 def additiveWalk (μ : Measure α) : Kernel α α :=
   (Kernel.id ×ₖ Kernel.const α μ).map (fun p => p.1 + p.2)
 
-/-- The transition measure from `a` is the increment law translated by `a`. -/
+/-- The transition measure from {lean}`a` is the increment law translated by {lean}`a`. -/
 @[simp] theorem additiveWalk_apply (μ : Measure α) [SFinite μ] (a : α) :
     additiveWalk μ a = μ.map (fun b => a + b) := by
   rw [additiveWalk, Kernel.map_apply _ (by fun_prop), Kernel.prod_apply, Kernel.id_apply,
@@ -119,9 +120,9 @@ variable {α Ω : Type*} [MeasurableSpace α] [AddCommMonoid α] [MeasurableAdd�
   [MeasurableSpace Ω] {P : Measure Ω} {U : ℕ → Ω → α} {μ : Measure α}
   [IsProbabilityMeasure μ]
 
-/-- Partial sums of independent increments with common law `μ`, starting at `a`, have
-Markov-chain path law with initial law `δ_a` and transition kernel `μ.additiveWalk`.
-The increments need only be almost everywhere measurable, as `HasLaw` provides. -/
+/-- Partial sums of independent increments with common law {lean}`μ`, starting at {lean}`a`, have
+Markov-chain path law with initial law $`\delta_a` and transition kernel {lean}`μ.additiveWalk`.
+The increments need only be almost everywhere measurable, as {name}`HasLaw` provides. -/
 theorem hasLaw_markovChainLaw_partialSums (hindep : iIndepFun U P)
     (hlaw : ∀ n, HasLaw (U n) μ P) (a : α) :
     HasLaw (fun ω n => a + ∑ j ∈ Finset.range n, U j ω)

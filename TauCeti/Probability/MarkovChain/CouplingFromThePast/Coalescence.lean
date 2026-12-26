@@ -16,90 +16,94 @@ import TauCeti.Probability.Kernel.Composition.Power
 import TauCeti.Probability.Process.HittingTime.GeometricTail
 import TauCeti.Probability.ProductMeasure
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coalescence times and the exactness theorem of Propp and Wilson
 
-For an update `f : S → ξ → S` and a noise sequence `u : ℕ → ξ`, the backward composition
-`F_t = backwardMap f u t` and the forward composition `G_t = forwardMap f u t` are random
-self-maps of `S`. The backward coalescence time `T` is the least `t` at which `F_t` is constant,
-and `⊤` if there is none; the forward coalescence time is the same for `G_t`.
+For an update $`f : S \to \xi \to S` and a noise sequence $`u : \mathbb{N} \to \xi`, the backward
+composition $`F_t = \operatorname{backwardMap}(f, u, t)` and the forward composition
+$`G_t = \operatorname{forwardMap}(f, u, t)` are random self-maps of $`S`. The backward coalescence
+time $`T` is the least $`t` at which $`F_t` is constant, and {lean}`(⊤ : ℕ∞)` if there is none; the
+forward coalescence time is the same for $`G_t`.
 
-Once `F_t` is constant, every `F_s` with `s ≥ t` is constant with the same value, since the
-later maps act first. So if `T < ⊤`, the value `F_T x` is the same for every starting state `x`.
-Once `G_t` is constant, every
-`G_s` with `s ≥ t` is constant, but its value can change.
+Once $`F_t` is constant, every $`F_s` with $`s \ge t` is constant with the same value, since the
+later maps act first. So if $`T < \top`, the value $`F_T x` is the same for every starting state
+$`x`. Once $`G_t` is constant, every $`G_s` with $`s \ge t` is constant, but its value can change.
 
-The exactness theorem of Propp and Wilson: if `f` is a jointly measurable random mapping
-representation of a kernel `κ`, the noise is independent and identically distributed, and the
-backward coalescence time `T` is almost surely finite, then `F_T x` has law `π`
-for every invariant probability measure `π` of `κ`. Here
-`F_T x` is `backwardMap f u T.toNat x`, which is the junk value `x` on the event `T = ⊤`. Under
-the same hypotheses, without an invariant measure given in advance, the law of `F_T x` is itself
-invariant for `κ`. If the noise is independent and identically distributed and the events
-`s < T` and `t < T` are null measurable for the product of copies of the noise law, then
-`P (s + t < T) ≤ P (s < T) P (t < T)`. If `T` is almost everywhere measurable for that product,
-then `T` is almost surely finite exactly when some `F_t` is constant with positive probability.
+The exactness theorem of Propp and Wilson: if $`f` is a jointly measurable random mapping
+representation of a kernel $`\kappa`, the noise is independent and identically distributed, and the
+backward coalescence time $`T` is almost surely finite, then $`F_T x` has law $`\pi` for every
+invariant probability measure $`\pi` of $`\kappa`. Here $`F_T x` is
+$`\operatorname{backwardMap}(f, u, \operatorname{toNat}(T), x)`, which is the junk value $`x` on the
+event $`T = \top`. Under the same hypotheses, without an invariant measure given in advance, the law
+of $`F_T x` is itself invariant for $`\kappa`. If the noise is independent and identically
+distributed and the events $`s < T` and $`t < T` are null measurable for the product of copies of
+the noise law, then $`P (s + t < T) \le P (s < T) P (t < T)`. If $`T` is almost everywhere
+measurable for that product, then $`T` is almost surely finite exactly when some $`F_t` is constant
+with positive probability.
 
 ## Main definitions
 
-* `TauCeti.Probability.backwardCoalescenceTime f u`: the least `t` in `ℕ∞` at which the backward
-  composition `F_t` is constant.
-* `TauCeti.Probability.forwardCoalescenceTime f u`: the least `t` in `ℕ∞` at which the forward
-  composition `G_t` is constant.
+* {forward_lean}`TauCeti.Probability.backwardCoalescenceTime f u`: the least $`t` in {lean}`ℕ∞` at
+  which the backward composition $`F_t` is constant.
+* {forward_lean}`TauCeti.Probability.forwardCoalescenceTime f u`: the least $`t` in {lean}`ℕ∞` at
+  which the forward composition $`G_t` is constant.
 
 ## Main statements
 
-* `TauCeti.Probability.backwardCoalescenceTime_le_iff`,
-  `TauCeti.Probability.forwardCoalescenceTime_le_iff`: the coalescence time is at most `t`
-  exactly when the composition of `t` maps is constant.
-* `TauCeti.Probability.backwardCoalescenceTime_eq_natCast_iff`,
-  `TauCeti.Probability.forwardCoalescenceTime_eq_natCast_iff`: the coalescence time is `t`
-  exactly when the composition of `t` maps is constant and no earlier composition is.
-* `TauCeti.Probability.backwardMap_toNat_backwardCoalescenceTime_apply_eq`,
-  `TauCeti.Probability.forwardMap_toNat_forwardCoalescenceTime_apply_eq`: if the coalescence time
-  `T` is finite, then the composition of `T` maps is constant.
-* `TauCeti.Probability.eventually_backwardMap_eq_backwardMap_toNat_backwardCoalescenceTime`: if
-  the backward coalescence time `T` is finite, then `F_t y` is eventually `F_T x`.
-* `TauCeti.Probability.backwardCoalescenceTime_le_congr`,
-  `TauCeti.Probability.forwardCoalescenceTime_le_congr`: the event `T ≤ t` depends only on the
-  first `t` noise coordinates.
-* `TauCeti.Probability.backwardCoalescenceTime_eq_zero_iff`,
-  `TauCeti.Probability.forwardCoalescenceTime_eq_zero_iff`: the coalescence time is `0` exactly
-  when `S` has at most one element.
-* `TauCeti.Probability.measurable_backwardCoalescenceTime`,
-  `TauCeti.Probability.measurable_forwardCoalescenceTime`: on a countable state space with
+* {forward}`TauCeti.Probability.backwardCoalescenceTime_le_iff`,
+  {forward}`TauCeti.Probability.forwardCoalescenceTime_le_iff`: the coalescence time is at most $`t`
+  exactly when the composition of $`t` maps is constant.
+* {forward}`TauCeti.Probability.backwardCoalescenceTime_eq_natCast_iff`,
+  {forward}`TauCeti.Probability.forwardCoalescenceTime_eq_natCast_iff`: the coalescence time is $`t`
+  exactly when the composition of $`t` maps is constant and no earlier composition is.
+* {forward}`TauCeti.Probability.backwardMap_toNat_backwardCoalescenceTime_apply_eq`,
+  {forward}`TauCeti.Probability.forwardMap_toNat_forwardCoalescenceTime_apply_eq`: if the
+  coalescence time $`T` is finite, then the composition of $`T` maps is constant.
+* {forward}`TauCeti.Probability.eventually_backwardMap_eq_backwardMap_toNat_backwardCoalescenceTime`:
+  if the backward coalescence time $`T` is finite, then $`F_t y` is eventually $`F_T x`.
+* {forward}`TauCeti.Probability.backwardCoalescenceTime_le_congr`,
+  {forward}`TauCeti.Probability.forwardCoalescenceTime_le_congr`: the event $`T \le t` depends only
+  on the first $`t` noise coordinates.
+* {forward}`TauCeti.Probability.backwardCoalescenceTime_eq_zero_iff`,
+  {forward}`TauCeti.Probability.forwardCoalescenceTime_eq_zero_iff`: the coalescence time is $`0`
+  exactly when $`S` has at most one element.
+* {forward}`TauCeti.Probability.measurable_backwardCoalescenceTime`,
+  {forward}`TauCeti.Probability.measurable_forwardCoalescenceTime`: on a countable state space with
   measurable singletons, the coalescence times of a jointly measurable update depend measurably
   on the noise.
-* `TauCeti.Probability.measurable_backwardMap_toNat_backwardCoalescenceTime`,
-  `TauCeti.Probability.measurable_forwardMap_toNat_forwardCoalescenceTime`: if the update is
-  jointly measurable and the coalescence time depends measurably on the noise, then the value of
+* {forward}`TauCeti.Probability.measurable_backwardMap_toNat_backwardCoalescenceTime`,
+  {forward}`TauCeti.Probability.measurable_forwardMap_toNat_forwardCoalescenceTime`: if the update
+  is jointly measurable and the coalescence time depends measurably on the noise, then the value of
   the composition at the coalescence time depends measurably on the noise.
-* `TauCeti.Probability.aemeasurable_backwardMap_toNat_backwardCoalescenceTime`: if the update is
-  jointly measurable, the noise sequence is almost everywhere measurable under `P` and the
-  backward coalescence time `T` is almost surely finite, then `F_T x` is almost everywhere
-  measurable under `P`.
-* `TauCeti.Probability.tendsto_pow_apply_backwardCoalescenceTime`: for a jointly measurable
-  random mapping representation of `κ` driven by independent noise with a common law, if the
-  backward coalescence time `T` is almost surely finite, then `(κ ^ t) y A` tends to the
-  probability that `F_T x` lies in `A`.
-* `TauCeti.Probability.measure_lt_backwardCoalescenceTime_add_le`,
-  `TauCeti.Probability.measureReal_lt_backwardCoalescenceTime_add_le`: the tail of the backward
-  coalescence time is submultiplicative at levels where it is null measurable.
-* `TauCeti.Probability.measureReal_natCast_mul_lt_backwardCoalescenceTime_le_pow`: the geometric
-  tail `P (m t < T) ≤ (1 - P (T ≤ t)) ^ m`, if the event `T ≤ t` is null measurable.
-* `TauCeti.Probability.ae_backwardCoalescenceTime_lt_top_iff`: the backward compositions coalesce
-  almost surely exactly when some `F_t` is constant with positive probability.
-* `TauCeti.Probability.hasLaw_backwardMap_backwardCoalescenceTime`: the exactness theorem of
-  Propp and Wilson.
-* `TauCeti.Probability.invariant_map_backwardMap_backwardCoalescenceTime`: the law of the value
-  at the backward coalescence time is invariant.
+* {forward}`TauCeti.Probability.aemeasurable_backwardMap_toNat_backwardCoalescenceTime`: if the
+  update is jointly measurable, the noise sequence is almost everywhere measurable under $`P` and
+  the backward coalescence time $`T` is almost surely finite, then $`F_T x` is almost everywhere
+  measurable under $`P`.
+* {forward}`TauCeti.Probability.tendsto_pow_apply_backwardCoalescenceTime`: for a jointly measurable
+  random mapping representation of $`\kappa` driven by independent noise with a common law, if the
+  backward coalescence time $`T` is almost surely finite, then $`(\kappa^t) y A` tends to the
+  probability that $`F_T x` lies in $`A`.
+* {forward}`TauCeti.Probability.measure_lt_backwardCoalescenceTime_add_le`,
+  {forward}`TauCeti.Probability.measureReal_lt_backwardCoalescenceTime_add_le`: the tail of the
+  backward coalescence time is submultiplicative at levels where it is null measurable.
+* {forward}`TauCeti.Probability.measureReal_natCast_mul_lt_backwardCoalescenceTime_le_pow`: the
+  geometric tail $`P (m t < T) \le (1 - P (T \le t))^m`, if the event $`T \le t` is null measurable.
+* {forward}`TauCeti.Probability.ae_backwardCoalescenceTime_lt_top_iff`: the backward compositions
+  coalesce almost surely exactly when some $`F_t` is constant with positive probability.
+* {forward}`TauCeti.Probability.hasLaw_backwardMap_backwardCoalescenceTime`: the exactness theorem
+  of Propp and Wilson.
+* {forward}`TauCeti.Probability.invariant_map_backwardMap_backwardCoalescenceTime`: the law of the
+  value at the backward coalescence time is invariant.
 
 ## References
 
 * J. G. Propp and D. B. Wilson, Exact sampling with coupled Markov chains and applications to
-  statistical mechanics, *Random Structures and Algorithms* 9 (1996), 223-252.
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+  statistical mechanics, _Random Structures and Algorithms_ 9 (1996), 223-252.
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Chapter 25, written by J. G. Propp and
   D. B. Wilson, §25.3.
 -/
@@ -118,24 +122,24 @@ section Deterministic
 
 variable (f : S → ξ → S) (u : ℕ → ξ)
 
-/-- The **backward coalescence time**: the least `t` at which the backward composition
-`F_t = backwardMap f u t` is constant, and `⊤` if there is none. -/
+/-- The *backward coalescence time*: the least $`t` at which the backward composition
+$`F_t = \operatorname{backwardMap}(f, u, t)` is constant, and {lean}`(⊤ : ℕ∞)` if there is none. -/
 noncomputable def backwardCoalescenceTime : ℕ∞ :=
   leastENatBound fun t => ∀ x y, backwardMap f u t x = backwardMap f u t y
 
-/-- The **forward coalescence time**: the least `t` at which the forward composition
-`G_t = forwardMap f u t` is constant, and `⊤` if there is none. -/
+/-- The *forward coalescence time*: the least $`t` at which the forward composition
+$`G_t = \operatorname{forwardMap}(f, u, t)` is constant, and {lean}`(⊤ : ℕ∞)` if there is none. -/
 noncomputable def forwardCoalescenceTime : ℕ∞ :=
   leastENatBound fun t => ∀ x y, forwardMap f u t x = forwardMap f u t y
 
-/-- The backward coalescence time is the infimum in `ℕ∞` of the times at which the backward
+/-- The backward coalescence time is the infimum in {lean}`ℕ∞` of the times at which the backward
 composition is constant. -/
 theorem backwardCoalescenceTime_eq_iInf :
     backwardCoalescenceTime f u =
       ⨅ (t : ℕ) (_ : ∀ x y, backwardMap f u t x = backwardMap f u t y), (t : ℕ∞) :=
   leastENatBound_eq_iInf _
 
-/-- The forward coalescence time is the infimum in `ℕ∞` of the times at which the forward
+/-- The forward coalescence time is the infimum in {lean}`ℕ∞` of the times at which the forward
 composition is constant. -/
 theorem forwardCoalescenceTime_eq_iInf :
     forwardCoalescenceTime f u =
@@ -144,74 +148,76 @@ theorem forwardCoalescenceTime_eq_iInf :
 
 variable {f u}
 
-/-- The backward coalescence time is at most `t` exactly when the backward composition `F_t` is
-constant. -/
+/-- The backward coalescence time is at most {lean}`t` exactly when the backward composition $`F_t`
+is constant. -/
 @[simp]
 theorem backwardCoalescenceTime_le_iff {t : ℕ} :
     backwardCoalescenceTime f u ≤ t ↔ ∀ x y, backwardMap f u t x = backwardMap f u t y :=
   leastENatBound_le_iff_of_monotone (fun _ _ hts h x y =>
     (backwardMap_apply_eq_of_le h hts x y).trans (backwardMap_apply_eq_of_le h hts y y).symm) t
 
-/-- The forward coalescence time is at most `t` exactly when the forward composition `G_t` is
+/-- The forward coalescence time is at most {lean}`t` exactly when the forward composition $`G_t` is
 constant. -/
 @[simp]
 theorem forwardCoalescenceTime_le_iff {t : ℕ} :
     forwardCoalescenceTime f u ≤ t ↔ ∀ x y, forwardMap f u t x = forwardMap f u t y :=
   leastENatBound_le_iff_of_monotone (fun _ _ hts h => forwardMap_apply_eq_of_le h hts) t
 
-/-- The backward coalescence time is `t` exactly when the backward composition `F_t` is constant
-and no `F_s` with `s < t` is constant. -/
+/-- The backward coalescence time is {lean}`t` exactly when the backward composition $`F_t` is
+constant and no $`F_s` with $`s < t` is constant. -/
 theorem backwardCoalescenceTime_eq_natCast_iff {t : ℕ} :
     backwardCoalescenceTime f u = t ↔ (∀ x y, backwardMap f u t x = backwardMap f u t y) ∧
       ∀ s < t, ¬∀ x y, backwardMap f u s x = backwardMap f u s y :=
   leastENatBound_eq_natCast_iff
 
-/-- The forward coalescence time is `t` exactly when the forward composition `G_t` is constant
-and no `G_s` with `s < t` is constant. -/
+/-- The forward coalescence time is {lean}`t` exactly when the forward composition $`G_t` is
+constant and no $`G_s` with $`s < t` is constant. -/
 theorem forwardCoalescenceTime_eq_natCast_iff {t : ℕ} :
     forwardCoalescenceTime f u = t ↔ (∀ x y, forwardMap f u t x = forwardMap f u t y) ∧
       ∀ s < t, ¬∀ x y, forwardMap f u s x = forwardMap f u s y :=
   leastENatBound_eq_natCast_iff
 
-/-- The event that the backward coalescence time is at most `t` depends only on the first `t`
-noise coordinates. -/
+/-- The event that the backward coalescence time is at most {lean}`t` depends only on the first
+{lean}`t` noise coordinates. -/
 theorem backwardCoalescenceTime_le_congr {v : ℕ → ξ} {t : ℕ} (h : ∀ k < t, u k = v k) :
     backwardCoalescenceTime f u ≤ t ↔ backwardCoalescenceTime f v ≤ t := by
   rw [backwardCoalescenceTime_le_iff, backwardCoalescenceTime_le_iff, backwardMap_congr h]
 
-/-- The event that the forward coalescence time is at most `t` depends only on the first `t`
-noise coordinates. -/
+/-- The event that the forward coalescence time is at most {lean}`t` depends only on the first
+{lean}`t` noise coordinates. -/
 theorem forwardCoalescenceTime_le_congr {v : ℕ → ξ} {t : ℕ} (h : ∀ k < t, u k = v k) :
     forwardCoalescenceTime f u ≤ t ↔ forwardCoalescenceTime f v ≤ t := by
   rw [forwardCoalescenceTime_le_iff, forwardCoalescenceTime_le_iff, forwardMap_congr h]
 
-/-- The backward coalescence time is `⊤` exactly when no backward composition is constant. -/
+/-- The backward coalescence time is {lean}`(⊤ : ℕ∞)` exactly when no backward composition is
+constant. -/
 @[simp]
 theorem backwardCoalescenceTime_eq_top_iff :
     backwardCoalescenceTime f u = ⊤ ↔
       ∀ t : ℕ, ¬∀ x y, backwardMap f u t x = backwardMap f u t y :=
   leastENatBound_eq_top_iff
 
-/-- The forward coalescence time is `⊤` exactly when no forward composition is constant. -/
+/-- The forward coalescence time is {lean}`(⊤ : ℕ∞)` exactly when no forward composition is
+constant. -/
 @[simp]
 theorem forwardCoalescenceTime_eq_top_iff :
     forwardCoalescenceTime f u = ⊤ ↔ ∀ t : ℕ, ¬∀ x y, forwardMap f u t x = forwardMap f u t y :=
   leastENatBound_eq_top_iff
 
-/-- The backward coalescence time is `0` exactly when `S` has at most one element, since `F_0`
-is the identity. -/
+/-- The backward coalescence time is $`0` exactly when {lean}`S` has at most one element, since
+$`F_0` is the identity. -/
 @[simp]
 theorem backwardCoalescenceTime_eq_zero_iff : backwardCoalescenceTime f u = 0 ↔ Subsingleton S :=
   leastENatBound_eq_zero_iff.trans (by simp [subsingleton_iff])
 
-/-- The forward coalescence time is `0` exactly when `S` has at most one element, since `G_0`
-is the identity. -/
+/-- The forward coalescence time is $`0` exactly when {lean}`S` has at most one element, since
+$`G_0` is the identity. -/
 @[simp]
 theorem forwardCoalescenceTime_eq_zero_iff : forwardCoalescenceTime f u = 0 ↔ Subsingleton S :=
   leastENatBound_eq_zero_iff.trans (by simp [subsingleton_iff])
 
-/-- If the backward coalescence time `T` is at most `t`, then the value of `F_T` at any state is
-the value of `F_t` at any state. In particular `F_T x` does not depend on `x`. -/
+/-- If the backward coalescence time $`T` is at most {lean}`t`, then the value of $`F_T` at any
+state is the value of $`F_t` at any state. In particular $`F_T x` does not depend on {lean}`x`. -/
 theorem backwardMap_toNat_backwardCoalescenceTime_eq_of_le {t : ℕ}
     (h : backwardCoalescenceTime f u ≤ t) (x y : S) :
     backwardMap f u (backwardCoalescenceTime f u).toNat x = backwardMap f u t y := by
@@ -219,7 +225,7 @@ theorem backwardMap_toNat_backwardCoalescenceTime_eq_of_le {t : ℕ}
   have hT := backwardCoalescenceTime_le_iff.1 (ENat.natCast_toNat hne).ge
   exact (backwardMap_apply_eq_of_le hT (ENat.toNat_le_of_le_natCast h) y x).symm
 
-/-- If the backward coalescence time `T` is finite, then the backward composition `F_T` is
+/-- If the backward coalescence time $`T` is finite, then the backward composition $`F_T` is
 constant. -/
 theorem backwardMap_toNat_backwardCoalescenceTime_apply_eq (h : backwardCoalescenceTime f u ≠ ⊤)
     (x y : S) :
@@ -227,7 +233,7 @@ theorem backwardMap_toNat_backwardCoalescenceTime_apply_eq (h : backwardCoalesce
       backwardMap f u (backwardCoalescenceTime f u).toNat y :=
   backwardCoalescenceTime_le_iff.1 (ENat.natCast_toNat h).ge x y
 
-/-- If the forward coalescence time `T` is finite, then the forward composition `G_T` is
+/-- If the forward coalescence time $`T` is finite, then the forward composition $`G_T` is
 constant. -/
 theorem forwardMap_toNat_forwardCoalescenceTime_apply_eq (h : forwardCoalescenceTime f u ≠ ⊤)
     (x y : S) :
@@ -235,10 +241,10 @@ theorem forwardMap_toNat_forwardCoalescenceTime_apply_eq (h : forwardCoalescence
       forwardMap f u (forwardCoalescenceTime f u).toNat y :=
   forwardCoalescenceTime_le_iff.1 (ENat.natCast_toNat h).ge x y
 
-/-- If the backward coalescence time `T'` of the noise shifted by one place is finite, then the
-value `F_T x` at the backward coalescence time `T` of `u` is `f (F'_{T'} x) (u 0)`, where `F'` is
-the backward composition of the shifted noise: `F_{T' + 1} = f (·) (u 0) ∘ F'_{T'}` is constant,
-so `T ≤ T' + 1`. -/
+/-- If the backward coalescence time $`T'` of the noise shifted by one place is finite, then the
+value $`F_T x` at the backward coalescence time $`T` of {lean}`u` is $`f (F'_{T'} x) (u 0)`, where
+$`F'` is the backward composition of the shifted noise:
+$`F_{T' + 1} = f (\cdot) (u 0) \circ F'_{T'}` is constant, so $`T \le T' + 1`. -/
 theorem backwardMap_toNat_backwardCoalescenceTime_eq_apply_shift
     (h : backwardCoalescenceTime f (fun i => u (i + 1)) ≠ ⊤) (x : S) :
     backwardMap f u (backwardCoalescenceTime f u).toNat x =
@@ -252,18 +258,18 @@ theorem backwardMap_toNat_backwardCoalescenceTime_eq_apply_shift
     backwardMap_toNat_backwardCoalescenceTime_eq_of_le (backwardCoalescenceTime_le_iff.2 hc1) x x,
     backwardMap_succ']
 
-/-- If the backward coalescence time exceeds `s + t`, then the backward coalescence time of the
-noise shifted by `s` places exceeds `t`: since `F_{s + t} = F_s ∘ F'_t`, where `F'` is the
-backward composition of the shifted noise, the composition `F_{s + t}` is constant as soon as
-`F'_t` is. -/
+/-- If the backward coalescence time exceeds $`s + t`, then the backward coalescence time of the
+noise shifted by {lean}`s` places exceeds {lean}`t`: since $`F_{s + t} = F_s \circ F'_t`, where
+$`F'` is the backward composition of the shifted noise, the composition $`F_{s + t}` is constant as
+soon as $`F'_t` is. -/
 theorem lt_backwardCoalescenceTime_shift_of_add_lt {s t : ℕ}
     (h : ((s + t : ℕ) : ℕ∞) < backwardCoalescenceTime f u) :
     (t : ℕ∞) < backwardCoalescenceTime f (fun k => u (s + k)) := by
   simp only [← not_le, backwardCoalescenceTime_le_iff] at h ⊢
   exact fun ht => h fun x y => by rw [backwardMap_add, comp_apply, comp_apply, ht x y]
 
-/-- If the backward coalescence time `T` is finite, then for every state `y` the value `F_t y` is
-eventually the value `F_T x`. -/
+/-- If the backward coalescence time $`T` is finite, then for every state {lean}`y` the value
+$`F_t y` is eventually the value $`F_T x`. -/
 theorem eventually_backwardMap_eq_backwardMap_toNat_backwardCoalescenceTime
     (h : backwardCoalescenceTime f u ≠ ⊤) (x y : S) :
     ∀ᶠ t in Filter.atTop,
@@ -296,7 +302,7 @@ theorem measurable_forwardCoalescenceTime [Countable S] [MeasurableSingletonClas
   measurable_leastENatBound fun t => measurableSet_forall_apply_eq (measurable_forwardMap hf t)
 
 /-- If the update is jointly measurable and the backward coalescence time depends measurably on
-the noise, then the value `F_T x` of the backward composition at the backward coalescence time
+the noise, then the value $`F_T x` of the backward composition at the backward coalescence time
 depends measurably on the noise. -/
 @[fun_prop]
 theorem measurable_backwardMap_toNat_backwardCoalescenceTime (hf : Measurable (uncurry f))
@@ -307,7 +313,7 @@ theorem measurable_backwardMap_toNat_backwardCoalescenceTime (hf : Measurable (u
     ((Measurable.of_discrete (f := ENat.toNat)).comp hTm)
 
 /-- If the update is jointly measurable and the forward coalescence time depends measurably on
-the noise, then the value `G_T x` of the forward composition at the forward coalescence time
+the noise, then the value $`G_T x` of the forward composition at the forward coalescence time
 depends measurably on the noise. -/
 @[fun_prop]
 theorem measurable_forwardMap_toNat_forwardCoalescenceTime (hf : Measurable (uncurry f))
@@ -319,7 +325,7 @@ theorem measurable_forwardMap_toNat_forwardCoalescenceTime (hf : Measurable (unc
 
 omit [MeasurableSpace S] in
 /-- If the backward coalescence time is almost everywhere measurable, then the event that it
-exceeds `n` is null measurable. -/
+exceeds {lean}`n` is null measurable. -/
 private theorem nullMeasurableSet_lt_backwardCoalescenceTime {μ : Measure (ℕ → ξ)}
     (hTm : AEMeasurable (backwardCoalescenceTime f) μ) (n : ℕ) :
     NullMeasurableSet {u | (n : ℕ∞) < backwardCoalescenceTime f u} μ :=
@@ -337,8 +343,8 @@ variable [MeasurableSpace S] [MeasurableSpace ξ] [MeasurableSpace Ω] {f : S �
 open Filter Topology
 
 /-- If the update is jointly measurable, the noise sequence is almost everywhere measurable under
-`P` and the backward coalescence time `T` is almost surely finite, then the value `F_T x` of the
-backward composition at time `T` is almost everywhere measurable under `P`. -/
+{lean}`P` and the backward coalescence time $`T` is almost surely finite, then the value $`F_T x` of
+the backward composition at time $`T` is almost everywhere measurable under {lean}`P`. -/
 theorem aemeasurable_backwardMap_toNat_backwardCoalescenceTime (hf : Measurable (uncurry f))
     (hU : AEMeasurable (fun ω i => U i ω) P)
     (hT : ∀ᵐ ω ∂P, backwardCoalescenceTime f (fun i => U i ω) < ⊤) (x : S) :
@@ -349,10 +355,10 @@ theorem aemeasurable_backwardMap_toNat_backwardCoalescenceTime (hf : Measurable 
     (hT.mono fun _ hω =>
       eventually_backwardMap_eq_backwardMap_toNat_backwardCoalescenceTime hω.ne x x)
 
-/-- Let `f` be a jointly measurable random mapping representation of `κ`, driven by independent
-noise with a common law. If the backward coalescence time `T` is almost surely finite, then for
-every state `y` and every measurable set `A`, the probability `(κ ^ t) y A` that `F_t y` lies in
-`A` tends to the probability that `F_T x` lies in `A`. -/
+/-- Let {lean}`f` be a jointly measurable random mapping representation of {lean}`κ`, driven by
+independent noise with a common law. If the backward coalescence time $`T` is almost surely finite,
+then for every state {lean}`y` and every measurable set {lean}`A`, the probability $`(\kappa^t) y A`
+that $`F_t y` lies in {lean}`A` tends to the probability that $`F_T x` lies in {lean}`A`. -/
 theorem tendsto_pow_apply_backwardCoalescenceTime (hf : Measurable (uncurry f))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P) {κ : Kernel S S}
     (hrep : ∀ x, ρ.map (f x) = κ x)
@@ -372,10 +378,11 @@ theorem tendsto_pow_apply_backwardCoalescenceTime (hf : Measurable (uncurry f))
     fun t => ?_
   rw [← map_backwardMap_apply hf hindep hlaw hrep t y, Measure.map_apply_of_aemeasurable (hFt t) hA]
 
-/-- **The exactness theorem of Propp and Wilson.** Let `f` be a jointly measurable random
-mapping representation of `κ`, driven by independent noise with a common law. If the backward
-coalescence time `T` is almost surely finite, then for every invariant probability measure `π` of
-`κ` and every state `x`, the value `F_T x` of the backward composition at time `T` has law `π`. -/
+/-- *The exactness theorem of Propp and Wilson.* Let {lean}`f` be a jointly measurable random
+mapping representation of {lean}`κ`, driven by independent noise with a common law. If the backward
+coalescence time $`T` is almost surely finite, then for every invariant probability measure
+{lean}`π` of {lean}`κ` and every state {lean}`x`, the value $`F_T x` of the backward composition at
+time $`T` has law {lean}`π`. -/
 theorem hasLaw_backwardMap_backwardCoalescenceTime (hf : Measurable (uncurry f))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P)
     {κ : Kernel S S} (hrep : ∀ x, ρ.map (f x) = κ x) {π : Measure S} [IsProbabilityMeasure π]
@@ -411,7 +418,7 @@ variable [MeasurableSpace ξ] [MeasurableSpace Ω] {f : S → ξ → S}
   {U : ℕ → Ω → ξ} {P : Measure Ω} {ρ : Measure ξ}
 
 omit [MeasurableSpace ξ] in
-/-- The event `n < T` depends only on the first `n` noise coordinates. -/
+/-- The event $`n < T` depends only on the first {lean}`n` noise coordinates. -/
 private theorem lt_backwardCoalescenceTime_congr {n : ℕ} (u v : ℕ → ξ)
     (h : ∀ k < n, u k = v k) :
     u ∈ {u | (n : ℕ∞) < backwardCoalescenceTime f u} ↔
@@ -419,9 +426,9 @@ private theorem lt_backwardCoalescenceTime_congr {n : ℕ} (u v : ℕ → ξ)
   simp only [Set.mem_ofPred_eq, ← not_le]
   exact not_congr (backwardCoalescenceTime_le_congr h)
 
-/-- **The tail of the backward coalescence time is submultiplicative**:
-`P (s + t < T) ≤ P (s < T) * P (t < T)`, for independent noise with a common law, if the events
-`s < T` and `t < T` are null measurable for the product of copies of the noise law. -/
+/-- *The tail of the backward coalescence time is submultiplicative*:
+$`P(s + t < T) \le P(s < T) \cdot P(t < T)`, for independent noise with a common law, if the events
+$`s < T` and $`t < T` are null measurable for the product of copies of the noise law. -/
 theorem measure_lt_backwardCoalescenceTime_add_le (hindep : iIndepFun U P)
     (hlaw : ∀ i, HasLaw (U i) ρ P) (s t : ℕ)
     (hs : NullMeasurableSet {u | (s : ℕ∞) < backwardCoalescenceTime f u}
@@ -448,9 +455,9 @@ theorem measure_lt_backwardCoalescenceTime_add_le (hindep : iIndepFun U P)
         ← hindep.measure_preimage_eq_infinitePi hlaw ht, Set.preimage_ofPred_eq,
         Set.preimage_ofPred_eq]
 
-/-- **The tail of the backward coalescence time is submultiplicative**, in real form:
-`P (s + t < T) ≤ P (s < T) * P (t < T)`, for independent noise with a common law, if the events
-`s < T` and `t < T` are null measurable for the product of copies of the noise law. -/
+/-- *The tail of the backward coalescence time is submultiplicative*, in real form:
+$`P(s + t < T) \le P(s < T) \cdot P(t < T)`, for independent noise with a common law, if the events
+$`s < T` and $`t < T` are null measurable for the product of copies of the noise law. -/
 theorem measureReal_lt_backwardCoalescenceTime_add_le (hindep : iIndepFun U P)
     (hlaw : ∀ i, HasLaw (U i) ρ P) (s t : ℕ)
     (hs : NullMeasurableSet {u | (s : ℕ∞) < backwardCoalescenceTime f u}
@@ -465,7 +472,7 @@ theorem measureReal_lt_backwardCoalescenceTime_add_le (hindep : iIndepFun U P)
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top (measure_ne_top _ _) (measure_ne_top _ _))
     (measure_lt_backwardCoalescenceTime_add_le hindep hlaw s t hs ht)
 
-/-- The event that the backward coalescence time is at most `t` is null measurable. -/
+/-- The event that the backward coalescence time is at most {lean}`t` is null measurable. -/
 private theorem nullMeasurableSet_backwardCoalescenceTime_le
     (hTm : AEMeasurable (backwardCoalescenceTime f) (Measure.infinitePi fun _ : ℕ => ρ))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P) (t : ℕ) :
@@ -479,10 +486,10 @@ private theorem nullMeasurableSet_backwardCoalescenceTime_le
   exact (hT.comp_aemeasurable hU).nullMeasurable
     (MeasurableSet.of_discrete : MeasurableSet (Set.Iic (t : ℕ∞)))
 
-/-- **Geometric tail of the backward coalescence time**:
-`P (m t < T) ≤ (1 - P (T ≤ t)) ^ m`, for independent noise with a common law, if the event
-`T ≤ t` is null measurable for the product of copies of the noise law. The event `m t < T` lies
-in the event that none of the `m` consecutive blocks of `t` noise coordinates coalesces. -/
+/-- *Geometric tail of the backward coalescence time*: $`P (m t < T) \le (1 - P (T \le t))^m`, for
+independent noise with a common law, if the event $`T \le t` is null measurable for the product of
+copies of the noise law. The event $`m t < T` lies in the event that none of the {lean}`m`
+consecutive blocks of {lean}`t` noise coordinates coalesces. -/
 theorem measureReal_natCast_mul_lt_backwardCoalescenceTime_le_pow (hindep : iIndepFun U P)
     (hlaw : ∀ i, HasLaw (U i) ρ P) (m t : ℕ)
     (ht : NullMeasurableSet {u | backwardCoalescenceTime f u ≤ t}
@@ -530,7 +537,7 @@ theorem measureReal_natCast_mul_lt_backwardCoalescenceTime_le_pow (hindep : iInd
       rw [hcompl, measureReal_def (Measure.infinitePi fun _ : ℕ => ρ),
         ← hindep.measure_preimage_eq_infinitePi hlaw ht, Set.preimage_ofPred_eq, measureReal_def P]
 
-/-- **Almost sure coalescence.** For an update whose backward coalescence time is almost
+/-- *Almost sure coalescence.* For an update whose backward coalescence time is almost
 everywhere measurable for the product of copies of the noise law, driven by independent noise with
 a common law, the backward compositions coalesce almost surely if and only if some composition of
 finitely many maps is constant with positive probability. -/
@@ -558,10 +565,10 @@ variable [MeasurableSpace S] [MeasurableSpace ξ] [MeasurableSpace Ω] {f : S �
 
 open Filter Topology
 
-/-- **Invariance of the law of the value at the coalescence time.** Let `f` be a jointly
-measurable random mapping representation of `κ`, driven by independent noise with a common law. If
-the backward coalescence time `T` is almost surely finite, then for every state `x` the law of
-`F_T x` is invariant for `κ`. -/
+/-- *Invariance of the law of the value at the coalescence time.* Let {lean}`f` be a jointly
+measurable random mapping representation of {lean}`κ`, driven by independent noise with a common
+law. If the backward coalescence time $`T` is almost surely finite, then for every state {lean}`x`
+the law of $`F_T x` is invariant for {lean}`κ`. -/
 theorem invariant_map_backwardMap_backwardCoalescenceTime (hf : Measurable (uncurry f))
     (hindep : iIndepFun U P) (hlaw : ∀ i, HasLaw (U i) ρ P) {κ : Kernel S S}
     (hrep : ∀ x, ρ.map (f x) = κ x)

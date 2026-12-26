@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.ContinuousStopping
 public import TauCeti.Probability.Process.LocalProperty
 
+set_option doc.verso true
+
 /-!
 # Stopping and iterated localization of right-continuous local martingales
 
@@ -24,12 +26,13 @@ hypothesis is required.
 These facts allow compatible stopped integral constructions to retain native locality.
 
 The proofs use the raw-filtration optional sampling theorem in
-`TauCeti.Probability.Martingale.ContinuousStopping` and Mathlib's `ProbabilityTheory.IsStable`
-and `ProbabilityTheory.Locally`, including their initial-time indicator convention.
+{module}`TauCeti.Probability.Martingale.ContinuousStopping` and Mathlib's
+{name}`ProbabilityTheory.IsStable` and {name}`ProbabilityTheory.Locally`, including their
+initial-time indicator convention.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §5.
 -/
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Kernel.Condexp
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere properties of conditional expectation kernels
@@ -16,12 +19,12 @@ An ambient almost-sure property holds under almost every conditional law.
 A measurable observable of the conditioning σ-algebra is almost surely
 constant under the conditional law, with its value at the conditioning point; in
 particular an event of the conditioning σ-algebra has conditional probability
-`1_A(x)`. Averaging the conditional laws reconstructs the measure and its integrals,
+$`1_A(x)`. Averaging the conditional laws reconstructs the measure and its integrals,
 and the conditional expectations of measurable indicators determine the kernel
 almost everywhere. When the conditioning σ-algebra is trivial for a probability
 measure, almost every conditional law is the measure itself.
 
-`Measurable.ae_of_ae_condExpKernel` transfers an almost sure property from the
+{forward}`Measurable.ae_of_ae_condExpKernel` transfers an almost sure property from the
 conditional laws to the original measure. The parameter can depend on the
 conditioning point.
 -/
@@ -60,8 +63,8 @@ theorem ae_ae_condExpKernel {p : X → Prop} (hm : m ≤ mX) (hp : ∀ᵐ x ∂�
   rw [condExpKernel_comp_trim hm]
   exact hp
 
-/-- An event of the conditioning σ-algebra has conditional probability `1_A(x)` at almost
-every `x`. -/
+/-- An event of the conditioning σ-algebra has conditional probability $`1_A(x)` at almost
+every $`x`. -/
 theorem ae_condExpKernel_apply_eq_indicator (hm : m ≤ mX) {A : Set X}
     (hA : MeasurableSet[m] A) :
     ∀ᵐ x ∂μ, condExpKernel μ m x A = A.indicator 1 x := by
@@ -79,9 +82,9 @@ theorem measure_eq_lintegral_condExpKernel (hm : m ≤ mX) {s : Set X} (hs : Mea
     lintegral_trim hm (Kernel.measurable_coe _ hs)] at h
   exact h.symm
 
-/-- Suppose `f` is measurable for the sub-σ-algebra `m` and its target has measurable
-equality. Assume that the event `{x | p x (f x)}` is measurable. If `p y (f x)` holds
-for almost every `y` under almost every conditional law at `x`, then `p x (f x)` holds
+/-- Suppose {lean}`f` is measurable for the sub-σ-algebra {lean}`m` and its target has measurable
+equality. Assume that the event {lean}`{x | p x (f x)}` is measurable. If $`p(y, f(x))` holds
+for almost every $`y` under almost every conditional law at $`x`, then $`p(x, f(x))` holds
 almost everywhere under the original measure. -/
 theorem _root_.Measurable.ae_of_ae_condExpKernel
     {Y : Type*} [MeasurableSpace Y] [MeasurableEq Y] {f : X → Y} {p : X → Y → Prop}

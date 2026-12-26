@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Probability.Moments.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-exponential random variables
 
-A real random variable is sub-exponential with parameter `K` when its centered exponential
-moments exist and are bounded by `exp (K ^ 2 * t ^ 2)` for `|t| ≤ 1 / K`. Independent centered
+A real random variable is sub-exponential with parameter $`K` when its centered exponential
+moments exist and are bounded by $`\exp (K^2 \cdot t^2)` for $`|t| \le 1 / K`. Independent centered
 variables with a common parameter satisfy a two-sided Bernstein tail bound.
 
-We also provide centered sub-exponential MGF bounds from an exponential moment `∫ exp (Y / B) ≤ 2`
-(`TauCeti.mgf_sub_integral_le_of_nonneg_exp_le_two`) and one- and two-sided sub-exponential Chernoff
-tail bounds (`TauCeti.measureReal_gt_le_exp_min_of_mgf_le`,
-`TauCeti.measureReal_abs_gt_le_two_mul_exp_min_of_mgf_le`) optimizing a quadratic log-MGF bound on a
-restricted interval.
+We also provide centered sub-exponential MGF bounds from an exponential moment
+$`\int \exp(Y / B) \le 2` ({forward}`TauCeti.mgf_sub_integral_le_of_nonneg_exp_le_two`) and one- and
+two-sided sub-exponential Chernoff tail bounds
+({forward}`TauCeti.measureReal_gt_le_exp_min_of_mgf_le`,
+{forward}`TauCeti.measureReal_abs_gt_le_two_mul_exp_min_of_mgf_le`) optimizing a quadratic log-MGF
+bound on a restricted interval.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press (2018), §2.7.
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press (2018), §2.7.
 -/
 
 public section
@@ -36,7 +40,8 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- **Sub-exponential MGF bound for a centered nonnegative variable** with `∫ exp (Y / B) ≤ 2`. -/
+/-- *Sub-exponential MGF bound for a centered nonnegative variable* with $`\int \exp(Y / B) \le 2`.
+-/
 theorem mgf_sub_integral_le_of_nonneg_exp_le_two [IsProbabilityMeasure μ] {Y : Ω → ℝ}
     (hY_meas : AEMeasurable Y μ) (hY_nonneg : 0 ≤ᵐ[μ] Y) {B : ℝ} (hB : 0 < B)
     (hY_int_exp : Integrable (fun ω ↦ exp (Y ω / B)) μ) (hY_exp : ∫ ω, exp (Y ω / B) ∂μ ≤ 2)
@@ -77,7 +82,7 @@ theorem mgf_sub_integral_le_of_nonneg_exp_le_two [IsProbabilityMeasure μ] {Y : 
     nlinarith [sq_nonneg (B * θ)]
   exact hlin.trans (by linarith [add_one_le_exp (24 * B ^ 2 * θ ^ 2)])
 
-/-- **One-sided sub-exponential Chernoff bound.** -/
+/-- *One-sided sub-exponential Chernoff bound.* -/
 theorem measureReal_gt_le_exp_min_of_mgf_le {P : Measure Ω} [IsProbabilityMeasure P]
     {Y : Ω → ℝ} {C₁ C₂ F op : ℝ} (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) (hF : 0 ≤ F) (hop : 0 ≤ op)
     (hmgf : ∀ θ : ℝ, C₂ * op * |θ| ≤ 1 →
@@ -120,7 +125,7 @@ theorem measureReal_gt_le_exp_min_of_mgf_le {P : Measure Ω} [IsProbabilityMeasu
     ((mul_le_mul_of_nonneg_left hle (exp_pos _).le).trans
       ((exp_add _ _).symm.trans_le (exp_le_exp.2 (by linarith))))
 
-/-- **Two-sided sub-exponential Chernoff bound.** -/
+/-- *Two-sided sub-exponential Chernoff bound.* -/
 theorem measureReal_abs_gt_le_two_mul_exp_min_of_mgf_le {P : Measure Ω} [IsProbabilityMeasure P]
     {Y : Ω → ℝ} {C₁ C₂ F op : ℝ} (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) (hF : 0 ≤ F) (hop : 0 ≤ op)
     (hmgf : ∀ θ : ℝ, C₂ * op * |θ| ≤ 1 →
@@ -145,9 +150,9 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- A real random variable is sub-exponential with parameter `K` if `K > 0`, it is integrable,
-and its centered exponential moments are integrable and bounded by
-`exp (K ^ 2 * t ^ 2)` for every `|t| ≤ 1 / K`. -/
+/-- A real random variable is sub-exponential with parameter {lean}`K` if $`K > 0`, it is
+integrable, and its centered exponential moments are integrable and bounded by
+$`\exp (K^2 \cdot t^2)` for every $`|t| \le 1 / K`. -/
 structure HasSubexponentialMGF (X : Ω → ℝ) (K : ℝ) (μ : Measure Ω)
     [IsProbabilityMeasure μ] : Prop where
   parameter_pos : 0 < K
@@ -252,8 +257,8 @@ theorem mgf_sum_le_exp_of_hasSubexponentialMGF (h_indep : iIndepFun X μ) {s : F
       congr 1
       ring
 
-/-- **One-sided sub-exponential Bernstein inequality.** For independent centered variables with
-common parameter `K`, this bounds the upper tail of a finite sum. -/
+/-- *One-sided sub-exponential Bernstein inequality.* For independent centered variables with
+common parameter {lean}`K`, this bounds the upper tail of a finite sum. -/
 theorem measureReal_sum_ge_le_of_hasSubexponentialMGF (h_indep : iIndepFun X μ)
    {s : Finset ι} {K t : ℝ} (hK : 0 < K)
    (hX : ∀ i ∈ s, HasSubexponentialMGF (X i) K μ)
@@ -307,13 +312,13 @@ theorem measureReal_sum_ge_le_of_hasSubexponentialMGF (h_indep : iIndepFun X μ)
    _ ≤ exp (-t ^ 2 / (4 * D)) := (exp_le_exp).2 hexponent
    _ = exp (-t ^ 2 / (4 * ((s.card : ℝ) * K ^ 2 + K * t))) := by rfl
 
-/-- **Sub-exponential Bernstein inequality.** If the `Xᵢ`, `i ∈ s`, are independent, centered
-and sub-exponential with common parameter `K`, then for `t > 0`
+/-- *Sub-exponential Bernstein inequality.* If the $`X_i`, $`i \in s`, are independent, centered
+and sub-exponential with common parameter {lean}`K`, then for $`t > 0`
 
-`P(|∑ i ∈ s, Xᵢ| ≥ t) ≤ 2 * exp (-t^2 / (4 * (|s| * K^2 + K * t)))`.
+$`P(|\sum_{i \in s} X_i| \ge t) \le 2 \exp(-t^2 / (4 (|s| K^2 + K t)))`.
 
-The constants follow directly from the centered MGF bound `E exp (λ Xᵢ) ≤ exp (K ^ 2 * λ ^ 2)`
-for `|λ| ≤ 1 / K`. -/
+The constants follow directly from the centered MGF bound
+$`E \exp(\lambda X_i) \le \exp(K^2 \lambda^2)` for $`|\lambda| \le 1 / K`. -/
 theorem measureReal_abs_sum_ge_le_of_hasSubexponentialMGF (h_indep : iIndepFun X μ)
     {s : Finset ι} {K t : ℝ} (hK : 0 < K)
     (hX : ∀ i ∈ s, HasSubexponentialMGF (X i) K μ)

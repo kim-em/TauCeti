@@ -13,51 +13,55 @@ import TauCeti.Analysis.SpecialFunctions.Log.LogLog
 import TauCeti.Analysis.SpecificLimits.FloorPow
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper half of the Hartman–Wintner law of the iterated logarithm
 
-Let `X 0, X 1, …` be independent real random variables with mean `0`, let
-`S n = ∑ k < n, X k` and `a n = √(2 * n * log (log n))`. This file proves the upper half of the
-law of the iterated logarithm in two steps.
+Let $`X 0, X 1, \ldots` be independent real random variables with mean $`0`, let
+$`S(n) = \sum_{k < n} X(k)` and $`a(n) = \sqrt{2 \cdot n \cdot \log(\log(n))}`. This file proves the
+upper half of the law of the iterated logarithm in two steps.
 
-*Bounded summands.* Suppose that `E[X k ^ 2] ≤ v` for every `k` and that, for large `n`, every
-summand `X k` with `k < n` is at most `η * √(n / log (log n))`. If `c > 0` satisfies
-`v + √2 / 3 * η * c < c ^ 2`, then almost surely `S n ≤ c * a n` for all large `n`. The proof
-follows Kolmogorov's: along the geometric blocks `n j = ⌊θ ^ j⌋₊` with `θ > 1` close to `1`, the
-maximal Bernstein inequality bounds the probability that some `S k` with `k ≤ n (j + 1)` reaches
-`c * a (n j)` by `(j * α) ^ (-ρ)` for some `α > 0` and `ρ > 1`, and the first Borel–Cantelli
-lemma shows that almost surely this happens for only finitely many `j`. Since `a` is monotone,
-every `n` with `n j < n ≤ n (j + 1)` then has `S n ≤ c * a n`. As `η → 0` the admissible `c`
-approach `√v`; summands bounded by `o(√(n / log (log n)))` satisfy the hypothesis for every
-`η > 0`, so for them every `c > √v` is admissible.
+_Bounded summands._ Suppose that $`E[X k^2] \le v` for every $`k` and that, for large $`n`, every
+summand $`X(k)` with $`k < n` is at most $`\eta \cdot \sqrt{n / \log(\log(n))}`. If $`c > 0`
+satisfies $`v + \sqrt{2} / 3 \cdot \eta \cdot c < c^2`, then almost surely $`S(n) \le c \cdot a(n)`
+for all large $`n`. The proof follows Kolmogorov's: along the geometric blocks
+$`n j = \lfloor\theta^j\rfloor_+` with $`\theta > 1` close to $`1`, the maximal Bernstein inequality
+bounds the probability that some $`S(k)` with $`k \le n (j + 1)` reaches $`c \cdot a(n(j))` by
+$`(j \cdot \alpha)^{-\rho}` for some $`\alpha > 0` and $`\rho > 1`, and the first Borel–Cantelli
+lemma shows that almost surely this happens for only finitely many $`j`. Since $`a` is monotone,
+every $`n` with $`n j < n \le n (j + 1)` then has $`S(n) \le c \cdot a(n)`. As $`\eta \to 0` the
+admissible $`c` approach $`\sqrt{v}`; summands bounded by $`o(\sqrt{n / \log(\log(n))})` satisfy the
+hypothesis for every $`\eta > 0`, so for them every $`c > \sqrt{v}` is admissible.
 
-*Identically distributed summands.* If the `X k` are moreover identically distributed with
-`E[X 0 ^ 2] = σ ^ 2 < ∞`, no bound on the summands is needed: truncating `X k` at
-`η * √(k / log (log k))` and recentring (`TauCeti.Probability.centeredTruncation`) gives
-bounded parts to which the first step applies with `v = σ ^ 2`, while the partial sums of the
-remainders are almost surely `o(a n)`
-(`TauCeti.Probability.ae_tendsto_sum_sub_integral_sub_centeredTruncation_div_sqrt_mul_log_log`).
-Letting `η → 0` shows that almost surely the upper limit of `S n / a n` is at most `σ`, and,
-applied to `-X`, that the lower limit is at least `-σ`. Upper and lower limits are taken in
-`EReal`, where an unbounded sequence has upper limit `⊤`.
+_Identically distributed summands._ If the $`X(k)` are moreover identically distributed with
+$`E[X 0^2] = \sigma^2 < \infty`, no bound on the summands is needed: truncating $`X(k)` at
+$`\eta \cdot \sqrt{k / \log(\log(k))}` and recentring
+({name}`TauCeti.Probability.centeredTruncation`) gives bounded parts to which the first step applies
+with $`v = \sigma^2`, while the partial sums of the remainders are almost surely $`o(a(n))`
+({name}`TauCeti.Probability.ae_tendsto_sum_sub_integral_sub_centeredTruncation_div_sqrt_mul_log_log`).
+Letting $`\eta \to 0` shows that almost surely the upper limit of $`S(n) / a(n)` is at most
+$`\sigma`, and, applied to $`-X`, that the lower limit is at least $`-\sigma`. Upper and lower
+limits are taken in {name}`EReal`, where an unbounded sequence has upper limit {lean}`(⊤ : EReal)`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.ae_eventually_sum_le_mul_sqrt_two_mul_log_log`: the bound for
-  bounded summands;
-* `TauCeti.Probability.ae_limsup_sum_div_sqrt_two_mul_log_log_le_of_identDistrib`: almost surely
-  `limsup S n / a n ≤ σ` for independent identically distributed summands;
-* `TauCeti.Probability.ae_neg_le_liminf_sum_div_sqrt_two_mul_log_log_of_identDistrib`: almost
-  surely `-σ ≤ liminf S n / a n`.
+* {forward}`ProbabilityTheory.iIndepFun.ae_eventually_sum_le_mul_sqrt_two_mul_log_log`: the bound
+  for bounded summands;
+* {forward}`TauCeti.Probability.ae_limsup_sum_div_sqrt_two_mul_log_log_le_of_identDistrib`: almost
+  surely $`\limsup S n / a n \le \sigma` for independent identically distributed summands;
+* {forward}`TauCeti.Probability.ae_neg_le_liminf_sum_div_sqrt_two_mul_log_log_of_identDistrib`:
+  almost surely $`-\sigma \le \liminf S n / a n`.
 
 ## References
 
-* A. Kolmogoroff, *Über das Gesetz des iterierten Logarithmus*, Mathematische Annalen 101 (1929),
+* A. Kolmogoroff, _Über das Gesetz des iterierten Logarithmus_, Mathematische Annalen 101 (1929),
   126–135, §2, pp. 132–133.
-* P. Hartman and A. Wintner, *On the law of the iterated logarithm*, American Journal of
+* P. Hartman and A. Wintner, _On the law of the iterated logarithm_, American Journal of
   Mathematics 63 (1941).
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), Theorem 8.5.2.
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), Theorem 8.5.2.
 -/
 
 public section
@@ -70,11 +74,11 @@ namespace ProbabilityTheory.iIndepFun
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : ℕ → Ω → ℝ}
 
-/-- **One block of Kolmogorov's upper bound.** Let `X` be independent with mean `0`,
-`E[X k ^ 2] ≤ v` and `X k ≤ η * √(N / log (log N))` for `k < N`, where `η, c > 0`. For
-`n ≤ N` with `log (log n) > 0`, the probability that some `S k`, `k ≤ N`, reaches
-`c * √(2 * n * log (log n))` is at most
-`exp (-(c ^ 2 / (v + √2 / 3 * η * c) * (n / N) * log (log n)))`. -/
+/-- *One block of Kolmogorov's upper bound.* Let {lean}`X` be independent with mean $`0`,
+$`E[X k^2] \le v` and $`X(k) \le \eta \cdot \sqrt{N / \log(\log(N))}` for $`k < N`, where
+$`\eta, c > 0`. For $`n \le N` with {lean}`log (log n) > 0`, the probability that some $`S(k)`,
+$`k \le N`, reaches {lean}`c * √(2 * n * log (log n))` is at most
+{lean}`exp (-(c ^ 2 / (v + √2 / 3 * η * c) * (n / N) * log (log n)))`. -/
 private theorem measureReal_exists_partialSum_ge_le (h_indep : iIndepFun X P)
     (hX : ∀ k, MemLp (X k) 2 P) (hmean : ∀ k, P[X k] = 0) {v η c : ℝ}
     (hv : ∀ k, ∫ ω, X k ω ^ 2 ∂P ≤ v) (hη : 0 < η) (hc : 0 < c) {n N : ℕ} (hnN : n ≤ N)
@@ -131,11 +135,12 @@ private theorem measureReal_exists_partialSum_ge_le (h_indep : iIndepFun X P)
     _ ≤ ε ^ 2 / (2 * (V + b * ε / 3)) :=
         div_le_div_of_nonneg_left (sq_nonneg ε) (by positivity) hden
 
-/-- **Kolmogorov's blocks are summable.** Under the hypotheses of
-`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le` for all large `N`, if `θ > 1`
-and `θ * (v + √2 / 3 * η * c) < c ^ 2`, then the probabilities that some `S k` with
-`k ≤ ⌊θ ^ (j + 1)⌋₊` reaches `c * √(2 * n * log (log n))`, `n = ⌊θ ^ j⌋₊`, are summable in `j`:
-they are eventually at most `(j * α) ^ (-ρ)` for some `α > 0` and `ρ > 1`. -/
+/-- *Kolmogorov's blocks are summable.* Under the hypotheses of
+{name}`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le` for all large $`N`, if
+$`\theta > 1` and $`\theta \cdot (v + \sqrt{2} / 3 \cdot \eta \cdot c) < c^2`, then the
+probabilities that some $`S(k)` with $`k \le \lfloor\theta^{j + 1}\rfloor_+` reaches
+{forward_lean}`c * √(2 * n * log (log n))`, $`n = \lfloor\theta^j\rfloor_+`, are summable in $`j`:
+they are eventually at most $`(j \cdot \alpha)^{-\rho}` for some $`\alpha > 0` and $`\rho > 1`. -/
 private theorem summable_measureReal_exists_partialSum_ge (h_indep : iIndepFun X P)
     (hX : ∀ k, MemLp (X k) 2 P) (hmean : ∀ k, P[X k] = 0) {v η c θ : ℝ}
     (hv : ∀ k, ∫ ω, X k ω ^ 2 ∂P ≤ v) (hη : 0 < η) (hc : 0 < c)
@@ -181,11 +186,12 @@ private theorem summable_measureReal_exists_partialSum_ge (h_indep : iIndepFun X
     _ ≥ -(c ^ 2 / D * (⌊θ ^ j⌋₊ / ⌊θ ^ (j + 1)⌋₊) * log (log ⌊θ ^ j⌋₊)) := by
       gcongr
 
-/-- **Kolmogorov's upper bound for bounded summands.** Let `X` be an independent family of
-square-integrable real random variables with mean `0` and `E[X k ^ 2] ≤ v`, and suppose that for
-large `n` every `X k` with `k < n` is almost surely at most `η * √(n / log (log n))`, where
-`η ≥ 0`. If `c > 0` and `v + √2 / 3 * η * c < c ^ 2`, then almost surely
-`∑ k < n, X k ≤ c * √(2 * n * log (log n))` for all large `n`. -/
+/-- *Kolmogorov's upper bound for bounded summands.* Let {lean}`X` be an independent family of
+square-integrable real random variables with mean $`0` and $`E[X k^2] \le v`, and suppose that for
+large $`n` every $`X(k)` with $`k < n` is almost surely at most
+{forward_lean}`η * √(n / log (log n))`, where $`\eta \ge 0`. If $`c > 0` and
+$`v + \sqrt{2} / 3 \cdot \eta \cdot c < c^2`, then almost surely
+$`\sum_{k < n} X(k) \le c \cdot \sqrt{2 \cdot n \cdot \log(\log(n))}` for all large $`n`. -/
 theorem ae_eventually_sum_le_mul_sqrt_two_mul_log_log (h_indep : iIndepFun X P)
     (hX : ∀ k, MemLp (X k) 2 P) (hmean : ∀ k, P[X k] = 0) {v η c : ℝ}
     (hv : ∀ k, ∫ ω, X k ω ^ 2 ∂P ≤ v) (hη : 0 ≤ η)
@@ -239,10 +245,11 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → ℝ}
 
-/-- **The bounded parts in the Hartman–Wintner law.** Let `X` be independent and identically
-distributed with `E[X 0 ^ 2] = v < ∞`, truncate `X k` at `η * √(k / log (log k))` and recentre.
-If `η, c > 0` and `v + √2 / 3 * (2 * η) * c < c ^ 2`, then almost surely the partial sums of the
-truncations are at most `c * √(2 * n * log (log n))` for all large `n`. -/
+/-- *The bounded parts in the Hartman–Wintner law.* Let {lean}`X` be independent and identically
+distributed with $`E[X 0^2] = v < \infty`, truncate $`X(k)` at
+{forward_lean}`η * √(k / log (log k))` and recentre. If $`\eta, c > 0` and
+$`v + \sqrt{2} / 3 \cdot (2 \cdot \eta) \cdot c < c^2`, then almost surely the partial sums of the
+truncations are at most {forward_lean}`c * √(2 * n * log (log n))` for all large $`n`. -/
 private theorem ae_eventually_sum_centeredTruncation_le (hident : ∀ k, IdentDistrib (X k) (X 0) P P)
     (hX : MemLp (X 0) 2 P) (hindep : iIndepFun X P) {η c : ℝ} (hη : 0 < η) (hc : 0 < c)
     (hcv : ∫ ω, X 0 ω ^ 2 ∂P + √2 / 3 * (2 * η) * c < c ^ 2) :
@@ -277,8 +284,9 @@ private theorem ae_eventually_sum_centeredTruncation_le (hident : ∀ k, IdentDi
     (fun k ↦ (hXk k).aestronglyMeasurable.integral_centeredTruncation (r k)) hYv
     (by positivity) hYb hc hcv
 
-/-- For independent identically distributed summands with mean `0` and second moment `v` and for
-`δ > 0`, almost surely `S n / √(2 * n * log (log n)) ≤ √v + 2 * δ` for all large `n`. -/
+/-- For independent identically distributed summands with mean $`0` and second moment $`v` and for
+$`\delta > 0`, almost surely
+$`S(n) / \sqrt{2 \cdot n \cdot \log(\log(n))} \le \sqrt{v} + 2 \cdot \delta` for all large $`n`. -/
 private theorem ae_eventually_sum_div_le_of_identDistrib
     (hident : ∀ k, IdentDistrib (X k) (X 0) P P) (hX : MemLp (X 0) 2 P)
     (hmean : ∫ ω, X 0 ω ∂P = 0) (hindep : iIndepFun X P) {δ : ℝ} (hδ : 0 < δ) :
@@ -320,10 +328,11 @@ private theorem ae_eventually_sum_div_le_of_identDistrib
     (∑ k ∈ range n, centeredTruncation (X k) P (η * √(k / log (log k))).toNNReal ω)]
   nlinarith [mul_le_mul_of_nonneg_left ha hδ.le]
 
-/-- **The upper half of the Hartman–Wintner law of the iterated logarithm.** Let `X 0, X 1, …`
-be independent and identically distributed with `E[X 0] = 0` and `E[X 0 ^ 2] = σ ^ 2 < ∞`. Then
-almost surely the upper limit of `(∑ k < n, X k) / √(2 * n * log (log n))`, taken in `EReal`, is
-at most `σ`. -/
+/-- *The upper half of the Hartman–Wintner law of the iterated logarithm.* Let $`X 0, X 1, \ldots`
+be independent and identically distributed with $`E[X(0)] = 0` and $`E[X 0^2] = \sigma^2 < \infty`.
+Then almost surely the upper limit of
+$`\left(\sum_{k < n} X(k)\right) / \sqrt{2 \cdot n \cdot \log(\log(n))}`, taken in {name}`EReal`, is
+at most $`\sigma`. -/
 theorem ae_limsup_sum_div_sqrt_two_mul_log_log_le_of_identDistrib
     (hident : ∀ k, IdentDistrib (X k) (X 0) P P) (hX : MemLp (X 0) 2 P)
     (hmean : ∫ ω, X 0 ω ∂P = 0) (hindep : iIndepFun X P) :
@@ -343,9 +352,10 @@ theorem ae_limsup_sum_div_sqrt_two_mul_log_log_le_of_identDistrib
   exact ge_of_tendsto' hlim fun m ↦ limsup_le_of_le (by isBoundedDefault)
     ((hω m).mono fun n hn ↦ EReal.coe_le_coe_iff.2 hn)
 
-/-- **The lower half of the bound in the Hartman–Wintner law.** Let `X 0, X 1, …` be independent
-and identically distributed with `E[X 0] = 0` and `E[X 0 ^ 2] = σ ^ 2 < ∞`. Then almost surely the
-lower limit of `(∑ k < n, X k) / √(2 * n * log (log n))`, taken in `EReal`, is at least `-σ`. -/
+/-- *The lower half of the bound in the Hartman–Wintner law.* Let $`X 0, X 1, \ldots` be independent
+and identically distributed with $`E[X(0)] = 0` and $`E[X 0^2] = \sigma^2 < \infty`. Then almost
+surely the lower limit of $`\left(\sum_{k < n} X(k)\right) / \sqrt{2 \cdot n \cdot \log(\log(n))}`,
+taken in {name}`EReal`, is at least $`-\sigma`. -/
 theorem ae_neg_le_liminf_sum_div_sqrt_two_mul_log_log_of_identDistrib
     (hident : ∀ k, IdentDistrib (X k) (X 0) P P) (hX : MemLp (X 0) 2 P)
     (hmean : ∫ ω, X 0 ω ∂P = 0) (hindep : iIndepFun X P) :

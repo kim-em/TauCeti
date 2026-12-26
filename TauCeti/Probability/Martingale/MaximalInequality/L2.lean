@@ -10,25 +10,27 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.MeasureTheory.Function.Lp.Order
 import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso true
+
 /-!
 # Doob's L² maximal inequality
 
 For a nonnegative square-integrable submartingale, the second moment of its running maximum
-through time `n` is at most four times its terminal second moment. The martingale version
+through time $`n` is at most four times its terminal second moment. The martingale version
 bounds the maximum of the norms, allowing Banach-valued martingales. These estimates control
 uniform approximation of stochastic integral processes on finite sampling grids.
 
-The maximum is the native `partialSups`, so no boundedness or attainment convention is needed.
+The maximum is the native {name}`partialSups`, so no boundedness or attainment convention is needed.
 All moments used in the proof are established before taking expectations. The proof uses a
 pathwise summation-by-parts inequality and predictable weighted increments, rather than a
 layer-cake argument.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, Theorem 3.8 (Doob's inequalities), for the statement.
 * B. Acciaio, M. Beiglböck, F. Penkner, W. Schachermayer, J. Temme,
-  *A trajectorial interpretation of Doob's martingale inequalities*,
+  _A trajectorial interpretation of Doob's martingale inequalities_,
   Ann. Appl. Probab. 23(4) (2013), 1494–1505, for the pathwise proof method.
 -/
 
@@ -68,7 +70,7 @@ namespace MeasureTheory
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [IsFiniteMeasure μ] {ℱ : Filtration ℕ mΩ} {f : ℕ → Ω → ℝ}
 
-/-- **Doob's L² maximal inequality** for a nonnegative submartingale on a finite time grid.
+/-- *Doob's L² maximal inequality* for a nonnegative submartingale on a finite time grid.
 A second moment is required only at the terminal time. -/
 theorem Submartingale.integral_sq_partialSups_le (hf : Submartingale f ℱ μ)
     (hpos : ∀ k, 0 ≤ᵐ[μ] f k) (n : ℕ) (hn : MemLp (f n) 2 μ) :
@@ -116,7 +118,7 @@ theorem Submartingale.integral_sq_partialSups_le (hf : Submartingale f ℱ μ)
     integral_const_mul, integral_const_mul] at hbound
   linarith
 
-/-- **Doob's L² maximal inequality** for the norms of a Banach-valued martingale.
+/-- *Doob's L² maximal inequality* for the norms of a Banach-valued martingale.
 The second moment of the finite running maximum is bounded by four times the terminal
 second moment. -/
 theorem Martingale.integral_sq_partialSups_norm_le {E : Type*} [NormedAddCommGroup E]

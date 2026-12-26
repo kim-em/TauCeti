@@ -11,13 +11,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Conjugate exponent optimization for binary martingale transforms
 
-The direct binary transform estimate at exponents `p, q` has factor
-`2 ^ (1 / p + 1 / q + 1) * (3 * exp 1 + 1) * (1 + p / q) * p'`.
-Applying the same estimate to the adjoint gives the factor at `p', q'`.
-Their minimum is at most `8 * (3 * exp 1 + 1) * (p / q + p' / q')`, and at least one.
+The direct binary transform estimate at exponents $`p, q` has factor
+$`2^{1 / p + 1 / q + 1} \cdot (3 \cdot \exp 1 + 1) \cdot (1 + p / q) \cdot p'`.
+Applying the same estimate to the adjoint gives the factor at $`p', q'`.
+Their minimum is at most $`8 \cdot (3 \cdot \exp 1 + 1) \cdot (p / q + p' / q')`, and at least one.
 
 The reciprocal-exponent inequality is proved on the closed unit square, so it also
 includes the limiting exponent configurations. The exponent form applies directly
@@ -25,7 +27,7 @@ to the two terminal estimates, before multiplying by the input norm or operator 
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 3.5.4 and Lemma 3.5.15, pp. 223–234.
 -/
 
@@ -34,8 +36,8 @@ public section
 namespace TauCeti
 
 /-- The reciprocal-exponent optimization for the direct and adjoint binary bounds.
-The symmetric weight is `a * (1 - b) + (1 - a) * b`, where `a = 1 / p`
-and `b = 1 / q`. -/
+The symmetric weight is $`a \cdot (1 - b) + (1 - a) \cdot b`, where $`a = 1 / p`
+and $`b = 1 / q`. -/
 theorem min_binary_extrapolation_factors_le {a b : ℝ}
     (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1) :
     min ((2 : ℝ) ^ (a + b) * (a + b))
@@ -55,10 +57,10 @@ theorem min_binary_extrapolation_factors_le {a b : ℝ}
     rw [he] at h
     exact (min_le_right _ _).trans (by nlinarith [h])
 
-/-- The minimum of the direct binary terminal factor at `p, q` and its conjugate
-factor is bounded by `8 * (3 * exp 1 + 1) * (p / q + p' / q')`, for `p, q > 1`.
-Here the conjugate exponents are written explicitly as `p / (p - 1)` and
-`q / (q - 1)`. -/
+/-- The minimum of the direct binary terminal factor at $`p, q` and its conjugate
+factor is bounded by $`8 \cdot (3 \cdot \exp 1 + 1) \cdot (p / q + p' / q')`, for $`p, q > 1`.
+Here the conjugate exponents are written explicitly as $`p / (p - 1)` and
+$`q / (q - 1)`. -/
 theorem min_binary_extrapolation_constants_le {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
     min (2 ^ (p⁻¹ + q⁻¹ + 1) * (3 * Real.exp 1 + 1) *
         (1 + p / q) * (p / (p - 1)))
@@ -84,9 +86,9 @@ theorem min_binary_extrapolation_constants_le {p q : ℝ} (hp : 1 < p) (hq : 1 <
   · field_simp [hp₀.ne', hq₀.ne', hp₁, hq₁]
     ring
 
-/-- The direct binary terminal factor at `p, q` and its conjugate factor are both at least one,
-for `p, q > 1`, so their minimum is too. Here the conjugate exponents are written explicitly as
-`p / (p - 1)` and `q / (q - 1)`. -/
+/-- The direct binary terminal factor at $`p, q` and its conjugate factor are both at least one,
+for $`p, q > 1`, so their minimum is too. Here the conjugate exponents are written explicitly as
+$`p / (p - 1)` and $`q / (q - 1)`. -/
 theorem one_le_min_binary_extrapolation_constants {p q : ℝ} (hp : 1 < p) (hq : 1 < q) :
     1 ≤ min (2 ^ (p⁻¹ + q⁻¹ + 1) * (3 * Real.exp 1 + 1) *
         (1 + p / q) * (p / (p - 1)))

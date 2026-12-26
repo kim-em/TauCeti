@@ -9,22 +9,25 @@ public import TauCeti.Probability.Kernel.Matrix.Basic
 public import TauCeti.Probability.Kernel.Invariance
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
+set_option doc.verso true
+
 /-!
 # Stationarity and detailed balance in finite matrix coordinates
 
-For a finite measure `μ` and a finite kernel `κ`, stationarity is exactly the row-vector
-identity `π ᵥ* κ.toMatrix = π`, where `π a = (μ {a}).toNNReal`. Reversibility is exactly
-symmetry of `Matrix.diagonal π * κ.toMatrix`. These characterizations do not require that
-`μ` be a probability measure or that `κ` be Markov.
+For a finite measure $`\mu` and a finite kernel $`\kappa`, stationarity is exactly the row-vector
+identity $`\pi \cdot \operatorname{toMatrix}(\kappa) = \pi`, where
+$`\pi(a) = \operatorname{toNNReal}(\mu(\{a\}))`. Reversibility is exactly symmetry of
+$`\operatorname{diagonal}(\pi) \cdot \operatorname{toMatrix}(\kappa)`. These characterizations do
+not require that $`\mu` be a probability measure or that $`\kappa` be Markov.
 
-For a row-stochastic matrix, the same criteria apply to its associated Markov kernel.
-The PMF specializations let a caller supply a probability law without introducing a
-separate probability-vector structure. Detailed balance implies stationarity through
-Mathlib's `Kernel.IsReversible.invariant`.
+For a row-stochastic matrix, the same criteria apply to its associated Markov kernel. The PMF
+specializations let a caller supply a probability law without introducing a separate
+probability-vector structure. Detailed balance implies stationarity through Mathlib's
+{name (full := ProbabilityTheory.Kernel.IsReversible.invariant)}`Kernel.IsReversible.invariant`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.7 and 1.9.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.7 and 1.9.
 -/
 
 public section

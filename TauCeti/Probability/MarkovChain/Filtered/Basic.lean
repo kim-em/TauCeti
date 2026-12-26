@@ -9,30 +9,34 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.MeasurePreserving
 import TauCeti.Probability.Kernel.Condexp
 public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.Kernel.Composition.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov chains relative to a filtration
 
-`IsMarkovChain ℱ X κ μ` states the one-step Markov property with respect to the specified
-filtration `ℱ`, including measurable adaptation. Its test functions are bounded measurable
-real functions. The initial distribution is separate from this property.
+$`\operatorname{IsMarkovChain}(\mathcal{F}, X, \kappa, \mu)` states the one-step Markov property
+with respect to the specified filtration $`\mathcal{F}`, including measurable adaptation. Its test
+functions are bounded measurable real functions. The initial distribution is separate from this
+property.
 
-The multi-step conditional law is expressed using powers of the same transition kernel.
-The property descends to a smaller filtration to which the process is still adapted;
-it makes no assertion about enlarging the filtration. A chain forces its measure to be finite
-(`IsMarkovChain.isFiniteMeasure`). On any state space and for a finite measure, the one-step
-property for the history filtration is equivalent to finite-prefix recursion.
-Together with a finite initial law, it characterizes the Markov-chain path law for the
-natural filtration of a measurably adapted process. The coordinate process supplies a
-canonical realization.
+The multi-step conditional law is expressed using powers of the same transition kernel. The property
+descends to a smaller filtration to which the process is still adapted; it makes no assertion about
+enlarging the filtration. A chain forces its measure to be finite
+({forward (full := TauCeti.Probability.IsMarkovChain.isFiniteMeasure)}`IsMarkovChain.isFiniteMeasure`).
+On any state space and for a finite measure, the one-step property for the history filtration is
+equivalent to finite-prefix recursion. Together with a finite initial law, it characterizes the
+Markov-chain path law for the natural filtration of a measurably adapted process. The coordinate
+process supplies a canonical realization.
 
 The history-filtration characterization needs neither a topology nor countability of the state
-space. Its forward direction, `TauCeti.Probability.IsMarkovChain.map_prefix_succ_eq_compProd`,
-holds for any filtration.
+space. Its forward direction,
+{forward}`TauCeti.Probability.IsMarkovChain.map_prefix_succ_eq_compProd`, holds for any filtration.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1.
 -/
 
 public section
@@ -43,7 +47,7 @@ namespace TauCeti.Probability
 
 variable {Ω S : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace S]
 
-/-- A measurably adapted process is a homogeneous Markov chain relative to `ℱ` if the
+/-- A measurably adapted process is a homogeneous Markov chain relative to {lean}`ℱ` if the
 conditional expectation of each bounded measurable real function of the next state is its
 integral against the transition kernel at the current state. The initial law is not specified. -/
 structure IsMarkovChain (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → S)
@@ -59,7 +63,8 @@ variable {ℱ 𝒢 : Filtration ℕ mΩ} {X : ℕ → Ω → S} {κ : Kernel S S
   [IsMarkovKernel κ]
 
 /-- The measure of a Markov chain is finite. This supplies the finite-measure hypothesis of the
-conditional-expectation results about `IsMarkovChain ℱ X κ μ`, which therefore do not assume it. -/
+conditional-expectation results about {lean}`IsMarkovChain ℱ X κ μ`, which therefore do not assume
+it. -/
 theorem isFiniteMeasure (h : IsMarkovChain ℱ X κ μ) : IsFiniteMeasure μ := by
   -- The conditional expectation of the constant `1` is integrable, and it is almost everywhere
   -- the integral of `1` against the Markov kernel, that is, `1` itself.
@@ -134,7 +139,7 @@ theorem mono (h : IsMarkovChain ℱ X κ μ) (hle : 𝒢 ≤ ℱ) (hX : Adapted 
 
 end IsMarkovChain
 
-/-- The coordinate process under the Markov-chain path law of a finite initial measure `ν` is
+/-- The coordinate process under the Markov-chain path law of a finite initial measure {lean}`ν` is
 Markov relative to its history filtration. No topology or countability assumption on the state
 space is needed. -/
 theorem isMarkovChain_markovChainLaw (ν : Measure S) [IsFiniteMeasure ν]
@@ -159,9 +164,9 @@ section History
 variable {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → S} {κ : Kernel S S} {μ : Measure Ω}
   [IsMarkovKernel κ]
 
-/-- **The Markov property gives the finite-prefix recursion.** For a chain relative to any
-filtration, the joint law of the prefix `(X 0, …, X n)` and the next state `X (n + 1)` is the
-prefix law followed by one `κ`-step out of the last coordinate. -/
+/-- *The Markov property gives the finite-prefix recursion.* For a chain relative to any filtration,
+the joint law of the prefix $`(X 0, \ldots, X n)` and the next state {lean}`X (n + 1)` is the prefix
+law followed by one {lean}`κ`-step out of the last coordinate. -/
 theorem IsMarkovChain.map_prefix_succ_eq_compProd (h : IsMarkovChain ℱ X κ μ) (n : ℕ) :
     μ.map (fun ω => ((fun i : Fin (n + 1) => X i ω), X (n + 1) ω)) =
       prefixLaw μ X (n + 1) ⊗ₘ κ.comap
@@ -208,9 +213,10 @@ private theorem isMarkovChain_of_prefix_recursion [IsFiniteMeasure μ]
     (hg.quasiMeasurePreserving.ae_eq_comp
       ((isMarkovChain_markovChainLaw (μ.map (X 0)) κ).condExp_eq n f hf hb))
 
-/-- On any state space and for a finite measure `μ`, the filtration-relative test-function
+/-- On any state space and for a finite measure {lean}`μ`, the filtration-relative test-function
 property for the history filtration is equivalent to the finite-prefix recursion. The hypothesis
-`hℱ` identifies the information through time `n` with that generated by `X 0, …, X n`. -/
+{lean}`hℱ` identifies the information through time $`n` with that generated by $`X 0, \ldots, X n`.
+-/
 theorem isMarkovChain_iff_prefix_recursion [IsFiniteMeasure μ]
     (hℱ : ∀ n, ℱ n = MeasurableSpace.comap
       (fun ω (i : Fin (n + 1)) => X i ω) inferInstance) :
@@ -220,8 +226,8 @@ theorem isMarkovChain_iff_prefix_recursion [IsFiniteMeasure μ]
           (fun w : Fin (n + 1) → S => w (Fin.last n)) (measurable_pi_apply _) :=
   ⟨fun h n => h.map_prefix_succ_eq_compProd n, isMarkovChain_of_prefix_recursion hℱ⟩
 
-/-- A process has the Markov-chain path law of a finite initial law `ν` exactly when it has
-initial law `ν` and is Markov for the filtration generated by its measurable observations. -/
+/-- A process has the Markov-chain path law of a finite initial law {lean}`ν` exactly when it has
+initial law {lean}`ν` and is Markov for the filtration generated by its measurable observations. -/
 theorem hasLaw_markovChainLaw_iff_isMarkovChain_naturalOfMeasurable
     (ν : Measure S) [IsFiniteMeasure ν] (hX : ∀ n, Measurable (X n)) :
     HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ ↔
@@ -232,8 +238,8 @@ theorem hasLaw_markovChainLaw_iff_isMarkovChain_naturalOfMeasurable
   exact ⟨(hlaw.1 h).1, isMarkovChain_of_prefix_recursion
     (Filtration.naturalOfMeasurable_eq_comap_prefix X hX) (hlaw.1 h).2⟩
 
-/-- A process has the Markov-chain path law of a finite initial law `ν` exactly when it has the
-specified initial law and is a Markov chain relative to Mathlib's natural filtration. The
+/-- A process has the Markov-chain path law of a finite initial law {lean}`ν` exactly when it has
+the specified initial law and is a Markov chain relative to Mathlib's natural filtration. The
 state-space topology is used only to form that filtration; no topology on the sample space is
 required. -/
 theorem hasLaw_markovChainLaw_iff_isMarkovChain_natural

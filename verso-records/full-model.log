@@ -4434,3 +4434,6 @@
 2026-12-26 01:01:31 pause: disk free 34 GB (resume at 60)
 2026-12-26 01:01:36 pause: disk free 34 GB (resume at 60)
 2026-12-26 01:01:42 pause: disk free 34 GB (resume at 60)
+2026-12-26 01:01:46 pause: disk free 34 GB (resume at 60)
+2026-12-26 01:23:12 chunk 7 done in 9370s: 500 files, chunk cost $29.96, escalated 78, errors 0; total 63973 files, $4176.07
+2026-12-26 01:23:14 chunk 8: 500 files from TauCeti/Probability/Martingale/PaleyWalsh/FiniteModel.lean to TauCeti/Probability/QueueingNetwork/GordonNewell.lean

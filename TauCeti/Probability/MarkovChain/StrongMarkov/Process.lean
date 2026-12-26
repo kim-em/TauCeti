@@ -8,19 +8,23 @@ module
 public import TauCeti.Probability.MarkovChain.MarkovProperty
 public import TauCeti.Probability.Process.StoppedValue
 
+set_option doc.verso true
+
 /-!
 # Strong Markov laws for arbitrary realizations
 
-A measurable process with path law `markovChainLaw ν κ` satisfies the strong Markov law at
-stopping times of its own history filtration. On a stopped-history event `A`, restricted to
-finite stopping times, the shifted process has the chain law started from the distribution
-of the stopped state on that same event. The almost surely finite version drops the restriction.
+A measurable process with path law $`\operatorname{markovChainLaw}(\nu, \kappa)` satisfies the
+strong Markov law at stopping times of its own history filtration. On a stopped-history event $`A`,
+restricted to finite stopping times, the shifted process has the chain law started from the
+distribution of the stopped state on that same event. The almost surely finite version drops the
+restriction.
 
-The main theorem allows any filtration contained in the coordinate history. This containment
-is essential: equality of path laws alone does not give the Markov property for an arbitrary
+The main theorem allows any filtration contained in the coordinate history. This containment is
+essential: equality of path laws alone does not give the Markov property for an arbitrary
 enlargement of the history. The natural-filtration specialization uses Mathlib's
-`Filtration.natural`; only that specialization needs a topology on the state space, and no
-topology on the sample space is used. The main theorem works on arbitrary measurable spaces.
+{name (full := MeasureTheory.Filtration.natural)}`Filtration.natural`; only that specialization
+needs a topology on the state space, and no topology on the sample space is used. The main theorem
+works on arbitrary measurable spaces.
 
 These results transfer the canonical fixed-time law by decomposing a stopping time into its
 time slices. They use the same first-state convention for the shifted path: its coordinate zero
@@ -29,8 +33,8 @@ time affects the restricted assertion.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Theorem 1.4.2.
-* Olav Kallenberg, *Foundations of Modern Probability*, 2nd edition, Springer, 2002,
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Theorem 1.4.2.
+* Olav Kallenberg, _Foundations of Modern Probability_, 2nd edition, Springer, 2002,
   Proposition 8.9.
 -/
 
@@ -44,10 +48,10 @@ variable {α Ω : Type*} [MeasurableSpace α] [MeasurableSpace Ω]
   {P : Measure Ω} {ν : Measure α} [IsFiniteMeasure ν]
   {κ : Kernel α α} [IsMarkovKernel κ] {X : ℕ → Ω → α}
 
-/-- **Strong Markov law on an arbitrary sample space.** If the filtration is contained in the
-coordinate history, the future on `A ∩ {τ < ∞}` has the chain law started from the stopped-state
-law on that event. No adaptation, topology or countability assumption on the state space is
-needed for this law identity. It does not assert the property for enlarged filtrations. -/
+/-- *Strong Markov law on an arbitrary sample space.* If the filtration is contained in the
+coordinate history, the future on {lean}`A ∩ {ω | τ ω < ⊤}` has the chain law started from the
+stopped-state law on that event. No adaptation, topology or countability assumption on the state
+space is needed for this law identity. It does not assert the property for enlarged filtrations. -/
 theorem markovChainLaw_restrict_map_stoppedValue_processShift
     (hX : HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) P)
     (hXm : ∀ n, Measurable (X n)) {ℱ : Filtration ℕ ‹MeasurableSpace Ω›}
@@ -89,7 +93,7 @@ theorem markovChainLaw_restrict_map_stoppedValue_processShift
   rw [hθn, hYn, ← Measure.markovChainLaw_eq_comp]
   exact hX.markovChainLaw_restrict_map_processShift hXm n (hℱ n _ (hEn n))
 
-/-- **Strong Markov event identity on an arbitrary sample space.** Conditional on a
+/-- *Strong Markov event identity on an arbitrary sample space.* Conditional on a
 stopped-history event and a finite stopping time, future events are evaluated by the chain law
 started at the stopped state. -/
 theorem markovChainLaw_inter_preimage_stoppedValue_processShift
@@ -114,7 +118,7 @@ theorem markovChainLaw_inter_preimage_stoppedValue_processShift
     lintegral_map (Kernel.measurable_coe _ hB) hY]
   simp
 
-/-- **Strong Markov law at an almost surely finite stopping time.** On a stopped-history event,
+/-- *Strong Markov law at an almost surely finite stopping time.* On a stopped-history event,
 the shifted process is a chain started from the law of its stopped state on that event. -/
 theorem markovChainLaw_restrict_map_stoppedValue_processShift_of_ae_ne_top
     (hX : HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) P)

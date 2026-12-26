@@ -9,27 +9,30 @@ public import TauCeti.Probability.Martingale.OptionalSampling
 public import TauCeti.Probability.Process.HittingTime.Basic
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal function of a martingale stopped at its first large value
 
-Let `f` be a Banach-valued martingale indexed by `ℕ` and let `τ` be the first time at which
-`‖f n‖ₑ > a`. On every `ℱ 0`-measurable set `s`,
-`∫⁻_s ⨆ n, ‖f (τ ∧ n)‖ₑ ≤ a μ(s) + liminf_N ∫⁻_s ‖f N‖ₑ`
-(`MeasureTheory.Martingale.setLIntegral_iSup_eNorm_stoppedProcess_hittingAfter_le`).
-Taking `s` to be the whole space gives the global estimate. In particular, if `a < ∞`, `s` has
-finite measure and the integrals of `‖f N‖ₑ` over `s` are bounded, then the maximal function of
-the stopped martingale is integrable on `s`.
+Let $`f` be a Banach-valued martingale indexed by $`\mathbb{N}` and let $`\tau` be the first time at
+which $`\lVert f(n) \rVert_e > a`. On every $`\mathcal{F} 0`-measurable set $`s`,
+$`\int^{-}_s \sup_n \lVert f(\tau \wedge n) \rVert_e \le a \mu(s) + \liminf_N \int^{-}_s \lVert f(N) \rVert_e`
+({forward}`MeasureTheory.Martingale.setLIntegral_iSup_eNorm_stoppedProcess_hittingAfter_le`). Taking
+$`s` to be the whole space gives the global estimate. In particular, if $`a < \infty`, $`s` has
+finite measure and the integrals of $`\lVert f(N) \rVert_e` over $`s` are bounded, then the maximal
+function of the stopped martingale is integrable on $`s`.
 
-Before the crossing every norm is at most `a`, and from the crossing on the stopped process is
-constant, so the running maximum up to `N` is at most `a + ‖f (τ ∧ N)‖ₑ`. Optional sampling
-bounds the integral of the last term over `s` by that of `‖f N‖ₑ`, and monotone convergence
-passes to the supremum over all times.
+Before the crossing every norm is at most $`a`, and from the crossing on the stopped process is
+constant, so the running maximum up to $`N` is at most $`a + \lVert f(\tau \wedge N) \rVert_e`.
+Optional sampling bounds the integral of the last term over $`s` by that of $`\lVert f(N) \rVert_e`,
+and monotone convergence passes to the supremum over all times.
 
-For a finite level `a`, this estimate reduces convergence questions for `L¹`-bounded
-martingales, on each `ℱ 0`-measurable set `s` of finite measure, to martingales whose maximal
-function is integrable on `s`, since `f` and its stopped process agree wherever every `‖f n‖ₑ`
-is at most `a`.
+For a finite level $`a`, this estimate reduces convergence questions for $`L^1`-bounded martingales,
+on each $`\mathcal{F} 0`-measurable set $`s` of finite measure, to martingales whose maximal
+function is integrable on $`s`, since $`f` and its stopped process agree wherever every
+$`\lVert f(n) \rVert_e` is at most $`a`.
 
 ## References
 
@@ -49,9 +52,10 @@ namespace Martingale
 variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] {ℱ : Filtration ℕ m} {f : ℕ → Ω → E}
 
-/-- Stop a martingale `f` at the first time `τ` at which `‖f n‖ₑ > a`. On every
-`ℱ 0`-measurable set `s`, the integrated maximal function of the stopped martingale is at most
-`a * μ s` plus the lower limit of the integrated norms of `f` over `s`. -/
+/-- Stop a martingale {lean}`f` at the first time $`\tau` at which $`\lVert f(n) \rVert_e > a`. On
+every {lean}`ℱ 0`-measurable set {lean}`s`, the integrated maximal function of the stopped
+martingale is at most {lean}`a * μ s` plus the lower limit of the integrated norms of {lean}`f` over
+{lean}`s`. -/
 theorem setLIntegral_iSup_eNorm_stoppedProcess_hittingAfter_le [SigmaFiniteFiltration μ ℱ]
     (hf : Martingale f ℱ μ) (a : ℝ≥0∞) {s : Set Ω} (hs : MeasurableSet[ℱ 0] s) :
     ∫⁻ ω in s, ⨆ n, ‖stoppedProcess f

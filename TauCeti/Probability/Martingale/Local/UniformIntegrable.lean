@@ -12,12 +12,14 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Probability.Martingale.LpLimit
 import TauCeti.Probability.Process.LocalProperty
 
+set_option doc.verso true
+
 /-!
 # Uniformly integrable localizations of martingales
 
 A strongly adapted process whose native stopped stages are martingales is a true
 martingale if, at each deterministic time, those stages are uniformly integrable in
-`Lᵖ`, for `1 ≤ p < ∞`. Its values then belong to `Lᵖ` as well. The criterion is useful
+$`L^p`, for $`1 \le p < \infty`. Its values then belong to $`L^p` as well. The criterion is useful
 when moment estimates for localized stochastic integrals or stochastic exponentials
 must be passed to the unstopped process.
 
@@ -33,7 +35,7 @@ value at infinite time.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Chapter 1, §5 (local martingales).
 -/
 
@@ -49,7 +51,7 @@ variable {ι Ω E : Type*} [LinearOrder ι] [OrderBot ι]
 
 namespace ProbabilityTheory.IsPreLocalizingSequence
 
-/-- Uniform `Lᵖ` integrability of native stopped stages at a fixed time gives an `Lᵖ` value
+/-- Uniform $`L^p` integrability of native stopped stages at a fixed time gives an $`L^p` value
 of the original process, for a nonzero exponent. No adaptation or martingale hypothesis is
 required. -/
 theorem memLp_of_uniformIntegrable_stoppedProcess [NormedAddCommGroup E]
@@ -65,7 +67,7 @@ namespace MeasureTheory.StronglyAdapted
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [IsFiniteMeasure P]
 
-/-- Uniform `Lᵖ` integrability of the native stopped martingale stages at every fixed
+/-- Uniform $`L^p` integrability of the native stopped martingale stages at every fixed
  time upgrades a strongly adapted local process to a martingale.
  The stages include the positive-stopping-time indicator, so no initial-value
  integrability assumption is hidden in the localization convention. -/

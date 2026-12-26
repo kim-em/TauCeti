@@ -12,36 +12,40 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.Difference.Conditional
 import TauCeti.Probability.Process.Adapted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series of square-integrable martingale differences
 
-A sequence `Y s` of functions with values in a real Banach space is a sequence of martingale
-differences for a filtration `ℱ` if each `Y s` is `ℱ (s + 1)`-measurable with
-`μ[Y s | ℱ s] = 0`; its partial sums `∑_{s < t} Y s` form a martingale. The conditional
-differences `E_{s + 1} v_{s + 1} - E_s v_{s + 1}` of an arbitrary sequence `v` are martingale
-differences, so their synthesis started at `E₀ v₀` is a martingale. When the `Y s` are
-real-valued and square-integrable they are orthogonal in `L²`, so the second moment of a partial
-sum is the sum of the second moments of its terms. If these second moments are summable, the
-martingale is bounded in `L²`, hence in `L¹`, and the almost everywhere martingale convergence
-theorem shows that the series `∑ Y s` converges almost everywhere.
+A sequence $`Y(s)` of functions with values in a real Banach space is a sequence of martingale
+differences for a filtration $`\mathcal{F}` if each $`Y(s)` is $`\mathcal{F} (s + 1)`-measurable
+with $`\mu[Y s | \mathcal{F} s] = 0`; its partial sums $`\sum_{s < t} Y s` form a martingale. The
+conditional differences $`E_{s + 1} v_{s + 1} - E_s v_{s + 1}` of an arbitrary sequence $`v` are
+martingale differences, so their synthesis started at $`E_0 v_0` is a martingale. When the $`Y(s)`
+are real-valued and square-integrable they are orthogonal in $`L^2`, so the second moment of a
+partial sum is the sum of the second moments of its terms. If these second moments are summable, the
+martingale is bounded in $`L^2`, hence in $`L^1`, and the almost everywhere martingale convergence
+theorem shows that the series $`\sum_s Y(s)` converges almost everywhere.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.martingale_sum_range`: the partial sums of martingale differences form
-  a martingale.
-* `MeasureTheory.Martingale.sum_indicator_sub`: the martingale transform of a martingale by
-  predictable events, `∑_{k < n} 1_{A k} (f_{k+1} - f_k)`, is a martingale.
-* `TauCeti.MeasureTheory.martingale_condExp_add_sum_condExp_sub`: the synthesis
-  `E₀ v₀ + ∑_{s < k} (E_{s + 1} - E_s) v_{s + 1}` of the conditional differences of any sequence
-  `v` is a martingale.
-* `MeasureTheory.Martingale.sum_map_sub_ae_eq_sum_condExp_sub`: conversely, the transform
-  `∑_{k < N} φ_{k + 1} (g_{k + 1} - g_k)` of a martingale `g` by continuous linear maps is almost
-  everywhere the synthesis of the conditional differences of `v_{k + 1} = φ_{k + 1} ∘ g_N`.
-* `TauCeti.MeasureTheory.integral_sq_sum_range_of_condExp_eq_zero`: the second moment of a
+* {forward}`TauCeti.MeasureTheory.martingale_sum_range`: the partial sums of martingale differences
+  form a martingale.
+* {forward}`MeasureTheory.Martingale.sum_indicator_sub`: the martingale transform of a martingale by
+  predictable events, $`\sum_{k < n} 1_{A k} (f_{k+1} - f_k)`, is a martingale.
+* {forward}`TauCeti.MeasureTheory.martingale_condExp_add_sum_condExp_sub`: the synthesis
+  $`E_0 v_0 + \sum_{s < k} (E_{s + 1} - E_s) v_{s + 1}` of the conditional differences of any
+  sequence $`v` is a martingale.
+* {forward}`MeasureTheory.Martingale.sum_map_sub_ae_eq_sum_condExp_sub`: conversely, the transform
+  $`\sum_{k < N} \varphi_{k + 1} (g_{k + 1} - g_k)` of a martingale $`g` by continuous linear maps
+  is almost everywhere the synthesis of the conditional differences of
+  $`v_{k + 1} = \varphi_{k + 1} \circ g_N`.
+* {forward}`TauCeti.MeasureTheory.integral_sq_sum_range_of_condExp_eq_zero`: the second moment of a
   partial sum of square-integrable martingale differences is the sum of their second moments.
-* `TauCeti.MeasureTheory.exists_ae_tendsto_sum_range_of_summable_integral_sq`: if the second
-  moments are summable, the series converges almost everywhere.
+* {forward}`TauCeti.MeasureTheory.exists_ae_tendsto_sum_range_of_summable_integral_sq`: if the
+  second moments are summable, the series converges almost everywhere.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ m₀}
 
-/-- A partial sum of a sequence whose `s`-th term is `ℱ (s + 1)`-measurable is measurable at the
-time of its last term. -/
+/-- A partial sum of a sequence whose $`s`-th term is $`\mathcal{F} (s + 1)`-measurable is
+measurable at the time of its last term. -/
 theorem stronglyMeasurable_sum_range_of_succ {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     [ContinuousAdd M] {Y : ℕ → Ω → M} (hY : ∀ s, StronglyMeasurable[ℱ (s + 1)] (Y s)) (t : ℕ) :
     StronglyMeasurable[ℱ t] fun ω ↦ ∑ s ∈ range t, Y s ω :=
@@ -80,11 +84,11 @@ theorem martingale_sum_range {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     integral_finsetSum _ fun r _ ↦ (hint r).integrableOn, ← sum_range_add_sum_Ico _ hst,
     sum_eq_zero hzero, add_zero]
 
-/-- **Synthesis of conditional differences.** For any sequence `v` of functions, the process
+/-- *Synthesis of conditional differences.* For any sequence {lean}`v` of functions, the process
 
-`k ↦ E₀ v₀ + ∑_{s < k} (E_{s + 1} - E_s) v_{s + 1}`
+$`k \mapsto E_0 v_0 + \sum_{s < k} (E_{s + 1} - E_s) v_{s + 1}`
 
-is a martingale: its differences are the conditional differences of the `v`s. -/
+is a martingale: its differences are the conditional differences of the {lean}`v`s. -/
 theorem martingale_condExp_add_sum_condExp_sub [IsFiniteMeasure μ] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (v : ℕ → Ω → E) :
     Martingale (fun k ω ↦ μ[v 0 | ℱ 0] ω +
@@ -113,7 +117,7 @@ theorem martingale_condExp_add_sum_condExp_sub [IsFiniteMeasure μ] {E : Type*}
 
 variable {Y : ℕ → Ω → ℝ}
 
-/-- **Orthogonality of martingale differences.** The second moment of a partial sum of
+/-- *Orthogonality of martingale differences.* The second moment of a partial sum of
 square-integrable martingale differences is the sum of their second moments. -/
 theorem integral_sq_sum_range_of_condExp_eq_zero [IsFiniteMeasure μ]
     (hY : ∀ s, StronglyMeasurable[ℱ (s + 1)] (Y s)) (hL2 : ∀ s, MemLp (Y s) 2 μ)
@@ -132,7 +136,7 @@ theorem integral_sq_sum_range_of_condExp_eq_zero [IsFiniteMeasure μ]
   · exact horth h
   · simpa only [mul_comm] using horth h
 
-/-- **Convergence of square-summable martingale difference series.** If square-integrable
+/-- *Convergence of square-summable martingale difference series.* If square-integrable
 martingale differences have summable second moments, their series converges almost
 everywhere. -/
 theorem exists_ae_tendsto_sum_range_of_summable_integral_sq [IsFiniteMeasure μ]
@@ -169,10 +173,10 @@ namespace MeasureTheory
 variable {Ω E : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ m₀}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Martingale transform by predictable events.** If `A k` is `ℱ k`-measurable for every `k`,
-the sums `∑_{k < n} 1_{A k} (f_{k+1} - f_k)` of the increments of a martingale `f` over these
-events form a martingale. The filtration only needs to be σ-finite, so the measure may be
-infinite. -/
+/-- *Martingale transform by predictable events.* If $`A(k)` is $`\mathcal{F} k`-measurable for
+every $`k`, the sums $`\sum_{k < n} 1_{A k} (f_{k+1} - f_k)` of the increments of a martingale
+{lean}`f` over these events form a martingale. The filtration only needs to be σ-finite, so the
+measure may be infinite. -/
 theorem Martingale.sum_indicator_sub [SigmaFiniteFiltration μ ℱ]
     {f : ℕ → Ω → E} (hf : Martingale f ℱ μ) {A : ℕ → Set Ω}
     (hA : ∀ k, MeasurableSet[ℱ k] (A k)) :
@@ -182,10 +186,10 @@ theorem Martingale.sum_indicator_sub [SigmaFiniteFiltration μ ℱ]
     (fun k ↦ ((hf.integrable _).sub (hf.integrable _)).indicator (ℱ.le k _ (hA k)))
     fun k ↦ (hf.condExp_indicator_sub k.le_succ (hA k) k).trans (.of_eq (by simp))
 
-/-- **Transforms by deterministic operators are syntheses.** For a martingale `g` and continuous
-linear maps `φ k`, the transform `∑_{k < N} φ_{k + 1} (g_{k + 1} - g_k)` is almost everywhere the
-synthesis `∑_{k < N} (E_{k + 1} - E_k) v_{k + 1}` of the conditional differences of the functions
-`v_{k + 1} = φ_{k + 1} ∘ g_N` read from the terminal value. -/
+/-- *Transforms by deterministic operators are syntheses.* For a martingale {lean}`g` and continuous
+linear maps $`\varphi k`, the transform $`\sum_{k < N} \varphi_{k + 1} (g_{k + 1} - g_k)` is almost
+everywhere the synthesis $`\sum_{k < N} (E_{k + 1} - E_k) v_{k + 1}` of the conditional differences
+of the functions $`v_{k + 1} = \varphi_{k + 1} \circ g_N` read from the terminal value. -/
 theorem Martingale.sum_map_sub_ae_eq_sum_condExp_sub {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] {g : ℕ → Ω → E} (hg : Martingale g ℱ μ)
     (φ : ℕ → E →L[ℝ] F) (N : ℕ) :

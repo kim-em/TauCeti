@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Probability.Moments.TruncationResidual
 import TauCeti.Analysis.SpecialFunctions.Log.LogLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unbounded parts in the Hartman–Wintner law
 
-Let `X k` be identically distributed real random variables with `E[X 0 ^ 2] < ∞`, fix `η > 0`,
-and truncate `X k` at the level `η * √(k / log (log k))` with
-`TauCeti.Probability.centeredTruncation`. The truncated variables are bounded by
-`2 * η * √(k / log (log k))`, which is the setting of Kolmogorov's exponential bounds. This
-file shows that the residuals `X k - E[X k] - centeredTruncation (X k) P (η * √(k / log (log k)))`
-do not affect the law of the iterated logarithm: almost surely their partial sums are
-`o(√(n * log (log n)))`.
+Let $`X(k)` be identically distributed real random variables with $`E[X 0^2] < \infty`, fix
+$`\eta > 0`, and truncate $`X(k)` at the level $`\eta \sqrt{k / \log(\log(k))}` with
+{name}`TauCeti.Probability.centeredTruncation`. The truncated variables are bounded by
+$`2 \eta \sqrt{k / \log(\log(k))}`, which is the setting of Kolmogorov's exponential bounds. This
+file shows that the residuals
+$`X(k) - E[X(k)] - \operatorname{centeredTruncation}(X(k), P, \eta \sqrt{k / \log(\log(k))})` do not
+affect the law of the iterated logarithm: almost surely their partial sums are
+$`o(\sqrt{n \log(\log(n))})`.
 
-The proof applies `TauCeti.Probability.ae_tendsto_inv_smul_sum_sub_integral_sub_centeredTruncation`
-with the scale `d k = √(k * log (log k))`. Its hypothesis, that `(d (k + 1))⁻¹` is at most a
+The proof applies
+{name}`TauCeti.Probability.ae_tendsto_inv_smul_sum_sub_integral_sub_centeredTruncation` with the
+scale $`d(k) = \sqrt{k \log(\log(k))}`. Its hypothesis, that $`(d (k + 1))^{-1}` is at most a
 multiple of the increment of the levels, is the discrete form of the identity
-`d/dx (η * √(x / log (log x))) ~ η / (2 * √(x * log (log x)))`; it is
-`TauCeti.eventually_inv_sqrt_mul_log_log_le`.
+$`\frac{d}{dx}\left(\eta \sqrt{x / \log(\log(x))}\right) \sim \frac{\eta}{2 \sqrt{x \log(\log(x))}}`;
+it is {name}`TauCeti.eventually_inv_sqrt_mul_log_log_le`.
 
 ## Main result
 
-* `TauCeti.Probability.ae_tendsto_sum_sub_integral_sub_centeredTruncation_div_sqrt_mul_log_log`.
+* {forward}`TauCeti.Probability.ae_tendsto_sum_sub_integral_sub_centeredTruncation_div_sqrt_mul_log_log`.
 
 ## References
 
-* P. Hartman and A. Wintner, *On the law of the iterated logarithm*, American Journal of
+* P. Hartman and A. Wintner, _On the law of the iterated logarithm_, American Journal of
   Mathematics 63 (1941).
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), Theorem 8.5.2.
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), Theorem 8.5.2.
 -/
 
 public section
@@ -45,11 +50,11 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- **The unbounded parts in the Hartman–Wintner law are negligible.** Let `X k` be identically
-distributed with `E[X 0 ^ 2] < ∞` and let `η > 0`. Truncating `X k` at the level
-`η * √(k / log (log k))`, almost surely the partial sums of the residuals
-`X k - E[X k] - centeredTruncation (X k) P (η * √(k / log (log k)))` are
-`o(√(n * log (log n)))`. No independence is assumed. -/
+/-- *The unbounded parts in the Hartman–Wintner law are negligible.* Let $`X(k)` be identically
+distributed with $`E[X 0^2] < \infty` and let $`\eta > 0`. Truncating $`X(k)` at the level
+{forward_lean}`η * √(k / log (log k))`, almost surely the partial sums of the residuals
+$`X(k) - E[X(k)] - \operatorname{centeredTruncation}(X(k), P, \eta \sqrt{k / \log(\log(k))})` are
+$`o(\sqrt{n \log(\log(n))})`. No independence is assumed. -/
 theorem ae_tendsto_sum_sub_integral_sub_centeredTruncation_div_sqrt_mul_log_log
     {X : ℕ → Ω → ℝ} (hident : ∀ k, IdentDistrib (X k) (X 0) P P) (hX : MemLp (X 0) 2 P)
     {η : ℝ} (hη : 0 < η) :

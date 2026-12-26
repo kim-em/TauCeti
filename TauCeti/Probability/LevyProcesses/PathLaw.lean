@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Probability.LevyProcesses.CharFun
 import TauCeti.Probability.Independence.Process.HasIndepIncrements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness in law of Lévy processes
 
-The law of `X 1` determines the law of the whole Lévy process in law `X`: two Lévy processes in
-law, on any two measure spaces, whose values at time `1` have the same law have the same path
-law on `ℝ≥0 → ℝ` with the product σ-algebra.
+The law of $`X(1)` determines the law of the whole Lévy process in law $`X`: two Lévy processes in
+law, on any two measure spaces, whose values at time $`1` have the same law have the same path
+law on $`\mathbb{R}\ge0 \to \mathbb{R}` with the product σ-algebra.
 
-By `TauCeti.IsLevyProcessInLaw.map_eval_eq` the law of `X 1` determines the law of every `X t`,
-so by stationarity it determines the law of every increment `X t - X s`. A process
-starting at `0` with independent increments has its path law determined by the laws of its
-increments (`ProbabilityTheory.HasIndepIncrements.identDistrib`).
+By {name}`TauCeti.IsLevyProcessInLaw.map_eval_eq` the law of $`X(1)` determines the law of every
+$`X(t)`, so by stationarity it determines the law of every increment $`X(t) - X(s)`. A process
+starting at $`0` with independent increments has its path law determined by the laws of its
+increments ({name}`ProbabilityTheory.HasIndepIncrements.identDistrib`).
 
 ## Main results
 
-* `TauCeti.IsLevyProcessInLaw.identDistrib_eval_sub`: the increments `X t - X s` and
-  `X' t - X' s` have the same law.
-* `TauCeti.IsLevyProcessInLaw.map_path_eq`: the path laws of `X` and `X'` agree.
+* {forward}`TauCeti.IsLevyProcessInLaw.identDistrib_eval_sub`: the increments $`X(t) - X(s)` and
+  $`X'(t) - X'(s)` have the same law.
+* {forward}`TauCeti.IsLevyProcessInLaw.map_path_eq`: the path laws of $`X` and $`X'` agree.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge Studies in
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge Studies in
   Advanced Mathematics 68, Cambridge University Press, 1999, Theorem 7.10.
 -/
 
@@ -42,8 +45,9 @@ namespace TauCeti.IsLevyProcessInLaw
 variable {Ω Ω' : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'} {P : Measure Ω}
   {P' : Measure Ω'} {X : ℝ≥0 → Ω → ℝ} {X' : ℝ≥0 → Ω' → ℝ}
 
-/-- Two Lévy processes in law, on any two measure spaces, whose values at time `1` have the same
-law have increments `X t - X s` and `X' t - X' s` with the same law, for all times `s` and `t`. -/
+/-- Two Lévy processes in law, on any two measure spaces, whose values at time $`1` have the same
+law have increments {lean}`X t - X s` and {lean}`X' t - X' s` with the same law, for all times
+{lean}`s` and {lean}`t`. -/
 lemma identDistrib_eval_sub (hX : IsLevyProcessInLaw X P) (hX' : IsLevyProcessInLaw X' P')
     (h1 : P.map (X 1) = P'.map (X' 1)) (s t : ℝ≥0) :
     IdentDistrib (fun ω ↦ X t ω - X s ω) (fun ω ↦ X' t ω - X' s ω) P P' := by
@@ -57,8 +61,8 @@ lemma identDistrib_eval_sub (hX : IsLevyProcessInLaw X P) (hX' : IsLevyProcessIn
   exact h.trans <|
     .trans ⟨hX.aemeasurable _, hX'.aemeasurable _, hX.map_eval_eq hX' h1 _⟩ h'.symm
 
-/-- **Uniqueness in law.** Two Lévy processes in law, on any two measure spaces, whose values at
-time `1` have the same law have the same path law on `ℝ≥0 → ℝ`. -/
+/-- *Uniqueness in law.* Two Lévy processes in law, on any two measure spaces, whose values at
+time $`1` have the same law have the same path law on $`\mathbb{R}\ge0 \to \mathbb{R}`. -/
 theorem map_path_eq (hX : IsLevyProcessInLaw X P) (hX' : IsLevyProcessInLaw X' P')
     (h1 : P.map (X 1) = P'.map (X' 1)) :
     P.map (fun ω ↦ (X · ω)) = P'.map (fun ω ↦ (X' · ω)) :=

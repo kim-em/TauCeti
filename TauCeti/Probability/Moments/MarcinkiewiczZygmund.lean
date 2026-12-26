@@ -15,42 +15,48 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Function.L1Space.SumNormPow
 import TauCeti.Probability.Distributions.Rademacher.Khintchine
 import TauCeti.Probability.Independence.Symmetrization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Marcinkiewicz–Zygmund inequality for even moments
 
-Let `X i` be independent random vectors of a real inner product space with mean zero and
-finite moment of order `2m`. The **Marcinkiewicz–Zygmund inequality** bounds the even moment of
-their sum by the corresponding moment of their square function:
-`𝔼 ‖∑ i ∈ s, X i‖ ^ (2m) ≤ (4m) ^ m 𝔼 (∑ i ∈ s, ‖X i‖ ^ 2) ^ m`.
-Complex random variables are the case `E = ℂ`. The inequality controls the `L^{2m}` deviation of
-an empirical average of independent samples from its mean, which is how it enters the proof of
-the Croot–Sisask lemma on almost periodicity of convolutions.
+Let $`X(i)` be independent random vectors of a real inner product space with mean zero and finite
+moment of order $`2m`. The *Marcinkiewicz–Zygmund inequality* bounds the even moment of their sum by
+the corresponding moment of their square function:
+$`\mathbb{E} \|\sum_{i \in s} X(i)\|^{2m} \le (4m)^m \mathbb{E} \left(\sum_{i \in s} \|X(i)\|^2\right)^m`.
+Complex random variables are the case $`E = \mathbb{C}`. The inequality controls the $`L^{2m}`
+deviation of an empirical average of independent samples from its mean, which is how it enters the
+proof of the Croot–Sisask lemma on almost periodicity of convolutions.
 
-The proof is by symmetrisation. Under the product law `Measure.pi ν` of the `X i`, take an
-independent copy `y` of `x`. Since `y` has mean zero, `∑ i, x i` is the average over `y` of
-`∑ i, (x i - y i)`, so Jensen's inequality bounds the moment of `∑ i, x i` by that of
-`∑ i, (x i - y i)` (`ConvexOn.integral_comp_sum_le_integral_comp_sum_sub_prod`). Exchanging
-`x i` and `y i` preserves the law of the pair, so this moment is unchanged when each difference
-`x i - y i` is multiplied by a sign (`TauCeti.Probability.integral_comp_smul_sub_eq_pi`).
-Averaging over independent Rademacher signs and applying Khintchine's inequality
-(`TauCeti.Probability.integral_norm_sum_smul_pow_le_pow_mul`) for each fixed `(x, y)` bounds it by
-`m ^ m 𝔼 (∑ i, ‖x i - y i‖ ^ 2) ^ m`. Finally `‖x i - y i‖ ^ 2 ≤ 2 ‖x i‖ ^ 2 + 2 ‖y i‖ ^ 2` and
-the convexity bound `(a + b) ^ m ≤ 2 ^ (m - 1) (a ^ m + b ^ m)`, applied with the two equal
-contributions of `x` and `y`, give the constant `m ^ m 2 ^ m 2 ^ (m - 1) 2 = (4m) ^ m`.
+The proof is by symmetrisation. Under the product law $`\bigotimes_i \nu_i`
+({name}`MeasureTheory.Measure.pi`) of the $`X(i)`, take an
+independent copy $`y` of $`x`. Since $`y` has mean zero, $`\sum_i x(i)` is the average over $`y` of
+$`\sum_i (x(i) - y(i))`, so Jensen's inequality bounds the moment of $`\sum_i x(i)` by that of
+$`\sum_i (x(i) - y(i))` ({name}`ConvexOn.integral_comp_sum_le_integral_comp_sum_sub_prod`).
+Exchanging $`x(i)` and $`y(i)` preserves the law of the pair, so this moment is unchanged when each
+difference $`x(i) - y(i)` is multiplied by a sign
+({name}`TauCeti.Probability.integral_comp_smul_sub_eq_pi`). Averaging over independent Rademacher
+signs and applying Khintchine's inequality
+({name}`TauCeti.Probability.integral_norm_sum_smul_pow_le_pow_mul`) for each fixed $`(x, y)` bounds
+it by $`m^m \mathbb{E} \left(\sum_i \|x(i) - y(i)\|^2\right)^m`. Finally
+$`\|x i - y i\|^2 \le 2 \|x i\|^2 + 2 \|y i\|^2` and the convexity bound
+$`(a + b)^m \le 2^{m - 1} (a^m + b^m)`, applied with the two equal contributions of $`x` and $`y`,
+give the constant $`m^m 2^m 2^{m - 1} 2 = (4m)^m`.
 
 ## Main declarations
 
-* `TauCeti.Probability.integral_norm_sum_pow_le_pow_mul_integral_pi`: the inequality for the
-  coordinates of a finite product of probability measures on `E` with mean zero.
-* `TauCeti.Probability.integral_norm_sum_pow_le_pow_mul_integral`: the inequality for independent
-  random vectors with mean zero, stated with `ProbabilityTheory.iIndepFun`.
+* {forward}`TauCeti.Probability.integral_norm_sum_pow_le_pow_mul_integral_pi`: the inequality for
+  the coordinates of a finite product of probability measures on $`E` with mean zero.
+* {forward}`TauCeti.Probability.integral_norm_sum_pow_le_pow_mul_integral`: the inequality for
+  independent random vectors with mean zero, stated with {name}`ProbabilityTheory.iIndepFun`.
 
 ## References
 
-* J. Marcinkiewicz and A. Zygmund, *Sur les fonctions indépendantes*, Fund. Math. 29 (1937),
+* J. Marcinkiewicz and A. Zygmund, _Sur les fonctions indépendantes_, Fund. Math. 29 (1937),
   60–90.
-* T. Sanders, *The structure theory of set addition revisited*, Bull. Amer. Math. Soc. 50 (2013),
+* T. Sanders, _The structure theory of set addition revisited_, Bull. Amer. Math. Soc. 50 (2013),
   93–127, §7, Theorems 7.2 and 7.3.
 -/
 
@@ -60,8 +66,8 @@ open MeasureTheory ProbabilityTheory Finset
 
 namespace TauCeti.Probability
 
-/-- The bookkeeping step for the constant: `‖a i - b i‖ ^ 2 ≤ 2 ‖a i‖ ^ 2 + 2 ‖b i‖ ^ 2`, then
-convexity of `t ↦ t ^ (k + 1)`. -/
+/-- The bookkeeping step for the constant: $`\|a i - b i\|^2 \le 2 \|a i\|^2 + 2 \|b i\|^2`, then
+convexity of $`t \mapsto t^{k + 1}`. -/
 private theorem sum_norm_sub_sq_pow_le {ι E : Type*} [Fintype ι] [SeminormedAddCommGroup E]
     (a b : ι → E) (k : ℕ) :
     (∑ i, ‖a i - b i‖ ^ 2) ^ (k + 1) ≤
@@ -88,8 +94,8 @@ section Pi
 variable [Fintype ι] {ν : ι → Measure E} [∀ i, IsProbabilityMeasure (ν i)]
 
 /-- Randomisation of the symmetrised sum: averaging over independent Rademacher signs and
-applying Khintchine's inequality for each fixed pair `(x, y)` bounds the moment of
-`∑ i, (x i - y i)` by the corresponding moment of its square function. -/
+applying Khintchine's inequality for each fixed pair $`(x, y)` bounds the moment of
+$`\sum_i (x(i) - y(i))` by the corresponding moment of its square function. -/
 private theorem integral_norm_sum_sub_pow_le {m : ℕ}
     (hz : ∀ i, MemLp (fun q : (ι → E) × (ι → E) ↦ q.1 i - q.2 i) (2 * m : ℕ)
       ((Measure.pi ν).prod (Measure.pi ν))) :
@@ -128,10 +134,10 @@ private theorem integral_norm_sum_sub_pow_le {m : ℕ}
             integral_norm_sum_smul_pow_le_pow_mul hind univ (fun i _ ↦ hlaw i) _ m)
     _ = m ^ m * ∫ q, (∑ i, ‖q.1 i - q.2 i‖ ^ 2) ^ m ∂P := integral_const_mul _ _
 
-/-- The **Marcinkiewicz–Zygmund inequality** for the coordinates of a finite product of
-probability measures: if each `ν i` is a probability measure on `E` with mean zero and finite
-moment of order `2m`, then under `Measure.pi ν`,
-`𝔼 ‖∑ i, x i‖ ^ (2m) ≤ (4m) ^ m 𝔼 (∑ i, ‖x i‖ ^ 2) ^ m`. -/
+/-- The *Marcinkiewicz–Zygmund inequality* for the coordinates of a finite product of probability
+measures: if each $`\nu i` is a probability measure on {lean}`E` with mean zero and finite moment of
+order $`2m`, then under {lean}`Measure.pi ν`,
+$`\mathbb{E} \|\sum_i x(i)\|^{2m} \le (4m)^m \mathbb{E} \left(\sum_i \|x(i)\|^2\right)^m`. -/
 theorem integral_norm_sum_pow_le_pow_mul_integral_pi [CompleteSpace E]
     (hmean : ∀ i, ∫ x, x ∂ν i = 0) (m : ℕ) (hmem : ∀ i, MemLp id (2 * m) (ν i)) :
     ∫ x, ‖∑ i, x i‖ ^ (2 * m) ∂Measure.pi ν ≤
@@ -176,9 +182,11 @@ theorem integral_norm_sum_pow_le_pow_mul_integral_pi [CompleteSpace E]
 
 end Pi
 
-/-- The **Marcinkiewicz–Zygmund inequality** for even moments: if the random vectors `X i` of a
-real inner product space are independent, with mean zero and finite moment of order `2m` for
-`i ∈ s`, then `𝔼 ‖∑ i ∈ s, X i‖ ^ (2m) ≤ (4m) ^ m 𝔼 (∑ i ∈ s, ‖X i‖ ^ 2) ^ m`. -/
+/-- The *Marcinkiewicz–Zygmund inequality* for even moments: if the random vectors $`X(i)` of a real
+inner product space are independent, with mean zero and finite moment of order $`2m` for $`i \in s`,
+then
+$`\mathbb{E} \|\sum_{i \in s} X(i)\|^{2m} \le (4m)^m \mathbb{E} \left(\sum_{i \in s} \|X(i)\|^2\right)^m`.
+-/
 theorem integral_norm_sum_pow_le_pow_mul_integral {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] [CompleteSpace E] {X : ι → Ω → E} (hindep : iIndepFun X μ)
     (s : Finset ι) (hmean : ∀ i ∈ s, ∫ ω, X i ω ∂μ = 0) (m : ℕ)

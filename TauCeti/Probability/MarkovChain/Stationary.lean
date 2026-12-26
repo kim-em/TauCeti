@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.Invariance
 public import TauCeti.Probability.MarkovChain.MarkovProperty
 
+set_option doc.verso true
+
 /-!
 # Stationary Markov path laws
 
@@ -24,7 +26,7 @@ normalization is required.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.7.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.7.
 -/
 
 public section

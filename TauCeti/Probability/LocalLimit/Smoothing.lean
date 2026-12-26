@@ -10,29 +10,32 @@ public import Mathlib.Probability.Independence.CharacteristicFunction
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.Analysis.Bochner.CharFun.Inversion
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smoothing condition
 
-Let `X 0, X 1, …` be independent identically distributed real random variables, `φ` the
-characteristic function of `X 0`, and `Sₙ = X 0 + ⋯ + X (n - 1)`. The **smoothing condition** of
-Gnedenko's local limit theorem for densities asks that some power `|φ|^ν` be integrable. This file
-proves that it holds exactly when some partial sum `Sₙ` has a bounded density
-(`TauCeti.Probability.exists_integrable_norm_charFun_pow_iff`).
+Let $`X 0, X 1, \ldots` be independent identically distributed real random variables, $`\varphi` the
+characteristic function of $`X 0`, and $`S_n = X 0 + \cdots + X (n - 1)`. The *smoothing condition*
+of Gnedenko's local limit theorem for densities asks that some power $`|\varphi|^{\nu}` be
+integrable. This file proves that it holds exactly when some partial sum $`S_n` has a bounded
+density ({forward}`TauCeti.Probability.exists_integrable_norm_charFun_pow_iff`).
 
-The characteristic function of `Sₙ` is `φⁿ`. If `|φ|^ν` is integrable, the inversion theorem
-`MeasureTheory.Measure.eq_withDensity_charFunDensity` gives `S_ν` the density
-`MeasureTheory.Measure.charFunDensity`, which is bounded by `(2π)⁻¹ ∫ |φ|^ν`. Conversely, a
-bounded density of `Sₙ` is square integrable, so by Plancherel's theorem
-(`MeasureTheory.memLp_charFun_withDensity_two_of_ae_le`) the characteristic function `φⁿ` is
-square integrable, that is, `|φ|^(2n)` is integrable. The converse cannot in general keep the
-exponent: the uniform law on `[-1, 1]` has a bounded density, while `|φ(t)| = |sin t / t|` is not
-integrable and `|φ|²` is.
+The characteristic function of $`S_n` is $`\varphi^n`. If $`|\varphi|^{\nu}` is integrable, the
+inversion theorem {name}`MeasureTheory.Measure.eq_withDensity_charFunDensity` gives $`S_{\nu}` the
+density {name}`MeasureTheory.Measure.charFunDensity`, which is bounded by
+$`(2\pi)^{-1} \int |\varphi|^{\nu}`. Conversely, a bounded density of $`S_n` is square integrable,
+so by Plancherel's theorem ({name}`MeasureTheory.memLp_charFun_withDensity_two_of_ae_le`) the
+characteristic function $`\varphi^n` is square integrable, that is, $`|\varphi|^{2n}` is integrable.
+The converse cannot in general keep the exponent: the uniform law on $`[-1, 1]` has a bounded
+density, while $`|\varphi(t)| = |\sin t / t|` is not integrable and $`|\varphi|^2` is.
 
 ## Main results
 
-* `TauCeti.Probability.exists_integrable_norm_charFun_pow_iff`: some power of `|φ|` is integrable
-  if and only if some partial sum has a bounded density.
+* {forward}`TauCeti.Probability.exists_integrable_norm_charFun_pow_iff`: some power of $`|\varphi|`
+  is integrable if and only if some partial sum has a bounded density.
 
 ## References
 
@@ -51,10 +54,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **The smoothing condition.** For independent identically distributed real random variables
-`X i` with characteristic function `φ`, some power `|φ|^ν` is integrable if and only if, for some
-`n`, the law of `X 0 + ⋯ + X (n - 1)` has a bounded measurable density with respect to Lebesgue
-measure. -/
+/-- *The smoothing condition.* For independent identically distributed real random variables $`X i`
+with characteristic function $`\varphi`, some power $`|\varphi|^{\nu}` is integrable if and only if,
+for some $`n`, the law of $`X 0 + \cdots + X (n - 1)` has a bounded measurable density with respect
+to Lebesgue measure. -/
 theorem exists_integrable_norm_charFun_pow_iff [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
     (hindep : iIndepFun X P) (hident : ∀ i, IdentDistrib (X i) (X 0) P P) :
     (∃ ν : ℕ, Integrable (fun t ↦ ‖charFun (P.map (X 0)) t‖ ^ ν)) ↔

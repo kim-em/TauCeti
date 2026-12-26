@@ -9,12 +9,14 @@ public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Basic
 public import TauCeti.Probability.MarkovChain.Period
 public import TauCeti.Probability.Kernel.Reachability
 
+set_option doc.verso true
+
 /-!
 # Communication and period of integer walks
 
 For a nearest-neighbor walk with both step probabilities positive, every integer is
-reachable from every other integer. More precisely, a time-`n` transition has positive
-mass exactly at the binomial lattice points between `x - n` and `x + n`. These facts
+reachable from every other integer. More precisely, a time-$`n` transition has positive
+mass exactly at the binomial lattice points between $`x - n` and $`x + n`. These facts
 allow irreducible-chain recurrence and invariant-probability results to be applied to
 the integer walk.
 
@@ -25,7 +27,7 @@ these integer walks is aperiodic. No recurrence classification is asserted here.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.2 and 1.6.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.2 and 1.6.
 -/
 
 public section
@@ -34,7 +36,7 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- With both step probabilities positive, the support of the time-`n` transition
+/-- With both step probabilities positive, the support of the time-{lean}`n` transition
 is exactly the binomial lattice, including both endpoints. -/
 theorem integerWalk_pow_apply_singleton_pos_iff {p : unitInterval}
     (hp : 0 < (p : ℝ)) (hp' : (p : ℝ) < 1) (n : ℕ) (x y : ℤ) :

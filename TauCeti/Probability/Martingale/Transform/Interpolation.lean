@@ -10,12 +10,14 @@ public import TauCeti.Probability.Martingale.Transform.Basic
 import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Matrix
 import TauCeti.Probability.Martingale.Transform.Matrix
 
+set_option doc.verso true
+
 /-!
 # Interpolation of finite scalar martingale transforms
 
 A fixed scalar transform on a finite discrete sample space with a finite measure and a
 filtration acts almost everywhere by the same matrix on every Banach fibre. Bounds at
-exponents `p₀`, `p₁` on a compatible couple therefore give the geometric-mean bound on its
+exponents $`p_0`, $`p_1` on a compatible couple therefore give the geometric-mean bound on its
 Lions–Peetre second mean space at the interpolated exponent. The initial value is
 transformed as well. Atom masses are arbitrary, and the coefficients may depend on the
 sample point.
@@ -26,9 +28,9 @@ In particular this applies to deterministic phase transforms on finite sign cube
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 292–294.
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*,
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_,
   Publ. Math. IHÉS 19 (1964), Chapter I.
 -/
 

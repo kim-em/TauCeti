@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Integral.Bind
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Means and covariances of mixtures
@@ -19,25 +22,27 @@ the mixing measure; taking the same observable twice gives the law of total vari
 
 Throughout, the component family need only be almost everywhere measurable. Component means are the
 component Bochner integrals; they are genuine averages only where the component is a probability
-measure, and they are `0` by convention for observables that are not integrable under the component
-or that take values in an incomplete space. The `Lᵖ` bounds on the component means are
-`MeasureTheory.Measure.eLpNorm_integral_bind_le` and `MeasureTheory.Measure.memLp_integral_bind`.
-If almost every component has mass at most a constant, then for real observables in `Lᵖ` and
-`L^q` of the mixture with conjugate exponents `p` and `q` the component covariances are
-integrable, and so are the component variances of a square-integrable observable; no assumption
-on the mixing measure is needed for this. The laws of total covariance and variance need almost
-every component to be a probability measure and the mixing measure to be finite, but not of mass
-one: Mathlib's `covariance` and `variance` are defined for
-every measure and center by raw integrals, not by normalized averages, and the identities hold in
-that sense for every finite mixing measure. They fail for some infinite mixing measures. The
-covariance formula applies to any pair of real observables in `Lᵖ` and `L^q` of the mixture with
-conjugate exponents, for instance two square-integrable observables, such as coordinates of a
-vector-valued law, or an integrable observable and an essentially bounded one.
+measure, and they are $`0` by convention for observables that are not integrable under the component
+or that take values in an incomplete space. The $`L^p` bounds on the component means are
+{name}`MeasureTheory.Measure.eLpNorm_integral_bind_le` and
+{name}`MeasureTheory.Measure.memLp_integral_bind`. If almost every component has mass at most a
+constant, then for real observables in $`L^p` and $`L^q` of the mixture with conjugate exponents
+$`p` and $`q` the component covariances are integrable, and so are the component variances of a
+square-integrable observable; no assumption on the mixing measure is needed for this. The laws of
+total covariance and variance need almost every component to be a probability measure and the mixing
+measure to be finite, but not of mass one: Mathlib's
+{forward_lean (ns := ProbabilityTheory.Kernel)}`covariance` and
+{forward_lean (ns := ProbabilityTheory.Kernel)}`variance` are defined for every measure and center
+by raw integrals, not by normalized averages, and the identities hold in that sense for every finite
+mixing measure. They fail for some infinite mixing measures. The covariance formula applies to any
+pair of real observables in $`L^p` and $`L^q` of the mixture with conjugate exponents, for instance
+two square-integrable observables, such as coordinates of a vector-valued law, or an integrable
+observable and an essentially bounded one.
 
 The integration steps use Mathlib's kernel-composition theory through
-`TauCeti.MeasureTheory.Integral.Bind`. The extended-variance identity on a product of measures,
-which is the law of total variance for the mixture of the sections, is in
-`TauCeti.Probability.Moments.Variance`.
+{module}`TauCeti.MeasureTheory.Integral.Bind`. The extended-variance identity on a product of
+measures, which is the law of total variance for the mixture of the sections, is in
+{module -checked}`TauCeti.Probability.Moments.Variance`.
 -/
 
 public section
@@ -54,9 +59,9 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 variable {X Y : β → ℝ} {p q : ℝ≥0∞} [p.HolderConjugate q]
 
-/-- If almost every component is a finite measure, then for real observables in `Lᵖ` and `L^q` of
-the mixture with conjugate exponents `p` and `q`, almost every component covariance is the
-component integral of the product plus the component mass minus `2`, times the product of the
+/-- If almost every component is a finite measure, then for real observables in $`L^p` and $`L^q` of
+the mixture with conjugate exponents {lean}`p` and {lean}`q`, almost every component covariance is
+the component integral of the product plus the component mass minus $`2`, times the product of the
 component integrals. -/
 private theorem covariance_ae_eq_bind (hK : AEMeasurable K μ)
     (hfin : ∀ᵐ a ∂μ, IsFiniteMeasure (K a))
@@ -68,9 +73,9 @@ private theorem covariance_ae_eq_bind (hK : AEMeasurable K μ)
   exact covariance_eq_integral_mul_add (hXa.integrable (ENNReal.HolderConjugate.one_le p q))
     (hYa.integrable (ENNReal.HolderConjugate.one_le q p)) (hXa.integrable_mul hYa)
 
-/-- If almost every component has mass at most `c`, then for real observables in `Lᵖ` and `L^q`
-of the mixture with conjugate exponents `p` and `q`, the component covariances are integrable
-under the mixing measure. -/
+/-- If almost every component has mass at most {lean}`c`, then for real observables in $`L^p` and
+$`L^q` of the mixture with conjugate exponents {lean}`p` and {lean}`q`, the component covariances
+are integrable under the mixing measure. -/
 theorem integrable_covariance_bind {c : ℝ≥0} (hK : AEMeasurable K μ)
     (hmass : ∀ᵐ a ∂μ, K a Set.univ ≤ c)
     (hX : MemLp X p (μ.bind K)) (hY : MemLp Y q (μ.bind K)) :
@@ -95,7 +100,7 @@ theorem integrable_covariance_bind {c : ℝ≥0} (hK : AEMeasurable K μ)
   exact (hprod.add (hmeans.bdd_mul hm hbdd)).congr (covariance_ae_eq_bind hK
     (hmass.mono fun _ ha ↦ ⟨ha.trans_lt ENNReal.coe_lt_top⟩) hX hY).symm
 
-/-- If almost every component has mass at most `c`, then for a real observable that is
+/-- If almost every component has mass at most {lean}`c`, then for a real observable that is
 square-integrable under the mixture, the component variances are integrable under the mixing
 measure. -/
 theorem integrable_variance_bind {c : ℝ≥0} (hK : AEMeasurable K μ)
@@ -107,12 +112,12 @@ theorem integrable_variance_bind {c : ℝ≥0} (hK : AEMeasurable K μ)
 
 variable [IsFiniteMeasure μ]
 
-/-- **Law of total covariance**: for real observables in `Lᵖ` and `L^q` of the mixture with
-conjugate exponents `p` and `q`, for instance two square-integrable observables, if the mixing
-measure is finite and almost every component is a probability measure, then the covariance of the
-mixture is the integral of the component covariances against the mixing measure plus the
-covariance of the component means under the mixing measure. Both covariances are Mathlib's,
-centered by raw integrals. -/
+/-- *Law of total covariance*: for real observables in $`L^p` and $`L^q` of the mixture with
+conjugate exponents {lean}`p` and {lean}`q`, for instance two square-integrable observables, if the
+mixing measure is finite and almost every component is a probability measure, then the covariance of
+the mixture is the integral of the component covariances against the mixing measure plus the
+covariance of the component means under the mixing measure. Both covariances are Mathlib's, centered
+by raw integrals. -/
 theorem covariance_bind (hK : AEMeasurable K μ)
     (hprob : ∀ᵐ a ∂μ, IsProbabilityMeasure (K a))
     (hX : MemLp X p (μ.bind K)) (hY : MemLp Y q (μ.bind K)) :
@@ -152,7 +157,7 @@ theorem covariance_bind (hK : AEMeasurable K μ)
     Measure.integral_bind hK (hY.integrable hq)]
   ring
 
-/-- **Law of total variance**: for a real observable that is square-integrable under the mixture,
+/-- *Law of total variance*: for a real observable that is square-integrable under the mixture,
 if the mixing measure is finite and almost every component is a probability measure, then the
 variance of the mixture is the integral of the component variances against the mixing measure plus
 the variance of the component means under the mixing measure. Both variances are Mathlib's,
@@ -177,7 +182,7 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure α} {X Y : β → ℝ}
 
 /-- For a finite kernel, the component Bochner integrals of a normed-space observable in
-`Lᵖ` of the composition are in `Lᵖ` of the mixing measure when `1 ≤ p`. -/
+$`L^p` of the composition are in $`L^p` of the mixing measure when $`1 \le p`. -/
 theorem memLp_integral (κ : Kernel α β) [IsFiniteKernel κ]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : β → E} {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hf : MemLp f p (κ ∘ₘ μ)) :
@@ -197,8 +202,8 @@ theorem integrable_variance (κ : Kernel α β) [IsFiniteKernel κ] (hX : MemLp 
 variable [IsFiniteMeasure μ]
 
 /-- The law of total covariance for the composition of a finite measure and a Markov kernel, for
-real observables in `Lᵖ` and `L^q` of the composition with conjugate exponents `p` and `q`, for
-instance two square-integrable observables. -/
+real observables in $`L^p` and $`L^q` of the composition with conjugate exponents {lean}`p` and
+{lean}`q`, for instance two square-integrable observables. -/
 theorem covariance_comp (κ : Kernel α β) [IsMarkovKernel κ] {p q : ℝ≥0∞} [p.HolderConjugate q]
     (hX : MemLp X p (κ ∘ₘ μ)) (hY : MemLp Y q (κ ∘ₘ μ)) :
     covariance X Y (κ ∘ₘ μ) = (∫ a, covariance X Y (κ a) ∂μ) +

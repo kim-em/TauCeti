@@ -13,69 +13,74 @@ import TauCeti.MeasureTheory.Function.PolynomialMemLp
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.UniformIntegrable
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 import TauCeti.MeasureTheory.Measure.Tight.Moment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence from convergence of moments
 
-The *method of moments* on the real line: if probability measures `μᵢ` on `ℝ` have eventually
-finite moments of every order and `∫ xⁿ dμᵢ → ∫ xⁿ dμ` for every `n`, where the limit `μ` is
-determined by its moments (`MeasureTheory.Measure.IsMomentDeterminate`), then `μᵢ → μ` weakly.
-Finiteness is only assumed for the even moments, which control the others. The approximating
-measures need not be compactly supported. This is how a limit theorem proved by computing moments,
-such as the free central limit theorem, the moment convergence of a random-matrix ensemble or a
-central limit theorem by cumulants, is turned into weak convergence of the corresponding laws.
+The _method of moments_ on the real line: if probability measures $`\mu_i` on $`\mathbb{R}` have
+eventually finite moments of every order and $`\int x^n \, d\mu_i \to \int x^n \, d\mu` for every
+$`n`, where the limit $`\mu` is determined by its moments
+({name}`MeasureTheory.Measure.IsMomentDeterminate`), then $`\mu_i \to \mu` weakly. Finiteness is
+only assumed for the even moments, which control the others. The approximating measures need not be
+compactly supported. This is how a limit theorem proved by computing moments, such as the free
+central limit theorem, the moment convergence of a random-matrix ensemble or a central limit theorem
+by cumulants, is turned into weak convergence of the corresponding laws.
 
-Determinacy cannot be dropped: the log-normal law has the same moments as other probability
-measures (`TauCeti.Probability.not_isMomentDeterminate_logNormalMeasure`), so moment convergence
-to its moments does not identify a weak limit.
+Determinacy cannot be dropped: the log-normal law has the same moments as other probability measures
+({name (scope := "TauCeti.Probability.Distributions.LogNormal.MomentIndeterminacy")}`TauCeti.Probability.not_isMomentDeterminate_logNormalMeasure`),
+so moment convergence to its moments does not identify a weak limit.
 
 ## Main results
 
-* `TauCeti.abs_integral_eval_sub_le` — a polynomial within `δ` of a bounded continuous function
-  almost everywhere has integral within `δ` of that of the function, against a probability measure.
-* `MeasureTheory.FiniteMeasure.integrable_pow_two_mul_of_tendsto` and
-  `MeasureTheory.FiniteMeasure.tendsto_integral_pow_of_tendsto` — along a weakly convergent
-  family of finite measures with eventually finite and bounded moments of an even order `2k`, the
-  limit has a finite moment of order `2k` when the filter is nontrivial, and the moments of every
-  order `n < 2k` converge.
-* `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow_of_isMomentDeterminate` — the
-  method of moments for a moment-determinate limit.
-* `MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_integral_pow_of_isMomentDeterminate` —
-  when the even moments are eventually finite and eventually bounded, weak convergence to a
+* {forward}`TauCeti.abs_integral_eval_sub_le` — a polynomial within $`\delta` of a bounded
+  continuous function almost everywhere has integral within $`\delta` of that of the function,
+  against a probability measure.
+* {forward}`MeasureTheory.FiniteMeasure.integrable_pow_two_mul_of_tendsto` and
+  {forward}`MeasureTheory.FiniteMeasure.tendsto_integral_pow_of_tendsto` — along a weakly convergent
+  family of finite measures with eventually finite and bounded moments of an even order $`2k`, the
+  limit has a finite moment of order $`2k` when the filter is nontrivial, and the moments of every
+  order $`n < 2k` converge.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow_of_isMomentDeterminate`
+  — the method of moments for a moment-determinate limit.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_integral_pow_of_isMomentDeterminate`
+  — when the even moments are eventually finite and eventually bounded, weak convergence to a
   moment-determinate law is convergence of all moments.
-* `MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow` — the special case of a
-  compactly supported limit.
-* `MeasureTheory.ProbabilityMeasure.tendsto_integral_pow_of_tendsto` — conversely, along a weakly
-  convergent family eventually concentrated on a common compact set, every moment converges.
-* `MeasureTheory.ProbabilityMeasure.exists_forall_mem_of_integral_pow_close_of_mem_nhds` — every
-  weak neighbourhood of a moment-determinate law contains all laws whose moment of some even order
-  `2N` is finite and whose moments up to order `2N` are close to its own.
-* `MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_of_tendsto_measure_integral_pow`
-  and `MeasureTheory.ProbabilityMeasure.ae_tendsto_of_ae_tendsto_integral_pow` — the versions for
-  random probability measures, in measure on varying sample spaces (in probability when the
-  sample measures are probability measures) and almost surely.
-* `MeasureTheory.tendstoInDistribution_of_tendsto_integral_pow` — the version for real random
-  variables and convergence in distribution.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow` — the special case of
+  a compactly supported limit.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_integral_pow_of_tendsto` — conversely, along a
+  weakly convergent family eventually concentrated on a common compact set, every moment converges.
+* {forward}`MeasureTheory.ProbabilityMeasure.exists_forall_mem_of_integral_pow_close_of_mem_nhds` —
+  every weak neighbourhood of a moment-determinate law contains all laws whose moment of some even
+  order $`2N` is finite and whose moments up to order $`2N` are close to its own.
+* {forward}`MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_of_tendsto_measure_integral_pow`
+  and {forward}`MeasureTheory.ProbabilityMeasure.ae_tendsto_of_ae_tendsto_integral_pow` — the
+  versions for random probability measures, in measure on varying sample spaces (in probability when
+  the sample measures are probability measures) and almost surely.
+* {forward}`MeasureTheory.tendstoInDistribution_of_tendsto_integral_pow` — the version for real
+  random variables and convergence in distribution.
 
 ## Implementation notes
 
-The convergence `∫ p dμᵢ → ∫ p dμ` of the integral of a polynomial `p`, given the convergence of
-the moments in its support and their integrability against `μ` and, eventually, against `μᵢ`, is
-`TauCeti.tendsto_integral_eval_of_tendsto_integral_pow`
-(`TauCeti.MeasureTheory.Function.PolynomialMemLp`).
+The convergence $`\int p \, d\mu_i \to \int p \, d\mu` of the integral of a polynomial $`p`, given
+the convergence of the moments in its support and their integrability against $`\mu` and,
+eventually, against $`\mu_i`, is {name}`TauCeti.tendsto_integral_eval_of_tendsto_integral_pow`
+({module}`TauCeti.MeasureTheory.Function.PolynomialMemLp`).
 
-The proof runs through Prokhorov's theorem. Convergent second moments are eventually bounded,
-so the family restricted to an eventual set of indices is tight, and every cluster point `ν` is
-its limit along some finer ultrafilter. A bound on the moment of order `2k` makes the moments of
-order `n < 2k` converge along the family (`TauCeti.tendsto_integral_of_rpow_bound` with exponent
-`2k / n > 1`), so `ν` has the limiting moments, and determinacy gives `ν = μ`. The random
+The proof runs through Prokhorov's theorem. Convergent second moments are eventually bounded, so the
+family restricted to an eventual set of indices is tight, and every cluster point $`\nu` is its
+limit along some finer ultrafilter. A bound on the moment of order $`2k` makes the moments of order
+$`n < 2k` converge along the family ({name}`TauCeti.tendsto_integral_of_rpow_bound` with exponent
+$`2k / n > 1`), so $`\nu` has the limiting moments, and determinacy gives $`\nu = \mu`. The random
 versions use the neighbourhood form and a finite union bound
-(`MeasureTheory.tendsto_measure_of_subset_biUnion_finset`).
+({name}`MeasureTheory.tendsto_measure_of_subset_biUnion_finset`).
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley (1995), Theorems 30.1 and 30.2.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley (1995), Theorems 30.1 and 30.2.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Theorem 2.4.4 and its proof.
 -/
 
@@ -86,16 +91,16 @@ open scoped Topology ENNReal BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- A finite moment of order `2k` that is at most `C` bounds the lower integral of `x²ᵏ` by
-`ofReal C`. -/
+/-- A finite moment of order $`2k` that is at most {name}`C` bounds the lower integral of $`x^{2k}`
+by {lean}`ENNReal.ofReal C`. -/
 private theorem lintegral_ofReal_pow_two_mul_le {ρ : Measure ℝ} {k : ℕ} {C : ℝ}
     (h : Integrable (fun x : ℝ ↦ x ^ (2 * k)) ρ) (hC : ∫ x, x ^ (2 * k) ∂ρ ≤ C) :
     ∫⁻ x, ENNReal.ofReal (x ^ (2 * k)) ∂ρ ≤ ENNReal.ofReal C := by
   rw [← ofReal_integral_eq_lintegral_ofReal h (ae_of_all _ fun x ↦ (even_two_mul k).pow_nonneg x)]
   exact ENNReal.ofReal_le_ofReal hC
 
-/-- If `|p - f| ≤ δ` almost everywhere for a probability measure `μ`, then
-`|∫ p dμ - ∫ f dμ| ≤ δ`. -/
+/-- If $`|p - f| \le \delta` almost everywhere for a probability measure {lean}`μ`, then
+$`\left|\int p \, d\mu - \int f \, d\mu\right| \le \delta`. -/
 theorem abs_integral_eval_sub_le {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {f : ℝ →ᵇ ℝ} {p : ℝ[X]} {δ : ℝ} (hp : ∀ᵐ x ∂μ, |p.eval x - f x| ≤ δ) :
     |∫ x, p.eval x ∂μ - ∫ x, f x ∂μ| ≤ δ := by
@@ -117,9 +122,9 @@ variable {ι : Type*} {l : Filter ι}
 
 /-! ### Moments along weakly convergent families -/
 
-/-- **Weak limits inherit bounded even moments.** If finite measures `μᵢ → μ` weakly along a
-nontrivial filter and the moments of order `2k` are eventually finite and at most `C`, then the
-moment of order `2k` of `μ` is finite. -/
+/-- *Weak limits inherit bounded even moments.* If finite measures $`\mu_i \to \mu` weakly along a
+nontrivial filter and the moments of order $`2k` are eventually finite and at most {name}`C`, then
+the moment of order $`2k` of {lean}`μ` is finite. -/
 theorem integrable_pow_two_mul_of_tendsto [l.NeBot] {μs : ι → FiniteMeasure ℝ}
     {μ : FiniteMeasure ℝ} (h : Tendsto μs l (𝓝 μ)) {k : ℕ} {C : ℝ}
     (hint : ∀ᶠ i in l, Integrable (fun x : ℝ ↦ x ^ (2 * k)) (μs i : Measure ℝ))
@@ -132,9 +137,10 @@ theorem integrable_pow_two_mul_of_tendsto [l.NeBot] {μs : ι → FiniteMeasure 
     ((hint.and hC).mono fun i hi ↦ lintegral_ofReal_pow_two_mul_le hi.1 hi.2)).trans_lt
     ENNReal.ofReal_lt_top
 
-/-- **Moments along weak convergence.** If finite measures `μᵢ → μ` weakly and the moments of an
-even order `2k` are eventually finite and at most `C`, then every moment of lower order converges:
-`∫ xⁿ dμᵢ → ∫ xⁿ dμ` for `n < 2k`. The moment of order `0` is the mass. -/
+/-- *Moments along weak convergence.* If finite measures $`\mu_i \to \mu` weakly and the moments of
+an even order $`2k` are eventually finite and at most {name}`C`, then every moment of lower order
+converges: $`\int x^n \, d\mu_i \to \int x^n \, d\mu` for $`n < 2k`. The moment of order $`0` is the
+mass. -/
 theorem tendsto_integral_pow_of_tendsto {μs : ι → FiniteMeasure ℝ}
     {μ : FiniteMeasure ℝ} (h : Tendsto μs l (𝓝 μ)) {k : ℕ} {C : ℝ}
     (hint : ∀ᶠ i in l, Integrable (fun x : ℝ ↦ x ^ (2 * k)) (μs i : Measure ℝ))
@@ -167,9 +173,10 @@ variable {ι : Type*} {l : Filter ι}
 
 /-! ### The method of moments -/
 
-/-- **The method of moments for a moment-determinate limit.** Let `μᵢ` and `μ` be probability
-measures on `ℝ` such that `μ` is determined by its moments, every even moment of `μᵢ` is
-eventually finite, and `∫ xⁿ dμᵢ → ∫ xⁿ dμ` for every `n`. Then `μᵢ → μ` weakly. -/
+/-- *The method of moments for a moment-determinate limit.* Let $`\mu_i` and {lean}`μ` be
+probability measures on $`\mathbb{R}` such that {lean}`μ` is determined by its moments, every even
+moment of $`\mu_i` is eventually finite, and $`\int x^n \, d\mu_i \to \int x^n \, d\mu` for every
+$`n`. Then $`\mu_i \to \mu` weakly. -/
 theorem tendsto_of_tendsto_integral_pow_of_isMomentDeterminate {μs : ι → ProbabilityMeasure ℝ}
     {μ : ProbabilityMeasure ℝ} (hμ : (μ : Measure ℝ).IsMomentDeterminate)
     (hμs : ∀ n, ∀ᶠ i in l, Integrable (fun x : ℝ ↦ x ^ (2 * n)) (μs i : Measure ℝ))
@@ -209,9 +216,9 @@ theorem tendsto_of_tendsto_integral_pow_of_isMomentDeterminate {μs : ι → Pro
       ((h n).mono_left hU)
   exact toMeasure_injective (hμ.eq_of_forall_integral_pow_eq hνint hνmom)
 
-/-- **Weak convergence and convergence of moments.** If every even moment of `μᵢ` is eventually
-finite and eventually bounded, then `μᵢ` converges weakly to a moment-determinate law `μ` if and
-only if `∫ xⁿ dμᵢ → ∫ xⁿ dμ` for every `n`. -/
+/-- *Weak convergence and convergence of moments.* If every even moment of $`\mu_i` is eventually
+finite and eventually bounded, then $`\mu_i` converges weakly to a moment-determinate law {lean}`μ`
+if and only if $`\int x^n \, d\mu_i \to \int x^n \, d\mu` for every $`n`. -/
 theorem tendsto_iff_tendsto_integral_pow_of_isMomentDeterminate {μs : ι → ProbabilityMeasure ℝ}
     {μ : ProbabilityMeasure ℝ} (hμ : (μ : Measure ℝ).IsMomentDeterminate)
     (hμs : ∀ n, ∀ᶠ i in l, Integrable (fun x : ℝ ↦ x ^ (2 * n)) (μs i : Measure ℝ))
@@ -222,9 +229,10 @@ theorem tendsto_iff_tendsto_integral_pow_of_isMomentDeterminate {μs : ι → Pr
       ((tendsto_nhds_iff_toFiniteMeasure_tendsto_nhds l).1 h) (hμs (n + 1)) hC (by omega),
     tendsto_of_tendsto_integral_pow_of_isMomentDeterminate hμ hμs⟩
 
-/-- **The method of moments for a compactly supported limit.** Let `μᵢ` and `μ` be probability
-measures on `ℝ` such that `μ` is concentrated on a compact set, every even moment of `μᵢ` is
-eventually finite, and `∫ xⁿ dμᵢ → ∫ xⁿ dμ` for every `n`. Then `μᵢ → μ` weakly. -/
+/-- *The method of moments for a compactly supported limit.* Let $`\mu_i` and {lean}`μ` be
+probability measures on $`\mathbb{R}` such that {lean}`μ` is concentrated on a compact set, every
+even moment of $`\mu_i` is eventually finite, and $`\int x^n \, d\mu_i \to \int x^n \, d\mu` for
+every $`n`. Then $`\mu_i \to \mu` weakly. -/
 theorem tendsto_of_tendsto_integral_pow {μs : ι → ProbabilityMeasure ℝ}
     {μ : ProbabilityMeasure ℝ} {K : Set ℝ} (hK : IsCompact K) (hμK : (μ : Measure ℝ) Kᶜ = 0)
     (hμs : ∀ n, ∀ᶠ i in l, Integrable (fun x : ℝ ↦ x ^ (2 * n)) (μs i : Measure ℝ))
@@ -234,9 +242,9 @@ theorem tendsto_of_tendsto_integral_pow {μs : ι → ProbabilityMeasure ℝ}
   tendsto_of_tendsto_integral_pow_of_isMomentDeterminate
     (.of_isCompact_of_measure_compl_eq_zero hK hμK) hμs h
 
-/-- **Moments along weak convergence on a common compact set.** If probability measures `μᵢ → μ`
-weakly on `ℝ` and eventually every `μᵢ` is concentrated on a fixed compact set `K`, then every
-moment converges: `∫ xⁿ dμᵢ → ∫ xⁿ dμ`. -/
+/-- *Moments along weak convergence on a common compact set.* If probability measures
+$`\mu_i \to \mu` weakly on $`\mathbb{R}` and eventually every $`\mu_i` is concentrated on a fixed
+compact set {lean}`K`, then every moment converges: $`\int x^n \, d\mu_i \to \int x^n \, d\mu`. -/
 theorem tendsto_integral_pow_of_tendsto {μs : ι → ProbabilityMeasure ℝ}
     {μ : ProbabilityMeasure ℝ} (h : Tendsto μs l (𝓝 μ)) {K : Set ℝ} (hK : IsCompact K)
     (hμs : ∀ᶠ i in l, (μs i : Measure ℝ) Kᶜ = 0) (n : ℕ) :
@@ -258,11 +266,12 @@ theorem tendsto_integral_pow_of_tendsto {μs : ι → ProbabilityMeasure ℝ}
   · filter_upwards [hbound] with i hi
     simpa using (le_abs_self _).trans (norm_integral_le_of_norm_le_const hi)
 
-/-- **Weak neighbourhoods of a moment-determinate law.** Every weak neighbourhood `U` of a
-moment-determinate probability measure `μ` on `ℝ` contains, for some `N` and `δ > 0`, each
-probability measure whose moment of order `2N` is finite and whose moments of order at most `2N`
-are within `δ` of those of `μ`. The finiteness is part of the condition, since a measure with an
-infinite moment has the junk value `0` as its Bochner integral. -/
+/-- *Weak neighbourhoods of a moment-determinate law.* Every weak neighbourhood {lean}`U` of a
+moment-determinate probability measure {lean}`μ` on $`\mathbb{R}` contains, for some $`N` and
+$`\delta > 0`, each probability measure whose moment of order $`2N` is finite and whose moments of
+order at most $`2N` are within $`\delta` of those of {lean}`μ`. The finiteness is part of the
+condition, since a measure with an infinite moment has the junk value $`0` as its Bochner integral.
+-/
 theorem exists_forall_mem_of_integral_pow_close_of_mem_nhds {μ : ProbabilityMeasure ℝ}
     (hμ : (μ : Measure ℝ).IsMomentDeterminate) {U : Set (ProbabilityMeasure ℝ)}
     (hU : U ∈ 𝓝 μ) :
@@ -285,16 +294,17 @@ theorem exists_forall_mem_of_integral_pow_close_of_mem_nhds {μ : ProbabilityMea
 
 /-! ### Random probability measures -/
 
-/-- **The method of moments in measure.** Let `μᵢ ω` be random probability measures on `ℝ`,
-indexed by `ω` in spaces `Ωᵢ` with measures `Pᵢ` that may vary with `i`. Suppose that for every
-`n` the outer measure of the event that the moment of order `2n` of `μᵢ` is infinite tends to
-zero, and that every moment of `μᵢ` converges in measure to the corresponding moment of a
-moment-determinate law `μ`. Then `μᵢ → μ` weakly in measure: `Pᵢ (μᵢ ∉ U) → 0` for every weak
-neighbourhood `U` of `μ`. For probability measures `Pᵢ` this is convergence in probability. No
-measurability of the random measures or of these events is needed, since only outer measures
-appear. By `MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_iff_integral`, the
-conclusion is convergence in measure of every bounded continuous test integral `∫ f dμᵢ` to
-`∫ f dμ`. -/
+/-- *The method of moments in measure.* Let $`\mu_i \omega` be random probability measures on
+$`\mathbb{R}`, indexed by $`\omega` in spaces $`\Omega_i` with measures $`P_i` that may vary with
+$`i`. Suppose that for every $`n` the outer measure of the event that the moment of order $`2n` of
+$`\mu_i` is infinite tends to zero, and that every moment of $`\mu_i` converges in measure to the
+corresponding moment of a moment-determinate law {lean}`μ`. Then $`\mu_i \to \mu` weakly in measure:
+$`P_i (\mu_i \notin U) \to 0` for every weak neighbourhood {lean}`U` of {lean}`μ`. For probability
+measures $`P_i` this is convergence in probability. No measurability of the random measures or of
+these events is needed, since only outer measures appear. By
+{name (scope := "TauCeti.MeasureTheory.Measure.ProbabilityMeasure.ConvergenceInMeasure")}`MeasureTheory.ProbabilityMeasure.tendsto_measure_notMem_nhds_iff_integral`,
+the conclusion is convergence in measure of every bounded continuous test integral
+$`\int f \, d\mu_i` to $`\int f \, d\mu`. -/
 theorem tendsto_measure_notMem_nhds_of_tendsto_measure_integral_pow
     {ι : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i)]
     (P : (i : ι) → Measure (Ω i)) (μs : (i : ι) → Ω i → ProbabilityMeasure ℝ)
@@ -319,10 +329,10 @@ theorem tendsto_measure_notMem_nhds_of_tendsto_measure_integral_pow
     not_le, not_not] at hcon
   exact hω (hN _ (hcon 0 (by omega)).1 fun n hn ↦ (hcon n (by omega)).2)
 
-/-- **The method of moments almost surely.** If almost surely every even moment of the random
-probability measures `μᵢ ω` is eventually finite and every moment converges to the corresponding
-moment of a moment-determinate law `μ`, then almost surely `μᵢ ω → μ` weakly. The exceptional null
-sets may depend on the order of the moment. -/
+/-- *The method of moments almost surely.* If almost surely every even moment of the random
+probability measures $`\mu_i \omega` is eventually finite and every moment converges to the
+corresponding moment of a moment-determinate law {lean}`μ`, then almost surely
+$`\mu_i \omega \to \mu` weakly. The exceptional null sets may depend on the order of the moment. -/
 theorem ae_tendsto_of_ae_tendsto_integral_pow {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {μs : ι → Ω → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
     (hμ : (μ : Measure ℝ).IsMomentDeterminate)
@@ -337,9 +347,9 @@ end MeasureTheory.ProbabilityMeasure
 
 namespace MeasureTheory
 
-/-- **The method of moments for random variables.** Real random variables `Xᵢ` whose even moments
-are eventually finite and whose moments converge to those of a random variable `Z`, whose law is
-determined by its moments, converge to `Z` in distribution. -/
+/-- *The method of moments for random variables.* Real random variables $`X_i` whose even moments
+are eventually finite and whose moments converge to those of a random variable {lean}`Z`, whose law
+is determined by its moments, converge to {lean}`Z` in distribution. -/
 theorem tendstoInDistribution_of_tendsto_integral_pow {ι : Type*} {l : Filter ι}
     {Ω : ι → Type*} {m : ∀ i, MeasurableSpace (Ω i)} {P : (i : ι) → Measure (Ω i)}
     [∀ i, IsProbabilityMeasure (P i)] {Ω' : Type*} {m' : MeasurableSpace Ω'} {P' : Measure Ω'}

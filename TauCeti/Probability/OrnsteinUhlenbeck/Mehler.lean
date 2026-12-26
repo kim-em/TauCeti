@@ -9,39 +9,44 @@ public import TauCeti.Probability.OrnsteinUhlenbeck.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Half
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mehler's kernel and the reversibility of the Ornstein–Uhlenbeck semigroup
 
-For `t > 0` the Ornstein–Uhlenbeck kernel `ouKernel t x`, the Gaussian law with mean
-`e^(-t) • x` and covariance `(1 - e^(-2t)) • 1`, has a density with respect to the standard
-Gaussian law `γ`. With `ρ = e^(-t)` and `d` the dimension, this density is Mehler's kernel
+For $`t > 0` the Ornstein–Uhlenbeck kernel $`\operatorname{ouKernel}(t, x)`, the Gaussian law with
+mean $`e^{-t} \cdot x` and covariance $`(1 - e^{-2t}) \cdot 1`, has a density with respect to the
+standard Gaussian law $`\gamma`. With $`\rho = e^{-t}` and $`d` the dimension, this density is
+Mehler's kernel
 
-  `(1 - ρ²)^(-d/2) * exp (-(ρ² ‖x‖² - 2 ρ ⟪x, y⟫ + ρ² ‖y‖²) / (2 (1 - ρ²)))`,
+  $`(1 - \rho^2)^{-d/2} \exp\left(-\frac{\rho^2 \|x\|^2 - 2 \rho \langle x, y \rangle + \rho^2 \|y\|^2}{2 (1 - \rho^2)}\right)`,
 
 which is the quotient of the Lebesgue densities of the two Gaussian laws after completing the
-square. It is symmetric in `x` and `y`, so for every `t ≥ 0` the kernel satisfies detailed
-balance with respect to `γ`. Two consequences follow from detailed balance: the semigroup is
-symmetric on `L²(γ)`, and it carries a law `h · γ` to `(P_t h) · γ`.
+square. It is symmetric in $`x` and $`y`, so for every $`t \ge 0` the kernel satisfies detailed
+balance with respect to $`\gamma`. Two consequences follow from detailed balance: the semigroup is
+symmetric on $`L^2(\gamma)`, and it carries a law $`h \cdot \gamma` to $`(P_t h) \cdot \gamma`.
 
 ## Main definitions
 
-* `TauCeti.Probability.mehlerKernel`: Mehler's kernel at time `t`.
+* {forward}`TauCeti.Probability.mehlerKernel`: Mehler's kernel at time $`t`.
 
 ## Main statements
 
-* `TauCeti.Probability.ouKernel_apply_eq_withDensity`: for `t > 0`, `ouKernel t x` is the
-  standard Gaussian law weighted by `mehlerKernel t x`.
-* `TauCeti.Probability.isReversible_ouKernel`: for `t ≥ 0` the Ornstein–Uhlenbeck kernel
+* {forward}`TauCeti.Probability.ouKernel_apply_eq_withDensity`: for $`t > 0`,
+  $`\operatorname{ouKernel}(t, x)` is the standard Gaussian law weighted by
+  {forward}`TauCeti.Probability.mehlerKernel` applied to $`t` and $`x`.
+* {forward}`TauCeti.Probability.isReversible_ouKernel`: for $`t \ge 0` the Ornstein–Uhlenbeck kernel
   satisfies detailed balance with respect to the standard Gaussian law.
-* `TauCeti.Probability.integral_mul_ouSemigroup_comm`: for `t ≥ 0` the semigroup is symmetric on
-  `L²(γ)`, `∫ f · P_t g dγ = ∫ g · P_t f dγ`.
-* `TauCeti.Probability.withDensity_bind_ouKernel`: for `t ≥ 0` and an integrable `h ≥ 0`, the
-  law `h · γ` moves to `(P_t h) · γ`.
+* {forward}`TauCeti.Probability.integral_mul_ouSemigroup_comm`: for $`t \ge 0` the semigroup is
+  symmetric on $`L^2(\gamma)`, $`\int f \cdot P_t g \, d\gamma = \int g \cdot P_t f \, d\gamma`.
+* {forward}`TauCeti.Probability.withDensity_bind_ouKernel`: for $`t \ge 0` and an integrable
+  $`h \ge 0`, the law $`h \cdot \gamma` moves to $`(P_t h) \cdot \gamma`.
 
 ## References
 
-* R. van Handel, *Probability in High Dimension*, APC 550 lecture notes, Princeton University
+* R. van Handel, _Probability in High Dimension_, APC 550 lecture notes, Princeton University
   (2016), Lemma 2.22 and Example 8.13.
 -/
 
@@ -54,10 +59,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Mehler's kernel at time `t`: with `ρ = e^(-t)` and `d` the dimension,
-`(1 - ρ²)^(-d/2) * exp (-(ρ² ‖x‖² - 2 ρ ⟪x, y⟫ + ρ² ‖y‖²) / (2 (1 - ρ²)))`. For `t > 0` it is the
-density of `ouKernel t x` with respect to the standard Gaussian law
-(`TauCeti.Probability.ouKernel_apply_eq_withDensity`). -/
+/-- Mehler's kernel at time {lean}`t`: with $`\rho = e^{-t}` and $`d` the dimension,
+$`(1 - \rho^2)^{-d/2} \exp\left(-\frac{\rho^2 \|x\|^2 - 2 \rho \langle x, y \rangle + \rho^2 \|y\|^2}{2 (1 - \rho^2)}\right)`.
+For $`t > 0` it is the density of {lean}`ouKernel t x` with respect to the standard Gaussian law
+({forward}`TauCeti.Probability.ouKernel_apply_eq_withDensity`). -/
 noncomputable def mehlerKernel (t : ℝ) (x y : EuclideanSpace ℝ ι) : ℝ :=
   (1 - Real.exp (-2 * t)) ^ (-(Fintype.card ι : ℝ) / 2) *
     Real.exp (-(Real.exp (-2 * t) * ‖x‖ ^ 2 - 2 * Real.exp (-t) * ⟪x, y⟫ +
@@ -75,7 +80,7 @@ theorem mehlerKernel_comm (t : ℝ) (x y : EuclideanSpace ℝ ι) :
   rw [mehlerKernel_def, mehlerKernel_def, real_inner_comm]
   ring_nf
 
-/-- For `t > 0` Mehler's kernel is positive. -/
+/-- For $`t > 0` Mehler's kernel is positive. -/
 theorem mehlerKernel_pos {t : ℝ} (ht : 0 < t) (x y : EuclideanSpace ℝ ι) :
     0 < mehlerKernel t x y := by
   have hv : 0 < 1 - Real.exp (-2 * t) := Real.one_sub_exp_neg_two_mul_pos ht
@@ -89,8 +94,8 @@ theorem continuous_mehlerKernel (t : ℝ) :
   simp_rw [mehlerKernel_def]
   fun_prop
 
-/-- For `t > 0` the Ornstein–Uhlenbeck kernel at `x` is the standard Gaussian law weighted by
-Mehler's kernel `mehlerKernel t x`. -/
+/-- For $`t > 0` the Ornstein–Uhlenbeck kernel at {lean}`x` is the standard Gaussian law weighted by
+Mehler's kernel {lean}`mehlerKernel t x`. -/
 theorem ouKernel_apply_eq_withDensity {t : ℝ} (ht : 0 < t) (x : EuclideanSpace ℝ ι) :
     ouKernel t x = (stdGaussian (EuclideanSpace ℝ ι)).withDensity
       fun y ↦ ENNReal.ofReal (mehlerKernel t x y) := by
@@ -126,8 +131,8 @@ theorem ouKernel_apply_eq_withDensity {t : ℝ} (ht : 0 < t) (x : EuclideanSpace
     Real.mul_rpow (by positivity) hv.le]
   ring
 
-/-- For `t ≥ 0` the Ornstein–Uhlenbeck kernel satisfies detailed balance with respect to the
-standard Gaussian law. For `t > 0` this is the symmetry of Mehler's kernel; at `t = 0` the kernel
+/-- For $`t \ge 0` the Ornstein–Uhlenbeck kernel satisfies detailed balance with respect to the
+standard Gaussian law. For $`t > 0` this is the symmetry of Mehler's kernel; at $`t = 0` the kernel
 is the identity. -/
 theorem isReversible_ouKernel {t : ℝ} (ht : 0 ≤ t) :
     (ouKernel (ι := ι) t).IsReversible (stdGaussian (EuclideanSpace ℝ ι)) := by
@@ -138,8 +143,8 @@ theorem isReversible_ouKernel {t : ℝ} (ht : 0 ≤ t) :
       (continuous_mehlerKernel t).measurable.ennreal_ofReal
       (fun x y ↦ by rw [mehlerKernel_comm]) (.of_forall (ouKernel_apply_eq_withDensity ht))
 
-/-- For `t ≥ 0` the Ornstein–Uhlenbeck semigroup is symmetric on `L²` of the standard Gaussian
-law: `∫ f · P_t g dγ = ∫ g · P_t f dγ`. -/
+/-- For $`t \ge 0` the Ornstein–Uhlenbeck semigroup is symmetric on $`L^2` of the standard Gaussian
+law: $`\int f \cdot P_t g \, d\gamma = \int g \cdot P_t f \, d\gamma`. -/
 theorem integral_mul_ouSemigroup_comm {t : ℝ} (ht : 0 ≤ t) {f g : EuclideanSpace ℝ ι → ℝ}
     (hf : MemLp f 2 (stdGaussian (EuclideanSpace ℝ ι)))
     (hg : MemLp g 2 (stdGaussian (EuclideanSpace ℝ ι))) :
@@ -148,9 +153,9 @@ theorem integral_mul_ouSemigroup_comm {t : ℝ} (ht : 0 ≤ t) {f g : EuclideanS
   simp only [ouSemigroup_def]
   exact (isReversible_ouKernel ht).integral_mul_integral_comm hf hg
 
-/-- For `t ≥ 0` the Ornstein–Uhlenbeck kernel carries the law `h · γ`, for an integrable `h` that
-is almost everywhere nonnegative, to the law `(P_t h) · γ`, where `γ` is the standard Gaussian
-law. -/
+/-- For $`t \ge 0` the Ornstein–Uhlenbeck kernel carries the law $`h \cdot \gamma`, for an
+integrable {lean}`h` that is almost everywhere nonnegative, to the law $`(P_t h) \cdot \gamma`,
+where $`\gamma` is the standard Gaussian law. -/
 theorem withDensity_bind_ouKernel {t : ℝ} (ht : 0 ≤ t) {h : EuclideanSpace ℝ ι → ℝ}
     (hh : Integrable h (stdGaussian (EuclideanSpace ℝ ι)))
     (hh0 : 0 ≤ᵐ[stdGaussian (EuclideanSpace ℝ ι)] h) :

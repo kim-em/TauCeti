@@ -7,42 +7,53 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Softmax.Basic
 public import TauCeti.Probability.MDP.PolicyGradient.Direct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The policy gradient theorem for the softmax parametrization
 
-The *softmax parametrization* of policies of a finite Markov decision process assigns to a table
-of scores `θ : S → A → ℝ` the policy `π_θ s = softmax (θ s)`, that is
-`π_θ (a | s) = exp θ(s, a) / ∑ b, exp θ(s, b)` (`TauCeti.MDP.softmaxPolicy`). Every policy with
-full support arises so, and the parameters `θ` range over a whole vector space, so the averaged
-value `θ ↦ V^{π_θ}(μ)` can be maximised by unconstrained gradient ascent.
+The _softmax parametrization_ of policies of a finite Markov decision process assigns to a table of
+scores $`\theta : S \to A \to \mathbb{R}` the policy
+$`\pi_{\theta}(s) = \operatorname{softmax}(\theta(s))`, that is
+$`\pi_{\theta}(a | s) = \exp \theta(s, a) / \sum_{b} \exp \theta(s, b)`
+({forward}`TauCeti.MDP.softmaxPolicy`). Every policy with full support arises so, and the parameters
+$`\theta` range over a whole vector space, so the averaged value
+$`\theta \mapsto V^{\pi_{\theta}}(\mu)` can be maximised by unconstrained gradient ascent.
 
-This file computes the gradient of `θ ↦ V^{π_θ}(μ)`. By the chain rule through the policy gradient
-theorem for the direct parametrization (`TauCeti.MDP.fderiv_objective`) and the Jacobian of the
-softmax map (`TauCeti.hasFDerivAt_softmax`), the Q-function is replaced by the advantage, because
-the softmax Jacobian centres the Q-function at its `π_θ`-mean, which is the value.
+This file computes the gradient of $`\theta \mapsto V^{\pi_{\theta}}(\mu)`. By the chain rule
+through the policy gradient theorem for the direct parametrization
+({name}`TauCeti.MDP.fderiv_objective`) and the Jacobian of the softmax map
+({name}`TauCeti.hasFDerivAt_softmax`), the Q-function is replaced by the advantage, because the
+softmax Jacobian centres the Q-function at its $`\pi_{\theta}`-mean, which is the value.
 
 ## Main definitions
 
-* `TauCeti.MDP.softmaxPolicy θ`: the softmax policy `π_θ s = softmax (θ s)`.
-* `TauCeti.MDP.softmaxGrad γ μ θ`: the gradient of `θ ↦ V^{π_θ}(μ)`, the vector of the partial
-  derivatives `∂V^{π_θ}(μ) / ∂θ(s, a)` indexed by `S × A`.
+* {forward}`TauCeti.MDP.softmaxPolicy` $`\theta`: the softmax policy
+  $`\pi_{\theta}(s) = \operatorname{softmax}(\theta(s))`.
+* {forward}`TauCeti.MDP.softmaxGrad` $`\gamma` $`\mu` $`\theta`: the gradient of
+  $`\theta \mapsto V^{\pi_{\theta}}(\mu)`, the vector of the partial derivatives
+  $`\partial V^{\pi_{\theta}}(\mu) / \partial\theta(s, a)` indexed by $`S \times A`.
 
 ## Main results
 
-* `TauCeti.MDP.fderiv_softmaxPolicy_apply`: the derivative of `θ ↦ π_θ` in the direction `h` is,
-  at each state `s`, the softmax Jacobian at `θ s` applied to `h s`.
-* `TauCeti.MDP.fderiv_objective_softmaxPolicy`: the **policy gradient theorem** for the softmax
-  parametrization: for `γ < 1`, the derivative of `θ ↦ V^{π_θ}(μ)` in the direction `h` is
-  `∑ s, ∑ a, h s a * d^{π_θ}_μ s * π_θ (a | s) * A^{π_θ} s a / (1 - γ)`.
-* `TauCeti.MDP.softmaxGrad_apply`: `∂V^{π_θ}(μ) / ∂θ(s, a) = d^{π_θ}_μ s π_θ (a | s) A^{π_θ} s a /
-  (1 - γ)`, and `TauCeti.MDP.sum_softmaxGrad`: these partial derivatives sum to zero over the
-  actions at every state.
+* {forward}`TauCeti.MDP.fderiv_softmaxPolicy_apply`: the derivative of
+  $`\theta \mapsto \pi_{\theta}` in the direction $`h` is, at each state $`s`, the softmax Jacobian
+  at $`\theta s` applied to $`h(s)`.
+* {forward}`TauCeti.MDP.fderiv_objective_softmaxPolicy`: the *policy gradient theorem* for the
+  softmax parametrization: for $`\gamma < 1`, the derivative of
+  $`\theta \mapsto V^{\pi_{\theta}}(\mu)` in the direction $`h` is
+  $`\sum_{s} \sum_{a} h(s, a) \, d^{\pi_{\theta}}_{\mu}(s) \, \pi_{\theta}(a | s) \, A^{\pi_{\theta}}(s, a) / (1 - \gamma)`.
+* {forward}`TauCeti.MDP.softmaxGrad_apply`:
+  $`\partial V^{\pi_{\theta}}(\mu) / \partial\theta(s, a) = d^{\pi_{\theta}}_{\mu}(s) \pi_{\theta}(a | s) A^{\pi_{\theta}}(s, a) / (1 - \gamma)`,
+  and {forward}`TauCeti.MDP.sum_softmaxGrad`: these partial derivatives sum to zero over the actions
+  at every state.
 
 ## References
 
 * A. Agarwal, S. M. Kakade, J. D. Lee and G. Mahajan, *On the theory of policy gradient methods:
-  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. **22** (2021), no. 98,
+  optimality, approximation, and distribution shift*, J. Mach. Learn. Res. *22* (2021), no. 98,
   equation (10) and Lemma 40.
 * J. Mei, C. Xiao, Cs. Szepesvári and D. Schuurmans, *On the global convergence rates of softmax
   policy gradient methods*, ICML 2020, Lemma 1.
@@ -61,9 +72,10 @@ variable {S A : Type*} [Fintype A]
 
 /-! ### The softmax parametrization -/
 
-/-- The **softmax policy** `π_θ s = softmax (θ s)` of a table of scores `θ : S → A → ℝ`, so
-`π_θ (a | s) = exp θ(s, a) / ∑ b, exp θ(s, b)`. It is a policy when `A` is nonempty
-(`TauCeti.MDP.isChannel_softmaxPolicy`). -/
+/-- The *softmax policy* $`\pi_{\theta}(s) = \operatorname{softmax}(\theta(s))` of a table of scores
+$`\theta : S \to A \to \mathbb{R}`, so
+$`\pi_{\theta}(a | s) = \exp \theta(s, a) / \sum_{b} \exp \theta(s, b)`. It is a policy when
+{lean}`A` is nonempty ({forward}`TauCeti.MDP.isChannel_softmaxPolicy`). -/
 def softmaxPolicy (θ : S → A → ℝ) : S → A → ℝ :=
   fun s ↦ softmax (θ s)
 
@@ -75,7 +87,7 @@ theorem softmaxPolicy_apply (θ : S → A → ℝ) (s : S) : softmaxPolicy θ s 
 theorem softmaxPolicy_pos (θ : S → A → ℝ) (s : S) (a : A) : 0 < softmaxPolicy θ s a :=
   softmax_pos (θ s) a
 
-/-- When `A` is nonempty, the softmax policy is a policy. -/
+/-- When {lean}`A` is nonempty, the softmax policy is a policy. -/
 theorem isChannel_softmaxPolicy [Nonempty A] (θ : S → A → ℝ) : IsChannel (softmaxPolicy θ) where
   nonneg s a := (softmaxPolicy_pos θ s a).le
   sum_eq_one s := sum_softmax (θ s)
@@ -95,8 +107,10 @@ section Derivative
 
 variable [Finite S] [DecidableEq A]
 
-/-- The softmax parametrization `θ ↦ π_θ` has at `θ` the derivative that applies, at each state
-`s`, the softmax Jacobian at `θ s` to the row `h s` of the direction. -/
+/-- The softmax parametrization $`\theta \mapsto \pi_{\theta}` has at {lean}`θ` the derivative that
+applies, at each state $`s`, the softmax Jacobian at $`\theta s` to the row $`h(s)` of the
+direction.
+-/
 theorem hasFDerivAt_softmaxPolicy (θ : S → A → ℝ) :
     HasFDerivAt (softmaxPolicy : (S → A → ℝ) → S → A → ℝ)
       (ContinuousLinearMap.pi fun s ↦
@@ -107,8 +121,8 @@ theorem hasFDerivAt_softmaxPolicy (θ : S → A → ℝ) :
   simp only [softmaxPolicy_apply, ContinuousLinearMap.proj_pi]
   exact (hasFDerivAt_softmax (θ s)).comp θ (hasFDerivAt_apply s θ)
 
-/-- The derivative of the softmax parametrization at `θ` in the direction `h` is, at each state
-`s`, the softmax Jacobian at `θ s` applied to `h s`. -/
+/-- The derivative of the softmax parametrization at {lean}`θ` in the direction {lean}`h` is, at
+each state {lean}`s`, the softmax Jacobian at {lean}`θ s` applied to {lean}`h s`. -/
 theorem fderiv_softmaxPolicy_apply (θ h : S → A → ℝ) (s : S) :
     fderiv ℝ softmaxPolicy θ h s = softmaxJacobian (softmax (θ s)) *ᵥ h s := by
   rw [(hasFDerivAt_softmaxPolicy θ).fderiv]
@@ -126,8 +140,8 @@ theorem differentiable_softmaxPolicy [Finite S] :
 
 variable [Fintype S] [DecidableEq S] {M : MDP S A} {γ : ℝ≥0}
 
-/-- For `γ < 1`, the matrix `1 - γ P^{π_θ}` of a softmax policy is invertible. When `A` is empty,
-`P^{π_θ}` is zero. -/
+/-- For $`\gamma < 1`, the matrix $`1 - \gamma P^{\pi_{\theta}}` of a softmax policy is invertible.
+When {lean}`A` is empty, $`P^{\pi_{\theta}}` is zero. -/
 private theorem isUnit_one_sub_smul_transMatrix_softmaxPolicy (hγ : γ < 1) (θ : S → A → ℝ) :
     IsUnit (1 - (γ : ℝ) • M.transMatrix (softmaxPolicy θ)) := by
   cases isEmpty_or_nonempty A
@@ -137,9 +151,9 @@ private theorem isUnit_one_sub_smul_transMatrix_softmaxPolicy (hγ : γ < 1) (θ
     simp [h0]
   · exact isUnit_one_sub_smul_transMatrix hγ (isChannel_softmaxPolicy θ)
 
-/-- The softmax Jacobian centres the Q-function at its mean, which is the value: for `γ < 1`, the
-`(J h)`-weighted sum of `Q^{π_θ} s`, with `J` the softmax Jacobian at `θ s`, is the
-`h π_θ`-weighted sum of the advantage `A^{π_θ} s`. -/
+/-- The softmax Jacobian centres the Q-function at its mean, which is the value: for $`\gamma < 1`,
+the $`(J h)`-weighted sum of $`Q^{\pi_{\theta}} s`, with $`J` the softmax Jacobian at {lean}`θ s`,
+is the $`h \pi_{\theta}`-weighted sum of the advantage $`A^{\pi_{\theta}} s`. -/
 private theorem sum_softmaxJacobian_mulVec_mul_policyQ [DecidableEq A] (hγ : γ < 1)
     (θ h : S → A → ℝ) (s : S) :
     ∑ a, (softmaxJacobian (softmax (θ s)) *ᵥ h s) a * M.policyQ γ (softmaxPolicy θ) s a =
@@ -153,9 +167,9 @@ private theorem sum_softmaxJacobian_mulVec_mul_policyQ [DecidableEq A] (hγ : γ
   simp only [advantage_apply]
   exact Finset.sum_congr rfl fun a _ ↦ by ring
 
-/-- For `γ < 1`, the averaged value `θ ↦ V^{π_θ}(μ)` of softmax policies has at `θ` the
-derivative of `θ ↦ V^θ(μ)` at `π_θ` composed with the derivative of the softmax
-parametrization. -/
+/-- For $`\gamma < 1`, the averaged value $`\theta \mapsto V^{\pi_{\theta}}(\mu)` of softmax
+policies has at {lean}`θ` the derivative of $`\theta \mapsto V^{\theta}(\mu)` at $`\pi_{\theta}`
+composed with the derivative of the softmax parametrization. -/
 private theorem hasFDerivAt_objective_softmaxPolicy (hγ : γ < 1) (μ : S → ℝ)
     (θ : S → A → ℝ) :
     HasFDerivAt (fun θ ↦ M.objective γ μ (softmaxPolicy θ))
@@ -163,16 +177,18 @@ private theorem hasFDerivAt_objective_softmaxPolicy (hγ : γ < 1) (μ : S → �
   ((differentiableAt_objective (isUnit_one_sub_smul_transMatrix_softmaxPolicy hγ θ)
     μ).hasFDerivAt).comp θ (differentiable_softmaxPolicy θ).hasFDerivAt
 
-/-- For `γ < 1`, the averaged value `θ ↦ V^{π_θ}(μ)` of softmax policies is differentiable. -/
+/-- For $`\gamma < 1`, the averaged value $`\theta \mapsto V^{\pi_{\theta}}(\mu)` of softmax
+policies is differentiable. -/
 theorem differentiableAt_objective_softmaxPolicy (hγ : γ < 1) (μ : S → ℝ) (θ : S → A → ℝ) :
     DifferentiableAt ℝ (fun θ ↦ M.objective γ μ (softmaxPolicy θ)) θ :=
   (hasFDerivAt_objective_softmaxPolicy hγ μ θ).differentiableAt
 
-/-- **The policy gradient theorem** for the softmax parametrization: for `γ < 1`, every weight
-vector `μ` and every table of scores `θ`, the derivative of the averaged value
-`θ ↦ V^{π_θ}(μ)` at `θ` in the direction `h` is
-`∑ s, ∑ a, h s a * d^{π_θ}_μ s * π_θ (a | s) * A^{π_θ} s a / (1 - γ)`. So the partial derivative
-of `V^{π_θ}(μ)` in the score `θ(s, a)` is `d^{π_θ}_μ(s) π_θ(a | s) A^{π_θ}(s, a) / (1 - γ)`. -/
+/-- *The policy gradient theorem* for the softmax parametrization: for $`\gamma < 1`, every weight
+vector {lean}`μ` and every table of scores {lean}`θ`, the derivative of the averaged value
+$`\theta \mapsto V^{\pi_{\theta}}(\mu)` at {lean}`θ` in the direction {lean}`h` is
+$`\sum_{s} \sum_{a} h(s, a) \, d^{\pi_{\theta}}_{\mu}(s) \, \pi_{\theta}(a | s) \, A^{\pi_{\theta}}(s, a) / (1 - \gamma)`.
+So the partial derivative of $`V^{\pi_{\theta}}(\mu)` in the score $`\theta(s, a)` is
+$`d^{\pi_{\theta}}_{\mu}(s) \pi_{\theta}(a | s) A^{\pi_{\theta}}(s, a) / (1 - \gamma)`. -/
 theorem fderiv_objective_softmaxPolicy (hγ : γ < 1) (μ : S → ℝ) (θ h : S → A → ℝ) :
     fderiv ℝ (fun θ ↦ M.objective γ μ (softmaxPolicy θ)) θ h =
       ∑ s, ∑ a, h s a * M.visitation γ μ (softmaxPolicy θ) s * softmaxPolicy θ s a *
@@ -199,20 +215,23 @@ theorem fderiv_objective_softmaxPolicy (hγ : γ < 1) (μ : S → ℝ) (θ h : S
 variable [DecidableEq A]
 
 variable (M) in
-/-- The **softmax gradient** `∇_θ V^{π_θ}(μ)`: the vector, indexed by the state-action pairs, of the
-partial derivatives `∂V^{π_θ}(μ) / ∂θ(s, a)` of the averaged value of softmax policies. Its
-entries are computed by `TauCeti.MDP.softmaxGrad_apply`. -/
+/-- The *softmax gradient* $`\nabla_{\theta} V^{\pi_{\theta}}(\mu)`: the vector, indexed by the
+state-action pairs, of the partial derivatives
+$`\partial V^{\pi_{\theta}}(\mu) / \partial\theta(s, a)` of the averaged value of softmax policies.
+Its entries are computed by {forward}`TauCeti.MDP.softmaxGrad_apply`. -/
 def softmaxGrad (γ : ℝ≥0) (μ : S → ℝ) (θ : S → A → ℝ) : S × A → ℝ :=
   fun i ↦ fderiv ℝ (fun θ ↦ M.objective γ μ (softmaxPolicy θ)) θ (Pi.single i.1 (Pi.single i.2 1))
 
-/-- The softmax gradient is the vector of the partial derivatives of `θ ↦ V^{π_θ}(μ)`. -/
+/-- The softmax gradient is the vector of the partial derivatives of
+$`\theta \mapsto V^{\pi_{\theta}}(\mu)`. -/
 theorem softmaxGrad_def (μ : S → ℝ) (θ : S → A → ℝ) (i : S × A) :
     M.softmaxGrad γ μ θ i =
       fderiv ℝ (fun θ ↦ M.objective γ μ (softmaxPolicy θ)) θ (Pi.single i.1 (Pi.single i.2 1)) :=
   (rfl)
 
-/-- The entries of the softmax gradient: for `γ < 1`,
-`∂V^{π_θ}(μ) / ∂θ(s, a) = d^{π_θ}_μ s * π_θ (a | s) * A^{π_θ} s a / (1 - γ)`. -/
+/-- The entries of the softmax gradient: for $`\gamma < 1`,
+$`\partial V^{\pi_{\theta}}(\mu) / \partial\theta(s, a) = d^{\pi_{\theta}}_{\mu}(s) \cdot \pi_{\theta}(a | s) \cdot A^{\pi_{\theta}}(s, a) / (1 - \gamma)`.
+-/
 theorem softmaxGrad_apply (hγ : γ < 1) (μ : S → ℝ) (θ : S → A → ℝ) (s : S) (a : A) :
     M.softmaxGrad γ μ θ (s, a) =
       M.visitation γ μ (softmaxPolicy θ) s * softmaxPolicy θ s a *
@@ -227,8 +246,8 @@ theorem softmaxGrad_apply (hγ : γ < 1) (μ : S → ℝ) (θ : S → A → ℝ)
     simp [hs']
   · simp
 
-/-- The derivative of `θ ↦ V^{π_θ}(μ)` in the direction `h` is the pairing of `h` with the softmax
-gradient. -/
+/-- The derivative of $`\theta \mapsto V^{\pi_{\theta}}(\mu)` in the direction {lean}`h` is the
+pairing of {lean}`h` with the softmax gradient. -/
 theorem fderiv_objective_softmaxPolicy_eq_sum_softmaxGrad (μ : S → ℝ) (θ h : S → A → ℝ) :
     fderiv ℝ (fun θ ↦ M.objective γ μ (softmaxPolicy θ)) θ h =
       ∑ s, ∑ a, h s a * M.softmaxGrad γ μ θ (s, a) := by
@@ -238,8 +257,9 @@ theorem fderiv_objective_softmaxPolicy_eq_sum_softmaxGrad (μ : S → ℝ) (θ h
   conv_lhs => rw [hh]
   simp only [map_sum, map_smul, smul_eq_mul, softmaxGrad_def]
 
-/-- For `γ < 1`, the partial derivatives of `θ ↦ V^{π_θ}(μ)` sum to zero over the actions at every
-state, because adding a function of the state alone to `θ` does not change `π_θ`. -/
+/-- For $`\gamma < 1`, the partial derivatives of $`\theta \mapsto V^{\pi_{\theta}}(\mu)` sum to
+zero over the actions at every state, because adding a function of the state alone to {lean}`θ` does
+not change $`\pi_{\theta}`. -/
 @[simp]
 theorem sum_softmaxGrad (hγ : γ < 1) (μ : S → ℝ) (θ : S → A → ℝ) (s : S) :
     ∑ a, M.softmaxGrad γ μ θ (s, a) = 0 := by

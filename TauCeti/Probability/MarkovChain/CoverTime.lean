@@ -8,26 +8,30 @@ module
 public import TauCeti.MeasureTheory.Order.Lattice
 public import TauCeti.Probability.MarkovChain.MeanHittingTime.Basic
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cover times of a Markov chain
 
-The `Finset.coverTime` of a finite set along a path is the supremum of
-its singleton `hittingAfter` times, counting time zero. The
-`ProbabilityTheory.Kernel.meanCoverTime` is its extended nonnegative expectation
-under `TauCeti.Probability.markovChainLaw`. In particular,
-`ProbabilityTheory.Kernel.meanHittingTime_le_meanCoverTime` bounds the mean time to
+The {forward}`Finset.coverTime` of a finite set along a path is the supremum of
+its singleton {name (full := Function.hittingAfter)}`hittingAfter` times, counting time zero. The
+{forward}`ProbabilityTheory.Kernel.meanCoverTime` is its extended nonnegative expectation
+under {name}`TauCeti.Probability.markovChainLaw`. In particular,
+{forward}`ProbabilityTheory.Kernel.meanHittingTime_le_meanCoverTime` bounds the mean time to
 hit a target state by the mean time to cover the target set.
 
-Along a path, `Finset.isStoppingTime_coverTime` shows that the cover time is a stopping time.
-For `y ∈ B`, `Finset.toENNReal_coverTime_le_add_indicator` bounds the cover time of `B` by the
-cover time `T` of `B.erase y` plus, if `y` is not visited by time `T`, the entrance time of `y` by
-the path seen from time `T`; `Finset.pairwiseDisjoint_setOf_coverTime_erase_lt` shows that on each
-path this happens for at most one `y ∈ B`. These are the pathwise steps of Matthews' bound.
-From a fixed state `x`, `ProbabilityTheory.Kernel.meanCoverTime_dirac_insert_self` shows that
-adding `x` to the target does not change the mean cover time.
+Along a path, {forward}`Finset.isStoppingTime_coverTime` shows that the cover time is a stopping
+time. For $`y \in B`, {forward}`Finset.toENNReal_coverTime_le_add_indicator` bounds the cover time
+of $`B` by the cover time $`T` of $`B \setminus \{y\}` plus, if $`y` is not visited by time $`T`,
+the entrance time of $`y` by the path seen from time $`T`;
+{forward}`Finset.pairwiseDisjoint_setOf_coverTime_erase_lt` shows that on each path this happens for
+at most one $`y \in B`. These are the pathwise steps of Matthews' bound. From a fixed state $`x`,
+{forward}`ProbabilityTheory.Kernel.meanCoverTime_dirac_insert_self` shows that adding $`x` to the
+target does not change the mean cover time.
 
-* D. A. Levin and Y. Peres, *Markov Chains and Mixing Times*, 2nd ed., §11.1.
+* D. A. Levin and Y. Peres, _Markov Chains and Mixing Times_, 2nd ed., §11.1.
 -/
 
 public section
@@ -39,17 +43,17 @@ namespace Finset
 
 variable {S : Type*}
 
-/-- The time by which the path `ω` has visited every state in `A`, counting time zero.
-It is zero for the empty set and infinite if any state of `A` is never visited. -/
+/-- The time by which the path {lean}`ω` has visited every state in {lean}`A`, counting time zero.
+It is zero for the empty set and infinite if any state of {lean}`A` is never visited. -/
 noncomputable def coverTime (A : Finset S) (ω : ℕ → S) : WithTop ℕ :=
   A.sup fun y => Function.hittingAfter ω {y} 0
 
-/-- The `coverTime` is the finite supremum of singleton hitting times. -/
+/-- The {name}`coverTime` is the finite supremum of singleton hitting times. -/
 theorem coverTime_eq_sup (A : Finset S) (ω : ℕ → S) :
     coverTime A ω = A.sup fun y => Function.hittingAfter ω {y} 0 :=
   (rfl)
 
-/-- The `coverTime` of the empty set is zero along every path. -/
+/-- The {name}`coverTime` of the empty set is zero along every path. -/
 @[simp] theorem coverTime_empty (ω : ℕ → S) : coverTime ∅ ω = 0 := by
   rw [coverTime_eq_sup, Finset.sup_empty, bot_eq_zero]
 
@@ -90,20 +94,20 @@ theorem measurable_coverTime [MeasurableSpace S] {A : Finset S}
   rw [funext (coverTime_eq_sup A)]
   exact A.measurable_sup_apply fun y hy => measurable_hittingAfter_coord (hA y hy) 0
 
-/-- Enlarging the target set cannot decrease the `coverTime` along a fixed path. -/
+/-- Enlarging the target set cannot decrease the {name}`coverTime` along a fixed path. -/
 theorem coverTime_mono {A B : Finset S} (hAB : A ⊆ B) (ω : ℕ → S) :
     coverTime A ω ≤ coverTime B ω := by
   rw [coverTime_eq_sup, coverTime_eq_sup]
   exact Finset.sup_mono hAB
 
-/-- Every state `y ∈ A` is first hit no later than the `coverTime` of `A`. -/
+/-- Every state $`y \in A` is first hit no later than the {name}`coverTime` of {lean}`A`. -/
 theorem hittingAfter_le_coverTime {A : Finset S} {y : S} (hy : y ∈ A) (ω : ℕ → S) :
     Function.hittingAfter ω {y} 0 ≤ coverTime A ω :=
   coverTime_le_iff.mp le_rfl y hy
 
-/-- For every state `y`, the cover time of `B` is at most the cover time `T` of `B.erase y`, plus,
-on the event that `y` is not visited by time `T`, the entrance time of `y` by the path seen from
-time `T`. -/
+/-- For every state {lean}`y`, the cover time of {lean}`B` is at most the cover time $`T` of
+{lean}`B.erase y`, plus, on the event that {lean}`y` is not visited by time $`T`, the entrance time
+of {lean}`y` by the path seen from time $`T`. -/
 theorem toENNReal_coverTime_le_add_indicator [DecidableEq S] (B : Finset S) (y : S)
     (ω : ℕ → S) :
     ENat.toENNReal (coverTime B ω) ≤ ENat.toENNReal (coverTime (B.erase y) ω) +
@@ -130,9 +134,9 @@ theorem toENNReal_coverTime_le_add_indicator [DecidableEq S] (B : Finset S) (y :
   · rw [Set.indicator_of_notMem hlt, add_zero]
     exact ENat.toENNReal_mono (hB.trans_eq (max_eq_right (not_lt.mp hlt)))
 
-/-- On each path, at most one state `y ∈ B` is still unvisited when the other states of `B`
-have all been visited: the events `{coverTime (B.erase y) < τ_y}`, `y ∈ B`, are pairwise
-disjoint. -/
+/-- On each path, at most one state $`y \in B` is still unvisited when the other states of {lean}`B`
+have all been visited: the events $`\{\operatorname{coverTime}(B \setminus \{y\}) < \tau_y\}`,
+$`y \in B`, are pairwise disjoint. -/
 theorem pairwiseDisjoint_setOf_coverTime_erase_lt [DecidableEq S] (B : Finset S) :
     (B : Set S).PairwiseDisjoint fun y =>
       {ω | coverTime (B.erase y) ω < Function.hittingAfter ω {y} 0} := by
@@ -152,8 +156,8 @@ theorem isStoppingTime_coverTime [MeasurableSpace S] (A : Finset S)
   exact A.isStoppingTime_sup fun y hy =>
     Filtration.adapted_piLE.isStoppingTime_hittingAfter (hA y hy)
 
-/-- The event that a measurable singleton `{y}` is not yet visited when `A` is covered belongs to
-the σ-algebra of the cover time of `A`. -/
+/-- The event that a measurable singleton {lean}`({y} : Set S)` is not yet visited when {lean}`A` is
+covered belongs to the σ-algebra of the cover time of {lean}`A`. -/
 theorem measurableSet_coverTime_lt_hittingAfter [MeasurableSpace S] {A : Finset S}
     (hA : ∀ z ∈ A, MeasurableSet ({z} : Set S)) {y : S} (hy : MeasurableSet ({y} : Set S)) :
     MeasurableSet[(isStoppingTime_coverTime A hA).measurableSpace]
@@ -170,24 +174,24 @@ open Finset
 variable {S : Type*} [MeasurableSpace S] {κ : Kernel S S} [IsMarkovKernel κ]
   {ν : Measure S}
 
-/-- The expected `coverTime` of `A` for the chain with transition kernel `κ`
-and initial law `ν`, allowing an infinite expectation. -/
+/-- The expected {name}`coverTime` of {lean}`A` for the chain with transition kernel {lean}`κ`
+and initial law {lean}`ν`, allowing an infinite expectation. -/
 noncomputable def meanCoverTime (κ : Kernel S S) [IsMarkovKernel κ]
     (ν : Measure S) (A : Finset S) : ℝ≥0∞ :=
   ∫⁻ ω, ENat.toENNReal (coverTime A ω) ∂markovChainLaw ν κ
 
-/-- `meanCoverTime` is the lower integral of the converted pathwise `coverTime`. -/
+/-- {name}`meanCoverTime` is the lower integral of the converted pathwise {name}`coverTime`. -/
 theorem meanCoverTime_def (κ : Kernel S S) [IsMarkovKernel κ]
     (ν : Measure S) (A : Finset S) :
     κ.meanCoverTime ν A = ∫⁻ ω, ENat.toENNReal (coverTime A ω) ∂markovChainLaw ν κ :=
   (rfl)
 
-/-- The `meanCoverTime` of the empty set is zero for every initial law and Markov kernel. -/
+/-- The {name}`meanCoverTime` of the empty set is zero for every initial law and Markov kernel. -/
 @[simp] theorem meanCoverTime_empty : κ.meanCoverTime ν ∅ = 0 := by
   have hzero : ENat.toENNReal (0 : WithTop ℕ) = 0 := ENat.toENNReal_zero
   simp only [meanCoverTime_def, coverTime_empty, hzero, lintegral_zero]
 
-/-- The `meanCoverTime` of a singleton equals the `meanHittingTime` of that state. -/
+/-- The {name}`meanCoverTime` of a singleton equals the {name}`meanHittingTime` of that state. -/
 @[simp] theorem meanCoverTime_singleton (y : S) :
     κ.meanCoverTime ν {y} = κ.meanHittingTime ν {y} := by
   simp only [meanCoverTime_def, coverTime_singleton, meanHittingTime_def]
@@ -204,8 +208,8 @@ theorem meanHittingTime_le_meanCoverTime {A : Finset S} {y : S} (hy : y ∈ A) :
   rw [meanHittingTime_def, meanCoverTime_def]
   exact lintegral_mono fun ω => ENat.toENNReal_mono (hittingAfter_le_coverTime hy ω)
 
-/-- From a fixed state `x` with a measurable singleton `{x}`, covering `insert x A` takes as long
-as covering `A`. -/
+/-- From a fixed state {lean}`x` with a measurable singleton {lean}`({x} : Set S)`, covering
+{lean}`insert x A` takes as long as covering {lean}`A`. -/
 @[simp] theorem meanCoverTime_dirac_insert_self [DecidableEq S] {x : S}
     (hx : MeasurableSet ({x} : Set S)) (A : Finset S) :
     κ.meanCoverTime (Measure.dirac x) (insert x A) = κ.meanCoverTime (Measure.dirac x) A := by

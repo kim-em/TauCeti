@@ -11,30 +11,35 @@ import TauCeti.Data.Int.Interval
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Apply
 import TauCeti.Probability.Martingale.OnCover.OperatorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint pairing of operator-valued martingale transforms
 
-Let `f` be a martingale with values in a Banach space `E` and `g` a martingale with values in the
-dual of `Y`, both on a cover of a filtration, and let `a ≤ b`. Let the orbits of the real-linear
-coefficient `z` be strongly measurable at time `a` and those of each `v j` at time `j - 1`, with
-essential bounds `‖z ω x‖ ≤ C ‖x‖` and `‖v j ω x‖ ≤ C_j ‖x‖` tested on each vector separately for
-the coefficients used in the window `a < j ≤ b`. If `f j ∈ L^p` and `g j ∈ L^q` on the window
-`a ≤ j ≤ b`, for Hölder conjugate exponents `1 ≤ p, q ≤ ∞` including both endpoint pairs, then
+Let $`f` be a martingale with values in a Banach space $`E` and $`g` a martingale with values in the
+dual of $`Y`, both on a cover of a filtration, and let $`a \le b`. Let the orbits of the real-linear
+coefficient $`z` be strongly measurable at time $`a` and those of each $`v(j)` at time $`j - 1`,
+with essential bounds $`\|z \omega x\| \le C \|x\|` and $`\|v j \omega x\| \le C_j \|x\|` tested on
+each vector separately for the coefficients used in the window $`a < j \le b`. If $`f j \in L^p` and
+$`g j \in L^q` on the window $`a \le j \le b`, for Hölder conjugate exponents
+$`1 \le p, q \le \infty` including both endpoint pairs, then
 
-  `∫ ⟪g b, T_b f⟫ = ∫ ⟪T*_b g, f b⟫`
+  $`\int \langle g(b), T_b f \rangle = \int \langle T^*_b g, f(b) \rangle`
 
-(`TauCeti.integral_martingaleTransform_adjoint_pairing`), where `T` is the martingale transform
-`TauCeti.martingaleTransform` and `T*` is the transform of `g` with the pointwise adjoint
-coefficients `ℓ ↦ ℓ ∘ z` and `ℓ ↦ ℓ ∘ v j`. These adjoint fields need not be predictable for the
-dual norm. When the level `a` is σ-finite, membership `f b ∈ L^p` and `g b ∈ L^q` at the terminal
-time suffices (`TauCeti.integral_martingaleTransform_adjoint_pairing_of_memLp`). The proof pairs
-each term with the other martingale through operator fields measurable at an earlier time and uses
-that martingale differences are orthogonal to such fields.
+({forward}`TauCeti.integral_martingaleTransform_adjoint_pairing`), where $`T` is the martingale
+transform {name}`TauCeti.martingaleTransform` and $`T^*` is the transform of $`g` with the pointwise
+adjoint coefficients $`\mathcal{l} \mapsto \mathcal{l} \circ z` and
+$`\mathcal{l} \mapsto \mathcal{l} \circ v j`. These adjoint fields need not be predictable for the
+dual norm. When the level $`a` is σ-finite, membership $`f b \in L^p` and $`g b \in L^q` at the
+terminal time suffices ({forward}`TauCeti.integral_martingaleTransform_adjoint_pairing_of_memLp`).
+The proof pairs each term with the other martingale through operator fields measurable at an earlier
+time and uses that martingale differences are orthogonal to such fields.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5.a (the dual transform and Proposition 3.5.5).
 -/
 
@@ -52,8 +57,8 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {p q : ℝ≥0∞} [p.HolderConjugate q]
 
 omit [CompleteSpace E] in
-/-- Pairing an adjoint transform with an `Lᵖ` function is integrable when its dual-valued
-input levels lie in the conjugate `L^q` and the primal coefficients have essentially bounded,
+/-- Pairing an adjoint transform with an $`L^p` function is integrable when its dual-valued
+input levels lie in the conjugate $`L^q` and the primal coefficients have essentially bounded,
 almost everywhere strongly measurable evaluations. No measurability of the adjoint fields is
 needed. -/
 theorem _root_.MeasureTheory.MemLp.integrable_martingaleTransform_adjoint_apply
@@ -79,8 +84,8 @@ namespace MartingaleOnCover
 
 variable {i j : ℤ}
 
-/-- Pairing a dual-valued martingale with a vector field `u` measurable at an earlier time `i ≤ j`
-gives the same integral at both times. -/
+/-- Pairing a dual-valued martingale with a vector field {lean}`u` measurable at an earlier time
+$`i \le j` gives the same integral at both times. -/
 private theorem integral_apply_eq (hg : MartingaleOnCover g ℱ μ) (hij : i ≤ j) {u : Ω → Y}
     (hu : StronglyMeasurable[ℱ i] u) (hgu : Integrable (fun ω ↦ g j ω (u ω)) μ) :
     ∫ ω, g i ω (u ω) ∂μ = ∫ ω, g j ω (u ω) ∂μ := by
@@ -89,8 +94,8 @@ private theorem integral_apply_eq (hg : MartingaleOnCover g ℱ μ) (hij : i ≤
       (fun ℓ ↦ ℓ.continuous.comp_stronglyMeasurable hu)
       (by simpa only [ContinuousLinearMap.apply_apply] using hgu)
 
-/-- The increments of a dual-valued martingale are orthogonal to vector fields `u` measurable at
-the earlier time. -/
+/-- The increments of a dual-valued martingale are orthogonal to vector fields {lean}`u` measurable
+at the earlier time. -/
 private theorem integral_sub_apply_eq_zero (hg : MartingaleOnCover g ℱ μ) (hij : i ≤ j)
     {u : Ω → Y} (hu : StronglyMeasurable[ℱ i] u)
     (hgu : Integrable (fun ω ↦ (g j ω - g i ω) (u ω)) μ) :
@@ -100,8 +105,8 @@ private theorem integral_sub_apply_eq_zero (hg : MartingaleOnCover g ℱ μ) (hi
       (fun ℓ ↦ ℓ.continuous.comp_stronglyMeasurable hu)
       (by simpa only [ContinuousLinearMap.apply_apply] using hgu)
 
-/-- Pairing a martingale with the composite `h ∘ w` of a dual field and an operator field, both
-measurable at an earlier time `i ≤ j`, gives the same integral at both times. -/
+/-- Pairing a martingale with the composite $`h \circ w` of a dual field and an operator field, both
+measurable at an earlier time $`i \le j`, gives the same integral at both times. -/
 private theorem integral_apply_clm_apply_eq (hf : MartingaleOnCover f ℱ μ) (hij : i ≤ j)
     {h : Ω → StrongDual ℝ Y} (hh : StronglyMeasurable[ℱ i] h) {w : Ω → E →L[ℝ] Y}
     (hw : ∀ x, StronglyMeasurable[ℱ i] fun ω ↦ w ω x)
@@ -112,8 +117,8 @@ private theorem integral_apply_clm_apply_eq (hf : MartingaleOnCover f ℱ μ) (h
       (fun x ↦ by simpa only [ContinuousLinearMap.comp_apply] using hh.clm_apply (hw x))
       (by simpa only [ContinuousLinearMap.comp_apply] using hI)
 
-/-- The increments of a martingale are orthogonal to the composite `h ∘ w` of a dual field and an
-operator field, both measurable at the earlier time. -/
+/-- The increments of a martingale are orthogonal to the composite $`h \circ w` of a dual field and
+an operator field, both measurable at the earlier time. -/
 private theorem integral_apply_clm_apply_sub_eq_zero (hf : MartingaleOnCover f ℱ μ)
     (hij : i ≤ j) {h : Ω → StrongDual ℝ Y} (hh : StronglyMeasurable[ℱ i] h)
     {w : Ω → E →L[ℝ] Y} (hw : ∀ x, StronglyMeasurable[ℱ i] fun ω ↦ w ω x)
@@ -128,7 +133,8 @@ end MartingaleOnCover
 
 /-! ### The adjoint pairing -/
 
-/-- The pairing of the initial terms: `∫ ⟪g b, z (f a)⟫ = ∫ ⟪g a, z (f b)⟫`. -/
+/-- The pairing of the initial terms:
+$`\int \langle g(b), z(f(a)) \rangle = \int \langle g(a), z(f(b)) \rangle`. -/
 private theorem integral_apply_clm_apply_start (hf : MartingaleOnCover f ℱ μ)
     (hg : MartingaleOnCover g ℱ μ) (hab : a ≤ b) (hz : ∀ x, StronglyMeasurable[ℱ a] fun ω ↦ z ω x)
     (i₁ : Integrable (fun ω ↦ g b ω (z ω (f a ω))) μ)
@@ -140,8 +146,10 @@ private theorem integral_apply_clm_apply_start (hf : MartingaleOnCover f ℱ μ)
     _ = ∫ ω, g a ω (z ω (f b ω)) ∂μ :=
         hf.integral_apply_clm_apply_eq hab (hg.stronglyAdapted a) hz i₂
 
-/-- The `j`-th term of the transform paired with `g b`, for a predictable field `w`:
-`∫ ⟪g b, w (f j - f (j - 1))⟫ = ∫ ⟪g j - g (j - 1), w (f j - f (j - 1))⟫`. -/
+/-- The {lean}`j`-th term of the transform paired with {lean}`g b`, for a predictable field
+{lean}`w`:
+$`\int \langle g(b), w(f(j) - f(j - 1)) \rangle = \int \langle g(j) - g(j - 1), w(f(j) - f(j - 1)) \rangle`.
+-/
 private theorem integral_apply_clm_apply_sub_left (hf : MartingaleOnCover f ℱ μ)
     (hg : MartingaleOnCover g ℱ μ) {j : ℤ} (hjb : j ≤ b) {w : Ω → E →L[ℝ] Y}
     (hw : ∀ x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ w ω x)
@@ -164,8 +172,10 @@ private theorem integral_apply_clm_apply_sub_left (hf : MartingaleOnCover f ℱ 
       rw [integral_sub i₂ i₃,
         hf.integral_apply_clm_apply_sub_eq_zero hj (hg.stronglyAdapted _) hw i₃, sub_zero]
 
-/-- The `j`-th term of the adjoint transform paired with `f b`, for a predictable field `w`:
-`∫ ⟪g j - g (j - 1), w (f b)⟫ = ∫ ⟪g j - g (j - 1), w (f j - f (j - 1))⟫`. -/
+/-- The {lean}`j`-th term of the adjoint transform paired with {lean}`f b`, for a predictable field
+{lean}`w`:
+$`\int \langle g(j) - g(j - 1), w(f(b)) \rangle = \int \langle g(j) - g(j - 1), w(f(j) - f(j - 1)) \rangle`.
+-/
 private theorem integral_apply_clm_apply_sub_right (hf : MartingaleOnCover f ℱ μ)
     (hg : MartingaleOnCover g ℱ μ) {j : ℤ} (hjb : j ≤ b) {w : Ω → E →L[ℝ] Y}
     (hw : ∀ x, StronglyMeasurable[ℱ (j - 1)] fun ω ↦ w ω x)
@@ -191,13 +201,15 @@ private theorem integral_apply_clm_apply_sub_right (hf : MartingaleOnCover f ℱ
       rw [integral_sub i₂ i₃, hg.integral_sub_apply_eq_zero hj
         ((hf.stronglyAdapted _).clm_apply_of_forall hw) i₃, sub_zero]
 
-/-- **The adjoint pairing of a martingale transform.** Let `f` be an `E`-valued martingale and `g`
-a martingale with values in the dual of `Y`, both on a cover of a filtration, with `f j ∈ L^p` and
-`g j ∈ L^q` for `a ≤ j ≤ b` and Hölder conjugate exponents. Let the orbits of `z` be strongly
-measurable at time `a ≤ b`, those of each `v j` at time `j - 1`, and let all orbits obey essential
-bounds `‖z ω x‖ ≤ C ‖x‖` and `‖v j ω x‖ ≤ C_j ‖x‖`. Then pairing `g b` with the transform of `f`
-gives the integral of the transform of `g` with the pointwise adjoint coefficients `ℓ ↦ ℓ ∘ z`
-and `ℓ ↦ ℓ ∘ v j`, paired with `f b`. -/
+/-- *The adjoint pairing of a martingale transform.* Let {lean}`f` be an {lean}`E`-valued martingale
+and {lean}`g` a martingale with values in the dual of {lean}`Y`, both on a cover of a filtration,
+with $`f j \in L^p` and $`g j \in L^q` for $`a \le j \le b` and Hölder conjugate exponents. Let the
+orbits of {lean}`z` be strongly measurable at time $`a \le b`, those of each $`v(j)` at time
+$`j - 1`, and let all orbits obey essential bounds $`\|z \omega x\| \le C \|x\|` and
+$`\|v j \omega x\| \le C_j \|x\|`. Then pairing {lean}`g b` with the transform of {lean}`f` gives
+the integral of the transform of {lean}`g` with the pointwise adjoint coefficients
+$`\mathcal{l} \mapsto \mathcal{l} \circ z` and $`\mathcal{l} \mapsto \mathcal{l} \circ v j`, paired
+with {lean}`f b`. -/
 theorem integral_martingaleTransform_adjoint_pairing (hf : MartingaleOnCover f ℱ μ)
     (hg : MartingaleOnCover g ℱ μ) (hab : a ≤ b) (hfL : ∀ j ∈ Icc a b, MemLp (f j) p μ)
     (hgL : ∀ j ∈ Icc a b, MemLp (g j) q μ)
@@ -241,9 +253,9 @@ theorem integral_martingaleTransform_adjoint_pairing (hf : MartingaleOnCover f �
     (integral_apply_clm_apply_sub_right hf hg (mem_Ioc.1 hj).2 (hv j hj) (hvL j hj)
       (hdg j hj) (hfL j (hI hj)) (hfL _ (sub_one_mem_Icc_of_mem_Ioc hj)) (i₄ j hj)).symm
 
-/-- **The adjoint pairing from the terminal values.** For a σ-finite starting level `a ≤ b`, the
-adjoint pairing (`TauCeti.integral_martingaleTransform_adjoint_pairing`) only needs
-`f b ∈ L^p` and `g b ∈ L^q`: the earlier levels of the window are their relative conditional
+/-- *The adjoint pairing from the terminal values.* For a σ-finite starting level $`a \le b`, the
+adjoint pairing ({name}`TauCeti.integral_martingaleTransform_adjoint_pairing`) only needs
+$`f b \in L^p` and $`g b \in L^q`: the earlier levels of the window are their relative conditional
 expectations. -/
 theorem integral_martingaleTransform_adjoint_pairing_of_memLp [SigmaFinite (μ.trim (ℱ.le a))]
     (hf : MartingaleOnCover f ℱ μ)

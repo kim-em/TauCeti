@@ -7,22 +7,25 @@ module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second moment of a product with a bounded factor
 
-Let `V` be a square-integrable real random variable and `U` a random variable bounded by `M`, with
-values in a real inner product space. The second moment `E[V² ‖U‖²]` of their product is at least
-the value `(E V)² ‖E U‖²` at the means, up to a multiple of the variance of `V` alone, and the gap
-controls the variance of the *bounded* factor `U`, weighted by `(E V)²`:
+Let $`V` be a square-integrable real random variable and $`U` a random variable bounded by $`M`,
+with values in a real inner product space. The second moment $`E[V^2 \|U\|^2]` of their product is
+at least the value $`(E V)^2 \|E U\|^2` at the means, up to a multiple of the variance of $`V`
+alone, and the gap controls the variance of the _bounded_ factor $`U`, weighted by $`(E V)^2`:
 
-`(E V)² Var U ≤ 2 (E[V² ‖U‖²] - (E V)² ‖E U‖² + 8 M² Var V)`
+$`(E V)^2 \operatorname{Var} U \le 2 (E[V^2 \|U\|^2] - (E V)^2 \|E U\|^2 + 8 M^2 \operatorname{Var} V)`
 
-(`MeasureTheory.sq_integral_mul_integral_norm_sub_integral_sq_le`). When `E` is one step of an
-averaging process that preserves the integral, such as the heat flow, the differences on the right
-telescope along the process. This bounds the sum of the weighted variances of a bounded function by
-`M²` times the square of the `L²` norm of `V`: an estimate of Carleson type, proved without
-maximal functions.
+({forward}`MeasureTheory.sq_integral_mul_integral_norm_sub_integral_sq_le`). When $`E` is one step
+of an averaging process that preserves the integral, such as the heat flow, the differences on the
+right telescope along the process. This bounds the sum of the weighted variances of a bounded
+function by $`M^2` times the square of the $`L^2` norm of $`V`: an estimate of Carleson type, proved
+without maximal functions.
 -/
 
 public section
@@ -30,8 +33,8 @@ public section
 namespace MeasureTheory
 
 /-- The pointwise inequality behind
-`MeasureTheory.sq_integral_mul_integral_norm_sub_integral_sq_le`, with `a` and `b` the means of the
-two factors `u` and `v`. -/
+{forward}`MeasureTheory.sq_integral_mul_integral_norm_sub_integral_sq_le`, with {lean}`a` and
+{lean}`b` the means of the two factors {lean}`u` and {lean}`v`. -/
 private theorem le_sq_mul_norm_sq {H : Type*} [NormedAddCommGroup H] {u a : H} {v b M : ℝ}
     (hu : ‖u‖ ≤ M) (ha : ‖a‖ ≤ M) :
     b ^ 2 * ‖u‖ ^ 2 + 2 * b * ‖a‖ ^ 2 * (v - b) -
@@ -58,11 +61,11 @@ private theorem le_sq_mul_norm_sq {H : Type*} [NormedAddCommGroup H] {u a : H} {
 variable {Ω H : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {U : Ω → H} {V : Ω → ℝ} {M : ℝ}
 
-/-- **The second moment of a product controls the variance of a bounded factor.** On a probability
-space, let `V` be square-integrable and let `U`, with values in a real inner product space,
-satisfy `‖U‖ ≤ M` almost everywhere. Then
-`(E V)² Var U ≤ 2 (E[V² ‖U‖²] - (E V)² ‖E U‖² + 8 M² Var V)`, where `Var U = E ‖U - E U‖²` and
-`Var V = E[V²] - (E V)²`. -/
+/-- *The second moment of a product controls the variance of a bounded factor.* On a probability
+space, let {lean}`V` be square-integrable and let {lean}`U`, with values in a real inner product
+space, satisfy $`\|U\| \le M` almost everywhere. Then
+$`(E V)^2 \operatorname{Var} U \le 2 (E[V^2 \|U\|^2] - (E V)^2 \|E U\|^2 + 8 M^2 \operatorname{Var} V)`,
+where $`\operatorname{Var} U = E \|U - E U\|^2` and $`\operatorname{Var} V = E[V^2] - (E V)^2`. -/
 theorem sq_integral_mul_integral_norm_sub_integral_sq_le
     (hU : AEStronglyMeasurable U P) (hUM : ∀ᵐ ω ∂P, ‖U ω‖ ≤ M) (hV : MemLp V 2 P) :
     (∫ ω, V ω ∂P) ^ 2 * ∫ ω, ‖U ω - ∫ ω', U ω' ∂P‖ ^ 2 ∂P ≤

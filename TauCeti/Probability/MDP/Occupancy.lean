@@ -8,41 +8,56 @@ module
 public import TauCeti.Probability.MDP.Evaluation
 public import TauCeti.Probability.Kernel.Composition.Power
 import TauCeti.Analysis.Matrix.Stochastic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discounted occupancy measure and the performance difference lemma
 
-For a discount `γ` and a randomized stationary policy `π` of a Markov decision process `M` on a
-countable state space, the *discounted occupancy measure* of `π` from the state `s` is
+For a discount $`\gamma` and a randomized stationary policy $`\pi` of a Markov decision process $`M`
+on a countable state space, the _discounted occupancy measure_ of $`\pi` from the state $`s` is
 
-  `M.occupancy γ π s = (1 - γ) ∑ₙ γ ^ n (κ^π) ^ n s`,
+  $`\operatorname{occupancy}_M(\gamma, \pi, s) = (1 - \gamma) \sum_n \gamma^n (\kappa^{\pi})^n s`,
 
-where `κ^π = M.stationaryKernel π` is the state kernel of `π`, so that `(κ^π) ^ n s` is the law
-of the state at time `n`. It weighs each state by the discounted frequency with which the chain
-of `π` visits it. For `γ < 1` it is a probability measure (`MDP.isProbabilityMeasure_occupancy`),
+where $`\kappa^{\pi} = \operatorname{stationaryKernel}_M(\pi)` is the state kernel of $`\pi`, so
+that $`(\kappa^{\pi})^n s` is the law of the state at time $`n`. It weighs each state by the
+discounted frequency with which the chain of $`\pi` visits it. For $`\gamma < 1` it is a probability
+measure
+({forward (full := TauCeti.MDP.isProbabilityMeasure_occupancy)}`MDP.isProbabilityMeasure_occupancy`),
 and integrating a bounded function against it averages the discounted laws of the states
-(`MDP.integral_occupancy`). Its mass on a set `t` is `(1 - γ) ∑ₙ γ ^ n` times the probability that
-the state at time `n` of the trajectory of `π` lies in `t`
-(`MDP.occupancy_apply_eq_tsum_trajLaw`), and on a finite state space its masses at the points are
-the entries of the row vector `(1 - γ) e_s (1 - γ P^π)⁻¹`, the visitation vector `MDP.visitation`
-of the weight table of `π` (`MDP.occupancy_real_singleton`).
+({forward (full := TauCeti.MDP.integral_occupancy)}`MDP.integral_occupancy`). Its mass on a set $`t`
+is $`(1 - \gamma) \sum_n \gamma^n` times the probability that the state at time $`n` of the
+trajectory of $`\pi` lies in $`t`
+({forward (full := TauCeti.MDP.occupancy_apply_eq_tsum_trajLaw)}`MDP.occupancy_apply_eq_tsum_trajLaw`),
+and on a finite state space its masses at the points are the entries of the row vector
+$`(1 - \gamma) e_s (1 - \gamma P^{\pi})^{-1}`, the visitation vector
+{name (full := TauCeti.MDP.visitation)}`MDP.visitation` of the weight table of $`\pi`
+({forward (full := TauCeti.MDP.occupancy_real_singleton)}`MDP.occupancy_real_singleton`).
 
-The occupancy measure turns the comparison of a bounded function `v` with the value `V^π` into
-an average of the one-step defect `T^π v - v` of `v` (`MDP.value_sub_eq_integral_occupancy`):
+The occupancy measure turns the comparison of a bounded function $`v` with the value $`V^{\pi}` into
+an average of the one-step defect $`T^{\pi} v - v` of $`v`
+({forward (full := TauCeti.MDP.value_sub_eq_integral_occupancy)}`MDP.value_sub_eq_integral_occupancy`):
 
-  `V^π s - v s = (1 - γ)⁻¹ ∫ (T^π v - v) d(M.occupancy γ π s)`.
+  $`V^{\pi}(s) - v(s) = (1 - \gamma)^{-1} \int (T^{\pi} v - v) \, d(\operatorname{occupancy}_M(\gamma, \pi, s))`.
 
-For `v = 0` this writes the value as `(1 - γ)⁻¹` times the occupancy average of the mean reward
-(`MDP.value_eq_integral_occupancy`). For `v = V^σ`, the value of another stationary policy `σ`,
-it is the **performance difference lemma** (`MDP.value_sub_value_eq_integral_occupancy`): the
-difference of the values of `π` and `σ` is `(1 - γ)⁻¹` times the occupancy average under `π` of
-the `π`-mean of the advantage `Q^σ(t, a) - V^σ t` of `σ`, where
-`Q^σ(t, a) = reward t a + γ ∫ V^σ d(trans t a)`. This is the countable-state, measure-theoretic
-counterpart of the matrix identity `MDP.objective_sub_objective` for finite weight tables.
+For $`v = 0` this writes the value as $`(1 - \gamma)^{-1}` times the occupancy average of the mean
+reward
+({forward (full := TauCeti.MDP.value_eq_integral_occupancy)}`MDP.value_eq_integral_occupancy`). For
+$`v = V^{\sigma}`, the value of another stationary policy $`\sigma`, it is the *performance
+difference lemma*
+({forward (full := TauCeti.MDP.value_sub_value_eq_integral_occupancy)}`MDP.value_sub_value_eq_integral_occupancy`):
+the difference of the values of $`\pi` and $`\sigma` is $`(1 - \gamma)^{-1}` times the occupancy
+average under $`\pi` of the $`\pi`-mean of the advantage $`Q^{\sigma}(t, a) - V^{\sigma} t` of
+$`\sigma`, where
+$`Q^{\sigma}(t, a) = \operatorname{reward}(t, a) + \gamma \int V^{\sigma} \, d(\operatorname{trans}(t, a))`.
+This is the countable-state, measure-theoretic counterpart of the matrix identity
+{name (full := TauCeti.MDP.objective_sub_objective)}`MDP.objective_sub_objective` for finite weight
+tables.
 
 ## References
 
-* S. M. Kakade and J. Langford, *Approximately optimal approximate reinforcement learning*,
+* S. M. Kakade and J. Langford, _Approximately optimal approximate reinforcement learning_,
   ICML 2002: the discounted future state distribution, and Lemma 6.1 (the performance
   difference lemma).
 -/
@@ -63,28 +78,30 @@ variable {S A : Type*} [MeasurableSpace S] [Countable S] [MeasurableSingletonCla
 
 /-! ### The occupancy measure -/
 
-/-- The **discounted occupancy measure** `(1 - γ) ∑ₙ γ ^ n (κ^π) ^ n s` of a randomized stationary
-policy `π` from the state `s`, where `κ^π = M.stationaryKernel π` is the state kernel of `π`. For
-`γ < 1` it is a probability measure (`MDP.isProbabilityMeasure_occupancy`). -/
+/-- The *discounted occupancy measure* $`(1 - \gamma) \sum_n \gamma^n (\kappa^{\pi})^n s` of a
+randomized stationary policy {lean}`π` from the state {lean}`s`, where $`\kappa^{\pi}` =
+{lean}`M.stationaryKernel π` is the state kernel of {lean}`π`. For $`\gamma < 1` it is a probability
+measure ({forward}`MDP.isProbabilityMeasure_occupancy`). -/
 def occupancy (γ : ℝ≥0) (π : S → PMF A) (s : S) : Measure S :=
   (1 - (γ : ℝ≥0∞)) • Measure.sum fun n ↦ (γ : ℝ≥0∞) ^ n • (M.stationaryKernel π ^ n) s
 
-/-- The occupancy measure is `1 - γ` times the sum of the laws `(κ^π) ^ n s` weighted by
-`γ ^ n`. -/
+/-- The occupancy measure is $`1 - \gamma` times the sum of the laws $`(\kappa^{\pi})^n s` weighted
+by $`\gamma^n`. -/
 theorem occupancy_def (γ : ℝ≥0) (π : S → PMF A) (s : S) :
     M.occupancy γ π s =
       (1 - (γ : ℝ≥0∞)) • Measure.sum fun n ↦ (γ : ℝ≥0∞) ^ n • (M.stationaryKernel π ^ n) s :=
   (rfl)
 
-/-- The mass of a set under the occupancy measure is `(1 - γ) ∑ₙ γ ^ n (κ^π) ^ n s t`. -/
+/-- The mass of a set under the occupancy measure is
+$`(1 - \gamma) \sum_n \gamma^n (\kappa^{\pi})^n s \, t`. -/
 theorem occupancy_apply (γ : ℝ≥0) (π : S → PMF A) (s : S) (t : Set S) :
     M.occupancy γ π s t =
       (1 - (γ : ℝ≥0∞)) * ∑' n, (γ : ℝ≥0∞) ^ n * (M.stationaryKernel π ^ n) s t := by
   simp only [occupancy_def, FunLike.coe_smul, Pi.smul_apply,
     Measure.sum_apply _ t.to_countable.measurableSet, smul_eq_mul]
 
-/-- For `γ ≤ 1` the real mass of a set under the occupancy measure is
-`(1 - γ) ∑ₙ γ ^ n (κ^π) ^ n s t`, with real masses. -/
+/-- For $`\gamma \le 1` the real mass of a set under the occupancy measure is
+$`(1 - \gamma) \sum_n \gamma^n (\kappa^{\pi})^n s \, t`, with real masses. -/
 theorem occupancy_real_apply {γ : ℝ≥0} (hγ : γ ≤ 1) (π : S → PMF A) (s : S) (t : Set S) :
     (M.occupancy γ π s).real t =
       (1 - (γ : ℝ)) * ∑' n, (γ : ℝ) ^ n * ((M.stationaryKernel π ^ n) s).real t := by
@@ -93,21 +110,22 @@ theorem occupancy_real_apply {γ : ℝ≥0} (hγ : γ ≤ 1) (π : S → PMF A) 
     ENNReal.tsum_toReal_eq fun n ↦ ENNReal.mul_ne_top (by simp) (measure_ne_top _ _)]
   simp [measureReal_def]
 
-/-- For the discount `0` the occupancy measure is the Dirac measure at the initial state. -/
+/-- For the discount $`0` the occupancy measure is the Dirac measure at the initial state. -/
 @[simp]
 theorem occupancy_zero (π : S → PMF A) (s : S) : M.occupancy 0 π s = Measure.dirac s := by
   ext t
   rw [occupancy_apply, tsum_eq_single 0 fun n hn ↦ by simp [zero_pow hn]]
   simp
 
-/-- The sum of the laws `(κ^π) ^ n s` weighted by `γ ^ n` has total mass `(1 - γ)⁻¹`. -/
+/-- The sum of the laws $`(\kappa^{\pi})^n s` weighted by $`\gamma^n` has total mass
+$`(1 - \gamma)^{-1}`. -/
 private theorem sum_pow_smul_stationaryKernel_univ (γ : ℝ≥0) (π : S → PMF A) (s : S) :
     (Measure.sum fun n ↦ (γ : ℝ≥0∞) ^ n • (M.stationaryKernel π ^ n) s) Set.univ =
       (1 - (γ : ℝ≥0∞))⁻¹ := by
   simp only [Measure.sum_apply _ MeasurableSet.univ, FunLike.coe_smul, Pi.smul_apply,
     measure_univ, smul_eq_mul, mul_one, ENNReal.tsum_geometric]
 
-/-- For `γ < 1` the occupancy measure is a probability measure. -/
+/-- For $`\gamma < 1` the occupancy measure is a probability measure. -/
 theorem isProbabilityMeasure_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A) (s : S) :
     IsProbabilityMeasure (M.occupancy γ π s) := by
   constructor
@@ -116,8 +134,9 @@ theorem isProbabilityMeasure_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S →
   refine ENNReal.mul_inv_cancel ?_ (ENNReal.sub_ne_top ENNReal.one_ne_top)
   exact (tsub_pos_of_lt (by exact_mod_cast hγ)).ne'
 
-/-- The mass of a set `t` under the occupancy measure is `(1 - γ) ∑ₙ γ ^ n` times the
-probability that the state at time `n` of the trajectory of `π` from `s` lies in `t`. -/
+/-- The mass of a set {lean}`t` under the occupancy measure is $`(1 - \gamma) \sum_n \gamma^n` times
+the probability that the state at time $`n` of the trajectory of {lean}`π` from {lean}`s` lies in
+{lean}`t`. -/
 theorem occupancy_apply_eq_tsum_trajLaw [MeasurableSpace A] [Countable A]
     [MeasurableSingletonClass A] (γ : ℝ≥0) (π : S → PMF A) (s : S) (t : Set S) :
     M.occupancy γ π s t = (1 - (γ : ℝ≥0∞)) * ∑' n, (γ : ℝ≥0∞) ^ n *
@@ -136,7 +155,7 @@ theorem occupancy_apply_eq_tsum_trajLaw [MeasurableSpace A] [Countable A]
   rfl
 
 /-- Integrating a bounded function against the occupancy measure averages its integrals against
-the laws `(κ^π) ^ n s` with the weights `(1 - γ) γ ^ n`. -/
+the laws $`(\kappa^{\pi})^n s` with the weights $`(1 - \gamma) \gamma^n`. -/
 theorem integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A) (s : S) (f : BoundedFn S) :
     ∫ t, f t ∂(M.occupancy γ π s) =
       (1 - (γ : ℝ)) * ∑' n, (γ : ℝ) ^ n * ∫ t, f t ∂((M.stationaryKernel π ^ n) s) := by
@@ -149,9 +168,10 @@ theorem integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A) (s :
   simp only [integral_smul_measure, smul_eq_mul, ENNReal.toReal_pow, ENNReal.coe_toReal,
     ENNReal.toReal_one]
 
-/-- On a finite state space and for `γ < 1`, the mass of the occupancy measure from `s` at `s'` is
-the entry at `s'` of the row vector `(1 - γ) e_s (1 - γ P^π)⁻¹`, the visitation vector of the
-point mass at `s` for the weight table of `π`. -/
+/-- On a finite state space and for $`\gamma < 1`, the mass of the occupancy measure from {lean}`s`
+at {lean}`s'` is the entry at {lean}`s'` of the row vector
+$`(1 - \gamma) e_s (1 - \gamma P^{\pi})^{-1}`, the visitation vector of the point mass at {lean}`s`
+for the weight table of {lean}`π`. -/
 theorem occupancy_real_singleton [Fintype S] [Fintype A] [DecidableEq S] {γ : ℝ≥0} (hγ : γ < 1)
     (π : S → PMF A) (s s' : S) :
     (M.occupancy γ π s).real {s'} =
@@ -169,9 +189,9 @@ theorem occupancy_real_singleton [Fintype S] [Fintype A] [DecidableEq S] {γ : �
 
 variable [Fintype A]
 
-/-- For `γ < 1` the difference between the value of `π` and a bounded function `v` is the sum of
-the discounted expected defects `T^π v - v` of `v` along the chain of `π`:
-`V^π s - v s = ∑ₙ γ ^ n ∫ (T^π v - v) d((κ^π) ^ n s)`. -/
+/-- For $`\gamma < 1` the difference between the value of {lean}`π` and a bounded function {lean}`v`
+is the sum of the discounted expected defects $`T^{\pi} v - v` of {lean}`v` along the chain of
+{lean}`π`: $`V^{\pi}(s) - v(s) = \sum_n \gamma^n \int (T^{\pi} v - v) \, d((\kappa^{\pi})^n s)`. -/
 theorem hasSum_value_sub {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A) (v : BoundedFn S) (s : S) :
     HasSum (fun n ↦ (γ : ℝ) ^ n *
         ∫ t, (M.bellmanEval γ π v t - v t) ∂((M.stationaryKernel π ^ n) s))
@@ -222,9 +242,11 @@ theorem hasSum_value_sub {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A) (v : B
     simpa using tendsto_const_nhds.sub htail)
   simpa [d, g, FunLike.coe_sub] using h
 
-/-- For `γ < 1` the difference between the value of `π` and a bounded function `v` is
-`(1 - γ)⁻¹` times the average of the one-step defect `T^π v - v` against the occupancy measure:
-`V^π s - v s = (1 - γ)⁻¹ ∫ (T^π v - v) d(M.occupancy γ π s)`. -/
+/-- For $`\gamma < 1` the difference between the value of {lean}`π` and a bounded function {lean}`v`
+is $`(1 - \gamma)^{-1}` times the average of the one-step defect $`T^{\pi} v - v` against the
+occupancy measure:
+$`V^{\pi}(s) - v(s) = (1 - \gamma)^{-1} \int (T^{\pi} v - v) \, d(\operatorname{occupancy}_M(\gamma, \pi, s))`.
+-/
 theorem value_sub_eq_integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A)
     (v : BoundedFn S) (s : S) :
     M.value γ π s - v s =
@@ -234,8 +256,9 @@ theorem value_sub_eq_integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S �
   simp only [FunLike.coe_sub, Pi.sub_apply] at h
   rw [h, ← mul_assoc, inv_mul_cancel₀ hγ', one_mul, (M.hasSum_value_sub hγ π v s).tsum_eq]
 
-/-- For `γ < 1` the value of `π` is `(1 - γ)⁻¹` times the average of its mean reward
-`r^π t = ∑ a, π t a * reward t a` against the occupancy measure. -/
+/-- For $`\gamma < 1` the value of {lean}`π` is $`(1 - \gamma)^{-1}` times the average of its mean
+reward $`r^{\pi}(t) = \sum_a \pi(t, a) \operatorname{reward}(t, a)` against the occupancy measure.
+-/
 theorem value_eq_integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S → PMF A) (s : S) :
     M.value γ π s = (1 - (γ : ℝ))⁻¹ *
       ∫ t, M.meanReward (fun s a ↦ (π s a).toReal) t ∂(M.occupancy γ π s) := by
@@ -244,10 +267,12 @@ theorem value_eq_integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π : S → PM
     add_zero] at h
   simpa [mul_comm] using h
 
-/-- **The performance difference lemma.** For `γ < 1` and randomized stationary policies `π` and
-`σ`, the difference of their values from `s` is `(1 - γ)⁻¹` times the average, against the
-occupancy measure of `π` from `s`, of the `π`-mean of the advantage `Q^σ(t, a) - V^σ t` of `σ`,
-where `Q^σ(t, a) = reward t a + γ ∫ V^σ d(trans t a)`. -/
+/-- *The performance difference lemma.* For $`\gamma < 1` and randomized stationary policies
+{lean}`π` and {lean}`σ`, the difference of their values from {lean}`s` is $`(1 - \gamma)^{-1}` times
+the average, against the occupancy measure of {lean}`π` from {lean}`s`, of the {lean}`π`-mean of the
+advantage $`Q^{\sigma}(t, a) - V^{\sigma} t` of {lean}`σ`, where
+$`Q^{\sigma}(t, a) = \operatorname{reward}(t, a) + \gamma \int V^{\sigma} \, d(\operatorname{trans}(t, a))`.
+-/
 theorem value_sub_value_eq_integral_occupancy {γ : ℝ≥0} (hγ : γ < 1) (π σ : S → PMF A) (s : S) :
     M.value γ π s - M.value γ σ s = (1 - (γ : ℝ))⁻¹ * ∫ t, ∑ a, (π t a).toReal *
       (M.reward t a + γ * M.expect (M.value γ σ) t a - M.value γ σ t) ∂(M.occupancy γ π s) := by

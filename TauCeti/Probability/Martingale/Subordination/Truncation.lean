@@ -8,23 +8,25 @@ module
 public import TauCeti.MeasureTheory.Function.LpSeminorm.RadialRetraction
 public import TauCeti.Probability.Martingale.Convergence.Backward
 
+set_option doc.verso true
+
 /-!
 # Backward cutoffs with subordinate initial values
 
-At a lower cutoff `a`, replace the second path's value by its radial retraction to the
-ball of radius `‖f a‖`, and retain all subsequent increments. Before `a` the new path is
-constant. If `g` is a martingale on a cover and `f` is strongly adapted, the resulting
-process is a martingale on a cover for the filtration sampled at `max a j`. Its initial
+At a lower cutoff $`a`, replace the second path's value by its radial retraction to the
+ball of radius $`\|f a\|`, and retain all subsequent increments. Before $`a` the new path is
+constant. If $`g` is a martingale on a cover and $`f` is strongly adapted, the resulting
+process is a martingale on a cover for the filtration sampled at $`\max(a, j)`. Its initial
 norm is subordinate and every later jump is unchanged.
 
 When two integer-time martingales converge backwards in Lᵖ to limits with ordered norms,
-the terminal Lᵖ error of this modification tends to zero as `a` tends to minus infinity.
+the terminal Lᵖ error of this modification tends to zero as $`a` tends to minus infinity.
 Thus finite-lower-cutoff estimates pass to the original terminal values. The construction
 works in real normed spaces and does not require the two paths to have the same fibre.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 344–347, with the corrected jump comparison in the authors' errata.
 -/
 
@@ -40,8 +42,8 @@ namespace TauCeti
 variable {Ω E F ι : Type*} [LinearOrder ι]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
 
-/-- Freeze a path below `a`, retract its value at `a` to the norm of the first path, and
-retain every increment above `a`. -/
+/-- Freeze a path below {lean}`a`, retract its value at {lean}`a` to the norm of the first path, and
+retain every increment above {lean}`a`. -/
 def subordinationCutoff (f : ι → Ω → F) (g : ι → Ω → E) (a j : ι) (ω : Ω) : E :=
   g (max a j) ω - g a ω + radialRetraction ‖f a ω‖ (g a ω)
 
@@ -86,7 +88,7 @@ theorem norm_sub_subordinationCutoff (f : ι → Ω → F) (g : ι → Ω → E)
 variable {m : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ι m}
   {f : ι → Ω → F} {g : ι → Ω → E}
 
-/-- The cutoff preserves strong adaptation for the filtration frozen below `a`. -/
+/-- The cutoff preserves strong adaptation for the filtration frozen below {lean}`a`. -/
 theorem _root_.MeasureTheory.StronglyAdapted.subordinationCutoff (hf : StronglyAdapted ℱ f)
     (hg : StronglyAdapted ℱ g) (a : ι) :
     StronglyAdapted (ℱ.comp (τ := fun j ↦ max a j) (monotone_const.max monotone_id))

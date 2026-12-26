@@ -11,46 +11,49 @@ public import TauCeti.Probability.PointProcess.Finite.Poisson.ConfigLaw
 import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.Data.ENNReal.Factorial
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of finite point processes and the Georgii–Nguyen–Zessin formula
 
-A random finite configuration `X : Ω → Finset S` has density `f` against the Poisson reference
-law `poissonConfigLaw μ W` when its law is `f · poissonConfigLaw μ W`. For a hereditary density
-the Papangelou intensity `λ* = papangelou f` describes the law through the
-**Georgii–Nguyen–Zessin formula**
-`E ∑_{ξ ∈ X} g(ξ, X ∖ {ξ}) = ∫_W E[g(ξ, X) λ*(X, ξ)] dμ(ξ)`.
-Its special case `f = 1` is the Mecke equation of the Poisson reference law, proved first by
-splitting one coordinate off a tuple of independent points. A hereditary density is determined,
-up to its total mass, by its Papangelou intensity, so the intensity determines the law.
+A random finite configuration $`X : \Omega \to \operatorname{Finset}(S)` has density $`f` against the Poisson reference law
+$`\operatorname{poissonConfigLaw}(\mu, W)` when its law is
+$`f \cdot \operatorname{poissonConfigLaw}(\mu, W)`. For a hereditary density the Papangelou
+intensity $`\lambda^*` = {name}`TauCeti.papangelou` $`f` describes the law through the *Georgii–Nguyen–Zessin formula*
+$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E[g(\xi, X) \lambda^*(X, \xi)] \, d\mu(\xi)`. Its special case $`f = 1` is the Mecke
+equation of the Poisson reference law, proved first by splitting one coordinate off a tuple of
+independent points. A hereditary density is determined, up to its total mass, by its Papangelou
+intensity, so the intensity determines the law.
 
 ## Main definitions
 
-* `TauCeti.HasConfigDensity P X μ W f`: `X` is measurable and its law under `P` is
-  `f · poissonConfigLaw μ W`.
+* `TauCeti.HasConfigDensity P X μ W f`: $`X` is measurable and its law under $`P` is
+  $`f \cdot \operatorname{poissonConfigLaw}(\mu, W)`.
 
 ## Main statements
 
-* `TauCeti.measurable_papangelou`: the Papangelou intensity of a measurable density is
+* {forward}`TauCeti.measurable_papangelou`: the Papangelou intensity of a measurable density is
   measurable in the configuration.
-* `TauCeti.lintegral_sum_erase_poissonConfigLaw`: the Mecke equation of the Poisson reference
-  law on a window without atoms.
-* `TauCeti.gnz_of_hasConfigDensity`: the Georgii–Nguyen–Zessin formula.
-* `TauCeti.ae_eq_of_papangelou_ae_eq`: hereditary densities of the same finite mass with
+* {forward}`TauCeti.lintegral_sum_erase_poissonConfigLaw`: the Mecke equation of the Poisson
+  reference law on a window without atoms.
+* {forward}`TauCeti.gnz_of_hasConfigDensity`: the Georgii–Nguyen–Zessin formula.
+* {forward}`TauCeti.ae_eq_of_papangelou_ae_eq`: hereditary densities of the same finite mass with
   almost everywhere equal Papangelou intensities agree almost everywhere.
-* `TauCeti.map_eq_of_papangelou_ae_eq`: the Papangelou intensity of a hereditary density
+* {forward}`TauCeti.map_eq_of_papangelou_ae_eq`: the Papangelou intensity of a hereditary density
   determines the law.
 
 ## References
 
-* J. Møller and R. P. Waagepetersen, *Modern statistics for spatial point processes*,
+* J. Møller and R. P. Waagepetersen, _Modern statistics for spatial point processes_,
   Scandinavian Journal of Statistics 34 (2007), (31), p. 657.
-* D. Dereudre, *Introduction to the theory of Gibbs point processes*, in Stochastic Geometry,
+* D. Dereudre, _Introduction to the theory of Gibbs point processes_, in Stochastic Geometry,
   Lecture Notes in Mathematics 2237, Springer, 2019, Proposition 5.4, p. 192.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics*, Chapman & Hall/CRC, 2019, Section 4.2,
+* M. N. M. van Lieshout, _Theory of Spatial Statistics_, Chapman & Hall/CRC, 2019, Section 4.2,
   the corollary before Theorem 4.3, p. 109.
 
-The proofs are adapted from B. Braams, `lean-MSSS`
+The proofs are adapted from B. Braams, lean-MSSS
 (https://github.com/bjbraams/lean-MSSS).
 -/
 
@@ -70,8 +73,8 @@ section Mecke
 
 variable [MeasurableSpace S] [DecidableEq S] [MeasurableEq S]
 
-/-- Over `n + 1` independent points without atoms, the sum of `g` over the points and the
-remaining configurations has `n + 1` equal contributions, one for each coordinate. -/
+/-- Over $`n + 1` independent points without atoms, the sum of {lean}`g` over the points and the
+remaining configurations has $`n + 1` equal contributions, one for each coordinate. -/
 private theorem lintegral_pi_sum_erase {ν : Measure S} [SigmaFinite ν] [NullSingletonClass ν]
     {g : S → Finset S → ℝ≥0∞}
     (hg : ∀ n, Measurable fun z : S × (Fin n → S) ↦ g z.1 (toConfig z.2)) (n : ℕ) :
@@ -98,9 +101,9 @@ private theorem lintegral_pi_sum_erase {ν : Measure S} [SigmaFinite ν] [NullSi
         rw [Finset.sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add,
           Nat.cast_one]
 
-/-- **The Mecke equation** of the Poisson reference law on a window without atoms:
-`E ∑_{ξ ∈ X} g(ξ, X ∖ {ξ}) = ∫_W E g(ξ, X) dμ(ξ)`, for `g` measurable on every tuple space.
-For `μ W = ∞` both sides are `0`. -/
+/-- *The Mecke equation* of the Poisson reference law on a window without atoms:
+$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E\, g(\xi, X) \, d\mu(\xi)`, for {lean}`g` measurable on every tuple space.
+For {lean}`μ W = ∞` both sides are $`0`. -/
 theorem lintegral_sum_erase_poissonConfigLaw (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] {g : S → Finset S → ℝ≥0∞}
     (hg : ∀ n, Measurable fun z : S × (Fin n → S) ↦ g z.1 (toConfig z.2)) :
@@ -128,21 +131,22 @@ section Density
 
 variable [MeasurableSpace S] {Ω : Type*} [MeasurableSpace Ω]
 
-/-- A random configuration `X` **has density** `f` against the Poisson reference law
-`poissonConfigLaw μ W`: `X` is measurable and its law under `P` is `f · poissonConfigLaw μ W`. -/
+/-- A random configuration {lean}`X` *has density* {lean}`f` against the Poisson reference law
+{lean}`poissonConfigLaw μ W`: {lean}`X` is measurable and its law under {lean}`P` is
+$`f \cdot \operatorname{poissonConfigLaw}(\mu, W)`. -/
 def HasConfigDensity (P : Measure Ω) (X : Ω → Finset S) (μ : Measure S) (W : Set S)
     (f : Finset S → ℝ≥0) : Prop :=
   Measurable X ∧ P.map X = (poissonConfigLaw μ W).withDensity fun x => (f x : ℝ≥0∞)
 
-/-- Unfolding lemma for `HasConfigDensity`. -/
+/-- Unfolding lemma for {name}`HasConfigDensity`. -/
 theorem hasConfigDensity_iff {P : Measure Ω} {X : Ω → Finset S} {μ : Measure S} {W : Set S}
     {f : Finset S → ℝ≥0} :
     HasConfigDensity P X μ W f ↔
       Measurable X ∧ P.map X = (poissonConfigLaw μ W).withDensity fun x => (f x : ℝ≥0∞) :=
   Iff.rfl
 
-/-- The expectation of a function of a random configuration with density `f` is the Poisson
-expectation of the function weighted by `f`. -/
+/-- The expectation of a function of a random configuration with density {lean}`f` is the Poisson
+expectation of the function weighted by {lean}`f`. -/
 theorem HasConfigDensity.lintegral_comp {P : Measure Ω} {X : Ω → Finset S} {μ : Measure S}
     {W : Set S} {f : Finset S → ℝ≥0} (hX : HasConfigDensity P X μ W f) (hf : Measurable f)
     {F : Finset S → ℝ≥0∞} (hF : Measurable F) :
@@ -151,7 +155,7 @@ theorem HasConfigDensity.lintegral_comp {P : Measure Ω} {X : Ω → Finset S} {
     lintegral_withDensity_eq_lintegral_mul _ hf.coe_nnreal_ennreal hF]
   simp only [Pi.mul_apply]
 
-/-- The density of a random configuration under a probability measure has total mass `1` against
+/-- The density of a random configuration under a probability measure has total mass $`1` against
 the Poisson reference law. -/
 theorem HasConfigDensity.lintegral_eq_one {P : Measure Ω} [IsProbabilityMeasure P]
     {X : Ω → Finset S} {μ : Measure S} {W : Set S} {f : Finset S → ℝ≥0}
@@ -161,9 +165,9 @@ theorem HasConfigDensity.lintegral_eq_one {P : Measure Ω} [IsProbabilityMeasure
 
 variable [DecidableEq S]
 
-/-- **The Papangelou intensity determines the density.** Two hereditary densities against the
+/-- *The Papangelou intensity determines the density.* Two hereditary densities against the
 Poisson reference law with the same finite total mass, whose Papangelou intensities agree at
-`μ|W`-almost every point `ξ` for every configuration not containing `ξ`, agree almost
+$`\mu|W`-almost every point $`\xi` for every configuration not containing $`\xi`, agree almost
 everywhere. -/
 theorem ae_eq_of_papangelou_ae_eq {μ : Measure S} {W : Set S} {f f' : Finset S → ℝ≥0}
     (hf : IsHereditary f) (hf' : IsHereditary f')
@@ -201,10 +205,10 @@ theorem ae_eq_of_papangelou_ae_eq {μ : Measure S} {W : Set S} {f f' : Finset S 
   rw [← hempty] at hx
   exact mul_right_cancel₀ hne hx
 
-/-- **The Papangelou intensity determines the law** (van Lieshout (2019), the corollary before
+/-- *The Papangelou intensity determines the law* (van Lieshout (2019), the corollary before
 Theorem 4.3, p. 109). Two random configurations with hereditary densities against the Poisson
-reference law, whose Papangelou intensities agree at `μ|W`-almost every point `ξ` for every
-configuration not containing `ξ`, have the same law. -/
+reference law, whose Papangelou intensities agree at $`\mu|W`-almost every point $`\xi` for every
+configuration not containing $`\xi`, have the same law. -/
 theorem map_eq_of_papangelou_ae_eq {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω}
     {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P'] {X : Ω → Finset S}
     {X' : Ω' → Finset S} {μ : Measure S} {W : Set S} {f f' : Finset S → ℝ≥0}
@@ -218,7 +222,7 @@ theorem map_eq_of_papangelou_ae_eq {Ω' : Type*} [MeasurableSpace Ω'] {P : Meas
     hX'.lintegral_eq_one.symm) (hX.lintegral_eq_one.symm ▸ ENNReal.one_ne_top) h] with x hx
   rw [hx]
 
-/-- The Papangelou intensity `x ↦ λ*(x, ξ) = f(x ∪ {ξ}) / f(x)` of a measurable density is
+/-- The Papangelou intensity $`x \mapsto \lambda^*(x, \xi) = f(x \cup \{\xi\}) / f(x)` of a measurable density is
 measurable in the configuration. -/
 theorem measurable_papangelou {f : Finset S → ℝ≥0} (hf : Measurable f) (ξ : S) :
     Measurable fun x : Finset S ↦ papangelou f x ξ := by
@@ -229,10 +233,10 @@ theorem measurable_papangelou {f : Finset S → ℝ≥0} (hf : Measurable f) (ξ
 
 variable [MeasurableEq S]
 
-/-- **The Georgii–Nguyen–Zessin formula.** If the random configuration `X` has a measurable
-hereditary density `f` against the Poisson reference law on a window `W` without atoms,
-then for every measurable `g ≥ 0`,
-`E ∑_{ξ ∈ X} g(ξ, X ∖ {ξ}) = ∫_W E[g(ξ, X) λ*(X, ξ)] dμ(ξ)`, with `λ* = papangelou f`. -/
+/-- *The Georgii–Nguyen–Zessin formula.* If the random configuration {lean}`X` has a measurable
+hereditary density {lean}`f` against the Poisson reference law on a window {lean}`W` without atoms,
+then for every measurable $`g \ge 0`,
+$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E[g(\xi, X) \lambda^*(X, \xi)] \, d\mu(\xi)`, with $`\lambda^*` = {name}`TauCeti.papangelou` $`f`. -/
 theorem gnz_of_hasConfigDensity {P : Measure Ω} {X : Ω → Finset S} {μ : Measure S} {W : Set S}
     [NullSingletonClass (μ.restrict W)] {f : Finset S → ℝ≥0}
     (hf : Measurable f) (hX : HasConfigDensity P X μ W f) (hher : IsHereditary f)

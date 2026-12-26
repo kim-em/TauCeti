@@ -20,52 +20,60 @@ import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.Martingale.MaximalInequality.DualSharpness
 import TauCeti.Probability.Process.Filtration.Comp
 import TauCeti.Probability.ProductMeasure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fresh uniform labels turn conditional expectations into conditional differences in `ℓ¹`
+# Fresh uniform labels turn conditional expectations into conditional differences in
+$`\mathcal{l}^1`
 
-Let `ℱ` be a filtration indexed by `ℕ` on a probability space and let `aⱼ` be integrable real
-functions. After each level `ℱ j`, reveal a fresh label `Uⱼ`, uniform on `N` points and
-independent of everything else, and replace the scalar input `aⱼ` by the `ℓ¹`-valued input
-`uⱼ = aⱼ e_(Uⱼ)`, where `e_k` is the `k`-th unit vector. At the step revealing `Uⱼ` the
-conditional difference of `uⱼ` is `E[aⱼ | ℱ j] (e_(Uⱼ) - N⁻¹ ∑ₖ eₖ)`, whose norm is
-`(2 - 2 / N) |E[aⱼ | ℱ j]|`, while `‖uⱼ‖ = |aⱼ|`. Hence, in every `Lʳ` norm,
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{N}` on a probability space and let $`a_j` be
+integrable real functions. After each level $`\mathcal{F} j`, reveal a fresh label $`U_j`, uniform
+on $`N` points and independent of everything else, and replace the scalar input $`a_j` by the
+$`\mathcal{l}^1`-valued input $`u_j = a_j e_{U_j}`, where $`e_k` is the $`k`-th unit vector. At the
+step revealing $`U_j` the conditional difference of $`u_j` is
+$`E[a_j \mid \mathcal{F} j] (e_{U_j} - N^{-1} \sum_k e_k)`, whose norm is
+$`(2 - 2 / N) |E[a_j | \mathcal{F} j]|`, while $`\|u_j\| = |a_j|`. Hence, in every $`L^r` norm,
 
-`‖∑ⱼ ‖Δⱼ uⱼ‖‖ᵣ = (2 - 2 / N) ‖∑ⱼ |E[aⱼ | ℱ j]|‖ᵣ` and `‖∑ⱼ ‖uⱼ‖‖ᵣ = ‖∑ⱼ |aⱼ|‖ᵣ`,
+$`\|\sum_j \|\Delta_j u_j\|\|_r = (2 - 2 / N) \|\sum_j |E[a_j \mid \mathcal{F} j]|\|_r` and
+$`\|\sum_j \|u_j\|\|_r = \|\sum_j |a_j|\|_r`,
 
-where `Δⱼ` is the conditional difference at the revealing step. For nonnegative `aⱼ` this
-transfers every lower bound `K` for the dual Doob inequality `‖∑ⱼ E[aⱼ | ℱ j]‖ᵣ ≤ K ‖∑ⱼ aⱼ‖ᵣ`
-to the lower bound `(2 - 2 / N) K` for the conditional difference projection on `Lʳ(ℓ¹)`. At
-`r = 1` the dual Doob constant is one, and this gives the sharpness of the factor `2` there.
+where $`\Delta_j` is the conditional difference at the revealing step. For nonnegative $`a_j` this
+transfers every lower bound $`K` for the dual Doob inequality
+$`\|\sum_j E[a_j \mid \mathcal{F} j]\|_r \le K \|\sum_j a_j\|_r` to the lower bound $`(2 - 2 / N) K`
+for the conditional difference projection on $`L^r(\mathcal{l}^1)`. At $`r = 1` the dual Doob
+constant is one, and this gives the sharpness of the factor $`2` there.
 
-The dual Doob constant `r` is sharp on finite dyadic levels of `[0, 1]`
-(`TauCeti.unitInterval.exists_real_binary_dual_doob_counterexample`). The labelled test built from
-a scalar test on a finite partition only involves finitely many labels, so it can be pushed forward
-to a finite probability space. Letting `N` grow shows that the bound `2 r` for the conditional
-difference projection on `Lʳ(ℓ¹)` is sharp for every `1 ≤ r < ∞`, already on finite probability
-spaces.
+The dual Doob constant $`r` is sharp on finite dyadic levels of $`[0, 1]`
+({name}`TauCeti.unitInterval.exists_real_binary_dual_doob_counterexample`). The labelled test built
+from a scalar test on a finite partition only involves finitely many labels, so it can be pushed
+forward to a finite probability space. Letting $`N` grow shows that the bound $`2 r` for the
+conditional difference projection on $`L^r(\mathcal{l}^1)` is sharp for every $`1 \le r < \infty`,
+already on finite probability spaces.
 
 ## Main declarations
 
-* `MeasureTheory.Filtration.ae_sum_eNorm_condExp_interleave_lp_single_sub_eq`: the conditional
-  differences of the labelled inputs, pointwise.
-* `MeasureTheory.Filtration.eLpNorm_sum_eNorm_condExp_interleave_lp_single_sub_eq`: their mixed
-  `Lʳ(ℓ¹)` norms.
-* `MeasureTheory.Filtration.exists_eLpNorm_sum_eNorm_condExp_sub_eq`: for every scalar test on a
-  probability space there are a probability measure on `Ω × (ℕ → Fin N)`, a filtration and
-  `ℓ¹`-valued inputs satisfying both identities, with the conditional differences taken between
-  consecutive levels.
-* `MeasureTheory.Filtration.exists_fin_eLpNorm_sum_eNorm_condExp_sub_eq`: the same for a scalar
-  test whose levels and inputs factor through a map to a finite space, now on some `Fin M`.
-* `TauCeti.exists_mul_eLpNorm_lt_eLpNorm_condExp_sub_condExp`: no bound below `2` holds for the
-  conditional difference projection on `L¹(ℓ¹)`, already for one step.
-* `TauCeti.exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condExp_sub_condExp`: for `1 ≤ r < ∞` no bound
-  below `2 r` holds for the conditional difference projection on `Lʳ(ℓ¹)`, already on finite
-  probability spaces.
+* {forward}`MeasureTheory.Filtration.ae_sum_eNorm_condExp_interleave_lp_single_sub_eq`: the
+  conditional differences of the labelled inputs, pointwise.
+* {forward}`MeasureTheory.Filtration.eLpNorm_sum_eNorm_condExp_interleave_lp_single_sub_eq`: their
+  mixed $`L^r(\mathcal{l}^1)` norms.
+* {forward}`MeasureTheory.Filtration.exists_eLpNorm_sum_eNorm_condExp_sub_eq`: for every scalar test
+  on a probability space there are a probability measure on {forward_lean}`Ω × (ℕ → Fin N)`, a
+  filtration and $`\mathcal{l}^1`-valued inputs satisfying both identities, with the conditional
+  differences taken between consecutive levels.
+* {forward}`MeasureTheory.Filtration.exists_fin_eLpNorm_sum_eNorm_condExp_sub_eq`: the same for a
+  scalar test whose levels and inputs factor through a map to a finite space, now on some
+  {forward_lean}`Fin M`.
+* {forward}`TauCeti.exists_mul_eLpNorm_lt_eLpNorm_condExp_sub_condExp`: no bound below $`2` holds
+  for the conditional difference projection on $`L^1(\mathcal{l}^1)`, already for one step.
+* {forward}`TauCeti.exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condExp_sub_condExp`: for
+  $`1 \le r < \infty` no bound below $`2 r` holds for the conditional difference projection on
+  $`L^r(\mathcal{l}^1)`, already on finite probability spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5.
 -/
 
@@ -81,13 +89,15 @@ namespace MeasureTheory.Filtration
 variable {Ω : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ m₀}
   {𝓛 : ℕ → MeasurableSpace Ω} {h𝓛 : ∀ i, 𝓛 i ≤ m₀} {a : ℕ → Ω → ℝ} {N : ℕ} {U : ℕ → Ω → Fin N}
 
-/-- **Conditional differences of labelled inputs.** Let `ℬ` contain the levels `ℱ j` with
-`j ∈ s`, let `ℬ, 𝓛 0, 𝓛 1, …` be independent, and for `j ∈ s` let the label `U j` be
-`𝓛 j`-measurable and uniform on `Fin N`. For integrable `ℬ`-measurable scalars `a j`, the
-conditional differences of the inputs `a j • e_(U j)` at the steps of the interleaved filtration
-that reveal the labels satisfy, almost everywhere,
+/-- *Conditional differences of labelled inputs.* Let {lean}`ℬ` contain the levels $`\mathcal{F} j`
+with $`j \in s`, let $`\mathcal{B}, \mathcal{L} 0, \mathcal{L} 1, \ldots` be independent, and for
+$`j \in s` let the label $`U j` be $`\mathcal{L} j`-measurable and uniform on {lean}`Fin N`. For
+integrable {lean}`ℬ`-measurable scalars $`a_j`, the conditional differences of the inputs
+$`a j \cdot e_{U j}` at the steps of the interleaved filtration that reveal the labels satisfy,
+almost everywhere,
 
-`∑_(j ∈ s) ‖Δⱼ (a j • e_(U j))‖ = (2 - 2 / N) ∑_(j ∈ s) |E[a j | ℱ j]|`. -/
+$`\sum_{j \in s} \|\Delta_j (a j \cdot e_{U j})\| = (2 - 2 / N) \sum_{j \in s} |E[a j | \mathcal{F} j]|`.
+-/
 theorem ae_sum_eNorm_condExp_interleave_lp_single_sub_eq {s : Finset ℕ}
     {ℬ : MeasurableSpace Ω} (hℬ : ℬ ≤ m₀) (hℱ : ∀ j ∈ s, ℱ j ≤ ℬ)
     (hind : iIndep (fun o : Option ℕ => o.elim ℬ 𝓛) μ)
@@ -117,9 +127,9 @@ theorem ae_sum_eNorm_condExp_interleave_lp_single_sub_eq {s : Finset ℕ}
   rw [mul_sum]
   exact sum_congr rfl hω
 
-/-- **Mixed norms of the conditional differences of labelled inputs.** Under the hypotheses of
-`MeasureTheory.Filtration.ae_sum_eNorm_condExp_interleave_lp_single_sub_eq`, in every `Lʳ`
-norm the conditional differences of the labelled inputs are `2 - 2 / N` times the conditional
+/-- *Mixed norms of the conditional differences of labelled inputs.* Under the hypotheses of
+{name}`MeasureTheory.Filtration.ae_sum_eNorm_condExp_interleave_lp_single_sub_eq`, in every $`L^r`
+norm the conditional differences of the labelled inputs are $`2 - 2 / N` times the conditional
 expectations of the scalar inputs. -/
 theorem eLpNorm_sum_eNorm_condExp_interleave_lp_single_sub_eq {s : Finset ℕ}
     {ℬ : MeasurableSpace Ω} (hℬ : ℬ ≤ m₀) (hℱ : ∀ j ∈ s, ℱ j ≤ ℬ)
@@ -142,7 +152,7 @@ section Realization
 
 open TauCeti
 
-/-- The σ-algebra generated by the label `p.2 i` of a point `p` of `Ω × (ℕ → Fin N)`. -/
+/-- The σ-algebra generated by the label $`p_2(i)` of a point $`p` of {lean}`Ω × (ℕ → Fin N)`. -/
 private abbrev labelLevel (N i : ℕ) : MeasurableSpace (Ω × (ℕ → Fin N)) :=
   (inferInstance : MeasurableSpace (Fin N)).comap fun p => p.2 i
 
@@ -150,11 +160,12 @@ private theorem labelLevel_le (N i : ℕ) :
     labelLevel (Ω := Ω) N i ≤ (inferInstance : MeasurableSpace (Ω × (ℕ → Fin N))) :=
   ((measurable_pi_apply i).comp measurable_snd).comap_le
 
-/-- The product of `μ` with independent labels, uniform on `Fin N`. -/
+/-- The product of {lean}`μ` with independent labels, uniform on {lean}`Fin N`. -/
 private noncomputable abbrev labelMeasure (μ : Measure Ω) (N : ℕ) : Measure (Ω × (ℕ → Fin N)) :=
   μ.prod (Measure.infinitePi fun _ => uniformOn Set.univ)
 
-/-- The labelled inputs: `a j p.1 • e_(p.2 j)` at the step `2 j` and `0` at the step `2 j + 1`. -/
+/-- The labelled inputs: $`a_j(p_1) \cdot e_{p_2(j)}` at the step $`2 j` and $`0` at the step
+$`2 j + 1`. -/
 private noncomputable def labelInput (a : ℕ → Ω → ℝ) (n : ℕ) (p : Ω × (ℕ → Fin N)) :
     lp (fun _ : ℕ => ℝ) 1 :=
   if Even n then a (n / 2) p.1 • lp.single 1 (p.2 (n / 2) : ℕ) 1 else 0
@@ -177,8 +188,9 @@ private theorem integrable_labelInput [NeZero N] (ha : ∀ j, Integrable (a j) �
   · rw [labelInput_two_mul_add_one]
     exact integrable_zero _ _ _
 
-/-- The two identities of `MeasureTheory.Filtration.exists_eLpNorm_sum_eNorm_condExp_sub_eq` for
-the explicit labelled test on `Ω × (ℕ → Fin N)`, with `K` scalar steps. -/
+/-- The two identities of
+{forward}`MeasureTheory.Filtration.exists_eLpNorm_sum_eNorm_condExp_sub_eq` for the explicit
+labelled test on {lean}`Ω × (ℕ → Fin N)`, with {lean}`K` scalar steps. -/
 private theorem eLpNorm_labelInput_eq [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m₀) {K : ℕ}
     (hai : ∀ j < K, Integrable (a j) μ) (N : ℕ) [NeZero N] (r : ℝ≥0∞) :
     eLpNorm (fun p => ∑ n ∈ range (2 * K),
@@ -228,8 +240,9 @@ private theorem eLpNorm_labelInput_eq [IsProbabilityMeasure μ] (ℱ : Filtratio
           (hai j (mem_range.1 hj)).1.aemeasurable.eNorm).aestronglyMeasurable) hfst,
       Function.comp_def]
 
-/-- The levels of the labelled filtration up to time `2 K` are generated by any map `ρ` to a
-discrete space through which the scalar levels `ℱ j`, `j ≤ K`, and the first `K` labels factor. -/
+/-- The levels of the labelled filtration up to time {lean}`2 * K` are generated by any map
+{lean}`ρ` to a discrete space through which the scalar levels $`\mathcal{F} j`, $`j \le K`, and the
+first {lean}`K` labels factor. -/
 private theorem interleave_labelLevel_le_comap (ℱ : Filtration ℕ m₀) {γ : Type*}
     [mγ : MeasurableSpace γ] [DiscreteMeasurableSpace γ] {ρ : Ω × (ℕ → Fin N) → γ} {β : Type*}
     [mβ : MeasurableSpace β] {π : Ω → β} {K : ℕ} (hℱ : ∀ j ≤ K, ℱ j ≤ mβ.comap π)
@@ -247,19 +260,20 @@ private theorem interleave_labelLevel_le_comap (ℱ : Filtration ℕ m₀) {γ :
       ← MeasurableSpace.comap_comp]
     exact MeasurableSpace.comap_mono Measurable.of_discrete.comap_le
 
-/-- **Every scalar test transfers to a labelled test.** Let `ℱ` be a filtration on a probability
-space and `a j` integrable real functions. Then there are a probability measure `μ'` on
-`Ω × (ℕ → Fin N)`, a filtration `𝒢` and integrable `ℓ¹`-valued inputs `vₙ` such that, for every
-number `K` of scalar steps and every exponent `r`,
+/-- *Every scalar test transfers to a labelled test.* Let {lean}`ℱ` be a filtration on a probability
+space and $`a_j` integrable real functions. Then there are a probability measure $`\mu'` on
+{lean}`Ω × (ℕ → Fin N)`, a filtration $`\mathcal{G}` and integrable $`\mathcal{l}^1`-valued inputs
+$`v_n` such that, for every number $`K` of scalar steps and every exponent $`r`,
 
-`‖∑_(n < 2 K) ‖Δₙ vₙ‖‖ᵣ = (2 - 2 / N) ‖∑_(j < K) |E[a j | ℱ j]|‖ᵣ` and
-`‖∑_(n < 2 K) ‖vₙ‖‖ᵣ = ‖∑_(j < K) |a j|‖ᵣ`,
+$`\|\sum_{n < 2 K} \|\Delta_n v_n\|\|_r = (2 - 2 / N) \|\sum_{j < K} |E[a_j \mid \mathcal{F} j]|\|_r`
+and $`\|\sum_{n < 2 K} \|v_n\|\|_r = \|\sum_{j < K} |a_j|\|_r`,
 
-where `Δₙ v = E[v | 𝒢 (n + 1)] - E[v | 𝒢 n]` is the conditional difference between consecutive
-levels of `𝒢`. For an explicit interleaved filtration and arbitrary finite sets of steps, see
-`MeasureTheory.Filtration.eLpNorm_sum_eNorm_condExp_interleave_lp_single_sub_eq`; for a test on
-a finite probability space, see
-`MeasureTheory.Filtration.exists_fin_eLpNorm_sum_eNorm_condExp_sub_eq`. -/
+where $`\Delta_n v = E[v | \mathcal{G} (n + 1)] - E[v | \mathcal{G} n]` is the conditional
+difference between consecutive levels of $`\mathcal{G}`. For an explicit interleaved filtration and
+arbitrary finite sets of steps, see
+{name}`MeasureTheory.Filtration.eLpNorm_sum_eNorm_condExp_interleave_lp_single_sub_eq`; for a test
+on a finite probability space, see
+{forward}`MeasureTheory.Filtration.exists_fin_eLpNorm_sum_eNorm_condExp_sub_eq`. -/
 theorem exists_eLpNorm_sum_eNorm_condExp_sub_eq [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m₀)
     (hai : ∀ j, Integrable (a j) μ) (N : ℕ) [NeZero N] :
     ∃ (μ' : Measure (Ω × (ℕ → Fin N)))
@@ -273,18 +287,19 @@ theorem exists_eLpNorm_sum_eNorm_condExp_sub_eq [IsProbabilityMeasure μ] (ℱ :
   ⟨labelMeasure μ N, _, labelInput a, inferInstance, integrable_labelInput hai,
     fun _ r => eLpNorm_labelInput_eq ℱ (fun j _ => hai j) N r⟩
 
-/-- **Scalar tests on a finite partition transfer to labelled tests on a finite space.** Let `ℱ`
-be a filtration on a probability space whose levels `ℱ j`, `j ≤ K`, are generated by a map `π`
-to a finite discrete space `β`, and let the scalar inputs be `φ j ∘ π`. Then there are a
-probability measure `ν` on some `Fin M`, a filtration `𝒢` and `ℓ¹`-valued inputs `vₙ` such that,
-for every exponent `r`,
+/-- *Scalar tests on a finite partition transfer to labelled tests on a finite space.* Let {lean}`ℱ`
+be a filtration on a probability space whose levels $`\mathcal{F} j`, $`j \le K`, are generated by a
+map {lean}`π` to a finite discrete space {lean}`β`, and let the scalar inputs be
+$`\varphi j \circ \pi`. Then there are a probability measure $`\nu` on some {forward_lean}`Fin M`, a
+filtration $`\mathcal{G}` and $`\mathcal{l}^1`-valued inputs $`v_n` such that, for every exponent
+$`r`,
 
-`‖∑_(n < 2 K) ‖Δₙ vₙ‖‖ᵣ = (2 - 2 / N) ‖∑_(j < K) |E[φ j ∘ π | ℱ j]|‖ᵣ` and
-`‖∑_(n < 2 K) ‖vₙ‖‖ᵣ = ‖∑_(j < K) |φ j ∘ π|‖ᵣ`,
+$`\|\sum_{n < 2 K} \|\Delta_n v_n\|\|_r = (2 - 2 / N) \|\sum_{j < K} |E[\varphi_j \circ \pi \mid \mathcal{F} j]|\|_r`
+and $`\|\sum_{n < 2 K} \|v_n\|\|_r = \|\sum_{j < K} |\varphi_j \circ \pi|\|_r`,
 
-where `Δₙ v = E[v | 𝒢 (n + 1)] - E[v | 𝒢 n]` is the conditional difference between consecutive
-levels of `𝒢`. This is the finite-space form of
-`MeasureTheory.Filtration.exists_eLpNorm_sum_eNorm_condExp_sub_eq`. -/
+where $`\Delta_n v = E[v | \mathcal{G} (n + 1)] - E[v | \mathcal{G} n]` is the conditional
+difference between consecutive levels of $`\mathcal{G}`. This is the finite-space form of
+{name}`MeasureTheory.Filtration.exists_eLpNorm_sum_eNorm_condExp_sub_eq`. -/
 theorem exists_fin_eLpNorm_sum_eNorm_condExp_sub_eq [IsProbabilityMeasure μ]
     (ℱ : Filtration ℕ m₀) {β : Type*} [MeasurableSpace β] [Finite β] [DiscreteMeasurableSpace β]
     {π : Ω → β} (hπ : Measurable π) {K : ℕ} (hℱ : ∀ j ≤ K, ℱ j ≤ MeasurableSpace.comap π ‹_›)
@@ -351,10 +366,10 @@ end MeasureTheory.Filtration
 
 namespace TauCeti
 
-/-- **The factor `2` of the conditional difference projection on `L¹(ℓ¹)` is sharp.** For every
-`C < 2` there are a probability measure `μ` on some `Fin N`, a filtration and an integrable
-`ℓ¹`-valued function `u` whose conditional difference between the first two levels has `L¹`
-norm larger than `C ‖u‖₁`. -/
+/-- *The factor $`2` of the conditional difference projection on $`L^1(\mathcal{l}^1)` is sharp.*
+For every $`C < 2` there are a probability measure $`\mu` on some {forward_lean}`Fin N`, a
+filtration and an integrable $`\mathcal{l}^1`-valued function $`u` whose conditional difference
+between the first two levels has $`L^1` norm larger than $`C \|u\|_1`. -/
 theorem exists_mul_eLpNorm_lt_eLpNorm_condExp_sub_condExp {C : ℝ≥0∞} (hC : C < 2) :
     ∃ (N : ℕ) (μ : Measure (Fin N)) (𝒢 : Filtration ℕ (inferInstance : MeasurableSpace (Fin N)))
       (u : Fin N → lp (fun _ : ℕ => ℝ) 1), IsProbabilityMeasure μ ∧ Integrable u μ ∧
@@ -402,8 +417,8 @@ theorem exists_mul_eLpNorm_lt_eLpNorm_condExp_sub_condExp {C : ℝ≥0∞} (hC :
   simpa using hlt
 
 open scoped NNReal in
-/-- Below `2 r`, with `r` finite, every constant is at most `(2 - 2 / L) c` for some `L ≥ 2`
-and some `0 ≤ c < r`. -/
+/-- Below $`2 r`, with {lean}`r` finite, every constant is at most $`(2 - 2 / L) c` for some
+$`L \ge 2` and some $`0 \le c < r`. -/
 private theorem exists_le_ofReal_two_sub_two_div_mul {r : ℝ≥0∞} (hr' : r ≠ ∞) {C : ℝ≥0}
     (hC : (C : ℝ≥0∞) < 2 * r) : ∃ (c : ℝ) (L : ℕ), 0 ≤ c ∧ c < r.toReal ∧ 2 ≤ L ∧
       (C : ℝ≥0∞) ≤ ENNReal.ofReal (2 - 2 / L) * ENNReal.ofReal c := by
@@ -424,7 +439,7 @@ private theorem exists_le_ofReal_two_sub_two_div_mul {r : ℝ≥0∞} (hr' : r �
   nlinarith
 
 open _root_.TauCeti.unitInterval _root_.unitInterval in
-/-- The dyadic level `2 ^ K` of `[0, 1]` is generated by the number of the atom of a point, as a
+/-- The dyadic level $`2^K` of $`[0, 1]` is generated by the number of the atom of a point, as a
 point of a finite type. -/
 private theorem exists_measurable_dyadicFiltration_le_comap (K : ℕ) :
     ∃ π : I → Fin (2 * 2 ^ K), Measurable π ∧
@@ -441,15 +456,16 @@ private theorem exists_measurable_dyadicFiltration_le_comap (K : ℕ) :
 
 open _root_.TauCeti.unitInterval _root_.unitInterval in
 open scoped NNReal in
-/-- **The factor `2 r` of the conditional difference projection on `Lʳ(ℓ¹)` is sharp.** For
-`1 ≤ r < ∞` and every `C < 2 r` there are a probability measure `μ` on some `Fin N`, a filtration
-`F` and finitely many `ℓ¹`-valued functions `u j`, `j < k`, such that
+/-- *The factor $`2 r` of the conditional difference projection on $`L^r(\mathcal{l}^1)` is sharp.*
+For $`1 \le r < \infty` and every $`C < 2 r` there are a probability measure $`\mu` on some
+{forward_lean}`Fin N`, a filtration $`F` and finitely many $`\mathcal{l}^1`-valued functions $`u_j`,
+$`j < k`, such that
 
-`C ‖∑_(j < k) ‖u j‖‖ᵣ < ‖∑_(j < k) ‖E[u j | F (j + 1)] - E[u j | F j]‖‖ᵣ`.
+$`C \|\sum_{j < k} \|u_j\|\|_r < \|\sum_{j < k} \|E[u_j \mid F(j + 1)] - E[u_j \mid F(j)]\|\|_r`.
 
-So no bound below `2 r` holds for the map sending a finite sequence `(u j)` in `Lʳ(ℓ¹(ℓ¹))` to its
-conditional differences `(E[u j | F (j + 1)] - E[u j | F j])`, even on finite probability
-spaces. -/
+So no bound below $`2 r` holds for the map sending a finite sequence $`(u_j)` in
+$`L^r(\mathcal{l}^1(\mathcal{l}^1))` to its conditional differences
+$`(E[u_j \mid F(j + 1)] - E[u_j \mid F(j)])`, even on finite probability spaces. -/
 theorem exists_mul_eLpNorm_sum_lt_eLpNorm_sum_condExp_sub_condExp {r : ℝ≥0∞} (hr : 1 ≤ r)
     (hr' : r ≠ ∞) {C : ℝ≥0} (hC : (C : ℝ≥0∞) < 2 * r) :
     ∃ (N k : ℕ) (μ : Measure (Fin N)) (F : Filtration ℕ (inferInstance : MeasurableSpace (Fin N)))

@@ -9,6 +9,9 @@ public import Mathlib.Probability.Martingale.Basic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.CondexpL2
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.OperatorField
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of Hilbert-valued martingale differences
@@ -16,26 +19,27 @@ import TauCeti.MeasureTheory.Function.Holder
 A martingale indexed by any preorder has increments with integrable inner product against every
 essentially bounded, almost everywhere strongly measurable coefficient at the earlier time.
 That inner product has integral zero
-(`MeasureTheory.Martingale.integrable_inner_increment_and_integral_eq_zero`). This uses
-`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero` and requires sigma-finiteness of the
+({forward}`MeasureTheory.Martingale.integrable_inner_increment_and_integral_eq_zero`). This uses
+{name}`TauCeti.IsRelativeCondExp.integral_inner_sub_eq_zero` and requires sigma-finiteness of the
 measure trimmed to that conditioning level.
 
-For a square-integrable martingale with values in a Hilbert space over `𝕜` each difference
-`f (j + 1) - f j` has vanishing conditional expectation given `ℱ j`, so it is orthogonal to the
-`ℱ j`-measurable level `f j` (`MeasureTheory.eLpNorm_add_sq_eq_of_condExp_eq_zero`). Summing the
-resulting Pythagorean identities gives the Hilbert-valued form of the orthogonality of martingale
-differences: the second moment of the terminal value is the second moment of the initial value
-plus the second moments of the differences. The real-valued finite-sum identity is
-`TauCeti.MeasureTheory.integral_sq_sum_range_of_condExp_eq_zero`.
+For a square-integrable martingale with values in a Hilbert space over $`\mathbb{k}` each difference
+$`f(j + 1) - f(j)` has vanishing conditional expectation given $`\mathcal{F} j`, so it is orthogonal
+to the $`\mathcal{F} j`-measurable level $`f(j)`
+({name}`MeasureTheory.eLpNorm_add_sq_eq_of_condExp_eq_zero`). Summing the resulting Pythagorean
+identities gives the Hilbert-valued form of the orthogonality of martingale differences: the second
+moment of the terminal value is the second moment of the initial value plus the second moments of
+the differences. The real-valued finite-sum identity is
+{name (scope := "TauCeti.Probability.Martingale.Difference.Series")}`TauCeti.MeasureTheory.integral_sq_sum_range_of_condExp_eq_zero`.
 
 ## Main results
 
-* `MeasureTheory.Martingale.eLpNorm_sq_eq_add_sum`: orthogonality of the differences of a
-  square-integrable Hilbert-valued martingale indexed by `ℕ`.
+* {forward}`MeasureTheory.Martingale.eLpNorm_sq_eq_add_sum`: orthogonality of the differences of a
+  square-integrable Hilbert-valued martingale indexed by $`\mathbb{N}`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.5.
 -/
 
@@ -70,10 +74,10 @@ variable {Ω H : Type*} {m₀ : MeasurableSpace Ω} {μ : Measure Ω}
   [CompleteSpace H]
 
 include 𝕜 in
-/-- **Orthogonality of martingale differences.** For a martingale with values in a Hilbert space
-over `𝕜` on a σ-finite filtration that is square-integrable up to time `n`, the second moment of
-`f n` is the second moment of `f 0` plus the second moments of the differences `f (j + 1) - f j`,
-`j < n`. -/
+/-- *Orthogonality of martingale differences.* For a martingale with values in a Hilbert space over
+{lean}`𝕜` on a σ-finite filtration that is square-integrable up to time {lean}`n`, the second moment
+of {lean}`f n` is the second moment of {lean}`f 0` plus the second moments of the differences
+$`f(j + 1) - f(j)`, $`j < n`. -/
 theorem Martingale.eLpNorm_sq_eq_add_sum {ℱ : Filtration ℕ m₀} [SigmaFiniteFiltration μ ℱ]
     {f : ℕ → Ω → H} (hf : Martingale f ℱ μ) {n : ℕ} (hf₂ : ∀ k ≤ n, MemLp (f k) 2 μ) :
     eLpNorm (f n) 2 μ ^ 2 =

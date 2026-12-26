@@ -13,70 +13,79 @@ import TauCeti.Probability.Martingale.Transform.Cotlar
 import TauCeti.Probability.Martingale.Transform.StartedDistribution
 import TauCeti.Probability.Martingale.Transform.WeakOne.TwoSided
 import TauCeti.Probability.Process.Filtration.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak `L¹` bounds for maximal truncations of martingale transforms on windows of `ℤ`
+# Weak $`L^1` bounds for maximal truncations of martingale transforms on windows of $`\mathbb{Z}`
 
-Let `ℱ` be a filtration indexed by `ℤ` with σ-finite levels, let `z : Ω → E →L[ℝ] Y` be the
-coefficient field of the initial value and let `v k : Ω → E →L[ℝ] Y` be adapted coefficient
-fields. A *finite test* on the window `[a, b]` is a martingale on a cover
-(`TauCeti.MartingaleOnCover`) that is constant up to time `a` and from time `b` on. The
-truncations of its transform are
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{Z}` with σ-finite levels, let $`z`, a map
+from $`\Omega` to continuous $`\mathbb{R}`-linear maps from $`E` to $`Y`, be the coefficient field
+of the initial value and let $`v(k)`, maps from $`\Omega` to continuous $`\mathbb{R}`-linear maps
+from $`E` to $`Y`, be adapted coefficient fields. A _finite test_ on the window $`[a, b]` is a
+martingale on a cover ({name}`TauCeti.MartingaleOnCover`) that is constant up to time $`a` and from
+time $`b` on. The truncations of its transform are
 
-`Tⱼ g = z (g a) + ∑_{a < k ≤ j} v k (g k - g (k - 1))`,
+$`T_j g = z(g(a)) + \sum_{a < k \le j} v(k)(g(k) - g(k - 1))`,
 
-and its maximal truncation is `T★ g = sup_{j ≤ b} ‖Tⱼ g‖`.
+and its maximal truncation is $`T^\star g = \sup_{j \le b} \|T_j g\|`.
 
-**Theorem** (`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_one`). Let `f` be
-a martingale on a cover with `f b ∈ L¹`, and suppose that the orbits `ω ↦ z ω x` are strongly
-measurable at time `a` and the orbits `ω ↦ v k ω x`, `a < k ≤ b`, at time `k`. If
-`‖T_b f‖_{1, ∞} ≤ K ‖f b‖₁`, and `‖T_b g‖_{1, ∞} ≤ K ‖g b‖₁` for every finite test `g` on
-`[a, b]` that vanishes up to time `a` and has `g b ∈ L¹`, then
+*Theorem* ({forward}`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_one`). Let
+$`f` be a martingale on a cover with $`f b \in L^1`, and suppose that the orbits
+$`\omega \mapsto z \omega x` are strongly measurable at time $`a` and the orbits
+$`\omega \mapsto v k \omega x`, $`a < k \le b`, at time $`k`. If
+$`\|T_b f\|_{1, \infty} \le K \|f(b)\|_1`, and $`\|T_b g\|_{1, \infty} \le K \|g(b)\|_1` for every
+finite test $`g` on $`[a, b]` that vanishes up to time $`a` and has $`g b \in L^1`, then
 
-`‖T★ f‖_{1, ∞} ≤ 48 K ‖f b‖₁`.
+$`\|T^\star f\|_{1, \infty} \le 48 K \|f(b)\|_1`.
 
-Both hypotheses hold when the terminal transform is of weak type `(1, 1)` with constant `K` on
-all finite tests on `[a, b]` and `f` is itself one: the initial term `z (g a)` of a test
-vanishing up to time `a` is zero. This is the estimate
-`‖T★‖_{L¹ → L^{1,∞}} ≤ 48 ‖T‖_{L¹ → L^{1,∞}}` of Hytönen, van Neerven, Veraar and Weis. The
-theorem `MeasureTheory.Martingale.eLorentzNorm_iSup_transform_le_of_weak_one`, the
-corresponding statement for martingales indexed by `ℕ`, is derived from this one.
+Both hypotheses hold when the terminal transform is of weak type $`(1, 1)` with constant $`K` on all
+finite tests on $`[a, b]` and $`f` is itself one: the initial term $`z(g(a))` of a test vanishing up
+to time $`a` is zero. This is the estimate
+$`\|T^\star\|_{L^1 \to L^{1,\infty}} \le 48 \|T\|_{L^1 \to L^{1,\infty}}` of Hytönen, van Neerven,
+Veraar and Weis. The theorem
+{name (scope := "TauCeti.Probability.Martingale.Transform.Maximal.WeakOne")}`MeasureTheory.Martingale.eLorentzNorm_iSup_transform_le_of_weak_one`,
+the corresponding statement for martingales indexed by $`\mathbb{N}`, is derived from this one.
 
-**Theorem** (`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le`). Let the coefficients
-`v k` be predictable, and suppose that for some `1 ≤ q` the terminal transform satisfies the weak
-`(q, q)` bound `‖T_{b'} g‖_{q, ∞} ≤ K ‖g b'‖_q` on every finite test `g` on every window
-`[a', b']` with `g b' ∈ Lᵠ`. Then every martingale on a cover `f` that is almost everywhere
-constant up to time `a`, with `f b ∈ L¹`, satisfies
+*Theorem* ({forward}`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le`). Let the
+coefficients $`v(k)` be predictable, and suppose that for some $`1 \le q` the terminal transform
+satisfies the weak $`(q, q)` bound $`\|T_{b'} g\|_{q, \infty} \le K \|g b'\|_q` on every finite test
+$`g` on every window $`[a', b']` with $`g(b') \in L^q`. Then every martingale on a cover $`f` that
+is almost everywhere constant up to time $`a`, with $`f b \in L^1`, satisfies
 
-`‖T★ f‖_{1, ∞} ≤ C_q K ‖f b‖₁`, with `C₁ = 48` and `C_q = 1632 = 48 · 34` for `q > 1`.
+$`\|T^\star f\|_{1, \infty} \le C_q K \|f(b)\|_1`, with $`C_1 = 48` and $`C_q = 1632 = 48 \cdot 34`
+for $`q > 1`.
 
-This is the estimate `‖T★‖_{L¹ → L^{1,∞}} ≤ C_q ‖T‖_{Lᵠ → L^{q,∞}}` of Hytönen, van Neerven,
-Veraar and Weis on finite tests.
+This is the estimate $`\|T^\star\|_{L^1 \to L^{1,\infty}} \le C_q \|T\|_{L^q \to L^{q,\infty}}` of
+Hytönen, van Neerven, Veraar and Weis on finite tests.
 
 ## Implementation notes
 
 The estimate is Cotlar's inequality in its weak-type form,
-`TauCeti.eLorentzNorm_iSup_eNorm_le_mul_eLpNorm_of_localized_weak_bound`, applied to the
-filtration `j ↦ ℱ (max j a)` and the truncations `T_{c j} f` with `c j = min (max j a) b`.
-Before time `a` the truncations are all equal to `z (f a)`, which is measurable at time `a` but
-not, in general, at earlier times; sampling the filtration at `max j a` makes every truncation
-adapted without assuming that the coefficient `z` is measurable for the tail σ-algebra.
+{name}`TauCeti.eLorentzNorm_iSup_eNorm_le_mul_eLpNorm_of_localized_weak_bound`, applied to the
+filtration $`j \mapsto \mathcal{F}(\max(j, a))` and the truncations $`T_{c j} f` with
+$`c(j) = \min(\max(j, a), b)`. Before time $`a` the truncations are all equal to $`z(f(a))`, which
+is measurable at time $`a` but not, in general, at earlier times; sampling the filtration at
+$`\max(j, a)` makes every truncation adapted without assuming that the coefficient $`z` is
+measurable for the tail σ-algebra.
 
-The localized hypothesis of Cotlar's inequality at level `j` is the weak `(1, 1)` bound applied
-to the finite test `1_A (f (min k b) - f (min k j'))`, with `j' = max j a < b` and `A` a set
-of level `j'` (`TauCeti.MartingaleOnCover.indicator_sub_min`). This test vanishes up to time
-`j' ≥ a`, so also up to time `a`, is constant from time `b` on, and its transform on the window
-`[a, b]` is `1_A (T_b f - T_{j'} f)`; its terminal value is `1_A (f b - f j')`, and `f j'` is the
-conditional expectation of `f b` given `ℱ j'`. The global hypothesis of Cotlar's inequality is
-the weak bound for `f` itself.
+The localized hypothesis of Cotlar's inequality at level $`j` is the weak $`(1, 1)` bound applied to
+the finite test $`1_A (f(\min(k, b)) - f(\min(k, j')))`, with $`j' = \max(j, a) < b` and $`A` a set
+of level $`j'` ({name}`TauCeti.MartingaleOnCover.indicator_sub_min`). This test vanishes up to time
+$`j' \ge a`, so also up to time $`a`, is constant from time $`b` on, and its transform on the window
+$`[a, b]` is $`1_A (T_b f - T_{j'} f)`; its terminal value is $`1_A (f(b) - f(j'))`, and $`f(j')` is
+the conditional expectation of $`f(b)` given $`\mathcal{F} j'`. The global hypothesis of Cotlar's
+inequality is the weak bound for $`f` itself.
 
-For `q > 1`, both weak `(1, 1)` hypotheses come from the bound `34 K` of
-`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le`, obtained from the weak `(q, q)` bound by
-Gundy's decomposition. For `q = 1` the hypothesis on finite tests is used directly. A martingale
-on a cover that is only almost everywhere constant up to time `a` is not itself a finite test, but
-it agrees almost everywhere on `[a, b]` with one (`TauCeti.MartingaleOnCover.exists_ae_eq_window`),
+For $`q > 1`, both weak $`(1, 1)` hypotheses come from the bound $`34 K` of
+{name}`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le`, obtained from the weak $`(q, q)` bound
+by Gundy's decomposition. For $`q = 1` the hypothesis on finite tests is used directly. A martingale
+on a cover that is only almost everywhere constant up to time $`a` is not itself a finite test, but
+it agrees almost everywhere on $`[a, b]` with one
+({name (scope := "TauCeti.Probability.Martingale.OnCover.TwoSidedStopping")}`TauCeti.MartingaleOnCover.exists_ae_eq_window`),
 which has almost everywhere the same transform and terminal value
-(`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le_of_ae_eq`).
+({name}`TauCeti.MartingaleOnCover.eLorentzNorm_transform_le_of_ae_eq`).
 
 ## References
 
@@ -95,8 +104,8 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filt
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   {z : Ω → E →L[ℝ] Y} {v : ℤ → Ω → E →L[ℝ] Y} {a b : ℤ}
 
-/-- The truncation at time `j` of the transform of `g` on a window starting at `a`:
-`z (g a) + ∑_{a < k ≤ j} v k (g k - g (k - 1))`. -/
+/-- The truncation at time {lean}`j` of the transform of {lean}`g` on a window starting at
+{lean}`a`: $`z(g(a)) + \sum_{a < k \le j} v(k)(g(k) - g(k - 1))`. -/
 private def truncation (z : Ω → E →L[ℝ] Y) (v : ℤ → Ω → E →L[ℝ] Y) (a : ℤ) (g : ℤ → Ω → E)
     (j : ℤ) (ω : Ω) : Y :=
   z ω (g a ω) + ∑ k ∈ Ioc a j, v k ω (g k ω - g (k - 1) ω)
@@ -113,16 +122,16 @@ private theorem truncation_max (g : ℤ → Ω → E) (j : ℤ) :
   · rw [max_eq_right h, truncation_def, truncation_def, Ioc_self,
       Ioc_eq_empty (not_lt.2 h)]
 
-/-- The supremum over all times of the truncations at the clamped times `min (max j a) b` is the
-supremum over the times up to `b`. -/
+/-- The supremum over all times of the truncations at the clamped times $`\min(\max(j, a), b)` is
+the supremum over the times up to {lean}`b`. -/
 private theorem iSup_eNorm_truncation_clamp (g : ℤ → Ω → E) (hab : a ≤ b) (ω : Ω) :
     ⨆ j, ‖truncation z v a g (min (max j a) b) ω‖ₑ = ⨆ j ≤ b, ‖truncation z v a g j ω‖ₑ := by
   refine le_antisymm (iSup_le fun j ↦ le_iSup₂_of_le _ (min_le_right _ b) le_rfl)
     (iSup₂_le fun j hj ↦ le_iSup_of_le j ?_)
   rw [min_eq_left (max_le hj hab), truncation_max]
 
-/-- With adapted coefficients, the truncation at the clamped time `min (max j a) b` of the
-transform of an adapted process is strongly measurable at time `max j a`. -/
+/-- With adapted coefficients, the truncation at the clamped time {lean}`min (max j a) b` of the
+transform of an adapted process is strongly measurable at time {lean}`max j a`. -/
 private theorem stronglyMeasurable_truncation_clamp {g : ℤ → Ω → E} (hg : StronglyAdapted ℱ g)
     (hz : ∀ x, StronglyMeasurable[ℱ a] fun ω ↦ z ω x)
     (hv : ∀ k ∈ Ioc a b, ∀ x, StronglyMeasurable[ℱ k] fun ω ↦ v k ω x) (j : ℤ) :
@@ -141,7 +150,7 @@ private theorem stronglyMeasurable_truncation_clamp {g : ℤ → Ω → E} (hg :
   exact key (((hg k).mono hk).sub ((hg (k - 1)).mono ((ℱ.mono (by omega)).trans hk)))
     fun x ↦ (hv k (mem_Ioc.2 ⟨hak, hkj.trans (min_le_right _ _)⟩) x).mono hk
 
-/-- Between two times of the window, the truncations differ by the transform on `(j, b]`. -/
+/-- Between two times of the window, the truncations differ by the transform on $`(j, b]`. -/
 private theorem truncation_sub (g : ℤ → Ω → E) {j : ℤ} (haj : a ≤ j) (hjb : j ≤ b) :
     truncation z v a g b - truncation z v a g j =
       fun ω ↦ ∑ k ∈ Ioc j b, v k ω (g k ω - g (k - 1) ω) := by
@@ -151,10 +160,11 @@ private theorem truncation_sub (g : ℤ → Ω → E) {j : ℤ} (haj : a ≤ j) 
 
 variable [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
 
-/-- The localized weak bound for the clamped truncations: on a set `A` of level `max j a`, the weak
-`(1, 1)` bound for the finite test `1_A (f (min k b) - f (min k (max j a)))`, which vanishes up
-to time `max j a`, controls the weak
-`L¹` norm of `1_A (T_b f - T_{min (max j a) b} f)` by `K ∫_A ‖f b - E_{max j a} (f b)‖`. -/
+/-- The localized weak bound for the clamped truncations: on a set {lean}`A` of level
+{lean}`max j a`, the weak $`(1, 1)` bound for the finite test
+$`1_A (f(\min(k, b)) - f(\min(k, \max(j, a))))`, which vanishes up to time {lean}`max j a`, controls
+the weak $`L^1` norm of $`1_A (T_b f - T_{\min(\max(j, a), b)} f)` by
+$`K \int_A \|f b - E_{\max j a} (f b)\|`. -/
 private theorem eLorentzNorm_indicator_truncation_sub_le {f : ℤ → Ω → E}
     (hf : MartingaleOnCover f ℱ μ) (hfb : Integrable (f b) μ) {K : ℝ≥0}
     (hK : ∀ ⦃g : ℤ → Ω → E⦄, MartingaleOnCover g ℱ μ → (∀ k ≤ a, g k = 0) →
@@ -209,22 +219,24 @@ private theorem eLorentzNorm_indicator_truncation_sub_le {f : ℤ → Ω → E}
   filter_upwards [(hf.isRelativeCondExp hjb).ae_eq_condExp hfb] with ω hω
   by_cases hωA : ω ∈ A <;> simp [hωA, hω]
 
-/-- **Weak type `(1, 1)` of the maximal truncation of a martingale transform on a window of
-`ℤ`.** Let `ℱ` be a filtration indexed by `ℤ` with σ-finite levels, let `f` be a martingale on a
-cover with `f b ∈ L¹`, and let the coefficients be adapted on the window `[a, b]`: every orbit
-`ω ↦ z ω x` is strongly measurable at time `a`, and every orbit `ω ↦ v k ω x`, `a < k ≤ b`, at
-time `k`. Suppose that the terminal transform of `f` satisfies
+/-- *Weak type $`(1, 1)` of the maximal truncation of a martingale transform on a window of
+$`\mathbb{Z}`.* Let {lean}`ℱ` be a filtration indexed by $`\mathbb{Z}` with σ-finite levels, let
+{lean}`f` be a martingale on a cover with $`f b \in L^1`, and let the coefficients be adapted on the
+window $`[a, b]`: every orbit $`\omega \mapsto z \omega x` is strongly measurable at time {lean}`a`,
+and every orbit $`\omega \mapsto v k \omega x`, $`a < k \le b`, at time $`k`. Suppose that the
+terminal transform of {lean}`f` satisfies
 
-`‖z (f a) + ∑_{a < k ≤ b} v k (f k - f (k - 1))‖_{1, ∞} ≤ K ‖f b‖₁`,
+$`\|z(f(a)) + \sum_{a < k \le b} v(k)(f(k) - f(k - 1))\|_{1, \infty} \le K \|f(b)\|_1`,
 
-and that `‖∑_{a < k ≤ b} v k (g k - g (k - 1))‖_{1, ∞} ≤ K ‖g b‖₁` for every finite test `g` on
-`[a, b]` that vanishes up to time `a`: a martingale on a cover with `g k = 0` for `k ≤ a`,
-constant from time `b` on, with `g b ∈ L¹`. Then the maximal truncation satisfies
+and that $`\|\sum_{a < k \le b} v(k)(g(k) - g(k - 1))\|_{1, \infty} \le K \|g(b)\|_1` for every
+finite test $`g` on $`[a, b]` that vanishes up to time {lean}`a`: a martingale on a cover with
+$`g(k) = 0` for $`k \le a`, constant from time {lean}`b` on, with $`g b \in L^1`. Then the maximal
+truncation satisfies
 
-`‖sup_{j ≤ b} ‖z (f a) + ∑_{a < k ≤ j} v k (f k - f (k - 1))‖‖_{1, ∞} ≤ 48 K ‖f b‖₁`.
+$`\|\sup_{j \le b} \|z(f(a)) + \sum_{a < k \le j} v(k)(f(k) - f(k - 1))\|\|_{1, \infty} \le 48 K \|f(b)\|_1`.
 
-Both hypotheses hold when the terminal transform is of weak type `(1, 1)` with constant `K` on
-all finite tests on `[a, b]` and `f` is itself one. -/
+Both hypotheses hold when the terminal transform is of weak type $`(1, 1)` with constant {lean}`K`
+on all finite tests on $`[a, b]` and {lean}`f` is itself one. -/
 theorem eLorentzNorm_iSup_transform_le_of_weak_one {f : ℤ → Ω → E}
     (hf : MartingaleOnCover f ℱ μ) (hab : a ≤ b) (hfb : Integrable (f b) μ)
     (hz : ∀ x, StronglyMeasurable[ℱ a] fun ω ↦ z ω x)
@@ -254,21 +266,22 @@ theorem eLorentzNorm_iSup_transform_le_of_weak_one {f : ℤ → Ω → E}
   simp only [iSup_eNorm_truncation_clamp f hab] at h
   simpa only [truncation] using h
 
-/-- **Weak type `(1, 1)` of the maximal truncation from a weak `(q, q)` bound on a window of
-`ℤ`.** Let `ℱ` be a filtration indexed by `ℤ` with σ-finite levels, let `f` be a martingale on a
-cover that is almost everywhere constant up to time `a ≤ b`, with `f b ∈ L¹`, and let the
-coefficients be measurable: every orbit `ω ↦ z ω x` is strongly measurable at time `a`, and every
-orbit `ω ↦ v k ω x` at time `k - 1`. Suppose that, for some `1 ≤ q`, on every finite test `g` on a
-window `[a', b']`, a martingale on a cover constant up to time `a'` and from time `b'` on with
-`g b' ∈ Lᵠ`, the transform satisfies
+/-- *Weak type $`(1, 1)` of the maximal truncation from a weak $`(q, q)` bound on a window of
+$`\mathbb{Z}`.* Let {lean}`ℱ` be a filtration indexed by $`\mathbb{Z}` with σ-finite levels, let
+{lean}`f` be a martingale on a cover that is almost everywhere constant up to time $`a \le b`, with
+$`f b \in L^1`, and let the coefficients be measurable: every orbit $`\omega \mapsto z \omega x` is
+strongly measurable at time {lean}`a`, and every orbit $`\omega \mapsto v k \omega x` at time
+$`k - 1`. Suppose that, for some $`1 \le q`, on every finite test $`g` on a window $`[a', b']`, a
+martingale on a cover constant up to time $`a'` and from time $`b'` on with $`g(b') \in L^q`, the
+transform satisfies
 
-`‖z (g a') + ∑_{a' < k ≤ b'} v k (g k - g (k - 1))‖_{q, ∞} ≤ K ‖g b'‖_q`.
+$`\|z(g(a')) + \sum_{a' < k \le b'} v(k)(g(k) - g(k - 1))\|_{q, \infty} \le K \|g(b')\|_q`.
 
-Then the maximal truncation of the transform of `f` satisfies
+Then the maximal truncation of the transform of {lean}`f` satisfies
 
-`‖sup_{j ≤ b} ‖z (f a) + ∑_{a < k ≤ j} v k (f k - f (k - 1))‖‖_{1, ∞} ≤ C_q K ‖f b‖₁`,
+$`\|\sup_{j \le b} \|z(f(a)) + \sum_{a < k \le j} v(k)(f(k) - f(k - 1))\|\|_{1, \infty} \le C_q K \|f(b)\|_1`,
 
-with `C₁ = 48` and `C_q = 1632` for `q > 1`. -/
+with $`C_1 = 48` and $`C_q = 1632` for $`q > 1`. -/
 theorem eLorentzNorm_iSup_transform_le {f : ℤ → Ω → E} (hf : MartingaleOnCover f ℱ μ)
     (hab : a ≤ b) (hfa : ∀ j ≤ a, f j =ᵐ[μ] f a) (hfb : Integrable (f b) μ)
     (hz : ∀ x, StronglyMeasurable[ℱ a] fun ω ↦ z ω x)

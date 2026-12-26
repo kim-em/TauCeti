@@ -9,6 +9,9 @@ public import TauCeti.Basic.ENNReal.Real
 public import TauCeti.Probability.Martingale.MaximalInequality.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Order.IsLUB
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-level event-refined maximal inequality and running-supremum finiteness
@@ -18,28 +21,30 @@ terminal expectation. This refinement, unlike the weak bound by the whole termin
 can be integrated over the threshold to obtain strong maximal estimates for stochastic-integral
 approximation.
 
-We extend the strict-crossing refinement from `MaximalInequality.Basic` to the closed event
-that the running supremum is at least the threshold, for both nonnegative and general signed real
+We extend the strict-crossing refinement from
+{module}`TauCeti.Probability.Martingale.MaximalInequality.Basic` to the closed event that the
+running supremum is at least the threshold, for both nonnegative and general signed real
 submartingales, and record almost sure finiteness of the running supremum for right-continuous
-submartingales and Banach-valued martingales. No usual-filtration assumption is needed.
-Uncountable crossing events are interpreted using outer measure and restricted integrals;
-right continuity identifies them almost everywhere with countable measurable crossing events.
-The finite-set input in `MaximalInequality.Basic` uses Mathlib's `maximal_ineq` without dropping
-its terminal event indicator.
+submartingales and Banach-valued martingales. No usual-filtration assumption is needed. Uncountable
+crossing events are interpreted using outer measure and restricted integrals; right continuity
+identifies them almost everywhere with countable measurable crossing events. The finite-set input in
+{module}`TauCeti.Probability.Martingale.MaximalInequality.Basic` uses Mathlib's
+{name (full := MeasureTheory.maximal_ineq)}`maximal_ineq` without dropping its terminal event
+indicator.
 
 ## Main declarations
 
-* `MeasureTheory.Submartingale.mul_measure_le_iSup_le_setIntegral`,
-  `MeasureTheory.Submartingale.mul_measure_le_iSup_le_setIntegral_posPart`,
-  `MeasureTheory.Submartingale.mul_measure_le_iSup_le_integral_posPart`: closed-level Doob
+* {forward}`MeasureTheory.Submartingale.mul_measure_le_iSup_le_setIntegral`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_le_iSup_le_setIntegral_posPart`,
+  {forward}`MeasureTheory.Submartingale.mul_measure_le_iSup_le_integral_posPart`: closed-level Doob
   inequalities for nonnegative and general real submartingales.
-* `MeasureTheory.Submartingale.ae_iSup_ofReal_lt_top`,
-  `MeasureTheory.Martingale.ae_iSup_eNorm_lt_top`: almost sure finiteness of the running supremum
-  before `T` for right-continuous submartingales and Banach-valued martingales.
+* {forward}`MeasureTheory.Submartingale.ae_iSup_ofReal_lt_top`,
+  {forward}`MeasureTheory.Martingale.ae_iSup_eNorm_lt_top`: almost sure finiteness of the running
+  supremum before $`T` for right-continuous submartingales and Banach-valued martingales.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Theorem 1.3.8.
 -/
 
@@ -54,9 +59,10 @@ namespace MeasureTheory.Submartingale
 variable {Ω ι : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} [LinearOrder ι]
   {ℱ : Filtration ι m0} {f : ι → Ω → ℝ} [IsFiniteMeasure μ]
 
-/-- **Closed-level event-refined Doob inequality.** The running supremum is taken in `ℝ≥0∞`,
-so no pathwise boundedness assumption or convention for an unattained real supremum is needed.
-The terminal expectation retains exactly the event that this supremum is at least `ε`. -/
+/-- *Closed-level event-refined Doob inequality.* The running supremum is taken in
+$`\mathbb{R}\ge0\infty`, so no pathwise boundedness assumption or convention for an unattained real
+supremum is needed. The terminal expectation retains exactly the event that this supremum is at
+least {lean}`ε`. -/
 theorem mul_measure_le_iSup_le_setIntegral
     [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
     (hf : Submartingale f ℱ μ) (hnonneg : 0 ≤ f) {T : ι}
@@ -102,9 +108,9 @@ theorem mul_measure_le_iSup_le_setIntegral
       (Or.inr ENNReal.coe_ne_top)) (ENNReal.tendsto_ofReal hint) hbound
   simpa only [hInter] using h
 
-/-- **Closed-level event-refined positive-part Doob inequality.** Because `ENNReal.ofReal` vanishes
-on `(-∞, 0]`, `⨆ t ≤ T, ENNReal.ofReal (f t ω)` coincides pointwise with
-`⨆ t ≤ T, ENNReal.ofReal ((f⁺) t ω)`. -/
+/-- *Closed-level event-refined positive-part Doob inequality.* Because {name}`ENNReal.ofReal`
+vanishes on $`(-\infty, 0]`, {lean}`fun ω => ⨆ t ≤ T, ENNReal.ofReal (f t ω)` coincides pointwise
+with {lean}`fun ω => ⨆ t ≤ T, ENNReal.ofReal ((f⁺) t ω)`. -/
 theorem mul_measure_le_iSup_le_setIntegral_posPart
     [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
     (hf : Submartingale f ℱ μ) {T : ι}
@@ -120,8 +126,10 @@ theorem mul_measure_le_iSup_le_setIntegral_posPart
   simpa only [hsup] using
     hf.pos.mul_measure_le_iSup_le_setIntegral (fun _ _ ↦ posPart_nonneg _) hcont_pos ε
 
-/-- **Closed-level positive-part Doob maximal inequality** (`ε P(sup_{t ≤ T} f_t ≥ ε) ≤ E[(f_T)⁺]`).
-Holds for every real submartingale `f` with right-continuous paths before `T` and `ε : ℝ≥0`. -/
+/-- *Closed-level positive-part Doob maximal inequality*
+($`\varepsilon P(\sup_{t \le T} f_t \ge \varepsilon) \le E[(f_T)^+]`). Holds for every real
+submartingale {lean}`f` with right-continuous paths before {lean}`T` and
+$`\varepsilon : \mathbb{R}\ge0`. -/
 theorem mul_measure_le_iSup_le_integral_posPart
     [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
     (hf : Submartingale f ℱ μ) {T : ι}
@@ -132,9 +140,10 @@ theorem mul_measure_le_iSup_le_integral_posPart
     (ENNReal.ofReal_le_ofReal (setIntegral_le_integral (hf.pos.integrable T)
       (Eventually.of_forall fun _ ↦ posPart_nonneg _)))
 
-/-- **Almost sure finiteness of the running supremum of a submartingale.** Any real submartingale
-with almost surely right-continuous paths before `T` on a finite measure space has almost everywhere
-finite running supremum `⨆ t ≤ T, ENNReal.ofReal (f t ω) < ∞` (no higher `Lᵖ` moment is needed). -/
+/-- *Almost sure finiteness of the running supremum of a submartingale.* Any real submartingale with
+almost surely right-continuous paths before {lean}`T` on a finite measure space has almost
+everywhere finite running supremum {lean}`fun ω => (⨆ t ≤ T, ENNReal.ofReal (f t ω)) < ∞` (no higher
+$`L^p` moment is needed). -/
 theorem ae_iSup_ofReal_lt_top
     [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
     (hf : Submartingale f ℱ μ) {T : ι}
@@ -153,8 +162,8 @@ variable {Ω E ι : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] [SecondCountableTopology ι]
   [IsFiniteMeasure μ] {ℱ : Filtration ι mΩ} {M : ι → Ω → E}
 
-/-- **Almost sure finiteness of the running norm supremum of a right-continuous martingale.** No
-`MemLp` assumption beyond martingale integrability is needed. -/
+/-- *Almost sure finiteness of the running norm supremum of a right-continuous martingale.* No
+{name}`MemLp` assumption beyond martingale integrability is needed. -/
 theorem ae_iSup_eNorm_lt_top (hM : Martingale M ℱ μ) {T : ι}
     (hcont : ∀ᵐ ω ∂μ, ∀ t < T, ContinuousWithinAt (fun u ↦ M u ω) (Ioi t) t) :
     ∀ᵐ ω ∂μ, (⨆ t ≤ T, ‖M t ω‖ₑ) < ∞ := by

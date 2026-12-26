@@ -11,6 +11,8 @@ public import TauCeti.Probability.MarkovChain.Coupling.Convergence
 public import TauCeti.Probability.MarkovChain.Product.Basic
 public import TauCeti.Probability.Kernel.Matrix.Invariance
 
+set_option doc.verso true
+
 /-!
 # Equilibrium of the hard-core sampling chain
 
@@ -24,9 +26,9 @@ it needs no bound on the partition function or return-time means.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, Chapter 4
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, Chapter 4
   (hard-core sampling).
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8
   (coupling proof of convergence).
 -/
 

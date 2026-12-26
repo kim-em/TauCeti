@@ -8,29 +8,32 @@ module
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
 import TauCeti.Probability.Moments.Determinacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Laplace determinacy on real inner product spaces
 
-A finite measure with exponential moments on a neighbourhood of zero is determined by its
-Laplace transform there. The proof uses scalar MGF determinacy for each real projection and
-Mathlib's characteristic-function uniqueness theorem. In signed form: a real function whose
-products with the exponentials `exp ⟪u, ·⟫` are integrable with integral zero for all `u` near
-zero vanishes almost everywhere.
+A finite measure with exponential moments on a neighbourhood of zero is determined by its Laplace
+transform there. The proof uses scalar MGF determinacy for each real projection and Mathlib's
+characteristic-function uniqueness theorem. In signed form: a real function whose products with the
+exponentials $`\exp\langle u, \cdot\rangle` are integrable with integral zero for all $`u` near zero
+vanishes almost everywhere.
 
 ## Main results
 
-* `MeasureTheory.Measure.ext_of_integral_exp_inner_eq`: if a measure `μ` has exponential moments
-  on a neighbourhood of zero (so it is finite), a finite measure `ν` whose Laplace transform agrees
-  with that of `μ` near zero equals `μ`.
-* `MeasureTheory.ae_eq_zero_of_integral_exp_inner_mul_eq_zero`: a real function whose products
-  with `exp ⟪u, ·⟫` are integrable with integral zero for all `u` near zero vanishes almost
-  everywhere, for any measure.
+* {forward}`MeasureTheory.Measure.ext_of_integral_exp_inner_eq`: if a measure $`\mu` has exponential
+  moments on a neighbourhood of zero (so it is finite), a finite measure $`\nu` whose Laplace
+  transform agrees with that of $`\mu` near zero equals $`\mu`.
+* {forward}`MeasureTheory.ae_eq_zero_of_integral_exp_inner_mul_eq_zero`: a real function whose
+  products with $`\exp\langle u, \cdot\rangle` are integrable with integral zero for all $`u` near
+  zero vanishes almost everywhere, for any measure.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), proof of Theorem 2.12.
-* M. J. Schervish, *Theory of Statistics* (1995), proof of Theorem 2.74.
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), proof of Theorem 2.12.
+* M. J. Schervish, _Theory of Statistics_ (1995), proof of Theorem 2.74.
 -/
 
 public section
@@ -83,9 +86,9 @@ theorem Measure.ext_of_integral_exp_inner_eq [IsFiniteMeasure ν]
       _ = charFun (ν.map id) y :=
         (charFun_map_eq_charFun_map_inner_one aemeasurable_id y).symm
 
-/-- A real function `h` such that `exp ⟪u, ·⟫ * h` is integrable with integral `0` for all `u`
-near zero vanishes almost everywhere. This is the signed form of
-`MeasureTheory.Measure.ext_of_integral_exp_inner_eq`; the measure need not be finite. -/
+/-- A real function {lean}`h` such that $`\exp\langle u, \cdot\rangle \cdot h` is integrable with
+integral $`0` for all $`u` near zero vanishes almost everywhere. This is the signed form of
+{name}`MeasureTheory.Measure.ext_of_integral_exp_inner_eq`; the measure need not be finite. -/
 theorem ae_eq_zero_of_integral_exp_inner_mul_eq_zero {h : E → ℝ}
     (hint : ∀ᶠ u in 𝓝 (0 : E), Integrable (fun x ↦ exp ⟪u, x⟫ * h x) μ)
     (hzero : ∀ᶠ u in 𝓝 (0 : E), ∫ x, exp ⟪u, x⟫ * h x ∂μ = 0) :

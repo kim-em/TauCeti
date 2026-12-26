@@ -11,48 +11,57 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Probability.Martingale.Basic
 import TauCeti.Probability.Martingale.Transform.Maximal.WeakOne.TwoSided
 import TauCeti.Probability.Martingale.Transform.WeakOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak `L¹` bounds for maximal truncations of martingale transforms
+# Weak $`L^1` bounds for maximal truncations of martingale transforms
 
-Let `f` be a martingale indexed by `ℕ` with values in a real Banach space `E`, on a filtration
-with σ-finite levels, and let `z : Ω → E →L[ℝ] Y` and `v : ℕ → Ω → E →L[ℝ] Y` be adapted
-operator-valued coefficient fields: every evaluation `ω ↦ z ω x` is strongly measurable at time
-`0` and every evaluation `ω ↦ v (k + 1) ω x` at time `k + 1`. This covers predictable coefficients,
-measurable at time `k`. The truncations of the transform of `f` at times `j ≤ n` are
+Let $`f` be a martingale indexed by $`\mathbb{N}` with values in a real Banach space $`E`, on a
+filtration with σ-finite levels, and let $`z`, a map from $`\Omega` to continuous
+$`\mathbb{R}`-linear maps from $`E` to $`Y`, and $`v`, a map from $`\mathbb{N} \times \Omega`
+(curried) to continuous $`\mathbb{R}`-linear maps from $`E` to $`Y`, be adapted operator-valued
+coefficient fields: every evaluation $`\omega \mapsto z \omega x` is strongly measurable at time
+$`0` and every evaluation $`\omega \mapsto v (k + 1) \omega x` at time $`k + 1`. This covers
+predictable coefficients, measurable at time $`k`. The truncations of the transform of $`f` at times
+$`j \le n` are
 
-`Tⱼ f = z (f 0) + ∑_{k < j} v (k + 1) (f (k + 1) - f k)`,
+$`T_j f = z (f 0) + \sum_{k < j} v (k + 1) (f (k + 1) - f k)`,
 
-and the maximal truncation is `T★ f = sup_{j ≤ n} ‖Tⱼ f‖`. This file bounds `T★` from `L¹` to weak
-`L¹` in terms of a weak-type bound for the terminal transform `Tₙ`:
+and the maximal truncation is $`T^\star f = \sup_{j \le n} \|T_j f\|`. This file bounds $`T^\star`
+from $`L^1` to weak $`L^1` in terms of a weak-type bound for the terminal transform $`T_n`:
 
-* `MeasureTheory.Martingale.eLorentzNorm_iSup_transform_le_of_weak_one`: if
-  `‖Tₙ g‖_{1, ∞} ≤ K ‖g n‖₁` for `g = f` and for every martingale `g` on the same filtration
-  with `g 0 = 0`, then `‖T★ f‖_{1, ∞} ≤ 48 K ‖f n‖₁`.
-* `MeasureTheory.Martingale.eLorentzNorm_iSup_transform_le`: if `‖v (k + 1)‖ ≤ L` almost everywhere
-  for `k < n` and, for some `1 ≤ q`, `‖Tₙ g‖_{q, ∞} ≤ K ‖g n‖_q` for every martingale `g` on the
-  same filtration with `g n ∈ Lᵠ`, then `‖T★ f‖_{1, ∞} ≤ 48 (18 K + 8 L) ‖f n‖₁`. When the
-  coefficients are normalized so that `L ≤ 2 ^ (1 / q) K ≤ 2 K`, the constant is at most
-  `1632 K`.
+* {forward}`MeasureTheory.Martingale.eLorentzNorm_iSup_transform_le_of_weak_one`: if
+  $`\|T_n g\|_{1, \infty} \le K \|g(n)\|_1` for $`g = f` and for every martingale $`g` on the same
+  filtration with $`g(0) = 0`, then $`\|T^\star f\|_{1, \infty} \le 48 K \|f(n)\|_1`.
+* {forward}`MeasureTheory.Martingale.eLorentzNorm_iSup_transform_le`: if $`\|v (k + 1)\| \le L`
+  almost everywhere for $`k < n` and, for some $`1 \le q`, $`\|T_n g\|_{q, \infty} \le K \|g n\|_q`
+  for every martingale $`g` on the same filtration with $`g(n) \in L^q`, then
+  $`\|T^\star f\|_{1, \infty} \le 48 (18 K + 8 L) \|f(n)\|_1`. When the coefficients are normalized
+  so that $`L \le 2^{1 / q} K \le 2 K`, the constant is at most $`1632 K`.
 
 ## Implementation notes
 
-The first bound is the case `a = 0`, `b = n` of the bound on windows of `ℤ`,
-`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_one`, for the extension
-`k ↦ f k.toNat` of `f` to the filtration `k ↦ ℱ k.toNat` and the coefficients `v k.toNat`. On
-the window `[0, n]` the transform of the extension is the transform of `f`. A finite test on
-`[0, n]` vanishing up to time `0`, restricted to `ℕ`, is a martingale on `ℱ` starting at `0`, so
-the terminal bound is only needed at `f` and at martingales starting at `0`.
+The first bound is the case $`a = 0`, $`b = n` of the bound on windows of $`\mathbb{Z}`,
+{name}`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_one`, for the extension
+$`k \mapsto f(\operatorname{toNat}(k))` of $`f` to the filtration
+$`k \mapsto \mathcal{F}(\operatorname{toNat}(k))` and the coefficients
+$`v(\operatorname{toNat}(k))`. On the window $`[0, n]` the transform of the extension is the
+transform of $`f`. A finite test on $`[0, n]` vanishing up to time $`0`, restricted to
+$`\mathbb{N}`, is a martingale on $`\mathcal{F}` starting at $`0`, so the terminal bound is only
+needed at $`f` and at martingales starting at $`0`.
 
-The second bound combines the first with the weak `(1, 1)` bound of
-`MeasureTheory.Martingale.eLorentzNorm_transform_le`, obtained from the weak `(q, q)` bound by
-Gundy's decomposition.
+The second bound combines the first with the weak $`(1, 1)` bound of
+{name}`MeasureTheory.Martingale.eLorentzNorm_transform_le`, obtained from the weak $`(q, q)` bound
+by Gundy's decomposition.
 
-Adaptedness is stated with everywhere strongly measurable evaluations. Evaluations that are
-only almost everywhere strongly measurable at time `j`, with exceptional sets depending on the
-vector, are not known here to give truncations almost everywhere strongly measurable at time `j`:
-the composition lemma `MeasureTheory.AEStronglyMeasurable.clm_apply_of_forall` concerns the
-σ-algebra of the measure itself.
+Adaptedness is stated with everywhere strongly measurable evaluations. Evaluations that are only
+almost everywhere strongly measurable at time $`j`, with exceptional sets depending on the vector,
+are not known here to give truncations almost everywhere strongly measurable at time $`j`: the
+composition lemma
+{name (scope := "TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField")}`MeasureTheory.AEStronglyMeasurable.clm_apply_of_forall`
+concerns the σ-algebra of the measure itself.
 
 ## References
 
@@ -73,20 +82,20 @@ variable {Ω E Y : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filt
 
 variable [CompleteSpace E] [SigmaFiniteFiltration μ ℱ]
 
-/-- **Weak type `(1, 1)` of the maximal truncation of a martingale transform.** Let `f` be a
-martingale indexed by `ℕ` with values in a real Banach space, on a filtration with σ-finite
-levels, and let the coefficients be adapted: every evaluation `ω ↦ z ω x` is strongly
-measurable at time `0` and every evaluation `ω ↦ v (k + 1) ω x`, `k < n`, at time `k + 1`. If the
-transform at time `n`,
+/-- *Weak type $`(1, 1)` of the maximal truncation of a martingale transform.* Let {lean}`f` be a
+martingale indexed by $`\mathbb{N}` with values in a real Banach space, on a filtration with
+σ-finite levels, and let the coefficients be adapted: every evaluation $`\omega \mapsto z \omega x`
+is strongly measurable at time $`0` and every evaluation $`\omega \mapsto v (k + 1) \omega x`,
+$`k < n`, at time $`k + 1`. If the transform at time {lean}`n`,
 
-`Tₙ g = z (g 0) + ∑_{k < n} v (k + 1) (g (k + 1) - g k)`,
+$`T_n g = z (g 0) + \sum_{k < n} v (k + 1) (g (k + 1) - g k)`,
 
-satisfies `‖Tₙ g‖_{1, ∞} ≤ K ‖g n‖₁` for `g = f` and for every martingale `g` on the same
-filtration with `g 0 = 0`, then the maximal truncation `T★ f = sup_{j ≤ n} ‖Tⱼ f‖` satisfies
-`‖T★ f‖_{1, ∞} ≤ 48 K ‖f n‖₁`.
+satisfies $`\|T_n g\|_{1, \infty} \le K \|g(n)\|_1` for $`g = f` and for every martingale $`g` on
+the same filtration with $`g(0) = 0`, then the maximal truncation
+$`T^\star f = \sup_{j \le n} \|T_j f\|` satisfies $`\|T^\star f\|_{1, \infty} \le 48 K \|f(n)\|_1`.
 
-It is derived from the bound on windows of `ℤ`,
-`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_one`. -/
+It is derived from the bound on windows of $`\mathbb{Z}`,
+{name}`TauCeti.MartingaleOnCover.eLorentzNorm_iSup_transform_le_of_weak_one`. -/
 theorem eLorentzNorm_iSup_transform_le_of_weak_one {f : ℕ → Ω → E} (hf : Martingale f ℱ μ)
     (hz : ∀ x, StronglyMeasurable[ℱ 0] fun ω ↦ z ω x)
     (hv : ∀ k < n, ∀ x, StronglyMeasurable[ℱ (k + 1)] fun ω ↦ v (k + 1) ω x) {K : ℝ≥0}
@@ -132,18 +141,18 @@ theorem eLorentzNorm_iSup_transform_le_of_weak_one {f : ℕ → Ω → E} (hf : 
   simp only [sum_Ioc_zero_eq_sum_range]
   simpa [hg₀ 0 le_rfl] using h
 
-/-- **Weak type `(1, 1)` of the maximal truncation from a weak `(q, q)` bound.** Let `f` be a
-martingale indexed by `ℕ` with values in a real Banach space, on a filtration with σ-finite
-levels, and let the coefficients be adapted: every evaluation `ω ↦ z ω x` is strongly
-measurable at time `0` and every evaluation `ω ↦ v (k + 1) ω x`, `k < n`, at time `k + 1`. Suppose
-that `‖v (k + 1)‖ ≤ L` almost everywhere for every `k < n` and that, for some `1 ≤ q`, the
-transform at time `n`,
+/-- *Weak type $`(1, 1)` of the maximal truncation from a weak $`(q, q)` bound.* Let {lean}`f` be a
+martingale indexed by $`\mathbb{N}` with values in a real Banach space, on a filtration with
+σ-finite levels, and let the coefficients be adapted: every evaluation $`\omega \mapsto z \omega x`
+is strongly measurable at time $`0` and every evaluation $`\omega \mapsto v (k + 1) \omega x`,
+$`k < n`, at time $`k + 1`. Suppose that $`\|v (k + 1)\| \le L` almost everywhere for every $`k < n`
+and that, for some $`1 \le q`, the transform at time {lean}`n`,
 
-`Tₙ g = z (g 0) + ∑_{k < n} v (k + 1) (g (k + 1) - g k)`,
+$`T_n g = z (g 0) + \sum_{k < n} v (k + 1) (g (k + 1) - g k)`,
 
-satisfies `‖Tₙ g‖_{q, ∞} ≤ K ‖g n‖_q` for every martingale `g` on the same filtration with
-`g n ∈ Lᵠ`. Then the maximal truncation `T★ f = sup_{j ≤ n} ‖Tⱼ f‖` satisfies
-`‖T★ f‖_{1, ∞} ≤ 48 (18 K + 8 L) ‖f n‖₁`. -/
+satisfies $`\|T_n g\|_{q, \infty} \le K \|g n\|_q` for every martingale $`g` on the same filtration
+with $`g(n) \in L^q`. Then the maximal truncation $`T^\star f = \sup_{j \le n} \|T_j f\|` satisfies
+$`\|T^\star f\|_{1, \infty} \le 48 (18 K + 8 L) \|f(n)\|_1`. -/
 theorem eLorentzNorm_iSup_transform_le {f : ℕ → Ω → E} (hf : Martingale f ℱ μ)
     (hz : ∀ x, StronglyMeasurable[ℱ 0] fun ω ↦ z ω x)
     (hv : ∀ k < n, ∀ x, StronglyMeasurable[ℱ (k + 1)] fun ω ↦ v (k + 1) ω x) {L : ℝ≥0}

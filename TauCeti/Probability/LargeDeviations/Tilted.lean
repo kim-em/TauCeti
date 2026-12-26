@@ -12,59 +12,67 @@ import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Data.EReal.Operations
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential tilting of a large deviation principle
 
-Let a family of measures `μ i` satisfy a large deviation principle with inverse speed `ε → 0`
-and rate function `I`, and let `F` be a bounded continuous function. Tilting each `μ i` by
-`F / ε i` (Mathlib's `MeasureTheory.Measure.tilted`) gives, for finite nonzero `μ i`, the
-probability measures with density proportional to `exp (F / ε i)`. They satisfy the large
-deviation principle with the rate function `I - F + sup_y (F y - I y)` (Ellis, Theorem II.7.2;
-Klenke, Theorem 23.19), which is good when `I` is.
+Let a family of measures $`\mu i` satisfy a large deviation principle with inverse speed
+$`\varepsilon \to 0` and rate function $`I`, and let $`F` be a bounded continuous function. Tilting
+each $`\mu i` by $`F / \varepsilon i` (Mathlib's {name}`MeasureTheory.Measure.tilted`) gives, for
+finite nonzero $`\mu i`, the probability measures with density proportional to
+$`\exp(F / \varepsilon(i))`. They satisfy the large deviation principle with the rate function
+$`I - F + \sup_y(F(y) - I(y))` (Ellis, Theorem II.7.2; Klenke, Theorem 23.19), which is good when
+$`I` is.
 
-The measure of a set `A` under the tilted law is the ratio of `∫⁻_A exp (F / ε i) dμ i` and the
-full exponential moment `∫⁻ exp (F / ε i) dμ i`. By Varadhan's lemma the normalized logarithm of
-the denominator tends to `sup_y (F y - I y)`. For a closed set the numerator is bounded by the
-upper bound of Varadhan's lemma restricted to the set
-(`TauCeti.Probability.HasLDP.limsup_coe_mul_log_setLIntegral_exp_le`), and for an open set by the
-restricted lower bound (`TauCeti.Probability.HasLDP.le_liminf_coe_mul_log_setLIntegral_exp`).
-Neither goodness of the rate function nor total mass `1` is needed: the upper bound on the whole
-space makes the measures eventually finite, and the rate function only has to be finite
-somewhere, so that `sup_y (F y - I y)` is a real number.
+The measure of a set $`A` under the tilted law is the ratio of
+$`\int_A \exp(F / \varepsilon(i)) \, d\mu(i)` and the full exponential moment
+$`\int \exp(F / \varepsilon(i)) \, d\mu(i)`. By Varadhan's lemma the normalized logarithm of the
+denominator tends to $`\sup_y(F(y) - I(y))`. For a closed set the numerator is bounded by the upper
+bound of Varadhan's lemma restricted to the set
+({name}`TauCeti.Probability.HasLDP.limsup_coe_mul_log_setLIntegral_exp_le`), and for an open set by
+the restricted lower bound
+({name}`TauCeti.Probability.HasLDP.le_liminf_coe_mul_log_setLIntegral_exp`). Neither goodness of the
+rate function nor total mass $`1` is needed: the upper bound on the whole space makes the measures
+eventually finite, and the rate function only has to be finite somewhere, so that
+$`\sup_y(F(y) - I(y))` is a real number.
 
 ## Main definitions
 
-* `TauCeti.Probability.tiltedRate I F`: the rate function `I - F + sup (F - I)` of a family
-  tilted by `F`.
+* {forward_lean}`TauCeti.Probability.tiltedRate I F`: the rate function $`I - F + \sup (F - I)` of a
+  family tilted by $`F`.
 
 ## Main results
 
-* `TauCeti.Probability.coe_tiltedRate`, `TauCeti.Probability.neg_coe_tiltedRate`,
-  `TauCeti.Probability.tiltedRate_eq_top_iff`: when `sup (F - I)` is a real number, the tilted
-  rate is `I - F + sup (F - I)` without truncation, and it is `⊤` exactly where `I` is.
-* `TauCeti.Probability.lowerSemicontinuous_tiltedRate`,
-  `TauCeti.Probability.IsGoodRateFunction.tiltedRate`: for an upper semicontinuous `F`, the tilted
-  rate is lower semicontinuous, and it is good when `I` is.
-* `TauCeti.Probability.coe_mul_log_tilted_apply`: the normalized logarithm of a tilted measure is
-  a difference of normalized logarithms of exponential moments.
-* `TauCeti.Probability.HasLDP.tilted`: the tilted family satisfies the large deviation principle
-  with rate `tiltedRate I F`.
+* {forward}`TauCeti.Probability.coe_tiltedRate`, {forward}`TauCeti.Probability.neg_coe_tiltedRate`,
+  {forward}`TauCeti.Probability.tiltedRate_eq_top_iff`: when $`\sup (F - I)` is a real number, the
+  tilted rate is $`I - F + \sup (F - I)` without truncation, and it is $`\top` exactly where $`I`
+  is.
+* {forward}`TauCeti.Probability.lowerSemicontinuous_tiltedRate`,
+  {forward}`TauCeti.Probability.IsGoodRateFunction.tiltedRate`: for an upper semicontinuous $`F`,
+  the tilted rate is lower semicontinuous, and it is good when $`I` is.
+* {forward}`TauCeti.Probability.coe_mul_log_tilted_apply`: the normalized logarithm of a tilted
+  measure is a difference of normalized logarithms of exponential moments.
+* {forward}`TauCeti.Probability.HasLDP.tilted`: the tilted family satisfies the large deviation
+  principle with rate {forward_lean (ns := TauCeti.Probability.HasLDP)}`tiltedRate I F`.
 
 ## Implementation notes
 
-The tilted rate is formed in `EReal` and returned to `ℝ≥0∞` by `EReal.toENNReal`. When
-`sup_y (F y - I y)` is a real number `c`, for example when `F` is bounded above and `I` is finite
-somewhere (`TauCeti.EReal.exists_iSup_coe_sub_coe_ennreal_eq_coe`), the value `I x - F x + c` is
-nonnegative, because `F x - I x ≤ c` for every `x`. Then the truncation changes nothing and the
-rate is `⊤` exactly where `I` is. Otherwise the rate is constant: `0` when the supremum is `⊥`
-(that is, when `I` is `⊤` everywhere) and `⊤` when the supremum is `⊤`.
+The tilted rate is formed in {name}`EReal` and returned to $`\mathbb{R}\ge0\infty` by
+{name}`EReal.toENNReal`. When $`\sup_y(F(y) - I(y))` is a real number $`c`, for example when $`F` is
+bounded above and $`I` is finite somewhere
+({name}`TauCeti.EReal.exists_iSup_coe_sub_coe_ennreal_eq_coe`), the value $`I(x) - F(x) + c` is
+nonnegative, because $`F x - I x \le c` for every $`x`. Then the truncation changes nothing and the
+rate is $`\top` exactly where $`I` is. Otherwise the rate is constant: $`0` when the supremum is
+$`\bot` (that is, when $`I` is $`\top` everywhere) and $`\top` when the supremum is $`\top`.
 
 ## References
 
-* R. S. Ellis, *Entropy, Large Deviations, and Statistical Mechanics*, Springer (1985),
+* R. S. Ellis, _Entropy, Large Deviations, and Statistical Mechanics_, Springer (1985),
   Theorem II.7.2.
-* A. Klenke, *Probability Theory*, 3rd ed., Springer (2020), Theorem 23.19.
+* A. Klenke, _Probability Theory_, 3rd ed., Springer (2020), Theorem 23.19.
 -/
 
 public section
@@ -80,8 +88,8 @@ section Rate
 
 variable {I : X → ℝ≥0∞} {F : X → ℝ}
 
-/-- The rate function of a family tilted by `F`: `I x - F x + sup_y (F y - I y)`, formed in
-`EReal` and truncated into `ℝ≥0∞`. -/
+/-- The rate function of a family tilted by {lean}`F`: $`I(x) - F(x) + \sup_y(F(y) - I(y))`, formed
+in {name}`EReal` and truncated into $`\mathbb{R}\ge0\infty`. -/
 noncomputable def tiltedRate (I : X → ℝ≥0∞) (F : X → ℝ) (x : X) : ℝ≥0∞ :=
   ((I x : EReal) - F x + ⨆ y, ((F y : EReal) - I y)).toENNReal
 
@@ -89,8 +97,8 @@ theorem tiltedRate_def (I : X → ℝ≥0∞) (F : X → ℝ) (x : X) :
     tiltedRate I F x = ((I x : EReal) - F x + ⨆ y, ((F y : EReal) - I y)).toENNReal := by
   rw [tiltedRate]
 
-/-- When `sup_y (F y - I y)` is a real number `c`, the tilted rate is `I x - F x + c` without
-truncation. -/
+/-- When $`\sup_y(F(y) - I(y))` is a real number {lean}`c`, the tilted rate is $`I(x) - F(x) + c`
+without truncation. -/
 theorem coe_tiltedRate {c : ℝ} (hc : ⨆ y, ((F y : EReal) - I y) = c) (x : X) :
     (tiltedRate I F x : EReal) = (I x : EReal) - F x + c := by
   rw [tiltedRate_def, hc]
@@ -101,7 +109,8 @@ theorem coe_tiltedRate {c : ℝ} (hc : ⨆ y, ((F y : EReal) - I y) = c) (x : X)
   norm_cast at hle ⊢
   exact EReal.coe_toENNReal (EReal.coe_nonneg.2 (by linarith))
 
-/-- When `sup_y (F y - I y)` is a real number `c`, the negated tilted rate is `F x - I x - c`. -/
+/-- When $`\sup_y(F(y) - I(y))` is a real number {lean}`c`, the negated tilted rate is
+{lean}`(F x : EReal) - I x - c`. -/
 theorem neg_coe_tiltedRate {c : ℝ} (hc : ⨆ y, ((F y : EReal) - I y) = c) (x : X) :
     -(tiltedRate I F x : EReal) = (F x : EReal) - I x + -c := by
   rw [coe_tiltedRate hc]
@@ -111,7 +120,9 @@ theorem neg_coe_tiltedRate {c : ℝ} (hc : ⨆ y, ((F y : EReal) - I y) = c) (x 
   norm_cast
   ring
 
-/-- When `sup_y (F y - I y)` is a real number, the tilted rate is `⊤` exactly where `I` is. -/
+/-- When $`\sup_y(F(y) - I(y))` is a real number, the tilted rate is $`\top` exactly where {lean}`I`
+is.
+-/
 theorem tiltedRate_eq_top_iff {c : ℝ} (hc : ⨆ y, ((F y : EReal) - I y) = c) {x : X} :
     tiltedRate I F x = ⊤ ↔ I x = ⊤ := by
   rw [← EReal.coe_ennreal_eq_top_iff, coe_tiltedRate hc]
@@ -122,8 +133,8 @@ theorem tiltedRate_eq_top_iff {c : ℝ} (hc : ⨆ y, ((F y : EReal) - I y) = c) 
 
 variable [TopologicalSpace X]
 
-/-- For a lower semicontinuous `I` and an upper semicontinuous `F`, the tilted rate is lower
-semicontinuous. -/
+/-- For a lower semicontinuous {lean}`I` and an upper semicontinuous {lean}`F`, the tilted rate is
+lower semicontinuous. -/
 theorem lowerSemicontinuous_tiltedRate (hI : LowerSemicontinuous I)
     (hF : UpperSemicontinuous F) :
     LowerSemicontinuous (tiltedRate I F) := by
@@ -154,8 +165,9 @@ theorem lowerSemicontinuous_tiltedRate (hI : LowerSemicontinuous I)
       fun x => EReal.continuousAt_add (Or.inr (EReal.coe_ne_bot _)) (Or.inr (EReal.coe_ne_top _)))
     fun _ _ => EReal.toENNReal_le_toENNReal
 
-/-- For a good rate function `I` that is finite somewhere and an upper semicontinuous `F` bounded
-above, the tilted rate is good: its sublevel sets are closed subsets of sublevel sets of `I`. -/
+/-- For a good rate function {lean}`I` that is finite somewhere and an upper semicontinuous
+{lean}`F` bounded above, the tilted rate is good: its sublevel sets are closed subsets of sublevel
+sets of {lean}`I`. -/
 theorem IsGoodRateFunction.tiltedRate (hI : IsGoodRateFunction I) (hF : UpperSemicontinuous F)
     {M : ℝ} (hM : ∀ x, F x ≤ M) (hfin : ∃ x, I x ≠ ⊤) : IsGoodRateFunction (tiltedRate I F) := by
   obtain ⟨c, hc⟩ := TauCeti.EReal.exists_iSup_coe_sub_coe_ennreal_eq_coe hM hfin
@@ -179,9 +191,9 @@ end Rate
 
 variable [MeasurableSpace X]
 
-/-- The normalized logarithm of the measure of a set `A` under the law tilted by `f / e` is the
-normalized logarithm of the exponential moment of `f` over `A`, minus that of the full
-exponential moment. -/
+/-- The normalized logarithm of the measure of a set {lean}`A` under the law tilted by $`f / e` is
+the normalized logarithm of the exponential moment of {lean}`f` over {lean}`A`, minus that of the
+full exponential moment. -/
 theorem coe_mul_log_tilted_apply {ν : Measure X} [SFinite ν] {f : X → ℝ} {e : ℝ≥0}
     (hf : Integrable (fun x => Real.exp (f x / e)) ν) (A : Set X) :
     ((e : ℝ) : EReal) * ENNReal.log (ν.tilted (fun x => f x / e) A) =
@@ -193,14 +205,15 @@ theorem coe_mul_log_tilted_apply {ν : Measure X} [SFinite ν] {f : X → ℝ} {
 
 variable [TopologicalSpace X] {l : Filter ι} {ε : ι → ℝ≥0} {μ : ι → Measure X} {I : X → ℝ≥0∞}
 
-/-- **Exponential tilting.** Let measures `μ i` satisfy a large deviation principle with rate
-function `I` at an inverse speed tending to `0`, and let `I` be finite somewhere. For a
-bounded continuous `F`, the laws `(μ i).tilted (F / ε i)` satisfy the large deviation principle
-with rate function `tiltedRate I F = I - F + sup_y (F y - I y)` (Ellis, Theorem II.7.2; Klenke,
-Theorem 23.19).
+/-- *Exponential tilting.* Let measures $`\mu i` satisfy a large deviation principle with rate
+function {lean}`I` at an inverse speed tending to $`0`, and let {lean}`I` be finite somewhere. For a
+bounded continuous {lean}`F`, the laws {lean}`fun i => (μ i).tilted fun x => F x / ε i` satisfy the
+large deviation principle with rate function {lean}`tiltedRate I F` $`= I - F + \sup_y(F(y) - I(y))`
+(Ellis, Theorem II.7.2; Klenke, Theorem 23.19).
 
-For probability measures along a nontrivial filter, `I` is finite somewhere by
-`TauCeti.Probability.HasLDP.iInf_eq_zero`. -/
+For probability measures along a nontrivial filter, {lean}`I` is finite somewhere by
+{name (scope := "TauCeti.Probability.LargeDeviations.RateFunction")}`TauCeti.Probability.HasLDP.iInf_eq_zero`.
+-/
 theorem HasLDP.tilted [OpensMeasurableSpace X]
     (h : HasLDP l ε μ I) (hε : Tendsto ε l (𝓝 0)) (hI : ∃ x, I x ≠ ⊤) (F : X →ᵇ ℝ) :
     HasLDP l ε (fun i => (μ i).tilted fun x => F x / ε i) (tiltedRate I F) := by

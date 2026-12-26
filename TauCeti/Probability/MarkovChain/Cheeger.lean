@@ -14,49 +14,58 @@ import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 import TauCeti.Probability.Kernel.Invariance
 import TauCeti.Probability.Moments.Variance
 import TauCeti.MeasureTheory.Measure.Median
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cheeger's inequality for finite Markov chains
 
-Let `κ` be a Markov kernel on a finite state space with an invariant probability measure `π`, let
-`γ = Kernel.spectralGap κ π` be its spectral gap, the least Rayleigh quotient `E(f) / Var_π f` of
-the Dirichlet form, and let `Φ⋆ = Kernel.bottleneckRatio κ π` be its bottleneck ratio, the least
-ratio `Q(A, Aᶜ) / π(A)` over the sets with `0 < π(A) ≤ 1/2`, where `Q = π ⊗ₘ κ` is the edge
-measure. **Cheeger's inequality** compares the two:
+Let $`\kappa` be a Markov kernel on a finite state space with an invariant probability measure
+$`\pi`, let $`\gamma`, given by
+{name (full := ProbabilityTheory.Kernel.spectralGap)}`Kernel.spectralGap` of $`\kappa` and $`\pi`,
+be its spectral gap, the least Rayleigh quotient $`E(f) / \operatorname{Var}_\pi(f)` of the
+Dirichlet form, and let $`\Phi_\star`, given by
+{name (full := ProbabilityTheory.Kernel.bottleneckRatio)}`Kernel.bottleneckRatio` of $`\kappa` and
+$`\pi`, be its bottleneck ratio, the least ratio $`Q(A, A^c) / \pi(A)` over the sets with
+$`0 < \pi(A) \le 1/2`, where $`Q = \pi \otimes_m \kappa` is the edge measure. *Cheeger's inequality*
+compares the two:
 
-  `Φ⋆² / 2 ≤ γ ≤ 2 Φ⋆`.
+  $`\Phi_\star^2 / 2 \le \gamma \le 2 \Phi_\star`.
 
-The chain need not be reversible or irreducible. When `π` is a point mass, both sides are the
-junk value `0`.
+The chain need not be reversible or irreducible. When $`\pi` is a point mass, both sides are the
+junk value $`0`.
 
-The upper bound tests the Rayleigh quotient on the indicator of a set `A`: for an invariant `π`,
-its Dirichlet form is the edge mass `Q(A, Aᶜ)`
-(`Kernel.Invariant.dirichletForm_indicator_one`) and its variance is `π(A) (1 - π(A))`.
+The upper bound tests the Rayleigh quotient on the indicator of a set $`A`: for an invariant $`\pi`,
+its Dirichlet form is the edge mass $`Q(A, A^c)`
+({name (full := ProbabilityTheory.Kernel.Invariant.dirichletForm_indicator_one)}`Kernel.Invariant.dirichletForm_indicator_one`)
+and its variance is $`\pi(A) (1 - \pi(A))`.
 
-For the lower bound, let `m` be a median of `f` under `π` and split `f - m` into its positive and
-negative parts, each supported on a set of mass at most `1/2`; splitting does not increase the
-Dirichlet form. For a nonnegative `h` supported on a set of mass at most `1/2`, every superlevel
-set `{h² > t}` has edge mass at least `Φ⋆ π({h² > t})`, and integrating over the level `t` (the
-co-area formula) gives `Φ⋆ Σ_x π {x} h x ² ≤ Σ_{x,y} π {x} κ x {y} (h x ² - h y ²)⁺`. As `π` is
-invariant, the positive part is half of the absolute value, and the Cauchy–Schwarz inequality for
-`|h x ² - h y ²| = |h x - h y| (h x + h y)` bounds the right side by `√(2 E(h)) · ‖h‖_π`. This
-gives `Φ⋆² Var_π f ≤ 2 E(f)` for every `f` without using an eigenfunction, so reversibility is not
-needed.
+For the lower bound, let $`m` be a median of $`f` under $`\pi` and split $`f - m` into its positive
+and negative parts, each supported on a set of mass at most $`1/2`; splitting does not increase the
+Dirichlet form. For a nonnegative $`h` supported on a set of mass at most $`1/2`, every superlevel
+set $`\{h^2 > t\}` has edge mass at least $`\Phi_\star \pi(\{h^2 > t\})`, and integrating over the
+level $`t` (the co-area formula) gives
+$`\Phi_\star \sum_x \pi\{x\} h(x)^2 \le \sum_{x,y} \pi\{x\} \kappa(x)\{y\} (h(x)^2 - h(y)^2)^+`. As
+$`\pi` is invariant, the positive part is half of the absolute value, and the Cauchy–Schwarz
+inequality for $`|h(x)^2 - h(y)^2| = |h(x) - h(y)| (h(x) + h(y))` bounds the right side by
+$`\sqrt{2 E(h)} \cdot \|h\|_\pi`. This gives $`\Phi_\star^2 \operatorname{Var}_\pi(f) \le 2 E(f)`
+for every $`f` without using an eigenfunction, so reversibility is not needed.
 
-The lower bound on the mixing time `t_mix(1/4) ≥ 1/(4 Φ⋆)` is
-`Kernel.ceil_one_div_four_mul_bottleneckRatio_le_mixingTime`.
+The lower bound on the mixing time $`t_{\mathrm{mix}}(1/4) \ge 1/(4 \Phi_\star)` is
+{name (full := ProbabilityTheory.Kernel.ceil_one_div_four_mul_bottleneckRatio_le_mixingTime)}`Kernel.ceil_one_div_four_mul_bottleneckRatio_le_mixingTime`.
 
 ## Main declarations
 
-* `ProbabilityTheory.Kernel.Invariant.bottleneckRatio_sq_mul_variance_le`: the Poincaré-type
-  inequality `Φ⋆² Var_π f ≤ 2 E(f)`.
-* `ProbabilityTheory.Kernel.Invariant.bottleneckRatio_sq_div_two_le_spectralGap` and
-  `ProbabilityTheory.Kernel.Invariant.spectralGap_le_two_mul_bottleneckRatio`: Cheeger's
-  inequality `Φ⋆² / 2 ≤ γ ≤ 2 Φ⋆`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.bottleneckRatio_sq_mul_variance_le`: the
+  Poincaré-type inequality $`\Phi_\star^2 \operatorname{Var}_\pi(f) \le 2 E(f)`.
+* {forward}`ProbabilityTheory.Kernel.Invariant.bottleneckRatio_sq_div_two_le_spectralGap` and
+  {forward}`ProbabilityTheory.Kernel.Invariant.spectralGap_le_two_mul_bottleneckRatio`: Cheeger's
+  inequality $`\Phi_\star^2 / 2 \le \gamma \le 2 \Phi_\star`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Theorem 13.10 and Lemma 13.13.
 -/
 
@@ -75,15 +84,15 @@ variable [Fintype S]
 
 section Sums
 
-/-- Weighting each transition by `π {x} κ x {y}`, a function of the starting state sums to its
-`π`-weighted total. -/
+/-- Weighting each transition by $`\pi\{x\} \kappa(x)\{y\}`, a function of the starting state sums
+to its {lean}`π`-weighted total. -/
 private theorem sum_sum_measureReal_mul_measureReal_mul_left [IsMarkovKernel κ] (g : S → ℝ) :
     ∑ x, ∑ y, π.real {x} * (κ x).real {y} * g x = ∑ x, π.real {x} * g x := by
   simp_rw [mul_right_comm _ _ (g _)]
   exact sum_sum_mul_measureReal_left κ _
 
-/-- For an invariant `π`, weighting each transition by `π {x} κ x {y}`, a function of the target
-state sums to its `π`-weighted total. -/
+/-- For an invariant {lean}`π`, weighting each transition by $`\pi\{x\} \kappa(x)\{y\}`, a function
+of the target state sums to its {lean}`π`-weighted total. -/
 private theorem Invariant.sum_sum_measureReal_mul_measureReal_mul_right [IsFiniteMeasure π]
     (hπ : κ.Invariant π) (g : S → ℝ) :
     ∑ x, ∑ y, π.real {x} * (κ x).real {y} * g y = ∑ y, π.real {y} * g y := by
@@ -96,8 +105,8 @@ section Cheeger
 
 variable [IsMarkovKernel κ] [IsProbabilityMeasure π]
 
-/-- **Cheeger's inequality**, upper bound: for an invariant probability measure `π` on a finite
-state space, the spectral gap is at most twice the bottleneck ratio, `γ ≤ 2 Φ⋆`. -/
+/-- *Cheeger's inequality*, upper bound: for an invariant probability measure {lean}`π` on a finite
+state space, the spectral gap is at most twice the bottleneck ratio, $`\gamma \le 2 \Phi_\star`. -/
 theorem Invariant.spectralGap_le_two_mul_bottleneckRatio (hπ : κ.Invariant π) :
     κ.spectralGap π ≤ 2 * κ.bottleneckRatio π := by
   by_cases hA : ∃ A, MeasurableSet A ∧ 0 < π.real A ∧ π.real A ≤ 1 / 2
@@ -120,10 +129,11 @@ theorem Invariant.spectralGap_le_two_mul_bottleneckRatio (hπ : κ.Invariant π)
       simp [variance, evariance]]
     exact mul_nonneg zero_le_two bottleneckRatio_nonneg
 
-/-- **Co-area inequality.** Let `a ≥ 0`. If every superlevel set `L = {a > t}` with `t ≥ 0`
-satisfies `c π(L) ≤ Q(L, Lᶜ)`, then `c Σ_x π {x} a x ≤ Σ_{x,y} π {x} κ x {y} (a x - a y)⁺`. Both
-sides are integrals over the level `t`: `a x` is the length of `[0, a x)` and `(a x - a y)⁺` that
-of `[a y, a x)`. -/
+/-- *Co-area inequality.* Let $`a \ge 0`. If every superlevel set $`L = \{a > t\}` with $`t \ge 0`
+satisfies $`c \pi(L) \le Q(L, L^c)`, then
+$`c \sum_x \pi\{x\} a(x) \le \sum_{x,y} \pi\{x\} \kappa(x)\{y\} (a(x) - a(y))^+`. Both sides are
+integrals over the level $`t`: $`a(x)` is the length of $`[0, a(x))` and $`(a x - a y)^+` that of
+$`[a(y), a(x))`. -/
 private theorem mul_sum_le_sum_sum_max_sub {a : S → ℝ} (ha : ∀ x, 0 ≤ a x) {c : ℝ}
     (h : ∀ t, 0 ≤ t →
       c * π.real {x | t < a x} ≤ (π ⊗ₘ κ).real ({x | t < a x} ×ˢ {x | t < a x}ᶜ)) :
@@ -168,8 +178,8 @@ private theorem mul_sum_le_sum_sum_max_sub {a : S → ℝ} (ha : ∀ x, 0 ≤ a 
       by_cases hx : t < a x <;> by_cases hy : t < a y <;> simp [L, hx, hy, not_lt.1, mul_comm]
     simpa only [F, ← hL, ← hQ] using h t ht
 
-/-- For an invariant `π` and `h ≥ 0`, the positive part of the flux of `h ²` along the transitions
-is half of its absolute value `|h x ² - h y ²| = |h x - h y| (h x + h y)`. -/
+/-- For an invariant {lean}`π` and $`h \ge 0`, the positive part of the flux of $`h^2` along the
+transitions is half of its absolute value $`|h(x)^2 - h(y)^2| = |h(x) - h(y)| (h(x) + h(y))`. -/
 private theorem sum_sum_max_sq_sub_sq_eq (hπ : κ.Invariant π) {h : S → ℝ} (h0 : ∀ x, 0 ≤ h x) :
     ∑ x, ∑ y, π.real {x} * (κ x).real {y} * max (h x ^ 2 - h y ^ 2) 0 =
       (∑ x, ∑ y, π.real {x} * (κ x).real {y} * (|h x - h y| * (h x + h y))) / 2 := by
@@ -191,8 +201,9 @@ private theorem sum_sum_max_sq_sub_sq_eq (hπ : κ.Invariant π) {h : S → ℝ}
       ring
   simp only [hpt, ← Finset.sum_div, Finset.sum_add_distrib, hbal, add_zero]
 
-/-- The Cauchy–Schwarz inequality for the flux of `h ²`: for an invariant `π`,
-`(Σ_{x,y} π {x} κ x {y} |h x - h y| (h x + h y)) ² ≤ 2 E(h) · 4 Σ_x π {x} h x ²`. -/
+/-- The Cauchy–Schwarz inequality for the flux of $`h^2`: for an invariant {lean}`π`,
+$`\left(\sum_{x,y} \pi\{x\} \kappa(x)\{y\} |h(x) - h(y)| (h(x) + h(y))\right)^2 \le 2 E(h) \cdot 4 \sum_x \pi\{x\} h(x)^2`.
+-/
 private theorem sq_sum_sum_abs_sub_mul_add_le (hπ : κ.Invariant π) (h : S → ℝ) :
     (∑ x, ∑ y, π.real {x} * (κ x).real {y} * (|h x - h y| * (h x + h y))) ^ 2 ≤
       2 * κ.dirichletForm π h * (4 * ∑ x, π.real {x} * h x ^ 2) := by
@@ -226,8 +237,8 @@ private theorem sq_sum_sum_abs_sub_mul_add_le (hπ : κ.Invariant π) (h : S →
     (fun p _ => mul_nonneg (hw _ _) (sq_nonneg _)) fun p _ => le_of_eq ?_
   linear_combination (w p.1 p.2 ^ 2 * (h p.1 + h p.2) ^ 2) * sq_abs (h p.1 - h p.2)
 
-/-- For a nonnegative `h` whose support has `π`-mass at most `1/2`,
-`Φ⋆² Σ_x π {x} h x ² ≤ 2 E(h)`. -/
+/-- For a nonnegative {lean}`h` whose support has {lean}`π`-mass at most $`1/2`,
+$`\Phi_\star^2 \sum_x \pi\{x\} h(x)^2 \le 2 E(h)`. -/
 private theorem bottleneckRatio_sq_mul_sum_le (hπ : κ.Invariant π) {h : S → ℝ}
     (h0 : ∀ x, 0 ≤ h x) (hsupp : π.real {x | 0 < h x} ≤ 1 / 2) :
     κ.bottleneckRatio π ^ 2 * ∑ x, π.real {x} * h x ^ 2 ≤ 2 * κ.dirichletForm π h := by
@@ -258,8 +269,9 @@ private theorem bottleneckRatio_sq_mul_sum_le (hπ : κ.Invariant π) {h : S →
     have : (Φ ^ 2 * N) * N ≤ (2 * κ.dirichletForm π h) * N := by nlinarith
     exact le_of_mul_le_mul_right this hNpos
 
-/-- **Cheeger's inequality**, Poincaré form of the lower bound: for an invariant probability measure
-`π` on a finite state space, every function satisfies `Φ⋆² Var_π f ≤ 2 E(f)`. -/
+/-- *Cheeger's inequality*, Poincaré form of the lower bound: for an invariant probability measure
+{lean}`π` on a finite state space, every function satisfies
+$`\Phi_\star^2 \operatorname{Var}_\pi(f) \le 2 E(f)`. -/
 theorem Invariant.bottleneckRatio_sq_mul_variance_le (hπ : κ.Invariant π) (f : S → ℝ) :
     κ.bottleneckRatio π ^ 2 * Var[f; π] ≤ 2 * κ.dirichletForm π f := by
   obtain ⟨m, h₁, h₂⟩ := π.exists_measureReal_lt_le_half (f := f) Measurable.of_discrete.aemeasurable
@@ -293,8 +305,8 @@ theorem Invariant.bottleneckRatio_sq_mul_variance_le (hπ : κ.Invariant π) (f 
   have hΦ := sq_nonneg (κ.bottleneckRatio π)
   nlinarith [mul_le_mul_of_nonneg_left hvar hΦ]
 
-/-- **Cheeger's inequality**, lower bound: for an invariant probability measure `π` on a finite
-state space, `Φ⋆² / 2 ≤ γ`. -/
+/-- *Cheeger's inequality*, lower bound: for an invariant probability measure {lean}`π` on a finite
+state space, $`\Phi_\star^2 / 2 \le \gamma`. -/
 theorem Invariant.bottleneckRatio_sq_div_two_le_spectralGap (hπ : κ.Invariant π) :
     κ.bottleneckRatio π ^ 2 / 2 ≤ κ.spectralGap π := by
   by_cases h : ∃ f : S → ℝ, Var[f; π] ≠ 0

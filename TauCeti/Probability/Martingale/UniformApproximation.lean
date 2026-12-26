@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Martingale.MaximalInequality.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform approximation of martingales
 
@@ -16,14 +18,15 @@ horizon have a single subsequence with summable uniform increment-error probabil
 every finite horizon. These bounds are the probabilistic input to selecting continuous
 limits of elementary stochastic integrals.
 
-The approximants need only have almost surely right-continuous paths. No completion or
-right continuity of the filtration is assumed. The path-error events are measured by outer
-measure, so no literal measurability of an uncountable supremum is asserted. The imported norm
-estimate uses Mathlib's conditional Jensen inequality `norm_condExp_le`.
+The approximants need only have almost surely right-continuous paths. No completion or right
+continuity of the filtration is assumed. The path-error events are measured by outer measure, so no
+literal measurability of an uncountable supremum is asserted. The imported norm estimate uses
+Mathlib's conditional Jensen inequality
+{name (scope := "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen")}`norm_condExp_le`.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §§1.3 and 3.2.
 -/
 
@@ -40,7 +43,7 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [IsFiniteMeasure μ]
 
 /-- Martingale approximants which are terminally L¹-Cauchy have a subsequence whose
-uniform increment errors at horizon `n` exceed `2⁻ⁿ` with outer probability at most `2⁻ⁿ`.
+uniform increment errors at horizon $`n` exceed $`2^{-n}` with outer probability at most $`2^{-n}`.
 The same subsequence has summable error probabilities on every fixed finite horizon.
 Only the integer-horizon L¹ classes are required to be Cauchy. -/
 theorem exists_strictMono_summable_uniform_errors {ℱ : Filtration ℝ≥0 mΩ}

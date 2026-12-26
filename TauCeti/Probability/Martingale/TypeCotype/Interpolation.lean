@@ -12,70 +12,83 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.Probability.Martingale.TypeCotype.Matrix
 import TauCeti.Probability.Martingale.TypeCotype.OnCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real interpolation of martingale type and cotype
 
-Let `(X₀, X₁)` be a compatible couple of Banach spaces over a normed `ℝ`-algebra `𝕜`, such as
-`ℝ` or `ℂ`, let `0 < θ < 1`, `1 ≤ p₀, p₁ < ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`, and let
-`S(X₀, X₁)` be the Lions–Peetre second mean space
-`TauCeti.CompatibleCouple.MeanSpace θ p₀ p₁`, Lions and Peetre's description, up to equivalent
-norms, of the real interpolation space `(X₀, X₁)_{θ,p}`. Martingale type and cotype interpolate:
+Let $`(X_0, X_1)` be a compatible couple of Banach spaces over a normed $`\mathbb{R}`-algebra
+$`\mathbb{k}`, such as $`\mathbb{R}` or $`\mathbb{C}`, let $`0 < \theta < 1`,
+$`1 \le p_0, p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`, and let $`S(X_0, X_1)`
+be the Lions–Peetre second mean space {name}`TauCeti.CompatibleCouple.MeanSpace` with parameters θ,
+p₀, p₁, Lions and Peetre's description, up to equivalent norms, of the real interpolation space
+$`(X_0, X_1)_{\theta,p}`. Martingale type and cotype interpolate:
 
-* if `X₀` has martingale type `p₀` and `X₁` has martingale type `p₁`, each with equal inner and
-  outer exponents and constants `C₀` and `C₁`, then `S(X₀, X₁)` has martingale type `p` with
-  constant `2 C₀ ^ (1 - θ) C₁ ^ θ` (`TauCeti.martingaleTypeBound_meanSpace`);
-* if `X₀` has martingale cotype `p₀` and `X₁` has martingale cotype `p₁`, then `S(X₀, X₁)` has
-  martingale cotype `p` with constant `C₀ ^ (1 - θ) C₁ ^ θ`
-  (`TauCeti.martingaleCotypeBound_meanSpace`).
+* if $`X_0` has martingale type $`p_0` and $`X_1` has martingale type $`p_1`, each with equal inner
+  and outer exponents and constants $`C_0` and $`C_1`, then $`S(X_0, X_1)` has martingale type $`p`
+  with constant $`2 C_0^{1 - \theta} C_1^{\theta}`
+  ({forward}`TauCeti.martingaleTypeBound_meanSpace`);
+* if $`X_0` has martingale cotype $`p_0` and $`X_1` has martingale cotype $`p_1`, then
+  $`S(X_0, X_1)` has martingale cotype $`p` with constant $`C_0^{1 - \theta} C_1^{\theta}`
+  ({forward}`TauCeti.martingaleCotypeBound_meanSpace`).
 
 For cotype one endpoint exponent may also be infinite: since every Banach space has martingale
-cotype `∞` with constant `2`, if `X₀` has martingale cotype `p₀ < ∞` then `S(X₀, X₁)` with
-exponents `p₀` and `∞` has martingale cotype `p₀ / (1 - θ)` with constant `C₀ ^ (1 - θ) 2 ^ θ`,
-whatever `X₁` is (`TauCeti.martingaleCotypeBound_meanSpace_top_right`), and symmetrically
-(`TauCeti.martingaleCotypeBound_meanSpace_top_left`). When both exponents are infinite, so is
-`p`, and the cotype `∞` bound holds in every Banach space
-(`MeasureTheory.Martingale.eLpNorm_jumpMax_top_le`).
+cotype $`\infty` with constant $`2`, if $`X_0` has martingale cotype $`p_0 < \infty` then
+$`S(X_0, X_1)` with exponents $`p_0` and $`\infty` has martingale cotype $`p_0 / (1 - \theta)` with
+constant $`C_0^{1 - \theta} 2^{\theta}`, whatever $`X_1` is
+({forward}`TauCeti.martingaleCotypeBound_meanSpace_top_right`), and symmetrically
+({forward}`TauCeti.martingaleCotypeBound_meanSpace_top_left`). When both exponents are infinite, so
+is $`p`, and the cotype $`\infty` bound holds in every Banach space
+({name (scope := "TauCeti.Probability.Martingale.TypeCotype.CotypeTop")}`MeasureTheory.Martingale.eLpNorm_jumpMax_top_le`).
 
-The second mean space is isomorphic to the real interpolation space `(X₀, X₁)_{θ,p}` of the
-`K`-method (`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`), so all four statements hold for
-`(X₀, X₁)_{θ,p}` with the constants multiplied by `48 max(1 / θ, 1 / (1 - θ))`
-(`TauCeti.martingaleTypeBound_kMethodSpace`, `TauCeti.martingaleCotypeBound_kMethodSpace`,
-`TauCeti.martingaleCotypeBound_kMethodSpace_top_right`,
-`TauCeti.martingaleCotypeBound_kMethodSpace_top_left`). More generally, every type or cotype bound
-of the second mean space transfers to `(X₀, X₁)_{θ,p}` with this factor
-(`TauCeti.martingaleTypeBound_kMethodSpace_of_meanSpace`,
-`TauCeti.martingaleCotypeBound_kMethodSpace_of_meanSpace`).
+The second mean space is isomorphic to the real interpolation space $`(X_0, X_1)_{\theta,p}` of the
+$`K`-method ({name}`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`), so all four statements
+hold for $`(X_0, X_1)_{\theta,p}` with the constants multiplied by
+$`48 \max(1 / \theta, 1 / (1 - \theta))` ({forward}`TauCeti.martingaleTypeBound_kMethodSpace`,
+{forward}`TauCeti.martingaleCotypeBound_kMethodSpace`,
+{forward}`TauCeti.martingaleCotypeBound_kMethodSpace_top_right`,
+{forward}`TauCeti.martingaleCotypeBound_kMethodSpace_top_left`). More generally, every type or
+cotype bound of the second mean space transfers to $`(X_0, X_1)_{\theta,p}` with this factor
+({forward}`TauCeti.martingaleTypeBound_kMethodSpace_of_meanSpace`,
+{forward}`TauCeti.martingaleCotypeBound_kMethodSpace_of_meanSpace`).
 
 Martingale type and cotype concern the underlying real Banach spaces, so the statements take real
-normed space structures on `S(X₀, X₁)` and on `(X₀, X₁)_{θ,p}`, compatible with the scalar action
-of `𝕜`, as instance arguments; for `𝕜 = ℝ` and `𝕜 = ℂ` they are found automatically.
+normed space structures on $`S(X_0, X_1)` and on $`(X_0, X_1)_{\theta,p}`, compatible with the
+scalar action of $`\mathbb{k}`, as instance arguments; for $`\mathbb{k} = \mathbb{R}` and
+$`\mathbb{k} = \mathbb{C}` they are found automatically.
 
-Both bounds are tested on finite probability spaces, and it suffices to test them on `Fin N` with
-its discrete σ-algebra (`TauCeti.martingaleTypeBound_iff_fin`). There the conditional expectations
-act on functions with values in every Banach space by one real matrix
-(`TauCeti.condExp_ae_eq_sum_smul`), and so do the maps built from them:
+Both bounds are tested on finite probability spaces, and it suffices to test them on
+{forward_lean}`Fin N` with its discrete σ-algebra ({name}`TauCeti.martingaleTypeBound_iff_fin`).
+There the conditional expectations act on functions with values in every Banach space by one real
+matrix
+({name (scope := "TauCeti.MeasureTheory.Function.ConditionalExpectation.Partition")}`TauCeti.condExp_ae_eq_sum_smul`),
+and so do the maps built from them:
 
-* for cotype, the difference map `f ↦ (E₀ f, E₁ f - E₀ f, …, E_N f - E_{N-1} f)`, from
-  `Lᵖ(Ω; X)` to `Lᵖ(Ω × {0, …, N}; X)`, has norm at most the cotype constant at the diagonal
-  exponent, and at most `2` at the exponent `∞`, by conditional contraction;
-* for type, the synthesis map `(u₀, …, u_N) ↦ E₀ u₀ + ∑_{j ≥ 1} (E_j - E_{j-1}) u_j` has norm at
-  most twice the type constant
-  (`TauCeti.MartingaleTypeBound.eLpNorm_condExp_add_sum_condExp_sub_le`).
+* for cotype, the difference map $`f \mapsto (E_0 f, E_1 f - E_0 f, \ldots, E_N f - E_{N-1} f)`,
+  from $`L^p(\Omega; X)` to $`L^p(\Omega \times \{0, \ldots, N\}; X)`, has norm at most the cotype
+  constant at the diagonal exponent, and at most $`2` at the exponent $`\infty`, by conditional
+  contraction;
+* for type, the synthesis map
+  $`(u_0, \ldots, u_N) \mapsto E_0 u_0 + \sum_{j \ge 1} (E_j - E_{j-1}) u_j` has norm at most twice
+  the type constant
+  ({name (scope := "TauCeti.Probability.Martingale.TypeCotype.Duality")}`TauCeti.MartingaleTypeBound.eLpNorm_condExp_add_sum_condExp_sub_le`).
 
-The matrices and these two bounds (`TauCeti.MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le`,
-`TauCeti.MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le`) do not depend on the
-interpolation method. The matrices are bounded on `L^{p₀}` of `X₀` and on `L^{p₁}` of `X₁`, so
-they are bounded on `Lᵖ` of the second mean space with the geometric mean of the two bounds
-(`TauCeti.CompatibleCouple.MeanSpace.eLpNorm_sum_smul_le`). The difference map sends the terminal
-value of a martingale to its differences, and the synthesis map sends the differences back to the
-terminal value.
+The matrices and these two bounds
+({name}`TauCeti.MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le`,
+{name}`TauCeti.MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le`) do not depend on the
+interpolation method. The matrices are bounded on $`L^{p_0}` of $`X_0` and on $`L^{p_1}` of $`X_1`,
+so they are bounded on $`L^p` of the second mean space with the geometric mean of the two bounds
+({name}`TauCeti.CompatibleCouple.MeanSpace.eLpNorm_sum_smul_le`). The difference map sends the
+terminal value of a martingale to its differences, and the synthesis map sends the differences back
+to the terminal value.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.5, pp. 238–244, and Proposition 2.4.17, p. 113.
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
 -/
 
@@ -101,8 +114,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   {ν : Measure K} [IsProbabilityMeasure ν] {F : Filtration ℕ mK}
 
 omit [Finite K] in
-/-- The synthesis matrix bound of `TauCeti.MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le`,
-stated at a finite exponent `r ≥ 1` of `ℝ≥0∞`. -/
+/-- The synthesis matrix bound of {name}`TauCeti.MartingaleTypeBound.eLpNorm_sum_diffCoeff_smul_le`,
+stated at a finite exponent $`r \ge 1` of $`\mathbb{R}\ge0\infty`. -/
 private theorem eLpNorm_sum_diffCoeff_smul_le_of_type [Fintype K] {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hr : r ≠ ∞) {C : ℝ≥0} (h : MartingaleTypeBound X r.toReal r.toReal C) (n : ℕ)
@@ -113,8 +126,9 @@ private theorem eLpNorm_sum_diffCoeff_smul_le_of_type [Fintype K] {X : Type*}
     h.eLpNorm_sum_diffCoeff_smul_le ((ENNReal.dichotomy r).resolve_left hr) n u
 
 omit [Finite K] in
-/-- The difference matrix bound of `TauCeti.MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le`,
-stated at a finite exponent `r ≥ 1` of `ℝ≥0∞`. -/
+/-- The difference matrix bound of
+{name}`TauCeti.MartingaleCotypeBound.eLpNorm_sum_diffCoeff_smul_le`, stated at a finite exponent
+$`r \ge 1` of $`\mathbb{R}\ge0\infty`. -/
 private theorem eLpNorm_sum_diffCoeff_smul_le_of_cotype [Fintype K] {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hr : r ≠ ∞) {C : ℝ≥0} (h : MartingaleCotypeBound X r.toReal r.toReal C) (n : ℕ)
@@ -126,8 +140,8 @@ private theorem eLpNorm_sum_diffCoeff_smul_le_of_cotype [Fintype K] {X : Type*}
 
 omit [CompleteSpace X₀] [CompleteSpace X₁] [IsProbabilityMeasure ν]
   [NormedSpace ℝ (C.MeanSpace θ p₀ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ p₁)] in
-/-- At a finite interpolated exponent `p`, the `Lᵖ` seminorm of the jump norm is the
-`Lᵖ(ν ⊗ count)` seminorm of the differences. -/
+/-- At a finite interpolated exponent {lean}`p`, the $`L^p` seminorm of the jump norm is the
+$`L^p(\nu \otimes \operatorname{count})` seminorm of the differences. -/
 private theorem eLpNorm_jumpNorm_eq_of_inv_eq (hp_top : p ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
     (f : ℕ → K → C.MeanSpace θ p₀ p₁) (n : ℕ) :
@@ -171,10 +185,11 @@ private theorem eLpNorm_le_jumpNorm_of_meanSpace (hp₀' : p₀ ≠ ∞) (hp₁'
   rw [ENNReal.mul_rpow_one_sub_mul_mul_rpow hθ.out.1.le hθ.out.2.le]
 
 omit [Finite K] in
-/-- Martingale cotype interpolates, tested on a finite discrete probability space: if the
-difference matrices up to time `n` are bounded on `L^{p₀}(ν; X₀)` with constant `C₀` and on
-`L^{p₁}(ν; X₁)` with constant `C₁`, the jump norm of a martingale with values in the second mean
-space is bounded at the interpolated exponent `p` with constant `C₀ ^ (1 - θ) C₁ ^ θ`. -/
+/-- Martingale cotype interpolates, tested on a finite discrete probability space: if the difference
+matrices up to time {lean}`n` are bounded on $`L^{p_0}(\nu; X_0)` with constant {lean}`C₀` and on
+$`L^{p_1}(\nu; X_1)` with constant {lean}`C₁`, the jump norm of a martingale with values in the
+second mean space is bounded at the interpolated exponent {lean}`p` with constant
+$`C_0^{1 - \theta} C_1^{\theta}`. -/
 private theorem eLpNorm_jumpNorm_le_of_meanSpace [Fintype K] (hp_top : p ≠ ∞)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) {C₀ C₁ : ℝ≥0} {n : ℕ}
     (h₀ : ∀ u : K → X₀, eLpNorm (fun z : K × Fin (n + 1) ↦ ∑ y, diffCoeff ν F z.2 z.1 y • u y) p₀
@@ -211,11 +226,12 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V] [T1Space V]
   {θ : ℝ} {p₀ p₁ p : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (θ ∈ Set.Ioo 0 1)]
 
-/-- **Martingale type interpolates under the real method.** Let `0 < θ < 1`,
-`1 ≤ p₀, p₁ < ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`. If `X₀` has martingale type `p₀` and `X₁`
-has martingale type `p₁`, with equal inner and outer exponents and constants `C₀` and `C₁`, then
-the Lions–Peetre second mean space `S(X₀, X₁) = C.MeanSpace θ p₀ p₁` has martingale type `p` with
-constant `2 C₀ ^ (1 - θ) C₁ ^ θ`. -/
+/-- *Martingale type interpolates under the real method.* Let $`0 < \theta < 1`,
+$`1 \le p_0, p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. If {lean}`X₀` has
+martingale type {lean}`p₀` and {lean}`X₁` has martingale type {lean}`p₁`, with equal inner and outer
+exponents and constants {lean}`C₀` and {lean}`C₁`, then the Lions–Peetre second mean space
+$`S(X_0, X_1) =` {lean}`C.MeanSpace θ p₀ p₁` has martingale type {lean}`p` with constant
+$`2 C_0^{1 - \theta} C_1^{\theta}`. -/
 theorem martingaleTypeBound_meanSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ p₀ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ p₁)] (hp₀ : p₀ ≠ ∞)
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -226,11 +242,12 @@ theorem martingaleTypeBound_meanSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     simpa only [ENNReal.ofReal_toReal (ne_top_of_inv_eq Fact.out hp₀ hp)] using
       eLpNorm_le_jumpNorm_of_meanSpace (ν := ν) hp₀ hp₁ hp h₀ h₁ hf n
 
-/-- **Martingale cotype interpolates under the real method.** Let `0 < θ < 1`,
-`1 ≤ p₀, p₁ < ∞` and `1 / p = (1 - θ) / p₀ + θ / p₁`. If `X₀` has martingale cotype `p₀` and `X₁`
-has martingale cotype `p₁`, with equal inner and outer exponents and constants `C₀` and `C₁`,
-then the Lions–Peetre second mean space `S(X₀, X₁) = C.MeanSpace θ p₀ p₁` has martingale cotype
-`p` with constant `C₀ ^ (1 - θ) C₁ ^ θ`. -/
+/-- *Martingale cotype interpolates under the real method.* Let $`0 < \theta < 1`,
+$`1 \le p_0, p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. If {lean}`X₀` has
+martingale cotype {lean}`p₀` and {lean}`X₁` has martingale cotype {lean}`p₁`, with equal inner and
+outer exponents and constants {lean}`C₀` and {lean}`C₁`, then the Lions–Peetre second mean space
+$`S(X_0, X_1) =` {lean}`C.MeanSpace θ p₀ p₁` has martingale cotype {lean}`p` with constant
+$`C_0^{1 - \theta} C_1^{\theta}`. -/
 theorem martingaleCotypeBound_meanSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ p₀ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ p₁)] (hp₀ : p₀ ≠ ∞)
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -243,12 +260,13 @@ theorem martingaleCotypeBound_meanSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
         (eLpNorm_sum_diffCoeff_smul_le_of_cotype hp₀ h₀ n)
         (eLpNorm_sum_diffCoeff_smul_le_of_cotype hp₁ h₁ n) hf
 
-/-- **Martingale cotype interpolates under the real method, with an infinite second exponent.**
-Let `0 < θ < 1`, `1 ≤ p₀ < ∞` and `1 / p = (1 - θ) / p₀`. If `X₀` has martingale cotype `p₀`,
-with equal inner and outer exponents and constant `C₀`, then for every Banach space `X₁` the
-Lions–Peetre second mean space `S(X₀, X₁) = C.MeanSpace θ p₀ ∞` has martingale cotype `p` with
-constant `C₀ ^ (1 - θ) 2 ^ θ`. No hypothesis on `X₁` is needed: every Banach space has martingale
-cotype `∞`, with constant `2` for the outer exponent `∞`. -/
+/-- *Martingale cotype interpolates under the real method, with an infinite second exponent.* Let
+$`0 < \theta < 1`, $`1 \le p_0 < \infty` and $`1 / p = (1 - \theta) / p_0`. If {lean}`X₀` has
+martingale cotype {lean}`p₀`, with equal inner and outer exponents and constant {lean}`C₀`, then for
+every Banach space {lean}`X₁` the Lions–Peetre second mean space $`S(X_0, X_1) =`
+{lean}`C.MeanSpace θ p₀ ∞` has martingale cotype {lean}`p` with constant
+$`C_0^{1 - \theta} 2^{\theta}`. No hypothesis on {lean}`X₁` is needed: every Banach space has
+martingale cotype $`\infty`, with constant $`2` for the outer exponent $`\infty`. -/
 theorem martingaleCotypeBound_meanSpace_top_right (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ p₀ ∞)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ ∞)]
     (hp₀ : p₀ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹) {C₀ : ℝ≥0}
@@ -263,12 +281,13 @@ theorem martingaleCotypeBound_meanSpace_top_right (C : CompatibleCouple 𝕜 X�
         (eLpNorm_sum_diffCoeff_smul_le_of_cotype hp₀ h₀ n)
         (fun u ↦ by simpa using eLpNorm_sum_diffCoeff_smul_top_le (ν := ν) (F := F) n u) hf
 
-/-- **Martingale cotype interpolates under the real method, with an infinite first exponent.**
-Let `0 < θ < 1`, `1 ≤ p₁ < ∞` and `1 / p = θ / p₁`. If `X₁` has martingale cotype `p₁`, with
-equal inner and outer exponents and constant `C₁`, then for every Banach space `X₀` the
-Lions–Peetre second mean space `S(X₀, X₁) = C.MeanSpace θ ∞ p₁` has martingale cotype `p` with
-constant `2 ^ (1 - θ) C₁ ^ θ`. No hypothesis on `X₀` is needed: every Banach space has martingale
-cotype `∞`, with constant `2` for the outer exponent `∞`. -/
+/-- *Martingale cotype interpolates under the real method, with an infinite first exponent.* Let
+$`0 < \theta < 1`, $`1 \le p_1 < \infty` and $`1 / p = \theta / p_1`. If {lean}`X₁` has martingale
+cotype {lean}`p₁`, with equal inner and outer exponents and constant {lean}`C₁`, then for every
+Banach space {lean}`X₀` the Lions–Peetre second mean space $`S(X_0, X_1) =`
+{lean}`C.MeanSpace θ ∞ p₁` has martingale cotype {lean}`p` with constant
+$`2^{1 - \theta} C_1^{\theta}`. No hypothesis on {lean}`X₀` is needed: every Banach space has
+martingale cotype $`\infty`, with constant $`2` for the outer exponent $`\infty`. -/
 theorem martingaleCotypeBound_meanSpace_top_left (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ ∞ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ ∞ p₁)]
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal θ * p₁⁻¹) {C₁ : ℝ≥0}
@@ -283,19 +302,20 @@ theorem martingaleCotypeBound_meanSpace_top_left (C : CompatibleCouple 𝕜 X₀
         (fun u ↦ by simpa using eLpNorm_sum_diffCoeff_smul_top_le (ν := ν) (F := F) n u)
         (eLpNorm_sum_diffCoeff_smul_le_of_cotype hp₁ h₁ n) hf
 
-/-! ### The `K`-method
+/-! ### The $`K`-method
 
-The second mean space and the real interpolation space `(X₀, X₁)_{θ,p}` of the `K`-method are
-isomorphic (`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`), so every type and cotype bound
-transfers between them, at the cost of the factor `48 max(1 / θ, 1 / (1 - θ))`. -/
+The second mean space and the real interpolation space $`(X_0, X_1)_{\theta,p}` of the $`K`-method
+are isomorphic ({name}`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`), so every type and
+cotype bound transfers between them, at the cost of the factor
+$`48 \max(1 / \theta, 1 / (1 - \theta))`. -/
 
 section KMethod
 
 variable [Fact (1 ≤ p)]
 
-/-- The distortion of the transfer from the second mean space to the `K`-method: the
-antilipschitz constant `4 max(1 / θ, 1 / (1 - θ))` of the inverse isomorphism, times its norm,
-which is at most `12`. -/
+/-- The distortion of the transfer from the second mean space to the $`K`-method: the antilipschitz
+constant $`4 \max(1 / \theta, 1 / (1 - \theta))` of the inverse isomorphism, times its norm, which
+is at most $`12`. -/
 private theorem distortion_kMethodSpace_le (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ p₀ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ p₁)]
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)]
@@ -311,10 +331,11 @@ private theorem distortion_kMethodSpace_le (C : CompatibleCouple 𝕜 X₀ X₁ 
           exact CompatibleCouple.MeanSpace.norm_equivKMethodSpace_symm_le hp z
     _ = 48 * (max θ⁻¹ (1 - θ)⁻¹).toNNReal * D := by ring
 
-/-- **Martingale type transfers from the second mean space to the `K`-method.** For
-`1 / p = (1 - θ) / p₀ + θ / p₁`, a martingale type bound with constant `D` on the second mean
-space `S(X₀, X₁) = C.MeanSpace θ p₀ p₁` gives the bound with constant
-`48 max(1 / θ, 1 / (1 - θ)) D` on the real interpolation space `(X₀, X₁)_{θ,p}`. -/
+/-- *Martingale type transfers from the second mean space to the $`K`-method.* For
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, a martingale type bound with constant {lean}`D` on the
+second mean space $`S(X_0, X_1) =` {lean}`C.MeanSpace θ p₀ p₁` gives the bound with constant
+$`48 \max(1 / \theta, 1 / (1 - \theta)) D` on the real interpolation space $`(X_0, X_1)_{\theta,p}`.
+-/
 theorem martingaleTypeBound_kMethodSpace_of_meanSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ p₀ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ p₁)]
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)]
@@ -328,10 +349,11 @@ theorem martingaleTypeBound_kMethodSpace_of_meanSpace (C : CompatibleCouple 𝕜
     (CompatibleCouple.MeanSpace.antilipschitz_equivKMethodSpace_symm hp)).mono hs le_rfl
     (distortion_kMethodSpace_le C hp D)
 
-/-- **Martingale cotype transfers from the second mean space to the `K`-method.** For
-`1 / p = (1 - θ) / p₀ + θ / p₁`, a martingale cotype bound with constant `D` on the second mean
-space `S(X₀, X₁) = C.MeanSpace θ p₀ p₁` gives the bound with constant
-`48 max(1 / θ, 1 / (1 - θ)) D` on the real interpolation space `(X₀, X₁)_{θ,p}`. -/
+/-- *Martingale cotype transfers from the second mean space to the $`K`-method.* For
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, a martingale cotype bound with constant {lean}`D` on
+the second mean space $`S(X_0, X_1) =` {lean}`C.MeanSpace θ p₀ p₁` gives the bound with constant
+$`48 \max(1 / \theta, 1 / (1 - \theta)) D` on the real interpolation space $`(X_0, X_1)_{\theta,p}`.
+-/
 theorem martingaleCotypeBound_kMethodSpace_of_meanSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.MeanSpace θ p₀ p₁)] [IsScalarTower ℝ 𝕜 (C.MeanSpace θ p₀ p₁)]
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)]
@@ -345,11 +367,12 @@ theorem martingaleCotypeBound_kMethodSpace_of_meanSpace (C : CompatibleCouple �
     (CompatibleCouple.MeanSpace.antilipschitz_equivKMethodSpace_symm hp)).mono hs le_rfl
     (distortion_kMethodSpace_le C hp D)
 
-/-- **Martingale type interpolates under the `K`-method.** Let `0 < θ < 1`, `1 ≤ p₀, p₁ < ∞` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`. If `X₀` has martingale type `p₀` and `X₁` has martingale type
-`p₁`, with equal inner and outer exponents and constants `C₀` and `C₁`, then the real
-interpolation space `(X₀, X₁)_{θ,p}` has martingale type `p` with constant
-`96 max(1 / θ, 1 / (1 - θ)) C₀ ^ (1 - θ) C₁ ^ θ`. -/
+/-- *Martingale type interpolates under the $`K`-method.* Let $`0 < \theta < 1`,
+$`1 \le p_0, p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. If {lean}`X₀` has
+martingale type {lean}`p₀` and {lean}`X₁` has martingale type {lean}`p₁`, with equal inner and outer
+exponents and constants {lean}`C₀` and {lean}`C₁`, then the real interpolation space
+$`(X_0, X_1)_{\theta,p}` has martingale type {lean}`p` with constant
+$`96 \max(1 / \theta, 1 / (1 - \theta)) C_0^{1 - \theta} C_1^{\theta}`. -/
 theorem martingaleTypeBound_kMethodSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)] (hp₀ : p₀ ≠ ∞)
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -364,11 +387,12 @@ theorem martingaleTypeBound_kMethodSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
   exact (martingaleTypeBound_kMethodSpace_of_meanSpace C hp hpos
     (martingaleTypeBound_meanSpace C hp₀ hp₁ hp h₀ h₁)).mono hpos le_rfl (le_of_eq (by ring))
 
-/-- **Martingale cotype interpolates under the `K`-method.** Let `0 < θ < 1`, `1 ≤ p₀, p₁ < ∞`
-and `1 / p = (1 - θ) / p₀ + θ / p₁`. If `X₀` has martingale cotype `p₀` and `X₁` has martingale
-cotype `p₁`, with equal inner and outer exponents and constants `C₀` and `C₁`, then the real
-interpolation space `(X₀, X₁)_{θ,p}` has martingale cotype `p` with constant
-`48 max(1 / θ, 1 / (1 - θ)) C₀ ^ (1 - θ) C₁ ^ θ`. -/
+/-- *Martingale cotype interpolates under the $`K`-method.* Let $`0 < \theta < 1`,
+$`1 \le p_0, p_1 < \infty` and $`1 / p = (1 - \theta) / p_0 + \theta / p_1`. If {lean}`X₀` has
+martingale cotype {lean}`p₀` and {lean}`X₁` has martingale cotype {lean}`p₁`, with equal inner and
+outer exponents and constants {lean}`C₀` and {lean}`C₁`, then the real interpolation space
+$`(X_0, X_1)_{\theta,p}` has martingale cotype {lean}`p` with constant
+$`48 \max(1 / \theta, 1 / (1 - \theta)) C_0^{1 - \theta} C_1^{\theta}`. -/
 theorem martingaleCotypeBound_kMethodSpace (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)] (hp₀ : p₀ ≠ ∞)
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹)
@@ -382,11 +406,12 @@ theorem martingaleCotypeBound_kMethodSpace (C : CompatibleCouple 𝕜 X₀ X₁ 
     (ENNReal.toReal_pos (one_pos.trans_le Fact.out).ne' (ne_top_of_inv_eq Fact.out hp₀ hp))
     (martingaleCotypeBound_meanSpace C hp₀ hp₁ hp h₀ h₁)
 
-/-- **Martingale cotype interpolates under the `K`-method, with an infinite second exponent.**
-Let `0 < θ < 1`, `1 ≤ p₀ < ∞` and `1 / p = (1 - θ) / p₀`. If `X₀` has martingale cotype `p₀`,
-with equal inner and outer exponents and constant `C₀`, then for every Banach space `X₁` the real
-interpolation space `(X₀, X₁)_{θ,p}` has martingale cotype `p` with constant
-`48 max(1 / θ, 1 / (1 - θ)) C₀ ^ (1 - θ) 2 ^ θ`. -/
+/-- *Martingale cotype interpolates under the $`K`-method, with an infinite second exponent.* Let
+$`0 < \theta < 1`, $`1 \le p_0 < \infty` and $`1 / p = (1 - \theta) / p_0`. If {lean}`X₀` has
+martingale cotype {lean}`p₀`, with equal inner and outer exponents and constant {lean}`C₀`, then for
+every Banach space {lean}`X₁` the real interpolation space $`(X_0, X_1)_{\theta,p}` has martingale
+cotype {lean}`p` with constant $`48 \max(1 / \theta, 1 / (1 - \theta)) C_0^{1 - \theta} 2^{\theta}`.
+-/
 theorem martingaleCotypeBound_kMethodSpace_top_right (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)]
     (hp₀ : p₀ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹) {C₀ : ℝ≥0}
@@ -401,11 +426,11 @@ theorem martingaleCotypeBound_kMethodSpace_top_right (C : CompatibleCouple 𝕜 
     (ENNReal.toReal_pos (one_pos.trans_le Fact.out).ne' (ne_top_of_inv_eq Fact.out hp₀ hp'))
     (martingaleCotypeBound_meanSpace_top_right C hp₀ hp h₀)
 
-/-- **Martingale cotype interpolates under the `K`-method, with an infinite first exponent.**
-Let `0 < θ < 1`, `1 ≤ p₁ < ∞` and `1 / p = θ / p₁`. If `X₁` has martingale cotype `p₁`, with
-equal inner and outer exponents and constant `C₁`, then for every Banach space `X₀` the real
-interpolation space `(X₀, X₁)_{θ,p}` has martingale cotype `p` with constant
-`48 max(1 / θ, 1 / (1 - θ)) 2 ^ (1 - θ) C₁ ^ θ`. -/
+/-- *Martingale cotype interpolates under the $`K`-method, with an infinite first exponent.* Let
+$`0 < \theta < 1`, $`1 \le p_1 < \infty` and $`1 / p = \theta / p_1`. If {lean}`X₁` has martingale
+cotype {lean}`p₁`, with equal inner and outer exponents and constant {lean}`C₁`, then for every
+Banach space {lean}`X₀` the real interpolation space $`(X_0, X_1)_{\theta,p}` has martingale cotype
+{lean}`p` with constant $`48 \max(1 / \theta, 1 / (1 - \theta)) 2^{1 - \theta} C_1^{\theta}`. -/
 theorem martingaleCotypeBound_kMethodSpace_top_left (C : CompatibleCouple 𝕜 X₀ X₁ V)
     [NormedSpace ℝ (C.KMethodSpace θ p)] [IsScalarTower ℝ 𝕜 (C.KMethodSpace θ p)]
     (hp₁ : p₁ ≠ ∞) (hp : p⁻¹ = ENNReal.ofReal θ * p₁⁻¹) {C₁ : ℝ≥0}

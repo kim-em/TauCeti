@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.MarkovChain.Filtered.Basic
 import TauCeti.Probability.Kernel.Condexp
 
+set_option doc.verso true
+
 /-!
 # Conditional event criteria for Markov chains
 
@@ -18,7 +20,7 @@ test singletons. Integrating the conditional probabilities on each event of the 
 identifies the restricted law of the next state with one kernel step from the restricted law
 of the current state.
 
-See Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025,
+See Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025,
 Proposition 1.4 and Remark 1.5 for the countable-state history-filtration formulation.
 -/
 
@@ -32,7 +34,7 @@ variable {Ω S : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace S]
   {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → S} {κ : Kernel S S} {μ : Measure Ω}
   [IsMarkovKernel κ]
 
-/-- An adapted process on a finite measure space is Markov if, on every event known at time `n`,
+/-- An adapted process on a finite measure space is Markov if, on every event known at time $`n`,
 the restricted law of the next state is one kernel step from the restricted law of the current
 state. -/
 theorem isMarkovChain_of_map_restrict_add_one [IsFiniteMeasure μ]

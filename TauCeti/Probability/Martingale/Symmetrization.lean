@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.MeasurePreserving
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Probability.Independence.Basic
 
+set_option doc.verso true
+
 /-!
 # Symmetrizing the initial value of a martingale
 
@@ -27,7 +29,7 @@ constant. Real signs also apply to complex spaces through their underlying real 
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.2–4.3, pp. 281–286, 311–313.
 -/
 
@@ -41,7 +43,7 @@ namespace MeasureTheory.Filtration
 variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The filtration on the product with a Boolean sign that starts with trivial information
-and reveals both the sign and the original level `n` at time `n + 1`. -/
+and reveals both the sign and the original level $`n` at time $`n + 1`. -/
 def signSymmetrized (F : Filtration ℕ (inferInstance : MeasurableSpace Ω)) :
     Filtration ℕ (inferInstance : MeasurableSpace (Ω × Bool)) where
   seq n := if n = 0 then ⊥ else
@@ -63,7 +65,7 @@ def signSymmetrized (F : Filtration ℕ (inferInstance : MeasurableSpace Ω)) :
 @[simp] theorem signSymmetrized_zero (F : Filtration ℕ (inferInstance : MeasurableSpace Ω)) :
     F.signSymmetrized 0 = ⊥ := by simp [signSymmetrized]
 
-/-- At time `n + 1`, the sign and the original level `n` are known. -/
+/-- At time $`n + 1`, the sign and the original level {lean}`n` are known. -/
 @[simp] theorem signSymmetrized_succ (F : Filtration ℕ (inferInstance : MeasurableSpace Ω))
     (n : ℕ) : F.signSymmetrized (n + 1) =
       (F n).comap Prod.fst ⊔ (inferInstance : MeasurableSpace Bool).comap Prod.snd := by
@@ -76,7 +78,7 @@ namespace TauCeti
 variable {Ω E : Type*}
 
 /-- The zero-start path obtained by multiplying every original value by one auxiliary real
-sign. The Boolean values `true` and `false` represent `1` and `-1`, respectively. -/
+sign. The Boolean values {name}`true` and {name}`false` represent $`1` and $`-1`, respectively. -/
 def signSymmetrized [Zero E] [SMul ℝ E] (f : ℕ → Ω → E) : ℕ → Ω × Bool → E
   | 0 => 0
   | n + 1 => fun z => (if z.2 then (1 : ℝ) else -1) • f n z.1

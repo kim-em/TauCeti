@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.Transform.Basic
 public import TauCeti.Probability.Martingale.Difference.Matrix
 
+set_option doc.verso true
+
 /-!
 # Scalar matrices of finite martingale transforms
 
@@ -23,7 +25,7 @@ endpoint bounds for the fixed transform and does not require predictability.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 292–294.
 -/
 

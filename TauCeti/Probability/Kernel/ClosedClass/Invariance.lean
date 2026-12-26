@@ -9,6 +9,8 @@ public import TauCeti.Probability.Kernel.ClosedClass.Basic
 public import Mathlib.Probability.Kernel.Invariance
 import TauCeti.MeasureTheory.Measure.Subtype
 
+set_option doc.verso true
+
 /-!
 # Invariant measures on closed state spaces
 
@@ -23,7 +25,7 @@ Closedness here means that transitions cannot leave the set, not topological clo
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §§1.2 and 1.7.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §§1.2 and 1.7.
 -/
 
 public section
@@ -66,8 +68,9 @@ theorem invariant_comap_subtype_iff (κ : Kernel S S) (hs : MeasurableSet s)
     (κ.subtype hs).Invariant (ν.comap Subtype.val) ↔ κ.Invariant ν := by
   rw [invariant_subtype_iff κ hs hclosed, ν.map_comap_subtype_coe_eq_self hs hν]
 
-/-- Pushforward and pullback along `Subtype.val` identify invariant probability measures of
-`κ.subtype hs` with ambient `κ`-invariant probability measures concentrated on `s`. -/
+/-- Pushforward and pullback along {name}`Subtype.val` identify invariant probability measures of
+{lean}`κ.subtype hs` with ambient {lean}`κ`-invariant probability measures concentrated on
+{lean}`s`. -/
 noncomputable def invariantProbabilitySubtypeEquiv (κ : Kernel S S) (hs : MeasurableSet s)
     (hclosed : κ.IsClosedSet s) :
     {ν : Measure s // IsProbabilityMeasure ν ∧ (κ.subtype hs).Invariant ν} ≃
@@ -84,8 +87,8 @@ noncomputable def invariantProbabilitySubtypeEquiv (κ : Kernel S S) (hs : Measu
   left_inv := fun ⟨ν, _, _⟩ => Subtype.ext ((MeasurableEmbedding.subtypeVal hs).comap_map ν)
   right_inv := fun ⟨μ, _, _, hμ⟩ => Subtype.ext (μ.map_comap_subtype_coe_eq_self hs hμ)
 
-/-- Forward application of `invariantProbabilitySubtypeEquiv` pushes the underlying measure forward
-along `Subtype.val`. -/
+/-- Forward application of {name}`invariantProbabilitySubtypeEquiv` pushes the underlying measure
+forward along {name}`Subtype.val`. -/
 @[simp]
 theorem coe_invariantProbabilitySubtypeEquiv_apply (κ : Kernel S S) (hs : MeasurableSet s)
     (hclosed : κ.IsClosedSet s)
@@ -93,8 +96,8 @@ theorem coe_invariantProbabilitySubtypeEquiv_apply (κ : Kernel S S) (hs : Measu
     (invariantProbabilitySubtypeEquiv κ hs hclosed ν : Measure S) =
       (ν : Measure s).map Subtype.val := by rfl
 
-/-- Inverse application of `invariantProbabilitySubtypeEquiv` pulls the underlying measure back
-along `Subtype.val`. -/
+/-- Inverse application of {name}`invariantProbabilitySubtypeEquiv` pulls the underlying measure
+back along {name}`Subtype.val`. -/
 @[simp]
 theorem coe_invariantProbabilitySubtypeEquiv_symm_apply (κ : Kernel S S) (hs : MeasurableSet s)
     (hclosed : κ.IsClosedSet s)

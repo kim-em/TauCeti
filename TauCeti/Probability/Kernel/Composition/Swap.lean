@@ -7,28 +7,34 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition-product of a measure and a kernel, in the reversed coordinate order
 
-Mathlib's `μ ⊗ₘ κ` records the joint law of "draw `q` from `μ`, then `p` from `κ q`" as a measure
-on `V × Ω`, the base coordinate first. `μ.swapCompProd κ` is that same joint law written
-on `Ω × V`, the kernel coordinate first, which is the order some product semigroups come in.
+Mathlib's $`\mu \otimes_m \kappa` records the joint law of "draw $`q` from $`\mu`, then $`p` from
+$`\kappa q`" as a measure on $`V \times \Omega`, the base coordinate first.
+$`\operatorname{swapCompProd}(\mu, \kappa)` is that same joint law written on $`\Omega \times V`,
+the kernel coordinate first, which is the order some product semigroups come in.
 
-Everything Mathlib proves about `⊗ₘ` transports across the swap, and this file records the
+Everything Mathlib proves about $`\otimes_m` transports across the swap, and this file records the
 transported statements that are awkward to reconstruct at each use: the mass of a measurable
 rectangle, the integral of a general function, the second marginal of a Markov composition, and
-— for a nonempty standard Borel kernel target — the converse, that *every* finite measure on
-`Ω × V` is such a composition of its second marginal and its conditional kernel.
+— for a nonempty standard Borel kernel target — the converse, that _every_ finite measure on
+$`\Omega \times V` is such a composition of its second marginal and its conditional kernel.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.swapCompProd`: the measure `(μ ⊗ₘ κ).map Prod.swap` on `Ω × V`, with
-  `MeasureTheory.Measure.swapCompProd_prod` and `MeasureTheory.Measure.lintegral_swapCompProd`
-  evaluating it.
-* `MeasureTheory.Measure.swapCompProd_snd_condKernel`: every finite measure whose first
-  coordinate is nonempty standard Borel is the `swapCompProd` of its second marginal and its
-  conditional kernel, by disintegration.
+* {forward}`MeasureTheory.Measure.swapCompProd`: the measure the pushforward of
+  $`\mu \otimes_m \kappa` along {name}`Prod.swap` on $`\Omega \times V`, with
+  {forward}`MeasureTheory.Measure.swapCompProd_prod` and
+  {forward}`MeasureTheory.Measure.lintegral_swapCompProd` evaluating it.
+* {forward}`MeasureTheory.Measure.swapCompProd_snd_condKernel`: every finite measure whose first
+  coordinate is nonempty standard Borel is the
+  {forward (full := MeasureTheory.Measure.swapCompProd)}`swapCompProd` of its second marginal and
+  its conditional kernel, by disintegration.
 -/
 
 public section
@@ -43,8 +49,9 @@ namespace MeasureTheory.Measure
 
 variable {V Ω : Type*} [MeasurableSpace V] [MeasurableSpace Ω]
 
-/-- The measure on `Ω × V` assembled from a measure `μ` on `V` and a kernel `κ` from `V` to
-`Ω`: draw the `V` coordinate from `μ`, then the `Ω` coordinate from `κ`, and swap the pair. -/
+/-- The measure on $`\Omega \times V` assembled from a measure {lean}`μ` on {lean}`V` and a kernel
+{lean}`κ` from {lean}`V` to {lean}`Ω`: draw the {lean}`V` coordinate from {lean}`μ`, then the
+{lean}`Ω` coordinate from {lean}`κ`, and swap the pair. -/
 def swapCompProd (μ : Measure V) (κ : Kernel V Ω) : Measure (Ω × V) :=
   (μ ⊗ₘ κ).map Prod.swap
 
@@ -83,9 +90,9 @@ theorem snd_swapCompProd (μ : Measure V) [SFinite μ] (κ : Kernel V Ω) [IsMar
     (μ.swapCompProd κ).snd = μ := by
   rw [swapCompProd, snd_map_swap, fst_compProd]
 
-/-- **Every finite measure on `Ω × V` is assembled from its second marginal and its conditional
-kernel.** The kernel is the conditional distribution of the first coordinate given the second,
-which exists because `Ω` is a nonempty standard Borel space; it is a Markov kernel. -/
+/-- *Every finite measure on $`\Omega \times V` is assembled from its second marginal and its
+conditional kernel.* The kernel is the conditional distribution of the first coordinate given the
+second, which exists because {lean}`Ω` is a nonempty standard Borel space; it is a Markov kernel. -/
 @[simp]
 theorem swapCompProd_snd_condKernel [StandardBorelSpace Ω] [Nonempty Ω]
     (μ : Measure (Ω × V)) [IsFiniteMeasure μ] :

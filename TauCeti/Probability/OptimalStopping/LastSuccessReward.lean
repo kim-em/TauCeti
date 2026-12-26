@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reward for stopping on the last success
 
-Trials `0, …, n - 1` are observed one at a time, trial `j` being a success on the event `A j`. The
-reward for stopping at `i` is `TauCeti.lastSuccessReward n A i`, the indicator that `i < n`,
-trial `i` is a success and no later trial before `n` is. The secretary problem (success: the
-candidate is relatively best) and Bruss's odds problem (success: an indicator equals `1`) both
-use this reward.
+Trials $`0, \ldots, n - 1` are observed one at a time, trial $`j` being a success on the event
+$`A(j)`. The reward for stopping at $`i` is {forward_lean}`TauCeti.lastSuccessReward n A i`, the
+indicator that $`i < n`, trial $`i` is a success and no later trial before $`n` is. The secretary
+problem (success: the candidate is relatively best) and Bruss's odds problem (success: an indicator
+equals $`1`) both use this reward.
 
 ## Main definitions
 
-* `TauCeti.lastSuccessReward n A`: the indicator that trial `i < n` is the last success before `n`.
+* {forward_lean}`TauCeti.lastSuccessReward n A`: the indicator that trial $`i < n` is the last
+  success before $`n`.
 
 ## Main results
 
-* `TauCeti.lastSuccessReward_of_le`: there is no reward for stopping at or after the horizon.
-* `TauCeti.lastSuccessReward_apply_eq_one_iff`, `TauCeti.lastSuccessReward_apply_eq_zero_iff`:
-  stopping at `i` wins exactly when trial `i < n` is the last success before `n`, and loses
-  otherwise.
-* `TauCeti.lastSuccessReward_apply_eq_zero_or_eq_one`: the reward takes only the values `0` and
-  `1`.
-* `TauCeti.measurable_lastSuccessReward`, `TauCeti.aemeasurable_lastSuccessReward`: the reward at
-  `i` is (almost everywhere) measurable when the success events of trials `i, …, n - 1` are
-  measurable (null-measurable).
-* `TauCeti.integrable_lastSuccessReward`: under the same null-measurability, the reward at `i` is
-  integrable for a finite measure.
+* {forward}`TauCeti.lastSuccessReward_of_le`: there is no reward for stopping at or after the
+  horizon.
+* {forward}`TauCeti.lastSuccessReward_apply_eq_one_iff`,
+  {forward}`TauCeti.lastSuccessReward_apply_eq_zero_iff`: stopping at $`i` wins exactly when trial
+  $`i < n` is the last success before $`n`, and loses otherwise.
+* {forward}`TauCeti.lastSuccessReward_apply_eq_zero_or_eq_one`: the reward takes only the values
+  $`0` and $`1`.
+* {forward}`TauCeti.measurable_lastSuccessReward`,
+  {forward}`TauCeti.aemeasurable_lastSuccessReward`: the reward at $`i` is (almost everywhere)
+  measurable when the success events of trials $`i, \ldots, n - 1` are measurable (null-measurable).
+* {forward}`TauCeti.integrable_lastSuccessReward`: under the same null-measurability, the reward at
+  $`i` is integrable for a finite measure.
 -/
 
 public section
@@ -43,9 +48,9 @@ namespace TauCeti
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω} {n i : ℕ} {A : ℕ → Set Ω}
 
-/-- The reward for stopping on the last success, trial `j` being a success on the event `A j`: the
-indicator that `i < n`, trial `i` is a success and no later trial before `n` is. It is `0` for
-`i ≥ n`. -/
+/-- The reward for stopping on the last success, trial $`j` being a success on the event $`A(j)`:
+the indicator that $`i < n`, trial {lean}`i` is a success and no later trial before {lean}`n` is. It
+is $`0` for $`i \ge n`. -/
 noncomputable def lastSuccessReward (n : ℕ) (A : ℕ → Set Ω) (i : ℕ) : Ω → ℝ :=
   {ω | i < n ∧ ω ∈ A i ∧ ∀ j ∈ Finset.Ioo i n, ω ∉ A j}.indicator 1
 
@@ -61,29 +66,29 @@ theorem lastSuccessReward_of_le (h : n ≤ i) : lastSuccessReward n A i = 0 := b
   ext ω
   simp [lastSuccessReward_def, Nat.not_lt.2 h]
 
-/-- Stopping at `i` wins exactly when `i < n`, trial `i` succeeds and every later trial before `n`
-fails. -/
+/-- Stopping at {lean}`i` wins exactly when $`i < n`, trial {lean}`i` succeeds and every later trial
+before {lean}`n` fails. -/
 @[simp]
 theorem lastSuccessReward_apply_eq_one_iff {ω : Ω} :
     lastSuccessReward n A i ω = 1 ↔ i < n ∧ ω ∈ A i ∧ ∀ j ∈ Finset.Ioo i n, ω ∉ A j := by
   rw [lastSuccessReward_def, Set.indicator_eq_one_iff_mem, Set.mem_ofPred_eq]
 
-/-- Stopping at `i` loses exactly when `i ≥ n`, trial `i` fails or a later trial before `n`
-succeeds. -/
+/-- Stopping at {lean}`i` loses exactly when $`i \ge n`, trial {lean}`i` fails or a later trial
+before {lean}`n` succeeds. -/
 @[simp]
 theorem lastSuccessReward_apply_eq_zero_iff {ω : Ω} :
     lastSuccessReward n A i ω = 0 ↔ i < n → ω ∈ A i → ∃ j ∈ Finset.Ioo i n, ω ∈ A j := by
   rw [lastSuccessReward_def, Set.indicator_eq_zero_iff_notMem, Set.mem_ofPred_eq]
   simp [and_assoc]
 
-/-- The reward takes only the values `0` and `1`. -/
+/-- The reward takes only the values $`0` and $`1`. -/
 theorem lastSuccessReward_apply_eq_zero_or_eq_one (ω : Ω) :
     lastSuccessReward n A i ω = 0 ∨ lastSuccessReward n A i ω = 1 := by
   rw [lastSuccessReward_def]
   exact Set.indicator_eq_zero_or_self _ _ ω
 
-/-- Before the horizon, the reward is the indicator that trial `i` succeeds and every later trial
-before `n` fails. -/
+/-- Before the horizon, the reward is the indicator that trial {lean}`i` succeeds and every later
+trial before {lean}`n` fails. -/
 theorem lastSuccessReward_of_lt (h : i < n) :
     lastSuccessReward n A i = (A i ∩ ⋂ j ∈ Finset.Ioo i n, (A j)ᶜ).indicator 1 := by
   rw [lastSuccessReward_def]
@@ -91,7 +96,8 @@ theorem lastSuccessReward_of_lt (h : i < n) :
   ext ω
   simp [h]
 
-/-- The reward at `i` is measurable when the success events of trials `i, …, n - 1` are. -/
+/-- The reward at {lean}`i` is measurable when the success events of trials $`i, \ldots, n - 1` are.
+-/
 theorem measurable_lastSuccessReward (hA : ∀ j ∈ Finset.Ico i n, MeasurableSet (A j)) :
     Measurable (lastSuccessReward n A i) := by
   rcases lt_or_ge i n with hi | hi
@@ -101,8 +107,8 @@ theorem measurable_lastSuccessReward (hA : ∀ j ∈ Finset.Ico i n, MeasurableS
   · rw [lastSuccessReward_of_le hi]
     exact measurable_zero
 
-/-- The reward at `i` is almost everywhere measurable when the success events of trials
-`i, …, n - 1` are null-measurable. -/
+/-- The reward at {lean}`i` is almost everywhere measurable when the success events of trials
+$`i, \ldots, n - 1` are null-measurable. -/
 theorem aemeasurable_lastSuccessReward (hA : ∀ j ∈ Finset.Ico i n, NullMeasurableSet (A j) μ) :
     AEMeasurable (lastSuccessReward n A i) μ := by
   rcases lt_or_ge i n with hi | hi
@@ -112,8 +118,8 @@ theorem aemeasurable_lastSuccessReward (hA : ∀ j ∈ Finset.Ico i n, NullMeasu
   · rw [lastSuccessReward_of_le hi]
     exact aemeasurable_zero
 
-/-- The reward at `i` is integrable for a finite measure when the success events of trials
-`i, …, n - 1` are null-measurable. -/
+/-- The reward at {lean}`i` is integrable for a finite measure when the success events of trials
+$`i, \ldots, n - 1` are null-measurable. -/
 theorem integrable_lastSuccessReward [IsFiniteMeasure μ]
     (hA : ∀ j ∈ Finset.Ico i n, NullMeasurableSet (A j) μ) :
     Integrable (lastSuccessReward n A i) μ :=

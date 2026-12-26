@@ -9,22 +9,25 @@ public import TauCeti.Probability.MarkovChain.StrongStationaryTime
 import TauCeti.Probability.MarkovChain.Filtered.Path
 import TauCeti.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Halting states for strong stationary times
 
-A halting state for a strong stationary time `τ` is a state `y` such that, at each time `t`,
-`X t = y` almost surely implies `τ ≤ t`. For instance, in a walk that refreshes one bit at a
+A halting state for a strong stationary time $`\tau` is a state $`y` such that, at each time $`t`,
+$`X(t) = y` almost surely implies $`\tau \le t`. For instance, in a walk that refreshes one bit at a
 time, reaching the antipode of the starting point certifies that every bit has been refreshed.
 
-For an invariant law charging every state, the tail bound `IsStrongStationaryTime.sepDist_le`
-is sharp in the presence of a halting state. Thus the tail of `τ` is minimal among all strong
-stationary times for the chain started at the same state. The results are pointwise in time:
-only the implication at the time under consideration is needed. On a finite state space this
-also gives a converse, with a possibly different witness `y` at each time.
+For an invariant law charging every state, the tail bound
+{name (full := TauCeti.Probability.IsStrongStationaryTime.sepDist_le)}`IsStrongStationaryTime.sepDist_le`
+is sharp in the presence of a halting state. Thus the tail of $`\tau` is minimal among all strong
+stationary times for the chain started at the same state. The results are pointwise in time: only
+the implication at the time under consideration is needed. On a finite state space this also gives a
+converse, with a possibly different witness $`y` at each time.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Definition 6.13 and Proposition 6.14.
 -/
 
@@ -39,8 +42,9 @@ variable {Ω S : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace S]
   {μ : Measure Ω} [IsProbabilityMeasure μ] {κ : Kernel S S} [IsMarkovKernel κ]
   {x y : S} {t : ℕ}
 
-/-- The excess of the `t`-step law over `P(τ ≤ t) • π` on a measurable set `B` is precisely
-its mass from paths on which the strong stationary time has not yet occurred. -/
+/-- The excess of the {lean}`t`-step law over $`P(\tau \le t) \cdot \pi` on a measurable set
+{lean}`B` is precisely its mass from paths on which the strong stationary time has not yet occurred.
+-/
 theorem measureReal_setOf_lt_inter_preimage (h : IsStrongStationaryTime ℱ X π τ μ)
     (hX : IsMarkovChain ℱ X κ μ) (hπ : κ.Invariant π) (h₀ : ∀ᵐ ω ∂μ, X 0 ω = x)
     (t : ℕ) {B : Set S} (hB : MeasurableSet B) :
@@ -57,8 +61,8 @@ theorem measureReal_setOf_lt_inter_preimage (h : IsStrongStationaryTime ℱ X π
   rw [eq_sub_iff_add_eq, ← hstopped, hsplit, inter_comm]
   exact measureReal_sdiff_add_inter (ℱ.le t _ (h.isStoppingTime.measurableSet_le_natCast t))
 
-/-- The relative deficit on `B` equals the tail probability exactly when finding the chain
-in `B` at time `t` certifies that the strong stationary time has occurred by then. -/
+/-- The relative deficit on {lean}`B` equals the tail probability exactly when finding the chain
+in {lean}`B` at time {lean}`t` certifies that the strong stationary time has occurred by then. -/
 theorem one_sub_div_eq_measureReal_setOf_lt_iff (h : IsStrongStationaryTime ℱ X π τ μ)
     (hX : IsMarkovChain ℱ X κ μ) (hπ : κ.Invariant π) (h₀ : ∀ᵐ ω ∂μ, X 0 ω = x)
     (t : ℕ) {B : Set S} (hB : MeasurableSet B) (hpos : π.real B ≠ 0) :
@@ -73,8 +77,9 @@ theorem one_sub_div_eq_measureReal_setOf_lt_iff (h : IsStrongStationaryTime ℱ 
 
 variable [MeasurableSingletonClass S]
 
-/-- **Halting state criterion** (Levin–Peres, Proposition 6.14). If being at `y` at time `t`
-implies that `τ` has already occurred, the separation distance is exactly `P(τ > t)`. -/
+/-- *Halting state criterion* (Levin–Peres, Proposition 6.14). If being at {lean}`y` at time
+{lean}`t` implies that {lean}`τ` has already occurred, the separation distance is exactly
+$`P(\tau > t)`. -/
 theorem sepDist_eq_of_haltingState (h : IsStrongStationaryTime ℱ X π τ μ)
     (hX : IsMarkovChain ℱ X κ μ) (hπ : κ.Invariant π) (hpos : ∀ z, π {z} ≠ 0)
     (h₀ : ∀ᵐ ω ∂μ, X 0 ω = x) (hhalt : ∀ᵐ ω ∂μ, X t ω = y → τ ω ≤ t) :
@@ -88,7 +93,7 @@ theorem sepDist_eq_of_haltingState (h : IsStrongStationaryTime ℱ X π τ μ)
   exact heq.ge.trans (Kernel.one_sub_div_le_sepDist y)
 
 /-- On a finite space with a positive finite invariant measure, equality in the separation
-bound at time `t` is equivalent to the existence of a halting witness at that time. -/
+bound at time {lean}`t` is equivalent to the existence of a halting witness at that time. -/
 theorem sepDist_eq_iff_exists_haltingState [Finite S] [IsFiniteMeasure π]
     (h : IsStrongStationaryTime ℱ X π τ μ) (hX : IsMarkovChain ℱ X κ μ) (hπ : κ.Invariant π)
     (hpos : ∀ z, π {z} ≠ 0) (h₀ : ∀ᵐ ω ∂μ, X 0 ω = x) (t : ℕ) :

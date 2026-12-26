@@ -10,46 +10,51 @@ public import TauCeti.Probability.Martingale.Transform.OneSplit
 import TauCeti.MeasureTheory.Integral.ComapSubtype
 import TauCeti.MeasureTheory.Measure.Subtype
 import TauCeti.Probability.Martingale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of a martingale transform along one-split partitions
 
-Let `f` be a Banach-valued martingale on a cover for a filtration `ℱ` indexed by `ℕ` whose initial
-level is σ-finite, with levels in `Lᵖ` up to a time `n`, `1 ≤ p < ∞`, and let `v` be a scalar
-multiplier that is predictable up to time `n` (`v 0` strongly measurable for `ℱ 0` and `v (j + 1)`
-for `ℱ j`) and essentially bounded by `B`. For every `ε > 0`,
-`TauCeti.MartingaleOnCover.exists_oneSplitPartitions_eLpNorm_scalarTransform_sub_lt` gives an
-`ℱ 0`-measurable set `s` of finite measure, finite partitions `P 0, …, P N` of `s` each of which
-splits one part of the previous one (`TauCeti.OneSplitPartitions`), a process `g` constant on the
-parts of `P j` with `∫_A g j = ∫_A g N` for `A ∈ P j`, multipliers `w` bounded by `B`, and
-increasing times `t 0 ≤ ⋯ ≤ t n = N`, such that, for `j ≤ n`,
+Let $`f` be a Banach-valued martingale on a cover for a filtration $`\mathcal{F}` indexed by
+$`\mathbb{N}` whose initial level is σ-finite, with levels in $`L^p` up to a time $`n`,
+$`1 \le p < \infty`, and let $`v` be a scalar multiplier that is predictable up to time $`n`
+($`v(0)` strongly measurable for $`\mathcal{F} 0` and $`v(j + 1)` for $`\mathcal{F} j`) and
+essentially bounded by $`B`. For every $`\varepsilon > 0`,
+{forward}`TauCeti.MartingaleOnCover.exists_oneSplitPartitions_eLpNorm_scalarTransform_sub_lt` gives
+an $`\mathcal{F} 0`-measurable set $`s` of finite measure, finite partitions $`P 0, \ldots, P N` of
+$`s` each of which splits one part of the previous one ({name}`TauCeti.OneSplitPartitions`), a
+process $`g` constant on the parts of $`P(j)` with $`\int_A g j = \int_A g N` for $`A \in P j`,
+multipliers $`w` bounded by $`B`, and increasing times $`t 0 \le \cdots \le t n = N`, such that, for
+$`j \le n`,
 
-* `‖f j - g (t j)‖_p < ε`, and
-* the scalar transform of `f` by `v` at time `j` is within `ε` in `Lᵖ` of the scalar transform
-  of `g` by `w` at time `t j` (`TauCeti.scalarTransform`).
+* $`\|f j - g (t j)\|_p < \varepsilon`, and
+* the scalar transform of $`f` by $`v` at time $`j` is within $`\varepsilon` in $`L^p` of the scalar
+  transform of $`g` by $`w` at time $`t(j)` ({name}`TauCeti.scalarTransform`).
 
-The processes `g` and `w` vanish off `s`. The multiplier `w 0` is constant on the parts of `P 0`
-and every later `w (j + 1)` is constant on `s`. If `f 0 = 0` almost everywhere then so is `g 0`,
-and if `v 0` is almost everywhere constant then `P 0` has at most one part. The original space
-need not be atomless, and the splits may have unequal masses.
+The processes $`g` and $`w` vanish off $`s`. The multiplier $`w(0)` is constant on the parts of
+$`P(0)` and every later $`w(j + 1)` is constant on $`s`. If $`f(0) = 0` almost everywhere then so is
+$`g(0)`, and if $`v(0)` is almost everywhere constant then $`P(0)` has at most one part. The
+original space need not be atomless, and the splits may have unequal masses.
 
-Testing an inequality for scalar martingale transforms on `Lᵖ` therefore reduces to finite
+Testing an inequality for scalar martingale transforms on $`L^p` therefore reduces to finite
 martingales in which a single atom splits at each step and the multiplier after the initial step
 is a constant scalar.
 
 ## Implementation notes
 
 The proof combines two earlier results. The joint simple approximation
-(`MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt_and_eLpNorm_smul_increment_sub_lt`)
-gives a martingale for `μ` restricted to `s` along finite σ-algebras, with simple predictable
-multipliers. On the subtype `s`, the exact one-split refinement
-`MeasureTheory.Martingale.exists_oneSplitPartitions_scalarTransform` then refines it, and the
-result is extended by zero off `s`. When `v 0` is almost everywhere equal to a constant `a`, the
-initial approximating multiplier is replaced by `a` on `s`.
+({name (full := TauCeti.MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt_and_eLpNorm_smul_increment_sub_lt)}`MartingaleOnCover.exists_simple_martingale_eLpNorm_sub_lt_and_eLpNorm_smul_increment_sub_lt`)
+gives a martingale for $`\mu` restricted to $`s` along finite σ-algebras, with simple predictable
+multipliers. On the subtype $`s`, the exact one-split refinement
+{name}`MeasureTheory.Martingale.exists_oneSplitPartitions_scalarTransform` then refines it, and the
+result is extended by zero off $`s`. When $`v(0)` is almost everywhere equal to a constant $`a`, the
+initial approximating multiplier is replaced by $`a` on $`s`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, §3.6,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, §3.6,
   3.6.16–3.6.18, pp. 256–259.
 -/
 
@@ -67,9 +72,9 @@ section Refinement
 
 variable [NormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- The one-split refinement, on the subtype `s`, of a martingale for `μ` restricted to a
-measurable set `s` of finite measure along finite σ-algebras, with a predictable multiplier
-bounded by `B`. The refined multipliers are bounded by `B` too. -/
+/-- The one-split refinement, on the subtype {lean}`s`, of a martingale for {lean}`μ` restricted to
+a measurable set {lean}`s` of finite measure along finite σ-algebras, with a predictable multiplier
+bounded by {lean}`B`. The refined multipliers are bounded by {lean}`B` too. -/
 private theorem exists_oneSplitPartitions_subtype {s : Set Ω} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) {G : Filtration ℕ m} {g : ℕ → Ω → E} {w : ℕ → Ω → 𝕜}
     {n : ℕ} (hgM : Martingale g G (μ.restrict s))
@@ -128,9 +133,9 @@ private theorem exists_oneSplitPartitions_subtype {s : Set Ω} (hs : MeasurableS
       (scalarTransform_comp_apply w g Subtype.val k x).symm
     simpa only [hcomp] using (hT j).2
 
-/-- The one-split refinement of a martingale for `μ` restricted to a measurable set `s` of finite
-measure, along finite σ-algebras, with a predictable multiplier bounded by `B`, when the
-martingale vanishes off `s`: the refinement on the subtype `s`, extended by zero. -/
+/-- The one-split refinement of a martingale for {lean}`μ` restricted to a measurable set {lean}`s`
+of finite measure, along finite σ-algebras, with a predictable multiplier bounded by {lean}`B`, when
+the martingale vanishes off {lean}`s`: the refinement on the subtype {lean}`s`, extended by zero. -/
 private theorem exists_oneSplitPartitions_of_restrict {s : Set Ω} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) {G : Filtration ℕ m} {g : ℕ → Ω → E} {w : ℕ → Ω → 𝕜}
     {n : ℕ} (hgM : Martingale g G (μ.restrict s))
@@ -196,9 +201,9 @@ private theorem exists_oneSplitPartitions_of_restrict {s : Set Ω} (hs : Measura
     exact hcard h
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
-/-- The initial multiplier of the approximation. When `v₀` is almost everywhere equal to a
-constant `a`, the approximating multiplier `w₀` is replaced by `a` on `s`, at the cost of the
-error `‖a‖ ‖f₀ - g₀‖_p ≤ B δ`. -/
+/-- The initial multiplier of the approximation. When {lean}`v₀` is almost everywhere equal to a
+constant $`a`, the approximating multiplier {lean}`w₀` is replaced by $`a` on {lean}`s`, at the cost
+of the error $`\|a\| \|f_0 - g_0\|_p \le B \delta`. -/
 private theorem exists_initial_multiplier {s : Set Ω} {G₀ : MeasurableSpace Ω}
     (hsG : MeasurableSet[G₀] s) {f₀ g₀ : Ω → E} {v₀ w₀ : Ω → 𝕜}
     (hw₀ : StronglyMeasurable[G₀] w₀) (hgs : ∀ ω ∉ s, g₀ ω = 0)
@@ -229,22 +234,24 @@ private theorem exists_initial_multiplier {s : Set Ω} {G₀ : MeasurableSpace �
   · exact ⟨w₀, hw₀, hwB, hvw.le.trans (le_mul_of_one_le_left' le_add_self),
       fun a ha ↦ (hv ⟨a, ha⟩).elim⟩
 
-/-- **Approximation of a martingale transform along one-split partitions.** Let `f` be a
-martingale on a cover for a filtration whose initial level is σ-finite, with levels in `Lᵖ` up to
-time `n`, `1 ≤ p < ∞`, and let `v` be a scalar multiplier, predictable up to time `n` (`v 0`
-strongly measurable for `ℱ 0`, `v (j + 1)` for `ℱ j` when `j < n`), with `‖v j‖_∞ ≤ B` for
-`j ≤ n`. Then for every `ε > 0` there are an `ℱ 0`-measurable set `s` of finite measure,
-partitions `P 0, …, P N` of `s` into nonempty measurable sets, each splitting one part of the
-previous one, a process `g`, multipliers `w` and increasing times `t 0 ≤ ⋯ ≤ t n = N` such that:
+/-- *Approximation of a martingale transform along one-split partitions.* Let {lean}`f` be a
+martingale on a cover for a filtration whose initial level is σ-finite, with levels in $`L^p` up to
+time {lean}`n`, $`1 \le p < \infty`, and let {lean}`v` be a scalar multiplier, predictable up to
+time {lean}`n` ({lean}`v 0` strongly measurable for {lean}`ℱ 0`, $`v(j + 1)` for $`\mathcal{F} j`
+when $`j < n`), with $`\|v j\|_{\infty} \le B` for $`j \le n`. Then for every $`\varepsilon > 0`
+there are an {lean}`ℱ 0`-measurable set $`s` of finite measure, partitions $`P 0, \ldots, P N` of
+$`s` into nonempty measurable sets, each splitting one part of the previous one, a process $`g`,
+multipliers $`w` and increasing times $`t 0 \le \cdots \le t n = N` such that:
 
-* `g` and `w` vanish off `s`, and `‖w j ω‖ ≤ B` for `j ≤ N` and every `ω`;
-* for `j ≤ N`, `g j` is constant on each part `A` of `P j` and `∫_A g j = ∫_A g N`, so that `g`
-  is a martingale along the partitions;
-* `w 0` is constant on the parts of `P 0`, and each `w (j + 1)`, `j < N`, is constant on `s`;
-* for `j ≤ n`, `‖f j - g (t j)‖_p < ε`, and the scalar transform of `f` by `v` at time `j` is
-  within `ε` in `Lᵖ` of the scalar transform of `g` by `w` at time `t j`;
-* if `f 0 = 0` almost everywhere then `g 0 = 0` almost everywhere, and if `v 0` is almost
-  everywhere constant then `P 0` has at most one part. -/
+* $`g` and $`w` vanish off $`s`, and $`\|w j \omega\| \le B` for $`j \le N` and every $`\omega`;
+* for $`j \le N`, $`g(j)` is constant on each part $`A` of $`P(j)` and $`\int_A g j = \int_A g N`,
+  so that $`g` is a martingale along the partitions;
+* $`w(0)` is constant on the parts of $`P(0)`, and each $`w(j + 1)`, $`j < N`, is constant on $`s`;
+* for $`j \le n`, $`\|f j - g (t j)\|_p < \varepsilon`, and the scalar transform of {lean}`f` by
+  {lean}`v` at time $`j` is within {lean}`ε` in $`L^p` of the scalar transform of $`g` by $`w` at
+  time $`t(j)`;
+* if {lean}`f 0 = 0` almost everywhere then $`g(0) = 0` almost everywhere, and if {lean}`v 0` is
+  almost everywhere constant then $`P(0)` has at most one part. -/
 theorem MartingaleOnCover.exists_oneSplitPartitions_eLpNorm_scalarTransform_sub_lt
     {ℱ : Filtration ℕ m} {f : ℕ → Ω → E} (hf : MartingaleOnCover f ℱ μ)
     [SigmaFinite (μ.trim (ℱ.le 0))] {n : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)

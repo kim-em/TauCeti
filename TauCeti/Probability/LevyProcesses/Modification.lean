@@ -10,32 +10,36 @@ public import TauCeti.Probability.InfinitelyDivisible.Gaussian
 public import TauCeti.Probability.LevyProcesses.Basic
 import TauCeti.MeasureTheory.Measure.Update
 import TauCeti.Topology.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Lévy process in law need not be càdlàg
 
-Let `X` be a Lévy process in law, `U` a random time whose law has no atoms and `V` a random
-variable. Changing each path of `X` at the time `U` alone, to the value `V`, gives a process `Y`
-with `Y t = X t` off the null event `{U = t}`, so `Y` is again a Lévy process in law, with the
-finite-dimensional laws of `X` (`TauCeti.IsLevyProcessInLaw.update`). If the path of `X` is
-right-continuous at `U` and `V ≠ X U`, that of `Y` is not
-(`ContinuousWithinAt.not_continuousWithinAt_update`): along times decreasing to `U`, `Y` agrees
-with `X` and tends to `X U`, whereas `Y U = V`. So the two notions `TauCeti.IsLevyProcessInLaw`
-and `TauCeti.IsLevyProcess` differ, and statements about paths need the càdlàg hypothesis.
+Let $`X` be a Lévy process in law, $`U` a random time whose law has no atoms and $`V` a random
+variable. Changing each path of $`X` at the time $`U` alone, to the value $`V`, gives a process $`Y`
+with $`Y(t) = X(t)` off the null event $`\{U = t\}`, so $`Y` is again a Lévy process in law, with
+the finite-dimensional laws of $`X` ({name}`TauCeti.IsLevyProcessInLaw.update`). If the path of $`X`
+is right-continuous at $`U` and $`V \ne X U`, that of $`Y` is not
+({name}`ContinuousWithinAt.not_continuousWithinAt_update`): along times decreasing to $`U`, $`Y`
+agrees with $`X` and tends to $`X(U)`, whereas $`Y(U) = V`. So the two notions
+{name}`TauCeti.IsLevyProcessInLaw` and {name}`TauCeti.IsLevyProcess` differ, and statements about
+paths need the càdlàg hypothesis.
 
-For example, with `X` a Poisson process all of whose paths are simple counting paths, `U` a uniform
-time and `V = -1`, the process `Y` is a Lévy process in law none of whose paths is
-right-continuous at `U`.
+For example, with $`X` a Poisson process all of whose paths are simple counting paths, $`U` a
+uniform time and $`V = -1`, the process $`Y` is a Lévy process in law none of whose paths is
+right-continuous at $`U`.
 
 ## Main results
 
-* `TauCeti.exists_isLevyProcessInLaw_forall_not_isRightContinuous`: some probability space
-  carries a Lévy process in law, with the triplet `(0, 0, 0)` of the zero process, none of whose
+* {forward}`TauCeti.exists_isLevyProcessInLaw_forall_not_isRightContinuous`: some probability space
+  carries a Lévy process in law, with the triplet $`(0, 0, 0)` of the zero process, none of whose
   paths is right-continuous or monotone.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge Studies in
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge Studies in
   Advanced Mathematics 68, Cambridge University Press, 1999, Definition 1.6 and Theorem 11.5.
 -/
 
@@ -46,10 +50,10 @@ open scoped NNReal Topology
 
 namespace TauCeti
 
-/-- **A Lévy process in law need not be càdlàg.** Under the uniform law on `[0, 1]`, the process
-`Y t u = 1{u = t}` is a Lévy process in law. Its law at time `1` has the triplet `(0, 0, 0)` of the
-zero process, and none of its paths is right-continuous or monotone: each jumps from `0` up to `1`
-at the time `u` and back down to `0` just after it. -/
+/-- *A Lévy process in law need not be càdlàg.* Under the uniform law on $`[0, 1]`, the process
+$`Y(t, u) = 1_{\{u = t\}}` is a Lévy process in law. Its law at time $`1` has the triplet
+$`(0, 0, 0)` of the zero process, and none of its paths is right-continuous or monotone: each jumps
+from $`0` up to $`1` at the time $`u` and back down to $`0` just after it. -/
 theorem exists_isLevyProcessInLaw_forall_not_isRightContinuous :
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (Y : ℝ≥0 → Ω → ℝ),
       IsLevyProcessInLaw Y P ∧ HasLevyTriplet (P.map (Y 1)) (LevyTriplet.gaussian 0 0) ∧

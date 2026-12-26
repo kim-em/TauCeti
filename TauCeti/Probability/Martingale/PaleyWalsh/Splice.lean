@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Martingale.PaleyWalsh.Basic
 import TauCeti.Algebra.BigOperators.Expect
 
+set_option doc.verso true
+
 /-!
 # Splicing Paley–Walsh trees
 
@@ -20,7 +22,7 @@ Burkholder envelopes.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, proof of Theorem 4.5.6, pp. 332–336.
 -/
 
@@ -33,7 +35,7 @@ namespace TauCeti
 
 variable {Ω Ω' E : Type*}
 
-/-- Bits for a new first split, followed by `n` bits from the first source and then bits from
+/-- Bits for a new first split, followed by {lean}`n` bits from the first source and then bits from
 the second source. The sources occupy separate time blocks, independently of the first bit. -/
 def paleyWalshSpliceBits (n : ℕ) (r : ℕ → Ω → Bool) (s : ℕ → Ω' → Bool) :
     ℕ → Bool × Ω × Ω' → Bool
@@ -51,8 +53,9 @@ theorem paleyWalshSpliceBits_succ (n : ℕ) (r : ℕ → Ω → Bool) (s : ℕ �
     paleyWalshSpliceBits n r s (k + 1) ω =
       if k < n then r k ω.2.1 else s (k - n) ω.2.2 := (rfl)
 
-/-- Amplitudes after a first increment `z`: the true branch runs `v` for `n` steps, then
-freezes; the false branch waits `n` steps, then runs `w`. Each amplitude sees only past bits. -/
+/-- Amplitudes after a first increment {lean}`z`: the true branch runs {lean}`v` for {lean}`n`
+steps, then freezes; the false branch waits {lean}`n` steps, then runs {lean}`w`. Each amplitude
+sees only past bits. -/
 def paleyWalshSpliceAmplitudes [Zero E] (n : ℕ) (z : E)
     (v w : (k : ℕ) → (Fin k → Bool) → E) : (k : ℕ) → (Fin k → Bool) → E
   | 0, _ => z
@@ -188,7 +191,7 @@ private theorem splice_increment_right (k : ℕ) (ω : Bool × Ω × Ω') :
     exact congrArg (fun l ↦ w l (bitPrefix s l ω.2.2)) (Nat.add_sub_cancel_left n k)
 
 /-- The terminal value of the spliced tree is the selected branch terminal value.
-The branch lengths `n` and `m` may differ, and either may be zero. -/
+The branch lengths {lean}`n` and {lean}`m` may differ, and either may be zero. -/
 theorem paleyWalshProcess_splice (x : E) (m : ℕ) (ω : Bool × Ω × Ω') :
     paleyWalshProcess (paleyWalshSpliceBits n r s) x
       (paleyWalshSpliceAmplitudes n z v w) (↑(n + m + 1)) ω =
@@ -265,7 +268,7 @@ theorem paleyWalshProcess_transform_splice (n m : ℕ) (r : ℕ → Ω → Bool)
   exact paleyWalshProcess_splice n r s (c • z) _ _ y m ω
 
 /-- The expected terminal payoff of a spliced tree is the average of the two expected branch
-payoffs. The sources are sampled independently and uniformly; no regularity of `U` is needed.
+payoffs. The sources are sampled independently and uniformly; no regularity of {lean}`U` is needed.
 Together with preservation of fair finite prefixes, this identity splices admissible tests
 with distinct deterministic phase sequences. -/
 theorem expect_paleyWalshProcess_splice [Fintype Ω] [Nonempty Ω] [Fintype Ω'] [Nonempty Ω']

@@ -10,51 +10,55 @@ public import TauCeti.Probability.Moments.SubGaussian.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import TauCeti.Analysis.Normed.Group.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-Gaussian random vectors
 
-A random vector `x` in a real inner product space is sub-Gaussian with variance proxy `c` when
-every linear form `⟪u, x⟫` satisfies a sub-Gaussian moment-generating function bound with
-variance proxy `c * ‖u‖²`. A condition on the coordinates alone is weaker: for `g` standard
-Gaussian, `(g, g)` has coordinates with proxy `1`, but its form along `(1, 1) / √2` is `√2 g`,
-whose variance is `2`.
+A random vector $`x` in a real inner product space is sub-Gaussian with variance proxy $`c` when
+every linear form $`\langle u, x \rangle` satisfies a sub-Gaussian moment-generating function bound
+with variance proxy $`c \cdot \|u\|^2`. A condition on the coordinates alone is weaker: for $`g`
+standard Gaussian, $`(g, g)` has coordinates with proxy $`1`, but its form along
+$`(1, 1) / \sqrt{2}` is $`\sqrt{2} g`, whose variance is $`2`.
 
 ## Main definitions and results
 
-* `TauCeti.IsSubgaussianVector x c μ`: every linear form `⟪u, x⟫` has variance proxy
-  `c * ‖u‖₊ ^ 2`.
-* `TauCeti.isSubgaussianVector_iff_forall_norm_eq_one`: for a measure of total mass at most `1`
-  it suffices to test unit directions, with proxy `c`.
-* `TauCeti.isSubgaussianVector_zero_iff`, `TauCeti.isSubgaussianVector_zero_measure`: the zero
-  vector is sub-Gaussian exactly when the total mass is at most `1`, and every vector is
-  sub-Gaussian under the zero measure.
-* `TauCeti.IsSubgaussianVector.measure_univ_le_one`,
-  `TauCeti.IsSubgaussianVector.isFiniteMeasure`: a sub-Gaussian vector forces the total mass to
-  be at most `1`, so the measure is finite.
-* `TauCeti.isSubgaussianVector_zero_proxy_iff`: in a separable space, the proxy `0` means that
-  the vector vanishes almost everywhere and the total mass is at most `1`.
-* `TauCeti.IsSubgaussianVector.integrable`: a sub-Gaussian vector in a finite-dimensional space
-  is integrable.
-* `TauCeti.IsSubgaussianVector.integral_eq_zero`: under a zero or probability measure, a
+* {forward}`TauCeti.IsSubgaussianVector` (of $`x`, $`c` and $`\mu`): every linear form
+  $`\langle u, x \rangle` has variance proxy $`c \cdot \|u\|_{+}^2`.
+* {forward}`TauCeti.isSubgaussianVector_iff_forall_norm_eq_one`: for a measure of total mass at most
+  $`1` it suffices to test unit directions, with proxy $`c`.
+* {forward}`TauCeti.isSubgaussianVector_zero_iff`,
+  {forward}`TauCeti.isSubgaussianVector_zero_measure`: the zero vector is sub-Gaussian exactly when
+  the total mass is at most $`1`, and every vector is sub-Gaussian under the zero measure.
+* {forward}`TauCeti.IsSubgaussianVector.measure_univ_le_one`,
+  {forward}`TauCeti.IsSubgaussianVector.isFiniteMeasure`: a sub-Gaussian vector forces the total
+  mass to be at most $`1`, so the measure is finite.
+* {forward}`TauCeti.isSubgaussianVector_zero_proxy_iff`: in a separable space, the proxy $`0` means
+  that the vector vanishes almost everywhere and the total mass is at most $`1`.
+* {forward}`TauCeti.IsSubgaussianVector.integrable`: a sub-Gaussian vector in a finite-dimensional
+  space is integrable.
+* {forward}`TauCeti.IsSubgaussianVector.integral_eq_zero`: under a zero or probability measure, a
   sub-Gaussian vector has mean zero.
-* `TauCeti.IsSubgaussianVector.continuousLinearMap_comp`: for a complete source space, the image
-  under a continuous linear map `A` of a sub-Gaussian vector with proxy `c` has proxy
-  `‖A‖₊ ^ 2 * c`.
-* `TauCeti.isSubgaussianVector_iff_hasSubgaussianMGF_re_star_mul`: in `ℂ`, a sub-Gaussian vector
-  is a directionally sub-Gaussian complex random variable, with every projection
-  `(star u * Z).re` of proxy `‖u‖₊ ^ 2 * K`.
+* {forward}`TauCeti.IsSubgaussianVector.continuousLinearMap_comp`: for a complete source space, the
+  image under a continuous linear map $`A` of a sub-Gaussian vector with proxy $`c` has proxy
+  $`\|A\|_{+}^2 \cdot c`.
+* {forward}`TauCeti.isSubgaussianVector_iff_hasSubgaussianMGF_re_star_mul`: in $`\mathbb{C}`, a
+  sub-Gaussian vector is a directionally sub-Gaussian complex random variable, with every projection
+  $`\operatorname{re}(\operatorname{star}(u) \cdot Z)` of proxy $`\|u\|_{+}^2 \cdot K`.
 
-Independent coordinates are treated in `TauCeti.Probability.Moments.SubGaussian.LinearForms`
-(`ProbabilityTheory.iIndepFun.isSubgaussianVector`).
+Independent coordinates are treated in
+{module -checked}`TauCeti.Probability.Moments.SubGaussian.LinearForms`
+({name (scope := "TauCeti.Probability.Moments.SubGaussian.LinearForms")}`ProbabilityTheory.iIndepFun.isSubgaussianVector`).
 
 Centred Gaussian vectors are treated in
-`TauCeti.Probability.Moments.SubGaussian.Gaussian.Multivariate`
-(`ProbabilityTheory.HasLaw.isSubgaussianVector`).
+{module -checked}`TauCeti.Probability.Moments.SubGaussian.Gaussian.Multivariate`
+({name (scope := "TauCeti.Probability.Moments.SubGaussian.Gaussian.Multivariate")}`ProbabilityTheory.HasLaw.isSubgaussianVector`).
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §3.4.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §3.4.
 -/
 
 public section
@@ -67,18 +71,18 @@ namespace TauCeti
 variable {Ω E : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- A random vector `x` in a real inner product space is sub-Gaussian with variance proxy `c`
-if every linear form `⟪u, x⟫` has a sub-Gaussian moment-generating function with variance proxy
-`c * ‖u‖₊ ^ 2`. -/
+/-- A random vector {lean}`x` in a real inner product space is sub-Gaussian with variance proxy
+{lean}`c` if every linear form $`\langle u, x \rangle` has a sub-Gaussian moment-generating function
+with variance proxy $`c \cdot \|u\|_{+}^2`. -/
 def IsSubgaussianVector (x : Ω → E) (c : ℝ≥0) (μ : Measure Ω) : Prop :=
   ∀ u : E, HasSubgaussianMGF (fun ω ↦ ⟪u, x ω⟫) (c * ‖u‖₊ ^ 2) μ
 
-/-- Unfolding lemma for `IsSubgaussianVector`. -/
+/-- Unfolding lemma for {name}`IsSubgaussianVector`. -/
 theorem isSubgaussianVector_def {x : Ω → E} {c : ℝ≥0} :
     IsSubgaussianVector x c μ ↔
       ∀ u : E, HasSubgaussianMGF (fun ω ↦ ⟪u, x ω⟫) (c * ‖u‖₊ ^ 2) μ := Iff.rfl
 
-/-- A sub-Gaussian vector forces the total mass to be at most `1`. -/
+/-- A sub-Gaussian vector forces the total mass to be at most $`1`. -/
 theorem IsSubgaussianVector.measure_univ_le_one {x : Ω → E} {c : ℝ≥0}
     (h : IsSubgaussianVector x c μ) : μ Set.univ ≤ 1 :=
   (h 0).measure_univ_le_one
@@ -88,8 +92,8 @@ theorem IsSubgaussianVector.isFiniteMeasure {x : Ω → E} {c : ℝ≥0}
     (h : IsSubgaussianVector x c μ) : IsFiniteMeasure μ :=
   (h 0).isFiniteMeasure
 
-/-- Under a measure of total mass at most `1`, a random vector is sub-Gaussian with variance
-proxy `c` if and only if its linear form along every unit vector has proxy `c`. -/
+/-- Under a measure of total mass at most $`1`, a random vector is sub-Gaussian with variance
+proxy {lean}`c` if and only if its linear form along every unit vector has proxy {lean}`c`. -/
 theorem isSubgaussianVector_iff_forall_norm_eq_one (hμ : μ Set.univ ≤ 1) {x : Ω → E}
     {c : ℝ≥0} :
     IsSubgaussianVector x c μ ↔
@@ -105,7 +109,7 @@ theorem isSubgaussianVector_iff_forall_norm_eq_one (hμ : μ Set.univ ≤ 1) {x 
   · rw [mul_comm, ← Real.nnNorm_sq, nnNorm_norm]
 
 /-- The zero random vector is sub-Gaussian, with any variance proxy, exactly when the total mass
-is at most `1`. -/
+is at most $`1`. -/
 @[simp]
 theorem isSubgaussianVector_zero_iff {c : ℝ≥0} :
     IsSubgaussianVector (0 : Ω → E) c μ ↔ μ Set.univ ≤ 1 := by
@@ -119,8 +123,8 @@ theorem isSubgaussianVector_zero_measure {x : Ω → E} {c : ℝ≥0} :
     rw [HasSubgaussianMGF_iff_kernel, Kernel.const_zero]
     exact Kernel.HasSubgaussianMGF.zero_kernel
 
-/-- In a separable space, a random vector is sub-Gaussian with variance proxy `0` exactly when it
-vanishes almost everywhere and the total mass is at most `1`. -/
+/-- In a separable space, a random vector is sub-Gaussian with variance proxy $`0` exactly when it
+vanishes almost everywhere and the total mass is at most $`1`. -/
 @[simp]
 theorem isSubgaussianVector_zero_proxy_iff [SecondCountableTopology E] {x : Ω → E} :
     IsSubgaussianVector x 0 μ ↔ x =ᵐ[μ] 0 ∧ μ Set.univ ≤ 1 := by
@@ -129,9 +133,11 @@ theorem isSubgaussianVector_zero_proxy_iff [SecondCountableTopology E] {x : Ω �
   · exact ((h u).mono (zero_mul _).le).ae_eq_zero_of_hasSubgaussianMGF_zero
   · exact fun u ↦ (isSubgaussianVector_zero_iff.2 hμ u).congr (hx.mono fun ω hω ↦ by simp [hω])
 
-/-- A complex random variable is a sub-Gaussian vector of the real inner product space `ℂ` with
-proxy `K` exactly when it is directionally `K`-sub-Gaussian: every projection `(star u * Z).re`
-has proxy `‖u‖₊ ^ 2 * K`, since the real inner product `⟪u, z⟫` is `(star u * z).re`. -/
+/-- A complex random variable is a sub-Gaussian vector of the real inner product space $`\mathbb{C}`
+with proxy {lean}`K` exactly when it is directionally {lean}`K`-sub-Gaussian: every projection
+$`\operatorname{re}(\operatorname{star}(u) \cdot Z)` has proxy $`\|u\|_{+}^2 \cdot K`, since the
+real inner product $`\langle u, z \rangle` is $`\operatorname{re}(\operatorname{star}(u) \cdot z)`.
+-/
 theorem isSubgaussianVector_iff_hasSubgaussianMGF_re_star_mul {Z : Ω → ℂ} {K : ℝ≥0} :
     IsSubgaussianVector Z K μ ↔
       ∀ u : ℂ, HasSubgaussianMGF (fun ω ↦ (star u * Z ω).re) (‖u‖₊ ^ 2 * K) μ := by
@@ -141,24 +147,25 @@ namespace IsSubgaussianVector
 
 variable {x : Ω → E} {c : ℝ≥0}
 
-/-- The linear form `⟪u, x⟫` of a sub-Gaussian vector with proxy `c` has proxy
-`c * ‖u‖₊ ^ 2`. -/
+/-- The linear form $`\langle u, x \rangle` of a sub-Gaussian vector with proxy {lean}`c` has proxy
+{lean}`c * ‖u‖₊ ^ 2`. -/
 theorem hasSubgaussianMGF_inner (h : IsSubgaussianVector x c μ) (u : E) :
     HasSubgaussianMGF (fun ω ↦ ⟪u, x ω⟫) (c * ‖u‖₊ ^ 2) μ :=
   h u
 
-/-- Monotonicity of `IsSubgaussianVector` in the variance proxy. -/
+/-- Monotonicity of {name}`IsSubgaussianVector` in the variance proxy. -/
 theorem mono (h : IsSubgaussianVector x c μ) {c' : ℝ≥0} (hc : c ≤ c') :
     IsSubgaussianVector x c' μ :=
   fun u ↦ (h u).mono (mul_le_mul_left hc _)
 
-/-- `IsSubgaussianVector` is invariant under almost-everywhere equality of the random vector. -/
+/-- {name}`IsSubgaussianVector` is invariant under almost-everywhere equality of the random vector.
+-/
 theorem congr (h : IsSubgaussianVector x c μ) {y : Ω → E} (hxy : x =ᵐ[μ] y) :
     IsSubgaussianVector y c μ :=
   fun u ↦ (h u).congr (hxy.mono fun ω hω ↦ by simp [hω])
 
-/-- Each coordinate of a sub-Gaussian vector of `EuclideanSpace ℝ ι` with proxy `c` has proxy
-`c`. -/
+/-- Each coordinate of a sub-Gaussian vector of {lean}`EuclideanSpace ℝ ι` with proxy {lean}`c` has
+proxy {lean}`c`. -/
 theorem hasSubgaussianMGF_eval {ι : Type*} [Fintype ι] {x : Ω → EuclideanSpace ℝ ι}
     (h : IsSubgaussianVector x c μ) (i : ι) : HasSubgaussianMGF (fun ω ↦ x ω i) c μ := by
   classical
@@ -179,8 +186,9 @@ theorem integral_eq_zero [IsZeroOrProbabilityMeasure μ] (h : IsSubgaussianVecto
   · exact integral_eq_zero_of_forall_integral_inner_eq_zero ℝ x hx fun u ↦ (h u).integral_eq_zero
   · exact integral_undef hx
 
-/-- Let `E` be complete. The image of a sub-Gaussian vector with proxy `c` under a continuous
-linear map `A : E →L[ℝ] F` is a sub-Gaussian vector with proxy `‖A‖₊ ^ 2 * c`. -/
+/-- Let {lean}`E` be complete. The image of a sub-Gaussian vector with proxy {lean}`c` under a
+continuous linear map {lean}`A : E →L[ℝ] F` is a sub-Gaussian vector with proxy
+{lean}`‖A‖₊ ^ 2 * c`. -/
 theorem continuousLinearMap_comp [CompleteSpace E] {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (h : IsSubgaussianVector x c μ) (A : E →L[ℝ] F) :
     IsSubgaussianVector (fun ω ↦ A (x ω)) (‖A‖₊ ^ 2 * c) μ := by

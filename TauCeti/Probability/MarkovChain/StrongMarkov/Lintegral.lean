@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.MarkovChain.StrongMarkov.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong Markov property for nonnegative functionals of the future path
 
-Let `τ` be a stopping time of the natural filtration on path space, `A` an event of the σ-algebra
-of `τ`, and `g ≥ 0` a measurable function of paths. Write `θ_τ` for the path seen from time `τ`
-and `X τ` for the state at time `τ`. The strong Markov property gives
-`∫_{A ∩ {τ < ∞}} g ∘ θ_τ dℙ_ν = ∫_{A ∩ {τ < ∞}} E_{X τ} g dℙ_ν`: the mean of a functional of the
-future path is the mean of its value for the chain started at `X τ`.
+Let $`\tau` be a stopping time of the natural filtration on path space, $`A` an event of the
+σ-algebra of $`\tau`, and $`g \ge 0` a measurable function of paths. Write $`\theta_{\tau}` for the
+path seen from time $`\tau` and $`X \tau` for the state at time $`\tau`. The strong Markov property
+gives
+$`\int_{A \cap \{\tau < \infty\}} g \circ \theta_{\tau} \, d\mathbb{P}_{\nu} = \int_{A \cap \{\tau < \infty\}} E_{X \tau} g \, d\mathbb{P}_{\nu}`:
+the mean of a functional of the future path is the mean of its value for the chain started at
+$`X \tau`.
 
 ## Main statements
 
-* `MeasureTheory.Measure.setLIntegral_stoppedValue_shift_iterate_markovChainLaw`: the identity
-  above, for every initial measure `ν`.
+* {forward}`MeasureTheory.Measure.setLIntegral_stoppedValue_shift_iterate_markovChainLaw`: the
+  identity above, for every initial measure $`\nu`.
 -/
 
 public section
@@ -51,10 +56,11 @@ private theorem setLIntegral_stoppedValue_shift_iterate_markovChainLaw_of_isFini
     lintegral_map hg.lintegral_kernel hX]
   simp only [Kernel.markovChainKernel_apply]
 
-/-- **The strong Markov property, for nonnegative functionals.** For a stopping time `τ` of the
-natural filtration, an event `A` of the σ-algebra of `τ` and a measurable `g ≥ 0` on paths, the
-integral of `g` of the future path `θ_τ X` over `A ∩ {τ < ∞}` is the integral over the same event
-of the mean of `g` for the chain started at `X τ`. This holds for every initial measure. -/
+/-- *The strong Markov property, for nonnegative functionals.* For a stopping time {lean}`τ` of the
+natural filtration, an event {lean}`A` of the σ-algebra of {lean}`τ` and a measurable $`g \ge 0` on
+paths, the integral of {lean}`g` of the future path $`\theta_{\tau} X` over
+$`A \cap \{\tau < \infty\}` is the integral over the same event of the mean of {lean}`g` for the
+chain started at $`X \tau`. This holds for every initial measure. -/
 theorem setLIntegral_stoppedValue_shift_iterate_markovChainLaw
     (hτ : IsStoppingTime (Filtration.piLE (X := fun _ : ℕ => α)) τ)
     {A : Set (ℕ → α)} (hA : MeasurableSet[hτ.measurableSpace] A) {g : (ℕ → α) → ℝ≥0∞}

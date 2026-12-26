@@ -12,38 +12,41 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost sure upper bounds from moments of growing order
 
-Let `Z n` be integrable and almost everywhere nonnegative with `c ^ k n ≤ Z n` almost everywhere on
-`{c ≤ Y n}` for all large `n`, where the order `k n` may depend on `n`; this holds for every
-`c ≥ 0` when `|Y n| ^ k n ≤ Z n`. At a threshold `c > 0`, Markov's inequality for `Z n` at the
-level `c ^ k n` turns summability of the normalized moments `(∫ Z n) / c ^ k n` into a summable
-eventual majorant for the exceedance measures `μ {Y n ≥ c}`. The summability holds when
-`∫ Z n ≤ C (n + 1) ^ d t ^ k n` at a rate `0 < t < c`, provided the orders satisfy
-`k n ≥ B log (n + 1)` with `d + 1 < B log (c / t)`; orders growing faster than `log n` satisfy
-this for every `B`.
+Let $`Z(n)` be integrable and almost everywhere nonnegative with $`c^k n \le Z n` almost everywhere
+on $`\{c \le Y(n)\}` for all large $`n`, where the order $`k(n)` may depend on $`n`; this holds for
+every $`c \ge 0` when $`|Y n|^k n \le Z n`. At a threshold $`c > 0`, Markov's inequality for $`Z(n)`
+at the level $`c^k n` turns summability of the normalized moments
+$`\left(\int Z(n)\right) / c^{k(n)}` into a summable eventual majorant for the exceedance measures
+$`\mu\{Y(n) \ge c\}`. The summability holds when $`\int Z(n) \le C (n + 1)^d t^{k(n)}` at a rate
+$`0 < t < c`, provided the orders satisfy $`k n \ge B \log (n + 1)` with $`d + 1 < B \log(c / t)`;
+orders growing faster than $`\log n` satisfy this for every $`B`.
 
-If for every `c > L ≥ 0` there are such orders and functions, which may depend on `c`, the first
-Borel–Cantelli lemma shows that almost surely `Y n` is eventually below every `c > L`, that is,
-`limsup Y n ≤ L`. This is how the trace method bounds largest eigenvalues of random matrices
-almost surely: `Y n` is the norm or the largest eigenvalue, and `Z n` is the trace of the
-`k n`-th power. The level form of the comparison covers zero orders on empty matrices, where
-`|Y n| ^ 0 = 1` exceeds the trace `0`.
+If for every $`c > L \ge 0` there are such orders and functions, which may depend on $`c`, the first
+Borel–Cantelli lemma shows that almost surely $`Y(n)` is eventually below every $`c > L`, that is,
+$`\limsup Y n \le L`. This is how the trace method bounds largest eigenvalues of random matrices
+almost surely: $`Y(n)` is the norm or the largest eigenvalue, and $`Z(n)` is the trace of the
+$`k(n)`-th power. The level form of the comparison covers zero orders on empty matrices, where
+$`|Y n|^0 = 1` exceeds the trace $`0`.
 
 ## Main statements
 
-* `TauCeti.exists_tsum_lt_top_and_eventually_measure_ge_le_of_summable_integral_div_pow`: the
-  summable exceedance majorant at one threshold from summable normalized moments.
-* `TauCeti.exists_tsum_lt_top_and_eventually_measure_ge_le_of_integral_le_mul_rpow_mul_pow`: the
-  same from a moment bound with a polynomial prefactor and logarithmic orders.
-* `TauCeti.ae_forall_eventually_lt_of_summable_integral_div_pow`: the almost sure bound
-  `limsup Y n ≤ L` with orders and functions chosen per threshold.
+* {forward}`TauCeti.exists_tsum_lt_top_and_eventually_measure_ge_le_of_summable_integral_div_pow`:
+  the summable exceedance majorant at one threshold from summable normalized moments.
+* {forward}`TauCeti.exists_tsum_lt_top_and_eventually_measure_ge_le_of_integral_le_mul_rpow_mul_pow`:
+  the same from a moment bound with a polynomial prefactor and logarithmic orders.
+* {forward}`TauCeti.ae_forall_eventually_lt_of_summable_integral_div_pow`: the almost sure bound
+  $`\limsup Y n \le L` with orders and functions chosen per threshold.
 
 ## References
 
-* Z. Bai and J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer (2010), Chapter 5.
 -/
 
@@ -57,10 +60,11 @@ namespace TauCeti
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   {Y Z : ℕ → Ω → ℝ} {k : ℕ → ℕ} {c L : ℝ}
 
-/-- **Summable exceedance majorant from summable moments of growing order.** Let `0 < c`, and for
-all large `n` let `Z n` be integrable and almost everywhere nonnegative with `c ^ k n ≤ Z n` almost
-everywhere on `{c ≤ Y n}`. If the normalized moments `(∫ Z n) / c ^ k n` are summable, then the
-measures of the sets `{ω | c ≤ Y n ω}` are eventually bounded by a series with finite sum. -/
+/-- *Summable exceedance majorant from summable moments of growing order.* Let $`0 < c`, and for all
+large $`n` let $`Z(n)` be integrable and almost everywhere nonnegative with $`c^k n \le Z n` almost
+everywhere on $`\{c \le Y(n)\}`. If the normalized moments $`\left(\int Z(n)\right) / c^{k(n)}` are
+summable, then the measures of the sets $`\{\omega \mid c \le Y(n, \omega)\}` are eventually bounded
+by a series with finite sum. -/
 theorem exists_tsum_lt_top_and_eventually_measure_ge_le_of_summable_integral_div_pow
     (hc : 0 < c) (hYZ : ∀ᶠ n in atTop, ∀ᵐ ω ∂μ, c ≤ Y n ω → c ^ k n ≤ Z n ω)
     (hZ₀ : ∀ᶠ n in atTop, 0 ≤ᵐ[μ] Z n) (hZ : ∀ᶠ n in atTop, Integrable (Z n) μ)
@@ -77,11 +81,12 @@ theorem exists_tsum_lt_top_and_eventually_measure_ge_le_of_summable_integral_div
     (hZ₀n.mono fun _ h ↦ div_nonneg h (pow_nonneg hc.le _))
     fun _ hω ↦ (one_le_div (pow_pos hc _)).2 hω
 
-/-- **Summable exceedance majorant from moments of logarithmic order.** Let `0 < t < c`, and for
-all large `n` let `Z n` be integrable and almost everywhere nonnegative with `c ^ k n ≤ Z n` almost
-everywhere on `{c ≤ Y n}`. Suppose that eventually `k n ≥ B * log (n + 1)` and
-`∫ Z n ≤ C * (n + 1) ^ d * t ^ k n`, where `d + 1 < B * log (c / t)`. Then the measures of the
-sets `{ω | c ≤ Y n ω}` are eventually bounded by a series with finite sum. -/
+/-- *Summable exceedance majorant from moments of logarithmic order.* Let $`0 < t < c`, and for all
+large $`n` let $`Z(n)` be integrable and almost everywhere nonnegative with $`c^k n \le Z n` almost
+everywhere on $`\{c \le Y(n)\}`. Suppose that eventually $`k(n) \ge B \cdot \log(n + 1)` and
+$`\int Z(n) \le C \cdot (n + 1)^d \cdot t^{k(n)}`, where $`d + 1 < B \cdot \log (c / t)`. Then the
+measures of the sets $`\{\omega \mid c \le Y(n, \omega)\}` are eventually bounded by a series with
+finite sum. -/
 theorem exists_tsum_lt_top_and_eventually_measure_ge_le_of_integral_le_mul_rpow_mul_pow
     {t B C d : ℝ} (ht : 0 < t) (htc : t < c) (hB : d + 1 < B * Real.log (c / t))
     (hk : ∀ᶠ n : ℕ in atTop, B * Real.log (n + 1) ≤ k n)
@@ -117,11 +122,12 @@ theorem exists_tsum_lt_top_and_eventually_measure_ge_le_of_integral_le_mul_rpow_
           (le_add_of_nonneg_left (Nat.cast_nonneg _)) (div_pos ht hc) ((div_le_one hc).2 htc.le)
           hkn le_rfl) (abs_nonneg C)
 
-/-- **Almost sure upper bounds from summable moments of growing order.** Let `0 ≤ L`. Suppose
-that for every `c > L` there are orders `k n` and functions `Z n`, which may depend on `c`, such
-that for all large `n` the function `Z n` is integrable and almost everywhere nonnegative with
-`c ^ k n ≤ Z n` almost everywhere on `{c ≤ Y n}`, and the normalized moments `(∫ Z n) / c ^ k n`
-are summable. Then almost surely `Y n` is eventually below every `c > L`. -/
+/-- *Almost sure upper bounds from summable moments of growing order.* Let $`0 \le L`. Suppose that
+for every $`c > L` there are orders $`k(n)` and functions $`Z(n)`, which may depend on $`c`, such
+that for all large $`n` the function $`Z(n)` is integrable and almost everywhere nonnegative with
+$`c^k n \le Z n` almost everywhere on $`\{c \le Y(n)\}`, and the normalized moments
+$`\left(\int Z(n)\right) / c^{k(n)}` are summable. Then almost surely $`Y(n)` is eventually below
+every $`c > L`. -/
 theorem ae_forall_eventually_lt_of_summable_integral_div_pow (hL : 0 ≤ L)
     (h : ∀ c > L, ∃ (k : ℕ → ℕ) (Z : ℕ → Ω → ℝ),
       (∀ᶠ n in atTop, ∀ᵐ ω ∂μ, c ≤ Y n ω → c ^ k n ≤ Z n ω) ∧ (∀ᶠ n in atTop, 0 ≤ᵐ[μ] Z n) ∧
