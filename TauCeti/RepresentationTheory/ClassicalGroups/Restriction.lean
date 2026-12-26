@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation restricted to the special linear group
 
-This file restricts the standard representation of `GL n k` along the canonical inclusion of
-`SL n k`. It records the action and character formulas in the special-linear presentation.
+This file restricts the standard representation of $`\operatorname{GL}(n, k)` along the canonical
+inclusion of $`\operatorname{SL}(n, k)`. It records the action and character formulas in the
+special-linear presentation.
 
 ## Main definitions
 
-* `TauCeti.stdSLRep` is the standard representation of `SL n k`.
-* `TauCeti.stdSLFDRep` is its finite-dimensional bundled form.
-* `TauCeti.stdSLDualRep` is its contragredient.
+* {forward}`TauCeti.stdSLRep` is the standard representation of $`\operatorname{SL}(n, k)`.
+* {forward}`TauCeti.stdSLFDRep` is its finite-dimensional bundled form.
+* {forward}`TauCeti.stdSLDualRep` is its contragredient.
 -/
 
 public section
@@ -35,7 +39,8 @@ section CommRing
 
 variable [CommRing k]
 
-/-- The standard representation of `SL n k`, restricting `stdRep` along its inclusion. -/
+/-- The standard representation of $`\operatorname{SL}(n, k)`, restricting {name}`stdRep` along its
+inclusion. -/
 def stdSLRep : Representation k (Matrix.SpecialLinearGroup (Fin n) k) (Fin n → k) :=
   (stdRep k n).comp Matrix.SpecialLinearGroup.toGL
 
@@ -51,18 +56,19 @@ theorem stdSLRep_apply_apply (g : Matrix.SpecialLinearGroup (Fin n) k) (v : Fin 
     stdSLRep k n g v = (g : Matrix (Fin n) (Fin n) k) *ᵥ v := by
   rw [stdSLRep_apply, Matrix.mulVecLin_apply]
 
-/-- The standard representation of `SL n k` is faithful. -/
+/-- The standard representation of $`\operatorname{SL}(n, k)` is faithful. -/
 theorem stdSLRep_injective : Function.Injective (stdSLRep k n) := by
   intro g h gh
   apply Matrix.SpecialLinearGroup.toGL_injective
   apply stdRep_injective k n
   simpa only [stdSLRep, MonoidHom.comp_apply] using gh
 
-/-- The standard representation of `SL n k`, bundled as an object of `FDRep`. -/
+/-- The standard representation of $`\operatorname{SL}(n, k)`, bundled as an object of
+{name}`FDRep`. -/
 noncomputable abbrev stdSLFDRep : FDRep k (Matrix.SpecialLinearGroup (Fin n) k) :=
   FDRep.of (stdSLRep k n)
 
-/-- The dual, or contragredient, of the standard representation of `SL n k`. -/
+/-- The dual, or contragredient, of the standard representation of $`\operatorname{SL}(n, k)`. -/
 noncomputable def stdSLDualRep :
     Representation k (Matrix.SpecialLinearGroup (Fin n) k) (Module.Dual k (Fin n → k)) :=
   (stdSLRep k n).dual
@@ -76,7 +82,8 @@ theorem stdSLDualRep_apply (g : Matrix.SpecialLinearGroup (Fin n) k) :
           ((g⁻¹ : Matrix.SpecialLinearGroup (Fin n) k) : Matrix (Fin n) (Fin n) k)) := by
   rw [stdSLDualRep, Representation.dual_apply, stdSLRep_apply]
 
-/-- The dual standard representation of `SL n k`, bundled as an object of `FDRep`. -/
+/-- The dual standard representation of $`\operatorname{SL}(n, k)`, bundled as an object of
+{name}`FDRep`. -/
 noncomputable abbrev stdSLDualFDRep : FDRep k (Matrix.SpecialLinearGroup (Fin n) k) :=
   FDRep.of (stdSLDualRep k n)
 
@@ -86,7 +93,8 @@ section Field
 
 variable [Field k]
 
-/-- The character of the standard representation of `SL n k` is the matrix trace. -/
+/-- The character of the standard representation of $`\operatorname{SL}(n, k)` is the matrix trace.
+-/
 @[simp]
 theorem char_stdSLRep (g : Matrix.SpecialLinearGroup (Fin n) k) :
     (stdSLRep k n).character g = Matrix.trace (g : Matrix (Fin n) (Fin n) k) := by
@@ -94,20 +102,23 @@ theorem char_stdSLRep (g : Matrix.SpecialLinearGroup (Fin n) k) :
     Matrix.SpecialLinearGroup.coe_GL_coe_matrix] using
     char_stdRep k n (Matrix.SpecialLinearGroup.toGL g)
 
-/-- The character of the bundled standard representation of `SL n k` is the matrix trace. -/
+/-- The character of the bundled standard representation of $`\operatorname{SL}(n, k)` is the matrix
+trace. -/
 @[simp]
 theorem char_stdSLFDRep (g : Matrix.SpecialLinearGroup (Fin n) k) :
     (stdSLFDRep k n).character g = Matrix.trace (g : Matrix (Fin n) (Fin n) k) := by
   simpa only [FDRep.character, FDRep.of_ρ', Representation.character] using char_stdSLRep k n g
 
-/-- The character of the dual standard representation of `SL n k` is the inverse matrix trace. -/
+/-- The character of the dual standard representation of $`\operatorname{SL}(n, k)` is the inverse
+matrix trace. -/
 @[simp]
 theorem char_stdSLDualRep (g : Matrix.SpecialLinearGroup (Fin n) k) :
     (stdSLDualRep k n).character g =
       Matrix.trace ((g⁻¹ : Matrix.SpecialLinearGroup (Fin n) k) : Matrix (Fin n) (Fin n) k) := by
   rw [stdSLDualRep, Representation.char_dual, char_stdSLRep]
 
-/-- The bundled dual standard character of `SL n k` is the inverse matrix trace. -/
+/-- The bundled dual standard character of $`\operatorname{SL}(n, k)` is the inverse matrix trace.
+-/
 @[simp]
 theorem char_stdSLDualFDRep (g : Matrix.SpecialLinearGroup (Fin n) k) :
     (stdSLDualFDRep k n).character g =

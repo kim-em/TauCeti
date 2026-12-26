@@ -9,9 +9,12 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SpecialLinear
 public import TauCeti.RepresentationTheory.Character.Twist
 public import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction from `GL` to `SL`, and extension back
+# Restriction from $`\operatorname{GL}` to $`\operatorname{SL}`, and extension back
 
 Every finite-dimensional irreducible representation of the general linear group over
 an algebraically closed field stays irreducible on the special linear group. Scalar
@@ -19,58 +22,63 @@ matrices act by scalars by Schur's lemma, and every invertible matrix is a scala
 multiple of a determinant-one matrix. Thus restriction introduces no new invariant
 subspaces. No rationality or characteristic assumption is needed for this result.
 
-Restriction does lose the determinant: twisting by a power of `det` does not change the
-restriction to `SL` (`Representation.charTwist_det_zpow_comp_toGL`). For representations on which
-the scalar matrices act through characters `z ↦ z ^ a` and `z ↦ z ^ b`, this is the only
-information lost. A linear map intertwining the two restrictions intertwines the `GL` actions
-once the first is twisted by `det ^ t`, where `b = a + |ι| t`, because every invertible matrix is a
-determinant-one matrix times a scalar matrix. Such a `t` exists as soon as the intertwiner is
-nonzero: a primitive `|ι|`-th root of unity `ζ` gives the scalar matrix `ζ` of determinant one, on
-which the intertwiner forces `ζ ^ a = ζ ^ b`. So the restrictions are equivalent exactly when one
-representation is a determinant twist of the other
-(`Representation.nonempty_equiv_comp_toGL_iff`). The root of unity is what fails when the
-characteristic divides `|ι|`, and that hypothesis cannot be dropped: over an algebraically closed
-field of characteristic `2`, the determinant of `GL₂` followed by the inverse of the Frobenius is a
-character that is trivial on `SL₂` but on which the scalar `z` acts by `z ^ 1`.
+Restriction does lose the determinant: twisting by a power of $`\det` does not change the
+restriction to $`\operatorname{SL}` ({forward}`Representation.charTwist_det_zpow_comp_toGL`). For
+representations on which the scalar matrices act through characters $`z \mapsto z^a` and
+$`z \mapsto z^b`, this is the only information lost. A linear map intertwining the two restrictions
+intertwines the $`\operatorname{GL}` actions once the first is twisted by $`\det^t`, where
+$`b = a + |\iota| t`, because every invertible matrix is a determinant-one matrix times a scalar
+matrix. Such a $`t` exists as soon as the intertwiner is nonzero: a primitive $`|\iota|`-th root of
+unity $`\zeta` gives the scalar matrix $`\zeta` of determinant one, on which the intertwiner forces
+$`\zeta^a = \zeta^b`. So the restrictions are equivalent exactly when one representation is a
+determinant twist of the other ({forward}`Representation.nonempty_equiv_comp_toGL_iff`). The root of
+unity is what fails when the characteristic divides $`|\iota|`, and that hypothesis cannot be
+dropped: over an algebraically closed field of characteristic $`2`, the determinant of
+$`\operatorname{GL}_2` followed by the inverse of the Frobenius is a character that is trivial on
+$`\operatorname{SL}_2` but on which the scalar $`z` acts by $`z^1`.
 
-Conversely, a representation `ρ` of `SL` extends to `GL` as soon as the determinant-one scalar
-matrices act on it by a power character `z ↦ z ^ a`: the operator `z ^ a • ρ s` on
-`toGL s * scalar z` does not depend on the factorization, because two factorizations differ by a
-determinant-one scalar matrix (`Representation.extendToGL`). Every finite-dimensional irreducible
-`ρ` has such a character when the characteristic does not divide `|ι|`, by Schur's lemma applied to
-the scalar matrix of a primitive `|ι|`-th root of unity
-(`Representation.IsIrreducible.exists_forall_apply_eq_zpow_smul`).
+Conversely, a representation $`\rho` of $`\operatorname{SL}` extends to $`\operatorname{GL}` as soon
+as the determinant-one scalar matrices act on it by a power character $`z \mapsto z^a`: the operator
+$`z^a \cdot \rho s` on $`\operatorname{toGL}(s) \cdot \operatorname{scalar}(z)` does not depend on
+the factorization, because two factorizations differ by a determinant-one scalar matrix
+({forward}`Representation.extendToGL`). Every finite-dimensional irreducible $`\rho` has such a
+character when the characteristic does not divide $`|\iota|`, by Schur's lemma applied to the scalar
+matrix of a primitive $`|\iota|`-th root of unity
+({forward}`Representation.IsIrreducible.exists_forall_apply_eq_zpow_smul`).
 
 ## Main definitions
 
-* `Representation.extendToGL`: the extension to `GL` of a representation of `SL` on which the
-  determinant-one scalar matrices act by `z ↦ z ^ a`, with every scalar matrix acting by `z ^ a`.
+* {forward}`Representation.extendToGL`: the extension to $`\operatorname{GL}` of a representation of
+  $`\operatorname{SL}` on which the determinant-one scalar matrices act by $`z \mapsto z^a`, with
+  every scalar matrix acting by $`z^a`.
 
 ## Main results
 
-* `Representation.isIrreducible_comp_toGL_iff`: a finite-dimensional representation of `GL` is
-  irreducible on `SL` exactly when it is irreducible.
-* `Representation.charTwist_det_zpow_comp_toGL`: a determinant twist has the same restriction to
-  `SL`.
-* `Representation.dvd_sub_of_isIntertwiningMap_comp_toGL` and
-  `Representation.isIntertwiningMap_charTwist_det_zpow_of_comp_toGL`: a nonzero intertwiner of
-  the restrictions forces the scalar exponents to agree modulo `|ι|`, and then intertwines the
-  matching determinant twist on all of `GL`.
-* `Representation.nonempty_equiv_comp_toGL_iff`: two representations of `GL` with scalar central
-  characters restrict to equivalent representations of `SL` exactly when one is equivalent to a
-  determinant twist of the other.
-* `Representation.extendToGL_comp_toGL` and `Representation.extendToGL_scalar`: the extension
-  restricts to the original representation, and scalar matrices act on it by `z ↦ z ^ a`.
-* `Representation.existsUnique_comp_toGL_eq_and_apply_scalar`: the extension with a prescribed
-  scalar character is unique.
-* `Representation.isIrreducible_extendToGL_iff`: the extension is irreducible exactly when the
-  original representation is.
-* `Representation.IsIrreducible.exists_forall_apply_eq_zpow_smul`: on an irreducible
-  representation of `SL`, the determinant-one scalar matrices act by a power character.
+* {forward}`Representation.isIrreducible_comp_toGL_iff`: a finite-dimensional representation of
+  $`\operatorname{GL}` is irreducible on $`\operatorname{SL}` exactly when it is irreducible.
+* {forward}`Representation.charTwist_det_zpow_comp_toGL`: a determinant twist has the same
+  restriction to $`\operatorname{SL}`.
+* {forward}`Representation.dvd_sub_of_isIntertwiningMap_comp_toGL` and
+  {forward}`Representation.isIntertwiningMap_charTwist_det_zpow_of_comp_toGL`: a nonzero intertwiner
+  of the restrictions forces the scalar exponents to agree modulo $`|\iota|`, and then intertwines
+  the matching determinant twist on all of $`\operatorname{GL}`.
+* {forward}`Representation.nonempty_equiv_comp_toGL_iff`: two representations of
+  $`\operatorname{GL}` with scalar central characters restrict to equivalent representations of
+  $`\operatorname{SL}` exactly when one is equivalent to a determinant twist of the other.
+* {forward}`Representation.extendToGL_comp_toGL` and {forward}`Representation.extendToGL_scalar`:
+  the extension restricts to the original representation, and scalar matrices act on it by
+  $`z \mapsto z^a`.
+* {forward}`Representation.existsUnique_comp_toGL_eq_and_apply_scalar`: the extension with a
+  prescribed scalar character is unique.
+* {forward}`Representation.isIrreducible_extendToGL_iff`: the extension is irreducible exactly when
+  the original representation is.
+* {forward}`Representation.IsIrreducible.exists_forall_apply_eq_zpow_smul`: on an irreducible
+  representation of $`\operatorname{SL}`, the determinant-one scalar matrices act by a power
+  character.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -80,8 +88,9 @@ namespace Representation
 variable {ι K V : Type*} [Fintype ι] [DecidableEq ι] [Field K] [IsAlgClosed K]
   [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- A finite-dimensional representation of `GL` over an algebraically closed field is
-irreducible on `SL` exactly when it is irreducible on `GL`, including in rank zero. -/
+/-- A finite-dimensional representation of $`\operatorname{GL}` over an algebraically closed field
+is irreducible on $`\operatorname{SL}` exactly when it is irreducible on $`\operatorname{GL}`,
+including in rank zero. -/
 @[simp]
 theorem isIrreducible_comp_toGL_iff (ρ : Representation K (Matrix.GeneralLinearGroup ι K) V) :
     Representation.IsIrreducible (ρ.comp Matrix.SpecialLinearGroup.toGL) ↔ ρ.IsIrreducible := by
@@ -114,8 +123,9 @@ open Matrix
 variable {ι K V : Type*} [Fintype ι] [DecidableEq ι] [CommRing K]
   [AddCommGroup V] [Module K V]
 
-/-- **A determinant twist is invisible on `SL`**: twisting a representation of `GL` by a power of
-the determinant does not change its restriction to the special linear group. -/
+/-- *A determinant twist is invisible on $`\operatorname{SL}`*: twisting a representation of
+$`\operatorname{GL}` by a power of the determinant does not change its restriction to the special
+linear group. -/
 @[simp]
 theorem charTwist_det_zpow_comp_toGL (ρ : Representation K (GL ι K) V) (t : ℤ) :
     (charTwist ((GeneralLinearGroup.det : GL ι K →* Kˣ) ^ t) ρ).comp SpecialLinearGroup.toGL =
@@ -133,11 +143,12 @@ variable {ι K V W : Type*} [Fintype ι] [DecidableEq ι] [Field K]
   [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
   {ρ : Representation K (GL ι K) V} {σ : Representation K (GL ι K) W}
 
-/-- **A nonzero intertwiner of the restrictions to `SL` matches the scalar exponents modulo the
-matrix size.** If scalar matrices act on `ρ` by `z ↦ z ^ a` and on `σ` by `z ↦ z ^ b`, and a nonzero
-linear map intertwines the restrictions of `ρ` and `σ` to `SL ι K`, then `|ι|` divides `b - a`: a
-primitive `|ι|`-th root of unity `ζ` is a scalar matrix of determinant one, and the intertwiner
-forces `ζ ^ a = ζ ^ b`. -/
+/-- *A nonzero intertwiner of the restrictions to $`\operatorname{SL}` matches the scalar exponents
+modulo the matrix size.* If scalar matrices act on {lean}`ρ` by $`z \mapsto z^a` and on {lean}`σ` by
+$`z \mapsto z^b`, and a nonzero linear map intertwines the restrictions of {lean}`ρ` and {lean}`σ`
+to $`\operatorname{SL} \iota K`, then $`|\iota|` divides $`b - a`: a primitive $`|\iota|`-th root of
+unity $`\zeta` is a scalar matrix of determinant one, and the intertwiner forces
+$`\zeta^a = \zeta^b`. -/
 theorem dvd_sub_of_isIntertwiningMap_comp_toGL [NeZero (Fintype.card ι)]
     [HasEnoughRootsOfUnity K (Fintype.card ι)] {a b : ℤ}
     (ha : ∀ (z : Kˣ) (v : V), ρ (GeneralLinearGroup.scalar ι z) v = ((z ^ a : Kˣ) : K) • v)
@@ -163,11 +174,12 @@ theorem dvd_sub_of_isIntertwiningMap_comp_toGL [NeZero (Fintype.card ι)]
   have hab : u ^ a = u ^ b := Units.ext (smul_left_injective K hv h)
   rw [← hu.zpow_eq_one_iff_dvd, zpow_sub, hab, mul_inv_cancel]
 
-/-- **An intertwiner of the restrictions to `SL` intertwines a determinant twist on all of `GL`.**
-If scalar matrices act on `ρ` by `z ↦ z ^ a` and on `σ` by `z ↦ z ^ (a + |ι| t)`, then a linear map
-intertwining the restrictions of `ρ` and `σ` to `SL ι K` intertwines the twist of `ρ` by `det ^ t`
-with `σ`, since over an algebraically closed field every invertible matrix is a determinant-one
-matrix times a scalar matrix. -/
+/-- *An intertwiner of the restrictions to $`\operatorname{SL}` intertwines a determinant twist on
+all of $`\operatorname{GL}`.* If scalar matrices act on {lean}`ρ` by $`z \mapsto z^a` and on
+{lean}`σ` by $`z \mapsto z^{a + |\iota| t}`, then a linear map intertwining the restrictions of
+{lean}`ρ` and {lean}`σ` to $`\operatorname{SL} \iota K` intertwines the twist of {lean}`ρ` by
+$`\det^t` with {lean}`σ`, since over an algebraically closed field every invertible matrix is a
+determinant-one matrix times a scalar matrix. -/
 theorem isIntertwiningMap_charTwist_det_zpow_of_comp_toGL [IsAlgClosed K] {a t : ℤ}
     (ha : ∀ (z : Kˣ) (v : V), ρ (GeneralLinearGroup.scalar ι z) v = ((z ^ a : Kˣ) : K) • v)
     (hb : ∀ (z : Kˣ) (w : W),
@@ -184,11 +196,13 @@ theorem isIntertwiningMap_charTwist_det_zpow_of_comp_toGL [IsAlgClosed K] {a t :
   rw [← Units.val_mul, ← zpow_natCast, ← zpow_mul, ← zpow_add, add_comm, one_zpow, Units.val_one,
     mul_one]
 
-/-- **Two representations of `GL` restrict to equivalent representations of `SL` exactly when one
-is a determinant twist of the other.** Let scalar matrices act on a nonzero `ρ` by `z ↦ z ^ a` and
-on `σ` by `z ↦ z ^ b`, over an algebraically closed field whose characteristic does not divide
-`|ι|`. Then the restrictions of `ρ` and `σ` to `SL ι K` are equivalent exactly when
-`b = a + |ι| t` for an integer `t` such that the twist of `ρ` by `det ^ t` is equivalent to `σ`. -/
+/-- *Two representations of $`\operatorname{GL}` restrict to equivalent representations of
+$`\operatorname{SL}` exactly when one is a determinant twist of the other.* Let scalar matrices act
+on a nonzero {lean}`ρ` by $`z \mapsto z^a` and on {lean}`σ` by $`z \mapsto z^b`, over an
+algebraically closed field whose characteristic does not divide $`|\iota|`. Then the restrictions of
+{lean}`ρ` and {lean}`σ` to $`\operatorname{SL} \iota K` are equivalent exactly when
+$`b = a + |\iota| t` for an integer $`t` such that the twist of {lean}`ρ` by $`\det^t` is equivalent
+to {lean}`σ`. -/
 theorem nonempty_equiv_comp_toGL_iff [IsAlgClosed K] [NeZero (Fintype.card ι : K)] [Nontrivial V]
     {a b : ℤ}
     (ha : ∀ (z : Kˣ) (v : V), ρ (GeneralLinearGroup.scalar ι z) v = ((z ^ a : Kˣ) : K) • v)
@@ -221,9 +235,9 @@ open Matrix
 variable {ι K V : Type*} [Fintype ι] [DecidableEq ι] [Field K]
   [AddCommMonoid V] [Module K V]
 
-/-- If the determinant-one scalar matrices act on `ρ` by `z ↦ z ^ a`, two factorizations of the
-same invertible matrix as a determinant-one matrix times a scalar matrix give the same operator
-`z ^ a • ρ s`. -/
+/-- If the determinant-one scalar matrices act on {lean}`ρ` by $`z \mapsto z^a`, two factorizations
+of the same invertible matrix as a determinant-one matrix times a scalar matrix give the same
+operator {lean}`z ^ a • ρ s`. -/
 private theorem zpow_smul_eq_of_toGL_mul_scalar_eq {ρ : Representation K (SpecialLinearGroup ι K) V}
     {a : ℤ} (ha : ∀ (s : SpecialLinearGroup ι K) (z : Kˣ),
       SpecialLinearGroup.toGL s = GeneralLinearGroup.scalar ι z →
@@ -246,9 +260,10 @@ variable [IsAlgClosed K] (ρ : Representation K (SpecialLinearGroup ι K) V) (a 
     SpecialLinearGroup.toGL s = GeneralLinearGroup.scalar ι z →
       ∀ v, ρ s v = ((z ^ a : Kˣ) : K) • v)
 
-/-- The operator `z ^ a • ρ s` attached to the chosen factorization `g = toGL s * scalar z`. This
-is an implementation detail of `Representation.extendToGL`, whose interface is
-`Representation.extendToGL_toGL_mul_scalar`. -/
+/-- The operator $`z^a \cdot \rho s` attached to the chosen factorization
+$`g = \operatorname{toGL}(s) \cdot \operatorname{scalar}(z)`. This is an implementation detail of
+{forward}`Representation.extendToGL`, whose interface is
+{forward}`Representation.extendToGL_toGL_mul_scalar`. -/
 private noncomputable def extendToGLFun (g : GL ι K) : Module.End K V :=
   ((g.exists_toGL_mul_scalar_eq.choose_spec.choose ^ a : Kˣ) : K) •
     ρ g.exists_toGL_mul_scalar_eq.choose
@@ -264,13 +279,15 @@ private theorem extendToGLFun_eq {g : GL ι K} {s : SpecialLinearGroup ι K} {z 
 
 variable (ρ a)
 
-/-- **The extension of a representation of `SL` to `GL`.** Over an algebraically closed field,
-every invertible matrix factors as `toGL s * scalar z` with `s` of determinant one
-(`Matrix.GeneralLinearGroup.exists_toGL_mul_scalar_eq`). If the determinant-one scalar matrices
-act on `ρ` by `z ↦ z ^ a`, then `toGL s * scalar z ↦ z ^ a • ρ s` does not depend on the
-factorization, and it is a representation of `GL ι K` restricting to `ρ`
-(`Representation.extendToGL_comp_toGL`) on which every scalar matrix `z` acts by `z ^ a`
-(`Representation.extendToGL_scalar`). -/
+/-- *The extension of a representation of $`\operatorname{SL}` to $`\operatorname{GL}`.* Over an
+algebraically closed field, every invertible matrix factors as
+$`\operatorname{toGL}(s) \cdot \operatorname{scalar}(z)` with $`s` of determinant one
+({name}`Matrix.GeneralLinearGroup.exists_toGL_mul_scalar_eq`). If the determinant-one scalar
+matrices act on {lean}`ρ` by $`z \mapsto z^a`, then
+$`\operatorname{toGL}(s) \cdot \operatorname{scalar}(z) \mapsto z^a \bullet \rho(s)` does not depend
+on the factorization, and it is a representation of {lean}`GL ι K` restricting to {lean}`ρ`
+({forward}`Representation.extendToGL_comp_toGL`) on which every scalar matrix $`z` acts by $`z^a`
+({forward}`Representation.extendToGL_scalar`). -/
 noncomputable def extendToGL : Representation K (GL ι K) V where
   toFun := extendToGLFun ρ a
   map_one' := by
@@ -286,13 +303,14 @@ noncomputable def extendToGL : Representation K (GL ι K) V where
         simp only [mul_assoc]),
       map_mul, mul_zpow, Units.val_mul, smul_mul_smul_comm, mul_smul]
 
-/-- On a factorization `toGL s * scalar z`, the extension acts by `z ^ a • ρ s`. -/
+/-- On a factorization $`\operatorname{toGL}(s) \cdot \operatorname{scalar}(z)`, the extension acts
+by {lean}`z ^ a • ρ s`. -/
 theorem extendToGL_toGL_mul_scalar (s : SpecialLinearGroup ι K) (z : Kˣ) :
     extendToGL ρ a ha (SpecialLinearGroup.toGL s * GeneralLinearGroup.scalar ι z) =
       ((z ^ a : Kˣ) : K) • ρ s :=
   extendToGLFun_eq ha rfl
 
-/-- **The extension restricts to the original representation** on `SL ι K`. -/
+/-- *The extension restricts to the original representation* on $`\operatorname{SL} \iota K`. -/
 @[simp]
 theorem extendToGL_comp_toGL : (extendToGL ρ a ha).comp SpecialLinearGroup.toGL = ρ := by
   ext s v
@@ -306,7 +324,7 @@ theorem extendToGL_toGL (s : SpecialLinearGroup ι K) :
     extendToGL ρ a ha (SpecialLinearGroup.toGL s) = ρ s :=
   congrArg (· s) (extendToGL_comp_toGL ρ a ha)
 
-/-- **A scalar matrix `z` acts on the extension by `z ^ a`.** -/
+/-- *A scalar matrix {lean}`z` acts on the extension by $`z^a`.* -/
 @[simp]
 theorem extendToGL_scalar (z : Kˣ) (v : V) :
     extendToGL ρ a ha (GeneralLinearGroup.scalar ι z) v = ((z ^ a : Kˣ) : K) • v := by
@@ -315,10 +333,11 @@ theorem extendToGL_scalar (z : Kˣ) (v : V) :
   simp [h]
 
 include ha in
-/-- **Extending a representation of `SL` to `GL` with a prescribed scalar character is unique.**
-Over an algebraically closed field, a representation of `SL` on which the determinant-one scalar
-matrices act by `z ↦ z ^ a` extends uniquely to a representation of `GL` on which every scalar
-matrix acts by `z ↦ z ^ a`. The extension is `Representation.extendToGL`. -/
+/-- *Extending a representation of $`\operatorname{SL}` to $`\operatorname{GL}` with a prescribed
+scalar character is unique.* Over an algebraically closed field, a representation of
+$`\operatorname{SL}` on which the determinant-one scalar matrices act by $`z \mapsto z^a` extends
+uniquely to a representation of $`\operatorname{GL}` on which every scalar matrix acts by
+$`z \mapsto z^a`. The extension is {name}`Representation.extendToGL`. -/
 theorem existsUnique_comp_toGL_eq_and_apply_scalar :
     ∃! σ : Representation K (GL ι K) V, σ.comp SpecialLinearGroup.toGL = ρ ∧
       ∀ (z : Kˣ) (v : V), σ (GeneralLinearGroup.scalar ι z) v = ((z ^ a : Kˣ) : K) • v := by
@@ -337,8 +356,9 @@ open Matrix
 variable {ι K V : Type*} [Fintype ι] [DecidableEq ι] [Field K] [IsAlgClosed K]
   [AddCommGroup V] [Module K V]
 
-/-- The extension is irreducible exactly when the original representation of `SL ι K` is: both
-have the same invariant subspaces, since every scalar matrix acts on the extension by a scalar. -/
+/-- The extension is irreducible exactly when the original representation of
+$`\operatorname{SL} \iota K` is: both have the same invariant subspaces, since every scalar matrix
+acts on the extension by a scalar. -/
 @[simp]
 theorem isIrreducible_extendToGL_iff (ρ : Representation K (SpecialLinearGroup ι K) V) (a : ℤ)
     (ha : ∀ (s : SpecialLinearGroup ι K) (z : Kˣ),
@@ -357,11 +377,12 @@ theorem isIrreducible_extendToGL_iff (ρ : Representation K (SpecialLinearGroup 
       map_rel_iff' := Iff.rfl }
   exact e.isSimpleOrder_iff
 
-/-- **The determinant-one scalar matrices act on an irreducible representation of `SL` by a power
-character.** Let `ρ` be a finite-dimensional irreducible representation of `SL ι K` over an
-algebraically closed field whose characteristic does not divide `|ι|`. The scalar matrices of
-determinant one are the `|ι|`-th roots of unity `z`, and they act by `z ↦ z ^ a` for some `a`. This
-is the hypothesis of `Representation.extendToGL`. -/
+/-- *The determinant-one scalar matrices act on an irreducible representation of
+$`\operatorname{SL}` by a power character.* Let {lean}`ρ` be a finite-dimensional irreducible
+representation of $`\operatorname{SL} \iota K` over an algebraically closed field whose
+characteristic does not divide $`|\iota|`. The scalar matrices of determinant one are the
+$`|\iota|`-th roots of unity $`z`, and they act by $`z \mapsto z^a` for some $`a`. This is the
+hypothesis of {name}`Representation.extendToGL`. -/
 theorem IsIrreducible.exists_forall_apply_eq_zpow_smul [FiniteDimensional K V]
     [NeZero (Fintype.card ι : K)] (ρ : Representation K (SpecialLinearGroup ι K) V)
     [ρ.IsIrreducible] :

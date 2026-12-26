@@ -12,57 +12,64 @@ public import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.Algebra.MvPolynomial.Coeff
 import Mathlib.Algebra.MvPolynomial.Funext
 import TauCeti.RingTheory.MvPolynomial.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The invariant Hermitian form on forms of degree `d`
+# The invariant Hermitian form on forms of degree $`d`
 
-Over `𝕜 = ℝ` or `ℂ`, the forms of degree `d` in the variables `X i`, `i ∈ σ`, carry the Hermitian
-form `TauCeti.polynomialForm d` (the Bombieri–Weyl, or Kostlan, inner product) for which the
-monomials are orthogonal and `X ^ α` has squared norm `1 / multinomial α`:
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the forms of degree $`d` in the variables $`X(i)`,
+$`i \in \sigma`, carry the Hermitian form {forward}`TauCeti.polynomialForm` $`d` (the Bombieri–Weyl,
+or Kostlan, inner product) for which the monomials are orthogonal and $`X^{\alpha}` has squared norm
+$`1 / \operatorname{multinomial}(\alpha)`:
 
-`⟨p, q⟩_d = ∑_{|α| = d} conj (p_α) q_α / multinomial α`.
+$`\langle p, q\rangle_d = \sum_{|\alpha| = d} \overline{p_\alpha}\, q_\alpha / \operatorname{multinomial}(\alpha)`.
 
 It is conjugate-linear in the first variable. On all polynomials it only reads the coefficients
-of degree `d`, so it is positive definite on the forms of degree `d` and vanishes on the other
-homogeneous components. In two variables, with `x = X 0` and `y = X 1`, the binary monomials
-`e_i^d = x ^ (d - i) * y ^ i` (`TauCeti.polynomialMonomial`) are orthogonal with
-`⟨e_i^d, e_i^d⟩_d = 1 / choose d i`.
+of degree $`d`, so it is positive definite on the forms of degree $`d` and vanishes on the other
+homogeneous components. In two variables, with $`x = X(0)` and $`y = X(1)`, the binary monomials
+$`e_i^d = x^{d - i} \cdot y^i` ({name}`TauCeti.polynomialMonomial`) are orthogonal with
+$`\langle e_i^d, e_i^d\rangle_d = 1 / \operatorname{choose}(d, i)`.
 
-The weights are chosen so that `d`-th powers of linear forms are reproducing kernels: for the
-linear form `ℓ_v = ∑ i, v i • X i`,
+The weights are chosen so that $`d`-th powers of linear forms are reproducing kernels: for the
+linear form $`\ell_v = \sum_i v(i) \cdot X(i)`,
 
-`⟨ℓ_v ^ d, q⟩_d = q (conj v)`
+$`\langle \ell_v^d, q\rangle_d = q(\overline{v})`
 
-for every form `q` of degree `d`. Since these powers span the forms of degree `d`
-(`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`), and the substitution of
-standard vectors `TauCeti.polynomialAction g` sends `ℓ_v` to `ℓ_{g v}`, the form is
-**contravariant**: the adjoint of the substitution by any matrix `g` is the substitution by its
-conjugate transpose. In particular the form is invariant under the unitary group `U(σ)`, so for
-`σ = Fin 2` it is an invariant Hermitian form on the polynomial model of the representations of
-`U(2)` and `SU(2)`.
+for every form $`q` of degree $`d`. Since these powers span the forms of degree $`d`
+({name}`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`), and the substitution of
+standard vectors {name}`TauCeti.polynomialAction` $`g` sends $`\mathcal{l}_v` to
+$`\mathcal{l}_{g v}`, the form is *contravariant*: the adjoint of the substitution by any matrix
+$`g` is the substitution by its conjugate transpose. In particular the form is invariant under the
+unitary group $`U(\sigma)`, so for {forward_lean}`σ = Fin 2` it is an invariant Hermitian form on
+the polynomial model of the representations of $`U(2)` and $`\operatorname{SU}(2)`.
 
 ## Main definitions
 
-* `TauCeti.polynomialForm`: the invariant Hermitian form on forms of degree `d`.
+* {forward}`TauCeti.polynomialForm`: the invariant Hermitian form on forms of degree $`d`.
 
 ## Main results
 
-* `TauCeti.polynomialForm_monomial_monomial`, `TauCeti.polynomialForm_polynomialMonomial`: the
-  monomials are orthogonal, with the weights above.
-* `TauCeti.isSymm_polynomialForm`, `TauCeti.polynomialForm_self_pos`: the form is Hermitian and
-  positive definite on the forms of degree `d`.
-* `TauCeti.polynomialForm_sum_smul_X_pow`: the powers of linear forms are reproducing kernels.
-* `TauCeti.polynomialForm_polynomialAction_left`: contravariance.
-* `TauCeti.polynomialForm_polynomialAction_polynomialAction`: invariance under unitary matrices.
+* {forward}`TauCeti.polynomialForm_monomial_monomial`,
+  {forward}`TauCeti.polynomialForm_polynomialMonomial`: the monomials are orthogonal, with the
+  weights above.
+* {forward}`TauCeti.isSymm_polynomialForm`, {forward}`TauCeti.polynomialForm_self_pos`: the form is
+  Hermitian and positive definite on the forms of degree $`d`.
+* {forward}`TauCeti.polynomialForm_sum_smul_X_pow`: the powers of linear forms are reproducing
+  kernels.
+* {forward}`TauCeti.polynomialForm_polynomialAction_left`: contravariance.
+* {forward}`TauCeti.polynomialForm_polynomialAction_polynomialAction`: invariance under unitary
+  matrices.
 
 ## References
 
-* E. Kostlan, *On the distribution of roots of random polynomials*, in *From Topology to
+* E. Kostlan, _On the distribution of roots of random polynomials_, in *From Topology to
   Computation: Proceedings of the Smalefest*, Springer (1993), 419–431.
-* P. Bürgisser and F. Cucker, *Condition: The Geometry of Numerical Algorithms*, Grundlehren 349,
+* P. Bürgisser and F. Cucker, _Condition: The Geometry of Numerical Algorithms_, Grundlehren 349,
   Springer (2013), §16.1.
-* P. Etingof, *Lie Groups and Lie Algebras*, arXiv:2201.09397v5, §11.4, p. 63: the polynomial
-  model of the representations of `SL₂`.
+* P. Etingof, _Lie Groups and Lie Algebras_, arXiv:2201.09397v5, §11.4, p. 63: the polynomial
+  model of the representations of $`\operatorname{SL}_2`.
 -/
 
 public section
@@ -74,11 +81,12 @@ namespace TauCeti
 
 variable {σ 𝕜 : Type*} [Fintype σ] [DecidableEq σ] [RCLike 𝕜]
 
-/-- **The invariant Hermitian form on forms of degree `d`**:
-`⟨p, q⟩_d = ∑_{|α| = d} conj (p_α) q_α / multinomial α`, conjugate-linear in `p`. It only reads
-the coefficients of degree `d`. Its weights make the `d`-th powers of linear forms reproducing
-kernels (`TauCeti.polynomialForm_sum_smul_X_pow`), which makes it invariant under unitary changes
-of variables (`TauCeti.polynomialForm_polynomialAction_polynomialAction`). -/
+/-- *The invariant Hermitian form on forms of degree {lean}`d`*:
+$`\langle p, q\rangle_d = \sum_{|\alpha| = d} \overline{p_\alpha}\, q_\alpha / \operatorname{multinomial}(\alpha)`,
+conjugate-linear in $`p`. It only reads the coefficients of degree {lean}`d`. Its weights make the
+{lean}`d`-th powers of linear forms reproducing kernels
+({forward}`TauCeti.polynomialForm_sum_smul_X_pow`), which makes it invariant under unitary changes
+of variables ({forward}`TauCeti.polynomialForm_polynomialAction_polynomialAction`). -/
 noncomputable def polynomialForm (d : ℕ) : MvPolynomial σ 𝕜 →ₗ⋆[𝕜] MvPolynomial σ 𝕜 →ₗ[𝕜] 𝕜 :=
   LinearMap.mk₂'ₛₗ (starRingEnd 𝕜) (RingHom.id 𝕜)
     (fun p q ↦ ∑ α ∈ Finset.univ.finsuppAntidiag d, star (p.coeff α) * q.coeff α / α.multinomial)
@@ -87,14 +95,14 @@ noncomputable def polynomialForm (d : ℕ) : MvPolynomial σ 𝕜 →ₗ⋆[𝕜
     (fun p q q' ↦ by simp [Finset.sum_add_distrib, mul_add, add_div])
     (fun c p q ↦ by simp [Finset.mul_sum, mul_left_comm, mul_div_assoc])
 
-/-- The value of the invariant form, as a sum over the exponents of degree `d`. -/
+/-- The value of the invariant form, as a sum over the exponents of degree {lean}`d`. -/
 theorem polynomialForm_apply (d : ℕ) (p q : MvPolynomial σ 𝕜) :
     polynomialForm d p q =
       ∑ α ∈ Finset.univ.finsuppAntidiag d, star (p.coeff α) * q.coeff α / α.multinomial :=
   (rfl)
 
-/-- The monomials are orthogonal for the invariant form, and `X ^ α` has squared norm
-`1 / multinomial α` when `α` has degree `d`. -/
+/-- The monomials are orthogonal for the invariant form, and $`X^{\alpha}` has squared norm
+$`1 / \operatorname{multinomial}(\alpha)` when {lean}`α` has degree {lean}`d`. -/
 @[simp]
 theorem polynomialForm_monomial_monomial (d : ℕ) (α β : σ →₀ ℕ) (a b : 𝕜) :
     polynomialForm d (monomial α a) (monomial β b) =
@@ -110,7 +118,7 @@ theorem polynomialForm_monomial_monomial (d : ℕ) (α β : σ →₀ ℕ) (a b 
       simp [coeff_monomial, hαβ]
     · simp [coeff_monomial, Ne.symm hγ]
 
-/-- The invariant form only reads the homogeneous component of degree `d` of its first
+/-- The invariant form only reads the homogeneous component of degree {lean}`d` of its first
 argument. -/
 @[simp]
 theorem polynomialForm_homogeneousComponent_left (d : ℕ) (p q : MvPolynomial σ 𝕜) :
@@ -118,7 +126,7 @@ theorem polynomialForm_homogeneousComponent_left (d : ℕ) (p q : MvPolynomial �
   simp only [polynomialForm_apply, coeff_homogeneousComponent]
   exact Finset.sum_congr rfl fun α hα ↦ by simp_all [Finsupp.degree_eq_sum]
 
-/-- The invariant form only reads the homogeneous component of degree `d` of its second
+/-- The invariant form only reads the homogeneous component of degree {lean}`d` of its second
 argument. -/
 @[simp]
 theorem polynomialForm_homogeneousComponent_right (d : ℕ) (p q : MvPolynomial σ 𝕜) :
@@ -135,7 +143,7 @@ theorem polynomialForm_self_nonneg (d : ℕ) (p : MvPolynomial σ 𝕜) : 0 ≤ 
   rw [polynomialForm_apply]
   exact Finset.sum_nonneg fun α _ ↦ div_nonneg (star_mul_self_nonneg _) (Nat.cast_nonneg _)
 
-/-- The invariant form is positive definite on the forms of degree `d`. -/
+/-- The invariant form is positive definite on the forms of degree {lean}`d`. -/
 theorem polynomialForm_self_pos {d : ℕ} {p : MvPolynomial σ 𝕜} (hp : p.IsHomogeneous d)
     (h : p ≠ 0) : 0 < polynomialForm d p p := by
   obtain ⟨α, hα⟩ := exists_coeff_ne_zero h
@@ -149,8 +157,9 @@ theorem polynomialForm_self_pos {d : ℕ} {p : MvPolynomial σ 𝕜} (hp : p.IsH
     exact_mod_cast pow_pos (norm_pos_iff.mpr hα) 2
   · exact_mod_cast (Finsupp.multinomial_eq α ▸ Nat.multinomial_pos _ _)
 
-/-- **The reproducing property** for forms of degree `d`: pairing with the `d`-th power of the
-linear form `∑ i, v i • X i` evaluates at the conjugate point `star v`. -/
+/-- *The reproducing property* for forms of degree {lean}`d`: pairing with the {lean}`d`-th power of
+the linear form {lean}`(∑ i, v i • X i : MvPolynomial σ 𝕜)` evaluates at the conjugate point
+{lean}`star v`. -/
 theorem polynomialForm_sum_smul_X_pow_of_isHomogeneous (v : σ → 𝕜) {d : ℕ}
     {q : MvPolynomial σ 𝕜} (hq : q.IsHomogeneous d) :
     polynomialForm d ((∑ i, v i • X i : MvPolynomial σ 𝕜) ^ d) q = eval (star v) q := by
@@ -165,17 +174,17 @@ theorem polynomialForm_sum_smul_X_pow_of_isHomogeneous (v : σ → 𝕜) {d : �
     star_pow, Pi.star_apply, Algebra.algebraMap_self, RingHom.id_apply]
   field_simp
 
-/-- **The reproducing property**: pairing with the `d`-th power of the linear form
-`∑ i, v i • X i` evaluates the homogeneous component of degree `d` at the conjugate point
-`star v`. -/
+/-- *The reproducing property*: pairing with the {lean}`d`-th power of the linear form
+{lean}`(∑ i, v i • X i : MvPolynomial σ 𝕜)` evaluates the homogeneous component of degree {lean}`d`
+at the conjugate point {lean}`star v`. -/
 theorem polynomialForm_sum_smul_X_pow (v : σ → 𝕜) (d : ℕ) (q : MvPolynomial σ 𝕜) :
     polynomialForm d ((∑ i, v i • X i : MvPolynomial σ 𝕜) ^ d) q =
       eval (star v) (homogeneousComponent d q) := by
   rw [← polynomialForm_homogeneousComponent_right,
     polynomialForm_sum_smul_X_pow_of_isHomogeneous v (homogeneousComponent_isHomogeneous d q)]
 
-/-- **Contravariance of the invariant form.** The adjoint of the substitution of standard vectors
-by a matrix `g` is the substitution by its conjugate transpose `gᴴ`. -/
+/-- *Contravariance of the invariant form.* The adjoint of the substitution of standard vectors
+by a matrix {lean}`g` is the substitution by its conjugate transpose {lean}`gᴴ`. -/
 theorem polynomialForm_polynomialAction_left (g : Matrix σ σ 𝕜) (d : ℕ)
     (p q : MvPolynomial σ 𝕜) :
     polynomialForm d (polynomialAction g p) q = polynomialForm d p (polynomialAction gᴴ q) := by
@@ -200,7 +209,7 @@ theorem polynomialForm_polynomialAction_left (g : Matrix σ σ 𝕜) (d : ℕ)
   | add r s _ _ hr hs => simp [hr, hs]
   | smul c r _ hr => simp [hr]
 
-/-- **Unitary invariance of the invariant form.** Substitution of standard vectors by a unitary
+/-- *Unitary invariance of the invariant form.* Substitution of standard vectors by a unitary
 matrix preserves the invariant form. -/
 theorem polynomialForm_polynomialAction_polynomialAction {g : Matrix σ σ 𝕜}
     (hg : g ∈ unitaryGroup σ 𝕜) (d : ℕ) (p q : MvPolynomial σ 𝕜) :
@@ -210,8 +219,8 @@ theorem polynomialForm_polynomialAction_polynomialAction {g : Matrix σ σ 𝕜}
 
 /-! ### Binary forms -/
 
-/-- The binary monomials `e_i^d = x ^ (d - i) * y ^ i` are orthogonal for the invariant form,
-with `⟨e_i^d, e_i^d⟩_d = 1 / choose d i`. -/
+/-- The binary monomials $`e_i^d = x^{d - i} \cdot y^i` are orthogonal for the invariant form,
+with $`\langle e_i^d, e_i^d\rangle_d = 1 / \operatorname{choose}(d, i)`. -/
 @[simp]
 theorem polynomialForm_polynomialMonomial (d i j : ℕ) :
     polynomialForm d (polynomialMonomial 𝕜 d i) (polynomialMonomial 𝕜 d j) =

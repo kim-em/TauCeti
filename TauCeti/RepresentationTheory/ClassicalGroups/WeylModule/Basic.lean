@@ -13,91 +13,103 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic
 public import TauCeti.RepresentationTheory.Symmetric.Relabel
 public import TauCeti.RepresentationTheory.Tensor.PermRange
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl construction: a Young symmetrizer cuts out a `GL n k`-subrepresentation
+# The Weyl construction: a Young symmetrizer cuts out a $`\operatorname{GL}(n, k)`-subrepresentation
 
-Weyl's construction produces representations of `GL n k` from representations of the symmetric
-group: a Young symmetrizer `c_t ∈ ℚ[S_d]` acts on the tensor power `(kⁿ)^{⊗d}` by permuting
-tensor factors, and, because that action commutes with the diagonal action of `GL n k`, its
-image is a `GL n k`-subrepresentation.  This file builds that image, the **Weyl module** of `t`.
+Weyl's construction produces representations of $`\operatorname{GL}(n, k)` from representations of
+the symmetric group: a Young symmetrizer $`c_t \in \mathbb{Q}[S_d]` acts on the tensor power
+$`(k^n)^{\otimes d}` by permuting tensor factors, and, because that action commutes with the
+diagonal action of $`\operatorname{GL}(n, k)`, its image is a
+$`\operatorname{GL}(n, k)`-subrepresentation. This file builds that image, the *Weyl module* of
+$`t`.
 
 The two inputs are already available: the image of a group-algebra element on a tensor power, as
-a subrepresentation (`TauCeti.tensorPowerRange`, built from the commuting actions), and the
+a subrepresentation ({name}`TauCeti.tensorPowerRange`, built from the commuting actions), and the
 Young symmetrizer transported into the base ring
-(`TauCeti.YoungTableau.youngSymmetrizerOver`).  Specializing the first to the standard
-representation of `GL n k` and the second to a Young symmetrizer gives
-`TauCeti.YoungTableau.weylModule`.
+({name}`TauCeti.YoungTableau.youngSymmetrizerOver`).  Specializing the first to the standard
+representation of $`\operatorname{GL}(n, k)` and the second to a Young symmetrizer gives
+{forward}`TauCeti.YoungTableau.weylModule`.
 
-Two facts make the construction usable.  Relabeling the tableau moves the Weyl module by the
-corresponding factor permutation, which is itself `GL n k`-equivariant, so the Weyl modules of
-two tableaux of the same shape are isomorphic representations
-(`TauCeti.YoungTableau.weylRepEquiv`): up to isomorphism the Weyl module depends only on the
-shape.  That is what makes the shape-indexed form `TauCeti.weylModuleOfShape`, the Weyl module of
-the row-superstandard tableau of `μ`, a legitimate representative of them all.  And the Weyl
-module is nonzero exactly when the shape has at most `n` rows
-(`TauCeti.YoungTableau.weylModule_eq_bot_iff`).  Nonvanishing
-(`TauCeti.YoungTableau.weylModule_ne_bot`) is proved by evaluating a coordinate functional on
-`c_t · (e_{r(1)} ⊗ ⋯ ⊗ e_{r(d)})`, where `r` records the row of each label: the surviving terms
-are exactly the row group, each contributing `1`, so the value is the order of the row group,
-nonzero in characteristic zero.  Vanishing (`TauCeti.YoungTableau.weylModule_eq_bot`) is the
-transposition trick: if the first column is longer than `n` then, on each basis pure tensor, two
-of its labels carry the same basis index, so their transposition lies in the column group and
-fixes that pure tensor while negating `c_t`; the value is its own negative, hence zero because
-`2` is invertible.
+Two facts make the construction usable. Relabeling the tableau moves the Weyl module by the
+corresponding factor permutation, which is itself $`\operatorname{GL}(n, k)`-equivariant, so the
+Weyl modules of two tableaux of the same shape are isomorphic representations
+({forward}`TauCeti.YoungTableau.weylRepEquiv`): up to isomorphism the Weyl module depends only on
+the shape. That is what makes the shape-indexed form {forward}`TauCeti.weylModuleOfShape`, the Weyl
+module of the row-superstandard tableau of $`\mu`, a legitimate representative of them all. And the
+Weyl module is nonzero exactly when the shape has at most $`n` rows
+({forward}`TauCeti.YoungTableau.weylModule_eq_bot_iff`). Nonvanishing
+({forward}`TauCeti.YoungTableau.weylModule_ne_bot`) is proved by evaluating a coordinate functional
+on $`c_t \cdot (e_{r(1)} \otimes \cdots \otimes e_{r(d)})`, where $`r` records the row of each
+label: the surviving terms are exactly the row group, each contributing $`1`, so the value is the
+order of the row group, nonzero in characteristic zero. Vanishing
+({forward}`TauCeti.YoungTableau.weylModule_eq_bot`) is the transposition trick: if the first column
+is longer than $`n` then, on each basis pure tensor, two of its labels carry the same basis index,
+so their transposition lies in the column group and fixes that pure tensor while negating $`c_t`;
+the value is its own negative, hence zero because $`2` is invertible.
 
-The Young symmetrizer available here is the one built over `ℚ` in
-`TauCeti.YoungTableau.youngSymmetrizer`, so its coefficients reach the base ring along
-`algebraMap ℚ k`; the base ring is therefore a `ℚ`-algebra throughout.  That is a consequence of
-how `c_t` is currently defined, not of `c_t` itself, whose coefficients are integral: an integral
-Young symmetrizer would let the construction run over any commutative ring, and building one is a
-separate topic.  What the two halves of the criterion actually use of the hypothesis is much
-less.  Vanishing needs only that `2` is invertible, which a `ℚ`-algebra gives.  Nonvanishing needs
-characteristic zero, and a `ℚ`-algebra has characteristic zero as soon as it is nontrivial, so the
-nonvanishing statements carry a `Nontrivial` hypothesis instead.
+The Young symmetrizer available here is the one built over $`\mathbb{Q}` in
+{name}`TauCeti.YoungTableau.youngSymmetrizer`, so its coefficients reach the base ring along
+$`\operatorname{algebraMap}(\mathbb{Q}, k)`; the base ring is therefore a $`\mathbb{Q}`-algebra
+throughout. That is a consequence of how $`c_t` is currently defined, not of $`c_t` itself, whose
+coefficients are integral: an integral Young symmetrizer would let the construction run over any
+commutative ring, and building one is a separate topic. What the two halves of the criterion
+actually use of the hypothesis is much less. Vanishing needs only that $`2` is invertible, which a
+$`\mathbb{Q}`-algebra gives. Nonvanishing needs characteristic zero, and a $`\mathbb{Q}`-algebra has
+characteristic zero as soon as it is nontrivial, so the nonvanishing statements carry a
+{name}`Nontrivial` hypothesis instead.
 
-The construction is named `weylModule` because what is constructed is a module, not a functor:
-the Schur functor of `μ` is a functor in the underlying module, and only its value at `kⁿ` is built
-here.  Its value at `ℂⁿ`, bundled as an object of `FDRep`, is `TauCeti.schurFunctor`.  The two
-extreme cases `S^{(d)} V ≅ Symᵈ V` and `S^{(1ᵈ)} V ≅ ⋀ᵈ V` are proved in
-`TauCeti/RepresentationTheory/ClassicalGroups/ExtremeShape.lean`, against
-`TauCeti.YoungTableau.weylModule_toSubmodule` and `TauCeti.weylRepOfShape` and without unfolding
-anything built here.
+The construction is named {forward (full := TauCeti.YoungTableau.weylModule)}`weylModule` because
+what is constructed is a module, not a functor: the Schur functor of $`\mu` is a functor in the
+underlying module, and only its value at $`k^n` is built here. Its value at $`\mathbb{C}^n`, bundled
+as an object of {name}`FDRep`, is {forward}`TauCeti.schurFunctor`. The two extreme cases
+$`S^{(d)} V \cong \operatorname{Sym}^d V` and $`S^{(1^d)} V \cong \bigwedge^d V` are proved in
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.ExtremeShape`, against
+{forward}`TauCeti.YoungTableau.weylModule_toSubmodule` and {forward}`TauCeti.weylRepOfShape` and
+without unfolding anything built here.
 
 ## Main definitions
 
-* `TauCeti.YoungTableau.weylModule`: the Weyl module of a tableau, a subrepresentation of
-  `(kⁿ)^{⊗|μ|}`, with `weylRep` the action of `GL n k` on it.
-* `TauCeti.weylModuleOfShape`: the Weyl module of a shape, namely that of its row-superstandard
-  tableau, with `weylRepOfShape` the action of `GL n k` on it and `weylFDRepOfShape` its bundled
-  form in `FDRep`, over a Noetherian base ring.
-* `TauCeti.weylRepOfShapeProjection`: the surjective intertwining map from the tensor power onto
-  the Weyl module of a shape, given by its Young symmetrizer.
-* `TauCeti.schurFunctor`: the Schur functor `𝕊^μ(ℂⁿ)`, `weylFDRepOfShape` at `k = ℂ`.
+* {forward}`TauCeti.YoungTableau.weylModule`: the Weyl module of a tableau, a subrepresentation of
+  $`(k^n)^{\otimes|\mu|}`, with {forward (full := TauCeti.YoungTableau.weylRep)}`weylRep` the action
+  of $`\operatorname{GL}(n, k)` on it.
+* {forward}`TauCeti.weylModuleOfShape`: the Weyl module of a shape, namely that of its
+  row-superstandard tableau, with {forward (full := TauCeti.weylRepOfShape)}`weylRepOfShape` the
+  action of $`\operatorname{GL}(n, k)` on it and
+  {forward (full := TauCeti.weylFDRepOfShape)}`weylFDRepOfShape` its bundled form in {name}`FDRep`,
+  over a Noetherian base ring.
+* {forward}`TauCeti.weylRepOfShapeProjection`: the surjective intertwining map from the tensor power
+  onto the Weyl module of a shape, given by its Young symmetrizer.
+* {forward}`TauCeti.schurFunctor`: the Schur functor $`\mathbb{S}^{\mu}(\mathbb{C}^n)`,
+  {forward (full := TauCeti.weylFDRepOfShape)}`weylFDRepOfShape` at $`k = \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.YoungTableau.weylRepEquiv`: the Weyl modules of two tableaux of the same shape are
-  isomorphic representations of `GL n k`, and `TauCeti.YoungTableau.weylRepEquivOfShape`
-  identifies each of them with the shape-indexed one.
-* `TauCeti.YoungTableau.weylModule_ne_bot`: the Weyl module is nonzero when the shape has at
-  most `n` rows.
-* `TauCeti.YoungTableau.weylModule_eq_bot`: the Weyl module vanishes when the shape has more
-  than `n` rows.
-* `TauCeti.YoungTableau.weylModule_eq_bot_iff`: the two directions combined, the vanishing
-  criterion, with `TauCeti.weylModuleOfShape_eq_bot_iff` its shape-indexed form, and
-  `TauCeti.nontrivial_weylModuleOfShape_iff` the same criterion as nontriviality.
-* `TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_zero`:
+* {forward}`TauCeti.YoungTableau.weylRepEquiv`: the Weyl modules of two tableaux of the same shape
+  are isomorphic representations of $`\operatorname{GL}(n, k)`, and
+  {forward}`TauCeti.YoungTableau.weylRepEquivOfShape` identifies each of them with the shape-indexed
+  one.
+* {forward}`TauCeti.YoungTableau.weylModule_ne_bot`: the Weyl module is nonzero when the shape has
+  at most $`n` rows.
+* {forward}`TauCeti.YoungTableau.weylModule_eq_bot`: the Weyl module vanishes when the shape has
+  more than $`n` rows.
+* {forward}`TauCeti.YoungTableau.weylModule_eq_bot_iff`: the two directions combined, the vanishing
+  criterion, with {forward}`TauCeti.weylModuleOfShape_eq_bot_iff` its shape-indexed form, and
+  {forward}`TauCeti.nontrivial_weylModuleOfShape_iff` the same criterion as nontriviality.
+* {forward}`TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_zero`:
   the symmetrizer kills a monomial basis vector that repeats a basis index on a column, and
-  `...tensorPowerBasis_rowFilling_ne_zero`: it does not kill the one indexed by the row filling.
-  These are the two halves of the vanishing criterion at the level of a single basis vector.
-* `TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_mem_weylModule`
+  {name}`TauCeti.YoungTableau`: it does not kill the one indexed by the row filling. These are the
+  two halves of the vanishing criterion at the level of a single basis vector.
+* {forward}`TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_mem_weylModule`
   states that the image of any monomial basis vector under the symmetrizer belongs to the Weyl
   module.
 
 ## References
 
-* [W. Fulton and J. Harris, *Representation Theory: A First Course*][fulton-harris1991],
+* {cite "fulton-harris1991"}[W. Fulton and J. Harris, _Representation Theory: A First Course_],
   Lecture 6, "Weyl's construction".
 -/
 
@@ -116,18 +128,20 @@ namespace YoungTableau
 
 variable (k : Type u) [CommRing k] [Algebra ℚ k] (n : ℕ) {μ : YoungDiagram}
 
-/-- **The Weyl module** of a `μ`-tableau `t`: the image of the Young symmetrizer `c_t` acting on
-the `|μ|`-fold tensor power of the standard representation of `GL n k`, a subrepresentation
-because the symmetric-group and general-linear actions commute.
+/-- *The Weyl module* of a {lean}`μ`-tableau {lean}`t`: the image of the Young symmetrizer $`c_t`
+acting on the $`|\mu|`-fold tensor power of the standard representation of
+$`\operatorname{GL}(n, k)`, a subrepresentation because the symmetric-group and general-linear
+actions commute.
 
-Fulton and Harris write this as `𝕊^μ(kⁿ)`, the value at `kⁿ` of the Schur functor of `μ`; only
-the value is built here, and no functoriality in the underlying module is claimed. -/
+Fulton and Harris write this as $`\mathbb{S}^{\mu}(k^n)`, the value at $`k^n` of the Schur functor
+of {lean}`μ`; only the value is built here, and no functoriality in the underlying module is
+claimed. -/
 noncomputable def weylModule (t : YoungTableau μ) :
     Subrepresentation (tensorPowerRep k n μ.card) :=
   tensorPowerRange (stdRep k n) μ.card (youngSymmetrizerOver k t)
 
-/-- The Weyl module is the image of the Young symmetrizer of `t` acting on the tensor power, so
-the general lemmas about `TauCeti.tensorPowerRange` apply to it. -/
+/-- The Weyl module is the image of the Young symmetrizer of {lean}`t` acting on the tensor power,
+so the general lemmas about {name}`TauCeti.tensorPowerRange` apply to it. -/
 theorem weylModule_def (t : YoungTableau μ) :
     weylModule k n t = tensorPowerRange (stdRep k n) μ.card (youngSymmetrizerOver k t) :=
   (rfl)
@@ -140,7 +154,7 @@ theorem weylModule_toSubmodule (t : YoungTableau μ) :
       LinearMap.range (permTensorActionAlgHom k n μ.card (youngSymmetrizerOver k t)) := by
   rw [weylModule, tensorPowerRange_toSubmodule, permTensorActionAlgHom_def, permTensorAction_def]
 
-/-- The action of `GL n k` on the Weyl module. -/
+/-- The action of $`\operatorname{GL}(n, k)` on the Weyl module. -/
 noncomputable abbrev weylRep (t : YoungTableau μ) :
     Representation k (GL (Fin n) k) (weylModule k n t).toSubmodule :=
   (weylModule k n t).toRepresentation
@@ -156,8 +170,8 @@ theorem weylRep_apply_coe (t : YoungTableau μ) (g : GL (Fin n) k)
 
 variable {k n}
 
-/-- Relabeling the tableau by `σ` moves the Weyl module by the permutation of the tensor factors
-that `σ` induces. -/
+/-- Relabeling the tableau by {lean}`σ` moves the Weyl module by the permutation of the tensor
+factors that {lean}`σ` induces. -/
 theorem weylModule_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) :
     (weylModule k n (relabel σ t)).toSubmodule =
       (weylModule k n t).toSubmodule.map (permTensorAction k n μ.card σ) := by
@@ -165,8 +179,8 @@ theorem weylModule_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ)
     tensorPowerRange_conj (stdRep k n) μ.card (youngSymmetrizerOver k t) σ,
     permTensorAction_apply]
 
-/-- Permuting the tensor factors is `GL n k`-equivariant, so it is an isomorphism of
-representations from the Weyl module of `t` to the Weyl module of `σt`. -/
+/-- Permuting the tensor factors is $`\operatorname{GL}(n, k)`-equivariant, so it is an isomorphism
+of representations from the Weyl module of {lean}`t` to the Weyl module of $`\sigma t`. -/
 noncomputable def weylRelabelRepEquiv (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) :
     (weylRep k n t).Equiv (weylRep k n (relabel σ t)) :=
   tensorPowerReindexEquiv σ (by rw [weylModule_relabel σ t, permTensorAction_apply])
@@ -181,16 +195,16 @@ theorem weylRelabelRepEquiv_apply_coe (σ : Equiv.Perm (Fin μ.card)) (t : Young
     LinearEquiv.coe_toLinearMap]
 
 /-- The Weyl modules of two tableaux of the same shape are isomorphic representations of
-`GL n k`: up to isomorphism the Weyl module depends only on the shape. -/
+$`\operatorname{GL}(n, k)`: up to isomorphism the Weyl module depends only on the shape. -/
 noncomputable def weylRepEquiv (t t' : YoungTableau μ) :
     (weylRep k n t).Equiv (weylRep k n t') :=
   relabel_relabelPerm t t' ▸ weylRelabelRepEquiv (relabelPerm t t') t
 
 /-! ### The vanishing criterion -/
 
-/-- **The symmetrizer's diagonal coefficient is the order of the row group.** Write `r ℓ` for the
-row of the label `ℓ`. The `r`-coordinate of `c_t • e_r` in the monomial basis is the number of
-permutations lying in the row group of `t`. -/
+/-- *The symmetrizer's diagonal coefficient is the order of the row group.* Write $`r \mathcal{l}`
+for the row of the label $`\mathcal{l}`. The $`r`-coordinate of $`c_t \cdot e_r` in the monomial
+basis is the number of permutations lying in the row group of {lean}`t`. -/
 private theorem repr_symmetrizer_tensorPowerBasis_eq_card_rowSubgroup (t : YoungTableau μ)
     (hn : μ.colLen 0 ≤ n) :
     (tensorPowerBasis k n μ.card).repr
@@ -241,8 +255,9 @@ private theorem repr_symmetrizer_tensorPowerBasis_eq_card_rowSubgroup (t : Young
   rw [hfilter, Finset.sum_congr rfl fun σ hσ => hcoeff σ ((hmemS σ).mp hσ), Finset.sum_const,
     nsmul_eq_mul, mul_one]
 
-/-- **The symmetrizer does not annihilate the monomial basis vector of a tableau.** Write `r ℓ` for
-the row of the label `ℓ`; the `r`-coordinate of `c_t • e_r` in the monomial basis is nonzero. -/
+/-- *The symmetrizer does not annihilate the monomial basis vector of a tableau.* Write
+$`r \mathcal{l}` for the row of the label $`\mathcal{l}`; the $`r`-coordinate of $`c_t \cdot e_r` in
+the monomial basis is nonzero. -/
 private theorem repr_symmetrizer_tensorPowerBasis_ne_zero [Nontrivial k] (t : YoungTableau μ)
     (hn : μ.colLen 0 ≤ n) :
     (tensorPowerBasis k n μ.card).repr
@@ -255,11 +270,11 @@ private theorem repr_symmetrizer_tensorPowerBasis_ne_zero [Nontrivial k] (t : Yo
   rw [repr_symmetrizer_tensorPowerBasis_eq_card_rowSubgroup t hn]
   exact Nat.cast_ne_zero.mpr (Nat.card_ne_zero.mpr ⟨inferInstance, inferInstance⟩)
 
-/-- **The symmetrizer does not annihilate the monomial basis vector of the row filling**: the
-coordinate of `c_t • e_r` at `r = TauCeti.YoungTableau.rowFilling t hn` is the order of the row
-group of `t`, which is nonzero in characteristic zero.
+/-- *The symmetrizer does not annihilate the monomial basis vector of the row filling*: the
+coordinate of $`c_t \cdot e_r` at $`r` equal to {lean}`TauCeti.YoungTableau.rowFilling t hn` is the
+order of the row group of {lean}`t`, which is nonzero in characteristic zero.
 
-This nonzero image witnesses `TauCeti.YoungTableau.weylModule_ne_bot`. -/
+This nonzero image witnesses {forward}`TauCeti.YoungTableau.weylModule_ne_bot`. -/
 theorem permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_rowFilling_ne_zero
     [Nontrivial k] (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
     permTensorActionAlgHom k n μ.card (youngSymmetrizerOver k t)
@@ -276,11 +291,12 @@ theorem permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_mem_weylMod
   rw [weylModule_toSubmodule]
   exact LinearMap.mem_range_self _ _
 
-/-- The Weyl module of a `μ`-tableau is nonzero as soon as `μ` has at most `n` rows.
+/-- The Weyl module of a {lean}`μ`-tableau is nonzero as soon as {lean}`μ` has at most {lean}`n`
+rows.
 
-The image of the standard pure tensor `e_{r(1)} ⊗ ⋯ ⊗ e_{r(d)}` under the symmetrizer, where
-`r ℓ` is the row of the label `ℓ`, is detected by the dual coordinate functional, so it is not
-zero and the module it generates is not `⊥`. -/
+The image of the standard pure tensor $`e_{r(1)} \otimes \cdots \otimes e_{r(d)}` under the
+symmetrizer, where $`r \mathcal{l}` is the row of the label $`\mathcal{l}`, is detected by the dual
+coordinate functional, so it is not zero and the module it generates is not $`\bot`. -/
 theorem weylModule_ne_bot [Nontrivial k] (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
     weylModule k n t ≠ ⊥ := by
   intro hbot
@@ -291,9 +307,9 @@ theorem weylModule_ne_bot [Nontrivial k] (t : YoungTableau μ) (hn : μ.colLen 0
   rw [hbot', Submodule.mem_bot] at hmem
   exact permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_rowFilling_ne_zero t hn hmem
 
-/-- Transposing two labels of the same column that `p` sends to the same basis index fixes the
-monomial basis vector at `p` while negating `c_t`, so the symmetrizer's value there is its own
-negative. -/
+/-- Transposing two labels of the same column that {lean}`p` sends to the same basis index fixes the
+monomial basis vector at {lean}`p` while negating $`c_t`, so the symmetrizer's value there is its
+own negative. -/
 private theorem permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_neg
     (t : YoungTableau μ) {p : Fin μ.card → Fin n} {a b : Fin μ.card}
     (hcol : colIndex t a = colIndex t b) (hab : a ≠ b) (hpab : p a = p b) :
@@ -319,9 +335,9 @@ private theorem permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_
   conv_lhs => rw [← h]
   rw [hneg, map_neg, LinearMap.neg_apply]
 
-/-- **The symmetrizer annihilates a monomial basis vector that repeats a basis index on a
-column.** Transposing the two labels fixes the vector while negating `c_t`, so the value is its own
-negative, hence zero because `2` is invertible in a `ℚ`-algebra. -/
+/-- *The symmetrizer annihilates a monomial basis vector that repeats a basis index on a
+column.* Transposing the two labels fixes the vector while negating $`c_t`, so the value is its own
+negative, hence zero because $`2` is invertible in a $`\mathbb{Q}`-algebra. -/
 theorem permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_zero
     (t : YoungTableau μ) {p : Fin μ.card → Fin n} {a b : Fin μ.card}
     (hcol : colIndex t a = colIndex t b) (hab : a ≠ b) (hpab : p a = p b) :
@@ -337,9 +353,9 @@ theorem permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_zero
     rw [add_neg_cancel]
   simpa [smul_smul] using congrArg (fun w => (⅟(2 : k)) • w) htwo
 
-/-- **The symmetrizer annihilates the whole tensor power when `μ` has more than `n` rows.** On each
-monomial basis vector two labels of the first column share a basis index, so the vanishing
-criterion above applies. -/
+/-- *The symmetrizer annihilates the whole tensor power when {lean}`μ` has more than {lean}`n`
+rows.* On each monomial basis vector two labels of the first column share a basis index, so the
+vanishing criterion above applies. -/
 private theorem permTensorActionAlgHom_youngSymmetrizerOver_eq_zero (t : YoungTableau μ)
     (hn : n < μ.colLen 0) :
     permTensorActionAlgHom k n μ.card (youngSymmetrizerOver k t) = 0 := by
@@ -350,13 +366,14 @@ private theorem permTensorActionAlgHom_youngSymmetrizerOver_eq_zero (t : YoungTa
   exact permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_zero t
     (ha.trans hb.symm) hab hpab
 
-/-- The Weyl module of a `μ`-tableau vanishes as soon as `μ` has more than `n` rows.
+/-- The Weyl module of a {lean}`μ`-tableau vanishes as soon as {lean}`μ` has more than {lean}`n`
+rows.
 
-The `|μ|`-fold tensor power is spanned by the monomial basis vectors `e_{p(1)} ⊗ ⋯ ⊗ e_{p(d)}`.
-The first column of `μ` is longer than `n`, so on each of them two labels of that column share a
-basis index; their transposition lies in the column group, fixing the vector while negating `c_t`.
-The value of `c_t` is therefore its own negative, hence zero because `2` is invertible in a
-`ℚ`-algebra. -/
+The $`|\mu|`-fold tensor power is spanned by the monomial basis vectors
+$`e_{p(1)} \otimes \cdots \otimes e_{p(d)}`. The first column of {lean}`μ` is longer than {lean}`n`,
+so on each of them two labels of that column share a basis index; their transposition lies in the
+column group, fixing the vector while negating $`c_t`. The value of $`c_t` is therefore its own
+negative, hence zero because $`2` is invertible in a $`\mathbb{Q}`-algebra. -/
 theorem weylModule_eq_bot (t : YoungTableau μ) (hn : n < μ.colLen 0) :
     weylModule k n t = ⊥ := by
   -- subrepresentations are equal when their underlying submodules are
@@ -365,7 +382,7 @@ theorem weylModule_eq_bot (t : YoungTableau μ) (hn : n < μ.colLen 0) :
     LinearMap.range_zero]
   rfl
 
-/-- **The vanishing criterion for the Weyl module**: it vanishes exactly when the shape has more
+/-- *The vanishing criterion for the Weyl module*: it vanishes exactly when the shape has more
 rows than the dimension of the standard representation. -/
 theorem weylModule_eq_bot_iff [Nontrivial k] (t : YoungTableau μ) :
     weylModule k n t = ⊥ ↔ n < μ.colLen 0 := by
@@ -375,14 +392,14 @@ theorem weylModule_eq_bot_iff [Nontrivial k] (t : YoungTableau μ) :
 
 /-! ### Invariants of the Weyl module -/
 
-/-- The Weyl modules of two tableaux of the same shape are isomorphic `k`-modules, so their
-`Module.finrank` values agree; over a field this is the equality of their dimensions. -/
+/-- The Weyl modules of two tableaux of the same shape are isomorphic {lean}`k`-modules, so their
+{name}`Module.finrank` values agree; over a field this is the equality of their dimensions. -/
 theorem finrank_weylModule_eq (t t' : YoungTableau μ) :
     Module.finrank k (weylModule k n t).toSubmodule =
       Module.finrank k (weylModule k n t').toSubmodule :=
   (weylRepEquiv t t').toLinearEquiv.finrank_eq
 
-/-- The Weyl module of a shape with at most `n` rows is nontrivial. -/
+/-- The Weyl module of a shape with at most {lean}`n` rows is nontrivial. -/
 theorem nontrivial_weylModule [Nontrivial k] (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
     Nontrivial (weylModule k n t).toSubmodule := by
   refine Submodule.nontrivial_iff_ne_bot.mpr ?_
@@ -397,12 +414,13 @@ section Shape
 
 variable (k : Type u) [CommRing k] [Algebra ℚ k] (n : ℕ)
 
-/-- **The Weyl module of a shape** `μ`: the Weyl module of the row-superstandard tableau of `μ`,
-the canonical `μ`-tableau.  Since the Weyl modules of two `μ`-tableaux are isomorphic
-representations, this is a legitimate shape-indexed representative of them all; the
-identification is `TauCeti.YoungTableau.weylRepEquivOfShape`.
+/-- *The Weyl module of a shape* {lean}`μ`: the Weyl module of the row-superstandard tableau of
+{lean}`μ`, the canonical {lean}`μ`-tableau. Since the Weyl modules of two {lean}`μ`-tableaux are
+isomorphic representations, this is a legitimate shape-indexed representative of them all; the
+identification is {forward}`TauCeti.YoungTableau.weylRepEquivOfShape`.
 
-Over `ℂ`, bundled as an object of `FDRep`, it is `TauCeti.schurFunctor n μ`. -/
+Over $`\mathbb{C}`, bundled as an object of {name}`FDRep`, it is {lean}`TauCeti.schurFunctor n μ`.
+-/
 noncomputable def weylModuleOfShape (μ : YoungDiagram) :
     Subrepresentation (tensorPowerRep k n μ.card) :=
   YoungTableau.weylModule k n (StandardYoungTableau.rowSuperstandard μ).toTableau
@@ -414,7 +432,7 @@ theorem weylModuleOfShape_def (μ : YoungDiagram) :
       YoungTableau.weylModule k n (StandardYoungTableau.rowSuperstandard μ).toTableau :=
   (rfl)
 
-/-- The action of `GL n k` on the Weyl module of a shape. -/
+/-- The action of $`\operatorname{GL}(n, k)` on the Weyl module of a shape. -/
 noncomputable abbrev weylRepOfShape (μ : YoungDiagram) :
     Representation k (GL (Fin n) k) (weylModuleOfShape k n μ).toSubmodule :=
   (weylModuleOfShape k n μ).toRepresentation
@@ -437,9 +455,9 @@ theorem weylRepOfShape_apply_coe (μ : YoungDiagram) (g : GL (Fin n) k)
         ⨂[k]^μ.card (Fin n → k)) = tensorPowerRep k n μ.card g x :=
   (rfl)
 
-/-- **The projection onto the Weyl module of a shape**: the Young symmetrizer of the
-row-superstandard tableau acting on the tensor power, corestricted to its image.  It intertwines
-the action of `GL n k`, and is onto (`TauCeti.weylRepOfShapeProjection_surjective`). -/
+/-- *The projection onto the Weyl module of a shape*: the Young symmetrizer of the row-superstandard
+tableau acting on the tensor power, corestricted to its image. It intertwines the action of
+$`\operatorname{GL}(n, k)`, and is onto ({forward}`TauCeti.weylRepOfShapeProjection_surjective`). -/
 noncomputable def weylRepOfShapeProjection (μ : YoungDiagram) :
     Representation.IntertwiningMap (tensorPowerRep k n μ.card) (weylRepOfShape k n μ) where
   toLinearMap := (permTensorActionAlgHom k n μ.card (YoungTableau.youngSymmetrizerOver k
@@ -476,24 +494,24 @@ theorem weylRepOfShapeProjection_surjective (μ : YoungDiagram) :
   obtain ⟨v, hv⟩ := hw
   exact ⟨v, Subtype.ext hv⟩
 
-/-- The Weyl module of any `μ`-tableau is isomorphic, as a representation of `GL n k`, to the
-Weyl module of the shape `μ`. -/
+/-- The Weyl module of any {lean}`μ`-tableau is isomorphic, as a representation of
+$`\operatorname{GL}(n, k)`, to the Weyl module of the shape {lean}`μ`. -/
 noncomputable def YoungTableau.weylRepEquivOfShape {μ : YoungDiagram} (t : YoungTableau μ) :
     (YoungTableau.weylRep k n t).Equiv (weylRepOfShape k n μ) :=
   YoungTableau.weylRepEquiv t _
 
-/-- **The vanishing criterion for the Weyl module of a shape**: it vanishes exactly when the
+/-- *The vanishing criterion for the Weyl module of a shape*: it vanishes exactly when the
 shape has more rows than the dimension of the standard representation. -/
 theorem weylModuleOfShape_eq_bot_iff [Nontrivial k] (μ : YoungDiagram) :
     weylModuleOfShape k n μ = ⊥ ↔ n < μ.colLen 0 :=
   YoungTableau.weylModule_eq_bot_iff _
 
-/-- The Weyl module of a shape with at most `n` rows is nontrivial. -/
+/-- The Weyl module of a shape with at most {lean}`n` rows is nontrivial. -/
 theorem nontrivial_weylModuleOfShape [Nontrivial k] (μ : YoungDiagram) (hn : μ.colLen 0 ≤ n) :
     Nontrivial (weylModuleOfShape k n μ).toSubmodule :=
   YoungTableau.nontrivial_weylModule _ hn
 
-/-- The Weyl module of a shape is nontrivial exactly when the shape has at most `n` rows. -/
+/-- The Weyl module of a shape is nontrivial exactly when the shape has at most {lean}`n` rows. -/
 theorem nontrivial_weylModuleOfShape_iff [Nontrivial k] (μ : YoungDiagram) :
     Nontrivial (weylModuleOfShape k n μ).toSubmodule ↔ μ.colLen 0 ≤ n := by
   refine ⟨fun h ↦ ?_, nontrivial_weylModuleOfShape k n μ⟩
@@ -507,22 +525,23 @@ section Bundled
 
 variable (k : Type u) [CommRing k] [Algebra ℚ k] [IsNoetherianRing k] (n : ℕ)
 
-/-- The Weyl module of a shape, bundled as an object of `FDRep`.
+/-- The Weyl module of a shape, bundled as an object of {name}`FDRep`.
 
-`FDRep` is the category of finitely generated representations over any ring, and a submodule of
-the tensor power is finitely generated as soon as the base ring is Noetherian, which is all this
+{name}`FDRep` is the category of finitely generated representations over any ring, and a submodule
+of the tensor power is finitely generated as soon as the base ring is Noetherian, which is all this
 bundled form asks; a field is the case of interest, and is Noetherian. -/
 noncomputable abbrev weylFDRepOfShape (μ : YoungDiagram) : FDRep k (GL (Fin n) k) :=
   FDRep.of (V := (weylModuleOfShape k n μ).toSubmodule) (weylRepOfShape k n μ)
 
 end Bundled
 
-/-- **The Schur functor** `𝕊^μ(ℂⁿ)`: the Weyl module of the shape `μ` over `ℂ`, bundled as an
-object of `FDRep ℂ (GL (Fin n) ℂ)`.
+/-- *The Schur functor* $`\mathbb{S}^{\mu}(\mathbb{C}^n)`: the Weyl module of the shape {lean}`μ`
+over $`\mathbb{C}`, bundled as an object of {lean}`FDRep ℂ (GL (Fin n) ℂ)`.
 
-This is `TauCeti.weylFDRepOfShape` at `k = ℂ`, by definition, under its classical name; the
-general form, over any Noetherian commutative ring that is a `ℚ`-algebra, is
-`TauCeti.weylFDRepOfShape`, and the unbundled construction is `TauCeti.weylModuleOfShape`. -/
+This is {name}`TauCeti.weylFDRepOfShape` at $`k = \mathbb{C}`, by definition, under its classical
+name; the general form, over any Noetherian commutative ring that is a $`\mathbb{Q}`-algebra, is
+{name}`TauCeti.weylFDRepOfShape`, and the unbundled construction is
+{name}`TauCeti.weylModuleOfShape`. -/
 noncomputable abbrev schurFunctor (n : ℕ) (μ : YoungDiagram) : FDRep ℂ (GL (Fin n) ℂ) :=
   weylFDRepOfShape ℂ n μ
 

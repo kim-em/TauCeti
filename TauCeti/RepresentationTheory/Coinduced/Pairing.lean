@@ -9,62 +9,73 @@ public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.InvariantForm.Hermitian
 public import TauCeti.RepresentationTheory.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class-integral pairing of smooth coinduced functions
 
-Let `φ : H →* G` be a homomorphism into a topological group, `σ` a representation of `H` on a
-module `W` over a commutative star ring `R` that is a `ℚ`-vector space, and `B` a sesquilinear form
-on `W` invariant under `σ`. For `f, f'` in the representation `coind φ σ` coinduced along `φ`
-(the functions with `f (φ h * g) = σ h (f g)`), the function `g ↦ B (f g) (f' g)` on `G` is left
-invariant under `Γ = φ(H)`; when `f` and `f'` are smooth (have open stabilizers) it is right
-invariant under an open subgroup. For a compact open subgroup `K` of `G` with `(Γ, K)` of finite
-type (`TauCeti.HasFiniteType`), its class integral `I_{Γ,K}` (`TauCeti.classIntegral`) is
-therefore defined, and
+Let $`\varphi : H \to G` be a homomorphism into a topological group, $`\sigma` a representation of
+$`H` on a module $`W` over a commutative star ring $`R` that is a $`\mathbb{Q}`-vector space, and
+$`B` a sesquilinear form on $`W` invariant under $`\sigma`. For $`f, f'` in the representation
+$`\operatorname{coind}(\varphi, \sigma)` coinduced along $`\varphi` (the functions with
+$`f(\varphi(h) \cdot g) = \sigma(h, f(g))`), the function $`g \mapsto B(f(g), f'(g))` on $`G` is
+left invariant under $`\Gamma = \varphi(H)`; when $`f` and $`f'` are smooth (have open stabilizers)
+it is right invariant under an open subgroup. For a compact open subgroup $`K` of $`G` with
+$`(\Gamma, K)` of finite type ({name}`TauCeti.HasFiniteType`), its class integral $`I_{\Gamma,K}`
+({name}`TauCeti.classIntegral`) is therefore defined, and
 
-  `⟨f, f'⟩_B = I_{Γ,K}(g ↦ B (f g) (f' g))`
+  $`\langle f, f'\rangle_B = I_{\Gamma,K}(g \mapsto B(f(g), f'(g)))`
 
-is a sesquilinear form on the smooth vectors of `coind φ σ`, invariant under right translation by
-`G`, and hermitian when `B` is. As for every class integral, it stands for the integral of
-`B (f g) (f' g)` over `Γ \ G` for the Haar measure giving `K` mass one.
+is a sesquilinear form on the smooth vectors of $`\operatorname{coind}(\varphi, \sigma)`, invariant
+under right translation by $`G`, and hermitian when $`B` is. As for every class integral, it stands
+for the integral of $`B(f(g), f'(g))` over $`\Gamma \backslash G` for the Haar measure giving $`K`
+mass one.
 
-For `G` the finite adelic points of a unitary group compact at infinity, `Γ` its rational points
-and `σ` a representation of the rational points through their archimedean components, the smooth
-coinduced functions are the algebraic modular forms and this is Gross's invariant pairing of
-algebraic modular forms.
+For $`G` the finite adelic points of a unitary group compact at infinity, $`\Gamma` its rational
+points and $`\sigma` a representation of the rational points through their archimedean components,
+the smooth coinduced functions are the algebraic modular forms and this is Gross's invariant pairing
+of algebraic modular forms.
 
 ## Main definitions
 
-* `Representation.coindPairing B S hS hK hB`: the pairing `⟨f, f'⟩_B` on a subrepresentation `S`
-  of smooth vectors of `coind φ σ`, for `hK : TauCeti.HasFiniteType φ.range K` and `hB` the
-  `σ`-invariance of `B`.
+* {forward}`Representation.coindPairing` applied to $`B`, $`S`, $`hS`, $`hK`, $`hB`: the pairing
+  $`\langle f, f'\rangle_B` on a subrepresentation $`S` of smooth vectors of
+  $`\operatorname{coind}(\varphi, \sigma)`, for $`hK` a proof of {name}`TauCeti.HasFiniteType` for
+  the range of $`\varphi` and $`K`, and $`hB` the $`\sigma`-invariance of $`B`.
 
 ## Main results
 
-* `Representation.coindPairing_apply`: `⟨f, f'⟩_B = I_{Γ,K}(g ↦ B (f g) (f' g))`.
-* `Representation.isInvariantSesqForm_coindPairing`: the pairing is invariant under right
-  translation by `G`.
-* `Representation.isSymm_coindPairing`: the pairing is hermitian when `B` is.
-* `Representation.coindPairing_eq_inv_relIndex_smul_doubleCosetClassSum`: the pairing at a
+* {forward}`Representation.coindPairing_apply`:
+  $`\langle f, f'\rangle_B = I_{\Gamma,K}(g \mapsto B(f(g), f'(g)))`.
+* {forward}`Representation.isInvariantSesqForm_coindPairing`: the pairing is invariant under right
+  translation by $`G`.
+* {forward}`Representation.isSymm_coindPairing`: the pairing is hermitian when $`B` is.
+* {forward}`Representation.coindPairing_eq_inv_relIndex_smul_doubleCosetClassSum`: the pairing at a
   finite-index level fixing both functions, as a weighted class sum.
-* `Representation.map_coindPairing_self_pos`, `Representation.re_coindPairing_self_pos`: the
-  pairing is positive definite when `B` is, after an additive map to an ordered `ℚ`-module.
-* `Representation.coindPairing_self_eq_zero_iff`: `⟨f, f⟩_B = 0` only for `f = 0`.
+* {forward}`Representation.map_coindPairing_self_pos`,
+  {forward}`Representation.re_coindPairing_self_pos`: the pairing is positive definite when $`B` is,
+  after an additive map to an ordered $`\mathbb{Q}`-module.
+* {forward}`Representation.coindPairing_self_eq_zero_iff`: $`\langle f, f\rangle_B = 0` only for
+  $`f = 0`.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93, §§2, 4.
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93, §§2, 4.
 
 ## Attribution
 
-The pairing follows `New.smoothPairing`, `New.smoothPairing_apply`,
-`New.pairing_mem_smoothInvariants` and `New.smoothPairing_formTranslation` in
-`src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), there stated for
-algebraic modular forms on a definite unitary group; here it is stated for smooth vectors of any
-coinduced representation. The positivity `re_coindPairing_self_pos` follows the positivity step of
-`New.Space.exists_isUnitary_formTranslation` in
-`src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean` of the same repository.
+The pairing follows the source's pairing definition, its evaluation lemma, its lemma that the
+pairing lies in the smooth invariants and its lemma on the pairing under form translation in
+[src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), there
+stated for algebraic modular forms on a definite unitary group; here it is stated for smooth vectors
+of any coinduced representation. The positivity
+{forward (full := Representation.re_coindPairing_self_pos)}`re_coindPairing_self_pos` follows the
+positivity step of the source's theorem that form translation is unitary in
+[src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean)
+of the same repository.
 -/
 
 public section
@@ -79,15 +90,15 @@ variable {R H G W : Type*} [CommSemiring R] [StarRing R] [Group H] [Group G]
   [AddCommMonoid W] [Module R W] {φ : H →* G} {σ : Representation R H W}
   {B : W →ₗ⋆[R] W →ₗ[R] R}
 
-/-- For a `σ`-invariant sesquilinear form `B` and coinduced functions `f, f'`, the function
-`g ↦ B (f g) (f' g)` is left invariant under the image `φ(H)`. -/
+/-- For a {lean}`σ`-invariant sesquilinear form {lean}`B` and coinduced functions $`f, f'`, the
+function $`g \mapsto B(f(g), f'(g))` is left invariant under the image $`\varphi(H)`. -/
 theorem IsInvariantSesqForm.apply_coindV_mul (hB : IsInvariantSesqForm σ B) (f f' : coindV φ σ)
     {γ : G} (hγ : γ ∈ φ.range) (g : G) :
     B (f.val (γ * g)) (f'.val (γ * g)) = B (f.val g) (f'.val g) := by
   obtain ⟨h, rfl⟩ := hγ
   rw [f.property h g, f'.property h g, hB.apply]
 
-/-- For smooth coinduced functions `f, f'`, the function `g ↦ B (f g) (f' g)` has an open
+/-- For smooth coinduced functions $`f, f'`, the function $`g \mapsto B(f(g), f'(g))` has an open
 right-translation stabilizer. -/
 theorem isOpen_rightTranslationStabilizer_apply_coindV [TopologicalSpace G]
     [SeparatelyContinuousMul G] {f f' : coindV φ σ}
@@ -110,7 +121,7 @@ variable {R H G W : Type*} [CommRing R] [StarRing R] [Module ℚ R] [Group H] [G
   {B : W →ₗ⋆[R] W →ₗ[R] R} [TopologicalSpace G] [SeparatelyContinuousMul G] {K : Subgroup G}
 
 /-- Additivity of the class integral on two pointwise pairings of smooth coinduced functions, the
-step shared by the additivity of `coindPairing` in each variable. -/
+step shared by the additivity of {forward}`coindPairing` in each variable. -/
 private theorem classIntegral_add_apply_coindV (hK : HasFiniteType φ.range K)
     (hB : IsInvariantSesqForm σ B) {f₁ f'₁ f₂ f'₂ : coindV φ σ}
     (h₁ : f₁ ∈ (coind φ σ).smoothVectors) (h'₁ : f'₁ ∈ (coind φ σ).smoothVectors)
@@ -124,7 +135,7 @@ private theorem classIntegral_add_apply_coindV (hK : HasFiniteType φ.range K)
     (isOpen_rightTranslationStabilizer_apply_coindV h₂ h'₂)
 
 /-- Multiplying a pointwise pairing of smooth coinduced functions by a scalar multiplies its class
-integral, the step shared by the homogeneity of `coindPairing` in each variable. -/
+integral, the step shared by the homogeneity of {forward}`coindPairing` in each variable. -/
 private theorem classIntegral_mul_apply_coindV (hK : HasFiniteType φ.range K)
     (hB : IsInvariantSesqForm σ B) (c : R) {f f' : coindV φ σ}
     (hf : f ∈ (coind φ σ).smoothVectors) (hf' : f' ∈ (coind φ σ).smoothVectors) :
@@ -136,10 +147,11 @@ private theorem classIntegral_mul_apply_coindV (hK : HasFiniteType φ.range K)
 variable (S : Subrepresentation (coind φ σ)) (hS : S ≤ (coind φ σ).smoothVectors)
 
 variable (B) in
-/-- **The class-integral pairing** `⟨f, f'⟩_B = I_{Γ,K}(g ↦ B (f g) (f' g))` on a subrepresentation
-`S` of smooth coinduced functions, for `Γ = φ(H)`, a subgroup `K` with `(Γ, K)` of finite type, and
-a `σ`-invariant sesquilinear form `B` (`coindPairing_apply`). It is conjugate-linear in `f` and
-linear in `f'`. For `S` all the smooth vectors, `hS` is `le_rfl`. -/
+/-- *The class-integral pairing* $`\langle f, f'\rangle_B = I_{\Gamma,K}(g \mapsto B(f(g), f'(g)))`
+on a subrepresentation {lean}`S` of smooth coinduced functions, for $`\Gamma = \varphi(H)`, a
+subgroup {lean}`K` with $`(\Gamma, K)` of finite type, and a {lean}`σ`-invariant sesquilinear form
+{lean}`B` ({forward}`coindPairing_apply`). It is conjugate-linear in $`f` and linear in $`f'`. For
+{lean}`S` all the smooth vectors, {lean}`hS` is {name}`le_rfl`. -/
 noncomputable def coindPairing (hK : HasFiniteType φ.range K) (hB : IsInvariantSesqForm σ B) :
     S.toSubmodule →ₗ⋆[R] S.toSubmodule →ₗ[R] R :=
   LinearMap.mk₂'ₛₗ (starRingEnd R) (RingHom.id R)
@@ -160,7 +172,7 @@ noncomputable def coindPairing (hK : HasFiniteType φ.range K) (hB : IsInvariant
       simp only [SetLike.val_smul, Pi.smul_apply, map_smul, smul_eq_mul]
       exact classIntegral_mul_apply_coindV hK hB _ (hS f.property) (hS f'.property))
 
-/-- `⟨f, f'⟩_B = I_{Γ,K}(g ↦ B (f g) (f' g))`. -/
+/-- $`\langle f, f'\rangle_B = I_{\Gamma,K}(g \mapsto B(f(g), f'(g)))`. -/
 @[simp]
 theorem coindPairing_apply (hK : HasFiniteType φ.range K) (hB : IsInvariantSesqForm σ B)
     (f f' : S.toSubmodule) :
@@ -168,8 +180,8 @@ theorem coindPairing_apply (hK : HasFiniteType φ.range K) (hB : IsInvariantSesq
       classIntegral φ.range K fun g ↦ B ((f : coindV φ σ).val g) ((f' : coindV φ σ).val g) :=
   (rfl)
 
-/-- **The pairing is invariant under right translation**:
-`⟨f(· u), f'(· u)⟩_B = ⟨f, f'⟩_B` for every `u ∈ G`. -/
+/-- *The pairing is invariant under right translation*:
+$`\langle f(\cdot u), f'(\cdot u)\rangle_B = \langle f, f'\rangle_B` for every $`u \in G`. -/
 theorem isInvariantSesqForm_coindPairing (hK : HasFiniteType φ.range K)
     (hB : IsInvariantSesqForm σ B) :
     IsInvariantSesqForm S.toRepresentation (coindPairing B S hS hK hB) :=
@@ -179,7 +191,8 @@ theorem isInvariantSesqForm_coindPairing (hK : HasFiniteType φ.range K)
     exact classIntegral_comp_mul_right hK (fun _ hγ g ↦ hB.apply_coindV_mul _ _ hγ g)
       (isOpen_rightTranslationStabilizer_apply_coindV (hS f.property) (hS f'.property)) u
 
-/-- **The pairing is hermitian when `B` is**: `star ⟨f, f'⟩_B = ⟨f', f⟩_B`. -/
+/-- *The pairing is hermitian when {lean}`B` is*:
+$`\operatorname{star}\langle f, f'\rangle_B = \langle f', f\rangle_B`. -/
 theorem isSymm_coindPairing (hK : HasFiniteType φ.range K) (hB : IsInvariantSesqForm σ B)
     (hBs : B.IsSymm) : (coindPairing B S hS hK hB).IsSymm where
   eq f f' := by
@@ -192,8 +205,9 @@ theorem isSymm_coindPairing (hK : HasFiniteType φ.range K) (hB : IsInvariantSes
     exact congrArg _ (funext fun g ↦ by
       rw [Function.comp_apply, starAddEquiv_apply, ← starRingEnd_apply, hBs.eq])
 
-/-- **The pairing at a fixed level.** If `J ⊂ K` has finite index and fixes `f` and `f'` under right
-translation, then `⟨f, f'⟩_B = [K : J]⁻¹ S_{Γ,J}(g ↦ B (f g) (f' g))`. -/
+/-- *The pairing at a fixed level.* If $`J \subset K` has finite index and fixes {lean}`f` and
+{lean}`f'` under right translation, then
+$`\langle f, f'\rangle_B = [K : J]^{-1} S_{\Gamma,J}(g \mapsto B(f(g), f'(g)))`. -/
 theorem coindPairing_eq_inv_relIndex_smul_doubleCosetClassSum (hK : HasFiniteType φ.range K)
     (hB : IsInvariantSesqForm σ B) {J : Subgroup G} (hJK : J ≤ K) [J.IsFiniteRelIndex K]
     {f f' : S.toSubmodule}
@@ -217,8 +231,9 @@ variable {R H G W A : Type*} [CommRing R] [StarRing R] [Module ℚ R] [Group H] 
   [AddCommGroup A] [Module ℚ A] [PartialOrder A] [IsOrderedAddMonoid A] [PosSMulStrictMono ℚ A]
   (S : Subrepresentation (coind φ σ)) (hS : S ≤ (coind φ σ).smoothVectors)
 
-/-- **The pairing is positive definite when `B` is**, after an additive map `p` to an ordered
-`ℚ`-module: if `p (B w w) > 0` for every `w ≠ 0`, then `p ⟨f, f⟩_B > 0` for every `f ≠ 0`. -/
+/-- *The pairing is positive definite when {lean}`B` is*, after an additive map {lean}`p` to an
+ordered $`\mathbb{Q}`-module: if $`p(B(w, w)) > 0` for every $`w \ne 0`, then
+$`p \langle f, f\rangle_B > 0` for every $`f \ne 0`. -/
 theorem map_coindPairing_self_pos (hK : HasFiniteType φ.range K)
     (hB : IsInvariantSesqForm σ B) (p : R →+ A) (hBpos : ∀ w, w ≠ 0 → 0 < p (B w w))
     {f : S.toSubmodule} (hf : f ≠ 0) : 0 < p (coindPairing B S hS hK hB f f) := by
@@ -237,8 +252,9 @@ theorem map_coindPairing_self_pos (hK : HasFiniteType φ.range K)
     (hBpos _ hg₀)
   simp only [Function.comp_apply, hB.apply_coindV_mul _ _ hγ g]
 
-/-- **The diagonal vanishing test**: if `p (B w w) > 0` for every `w ≠ 0`, for an additive map `p`
-to an ordered `ℚ`-module, then `⟨f, f⟩_B = 0` exactly when `f = 0`. -/
+/-- *The diagonal vanishing test*: if $`p(B(w, w)) > 0` for every $`w \ne 0`, for an additive map
+{lean}`p` to an ordered $`\mathbb{Q}`-module, then $`\langle f, f\rangle_B = 0` exactly when
+$`f = 0`. -/
 theorem coindPairing_self_eq_zero_iff (hK : HasFiniteType φ.range K)
     (hB : IsInvariantSesqForm σ B) (p : R →+ A) (hBpos : ∀ w, w ≠ 0 → 0 < p (B w w))
     {f : S.toSubmodule} : coindPairing B S hS hK hB f f = 0 ↔ f = 0 := by
@@ -247,8 +263,8 @@ theorem coindPairing_self_eq_zero_iff (hK : HasFiniteType φ.range K)
   rw [h, map_zero] at this
   exact this.ne rfl
 
-/-- **The pairing is positive definite when `B` is**: if `re (B w w) > 0` for every `w ≠ 0`, then
-`re ⟨f, f⟩_B > 0` for every `f ≠ 0`. -/
+/-- *The pairing is positive definite when {lean}`B` is*: if $`\operatorname{re}(B(w, w)) > 0` for
+every $`w \ne 0`, then $`re \langle f, f\rangle_B > 0` for every $`f \ne 0`. -/
 theorem re_coindPairing_self_pos {𝕜 : Type*} [RCLike 𝕜] [Module 𝕜 W]
     {σ : Representation 𝕜 H W} {B : W →ₗ⋆[𝕜] W →ₗ[𝕜] 𝕜} (S : Subrepresentation (coind φ σ))
     (hS : S ≤ (coind φ σ).smoothVectors) (hK : HasFiniteType φ.range K)

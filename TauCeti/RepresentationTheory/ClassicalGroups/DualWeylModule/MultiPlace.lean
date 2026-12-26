@@ -10,82 +10,106 @@ import TauCeti.Algebra.MvPolynomial.Equiv
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.Algebra.Polynomial.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-place dual Weyl modules and the product bideterminant basis
 
-For a finite family of places (colours) `τ : Φ`, row counts `N : Φ → ℕ`, column counts
-`n : Φ → ℕ`, and column degrees `d : ∀ τ, Fin (n τ) → ℕ`, this file defines the multi-place
-dual Weyl module `TauCeti.multiDualWeylModule R N d` inside
-`MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) R`: the polynomials that are homogeneous of degree
-`d τ s` in column `s` at every place `τ`, and invariant under the column operation
-`x_τ ↦ x_τ · (1 + T · e_{st})` (`TauCeti.DualWeylModule.multiColumnOperation`) for every `τ`
-and `s < t`, leaving all other places fixed.
+For a finite family of places (colours) $`\tau : \Phi`, row counts $`N : \Phi \to \mathbb{N}`,
+column counts $`n : \Phi \to \mathbb{N}`, and column degrees
+$`d : \prod_{\tau} \operatorname{Fin}(n \tau) \to \mathbb{N}`, this file defines the multi-place
+dual Weyl module {forward}`TauCeti.multiDualWeylModule` applied to $`R`, $`N` and $`d` inside
+$`\operatorname{MvPolynomial}(\Sigma_{\tau : \Phi} \operatorname{Fin}(N \tau) \times \operatorname{Fin}(n \tau), R)`:
+the polynomials that are homogeneous of degree $`d \tau s` in column $`s` at every place $`\tau`,
+and invariant under the column operation $`x_{\tau} \mapsto x_{\tau} \cdot (1 + T \cdot e_{st})`
+({forward}`TauCeti.DualWeylModule.multiColumnOperation`) for every $`\tau` and $`s < t`, leaving all
+other places fixed.
 
-When `d τ s = (μ τ).rowLen s` for a family of Young diagrams `μ : Φ → YoungDiagram` with
-`(μ τ).colLen 0 ≤ n τ`, the products of bideterminants of fillings of `μ τ` lie in
-`multiDualWeylModule R N d`, and the products of standard bideterminants indexed by
-`T : ∀ τ, BoundedSSYT (N τ) (μ τ)` form an `R`-basis over every commutative ring `R`
-(`TauCeti.DualWeylModule.multiStandardBasis`).
+When $`d \tau s = \operatorname{rowLen}(\mu \tau, s)` for a family of Young diagrams
+{forward_lean (ns := TauCeti)}`(μ : Φ → YoungDiagram)` with
+$`\operatorname{colLen}(\mu \tau, 0) \le n \tau`, the products of bideterminants of fillings of
+$`\mu \tau` lie in {forward}`TauCeti.multiDualWeylModule` for $`R`, $`N`, $`d`, and the
+products of standard bideterminants indexed by
+$`T : \prod_{\tau} \operatorname{BoundedSSYT}(N \tau, \mu \tau)` form an $`R`-basis over every
+commutative ring $`R` ({forward}`TauCeti.DualWeylModule.multiStandardBasis`).
 
-The basis theorem is proved by induction on `Fintype.card Φ` (via `Fin k` and
-`MvPolynomial.sumAlgEquiv`), applying the one-place basis theorem
-`TauCeti.DualWeylModule.standardBasis` over the polynomial ring in the remaining places.
+The basis theorem is proved by induction on {name}`Fintype.card` of $`\Phi`
+(via {forward_lean}`Fin k` and {name}`MvPolynomial.sumAlgEquiv`), applying the one-place basis
+theorem {name}`TauCeti.DualWeylModule.standardBasis` over the polynomial ring in the remaining
+places.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.multiColumnOperation`: the column operation `x_τ ↦ x_τ · (1 + T · e_{st})`
-  at a single place `τ : Φ`, fixing all other places.
-* `TauCeti.multiDualWeylModule`: the multi-place dual Weyl module `∇_R(N, d)`.
-* `TauCeti.DualWeylModule.multiStandardBasis`: the `R`-basis of `multiDualWeylModule` formed by
-  products of standard bideterminants over `τ : Φ`.
+* {forward}`TauCeti.DualWeylModule.multiColumnOperation`: the column operation
+  $`x_{\tau} \mapsto x_{\tau} \cdot (1 + T \cdot e_{st})` at a single place $`\tau : \Phi`, fixing
+  all other places.
+* {forward}`TauCeti.multiDualWeylModule`: the multi-place dual Weyl module $`\nabla_R(N, d)`.
+* {forward}`TauCeti.DualWeylModule.multiStandardBasis`: the $`R`-basis of
+  {forward (full := TauCeti.multiDualWeylModule)}`multiDualWeylModule` formed by products of
+  standard bideterminants over $`\tau : \Phi`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.multiColumnOperation_def`,
-  `TauCeti.DualWeylModule.multiColumnOperation_X`,
-  `TauCeti.DualWeylModule.multiColumnOperation_rename_same`,
-  `TauCeti.DualWeylModule.multiColumnOperation_rename_ne`: defining formula, action on variables,
-  and behavior on single-place polynomials.
-* `TauCeti.mem_multiDualWeylModule`: characterizing membership in `multiDualWeylModule`.
-* `TauCeti.DualWeylModule.rename_mem_multiDualWeylModule`,
-  `TauCeti.DualWeylModule.prod_rename_mem_multiDualWeylModule`,
-  `TauCeti.DualWeylModule.prod_rename_bideterminant_mem_multiDualWeylModule`,
-  `TauCeti.DualWeylModule.prod_det_mul_X_mem_multiDualWeylModule`: single-place embeddings,
+* {forward}`TauCeti.DualWeylModule.multiColumnOperation_def`,
+  {forward}`TauCeti.DualWeylModule.multiColumnOperation_X`,
+  {forward}`TauCeti.DualWeylModule.multiColumnOperation_rename_same`,
+  {forward}`TauCeti.DualWeylModule.multiColumnOperation_rename_ne`: defining formula, action on
+  variables, and behavior on single-place polynomials.
+* {forward}`TauCeti.mem_multiDualWeylModule`: characterizing membership in
+  {forward (full := TauCeti.multiDualWeylModule)}`multiDualWeylModule`.
+* {forward}`TauCeti.DualWeylModule.rename_mem_multiDualWeylModule`,
+  {forward}`TauCeti.DualWeylModule.prod_rename_mem_multiDualWeylModule`,
+  {forward}`TauCeti.DualWeylModule.prod_rename_bideterminant_mem_multiDualWeylModule`,
+  {forward}`TauCeti.DualWeylModule.prod_det_mul_X_mem_multiDualWeylModule`: single-place embeddings,
   products of one-place dual Weyl vectors, products of bideterminants of arbitrary fillings, and
-  products of determinants of constant matrices times variable columns lie in `multiDualWeylModule`.
-* `TauCeti.DualWeylModule.X_mem_multiDualWeylModule`: first-column variables are members.
-* `TauCeti.DualWeylModule.multiColumnOperation_prodMvPolynomialMulLeft`: the multi-place row
-  action `Matrix.prodMvPolynomialMulLeft z` commutes with the multi-place column operations.
-* `TauCeti.DualWeylModule.prodMvPolynomialMulLeft_mem_multiDualWeylModule`: the row action
-  `Matrix.prodMvPolynomialMulLeft z` at every place maps `multiDualWeylModule R N' d` into
-  `multiDualWeylModule R N d`.
-* `TauCeti.DualWeylModule.map_mem_multiDualWeylModule`: a change of coefficients maps
-  `multiDualWeylModule` over `R` into the one over `S`.
-* `TauCeti.DualWeylModule.rename_sigmaCongrLeft_mem_multiDualWeylModule_iff`: reindexing
-  invariance of `multiDualWeylModule` along an equivalence of place index types.
-* `TauCeti.DualWeylModule.linearIndependent_prod_rename_bideterminant_ssytFilling` and
-  `TauCeti.DualWeylModule.multiDualWeylModule_le_span_prod_rename_bideterminant_ssytFilling`:
-  products of standard bideterminants are linearly independent and span `multiDualWeylModule`
-  over every commutative ring `R`.
-* `TauCeti.DualWeylModule.coe_multiStandardBasis`: value of `multiStandardBasis` at a family of
+  products of determinants of constant matrices times variable columns lie in
+  {forward (full := TauCeti.multiDualWeylModule)}`multiDualWeylModule`.
+* {forward}`TauCeti.DualWeylModule.X_mem_multiDualWeylModule`: first-column variables are members.
+* {forward}`TauCeti.DualWeylModule.multiColumnOperation_prodMvPolynomialMulLeft`: the multi-place
+  row action {name}`Matrix.prodMvPolynomialMulLeft` $`z` commutes with the multi-place column
+  operations.
+* {forward}`TauCeti.DualWeylModule.prodMvPolynomialMulLeft_mem_multiDualWeylModule`: the row action
+  {name}`Matrix.prodMvPolynomialMulLeft` $`z` at every place maps
+  {forward}`TauCeti.multiDualWeylModule` for $`R`, $`N'` and $`d` into
+  {forward}`TauCeti.multiDualWeylModule` for $`R`, $`N` and $`d`.
+* {forward}`TauCeti.DualWeylModule.map_mem_multiDualWeylModule`: a change of coefficients maps
+  {forward (full := TauCeti.multiDualWeylModule)}`multiDualWeylModule` over $`R` into the one over
+  $`S`.
+* {forward}`TauCeti.DualWeylModule.rename_sigmaCongrLeft_mem_multiDualWeylModule_iff`: reindexing
+  invariance of {forward (full := TauCeti.multiDualWeylModule)}`multiDualWeylModule` along an
+  equivalence of place index types.
+* {forward}`TauCeti.DualWeylModule.linearIndependent_prod_rename_bideterminant_ssytFilling` and
+  {forward}`TauCeti.DualWeylModule.multiDualWeylModule_le_span_prod_rename_bideterminant_ssytFilling`:
+  products of standard bideterminants are linearly independent and span
+  {forward (full := TauCeti.multiDualWeylModule)}`multiDualWeylModule` over every commutative ring
+  $`R`.
+* {forward}`TauCeti.DualWeylModule.coe_multiStandardBasis`: value of
+  {forward (full := TauCeti.DualWeylModule.multiStandardBasis)}`multiStandardBasis` at a family of
   bounded semistandard tableaux.
 
 ## References
 
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129–165.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129–165.
 
-Adapted from `New.GL.minorProduct_mem_nabla` and `New.GL.exists_isStdMinorFamily` in
-`src/Lib/GLn/SchurModule/MinorBasis.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`, using the semistandard-tableau basis of
-`TauCeti.DualWeylModule.Basis` in place of an abstract bordering family.
+Adapted from the source's lemma that minor products lie in nabla and the source's lemma on the
+existence of standard minor families in
+[src/Lib/GLn/SchurModule/MinorBasis.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/GLn/SchurModule/MinorBasis.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], using the semistandard-tableau
+basis of {module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basis` in place of an
+abstract bordering family.
 
-The row-action results `multiColumnOperation_prodMvPolynomialMulLeft` and
-`prodMvPolynomialMulLeft_mem_multiDualWeylModule` generalize the one-place
-`TauCeti.DualWeylModule.columnOperation_mvPolynomialMulLeft` and
-`TauCeti.DualWeylModule.mvPolynomialMulLeft_mem_dualWeylModule`, following their proofs.
+The row-action results
+{forward (full := TauCeti.DualWeylModule.multiColumnOperation_prodMvPolynomialMulLeft)}`multiColumnOperation_prodMvPolynomialMulLeft`
+and
+{forward (full := TauCeti.DualWeylModule.prodMvPolynomialMulLeft_mem_multiDualWeylModule)}`prodMvPolynomialMulLeft_mem_multiDualWeylModule`
+generalize the one-place {name}`TauCeti.DualWeylModule.columnOperation_mvPolynomialMulLeft` and
+{name}`TauCeti.DualWeylModule.mvPolynomialMulLeft_mem_dualWeylModule`, following their proofs.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -100,9 +124,9 @@ section Defs
 
 variable (R : Type*) [CommSemiring R] {Φ : Type*} [DecidableEq Φ] {N n : Φ → ℕ}
 
-/-- The **multi-place column operation** at place `τ : Φ` for columns `s, t : Fin (n τ)`: column
-`t` at place `τ` is replaced by itself plus `T` times column `s` at place `τ`, while all variables
-at other places are fixed. -/
+/-- The *multi-place column operation* at place $`\tau : \Phi` for columns {lean}`s`, {lean}`t` of
+type {lean}`Fin (n τ)`: column {lean}`t` at place {lean}`τ` is replaced by itself plus $`T` times
+column {lean}`s` at place {lean}`τ`, while all variables at other places are fixed. -/
 noncomputable def multiColumnOperation (τ : Φ) (s t : Fin (n τ)) :
     MvPolynomial (Σ i : Φ, Fin (N i) × Fin (n i)) R →ₐ[R]
       Polynomial (MvPolynomial (Σ i : Φ, Fin (N i) × Fin (n i)) R) :=
@@ -111,7 +135,7 @@ noncomputable def multiColumnOperation (τ : Φ) (s t : Fin (n τ)) :
       if p.snd.snd = h ▸ t then Polynomial.X * Polynomial.C (X ⟨τ, (h ▸ p.snd.fst, s)⟩) else 0
     else 0
 
-/-- Unfolding lemma for `multiColumnOperation`. -/
+/-- Unfolding lemma for {name}`multiColumnOperation`. -/
 theorem multiColumnOperation_def (τ : Φ) (s t : Fin (n τ)) :
     multiColumnOperation (N := N) R τ s t = aeval fun p ↦ Polynomial.C (X p) +
       if h : p.fst = τ then
@@ -119,7 +143,7 @@ theorem multiColumnOperation_def (τ : Φ) (s t : Fin (n τ)) :
       else 0 :=
   (rfl)
 
-/-- Value of `multiColumnOperation` on a variable `X p`. -/
+/-- Value of {name}`multiColumnOperation` on a variable $`X(p)`. -/
 @[simp]
 theorem multiColumnOperation_X (τ : Φ) (s t : Fin (n τ))
     (p : Σ i : Φ, Fin (N i) × Fin (n i)) :
@@ -129,8 +153,8 @@ theorem multiColumnOperation_X (τ : Φ) (s t : Fin (n τ))
       else 0 :=
   aeval_X _ _
 
-/-- `multiColumnOperation` at place `τ` acts as `columnOperation` on polynomials in the variables
-of place `τ`. -/
+/-- {name}`multiColumnOperation` at place {lean}`τ` acts as {name}`columnOperation` on polynomials
+in the variables of place {lean}`τ`. -/
 theorem multiColumnOperation_rename_same (τ : Φ) (s t : Fin (n τ))
     (g : MvPolynomial (Fin (N τ) × Fin (n τ)) R) :
     multiColumnOperation (N := N) R τ s t (rename (Sigma.mk τ) g) =
@@ -142,8 +166,8 @@ theorem multiColumnOperation_rename_same (τ : Φ) (s t : Fin (n τ))
     by_cases hp : p.snd = t <;> simp [hp]
   exact AlgHom.congr_fun h g
 
-/-- `multiColumnOperation` at place `τ` fixes polynomials in the variables of any other place
-`τ' ≠ τ`. -/
+/-- {name}`multiColumnOperation` at place {lean}`τ` fixes polynomials in the variables of any other
+place $`\tau' \ne \tau`. -/
 theorem multiColumnOperation_rename_ne {τ τ' : Φ} (hτ : τ' ≠ τ) (s t : Fin (n τ))
     (g : MvPolynomial (Fin (N τ') × Fin (n τ')) R) :
     multiColumnOperation (N := N) R τ s t (rename (Sigma.mk τ') g) =
@@ -164,10 +188,10 @@ open DualWeylModule
 
 variable (R : Type*) [CommSemiring R] {Φ : Type*} [DecidableEq Φ] {N n : Φ → ℕ}
 
-/-- The **multi-place dual Weyl module** `∇_R(N, d)` for a family of column degrees
-`d : ∀ τ : Φ, Fin (n τ) → ℕ`: the polynomials over `R` in the variables `x_{τ,a,s}` that are
-homogeneous of degree `d τ s` in column `s` at every place `τ`, and invariant under
-`multiColumnOperation R τ s t` for every `τ` and `s < t`. -/
+/-- The *multi-place dual Weyl module* $`\nabla_R(N, d)` for a family of column degrees
+{lean}`d : ∀ τ : Φ, Fin (n τ) → ℕ`: the polynomials over {lean}`R` in the variables $`x_{\tau,a,s}`
+that are homogeneous of degree $`d \tau s` in column $`s` at every place $`\tau`, and invariant
+under $`\operatorname{multiColumnOperation}(R, \tau, s, t)` for every $`\tau` and $`s < t`. -/
 noncomputable def multiDualWeylModule (N : Φ → ℕ) (d : ∀ τ, Fin (n τ) → ℕ) :
     Submodule R (MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) R) :=
   restrictSupport R {m | ∀ τ s, ∑ a : Fin (N τ), m ⟨τ, (a, s)⟩ = d τ s} ⊓
@@ -179,8 +203,9 @@ noncomputable def multiDualWeylModule (N : Φ → ℕ) (d : ∀ τ, Fin (n τ) �
 variable {R} {d : ∀ τ, Fin (n τ) → ℕ}
   {f : MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) R}
 
-/-- Membership in `multiDualWeylModule`: every monomial has column degree `d τ s` at each place
-`τ` and column `s`, and every `multiColumnOperation R τ s t` with `s < t` fixes `f`. -/
+/-- Membership in {name}`multiDualWeylModule`: every monomial has column degree $`d \tau s` at each
+place $`\tau` and column $`s`, and every $`\operatorname{multiColumnOperation}(R, \tau, s, t)` with
+$`s < t` fixes {lean}`f`. -/
 theorem mem_multiDualWeylModule :
     f ∈ multiDualWeylModule R N d ↔
       (∀ m ∈ f.support, ∀ τ s, ∑ a : Fin (N τ), m ⟨τ, (a, s)⟩ = d τ s) ∧
@@ -208,8 +233,8 @@ section ProdMem
 
 variable {R : Type*} [CommSemiring R] {Φ : Type*} [DecidableEq Φ] {N n : Φ → ℕ}
 
-/-- Embedding a one-place dual Weyl vector at place `τ` lands in `multiDualWeylModule` with
-degree `d` at `τ` and `0` at all other places. -/
+/-- Embedding a one-place dual Weyl vector at place {lean}`τ` lands in {name}`multiDualWeylModule`
+with degree {lean}`d` at {lean}`τ` and $`0` at all other places. -/
 theorem rename_mem_multiDualWeylModule (τ : Φ) {d : Fin (n τ) → ℕ}
     {f : MvPolynomial (Fin (N τ) × Fin (n τ)) R} (hf : f ∈ dualWeylModule R (N τ) d) :
     rename (Sigma.mk τ) f ∈ multiDualWeylModule R N (Pi.single τ d) := by
@@ -234,8 +259,8 @@ theorem rename_mem_multiDualWeylModule (τ : Φ) {d : Fin (n τ) → ℕ}
       simp [multiColumnOperation_rename_same, columnOperation_eq_C hf hst]
     · exact multiColumnOperation_rename_ne R (Ne.symm hτ) s t f
 
-/-- A product of one-place dual Weyl vectors at distinct places `τ : Φ` belongs to
-`multiDualWeylModule R N d`. -/
+/-- A product of one-place dual Weyl vectors at distinct places $`\tau : \Phi` belongs to
+{lean}`multiDualWeylModule R N d`. -/
 theorem prod_rename_mem_multiDualWeylModule [Fintype Φ] {d : ∀ τ, Fin (n τ) → ℕ}
     {f : ∀ τ, MvPolynomial (Fin (N τ) × Fin (n τ)) R}
     (hf : ∀ τ, f τ ∈ dualWeylModule R (N τ) (d τ)) :
@@ -250,10 +275,10 @@ theorem prod_rename_mem_multiDualWeylModule [Fintype Φ] {d : ∀ τ, Fin (n τ)
     (fun τ ↦ rename (Sigma.mk τ) (f τ))
     (fun τ _ ↦ rename_mem_multiDualWeylModule τ (hf τ))
 
-/-- **Multi-place bideterminants lie in the multi-place dual Weyl module.** For any family of
-Young diagrams `μ : Φ → YoungDiagram` with `(μ τ).colLen 0 ≤ n τ` and any family of fillings `T`,
-the product of the bideterminants of `T τ` lies in
-`multiDualWeylModule R N (fun τ s ↦ (μ τ).rowLen s)`. -/
+/-- *Multi-place bideterminants lie in the multi-place dual Weyl module.* For any family of Young
+diagrams {lean}`μ : Φ → YoungDiagram` with $`\operatorname{colLen}(\mu \tau, 0) \le n \tau` and any
+family of fillings {lean}`T`, the product of the bideterminants of $`T \tau` lies in
+{lean}`multiDualWeylModule R N (fun τ s ↦ (μ τ).rowLen s)`. -/
 theorem prod_rename_bideterminant_mem_multiDualWeylModule {R : Type*} [CommRing R] [Fintype Φ]
     {N n : Φ → ℕ} (μ : Φ → YoungDiagram) (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ)
     (T : ∀ τ i j, (i, j) ∈ μ τ → Fin (N τ)) :
@@ -261,8 +286,8 @@ theorem prod_rename_bideterminant_mem_multiDualWeylModule {R : Type*} [CommRing 
       multiDualWeylModule R N (fun τ s ↦ (μ τ).rowLen s) :=
   prod_rename_mem_multiDualWeylModule fun τ ↦ bideterminant_mem_dualWeylModule R (μ τ) (hμ τ) (T τ)
 
-/-- A variable of the first column at place `τ` is a multi-place dual Weyl vector of degree one in
-that column and zero elsewhere. -/
+/-- A variable of the first column at place {lean}`τ` is a multi-place dual Weyl vector of degree
+one in that column and zero elsewhere. -/
 theorem X_mem_multiDualWeylModule (τ : Φ) [NeZero (n τ)] (a : Fin (N τ)) :
     (X ⟨τ, a, 0⟩ : MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) R) ∈
       multiDualWeylModule R N (Pi.single τ (Pi.single 0 1)) := by
@@ -288,9 +313,9 @@ section MulLeft
 
 variable {R : Type*} [CommSemiring R] {Φ : Type*} [DecidableEq Φ] {N N' n : Φ → ℕ}
 
-/-- The multi-place row action, left translation `x ↦ z x` at every place, commutes with the
-multi-place column operations, which act on the columns: `multiColumnOperation` of the image
-is the image of `multiColumnOperation` under the coefficientwise row action. -/
+/-- The multi-place row action, left translation $`x \mapsto z x` at every place, commutes with the
+multi-place column operations, which act on the columns: {name}`multiColumnOperation` of the image
+is the image of {name}`multiColumnOperation` under the coefficientwise row action. -/
 theorem multiColumnOperation_prodMvPolynomialMulLeft (z : ∀ τ, Matrix (Fin (N' τ)) (Fin (N τ)) R)
     (τ : Φ) (s t : Fin (n τ)) (f : MvPolynomial (Σ i : Φ, Fin (N' i) × Fin (n i)) R) :
     multiColumnOperation R τ s t (Matrix.prodMvPolynomialMulLeft z f) =
@@ -321,9 +346,10 @@ theorem multiColumnOperation_prodMvPolynomialMulLeft (z : ∀ τ, Matrix (Fin (N
     · simp [hτ]
   exact congr($h f)
 
-/-- **The row action preserves the multi-place dual Weyl module.** For every family of
-`N' τ × N τ` matrices `z τ`, the row action replacing the variables at every place `τ` by the
-entries of `z τ * x_τ` maps `multiDualWeylModule R N' d` into `multiDualWeylModule R N d`. -/
+/-- *The row action preserves the multi-place dual Weyl module.* For every family of
+$`N' \tau \times N \tau` matrices $`z \tau`, the row action replacing the variables at every place
+$`\tau` by the entries of $`z(\tau) \cdot x_{\tau}` maps {lean}`multiDualWeylModule R N' d` into
+{lean}`multiDualWeylModule R N d`. -/
 theorem prodMvPolynomialMulLeft_mem_multiDualWeylModule
     (z : ∀ τ, Matrix (Fin (N' τ)) (Fin (N τ)) R) {d : ∀ τ, Fin (n τ) → ℕ}
     {f : MvPolynomial (Σ τ : Φ, Fin (N' τ) × Fin (n τ)) R}
@@ -356,7 +382,7 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R →+* S) {Φ : 
   {N n : Φ → ℕ}
 
 /-- The multi-place column operations commute with a change of coefficients.
-This adapts `TauCeti.DualWeylModule.columnOperation_map`. -/
+This adapts {name}`TauCeti.DualWeylModule.columnOperation_map`. -/
 theorem multiColumnOperation_map (τ : Φ) (s t : Fin (n τ))
     (f : MvPolynomial (Σ i : Φ, Fin (N i) × Fin (n i)) R) :
     multiColumnOperation S τ s t (map φ f) =
@@ -369,8 +395,8 @@ theorem multiColumnOperation_map (τ : Φ) (s t : Fin (n τ))
         Polynomial.map_C]; split_ifs <;> simp
   exact congr($h f)
 
-/-- A change of coefficients maps the multi-place dual Weyl module over `R` into the one over
-`S`, as in `TauCeti.DualWeylModule.map_mem_dualWeylModule`. -/
+/-- A change of coefficients maps the multi-place dual Weyl module over {lean}`R` into the one over
+{lean}`S`, as in {name}`TauCeti.DualWeylModule.map_mem_dualWeylModule`. -/
 theorem map_mem_multiDualWeylModule {d : ∀ τ, Fin (n τ) → ℕ}
     {f : MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) R} (hf : f ∈ multiDualWeylModule R N d) :
     map φ f ∈ multiDualWeylModule S N d := by
@@ -379,7 +405,7 @@ theorem map_mem_multiDualWeylModule {d : ∀ τ, Fin (n τ) → ℕ}
   rw [multiColumnOperation_map, hf.2 τ s t hst, Polynomial.map_C]
 
 /-- An injective coefficient map reflects membership in the multi-place dual Weyl module,
-as in `TauCeti.DualWeylModule.map_mem_dualWeylModule_iff`. -/
+as in {name}`TauCeti.DualWeylModule.map_mem_dualWeylModule_iff`. -/
 theorem map_mem_multiDualWeylModule_iff {φ : R →+* S} (hφ : Function.Injective φ)
     {d : ∀ τ, Fin (n τ) → ℕ}
     {f : MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) R} :
@@ -394,9 +420,10 @@ section BaseChange
 
 variable (R S) (N : Φ → ℕ)
 
-/-- **Change of coefficients on the multi-place dual Weyl module**: the `R`-linear map from the
-multi-place dual Weyl module over `R` to the one over the `R`-algebra `S` that applies
-`algebraMap R S` to the coefficients (`TauCeti.DualWeylModule.map_mem_multiDualWeylModule`). -/
+/-- *Change of coefficients on the multi-place dual Weyl module*: the {lean}`R`-linear map from the
+multi-place dual Weyl module over {lean}`R` to the one over the {lean}`R`-algebra {lean}`S` that
+applies {lean}`algebraMap R S` to the coefficients
+({name}`TauCeti.DualWeylModule.map_mem_multiDualWeylModule`). -/
 noncomputable def multiBaseChangeMap [Algebra R S]
     (d : ∀ τ, Fin (n τ) → ℕ) :
     multiDualWeylModule R N d →ₗ[R] multiDualWeylModule S N d :=
@@ -419,7 +446,8 @@ section Splitting
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Reindexing `multiDualWeylModule` along an equivalence of place index types `e : Φ ≃ Ψ`. -/
+/-- Reindexing {name}`multiDualWeylModule` along an equivalence of place index types
+$`e : \Phi \simeq \Psi`. -/
 theorem rename_sigmaCongrLeft_mem_multiDualWeylModule_iff {Φ Ψ : Type*} [DecidableEq Φ]
     [DecidableEq Ψ] {N n : Ψ → ℕ} {d : ∀ ψ, Fin (n ψ) → ℕ} (e : Φ ≃ Ψ)
     {f : MvPolynomial (Σ τ : Φ, Fin (N (e τ)) × Fin (n (e τ))) R} :
@@ -629,8 +657,8 @@ private theorem linearIndependent_prod_rename_bideterminant_ssytFilling_fin :
     have := ih (fun T' ↦ g (Fin.cons (T 0) T')) (hli0 (T 0)) (fun τ ↦ T τ.succ)
     rwa [hT] at this
 
-/-- **Multi-place linear independence.** Products of standard bideterminants over a finite set of
-places `Φ` are linearly independent over every commutative ring `R`. -/
+/-- *Multi-place linear independence.* Products of standard bideterminants over a finite set of
+places {lean}`Φ` are linearly independent over every commutative ring {lean}`R`. -/
 theorem linearIndependent_prod_rename_bideterminant_ssytFilling {Φ : Type*} [Fintype Φ]
     (N n : Φ → ℕ) (μ : Φ → YoungDiagram) (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ) :
     LinearIndependent R fun T : ∀ τ : Φ, BoundedSSYT (N τ) (μ τ) ↦
@@ -738,8 +766,8 @@ private theorem multiDualWeylModule_le_span_prod_rename_bideterminant_ssytFillin
     refine Submodule.span_mono ?_ hpre
     rintro _ ⟨_, ⟨T, rfl⟩, rfl⟩; exact ⟨T, by simp⟩
 
-/-- **Multi-place spanning.** Products of standard bideterminants span `multiDualWeylModule` over
-every commutative ring `R`. -/
+/-- *Multi-place spanning.* Products of standard bideterminants span {name}`multiDualWeylModule`
+over every commutative ring {lean}`R`. -/
 theorem multiDualWeylModule_le_span_prod_rename_bideterminant_ssytFilling {Φ : Type*} [Fintype Φ]
     [DecidableEq Φ] (N n : Φ → ℕ) (μ : Φ → YoungDiagram) (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ) :
     multiDualWeylModule R N (fun τ s ↦ (μ τ).rowLen s) ≤
@@ -763,9 +791,10 @@ theorem multiDualWeylModule_le_span_prod_rename_bideterminant_ssytFilling {Φ : 
   exact ⟨Equiv.piCongrLeft (fun τ ↦ BoundedSSYT (N τ) (μ τ)) e.symm T,
     (renameEquiv_prod_rename_bideterminant hμ e.symm T).symm⟩
 
-/-- **The multi-place standard bideterminant basis** of
-`multiDualWeylModule R N (fun τ s ↦ (μ τ).rowLen s)` over any commutative ring `R`, indexed by
-families of bounded semistandard tableaux `T : ∀ τ : Φ, BoundedSSYT (N τ) (μ τ)`. -/
+/-- *The multi-place standard bideterminant basis* of
+{lean}`multiDualWeylModule R N (fun τ s ↦ (μ τ).rowLen s)` over any commutative ring {lean}`R`,
+indexed by families of bounded semistandard tableaux $`T` of type
+{lean}`∀ τ : Φ, BoundedSSYT (N τ) (μ τ)`. -/
 noncomputable def multiStandardBasis {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
     (R : Type*) [CommRing R] (N : Φ → ℕ) {n : Φ → ℕ} {μ : Φ → YoungDiagram}
     (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ) :
@@ -791,7 +820,7 @@ noncomputable def multiStandardBasis {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
       obtain ⟨y, hy, hyx⟩ := Submodule.mem_map.mp hmem
       exact Subtype.ext hyx ▸ hy)
 
-/-- Evaluation of `multiStandardBasis` at a family of bounded semistandard tableaux. -/
+/-- Evaluation of {name}`multiStandardBasis` at a family of bounded semistandard tableaux. -/
 @[simp]
 theorem coe_multiStandardBasis {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
     (R : Type*) [CommRing R] (N : Φ → ℕ) {n : Φ → ℕ} {μ : Φ → YoungDiagram}
@@ -800,9 +829,10 @@ theorem coe_multiStandardBasis {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
       ∏ τ : Φ, rename (Sigma.mk τ) (bideterminant R (μ τ) (hμ τ) (ssytFilling (T τ))) := by
   simp [multiStandardBasis]
 
-/-- A product across places `τ` and factors `j : Ω τ` of determinants `det (ξ τ j * X_τ)`, with
-columns labelled by arbitrary bijections `e τ : p τ ≃ Fin (k τ)`, lies in the multi-place dual Weyl
-module of constant column degree `Fintype.card (Ω τ)` at each place `τ`. -/
+/-- A product across places $`\tau` and factors $`j : \Omega \tau` of determinants
+$`\det(\xi(\tau, j) \cdot X_{\tau})`, with columns labelled by arbitrary bijections
+$`e \tau : p \tau \simeq \operatorname{Fin}(k \tau)`, lies in the multi-place dual Weyl module of
+constant column degree {name}`Fintype.card` of $`\Omega \tau` at each place $`\tau`. -/
 theorem prod_det_mul_X_mem_multiDualWeylModule {R Φ : Type*} [CommRing R] [Fintype Φ]
     [DecidableEq Φ] {N k : Φ → ℕ} {p : Φ → Type*} [∀ τ, Fintype (p τ)] [∀ τ, DecidableEq (p τ)]
     {Ω : Φ → Type*} [∀ τ, Fintype (Ω τ)]
@@ -832,8 +862,8 @@ variable (R S : Type*) {Φ : Type*} [DecidableEq Φ] (N : Φ → ℕ) {n : Φ �
 variable [CommRing R] [CommRing S] [Algebra R S] {μ : Φ → YoungDiagram}
   (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ)
 
-/-- For finitely many places and diagrams with at most `n τ` rows, changing coefficients sends
-the multi-place standard basis over `R` to the one over `S`. -/
+/-- For finitely many places and diagrams with at most $`n \tau` rows, changing coefficients sends
+the multi-place standard basis over {lean}`R` to the one over {lean}`S`. -/
 @[simp]
 theorem multiBaseChangeMap_multiStandardBasis [Fintype Φ] (T : ∀ τ : Φ, BoundedSSYT (N τ) (μ τ)) :
     multiBaseChangeMap R S N (fun τ s ↦ (μ τ).rowLen s) (multiStandardBasis R N hμ T) =

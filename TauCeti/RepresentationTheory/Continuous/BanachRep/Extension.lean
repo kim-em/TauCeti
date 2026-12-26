@@ -10,13 +10,15 @@ import TauCeti.LinearAlgebra.Dimension.Prod
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.LinearMap.Comp
 
+set_option doc.verso true
+
 /-!
 # Almost-split extensions of Banach representations
 
 In Fontaine's terminology an extension is almost split if, after dividing the middle term
 by a finite-dimensional invariant subspace of the kernel, the projection admits a continuous
 equivariant section. This condition only involves the projection, so we define
-`TauCeti.BanachRep.IsAlmostSplit` for a morphism.
+{forward}`TauCeti.BanachRep.IsAlmostSplit` for a morphism.
 
 For such an extension the middle term is almost isomorphic to the product of the end terms,
 with height zero. Together with additivity of heights under products of almost isomorphisms,
@@ -24,10 +26,10 @@ this allows one to assemble a presentation of the middle term from presentations
 
 ## References
 
-* J.-M. Fontaine, *Presque C_p-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), Théorème D and §5.2.
-* P. Colmez and W. Nizioł, *On the cohomology of p-adic analytic spaces, II: The
-  C_st-conjecture* (2025), §2.2.1.
+* P. Colmez and W. Nizioł, _On the cohomology of $`p`-adic analytic spaces, II: The
+  $`C_{\mathrm{st}}`-conjecture_ (2025), §2.2.1.
 -/
 
 public section
@@ -41,7 +43,7 @@ namespace TauCeti.BanachRep
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {G : Type v} [Monoid G] [TopologicalSpace G] {X Y Z : BanachRep.{w} 𝕜 G}
 
-/-- A morphism is **almost split** in Fontaine's sense if it admits a continuous equivariant
+/-- A morphism is *almost split* in Fontaine's sense if it admits a continuous equivariant
 section after quotienting its source by a finite-dimensional invariant subspace of its kernel. -/
 def IsAlmostSplit (q : Y ⟶ Z) : Prop :=
   ∃ (W : Submodule 𝕜 Y) (_ : FiniteDimensional 𝕜 W)

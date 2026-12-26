@@ -12,18 +12,22 @@ public import TauCeti.RepresentationTheory.Continuous.Conjugate
 public import TauCeti.RepresentationTheory.Continuous.OrthogonalDecomposition
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Equivalence
 import TauCeti.RepresentationTheory.Compact.UnitaryModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Peter-Weyl theorem: the matrix coefficients are a Hilbert basis of `L²(G)`
+# The Peter-Weyl theorem: the matrix coefficients are a Hilbert basis of $`L^2(G)`
 
-Let `G` be a compact group. Schur orthogonality
-(`TauCeti/RepresentationTheory/Compact/Orthonormal.lean`) says that the normalized matrix
-coefficients `√(dim V_i) · (π i)_{ab}` of a family of pairwise inequivalent finite-dimensional
-irreducible unitary continuous representations form an *orthonormal system* in `L²(G)`. This file
-proves that when the family is moreover **exhaustive** the system is *complete*, so it is a
-**Hilbert basis** of `L²(G)`: the Peter-Weyl theorem. Hausdorffness is nowhere needed, here or
-in the unconditional standard basis at the end: what the density argument runs on are the
-mollifiers of `Compact/ApproximateIdentity.lean`, which are built without it.
+Let $`G` be a compact group. Schur orthogonality
+({module}`TauCeti.RepresentationTheory.Compact.Orthonormal`) says that the normalized matrix
+coefficients $`\sqrt{\dim V_i} \cdot (\pi i)_{ab}` of a family of pairwise inequivalent
+finite-dimensional irreducible unitary continuous representations form an _orthonormal system_ in
+$`L^2(G)`. This file proves that when the family is moreover *exhaustive* the system is _complete_,
+so it is a *Hilbert basis* of $`L^2(G)`: the Peter-Weyl theorem. Hausdorffness is nowhere needed,
+here or in the unconditional standard basis at the end: what the density argument runs on are the
+mollifiers of {module}`TauCeti.RepresentationTheory.Compact.ApproximateIdentity`, which are built
+without it.
 
 ## "One representative per equivalence class" is data
 
@@ -31,97 +35,108 @@ The index of the basis is not free. It hides a choice of model spaces, of unitar
 representations on them, and of orthonormal bases; a theorem that merely asserts the existence of
 such a family says nothing about which functions the basis consists of. Both are pinned here.
 
-* `TauCeti.IrrepModel` is one chosen model: a natural number `dim`, a continuous unitary
-  irreducible representation on the standard Hilbert space `EuclideanSpace 𝕜 (Fin dim)`, whose
-  orthonormal basis is therefore `EuclideanSpace.basisFun`, not a further choice.
-* `TauCeti.IsIrrepSkeleton models` says the family `models` is a skeleton of the unitary dual:
-  pairwise inequivalent, and exhaustive in the sense that every continuous unitary irreducible
-  representation on a standard model space is carried onto some `models i` by a linear isometry
-  equivalence. Exhaustion is asked for in unitary form, which is no restriction: between
-  irreducible unitary representations Schur's lemma makes every intertwining isomorphism a scalar
-  multiple of an isometry (`ContRepresentation.exists_linearIsometryEquiv_congr_eq`).
-* `TauCeti.peterWeylBasis` is a `HilbertBasis`, defined outright rather than existentially, and
-  `TauCeti.coe_peterWeylBasis` identifies its elements as the normalized matrix coefficients
-  `TauCeti.peterWeylFamily`. The element-level content is therefore available on the nose.
+* {forward}`TauCeti.IrrepModel` is one chosen model: a natural number
+  {forward (full := TauCeti.IrrepModel.dim)}`dim`, a continuous unitary irreducible representation
+  on the standard Hilbert space
+  $`\operatorname{EuclideanSpace}(\mathbb{k}, \operatorname{Fin}(\operatorname{dim}))`, whose
+  orthonormal basis is therefore {name}`EuclideanSpace.basisFun`, not a further choice.
+* {forward}`TauCeti.IsIrrepSkeleton` of $`\operatorname{models}` says the family
+  $`\operatorname{models}` is a skeleton of the unitary dual: pairwise inequivalent, and exhaustive
+  in the sense that every continuous unitary irreducible representation on a standard model space is
+  carried onto some $`\operatorname{models}(i)` by a linear isometry equivalence. Exhaustion is
+  asked for in unitary form, which is no restriction: between irreducible unitary representations
+  Schur's lemma makes every intertwining isomorphism a scalar multiple of an isometry
+  ({name}`ContRepresentation.exists_linearIsometryEquiv_congr_eq`).
+* {forward}`TauCeti.peterWeylBasis` is a {name}`HilbertBasis`, defined outright rather than
+  existentially, and {forward}`TauCeti.coe_peterWeylBasis` identifies its elements as the normalized
+  matrix coefficients {forward}`TauCeti.peterWeylFamily`. The element-level content is therefore
+  available on the nose.
 
 Nothing here is conditional on a skeleton being available: one is built at the end of the file.
-Because a model's carrier is a standard space `EuclideanSpace 𝕜 (Fin n)`, unitary equivalence is
-an equivalence relation on the *type* `TauCeti.IrrepModel 𝕜 G`, and choosing a representative in
-each class gives `TauCeti.IrrepClass.model`, a skeleton by
-`TauCeti.isIrrepSkeleton_model`. Feeding it to `TauCeti.peterWeylBasis` gives
-`TauCeti.stdPeterWeylBasis`, a Hilbert basis of `L²(G)` for every compact `G` with no
-hypothesis left over. Pairwise inequivalence of the representatives is the point where the
-rescaling above is used.
+Because a model's carrier is a standard space {forward_lean}`EuclideanSpace 𝕜 (Fin n)`, unitary
+equivalence is an equivalence relation on the _type_ $`\operatorname{IrrepModel}(\mathbb{k}, G)`,
+and choosing a representative in each class gives {forward}`TauCeti.IrrepClass.model`, a skeleton by
+{forward}`TauCeti.isIrrepSkeleton_model`. Feeding it to {forward}`TauCeti.peterWeylBasis` gives
+{forward}`TauCeti.stdPeterWeylBasis`, a Hilbert basis of $`L^2(G)` for every compact $`G` with no
+hypothesis left over. Pairwise inequivalence of the representatives is the point where the rescaling
+above is used.
 
 ## The completeness argument
 
-Orthonormality is quoted from Schur. Completeness is what is proved here, and it factors through
-the span `TauCeti.modelSubmodule` of the matrix coefficients of the models inside `C(G, 𝕜)`.
+Orthonormality is quoted from Schur. Completeness is what is proved here, and it factors through the
+span {forward}`TauCeti.modelSubmodule` of the matrix coefficients of the models inside
+$`C(G, \mathbb{k})`.
 
-1. *Irreducible representations.* A continuous unitary irreducible representation on any
+1. _Irreducible representations._ A continuous unitary irreducible representation on any
    finite-dimensional inner product space is carried to a standard model by
-   `stdOrthonormalBasis`, hence onto some `models i` by exhaustion, and matrix coefficients are
-   unchanged along an isometry (`LinearIsometryEquiv.matrixCoeff_congr`).
-2. *Unitary representations.* An arbitrary continuous unitary representation splits as an
-   orthogonal direct sum of irreducible subrepresentations
-   (`ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition`), and for
-   a vector `v` in one block the functional `⟪·, w⟫` only sees the orthogonal projection of `w`
-   onto that block, so every matrix coefficient reduces to matrix coefficients of the blocks.
-3. *Density.* The analytic core of Peter-Weyl
-   (`TauCeti/RepresentationTheory/Compact/RepresentativeDensity.lean`) approximates a continuous
-   function by convolutions, and expands each convolution along the eigenspaces of the
-   convolution operator. Those eigenspace representations are unitary
-   (`TauCeti.isUnitary_convolutionEigenspaceRepresentation`), so step 2 applies to them and the
-   *models'* coefficients are already uniformly dense: no unitarization of an arbitrary
+   {name}`stdOrthonormalBasis`, hence onto some $`\operatorname{models}(i)` by exhaustion, and
+   matrix coefficients are unchanged along an isometry
+   ({name}`LinearIsometryEquiv.matrixCoeff_congr`).
+2. _Unitary representations._ An arbitrary continuous unitary representation splits as an orthogonal
+   direct sum of irreducible subrepresentations
+   ({name}`ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition`), and for a
+   vector $`v` in one block the functional $`\langle \cdot, w \rangle` only sees the orthogonal
+   projection of $`w` onto that block, so every matrix coefficient reduces to matrix coefficients of
+   the blocks.
+3. _Density._ The analytic core of Peter-Weyl
+   ({module}`TauCeti.RepresentationTheory.Compact.RepresentativeDensity`) approximates a continuous
+   function by convolutions, and expands each convolution along the eigenspaces of the convolution
+   operator. Those eigenspace representations are unitary
+   ({name}`TauCeti.isUnitary_convolutionEigenspaceRepresentation`), so step 2 applies to them and
+   the _models'_ coefficients are already uniformly dense: no unitarization of an arbitrary
    representation is needed anywhere.
-4. *Passage to `L²`.* Continuous functions are dense in `L²` of a finite measure on a compact
-   space, so the span of the models' coefficients is dense in `L²(G)` and its orthogonal
-   complement vanishes, which is the hypothesis of `HilbertBasis.mkOfOrthogonalEqBot`.
+4. _Passage to $`L^2`._ Continuous functions are dense in $`L^2` of a finite measure on a compact
+   space, so the span of the models' coefficients is dense in $`L^2(G)` and its orthogonal
+   complement vanishes, which is the hypothesis of {name}`HilbertBasis.mkOfOrthogonalEqBot`.
 
 ## Main definitions
 
-* `TauCeti.IrrepModel`, `TauCeti.IsIrrepSkeleton`: the chosen data and the exhaustion property.
-* `TauCeti.modelSubmodule`: the span of the models' matrix coefficients in `C(G, 𝕜)`.
-* `TauCeti.peterWeylFamily`: the normalized matrix coefficients, indexed by
-  `Σ i, Fin (models i).dim × Fin (models i).dim`.
-* `TauCeti.peterWeylBasis`: **the Peter-Weyl Hilbert basis of `L²(G)`.**
-* `TauCeti.peterWeylCoeff`: the Fourier coefficient against a normalized matrix coefficient.
-* `TauCeti.IrrepClass`, `TauCeti.IrrepClass.model`: the models up to unitary equivalence, and the
-  representative chosen in each class.
-* `TauCeti.stdPeterWeylBasis`: the Peter-Weyl basis of `L²(G)` on the chosen representatives, with
-  no skeleton assumed.
+* {forward}`TauCeti.IrrepModel`, {forward}`TauCeti.IsIrrepSkeleton`: the chosen data and the
+  exhaustion property.
+* {forward}`TauCeti.modelSubmodule`: the span of the models' matrix coefficients in
+  $`C(G, \mathbb{k})`.
+* {forward}`TauCeti.peterWeylFamily`: the normalized matrix coefficients, indexed by
+  $`\Sigma_i \operatorname{Fin}(\operatorname{dim}(\operatorname{models}(i))) \times \operatorname{Fin}(\operatorname{dim}(\operatorname{models}(i)))`.
+* {forward}`TauCeti.peterWeylBasis`: *the Peter-Weyl Hilbert basis of $`L^2(G)`.*
+* {forward}`TauCeti.peterWeylCoeff`: the Fourier coefficient against a normalized matrix
+  coefficient.
+* {forward}`TauCeti.IrrepClass`, {forward}`TauCeti.IrrepClass.model`: the models up to unitary
+  equivalence, and the representative chosen in each class.
+* {forward}`TauCeti.stdPeterWeylBasis`: the Peter-Weyl basis of $`L^2(G)` on the chosen
+  representatives, with no skeleton assumed.
 
 ## Main statements
 
-* `TauCeti.IrrepModel.dim_pos`: a model has positive dimension, its carrier being nonzero.
-* `TauCeti.IsIrrepSkeleton.matrixCoeff_mem`: every matrix coefficient of a finite-dimensional
-  unitary continuous representation is a linear combination of the models' matrix coefficients.
-* `TauCeti.IsIrrepSkeleton.dense_modelSubmodule`: those coefficients are uniformly dense in
-  `C(G, 𝕜)`.
-* `TauCeti.IsIrrepSkeleton.exists_nonempty_equiv`: every finite-dimensional irreducible continuous
-  representation is equivalent to a member of a skeleton.
-* `TauCeti.IsIrrepSkeleton.orthogonal_span_peterWeylFamily_eq_bot`: the completeness of the
-  orthonormal system.
-* `TauCeti.coe_peterWeylBasis`, `TauCeti.coe_stdPeterWeylBasis`: the basis is the normalized
-  matrix coefficients.
-* `TauCeti.peterWeylFamily_eq_toLp`: each family element is the `L²` class of its normalized
-  continuous matrix coefficient.
-* `TauCeti.coeFn_peterWeylFamily`: the almost-everywhere representative of a normalized matrix
-  coefficient.
-* `TauCeti.peterWeylBasis_repr_apply`, `TauCeti.stdPeterWeylBasis_repr_apply`: the abstract basis
-  coordinates are the explicit Haar-integral Fourier coefficients.
-* `TauCeti.hasSum_peterWeyl_expansion`: reconstruction of an `L²` function from its Peter-Weyl
+* {forward}`TauCeti.IrrepModel.dim_pos`: a model has positive dimension, its carrier being nonzero.
+* {forward}`TauCeti.IsIrrepSkeleton.matrixCoeff_mem`: every matrix coefficient of a
+  finite-dimensional unitary continuous representation is a linear combination of the models' matrix
   coefficients.
-* `TauCeti.tsum_conj_peterWeylCoeff_mul_peterWeylCoeff`,
-  `TauCeti.tsum_norm_sq_peterWeylCoeff`: polarized and norm-square Parseval identities.
-* `TauCeti.isIrrepSkeleton_model`: the chosen representatives are a skeleton, so the hypothesis of
-  `TauCeti.peterWeylBasis` is satisfiable and the theorem is not conditional.
+* {forward}`TauCeti.IsIrrepSkeleton.dense_modelSubmodule`: those coefficients are uniformly dense in
+  $`C(G, \mathbb{k})`.
+* {forward}`TauCeti.IsIrrepSkeleton.exists_nonempty_equiv`: every finite-dimensional irreducible
+  continuous representation is equivalent to a member of a skeleton.
+* {forward}`TauCeti.IsIrrepSkeleton.orthogonal_span_peterWeylFamily_eq_bot`: the completeness of the
+  orthonormal system.
+* {forward}`TauCeti.coe_peterWeylBasis`, {forward}`TauCeti.coe_stdPeterWeylBasis`: the basis is the
+  normalized matrix coefficients.
+* {forward}`TauCeti.peterWeylFamily_eq_toLp`: each family element is the $`L^2` class of its
+  normalized continuous matrix coefficient.
+* {forward}`TauCeti.coeFn_peterWeylFamily`: the almost-everywhere representative of a normalized
+  matrix coefficient.
+* {forward}`TauCeti.peterWeylBasis_repr_apply`, {forward}`TauCeti.stdPeterWeylBasis_repr_apply`: the
+  abstract basis coordinates are the explicit Haar-integral Fourier coefficients.
+* {forward}`TauCeti.hasSum_peterWeyl_expansion`: reconstruction of an $`L^2` function from its
+  Peter-Weyl coefficients.
+* {forward}`TauCeti.tsum_conj_peterWeylCoeff_mul_peterWeylCoeff`,
+  {forward}`TauCeti.tsum_norm_sq_peterWeylCoeff`: polarized and norm-square Parseval identities.
+* {forward}`TauCeti.isIrrepSkeleton_model`: the chosen representatives are a skeleton, so the
+  hypothesis of {forward}`TauCeti.peterWeylBasis` is satisfiable and the theorem is not conditional.
 
 ## References
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 2.
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC (2016), §5.2.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 2.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC (2016), §5.2.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III.
 -/
 
@@ -134,9 +149,10 @@ namespace TauCeti
 
 /-! ### Chosen models of the irreducible representations -/
 
-/-- **A chosen model of a finite-dimensional irreducible unitary continuous representation.** The
-carrier is the standard Hilbert space `EuclideanSpace 𝕜 (Fin dim)`, so the model comes with a
-canonical orthonormal basis and no further choice is hidden in it. -/
+/-- *A chosen model of a finite-dimensional irreducible unitary continuous representation.* The
+carrier is the standard Hilbert space
+$`\operatorname{EuclideanSpace}(\mathbb{k}, \operatorname{Fin}(\operatorname{dim}))`, so the model
+comes with a canonical orthonormal basis and no further choice is hidden in it. -/
 structure IrrepModel (𝕜 G : Type*) [RCLike 𝕜] [Group G] [TopologicalSpace G] where
   /-- The dimension of the model, which is also the size of its index type. -/
   dim : ℕ
@@ -160,7 +176,7 @@ instance isSimpleModule_asModule (m : IrrepModel 𝕜 G) :
   (Representation.irreducible_iff_isSimpleModule_asModule _).mp m.isIrreducible
 
 /-- The canonical linear isometry from the scalar field to the standard one-dimensional carrier of
-an `IrrepModel`. It matches the standard orthonormal bases on the two spaces. -/
+an {name}`IrrepModel`. It matches the standard orthonormal bases on the two spaces. -/
 noncomputable def oneDimensionalEquiv :
     𝕜 ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin 1) :=
   let e : Fin (Module.finrank 𝕜 𝕜) ≃ Fin 1 := finCongr (by simp)
@@ -177,8 +193,9 @@ theorem basis_def (m : IrrepModel 𝕜 G) :
     m.basis = EuclideanSpace.basisFun (Fin m.dim) 𝕜 :=
   (rfl)
 
-/-- **A model of an irreducible representation has positive dimension.** Equivalently, its carrier
-`EuclideanSpace 𝕜 (Fin dim)` is nonzero, so its index type `Fin dim` is nonempty. -/
+/-- *A model of an irreducible representation has positive dimension.* Equivalently, its carrier
+$`\operatorname{EuclideanSpace}(\mathbb{k}, \operatorname{Fin}(\operatorname{dim}))` is nonzero, so
+its index type {lean}`Fin m.dim` is nonempty. -/
 theorem dim_pos (m : IrrepModel 𝕜 G) : 0 < m.dim := by
   simpa using Representation.IsIrreducible.finrank_pos m.isIrreducible
 
@@ -193,8 +210,8 @@ variable {𝕜 G ι : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTop
 def modelCoeffs (models : ι → IrrepModel 𝕜 G) : Set C(G, 𝕜) :=
   {f | ∃ i v w, f = ContRepresentation.matrixCoeff (models i).rep (models i).continuous_rep v w}
 
-/-- The span, inside `C(G, 𝕜)`, of the matrix coefficients of a family of models. Peter-Weyl is
-the statement that for a skeleton of the unitary dual this is dense. -/
+/-- The span, inside $`C(G, \mathbb{k})`, of the matrix coefficients of a family of models.
+Peter-Weyl is the statement that for a skeleton of the unitary dual this is dense. -/
 noncomputable def modelSubmodule (models : ι → IrrepModel 𝕜 G) : Submodule 𝕜 C(G, 𝕜) :=
   Submodule.span 𝕜 (modelCoeffs models)
 
@@ -206,13 +223,14 @@ theorem matrixCoeff_mem_modelSubmodule (models : ι → IrrepModel 𝕜 G) (i : 
       modelSubmodule models :=
   Submodule.subset_span ⟨i, v, w, rfl⟩
 
-/-- **A skeleton of the unitary dual of `G`.** The family `models` is pairwise inequivalent and
-exhausts the finite-dimensional irreducible unitary continuous representations: every one of them
-on a standard model space is carried onto some `models i` by a linear isometry equivalence.
+/-- *A skeleton of the unitary dual of {lean}`G`.* The family {lean}`models` is pairwise
+inequivalent and exhausts the finite-dimensional irreducible unitary continuous representations:
+every one of them on a standard model space is carried onto some $`\operatorname{models}(i)` by a
+linear isometry equivalence.
 
-Exhaustion in *unitary* form is no restriction. Between finite-dimensional irreducible unitary
+Exhaustion in _unitary_ form is no restriction. Between finite-dimensional irreducible unitary
 representations Schur's lemma makes any intertwining isomorphism a scalar multiple of a unitary
-one (`ContRepresentation.exists_linearIsometryEquiv_congr_eq`), so a family exhaustive up
+one ({name}`ContRepresentation.exists_linearIsometryEquiv_congr_eq`), so a family exhaustive up
 to isomorphism is exhaustive up to unitary isomorphism. -/
 structure IsIrrepSkeleton (models : ι → IrrepModel 𝕜 G) : Prop where
   /-- Distinct members of the family are inequivalent. -/
@@ -231,10 +249,10 @@ namespace IsIrrepSkeleton
 variable {models : ι → IrrepModel 𝕜 G}
 
 omit [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] in
-/-- **The matrix coefficients of an irreducible representation are accounted for.** A
+/-- *The matrix coefficients of an irreducible representation are accounted for.* A
 finite-dimensional irreducible unitary continuous representation is carried to a standard model by
-`stdOrthonormalBasis`, and from there onto a member of the skeleton; matrix coefficients survive
-both isometries. -/
+{name}`stdOrthonormalBasis`, and from there onto a member of the skeleton; matrix coefficients
+survive both isometries. -/
 theorem matrixCoeff_mem_of_isIrreducible (h : IsIrrepSkeleton models) {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
     {π : ContRepresentation 𝕜 G V} (hπ : Continuous π) (hu : ContRepresentation.IsUnitary π)
@@ -253,7 +271,7 @@ theorem matrixCoeff_mem_of_isIrreducible (h : IsIrrepSkeleton models) {V : Type*
   simp
 
 omit [MeasurableSpace G] [BorelSpace G] in
-/-- **A skeleton exhausts the irreducibles up to equivalence.** Every finite-dimensional
+/-- *A skeleton exhausts the irreducibles up to equivalence.* Every finite-dimensional
 irreducible continuous representation on a normed space is equivalent to a member of the
 skeleton. -/
 theorem exists_nonempty_equiv (h : IsIrrepSkeleton models) {W : Type*} [NormedAddCommGroup W]
@@ -267,10 +285,10 @@ theorem exists_nonempty_equiv (h : IsIrrepSkeleton models) {W : Type*} [NormedAd
     e'.toContinuousLinearEquiv)⟩⟩
 
 omit [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] in
-/-- **A matrix coefficient of a vector in an irreducible invariant subspace is accounted for.**
-If `W` is a finite-dimensional subspace invariant under `π`, on which `π` restricts to a unitary
-irreducible representation, then for `x ∈ W` and any `w` the matrix coefficient of `π` at `x`, `w`
-lies in the span of the skeleton's coefficients. -/
+/-- *A matrix coefficient of a vector in an irreducible invariant subspace is accounted for.* If
+{lean}`W` is a finite-dimensional subspace invariant under {lean}`π`, on which {lean}`π` restricts
+to a unitary irreducible representation, then for $`x \in W` and any {lean}`w` the matrix
+coefficient of {lean}`π` at {lean}`x`, {lean}`w` lies in the span of the skeleton's coefficients. -/
 theorem matrixCoeff_mem_of_mem_of_isIrreducible (h : IsIrrepSkeleton models) {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
     {π : ContRepresentation 𝕜 G V} (hπ : Continuous π)
@@ -299,7 +317,7 @@ theorem matrixCoeff_mem_of_mem_of_isIrreducible (h : IsIrrepSkeleton models) {V 
   exact hblock
 
 omit [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] in
-/-- **The matrix coefficients of a unitary representation are accounted for.** Complete
+/-- *The matrix coefficients of a unitary representation are accounted for.* Complete
 reducibility splits the representation into irreducible blocks orthogonally, and the inner product
 against a fixed vector only sees that vector's component in the block, so every matrix coefficient
 of the whole is a sum of matrix coefficients of the blocks. -/
@@ -335,8 +353,8 @@ theorem matrixCoeff_mem (h : IsIrrepSkeleton models) {V : Type*} [NormedAddCommG
 /-! ### Density -/
 
 /-- Convolving a finite sum of eigenvectors of a convolution operator lands in the span of the
-models' matrix coefficients: each nonzero eigenspace carries a *unitary* finite-dimensional
-continuous representation, so `TauCeti.IsIrrepSkeleton.matrixCoeff_mem` applies to it. -/
+models' matrix coefficients: each nonzero eigenspace carries a _unitary_ finite-dimensional
+continuous representation, so {name}`TauCeti.IsIrrepSkeleton.matrixCoeff_mem` applies to it. -/
 theorem convolutionCLM_mem_modelSubmodule (h : IsIrrepSkeleton models) (k : C(G, 𝕜))
     {f : Lp 𝕜 2 (haarProb G)}
     (hf : f ∈ ⨆ μ : 𝕜, Module.End.eigenspace (convolutionOperator (G := G) k).toLinearMap μ) :
@@ -382,11 +400,11 @@ theorem convolutionCLM_mem_closure_modelSubmodule (h : IsIrrepSkeleton models) (
   exact h.convolutionCLM_mem_modelSubmodule k hy
 
 omit [MeasurableSpace G] [BorelSpace G] in
-/-- **The models' matrix coefficients are uniformly dense in `C(G, 𝕜)`.** This is the Peter-Weyl
-density theorem sharpened from "all finite-dimensional representations" to "the chosen
+/-- *The models' matrix coefficients are uniformly dense in $`C(G, \mathbb{k})`.* This is the
+Peter-Weyl density theorem sharpened from "all finite-dimensional representations" to "the chosen
 irreducible ones": convolving by an approximate identity moves a continuous function arbitrarily
-little, and every convolution is already a uniform limit of the models' coefficients. The
-statement does not involve a measurable structure; the proof uses the Borel one. -/
+little, and every convolution is already a uniform limit of the models' coefficients. The statement
+does not involve a measurable structure; the proof uses the Borel one. -/
 theorem dense_modelSubmodule (h : IsIrrepSkeleton models) :
     Dense (modelSubmodule models : Set C(G, 𝕜)) := by
   let : MeasurableSpace G := borel G
@@ -401,7 +419,7 @@ theorem dense_modelSubmodule (h : IsIrrepSkeleton models) :
   rw [dist_comm, dist_eq_norm]
   exact hle.trans_lt (half_lt_self hε)
 
-/-- The models' matrix coefficients are dense in `L²(G)`. -/
+/-- The models' matrix coefficients are dense in $`L^2(G)`. -/
 theorem dense_image_toLp_modelSubmodule (h : IsIrrepSkeleton models) :
     Dense (ContinuousMap.toLp 2 (haarProb G) 𝕜 '' (modelSubmodule models : Set C(G, 𝕜))) :=
   (ContinuousMap.toLp_denseRange (E := 𝕜) (p := 2) (haarProb G) 𝕜 (by simp)).dense_image
@@ -411,9 +429,9 @@ end IsIrrepSkeleton
 
 /-! ### The Peter-Weyl basis -/
 
-/-- **The normalized matrix coefficients of a family of models**, indexed by
-`Σ i, Fin (models i).dim × Fin (models i).dim`. The scalar `√(dim)` is what Schur orthogonality
-normalizes away. -/
+/-- *The normalized matrix coefficients of a family of models*, indexed by
+{lean}`Σ i, Fin (models i).dim × Fin (models i).dim`. The scalar $`\sqrt{\dim}` is what Schur
+orthogonality normalizes away. -/
 noncomputable def peterWeylFamily (models : ι → IrrepModel 𝕜 G)
     (x : Σ i, Fin (models i).dim × Fin (models i).dim) : Lp 𝕜 2 (haarProb G) :=
   (Real.sqrt (models x.1).dim : 𝕜) •
@@ -430,7 +448,7 @@ theorem peterWeylFamily_apply (models : ι → IrrepModel 𝕜 G)
           ((models x.1).basis x.2.1) ((models x.1).basis x.2.2) :=
   (rfl)
 
-/-- A Peter-Weyl family element is the `L²` class of its normalized continuous matrix
+/-- A Peter-Weyl family element is the $`L^2` class of its normalized continuous matrix
 coefficient. -/
 theorem peterWeylFamily_eq_toLp (models : ι → IrrepModel 𝕜 G)
     (x : Σ i, Fin (models i).dim × Fin (models i).dim) :
@@ -441,7 +459,7 @@ theorem peterWeylFamily_eq_toLp (models : ι → IrrepModel 𝕜 G)
             ((models x.1).basis x.2.1) ((models x.1).basis x.2.2)) := by
   rw [peterWeylFamily_apply, ContRepresentation.matrixCoeffLp_def, map_smul]
 
-/-- A normalized Peter-Weyl matrix coefficient in `L²` is represented almost everywhere by its
+/-- A normalized Peter-Weyl matrix coefficient in $`L^2` is represented almost everywhere by its
 defining continuous function. -/
 theorem coeFn_peterWeylFamily (models : ι → IrrepModel 𝕜 G)
     (x : Σ i, Fin (models i).dim × Fin (models i).dim) :
@@ -455,7 +473,7 @@ theorem coeFn_peterWeylFamily (models : ι → IrrepModel 𝕜 G)
       ((models x.1).basis x.2.1) ((models x.1).basis x.2.2)] with g hsmul hcoeff
   rw [peterWeylFamily_apply, hsmul, Pi.smul_apply, hcoeff, smul_eq_mul]
 
-/-- Every `L²` matrix coefficient of a model lies in the span of the normalized ones: expand both
+/-- Every $`L^2` matrix coefficient of a model lies in the span of the normalized ones: expand both
 defining vectors in the canonical orthonormal basis and use sesquilinearity. -/
 theorem matrixCoeffLp_mem_span_peterWeylFamily (models : ι → IrrepModel 𝕜 G) (i : ι)
     (v w : EuclideanSpace 𝕜 (Fin (models i).dim)) :
@@ -496,7 +514,7 @@ namespace IsIrrepSkeleton
 
 variable {models : ι → IrrepModel 𝕜 G}
 
-/-- **The normalized matrix coefficients of a skeleton are orthonormal.** This is Schur
+/-- *The normalized matrix coefficients of a skeleton are orthonormal.* This is Schur
 orthogonality; only pairwise inequivalence of the family is used. -/
 theorem orthonormal_peterWeylFamily [IsAlgClosed 𝕜] (h : IsIrrepSkeleton models) :
     Orthonormal 𝕜 (peterWeylFamily models) :=
@@ -504,9 +522,9 @@ theorem orthonormal_peterWeylFamily [IsAlgClosed 𝕜] (h : IsIrrepSkeleton mode
     (fun i ↦ (models i).continuous_rep) (fun i ↦ (models i).isUnitary)
     (fun i ↦ (models i).isIrreducible) h.pairwise_isEmpty_equiv (fun i ↦ (models i).basis)
 
-/-- **The normalized matrix coefficients of a skeleton are complete.** Their span is dense in
-`L²(G)`, so its orthogonal complement vanishes. This is the completeness half of Peter-Weyl, in
-the form `HilbertBasis.mkOfOrthogonalEqBot` consumes. -/
+/-- *The normalized matrix coefficients of a skeleton are complete.* Their span is dense in
+$`L^2(G)`, so its orthogonal complement vanishes. This is the completeness half of Peter-Weyl, in
+the form {name}`HilbertBasis.mkOfOrthogonalEqBot` consumes. -/
 theorem orthogonal_span_peterWeylFamily_eq_bot (h : IsIrrepSkeleton models) :
     (Submodule.span 𝕜 (Set.range (peterWeylFamily models)))ᗮ = ⊥ := by
   set P := Submodule.span 𝕜 (Set.range (peterWeylFamily models))
@@ -527,9 +545,9 @@ theorem orthogonal_span_peterWeylFamily_eq_bot (h : IsIrrepSkeleton models) :
 
 end IsIrrepSkeleton
 
-/-- **The Peter-Weyl theorem.** For a skeleton of the unitary dual of a compact group,
-the normalized matrix coefficients `√(dim V_i) · (models i)_{ab}` are a Hilbert basis of `L²(G)`,
-indexed by `Σ i, Fin (models i).dim × Fin (models i).dim`.
+/-- *The Peter-Weyl theorem.* For a skeleton of the unitary dual of a compact group, the normalized
+matrix coefficients $`\sqrt{\dim V_i} \cdot (\operatorname{models}(i))_{ab}` are a Hilbert basis of
+$`L^2(G)`, indexed by {lean}`Σ i, Fin (models i).dim × Fin (models i).dim`.
 
 Algebraic closedness of the scalars is Schur's lemma, and enters through the orthonormality half. -/
 noncomputable def peterWeylBasis [IsAlgClosed 𝕜] {models : ι → IrrepModel 𝕜 G}
@@ -538,16 +556,17 @@ noncomputable def peterWeylBasis [IsAlgClosed 𝕜] {models : ι → IrrepModel 
   HilbertBasis.mkOfOrthogonalEqBot h.orthonormal_peterWeylFamily
     h.orthogonal_span_peterWeylFamily_eq_bot
 
-/-- **The Peter-Weyl basis is the normalized matrix coefficients.** Its elements are the `L²`
+/-- *The Peter-Weyl basis is the normalized matrix coefficients.* Its elements are the $`L^2`
 classes represented by the continuous functions
-`g ↦ √(dim V_i) · ⟪(models i).rep g e_a, e_b⟫`. -/
+$`g \mapsto \sqrt{\dim V_i} \cdot \langle \operatorname{rep}(\operatorname{models}(i))(g)(e_a), e_b \rangle`.
+-/
 @[simp]
 theorem coe_peterWeylBasis [IsAlgClosed 𝕜] {models : ι → IrrepModel 𝕜 G}
     (h : IsIrrepSkeleton models) : ⇑(peterWeylBasis h) = peterWeylFamily models :=
   HilbertBasis.coe_mkOfOrthogonalEqBot _ _
 
-/-- The Peter-Weyl Fourier coefficient of `f` at the normalized matrix coefficient indexed by
-`x`, written as a Haar integral. -/
+/-- The Peter-Weyl Fourier coefficient of {lean}`f` at the normalized matrix coefficient indexed by
+{lean}`x`, written as a Haar integral. -/
 noncomputable def peterWeylCoeff (models : ι → IrrepModel 𝕜 G)
     (f : Lp 𝕜 2 (haarProb G))
     (x : Σ i, Fin (models i).dim × Fin (models i).dim) : 𝕜 :=
@@ -567,7 +586,7 @@ theorem peterWeylCoeff_def (models : ι → IrrepModel 𝕜 G) (f : Lp 𝕜 2 (h
             ((models x.1).basis x.2.1) ((models x.1).basis x.2.2) g) * f g ∂haarProb G := by
   rw [peterWeylCoeff]
 
-/-- A Peter-Weyl coefficient is the `L²` inner product against the corresponding normalized
+/-- A Peter-Weyl coefficient is the $`L^2` inner product against the corresponding normalized
 matrix coefficient. This characterization does not require the models to form a skeleton. -/
 theorem peterWeylCoeff_eq_inner (models : ι → IrrepModel 𝕜 G) (f : Lp 𝕜 2 (haarProb G))
     (x : Σ i, Fin (models i).dim × Fin (models i).dim) :
@@ -588,7 +607,7 @@ theorem peterWeylBasis_repr_apply [IsAlgClosed 𝕜] {models : ι → IrrepModel
   rw [(peterWeylBasis h).repr_apply_apply, coe_peterWeylBasis,
     ← peterWeylCoeff_eq_inner]
 
-/-- **The Peter-Weyl expansion.** Every `L²` function is the sum of its Fourier coefficients
+/-- *The Peter-Weyl expansion.* Every $`L^2` function is the sum of its Fourier coefficients
 times the corresponding normalized matrix coefficients. -/
 theorem hasSum_peterWeyl_expansion [IsAlgClosed 𝕜] {models : ι → IrrepModel 𝕜 G}
     (h : IsIrrepSkeleton models) (f : Lp 𝕜 2 (haarProb G)) :
@@ -596,7 +615,7 @@ theorem hasSum_peterWeyl_expansion [IsAlgClosed 𝕜] {models : ι → IrrepMode
   simpa only [peterWeylBasis_repr_apply, coe_peterWeylBasis, Function.comp_apply] using
     (peterWeylBasis h).hasSum_repr f
 
-/-- **Polarized Parseval for the Peter-Weyl basis.** The coordinate pairing of two `L²`
+/-- *Polarized Parseval for the Peter-Weyl basis.* The coordinate pairing of two $`L^2`
 functions sums to their inner product. -/
 theorem hasSum_conj_peterWeylCoeff_mul_peterWeylCoeff [IsAlgClosed 𝕜]
     {models : ι → IrrepModel 𝕜 G} (h : IsIrrepSkeleton models)
@@ -611,7 +630,7 @@ theorem hasSum_conj_peterWeylCoeff_mul_peterWeylCoeff [IsAlgClosed 𝕜]
   simpa only [hfirst, ← (peterWeylBasis h).repr_apply_apply,
     peterWeylBasis_repr_apply] using (peterWeylBasis h).hasSum_inner_mul_inner f g
 
-/-- **Polarized Parseval for the Peter-Weyl basis** (`tsum` form). -/
+/-- *Polarized Parseval for the Peter-Weyl basis* ({name}`tsum` form). -/
 theorem tsum_conj_peterWeylCoeff_mul_peterWeylCoeff [IsAlgClosed 𝕜]
     {models : ι → IrrepModel 𝕜 G} (h : IsIrrepSkeleton models)
     (f g : Lp 𝕜 2 (haarProb G)) :
@@ -619,7 +638,7 @@ theorem tsum_conj_peterWeylCoeff_mul_peterWeylCoeff [IsAlgClosed 𝕜]
       inner 𝕜 f g :=
   (hasSum_conj_peterWeylCoeff_mul_peterWeylCoeff h f g).tsum_eq
 
-/-- The products of the conjugated Peter-Weyl coefficients of `f` with those of `g` are
+/-- The products of the conjugated Peter-Weyl coefficients of {lean}`f` with those of {lean}`g` are
 summable. -/
 theorem summable_conj_peterWeylCoeff_mul_peterWeylCoeff [IsAlgClosed 𝕜]
     {models : ι → IrrepModel 𝕜 G} (h : IsIrrepSkeleton models)
@@ -628,8 +647,8 @@ theorem summable_conj_peterWeylCoeff_mul_peterWeylCoeff [IsAlgClosed 𝕜]
       peterWeylCoeff models g x :=
   (hasSum_conj_peterWeylCoeff_mul_peterWeylCoeff h f g).summable
 
-/-- **Norm-square Parseval for the Peter-Weyl basis.** The squared norms of the Fourier
-coefficients of `f` sum to `‖f‖²`, as a convergent series. -/
+/-- *Norm-square Parseval for the Peter-Weyl basis.* The squared norms of the Fourier
+coefficients of {lean}`f` sum to $`\|f\|^2`, as a convergent series. -/
 theorem hasSum_norm_sq_peterWeylCoeff [IsAlgClosed 𝕜]
     {models : ι → IrrepModel 𝕜 G} (h : IsIrrepSkeleton models)
     (f : Lp 𝕜 2 (haarProb G)) :
@@ -637,14 +656,14 @@ theorem hasSum_norm_sq_peterWeylCoeff [IsAlgClosed 𝕜]
   simpa only [← (peterWeylBasis h).repr_apply_apply, peterWeylBasis_repr_apply] using
     (peterWeylBasis h).hasSum_norm_inner_sq f
 
-/-- **Norm-square Parseval for the Peter-Weyl basis** (`tsum` form). -/
+/-- *Norm-square Parseval for the Peter-Weyl basis* ({name}`tsum` form). -/
 theorem tsum_norm_sq_peterWeylCoeff [IsAlgClosed 𝕜]
     {models : ι → IrrepModel 𝕜 G} (h : IsIrrepSkeleton models)
     (f : Lp 𝕜 2 (haarProb G)) :
     ∑' x, ‖peterWeylCoeff models f x‖ ^ 2 = ‖f‖ ^ 2 :=
   (hasSum_norm_sq_peterWeylCoeff h f).tsum_eq
 
-/-- The squared Peter-Weyl Fourier coefficients of an `L²` function are summable. -/
+/-- The squared Peter-Weyl Fourier coefficients of an $`L^2` function are summable. -/
 theorem summable_norm_sq_peterWeylCoeff [IsAlgClosed 𝕜]
     {models : ι → IrrepModel 𝕜 G} (h : IsIrrepSkeleton models)
     (f : Lp 𝕜 2 (haarProb G)) :
@@ -659,12 +678,12 @@ section Existence
 
 variable (𝕜 G : Type*) [RCLike 𝕜] [Group G] [TopologicalSpace G]
 
-/-- **Unitary equivalence of models.** Two models are equivalent when some linear isometry
+/-- *Unitary equivalence of models.* Two models are equivalent when some linear isometry
 equivalence of their carriers transports one representation onto the other; by
-`ContRepresentation.congr_refl` and `ContinuousLinearEquiv.congr_congr` this is an
+{name}`ContRepresentation.congr_refl` and {name}`ContinuousLinearEquiv.congr_congr` this is an
 equivalence relation.
 
-Asking the carriers to be the standard spaces is what makes this a relation on a *type*, so that
+Asking the carriers to be the standard spaces is what makes this a relation on a _type_, so that
 one representative per class may be chosen; on "all irreducible unitary representations on all
 inner product spaces" there is no such type to quotient. -/
 instance IrrepModel.instSetoid : Setoid (IrrepModel 𝕜 G) where
@@ -685,25 +704,25 @@ instance IrrepModel.instSetoid : Setoid (IrrepModel 𝕜 G) where
         rw [LinearIsometryEquiv.toContinuousLinearEquiv_trans, ← ContinuousLinearEquiv.congr_congr,
           he, hf] }
 
-/-- **The unitary dual of `G` in its standard models**: the models of finite-dimensional
+/-- *The unitary dual of {lean}`G` in its standard models*: the models of finite-dimensional
 irreducible unitary continuous representations, up to unitary equivalence. This is the index of
 the Peter-Weyl basis. -/
 def IrrepClass : Type _ := Quotient (IrrepModel.instSetoid 𝕜 G)
 
 variable {𝕜 G}
 
-/-- **The model chosen in a class.** Choice enters exactly here, and only to pick a representative
+/-- *The model chosen in a class.* Choice enters exactly here, and only to pick a representative
 of an equivalence class; everything the representative carries -- the carrier, the orthonormal
-basis, the representation -- is pinned by `TauCeti.IrrepModel`. -/
+basis, the representation -- is pinned by {name}`TauCeti.IrrepModel`. -/
 noncomputable def IrrepClass.model (i : IrrepClass 𝕜 G) : IrrepModel 𝕜 G := Quotient.out i
 
 variable (𝕜 G)
 
-/-- **A skeleton of the unitary dual exists**: the chosen representatives of the unitary
+/-- *A skeleton of the unitary dual exists*: the chosen representatives of the unitary
 equivalence classes form one.
 
-Pairwise inequivalence is the substance. Distinct classes are inequivalent *unitarily* by
-construction, and `ContRepresentation.exists_linearIsometryEquiv_congr_eq` upgrades that
+Pairwise inequivalence is the substance. Distinct classes are inequivalent _unitarily_ by
+construction, and {name}`ContRepresentation.exists_linearIsometryEquiv_congr_eq` upgrades that
 to inequivalence outright, since between irreducible unitary representations every intertwining
 isomorphism can be rescaled to an isometry. Exhaustion is then the tautology that every model
 lies in its own class. -/
@@ -724,22 +743,22 @@ section StandardBasis
 variable (𝕜 G : Type*) [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 
-/-- **The Peter-Weyl theorem, unconditionally.** The normalized matrix coefficients of the models
-chosen in the unitary equivalence classes are a Hilbert basis of `L²(G)`, indexed by
-`Σ i, Fin (IrrepClass.model i).dim × Fin (IrrepClass.model i).dim`. No skeleton is assumed:
-`isIrrepSkeleton_model` supplies one.
+/-- *The Peter-Weyl theorem, unconditionally.* The normalized matrix coefficients of the models
+chosen in the unitary equivalence classes are a Hilbert basis of $`L^2(G)`, indexed by
+{lean}`Σ i : IrrepClass 𝕜 G, Fin (IrrepClass.model i).dim × Fin (IrrepClass.model i).dim`. No
+skeleton is assumed: {name}`isIrrepSkeleton_model` supplies one.
 
-`TauCeti.coe_stdPeterWeylBasis` identifies the elements of this basis with
-`TauCeti.peterWeylFamily IrrepClass.model`. -/
+{forward}`TauCeti.coe_stdPeterWeylBasis` identifies the elements of this basis with
+{lean}`TauCeti.peterWeylFamily (IrrepClass.model (𝕜 := 𝕜) (G := G))`. -/
 noncomputable def stdPeterWeylBasis :
     HilbertBasis (Σ i : IrrepClass 𝕜 G,
       Fin (IrrepClass.model i).dim × Fin (IrrepClass.model i).dim) 𝕜 (Lp 𝕜 2 (haarProb G)) :=
   peterWeylBasis (isIrrepSkeleton_model 𝕜 G)
 
-/-- **The unconditional Peter-Weyl basis is the normalized matrix coefficients of the chosen
-representatives.** As for `TauCeti.coe_peterWeylBasis`, its elements are the `L²` classes
+/-- *The unconditional Peter-Weyl basis is the normalized matrix coefficients of the chosen
+representatives.* As for {name}`TauCeti.coe_peterWeylBasis`, its elements are the $`L^2` classes
 represented by the functions
-`g ↦ √(dim V_i) · ⟪(IrrepClass.model i).rep g e_a, e_b⟫`. -/
+$`g \mapsto \sqrt{\dim V_i} \cdot \langle \operatorname{rep}(\operatorname{model}(i))(g)(e_a), e_b \rangle`. -/
 @[simp]
 theorem coe_stdPeterWeylBasis :
     ⇑(stdPeterWeylBasis 𝕜 G) = peterWeylFamily (IrrepClass.model (𝕜 := 𝕜) (G := G)) :=

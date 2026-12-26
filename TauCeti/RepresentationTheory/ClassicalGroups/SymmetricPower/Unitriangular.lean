@@ -15,69 +15,83 @@ import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Polynomial
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of binary forms from finitely many unitriangular matrices
 
-Let `K` be a field and `d` a natural number with every binomial coefficient `d choose n` nonzero
-in `K`. This file shows that the binary forms of degree `d` over `K`, with `GL₂(K)` acting by the
-substitution of standard vectors `TauCeti.polynomialAction`, have no proper nonzero subspace
-stable under the unitriangular matrices `!![1, t; 0, 1]` and `!![1, 0; t, 1]` for `d + 1` distinct
-values of `t`. Consequently a group mapping to `GL₂(K)` whose image contains these matrices acts
-irreducibly on the forms of degree `d` (`TauCeti.isIrreducible_polynomialRep_comp`).
+Let $`K` be a field and $`d` a natural number with every binomial coefficient $`\binom{d}{n}`
+nonzero in $`K`. This file shows that the binary forms of degree $`d` over $`K`, with
+$`\operatorname{GL}_2(K)` acting by the substitution of standard vectors
+{name}`TauCeti.polynomialAction`, have no proper nonzero subspace stable under the unitriangular
+matrices {forward_lean}`!![1, t; 0, 1]` and {forward_lean}`!![1, 0; t, 1]` for $`d + 1` distinct
+values of $`t`. Consequently a group mapping to $`\operatorname{GL}_2(K)` whose image contains these
+matrices acts irreducibly on the forms of degree $`d`
+({forward}`TauCeti.isIrreducible_polynomialRep_comp`).
 
-The point is that only finitely many rational points are used. Over `𝔽_ℓ` there are `ℓ` values of
-`t`, and for `d < ℓ` no binomial coefficient `d choose n` is divisible by `ℓ`, so the forms of
-degree `d < ℓ` restrict irreducibly to `SL₂(𝔽_ℓ)`. These are the symmetric powers
-`Sym^d 𝔽_ℓ²` from which the Serre weights of `GL₂(ℤ_ℓ)` are made. For `d ≥ ℓ` the hypothesis on
-the number of points fails, and indeed `Sym^d` of dimension `d + 1 > ℓ` is then reducible over
-`SL₂(𝔽_ℓ)`, whose irreducible representations in characteristic `ℓ` have dimension at most `ℓ`.
-This differs from the simplicity of the binary forms as rational representations of the algebraic
-group `SL₂` in `TauCeti.SpecialLinear.isAtom_binaryForms`, which tests stability on the universal
-unitriangular points over `K[t]`.
+The point is that only finitely many rational points are used. Over $`\mathbb{F}_{\mathcal{l}}`
+there are $`\mathcal{l}` values of $`t`, and for $`d < \mathcal{l}` no binomial coefficient
+$`\binom{d}{n}` is divisible by $`\mathcal{l}`, so the forms of degree $`d < \mathcal{l}` restrict
+irreducibly to $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`. These are the symmetric powers
+$`\operatorname{Sym}^d \mathbb{F}_{\mathcal{l}}^2` from which the Serre weights of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` are made. For $`d \ge \mathcal{l}` the hypothesis
+on the number of points fails, and indeed $`\operatorname{Sym}^d` of dimension
+$`d + 1 > \mathcal{l}` is then reducible over $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`,
+whose irreducible representations in characteristic $`\mathcal{l}` have dimension at most
+$`\mathcal{l}`. This differs from the simplicity of the binary forms as rational representations of
+the algebraic group $`\operatorname{SL}_2` in
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SpecialLinear.BinaryForm.Basic")}`TauCeti.SpecialLinear.isAtom_binaryForms`,
+which tests stability on the universal unitriangular points over $`K[t]`.
 
-The same unitriangular matrices show that the binary forms of degree `d` are **absolutely**
-irreducible: an operator commuting with the action carries `xᵈ`, the only form fixed by the upper
-family up to scalars, to a multiple `c xᵈ`, and the forms on which it acts by `c` are a stable
-subspace containing `xᵈ`, hence everything. So the equivariant endomorphisms are the scalars, and
-by Jacobson density the images of the group span all endomorphisms of the forms, equivalently of
-the symmetric power `Symᵈ(K²)`. This applies whenever every `d choose n` is nonzero in `K` and
-the image of the group contains `!![1, t; 0, 1]` and `!![1, 0; t, 1]` for the same `d + 1`
-distinct values `t`, such as an open subgroup of `SL₂(ℤ_p)` acting through `ℤ_p → K` for `K` of
-characteristic zero, with `t = p ^ m * i`.
+The same unitriangular matrices show that the binary forms of degree $`d` are *absolutely*
+irreducible: an operator commuting with the action carries $`x^d`, the only form fixed by the upper
+family up to scalars, to a multiple $`c x^d`, and the forms on which it acts by $`c` are a stable
+subspace containing $`x^d`, hence everything. So the equivariant endomorphisms are the scalars, and
+by Jacobson density the images of the group span all endomorphisms of the forms, equivalently of the
+symmetric power $`\operatorname{Sym}^d(K^2)`. This applies whenever every $`\binom{d}{n}` is nonzero
+in $`K` and the image of the group contains {forward_lean}`!![1, t; 0, 1]` and
+{forward_lean}`!![1, 0; t, 1]` for the same $`d + 1` distinct values $`t`, such as an open subgroup
+of $`\operatorname{SL}_2(\mathbb{Z}_p)` acting through $`\mathbb{Z}_p \to K` for $`K` of
+characteristic zero, with $`t = p^m \cdot i`.
 
-The proof expands the action of `!![1, t; 0, 1]` on a form `f` as a polynomial in `t` with
-coefficients in the forms. Its values at `d + 1` points lie in a stable subspace `W`, so its
-coefficients do (`TauCeti.mem_of_forall_sum_range_pow_smul_mem`); the coefficient of `tʲ`, for `j`
-the largest exponent of `y` occurring in `f`, is a nonzero multiple of `xᵈ`. Expanding the action
-of `!![1, 0; t, 1]` on `xᵈ = e_0` in the same way gives `(d choose k) e_k ∈ W` for every
-`k ≤ d`, and these binary monomials span the forms of degree `d`.
+The proof expands the action of {forward_lean}`!![1, t; 0, 1]` on a form $`f` as a polynomial in
+$`t` with coefficients in the forms. Its values at $`d + 1` points lie in a stable subspace $`W`, so
+its coefficients do ({name}`TauCeti.mem_of_forall_sum_range_pow_smul_mem`); the coefficient of
+$`t^j`, for $`j` the largest exponent of $`y` occurring in $`f`, is a nonzero multiple of $`x^d`.
+Expanding the action of {forward_lean}`!![1, 0; t, 1]` on $`x^d = e_0` in the same way gives
+$`\binom{d}{k} e_k \in W` for every $`k \le d`, and these binary monomials span the forms of degree
+$`d`.
 
 ## Main results
 
-* `TauCeti.X_zero_pow_mem_of_polynomialAction_transvection_mem`: a subspace stable under
-  `!![1, t; 0, 1]` for `d + 1` values of `t` and containing a nonzero form of degree `d` contains
-  `xᵈ`.
-* `TauCeti.exists_eq_smul_X_zero_pow_of_polynomialAction_transvection_eq`: a form of degree `d`
-  fixed by `!![1, t; 0, 1]` for `d + 1` values of `t` is a multiple of `xᵈ`.
-* `TauCeti.homogeneousSubmodule_le_of_polynomialAction_transvection_mem`: a subspace stable
-  under both unitriangular families and containing a nonzero form of degree `d` contains every
-  form of degree `d`.
-* `TauCeti.isIrreducible_polynomialRep_comp`: the forms of degree `d` are an irreducible
-  representation of any group whose image in `GL₂(K)` contains both unitriangular families.
-* `TauCeti.isIrreducible_polynomialRep_comp_map`: the forms of degree `d` are an irreducible
-  representation of `GL₂(R)` acting through `R →+* K`, when `d !` is nonzero in `K`.
-* `TauCeti.algebraMap_intertwiningMap_polynomialRep_comp_surjective`: under the hypotheses of
-  `TauCeti.isIrreducible_polynomialRep_comp`, the equivariant endomorphisms of the forms of degree
-  `d` are the scalars.
-* `TauCeti.span_range_symPowerRep_comp_eq_top`: consequently the images of the group span all
-  endomorphisms of `Symᵈ(K²)`: the symmetric power is absolutely irreducible.
+* {forward}`TauCeti.X_zero_pow_mem_of_polynomialAction_transvection_mem`: a subspace stable under
+  {forward_lean}`!![1, t; 0, 1]` for $`d + 1` values of $`t` and containing a nonzero form of degree
+  $`d` contains $`x^d`.
+* {forward}`TauCeti.exists_eq_smul_X_zero_pow_of_polynomialAction_transvection_eq`: a form of degree
+  $`d` fixed by {forward_lean}`!![1, t; 0, 1]` for $`d + 1` values of $`t` is a multiple of $`x^d`.
+* {forward}`TauCeti.homogeneousSubmodule_le_of_polynomialAction_transvection_mem`: a subspace stable
+  under both unitriangular families and containing a nonzero form of degree $`d` contains every
+  form of degree $`d`.
+* {forward}`TauCeti.isIrreducible_polynomialRep_comp`: the forms of degree $`d` are an irreducible
+  representation of any group whose image in $`\operatorname{GL}_2(K)` contains both unitriangular
+  families.
+* {forward}`TauCeti.isIrreducible_polynomialRep_comp_map`: the forms of degree $`d` are an
+  irreducible representation of $`\operatorname{GL}_2(R)` acting through a ring homomorphism from
+  $`R` to $`K`, when $`d!` is nonzero in $`K`.
+* {forward}`TauCeti.algebraMap_intertwiningMap_polynomialRep_comp_surjective`: under the hypotheses
+  of {forward}`TauCeti.isIrreducible_polynomialRep_comp`, the equivariant endomorphisms of the forms
+  of degree $`d` are the scalars.
+* {forward}`TauCeti.span_range_symPowerRep_comp_eq_top`: consequently the images of the group span
+  all endomorphisms of $`\operatorname{Sym}^d(K^2)`: the symmetric power is absolutely irreducible.
 
 ## References
 
-* J. L. Alperin, *Local Representation Theory*, Cambridge Studies in Advanced Mathematics 11
-  (1986), §1: the simple modules of `SL₂(𝔽_ℓ)` on the homogeneous polynomials of degree
-  `d < ℓ`, found through their vectors fixed by the unitriangular matrices.
+* J. L. Alperin, _Local Representation Theory_, Cambridge Studies in Advanced Mathematics 11 (1986),
+  §1: the simple modules of $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` on the homogeneous
+  polynomials of degree $`d < \mathcal{l}`, found through their vectors fixed by the unitriangular
+  matrices.
 -/
 
 public section
@@ -88,16 +102,18 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {d : ℕ}
 
-/-- The coefficient of `tᵏ` in the action of `!![1, t; 0, 1]` on a form `f` of degree `d`: the
-form `∑ᵢ (i choose k) fᵢ e_(i-k)`, where `fᵢ` is the coefficient of `f` at `e_i`. -/
+/-- The coefficient of $`t^k` in the action of {forward_lean}`!![1, t; 0, 1]` on a form {lean}`f` of
+degree {lean}`d`: the form $`\sum_i \binom{i}{k} f_i e_{i-k}`, where $`f_i` is the coefficient of
+{lean}`f` at $`e_i`. -/
 private noncomputable def upperCoeff (d k : ℕ) (f : MvPolynomial (Fin 2) K) :
     MvPolynomial (Fin 2) K :=
   ∑ i ∈ Finset.range (d + 1),
     (f.coeff (Finsupp.single 0 (d - i) + Finsupp.single 1 i) * i.choose k) •
       polynomialMonomial K d (i - k)
 
-/-- The action of `!![1, t; 0, 1]` on a form of degree `d` is a polynomial of degree at most `d`
-in `t`, with coefficients `upperCoeff d k f`. -/
+/-- The action of {lean}`!![1, t; 0, 1]` on a form of degree {lean}`d` is a polynomial of degree at
+most {lean}`d` in {lean}`t`, with coefficients {name}`upperCoeff` applied to {lean}`d`, $`k` and
+{lean}`f`. -/
 private theorem polynomialAction_transvection_zero_one_eq_sum {f : MvPolynomial (Fin 2) K}
     (hf : f.IsHomogeneous d) (t : K) :
     polynomialAction (transvection (0 : Fin 2) 1 t) f =
@@ -112,13 +128,14 @@ private theorem polynomialAction_transvection_zero_one_eq_sum {f : MvPolynomial 
   refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun i _ ↦ ?_
   ring_nf
 
-/-- The constant term of the action of `!![1, t; 0, 1]` on `f` is `f`. -/
+/-- The constant term of the action of {forward_lean}`!![1, t; 0, 1]` on {lean}`f` is {lean}`f`. -/
 private theorem upperCoeff_zero {f : MvPolynomial (Fin 2) K} (hf : f.IsHomogeneous d) :
     upperCoeff d 0 f = f := by
   simpa [upperCoeff] using sum_coeff_smul_polynomialMonomial hf
 
-/-- For a nonzero form `f` and `j` the largest exponent of `y` occurring in `f`, the coefficient
-of `tʲ` in the action of `!![1, t; 0, 1]` on `f` is a nonzero multiple of `xᵈ`. -/
+/-- For a nonzero form {lean}`f` and $`j` the largest exponent of $`y` occurring in {lean}`f`, the
+coefficient of $`t^j` in the action of {forward_lean}`!![1, t; 0, 1]` on {lean}`f` is a nonzero
+multiple of $`x^d`. -/
 private theorem exists_upperCoeff_eq_smul {f : MvPolynomial (Fin 2) K} (hf : f.IsHomogeneous d)
     (hf0 : f ≠ 0) : ∃ j ≤ d, ∃ c : K, c ≠ 0 ∧ upperCoeff d j f = c • X 0 ^ d := by
   classical
@@ -148,10 +165,11 @@ private theorem exists_upperCoeff_eq_smul {f : MvPolynomial (Fin 2) K} (hf : f.I
       rw [hcoeff, hci, zero_mul, zero_smul]
   · exact fun h ↦ (h hjd).elim
 
-/-- **A stable subspace containing a nonzero form contains `xᵈ`.** Let `W` be a subspace of the
-polynomials in `x = X 0` and `y = X 1` over a field, stable under `!![1, t; 0, 1]` for `d + 1`
-distinct values `t = x i`. If `W` contains a nonzero form of degree `d`, then it contains `xᵈ`. No
-assumption on the characteristic is needed. -/
+/-- *A stable subspace containing a nonzero form contains $`x^d`.* Let {lean}`W` be a subspace of
+the polynomials in $`x = X(0)` and $`y = X(1)` over a field, stable under
+{forward_lean}`!![1, t; 0, 1]` for $`d + 1` distinct values $`t = x(i)`. If {lean}`W` contains a
+nonzero form of degree {lean}`d`, then it contains $`x^d`. No assumption on the characteristic is
+needed. -/
 theorem X_zero_pow_mem_of_polynomialAction_transvection_mem {x : Fin (d + 1) → K}
     (hx : Function.Injective x) {W : Submodule K (MvPolynomial (Fin 2) K)}
     (hu : ∀ i, ∀ f ∈ W, polynomialAction (transvection (0 : Fin 2) 1 (x i)) f ∈ W)
@@ -164,9 +182,9 @@ theorem X_zero_pow_mem_of_polynomialAction_transvection_mem {x : Fin (d + 1) →
   rw [hj] at hjW
   exact (W.smul_mem_iff hc).mp hjW
 
-/-- **The forms fixed by enough upper unitriangular matrices are the multiples of `xᵈ`.** A form
-of degree `d` over a field fixed by `!![1, t; 0, 1]` for `d + 1` distinct values `t = x i` is a
-scalar multiple of `xᵈ`. No assumption on the characteristic is needed. -/
+/-- *The forms fixed by enough upper unitriangular matrices are the multiples of $`x^d`.* A form of
+degree {lean}`d` over a field fixed by {forward_lean}`!![1, t; 0, 1]` for $`d + 1` distinct values
+$`t = x(i)` is a scalar multiple of $`x^d`. No assumption on the characteristic is needed. -/
 theorem exists_eq_smul_X_zero_pow_of_polynomialAction_transvection_eq {x : Fin (d + 1) → K}
     (hx : Function.Injective x) {f : MvPolynomial (Fin 2) K} (hf : f.IsHomogeneous d)
     (hfix : ∀ i, polynomialAction (transvection (0 : Fin 2) 1 (x i)) f = f) :
@@ -185,10 +203,10 @@ theorem exists_eq_smul_X_zero_pow_of_polynomialAction_transvection_eq {x : Fin (
   · simp only [hj0, ↓reduceIte, sub_zero, Submodule.mem_bot, hj, smul_eq_zero] at hzero
     exact (hzero.resolve_left hc |> pow_ne_zero d (X_ne_zero 0)).elim
 
-/-- **A stable subspace containing `xᵈ` contains every binary monomial of degree `d`.** If `W` is
-stable under `!![1, 0; t, 1]` for `d + 1` distinct values `t = x i` and contains `xᵈ`, then it
-contains `(d choose i) x ^ (d - i) * y ^ i`, hence `x ^ (d - i) * y ^ i` when `d choose i` is
-nonzero in the field. -/
+/-- *A stable subspace containing $`x^d` contains every binary monomial of degree {lean}`d`.* If
+{lean}`W` is stable under {forward_lean}`!![1, 0; t, 1]` for $`d + 1` distinct values $`t = x(i)`
+and contains $`x^d`, then it contains $`\binom{d}{i} x^{d - i} \cdot y^i`, hence
+$`x^{d - i} \cdot y^i` when {lean}`(d.choose i : K)` is nonzero in the field. -/
 theorem polynomialMonomial_mem_of_X_zero_pow_mem {x : Fin (d + 1) → K}
     (hx : Function.Injective x) {W : Submodule K (MvPolynomial (Fin 2) K)}
     (hl : ∀ i, ∀ f ∈ W, polynomialAction (transvection (1 : Fin 2) 0 (x i)) f ∈ W)
@@ -204,10 +222,11 @@ theorem polynomialMonomial_mem_of_X_zero_pow_mem {x : Fin (d + 1) → K}
     (u := fun k ↦ (d.choose k : K) • polynomialMonomial K d k) (fun i ↦ hexp (x i) ▸ hl i _ h0)
     (Nat.lt_succ_of_le hi)
 
-/-- **A subspace stable under both unitriangular families is zero or contains all forms.** Let
-every `d choose n` be nonzero in the field `K`, and let `W` be a subspace of `K[x, y]` stable
-under `!![1, t; 0, 1]` and `!![1, 0; t, 1]` for `d + 1` distinct values `t = x i`. If `W` contains
-a nonzero form of degree `d`, it contains every form of degree `d`. -/
+/-- *A subspace stable under both unitriangular families is zero or contains all forms.* Let every
+$`\binom{d}{n}` be nonzero in the field {lean}`K`, and let {lean}`W` be a subspace of $`K[x, y]`
+stable under {forward_lean}`!![1, t; 0, 1]` and {forward_lean}`!![1, 0; t, 1]` for $`d + 1` distinct
+values $`t = x(i)`. If {lean}`W` contains a nonzero form of degree {lean}`d`, it contains every form
+of degree {lean}`d`. -/
 theorem homogeneousSubmodule_le_of_polynomialAction_transvection_mem
     (hd : ∀ n ≤ d, (d.choose n : K) ≠ 0) {x : Fin (d + 1) → K} (hx : Function.Injective x)
     {W : Submodule K (MvPolynomial (Fin 2) K)}
@@ -222,10 +241,11 @@ theorem homogeneousSubmodule_le_of_polynomialAction_transvection_mem
   have hi : i ≤ d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
   exact polynomialMonomial_mem_of_X_zero_pow_mem hx hl h0 hi (hd i hi)
 
-/-- **Irreducibility of the binary forms from finitely many unitriangular matrices.** Let every
-`d choose n` be nonzero in the field `K`, and let `φ : G →* GL₂(K)` be a monoid homomorphism whose
-image contains `!![1, t; 0, 1]` and `!![1, 0; t, 1]` for `d + 1` distinct values `t = x i`. Then
-`G` acts irreducibly on the binary forms of degree `d` through `φ`. -/
+/-- *Irreducibility of the binary forms from finitely many unitriangular matrices.* Let every
+$`\binom{d}{n}` be nonzero in the field {lean}`K`, and let {lean}`(φ : G →* GL (Fin 2) K)` be a
+monoid homomorphism whose image contains {forward_lean}`!![1, t; 0, 1]` and
+{forward_lean}`!![1, 0; t, 1]` for $`d + 1` distinct values $`t = x(i)`. Then {lean}`G` acts
+irreducibly on the binary forms of degree {lean}`d` through {lean}`φ`. -/
 theorem isIrreducible_polynomialRep_comp {G : Type*} [Monoid G] (φ : G →* GL (Fin 2) K)
     (hd : ∀ n ≤ d, (d.choose n : K) ≠ 0) {x : Fin (d + 1) → K} (hx : Function.Injective x)
     (hu : ∀ i, ∃ g, (φ g : Matrix (Fin 2) (Fin 2) K) = transvection 0 1 (x i))
@@ -250,12 +270,15 @@ theorem isIrreducible_polynomialRep_comp {G : Type*} [Monoid G] (φ : G →* GL 
   obtain ⟨q', hq', hqq⟩ := Submodule.mem_map.mp (hle q.property)
   rwa [Subtype.ext hqq] at hq'
 
-/-- **The binary forms of degree `d` are an irreducible representation of `GL₂(R)`** acting
-through any ring homomorphism `R →+* K` to a field in which `d !` is nonzero, that is, of
-characteristic zero or greater than `d`. For instance the reduction `GL₂(ℤ_ℓ) → GL₂(𝔽_ℓ)` gives an
-irreducible representation of `GL₂(ℤ_ℓ)` on `Sym^d 𝔽_ℓ²` for every `d < ℓ`. The proof applies
-`TauCeti.isIrreducible_polynomialRep_comp` to the unitriangular matrices with parameters
-`0, …, d`. -/
+/-- *The binary forms of degree {lean}`d` are an irreducible representation of
+$`\operatorname{GL}_2(R)`* acting through any ring homomorphism {lean}`R →+* K` to a field in which
+$`d!` is nonzero, that is, of characteristic zero or greater than {lean}`d`. For instance the
+reduction
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}}) \to \operatorname{GL}_2(\mathbb{F}_{\mathcal{l}})`
+gives an irreducible representation of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` on
+$`\operatorname{Sym}^d \mathbb{F}_{\mathcal{l}}^2` for every $`d < \mathcal{l}`. The proof applies
+{name}`TauCeti.isIrreducible_polynomialRep_comp` to the unitriangular matrices with parameters
+$`0, \ldots, d`. -/
 theorem isIrreducible_polynomialRep_comp_map {R : Type*} [CommRing R] (f : R →+* K)
     (hd : (d.factorial : K) ≠ 0) :
     Representation.IsIrreducible
@@ -267,11 +290,12 @@ theorem isIrreducible_polynomialRep_comp_map {R : Type*} [CommRing R] (f : R →
   rw [← Nat.choose_mul_factorial_mul_factorial hn, Nat.cast_mul, Nat.cast_mul, h, zero_mul,
     zero_mul]
 
-/-- **The equivariant endomorphisms of the binary forms are the scalars.** Under the hypotheses of
-`TauCeti.isIrreducible_polynomialRep_comp` (every `d choose n` nonzero in `K`, and the image of
-`φ` containing `!![1, t; 0, 1]` and `!![1, 0; t, 1]` for `d + 1` distinct values of `t`), every
-endomorphism of the forms of degree `d` commuting with the action of `G` is a scalar. With
-irreducibility this makes the forms an absolutely irreducible representation of `G`. -/
+/-- *The equivariant endomorphisms of the binary forms are the scalars.* Under the hypotheses of
+{name}`TauCeti.isIrreducible_polynomialRep_comp` (every $`\binom{d}{n}` nonzero in {lean}`K`, and
+the image of {lean}`φ` containing {forward_lean}`!![1, t; 0, 1]` and {forward_lean}`!![1, 0; t, 1]`
+for $`d + 1` distinct values of $`t`), every endomorphism of the forms of degree {lean}`d` commuting
+with the action of {lean}`G` is a scalar. With irreducibility this makes the forms an absolutely
+irreducible representation of {lean}`G`. -/
 theorem algebraMap_intertwiningMap_polynomialRep_comp_surjective {G : Type*} [Monoid G]
     (φ : G →* GL (Fin 2) K) (hd : ∀ n ≤ d, (d.choose n : K) ≠ 0) {x : Fin (d + 1) → K}
     (hx : Function.Injective x)
@@ -300,10 +324,11 @@ theorem algebraMap_intertwiningMap_polynomialRep_comp_surjective {G : Type*} [Mo
   exact pow_ne_zero d (X_ne_zero 0)
     (congrArg Subtype.val (h.injective (he.trans (map_zero _).symm)))
 
-/-- **The symmetric powers of `K²` are absolutely irreducible under enough unitriangular
-matrices.** Let every `d choose n` be nonzero in the field `K`, and let `φ : G →* GL₂(K)` have
-image containing `!![1, t; 0, 1]` and `!![1, 0; t, 1]` for `d + 1` distinct values `t = x i`.
-Then the operators by which `G` acts on `Symᵈ(K²)` span all its `K`-linear endomorphisms. -/
+/-- *The symmetric powers of $`K^2` are absolutely irreducible under enough unitriangular matrices.*
+Let every $`\binom{d}{n}` be nonzero in the field {lean}`K`, and let
+{lean}`(φ : G →* GL (Fin 2) K)` have image containing {forward_lean}`!![1, t; 0, 1]` and
+{forward_lean}`!![1, 0; t, 1]` for $`d + 1` distinct values $`t = x(i)`. Then the operators by
+which {lean}`G` acts on $`\operatorname{Sym}^d(K^2)` span all its {lean}`K`-linear endomorphisms. -/
 theorem span_range_symPowerRep_comp_eq_top {K : Type} [Field K] {G : Type*} [Monoid G]
     (φ : G →* GL (Fin 2) K) (hd : ∀ n ≤ d, (d.choose n : K) ≠ 0) {x : Fin (d + 1) → K}
     (hx : Function.Injective x)

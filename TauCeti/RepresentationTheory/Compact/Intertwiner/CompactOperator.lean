@@ -11,27 +11,31 @@ import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Convex.TotallyBounded
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging preserves compact operators
 
-Let a compact group `G` act on a normed space `V` and on a Banach space `W` by strongly continuous
-representations `π` and `ρ`. The Haar average
-`ContRepresentation.averageOperator π hπ ρ hρ T v = ∫ g, ρ g⁻¹ (T (π g v))` of a **compact**
-operator `T : V →L[𝕜] W` is again compact
-(`ContRepresentation.isCompactOperator_averageOperator`).
+Let a compact group $`G` act on a normed space $`V` and on a Banach space $`W` by strongly
+continuous representations $`\pi` and $`\rho`. The Haar average
+$`\operatorname{averageOperator}(\pi, h_\pi, \rho, h_\rho, T)(v) = \int_G \rho(g^{-1})(T(\pi(g)(v)))\,dg`
+of a *compact* operator $`T`, a continuous $`\Bbbk`-linear map from $`V` to $`W`, is again compact
+({forward}`ContRepresentation.isCompactOperator_averageOperator`).
 
-The average of a compact operator is not a norm limit of compact operators of an obvious
-form, since the conjugates `ρ g⁻¹ ∘ T ∘ π g` need not depend continuously on `g` in operator norm
-when the representations are only strongly continuous. The argument is instead about the image of
-the unit ball. The action operators are uniformly bounded, by `Cπ` say, so for `‖v‖ ≤ 1` every
-value `T (π g v)` lies in a compact set `K` containing the image under `T` of the ball of radius
-`Cπ`. Every value of the integrand then lies in the image `S` of the compact set `G × K` under the
-jointly continuous map `(g, w) ↦ ρ g⁻¹ w`. A Bochner integral against a probability measure lies
-in every closed convex set containing the values of the integrand (`Convex.integral_mem`), so the
-average maps the unit ball into the closure of the convex hull of `S`. The convex hull of a
-totally bounded set is totally bounded (`TotallyBounded.convexHull`), and in the Banach space `W`
-the closure of a totally bounded set is compact.
+The average of a compact operator is not a norm limit of compact operators of an obvious form, since
+the conjugates $`\rho g^{-1} \circ T \circ \pi g` need not depend continuously on $`g` in operator
+norm when the representations are only strongly continuous. The argument is instead about the image
+of the unit ball. The action operators are uniformly bounded, by $`C_\pi` say, so for $`\|v\| \le 1`
+every value $`T(\pi(g)(v))` lies in a compact set $`K` containing the image under $`T` of the ball
+of radius $`C_\pi`. Every value of the integrand then lies in the image $`S` of the compact set
+$`G \times K` under the jointly continuous map $`(g, w) \mapsto \rho g^{-1} w`. A Bochner integral
+against a probability measure lies in every closed convex set containing the values of the integrand
+({name}`Convex.integral_mem`), so the average maps the unit ball into the closure of the convex hull
+of $`S`. The convex hull of a totally bounded set is totally bounded
+({name}`TotallyBounded.convexHull`), and in the Banach space $`W` the closure of a totally bounded
+set is compact.
 
 On a compact manifold the operators of negative order act compactly on each Sobolev space, so
 compact remainders are how lower-order terms appear at the level of bounded operators; averaging
@@ -53,7 +57,7 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTo
 variable (π : ContRepresentation 𝕜 G V) (hπ : ∀ v, Continuous fun g ↦ π g v)
   (ρ : ContRepresentation 𝕜 G W) (hρ : ∀ w, Continuous fun g ↦ ρ g w)
 
-/-- **Averaging preserves compact operators.** The Haar average of a compact operator between
+/-- *Averaging preserves compact operators.* The Haar average of a compact operator between
 strongly continuous representations of a compact group on a normed space and a Banach space is
 compact. -/
 theorem isCompactOperator_averageOperator {T : V →L[𝕜] W} (hT : IsCompactOperator T) :

@@ -9,33 +9,37 @@ public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.C
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.JointContinuity
 public import TauCeti.RepresentationTheory.GFinite
 import TauCeti.RepresentationTheory.Compact.LocallyConvex.GFiniteDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `G`-finite vectors are dense in the smooth topology
+# $`G`-finite vectors are dense in the smooth topology
 
-Let `π` be a strongly continuous representation (every orbit `g ↦ π g v` is continuous) of a real
-Lie group `G` on a Banach space `V` over `ℝ` or `ℂ`. A `G`-finite vector `v`, one whose orbit spans
-a finite-dimensional subspace, is smooth (`Representation.IsGFinite.isLieSmoothVector`,
+Let $`\pi` be a strongly continuous representation (every orbit $`g \mapsto \pi g v` is continuous)
+of a real Lie group $`G` on a Banach space $`V` over $`\mathbb{R}` or $`\mathbb{C}`. A $`G`-finite
+vector $`v`, one whose orbit spans a finite-dimensional subspace, is smooth
+(`Representation.IsGFinite.isLieSmoothVector`,
 `ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`).
 
-For a family `X` spanning the Lie algebra, the inclusion of `LieSmoothSpace I π X` into `V` is an
-injective intertwining map, so a smooth vector is `G`-finite for the action on the smooth vectors
-exactly when it is `G`-finite in `V`. When `G` is compact, `LieSmoothSpace I π X` is a complete
-Hausdorff locally convex space on which `G` acts with continuous orbits, so its `G`-finite vectors
-are dense by `ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`. Hence the
-`G`-finite vectors of `V`, which all lie in the smooth vectors, are dense in the smooth topology.
+For a family $`X` spanning the Lie algebra, the inclusion of `LieSmoothSpace I π X` into $`V` is an
+injective intertwining map, so a smooth vector is $`G`-finite for the action on the smooth vectors
+exactly when it is $`G`-finite in $`V`. When $`G` is compact, `LieSmoothSpace I π X` is a complete
+Hausdorff locally convex space on which $`G` acts with continuous orbits, so its $`G`-finite vectors
+are dense by {name}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`. Hence the
+$`G`-finite vectors of $`V`, which all lie in the smooth vectors, are dense in the smooth topology.
 
 ## Main results
 
-* `ContRepresentation.LieSmoothSpace.isGFinite_contRepresentation_iff`: `G`-finiteness in the
-  smooth vectors agrees with `G`-finiteness in `V`.
-* `ContRepresentation.LieSmoothSpace.dense_gFiniteSubmodule`,
-  `ContRepresentation.LieSmoothSpace.dense_inclusion_preimage_gFiniteSubmodule`: for a compact
-  Lie group, the `G`-finite vectors are dense in the smooth topology.
+* {forward}`ContRepresentation.LieSmoothSpace.isGFinite_contRepresentation_iff`: $`G`-finiteness in
+  the smooth vectors agrees with $`G`-finiteness in $`V`.
+* {forward}`ContRepresentation.LieSmoothSpace.dense_gFiniteSubmodule`,
+  {forward}`ContRepresentation.LieSmoothSpace.dense_inclusion_preimage_gFiniteSubmodule`: for a
+  compact Lie group, the $`G`-finite vectors are dense in the smooth topology.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.5.
 -/
 
@@ -61,8 +65,8 @@ section IsGFinite
 variable [BoundarylessManifold I G] {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] {π : ContRepresentation 𝕜 G V}
 
-/-- A smooth vector is `G`-finite in `LieSmoothSpace I π X` exactly when it is `G`-finite in `V`:
-the inclusion is an injective intertwining map. -/
+/-- A smooth vector is {lean}`G`-finite in {lean}`LieSmoothSpace I π X` exactly when it is
+{lean}`G`-finite in {lean}`V`: the inclusion is an injective intertwining map. -/
 theorem isGFinite_contRepresentation_iff (hX : Submodule.span ℝ (Set.range X) = ⊤)
     (v : LieSmoothSpace I π X) :
     (contRepresentation I π X hX).toRepresentation.IsGFinite v ↔
@@ -77,9 +81,10 @@ end IsGFinite
 variable [I.Boundaryless] [CompactSpace G] [CompleteSpace V] {𝕜 : Type*} [RCLike 𝕜]
   [NormedSpace 𝕜 V] [IsScalarTower ℝ 𝕜 V] {π : ContRepresentation 𝕜 G V}
 
-/-- **The `G`-finite vectors are dense in the smooth topology.** For a strongly continuous
-representation of a compact real Lie group on a Banach space and a family `X` spanning the Lie
-algebra, the `G`-finite vectors of the Fréchet representation `LieSmoothSpace I π X` are dense. -/
+/-- *The {lean}`G`-finite vectors are dense in the smooth topology.* For a strongly continuous
+representation of a compact real Lie group on a Banach space and a family {lean}`X` spanning the Lie
+algebra, the {lean}`G`-finite vectors of the Fréchet representation {lean}`LieSmoothSpace I π X` are
+dense. -/
 theorem dense_gFiniteSubmodule (hπ : ∀ v, Continuous fun g ↦ π g v)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) :
     Dense ((contRepresentation I π X hX).toRepresentation.gFiniteSubmodule :
@@ -88,10 +93,10 @@ theorem dense_gFiniteSubmodule (hπ : ∀ v, Continuous fun g ↦ π g v)
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact dense_gFiniteSubmodule_of_locallyConvexSpace _ (continuous_contRepresentation_apply hπ hX)
 
-/-- **The `G`-finite vectors of `V` are dense in the smooth topology.** For a strongly continuous
-representation of a compact real Lie group on a Banach space, the smooth vectors that are `G`-finite
-in `V` are dense in `LieSmoothSpace I π X`; every `G`-finite vector of `V` is smooth
-(`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`). -/
+/-- *The {lean}`G`-finite vectors of {lean}`V` are dense in the smooth topology.* For a strongly
+continuous representation of a compact real Lie group on a Banach space, the smooth vectors that are
+{lean}`G`-finite in {lean}`V` are dense in {lean}`LieSmoothSpace I π X`; every {lean}`G`-finite
+vector of {lean}`V` is smooth (`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`). -/
 theorem dense_inclusion_preimage_gFiniteSubmodule (hπ : ∀ v, Continuous fun g ↦ π g v)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) :
     Dense (inclusion I π X ⁻¹' π.toRepresentation.gFiniteSubmodule) := by

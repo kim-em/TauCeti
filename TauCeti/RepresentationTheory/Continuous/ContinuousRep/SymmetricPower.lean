@@ -9,32 +9,35 @@ public import Mathlib.RepresentationTheory.Semisimple
 public import TauCeti.Topology.Algebra.Module.Multilinear.ModuleTopology
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 public import TauCeti.RepresentationTheory.SymmetricPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of continuous representations
 
-Let `ρ` be a jointly continuous representation of a topological monoid `Γ` on a finite
-module `M` over a topological commutative ring `A`, with its module topology. Then the action
-`g ↦ Sym^d (ρ g)` on the symmetric power `Sym[A]^d M`, with its module topology, is again jointly
-continuous (`TauCeti.ContinuousRep.symmetricPower`).
+Let $`\rho` be a jointly continuous representation of a topological monoid $`\Gamma` on a finite
+module $`M` over a topological commutative ring $`A`, with its module topology. Then the action
+$`g \mapsto \operatorname{Sym}^d(\rho(g))` on the symmetric power $`\operatorname{Sym}[A]^d M`, with
+its module topology, is again jointly continuous ({forward}`TauCeti.ContinuousRep.symmetricPower`).
 
 The input is that every multilinear map out of finite modules with their module topologies is
-continuous (`IsModuleTopology.continuous_multilinearMap`). For a finite generating family `s` of
-`M`, the pure symmetric tensors `⨂ₛ k, s (r k)` span `Sym[A]^d M`, their orbits
-`g ↦ ⨂ₛ k, ρ g (s (r k))` are therefore continuous, and orbits of a finite spanning family suffice
-for joint continuity.
+continuous ({name}`IsModuleTopology.continuous_multilinearMap`). For a finite generating family $`s`
+of $`M`, the pure symmetric tensors $`\bigotimes_{s,k} s(r(k))` span $`\operatorname{Sym}[A]^d M`,
+their orbits $`g \mapsto \bigotimes_{s,k} \rho(g)(s(r(k)))` are therefore continuous, and orbits of
+a finite spanning family suffice for joint continuity.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.symmetricPower`: the `d`-th symmetric power of a continuous
+* {forward}`TauCeti.ContinuousRep.symmetricPower`: the $`d`-th symmetric power of a continuous
   representation on a finite module.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.res_symmetricPower`: restriction commutes with symmetric powers.
-* `TauCeti.ContinuousRep.isSemisimpleRepresentation_symmetricPower`: the underlying
-  representation of `ρ.symmetricPower d` is semisimple whenever the symmetric power of the
-  underlying representation of `ρ` is.
+* {forward}`TauCeti.ContinuousRep.res_symmetricPower`: restriction commutes with symmetric powers.
+* {forward}`TauCeti.ContinuousRep.isSemisimpleRepresentation_symmetricPower`: the underlying
+  representation of $`\operatorname{symmetricPower}(\rho, d)` is semisimple whenever the symmetric
+  power of the underlying representation of $`\rho` is.
 -/
 
 public section
@@ -49,8 +52,8 @@ variable {Γ M : Type*} {A : Type} [Monoid Γ] [TopologicalSpace Γ] [CommRing A
   [Module.Finite A M] (d : ℕ) [TopologicalSpace (Sym[A]^d M)]
   [IsModuleTopology A (Sym[A]^d M)]
 
-/-- The action on the `d`-th symmetric power of a finite module is jointly continuous for the
-module topology on `Sym[A]^d M`. -/
+/-- The action on the {lean}`d`-th symmetric power of a finite module is jointly continuous for the
+module topology on $`\operatorname{Sym}[A]^d M`. -/
 private theorem continuous_symmetricPower_action (ρ : ContinuousRep Γ A M) :
     Continuous fun p : Γ × Sym[A]^d M ↦ ρ.toRepresentation.symmetricPower d p.1 p.2 := by
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := A) (M := M)
@@ -63,9 +66,9 @@ private theorem continuous_symmetricPower_action (ρ : ContinuousRep Γ A M) :
   refine (htprod.comp (continuous_pi fun k ↦ ρ.continuous_orbit (s (r k)))).congr fun g ↦ ?_
   simp
 
-/-- **The `d`-th symmetric power of a continuous representation** on a finite module:
-`Γ` acts on `Sym[A]^d M` by `Sym^d (ρ g)`, jointly continuously for the module topology on
-`Sym[A]^d M`. -/
+/-- *The {lean}`d`-th symmetric power of a continuous representation* on a finite module: {lean}`Γ`
+acts on $`\operatorname{Sym}[A]^d M` by $`\operatorname{Sym}^d(\rho(g))`, jointly continuously for
+the module topology on $`\operatorname{Sym}[A]^d M`. -/
 noncomputable def symmetricPower (ρ : ContinuousRep Γ A M) : ContinuousRep Γ A (Sym[A]^d M) where
   toRepresentation := ρ.toRepresentation.symmetricPower d
   continuous_action := continuous_symmetricPower_action d ρ
@@ -95,8 +98,8 @@ variable {k : Type} {V : Type*} [Field k] [TopologicalSpace k] [IsTopologicalRin
   [AddCommGroup V] [Module k V] [TopologicalSpace V] [IsModuleTopology k V] [FiniteDimensional k V]
   [TopologicalSpace (Sym[k]^d V)] [IsModuleTopology k (Sym[k]^d V)]
 
-/-- The underlying representation of `ρ.symmetricPower d` is semisimple whenever
-`Sym^d` of the underlying representation of `ρ` is. -/
+/-- The underlying representation of {lean}`ρ.symmetricPower d` is semisimple whenever
+$`\operatorname{Sym}^d` of the underlying representation of {lean}`ρ` is. -/
 instance isSemisimpleRepresentation_symmetricPower (ρ : ContinuousRep Γ k V)
     [(ρ.toRepresentation.symmetricPower d).IsSemisimpleRepresentation] :
     (ρ.symmetricPower d).toRepresentation.IsSemisimpleRepresentation := by

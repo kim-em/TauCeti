@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RepresentationTheory.Character
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the general linear group
 
-This file defines the tautological representation of `GL n k` on column vectors, together with
-its finite-dimensional and dual forms. Over a commutative ring, the standard and dual characters
-are the traces of the matrix and its inverse, respectively.
+This file defines the tautological representation of $`\operatorname{GL}(n, k)` on column vectors,
+together with its finite-dimensional and dual forms. Over a commutative ring, the standard and dual
+characters are the traces of the matrix and its inverse, respectively.
 
 ## Main definitions
 
-* `TauCeti.stdRep`: the standard representation of `GL n k`.
-* `TauCeti.stdFDRep`: the standard representation as a finite-dimensional representation.
-* `TauCeti.stdDualRep`: the contragredient of the standard representation.
+* {forward}`TauCeti.stdRep`: the standard representation of $`\operatorname{GL}(n, k)`.
+* {forward}`TauCeti.stdFDRep`: the standard representation as a finite-dimensional representation.
+* {forward}`TauCeti.stdDualRep`: the contragredient of the standard representation.
 -/
 
 public section
@@ -36,7 +39,7 @@ section CommSemiring
 
 variable [CommSemiring k]
 
-/-- The standard representation of `GL n k` on column vectors. -/
+/-- The standard representation of $`\operatorname{GL}(n, k)` on column vectors. -/
 def stdRep : Representation k (GL (Fin n) k) (Fin n → k) :=
   (MonoidHom.ofClass (Matrix.toLinAlgEquiv' (R := k) (n := Fin n))).comp
     (Units.coeHom _)
@@ -75,11 +78,12 @@ section CommRing
 
 variable [CommRing k]
 
-/-- The standard representation of `GL n k`, bundled as an object of `FDRep`. -/
+/-- The standard representation of $`\operatorname{GL}(n, k)`, bundled as an object of
+{name}`FDRep`. -/
 noncomputable abbrev stdFDRep : FDRep k (GL (Fin n) k) :=
   FDRep.of (stdRep k n)
 
-/-- The dual standard representation, bundled as an object of `FDRep`. -/
+/-- The dual standard representation, bundled as an object of {name}`FDRep`. -/
 noncomputable abbrev stdDualFDRep : FDRep k (GL (Fin n) k) :=
   FDRep.of (stdDualRep k n)
 

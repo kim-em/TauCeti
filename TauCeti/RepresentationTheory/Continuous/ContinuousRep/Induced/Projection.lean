@@ -8,28 +8,36 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Induced.Basic
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for continuous induction
 
-Let `H` be an open subgroup of finite index of a locally compact group `Γ`, `ρ` a continuous
-representation of `Γ` on a finite module `M` and `σ` a continuous representation of `H` on a finite
-module `U`, all with their module topologies. The **projection formula** identifies the
-representation of `Γ` induced from the tensor product of the restriction of `ρ` to `H` with `σ`
-with the tensor product of `ρ` and the induced representation of `σ`:
+Let $`H` be an open subgroup of finite index of a locally compact group $`\Gamma`, $`\rho` a
+continuous representation of $`\Gamma` on a finite module $`M` and $`\sigma` a continuous
+representation of $`H` on a finite module $`U`, all with their module topologies. The *projection
+formula* identifies the representation of $`\Gamma` induced from the tensor product of the
+restriction of $`\rho` to $`H` with $`\sigma` with the tensor product of $`\rho` and the induced
+representation of $`\sigma`:
 
-`M ⊗ Ind_H^Γ U ≅ Ind_H^Γ (Res_H M ⊗ U)`, `m ⊗ f ↦ (x ↦ ρ(x) m ⊗ f(x))`
+$`M \otimes \operatorname{Ind}_H^{\Gamma} U \cong \operatorname{Ind}_H^{\Gamma} (\operatorname{Res}_H M \otimes U)`,
+$`m \otimes f \mapsto (x \mapsto \rho(x) m \otimes f(x))`
 
-(`TauCeti.ContinuousRep.tprodIndIso`). The function `x ↦ ρ(x) m ⊗ f(x)` is `H`-equivariant for the
-diagonal action. To see that the map is bijective, evaluate on a finite right transversal `S` of
-`H`: both sides become functions on `S` (`TauCeti.ContinuousRep.indVEquivPi`), and in these
-coordinates the map is `TensorProduct.piRight` followed by `ρ(s) ⊗ id` in the coordinate `s`. The
-resulting isomorphism does not depend on `S` (`TauCeti.ContinuousRep.tprodIndIso_tmul_apply`).
+({forward}`TauCeti.ContinuousRep.tprodIndIso`). The function $`x \mapsto \rho(x) m \otimes f(x)` is
+$`H`-equivariant for the diagonal action. To see that the map is bijective, evaluate on a finite
+right transversal $`S` of $`H`: both sides become functions on $`S`
+({name}`TauCeti.ContinuousRep.indVEquivPi`), and in these coordinates the map is
+{name}`TensorProduct.piRight` followed by $`\rho(s) \otimes id` in the coordinate $`s`. The
+resulting isomorphism does not depend on $`S`
+({forward}`TauCeti.ContinuousRep.tprodIndIso_tmul_apply`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.tprodIndIso`: the projection formula
-  `ρ ⊗ Ind_H^Γ σ ≅ Ind_H^Γ (Res_H ρ ⊗ σ)` as an isomorphism of continuous representations.
+* {forward}`TauCeti.ContinuousRep.tprodIndIso`: the projection formula
+  $`\rho \otimes \operatorname{Ind}_H^{\Gamma} \sigma \cong \operatorname{Ind}_H^{\Gamma} (\operatorname{Res}_H \rho \otimes \sigma)`
+  as an isomorphism of continuous representations.
 -/
 
 public section
@@ -50,8 +58,9 @@ variable {Γ A M U : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup
   (hS : Subgroup.IsComplement (H : Set Γ) S) [Finite S]
   (ρ : ContinuousRep Γ A M) (σ : ContinuousRep H A U)
 
-/-- The linear equivalence `M ⊗ Ind_H^Γ U ≃ Ind_H^Γ (Res_H M ⊗ U)` of the projection formula,
-built in the coordinates of a finite right transversal `S`. -/
+/-- The linear equivalence
+$`M \otimes \operatorname{Ind}_H^{\Gamma} U \simeq \operatorname{Ind}_H^{\Gamma} (\operatorname{Res}_H M \otimes U)`
+of the projection formula, built in the coordinates of a finite right transversal {lean}`S`. -/
 noncomputable def tprodIndLinearEquiv :
     haveI := IsModuleTopology.isTopologicalAddGroup A (M ⊗[A] U)
     M ⊗[A] indV H σ ≃ₗ[A] indV H ((ρ.res (ContinuousMonoidHom.subgroupSubtype H)).tprod σ) :=
@@ -66,8 +75,9 @@ noncomputable def tprodIndLinearEquiv :
         (LinearEquiv.refl A U)) ≪≫ₗ
     (indVEquivPi _ hH hS).symm.toLinearEquiv
 
-/-- **The projection formula on pure tensors.** `m ⊗ f ↦ (x ↦ ρ(x) m ⊗ f(x))`; in particular the
-map does not depend on the transversal. -/
+/-- *The projection formula on pure tensors.*
+$`m \otimes f \mapsto (x \mapsto \rho(x) m \otimes f(x))`; in particular the map does not depend on
+the transversal. -/
 @[simp]
 theorem tprodIndLinearEquiv_tmul_apply (m : M) (f : indV H σ) (x : Γ) :
     haveI := IsModuleTopology.isTopologicalAddGroup A (M ⊗[A] U)
@@ -88,9 +98,10 @@ theorem tprodIndLinearEquiv_tmul_apply (m : M) (f : indV H σ) (x : Γ) :
     rw [map_mul, mul_apply_eq_comp]
   rw [hf, hρ]
 
-/-- **The projection formula** for continuous induction from an open subgroup of finite index:
-`ρ ⊗ Ind_H^Γ σ ≅ Ind_H^Γ (Res_H ρ ⊗ σ)`, `m ⊗ f ↦ (x ↦ ρ(x) m ⊗ f(x))`. The topology on
-`M ⊗ Ind_H^Γ U` is its module topology. -/
+/-- *The projection formula* for continuous induction from an open subgroup of finite index:
+$`\rho \otimes \operatorname{Ind}_H^{\Gamma} \sigma \cong \operatorname{Ind}_H^{\Gamma} (\operatorname{Res}_H \rho \otimes \sigma)`,
+$`m \otimes f \mapsto (x \mapsto \rho(x) m \otimes f(x))`. The topology on
+$`M \otimes \operatorname{Ind}_H^{\Gamma} U` is its module topology. -/
 noncomputable def tprodIndIso [LocallyCompactSpace Γ] [TopologicalSpace (M ⊗[A] indV H σ)]
     [IsModuleTopology A (M ⊗[A] indV H σ)] :
     haveI := IsModuleTopology.isTopologicalAddGroup A (M ⊗[A] U)
@@ -108,7 +119,8 @@ noncomputable def tprodIndIso [LocallyCompactSpace Γ] [TopologicalSpace (M ⊗[
         tprod_apply_tmul,
         tprodIndLinearEquiv_tmul_apply, ind_apply_apply, map_mul, mul_apply_eq_comp]))
 
-/-- `tprodIndIso` on pure tensors: `m ⊗ f ↦ (x ↦ ρ(x) m ⊗ f(x))`. -/
+/-- {name}`tprodIndIso` on pure tensors: $`m \otimes f \mapsto (x \mapsto \rho(x) m \otimes f(x))`.
+-/
 @[simp]
 theorem tprodIndIso_tmul_apply [LocallyCompactSpace Γ] [TopologicalSpace (M ⊗[A] indV H σ)]
     [IsModuleTopology A (M ⊗[A] indV H σ)] (m : M) (f : indV H σ) (x : Γ) :

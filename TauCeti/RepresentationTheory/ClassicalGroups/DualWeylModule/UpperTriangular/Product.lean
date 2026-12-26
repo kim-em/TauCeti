@@ -10,6 +10,8 @@ import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangul
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.MultiInvertible
 import Mathlib.RingTheory.MvPolynomial.Tower
 
+set_option doc.verso true
+
 /-!
 # Upper triangular semi-invariants at several places
 
@@ -24,10 +26,10 @@ generic transvections detect the elementary column invariance conditions.
 
 ## References
 
-The polynomial semi-invariant model follows grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-`src/Lib/GLn/SchurModule/Basic.lean`. The one-place characterization and the product basis
-are provided by the imported modules.
+The polynomial semi-invariant model follows grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic PBC),
+[src/Lib/GLn/SchurModule/Basic.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/GLn/SchurModule/Basic.lean).
+The one-place characterization and the product basis are provided by the imported modules.
 -/
 
 public section

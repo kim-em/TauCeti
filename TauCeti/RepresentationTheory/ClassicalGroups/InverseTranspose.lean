@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.Matrix.SimilarityClass
 import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
 
+set_option doc.verso true
+
 /-!
 # Inverse transpose and the dual representation of a general linear group
 

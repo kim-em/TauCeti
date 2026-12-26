@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.RingTheory.MvPolynomial.Evaluation.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning a Weyl module by evaluations
@@ -25,33 +28,35 @@ be used to test linear maps on the Weyl module.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.evalVector μ hμ y`: the values of the standard bideterminants at a matrix
-  `y`.
+* {forward}`TauCeti.DualWeylModule.evalVector` $`(\mu, h\mu, y)`: the values of the standard
+  bideterminants at a matrix $`y`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.evalVector_map`: base change of evaluation vectors.
-* `TauCeti.DualWeylModule.evalVector_mvPolynomialX`: evaluation on the generic matrix recovers the
-  standard bideterminants.
-* `TauCeti.DualWeylModule.evalVector_submatrix_castLE`: an evaluation vector only depends on the
-  first `μ.colLen 0` columns of the matrix.
-* `TauCeti.DualWeylModule.evalVector_apply_highestWeight_of_blockTriangular`,
-  `TauCeti.DualWeylModule.evalVector_apply_eq_zero_of_blockTriangular`,
-  `TauCeti.DualWeylModule.evalVector_of_blockTriangular`, and
-  `TauCeti.DualWeylModule.evalVector_one_eq_single_highestWeight`: upper triangular matrices scale
-  `evalVector μ hμ 1` by the product of diagonal powers, and `evalVector μ hμ 1` is
-  `Pi.single (highestWeight μ hμ) 1`.
-* `TauCeti.DualWeylModule.span_range_evalVector_eq_top`,
-  `TauCeti.DualWeylModule.span_range_evalVector_isUnit_det_eq_top`,
-  `TauCeti.DualWeylModule.span_range_evalVector_map_eq_top`,
-  `TauCeti.DualWeylModule.span_range_algebraMap_evalVector_eq_top`, and
-  `TauCeti.DualWeylModule.eq_zero_of_dotProduct_evalVector_eq_zero`: evaluations on a box with
-  infinite sides span (including square matrices with unit determinant, and the images of
-  `R`-valued matrices under any ring homomorphism `φ : R →+* K` with infinite image, such as
-  `R`-valued matrices over `FractionRing R`), so a covector orthogonal to all evaluation vectors
-  is zero.
+* {forward}`TauCeti.DualWeylModule.evalVector_map`: base change of evaluation vectors.
+* {forward}`TauCeti.DualWeylModule.evalVector_mvPolynomialX`: evaluation on the generic matrix
+  recovers the standard bideterminants.
+* {forward}`TauCeti.DualWeylModule.evalVector_submatrix_castLE`: an evaluation vector only depends
+  on the first {forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).colLen 0` columns of
+  the matrix.
+* {forward}`TauCeti.DualWeylModule.evalVector_apply_highestWeight_of_blockTriangular`,
+  {forward}`TauCeti.DualWeylModule.evalVector_apply_eq_zero_of_blockTriangular`,
+  {forward}`TauCeti.DualWeylModule.evalVector_of_blockTriangular`, and
+  {forward}`TauCeti.DualWeylModule.evalVector_one_eq_single_highestWeight`: upper triangular
+  matrices scale $`\operatorname{evalVector}(\mu, h\mu, 1)` by the product of diagonal powers, and
+  $`\operatorname{evalVector}(\mu, h\mu, 1)` is the {name}`Pi.single` vector with value $`1` at
+  {name}`TauCeti.BoundedSSYT.highestWeight` $`(\mu, h\mu)`.
+* {forward}`TauCeti.DualWeylModule.span_range_evalVector_eq_top`,
+  {forward}`TauCeti.DualWeylModule.span_range_evalVector_isUnit_det_eq_top`,
+  {forward}`TauCeti.DualWeylModule.span_range_evalVector_map_eq_top`,
+  {forward}`TauCeti.DualWeylModule.span_range_algebraMap_evalVector_eq_top`, and
+  {forward}`TauCeti.DualWeylModule.eq_zero_of_dotProduct_evalVector_eq_zero`: evaluations on a box
+  with infinite sides span (including square matrices with unit determinant, and the images of
+  $`R`-valued matrices under any ring homomorphism $`\varphi` from $`R` to $`K` with infinite image,
+  such as $`R`-valued matrices over {name}`FractionRing` of $`R`), so a covector orthogonal to all
+  evaluation vectors is zero.
 
-The evaluation criterion is the field case of `New.GL.ext_weylEval` in
+The evaluation criterion is the field case of the source's Weyl evaluation extensionality lemma in
 [lsernau/grh-lean][short-proof], using the standard bideterminant basis.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/WeylKernel.lean
@@ -67,8 +72,8 @@ section EvalVector
 
 variable {R : Type*} [CommRing R] {N n : ℕ} (μ : YoungDiagram)
 
-/-- The **evaluation vector** of a matrix `y` with `n ≥ μ.colLen 0` columns: the values at `y` of
-the standard bideterminants of the tableaux of shape `μ` in `N` letters. -/
+/-- The *evaluation vector* of a matrix {lean}`y` with {lean}`n ≥ μ.colLen 0` columns: the values at
+{lean}`y` of the standard bideterminants of the tableaux of shape {lean}`μ` in {lean}`N` letters. -/
 noncomputable def evalVector (hμ : μ.colLen 0 ≤ n) (y : Matrix (Fin N) (Fin n) R) :
     BoundedSSYT N μ → R :=
   fun U => eval (fun p => y p.1 p.2) (bideterminant R μ hμ (ssytFilling U))
@@ -79,8 +84,9 @@ theorem evalVector_apply (hμ : μ.colLen 0 ≤ n) (y : Matrix (Fin N) (Fin n) R
     evalVector μ hμ y U = eval (fun p => y p.1 p.2) (bideterminant R μ hμ (ssytFilling U)) :=
   (rfl)
 
-/-- **Base change of evaluation vectors.** The evaluation vector of the image of `y` under a
-homomorphism of commutative rings `φ : R → S` is the image of the evaluation vector of `y`. -/
+/-- *Base change of evaluation vectors.* The evaluation vector of the image of {lean}`y` under a
+homomorphism of commutative rings $`\varphi : R \to S` is the image of the evaluation vector of
+{lean}`y`. -/
 theorem evalVector_map {S : Type*} [CommRing S] (hμ : μ.colLen 0 ≤ n) (φ : R →+* S)
     (y : Matrix (Fin N) (Fin n) R) :
     evalVector μ hμ (y.map φ) = φ ∘ evalVector μ hμ y := by
@@ -90,8 +96,8 @@ theorem evalVector_map {S : Type*} [CommRing S] (hμ : μ.colLen 0 ≤ n) (φ : 
   rw [Function.comp_apply, evalVector_apply, evalVector_apply, ← map_bideterminant R φ, eval_map,
     eval₂_comp, hy]
 
-/-- Evaluation vectors only see the first `μ.colLen 0` columns: restricting an `N × n'` matrix
-to its first `n` columns does not change its evaluation vector. -/
+/-- Evaluation vectors only see the first {lean}`μ.colLen 0` columns: restricting an $`N \times n'`
+matrix to its first {lean}`n` columns does not change its evaluation vector. -/
 theorem evalVector_submatrix_castLE {n' : ℕ} (hμ : μ.colLen 0 ≤ n) (hn : n ≤ n')
     (y : Matrix (Fin N) (Fin n') R) :
     evalVector μ hμ (y.submatrix id (Fin.castLE hn)) = evalVector μ (hμ.trans hn) y := by
@@ -128,7 +134,7 @@ theorem span_range_evalVector_eq_top {K : Type*} [Field K] {N n : ℕ}
   exact (span_range_eval_eq_top_iff _ hs hg).2
     (linearIndependent_bideterminant_ssytFilling K N μ hμ)
 
-/-- Over an infinite field `K`, the evaluation vectors of the square matrices with unit
+/-- Over an infinite field {lean}`K`, the evaluation vectors of the square matrices with unit
 determinant span the Weyl module in dual basis coordinates. -/
 theorem span_range_evalVector_isUnit_det_eq_top {K : Type*} [Field K] [Infinite K] {N : ℕ}
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ N) :
@@ -142,9 +148,10 @@ theorem span_range_evalVector_isUnit_det_eq_top {K : Type*} [Field K] [Infinite 
   rw [← Matrix.eval_det_mvPolynomialX]
   exact x.property.right
 
-/-- For a ring homomorphism `φ : R →+* K` into a field with infinite image, the evaluation vectors
-`evalVector μ hμ (x.map φ)` at the images of `R`-valued matrices span `BoundedSSYT N μ → K`,
-whenever `μ` has at most `n` rows. -/
+/-- For a ring homomorphism {lean}`φ : R →+* K` into a field with infinite image, the evaluation
+vectors {lean}`fun x : Matrix (Fin N) (Fin n) R ↦ evalVector μ hμ (x.map φ)` at the images of
+{lean}`R`-valued matrices span {lean}`BoundedSSYT N μ → K`, whenever {lean}`μ` has at most {lean}`n`
+rows. -/
 theorem span_range_evalVector_map_eq_top {R K : Type*} [CommRing R] [Field K] {N n : ℕ}
     {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) (φ : R →+* K) (hφ : (Set.range φ).Infinite) :
     Submodule.span K (Set.range fun x : Matrix (Fin N) (Fin n) R ↦ evalVector μ hμ (x.map φ)) =
@@ -162,9 +169,9 @@ theorem span_range_evalVector_map_eq_top {R K : Type*} [CommRing R] [Field K] {N
   ext a b
   simp [← hx']
 
-/-- Over the fraction field of an infinite integral domain `R`, the images of the evaluation
-vectors `evalVector μ hμ x` at `R`-valued matrices span `BoundedSSYT N μ → FractionRing R`,
-whenever `μ` has at most `n` rows. -/
+/-- Over the fraction field of an infinite integral domain {lean}`R`, the images of the evaluation
+vectors {lean}`fun x : Matrix (Fin N) (Fin n) R ↦ evalVector μ hμ x` at {lean}`R`-valued matrices
+span {lean}`BoundedSSYT N μ → FractionRing R`, whenever {lean}`μ` has at most {lean}`n` rows. -/
 theorem span_range_algebraMap_evalVector_eq_top {R : Type*} [CommRing R] [IsDomain R] [Infinite R]
     {N n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) :
     Submodule.span (FractionRing R) (Set.range fun x : Matrix (Fin N) (Fin n) R ↦
@@ -172,8 +179,8 @@ theorem span_range_algebraMap_evalVector_eq_top {R : Type*} [CommRing R] [IsDoma
   simpa only [evalVector_map] using span_range_evalVector_map_eq_top (N := N) hμ _
     (Set.infinite_range_of_injective (IsFractionRing.injective R (FractionRing R)))
 
-/-- Over an infinite field `K`, any covector orthogonal to every evaluation vector
-`evalVector μ hμ z` is zero. -/
+/-- Over an infinite field {lean}`K`, any covector orthogonal to every evaluation vector
+{lean}`fun z : Matrix (Fin N) (Fin n) K ↦ evalVector μ hμ z` is zero. -/
 theorem eq_zero_of_dotProduct_evalVector_eq_zero {K : Type*} [Field K] [Infinite K] {N n : ℕ}
     {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) {r : BoundedSSYT N μ → K}
     (hr : ∀ z : Matrix (Fin N) (Fin n) K, r ⬝ᵥ evalVector μ hμ z = 0) :
@@ -191,8 +198,8 @@ open Matrix Finset
 
 variable {R : Type*} [CommRing R] {N : ℕ} {μ : YoungDiagram}
 
-/-- For an upper triangular matrix `M : Matrix (Fin N) (Fin N) R`, the highest-weight entry of
-`evalVector μ hμ M` is `∏ a, M a a ^ μ.rowLen a`. -/
+/-- For an upper triangular matrix {lean}`M : Matrix (Fin N) (Fin N) R`, the highest-weight entry of
+{lean}`evalVector μ hμ M` is {lean}`∏ a, M a a ^ μ.rowLen a`. -/
 theorem evalVector_apply_highestWeight_of_blockTriangular (hμ : μ.colLen 0 ≤ N)
     {M : Matrix (Fin N) (Fin N) R} (hM : M.BlockTriangular id) :
     evalVector μ hμ M (BoundedSSYT.highestWeight μ hμ) = ∏ a : Fin N, M a a ^ μ.rowLen a := by
@@ -223,8 +230,8 @@ theorem evalVector_apply_highestWeight_of_blockTriangular (hμ : μ.colLen 0 ≤
   rw [← Finset.prod_filter, μ.filter_range_lt_colLen le_rfl a,
     Finset.prod_const, Finset.card_range]
 
-/-- For an upper triangular matrix `M : Matrix (Fin N) (Fin N) R`, `evalVector μ hμ M` vanishes
-at every tableau other than `BoundedSSYT.highestWeight μ hμ`. -/
+/-- For an upper triangular matrix {lean}`M : Matrix (Fin N) (Fin N) R`, {lean}`evalVector μ hμ M`
+vanishes at every tableau other than {lean}`BoundedSSYT.highestWeight μ hμ`. -/
 theorem evalVector_apply_eq_zero_of_blockTriangular (hμ : μ.colLen 0 ≤ N)
     {M : Matrix (Fin N) (Fin N) R} (hM : M.BlockTriangular id)
     {T : BoundedSSYT N μ} (hT : T ≠ BoundedSSYT.highestWeight μ hμ) :
@@ -256,8 +263,10 @@ theorem evalVector_apply_eq_zero_of_blockTriangular (hμ : μ.colLen 0 ≤ N)
     · exact lt_of_le_of_lt hjr (hgt.trans (T.val.col_strict hltσ hσmem))
   exact hM hltFin
 
-/-- For an upper triangular matrix `B : Matrix (Fin N) (Fin N) R`, the evaluation vector
-`evalVector μ hμ B` is `(∏ a, B a a ^ μ.rowLen a) • evalVector μ hμ 1`. -/
+/-- For an upper triangular matrix {lean}`B : Matrix (Fin N) (Fin N) R`, the evaluation vector
+{lean}`evalVector μ hμ B` is
+$`\left(\prod_a B(a, a)^{\operatorname{rowLen}(\mu, a)}\right) \cdot \operatorname{evalVector}(\mu, h\mu, 1)`.
+-/
 theorem evalVector_of_blockTriangular (hμ : μ.colLen 0 ≤ N) {B : Matrix (Fin N) (Fin N) R}
     (hB : B.BlockTriangular id) :
     evalVector μ hμ B = (∏ a : Fin N, B a a ^ μ.rowLen a) • evalVector μ hμ 1 := by
@@ -270,8 +279,8 @@ theorem evalVector_of_blockTriangular (hμ : μ.colLen 0 ≤ N) {B : Matrix (Fin
   · rw [Pi.smul_apply, smul_eq_mul, evalVector_apply_eq_zero_of_blockTriangular hμ hB hT,
       evalVector_apply_eq_zero_of_blockTriangular hμ Matrix.blockTriangular_one hT, mul_zero]
 
-/-- The evaluation vector at the identity matrix `1 : Matrix (Fin N) (Fin N) R` is the standard
-basis vector at `BoundedSSYT.highestWeight μ hμ`. -/
+/-- The evaluation vector at the identity matrix {lean}`1 : Matrix (Fin N) (Fin N) R` is the
+standard basis vector at {lean}`BoundedSSYT.highestWeight μ hμ`. -/
 @[simp]
 theorem evalVector_one_eq_single_highestWeight [DecidableEq (BoundedSSYT N μ)]
     (hμ : μ.colLen 0 ≤ N) :

@@ -7,33 +7,36 @@ module
 
 public import TauCeti.MeasureTheory.Group.Conjugation
 public import TauCeti.RepresentationTheory.Compact.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characters are class functions in `L²(G)`
+# Characters are class functions in $`L^2(G)`
 
 The character of a finite-dimensional continuous representation of a compact group is a class
-function: it is constant on conjugacy classes.  Passing to `L²(G)` this becomes a statement about
+function: it is constant on conjugacy classes.  Passing to $`L^2(G)` this becomes a statement about
 an almost-everywhere equivalence class, and the correct home for it is the closed subspace
-`TauCeti.classFunctionLp` of classes fixed by every conjugation.
+{name}`TauCeti.classFunctionLp` of classes fixed by every conjugation.
 
 This file proves that a continuous class function lands in that subspace, and specializes to
-characters.  Together with the orthogonality relations of
-`TauCeti/RepresentationTheory/Compact/Character/Basic.lean` this says the irreducible characters
-form an orthonormal system *inside* `classFunctionLp`; that they are a Hilbert basis of it -- the
-compact-group form of "the irreducible characters are a basis of the class functions" -- needs the
-Peter-Weyl theorem and is proved in
-`TauCeti/RepresentationTheory/Compact/Character/Basis.lean`.
+characters. Together with the orthogonality relations of
+{module}`TauCeti.RepresentationTheory.Compact.Character.Basic` this says the irreducible characters
+form an orthonormal system _inside_ {name}`TauCeti.classFunctionLp`; that they are a Hilbert basis
+of it -- the compact-group form of "the irreducible characters are a basis of the class functions"
+-- needs the Peter-Weyl theorem and is proved in
+{module -checked}`TauCeti.RepresentationTheory.Compact.Character.Basis`.
 
 ## Main statements
 
-* `TauCeti.toLp_mem_classFunctionLp`: a continuous class function on a compact group defines an
-  element of `classFunctionLp`.
-* `ContRepresentation.characterLp_mem_classFunctionLp`: the character of a
-  finite-dimensional continuous representation is a class function in `L²(G)`.
+* {forward}`TauCeti.toLp_mem_classFunctionLp`: a continuous class function on a compact group
+  defines an element of {name}`TauCeti.classFunctionLp`.
+* {forward}`ContRepresentation.characterLp_mem_classFunctionLp`: the character of a
+  finite-dimensional continuous representation is a class function in $`L^2(G)`.
 
 ## References
 
-* Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+* Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -51,8 +54,8 @@ variable {𝕜 G E : Type*} [NormedRing 𝕜] [Group G] [TopologicalSpace G] [Is
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
   [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [SecondCountableTopologyEither G E]
 
-/-- **A continuous class function is a class function in `Lp`.**  A continuous function on a
-compact group that is constant on conjugacy classes has a class in `Lp` fixed by every
+/-- *A continuous class function is a class function in {name}`Lp`.*  A continuous function on a
+compact group that is constant on conjugacy classes has a class in {name}`Lp` fixed by every
 conjugation. -/
 theorem toLp_mem_classFunctionLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (F : C(G, E))
     (hF : ∀ g h : G, F (h * g * h⁻¹) = F g) :
@@ -68,7 +71,7 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopo
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **A character is a class function in `L²(G)`.**  The class of the character of a
+/-- *A character is a class function in $`L^2(G)`.*  The class of the character of a
 finite-dimensional continuous representation of a compact group is fixed by every conjugation,
 the almost-everywhere form of its pointwise invariance on conjugacy classes. -/
 theorem _root_.ContRepresentation.characterLp_mem_classFunctionLp

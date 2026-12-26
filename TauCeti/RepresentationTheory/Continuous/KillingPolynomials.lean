@@ -14,28 +14,37 @@ import Mathlib.RingTheory.Polynomial.Tower
 import Mathlib.Topology.Algebra.Group.Neighborhood
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.LinearAlgebra.Matrix.Rank.DiagonalPowMinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Killing polynomials of degree `n` force rank `n`
+# Killing polynomials of degree $`n` force rank $`n`
 
-A representation `r : G →* GL N K` of a topological group, killed on a dense set by monic
-polynomials of degree `n`, with the diagonal matrices in the `K`-span of its image and a torus with
-`n` free weights in the Zariski closure near `1` of a conjugate of its image, has rank `n`; on an
-open dense set its monic killing polynomials of degree `n` are its characteristic polynomials.
+A representation $`r`, a monoid homomorphism from $`G` to $`\operatorname{GL}_N(K)`, of a
+topological group, killed on a dense set by monic polynomials of degree $`n`, with the diagonal
+matrices in the $`K`-span of its image and a torus with $`n` free weights in the Zariski closure
+near $`1` of a conjugate of its image, has rank $`n`; on an open dense set its monic killing
+polynomials of degree $`n` are its characteristic polynomials.
 
 ## Main results
 
-* `MonoidHom.card_eq_and_exists_isOpen_dense_charpoly_eq`: the rank is `n`, and on an open dense
-  set the monic killing polynomials of degree `n` are the characteristic polynomials.
+* {forward}`MonoidHom.card_eq_and_exists_isOpen_dense_charpoly_eq`: the rank is $`n`, and on an open
+  dense set the monic killing polynomials of degree $`n` are the characteristic polynomials.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/GaloisRep/KillingPolynomials.lean`, declarations `New.card_eq_and_charpoly_eq` and
-`New.not_forall_conj_entries_of_diagonal_mem`, from `Gal(Ω/E)`, integer weights and most Frobenius
-data to any topological group, weights with unique sums and a dense set. The criterion follows
-Boston–Lenstra–Ribet (1991), Harris–Taylor (2001), VII.1.8, Nekovář (2018) and Fayad–Nekovář (2019).
+[grh/src/Lib/GaloisRep/KillingPolynomials.lean][KillingPolynomials], declarations
+[New.card\_eq\_and\_charpoly\_eq][KillingPolynomials-412] and its lemma on the conjugate entries of
+diagonal matrices in the span, from $`\operatorname{Gal}(\Omega/E)`, integer weights and most
+Frobenius data to any topological group, weights with unique sums and a dense set. The criterion
+follows Boston–Lenstra–Ribet (1991), Harris–Taylor (2001), VII.1.8, Nekovář (2018) and
+Fayad–Nekovář (2019).
+
+[KillingPolynomials]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/KillingPolynomials.lean
+[KillingPolynomials-412]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/KillingPolynomials.lean#L412
 -/
 
 public section
@@ -47,19 +56,21 @@ namespace TauCeti
 variable {G N ι K k M : Type*} [Group G]
   [Fintype N] [DecidableEq N] [Fintype ι] [CommRing K] [Field k] [Algebra K k]
 
-/-- Conjugation by `Q` after extension of scalars: `M ↦ Q * M.map (algebraMap K k) * Q⁻¹`. -/
+/-- Conjugation by {lean}`Q` after extension of scalars:
+{lean}`fun M : Matrix N N K ↦ (Q : Matrix N N k) * M.map (algebraMap K k) * ((Q⁻¹ : GL N k) : Matrix N N k)`.
+-/
 private noncomputable def conjMap (Q : GL N k) : Matrix N N K →ₐ[K] Matrix N N k :=
   (MulSemiringAction.toAlgHom K (Matrix N N k) (ConjAct.toConjAct Q)).comp
     (Algebra.ofId K k).mapMatrix
 
-/-- `conjMap Q A` unfolded. -/
+/-- {lean}`conjMap Q A` unfolded. -/
 private theorem conjMap_apply (Q : GL N k) (A : Matrix N N K) :
     conjMap Q A = (Q : Matrix N N k) * A.map (algebraMap K k) * (Q⁻¹ : GL N k) := by
   simp [conjMap, ConjAct.units_smul_def, Algebra.ofId]
 
-/-- `GeneralLinearGroup.not_forall_conj_diagonal_single_entries` after extension of scalars: the
-conjugates by `Q` of a `K`-subspace `V` containing the diagonal matrices are not all scalar on
-the pair `a`, `b`. -/
+/-- {name}`GeneralLinearGroup.not_forall_conj_diagonal_single_entries` after extension of scalars:
+the conjugates by {lean}`Q` of a {lean}`K`-subspace {lean}`V` containing the diagonal matrices are
+not all scalar on the pair {lean}`a`, {lean}`b`. -/
 private theorem not_forall_conjMap_entries (Q : GL N k) {V : Submodule K (Matrix N N K)}
     (h_diag : ∀ v : N → K, diagonal v ∈ V) (a b : N) :
     ¬∀ x ∈ V, conjMap Q x a b = 0 ∧ conjMap Q x a a = conjMap Q x b b := fun h ↦
@@ -74,9 +85,10 @@ private theorem not_forall_conjMap_entries (Q : GL N k) {V : Submodule K (Matrix
 
 variable [AddCommMonoid M]
 
-/-- **The torus step.** For `e` free and `c` onto, if the minors of order `m ≤ card ι + 1` of the
-torus `diagonal (T ^ e (c j))` times the conjugate of `r x` vanish, then `card ι < m` and the
-conjugate of `r x⁻¹` is scalar on each fibre of `c`. -/
+/-- *The torus step.* For {lean}`e` free and {lean}`c` onto, if the minors of order
+$`m \le \operatorname{card} \iota + 1` of the torus $`\operatorname{diagonal}(T^{e(c(j))})` times
+the conjugate of {lean}`r x` vanish, then $`\operatorname{card} \iota < m` and the conjugate of
+{lean}`r x⁻¹` is scalar on each fibre of {lean}`c`. -/
 private theorem card_lt_and_scalar_on_blocks (r : G →* GL N K) (Q : GL N k) {e : ι → M}
     {c : N → ι} (hc : Surjective c)
     (he : HasNoSmallRelations (Fintype.card ι * (Fintype.card ι + 1) / 2) e) (x : G) {m : ℕ}
@@ -100,9 +112,10 @@ private theorem card_lt_and_scalar_on_blocks (r : G →* GL N K) (Q : GL N k) {e
 
 variable [TopologicalSpace G]
 
-/-- The torus hypothesis propagates the vanishing of the power minors near `x` to the translate
-of the torus by the conjugate of `r x`: apply it to the polynomial `Y ↦ powMinor (Y * B) m a`
-with `B = Q⁻¹ * conjMap Q (r x)`. -/
+/-- The torus hypothesis propagates the vanishing of the power minors near {lean}`x` to the
+translate of the torus by the conjugate of {lean}`r x`: apply it to the polynomial
+$`Y \mapsto \operatorname{powMinor}(Y \cdot B, m, a)` with
+$`B = Q^{-1} \cdot \operatorname{conjMap}(Q, r(x))`. -/
 private theorem powMinor_torus_eq_zero [IsTopologicalGroup G] (r : G →* GL N K) (Q : GL N k)
     {D : Matrix N N (AddMonoidAlgebra k M)}
     (h_torus : ∀ h : MvPolynomial (N × N) k,
@@ -131,13 +144,15 @@ variable [UniqueSums M]
 
 variable [TopologicalSpace k] [IsTopologicalRing k] [T1Space k]
 
-/-- **Killing polynomials of degree `n` force rank `n`.** Let `K → k` be injective with `k` a
-topological field and `r : G →* GL N K` continuous over `k`, whose image has `K`-span containing
-the diagonal matrices. Assume that on a dense set of `g` a monic polynomial of degree
-`n = Fintype.card ι` kills `r g`, that the weights `e : ι → M` have no small relations up to
-`n (n + 1) / 2` and occur among the `κ j`, and that for some `Q ∈ GL N k` every polynomial in the
-entries vanishing at `Q * r g` for all `g` near `1` vanishes at `diagonal (T ^ κ j) * Q` over
-`k[M]`. Then `N` has `n` elements, and on an open dense set each such polynomial is the charpoly. -/
+/-- *Killing polynomials of degree $`n` force rank $`n`.* Let $`K \to k` be injective with {lean}`k`
+a topological field and {lean}`r : G →* GL N K` continuous over {lean}`k`, whose image has
+{lean}`K`-span containing the diagonal matrices. Assume that on a dense set of $`g` a monic
+polynomial of degree $`n` = {lean}`Fintype.card ι` kills $`r(g)`, that the weights
+$`e : \iota \to M` have no small relations up to $`n(n + 1) / 2` and occur among the $`\kappa j`,
+and that for some $`Q \in \operatorname{GL} N k` every polynomial in the entries vanishing at
+$`Q \cdot r(g)` for all $`g` near $`1` vanishes at $`\operatorname{diagonal}(T^{\kappa j}) \cdot Q`
+over $`k[M]`. Then {lean}`N` has $`n` elements, and on an open dense set each such polynomial is the
+charpoly. -/
 theorem _root_.MonoidHom.card_eq_and_exists_isOpen_dense_charpoly_eq [IsTopologicalGroup G]
     [FaithfulSMul K k] (r : G →* GL N K)
     (hr : Continuous fun g ↦ (r g : Matrix N N K).map (algebraMap K k))

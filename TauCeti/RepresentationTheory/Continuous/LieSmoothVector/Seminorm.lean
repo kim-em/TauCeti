@@ -7,65 +7,74 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Seminorm.Sobolev
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word and Sobolev seminorms on the smooth vectors of a Lie group representation
 
-Let `π` be a continuous representation of a real Lie group `G` on a normed space `V` over a
-normed field `𝕜`, and let `dπ(X) = lieSmoothVectorsDerivative I π X` be the derived action of a
-left-invariant derivation `X` on the smooth vectors `lieSmoothVectors I π`.
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V` over a
+normed field $`\mathbb{k}`, and let $`d\pi(X)` =
+{name}`ContRepresentation.lieSmoothVectorsDerivative` applied to $`I`, $`\pi` and $`X` be the
+derived action of a left-invariant derivation $`X` on the smooth vectors
+$`\operatorname{lieSmoothVectors}(I, \pi)`.
 
-Fix a family `X : ι → LeftInvariantDerivation I G` of Lie algebra elements, for instance a basis.
-For a word `w = i₁ ⋯ iₙ` in `ι` write `dπ(X_w) = dπ(X_{i₁}) ∘ ⋯ ∘ dπ(X_{iₙ})`. The *word
-seminorm* of order `k` is
+Fix a family $`X : \iota \to \operatorname{LeftInvariantDerivation}(I, G)` of Lie algebra elements,
+for instance a basis. For a word $`w = i_1 \cdots i_n` in $`\iota` write
+$`d\pi(X_w) = d\pi(X_{i_1}) \circ \cdots \circ d\pi(X_{i_n})`. The *word seminorm* of order $`k` is
 
-`P_k(v) = ∑_{|w| ≤ k} ‖dπ(X_w) v‖`,
+$`P_k(v) = \sum_{|w| \le k} \|d\pi(X_w) v\|`,
 
-summed over all words of length at most `k`. For `ι = Fin m` the *Sobolev seminorm* of order `k`
-(Bernstein–Krötz) uses only the ordered monomials `X^α = X₁^{α₁} ⋯ X_m^{α_m}`:
+summed over all words of length at most $`k`. For {forward_lean}`ι = Fin m` the _Sobolev seminorm_
+of order $`k` (Bernstein–Krötz) uses only the ordered monomials
+$`X^{\alpha} = X_1^{\alpha_1} \cdots X_m^{\alpha_m}`:
 
-`Q_k(v) = (∑_{|α| ≤ k} ‖dπ(X^α) v‖²)^{1/2}`.
+$`Q_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(X^{\alpha}) v\|^2\right)^{1/2}`.
 
-Every ordered monomial is a word, so `Q_k ≤ P_k`
-(`ContRepresentation.sobolevSeminorm_le_wordSeminorm`). The word seminorms increase with `k`, and
-the derived action lowers the order by one: if `Y = ∑ i, c i • X i`, then
-`P_k(dπ(Y) v) ≤ (∑ i, |c i|) P_{k+1}(v)`, because appending a letter to the words of length at most
-`k` gives distinct words of length at most `k + 1`.
+Every ordered monomial is a word, so $`Q_k \le P_k`
+({forward}`ContRepresentation.sobolevSeminorm_le_wordSeminorm`). The word seminorms increase with
+$`k`, and the derived action lowers the order by one: if $`Y = \sum_i c(i) \cdot X(i)`, then
+$`P_k(d\pi(Y) v) \le \left(\sum_i |c(i)|\right) P_{k+1}(v)`, because appending a letter to the words
+of length at most $`k` gives distinct words of length at most $`k + 1`.
 
 The word seminorms and these properties are the case of the norm on the smooth vectors and
-`D i = dπ(X_i)` of the word seminorms `P^D_k(x) = ∑_{|w| ≤ k} p(D_w x)` of a seminorm `p` along a
-family `D` of operators on a module (`Seminorm.endWordSeminorm`, in
-`TauCeti.Analysis.Normed.Module.Seminorm.Word`). Likewise the Sobolev seminorms are the Sobolev
-seminorms `LinearMap.endSobolevSeminorm` along the operators `dπ(X_i)` (in
-`TauCeti.Analysis.Normed.Module.Seminorm.Sobolev`).
+$`D(i) = d\pi(X_i)` of the word seminorms $`P^D_k(x) = \sum_{|w| \le k} p(D_w x)` of a seminorm $`p`
+along a family $`D` of operators on a module ({name}`Seminorm.endWordSeminorm`, in
+{module}`TauCeti.Analysis.Normed.Module.Seminorm.Word`). Likewise the Sobolev seminorms are the
+Sobolev seminorms {name}`LinearMap.endSobolevSeminorm` along the operators $`d\pi(X_i)` (in
+{module}`TauCeti.Analysis.Normed.Module.Seminorm.Sobolev`).
 
 ## Main definitions
 
-* `ContRepresentation.wordAction I π X w`: the operator `dπ(X_w)` of a word `w`, for a
+* {forward}`ContRepresentation.wordAction` I π X w: the operator $`d\pi(X_w)` of a word $`w`, for a
   representation over any ring.
-* `ContRepresentation.wordSeminorm I π X k`: the word seminorm `P_k`.
-* `ContRepresentation.sobolevSeminorm I π X k`: the Sobolev seminorm `Q_k`.
+* {forward}`ContRepresentation.wordSeminorm` I π X k: the word seminorm $`P_k`.
+* {forward}`ContRepresentation.sobolevSeminorm` I π X k: the Sobolev seminorm $`Q_k`.
 
 ## Main results
 
-* `ContRepresentation.wordSeminorm_apply`, `ContRepresentation.sobolevSeminorm_apply`: the two
-  seminorms as explicit sums.
-* `ContRepresentation.wordSeminorm_zero`: `P_0` is the norm.
-* `ContRepresentation.norm_wordAction_le_wordSeminorm`: `‖dπ(X_w) v‖ ≤ P_k(v)` for `|w| ≤ k`.
-* `ContRepresentation.wordSeminorm_succ`: `P_{k+1}(v) = ‖v‖ + ∑ i, P_k(dπ(X_i) v)`.
-* `ContRepresentation.sobolevSeminorm_le_wordSeminorm`: `Q_k ≤ P_k`.
-* `ContRepresentation.wordSeminorm_mono`: `P_k ≤ P_l` for `k ≤ l`.
-* `ContRepresentation.wordSeminorm_lieSmoothVectorsDerivative_le`: `P_k(dπ(X_i) v) ≤ P_{k+1}(v)`.
-* `ContRepresentation.wordSeminorm_lieSmoothVectorsDerivative_le_basis`: for a real basis `b`,
-  `P_k(dπ(Y) v) ≤ (∑ i, |b.repr Y i|) P_{k+1}(v)`.
-* `ContRepresentation.wordSeminorm_trivial`, `ContRepresentation.sobolevSeminorm_trivial`: for
-  the trivial representation, every nonempty word acts by zero, so `P_k = Q_k = ‖·‖`.
-* `ContIntertwiningMap.mapLieSmoothVectors_wordAction`: a continuous intertwiner commutes with
-  the operator of every word.
+* {forward}`ContRepresentation.wordSeminorm_apply`,
+  {forward}`ContRepresentation.sobolevSeminorm_apply`: the two seminorms as explicit sums.
+* {forward}`ContRepresentation.wordSeminorm_zero`: $`P_0` is the norm.
+* {forward}`ContRepresentation.norm_wordAction_le_wordSeminorm`: $`\|d\pi(X_w) v\| \le P_k(v)` for
+  $`|w| \le k`.
+* {forward}`ContRepresentation.wordSeminorm_succ`: $`P_{k+1}(v) = \|v\| + \sum_i P_k(d\pi(X_i) v)`.
+* {forward}`ContRepresentation.sobolevSeminorm_le_wordSeminorm`: $`Q_k \le P_k`.
+* {forward}`ContRepresentation.wordSeminorm_mono`: $`P_k \le P_l` for $`k \le l`.
+* {forward}`ContRepresentation.wordSeminorm_lieSmoothVectorsDerivative_le`:
+  $`P_k(d\pi(X_i) v) \le P_{k+1}(v)`.
+* {forward}`ContRepresentation.wordSeminorm_lieSmoothVectorsDerivative_le_basis`: for a real basis
+  $`b`, $`P_k(d\pi(Y) v) \le \left(\sum_i |b.\operatorname{repr}(Y)_i|\right) P_{k+1}(v)`.
+* {forward}`ContRepresentation.wordSeminorm_trivial`,
+  {forward}`ContRepresentation.sobolevSeminorm_trivial`: for the trivial representation, every
+  nonempty word acts by zero, so $`P_k = Q_k = \|\cdot\|`.
+* {forward}`ContIntertwiningMap.mapLieSmoothVectors_wordAction`: a continuous intertwiner commutes
+  with the operator of every word.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -101,8 +110,8 @@ variable {π}
 variable {ι : Type*}
 
 variable (I π) in
-/-- The operator `dπ(X_w) = dπ(X_{i₁}) ∘ ⋯ ∘ dπ(X_{iₙ})` on smooth vectors attached to a word
-`w = [i₁, …, iₙ]`. -/
+/-- The operator $`d\pi(X_w) = d\pi(X_{i_1}) \circ \cdots \circ d\pi(X_{i_n})` on smooth vectors
+attached to a word $`w = [i_1, \ldots, i_n]`. -/
 def wordAction (X : ι → LeftInvariantDerivation I G) (w : List ι) :
     Module.End R (lieSmoothVectors I π) :=
   (w.map fun i ↦ lieSmoothVectorsDerivative I π (X i)).prod
@@ -112,19 +121,19 @@ def wordAction (X : ι → LeftInvariantDerivation I G) (w : List ι) :
 theorem wordAction_nil (X : ι → LeftInvariantDerivation I G) : wordAction I π X [] = 1 :=
   (rfl)
 
-/-- `dπ(X_{i w}) = dπ(X_i) ∘ dπ(X_w)`. -/
+/-- $`d\pi(X_{i w}) = d\pi(X_i) \circ d\pi(X_w)`. -/
 @[simp]
 theorem wordAction_cons (X : ι → LeftInvariantDerivation I G) (i : ι) (w : List ι) :
     wordAction I π X (i :: w) = lieSmoothVectorsDerivative I π (X i) * wordAction I π X w :=
   (rfl)
 
-/-- A one-letter word `[i]` acts as `dπ(X_i)`. Not `@[simp]`: `wordAction_cons` and
-`wordAction_nil` already rewrite it. -/
+/-- A one-letter word $`[i]` acts as $`d\pi(X_i)`. Not {attr}`@[simp]`: {name}`wordAction_cons` and
+{name}`wordAction_nil` already rewrite it. -/
 theorem wordAction_singleton (X : ι → LeftInvariantDerivation I G) (i : ι) :
     wordAction I π X [i] = lieSmoothVectorsDerivative I π (X i) := by
   simp
 
-/-- `dπ(X_{w₁ w₂}) = dπ(X_{w₁}) ∘ dπ(X_{w₂})`. -/
+/-- $`d\pi(X_{w_1 w_2}) = d\pi(X_{w_1}) \circ d\pi(X_{w_2})`. -/
 @[simp]
 theorem wordAction_append (X : ι → LeftInvariantDerivation I G) (w₁ w₂ : List ι) :
     wordAction I π X (w₁ ++ w₂) = wordAction I π X w₁ * wordAction I π X w₂ := by
@@ -163,15 +172,15 @@ variable {ι : Type*}
 variable [Fintype ι]
 
 variable (I π) in
-/-- The word seminorm `P_k(v) = ∑_{|w| ≤ k} ‖dπ(X_w) v‖` on smooth vectors, summed over all
-words `w` in `ι` of length at most `k`. -/
+/-- The word seminorm $`P_k(v) = \sum_{|w| \le k} \|d\pi(X_w) v\|` on smooth vectors, summed over
+all words $`w` in {lean}`ι` of length at most {lean}`k`. -/
 def wordSeminorm (X : ι → LeftInvariantDerivation I G) (k : ℕ) :
     Seminorm 𝕜 (lieSmoothVectors I π) :=
   ((normSeminorm 𝕜 V).comp (lieSmoothVectors I π).subtype).endWordSeminorm
     (fun i ↦ lieSmoothVectorsDerivative I π (X i)) k
 
-/-- The word seminorm along `X` is the word seminorm of the norm of `V` along the operators
-`dπ(X_i)`. -/
+/-- The word seminorm along {lean}`X` is the word seminorm of the norm of {lean}`V` along the
+operators $`d\pi(X_i)`. -/
 theorem wordSeminorm_eq_endWordSeminorm (X : ι → LeftInvariantDerivation I G) (k : ℕ) :
     wordSeminorm I π X k =
       ((normSeminorm 𝕜 V).comp (lieSmoothVectors I π).subtype).endWordSeminorm
@@ -185,8 +194,8 @@ theorem wordSeminorm_apply (X : ι → LeftInvariantDerivation I G) (k : ℕ)
       ∑ w : BoundedWord ι k, ‖(wordAction I π X (List.ofFn w.2) v : V)‖ := by
   simp [wordSeminorm_eq_endWordSeminorm, Seminorm.endWordSeminorm_apply, wordAction]
 
-/-- A word of length at most `k` is bounded by the word seminorm `P_k`:
-`‖dπ(X_w) v‖ ≤ P_k(v)` for `|w| ≤ k`. -/
+/-- A word of length at most {lean}`k` is bounded by the word seminorm $`P_k`:
+$`\|d\pi(X_w) v\| \le P_k(v)` for $`|w| \le k`. -/
 theorem norm_wordAction_le_wordSeminorm (X : ι → LeftInvariantDerivation I G) {k : ℕ}
     {w : List ι} (hw : w.length ≤ k) (v : lieSmoothVectors I π) :
     ‖(wordAction I π X w v : V)‖ ≤ wordSeminorm I π X k v := by
@@ -196,15 +205,15 @@ theorem norm_wordAction_le_wordSeminorm (X : ι → LeftInvariantDerivation I G)
     (Finset.mem_univ ⟨⟨w.length, Nat.lt_succ_of_le hw⟩, w.get⟩)
   simpa only [List.ofFn_get] using h
 
-/-- The word seminorm of order zero is the norm of `V`. -/
+/-- The word seminorm of order zero is the norm of {lean}`V`. -/
 @[simp]
 theorem wordSeminorm_zero (X : ι → LeftInvariantDerivation I G) (v : lieSmoothVectors I π) :
     wordSeminorm I π X 0 v = ‖(v : V)‖ := by
   simp [wordSeminorm_eq_endWordSeminorm]
 
-/-- **The recursion for the word seminorms.** `P_{k+1}(v) = ‖v‖ + ∑ i, P_k(dπ(X_i) v)`: a word
-of length at most `k + 1` is empty or a word of length at most `k` followed by a letter `i`, and
-`dπ(X_{w i}) v = dπ(X_w) dπ(X_i) v`. -/
+/-- *The recursion for the word seminorms.* $`P_{k+1}(v) = \|v\| + \sum_i P_k(d\pi(X_i) v)`: a word
+of length at most $`k + 1` is empty or a word of length at most {lean}`k` followed by a letter $`i`,
+and $`d\pi(X_{w i}) v = d\pi(X_w) \, d\pi(X_i) v`. -/
 theorem wordSeminorm_succ (X : ι → LeftInvariantDerivation I G) (k : ℕ)
     (v : lieSmoothVectors I π) :
     wordSeminorm I π X (k + 1) v =
@@ -214,12 +223,12 @@ theorem wordSeminorm_succ (X : ι → LeftInvariantDerivation I G) (k : ℕ)
 
 /-! ### Monotonicity and the derivative estimate -/
 
-/-- The word seminorms increase with the order: `P_k ≤ P_{k+1}`. -/
+/-- The word seminorms increase with the order: $`P_k \le P_{k+1}`. -/
 theorem wordSeminorm_le_succ (X : ι → LeftInvariantDerivation I G) (k : ℕ)
     (v : lieSmoothVectors I π) : wordSeminorm I π X k v ≤ wordSeminorm I π X (k + 1) v :=
   Seminorm.endWordSeminorm_le_succ _ _ k v
 
-/-- The word seminorms increase with the order: `P_k ≤ P_l` for `k ≤ l`. -/
+/-- The word seminorms increase with the order: $`P_k \le P_l` for $`k \le l`. -/
 theorem wordSeminorm_mono (X : ι → LeftInvariantDerivation I G) {k l : ℕ} (hkl : k ≤ l)
     (v : lieSmoothVectors I π) : wordSeminorm I π X k v ≤ wordSeminorm I π X l v :=
   Seminorm.endWordSeminorm_mono _ _ hkl v
@@ -236,8 +245,8 @@ theorem wordSeminorm_subfamily_le {κ : Type*} [Fintype κ]
   exact Seminorm.endWordSeminorm_subfamily_le _
     (fun i ↦ lieSmoothVectorsDerivative I π (X i)) a m v
 
-/-- **The derivative estimate along a family element.** `P_k(dπ(X_i) v) ≤ P_{k+1}(v)` for the
-word seminorms along any family `X`. -/
+/-- *The derivative estimate along a family element.* $`P_k(d\pi(X_i) v) \le P_{k+1}(v)` for the
+word seminorms along any family {lean}`X`. -/
 theorem wordSeminorm_lieSmoothVectorsDerivative_le (X : ι → LeftInvariantDerivation I G)
     (k : ℕ) (i : ι) (v : lieSmoothVectors I π) :
     wordSeminorm I π X k (lieSmoothVectorsDerivative I π (X i) v) ≤
@@ -248,8 +257,8 @@ section RealCombination
 
 variable [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]
 
-/-- **The derivative estimate.** If `Y = ∑ i, c i • X i`, then
-`P_k(dπ(Y) v) ≤ (∑ i, |c i|) P_{k+1}(v)`. -/
+/-- *The derivative estimate.* If {lean}`Y = ∑ i, c i • X i`, then
+$`P_k(d\pi(Y) v) \le \left(\sum_i |c(i)|\right) P_{k+1}(v)`. -/
 theorem wordSeminorm_lieSmoothVectorsDerivative_le_of_eq_sum
     (X : ι → LeftInvariantDerivation I G) (k : ℕ) {Y : LeftInvariantDerivation I G}
     (c : ι → ℝ) (hY : Y = ∑ i, c i • X i) (v : lieSmoothVectors I π) :
@@ -262,9 +271,10 @@ theorem wordSeminorm_lieSmoothVectorsDerivative_le_of_eq_sum
   simp only [← wordSeminorm_eq_endWordSeminorm, norm_algebraMap', Real.norm_eq_abs] at h
   exact h
 
-/-- **The derivative estimate for a basis** (`P_k(dπ(Y) v) ≤ C_{Y} P_{k+1}(v)`). For a real basis
-`b` of the left-invariant derivations, `P_k(dπ(Y) v) ≤ (∑ i, |b.repr Y i|) P_{k+1}(v)`, where the
-seminorms are taken along `b`. -/
+/-- *The derivative estimate for a basis* ($`P_k(d\pi(Y) v) \le C_{Y} P_{k+1}(v)`). For a real basis
+{lean}`b` of the left-invariant derivations,
+$`P_k(d\pi(Y) v) \le \left(\sum_i |b.\operatorname{repr}(Y)_i|\right) P_{k+1}(v)`, where the
+seminorms are taken along {lean}`b`. -/
 theorem wordSeminorm_lieSmoothVectorsDerivative_le_basis
     (b : Module.Basis ι ℝ (LeftInvariantDerivation I G)) (k : ℕ)
     (Y : LeftInvariantDerivation I G) (v : lieSmoothVectors I π) :
@@ -274,8 +284,8 @@ theorem wordSeminorm_lieSmoothVectorsDerivative_le_basis
 
 end RealCombination
 
-/-- **The word seminorms of the trivial representation are the norm**: `P_k(v) = ‖v‖` for every
-`k`, since only the empty word acts nontrivially. -/
+/-- *The word seminorms of the trivial representation are the norm*: $`P_k(v) = \|v\|` for every
+{lean}`k`, since only the empty word acts nontrivially. -/
 @[simp]
 theorem wordSeminorm_trivial (X : ι → LeftInvariantDerivation I G) (k : ℕ)
     (v : lieSmoothVectors I (trivial 𝕜 G V)) :
@@ -295,14 +305,18 @@ theorem wordSeminorm_trivial (X : ι → LeftInvariantDerivation I G) (k : ℕ)
 variable {m : ℕ}
 
 variable (I π) in
-/-- The Sobolev seminorm `Q_k(v) = (∑_{|α| ≤ k} ‖dπ(X^α) v‖²)^{1/2}` of Bernstein–Krötz, over
-the ordered monomials `X^α = X₁^{α₁} ⋯ X_m^{α_m}` of degree at most `k`. -/
+/-- The Sobolev seminorm
+$`Q_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(X^{\alpha}) v\|^2\right)^{1/2}` of Bernstein–Krötz,
+over the ordered monomials $`X^{\alpha} = X_1^{\alpha_1} \cdots X_m^{\alpha_m}` of degree at most
+{lean}`k`.
+-/
 def sobolevSeminorm (X : Fin m → LeftInvariantDerivation I G) (k : ℕ) :
     Seminorm 𝕜 (lieSmoothVectors I π) :=
   LinearMap.endSobolevSeminorm (lieSmoothVectors I π).subtype
     (fun i ↦ lieSmoothVectorsDerivative I π (X i)) k
 
-/-- The Sobolev seminorm along `X` is the Sobolev seminorm along the operators `dπ(X_i)`. -/
+/-- The Sobolev seminorm along {lean}`X` is the Sobolev seminorm along the operators $`d\pi(X_i)`.
+-/
 theorem sobolevSeminorm_eq_endSobolevSeminorm (X : Fin m → LeftInvariantDerivation I G) (k : ℕ) :
     sobolevSeminorm I π X k =
       LinearMap.endSobolevSeminorm (lieSmoothVectors I π).subtype
@@ -316,8 +330,8 @@ theorem sobolevSeminorm_apply (X : Fin m → LeftInvariantDerivation I G) (k : �
       √(∑ α : SobolevIndex m k, ‖(wordAction I π X (monomialWord α.exponent) v : V)‖ ^ 2) := by
   simp [sobolevSeminorm_eq_endSobolevSeminorm, LinearMap.endSobolevSeminorm_apply, wordAction]
 
-/-- **The Sobolev seminorms of the trivial representation are the norm**: `Q_k(v) = ‖v‖` for every
-`k`, since only the constant monomial acts nontrivially. -/
+/-- *The Sobolev seminorms of the trivial representation are the norm*: $`Q_k(v) = \|v\|` for every
+{lean}`k`, since only the constant monomial acts nontrivially. -/
 @[simp]
 theorem sobolevSeminorm_trivial (X : Fin m → LeftInvariantDerivation I G) (k : ℕ)
     (v : lieSmoothVectors I (trivial 𝕜 G V)) :
@@ -334,7 +348,7 @@ theorem sobolevSeminorm_trivial (X : Fin m → LeftInvariantDerivation I G) (k :
   · simp
 
 /-- The Sobolev seminorm is bounded by the word seminorm: every ordered monomial is a word, and
-the `ℓ²` norm of a finite family is at most its `ℓ¹` norm. -/
+the $`\mathcal{l}^2` norm of a finite family is at most its $`\mathcal{l}^1` norm. -/
 theorem sobolevSeminorm_le_wordSeminorm (X : Fin m → LeftInvariantDerivation I G) (k : ℕ)
     (v : lieSmoothVectors I π) : sobolevSeminorm I π X k v ≤ wordSeminorm I π X k v := by
   rw [sobolevSeminorm_eq_endSobolevSeminorm, wordSeminorm_eq_endWordSeminorm]

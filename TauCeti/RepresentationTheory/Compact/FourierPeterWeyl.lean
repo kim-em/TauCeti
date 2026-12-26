@@ -7,48 +7,59 @@ module
 
 public import TauCeti.RepresentationTheory.Compact.Circle
 public import TauCeti.RepresentationTheory.Compact.PeterWeyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier series as Peter--Weyl theory for the circle
 
-The Peter--Weyl basis of a compact group consists of normalized matrix coefficients of a skeleton
-of its irreducible unitary representations; for the circle it is the Fourier basis.  The
-irreducible representations of `Multiplicative (AddCircle T)` were classified in
-`TauCeti/RepresentationTheory/Compact/Circle.lean`; here they are transported to the standard
-one-dimensional carrier required by `TauCeti.IrrepModel` and assembled into an
-`IsIrrepSkeleton`.  Their matrix coefficients are the Fourier monomials, so the resulting abstract
-Peter--Weyl basis, pulled back along `Multiplicative.ofAdd`, is Mathlib's `AddCircle.fourierBasis`
-vector by vector.
+The Peter--Weyl basis of a compact group consists of normalized matrix coefficients of a skeleton of
+its irreducible unitary representations; for the circle it is the Fourier basis. The irreducible
+representations of $`\operatorname{Multiplicative}(\operatorname{AddCircle}(T))` were classified in
+{module}`TauCeti.RepresentationTheory.Compact.Circle`; here they are transported to the standard
+one-dimensional carrier required by {name}`TauCeti.IrrepModel` and assembled into an
+{name (full := TauCeti.IsIrrepSkeleton)}`IsIrrepSkeleton`. Their matrix coefficients are the Fourier
+monomials, so the resulting abstract Peter--Weyl basis, pulled back along
+{name}`Multiplicative.ofAdd`, is Mathlib's {name}`AddCircle.fourierBasis` vector by vector.
 
 There are two small but mathematically significant normalizations in the identification.
 
-* An `IrrepModel` has carrier `EuclideanSpace ℂ (Fin 1)`, whereas `fourierRep T n` has carrier
-  `ℂ`; `IrrepModel.oneDimensionalEquiv` supplies a fixed isometric transport between them.
-* Mathlib's inner product is conjugate-linear in its first argument.  Consequently the matrix
-  coefficient `⟪fourierRep T n · v, v⟫` of a unit vector is `fourier (-n)`, not `fourier n`.
-  The indexing equivalence `fourierPeterWeylIndexEquiv` includes this negation.
+* An {forward_lean (ns := TauCeti)}`IrrepModel` has carrier {lean}`EuclideanSpace ℂ (Fin 1)`,
+  whereas {forward_lean (ns := TauCeti)}`fourierRep T n` has carrier $`\mathbb{C}`;
+  {name (full := TauCeti.IrrepModel.oneDimensionalEquiv)}`IrrepModel.oneDimensionalEquiv` supplies a
+  fixed isometric transport between them.
+* Mathlib's inner product is conjugate-linear in its first argument. Consequently the matrix
+  coefficient $`\langle \operatorname{fourierRep}(T, n)(\cdot)\, v, v \rangle` of a unit vector is
+  {forward_lean}`fourier (-n)`, not {forward_lean}`fourier n`. The indexing equivalence
+  {forward (full := TauCeti.fourierPeterWeylIndexEquiv)}`fourierPeterWeylIndexEquiv` includes this
+  negation.
 
-After those choices, `compMeasurePreserving_peterWeylBasis_fourier` says that every vector of the
-general Peter--Weyl basis is the corresponding vector of Mathlib's Fourier basis.
+After those choices,
+{forward (full := TauCeti.compMeasurePreserving_peterWeylBasis_fourier)}`compMeasurePreserving_peterWeylBasis_fourier`
+says that every vector of the general Peter--Weyl basis is the corresponding vector of Mathlib's
+Fourier basis.
 
 ## Main definitions
 
-* `TauCeti.fourierIrrepModel`: the Fourier representation on the standard one-dimensional model.
-* `TauCeti.fourierPeterWeylIndexEquiv`: the index equivalence from the matrix-coefficient indices
-  to `ℤ`, including the conjugate-linear sign convention.
+* {forward}`TauCeti.fourierIrrepModel`: the Fourier representation on the standard one-dimensional
+  model.
+* {forward}`TauCeti.fourierPeterWeylIndexEquiv`: the index equivalence from the matrix-coefficient
+  indices to $`\mathbb{Z}`, including the conjugate-linear sign convention.
 
 ## Main statements
 
-* `TauCeti.isIrrepSkeleton_fourierIrrepModel`: the Fourier models form a skeleton of the unitary
-  dual of the circle.
-* `TauCeti.peterWeylFamily_fourierIrrepModel`: their normalized matrix coefficients are exactly
-  Mathlib's Fourier monomials after reindexing.
-* `TauCeti.coeFn_peterWeylBasis_fourier`: the almost-everywhere representatives of the Peter--Weyl
-  basis vectors of the circle are the Fourier monomials.
-* `TauCeti.compMeasurePreserving_peterWeylBasis_fourier`: transported to `L²(AddCircle T)`, the
-  Peter--Weyl basis vectors of the circle are the vectors of `AddCircle.fourierBasis`.
+* {forward}`TauCeti.isIrrepSkeleton_fourierIrrepModel`: the Fourier models form a skeleton of the
+  unitary dual of the circle.
+* {forward}`TauCeti.peterWeylFamily_fourierIrrepModel`: their normalized matrix coefficients are
+  exactly Mathlib's Fourier monomials after reindexing.
+* {forward}`TauCeti.coeFn_peterWeylBasis_fourier`: the almost-everywhere representatives of the
+  Peter--Weyl basis vectors of the circle are the Fourier monomials.
+* {forward}`TauCeti.compMeasurePreserving_peterWeylBasis_fourier`: transported to
+  $`L^2(\operatorname{AddCircle}(T))`, the Peter--Weyl basis vectors of the circle are the vectors
+  of {name}`AddCircle.fourierBasis`.
 
-The mathematical convention follows Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+The mathematical convention follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 
 ## Tags
 
@@ -66,8 +77,8 @@ variable (T : ℝ) [hT : Fact (0 < T)]
 
 /-! ### The Fourier skeleton -/
 
-/-- The `n`-th Fourier representation, transported to the standard one-dimensional carrier used
-by `IrrepModel`. -/
+/-- The {lean}`n`-th Fourier representation, transported to the standard one-dimensional carrier
+used by {name}`IrrepModel`. -/
 noncomputable def fourierIrrepModel (n : ℤ) :
   IrrepModel ℂ (Multiplicative (AddCircle T)) where
   dim := 1
@@ -98,9 +109,9 @@ theorem fourierIrrepModel_rep_apply (n : ℤ) (x : Multiplicative (AddCircle T))
   exact congrArg (AddCircle.fourier n (Multiplicative.toAdd x) • ·)
     (LinearIsometryEquiv.apply_symm_apply IrrepModel.oneDimensionalEquiv v)
 
-/-- **The Fourier models form a skeleton of the unitary dual of the circle.** They are pairwise
+/-- *The Fourier models form a skeleton of the unitary dual of the circle.* They are pairwise
 inequivalent, and every irreducible unitary representation of the circle is unitarily equivalent to
-one of them, so they are a valid input to `peterWeylBasis`. -/
+one of them, so they are a valid input to {name}`peterWeylBasis`. -/
 theorem isIrrepSkeleton_fourierIrrepModel : IsIrrepSkeleton (fourierIrrepModel T) where
   pairwise_isEmpty_equiv m n hmn :=
     ⟨fun φ ↦ hmn <| (nonempty_equiv_fourierRep_iff T hT.out.ne').mp ⟨
@@ -117,9 +128,9 @@ theorem isIrrepSkeleton_fourierIrrepModel : IsIrrepSkeleton (fourierIrrepModel T
 
 /-! ### The matrix coefficients -/
 
-/-- The matrix-coefficient index of the one-dimensional Fourier models is equivalent to `ℤ`.
-The negation compensates for Mathlib's convention that the inner product is conjugate-linear in
-its first argument. -/
+/-- The matrix-coefficient index of the one-dimensional Fourier models is equivalent to
+$`\mathbb{Z}`. The negation compensates for Mathlib's convention that the inner product is
+conjugate-linear in its first argument. -/
 noncomputable def fourierPeterWeylIndexEquiv :
     (Σ n : ℤ, Fin (fourierIrrepModel T n).dim × Fin (fourierIrrepModel T n).dim) ≃ ℤ :=
   ((Equiv.sigmaCongrRight fun n ↦
@@ -142,7 +153,7 @@ theorem fourierPeterWeylIndexEquiv_symm_apply_fst (n : ℤ) :
   rw [Equiv.apply_symm_apply] at h
   simpa only [neg_neg] using congrArg Neg.neg h.symm
 
-/-- **The Peter--Weyl matrix coefficients of the Fourier models are the Fourier monomials.**
+/-- *The Peter--Weyl matrix coefficients of the Fourier models are the Fourier monomials.*
 The index equivalence absorbs the conjugation in the first argument of the inner product. -/
 theorem peterWeylFamily_fourierIrrepModel (n : ℤ) :
     peterWeylFamily (fourierIrrepModel T) ((fourierPeterWeylIndexEquiv T).symm n) =
@@ -180,11 +191,11 @@ theorem peterWeylFamily_fourierIrrepModel (n : ℤ) :
 
 /-! ### Identification with the Fourier Hilbert basis -/
 
-/-- **The general Peter--Weyl basis specializes to the Fourier monomials.** After reindexing by
-`fourierPeterWeylIndexEquiv`, the almost-everywhere representative of its `n`-th vector is
-`fourier n`.  Together with `haarProb_eq_haarAddCircle` and Mathlib's `coe_fourierBasis`, this is
-the elementwise identification of the specialized Peter--Weyl basis with
-`AddCircle.fourierBasis`. -/
+/-- *The general Peter--Weyl basis specializes to the Fourier monomials.* After reindexing by
+{name}`fourierPeterWeylIndexEquiv`, the almost-everywhere representative of its {lean}`n`-th vector
+is $`\operatorname{fourier}(n)`. Together with {name}`haarProb_eq_haarAddCircle` and Mathlib's
+{name (full := AddCircle.coe_fourierBasis)}`coe_fourierBasis`, this is the elementwise
+identification of the specialized Peter--Weyl basis with {name}`AddCircle.fourierBasis`. -/
 theorem coeFn_peterWeylBasis_fourier (n : ℤ) :
     (peterWeylBasis (isIrrepSkeleton_fourierIrrepModel T)
       ((fourierPeterWeylIndexEquiv T).symm n) :
@@ -198,9 +209,10 @@ theorem coeFn_peterWeylBasis_fourier (n : ℤ) :
   · rw [ContRepresentation.character_apply]
   · rfl
 
-/-- **The Peter--Weyl basis of the circle is Mathlib's Fourier basis.** Transported to
-`L²(AddCircle T)` along `Multiplicative.ofAdd`, the Peter--Weyl basis vector with index
-`(fourierPeterWeylIndexEquiv T).symm n` is the `n`-th vector of `AddCircle.fourierBasis`. -/
+/-- *The Peter--Weyl basis of the circle is Mathlib's Fourier basis.* Transported to
+$`L^2(\operatorname{AddCircle}(T))` along {name}`Multiplicative.ofAdd`, the Peter--Weyl basis vector
+with index {lean}`(fourierPeterWeylIndexEquiv T).symm n` is the {lean}`n`-th vector of
+{name}`AddCircle.fourierBasis`. -/
 theorem compMeasurePreserving_peterWeylBasis_fourier (n : ℤ) :
     Lp.compMeasurePreserving Multiplicative.ofAdd (measurePreserving_ofAdd_haarAddCircle T)
       (peterWeylBasis (isIrrepSkeleton_fourierIrrepModel T)

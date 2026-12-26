@@ -6,55 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Compact.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthonormal systems cut out by Schur orthogonality
 
-Fix an algebraically closed field `𝕜` (`RCLike`, so `ℂ`) and a family `π i` of pairwise inequivalent
-finite-dimensional irreducible representations of a compact group `G`, one for each index `i`. This
-file assembles the two orthogonality relations
-of `TauCeti/RepresentationTheory/Compact/SchurOrthogonality.lean` and
-`TauCeti/RepresentationTheory/Compact/Character/Basic.lean` into `Orthonormal` families in `L²(G)`:
+Fix an algebraically closed field $`\mathbb{k}` ({name}`RCLike`, so $`\mathbb{C}`) and a family
+$`\pi i` of pairwise inequivalent finite-dimensional irreducible representations of a compact group
+$`G`, one for each index $`i`. This file assembles the two orthogonality relations of
+{module}`TauCeti.RepresentationTheory.Compact.SchurOrthogonality` and
+{module}`TauCeti.RepresentationTheory.Compact.Character.Basic` into {name}`Orthonormal` families in
+$`L^2(G)`:
 
-* the **normalized matrix coefficients** `√(dim V_i) • (π i)_{ab}`, indexed by
-  `Σ i, Fin (dim V_i) × Fin (dim V_i)`;
-* the **characters** `χ_(π i)`, indexed by `i`.
+* the *normalized matrix coefficients* $`\sqrt{\dim V_i} \cdot (\pi i)_{ab}`, indexed by
+  $`\Sigma_i \operatorname{Fin}(\dim V_i) \times \operatorname{Fin}(\dim V_i)`;
+* the *characters* $`\chi_{\pi i}`, indexed by $`i`.
 
 The family is arbitrary apart from being pairwise inequivalent, so the first is a subsystem of the
 system that the Peter-Weyl theorem proves complete: it is the whole of it only when the family runs
 over one representative of every irreducible equivalence class. The second lies in the central
-subspace of `L²(G)`.
+subspace of $`L^2(G)`.
 
 ## Main statements
 
-* `TauCeti.ContRepresentation.orthonormal_matrixCoeffLp`: the normalized matrix coefficients of a
-  family of pairwise inequivalent irreducible unitary representations on inner product spaces, with
-  chosen orthonormal bases, form an orthonormal system in `L²(G)`.
-* `ContRepresentation.orthonormal_characterLp`: the characters of a family of pairwise inequivalent
-  irreducible representations on normed spaces form an orthonormal system in `L²(G)`; neither
-  unitarity, inner products nor bases are needed.
+* {forward}`TauCeti.ContRepresentation.orthonormal_matrixCoeffLp`: the normalized matrix
+  coefficients of a family of pairwise inequivalent irreducible unitary representations on inner
+  product spaces, with chosen orthonormal bases, form an orthonormal system in $`L^2(G)`.
+* {forward}`ContRepresentation.orthonormal_characterLp`: the characters of a family of pairwise
+  inequivalent irreducible representations on normed spaces form an orthonormal system in $`L^2(G)`;
+  neither unitarity, inner products nor bases are needed.
 
 ## Implementation notes
 
-Inequivalence is the hypothesis `Pairwise fun i j ↦ IsEmpty (ContRepresentation.Equiv (π i) (π j))`.
-Nothing here selects the family: "one representative per equivalence class" is chosen data,
-supplied by the caller as `π` (together with the orthonormal bases `e` for the matrix coefficients,
+Inequivalence is the hypothesis that for all $`i \ne j` there is no
+{name}`ContRepresentation.Equiv` from $`\pi i` to $`\pi j` ({name}`Pairwise`, {name}`IsEmpty`).
+Nothing here selects the family: "one representative per equivalence class" is chosen data, supplied
+by the caller as $`\pi` (together with the orthonormal bases $`e` for the matrix coefficients,
 exactly as the Peter-Weyl basis uses it).
 
-Both systems live in the *same* `L²(G)`, so the index of the matrix-coefficient system is a sigma
-type over the family rather than a product: different `i` contribute different numbers of
+Both systems live in the _same_ $`L^2(G)`, so the index of the matrix-coefficient system is a sigma
+type over the family rather than a product: different $`i` contribute different numbers of
 coefficients.
 
-The normalizing scalar is `√(n i)`, where `n i` is the cardinality of the index type of the chosen
-basis of `V i` and so equals `Module.finrank 𝕜 (V i)` by `Module.finrank_eq_card_basis`. Taking the
-basis index as data rather than reading it off `Module.finrank` is what lets the caller keep
-whatever indexing the representation came with.
+The normalizing scalar is $`\sqrt{n i}`, where $`n(i)` is the cardinality of the index type of the
+chosen basis of $`V(i)` and so equals $`\operatorname{finrank}_{\mathbb{k}} V(i)` by
+{name}`Module.finrank_eq_card_basis`. Taking the basis index as data rather than reading it off
+{name}`Module.finrank` is what lets the caller keep whatever indexing the representation came with.
 
 The completeness of the first system is proved in
-`TauCeti/RepresentationTheory/Compact/PeterWeyl.lean` for a family that also exhausts the
-irreducibles; the completeness of the second (class-function completeness) is proved in
-`TauCeti/RepresentationTheory/Compact/Character/Basis.lean`. The mathematical development follows
-Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+{module -checked}`TauCeti.RepresentationTheory.Compact.PeterWeyl` for a family that also exhausts
+the irreducibles; the completeness of the second (class-function completeness) is proved in
+{module -checked}`TauCeti.RepresentationTheory.Compact.Character.Basis`. The mathematical
+development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -82,19 +87,19 @@ local instance instCompleteSpaceOrthonormalSystem (i : ι) : CompleteSpace (V i)
 
 variable (π : ∀ i, ContRepresentation 𝕜 G (V i)) (hπ : ∀ i, Continuous (π i))
 
-/-- **The normalized matrix coefficients are orthonormal.** For a family `π` of pairwise
+/-- *The normalized matrix coefficients are orthonormal.* For a family {lean}`π` of pairwise
 inequivalent finite-dimensional irreducible unitary representations of a compact group, with a
-chosen orthonormal basis `e i` of each carrier, the functions
-`√(dim V_i) • ⟪(π i) · (e i a), e i b⟫` form an orthonormal system in `L²(G)` indexed by
-`Σ i, Fin (n i) × Fin (n i)`.
+chosen orthonormal basis $`e(i)` of each carrier, the functions
+$`\sqrt{\dim V_i} \bullet \langle \pi(i)(\cdot)(e(i)(a)), e(i)(b) \rangle` form an orthonormal
+system in $`L^2(G)` indexed by {lean}`Σ i, Fin (n i) × Fin (n i)`.
 
-Within a single `i` this is the first Schur orthogonality relation, whose value `(n i)⁻¹` on the
-diagonal is exactly what the normalization `√(n i)` cancels; across distinct `i` it is the second
-relation, whose hypothesis Schur's lemma supplies from inequivalence.
+Within a single $`i` this is the first Schur orthogonality relation, whose value $`(n i)^{-1}` on
+the diagonal is exactly what the normalization $`\sqrt{n i}` cancels; across distinct $`i` it is the
+second relation, whose hypothesis Schur's lemma supplies from inequivalence.
 
 The family is not asked to be exhaustive, so this is in general a subsystem of the system that the
-Peter-Weyl theorem completes to a Hilbert basis of `L²(G)`; it is that whole system exactly when `π`
-contains a representative of every irreducible equivalence class. -/
+Peter-Weyl theorem completes to a Hilbert basis of $`L^2(G)`; it is that whole system exactly when
+{lean}`π` contains a representative of every irreducible equivalence class. -/
 theorem orthonormal_matrixCoeffLp {n : ι → ℕ} (hunitary : ∀ i, IsUnitary (π i))
     (hirr : ∀ i, Representation.IsIrreducible (π i).toRepresentation)
     (hne : Pairwise fun i j ↦ IsEmpty (_root_.ContRepresentation.Equiv (π i) (π j)))
@@ -131,9 +136,9 @@ variable {𝕜 G ι : Type*} {V : ι → Type*} [RCLike 𝕜] [IsAlgClosed 𝕜]
 
 variable (π : ∀ i, ContRepresentation 𝕜 G (V i)) (hπ : ∀ i, Continuous (π i))
 
-/-- **The irreducible characters are orthonormal.** Over an algebraically closed field, the
+/-- *The irreducible characters are orthonormal.* Over an algebraically closed field, the
 characters of a family of pairwise inequivalent finite-dimensional irreducible representations of a
-compact group form an orthonormal system in `L²(G)`.
+compact group form an orthonormal system in $`L^2(G)`.
 
 This is the system form of the two character orthogonality relations: normalization is the first,
 and orthogonality across the family is the second, whose intertwiner hypothesis Schur's lemma

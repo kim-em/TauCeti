@@ -8,25 +8,30 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard Hermitian form on a tensor power
 
-The tensor power `(𝕜ⁿ)^{⊗d}` over `𝕜 = ℝ` or `ℂ` carries the positive definite Hermitian form
-`TauCeti.tensorPowerForm` for which the monomial basis is orthonormal; on pure tensors it is the
-product of the standard Hermitian forms of the factors. It is **contravariant**: the adjoint of the
-action of `g : GL n 𝕜` is the action of the conjugate transpose `star g`.
+The tensor power $`(\mathbb{k}^n)^{\otimes d}` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`
+carries the positive definite Hermitian form {forward}`TauCeti.tensorPowerForm` for which the
+monomial basis is orthonormal; on pure tensors it is the product of the standard Hermitian forms of
+the factors. It is *contravariant*: the adjoint of the action of
+$`g : \operatorname{GL} n \mathbb{k}` is the action of the conjugate transpose
+$`\operatorname{star}(g)`.
 
 ## Main definitions
 
-* `TauCeti.tensorPowerForm`: the standard Hermitian form on `(𝕜ⁿ)^{⊗d}`.
+* {forward}`TauCeti.tensorPowerForm`: the standard Hermitian form on $`(\mathbb{k}^n)^{\otimes d}`.
 
 ## Main results
 
-* `TauCeti.tensorPowerForm_tprod_tprod`: its value on pure tensors.
-* `TauCeti.isSymm_tensorPowerForm`, `TauCeti.tensorPowerForm_apply_self_pos`: it is Hermitian and
-  positive definite.
-* `TauCeti.tensorPowerForm_tensorPowerRep_apply`: contravariance.
+* {forward}`TauCeti.tensorPowerForm_tprod_tprod`: its value on pure tensors.
+* {forward}`TauCeti.isSymm_tensorPowerForm`, {forward}`TauCeti.tensorPowerForm_apply_self_pos`: it
+  is Hermitian and positive definite.
+* {forward}`TauCeti.tensorPowerForm_tensorPowerRep_apply`: contravariance.
 -/
 
 public section
@@ -38,10 +43,10 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] (n d : ℕ)
 
-/-- **The standard Hermitian form on a tensor power**: the form on `(𝕜ⁿ)^{⊗d}` for which the
-monomial basis `TauCeti.tensorPowerBasis` is orthonormal. By `TauCeti.tensorPowerForm_tprod_tprod`
-it is the product of the standard Hermitian forms of the tensor factors, so it does not depend on
-the basis. -/
+/-- *The standard Hermitian form on a tensor power*: the form on $`(\mathbb{k}^n)^{\otimes d}` for
+which the monomial basis {name}`TauCeti.tensorPowerBasis` is orthonormal. By
+{forward}`TauCeti.tensorPowerForm_tprod_tprod` it is the product of the standard Hermitian forms of
+the tensor factors, so it does not depend on the basis. -/
 noncomputable def tensorPowerForm :
     (⨂[𝕜]^d (Fin n → 𝕜)) →ₗ⋆[𝕜] (⨂[𝕜]^d (Fin n → 𝕜)) →ₗ[𝕜] 𝕜 :=
   Matrix.toLinearMapₛₗ₂ (starRingEnd 𝕜) (tensorPowerBasis 𝕜 n d) (tensorPowerBasis 𝕜 n d) 1
@@ -81,8 +86,8 @@ theorem tensorPowerForm_apply_self_pos {x : ⨂[𝕜]^d (Fin n → 𝕜)} (hx : 
       rw [RCLike.star_def, RCLike.conj_mul]
       exact_mod_cast pow_pos (norm_pos_iff.mpr hw) 2⟩
 
-/-- **Contravariance of the standard form.** The adjoint of the action of `g` on a tensor power is
-the action of the conjugate transpose `star g`. -/
+/-- *Contravariance of the standard form.* The adjoint of the action of {lean}`g` on a tensor power
+is the action of the conjugate transpose {lean}`star g`. -/
 theorem tensorPowerForm_tensorPowerRep_apply (g : GL (Fin n) 𝕜) (x y : ⨂[𝕜]^d (Fin n → 𝕜)) :
     tensorPowerForm n d (tensorPowerRep 𝕜 n d g x) y =
       tensorPowerForm n d x (tensorPowerRep 𝕜 n d (star g) y) := by

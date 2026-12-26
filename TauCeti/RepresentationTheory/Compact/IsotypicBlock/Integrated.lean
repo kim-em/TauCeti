@@ -8,27 +8,31 @@ module
 public import TauCeti.RepresentationTheory.Compact.IsotypicBlock.Isotypic
 public import TauCeti.RepresentationTheory.Compact.Character.Isotypic.Basic
 
+set_option doc.verso true
+
 /-!
 # Strong character averages are the Peter–Weyl projections
 
-Over an algebraically closed `RCLike` field, for any compact group, the orthogonal projection
+Over an algebraically closed {name}`RCLike` field, for any compact group, the orthogonal projection
 onto an irreducible Peter–Weyl block is integration of left translations against the conjugate
-character multiplied by the model's dimension. The integral is vector-valued in `L²(G)`, so strong
+character multiplied by the model's dimension. The integral is vector-valued in $`L^2(G)`, so strong
 continuity of the regular action suffices, even when the action is not continuous in the operator
 norm.
 
 The block is already identified with the algebraic isotypic component of its model. Consequently
 membership in that component is equivalent to being fixed by the strong character average.
-The kernel is exactly `ContRepresentation.isotypicKernel`, used by the finite-dimensional
+The kernel is exactly {name}`ContRepresentation.isotypicKernel`, used by the finite-dimensional
 bundled isotypic projector.
 
-The convolution identity uses `ContRepresentation.integratedOperatorL1`, which constructs a
-bounded operator by integrating individual orbits, and density of continuous functions in `L²`.
+The convolution identity uses
+{name (scope := "TauCeti.RepresentationTheory.Continuous.Integrated.Basic")}`ContRepresentation.integratedOperatorL1`,
+which constructs a bounded operator by integrating individual orbits, and density of continuous
+functions in $`L^2`.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, second edition, §5.2.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Chapter III.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, second edition, §5.2.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Chapter III.
 -/
 
 public section

@@ -10,12 +10,15 @@ public import TauCeti.RepresentationTheory.Compact.IsotypicBlock.Equivariance
 public import TauCeti.RingTheory.SimpleModule.Isotypic
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Continuous.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic isotypic decomposition of the left regular representation
 
 Under left translation, the matrix coefficients of an irreducible model belong to the
-algebraic isotypic component of that model in `L²(G)`. Consequently its Peter–Weyl block is
+algebraic isotypic component of that model in $`L^2(G)`. Consequently its Peter–Weyl block is
 isotypic of the model's type as a module over the group algebra. Over an algebraically closed
 field, for a skeleton of the unitary dual, it is exactly that isotypic component. This applies
 to infinite compact groups: the ambient left regular action need only be strongly continuous.
@@ -28,17 +31,17 @@ Peter–Weyl density then forces every map from the model to land in its own blo
 
 ## Main results
 
-* `TauCeti.isIsotypicOfType_leftRegularPeterWeylBlock`: each block is algebraically isotypic
-  of its model's type, without an algebraic closedness assumption.
-* `TauCeti.leftRegularPeterWeylBlock_asSubmodule_eq_isotypicComponent`: the block is the full
-  algebraic isotypic component under left translation.
-* `TauCeti.mem_peterWeylBlock_iff_mem_isotypicComponent` and
-  `TauCeti.restrictScalars_isotypicComponent_eq_peterWeylBlock`: membership and scalar-restriction
-  forms of the identification, for an arbitrary compact group.
+* {forward}`TauCeti.isIsotypicOfType_leftRegularPeterWeylBlock`: each block is algebraically
+  isotypic of its model's type, without an algebraic closedness assumption.
+* {forward}`TauCeti.leftRegularPeterWeylBlock_asSubmodule_eq_isotypicComponent`: the block is the
+  full algebraic isotypic component under left translation.
+* {forward}`TauCeti.mem_peterWeylBlock_iff_mem_isotypicComponent` and
+  {forward}`TauCeti.restrictScalars_isotypicComponent_eq_peterWeylBlock`: membership and
+  scalar-restriction forms of the identification, for an arbitrary compact group.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*,
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_,
   Springer GTM 98 (1985), Chapter III.
 -/
 

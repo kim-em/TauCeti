@@ -13,40 +13,46 @@ import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the unitary-invariant Hermitian form on dual Weyl modules
 
-Over `ℂ`, every Hermitian matrix (equivalently, every Hermitian sesquilinear form) on
-`(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ` that is invariant under `∏_τ U(N_τ)` acting via
-`kroneckerPi (fun τ ↦ schurMatrix (μ τ) (u τ))` is a real scalar multiple of the multi-place Weyl
-Gram matrix `prodGramMatrix ℂ N μ`. This combines positive definiteness of the Gram matrix
-(`TauCeti.DualWeylModule.posDef_prodGramMatrix`) with multi-place
-Schur's lemma (`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_kroneckerPi_schurMatrix`).
+Over $`\mathbb{C}`, every Hermitian matrix (equivalently, every Hermitian sesquilinear form) on
+$`(\forall \tau, \operatorname{BoundedSSYT}(N(\tau), \mu(\tau))) \to \mathbb{C}` that is invariant
+under $`\prod_{\tau} U(N_{\tau})` acting via
+$`\operatorname{kroneckerPi}(\tau \mapsto \operatorname{schurMatrix}(\mu(\tau), u(\tau)))` is a real
+scalar multiple of the multi-place Weyl Gram matrix
+$`\operatorname{prodGramMatrix}(\mathbb{C}, N, \mu)`. This combines positive definiteness of the
+Gram matrix ({name}`TauCeti.DualWeylModule.posDef_prodGramMatrix`) with multi-place Schur's lemma
+({name}`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_kroneckerPi_schurMatrix`).
 
 ## Main results
 
-* `exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq` (in
-  `TauCeti.DualWeylModule`): every `∏_τ U(N_τ)`-invariant Hermitian matrix is a real multiple of
-  the multi-place Gram matrix.
-* `TauCeti.DualWeylModule.exists_eq_real_smul_prodGramMatrix_of_star_dotProduct_mulVec`:
+* {forward (full := TauCeti.DualWeylModule.exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq)}`exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq`
+  (in the namespace TauCeti.DualWeylModule): every $`\prod_{\tau} U(N_{\tau})`-invariant Hermitian
+  matrix is a real multiple of the multi-place Gram matrix.
+* {forward}`TauCeti.DualWeylModule.exists_eq_real_smul_prodGramMatrix_of_star_dotProduct_mulVec`:
   the same uniqueness stated in sesquilinear-form terms.
-* `exists_eq_real_smul_gramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq` (in
-  `TauCeti.DualWeylModule`): single-place uniqueness of a `U(N)`-invariant Hermitian matrix.
+* {forward (full := TauCeti.DualWeylModule.exists_eq_real_smul_gramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq)}`exists_eq_real_smul_gramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq`
+  (in the namespace TauCeti.DualWeylModule): single-place uniqueness of a $`U(N)`-invariant
+  Hermitian matrix.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, representations, and invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), ch. 5.
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* R. Goodman and N. R. Wallach, _Symmetry, representations, and invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), ch. 5.
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003), II.8.17.
 
 ## Provenance
 
 Original formalization built on
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Basic`,
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Adjoint`, and
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UnitaryIrreducible`.
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Basic`,
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Adjoint`, and
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UnitaryIrreducible`.
 -/
 
 public section
@@ -58,9 +64,10 @@ namespace TauCeti.DualWeylModule
 
 variable {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ : Φ → YoungDiagram}
 
-/-- **Uniqueness of the unitary-invariant Hermitian form (matrix form):** over `ℂ`, every
-Hermitian matrix `A` on `∀ τ, BoundedSSYT (N τ) (μ τ)` invariant under `∏_τ U(N_τ)` acting by
-`schurMatrix` is a real scalar multiple of `prodGramMatrix ℂ N μ`. -/
+/-- *Uniqueness of the unitary-invariant Hermitian form (matrix form):* over $`\mathbb{C}`, every
+Hermitian matrix {lean}`A` on {lean}`∀ τ, BoundedSSYT (N τ) (μ τ)` invariant under
+$`\prod_{\tau} U(N_{\tau})` acting by {name}`schurMatrix` is a real scalar multiple of
+{lean}`prodGramMatrix ℂ N μ`. -/
 theorem exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq
     {A : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) ℂ}
     (hA : A.IsHermitian)
@@ -102,10 +109,11 @@ theorem exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_m
           Matrix.one_mul]
     _ = c • G := by rw [hc, Matrix.mul_smul, Matrix.mul_one]
 
-/-- **Uniqueness of the unitary-invariant Hermitian form (sesquilinear-form version):** over `ℂ`,
-if `A` is Hermitian and `star (S(u) *ᵥ ξ) ⬝ᵥ (A *ᵥ (S(u) *ᵥ η)) = star ξ ⬝ᵥ (A *ᵥ η)` for all
-`u ∈ ∏_τ U(N_τ)` and all vectors `ξ, η`, then `A` is a real scalar multiple of
-`prodGramMatrix ℂ N μ`. -/
+/-- *Uniqueness of the unitary-invariant Hermitian form (sesquilinear-form version):* over
+$`\mathbb{C}`, if {lean}`A` is Hermitian and
+$`\operatorname{star}(S(u) \mathbin{*_v} \xi) \mathbin{\cdot_v} (A \mathbin{*_v} (S(u) \mathbin{*_v} \eta)) = \operatorname{star}(\xi) \mathbin{\cdot_v} (A \mathbin{*_v} \eta)`
+for all $`u \in \prod_{\tau} U(N_{\tau})` and all vectors $`\xi, \eta`, then {lean}`A` is a real
+scalar multiple of {lean}`prodGramMatrix ℂ N μ`. -/
 theorem exists_eq_real_smul_prodGramMatrix_of_star_dotProduct_mulVec
     {A : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) ℂ}
     (hA : A.IsHermitian)
@@ -123,9 +131,9 @@ theorem exists_eq_real_smul_prodGramMatrix_of_star_dotProduct_mulVec
   ext i j
   simpa [Matrix.mulVec_single_one, Pi.star_single] using h (Pi.single i 1) (Pi.single j 1)
 
-/-- **Single-place uniqueness of the unitary-invariant Hermitian form:** over `ℂ`, every Hermitian
-matrix `A` on `BoundedSSYT N μ` invariant under `U(N)` acting by `schurMatrix μ` is a real scalar
-multiple of `gramMatrix ℂ N μ`. -/
+/-- *Single-place uniqueness of the unitary-invariant Hermitian form:* over $`\mathbb{C}`, every
+Hermitian matrix {lean}`A` on {lean}`BoundedSSYT N μ` invariant under $`U(N)` acting by
+$`\operatorname{schurMatrix}(\mu)` is a real scalar multiple of {lean}`gramMatrix ℂ N μ`. -/
 theorem exists_eq_real_smul_gramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq
     {N : ℕ} {μ : YoungDiagram} {A : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) ℂ}
     (hA : A.IsHermitian)

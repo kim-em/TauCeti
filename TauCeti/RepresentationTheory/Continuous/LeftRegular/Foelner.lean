@@ -10,15 +10,17 @@ public import TauCeti.RepresentationTheory.Continuous.AlmostInvariant
 public import TauCeti.GroupTheory.Amenable.Foelner
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
+set_option doc.verso true
+
 /-!
 # Følner vectors in the discrete regular representation
 
-The normalized indicator of a finite nonempty set is a unit vector in the counting-measure
-regular representation. Its squared displacement is the relative size of the translation
-boundary. Consequently Følner sets give almost invariant vectors. Together with the vanishing
-of invariants proved in `LeftRegular.Basic`, this gives the regular-representation obstruction
-to property (T) for infinite amenable groups.
-The argument follows Bekka–de la Harpe–Valette, *Kazhdan's Property (T)*, Appendix G.5.
+The normalized indicator of a finite nonempty set is a unit vector in the counting-measure regular
+representation. Its squared displacement is the relative size of the translation boundary.
+Consequently Følner sets give almost invariant vectors. Together with the vanishing of invariants
+proved in {module}`TauCeti.RepresentationTheory.Continuous.LeftRegular.Basic`, this gives the
+regular-representation obstruction to property (T) for infinite amenable groups. The argument
+follows Bekka–de la Harpe–Valette, _Kazhdan's Property (T)_, Appendix G.5.
 -/
 
 public section

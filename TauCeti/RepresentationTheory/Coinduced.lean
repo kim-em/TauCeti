@@ -16,6 +16,9 @@ public import TauCeti.RepresentationTheory.OfMulAction
 public import TauCeti.RepresentationTheory.WeightSpace
 public import TauCeti.GroupTheory.GroupAction.PiTransport
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinduction: exactness and coextension of scalars
@@ -25,34 +28,36 @@ coinduction along an arbitrary homomorphism, subgroup coinduction preserves epim
 together with its right adjoint structure this gives exactness, without a finite-index
 assumption. This allows connecting maps to be compared through Shapiro's isomorphism.
 
-On the module side, coinduction along a monoid homomorphism `φ : H →* G` is coextension of
-scalars along `MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]`: the `k[G]`-module
-`Hom_{k[H]}(k[G], V)` of Mathlib's `ModuleCat.coextendScalars` is isomorphic to the module of
-Mathlib's coinduced representation `Representation.coind φ ρ`, by evaluation at the
-monoid elements (`Representation.coextendScalarsEquivCoind`). This transports statements about
-coextension of scalars on module categories, such as its action on Grothendieck groups of group
-algebras, to coinduced and induced representations.
+On the module side, coinduction along a monoid homomorphism $`\varphi` from $`H` to $`G` is
+coextension of scalars along the ring homomorphism $`k[H] \to k[G]` given by
+{name}`MonoidAlgebra.mapDomainRingHom`: the $`k[G]`-module $`\operatorname{Hom}_{k[H]}(k[G], V)`
+of Mathlib's {name}`ModuleCat.coextendScalars` is isomorphic to the module of Mathlib's coinduced
+representation ({name}`Representation.coind`), by
+evaluation at the monoid elements ({forward}`Representation.coextendScalarsEquivCoind`). This
+transports statements about coextension of scalars on module categories, such as its action on
+Grothendieck groups of group algebras, to coinduced and induced representations.
 
-If a representation `B` of `G` decomposes as a product whose factors `G` permutes transitively,
-the map from `B` to the representation coinduced from the stabilizer of one factor, adjoint to the
-projection to that factor, is bijective (`TauCeti.resCoindToHom_bijective_of_transport`). This
-identifies the units of a semi-local algebra `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w` with a representation
-coinduced from a decomposition group.
+If a representation $`B` of $`G` decomposes as a product whose factors $`G` permutes transitively,
+the map from $`B` to the representation coinduced from the stabilizer of one factor, adjoint to the
+projection to that factor, is bijective ({forward}`TauCeti.resCoindToHom_bijective_of_transport`).
+This identifies the units of a semi-local algebra $`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w`
+with a representation coinduced from a decomposition group.
 
-Mathlib's coinduced action is evaluated by `Representation.coe_coind_apply`:
-`(h • f) h₁ = f (h₁ * h)`. Coinduction along an open map whose image has finite index preserves
-representations with open kernel (`Representation.isOpen_ker_coind`): the kernel of the
-coinduced action contains the open set of `x` with `t x t⁻¹ ∈ φ(ker ρ)` for `t` in a finite set of
-coset representatives. The stabilizer of a coinduced function is its right-translation
-stabilizer `TauCeti.rightTranslationStabilizer` (`Representation.stabilizer_coind_eq`).
+Mathlib's coinduced action is evaluated by {name}`Representation.coe_coind_apply`:
+$`(h \cdot f)(h_1) = f(h_1 \cdot h)`. Coinduction along an open map whose image has finite index
+preserves representations with open kernel ({forward}`Representation.isOpen_ker_coind`): the kernel
+of the coinduced action contains the open set of $`x` with $`t x t^{-1} \in \varphi(\ker \rho)` for
+$`t` in a finite set of coset representatives. The stabilizer of a coinduced function is its
+right-translation stabilizer {name}`TauCeti.rightTranslationStabilizer`
+({forward}`Representation.stabilizer_coind_eq`).
 
-`Representation.coindSupport` gives the support modulo a subgroup in the ordinary coset space.
-The action on this support is described by `Representation.coindSupport_coind_apply` using
-Mathlib's left action on cosets.
+{forward}`Representation.coindSupport` gives the support modulo a subgroup in the ordinary coset
+space. The action on this support is described by {forward}`Representation.coindSupport_coind_apply`
+using Mathlib's left action on cosets.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §6 and §9.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §6 and §9.
 -/
 
 public section
@@ -70,14 +75,14 @@ instance {G : Type v} {H : Type w} [Monoid G] [Monoid H] (φ : H →* G) :
     (coindFunctor.{t} R φ).Additive where
   map_add := by intro X Y f g; ext x; rfl
 
-/-- The counit of restriction–coinduction along a monoid homomorphism evaluates at `1`. -/
+/-- The counit of restriction–coinduction along a monoid homomorphism evaluates at $`1`. -/
 theorem resCoindAdjunction_counit_app_hom_apply
     {k : Type u} {G : Type v} {H : Type w} [CommRing k] [Monoid G] [Monoid H]
     (φ : G →* H) (A : Rep.{max w t} k G) (f : Rep.coind φ A) :
     ((Rep.resCoindAdjunction.{t} k φ).counit.app A).hom f = f.val 1 :=
   rfl
 
-/-- The inverse restriction–coinduction reciprocity evaluates the coinduced function at `1`. -/
+/-- The inverse restriction–coinduction reciprocity evaluates the coinduced function at $`1`. -/
 theorem resCoindHomEquiv_symm_hom_apply {k : Type u} {G : Type v} {H : Type w}
     [CommRing k] [Monoid G] [Monoid H] (φ : G →* H)
     (B : Rep.{max w t} k H) (A : Rep.{max w t} k G)
@@ -113,8 +118,8 @@ section Range
 variable {k G G' V : Type*} [CommSemiring k] [Group G] [Group G'] [AddCommMonoid V] [Module k V]
   (ι : G' →* G) (hι : Function.Injective ι) (ρ : Representation k G' V)
 
-/-- The coinduced module along an injective homomorphism `ι` is the coinduced module along the
-inclusion of its image, for `ρ` transported along `G' ≃* ι.range`. -/
+/-- The coinduced module along an injective homomorphism {lean}`ι` is the coinduced module along the
+inclusion of its image, for {lean}`ρ` transported along {lean}`G' ≃* ι.range`. -/
 theorem coindV_range_subtype :
     coindV ι.range.subtype (ρ.comp (MonoidHom.ofInjective hι).symm.toMonoidHom) = coindV ι ρ := by
   ext f
@@ -128,7 +133,7 @@ theorem coindV_range_subtype :
     rw [hg]
     simpa [MonoidHom.ofInjective_apply] using hf g x
 
-/-- The identification of the coinduced modules along `ι` and along the inclusion of its image
+/-- The identification of the coinduced modules along {lean}`ι` and along the inclusion of its image
 intertwines the two coinduced actions. -/
 theorem conj_coind_range_subtype (g : G) :
     (LinearEquiv.ofEq _ _ (coindV_range_subtype ι hι ρ)).symm.conj (coind ι ρ g) =
@@ -148,12 +153,12 @@ open Function
 variable {A G V : Type*} [Semiring A] [Group G] [AddCommMonoid V] [Module A V]
   {H : Subgroup G} {σ : Representation A H V}
 
-/-- Support modulo `H` of a left-covariant function. Inversion identifies its left `H`-orbits
-with the ordinary cosets in `G ⧸ H`. -/
+/-- Support modulo {lean}`H` of a left-covariant function. Inversion identifies its left
+{lean}`H`-orbits with the ordinary cosets in $`G / H`. -/
 def coindSupport (f : σ.coindV H.subtype) : Set (G ⧸ H) :=
   (fun g : G ↦ (↑g⁻¹ : G ⧸ H)) '' support f.val
 
-/-- The coset of `g⁻¹` lies in the support iff the function is nonzero at `g`. -/
+/-- The coset of $`g^{-1}` lies in the support iff the function is nonzero at {lean}`g`. -/
 @[simp]
 theorem coindSupport_mk_inv_mem_iff {f : σ.coindV H.subtype} {g : G} :
     (↑g⁻¹ : G ⧸ H) ∈ coindSupport f ↔ f.val g ≠ 0 := by
@@ -174,7 +179,7 @@ theorem coindSupport_def (f : σ.coindV H.subtype) :
 @[simp] theorem coindSupport_zero : coindSupport (0 : σ.coindV H.subtype) = ∅ := by
   simp only [coindSupport_def, Submodule.coe_zero, support_zero, Set.image_empty]
 
-/-- Right translation on coinduction translates support by the left action on `G ⧸ H`. -/
+/-- Right translation on coinduction translates support by the left action on $`G / H`. -/
 theorem coindSupport_coind_apply (f : σ.coindV H.subtype) (g : G) :
     coindSupport (σ.coind H.subtype g f) = (g • ·) '' coindSupport f := by
   ext q
@@ -195,9 +200,10 @@ section OpenKernel
 variable {k G H V : Type*} [Semiring k] [Group G] [Group H] [AddCommMonoid V] [Module k V]
   [TopologicalSpace G] [TopologicalSpace H] [SeparatelyContinuousMul H]
 
-/-- **The coinduced action has open kernel.** If `φ : G →* H` is an open map whose image has
-finite index and `ρ` has open kernel, the coinduced representation has open kernel: it contains
-the open set of `x` with `t x t⁻¹ ∈ φ(ker ρ)` for `t` in a finite set of coset representatives. -/
+/-- *The coinduced action has open kernel.* If {lean}`φ : G →* H` is an open map whose image has
+finite index and {lean}`ρ` has open kernel, the coinduced representation has open kernel: it
+contains the open set of $`x` with $`t x t^{-1} \in \varphi(\ker \rho)` for $`t` in a finite set of
+coset representatives. -/
 theorem isOpen_ker_coind {φ : G →* H} (hφ : IsOpenMap φ) [φ.range.FiniteIndex]
     (ρ : Representation k G V) (hρ : IsOpen (ρ.ker : Set G)) :
     IsOpen ((coind φ ρ).ker : Set H) := by
@@ -241,10 +247,10 @@ theorem mem_weightSpace_coind_comp_subtype_iff {K : Subgroup H} {χ : K →* k} 
   simp only [mem_weightSpace, MonoidHom.coe_comp, Function.comp_apply, Subgroup.coe_subtype,
     Subtype.ext_iff, funext_iff, coe_coind_apply, Submodule.coe_smul, Pi.smul_apply]
 
-/-- Suppose the ambient action `σ` restricts along `j` to the inducing action and `f` transforms
-on the right by `χ`. After applying the inverse coefficient action at base point `a`, a left
-translate by `j g` cancels, and a right translate by `u` acts by the inverse of `a⁻¹ * u * a`
-scaled by `χ u`. -/
+/-- Suppose the ambient action {lean}`σ` restricts along {lean}`j` to the inducing action and
+{lean}`f` transforms on the right by {lean}`χ`. After applying the inverse coefficient action at
+base point {lean}`a`, a left translate by {lean}`j g` cancels, and a right translate by {lean}`u`
+acts by the inverse of $`a^{-1} \cdot u \cdot a` scaled by {lean}`χ u`. -/
 theorem apply_inv_coindV_val_mul_mul_of_mem_weightSpace (σ : Representation k H V)
     {j : G →* H} {τ : Representation k G V} (hσ : σ.comp j = τ)
     {K : Subgroup H} {χ : K →* k} {f : coindV j τ}
@@ -266,8 +272,8 @@ section Stabilizer
 variable {k G H V : Type*} [Semiring k] [Monoid G] [Group H] [AddCommMonoid V] [Module k V]
   {φ : G →* H} {ρ : Representation k G V}
 
-/-- The stabilizer of a coinduced function `f` is its right-translation stabilizer: `h` stabilizes
-`f` exactly when `f (h₁ * h) = f h₁` for every `h₁`. -/
+/-- The stabilizer of a coinduced function {lean}`f` is its right-translation stabilizer: $`h`
+stabilizes {lean}`f` exactly when $`f(h_1 \cdot h) = f(h_1)` for every $`h_1`. -/
 theorem stabilizer_coind_eq (f : coindV φ ρ) :
     (coind φ ρ).stabilizer f = TauCeti.rightTranslationStabilizer f.val := by
   ext h
@@ -295,9 +301,9 @@ private theorem coextendScalars_apply_mapDomain_mul
     (show ↑((ModuleCat.restrictScalars (MonoidAlgebra.mapDomainRingHom k φ)).obj
       (ModuleCat.of k[G] k[G])) from a))
 
-/-- `k[G]` acts on the coinduced representation `Representation.coind' φ A`, whose elements are
-the morphisms `Rep.res φ (Rep.leftRegular k G) ⟶ A`, by right multiplication on the source
-`k[G]`. -/
+/-- $`k[G]` acts on the coinduced representation {lean}`Representation.coind' φ A`, whose elements
+are the morphisms {lean}`Rep.res φ (Rep.leftRegular k G) ⟶ A`, by right multiplication on the source
+$`k[G]`. -/
 @[simp↓]
 theorem coind'_asAlgebraHom_hom_apply (A : Rep k H) (r : k[G])
     (f : Rep.res φ (Rep.leftRegular k G) ⟶ A) (a : k[G]) :
@@ -315,8 +321,8 @@ theorem coind'_asAlgebraHom_hom_apply (A : Rep k H) (r : k[G])
     simp only [map_smul, LinearMap.smul_apply, Rep.smul_hom, IntertwiningMap.coe_smul,
       Pi.smul_apply, mul_smul_comm, hr]
 
-/-- A `k[H]`-linear map `k[G] → V` is an `H`-equivariant `k`-linear map from the restriction of
-the left regular representation of `G`. -/
+/-- A $`k[H]`-linear map $`k[G] \to V` is an {lean}`H`-equivariant {lean}`k`-linear map from the
+restriction of the left regular representation of {lean}`G`. -/
 private noncomputable def coextendScalarsEquivCoind' :
     (ModuleCat.coextendScalars (MonoidAlgebra.mapDomainRingHom k φ)).obj
       (ModuleCat.of k[H] ρ.asModule) ≃ₗ[k[G]] (Rep.coind' φ (Rep.of ρ)).ρ.asModule where
@@ -360,12 +366,13 @@ private noncomputable def coextendScalarsEquivCoind' :
   left_inv x := rfl
   right_inv f := rfl
 
-/-- **Coinduction is coextension of scalars.** For a monoid homomorphism `φ : H →* G` and a
-representation `ρ` of `H` on `V`, the `k[G]`-module `Hom_{k[H]}(k[G], V)`, with `k[H]` acting on
-`k[G]` through `φ`, is isomorphic to the module of Mathlib's coinduced representation
-`Representation.coind φ ρ`: a homomorphism `x` corresponds to the function `g ↦ x (single g 1)`.
-It is Mathlib's `Rep.coindIso` read through the identification of `k[H]`-linear maps
-`k[G] → V` with the morphisms of `Rep.coind' φ`. -/
+/-- *Coinduction is coextension of scalars.* For a monoid homomorphism {lean}`φ : H →* G` and a
+representation {lean}`ρ` of {lean}`H` on {lean}`V`, the $`k[G]`-module
+$`\operatorname{Hom}_{k[H]}(k[G], V)`, with $`k[H]` acting on $`k[G]` through {lean}`φ`, is
+isomorphic to the module of Mathlib's coinduced representation {lean}`Representation.coind φ ρ`: a
+homomorphism $`x` corresponds to the function $`g \mapsto x(\operatorname{single}(g, 1))`. It is
+Mathlib's {name}`Rep.coindIso` read through the identification of $`k[H]`-linear maps $`k[G] \to V`
+with the morphisms of {lean}`Rep.coind' (k := k) φ`. -/
 noncomputable def coextendScalarsEquivCoind :
     (ModuleCat.coextendScalars (MonoidAlgebra.mapDomainRingHom k φ)).obj
       (ModuleCat.of k[H] ρ.asModule) ≃ₗ[k[G]] (coind φ ρ).asModule :=
@@ -373,7 +380,8 @@ noncomputable def coextendScalarsEquivCoind :
     (TauCeti.Representation.asModuleLinearEquivOfEquiv
       (equivOfIso (Rep.coindIso φ (Rep.of ρ)).symm))
 
-/-- `Representation.coextendScalarsEquivCoind` evaluates a homomorphism at the monoid elements. -/
+/-- {name}`Representation.coextendScalarsEquivCoind` evaluates a homomorphism at the monoid
+elements. -/
 @[simp]
 theorem coextendScalarsEquivCoind_apply
     (x : (ModuleCat.coextendScalars (MonoidAlgebra.mapDomainRingHom k φ)).obj
@@ -384,8 +392,9 @@ theorem coextendScalarsEquivCoind_apply
     TauCeti.Representation.asModuleLinearEquivOfEquiv_apply]
   rfl
 
-/-- The inverse of `Representation.coextendScalarsEquivCoind` sends a coinduced function `y` to
-the homomorphism taking the value `y g` at `single g 1`. -/
+/-- The inverse of {name}`Representation.coextendScalarsEquivCoind` sends a coinduced function
+{lean}`y` to the homomorphism taking the value {lean}`Subtype.val (p := (· ∈ coindV φ ρ)) y g` at
+{lean}`(MonoidAlgebra.single g 1 : k[G])`. -/
 @[simp]
 theorem coextendScalarsEquivCoind_symm_apply_single (y : (coind φ ρ).asModule) (g : G) :
     ((coextendScalarsEquivCoind φ ρ).symm y (.single g 1) : V) =
@@ -400,13 +409,15 @@ namespace TauCeti
 variable {G P ι : Type*} [Group G] [MulAction G P] {p : ι → P} {M : ι → Type*}
   (T : ∀ (g : G) {i j : ι}, p j = g • p i → M i ≃ M j) {w : ι}
 
-/-- **Coinduction from a stabilizer.** Let `B` be a representation of `G` that decomposes as a
-product `∏_{i : ι} M i` on which `g` carries the factor at `i` to the factor at `j` along
-`T g : M i ≃ M j` whenever `p j = g • p i`, and let `A` be a representation of the stabilizer of
-`p w` whose underlying type is identified with `M w` compatibly with a morphism `f : B ⟶ A` that is
-the projection to the factor at `w`. If `G` permutes the factors transitively and every element
-of `G` carries some factor to `w`, then the map `B ⟶ Coind A` adjoint to `f` is bijective. The
-composition of the transport maps and the stabilizer action on `A` are then forced by `e`. -/
+/-- *Coinduction from a stabilizer.* Let {lean}`B` be a representation of {lean}`G` that decomposes
+as a product $`\prod_{i : \iota} M i` on which $`g` carries the factor at $`i` to the factor at $`j`
+along $`T g : M i \simeq M j` whenever $`p j = g \cdot p i`, and let {lean}`A` be a representation
+of the stabilizer of {lean}`p w` whose underlying type is identified with {lean}`M w` compatibly
+with a morphism $`f : B \longrightarrow A` that is the projection to the factor at {lean}`w`. If
+{lean}`G` permutes the factors transitively and every element of {lean}`G` carries some factor to
+{lean}`w`, then the map $`B \longrightarrow \operatorname{Coind}(A)` adjoint to {lean}`f` is
+bijective. The composition of the transport maps and the stabilizer action on {lean}`A` are then
+forced by {lean}`e`. -/
 theorem resCoindToHom_bijective_of_transport {k : Type*} [CommRing k] {B : Rep k G}
     {A : Rep k (MulAction.stabilizer G (p w))}
     (f : Rep.res (MulAction.stabilizer G (p w)).subtype B ⟶ A) (e : B ≃ ∀ i, M i)

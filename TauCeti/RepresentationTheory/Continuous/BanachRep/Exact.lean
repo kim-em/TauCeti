@@ -7,47 +7,53 @@ module
 
 public import TauCeti.CategoryTheory.Exact.ExactStructure
 public import TauCeti.RepresentationTheory.Continuous.BanachRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict exact structure on Banach representations
 
-A short complex `0 → X₁ → X₂ → X₃ → 0` of Banach representations is a *conflation* when it is
-algebraically exact: the first map is injective, the second is surjective, and the image of the
-first is the kernel of the second. By the open mapping theorem such a sequence is automatically
-strict: the first map is a homeomorphism onto the closed kernel of the second, and the second is
-an open surjection. These conflations form a Quillen exact structure on `TauCeti.BanachRep 𝕜 G`.
+A short complex $`0 \to X_1 \to X_2 \to X_3 \to 0` of Banach representations is a _conflation_ when
+it is algebraically exact: the first map is injective, the second is surjective, and the image of
+the first is the kernel of the second. By the open mapping theorem such a sequence is automatically
+strict: the first map is a homeomorphism onto the closed kernel of the second, and the second is an
+open surjection. These conflations form a Quillen exact structure on {name}`TauCeti.BanachRep` 𝕜 G.
 This is the exact structure in which extensions of Banach Galois representations, and later the
-extension groups of almost `C`-representations, are formed.
+extension groups of almost $`C`-representations, are formed.
 
 The inflations are the injective morphisms with closed range and the deflations are the surjective
 morphisms. Pullbacks of arbitrary pairs of morphisms exist: they are closed invariant subspaces of
-the product. The pushout of an inflation `i : A ⟶ A'` along `f : A ⟶ B` is the quotient of
-`B × A'` by the image of `a ↦ (f a, -i a)`, which is closed because `i` is antilipschitz.
+the product. The pushout of an inflation $`i : A \longrightarrow A'` along
+$`f : A \longrightarrow B` is the quotient of $`B \times A'` by the image of
+$`a \mapsto (f a, -i a)`, which is closed because $`i` is antilipschitz.
 
 ## Main definitions
 
-* `TauCeti.BanachRep.exactStructure`: the exact structure of algebraically exact sequences.
-* `TauCeti.BanachRep` has pullbacks, built inside the product.
+* {forward}`TauCeti.BanachRep.exactStructure`: the exact structure of algebraically exact sequences.
+* {name}`TauCeti.BanachRep` has pullbacks, built inside the product.
 
 ## Main results
 
-* `TauCeti.BanachRep.isLimitKernelForkOfExact`, `TauCeti.BanachRep.isColimitCokernelCoforkOfExact`:
-  an algebraically exact sequence is a kernel and a cokernel sequence.
-* `TauCeti.BanachRep.exactStructure_conflation_iff`: the conflations are the algebraically exact
-  sequences.
-* `TauCeti.BanachRep.exactStructure_isInflation_iff`: the inflations are the injective morphisms
-  with closed range.
-* `TauCeti.BanachRep.exactStructure_isDeflation_iff`: the deflations are the surjective morphisms.
-* `TauCeti.BanachRep.isClosedEmbedding_of_isInflation`,
-  `TauCeti.BanachRep.isOpenQuotientMap_of_isDeflation`: conflations are strict.
+* {forward}`TauCeti.BanachRep.isLimitKernelForkOfExact`,
+  {forward}`TauCeti.BanachRep.isColimitCokernelCoforkOfExact`: an algebraically exact sequence is a
+  kernel and a cokernel sequence.
+* {forward}`TauCeti.BanachRep.exactStructure_conflation_iff`: the conflations are the algebraically
+  exact sequences.
+* {forward}`TauCeti.BanachRep.exactStructure_isInflation_iff`: the inflations are the injective
+  morphisms with closed range.
+* {forward}`TauCeti.BanachRep.exactStructure_isDeflation_iff`: the deflations are the surjective
+  morphisms.
+* {forward}`TauCeti.BanachRep.isClosedEmbedding_of_isInflation`,
+  {forward}`TauCeti.BanachRep.isOpenQuotientMap_of_isDeflation`: conflations are strict.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), 285–385, §1.2.
-* P. Colmez and W. Nizioł, *On the cohomology of `p`-adic analytic spaces, II: The
-  `C_st`-conjecture* (2025), §2.1.
-* T. Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69, Definition 2.1.
+* P. Colmez and W. Nizioł, *On the cohomology of $`p`-adic analytic spaces, II: The
+  $`C_{st}`-conjecture* (2025), §2.1.
+* T. Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69, Definition 2.1.
 -/
 
 public section
@@ -77,8 +83,8 @@ theorem isClosed_range_of_exact (hfg : Function.Exact f.hom g.hom) :
   rw [← ContinuousLinearMap.coe_coe f.hom, ← LinearMap.coe_range, ← h]
   exact g.hom.isClosed_ker
 
-/-- **An injective morphism whose range is the kernel of `g` is a kernel of `g`.** The lift of a
-morphism killed by `g` is continuous by the open mapping theorem. -/
+/-- *An injective morphism whose range is the kernel of {lean}`g` is a kernel of {lean}`g`.* The
+lift of a morphism killed by {lean}`g` is continuous by the open mapping theorem. -/
 noncomputable def isLimitKernelForkOfExact (w : f ≫ g = 0) (hf : Function.Injective f.hom)
     (hfg : Function.Exact f.hom g.hom) : IsLimit (KernelFork.ofι f w) :=
   haveI := mono_of_injective f hf
@@ -91,9 +97,9 @@ noncomputable def isLimitKernelForkOfExact (w : f ≫ g = 0) (hf : Function.Inje
       congr(Subtype.val $(e.apply_symm_apply ⟨k.hom t, hmem t⟩))
     ⟨⟨l, fun g t => hf (by simp [hl])⟩, hom_ext (ContinuousLinearMap.ext hl)⟩
 
-/-- **A surjective morphism whose kernel is the range of `f` is a cokernel of `f`.** The descent
-of a morphism killing `f` is continuous because, by the open mapping theorem, `g` is a quotient
-map. -/
+/-- *A surjective morphism whose kernel is the range of {lean}`f` is a cokernel of {lean}`f`.* The
+descent of a morphism killing {lean}`f` is continuous because, by the open mapping theorem,
+{lean}`g` is a quotient map. -/
 noncomputable def isColimitCokernelCoforkOfExact (w : f ≫ g = 0)
     (hg : Function.Surjective g.hom) (hfg : Function.Exact f.hom g.hom) :
     IsColimit (CokernelCofork.ofπ g w) :=
@@ -184,7 +190,7 @@ section Pullback
 
 variable (f : X ⟶ Z) (g : Y ⟶ Z)
 
-/-- The invariant closed subspace `{(x, y) | f x = g y}` of `X × Y`. -/
+/-- The invariant closed subspace $`\{(x, y) \mid f(x) = g(y)\}` of $`X \times Y`. -/
 private noncomputable def pullbackSubmodule : Submodule 𝕜 (X × Y) :=
   LinearMap.ker ((f.hom.comp (ContinuousLinearMap.fst 𝕜 X Y) -
     g.hom.comp (ContinuousLinearMap.snd 𝕜 X Y) : X × Y →L[𝕜] Z) : X × Y →ₗ[𝕜] Z)
@@ -202,11 +208,13 @@ private theorem pullbackSubmodule_invariant :
 private theorem isClosed_pullbackSubmodule : IsClosed (pullbackSubmodule f g : Set (prod X Y)) :=
   ContinuousLinearMap.isClosed_ker _
 
-/-- The pullback object: the closed invariant subspace `{(x, y) | f x = g y}` of `X × Y`. -/
+/-- The pullback object: the closed invariant subspace $`\{(x, y) \mid f(x) = g(y)\}` of
+$`X \times Y`. -/
 private noncomputable abbrev pullbackObj : BanachRep.{w} 𝕜 G :=
   subrepresentation (prod X Y) _ (pullbackSubmodule_invariant f g) (isClosed_pullbackSubmodule f g)
 
-/-- The pullback square of `f` and `g`, with the two projections out of `pullbackObj f g`. -/
+/-- The pullback square of {lean}`f` and {lean}`g`, with the two projections out of
+{lean}`pullbackObj f g`. -/
 private noncomputable def pullbackCone : PullbackCone f g :=
   PullbackCone.mk (W := pullbackObj f g) (subrepresentationι _ _ _ _ ≫ prodFst X Y)
     (subrepresentationι _ _ _ _ ≫ prodSnd X Y)
@@ -227,7 +235,7 @@ private theorem pullbackCone_snd_hom_apply (x : pullbackObj f g) :
   change (subrepresentationι _ _ _ _ ≫ prodSnd X Y).hom x = _
   rw [hom_comp, ContinuousLinearMap.comp_apply, subrepresentationι_hom_apply, prodSnd_hom_apply]
 
-/-- The pullback cone of `f` and `g` is a limit. -/
+/-- The pullback cone of {lean}`f` and {lean}`g` is a limit. -/
 private noncomputable def pullbackConeIsLimit : IsLimit (pullbackCone f g) :=
   PullbackCone.IsLimit.mk (pullbackCone f g).condition
     (fun s => subrepresentationLift (prod X Y) _ (pullbackSubmodule_invariant f g)
@@ -244,12 +252,12 @@ private noncomputable def pullbackConeIsLimit : IsLimit (pullbackCone f g) :=
         refine Eq.trans ?_ (congrArg Prod.snd (subrepresentationLift_hom_apply _ _ _ _ _ _ t)).symm
         exact (congrArg Prod.snd (ContinuousLinearMap.prod_apply _ _ t)).symm))))
 
-/-- **Banach representations have pullbacks**: the pullback of `f` and `g` is the closed invariant
-subspace `{(x, y) | f x = g y}` of `X × Y`. -/
+/-- *Banach representations have pullbacks*: the pullback of $`f` and $`g` is the closed invariant
+subspace $`\{(x, y) \mid f(x) = g(y)\}` of $`X \times Y`. -/
 instance : HasPullbacks (BanachRep.{w} 𝕜 G) :=
   @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _ f g} => HasLimit.mk ⟨_, pullbackConeIsLimit f g⟩
 
-/-- **Surjections are stable under base change**: in a pullback square, the map opposite a
+/-- *Surjections are stable under base change*: in a pullback square, the map opposite a
 surjection is surjective. -/
 private theorem surjective_of_isPullback {P : BanachRep.{w} 𝕜 G} {fst : P ⟶ X} {snd : P ⟶ Y}
     (h : IsPullback fst snd f g) (hg : Function.Surjective g.hom) :
@@ -275,7 +283,7 @@ section Pushout
 variable {A A' B : BanachRep.{w} 𝕜 G} (i : A ⟶ A') (f : A ⟶ B)
   (hi : Function.Injective i.hom) (hc : IsClosed (Set.range i.hom))
 
-/-- The invariant subspace `{(f a, -i a)}` of `B × A'`. -/
+/-- The invariant subspace $`\{(f(a), -i(a))\}` of $`B \times A'`. -/
 private noncomputable def pushoutSubmodule : Submodule 𝕜 (B × A') :=
   LinearMap.range ((f.hom.prod (-i.hom) : A →L[𝕜] B × A') : A →ₗ[𝕜] B × A')
 
@@ -290,8 +298,8 @@ private theorem pushoutSubmodule_invariant :
   exact (mem_pushoutSubmodule i f _).mpr ⟨A.ρ t a, by simp [← ha₁, ← ha₂]⟩
 
 include hi hc in
-/-- The subspace `{(f a, -i a)}` is closed: the map `a ↦ (f a, -i a)` is antilipschitz because `i`
-is, by the open mapping theorem. -/
+/-- The subspace $`\{(f(a), -i(a))\}` is closed: the map $`a \mapsto (f a, -i a)` is antilipschitz
+because {lean}`i` is, by the open mapping theorem. -/
 private theorem isClosed_pushoutSubmodule :
     IsClosed (pushoutSubmodule i f : Set (prod B A')) := by
   obtain ⟨K, hK⟩ := i.hom.antilipschitz_of_injective_of_isClosed_range hi hc
@@ -301,16 +309,17 @@ private theorem isClosed_pushoutSubmodule :
     _ = K * ‖(f.hom.prod (-i.hom) a).2‖ := by simp
     _ ≤ K * ‖f.hom.prod (-i.hom) a‖ := by gcongr; exact norm_snd_le _
 
-/-- The pushout object `(B × A') / {(f a, -i a)}`. -/
+/-- The pushout object $`(B \times A') / \{(f(a), -i(a))\}`. -/
 private noncomputable abbrev pushoutObj : BanachRep.{w} 𝕜 G :=
   quotient (prod B A') _ (pushoutSubmodule_invariant i f) (isClosed_pushoutSubmodule i f hi hc)
 
-/-- The projection `B × A' ⟶ pushoutObj`. -/
+/-- The projection {lean}`(prod B A' ⟶ pushoutObj i f hi hc)`. -/
 private noncomputable abbrev pushoutπ : prod B A' ⟶ pushoutObj i f hi hc :=
   quotientπ _ _ _ _
 
-/-- The pushout square of `f` along the inflation `i`: the maps `B ⟶ pushoutObj` and
-`A' ⟶ pushoutObj` induced by the two inclusions into `B × A'`. -/
+/-- The pushout square of {lean}`f` along the inflation {lean}`i`: the maps
+{lean}`(B ⟶ pushoutObj i f hi hc)` and {lean}`(A' ⟶ pushoutObj i f hi hc)` induced by the two
+inclusions into $`B \times A'`. -/
 private noncomputable def pushoutCocone : PushoutCocone f i :=
   PushoutCocone.mk (W := pushoutObj i f hi hc) (prodInl B A' ≫ pushoutπ i f hi hc)
     (prodInr B A' ≫ pushoutπ i f hi hc)
@@ -320,8 +329,8 @@ private noncomputable def pushoutCocone : PushoutCocone f i :=
       exact (quotientπ_hom_apply_eq_iff _ _ _ _ _ _).mpr
         ((mem_pushoutSubmodule i f _).mpr ⟨a, by simp, by simp⟩)))
 
-/-- A pair of maps out of `B` and `A'` agreeing on `A` gives a map out of `B × A'` killing
-`{(f a, -i a)}`. -/
+/-- A pair of maps out of {lean}`B` and {lean}`A'` agreeing on {lean}`A` gives a map out of
+$`B \times A'` killing $`\{(f(a), -i(a))\}`. -/
 private theorem pushout_desc_aux (s : PushoutCocone f i) :
     ∀ x ∈ pushoutSubmodule i f, (prodFst B A' ≫ s.inl + prodSnd B A' ≫ s.inr).hom x = 0 := by
   intro x hx
@@ -332,7 +341,7 @@ private theorem pushout_desc_aux (s : PushoutCocone f i) :
     ContinuousLinearMap.comp_apply, prodFst_hom_apply, prodSnd_hom_apply, ← ha₁, ← ha₂, map_neg, h,
     add_neg_cancel]
 
-/-- The pushout cocone of `f` along the inflation `i` is a colimit. -/
+/-- The pushout cocone of {lean}`f` along the inflation {lean}`i` is a colimit. -/
 private noncomputable def pushoutCoconeIsColimit : IsColimit (pushoutCocone i f hi hc) :=
   PushoutCocone.IsColimit.mk (pushoutCocone i f hi hc).condition
     (fun s => quotientDesc _ _ _ _ (prodFst B A' ≫ s.inl + prodSnd B A' ≫ s.inr)
@@ -356,8 +365,8 @@ private noncomputable def pushoutCoconeIsColimit : IsColimit (pushoutCocone i f 
             simp only [Preadditive.add_comp, Category.assoc, h₁', h₂']
         _ = _ := (quotientπ_comp_quotientDesc _ _ _ _ _ _).symm)
 
-/-- In the pushout, the map out of `B` is injective with closed range: its range is the kernel of
-the induced map to the cokernel `A' / i(A)`. -/
+/-- In the pushout, the map out of {lean}`B` is injective with closed range: its range is the kernel
+of the induced map to the cokernel $`A' / i(A)`. -/
 private theorem pushoutCocone_inl_injective_isClosed_range :
     Function.Injective (pushoutCocone i f hi hc).inl.hom ∧
       IsClosed (Set.range (pushoutCocone i f hi hc).inl.hom) := by
@@ -407,8 +416,8 @@ end Pushout
 
 /-! ### The exact structure -/
 
-/-- **The strict exact structure on Banach representations**: the conflations are the
-algebraically exact sequences `0 → X₁ → X₂ → X₃ → 0`. -/
+/-- *The strict exact structure on Banach representations*: the conflations are the
+algebraically exact sequences $`0 \to X_1 \to X_2 \to X_3 \to 0`. -/
 noncomputable def exactStructure : ExactStructure (BanachRep.{w} 𝕜 G) where
   toConflationClass := conflationClass
   isInflation_id X := (conflationClass_isInflation_iff _).mpr
@@ -441,30 +450,30 @@ noncomputable def exactStructure : ExactStructure (BanachRep.{w} 𝕜 G) where
     (conflationClass_isDeflation_iff _).mpr
       (surjective_of_isPullback f g sq.flip ((conflationClass_isDeflation_iff g).mp hg))⟩
 
-/-- **The conflations are the algebraically exact sequences.** -/
+/-- *The conflations are the algebraically exact sequences.* -/
 theorem exactStructure_conflation_iff (S : ShortComplex (BanachRep.{w} 𝕜 G)) :
     exactStructure.Conflation S ↔ Function.Injective S.f.hom ∧ Function.Surjective S.g.hom ∧
       Function.Exact S.f.hom S.g.hom :=
   Iff.rfl
 
-/-- **The inflations are the injective morphisms with closed range.** -/
+/-- *The inflations are the injective morphisms with closed range.* -/
 theorem exactStructure_isInflation_iff (i : X ⟶ Y) :
     exactStructure.IsInflation i ↔ Function.Injective i.hom ∧ IsClosed (Set.range i.hom) :=
   conflationClass_isInflation_iff i
 
-/-- **The deflations are the surjective morphisms.** -/
+/-- *The deflations are the surjective morphisms.* -/
 theorem exactStructure_isDeflation_iff (p : X ⟶ Y) :
     exactStructure.IsDeflation p ↔ Function.Surjective p.hom :=
   conflationClass_isDeflation_iff p
 
-/-- **Inflations are strict**: an inflation is a homeomorphism onto its closed range. -/
+/-- *Inflations are strict*: an inflation is a homeomorphism onto its closed range. -/
 theorem isClosedEmbedding_of_isInflation {i : X ⟶ Y} (hi : exactStructure.IsInflation i) :
     IsClosedEmbedding i.hom := by
   obtain ⟨hi, hc⟩ := (exactStructure_isInflation_iff i).mp hi
   obtain ⟨K, hK⟩ := i.hom.antilipschitz_of_injective_of_isClosed_range hi hc
   exact hK.isClosedEmbedding i.hom.uniformContinuous
 
-/-- **Deflations are strict**: by the open mapping theorem, a deflation is an open quotient map. -/
+/-- *Deflations are strict*: by the open mapping theorem, a deflation is an open quotient map. -/
 theorem isOpenQuotientMap_of_isDeflation {p : X ⟶ Y} (hp : exactStructure.IsDeflation p) :
     IsOpenQuotientMap p.hom :=
   have hp := (exactStructure_isDeflation_iff p).mp hp

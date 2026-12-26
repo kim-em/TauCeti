@@ -7,32 +7,39 @@ module
 
 public import TauCeti.LinearAlgebra.Dual.Lattice
 public import TauCeti.RepresentationTheory.Continuous.IntegralModel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual integral models
 
-Let `O` be a principal ideal domain with fraction field `E`, such as a discrete valuation ring,
-and let `Λ` be an integral model over `O` of a continuous representation `ρ` of a group `Γ` on a
-finite-dimensional `E`-vector space `V`. The *dual lattice*
-`Λ^∨ = {λ ∈ V^∨ : λ(Λ) ⊆ O}` (`Submodule.dualLattice`) is an integral model of the contragredient
-representation `TauCeti.ContinuousRep.dual` on `V^∨ = Module.Dual E V`. Duality reverses
-inclusion, sends the homothetic model `c • Λ` to `c⁻¹ • Λ^∨` for `c ∈ Eˣ`, and is an involution
-up to the biduality isomorphism: evaluation `V → V^∨∨` carries `Λ` onto `Λ^∨∨`.
+Let $`O` be a principal ideal domain with fraction field $`E`, such as a discrete valuation ring,
+and let $`\Lambda` be an integral model over $`O` of a continuous representation $`\rho` of a group
+$`\Gamma` on a finite-dimensional $`E`-vector space $`V`. The _dual lattice_
+$`\Lambda^\vee = \{\lambda \in V^\vee : \lambda(\Lambda) \subseteq O\}`
+({name}`Submodule.dualLattice`) is an integral model of the contragredient representation
+{name}`TauCeti.ContinuousRep.dual` on $`V^\vee` = {name}`Module.Dual` of $`E` and $`V`. Duality
+reverses inclusion, sends the homothetic model $`c \cdot \Lambda` to $`c^{-1} \cdot \Lambda^\vee`
+for $`c \in E^x`, and is an involution up to the biduality isomorphism: evaluation
+$`V \to V^{\vee\vee}` carries $`\Lambda` onto $`\Lambda^{\vee\vee}`.
 
 ## Main definitions
 
-* `TauCeti.GaloisLattice.IntegralModel.dual`: the dual integral model of the contragredient
+* {forward}`TauCeti.GaloisLattice.IntegralModel.dual`: the dual integral model of the contragredient
   representation.
 
 ## Main results
 
-* `TauCeti.GaloisLattice.IntegralModel.lattice_dual_dual`: evaluation carries `Λ` onto `Λ^∨∨`.
-* `TauCeti.GaloisLattice.IntegralModel.dual_le_dual_iff`: duality reverses inclusion.
-* `TauCeti.GaloisLattice.IntegralModel.dual_smul`: the dual of `c • Λ` is `c⁻¹ • Λ^∨`.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.lattice_dual_dual`: evaluation carries $`\Lambda`
+  onto $`\Lambda^{\vee\vee}`.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.dual_le_dual_iff`: duality reverses inclusion.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.dual_smul`: the dual of $`c \cdot \Lambda` is
+  $`c^{-1} \cdot \Lambda^\vee`.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1.
 -/
 
 public section
@@ -50,7 +57,8 @@ variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [TopologicalSpace (Module.Dual E V)] [IsModuleTopology E (Module.Dual E V)]
   {ρ : ContinuousRep Γ E V}
 
-/-- **The dual integral model** `Λ^∨ = {λ ∈ V^∨ : λ(Λ) ⊆ O}` of the contragredient
+/-- *The dual integral model*
+$`\Lambda^\vee = \{\lambda \in V^\vee : \lambda(\Lambda) \subseteq O\}` of the contragredient
 representation. -/
 def dual (Λ : IntegralModel O ρ) : IntegralModel O ρ.dual where
   lattice := Λ.lattice.dualLattice E
@@ -68,7 +76,7 @@ theorem lattice_dual (Λ : IntegralModel O ρ) : Λ.dual.lattice = Λ.lattice.du
 theorem dual_antitone : Antitone (dual : IntegralModel O ρ → IntegralModel O ρ.dual) :=
   fun _ _ h ↦ Submodule.dualLattice_antitone E h
 
-/-- The dual of a homothetic model `c • Λ` is `c⁻¹ • Λ^∨`. -/
+/-- The dual of a homothetic model $`c \cdot \Lambda` is $`c^{-1} \cdot \Lambda^\vee`. -/
 @[simp]
 theorem dual_smul (c : Eˣ) (Λ : IntegralModel O ρ) : (c • Λ).dual = c⁻¹ • Λ.dual :=
   IntegralModel.ext (Submodule.dualLattice_smul c Λ.lattice)
@@ -92,8 +100,8 @@ theorem dual_injective : Function.Injective (dual : IntegralModel O ρ → Integ
 variable [TopologicalSpace (Module.Dual E (Module.Dual E V))]
   [IsModuleTopology E (Module.Dual E (Module.Dual E V))]
 
-/-- **Biduality for integral models.** The biduality isomorphism `V ≅ V^∨∨`, evaluation, carries
-`Λ` onto the double dual model `Λ^∨∨`. -/
+/-- *Biduality for integral models.* The biduality isomorphism $`V \cong V^{\vee\vee}`, evaluation,
+carries {lean}`Λ` onto the double dual model $`\Lambda^{\vee\vee}`. -/
 theorem lattice_dual_dual (Λ : IntegralModel O ρ) :
     Λ.dual.dual.lattice = Λ.lattice.map ((Module.Dual.eval E V).restrictScalars O) :=
   have := Submodule.IsLattice.free E Λ.lattice

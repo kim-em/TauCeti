@@ -7,23 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.Compact.IsotypicBlock.Basic
 
+set_option doc.verso true
+
 /-!
 # Equivariance of Peter-Weyl block averaging
 
-Character averaging on `L²(G)` commutes with both left and right translation, hence with the
-biregular action of `G × G`. This makes the orthogonal Peter-Weyl block projections equivariant:
-both their images and their kernels are subrepresentations. The argument applies to arbitrary
-compact groups, whose regular actions need only be strongly continuous.
+Character averaging on $`L^2(G)` commutes with both left and right translation, hence with the
+biregular action of $`G \times G`. This makes the orthogonal Peter-Weyl block projections
+equivariant: both their images and their kernels are subrepresentations. The argument applies to
+arbitrary compact groups, whose regular actions need only be strongly continuous.
 
-The averaging operator is convolution against the central kernel `dim V_π · conj χ_π`.
-Equivariance holds over every `RCLike` coefficient field, independently of whether averaging
-is a projection. Over an algebraically closed field, the existing
-`peterWeylBlockAveraging_eq_starProjection` identifies it with the block projection.
+The averaging operator is convolution against the central kernel
+$`\dim V_{\pi} \cdot \operatorname{conj}(\chi_{\pi})`. Equivariance holds over every {name}`RCLike`
+coefficient field, independently of whether averaging is a projection. Over an algebraically closed
+field, the existing
+{name (full := TauCeti.peterWeylBlockAveraging_eq_starProjection)}`peterWeylBlockAveraging_eq_starProjection`
+identifies it with the block projection.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, second edition, §5.2.
-* D. Bump, *Lie Groups*, second edition, Chapter 2.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, second edition, §5.2.
+* D. Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -58,7 +62,7 @@ theorem peterWeylBlockAveraging_comp_rightRegular (model : IrrepModel 𝕜 G) (g
   exact convolutionOperator_compMeasurePreserving_mul_right _ f g
 
 /-- The Peter-Weyl character averaging operator is equivariant for the biregular action of
-`G × G`. In particular, over an algebraically closed field the orthogonal block projection
+$`G \times G`. In particular, over an algebraically closed field the orthogonal block projection
 is a morphism of biregular representations. -/
 theorem peterWeylBlockAveraging_comp_biRegularLp (model : IrrepModel 𝕜 G) (p : G × G) :
     (peterWeylBlockAveraging model).comp (biRegularLp 𝕜 G p) =

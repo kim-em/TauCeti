@@ -12,35 +12,42 @@ public import TauCeti.RepresentationTheory.Simple.Basic
 public import TauCeti.RepresentationTheory.Symmetric.Factorization
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.GeneralLinear
 public import TauCeti.RingTheory.Semisimple.NilpotentIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl module is an irreducible representation of `GL n k`
+# The Weyl module is an irreducible representation of $`\operatorname{GL}(n, k)`
 
-Over a field `k` of characteristic zero, the Weyl module `𝕊^μ(kⁿ) = c_t · (kⁿ)^{⊗d}` of a
-`μ`-tableau `t`, the image of its Young symmetrizer `c_t` acting on the tensor power, is an
-**irreducible** representation of `GL n k` whenever it is nonzero, that is, whenever `μ` has at most
-`n` rows (`TauCeti.YoungTableau.isIrreducible_weylRep`). Together with the vanishing criterion
-`TauCeti.YoungTableau.weylModule_eq_bot_iff`, irreducibility holds exactly when `μ.colLen 0 ≤ n`
-(`TauCeti.YoungTableau.isIrreducible_weylRep_iff`), and the same holds for the shape-indexed Weyl
-module and its bundled forms `TauCeti.weylFDRepOfShape` and `TauCeti.schurFunctor`.
+Over a field $`k` of characteristic zero, the Weyl module
+$`\mathbb{S}^{\mu}(k^n) = c_t \cdot (k^n)^{\otimes d}` of a $`\mu`-tableau $`t`, the image of its
+Young symmetrizer $`c_t` acting on the tensor power, is an *irreducible* representation of
+$`\operatorname{GL}(n, k)` whenever it is nonzero, that is, whenever $`\mu` has at most $`n` rows
+({forward}`TauCeti.YoungTableau.isIrreducible_weylRep`). Together with the vanishing criterion
+{name}`TauCeti.YoungTableau.weylModule_eq_bot_iff`, irreducibility holds exactly when
+{forward_lean (ns := TauCeti.YoungTableau)}`(μ : YoungDiagram).colLen 0 ≤ n`
+({forward}`TauCeti.YoungTableau.isIrreducible_weylRep_iff`), and the same holds for the
+shape-indexed Weyl module and its bundled forms {name}`TauCeti.weylFDRepOfShape` and
+{name}`TauCeti.schurFunctor`.
 
 ## Main results
 
-* `TauCeti.YoungTableau.isAtom_weylModule`: the Weyl module of a tableau with at most `n` rows is a
-  minimal nonzero subrepresentation of `(kⁿ)^{⊗d}`.
-* `TauCeti.YoungTableau.isIrreducible_weylRep`: it is an irreducible representation of `GL n k`,
-  and `TauCeti.YoungTableau.isIrreducible_weylRep_iff` characterizes irreducibility by the number
-  of rows.
-* `TauCeti.isIrreducible_weylRepOfShape_iff`, `TauCeti.simple_weylFDRepOfShape_iff` and
-  `TauCeti.simple_schurFunctor_iff`: the same criterion for the Weyl module of a shape, as a
-  representation and as an object of `FDRep`.
+* {forward}`TauCeti.YoungTableau.isAtom_weylModule`: the Weyl module of a tableau with at most $`n`
+  rows is a minimal nonzero subrepresentation of $`(k^n)^{\otimes d}`.
+* {forward}`TauCeti.YoungTableau.isIrreducible_weylRep`: it is an irreducible representation of
+  $`\operatorname{GL}(n, k)`, and {forward}`TauCeti.YoungTableau.isIrreducible_weylRep_iff`
+  characterizes irreducibility by the number of rows.
+* {forward}`TauCeti.isIrreducible_weylRepOfShape_iff`,
+  {forward}`TauCeti.simple_weylFDRepOfShape_iff` and {forward}`TauCeti.simple_schurFunctor_iff`: the
+  same criterion for the Weyl module of a shape, as a representation and as an object of
+  {name}`FDRep`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 6, Theorem 6.3,
-  proved there in §6.2 through the commutant of `k[S_d]`; the same commutant drives the argument
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 6, Theorem 6.3,
+  proved there in §6.2 through the commutant of $`k[S_d]`; the same commutant drives the argument
   here, with an annihilator computation in place of their Lemma 6.22.
-* C. Procesi, *Lie Groups: An Approach through Invariants and Representations* (2007), Chapter 9.
+* C. Procesi, _Lie Groups: An Approach through Invariants and Representations_ (2007), Chapter 9.
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace YoungTableau
 
 variable {k : Type u} [Field k] [CharZero k] {n : ℕ} {μ : YoungDiagram}
 
-/-- An element of `k[S_d]` killing a nonzero vector `c_t u` of the Weyl module already
-annihilates `c_t` from the right. -/
+/-- An element of $`k[S_d]` killing a nonzero vector $`c_t u` of the Weyl module already
+annihilates $`c_t` from the right. -/
 private theorem mul_youngSymmetrizerOver_eq_zero (t : YoungTableau μ)
     {u : ⨂[k]^μ.card (Fin n → k)}
     (hu : permTensorActionAlgHom k n μ.card (youngSymmetrizerOver k t) u ≠ 0)
@@ -90,7 +97,8 @@ private theorem mul_youngSymmetrizerOver_eq_zero (t : YoungTableau μ)
     (R := MonoidAlgebra k (Equiv.Perm (Fin μ.card))) (r * youngSymmetrizerOver k t)
   rwa [hbot, Submodule.mem_bot] at hmem
 
-/-- Every nonzero vector of the Weyl module generates it under the action of `k[GLₙ]`. -/
+/-- Every nonzero vector of the Weyl module generates it under the action of
+$`k[\operatorname{GL}_n]`. -/
 private theorem exists_asAlgebraHom_apply_eq (t : YoungTableau μ)
     {w x : ⨂[k]^μ.card (Fin n → k)} (hw : w ∈ (weylModule k n t).toSubmodule) (hw0 : w ≠ 0)
     (hx : x ∈ (weylModule k n t).toSubmodule) :
@@ -113,9 +121,9 @@ private theorem exists_asAlgebraHom_apply_eq (t : YoungTableau μ)
   obtain ⟨a, rfl⟩ := hf
   exact ⟨a, hfx⟩
 
-/-- **The Weyl module is a minimal subrepresentation.** In characteristic zero, the Weyl module of a
-`μ`-tableau with at most `n` rows is an atom of the lattice of subrepresentations of `(kⁿ)^{⊗|μ|}`:
-it is nonzero and has no nonzero proper subrepresentation. -/
+/-- *The Weyl module is a minimal subrepresentation.* In characteristic zero, the Weyl module of a
+{lean}`μ`-tableau with at most {lean}`n` rows is an atom of the lattice of subrepresentations of
+$`(k^n)^{\otimes|\mu|}`: it is nonzero and has no nonzero proper subrepresentation. -/
 theorem isAtom_weylModule (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
     IsAtom (weylModule k n t) := by
   refine ⟨weylModule_ne_bot t hn, fun τ hτ => ?_⟩
@@ -128,16 +136,16 @@ theorem isAtom_weylModule (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
   rw [← Subrepresentation.coe_toRepresentation_asAlgebraHom_apply τ a ⟨w, hwτ⟩]
   exact Submodule.coe_mem _
 
-/-- **The Weyl module is irreducible.** In characteristic zero, the Weyl module
-`𝕊^μ(kⁿ) = c_t · (kⁿ)^{⊗|μ|}` of a `μ`-tableau `t` with at most `n` rows is an irreducible
-representation of `GL n k`. -/
+/-- *The Weyl module is irreducible.* In characteristic zero, the Weyl module
+$`\mathbb{S}^{\mu}(k^n) = c_t \cdot (k^n)^{\otimes|\mu|}` of a {lean}`μ`-tableau {lean}`t` with at
+most {lean}`n` rows is an irreducible representation of $`\operatorname{GL}(n, k)`. -/
 theorem isIrreducible_weylRep (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
     Representation.IsIrreducible (V := (weylModule k n t).toSubmodule) (weylRep k n t) :=
   Representation.isIrreducible_toRepresentation_of_isAtom (isAtom_weylModule t hn)
 
-/-- **The irreducibility criterion for the Weyl module.** In characteristic zero, the Weyl module
-of a `μ`-tableau is an irreducible representation of `GL n k` exactly when `μ` has at most `n`
-rows; otherwise it is zero. -/
+/-- *The irreducibility criterion for the Weyl module.* In characteristic zero, the Weyl module of a
+{lean}`μ`-tableau is an irreducible representation of $`\operatorname{GL}(n, k)` exactly when
+{lean}`μ` has at most {lean}`n` rows; otherwise it is zero. -/
 @[simp]
 theorem isIrreducible_weylRep_iff (t : YoungTableau μ) :
     Representation.IsIrreducible (V := (weylModule k n t).toSubmodule) (weylRep k n t) ↔
@@ -152,9 +160,9 @@ section Shape
 
 variable {k : Type u} [Field k] [CharZero k] {n : ℕ}
 
-/-- **The irreducibility criterion for the Weyl module of a shape.** In characteristic zero, the
-Weyl module of `μ` is an irreducible representation of `GL n k` exactly when `μ` has at most `n`
-rows. -/
+/-- *The irreducibility criterion for the Weyl module of a shape.* In characteristic zero, the Weyl
+module of {lean}`μ` is an irreducible representation of $`\operatorname{GL}(n, k)` exactly when
+{lean}`μ` has at most {lean}`n` rows. -/
 @[simp]
 theorem isIrreducible_weylRepOfShape_iff (μ : YoungDiagram) :
     Representation.IsIrreducible (V := (weylModuleOfShape k n μ).toSubmodule)
@@ -166,15 +174,16 @@ theorem isIrreducible_weylRepOfShape_iff (μ : YoungDiagram) :
     rw [weylModuleOfShape_def]
     exact YoungTableau.isAtom_weylModule _ hn
 
-/-- The bundled Weyl module of a shape `μ` is a simple object of `FDRep k (GL (Fin n) k)` exactly
-when `μ` has at most `n` rows. -/
+/-- The bundled Weyl module of a shape {lean}`μ` is a simple object of
+{lean}`FDRep k (GL (Fin n) k)` exactly when {lean}`μ` has at most {lean}`n` rows. -/
 @[simp]
 theorem simple_weylFDRepOfShape_iff (μ : YoungDiagram) :
     CategoryTheory.Simple (weylFDRepOfShape k n μ) ↔ μ.colLen 0 ≤ n := by
   rw [FDRep.simple_iff_isIrreducible]
   exact isIrreducible_weylRepOfShape_iff μ
 
-/-- **The Schur functor `𝕊^μ(ℂⁿ)` is irreducible** exactly when `μ` has at most `n` rows. -/
+/-- *The Schur functor $`\mathbb{S}^{\mu}(\mathbb{C}^n)` is irreducible* exactly when {lean}`μ` has
+at most {lean}`n` rows. -/
 theorem simple_schurFunctor_iff (n : ℕ) (μ : YoungDiagram) :
     CategoryTheory.Simple (schurFunctor n μ) ↔ μ.colLen 0 ≤ n :=
   simple_weylFDRepOfShape_iff μ

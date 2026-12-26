@@ -16,80 +16,112 @@ import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 import TauCeti.LinearAlgebra.Matrix.Compound
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Tensor.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of dual Weyl modules by complementary minors
 
-Given two Young diagrams `μ` and `μ'` with the same number of columns `D = μ.rowLen 0 = μ'.rowLen 0`
-whose column heights are complementary in `N` (that is,
-`μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N` for every column `j : Fin (μ.rowLen 0)`),
-replacing each column of a column-strict filling of `μ` in `N` letters by its complement in `Fin N`
-defines a bijection `TauCeti.DualWeylModule.complFilling` between `ColumnStrictFilling N μ` and
-`ColumnStrictFilling N μ'`.
+Given two Young diagrams $`\mu` and $`\mu'` with the same number of columns
+$`D = \operatorname{rowLen}(\mu, 0) = \operatorname{rowLen}(\mu', 0)` whose column heights are
+complementary in $`N` (that is,
+$`\operatorname{colLen}(\mu', \operatorname{rev}(j)) + \operatorname{colLen}(\mu, j) = N` (with
+$`\operatorname{rev}(j)` cast along the symmetric of hrow) for every column
+$`j \in \operatorname{Fin}(\operatorname{rowLen}(\mu, 0))`), replacing each column of a
+column-strict filling of $`\mu` in $`N` letters by its complement in {forward_lean}`Fin N` defines a
+bijection {forward}`TauCeti.DualWeylModule.complFilling` between
+{forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling N μ` and
+{forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling N μ'`.
 
-The transpose of the signed tensor complement for this bijection, normalized by a constant
-sign, gives the orthogonal integer matrix `TauCeti.DualWeylModule.dualTensorMatrix` on basis
-tensors. By Jacobi's complementary-minor identity, `dualTensorMatrix` intertwines the tensor action
-`tensorCompound μ' g` with `g.det ^ (μ.rowLen 0) • tensorCompound μ g⁻¹ᵀ` for every invertible
-`N × N` matrix `g` over every commutative ring `R`, and intertwines the evaluation vectors of `y`
-and `y⁻¹ᵀ * Fin.revPerm.toPEquiv.toMatrix`.
+The transpose of the signed tensor complement for this bijection, normalized by a constant sign,
+gives the orthogonal integer matrix {forward}`TauCeti.DualWeylModule.dualTensorMatrix` on basis
+tensors. By Jacobi's complementary-minor identity,
+{forward (full := TauCeti.DualWeylModule.dualTensorMatrix)}`dualTensorMatrix` intertwines the tensor
+action $`\operatorname{tensorCompound}(\mu', g)` with
+$`\det(g)^{\operatorname{rowLen}(\mu, 0)} \cdot \operatorname{tensorCompound}(\mu, g^{-1T})` for
+every invertible $`N \times N` matrix $`g` over every commutative ring $`R`, and intertwines the
+evaluation vectors of $`y` and $`y^{-1T} \cdot P_{\mathrm{rev}}`, where $`P_{\mathrm{rev}}` is the
+permutation matrix of {name}`Fin.revPerm`.
 
-Restricting along `tensorEmbedding` produces an integer matrix
-`TauCeti.DualWeylModule.dualIsometryMatrix` from `BoundedSSYT N μ'` to `BoundedSSYT N μ` that is
-unimodular (admitting a two-sided integer inverse), isometric for `gramMatrix`, sends evaluation
-vectors of invertible matrices `y` to `y.det ^ (μ.rowLen 0)` times those of
-`y⁻¹ᵀ * Fin.revPerm.toPEquiv.toMatrix`, and intertwines `schurMatrix μ g⁻¹ᵀ` with
-`schurRep μ' (-(μ.rowLen 0 : ℤ)) g` over every commutative ring `R`. Taking `Matrix.kroneckerPi`
-over a finite family of places gives the multi-place dual isometry.
+Restricting along {forward_lean (ns := TauCeti.DualWeylModule)}`tensorEmbedding` produces an integer
+matrix {forward}`TauCeti.DualWeylModule.dualIsometryMatrix` from
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT N μ'` to
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT N μ` that is unimodular (admitting a
+two-sided integer inverse), isometric for {forward_lean (ns := TauCeti.DualWeylModule)}`gramMatrix`,
+sends evaluation vectors of invertible matrices $`y` to $`\det(y)^{\operatorname{rowLen}(\mu, 0)}`
+times those of $`y^{-1T} \cdot P_{\mathrm{rev}}`, and intertwines
+$`\operatorname{schurMatrix}(\mu, g^{-1T})` with
+$`\operatorname{schurRep}(\mu', -\operatorname{rowLen}(\mu, 0), g)` over every commutative ring
+$`R`. Taking {name}`Matrix.kroneckerPi` over a finite family of places gives the multi-place dual
+isometry.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.complFilling`: the bijection between `ColumnStrictFilling N μ` and
-  `ColumnStrictFilling N μ'` taking complementary row sets in reversed column order.
-* `TauCeti.DualWeylModule.dualTensorMatrix`: the signed orthogonal integer matrix on basis tensors
-  associated to `complFilling`.
-* `TauCeti.DualWeylModule.dualIsometryMatrix`: the restriction of `dualTensorMatrix` to the dual
-  Weyl lattice in the standard bideterminant basis.
+* {forward}`TauCeti.DualWeylModule.complFilling`: the bijection between
+  {forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling N μ` and
+  {forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling N μ'` taking complementary row
+  sets in reversed column order.
+* {forward}`TauCeti.DualWeylModule.dualTensorMatrix`: the signed orthogonal integer matrix on basis
+  tensors associated to {forward (full := TauCeti.DualWeylModule.complFilling)}`complFilling`.
+* {forward}`TauCeti.DualWeylModule.dualIsometryMatrix`: the restriction of
+  {forward (full := TauCeti.DualWeylModule.dualTensorMatrix)}`dualTensorMatrix` to the dual Weyl
+  lattice in the standard bideterminant basis.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.colLen_zero_le_of_compl`, `TauCeti.DualWeylModule.compl_colLen_symm`,
-  `TauCeti.DualWeylModule.complFilling_apply`, `TauCeti.DualWeylModule.complFilling_apply_rev`,
-  and `TauCeti.DualWeylModule.complFilling_symm`: column-height bound, symmetry, and
-  characterizing equations of `complFilling`.
-* `TauCeti.DualWeylModule.transpose_mul_dualTensorMatrix` and
-  `TauCeti.DualWeylModule.dualTensorMatrix_mul_transpose`: `dualTensorMatrix` is orthogonal.
-* `TauCeti.DualWeylModule.dualTensorMatrix_mul_tensorCompound`: `dualTensorMatrix` intertwines
-  `tensorCompound μ' g` with `g.det ^ (μ.rowLen 0) • tensorCompound μ g⁻¹ᵀ`.
-* `TauCeti.DualWeylModule.dualTensorMatrix_mulVec_tensorEmbedding_evalVector`: tensor-level
-  evaluation compatibility for invertible `N × N` matrices.
-* `TauCeti.DualWeylModule.dualIsometryMatrix_def`,
-  `TauCeti.DualWeylModule.tensorEmbedding_mul_dualIsometryMatrix`, and
-  `TauCeti.DualWeylModule.tensorEmbedding_mul_dualIsometryMatrix_map`: defining equation and
-  intertwining `tensorEmbedding ℤ N μ * dualIsometryMatrix hrow hcol =
-    dualTensorMatrix hrow hcol * tensorEmbedding ℤ N μ'` (and its base change to every `R`).
-* `TauCeti.DualWeylModule.dualIsometryMatrix_transpose_mul_gramMatrix_mul`:
-  `dualIsometryMatrix` is an isometry for `gramMatrix`.
-* `TauCeti.DualWeylModule.dualIsometryMatrix_mulVec_evalVector`: action of `dualIsometryMatrix` on
-  evaluation vectors of invertible matrices.
-* `TauCeti.DualWeylModule.schurMatrix_mul_dualIsometryMatrix`: equivariance between
-  `schurMatrix μ g⁻¹ᵀ` and `schurRep μ' (-(μ.rowLen 0 : ℤ)) g` over every commutative ring `R`.
-* `TauCeti.DualWeylModule.exists_dualIsometryMatrix_mul_eq_one`: `dualIsometryMatrix` has a
-  two-sided integer inverse.
-* `TauCeti.DualWeylModule.exists_dualIsometry_pi`: multi-place dual isometry for a finite family
-  of complementary diagrams and row permutations.
+* {forward}`TauCeti.DualWeylModule.colLen_zero_le_of_compl`,
+  {forward}`TauCeti.DualWeylModule.compl_colLen_symm`,
+  {forward}`TauCeti.DualWeylModule.complFilling_apply`,
+  {forward}`TauCeti.DualWeylModule.complFilling_apply_rev`, and
+  {forward}`TauCeti.DualWeylModule.complFilling_symm`: column-height bound, symmetry, and
+  characterizing equations of {forward (full := TauCeti.DualWeylModule.complFilling)}`complFilling`.
+* {forward}`TauCeti.DualWeylModule.transpose_mul_dualTensorMatrix` and
+  {forward}`TauCeti.DualWeylModule.dualTensorMatrix_mul_transpose`:
+  {forward (full := TauCeti.DualWeylModule.dualTensorMatrix)}`dualTensorMatrix` is orthogonal.
+* {forward}`TauCeti.DualWeylModule.dualTensorMatrix_mul_tensorCompound`:
+  {forward (full := TauCeti.DualWeylModule.dualTensorMatrix)}`dualTensorMatrix` intertwines
+  $`\operatorname{tensorCompound}(\mu', g)` with
+  $`\det(g)^{\operatorname{rowLen}(\mu, 0)} \cdot \operatorname{tensorCompound}(\mu, g^{-1T})`.
+* {forward}`TauCeti.DualWeylModule.dualTensorMatrix_mulVec_tensorEmbedding_evalVector`: tensor-level
+  evaluation compatibility for invertible $`N \times N` matrices.
+* {forward}`TauCeti.DualWeylModule.dualIsometryMatrix_def`,
+  {forward}`TauCeti.DualWeylModule.tensorEmbedding_mul_dualIsometryMatrix`, and
+  {forward}`TauCeti.DualWeylModule.tensorEmbedding_mul_dualIsometryMatrix_map`: defining equation
+  and intertwining
+  $`\operatorname{tensorEmbedding}(\mathbb{Z}, N, \mu) \cdot \operatorname{dualIsometryMatrix}(\mathrm{hrow}, \mathrm{hcol}) = \operatorname{dualTensorMatrix}(\mathrm{hrow}, \mathrm{hcol}) \cdot \operatorname{tensorEmbedding}(\mathbb{Z}, N, \mu')`
+  (and its base change to every $`R`).
+* {forward}`TauCeti.DualWeylModule.dualIsometryMatrix_transpose_mul_gramMatrix_mul`:
+  {forward (full := TauCeti.DualWeylModule.dualIsometryMatrix)}`dualIsometryMatrix` is an isometry
+  for {forward_lean (ns := TauCeti.DualWeylModule)}`gramMatrix`.
+* {forward}`TauCeti.DualWeylModule.dualIsometryMatrix_mulVec_evalVector`: action of
+  {forward (full := TauCeti.DualWeylModule.dualIsometryMatrix)}`dualIsometryMatrix` on evaluation
+  vectors of invertible matrices.
+* {forward}`TauCeti.DualWeylModule.schurMatrix_mul_dualIsometryMatrix`: equivariance between
+  $`\operatorname{schurMatrix}(\mu, g^{-1T})` and
+  $`\operatorname{schurRep}(\mu', -\operatorname{rowLen}(\mu, 0), g)` over every commutative ring
+  $`R`.
+* {forward}`TauCeti.DualWeylModule.exists_dualIsometryMatrix_mul_eq_one`:
+  {forward (full := TauCeti.DualWeylModule.dualIsometryMatrix)}`dualIsometryMatrix` has a two-sided
+  integer inverse.
+* {forward}`TauCeti.DualWeylModule.exists_dualIsometry_pi`: multi-place dual isometry for a finite
+  family of complementary diagrams and row permutations.
 
 ## Provenance
 
-Adapted and generalized from `New.GL.exists_star_matrix`, `New.GL.exists_int_duality_matrix`,
-`New.GL.IsDualIsometry`, `New.exists_isDualIsometry`, and `New.exists_dual_isometry` in
-`src/Lib/GLn/Dual.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision `72fead1`,
-and the published theory of duals of irreducible representations of `GL_N` via Jacobi's
-complementary-minor identity (Fulton and Harris, *Representation Theory* (1991), §15.5; Jantzen,
-*Representations of Algebraic Groups* (2003); Grinberg, *An Introduction to Algebraic
-Combinatorics*, Theorem 6.4.48). Here the tensor intertwining uses `Matrix.higherAdjugate` and all
-equivariance and evaluation identities hold over every commutative ring `R`.
+Adapted and generalized from the source's star-matrix existence lemma, the source's integer duality
+matrix existence lemma, the source's dual isometry predicate, the source's existence theorem for
+dual isometries, and the source's dual isometry existence statement in [src/Lib/GLn/Dual.lean][Dual]
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic PBC),
+revision [72fead1][grhlean-72fead1], and the published theory of duals of irreducible
+representations of $`\operatorname{GL}_N` via Jacobi's complementary-minor identity (Fulton and
+Harris, _Representation Theory_ (1991), §15.5; Jantzen, _Representations of Algebraic Groups_
+(2003); Grinberg, *An Introduction to Algebraic Combinatorics*, Theorem 6.4.48). Here the tensor
+intertwining uses {name}`Matrix.higherAdjugate` and all equivariance and evaluation identities hold
+over every commutative ring $`R`.
+
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -102,7 +134,7 @@ section Basic
 
 variable {N : ℕ} {μ μ' : YoungDiagram}
 
-/-- Complementary column heights imply `μ.colLen 0 ≤ N`. -/
+/-- Complementary column heights imply {lean}`μ.colLen 0 ≤ N`. -/
 theorem colLen_zero_le_of_compl (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     μ.colLen 0 ≤ N := by
@@ -124,7 +156,7 @@ private lemma colLen_add_eq_card (hrow : μ'.rowLen 0 = μ.rowLen 0)
   rw [Fintype.card_fin]
   exact hcol j
 
-/-- The symmetric complementary-column relation obtained by swapping `μ` and `μ'`. -/
+/-- The symmetric complementary-column relation obtained by swapping {lean}`μ` and {lean}`μ'`. -/
 theorem compl_colLen_symm (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N)
     (j' : Fin (μ'.rowLen 0)) :
@@ -133,14 +165,15 @@ theorem compl_colLen_symm (hrow : μ'.rowLen 0 = μ.rowLen 0)
   simp only [← Fin.cast_rev, Fin.rev_rev, Fin.cast_cast, Fin.cast_eq_self] at h
   omega
 
-/-- The bijection `ColumnStrictFilling N μ ≃ ColumnStrictFilling N μ'` replacing each column `S j`
-by its complement in `Fin N`, placed at the reversed column index `j.rev.cast hrow.symm`. -/
+/-- The bijection {lean}`ColumnStrictFilling N μ ≃ ColumnStrictFilling N μ'` replacing each column
+$`S(j)` by its complement in {lean}`Fin N`, placed at the reversed column index
+$`\operatorname{rev}(j)`, cast along {lean}`hrow.symm`. -/
 noncomputable def complFilling (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     ColumnStrictFilling N μ ≃ ColumnStrictFilling N μ' :=
   ColumnStrictFilling.complEquiv (Fin.revPerm.trans (finCongr hrow.symm)) hcol
 
-/-- `complFilling` is the matched-column complement for column reversal. -/
+/-- {name}`complFilling` is the matched-column complement for column reversal. -/
 theorem complFilling_eq_complEquiv (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     complFilling hrow hcol = ColumnStrictFilling.complEquiv
@@ -169,7 +202,8 @@ theorem complFilling_apply (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (Fin.revPerm.trans (finCongr hrow.symm)) hcol, Set.powersetCard.mem_compl,
     revPerm_trans_finCongr_symm, Equiv.trans_apply, Fin.revPerm_apply, finCongr_apply]
 
-/-- The inverse of `complFilling hrow hcol` is `complFilling` for the swapped diagrams. -/
+/-- The inverse of {lean}`complFilling hrow hcol` is {name}`complFilling` for the swapped diagrams.
+-/
 @[simp]
 theorem complFilling_symm (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
@@ -235,7 +269,7 @@ theorem dualTensorMatrix_apply (hrow : μ'.rowLen 0 = μ.rowLen 0)
   · rw [Int.cast_id, ← Units.val_mul, ← dualTensorSign_eq_normalization_mul_sign, dualTensorSign]
   · exact mul_zero _
 
-/-- `dualTensorMatrix` has orthonormal columns: `Pᵀ * P = 1`. -/
+/-- {name}`dualTensorMatrix` has orthonormal columns: $`P^T \cdot P = 1`. -/
 theorem transpose_mul_dualTensorMatrix (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     (dualTensorMatrix hrow hcol)ᵀ * dualTensorMatrix hrow hcol = 1 := by
@@ -246,15 +280,16 @@ theorem transpose_mul_dualTensorMatrix (hrow : μ'.rowLen 0 = μ.rowLen 0)
   simp only [dualTensorMatrix, Matrix.transpose_smul, Matrix.transpose_transpose, Matrix.smul_mul,
     Matrix.mul_smul, smul_smul, Int.units_coe_mul_self, one_smul, h]
 
-/-- `dualTensorMatrix` has orthonormal rows: `P * Pᵀ = 1`. -/
+/-- {name}`dualTensorMatrix` has orthonormal rows: $`P \cdot P^T = 1`. -/
 theorem dualTensorMatrix_mul_transpose (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     dualTensorMatrix hrow hcol * (dualTensorMatrix hrow hcol)ᵀ = 1 :=
   (Matrix.mul_eq_one_comm_of_equiv (complFilling hrow hcol)).mpr
     (transpose_mul_dualTensorMatrix hrow hcol)
 
-/-- **Tensor intertwining for `dualTensorMatrix`:** over every commutative ring `R` and every
-invertible `N × N` matrix `g`, `P * Λ_{μ'}(g) = det(g)^D • (Λ_μ(g⁻¹ᵀ) * P)`. -/
+/-- *Tensor intertwining for {name}`dualTensorMatrix`:* over every commutative ring {lean}`R` and
+every invertible $`N \times N` matrix {lean}`g`,
+$`P \cdot \Lambda_{\mu'}(g) = \det(g)^D \cdot (\Lambda_{\mu}(g^{-1T}) \cdot P)`. -/
 theorem dualTensorMatrix_mul_tensorCompound {R : Type*} [CommRing R]
     (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N)
@@ -285,9 +320,10 @@ theorem dualTensorMatrix_mul_tensorCompound {R : Type*} [CommRing R]
     tensorComplement_map e hcol (Int.castRingHom R), Matrix.smul_mul, Matrix.mul_smul, ← smul_comm]
   exact congrArg (fun M ↦ (Int.castRingHom R (dualTensorNormalization hrow hcol : ℤ)) • M) htrans
 
-/-- **Tensor-level evaluation compatibility:** for every commutative ring `R` and every invertible
-`N × N` matrix `y`, `dualTensorMatrix` sends `ι_{μ'} *ᵥ ev_y` to `det(y)^D` times
-`ι_μ *ᵥ ev_{y⁻¹ᵀ * rev}`. -/
+/-- *Tensor-level evaluation compatibility:* for every commutative ring {lean}`R` and every
+invertible $`N \times N` matrix {lean}`y`, {name}`dualTensorMatrix` sends
+$`\iota_{\mu'} \cdot \operatorname{ev}_y` to $`\det(y)^D` times
+$`\iota_\mu \cdot \operatorname{ev}_{y^{-1T} \cdot \operatorname{rev}}`. -/
 theorem dualTensorMatrix_mulVec_tensorEmbedding_evalVector {R : Type*} [CommRing R]
     (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N)
@@ -346,22 +382,23 @@ theorem dualTensorMatrix_mulVec_tensorEmbedding_evalVector {R : Type*} [CommRing
     _ = y.det * ((((Fin.revPerm : Equiv.Perm (Fin (μ.colLen j))).sign : ℤ) : R) *
           y⁻¹ᵀ.compound (μ.colLen j) (S j) (topBlock (hcol j))) := by rw [hjac]; ring
 
-/-- The integral dual isometry matrix from `BoundedSSYT N μ'` to `BoundedSSYT N μ`, defined as the
-SSYT-row restriction of `dualTensorMatrix hrow hcol * tensorEmbedding ℤ N μ'`. -/
+/-- The integral dual isometry matrix from {lean}`BoundedSSYT N μ'` to {lean}`BoundedSSYT N μ`,
+defined as the SSYT-row restriction of {lean}`dualTensorMatrix hrow hcol * tensorEmbedding ℤ N μ'`.
+-/
 noncomputable def dualIsometryMatrix (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     Matrix (BoundedSSYT N μ) (BoundedSSYT N μ') ℤ :=
   (dualTensorMatrix hrow hcol * tensorEmbedding ℤ N μ').submatrix ofBoundedSSYT id
 
-/-- Defining equation of `dualIsometryMatrix`. -/
+/-- Defining equation of {name}`dualIsometryMatrix`. -/
 theorem dualIsometryMatrix_def (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     dualIsometryMatrix hrow hcol =
       (dualTensorMatrix hrow hcol * tensorEmbedding ℤ N μ').submatrix ofBoundedSSYT id :=
   (rfl)
 
-/-- `dualIsometryMatrix` is the restriction of `dualTensorMatrix` along `tensorEmbedding`:
-`ι_μ * J = P * ι_{μ'}`. -/
+/-- {name}`dualIsometryMatrix` is the restriction of {name}`dualTensorMatrix` along
+{name}`tensorEmbedding`: $`\iota_{\mu} \cdot J = P \cdot \iota_{\mu'}`. -/
 theorem tensorEmbedding_mul_dualIsometryMatrix (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     tensorEmbedding ℤ N μ * dualIsometryMatrix hrow hcol =
@@ -401,7 +438,8 @@ theorem tensorEmbedding_mul_dualIsometryMatrix (hrow : μ'.rowLen 0 = μ.rowLen 
     ← Matrix.map_mul, ← Matrix.map_mul, Matrix.map_apply, Matrix.map_apply] at h
   simpa using h
 
-/-- Base change of `tensorEmbedding_mul_dualIsometryMatrix` to every commutative ring `R`. -/
+/-- Base change of {name}`tensorEmbedding_mul_dualIsometryMatrix` to every commutative ring
+{lean}`R`. -/
 theorem tensorEmbedding_mul_dualIsometryMatrix_map {R : Type*} [CommRing R]
     (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
@@ -411,7 +449,7 @@ theorem tensorEmbedding_mul_dualIsometryMatrix_map {R : Type*} [CommRing R]
     (tensorEmbedding_mul_dualIsometryMatrix hrow hcol)
   simpa only [Matrix.map_mul, tensorEmbedding_map] using hR
 
-/-- **Gram isometry:** `Jᵀ * G_μ * J = G_{μ'}` over `ℤ`. -/
+/-- *Gram isometry:* $`J^T \cdot G_{\mu} \cdot J = G_{\mu'}` over $`\mathbb{Z}`. -/
 theorem dualIsometryMatrix_transpose_mul_gramMatrix_mul (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
     (dualIsometryMatrix hrow hcol)ᵀ * gramMatrix ℤ N μ * dualIsometryMatrix hrow hcol =
@@ -427,8 +465,10 @@ theorem dualIsometryMatrix_transpose_mul_gramMatrix_mul (hrow : μ'.rowLen 0 = �
     _ = gramMatrix ℤ N μ' := by
           rw [transpose_mul_dualTensorMatrix, Matrix.mul_one, gramMatrix_def]
 
-/-- **Evaluation compatibility:** over every commutative ring `R` and every invertible `N × N`
-matrix `y`, `J *ᵥ ev_y = det(y)^D • ev_{y⁻¹ᵀ * rev}`. -/
+/-- *Evaluation compatibility:* over every commutative ring {lean}`R` and every invertible
+$`N \times N` matrix {lean}`y`,
+$`J \cdot \operatorname{ev}_y = \det(y)^D \cdot \operatorname{ev}_{y^{-1T} \cdot \operatorname{rev}}`.
+-/
 theorem dualIsometryMatrix_mulVec_evalVector {R : Type*} [CommRing R]
     (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N)
@@ -442,8 +482,8 @@ theorem dualIsometryMatrix_mulVec_evalVector {R : Type*} [CommRing R]
   rw [Matrix.mulVec_mulVec, tensorEmbedding_mul_dualIsometryMatrix_map, ← Matrix.mulVec_mulVec,
     dualTensorMatrix_mulVec_tensorEmbedding_evalVector hrow hcol hy, Matrix.mulVec_smul]
 
-/-- **Equivariance:** over every commutative ring `R` and every `g : GL (Fin N) R`,
-`S_μ(g⁻¹ᵀ) * J = J * schurRep μ' (-D) g`. -/
+/-- *Equivariance:* over every commutative ring {lean}`R` and every {lean}`g : GL (Fin N) R`,
+$`S_{\mu}(g^{-1T}) \cdot J = J \cdot \operatorname{schurRep}(\mu', -D, g)`. -/
 theorem schurMatrix_mul_dualIsometryMatrix {R : Type*} [CommRing R]
     [DecidableEq (BoundedSSYT N μ')]
     (hrow : μ'.rowLen 0 = μ.rowLen 0)
@@ -527,7 +567,7 @@ private theorem exists_dualTensorMatrix_transpose_eq_smul (hrow : μ'.rowLen 0 =
   · simp [Matrix.transpose_apply, dualTensorMatrix_apply, hinv, hS,
       (complFilling hrow hcol).injective.ne (Ne.symm hS)]
 
-/-- **Unimodularity:** `dualIsometryMatrix hrow hcol` admits a two-sided integer inverse. -/
+/-- *Unimodularity:* {lean}`dualIsometryMatrix hrow hcol` admits a two-sided integer inverse. -/
 theorem exists_dualIsometryMatrix_mul_eq_one [DecidableEq (BoundedSSYT N μ)]
     [DecidableEq (BoundedSSYT N μ')] (hrow : μ'.rowLen 0 = μ.rowLen 0)
     (hcol : ∀ j : Fin (μ.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ.colLen j = N) :
@@ -579,11 +619,12 @@ section MultiPlace
 
 variable {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ μ' : Φ → YoungDiagram}
 
-/-- **Multi-place dual isometry:** for a finite family of complementary Young diagrams `μ τ`, `μ' τ`
-and row permutations `p τ : Equiv.Perm (Fin (N τ))`, there is a unimodular integer matrix `J`
-that is an isometry for the product Gram matrix, maps the product evaluation vector at `p` to
-that at `fun τ ↦ (p τ).trans Fin.revPerm`, and intertwines `g ↦ S_μ(g⁻¹ᵀ)` with
-`g ↦ schurRep μ' (-D) g` over every commutative ring `R`. -/
+/-- *Multi-place dual isometry:* for a finite family of complementary Young diagrams $`\mu \tau`,
+$`\mu' \tau` and row permutations {lean}`fun τ ↦ (p τ : Equiv.Perm (Fin (N τ)))`, there is a
+unimodular integer matrix $`J` that is an isometry for the product Gram matrix, maps the product
+evaluation vector at {lean}`p` to that at {lean}`fun τ ↦ (p τ).trans Fin.revPerm`, and intertwines
+$`g \mapsto S_{\mu}(g^{-1T})` with $`g \mapsto \operatorname{schurRep}(\mu', -D, g)` over every
+commutative ring $`R`. -/
 theorem exists_dualIsometry_pi [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ' τ))]
     (hrow : ∀ τ, (μ' τ).rowLen 0 = (μ τ).rowLen 0)

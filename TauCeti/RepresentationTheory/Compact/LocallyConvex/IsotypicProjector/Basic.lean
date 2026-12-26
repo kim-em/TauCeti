@@ -14,52 +14,61 @@ import TauCeti.RepresentationTheory.Compact.Character.Isotypic.Skeleton
 import TauCeti.RepresentationTheory.Compact.LocallyConvex.Integrated.Banach
 import TauCeti.RepresentationTheory.Continuous.GFinite.Model
 import TauCeti.RepresentationTheory.Continuous.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotypic projectors on locally convex representations of compact groups
 
-Let `π` be a representation of a compact group `G` on a complete Hausdorff locally convex space
-`E` over `ℝ` or `ℂ` whose action `(g, v) ↦ π g v` is jointly continuous, and let
-`π(f) v = ∫ g, f g • π g v` be its integrated operator
-`ContRepresentation.locallyConvexIntegratedOperator`.
+Let $`\pi` be a representation of a compact group $`G` on a complete Hausdorff locally convex space
+$`E` over $`\mathbb{R}` or $`\mathbb{C}` whose action $`(g, v) \mapsto \pi g v` is jointly
+continuous, and let $`\pi(f) v = \int f(g) \cdot \pi(g) v \, dg` be its integrated operator
+{name}`ContRepresentation.locallyConvexIntegratedOperator`.
 
-For a finite-dimensional continuous irreducible `σ` over an algebraically closed field, the
-kernel `dim(σ) · conj(χ_σ)` gives the **isotypic projector** `e_σ = π(dim(σ) · conj(χ_σ))`, a
-continuous self-intertwiner of `π`. Its compatibility with intertwiners is what controls it: if
-`T` is a continuous linear map from a finite-dimensional continuous representation `ρ` intertwining
-`ρ` with `π`, then `e_σ ∘ T = T ∘ e^ρ_σ`, where `e^ρ_σ` is the finite-dimensional isotypic projector
-`ContRepresentation.isotypicProjector`. Every `G`-finite vector is the image of a vector of a
-normed model `Fin n → k` along such a `T` (`ContRepresentation.exists_model_of_isGFinite`), so on
-`G`-finite vectors `e_σ` inherits idempotence and the orthogonality `e_σ ∘ e_τ = 0` for inequivalent
-`σ`, `τ` from the finite-dimensional projectors; the `G`-finite vectors are dense
-(`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`), so these identities hold on
-all of `E`. The outputs of `e_σ` are `G`-finite, and the ranges of the `e_σ` are independent.
-Conversely a `G`-finite vector is the image of a vector of a finite-dimensional continuous
-representation, which is semisimple, so it is a sum of vectors of the isotypic parts.
+For a finite-dimensional continuous irreducible $`\sigma` over an algebraically closed field, the
+kernel $`\dim(\sigma) \cdot \operatorname{conj}(\chi_{\sigma})` gives the *isotypic projector*
+$`e_{\sigma} = \pi(\dim(\sigma) \cdot \operatorname{conj}(\chi_{\sigma}))`, a continuous
+self-intertwiner of $`\pi`. Its compatibility with intertwiners is what controls it: if $`T` is a
+continuous linear map from a finite-dimensional continuous representation $`\rho` intertwining
+$`\rho` with $`\pi`, then $`e_{\sigma} \circ T = T \circ e^{\rho}_{\sigma}`, where
+$`e^{\rho}_{\sigma}` is the finite-dimensional isotypic projector
+{name}`ContRepresentation.isotypicProjector`. Every $`G`-finite vector is the image of a vector of a
+normed model {forward_lean}`Fin n → k` along such a $`T`
+({name}`ContRepresentation.exists_model_of_isGFinite`), so on $`G`-finite vectors $`e_{\sigma}`
+inherits idempotence and the orthogonality $`e_{\sigma} \circ e_{\tau} = 0` for inequivalent
+$`\sigma`, $`\tau` from the finite-dimensional projectors; the $`G`-finite vectors are dense
+({name}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`), so these identities hold
+on all of $`E`. The outputs of $`e_{\sigma}` are $`G`-finite, and the ranges of the $`e_{\sigma}`
+are independent. Conversely a $`G`-finite vector is the image of a vector of a finite-dimensional
+continuous representation, which is semisimple, so it is a sum of vectors of the isotypic parts.
 
 ## Main definitions
 
-* `ContRepresentation.locallyConvexIsotypicProjector π hπ σ hσ`: the isotypic projector `e_σ`.
-* `ContRepresentation.locallyConvexIsotypicRange π hπ σ hσ`: its range, the isotypic part `E(σ)`.
+* {forward}`ContRepresentation.locallyConvexIsotypicProjector` π hπ σ hσ: the isotypic projector
+  $`e_{\sigma}`.
+* {forward}`ContRepresentation.locallyConvexIsotypicRange` π hπ σ hσ: its range, the isotypic part
+  $`E(\sigma)`.
 
 ## Main results
 
-* `ContRepresentation.locallyConvexIsotypicProjector_apply_eq_apply_isotypicProjector`: `e_σ`
-  restricts to the finite-dimensional isotypic projector along an intertwiner from a
+* {forward}`ContRepresentation.locallyConvexIsotypicProjector_apply_eq_apply_isotypicProjector`:
+  $`e_{\sigma}` restricts to the finite-dimensional isotypic projector along an intertwiner from a
   finite-dimensional representation.
-* `ContRepresentation.locallyConvexIsotypicProjector_idempotent` and
-  `ContRepresentation.locallyConvexIsotypicProjector_comp_of_not_equiv`: `e_σ` is idempotent, and
-  `e_σ ∘ e_τ = 0` for inequivalent irreducibles.
-* `ContRepresentation.locallyConvexIsotypicRange_le_gFiniteSubmodule` and
-  `ContRepresentation.iSupIndep_locallyConvexIsotypicRange`: the isotypic parts consist of
-  `G`-finite vectors and are independent.
-* `ContRepresentation.iSup_locallyConvexIsotypicRange_eq_gFiniteSubmodule` and
-  `ContRepresentation.isInternal_locallyConvexIsotypicRange`: for a skeleton of the unitary dual,
-  the `G`-finite vectors are the algebraic direct sum `⊕_σ E(σ)` of the isotypic parts.
+* {forward}`ContRepresentation.locallyConvexIsotypicProjector_idempotent` and
+  {forward}`ContRepresentation.locallyConvexIsotypicProjector_comp_of_not_equiv`: $`e_{\sigma}` is
+  idempotent, and $`e_{\sigma} \circ e_{\tau} = 0` for inequivalent irreducibles.
+* {forward}`ContRepresentation.locallyConvexIsotypicRange_le_gFiniteSubmodule` and
+  {forward}`ContRepresentation.iSupIndep_locallyConvexIsotypicRange`: the isotypic parts consist of
+  $`G`-finite vectors and are independent.
+* {forward}`ContRepresentation.iSup_locallyConvexIsotypicRange_eq_gFiniteSubmodule` and
+  {forward}`ContRepresentation.isInternal_locallyConvexIsotypicRange`: for a skeleton of the unitary
+  dual, the $`G`-finite vectors are the algebraic direct sum $`\bigoplus_{\sigma} E(\sigma)` of the
+  isotypic parts.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), §4.1, pp. 20–22.
 * R. Beuzart-Plessis, P.-H. Chaudouard, M. Zydor, *The global Gan–Gross–Prasad conjecture for
   unitary groups: the endoscopic case*, Publ. Math. IHÉS 135 (2022), Appendix A.
@@ -87,17 +96,19 @@ variable (π : ContRepresentation k G E) (hπ : Continuous fun p : G × E ↦ π
   {W W' : Type*} [NormedAddCommGroup W] [NormedSpace k W] [FiniteDimensional k W]
   [NormedAddCommGroup W'] [NormedSpace k W'] [FiniteDimensional k W']
 
-/-- The **isotypic projector** `e_σ = ∫ g, dim(σ) conj(χ_σ g) • π g` of a representation of a
-compact group with jointly continuous action on a complete Hausdorff locally convex space, for a
-finite-dimensional continuous representation `σ`, as a continuous self-intertwiner. For `σ`
-irreducible over an algebraically closed field it is idempotent
-(`locallyConvexIsotypicProjector_idempotent`). -/
+/-- The *isotypic projector*
+$`e_{\sigma} = \int \dim(\sigma) \, \overline{\chi_{\sigma}(g)} \cdot \pi(g) \, dg` of a
+representation of a compact group with jointly continuous action on a complete Hausdorff locally
+convex space, for a finite-dimensional continuous representation {lean}`σ`, as a continuous
+self-intertwiner. For {lean}`σ` irreducible over an algebraically closed field it is idempotent
+({forward}`locallyConvexIsotypicProjector_idempotent`). -/
 def locallyConvexIsotypicProjector (σ : ContRepresentation k G W) (hσ : Continuous σ) :
     ContIntertwiningMap π π where
   __ := locallyConvexIntegratedOperator π hπ (isotypicKernel σ hσ)
   isIntertwining' := locallyConvexIntegratedOperator_comp π hπ (isotypicKernel_conj σ hσ)
 
-/-- The continuous linear map underlying `e_σ` is the integrated operator of the isotypic kernel. -/
+/-- The continuous linear map underlying $`e_{\sigma}` is the integrated operator of the isotypic
+kernel. -/
 @[simp]
 theorem toContinuousLinearMap_locallyConvexIsotypicProjector (σ : ContRepresentation k G W)
     (hσ : Continuous σ) :
@@ -105,16 +116,17 @@ theorem toContinuousLinearMap_locallyConvexIsotypicProjector (σ : ContRepresent
       locallyConvexIntegratedOperator π hπ (isotypicKernel σ hσ) :=
   (rfl)
 
-/-- The defining integral formula for `e_σ`. -/
+/-- The defining integral formula for $`e_{\sigma}`. -/
 theorem locallyConvexIsotypicProjector_apply (σ : ContRepresentation k G W) (hσ : Continuous σ)
     (v : E) :
     locallyConvexIsotypicProjector π hπ σ hσ v =
       locallyConvexIntegratedOperator π hπ (isotypicKernel σ hσ) v :=
   (rfl)
 
-/-- **Compatibility with finite-dimensional projectors.** If `T` is a continuous linear map from a
-finite-dimensional continuous representation `ρ` intertwining `ρ` with `π`, then `e_σ` carries
-`T x` to `T` of the finite-dimensional isotypic projection of `x`. -/
+/-- *Compatibility with finite-dimensional projectors.* If {lean}`T` is a continuous linear map from
+a finite-dimensional continuous representation {lean}`ρ` intertwining {lean}`ρ` with {lean}`π`, then
+$`e_{\sigma}` carries {lean}`T x` to {lean}`T` of the finite-dimensional isotypic projection of
+{lean}`x`. -/
 theorem locallyConvexIsotypicProjector_apply_eq_apply_isotypicProjector {V : Type*}
     [NormedAddCommGroup V] [NormedSpace k V] [NormedSpace ℝ V] [FiniteDimensional k V]
     (ρ : ContRepresentation k G V) (hρ : Continuous ρ) (T : V →L[k] E)
@@ -126,9 +138,10 @@ theorem locallyConvexIsotypicProjector_apply_eq_apply_isotypicProjector {V : Typ
   rw [locallyConvexIsotypicProjector_apply, ← apply_locallyConvexIntegratedOperator_apply π hπ ρ hρ'
     T hT, isotypicProjector_apply, locallyConvexIntegratedOperator_apply_eq_integral]
 
-/-- A composite `e_σ ∘ e_τ` is determined by the finite-dimensional projectors: it equals a
-self-intertwiner `A` once `A (T x) = T (e^ρ_σ (e^ρ_τ x))` for every intertwiner `T` from a model
-`Fin n → k`. These images `T x` are the `G`-finite vectors, which are dense. -/
+/-- A composite $`e_{\sigma} \circ e_{\tau}` is determined by the finite-dimensional projectors: it
+equals a self-intertwiner {lean}`A` once $`A(T(x)) = T(e^{\rho}_{\sigma}(e^{\rho}_{\tau}(x)))` for
+every intertwiner $`T` from a model {forward_lean}`Fin n → k`. These images $`T(x)` are the
+{lean}`G`-finite vectors, which are dense. -/
 private theorem locallyConvexIsotypicProjector_comp_eq_of_model (σ : ContRepresentation k G W)
     (hσ : Continuous σ) (τ : ContRepresentation k G W') (hτ : Continuous τ)
     (A : ContIntertwiningMap π π)
@@ -150,7 +163,7 @@ private theorem locallyConvexIsotypicProjector_comp_eq_of_model (σ : ContRepres
 
 variable [IsAlgClosed k]
 
-/-- **`e_σ` is idempotent** for an irreducible `σ`. -/
+/-- *$`e_{\sigma}` is idempotent* for an irreducible {lean}`σ`. -/
 @[simp]
 theorem locallyConvexIsotypicProjector_idempotent (σ : ContRepresentation k G W)
     (hσ : Continuous σ) (hirr : Representation.IsIrreducible σ.toRepresentation) :
@@ -160,7 +173,8 @@ theorem locallyConvexIsotypicProjector_idempotent (σ : ContRepresentation k G W
     rw [locallyConvexIsotypicProjector_apply_eq_apply_isotypicProjector π hπ ρ hρ T hT]
     exact congrArg T (DFunLike.congr_fun (isotypicProjector_idempotent ρ hρ σ hσ hirr) x).symm
 
-/-- Pointwise idempotence: `e_σ (e_σ v) = e_σ v` for an irreducible `σ`. -/
+/-- Pointwise idempotence: $`e_{\sigma}(e_{\sigma}(v)) = e_{\sigma}(v)` for an irreducible
+{lean}`σ`. -/
 @[simp]
 theorem locallyConvexIsotypicProjector_apply_apply (σ : ContRepresentation k G W)
     (hσ : Continuous σ) (hirr : Representation.IsIrreducible σ.toRepresentation) (v : E) :
@@ -168,7 +182,8 @@ theorem locallyConvexIsotypicProjector_apply_apply (σ : ContRepresentation k G 
       locallyConvexIsotypicProjector π hπ σ hσ v := by
   rw [← ContIntertwiningMap.comp_apply, locallyConvexIsotypicProjector_idempotent π hπ σ hσ hirr]
 
-/-- **Orthogonality.** For inequivalent irreducibles `σ` and `τ`, `e_σ ∘ e_τ = 0`. -/
+/-- *Orthogonality.* For inequivalent irreducibles {lean}`σ` and {lean}`τ`,
+$`e_{\sigma} \circ e_{\tau} = 0`. -/
 theorem locallyConvexIsotypicProjector_comp_of_not_equiv (σ : ContRepresentation k G W)
     (hσ : Continuous σ) (hσirr : Representation.IsIrreducible σ.toRepresentation)
     (τ : ContRepresentation k G W') (hτ : Continuous τ)
@@ -181,7 +196,8 @@ theorem locallyConvexIsotypicProjector_comp_of_not_equiv (σ : ContRepresentatio
       (isotypicProjector_apply_mem_isotypicComponent ρ hρ τ hτ hτirr x), map_zero,
       zero_apply]
 
-/-- Pointwise orthogonality: `e_σ (e_τ v) = 0` for inequivalent irreducibles `σ` and `τ`. -/
+/-- Pointwise orthogonality: $`e_{\sigma}(e_{\tau}(v)) = 0` for inequivalent irreducibles {lean}`σ`
+and {lean}`τ`. -/
 theorem locallyConvexIsotypicProjector_apply_apply_of_not_equiv (σ : ContRepresentation k G W)
     (hσ : Continuous σ) (hσirr : Representation.IsIrreducible σ.toRepresentation)
     (τ : ContRepresentation k G W') (hτ : Continuous τ)
@@ -201,9 +217,9 @@ section Range
 variable (π : ContRepresentation k G E) (hπ : Continuous fun p : G × E ↦ π p.1 p.2)
   {W : Type*} [NormedAddCommGroup W] [NormedSpace k W] [FiniteDimensional k W]
 
-/-- **Isotypic projections are `G`-finite.** Every output `e_σ v` is `G`-finite: its translates
-`π h (e_σ v) = π(f(h⁻¹ ·)) v` are images of the left translates of the isotypic kernel `f`, which
-span a finite-dimensional space. -/
+/-- *Isotypic projections are {lean}`G`-finite.* Every output $`e_{\sigma} v` is {lean}`G`-finite:
+its translates $`\pi(h)(e_{\sigma} v) = \pi(f(h^{-1} \cdot)) v` are images of the left translates of
+the isotypic kernel $`f`, which span a finite-dimensional space. -/
 theorem isGFinite_locallyConvexIsotypicProjector_apply (σ : ContRepresentation k G W)
     (hσ : Continuous σ) (v : E) :
     π.toRepresentation.IsGFinite (locallyConvexIsotypicProjector π hπ σ hσ v) := by
@@ -217,14 +233,14 @@ theorem isGFinite_locallyConvexIsotypicProjector_apply (σ : ContRepresentation 
     ContinuousLinearMap.coe_coe, ContinuousLinearMap.applyₗ_apply_apply]
   exact apply_locallyConvexIntegratedOperator π hπ _ h v
 
-/-- The **isotypic part** `E(σ)`: the range of the isotypic projector `e_σ`. For `σ` irreducible
-over an algebraically closed field it is the set of vectors fixed by `e_σ`
-(`mem_locallyConvexIsotypicRange_iff_apply_eq_self`). -/
+/-- The *isotypic part* $`E(\sigma)`: the range of the isotypic projector $`e_{\sigma}`. For
+{lean}`σ` irreducible over an algebraically closed field it is the set of vectors fixed by
+$`e_{\sigma}` ({forward}`mem_locallyConvexIsotypicRange_iff_apply_eq_self`). -/
 def locallyConvexIsotypicRange (σ : ContRepresentation k G W) (hσ : Continuous σ) :
     Submodule k E :=
   LinearMap.range (locallyConvexIsotypicProjector π hπ σ hσ).toContinuousLinearMap.toLinearMap
 
-/-- Membership in the isotypic part: being an output of `e_σ`. -/
+/-- Membership in the isotypic part: being an output of $`e_{\sigma}`. -/
 @[simp]
 theorem mem_locallyConvexIsotypicRange (σ : ContRepresentation k G W) (hσ : Continuous σ)
     {v : E} :
@@ -233,13 +249,13 @@ theorem mem_locallyConvexIsotypicRange (σ : ContRepresentation k G W) (hσ : Co
   rw [locallyConvexIsotypicRange, LinearMap.mem_range]
   simp only [ContinuousLinearMap.coe_coe, ContIntertwiningMap.toContinuousLinearMap_apply]
 
-/-- Every output of `e_σ` lies in the isotypic part. -/
+/-- Every output of $`e_{\sigma}` lies in the isotypic part. -/
 theorem locallyConvexIsotypicProjector_apply_mem_locallyConvexIsotypicRange
     (σ : ContRepresentation k G W) (hσ : Continuous σ) (v : E) :
     locallyConvexIsotypicProjector π hπ σ hσ v ∈ locallyConvexIsotypicRange π hπ σ hσ :=
   (mem_locallyConvexIsotypicRange π hπ σ hσ).2 ⟨v, rfl⟩
 
-/-- The isotypic part `E(σ)` consists of `G`-finite vectors. -/
+/-- The isotypic part $`E(\sigma)` consists of {lean}`G`-finite vectors. -/
 theorem locallyConvexIsotypicRange_le_gFiniteSubmodule (σ : ContRepresentation k G W)
     (hσ : Continuous σ) :
     locallyConvexIsotypicRange π hπ σ hσ ≤ π.toRepresentation.gFiniteSubmodule := by
@@ -248,8 +264,8 @@ theorem locallyConvexIsotypicRange_le_gFiniteSubmodule (σ : ContRepresentation 
   exact (Representation.mem_gFiniteSubmodule _).2
     (isGFinite_locallyConvexIsotypicProjector_apply π hπ σ hσ w)
 
-/-- For an irreducible `σ` over an algebraically closed field, the isotypic part `E(σ)` is the set
-of vectors fixed by `e_σ`. -/
+/-- For an irreducible {lean}`σ` over an algebraically closed field, the isotypic part $`E(\sigma)`
+is the set of vectors fixed by $`e_{\sigma}`. -/
 theorem mem_locallyConvexIsotypicRange_iff_apply_eq_self [IsAlgClosed k]
     (σ : ContRepresentation k G W) (hσ : Continuous σ)
     (hirr : Representation.IsIrreducible σ.toRepresentation) {v : E} :
@@ -258,9 +274,9 @@ theorem mem_locallyConvexIsotypicRange_iff_apply_eq_self [IsAlgClosed k]
   obtain ⟨w, rfl⟩ := (mem_locallyConvexIsotypicRange π hπ σ hσ).1 hv
   exact locallyConvexIsotypicProjector_apply_apply π hπ σ hσ hirr w
 
-/-- **The isotypic parts are independent.** For a family of irreducible models over an
-algebraically closed field which are pairwise inequivalent as `k[G]`-modules, the isotypic parts
-are independent: `e_i` fixes its own part and kills the part of every other `e_j`. -/
+/-- *The isotypic parts are independent.* For a family of irreducible models over an
+algebraically closed field which are pairwise inequivalent as $`k[G]`-modules, the isotypic parts
+are independent: $`e_i` fixes its own part and kills the part of every other $`e_j`. -/
 theorem iSupIndep_locallyConvexIsotypicRange [IsAlgClosed k] {ι : Type*}
     (models : ι → IrrepModel k G)
     (hne : Pairwise fun i j ↦ IsEmpty ((models i).rep.toRepresentation.asModule ≃ₗ[k[G]]
@@ -292,14 +308,14 @@ theorem iSupIndep_locallyConvexIsotypicRange_of_isIrrepSkeleton [IsAlgClosed k] 
 
 end Range
 
-/-! ### The `G`-finite vectors are the sum of the isotypic parts -/
+/-! ### The $`G`-finite vectors are the sum of the isotypic parts -/
 
 section Decomposition
 
 variable (π : ContRepresentation k G E) (hπ : Continuous fun p : G × E ↦ π p.1 p.2)
   [IsAlgClosed k]
 
-/-- **Every `G`-finite vector lies in the sum of the isotypic parts** of a skeleton. -/
+/-- *Every {lean}`G`-finite vector lies in the sum of the isotypic parts* of a skeleton. -/
 theorem gFiniteSubmodule_le_iSup_locallyConvexIsotypicRange {ι : Type*}
     {models : ι → IrrepModel k G} (h : IsIrrepSkeleton models) :
     π.toRepresentation.gFiniteSubmodule ≤
@@ -318,7 +334,7 @@ theorem gFiniteSubmodule_le_iSup_locallyConvexIsotypicRange {ι : Type*}
   rw [locallyConvexIsotypicProjector_apply_eq_apply_isotypicProjector π hπ ρ hρ T hT,
     ContinuousLinearMap.coe_coe, ContIntertwiningMap.toContinuousLinearMap_apply]
 
-/-- **The sum of the isotypic parts of a skeleton is the space of `G`-finite vectors.** -/
+/-- *The sum of the isotypic parts of a skeleton is the space of {lean}`G`-finite vectors.* -/
 theorem iSup_locallyConvexIsotypicRange_eq_gFiniteSubmodule {ι : Type*}
     {models : ι → IrrepModel k G} (h : IsIrrepSkeleton models) :
     ⨆ i, locallyConvexIsotypicRange π hπ (models i).rep (models i).continuous_rep =
@@ -326,8 +342,9 @@ theorem iSup_locallyConvexIsotypicRange_eq_gFiniteSubmodule {ι : Type*}
   le_antisymm (iSup_le fun _ ↦ locallyConvexIsotypicRange_le_gFiniteSubmodule π hπ _ _)
     (gFiniteSubmodule_le_iSup_locallyConvexIsotypicRange π hπ h)
 
-/-- **The `G`-finite vectors are the algebraic direct sum `⊕_σ E(σ)`** of the isotypic parts of a
-skeleton: the isotypic parts, viewed inside the `G`-finite vectors, form an internal direct sum. -/
+/-- *The {lean}`G`-finite vectors are the algebraic direct sum $`\bigoplus_{\sigma} E(\sigma)`* of
+the isotypic parts of a skeleton: the isotypic parts, viewed inside the {lean}`G`-finite vectors,
+form an internal direct sum. -/
 theorem isInternal_locallyConvexIsotypicRange {ι : Type*} [DecidableEq ι]
     {models : ι → IrrepModel k G} (h : IsIrrepSkeleton models) :
     DirectSum.IsInternal fun i ↦ (locallyConvexIsotypicRange π hπ (models i).rep

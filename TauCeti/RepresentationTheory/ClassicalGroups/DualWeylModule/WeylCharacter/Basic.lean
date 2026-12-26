@@ -10,42 +10,49 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurM
 import Mathlib.RingTheory.Localization.FractionRing
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Separable
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl's character formula at matrices with distinct eigenvalues
 
-Let `R` be an integral domain and `μ` a Young diagram. The character of the Schur matrices,
-`A ↦ trace (schurMatrix μ A)`, is a class function whose value at `diagonal x` is the Schur
-polynomial of `μ` at `x` (`TauCeti.DualWeylModule.trace_schurMatrix_diagonal`). A matrix `A` over
-`R` whose characteristic polynomial has `N` distinct roots `x_a` in `R` is conjugate to
-`diagonal x` over the fraction field, so its character is the Schur polynomial at `x`, and Weyl's
-character formula holds at `A`. The same holds for the representation of weight `(μ, e)`,
-`g ↦ det g ^ e • schurMatrix μ g` of `GL_N(R)`, whose eigenvalues are units of `R`; the twist
-multiplies the character by `det g ^ e = ∏ a, x_a ^ e`, which shifts the exponents of the second
-alternant by `e`.
+Let $`R` be an integral domain and $`\mu` a Young diagram. The character of the Schur matrices,
+$`A \mapsto \operatorname{trace}(\operatorname{schurMatrix}(\mu, A))`, is a class function whose
+value at $`\operatorname{diagonal}(x)` is the Schur polynomial of $`\mu` at $`x`
+({name}`TauCeti.DualWeylModule.trace_schurMatrix_diagonal`). A matrix $`A` over $`R` whose
+characteristic polynomial has $`N` distinct roots $`x_a` in $`R` is conjugate to
+$`\operatorname{diagonal}(x)` over the fraction field, so its character is the Schur polynomial at
+$`x`, and Weyl's character formula holds at $`A`. The same holds for the representation of weight
+$`(\mu, e)`, $`g \mapsto \det(g)^e \cdot \operatorname{schurMatrix}(\mu, g)` of
+$`\operatorname{GL}_N(R)`, whose eigenvalues are units of $`R`; the twist multiplies the character
+by $`\det(g)^e = \prod_a x_a^e`, which shifts the exponents of the second alternant by $`e`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.trace_schurMatrix_eq_eval_of_isRoot_charpoly`: if the `x_a` are distinct
-  roots of the characteristic polynomial of `A`, the character at `A` is the Schur polynomial of
-  `μ` at `x`.
-* `TauCeti.DualWeylModule.trace_schurMatrix_mul_det_of_isRoot_charpoly`: Weyl's character formula
-  at `A`: for `μ` with at most `N` rows and every `x_a` a root of the characteristic polynomial of
-  `A`, the character at `A` times the alternant `det (x_a ^ (N - 1 - b))` is the alternant
-  `det (x_a ^ (μ.rowLen b + N - 1 - b))`. Distinctness is not needed, since both alternants
-  vanish when two `x_a` coincide.
-* `TauCeti.DualWeylModule.trace_schurRep_mul_det_of_isRoot_charpoly`: Weyl's character formula for
-  the representation of weight `(μ, e)` at `g ∈ GL_N(R)`, for `μ` with at most `N` rows and units
-  `x_a` that are roots of the characteristic polynomial of `g`, with the integer exponents
-  `e + μ.rowLen b + N - 1 - b` in the second alternant.
+* {forward}`TauCeti.DualWeylModule.trace_schurMatrix_eq_eval_of_isRoot_charpoly`: if the $`x_a` are
+  distinct roots of the characteristic polynomial of $`A`, the character at $`A` is the Schur
+  polynomial of $`\mu` at $`x`.
+* {forward}`TauCeti.DualWeylModule.trace_schurMatrix_mul_det_of_isRoot_charpoly`: Weyl's character
+  formula at $`A`: for $`\mu` with at most $`N` rows and every $`x_a` a root of the characteristic
+  polynomial of $`A`, the character at $`A` times the alternant $`\det (x_a^{N - 1 - b})` is the
+  alternant $`\det (x_a^{\operatorname{rowLen}(\mu, b) + N - 1 - b})`. Distinctness is not needed,
+  since both alternants vanish when two $`x_a` coincide.
+* {forward}`TauCeti.DualWeylModule.trace_schurRep_mul_det_of_isRoot_charpoly`: Weyl's character
+  formula for the representation of weight $`(\mu, e)` at $`g \in \operatorname{GL}_N(R)`, for
+  $`\mu` with at most $`N` rows and units $`x_a` that are roots of the characteristic polynomial of
+  $`g`, with the integer exponents $`e + \operatorname{rowLen}(\mu, b) + N - 1 - b` in the second
+  alternant.
 
 ## Provenance
 
 The passage from diagonal matrices to matrices with distinct eigenvalues by conjugation, and the
-twist by a power of the determinant, follow `New.Variety.trace_weylRep` and
-`New.Variety.det_zpow_add` in `src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), where
-they are stated for products of general linear groups over a field.
+twist by a power of the determinant, follow the source's theorem on the trace of the Weyl
+representation and the source's lemma on adding integer powers of the determinant in
+[src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean)
+of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), where they are
+stated for products of general linear groups over a field.
 -/
 
 public section
@@ -58,9 +65,9 @@ namespace DualWeylModule
 
 variable {R : Type*} [CommRing R] [IsDomain R] {N : ℕ} (μ : YoungDiagram)
 
-/-- **The character at a matrix with distinct eigenvalues.** If the `x a` are distinct roots of
-the characteristic polynomial of `A`, the trace of the Schur matrix of `A` is the Schur polynomial
-of `μ` evaluated at `x`. -/
+/-- *The character at a matrix with distinct eigenvalues.* If the $`x(a)` are distinct roots of the
+characteristic polynomial of {lean}`A`, the trace of the Schur matrix of {lean}`A` is the Schur
+polynomial of {lean}`μ` evaluated at {lean}`x`. -/
 theorem trace_schurMatrix_eq_eval_of_isRoot_charpoly {A : Matrix (Fin N) (Fin N) R}
     {x : Fin N → R} (hx : Function.Injective x) (hA : ∀ a, A.charpoly.IsRoot (x a)) :
     trace (schurMatrix μ A) = eval x (diagramSchurPoly N R μ) := by
@@ -70,11 +77,11 @@ theorem trace_schurMatrix_eq_eval_of_isRoot_charpoly {A : Matrix (Fin N) (Fin N)
     eval_map, ← eval₂_comp] at h
   exact IsFractionRing.injective R (FractionRing R) h
 
-/-- **Weyl's character formula at the eigenvalues of a matrix.** If every `x a` is a root of the
-characteristic polynomial of `A` and `μ` has at most `N` rows, the trace of the Schur matrix of `A`
-times the alternant `det (x a ^ (N - 1 - b))` is the alternant
-`det (x a ^ (μ.rowLen b + N - 1 - b))`. When the `x a` are distinct this is the character formula
-at a matrix with distinct eigenvalues; otherwise both alternants vanish. -/
+/-- *Weyl's character formula at the eigenvalues of a matrix.* If every $`x(a)` is a root of the
+characteristic polynomial of {lean}`A` and {lean}`μ` has at most {lean}`N` rows, the trace of the
+Schur matrix of {lean}`A` times the alternant $`\det (x a^{N - 1 - b})` is the alternant
+$`\det (x a^{\operatorname{rowLen}(\mu, b) + N - 1 - b})`. When the $`x(a)` are distinct this is the
+character formula at a matrix with distinct eigenvalues; otherwise both alternants vanish. -/
 theorem trace_schurMatrix_mul_det_of_isRoot_charpoly (hμ : μ.colLen 0 ≤ N)
     {A : Matrix (Fin N) (Fin N) R} {x : Fin N → R} (hA : ∀ a, A.charpoly.IsRoot (x a)) :
     trace (schurMatrix μ A) * det (of fun a b : Fin N => x a ^ (N - 1 - (b : ℕ))) =
@@ -86,12 +93,13 @@ theorem trace_schurMatrix_mul_det_of_isRoot_charpoly (hμ : μ.colLen 0 ≤ N)
       det_of_comp_eq_zero_of_not_injective (fun y (b : Fin N) => y ^ (μ.rowLen b + (N - 1 - b))) hx,
       mul_zero]
 
-/-- **Weyl's character formula for the representation of weight `(μ, e)`.** Let the units `x a`
-be roots of the characteristic polynomial of `g ∈ GL_N(R)`, and let `μ` have at most `N` rows. The
-trace of `det g ^ e • schurMatrix μ g` times the alternant `det (x a ^ (N - 1 - b))` is the
-alternant `det (x a ^ (e + μ.rowLen b + N - 1 - b))` with integer exponents. When the `x a` are
-distinct this is the character formula at an element with distinct eigenvalues; otherwise both
-alternants vanish. -/
+/-- *Weyl's character formula for the representation of weight $`(\mu, e)`.* Let the units $`x(a)`
+be roots of the characteristic polynomial of $`g \in \operatorname{GL}_N(R)`, and let {lean}`μ` have
+at most {lean}`N` rows. The trace of $`\det g^e \cdot \operatorname{schurMatrix}(\mu, g)` times the
+alternant $`\det (x a^{N - 1 - b})` is the alternant
+$`\det (x a^{e + \operatorname{rowLen}(\mu, b) + N - 1 - b})` with integer exponents. When the
+$`x(a)` are distinct this is the character formula at an element with distinct eigenvalues;
+otherwise both alternants vanish. -/
 theorem trace_schurRep_mul_det_of_isRoot_charpoly [DecidableEq (BoundedSSYT N μ)]
     (hμ : μ.colLen 0 ≤ N) (e : ℤ) {g : GL (Fin N) R} {x : Fin N → Rˣ}
     (hg : ∀ a, (g : Matrix (Fin N) (Fin N) R).charpoly.IsRoot (x a)) :

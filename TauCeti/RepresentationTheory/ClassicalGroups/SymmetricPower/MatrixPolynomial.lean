@@ -12,12 +12,14 @@ public import TauCeti.RepresentationTheory.SymmetricPower
 public import TauCeti.RepresentationTheory.Tensor.External
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Symmetric powers and forms on rectangular matrices
 
-In the tensor product of the two standard representations, the tensor of the `i`-th and `j`-th
-standard vectors corresponds to the variable `X (i, j)`. Multiplication identifies the `d`-th
-symmetric power with the degree-`d` forms carrying the two-sided transpose action. This is the
+In the tensor product of the two standard representations, the tensor of the $`i`-th and $`j`-th
+standard vectors corresponds to the variable $`X(i, j)`. Multiplication identifies the $`d`-th
+symmetric power with the degree-$`d` forms carrying the two-sided transpose action. This is the
 coordinate identification used before applying Schur–Weyl duality to decompose the forms.
 -/
 
@@ -68,8 +70,9 @@ theorem coe_symmetricPowerExternalTensorStdEquivMatrixForms_tprod
     ← Pi.basisFun_apply, ← Basis.tensorProduct_apply,
     _root_.SymmetricAlgebra.equivMvPolynomial_ι_apply]
 
-/-- The comparison sends the symmetric tensor of the pairs `vᵢ ⊗ wᵢ` to the form
-`Z ↦ ∏ᵢ vᵢᵀ Z wᵢ`, the product of the bilinear forms `∑_{a, b} vᵢ(a) wᵢ(b) X (a, b)`. -/
+/-- The comparison sends the symmetric tensor of the pairs $`v_i \otimes w_i` to the form
+$`Z \mapsto \prod_i v_i^T Z w_i`, the product of the bilinear forms
+$`\sum_{a, b} v_i(a) w_i(b) X (a, b)`. -/
 @[simp]
 theorem coe_symmetricPowerExternalTensorStdEquivMatrixForms_tprod_tmul
     (v : Fin d → Fin m → R) (w : Fin d → Fin n → R) :

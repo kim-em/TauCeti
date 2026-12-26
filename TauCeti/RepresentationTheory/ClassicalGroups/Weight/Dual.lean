@@ -8,34 +8,39 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the contragredient representation
 
-For a representation `ρ` of `GL n k` on `W`, the contragredient `ρ.dual` acts on
-`Module.Dual k W` by `g • f = f ∘ ρ(g⁻¹)`. A functional of weight `l` pairs with a vector of
-weight `l'` through the character `t ↦ ∏ tᵢ ^ (lᵢ + l'ᵢ)`, so it vanishes on that vector unless
-`l + l' = 0`, once weights are separated by their characters
-(`TauCeti.apply_eq_zero_of_mem_weightSpace_dual`).
+For a representation $`\rho` of $`\operatorname{GL}(n, k)` on $`W`, the contragredient $`\rho^*`
+acts on {name}`Module.Dual` of $`W` over $`k` by $`g \cdot f = f \circ \rho(g^{-1})`. A functional
+of weight $`l` pairs with a vector of weight $`l'` through the character
+$`t \mapsto \prod_i t_i^{l_i + l'_i}`, so it vanishes on that vector unless $`l + l' = 0`, once
+weights are separated by their characters
+({forward}`TauCeti.apply_eq_zero_of_mem_weightSpace_dual`).
 
-When moreover the weight spaces of `ρ` span `W`, a functional of weight `l` is determined by its
-restriction to the weight space of `-l`, and every functional there extends, by zero on the
-other weight spaces, to a functional of weight `l`. So the weight space of `ρ.dual` of weight `l`
-is the dual of the weight space of `ρ` of weight `-l` (`TauCeti.weightSpaceDualEquiv`): the
-weights of the contragredient are the negatives of the weights, with the same multiplicities
-(`TauCeti.finrank_weightSpace_dual`).
+When moreover the weight spaces of $`\rho` span $`W`, a functional of weight $`l` is determined by
+its restriction to the weight space of $`-l`, and every functional there extends, by zero on the
+other weight spaces, to a functional of weight $`l`. So the weight space of $`\rho^*` of weight $`l`
+is the dual of the weight space of $`\rho` of weight $`-l`
+({forward}`TauCeti.weightSpaceDualEquiv`): the weights of the contragredient are the negatives of
+the weights, with the same multiplicities ({forward}`TauCeti.finrank_weightSpace_dual`).
 
 ## Main definitions
 
-* `TauCeti.weightSpaceDualEquiv`: the weight space of `ρ.dual` of weight `l` is
-  `Module.Dual k (weightSpace ρ (-l))`, by restriction.
+* {forward}`TauCeti.weightSpaceDualEquiv`: the weight space of $`\rho^*` of weight $`l` is
+  $`\operatorname{Dual}_k(\operatorname{weightSpace}(\rho, -l))`, by restriction.
 
 ## Main results
 
-* `TauCeti.apply_eq_zero_of_mem_weightSpace_dual`: a functional of weight `l` vanishes on the
-  vectors of weight `l'` for `l + l' ≠ 0`.
-* `TauCeti.finrank_weightSpace_dual`: `dim (W^*)_l = dim W_{-l}`.
-* `TauCeti.weightSpace_dual_ne_bot_iff`: `l` is a weight of `ρ.dual` iff `-l` is a weight of `ρ`.
+* {forward}`TauCeti.apply_eq_zero_of_mem_weightSpace_dual`: a functional of weight $`l` vanishes on
+  the vectors of weight $`l'` for $`l + l' \ne 0`.
+* {forward}`TauCeti.finrank_weightSpace_dual`: $`\dim (W^*)_l = \dim W_{-l}`.
+* {forward}`TauCeti.weightSpace_dual_ne_bot_iff`: $`l` is a weight of $`\rho^*` iff $`-l` is a
+  weight of $`\rho`.
 -/
 
 public section
@@ -52,8 +57,8 @@ section CommRing
 
 variable {k : Type u} [CommRing k] {n : ℕ} [Module k W]
 
-/-- The contragredient action of a torus element on a functional of weight `l`, evaluated at a
-vector `w`: `f (ρ(t⁻¹) w) = χ_l(t) f(w)`. -/
+/-- The contragredient action of a torus element on a functional of weight {lean}`l`, evaluated at a
+vector {lean}`w`: $`f (\rho(t^{-1}) w) = \chi_l(t) f(w)`. -/
 theorem apply_inv_of_mem_weightSpace_dual {ρ : Representation k (GL (Fin n) k) W}
     {l : Fin n → ℤ} {f : Dual k W} (hf : f ∈ weightSpace ρ.dual l) (t : Fin n → kˣ) (w : W) :
     f (ρ (GeneralLinearGroup.diagonal t)⁻¹ w) = ((weightChar k l t : kˣ) : k) * f w := by
@@ -66,9 +71,9 @@ section IsCancelMulZero
 
 variable {k : Type u} [CommRing k] [IsCancelMulZero k] {n : ℕ} [Module k W]
 
-/-- **A functional of weight `l` vanishes on the vectors of weight `l'` unless `l + l' = 0`**,
-when distinct weights give distinct characters: `χ_l(t) f(w) = f(ρ(t⁻¹) w) = χ_{l'}(t)⁻¹ f(w)`
-for every torus element `t`. -/
+/-- *A functional of weight {lean}`l` vanishes on the vectors of weight {lean}`l'` unless
+$`l + l' = 0`*, when distinct weights give distinct characters:
+$`\chi_l(t) f(w) = f(\rho(t^{-1}) w) = \chi_{l'}(t)^{-1} f(w)` for every torus element $`t`. -/
 theorem apply_eq_zero_of_mem_weightSpace_dual
     (hchar : Function.Injective (weightChar k (κ := Fin n)))
     {ρ : Representation k (GL (Fin n) k) W} {l l' : Fin n → ℤ} (hll' : l + l' ≠ 0)
@@ -83,7 +88,7 @@ theorem apply_eq_zero_of_mem_weightSpace_dual
     exact (mul_right_cancel₀ hfw h).symm
   exact hll' (by rw [hchar hl, neg_add_cancel])
 
-/-- A functional of weight `l` vanishes on the weight spaces other than `-l`, when distinct
+/-- A functional of weight {lean}`l` vanishes on the weight spaces other than $`-l`, when distinct
 weights give distinct characters. -/
 theorem iSup_weightSpace_ne_le_ker (hchar : Function.Injective (weightChar k (κ := Fin n)))
     {ρ : Representation k (GL (Fin n) k) W} {l : Fin n → ℤ} {f : Dual k W}
@@ -101,25 +106,25 @@ variable (hchar : Function.Injective (weightChar k (κ := Fin n)))
   {ρ : Representation k (GL (Fin n) k) W} (hρ : ⨆ l : Fin n → ℤ, weightSpace ρ l = ⊤)
 include hchar hρ
 
-/-- The functional of weight `l` extending a functional `φ` on the weight space of `-l` by zero
-on the other weight spaces. -/
+/-- The functional of weight {lean}`l` extending a functional {lean}`φ` on the weight space of $`-l`
+by zero on the other weight spaces. -/
 noncomputable def extendWeightSpaceDual (l : Fin n → ℤ) (φ : Dual k (weightSpace ρ (-l))) :
     Dual k W :=
   LinearMap.ofIsCompl (isCompl_weightSpace_iSup_ne hchar hρ (-l)) φ 0
 
-/-- The extension by zero restricts to `φ` on the weight space of `-l`. -/
+/-- The extension by zero restricts to {lean}`φ` on the weight space of $`-l`. -/
 theorem extendWeightSpaceDual_apply_of_mem (l : Fin n → ℤ) (φ : Dual k (weightSpace ρ (-l)))
     {w : W} (hw : w ∈ weightSpace ρ (-l)) : extendWeightSpaceDual hchar hρ l φ w = φ ⟨w, hw⟩ :=
   LinearMap.ofIsCompl_apply_left _ ⟨w, hw⟩
 
-/-- The extension by zero vanishes on the weight spaces other than `-l`. -/
+/-- The extension by zero vanishes on the weight spaces other than $`-l`. -/
 theorem extendWeightSpaceDual_apply_of_mem_iSup (l : Fin n → ℤ)
     (φ : Dual k (weightSpace ρ (-l))) {w : W}
     (hw : w ∈ ⨆ (l' : Fin n → ℤ) (_ : l' ≠ -l), weightSpace ρ l') :
     extendWeightSpaceDual hchar hρ l φ w = 0 :=
   LinearMap.ofIsCompl_apply_right _ ⟨w, hw⟩
 
-/-- The extension by zero of a functional on the weight space of `-l` has weight `l`. -/
+/-- The extension by zero of a functional on the weight space of $`-l` has weight {lean}`l`. -/
 theorem extendWeightSpaceDual_mem (l : Fin n → ℤ) (φ : Dual k (weightSpace ρ (-l))) :
     extendWeightSpaceDual hchar hρ l φ ∈ weightSpace ρ.dual l := by
   rw [mem_weightSpace_iff]
@@ -141,8 +146,8 @@ theorem extendWeightSpaceDual_mem (l : Fin n → ℤ) (φ : Dual k (weightSpace 
     extendWeightSpaceDual_apply_of_mem_iSup hchar hρ l φ hb',
     extendWeightSpaceDual_apply_of_mem hchar hρ l φ ha]
 
-/-- **The weight space of the contragredient of weight `l` is the dual of the weight space of
-weight `-l`**, by restriction, when the weight spaces span and distinct weights give distinct
+/-- *The weight space of the contragredient of weight {lean}`l` is the dual of the weight space of
+weight $`-l`*, by restriction, when the weight spaces span and distinct weights give distinct
 characters. The inverse extends a functional by zero on the other weight spaces. -/
 noncomputable def weightSpaceDualEquiv (l : Fin n → ℤ) :
     weightSpace ρ.dual l ≃ₗ[k] Dual k (weightSpace ρ (-l)) where
@@ -154,27 +159,27 @@ noncomputable def weightSpaceDualEquiv (l : Fin n → ℤ) :
     (iSup_weightSpace_ne_le_ker hchar f.property u.property).symm
   right_inv φ := LinearMap.ext fun w ↦ extendWeightSpaceDual_apply_of_mem hchar hρ l φ w.property
 
-/-- `weightSpaceDualEquiv` is restriction to the weight space of `-l`. -/
+/-- {name}`weightSpaceDualEquiv` is restriction to the weight space of $`-l`. -/
 @[simp]
 theorem weightSpaceDualEquiv_apply (l : Fin n → ℤ) (f : weightSpace ρ.dual l)
     (w : weightSpace ρ (-l)) : weightSpaceDualEquiv hchar hρ l f w = (f : Dual k W) w :=
   (rfl)
 
-/-- The inverse of `weightSpaceDualEquiv` is extension by zero on the other weight spaces. -/
+/-- The inverse of {name}`weightSpaceDualEquiv` is extension by zero on the other weight spaces. -/
 @[simp]
 theorem coe_weightSpaceDualEquiv_symm_apply (l : Fin n → ℤ) (φ : Dual k (weightSpace ρ (-l))) :
     (((weightSpaceDualEquiv hchar hρ l).symm φ : weightSpace ρ.dual l) : Dual k W) =
       extendWeightSpaceDual hchar hρ l φ :=
   (rfl)
 
-/-- **The weights of the contragredient are the negatives of the weights, with the same
-multiplicities**: `dim (W^*)_l = dim W_{-l}`, for a representation whose weight spaces span it,
+/-- *The weights of the contragredient are the negatives of the weights, with the same
+multiplicities*: $`\dim (W^*)_l = \dim W_{-l}`, for a representation whose weight spaces span it,
 when distinct weights give distinct characters. -/
 theorem finrank_weightSpace_dual (l : Fin n → ℤ) :
     finrank k (weightSpace ρ.dual l) = finrank k (weightSpace ρ (-l)) :=
   (weightSpaceDualEquiv hchar hρ l).finrank_eq.trans Subspace.dual_finrank_eq
 
-/-- **`l` is a weight of the contragredient iff `-l` is a weight**, for a representation whose
+/-- *{lean}`l` is a weight of the contragredient iff $`-l` is a weight*, for a representation whose
 weight spaces span it, when distinct weights give distinct characters. -/
 theorem weightSpace_dual_ne_bot_iff (l : Fin n → ℤ) :
     weightSpace ρ.dual l ≠ ⊥ ↔ weightSpace ρ (-l) ≠ ⊥ := by

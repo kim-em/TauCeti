@@ -12,43 +12,50 @@ import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.RepresentationTheory.Continuous.Integrated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance of the quantization map
 
-Let `G` be a Lie group modeled on its Lie algebra `E`, a finite-dimensional real inner-product
-space, and let `π` be a representation of `G` on a complex normed space. Conjugating the
-quantization `Op(b, χ)` of a symbol `b` by `π g` gives the quantization of the transported symbol
-against the transported cutoff:
+Let $`G` be a Lie group modeled on its Lie algebra $`E`, a finite-dimensional real inner-product
+space, and let $`\pi` be a representation of $`G` on a complex normed space. Conjugating the
+quantization $`\operatorname{Op}(b, \chi)` of a symbol $`b` by $`\pi g` gives the quantization of
+the transported symbol against the transported cutoff:
 
-`π g ∘ Op(b, χ) ∘ π g⁻¹ = Op(g · b, g · χ)`.
+$`\pi g \circ \operatorname{Op}(b, \chi) \circ \pi g^{-1} = \operatorname{Op}(g \cdot b, g \cdot \chi)`.
 
-Here `g · χ = χ ∘ Ad(g)⁻¹` is the cutoff carried along the adjoint action, and `g · b` is the
-coadjoint action on symbols. A functional `ξ = 2πi⟪η, ·⟫` on `E` is sent by the coadjoint action of
-`g⁻¹` to `ξ ∘ Ad(g) = 2πi⟪Ad(g)ᵀ η, ·⟫`, so in the coordinate `η` of `ContRepresentation.quantize`
-the transported symbol is `b ∘ Ad(g)ᵀ`, with `Ad(g)ᵀ` the adjoint of `Ad(g)` for the inner
-product.
+Here $`g \cdot \chi = \chi \circ \operatorname{Ad}(g)^{-1}` is the cutoff carried along the adjoint
+action, and $`g \cdot b` is the coadjoint action on symbols. A functional
+$`\xi = 2\pi i \langle \eta, \cdot \rangle` on $`E` is sent by the coadjoint action of $`g^{-1}` to
+$`\xi \circ \operatorname{Ad}(g) = 2\pi i \langle \operatorname{Ad}(g)^{T} \eta, \cdot \rangle`, so
+in the coordinate $`\eta` of {name}`ContRepresentation.quantize` the transported symbol is
+$`b \circ \operatorname{Ad}(g)^{T}`, with $`\operatorname{Ad}(g)^{T}` the adjoint of
+$`\operatorname{Ad}(g)` for the inner product.
 
-The identity is exact, for every cutoff and every `g`; no unimodularity is needed, because the
-Jacobian `|det Ad(g)|` of the substitution `y = Ad(g) x` cancels against the determinant produced by
-the Fourier transform of `b ∘ Ad(g)ᵀ`. If `χ` is a cutoff in `U` and `Ad(g)` carries its support
-into `U'`, then `g · χ` is a cutoff in `U'`
-(`TauCeti.IsQuantizationCutoff.comp_continuousLinearEquiv`). When `Ad(g)` is large the transported
-cutoff can leave a fixed neighbourhood of `0`, which is why the cutoff has to be moved together
-with the symbol.
+The identity is exact, for every cutoff and every $`g`; no unimodularity is needed, because the
+Jacobian $`|\det \operatorname{Ad}(g)|` of the substitution $`y = \operatorname{Ad}(g) x` cancels
+against the determinant produced by the Fourier transform of $`b \circ \operatorname{Ad}(g)^{T}`. If
+$`\chi` is a cutoff in $`U` and $`\operatorname{Ad}(g)` carries its support into $`U'`, then
+$`g \cdot \chi` is a cutoff in $`U'`
+({name (scope := "TauCeti.RepresentationTheory.Continuous.Integrated.Lie.Quantization.Cutoff")}`TauCeti.IsQuantizationCutoff.comp_continuousLinearEquiv`).
+When $`\operatorname{Ad}(g)` is large the transported cutoff can leave a fixed neighbourhood of
+$`0`, which is why the cutoff has to be moved together with the symbol.
 
 ## Main statements
 
-* `ContRepresentation.quantize_comp_symm_comp_adjointEquiv`: for a linear automorphism `A` of `E`,
-  `Op(b ∘ Aᵀ, χ ∘ A⁻¹) v = ∫ x, (χ x * 𝓕 b x) • π (exp (A x)) v`.
-* `ContRepresentation.map_quantize_map_inv`: the covariance
-  `π g (Op(b, χ) (π g⁻¹ v)) = Op(b ∘ Ad(g)ᵀ, χ ∘ Ad(g)⁻¹) v`.
-* `ContRepresentation.map_quantize_comp_smul_map_inv`: the same covariance for the rescaled
-  operator `Op_h(b, χ)`.
+* {forward}`ContRepresentation.quantize_comp_symm_comp_adjointEquiv`: for a linear automorphism $`A`
+  of $`E`,
+  $`\operatorname{Op}(b \circ A^{T}, \chi \circ A^{-1})(v) = \int (\chi(x) \cdot \mathcal{F} b(x)) \, \pi(\exp(A x))(v) \, dx`.
+* {forward}`ContRepresentation.map_quantize_map_inv`: the covariance
+  $`\pi(g)(\operatorname{Op}(b, \chi)(\pi(g^{-1})(v))) = \operatorname{Op}(b \circ \operatorname{Ad}(g)^{T}, \chi \circ \operatorname{Ad}(g)^{-1})(v)`.
+* {forward}`ContRepresentation.map_quantize_comp_smul_map_inv`: the same covariance for the rescaled
+  operator $`\operatorname{Op}_h(b, \chi)`.
 
 ## References
 
-* P. D. Nelson, A. Venkatesh, *The orbit method and analysis of automorphic forms*, Acta Math.
+* P. D. Nelson, A. Venkatesh, _The orbit method and analysis of automorphic forms_, Acta Math.
   226 (2021), §2.4.
 -/
 
@@ -68,9 +75,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   (π : ContRepresentation ℂ G V) (χ : E → ℝ)
 
-/-- **Quantization of a linearly transported symbol**: for a linear automorphism `A` of `E`, the
-quantization of `b ∘ Aᵀ` against the cutoff `χ ∘ A⁻¹` integrates `π (exp (A x))` against the
-original density `χ 𝓕 b`. Here `Aᵀ` is the adjoint `A.adjointEquiv` of `A`. -/
+/-- *Quantization of a linearly transported symbol*: for a linear automorphism {lean}`A` of
+{lean}`E`, the quantization of $`b \circ A^T` against the cutoff $`\chi \circ A^{-1}` integrates
+$`\pi(\exp(A(x)))` against the original density $`\chi \mathcal{F} b`. Here $`A^T` is the adjoint
+{lean}`A.adjointEquiv` of {lean}`A`. -/
 theorem quantize_comp_symm_comp_adjointEquiv (A : E ≃L[ℝ] E) (b : E → ℂ) (v : V) :
     π.quantize (χ ∘ A.symm) (b ∘ A.adjointEquiv) v =
       ∫ x : E, ((χ x : ℂ) * 𝓕 b x) • π (mulInvariantExp (I := 𝓘(ℝ, E)) (G := G) (A x)) v := by
@@ -87,11 +95,11 @@ theorem quantize_comp_symm_comp_adjointEquiv (A : E ≃L[ℝ] E) (b : E → ℂ)
     ContinuousLinearEquiv.det_adjointEquiv, mul_smul, -Complex.ofReal_inv, Complex.coe_smul,
     smul_comm (χ _)]
 
-/-- **Covariance of the quantization** (Nelson–Venkatesh, §2.4): conjugating `Op(b, χ)` by `π g`
-gives the quantization of the symbol transported by the coadjoint action against the cutoff
-transported by the adjoint action,
-`π g (Op(b, χ) (π g⁻¹ v)) = Op(b ∘ Ad(g)ᵀ, χ ∘ Ad(g)⁻¹) v`.
-The identity holds for every cutoff and every `g`, with no unimodularity assumption. -/
+/-- *Covariance of the quantization* (Nelson–Venkatesh, §2.4): conjugating
+$`\operatorname{Op}(b, \chi)` by {lean}`π g` gives the quantization of the symbol transported by the
+coadjoint action against the cutoff transported by the adjoint action,
+$`\pi(g)(\operatorname{Op}(b, \chi)(\pi(g^{-1})(v))) = \operatorname{Op}(b \circ \operatorname{Ad}(g)^{T}, \chi \circ \operatorname{Ad}(g)^{-1})(v)`.
+The identity holds for every cutoff and every {lean}`g`, with no unimodularity assumption. -/
 theorem map_quantize_map_inv (g : G) (b : E → ℂ) (v : V) :
     π g (π.quantize χ b (π g⁻¹ v)) =
       π.quantize (E := E) (χ ∘ (TauCeti.Lie.adjointContinuousLinearEquiv (I := 𝓘(ℝ, E)) g).symm)
@@ -108,9 +116,9 @@ theorem map_quantize_map_inv (g : G) (b : E → ℂ) (v : V) :
   congr 1 with x
   rw [map_smul, ← hconj x, map_mul, map_mul, ← mul_apply_eq_comp, ← mul_apply_eq_comp]
 
-/-- **Covariance of the rescaled quantization**: for every `h`, conjugating
-`Op_h(b, χ) = Op(b (h • ·), χ)` by `π g` gives the rescaled quantization of the transported symbol
-against the transported cutoff. -/
+/-- *Covariance of the rescaled quantization*: for every {lean}`h`, conjugating
+$`\operatorname{Op}_h(b, \chi) = \operatorname{Op}(b (h \cdot \cdot), \chi)` by {lean}`π g` gives
+the rescaled quantization of the transported symbol against the transported cutoff. -/
 theorem map_quantize_comp_smul_map_inv (g : G) (b : E → ℂ) (h : ℝ) (v : V) :
     π g (π.quantize χ (fun η ↦ b (h • η)) (π g⁻¹ v)) =
       π.quantize (E := E) (χ ∘ (TauCeti.Lie.adjointContinuousLinearEquiv (I := 𝓘(ℝ, E)) g).symm)

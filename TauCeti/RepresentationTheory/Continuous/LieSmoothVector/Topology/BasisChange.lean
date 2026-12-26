@@ -7,42 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.BasisChange
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the smooth vectors does not depend on the basis
 
-Let `π` be a continuous representation of a real Lie group `G` on a normed space `V`, and let
-`X` and `Y` be finite families of left-invariant derivations. The spaces
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V`, and let
+$`X` and $`Y` be finite families of left-invariant derivations. The spaces
 `ContRepresentation.LieSmoothSpace I π X` and `ContRepresentation.LieSmoothSpace I π Y` have the
-same elements, the smooth vectors of `π`, with the topologies of the word seminorms along `X` and
-along `Y`.
+same elements, the smooth vectors of $`\pi`, with the topologies of the word seminorms along $`X`
+and along $`Y`.
 
-If every `Y j` is a real combination `∑ i, c j i • X i`, then
-`P^Y_k ≤ (1 + ∑ j, ∑ i, |c j i|)^k P^X_k` (`ContRepresentation.wordSeminorm_le_of_eq_sum`), so the
-identity of the smooth vectors is continuous from the `X`-topology to the `Y`-topology. When `X`
-and `Y` span the same real subspace, for instance when both are bases of the Lie algebra, it is a
-continuous linear equivalence: the topology of the smooth vectors does not depend on the basis.
+If every $`Y(j)` is a real combination $`\sum_i c(j, i) \cdot X(i)`, then
+$`P^Y_k \le \left(1 + \sum_j \sum_i |c(j, i)|\right)^k P^X_k`
+({name}`ContRepresentation.wordSeminorm_le_of_eq_sum`), so the identity of the smooth vectors is
+continuous from the $`X`-topology to the $`Y`-topology. When $`X` and $`Y` span the same real
+subspace, for instance when both are bases of the Lie algebra, it is a continuous linear
+equivalence: the topology of the smooth vectors does not depend on the basis.
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace.changeFamily`: the identity of the smooth vectors, as a
-  linear equivalence `LieSmoothSpace I π X ≃ₗ[𝕜] LieSmoothSpace I π Y`.
-* `ContRepresentation.LieSmoothSpace.changeFamilyCLE`: the same map as a continuous linear
-  equivalence, when `X` and `Y` span the same real subspace.
-* `ContRepresentation.LieSmoothSpace.basisCLE`: the continuous linear equivalence between the
-  topologies of two real bases of the Lie algebra.
+* {forward}`ContRepresentation.LieSmoothSpace.changeFamily`: the identity of the smooth vectors, as
+  a linear equivalence `LieSmoothSpace I π X ≃ₗ[𝕜] LieSmoothSpace I π Y`.
+* {forward}`ContRepresentation.LieSmoothSpace.changeFamilyCLE`: the same map as a continuous linear
+  equivalence, when $`X` and $`Y` span the same real subspace.
+* {forward}`ContRepresentation.LieSmoothSpace.basisCLE`: the continuous linear equivalence between
+  the topologies of two real bases of the Lie algebra.
 
 ## Main results
 
-* `ContRepresentation.LieSmoothSpace.continuous_changeFamily`: if every `Y j` lies in the real
-  span of `X`, the identity of the smooth vectors is continuous from the `X`-topology to the
-  `Y`-topology.
-* `ContRepresentation.LieSmoothSpace.continuous_changeFamily_of_span_eq_top`: the same when `X`
-  spans the Lie algebra, for any finite family `Y`.
+* {forward}`ContRepresentation.LieSmoothSpace.continuous_changeFamily`: if every $`Y(j)` lies in the
+  real span of $`X`, the identity of the smooth vectors is continuous from the $`X`-topology to the
+  $`Y`-topology.
+* {forward}`ContRepresentation.LieSmoothSpace.continuous_changeFamily_of_span_eq_top`: the same when
+  $`X` spans the Lie algebra, for any finite family $`Y`.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -68,8 +72,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable (I π) in
-/-- The identity of the smooth vectors, from the topology of the word seminorms along `X` to that
-along `Y`, as a linear equivalence. -/
+/-- The identity of the smooth vectors, from the topology of the word seminorms along {lean}`X` to
+that along {lean}`Y`, as a linear equivalence. -/
 def changeFamily (X : ι → LeftInvariantDerivation I G) (Y : κ → LeftInvariantDerivation I G) :
     LieSmoothSpace I π X ≃ₗ[𝕜] LieSmoothSpace I π Y :=
   (linearEquiv I π X).trans (linearEquiv I π Y).symm
@@ -89,9 +93,10 @@ theorem changeFamily_symm (X : ι → LeftInvariantDerivation I G)
 variable [FiniteDimensional ℝ E] [T2Space G] [BoundarylessManifold I G] [Fintype ι] [Fintype κ]
   [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]
 
-/-- **The identity of the smooth vectors is continuous** from the topology of the word seminorms
-along `X` to that along `Y`, when every `Y j` lies in the real span of `X`: if
-`Y j = ∑ i, c j i • X i`, then `P^Y_k ≤ (1 + ∑ j, ∑ i, |c j i|)^k P^X_k`. -/
+/-- *The identity of the smooth vectors is continuous* from the topology of the word seminorms along
+{lean}`X` to that along {lean}`Y`, when every $`Y(j)` lies in the real span of {lean}`X`: if
+$`Y(j) = \sum_i c(j, i) \cdot X(i)`, then
+$`P^Y_k \le \left(1 + \sum_j \sum_i |c(j, i)|\right)^k P^X_k`. -/
 theorem continuous_changeFamily {X : ι → LeftInvariantDerivation I G}
     {Y : κ → LeftInvariantDerivation I G} (hY : ∀ j, Y j ∈ Submodule.span ℝ (Set.range X)) :
     Continuous (changeFamily I π X Y) := by
@@ -103,18 +108,18 @@ theorem continuous_changeFamily {X : ι → LeftInvariantDerivation I G}
     toSmooth_changeFamily]
   exact wordSeminorm_le_of_eq_sum X c (fun j ↦ (hc j).symm) k v.toSmooth
 
-/-- **The identity of the smooth vectors is continuous** from the topology of the word seminorms
-along a spanning family `X` to that along any finite family `Y`. -/
+/-- *The identity of the smooth vectors is continuous* from the topology of the word seminorms
+along a spanning family {lean}`X` to that along any finite family {lean}`Y`. -/
 theorem continuous_changeFamily_of_span_eq_top {X : ι → LeftInvariantDerivation I G}
     (hX : Submodule.span ℝ (Set.range X) = ⊤) (Y : κ → LeftInvariantDerivation I G) :
     Continuous (changeFamily I π X Y) :=
   continuous_changeFamily fun _ ↦ hX ▸ Submodule.mem_top
 
 variable (I π) in
-/-- **The topology of the smooth vectors depends only on the span of the family.** If `X` and `Y`
-span the same real subspace of the Lie algebra, the identity of the smooth vectors is a
-continuous linear equivalence between the topologies of the word seminorms along `X` and along
-`Y`. -/
+/-- *The topology of the smooth vectors depends only on the span of the family.* If {lean}`X` and
+{lean}`Y` span the same real subspace of the Lie algebra, the identity of the smooth vectors is a
+continuous linear equivalence between the topologies of the word seminorms along {lean}`X` and along
+{lean}`Y`. -/
 def changeFamilyCLE {X : ι → LeftInvariantDerivation I G} {Y : κ → LeftInvariantDerivation I G}
     (h : Submodule.span ℝ (Set.range X) = Submodule.span ℝ (Set.range Y)) :
     LieSmoothSpace I π X ≃L[𝕜] LieSmoothSpace I π Y where
@@ -138,9 +143,9 @@ theorem changeFamilyCLE_symm {X : ι → LeftInvariantDerivation I G}
   (rfl)
 
 variable (I π) in
-/-- **The topology of the smooth vectors does not depend on the basis.** For two real bases `b`
-and `b'` of the Lie algebra, the identity of the smooth vectors is a continuous linear
-equivalence between the topologies of the word seminorms along `b` and along `b'`. -/
+/-- *The topology of the smooth vectors does not depend on the basis.* For two real bases {lean}`b`
+and {lean}`b'` of the Lie algebra, the identity of the smooth vectors is a continuous linear
+equivalence between the topologies of the word seminorms along {lean}`b` and along {lean}`b'`. -/
 def basisCLE (b : Module.Basis ι ℝ (LeftInvariantDerivation I G))
     (b' : Module.Basis κ ℝ (LeftInvariantDerivation I G)) :
     LieSmoothSpace I π b ≃L[𝕜] LieSmoothSpace I π b' :=

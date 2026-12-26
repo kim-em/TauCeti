@@ -16,87 +16,96 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.InnerRegular
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated form of a strongly continuous representation
 
-Let `π` be a representation of an additive monoid `G` (written multiplicatively, as a
-`ContRepresentation` of `Multiplicative G`) on a normed space `E`, which is **strongly continuous**
-(every orbit `g ↦ π g v` is continuous) and uniformly bounded, and let `μ` be a measure on `G`. An
-integrable weight `f` then acts on `E` by the **integrated form**
+Let $`\pi` be a representation of an additive monoid $`G` (written multiplicatively, as a
+{name}`ContRepresentation` of {forward_lean}`Multiplicative G`) on a normed space $`E`, which is
+*strongly continuous* (every orbit $`g \mapsto \pi g v` is continuous) and uniformly bounded, and
+let $`\mu` be a measure on $`G`. An integrable weight $`f` then acts on $`E` by the *integrated
+form*
 
-`π(f) v = ∫ g, f g • π g v ∂μ`,
+$`\pi(f) v = \int f(g) \cdot \pi g v \, d\mu(g)`,
 
-a bounded operator with `‖π(f)‖ ≤ C * ‖f‖₁` when `‖π g‖ ≤ C`. This file builds the map
-`f ↦ π(f)` as a continuous linear map `L¹(G, μ) →L E →L E` over any nontrivially normed field,
-with a commuting real normed-space structure on `E` for integration. For groups with a
-left-invariant measure, translating the weight composes with `π`. Over an `RCLike` field, on an
-abelian group with a right-invariant measure, convolution of weights becomes composition of
-operators. For a unitary `π` over an `RCLike` field and an inversion-invariant `μ`, adjoints
-correspond to the involution `f^*(g) = conj (f (-g))`.
-For commutative monoids `G`, the integrated operators commute for any measure; for abelian groups,
-they are also normal when `π` is unitary and `μ` is inversion-invariant.
+a bounded operator with $`\|\pi(f)\| \le C \cdot \|f\|_1` when $`\|\pi g\| \le C`. This file builds
+the map $`f \mapsto \pi(f)` as a continuous linear map $`L^1(G, \mu) \to L E \to L E` over any
+nontrivially normed field, with a commuting real normed-space structure on $`E` for integration. For
+groups with a left-invariant measure, translating the weight composes with $`\pi`. Over an
+{name}`RCLike` field, on an abelian group with a right-invariant measure, convolution of weights
+becomes composition of operators. For a unitary $`\pi` over an {name}`RCLike` field and an
+inversion-invariant $`\mu`, adjoints correspond to the involution $`f^*(g) = \overline{f(-g)}`. For
+commutative monoids $`G`, the integrated operators commute for any measure; for abelian groups, they
+are also normal when $`\pi` is unitary and $`\mu` is inversion-invariant.
 
-The integrated form is how a strongly continuous representation is handled by operator algebra:
-the operators `π g` themselves depend on `g` only strongly continuously, but the left translates
-`π h ∘L π(f)` depend continuously on `h` in the operator norm. Applied to the GNS representation of
-a continuous positive-definite function on a locally compact abelian group, the commutative
-algebra of operators `π(f)` is the standard source of the representing measure in Bochner's
-theorem (Folland, Chapter 4).
+The integrated form is how a strongly continuous representation is handled by operator algebra: the
+operators $`\pi g` themselves depend on $`g` only strongly continuously, but the left translates
+$`\pi h \circ \pi(f)` depend continuously on $`h` in the operator norm. Applied to the GNS
+representation of a continuous positive-definite function on a locally compact abelian group, the
+commutative algebra of operators $`\pi(f)` is the standard source of the representing measure in
+Bochner's theorem (Folland, Chapter 4).
 
 ## Main definitions
 
-* `ContRepresentation.integratedOperatorL1`: the integrated form `f ↦ π(f)`, as a bounded linear
-  map from `L¹(G, μ)` to the bounded operators on `E`.
+* {forward}`ContRepresentation.integratedOperatorL1`: the integrated form $`f \mapsto \pi(f)`, as a
+  bounded linear map from $`L^1(G, \mu)` to the bounded operators on $`E`.
 
 ## Main statements
 
-* `ContRepresentation.integral_comp_comm`: an action operator `π g` of a group representation
-  commutes with every Bochner integral.
-* `ContRepresentation.integratedOperatorL1_apply`, `ContRepresentation.integratedOperatorL1_toL1`:
-  the pointwise formula `π(f) v = ∫ g, f g • π g v ∂μ`.
-* `ContRepresentation.norm_integratedOperatorL1_le`: `‖π(f)‖ ≤ C * ‖f‖₁` when `‖π g‖ ≤ C`.
-* `ContRepresentation.comp_integratedOperatorL1`: `π h ∘L π(f) = π(f (-h + ·))` for a
-  left-invariant measure.
-* `ContRepresentation.continuous_comp_integratedOperatorL1`: `h ↦ π h ∘L π(f)` is continuous in the
-  operator norm.
-* `ContRepresentation.integratedOperatorL1_convolution`: `π(f₁ ⋆ f₂) = π(f₁) ∘L π(f₂)` on an
-  abelian group with a right-invariant measure.
-* `ContRepresentation.integratedOperatorL1_commute`: integrated operators commute on a commutative
-  monoid with any measure.
-* `ContRepresentation.inner_integratedOperatorL1_apply`: the matrix coefficients
-  `⟪w, π(f) v⟫ = ∫ g, f g * ⟪w, π g v⟫ ∂μ`.
-* `ContRepresentation.adjoint_integratedOperatorL1`: `π(f)† = π(f^*)` for a unitary `π`.
-* `ContRepresentation.isStarNormal_integratedOperatorL1`: integrated operators of a unitary
+* {forward}`ContRepresentation.integral_comp_comm`: an action operator $`\pi g` of a group
+  representation commutes with every Bochner integral.
+* {forward}`ContRepresentation.integratedOperatorL1_apply`,
+  {forward}`ContRepresentation.integratedOperatorL1_toL1`: the pointwise formula
+  $`\pi(f) v = \int f(g) \cdot \pi g v \, d\mu(g)`.
+* {forward}`ContRepresentation.norm_integratedOperatorL1_le`: $`\|\pi(f)\| \le C \cdot \|f\|_1` when
+  $`\|\pi g\| \le C`.
+* {forward}`ContRepresentation.comp_integratedOperatorL1`:
+  $`\pi h \circ \pi(f) = \pi(f(-h + \cdot))` for a left-invariant measure.
+* {forward}`ContRepresentation.continuous_comp_integratedOperatorL1`:
+  $`h \mapsto \pi h \circ \pi(f)` is continuous in the operator norm.
+* {forward}`ContRepresentation.integratedOperatorL1_convolution`:
+  $`\pi(f_1 \star f_2) = \pi(f_1) \circ \pi(f_2)` on an abelian group with a right-invariant
+  measure.
+* {forward}`ContRepresentation.integratedOperatorL1_commute`: integrated operators commute on a
+  commutative monoid with any measure.
+* {forward}`ContRepresentation.inner_integratedOperatorL1_apply`: the matrix coefficients
+  $`\langle w, \pi(f) v \rangle = \int f(g) \langle w, \pi g v \rangle \, d\mu(g)`.
+* {forward}`ContRepresentation.adjoint_integratedOperatorL1`: $`\pi(f)^\dagger = \pi(f^*)` for a
+  unitary $`\pi`.
+* {forward}`ContRepresentation.isStarNormal_integratedOperatorL1`: integrated operators of a unitary
   abelian-group representation are normal for an inversion-invariant measure.
-* `ContRepresentation.tendsto_integratedOperatorL1_apply`: weights of unit integral and bounded
-  `L¹` norm concentrating at `0` form an approximate identity, `π(f i) v → v`.
-* `ContRepresentation.mem_closure_range_integratedOperatorL1_apply`: the integrated form is
-  nondegenerate, every `v` being a limit of vectors `π(f) v`.
+* {forward}`ContRepresentation.tendsto_integratedOperatorL1_apply`: weights of unit integral and
+  bounded $`L^1` norm concentrating at $`0` form an approximate identity, $`\pi(f i) v \to v`.
+* {forward}`ContRepresentation.mem_closure_range_integratedOperatorL1_apply`: the integrated form is
+  nondegenerate, every $`v` being a limit of vectors $`\pi(f) v`.
 
 ## Implementation notes
 
-The definition integrates the orbits `g ↦ f g • π g v` pointwise in `v` and only then bundles the
-result into an operator. The operator-valued map `g ↦ π g` need not be strongly measurable for the
-operator norm: for the regular representation of `ℝ` on `L²(ℝ)`, distinct translations are at
-operator distance `2`, so the map is not almost everywhere separably valued, and `π(f)` cannot be
-written as a Bochner integral in `E →L E`. This is also why
-`ContRepresentation.integratedOperator`, which averages a *norm*-continuous representation
-of a compact group against a continuous weight, does not apply here. The strong continuity and the
-uniform bound are hypotheses of the definition: they are exactly what makes the integrand
-integrable, and they hold for the unitary representations that are the main application.
-Measurability of the integrands `g ↦ f g • π g v` is read off from the continuity of the orbits and
-the inner regularity of `μ` for compact sets
-(`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`): an integrable weight lives on a
-σ-finite set, which up to a null set is a countable union of compact sets with separable images.
-The Haar measure `MeasureTheory.Measure.addHaar` of a locally compact group is regular, hence has
-this property, so no second countability of `G` or separability of `E` is needed. Only the
-convolution identity, which integrates over `G × G`, still asks for
-`SecondCountableTopologyEither G E`.
+The definition integrates the orbits $`g \mapsto f g \cdot \pi g v` pointwise in $`v` and only then
+bundles the result into an operator. The operator-valued map $`g \mapsto \pi g` need not be strongly
+measurable for the operator norm: for the regular representation of $`\mathbb{R}` on
+$`L^2(\mathbb{R})`, distinct translations are at operator distance $`2`, so the map is not almost
+everywhere separably valued, and $`\pi(f)` cannot be written as a Bochner integral in $`E \to L E`.
+This is also why
+{name (scope := "TauCeti.RepresentationTheory.Compact.Integrated")}`TauCeti.ContRepresentation.integratedOperator`,
+which averages a _norm_-continuous representation of a compact group against a continuous weight,
+does not apply here. The strong continuity and the uniform bound are hypotheses of the definition:
+they are exactly what makes the integrand integrable, and they hold for the unitary representations
+that are the main application. Measurability of the integrands $`g \mapsto f g \cdot \pi g v` is
+read off from the continuity of the orbits and the inner regularity of $`\mu` for compact sets
+({name}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`): an integrable weight
+lives on a σ-finite set, which up to a null set is a countable union of compact sets with separable
+images. The Haar measure {name}`MeasureTheory.Measure.addHaar` of a locally compact group is
+regular, hence has this property, so no second countability of $`G` or separability of $`E` is
+needed. Only the convolution identity, which integrates over $`G \times G`, still asks for
+{name}`SecondCountableTopologyEither` for $`G` and $`E`.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §3.2.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §3.2.
 -/
 
 public section
@@ -112,7 +121,7 @@ variable {𝕜 G E X : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup E] [No
   [NormedSpace ℝ E] [MeasurableSpace X]
 
 /-- Every action operator of a group representation commutes with the Bochner integral. No
-integrability is needed, because `π g` is invertible with inverse `π g⁻¹`. -/
+integrability is needed, because {lean}`π g` is invertible with inverse {lean}`π g⁻¹`. -/
 theorem _root_.ContRepresentation.integral_comp_comm (π : ContRepresentation 𝕜 G E) (g : G)
     {μ : Measure X} (φ : X → E) : ∫ x, π g (φ x) ∂μ = π g (∫ x, φ x ∂μ) :=
   (ContinuousLinearEquiv.unitsEquiv 𝕜 E (π.toMonoidHom.toHomUnits g)).integral_comp_comm φ
@@ -135,7 +144,7 @@ private theorem integrable_smul_apply (hcont : ∀ v, Continuous fun g : G ↦ �
 
 omit [TopologicalSpace G] [R1Space G] [BorelSpace G] [μ.InnerRegularCompactLTTop]
   [SMulCommClass ℝ 𝕜 E] in
-/-- The integral of the integrand of the integrated form is bounded by the `L¹` norm of the
+/-- The integral of the integrand of the integrated form is bounded by the $`L^1` norm of the
 weight. -/
 private theorem norm_integral_smul_apply_le {C : ℝ} (hC : ∀ g, ‖π g‖ ≤ C) {f : G → 𝕜}
     (hf : Integrable f μ) (v : E) :
@@ -148,10 +157,11 @@ private theorem norm_integral_smul_apply_le {C : ℝ} (hC : ∀ g, ‖π g‖ �
     _ = C * (∫ g, ‖f g‖ ∂μ) * ‖v‖ := by rw [integral_mul_const]; ring
 
 variable (π) in
-/-- The **integrated form** of a strongly continuous, uniformly bounded representation `π` of an
-additive monoid `G` (written multiplicatively as `Multiplicative G`): the bounded operator
-`π(f) = ∫ g, f g • π g ∂μ` attached to an integrable weight `f`, defined pointwise by the Bochner
-integral `π(f) v = ∫ g, f g • π g v ∂μ` of the continuous orbit `g ↦ π g v`. -/
+/-- The *integrated form* of a strongly continuous, uniformly bounded representation {lean}`π` of an
+additive monoid {lean}`G` (written multiplicatively as {lean}`Multiplicative G`): the bounded
+operator $`\pi(f) = \int f(g) \cdot \pi g \, d\mu(g)` attached to an integrable weight $`f`, defined
+pointwise by the Bochner integral $`\pi(f) v = \int f(g) \cdot \pi g v \, d\mu(g)` of the continuous
+orbit $`g \mapsto \pi g v`. -/
 noncomputable def _root_.ContRepresentation.integratedOperatorL1
     (hcont : ∀ v, Continuous fun g : G ↦ π (.ofAdd g) v)
     (hbdd : ∃ C, ∀ g, ‖π g‖ ≤ C) (μ : Measure G) [μ.InnerRegularCompactLTTop] :
@@ -197,14 +207,14 @@ theorem _root_.ContRepresentation.integratedOperatorL1_toL1 {f : G → 𝕜} (hf
   filter_upwards [hf.coeFn_toL1] with g hg
   rw [hg]
 
-/-- On an incomplete space every Bochner integral is the junk value `0`, so the integrated form
+/-- On an incomplete space every Bochner integral is the junk value $`0`, so the integrated form
 vanishes. -/
 theorem _root_.ContRepresentation.integratedOperatorL1_of_not_completeSpace
     (hE : ¬CompleteSpace E) (f : G →₁[μ] 𝕜) : π.integratedOperatorL1 hcont hbdd μ f = 0 := by
   ext v
   simp [ContRepresentation.integratedOperatorL1_apply, integral_of_not_completeSpace hE]
 
-/-- The integrated form is bounded by the uniform bound of the representation times the `L¹`
+/-- The integrated form is bounded by the uniform bound of the representation times the $`L^1`
 norm of the weight. -/
 theorem _root_.ContRepresentation.norm_integratedOperatorL1_le {C : ℝ} (hC : ∀ g, ‖π g‖ ≤ C)
     (f : G →₁[μ] 𝕜) :
@@ -224,8 +234,8 @@ variable {𝕜 G E : Type*} [NontriviallyNormedField 𝕜] [AddGroup G] [Topolog
   {μ : Measure G} [μ.InnerRegularCompactLTTop] {π : ContRepresentation 𝕜 (Multiplicative G) E}
   {hcont : ∀ v, Continuous fun g : G ↦ π (.ofAdd g) v} {hbdd : ∃ C, ∀ g, ‖π g‖ ≤ C}
 
-/-- Translating the weight on the left by `h` amounts to composing the integrated form with
-`π h`. -/
+/-- Translating the weight on the left by {lean}`h` amounts to composing the integrated form with
+{lean}`π h`. -/
 theorem _root_.ContRepresentation.comp_integratedOperatorL1 [MeasurableAdd G]
     [μ.IsAddLeftInvariant] (h : G) (f : G →₁[μ] 𝕜) :
     π (.ofAdd h) ∘L π.integratedOperatorL1 hcont hbdd μ f =
@@ -252,9 +262,10 @@ theorem _root_.ContRepresentation.comp_integratedOperatorL1 [MeasurableAdd G]
   rw [hcomp, ← integral_add_left_eq_self (fun g ↦ f (-h + g) • π (.ofAdd g) v) h]
   simp [ofAdd_add]
 
-/-- Although `π` is only strongly continuous, `h ↦ π h ∘L π(f)` is continuous in the operator norm:
-by `comp_integratedOperatorL1` it is the integrated form of the left translates of `f`, which
-depend continuously on `h` in `L¹`. -/
+/-- Although {lean}`π` is only strongly continuous, $`h \mapsto \pi h \circ \pi(f)` is continuous in
+the operator norm: by
+{name (full := ContRepresentation.comp_integratedOperatorL1)}`comp_integratedOperatorL1` it is the
+integrated form of the left translates of {lean}`f`, which depend continuously on $`h` in $`L^1`. -/
 theorem _root_.ContRepresentation.continuous_comp_integratedOperatorL1
     [IsTopologicalAddGroup G] [MeasurableAdd G] [μ.IsAddLeftInvariant] [IsLocallyFiniteMeasure μ]
     (f : G →₁[μ] 𝕜) :
@@ -335,7 +346,7 @@ variable {𝕜 G E : Type*} [RCLike 𝕜] [AddCommGroup G] [TopologicalSpace G] 
   {hcont : ∀ v, Continuous fun g : G ↦ π (.ofAdd g) v} {hbdd : ∃ C, ∀ g, ‖π g‖ ≤ C}
 
 /-- The integrated form turns convolution of weights into composition of operators:
-`π(f₁ ⋆ f₂) = π(f₁) ∘L π(f₂)`. -/
+$`\pi(f_1 \star f_2) = \pi(f_1) \circ \pi(f_2)`. -/
 theorem _root_.ContRepresentation.integratedOperatorL1_convolution {f₁ f₂ : G → 𝕜}
     (hf₁ : Integrable f₁ μ) (hf₂ : Integrable f₂ μ) :
     π.integratedOperatorL1 hcont hbdd μ
@@ -407,7 +418,7 @@ variable {𝕜 G E : Type*} [RCLike 𝕜] [AddGroup G] [TopologicalSpace G] [Mea
   {hcont : ∀ v, Continuous fun g : G ↦ π (.ofAdd g) v} {hbdd : ∃ C, ∀ g, ‖π g‖ ≤ C}
 
 /-- The adjoint of the integrated form of a unitary representation is the integrated form of the
-involuted weight `g ↦ conj (f (-g))`. -/
+involuted weight $`g \mapsto \overline{f(-g)}`. -/
 theorem _root_.ContRepresentation.adjoint_integratedOperatorL1 [MeasurableNeg G]
     [μ.IsNegInvariant] (hπ : ContRepresentation.IsUnitary π) (f : G →₁[μ] 𝕜) :
     ContinuousLinearMap.adjoint (π.integratedOperatorL1 hcont hbdd μ f) =
@@ -458,10 +469,10 @@ variable {𝕜 G E : Type*} [RCLike 𝕜] [AddMonoid G] [TopologicalSpace G] [Me
   {μ : Measure G} [μ.InnerRegularCompactLTTop] {π : ContRepresentation 𝕜 (Multiplicative G) E}
   {hcont : ∀ v, Continuous fun g : G ↦ π (.ofAdd g) v} {hbdd : ∃ C, ∀ g, ‖π g‖ ≤ C}
 
-/-- **Approximate identities for the integrated form.** If the weights `f i` eventually have unit
-integral and `L¹` norm at most `C`, and concentrate at `0` (for every neighbourhood `U` of `0`,
-eventually `f i` vanishes almost everywhere outside `U`), then `π(f i)` tends strongly to the
-identity: `π(f i) v → v` for every `v`. -/
+/-- *Approximate identities for the integrated form.* If the weights $`f(i)` eventually have unit
+integral and $`L^1` norm at most {lean}`C`, and concentrate at $`0` (for every neighbourhood
+{lean}`U` of $`0`, eventually $`f(i)` vanishes almost everywhere outside {lean}`U`), then
+$`\pi(f i)` tends strongly to the identity: $`\pi(f i) v \to v` for every {lean}`v`. -/
 theorem _root_.ContRepresentation.tendsto_integratedOperatorL1_apply {ι : Type*} {l : Filter ι}
     {f : ι → G →₁[μ] 𝕜} {C : ℝ} (hf : ∀ᶠ i in l, ∫ g, f i g ∂μ = 1)
     (hfC : ∀ᶠ i in l, ‖f i‖ ≤ C)
@@ -472,9 +483,9 @@ theorem _root_.ContRepresentation.tendsto_integratedOperatorL1_apply {ι : Type*
     (L1.integrable_coeFn (f i)).aefinStronglyMeasurable.aestronglyMeasurable_smul (hcont v)) ?_
   simpa using (hcont v).tendsto 0
 
-/-- **The integrated form is nondegenerate.** For a measure positive on nonempty open sets and
+/-- *The integrated form is nondegenerate.* For a measure positive on nonempty open sets and
 finite on some neighbourhood of each point, such as a Haar measure on a locally compact group, every
-vector `v` is a limit of vectors `π(f) v`. -/
+vector {lean}`v` is a limit of vectors $`\pi(f) v`. -/
 theorem _root_.ContRepresentation.mem_closure_range_integratedOperatorL1_apply
     [μ.IsOpenPosMeasure] [IsLocallyFiniteMeasure μ] (v : E) :
     v ∈ closure (Set.range fun f : G →₁[μ] 𝕜 ↦ π.integratedOperatorL1 hcont hbdd μ f v) := by

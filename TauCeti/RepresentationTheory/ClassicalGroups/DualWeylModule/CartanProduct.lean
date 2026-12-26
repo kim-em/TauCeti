@@ -8,38 +8,51 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Basic
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan product of Weyl module vectors
 
-Given any matrix `L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R` and
-rectangular matrices `g₁ : Matrix (Fin N) (Fin N₁) R`, `g₂ : Matrix (Fin N) (Fin N₂) R`,
-`cartanProduct L g₁ g₂ y η` applies `L` to the pure coordinate tensor of
-`schurMatrix μ₁ g₁ *ᵥ y` and `schurMatrix μ₂ g₂ *ᵥ η`. When `L` is a left inverse of a Cartan
-embedding `M` and the pure tensor lies in the range of `M`, this is the unique preimage under `M`,
-i.e. the Cartan product of `y` and `η`.
+Given any matrix
+{forward_lean (ns := TauCeti.DualWeylModule)}`(L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R)`
+and rectangular matrices
+{forward_lean (ns := TauCeti.DualWeylModule)}`(g₁ : Matrix (Fin N) (Fin N₁) R)`,
+{forward_lean (ns := TauCeti.DualWeylModule)}`(g₂ : Matrix (Fin N) (Fin N₂) R)`,
+$`\operatorname{cartanProduct}(L, g_1, g_2, y, \eta)` applies $`L` to the pure coordinate tensor of
+$`\operatorname{schurMatrix}(\mu_1, g_1) \cdot y` and
+$`\operatorname{schurMatrix}(\mu_2, g_2) \cdot \eta`. When $`L` is a left inverse of a Cartan
+embedding $`M` and the pure tensor lies in the range of $`M`, this is the unique preimage under
+$`M`, i.e. the Cartan product of $`y` and $`\eta`.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.cartanProduct`: applies `L` to the pure tensor of
-  `schurMatrix μ₁ g₁ *ᵥ y` and `schurMatrix μ₂ g₂ *ᵥ η`.
+* {forward}`TauCeti.DualWeylModule.cartanProduct`: applies $`L` to the pure tensor of
+  $`\operatorname{schurMatrix}(\mu_1, g_1) \cdot y` and
+  $`\operatorname{schurMatrix}(\mu_2, g_2) \cdot \eta`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.map_cartanProduct`: base change of `cartanProduct` along any ring
-  homomorphism `φ : R →+* S`.
-* `TauCeti.DualWeylModule.smul_schurMatrix_mulVec_cartanProduct`: equivariance
-  `c • (schurMatrix ν g *ᵥ cartanProduct L ι₁ ι₂ y η) = cartanProduct L (g * ι₁) (g' * ι₂) y η`.
-* `TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_cartanProduct`: multiplicativity of
-  the star-Gram norm under `cartanProduct` for a star-Gram isometry `M` and `ι₁ᴴ * ι₁ = 1`,
-  `ι₂ᴴ * ι₂ = 1`.
+* {forward}`TauCeti.DualWeylModule.map_cartanProduct`: base change of
+  {forward (full := TauCeti.DualWeylModule.cartanProduct)}`cartanProduct` along any ring
+  homomorphism $`\varphi` from $`R` to $`S`.
+* {forward}`TauCeti.DualWeylModule.smul_schurMatrix_mulVec_cartanProduct`: equivariance
+  $`c \bullet (\operatorname{schurMatrix}(\nu, g) \cdot \operatorname{cartanProduct}(L, \iota_1, \iota_2, y, \eta)) = \operatorname{cartanProduct}(L, g \iota_1, g' \iota_2, y, \eta)`.
+* {forward}`TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_cartanProduct`:
+  multiplicativity of the star-Gram norm under
+  {forward (full := TauCeti.DualWeylModule.cartanProduct)}`cartanProduct` for a star-Gram isometry
+  $`M` and $`\iota_1^H \iota_1 = 1`, $`\iota_2^H \iota_2 = 1`.
 
 ## Attribution
 
-Adapted and generalized from `New.Rows.cartanProduct`, `New.Rows.map_cartanProduct`,
-`New.Rows.weylRep_mulVec_cartanProduct`, and `New.Rows.weylNormSq_cartanProduct` in
-`grh/src/Lib/GLn/Dual.lean` of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic PBC), revision `72fead1`.
+Adapted and generalized from the source's Cartan product definition, its base-change lemma,
+its Weyl-representation equivariance lemma, and its Weyl norm-square lemma in
+[grh/src/Lib/GLn/Dual.lean][Dual] of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic PBC), revision [72fead1][grhlean-72fead1].
+
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,12 +64,13 @@ namespace TauCeti.DualWeylModule
 
 variable {R : Type*} [CommRing R] {N N₁ N₂ : ℕ} {μ₁ μ₂ ν : YoungDiagram}
 
-/-- Applies an arbitrary matrix `L` to the pure coordinate tensor of `schurMatrix μ₁ g₁ *ᵥ y` and
-`schurMatrix μ₂ g₂ *ᵥ η`, where `g₁` and `g₂` act on `y` and `η` via their Schur matrices. When `L`
-is a left inverse of a Cartan embedding `M` and the pure tensor lies in the range of `M`
-(hypothesis `hM_img` in `smul_schurMatrix_mulVec_cartanProduct` and
-`star_dotProduct_gramMatrix_mulVec_cartanProduct`), this is the unique preimage under `M`, i.e. the
-Cartan product of `y` and `η`. -/
+/-- Applies an arbitrary matrix {lean}`L` to the pure coordinate tensor of
+{lean}`schurMatrix μ₁ g₁ *ᵥ y` and {lean}`schurMatrix μ₂ g₂ *ᵥ η`, where {lean}`g₁` and {lean}`g₂`
+act on {lean}`y` and {lean}`η` via their Schur matrices. When {lean}`L` is a left inverse of a
+Cartan embedding $`M` and the pure tensor lies in the range of $`M` (hypothesis on the image of $`M`
+in {forward}`smul_schurMatrix_mulVec_cartanProduct` and
+{forward}`star_dotProduct_gramMatrix_mulVec_cartanProduct`), this is the unique preimage under $`M`,
+i.e. the Cartan product of {lean}`y` and {lean}`η`. -/
 noncomputable def cartanProduct
     (L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R)
     (g₁ : Matrix (Fin N) (Fin N₁) R) (g₂ : Matrix (Fin N) (Fin N₂) R)
@@ -64,7 +78,7 @@ noncomputable def cartanProduct
     BoundedSSYT N ν → R :=
   L *ᵥ fun p ↦ (schurMatrix μ₁ g₁ *ᵥ y) p.fst * (schurMatrix μ₂ g₂ *ᵥ η) p.snd
 
-/-- Defining formula for `cartanProduct`. -/
+/-- Defining formula for {name}`cartanProduct`. -/
 theorem cartanProduct_def
     (L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R)
     (g₁ : Matrix (Fin N) (Fin N₁) R) (g₂ : Matrix (Fin N) (Fin N₂) R)
@@ -73,7 +87,7 @@ theorem cartanProduct_def
       L *ᵥ fun p ↦ (schurMatrix μ₁ g₁ *ᵥ y) p.fst * (schurMatrix μ₂ g₂ *ᵥ η) p.snd :=
   (rfl)
 
-/-- Base change of `cartanProduct` along any ring homomorphism `φ : R →+* S`. -/
+/-- Base change of {name}`cartanProduct` along any ring homomorphism {lean}`φ : R →+* S`. -/
 theorem map_cartanProduct {S : Type*} [CommRing S] (φ : R →+* S)
     (L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R)
     (g₁ : Matrix (Fin N) (Fin N₁) R) (g₂ : Matrix (Fin N) (Fin N₂) R)
@@ -84,11 +98,12 @@ theorem map_cartanProduct {S : Type*} [CommRing S] (φ : R →+* S)
   simp only [Function.comp_apply, cartanProduct_def, Matrix.mulVec, dotProduct, map_sum, map_mul,
     Matrix.map_apply, schurMatrix_map]
 
-/-- Equivariance of `cartanProduct`: if `L * M = 1`,
-`(schurMatrix μ₁ g ⊗ₖ schurMatrix μ₂ g') * M = c • (M * schurMatrix ν g)`, and
-`M *ᵥ cartanProduct L ι₁ ι₂ y η` equals the pure tensor of `schurMatrix μ₁ ι₁ *ᵥ y` and
-`schurMatrix μ₂ ι₂ *ᵥ η`, then
-`c • (schurMatrix ν g *ᵥ cartanProduct L ι₁ ι₂ y η) = cartanProduct L (g * ι₁) (g' * ι₂) y η`. -/
+/-- Equivariance of {name}`cartanProduct`: if $`L \cdot M = 1`,
+{lean}`(schurMatrix μ₁ g ⊗ₖ schurMatrix μ₂ g') * M = c • (M * schurMatrix ν g)`, and
+{lean}`M *ᵥ cartanProduct L ι₁ ι₂ y η` equals the pure tensor of {lean}`schurMatrix μ₁ ι₁ *ᵥ y` and
+{lean}`schurMatrix μ₂ ι₂ *ᵥ η`, then
+{lean}`c • (schurMatrix ν g *ᵥ cartanProduct L ι₁ ι₂ y η) = cartanProduct L (g * ι₁) (g' * ι₂) y η`.
+-/
 theorem smul_schurMatrix_mulVec_cartanProduct [DecidableEq (BoundedSSYT N ν)]
     {M : Matrix (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) (BoundedSSYT N ν) R}
     {L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R}
@@ -111,11 +126,12 @@ theorem smul_schurMatrix_mulVec_cartanProduct [DecidableEq (BoundedSSYT N ν)]
       rw [Matrix.mulVec_mulVec, hLM, Matrix.one_mulVec]
     _ = cartanProduct L (g * ι₁) (g' * ι₂) y η := by rw [h_img, cartanProduct_def]
 
-/-- Multiplicativity of the star-Gram norm under `cartanProduct`: if `M` is a star-Gram isometry,
-`M *ᵥ cartanProduct L ι₁ ι₂ y η` equals the pure tensor of `schurMatrix μ₁ ι₁ *ᵥ y` and
-`schurMatrix μ₂ ι₂ *ᵥ η`, and `ι₁ᴴ * ι₁ = 1`, `ι₂ᴴ * ι₂ = 1`, then
-`star (cartanProduct L ι₁ ι₂ y η) ⬝ᵥ gramMatrix R N ν *ᵥ cartanProduct L ι₁ ι₂ y η =
-(star y ⬝ᵥ gramMatrix R N₁ μ₁ *ᵥ y) * (star η ⬝ᵥ gramMatrix R N₂ μ₂ *ᵥ η)`. -/
+/-- Multiplicativity of the star-Gram norm under {name}`cartanProduct`: if {lean}`M` is a star-Gram
+isometry, {lean}`M *ᵥ cartanProduct L ι₁ ι₂ y η` equals the pure tensor of
+{lean}`schurMatrix μ₁ ι₁ *ᵥ y` and {lean}`schurMatrix μ₂ ι₂ *ᵥ η`, and {lean}`ι₁ᴴ * ι₁ = 1`,
+{lean}`ι₂ᴴ * ι₂ = 1`, then
+{lean}`star (cartanProduct L ι₁ ι₂ y η) ⬝ᵥ gramMatrix R N ν *ᵥ cartanProduct L ι₁ ι₂ y η = (star y ⬝ᵥ gramMatrix R N₁ μ₁ *ᵥ y) * (star η ⬝ᵥ gramMatrix R N₂ μ₂ *ᵥ η)`.
+-/
 theorem star_dotProduct_gramMatrix_mulVec_cartanProduct [StarRing R]
     {M : Matrix (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) (BoundedSSYT N ν) R}
     {L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ₁ × BoundedSSYT N μ₂) R}

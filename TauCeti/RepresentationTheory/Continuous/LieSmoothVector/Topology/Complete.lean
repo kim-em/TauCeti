@@ -10,50 +10,54 @@ import TauCeti.Analysis.LocallyConvex.WithSeminorms
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Complete
 import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Closed
 import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth vectors are complete
 
-Let `π` be a strongly continuous representation of a real Lie group `G` on a Banach space `V`:
-every orbit map `g ↦ π g v` is continuous. For a basis `b` of the Lie algebra, the smooth
+Let $`\pi` be a strongly continuous representation of a real Lie group $`G` on a Banach space $`V`:
+every orbit map $`g \mapsto \pi g v` is continuous. For a basis $`b` of the Lie algebra, the smooth
 vectors with the topology of the word seminorms `P_k(v) = ∑_{|w| ≤ k} ‖dπ(b_w) v‖`
 (`ContRepresentation.LieSmoothSpace I π b`) form a complete space
-(`ContRepresentation.LieSmoothSpace.completeSpace_basis`). When `[NormedAlgebra ℝ 𝕜]` and
-`[IsScalarTower ℝ 𝕜 V]`, the same holds for any finite family `X` of left-invariant derivations
-spanning the Lie algebra (`ContRepresentation.LieSmoothSpace.completeSpace`). That space is
-already Hausdorff and metrizable (`ContRepresentation.LieSmoothSpace.instMetrizableSpace`), and
-locally convex over `ℝ` when `[NormedSpace ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]`
-(`ContRepresentation.LieSmoothSpace.instLocallyConvexSpace`); with those hypotheses it is a
+({forward}`ContRepresentation.LieSmoothSpace.completeSpace_basis`). When `[NormedAlgebra ℝ 𝕜]` and
+`[IsScalarTower ℝ 𝕜 V]`, the same holds for any finite family $`X` of left-invariant derivations
+spanning the Lie algebra ({forward}`ContRepresentation.LieSmoothSpace.completeSpace`). That space is
+already Hausdorff and metrizable ({name}`ContRepresentation.LieSmoothSpace.instMetrizableSpace`),
+and locally convex over $`\mathbb{R}` when `[NormedSpace ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]`
+({name}`ContRepresentation.LieSmoothSpace.instLocallyConvexSpace`); with those hypotheses it is a
 Fréchet space.
 
-Let `(uₙ)` be Cauchy for every `P_k`. Then for every word `w` the vectors `dπ(X_w) uₙ` converge
-in `V`, say to `z_w`, and we put `v = z_[]`.
+Let $`(u_n)` be Cauchy for every $`P_k`. Then for every word $`w` the vectors `dπ(X_w) uₙ` converge
+in $`V`, say to $`z_w`, and we put `v = z_[]`.
 
-* *The limit `v` is smooth.* The orbit maps `φₙ = (g ↦ π g uₙ)` are smooth, and their iterated
-  derivatives along the left-invariant vector fields of `X` are the orbit maps of the
-  `dπ(X_w) uₙ`. Baire category on the group gives a compact bound for the action.
-  The distance estimate `exists_dist_iteratedFDerivWithin_orbit_le` then gives uniform
-  Cauchy convergence of the coordinate derivatives on compact chart targets. By the
-  completeness of the weak Whitney topology
-  (`ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`) their limit is a
-  smooth map, which is the orbit map of `v`.
-* *The derived actions pass to the limit.* If smooth vectors `vₙ → v` and `dπ(Y) vₙ → z` in `V`,
-  then `lieDerivative π Y v = z`: along the one-parameter subgroup `t ↦ exp(tY)` the derivatives
-  `π(exp tY) dπ(Y) vₙ` converge locally uniformly to `π(exp tY) z`, so the limit
-  `t ↦ π(exp tY) v` has derivative `z` at `0`. By induction on words, `dπ(X_w) v = z_w`, hence
-  `uₙ → v` for every `P_k` (`ContRepresentation.lieDerivative_eq_of_tendsto`).
+* _The limit $`v` is smooth._ The orbit maps $`\varphi_n = (g \mapsto \pi g u_n)` are smooth, and
+  their iterated derivatives along the left-invariant vector fields of $`X` are the orbit maps of
+  the `dπ(X_w) uₙ`. Baire category on the group gives a compact bound for the action. The distance
+  estimate
+  {name (full := ContRepresentation.LieSmoothSpace.exists_dist_iteratedFDerivWithin_orbit_le)}`exists_dist_iteratedFDerivWithin_orbit_le`
+  then gives uniform Cauchy convergence of the coordinate derivatives on compact chart targets. By
+  the completeness of the weak Whitney topology
+  ({name}`ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`) their limit is a
+  smooth map, which is the orbit map of $`v`.
+* _The derived actions pass to the limit._ If smooth vectors $`v_n \to v` and `dπ(Y) vₙ → z` in
+  $`V`, then $`\operatorname{lieDerivative}(\pi, Y, v) = z`: along the one-parameter subgroup
+  `t ↦ exp(tY)` the derivatives `π(exp tY) dπ(Y) vₙ` converge locally uniformly to `π(exp tY) z`, so
+  the limit `t ↦ π(exp tY) v` has derivative $`z` at $`0`. By induction on words, `dπ(X_w) v = z_w`,
+  hence $`u_n \to v` for every $`P_k` ({name}`ContRepresentation.lieDerivative_eq_of_tendsto`).
 
 ## Main results
 
-* `ContRepresentation.LieSmoothSpace.completeSpace_basis`: for a strongly continuous
-  representation on a Banach space and a basis `b` of the Lie algebra, `LieSmoothSpace I π b` is
+* {forward}`ContRepresentation.LieSmoothSpace.completeSpace_basis`: for a strongly continuous
+  representation on a Banach space and a basis $`b` of the Lie algebra, `LieSmoothSpace I π b` is
   complete.
-* `ContRepresentation.LieSmoothSpace.completeSpace`: the same for any finite family `X` spanning
-  the Lie algebra, when `[NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]`.
+* {forward}`ContRepresentation.LieSmoothSpace.completeSpace`: the same for any finite family $`X`
+  spanning the Lie algebra, when `[NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]`.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -147,9 +151,9 @@ private theorem isLieSmoothVector_of_cauchy [I.Boundaryless] [CompleteSpace V] [
   rw [isLieSmoothVector_iff, heq]
   exact h.contMDiff
 
-/-- **The smooth vectors are complete, for a basis.** For a strongly continuous
-representation of a real Lie group on a Banach space and a basis `b` of the Lie algebra, the
-smooth vectors with the topology of the word seminorms of `b` are complete. -/
+/-- *The smooth vectors are complete, for a basis.* For a strongly continuous
+representation of a real Lie group on a Banach space and a basis {lean}`b` of the Lie algebra, the
+smooth vectors with the topology of the word seminorms of {lean}`b` are complete. -/
 theorem completeSpace_basis [I.Boundaryless] [CompleteSpace V] [Fintype ι]
     (hπ : ∀ v, Continuous fun g ↦ π g v) (b : Module.Basis ι ℝ (LeftInvariantDerivation I G)) :
     CompleteSpace (LieSmoothSpace I π b) := by
@@ -186,11 +190,11 @@ theorem completeSpace_basis [I.Boundaryless] [CompleteSpace V] [Fintype ι]
   rw [hv, hw]
   exact hz w
 
-/-- **The smooth vectors are complete.** For a strongly continuous representation of a real Lie
-group on a Banach space and a family `X` of left-invariant derivations spanning the Lie algebra,
-the smooth vectors with the topology of the word seminorms of `X` are complete. Since
-`LieSmoothSpace I π X` is metrizable and, under these hypotheses, locally convex over `ℝ`, it is a
-Fréchet space. -/
+/-- *The smooth vectors are complete.* For a strongly continuous representation of a real Lie group
+on a Banach space and a family {lean}`X` of left-invariant derivations spanning the Lie algebra, the
+smooth vectors with the topology of the word seminorms of {lean}`X` are complete. Since
+{lean}`LieSmoothSpace I π X` is metrizable and, under these hypotheses, locally convex over
+$`\mathbb{R}`, it is a Fréchet space. -/
 theorem completeSpace [I.Boundaryless] [CompleteSpace V] [Fintype ι] [NormedAlgebra ℝ 𝕜]
     [IsScalarTower ℝ 𝕜 V] (hπ : ∀ v, Continuous fun g ↦ π g v)
     {X : ι → LeftInvariantDerivation I G} (hX : Submodule.span ℝ (range X) = ⊤) :

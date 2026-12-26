@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Decomposition
 public import TauCeti.RepresentationTheory.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Integral central characters of rational irreducible representations
 
-Scalar matrices act on a rational irreducible representation of `GL n ℂ` by a unique
-integer power of the scalar. Every occurring torus weight has the same coordinate sum,
-and this sum is the exponent of that central character. Thus the torus weights retain
-the central information that is lost on restricting to `SL n`.
+Scalar matrices act on a rational irreducible representation of $`\operatorname{GL} n \mathbb{C}` by
+a unique integer power of the scalar. Every occurring torus weight has the same coordinate sum, and
+this sum is the exponent of that central character. Thus the torus weights retain the central
+information that is lost on restricting to $`\operatorname{SL} n`.
 
 The scalar-action formula for an occurring weight holds over any field, without a
 finite-dimensionality or rationality assumption. An infinite field is needed to recover
@@ -23,7 +25,7 @@ weight in the complex case. Rank zero is included: its central exponent is zero.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -84,9 +86,10 @@ theorem sum_eq_sum_of_weightSpace_ne_bot [Infinite K] [ρ.IsIrreducible]
   sum_eq_of_forall_apply_scalar_eq_zpow_smul hl
     (apply_scalar_eq_zpow_smul_of_weightSpace_ne_bot hm)
 
-/-- Scalar matrices act on a rational irreducible representation of `GL n ℂ` by a unique
-integer power. The exponent is identified with the coordinate sum of every occurring torus
-weight by `sum_eq_of_forall_apply_scalar_eq_zpow_smul`. -/
+/-- Scalar matrices act on a rational irreducible representation of
+$`\operatorname{GL} n \mathbb{C}` by a unique integer power. The exponent is identified with the
+coordinate sum of every occurring torus weight by
+{name}`sum_eq_of_forall_apply_scalar_eq_zpow_smul`. -/
 theorem IsRationalRep.existsUnique_forall_apply_scalar_eq_zpow_smul
     {W : Type*} [AddCommGroup W] [Module ℂ W]
     {ρ : Representation ℂ (GL (Fin n) ℂ) W} [ρ.IsIrreducible] (h : IsRationalRep ρ) :

@@ -13,32 +13,41 @@ import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.Topology.Algebra.MvPolynomial.Aeval
 import TauCeti.Topology.Algebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary Haar averaging of matrix polynomials
 
-This file uses Zariski density of `Φ → U(n)` (`TauCeti.eq_smul_det_pow_of_unitary`) and normalized
-Haar averaging (`TauCeti.haarProb`) on the compact group `Φ → U(n)` to extract
-determinant-character components of linear forms on polynomials in tuples of complex square
+This file uses Zariski density of $`\Phi \to U(n)` ({name}`TauCeti.eq_smul_det_pow_of_unitary`) and
+normalized Haar averaging ({name}`TauCeti.haarProb`) on the compact group $`\Phi \to U(n)` to
+extract determinant-character components of linear forms on polynomials in tuples of complex square
 matrices.
 
 ## Main results
 
-* `MeasureTheory.Measure.exists_forall_map_eq_integral_unitary_translate`: averaging the unitary
-  translates `q (uᵀ Z)` against any `μ`-integrable weight `w` on `Φ → unitaryGroup n ℂ` produces a
-  polynomial `mean` such that `M mean = ∫ u, w u * M (q (uᵀ Z)) ∂μ` for every `ℂ`-linear functional
-  `M`.
-* `TauCeti.exists_forall_eq_mul_map_det_pow`: for any polynomial `q : MvPolynomial (Φ × n × n) ℂ`
-  and exponents `c : Φ → ℕ`, there is `a : ℂ` such that every `ℂ`-linear functional `M`
-  transforming by `M (q (uᵀ Z)) = t * ∏ τ, det (u τ) ^ c τ` on `Φ → unitaryGroup n ℂ` satisfies
-  `t = a * M (∏ τ, det (Z τ) ^ c τ)`.
+* {forward}`MeasureTheory.Measure.exists_forall_map_eq_integral_unitary_translate`: averaging the
+  unitary translates $`q(u^{\mathsf{T}} Z)` against any $`\mu`-integrable weight $`w` on
+  $`\Phi \to \operatorname{unitaryGroup}(n, \mathbb{C})` produces a polynomial
+  $`\operatorname{mean}` such that
+  $`M(\operatorname{mean}) = \int w(u) \, M(q(u^{\mathsf{T}} Z)) \, d\mu(u)` for every
+  $`\mathbb{C}`-linear functional $`M`.
+* {forward}`TauCeti.exists_forall_eq_mul_map_det_pow`: for any polynomial
+  $`q : \operatorname{MvPolynomial}(\Phi \times n \times n, \mathbb{C})` and exponents
+  $`c : \Phi \to \mathbb{N}`, there is $`a : \mathbb{C}` such that every $`\mathbb{C}`-linear
+  functional $`M` transforming by
+  $`M(q(u^{\mathsf{T}} Z)) = t \cdot \prod_{\tau} \det(u(\tau))^{c(\tau)}` on
+  $`\Phi \to \operatorname{unitaryGroup}(n, \mathbb{C})` satisfies
+  $`t = a \cdot M\left(\prod_{\tau} \det(Z(\tau))^{c(\tau)}\right)`.
 
 ## References
 
-* H. Weyl, *The Classical Groups*, Princeton University Press, 1939, Chapter VIII, §11.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer, 2009, §2.4.
-* Adapted from the averaging section of `src/Lib/GLn/SchurModule/Polarisation.lean` in `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* H. Weyl, _The Classical Groups_, Princeton University Press, 1939, Chapter VIII, §11.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer, 2009, §2.4.
+* Adapted from the averaging section of the file src/Lib/GLn/SchurModule/Polarisation.lean in
+  [grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+  Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -51,10 +60,11 @@ namespace MeasureTheory.Measure
 
 variable {Φ n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Averaging the unitary translates `q (uᵀ Z)` of a polynomial `q` in square matrices against an
-integrable weight `w` with respect to a measure `μ` on `Φ → unitaryGroup n ℂ` produces a
-polynomial `mean` such that `M mean = ∫ u, w u * M (q (uᵀ Z)) ∂μ` for every `ℂ`-linear functional
-`M`. -/
+/-- Averaging the unitary translates $`q(u^{\mathsf{T}} Z)` of a polynomial {lean}`q` in square
+matrices against an integrable weight {lean}`w` with respect to a measure {lean}`μ` on
+{lean}`Φ → unitaryGroup n ℂ` produces a polynomial $`\operatorname{mean}` such that
+$`M(\operatorname{mean}) = \int w(u) \, M(q(u^{\mathsf{T}} Z)) \, d\mu(u)` for every
+$`\mathbb{C}`-linear functional $`M`. -/
 theorem exists_forall_map_eq_integral_unitary_translate
     [MeasurableSpace (Φ → Matrix.unitaryGroup n ℂ)]
     [OpensMeasurableSpace (Φ → Matrix.unitaryGroup n ℂ)]
@@ -103,11 +113,12 @@ namespace TauCeti
 
 variable {Φ n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Unitary averaging for determinant characters.** Let `q : MvPolynomial (Φ × n × n) ℂ` and
-`c : Φ → ℕ`. There exists `a : ℂ` such that every `ℂ`-linear functional `M` satisfying
-`M (q (uᵀ Z)) = t * ∏ τ, det (u τ) ^ c τ` for all `u : Φ → unitaryGroup n ℂ` obeys
-`t = a * M (∏ τ, det (Z τ) ^ c τ)`, where `Z τ` is the matrix of variables
-`(i, j) ↦ X (τ, i, j)`. -/
+/-- *Unitary averaging for determinant characters.* Let {lean}`q : MvPolynomial (Φ × n × n) ℂ` and
+$`c : \Phi \to \mathbb{N}`. There exists $`a : \mathbb{C}` such that every $`\mathbb{C}`-linear
+functional $`M` satisfying $`M(q(u^{\mathsf{T}} Z)) = t \cdot \prod_{\tau} \det(u(\tau))^{c(\tau)}`
+for all $`u : \Phi \to \operatorname{unitaryGroup}(n, \mathbb{C})` obeys
+$`t = a \cdot M\left(\prod_{\tau} \det(Z(\tau))^{c(\tau)}\right)`, where $`Z \tau` is the matrix of
+variables $`(i, j) \mapsto X (\tau, i, j)`. -/
 theorem exists_forall_eq_mul_map_det_pow [Fintype Φ] (c : Φ → ℕ)
     (q : MvPolynomial (Φ × n × n) ℂ) :
     ∃ a : ℂ, ∀ (M : MvPolynomial (Φ × n × n) ℂ →ₗ[ℂ] ℂ) (t : ℂ),

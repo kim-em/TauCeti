@@ -13,43 +13,52 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Produc
 import TauCeti.Analysis.Matrix.Ultra.Integral
 import TauCeti.Analysis.Matrix.Ultra.Mul
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric sup-norm bounds for Schur matrices
 
-Over an ultrametric seminormed commutative ring `R` with `‖1‖ = 1`, the closed unit ball
-`Subring.unitClosedBall R` is a subring of `R`. Since `TauCeti.DualWeylModule.schurMatrix`
-commutes with base change along ring homomorphisms (`schurMatrix_map`), every matrix `z` with
-entries of norm at most `1` has Schur matrix with entries of norm at most `1`, so `schurMatrix μ z`
-acts as a sup-norm contraction on `BoundedSSYT N μ → R`.
-For the determinant-twisted product representation, left multiplication of the inputs by
-changes of basis over the closed unit ball preserves the coordinate sup norm. In particular,
-right translation of an adelic point by an integral change of basis acts this way on its inverse.
+Over an ultrametric seminormed commutative ring $`R` with $`\|1\| = 1`, the closed unit ball
+{name}`Subring.unitClosedBall` of $`R` is a subring of $`R`. Since
+{name}`TauCeti.DualWeylModule.schurMatrix` commutes with base change along ring homomorphisms
+({name (full := TauCeti.DualWeylModule.schurMatrix_map)}`schurMatrix_map`), every matrix $`z` with
+entries of norm at most $`1` has Schur matrix with entries of norm at most $`1`, so
+$`\operatorname{schurMatrix}(\mu, z)` acts as a sup-norm contraction on
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT N μ → R`. For the determinant-twisted
+product representation, left multiplication of the inputs by changes of basis over the closed unit
+ball preserves the coordinate sup norm. In particular, right translation of an adelic point by an
+integral change of basis acts this way on its inverse.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.norm_schurMatrix_apply_le_one`: if `‖z a b‖ ≤ 1` for all `a, b`, then
-  `‖schurMatrix μ z T U‖ ≤ 1` for all `T, U`.
-* `TauCeti.DualWeylModule.norm_schurMatrix_mulVec_le`: if `‖z a b‖ ≤ 1` for all `a, b`, then
-  `‖schurMatrix μ z *ᵥ ξ‖ ≤ ‖ξ‖`.
-* `TauCeti.DualWeylModule.norm_submatrix_schurMatrix_mulVec_le`: the same sup-norm contraction
-  for any reindexed submatrix `(schurMatrix μ z).submatrix f g`.
-* `TauCeti.DualWeylModule.norm_kroneckerPi_schurMatrix_mulVec_le`: the multi-place
-  Kronecker-product contraction `‖kroneckerPi (fun τ ↦ schurMatrix (μ τ) (z τ)) *ᵥ ξ‖ ≤ ‖ξ‖`.
-* `TauCeti.DualWeylModule.norm_prodSchurRep_map_unitClosedBall_mul_mulVec`: invariance of the
-  coordinate sup norm under left multiplication of the inputs by integral changes of basis.
+* {forward}`TauCeti.DualWeylModule.norm_schurMatrix_apply_le_one`: if $`\|z a b\| \le 1` for all
+  $`a, b`, then $`\|\operatorname{schurMatrix}(\mu, z)(T, U)\| \le 1` for all $`T, U`.
+* {forward}`TauCeti.DualWeylModule.norm_schurMatrix_mulVec_le`: if $`\|z a b\| \le 1` for all
+  $`a, b`, then $`\|\operatorname{schurMatrix}(\mu, z) \xi\| \le \|\xi\|`.
+* {forward}`TauCeti.DualWeylModule.norm_submatrix_schurMatrix_mulVec_le`: the same sup-norm
+  contraction for any reindexed submatrix
+  $`\operatorname{submatrix}(\operatorname{schurMatrix}(\mu, z), f, g)`.
+* {forward}`TauCeti.DualWeylModule.norm_kroneckerPi_schurMatrix_mulVec_le`: the multi-place
+  Kronecker-product contraction
+  $`\|\operatorname{kroneckerPi}(\tau \mapsto \operatorname{schurMatrix}(\mu(\tau), z(\tau))) \xi\| \le \|\xi\|`.
+* {forward}`TauCeti.DualWeylModule.norm_prodSchurRep_map_unitClosedBall_mul_mulVec`: invariance of
+  the coordinate sup norm under left multiplication of the inputs by integral changes of basis.
 
 ## Provenance
 
-Adapted and generalized from `New.Rows.norm_schur_mulVec_le` in `src/Lib/GLn/Dual.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from a field with an ultrametric absolute value to any ultrametric seminormed
-commutative ring with `‖1‖ = 1` and rectangular matrices.
+Adapted and generalized from the source's sup-norm contraction lemma for Schur matrices in
+[src/Lib/GLn/Dual.lean][Dual] of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from a field with an ultrametric absolute value to any
+ultrametric seminormed commutative ring with $`\|1\| = 1` and rectangular matrices.
 
-The gauge invariance is used in `New.IsShort.sub_translate` in
+The gauge invariance is used in the source's lemma on translates of short columns in
 [lsernau/grh-lean, New/UpperBound/Size/ShortColumns.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
 -/
 
 public section
@@ -63,8 +72,8 @@ namespace DualWeylModule
 variable {R : Type*} [SeminormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 variable {N N' : ℕ} {μ : YoungDiagram}
 
-/-- If every entry of `z` has norm at most `1` in an ultrametric seminormed commutative ring with
-`‖1‖ = 1`, then every entry of `schurMatrix μ z` has norm at most `1`. -/
+/-- If every entry of {lean}`z` has norm at most $`1` in an ultrametric seminormed commutative ring
+with $`\|1\| = 1`, then every entry of {lean}`schurMatrix μ z` has norm at most $`1`. -/
 theorem norm_schurMatrix_apply_le_one {z : Matrix (Fin N') (Fin N) R} (hz : ∀ a b, ‖z a b‖ ≤ 1)
     (T : BoundedSSYT N' μ) (U : BoundedSSYT N μ) :
     ‖schurMatrix μ z T U‖ ≤ 1 := by
@@ -76,9 +85,9 @@ theorem norm_schurMatrix_apply_le_one {z : Matrix (Fin N') (Fin N) R} (hz : ∀ 
   rw [hz_eq, schurMatrix_map μ (Subring.unitClosedBall R).subtype]
   exact Subring.mem_unitClosedBall.mp (schurMatrix μ z₀ T U).property
 
-/-- **Ultrametric contraction for reindexed Schur matrices.** If every entry of `z` has norm at
-most `1`, then any reindexed submatrix `(schurMatrix μ z).submatrix f g` does not increase the
-sup norm of any vector `ξ`. -/
+/-- *Ultrametric contraction for reindexed Schur matrices.* If every entry of {lean}`z` has norm at
+most $`1`, then any reindexed submatrix {lean}`(schurMatrix μ z).submatrix f g` does not increase
+the sup norm of any vector {lean}`ξ`. -/
 theorem norm_submatrix_schurMatrix_mulVec_le {α β : Type*} [Fintype α] [Fintype β]
     {z : Matrix (Fin N') (Fin N) R} (hz : ∀ a b, ‖z a b‖ ≤ 1)
     (f : α → BoundedSSYT N' μ) (g : β → BoundedSSYT N μ) (ξ : β → R) :
@@ -87,17 +96,17 @@ theorem norm_submatrix_schurMatrix_mulVec_le {α β : Type*} [Fintype α] [Finty
     (M := (schurMatrix μ z).submatrix f g) zero_le_one
     (fun T U ↦ norm_schurMatrix_apply_le_one hz (f T) (g U)) ξ
 
-/-- **Ultrametric contraction for Schur matrices.** If every entry of `z` has norm at most `1`,
-then `schurMatrix μ z` does not increase the sup norm of any vector `ξ`. -/
+/-- *Ultrametric contraction for Schur matrices.* If every entry of {lean}`z` has norm at most $`1`,
+then {lean}`schurMatrix μ z` does not increase the sup norm of any vector {lean}`ξ`. -/
 theorem norm_schurMatrix_mulVec_le {z : Matrix (Fin N') (Fin N) R} (hz : ∀ a b, ‖z a b‖ ≤ 1)
     (ξ : BoundedSSYT N μ → R) :
     ‖schurMatrix μ z *ᵥ ξ‖ ≤ ‖ξ‖ :=
   norm_submatrix_schurMatrix_mulVec_le hz id id ξ
 
-/-- **Multi-place ultrametric contraction for Schur matrices.** Over a finite family of places `Φ`,
-if every matrix `z τ` has entries of norm at most `1`, then the Kronecker product
-`kroneckerPi (fun τ ↦ schurMatrix (μ τ) (z τ))` does not increase the sup norm of any vector
-`ξ`. -/
+/-- *Multi-place ultrametric contraction for Schur matrices.* Over a finite family of places
+{lean}`Φ`, if every matrix $`z \tau` has entries of norm at most $`1`, then the Kronecker product
+{lean}`kroneckerPi (fun τ ↦ schurMatrix (μ τ) (z τ))` does not increase the sup norm of any vector
+{lean}`ξ`. -/
 theorem norm_kroneckerPi_schurMatrix_mulVec_le {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
     {N' N : Φ → ℕ} {μ : Φ → YoungDiagram} {z : ∀ τ, Matrix (Fin (N' τ)) (Fin (N τ)) R}
     (hz : ∀ τ a b, ‖z τ a b‖ ≤ 1) (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → R) :

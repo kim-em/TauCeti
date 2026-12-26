@@ -20,119 +20,135 @@ public import TauCeti.Topology.Algebra.Module.ModuleTopology
 import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jointly continuous representations
 
-A *continuous representation* of a monoid `Γ` with a topology on an `A`-module `M` with a topology,
-in the sense used for Galois representations, is a linear representation `Γ →* End_A M` whose
-action map `Γ × M → M` is jointly continuous. This is stronger than asking each operator to be
-continuous, which is what Mathlib's `ContRepresentation` records: for instance the multiplication
-action of `ℤ_ℓˣ` on `ℚ_ℓ` with the discrete topology has continuous operators but is not jointly
-continuous. This file packages such an action as `TauCeti.ContinuousRep Γ A M` and develops the
-elementary operations needed to build integral models of `ℓ`-adic representations: isomorphisms,
-the trivial representation, products, invariant submodules and quotients, the line attached to a
-continuous character, extension of scalars, and the contragredient representation. Forgetting joint
-continuity is injective, and its image in Mathlib's `ContRepresentation` consists of the jointly
-continuous actions (`TauCeti.ContinuousRep.ofContRepresentation`).
+A _continuous representation_ of a monoid $`\Gamma` with a topology on an $`A`-module $`M` with a
+topology, in the sense used for Galois representations, is a linear representation
+$`\Gamma \to \operatorname{End}_A(M)` (a monoid homomorphism) whose action map
+$`\Gamma \times M \to M` is jointly continuous. This is stronger than asking each operator to be
+continuous, which is what Mathlib's {name}`ContRepresentation` records: for instance the
+multiplication action of $`\mathbb{Z}_{\mathcal{l}}^x` on $`\mathbb{Q}_{\mathcal{l}}` with the
+discrete topology has continuous operators but is not jointly continuous. This file packages such an
+action as {forward}`TauCeti.ContinuousRep` Γ A M and develops the elementary operations needed to
+build integral models of $`\mathcal{l}`-adic representations: isomorphisms, the trivial
+representation, products, invariant submodules and quotients, the line attached to a continuous
+character, extension of scalars, and the contragredient representation. Forgetting joint continuity
+is injective, and its image in Mathlib's {name}`ContRepresentation` consists of the jointly
+continuous actions ({forward}`TauCeti.ContinuousRep.ofContRepresentation`).
 
-The typical module is a finite module `M` over a topological ring `A`, carrying its module
-topology (`IsModuleTopology A M`). Over such modules every linear map is continuous, so an
-equivariant linear equivalence is automatically an isomorphism of continuous representations
-(`TauCeti.ContinuousRep.Iso.ofEquiv`). Joint continuity on such a module can be checked
-on the orbits of a finite generating family
-(`IsModuleTopology.continuous_linearMap_apply_iff_of_span_eq_top`) or, on a free module, on the
-matrix coefficients in a basis (`TauCeti.ContinuousRep.continuous_toMatrix` and its converse
-`TauCeti.ModuleTopology.continuous_linearMap_apply_iff_continuous_toMatrix`). Extension of
-scalars along a continuous ring map `A → B` gives `B ⊗[A] M` its `B`-module topology; the
-base-changed action is again jointly continuous because the tensors `1 ⊗ m` of a finite
-generating family of `M` generate `B ⊗[A] M` and have continuous orbits.
-Likewise, a group acting on a finite projective module acts jointly continuously on its linear
-dual with the module topology: a finite dual basis writes each functional through its values on
-finitely many vectors.
+The typical module is a finite module $`M` over a topological ring $`A`, carrying its module
+topology ({name}`IsModuleTopology` for A and M). Over such modules every linear map is continuous,
+so an equivariant linear equivalence is automatically an isomorphism of continuous representations
+({forward}`TauCeti.ContinuousRep.Iso.ofEquiv`). Joint continuity on such a module can be checked on
+the orbits of a finite generating family
+({name}`IsModuleTopology.continuous_linearMap_apply_iff_of_span_eq_top`) or, on a free module, on
+the matrix coefficients in a basis ({forward}`TauCeti.ContinuousRep.continuous_toMatrix` and its
+converse {name}`TauCeti.ModuleTopology.continuous_linearMap_apply_iff_continuous_toMatrix`).
+Extension of scalars along a continuous ring map $`A \to B` gives $`B \otimes_{A} M` its $`B`-module
+topology; the base-changed action is again jointly continuous because the tensors $`1 \otimes m` of
+a finite generating family of $`M` generate $`B \otimes_{A} M` and have continuous orbits. Likewise,
+a group acting on a finite projective module acts jointly continuously on its linear dual with the
+module topology: a finite dual basis writes each functional through its values on finitely many
+vectors.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep Γ A M`: a representation of `Γ` on `M` whose action is jointly
-  continuous.
-* `TauCeti.ContinuousRep.toContRepresentation` and `TauCeti.ContinuousRep.ofContRepresentation`:
-  conversion between `ContinuousRep` and jointly continuous Mathlib `ContRepresentation`s.
-* `TauCeti.ContinuousRep.trivial`: the trivial representation.
-* `TauCeti.ContinuousRep.subrepresentation`: restriction to an invariant submodule with the
+* {forward}`TauCeti.ContinuousRep` Γ A M: a representation of $`\Gamma` on $`M` whose action is
+  jointly continuous.
+* {forward}`TauCeti.ContinuousRep.toContRepresentation` and
+  {forward}`TauCeti.ContinuousRep.ofContRepresentation`: conversion between
+  {forward (full := TauCeti.ContinuousRep)}`ContinuousRep` and jointly continuous Mathlib
+  {name}`ContRepresentation`s.
+* {forward}`TauCeti.ContinuousRep.trivial`: the trivial representation.
+* {forward}`TauCeti.ContinuousRep.subrepresentation`: restriction to an invariant submodule with the
   subspace topology.
-* `TauCeti.ContinuousRep.quotient`: descent to the quotient by an invariant submodule with the
-  quotient topology.
-* `TauCeti.ContinuousRep.prod`: the componentwise action on a product.
-* `TauCeti.ContinuousRep.ofDistribMulAction`: the representation given by a jointly continuous
-  distributive action commuting with the scalars.
-* `TauCeti.ContinuousRep.Iso`: equivariant continuous linear equivalences, with `refl`, `symm`
-  and `trans`.
-* `TauCeti.ContinuousRep.ofCharacter`: the rank-one representation of a continuous character
-  `Γ →ₜ* Aˣ`.
-* `TauCeti.ContinuousRep.characterExtension`: the unipotent extension of the trivial line by
-  itself on `A × A` attached to a continuous additive character `Γ →ₜ* Multiplicative A`.
-* `TauCeti.ContinuousRep.baseChange`: extension of scalars `B ⊗[A] M` along a continuous
-  coefficient map, using `Representation.baseChange`.
-* `TauCeti.ContinuousRep.Iso.baseChange`: extension of scalars of an isomorphism.
-* `TauCeti.ContinuousRep.baseChangeSelfIso` and `TauCeti.ContinuousRep.baseChangeTransIso`:
-  extension of scalars to `A` itself is trivial, and extension along `A → B → C` is extension
-  along `A → C`.
-* `TauCeti.ContinuousRep.unitsMapCharacter`: the image `Γ →ₜ* Bˣ` of a character `Γ →ₜ* Aˣ`
-  under the coefficient map `A → B`.
-* `TauCeti.ContinuousRep.baseChangeOfCharacterIso`: the base change of a character line is the
-  line of the character composed with `Aˣ → Bˣ`.
-* `TauCeti.ContinuousRep.baseChangeTrivialIso`: the base change of the trivial representation is
-  the trivial representation.
-* `TauCeti.ContinuousRep.dual`: the contragredient representation on `Module.Dual A M`, using
-  `Representation.dual`.
+* {forward}`TauCeti.ContinuousRep.quotient`: descent to the quotient by an invariant submodule with
+  the quotient topology.
+* {forward}`TauCeti.ContinuousRep.prod`: the componentwise action on a product.
+* {forward}`TauCeti.ContinuousRep.ofDistribMulAction`: the representation given by a jointly
+  continuous distributive action commuting with the scalars.
+* {forward}`TauCeti.ContinuousRep.Iso`: equivariant continuous linear equivalences, with
+  {name}`refl`, {name}`symm` and {forward (full := TauCeti.ContinuousRep.Iso.trans)}`trans`.
+* {forward}`TauCeti.ContinuousRep.ofCharacter`: the rank-one representation of a continuous
+  character (a {name}`ContinuousMonoidHom` from $`\Gamma` to $`A^x`).
+* {forward}`TauCeti.ContinuousRep.characterExtension`: the unipotent extension of the trivial line
+  by itself on $`A \times A` attached to a continuous additive character (a
+  {name}`ContinuousMonoidHom` from $`\Gamma` to {name}`Multiplicative` $`A`).
+* {forward}`TauCeti.ContinuousRep.baseChange`: extension of scalars $`B \otimes_{A} M` along a
+  continuous coefficient map, using {name}`Representation.baseChange`.
+* {forward}`TauCeti.ContinuousRep.Iso.baseChange`: extension of scalars of an isomorphism.
+* {forward}`TauCeti.ContinuousRep.baseChangeSelfIso` and
+  {forward}`TauCeti.ContinuousRep.baseChangeTransIso`: extension of scalars to $`A` itself is
+  trivial, and extension along $`A \to B \to C` is extension along $`A \to C`.
+* {forward}`TauCeti.ContinuousRep.unitsMapCharacter`: the image (a {name}`ContinuousMonoidHom` from
+  $`\Gamma` to $`B^x`) of a character (a {name}`ContinuousMonoidHom` from $`\Gamma` to $`A^x`) under
+  the coefficient map $`A \to B`.
+* {forward}`TauCeti.ContinuousRep.baseChangeOfCharacterIso`: the base change of a character line is
+  the line of the character composed with $`A^x \to B^x`.
+* {forward}`TauCeti.ContinuousRep.baseChangeTrivialIso`: the base change of the trivial
+  representation is the trivial representation.
+* {forward}`TauCeti.ContinuousRep.dual`: the contragredient representation on {name}`Module.Dual` A
+  M, using {name}`Representation.dual`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.continuous_apply`: each operator of a continuous representation is
+* {forward}`TauCeti.ContinuousRep.continuous_apply`: each operator of a continuous representation is
   continuous.
-* `TauCeti.ContinuousRep.toContRepresentation_injective` and
-  `TauCeti.ContinuousRep.range_toContRepresentation`: a continuous representation is determined
-  by its operators, and the Mathlib continuous representations arising this way are those with
-  jointly continuous action.
-* `TauCeti.ContinuousRep.continuous_toContRepresentation`: on a finite-dimensional normed space,
-  the operators depend continuously on the group element in the operator norm.
-* `TauCeti.ContinuousRep.finite_range`: a continuous representation on a finite carrier has
+* {forward}`TauCeti.ContinuousRep.toContRepresentation_injective` and
+  {forward}`TauCeti.ContinuousRep.range_toContRepresentation`: a continuous representation is
+  determined by its operators, and the Mathlib continuous representations arising this way are those
+  with jointly continuous action.
+* {forward}`TauCeti.ContinuousRep.continuous_toContRepresentation`: on a finite-dimensional normed
+  space, the operators depend continuously on the group element in the operator norm.
+* {forward}`TauCeti.ContinuousRep.finite_range`: a continuous representation on a finite carrier has
   finite image.
-* `TauCeti.ContinuousRep.isClosed_ker`: a continuous representation of a group on a Hausdorff
-  module has closed kernel.
-* `TauCeti.ContinuousRep.continuous_toMatrix`: the matrix coefficients in a finite basis are
-  continuous.
-* `TauCeti.ContinuousRep.nonempty_iso_ofCharacter_iff`: two character lines are isomorphic
+* {forward}`TauCeti.ContinuousRep.isClosed_ker`: a continuous representation of a group on a
+  Hausdorff module has closed kernel.
+* {forward}`TauCeti.ContinuousRep.continuous_toMatrix`: the matrix coefficients in a finite basis
+  are continuous.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_ofCharacter_iff`: two character lines are isomorphic
   exactly when the characters agree.
-* `TauCeti.ContinuousRep.baseChangeTransIso_trans_baseChangeTransIso`: the two identifications
-  of a threefold scalar extension `A → B → C → D` with the extension along `A → D` agree.
+* {forward}`TauCeti.ContinuousRep.baseChangeTransIso_trans_baseChangeTransIso`: the two
+  identifications of a threefold scalar extension $`A \to B \to C \to D` with the extension along
+  $`A \to D` agree.
 
 ## Implementation notes
 
-`TauCeti.ContinuousRep.Iso` is stated over a semiring, for arbitrary topologies on the carriers.
-Mathlib's `ContRepresentation.Equiv` is attached to `ContRepresentation`, which asks for a ring and
-topological additive groups.
+{forward}`TauCeti.ContinuousRep.Iso` is stated over a semiring, for arbitrary topologies on the
+carriers. Mathlib's {name}`ContRepresentation.Equiv` is attached to {name}`ContRepresentation`,
+which asks for a ring and topological additive groups.
 
-The topology on a base change `B ⊗[A] M` is an instance argument together with
-`IsModuleTopology B (B ⊗[A] M)`, as for any module topology in Mathlib, so a consumer may supply
-`moduleTopology B (B ⊗[A] M)` or any topology known to coincide with it. Only finiteness of `M`
-is needed for the base-changed action to be continuous; projectivity plays no role here. The
-topology on the dual `Module.Dual A M` is supplied the same way; there `M` is finite projective.
+The topology on a base change $`B \otimes_{A} M` is an instance argument together with
+{name}`IsModuleTopology` for B and $`B \otimes_{A} M`, as for any module topology in Mathlib, so a
+consumer may supply $`\operatorname{moduleTopology}(B, B \otimes_{A} M)` or any topology known to
+coincide with it. Only finiteness of $`M` is needed for the base-changed action to be continuous;
+projectivity plays no role here. The topology on the dual {name}`Module.Dual` A M is supplied the
+same way; there $`M` is finite projective.
 
-When the target ring is `B = ℤ`, whatever `A` is, this runs into Mathlib's `ℤ`-module diamond on
-tensor products: written in a statement, `[IsModuleTopology ℤ (ℤ ⊗[A] M)]` elaborates with the
-additive group's `ℤ`-action, while `TauCeti.ContinuousRep.baseChange` asks for it with the tensor
-product's left action `TensorProduct.leftHasSMul`. The two actions agree, but not at instance
-transparency, so `ρ.baseChange ℤ` fails to synthesize the hypothesis, and so does every declaration
-here that extends scalars to `ℤ`, such as `baseChangeSelfIso` for `A = ℤ`. The same happens when
-the topology is given as `moduleTopology ℤ (ℤ ⊗[A] M)`. Installing `TensorProduct.leftHasSMul` as
-a local `SMul ℤ (ℤ ⊗[A] M)` instance before forming `moduleTopology ℤ (ℤ ⊗[A] M)` or stating
-`[IsModuleTopology ℤ (ℤ ⊗[A] M)]` avoids this. Extending scalars from `A = ℤ` to another ring,
-such as `ℚ`, does not meet this diamond.
+When the target ring is $`B = \mathbb{Z}`, whatever $`A` is, this runs into Mathlib's
+$`\mathbb{Z}`-module diamond on tensor products: written in a statement,
+$`[\operatorname{IsModuleTopology}(\mathbb{Z}, \mathbb{Z} \otimes_{A} M)]` elaborates with the
+additive group's $`\mathbb{Z}`-action, while {forward}`TauCeti.ContinuousRep.baseChange` asks for it
+with the tensor product's left action {name}`TensorProduct.leftHasSMul`. The two actions agree, but
+not at instance transparency, so the base change of $`\rho` to $`\mathbb{Z}` fails to synthesize the
+hypothesis, and so does every declaration here that extends scalars to $`\mathbb{Z}`, such as
+{forward (full := TauCeti.ContinuousRep.baseChangeSelfIso)}`baseChangeSelfIso` for
+$`A = \mathbb{Z}`. The same happens when the topology is given as
+$`\operatorname{moduleTopology}(\mathbb{Z}, \mathbb{Z} \otimes_{A} M)`. Installing
+{name}`TensorProduct.leftHasSMul` as a local
+$`\operatorname{SMul}(\mathbb{Z}, \mathbb{Z} \otimes_{A} M)` instance before forming
+$`\operatorname{moduleTopology}(\mathbb{Z}, \mathbb{Z} \otimes_{A} M)` or stating
+$`[\operatorname{IsModuleTopology}(\mathbb{Z}, \mathbb{Z} \otimes_{A} M)]` avoids this. Extending
+scalars from $`A = \mathbb{Z}` to another ring, such as $`\mathbb{Q}`, does not meet this diamond.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1.
 -/
 
 public section
@@ -141,15 +157,16 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- **A jointly continuous representation.** A linear representation of the monoid `Γ` with a
-topology on the `A`-module `M` with a topology, whose action map `Γ × M → M` is continuous. The
-structure assumes no further compatibility of the topologies with the algebraic structure
-(`A` carries no topology here); the declarations that need more state it themselves. -/
+/-- *A jointly continuous representation.* A linear representation of the monoid {lean}`Γ` with a
+topology on the {lean}`A`-module {lean}`M` with a topology, whose action map
+$`\Gamma \times M \to M` is continuous. The structure assumes no further compatibility of the
+topologies with the algebraic structure ({lean}`A` carries no topology here); the declarations that
+need more state it themselves. -/
 structure ContinuousRep (Γ A M : Type*) [Monoid Γ] [TopologicalSpace Γ] [Semiring A]
     [AddCommMonoid M] [Module A M] [TopologicalSpace M] where
   /-- The underlying linear representation. -/
   toRepresentation : Representation A Γ M
-  /-- The action map `Γ × M → M` is jointly continuous. -/
+  /-- The action map $`\Gamma \times M \to M` is jointly continuous. -/
   continuous_action : Continuous fun p : Γ × M => toRepresentation p.1 p.2
 
 namespace ContinuousRep
@@ -187,28 +204,28 @@ theorem coe_mk (ρ : Representation A Γ M) (hρ : Continuous fun p : Γ × M =>
 theorem ext {ρ σ : ContinuousRep Γ A M} (h : ∀ g x, ρ g x = σ g x) : ρ = σ :=
   DFunLike.ext _ _ fun g => LinearMap.ext (h g)
 
-/-- **Joint continuity in the form `fun_prop` uses.** If `f : X → Γ` and `g : X → M` are
-continuous, then so is `x ↦ ρ (f x) (g x)`. This is the field `continuous_action`, stated through
-the coercion `⇑ρ` in compositional form. -/
+/-- *Joint continuity in the form {tactic}`fun_prop` uses.* If $`f : X \to \Gamma` and
+$`g : X \to M` are continuous, then so is {lean}`fun x => ρ (f x) (g x)`. This is the field
+{name}`continuous_action`, stated through the coercion {lean}`⇑ρ` in compositional form. -/
 @[fun_prop]
 theorem _root_.Continuous.continuousRep_apply {X : Type*} [TopologicalSpace X]
     (ρ : ContinuousRep Γ A M) {f : X → Γ} {g : X → M} (hf : Continuous f) (hg : Continuous g) :
     Continuous fun x => ρ (f x) (g x) :=
   ρ.continuous_action.comp (hf.prodMk hg)
 
-/-- **Each operator of a jointly continuous representation is continuous.** -/
+/-- *Each operator of a jointly continuous representation is continuous.* -/
 @[fun_prop]
 theorem continuous_apply (ρ : ContinuousRep Γ A M) (g : Γ) : Continuous (ρ g) := by
   fun_prop
 
-/-- The orbit map `g ↦ ρ g x` of a jointly continuous representation is continuous. -/
+/-- The orbit map $`g \mapsto \rho g x` of a jointly continuous representation is continuous. -/
 @[fun_prop]
 theorem continuous_orbit (ρ : ContinuousRep Γ A M) (x : M) : Continuous fun g => ρ g x := by
   fun_prop
 
 variable (Γ A M) in
-/-- **The trivial continuous representation**: every element of `Γ` acts as the identity of
-`M`. -/
+/-- *The trivial continuous representation*: every element of {lean}`Γ` acts as the identity of
+{lean}`M`. -/
 def trivial : ContinuousRep Γ A M where
   toRepresentation := Representation.trivial A Γ M
   continuous_action := continuous_snd
@@ -225,11 +242,11 @@ theorem toRepresentation_trivial :
 theorem trivial_apply (g : Γ) (x : M) : trivial Γ A M g x = x :=
   (rfl)
 
-/-- Every element of `Γ` acts as the identity operator in the trivial representation. -/
+/-- Every element of {lean}`Γ` acts as the identity operator in the trivial representation. -/
 theorem trivial_apply_eq_id (g : Γ) : trivial Γ A M g = LinearMap.id :=
   Representation.isTrivial_def (Representation.trivial A Γ M) g
 
-/-- **Finite image.** A continuous representation on a finite carrier takes only finitely many
+/-- *Finite image.* A continuous representation on a finite carrier takes only finitely many
 values. -/
 theorem finite_range [Finite M] (ρ : ContinuousRep Γ A M) :
     (Set.range (ρ : Γ → Module.End A M)).Finite :=
@@ -260,8 +277,8 @@ theorem coe_subrepresentation_apply (ρ : ContinuousRep Γ A M) (W : Submodule A
 -- Not `@[simp]`: `toRepresentation_subrepresentation` already rewrites the left-hand side to
 -- `ρ.toRepresentation.subrepresentation σ.toSubmodule _`, so marking this `@[simp]` would
 -- trigger `simpNF`.
-/-- Restricting `ρ` to the submodule carried by a subrepresentation `σ` of `ρ.toRepresentation`
-has `σ.toRepresentation` as its underlying representation. -/
+/-- Restricting {lean}`ρ` to the submodule carried by a subrepresentation {lean}`σ` of
+{lean}`ρ.toRepresentation` has {lean}`σ.toRepresentation` as its underlying representation. -/
 theorem toRepresentation_subrepresentation_toSubmodule (ρ : ContinuousRep Γ A M)
     (σ : Subrepresentation ρ.toRepresentation) :
     (ρ.subrepresentation σ.toSubmodule σ.apply_mem_toSubmodule).toRepresentation =
@@ -295,9 +312,10 @@ end Subquotient
 
 section Constructions
 
-/-- **The continuous representation of a jointly continuous action**: a distributive action of
-`Γ` on `M` commuting with the scalars `A` and continuous as a map `Γ × M → M` is a continuous
-representation, with underlying representation `Representation.ofDistribMulAction`. -/
+/-- *The continuous representation of a jointly continuous action*: a distributive action of
+{lean}`Γ` on {lean}`M` commuting with the scalars {lean}`A` and continuous as a map
+$`\Gamma \times M \to M` is a continuous representation, with underlying representation
+{name}`Representation.ofDistribMulAction`. -/
 def ofDistribMulAction (Γ A M : Type*) [Monoid Γ] [TopologicalSpace Γ] [Semiring A]
     [AddCommMonoid M] [Module A M] [TopologicalSpace M] [DistribMulAction Γ M]
     [SMulCommClass Γ A M] [ContinuousSMul Γ M] : ContinuousRep Γ A M where
@@ -309,8 +327,8 @@ theorem ofDistribMulAction_apply [DistribMulAction Γ M] [SMulCommClass Γ A M]
     [ContinuousSMul Γ M] (g : Γ) (x : M) : ofDistribMulAction Γ A M g x = g • x :=
   (rfl)
 
-/-- **The product of two continuous representations**: `Γ` acts componentwise on `M × N`, with
-the product topology. -/
+/-- *The product of two continuous representations*: {lean}`Γ` acts componentwise on $`M \times N`,
+with the product topology. -/
 noncomputable def prod (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     ContinuousRep Γ A (M × N) where
   toRepresentation := ρ.toRepresentation.prod σ.toRepresentation
@@ -342,7 +360,7 @@ variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V] [TopologicalSpace 
   [IsTopologicalAddGroup V]
 
 /-- The Mathlib continuous representation underlying a jointly continuous representation: each
-operator, which is continuous by `TauCeti.ContinuousRep.continuous_apply`. -/
+operator, which is continuous by {name}`TauCeti.ContinuousRep.continuous_apply`. -/
 def toContRepresentation (ρ : ContinuousRep Γ R V) : ContRepresentation R Γ V :=
   .ofMonoidHom
     { toFun g := ⟨ρ g, ρ.continuous_apply g⟩
@@ -354,28 +372,28 @@ theorem toContRepresentation_apply (ρ : ContinuousRep Γ R V) (g : Γ) (x : V) 
     ρ.toContRepresentation g x = ρ g x :=
   (rfl)
 
-/-- **A jointly continuous representation is determined by its operators.** -/
+/-- *A jointly continuous representation is determined by its operators.* -/
 theorem toContRepresentation_injective :
     Function.Injective (toContRepresentation : ContinuousRep Γ R V → ContRepresentation R Γ V) :=
   fun _ _ h => ext fun g x => by simpa using congr($h g x)
 
-/-- Two continuous representations have equal underlying `ContRepresentation`s if and only if they
-are equal. -/
+/-- Two continuous representations have equal underlying {name}`ContRepresentation`s if and only if
+they are equal. -/
 @[simp]
 theorem toContRepresentation_inj {ρ σ : ContinuousRep Γ R V} :
     ρ.toContRepresentation = σ.toContRepresentation ↔ ρ = σ :=
   toContRepresentation_injective.eq_iff
 
-/-- Forgetting from `ContinuousRep` to `ContRepresentation` and then to `Representation` gives the
-underlying algebraic representation. -/
+/-- Forgetting from {name}`ContinuousRep` to {name}`ContRepresentation` and then to
+{name}`Representation` gives the underlying algebraic representation. -/
 @[simp]
 theorem toRepresentation_toContRepresentation (ρ : ContinuousRep Γ R V) :
     ρ.toContRepresentation.toRepresentation = ρ.toRepresentation := by
   ext g x
   exact ρ.toContRepresentation_apply g x
 
-/-- Builds a `ContinuousRep` from a `ContRepresentation` whose action map `Γ × V → V` is jointly
-continuous. -/
+/-- Builds a {name}`ContinuousRep` from a {name}`ContRepresentation` whose action map
+$`\Gamma \times V \to V` is jointly continuous. -/
 def ofContRepresentation (π : ContRepresentation R Γ V)
     (hπ : Continuous fun p : Γ × V => π p.1 p.2) : ContinuousRep Γ R V where
   toRepresentation := π.toRepresentation
@@ -406,8 +424,8 @@ theorem ofContRepresentation_toContRepresentation (ρ : ContinuousRep Γ R V)
   ext g x
   simp
 
-/-- A `ContRepresentation` lies in the image of `toContRepresentation` if and only if its action
-`Γ × V → V` is jointly continuous. -/
+/-- A {name}`ContRepresentation` lies in the image of {name}`toContRepresentation` if and only if
+its action $`\Gamma \times V \to V` is jointly continuous. -/
 theorem mem_range_toContRepresentation_iff {π : ContRepresentation R Γ V} :
     π ∈ Set.range (toContRepresentation : ContinuousRep Γ R V → ContRepresentation R Γ V) ↔
       Continuous fun p : Γ × V => π p.1 p.2 :=
@@ -415,9 +433,9 @@ theorem mem_range_toContRepresentation_iff {π : ContRepresentation R Γ V} :
       hρ ▸ ρ.continuous_action.congr fun p => (ρ.toContRepresentation_apply p.1 p.2).symm,
     fun hπ => ⟨ofContRepresentation π hπ, toContRepresentation_ofContRepresentation π hπ⟩⟩
 
-/-- **The image of the forgetful map to `ContRepresentation`.** A Mathlib continuous
+/-- *The image of the forgetful map to {name}`ContRepresentation`.* A Mathlib continuous
 representation, whose operators are merely continuous, comes from a jointly continuous
-representation exactly when its action map `Γ × V → V` is continuous. -/
+representation exactly when its action map $`\Gamma \times V \to V` is continuous. -/
 @[simp]
 theorem range_toContRepresentation :
     Set.range (toContRepresentation : ContinuousRep Γ R V → ContRepresentation R Γ V) =
@@ -437,10 +455,10 @@ section FiniteDimensional
 variable {𝕜 V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup V]
   [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **Operator-norm continuity in finite dimensions.** On a finite-dimensional normed space, the
+/-- *Operator-norm continuity in finite dimensions.* On a finite-dimensional normed space, the
 operators of a jointly continuous representation depend continuously on the group element in the
-operator norm: there the norm topology is that of pointwise convergence (`continuous_clm_apply`),
-and the orbits are continuous. -/
+operator norm: there the norm topology is that of pointwise convergence
+({name}`continuous_clm_apply`), and the orbits are continuous. -/
 theorem continuous_toContRepresentation (ρ : ContinuousRep Γ 𝕜 V) :
     Continuous ρ.toContRepresentation :=
   continuous_clm_apply.2 ρ.continuous_orbit
@@ -453,17 +471,18 @@ variable {R V ι : Type*} [CommSemiring R] [TopologicalSpace R] [IsTopologicalSe
   [AddCommMonoid V] [Module R V] [TopologicalSpace V] [IsModuleTopology R V] [Fintype ι]
   [DecidableEq ι]
 
-/-- **The matrix coefficients of a continuous representation are continuous.** In a finite basis
-`b` of a module with its module topology, `g ↦ LinearMap.toMatrix b b (ρ g)` is continuous.
-Conversely, by `TauCeti.ModuleTopology.continuous_linearMap_apply_iff_continuous_toMatrix`, a
-linear representation whose matrix coefficients are continuous is jointly continuous. -/
+/-- *The matrix coefficients of a continuous representation are continuous.* In a finite basis
+{lean}`b` of a module with its module topology, {lean}`fun g => LinearMap.toMatrix b b (ρ g)` is
+continuous. Conversely, by
+{name}`TauCeti.ModuleTopology.continuous_linearMap_apply_iff_continuous_toMatrix`, a linear
+representation whose matrix coefficients are continuous is jointly continuous. -/
 theorem continuous_toMatrix (ρ : ContinuousRep Γ R V) (b : Module.Basis ι R V) :
     Continuous fun g => LinearMap.toMatrix b b (ρ g) :=
   (ModuleTopology.continuous_linearMap_apply_iff_continuous_toMatrix b b ρ).mp ρ.continuous_action
 
 end Matrix
 
-/-- **An isomorphism of continuous representations**: an equivariant linear equivalence that is
+/-- *An isomorphism of continuous representations*: an equivariant linear equivalence that is
 a homeomorphism. -/
 structure Iso (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) extends
     toRepresentationEquiv : ρ.toRepresentation.Equiv σ.toRepresentation,
@@ -508,7 +527,7 @@ theorem coe_toContinuousLinearEquiv (e : Iso ρ σ) : ⇑e.toContinuousLinearEqu
 theorem ext {e f : Iso ρ σ} (h : ∀ x, e x = f x) : e = f :=
   DFunLike.ext _ _ h
 
-/-- **An isomorphism of continuous representations is equivariant.** -/
+/-- *An isomorphism of continuous representations is equivariant.* -/
 theorem isIntertwining (e : Iso ρ σ) (g : Γ) (x : M) : e (ρ g x) = σ g (e x) :=
   Representation.IntertwiningMap.isIntertwining _ _ e.toRepresentationEquiv.toIntertwiningMap g x
 
@@ -516,7 +535,7 @@ section ofEquiv
 
 variable [TopologicalSpace A] [IsModuleTopology A M] [IsModuleTopology A N]
 
-/-- **Automatic continuity of isomorphisms.** For modules with their module topologies, an
+/-- *Automatic continuity of isomorphisms.* For modules with their module topologies, an
 equivalence of the underlying linear representations is an isomorphism of continuous
 representations. -/
 def ofEquiv (e : ρ.toRepresentation.Equiv σ.toRepresentation) : Iso ρ σ :=
@@ -646,8 +665,8 @@ section Kernel
 variable {Γ A M : Type*} [Group Γ] [TopologicalSpace Γ] [Semiring A] [AddCommMonoid M]
   [Module A M] [TopologicalSpace M] [T2Space M]
 
-/-- **The kernel of a continuous representation on a Hausdorff module is closed**: it is the
-intersection over `x : M` of the closed sets `{g | ρ g x = x}`. -/
+/-- *The kernel of a continuous representation on a Hausdorff module is closed*: it is the
+intersection over $`x : M` of the closed sets $`\{g \mid \rho(g)(x) = x\}`. -/
 theorem isClosed_ker (ρ : ContinuousRep Γ A M) : IsClosed (ρ.toRepresentation.ker : Set Γ) := by
   have : (ρ.toRepresentation.ker : Set Γ) = ⋂ x : M, {g | ρ g x = x} := by
     ext g
@@ -662,8 +681,8 @@ section ofCharacter
 variable {Γ A : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [TopologicalSpace A]
   [ContinuousMul A]
 
-/-- **The rank-one representation of a continuous character.** An element `g : Γ` acts on the
-line `A` by multiplication by the unit `χ g`. -/
+/-- *The rank-one representation of a continuous character.* An element $`g : \Gamma` acts on the
+line {lean}`A` by multiplication by the unit $`\chi g`. -/
 def ofCharacter (χ : Γ →ₜ* Aˣ) : ContinuousRep Γ A A where
   toRepresentation := Representation.ofLinearCharacter (χ : Γ →* Aˣ)
   continuous_action :=
@@ -679,17 +698,17 @@ theorem toRepresentation_ofCharacter (χ : Γ →ₜ* Aˣ) :
     (ofCharacter χ).toRepresentation = Representation.ofLinearCharacter (χ : Γ →* Aˣ) :=
   (rfl)
 
-/-- The trivial character gives the trivial action on `A`. -/
+/-- The trivial character gives the trivial action on {lean}`A`. -/
 theorem toRepresentation_ofCharacter_one :
     (ofCharacter (1 : Γ →ₜ* Aˣ)).toRepresentation = Representation.trivial A Γ A :=
   Representation.ofLinearCharacter_one
 
-/-- The trivial character gives the trivial continuous representation on `A`. -/
+/-- The trivial character gives the trivial continuous representation on {lean}`A`. -/
 @[simp]
 theorem ofCharacter_one : ofCharacter (1 : Γ →ₜ* Aˣ) = trivial Γ A A :=
   ext fun g a => by simp
 
-/-- **Two character lines are isomorphic exactly when the characters agree.** -/
+/-- *Two character lines are isomorphic exactly when the characters agree.* -/
 @[simp]
 theorem nonempty_iso_ofCharacter_iff (χ ψ : Γ →ₜ* Aˣ) :
     Nonempty (Iso (ofCharacter χ) (ofCharacter ψ)) ↔ χ = ψ := by
@@ -706,10 +725,10 @@ section characterExtension
 variable {Γ A : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [TopologicalSpace A]
   [IsTopologicalSemiring A]
 
-/-- **The extension representation `E(ψ)` of an additive character** `ψ : Γ → A`, written as a
-continuous homomorphism to `Multiplicative A`: the module `A × A`, on which `g` acts by the
-unipotent matrix `[[1, ψ g], [0, 1]]`, that is `g • (x, y) = (x + ψ(g) y, y)`. It is an extension
-of the trivial line by itself. -/
+/-- *The extension representation $`E(\psi)` of an additive character* $`\psi : \Gamma \to A`,
+written as a continuous homomorphism to {lean}`Multiplicative A`: the module $`A \times A`, on which
+$`g` acts by the unipotent matrix $`[[1, \psi g], [0, 1]]`, that is
+$`g \cdot (x, y) = (x + \psi(g) y, y)`. It is an extension of the trivial line by itself. -/
 def characterExtension (ψ : Γ →ₜ* Multiplicative A) : ContinuousRep Γ A (A × A) where
   toRepresentation :=
     { toFun g := LinearMap.transvection (LinearMap.snd A A A) ((ψ g).toAdd, 0)
@@ -720,7 +739,7 @@ def characterExtension (ψ : Γ →ₜ* Multiplicative A) : ContinuousRep Γ A (
     exact continuous_snd.add ((continuous_snd.comp continuous_snd).smul
       ((hψ.comp continuous_fst).prodMk continuous_const))
 
-/-- `g` acts on `E(ψ)` by `(x, y) ↦ (x + ψ(g) y, y)`. -/
+/-- {lean}`g` acts on $`E(\psi)` by $`(x, y) \mapsto (x + \psi(g) y, y)`. -/
 @[simp]
 theorem characterExtension_apply (ψ : Γ →ₜ* Multiplicative A) (g : Γ) (x : A × A) :
     characterExtension ψ g x = (x.1 + (ψ g).toAdd * x.2, x.2) := by
@@ -744,7 +763,7 @@ variable (B : Type*) [Ring B] [TopologicalSpace B] [IsTopologicalSemiring B] [Al
   [ContinuousSMul A B] [TopologicalSpace (B ⊗[A] M)] [IsModuleTopology B (B ⊗[A] M)]
 
 /-- The base change of a jointly continuous action on a finite module is jointly continuous for
-the module topology on `B ⊗[A] M`. -/
+the module topology on $`B \otimes_{A} M`. -/
 private theorem continuous_baseChange_action (ρ : ContinuousRep Γ A M) :
     Continuous fun p : Γ × (B ⊗[A] M) =>
       Representation.baseChange B ρ.toRepresentation p.1 p.2 := by
@@ -760,9 +779,10 @@ private theorem continuous_baseChange_action (ρ : ContinuousRep Γ A M) :
   refine (hι.comp (ρ.continuous_orbit (m i))).congr fun g => ?_
   simp [TensorProduct.mkSemilinear_apply, Representation.baseChange_apply]
 
-/-- **Extension of scalars of a continuous representation** along a continuous coefficient map
-`A → B`, for a finite module `M` with its module topology. The action on `B ⊗[A] M` is
-`Representation.baseChange`, and `B ⊗[A] M` carries its `B`-module topology. -/
+/-- *Extension of scalars of a continuous representation* along a continuous coefficient map
+$`A \to B`, for a finite module {lean}`M` with its module topology. The action on $`B \otimes_{A} M`
+is {name}`Representation.baseChange`, and $`B \otimes_{A} M` carries its {lean}`B`-module topology.
+-/
 def baseChange (ρ : ContinuousRep Γ A M) : ContinuousRep Γ B (B ⊗[A] M) where
   toRepresentation := Representation.baseChange B ρ.toRepresentation
   continuous_action := continuous_baseChange_action B ρ
@@ -778,8 +798,8 @@ theorem baseChange_apply (ρ : ContinuousRep Γ A M) (g : Γ) :
     ρ.baseChange B g = (ρ g).baseChange B :=
   Representation.baseChange_apply ρ.toRepresentation g
 
-/-- If `g` acts on `M` by the scalar `c`, it acts on the base change `B ⊗[A] M` by the image of
-`c` in `B`. -/
+/-- If {lean}`g` acts on {lean}`M` by the scalar {lean}`c`, it acts on the base change
+$`B \otimes_{A} M` by the image of {lean}`c` in {lean}`B`. -/
 theorem baseChange_apply_of_forall_apply_eq_smul (ρ : ContinuousRep Γ A M) {g : Γ} {c : A}
     (h : ∀ x, ρ g x = c • x) (y : B ⊗[A] M) : ρ.baseChange B g y = algebraMap A B c • y := by
   rw [baseChange_apply]
@@ -805,8 +825,8 @@ theorem Iso.baseChange_tmul (e : Iso ρ σ) (b : B) (x : M) :
 end Iso
 
 variable (Γ A M) in
-/-- **Extension of scalars of the trivial representation is trivial**, through the identity of
-`B ⊗[A] M`. -/
+/-- *Extension of scalars of the trivial representation is trivial*, through the identity of
+$`B \otimes_{A} M`. -/
 def baseChangeTrivialIso : Iso ((trivial Γ A M).baseChange B) (trivial Γ B (B ⊗[A] M)) :=
   .ofEquiv (.mk (.refl _ _) fun g => by ext; simp)
 
@@ -828,8 +848,8 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsModuleTopology A M] [Module.Finite A M] [TopologicalSpace (A ⊗[A] M)]
   [IsModuleTopology A (A ⊗[A] M)]
 
-/-- **Extension of scalars to the coefficient ring itself is trivial**: `A ⊗[A] M ≅ M` through
-`TensorProduct.lid`, equivariantly and homeomorphically. -/
+/-- *Extension of scalars to the coefficient ring itself is trivial*: $`A \otimes_{A} M \cong M`
+through {name}`TensorProduct.lid`, equivariantly and homeomorphically. -/
 def baseChangeSelfIso (ρ : ContinuousRep Γ A M) : Iso (ρ.baseChange A) ρ :=
   .ofEquiv ρ.toRepresentation.baseChangeSelfEquiv
 
@@ -857,9 +877,10 @@ variable (B C : Type*) [CommRing B] [TopologicalSpace B] [IsTopologicalSemiring 
   [TopologicalSpace (C ⊗[A] M)] [IsModuleTopology C (C ⊗[A] M)]
   [TopologicalSpace (C ⊗[B] (B ⊗[A] M))] [IsModuleTopology C (C ⊗[B] (B ⊗[A] M))]
 
-/-- **Extension of scalars in stages**: for `A → B → C`, extending to `B` and then to `C` is
-extending to `C`, through `TensorProduct.AlgebraTensorModule.cancelBaseChange`, which sends
-`c ⊗ (b ⊗ x)` to `(b • c) ⊗ x`. -/
+/-- *Extension of scalars in stages*: for $`A \to B \to C`, extending to {lean}`B` and then to
+{lean}`C` is extending to {lean}`C`, through
+{name}`TensorProduct.AlgebraTensorModule.cancelBaseChange`, which sends $`c \otimes (b \otimes x)`
+to $`(b \cdot c) \otimes x`. -/
 def baseChangeTransIso (ρ : ContinuousRep Γ A M) :
     Iso ((ρ.baseChange B).baseChange C) (ρ.baseChange C) :=
   .ofEquiv (.mk (TensorProduct.AlgebraTensorModule.cancelBaseChange A B C C M) fun g => by
@@ -898,8 +919,9 @@ variable (B C D : Type*) [CommRing B] [TopologicalSpace B] [IsTopologicalSemirin
   [TopologicalSpace (D ⊗[C] (C ⊗[B] (B ⊗[A] M)))]
   [IsModuleTopology D (D ⊗[C] (C ⊗[B] (B ⊗[A] M)))]
 
-/-- **Extension of scalars in three stages is coherent**: for `A → B → C → D`, the two ways of
-collapsing `D ⊗[C] (C ⊗[B] (B ⊗[A] M))` to `D ⊗[A] M` by `baseChangeTransIso` agree. -/
+/-- *Extension of scalars in three stages is coherent*: for $`A \to B \to C \to D`, the two ways of
+collapsing $`D \otimes_{C} (C \otimes_{B} (B \otimes_{A} M))` to $`D \otimes_{A} M` by
+{name}`baseChangeTransIso` agree. -/
 theorem baseChangeTransIso_trans_baseChangeTransIso (ρ : ContinuousRep Γ A M) :
     ((ρ.baseChange B).baseChangeTransIso C D).trans (ρ.baseChangeTransIso B D) =
       ((ρ.baseChangeTransIso B C).baseChange D).trans (ρ.baseChangeTransIso C D) := by
@@ -923,8 +945,8 @@ variable {Γ A : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [Topo
 variable (B : Type*) [CommRing B] [TopologicalSpace B] [IsTopologicalSemiring B] [Algebra A B]
   [ContinuousSMul A B]
 
-/-- The image `χ_B : Γ →ₜ* Bˣ` of a continuous character `χ : Γ →ₜ* Aˣ` under the coefficient
-map `A → B`. -/
+/-- The image $`\chi_B` = {lean}`(unitsMapCharacter B χ : Γ →ₜ* Bˣ)` of a continuous character
+{lean}`χ : Γ →ₜ* Aˣ` under the coefficient map $`A \to B`. -/
 @[expose] def unitsMapCharacter (χ : Γ →ₜ* Aˣ) : Γ →ₜ* Bˣ :=
   (ContinuousMonoidHom.unitsMap ⟨(algebraMap A B : A →* B), continuous_algebraMap A B⟩).comp χ
 
@@ -942,7 +964,7 @@ theorem unitsMapCharacter_comp {Γ' : Type*} [Monoid Γ'] [TopologicalSpace Γ']
   simp
 
 omit [IsTopologicalSemiring B] in
-/-- **Extending coefficients in two steps** `A → B → C` is extending them along `A → C`. -/
+/-- *Extending coefficients in two steps* $`A \to B \to C` is extending them along $`A \to C`. -/
 @[simp]
 theorem unitsMapCharacter_unitsMapCharacter (C : Type*) [CommRing C] [TopologicalSpace C]
     [Algebra A C] [ContinuousSMul A C] [Algebra B C] [ContinuousSMul B C] [IsScalarTower A B C]
@@ -971,9 +993,10 @@ theorem unitsMapCharacter_zpow [ContinuousMul A] (χ : Γ →ₜ* Aˣ) (n : ℤ)
 
 variable [IsTopologicalSemiring A] [TopologicalSpace (B ⊗[A] A)] [IsModuleTopology B (B ⊗[A] A)]
 
-/-- **Extension of scalars of a character line is the line of the extended character**: the
-base change of `ofCharacter χ` to `B` is the line `B` on which `g` acts by the image
-`unitsMapCharacter B χ g` of `χ g` in `Bˣ`, through `TensorProduct.AlgebraTensorModule.rid`. -/
+/-- *Extension of scalars of a character line is the line of the extended character*: the base
+change of {lean}`ofCharacter χ` to {lean}`B` is the line {lean}`B` on which $`g` acts by the image
+$`\operatorname{unitsMapCharacter}(B, \chi, g)` of $`\chi g` in $`B^x`, through
+{name}`TensorProduct.AlgebraTensorModule.rid`. -/
 def baseChangeOfCharacterIso (χ : Γ →ₜ* Aˣ) :
     Iso ((ofCharacter χ).baseChange B) (ofCharacter (unitsMapCharacter B χ)) :=
   .ofEquiv (.mk (TensorProduct.AlgebraTensorModule.rid A B B) fun g => by
@@ -996,7 +1019,7 @@ variable {Γ A M : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [TopologicalSpace (Module.Dual A M)] [IsModuleTopology A (Module.Dual A M)]
 
 /-- The contragredient action on the dual of a finite projective module is jointly continuous
-for the module topology on `Module.Dual A M`. -/
+for the module topology on {lean}`Module.Dual A M`. -/
 private theorem continuous_dual_action (ρ : ContinuousRep Γ A M) :
     Continuous fun p : Γ × Module.Dual A M => ρ.toRepresentation.dual p.1 p.2 := by
   -- A finite dual basis `x = ∑ j, φ j x • b j` writes every functional `ψ` as
@@ -1013,9 +1036,9 @@ private theorem continuous_dual_action (ρ : ContinuousRep Γ A M) :
   conv_rhs => rw [← hb x]
   simp [Module.Dual.transpose_apply, mul_comm]
 
-/-- **The contragredient representation** of a continuous representation on a finite projective
-module: `Γ` acts on `Module.Dual A M` by `g • ψ = ψ ∘ ρ g⁻¹`, jointly continuously for the module
-topology on the dual. -/
+/-- *The contragredient representation* of a continuous representation on a finite projective
+module: {lean}`Γ` acts on {lean}`Module.Dual A M` by $`g \cdot \psi = \psi \circ \rho g^{-1}`,
+jointly continuously for the module topology on the dual. -/
 def dual (ρ : ContinuousRep Γ A M) : ContinuousRep Γ A (Module.Dual A M) where
   toRepresentation := ρ.toRepresentation.dual
   continuous_action := continuous_dual_action ρ

@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Compact.Haar
 public import Mathlib.Topology.ContinuousMap.Compact
 public import TauCeti.MeasureTheory.Integral.LocallyConvex.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging over compact groups
@@ -19,9 +22,9 @@ and right translation needed for averaging representations.
 
 The implementation reuses Mathlib's Bochner integral, its commutation with continuous linear maps,
 and the generic left-, right-, and inversion-invariance lemmas for integrals on groups. On a Banach
-space the Haar average is the integral `ContinuousMap.compactIntegral` against normalized Haar
-measure (`TauCeti.haarAverage_eq_compactIntegral`), which extends averaging to complete locally
-convex spaces.
+space the Haar average is the integral {name}`ContinuousMap.compactIntegral` against normalized Haar
+measure ({forward}`TauCeti.haarAverage_eq_compactIntegral`), which extends averaging to complete
+locally convex spaces.
 -/
 
 public section
@@ -36,9 +39,9 @@ variable (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 variable {V : Type*} [NormedAddCommGroup V]
 
-/-- A continuous vector-valued function on a compact group is Bochner integrable against
-normalized Haar measure: it is continuous on the compact set `univ`, which carries finite
-measure. -/
+/-- A continuous vector-valued function on a compact group is Bochner integrable against normalized
+Haar measure: it is continuous on the compact set {name (full := Set.univ)}`univ`, which carries
+finite measure. -/
 theorem integrable_continuousMap (f : C(G, V)) :
     Integrable f (haarProb G) := by
   simpa only [integrableOn_univ] using
@@ -53,10 +56,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace ℝ V] [Norm
 /-- Averaging a continuous vector-valued function against normalized Haar measure, as a
 continuous linear map.
 
-`V` is not assumed complete, so this is the Bochner integral's junk value `0` unless it is: the
-definition and its linear structure need no completeness, and the lemmas below that talk about the
-average's actual value (`haarAverage_const`, `norm_haarAverage_eq_one`, and everything reached
-through `haarAverage_comp_comm`) ask for `[CompleteSpace V]` precisely because they do. -/
+{lean}`V` is not assumed complete, so this is the Bochner integral's junk value $`0` unless it is:
+the definition and its linear structure need no completeness, and the lemmas below that talk about
+the average's actual value ({forward}`haarAverage_const`, {forward}`norm_haarAverage_eq_one`, and
+everything reached through
+{forward (full := ContinuousLinearMap.haarAverage_comp_comm)}`haarAverage_comp_comm`) ask for
+{lean}`[CompleteSpace V]` precisely because they do. -/
 noncomputable def haarAverage : C(G, V) →L[𝕜] V :=
   LinearMap.mkContinuous
     { toFun := fun f ↦ ∫ g, f g ∂haarProb G
@@ -70,9 +75,9 @@ noncomputable def haarAverage : C(G, V) →L[𝕜] V :=
 
 /-- The Haar average is the Bochner integral against normalized Haar measure.
 
-Not a `simp` lemma: `haarAverage` is the normal form here, so that the constant, translation
-and inversion lemmas below can be `simp` lemmas. Unfold explicitly with `rw`/`simp` when the
-underlying integral is wanted. -/
+Not a {tactic}`simp` lemma: {name}`haarAverage` is the normal form here, so that the constant,
+translation and inversion lemmas below can be {tactic}`simp` lemmas. Unfold explicitly with
+{tactic}`rw`/{tactic}`simp` when the underlying integral is wanted. -/
 theorem haarAverage_apply (f : C(G, V)) :
     haarAverage G (𝕜 := 𝕜) f = ∫ g, f g ∂haarProb G :=
   (rfl)
@@ -146,8 +151,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace ℝ V] [NormedSpace 𝕜 V] [
 
 /-- Continuous linear maps commute with Haar averaging.
 
-The scalars are assumed to be `RCLike` because Mathlib states
-`ContinuousLinearMap.integral_comp_comm` under that hypothesis. -/
+The scalars are assumed to be {name}`RCLike` because Mathlib states
+{name}`ContinuousLinearMap.integral_comp_comm` under that hypothesis. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.haarAverage_comp_comm {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [NormedSpace 𝕜 W] [SMulCommClass ℝ 𝕜 W] [CompleteSpace V] [CompleteSpace W]

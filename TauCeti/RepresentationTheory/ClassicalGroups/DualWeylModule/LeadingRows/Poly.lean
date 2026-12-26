@@ -10,41 +10,55 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.P
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.LeadingRows.Basic
 import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial lifting of leading-row fillings via Schur complements
 
 Applying the Schur-complement evaluation formula
-(`TauCeti.DualWeylModule.eval_bideterminant_fromBlocks_leadingWedge`) in the localization of the
-polynomial ring away from the leading `q × q` minor (a non-zero-divisor by
-`Matrix.mvPolynomialMinor_mem_nonZeroDivisors`) shows that every `R`-linear identity among
-bideterminants of `μ.dropRows q` lifts to the same identity among the lifted bideterminants
-`leadingWedge q T₀` (`TauCeti.DualWeylModule.sum_smul_bideterminant_leadingWedge_eq`).
+({name}`TauCeti.DualWeylModule.eval_bideterminant_fromBlocks_leadingWedge`) in the localization of
+the polynomial ring away from the leading $`q \times q` minor (a non-zero-divisor by
+{name}`Matrix.mvPolynomialMinor_mem_nonZeroDivisors`) shows that every $`R`-linear identity among
+bideterminants of $`\mu` with its first $`q` rows dropped ({name}`YoungDiagram.dropRows`) lifts
+to the same identity among the lifted bideterminants $`\operatorname{leadingWedge}(q, T_0)`
+({forward}`TauCeti.DualWeylModule.sum_smul_bideterminant_leadingWedge_eq`).
 
 Combining this polynomial lift with tensor-image preservation
-(`TauCeti.DualWeylModule.exists_tensorEmbedding_mulVec_eq_leadingWedgeMatrix`) and a cleared Gram
-inverse `gramMatrix R M (μ.dropRows q) * F = c • 1` yields a Weyl coordinate vector `η` whose Gram
-polynomial equals `c • bideterminant R μ hμ (leadingWedge q T₀).filling`, both at a single place
-and for a finite family of places `Φ`.
+({name}`TauCeti.DualWeylModule.exists_tensorEmbedding_mulVec_eq_leadingWedgeMatrix`) and a cleared
+Gram inverse
+{forward_lean (ns := TauCeti.DualWeylModule)}`∀ {R : Type} [CommRing R] {M q : ℕ} {μ : YoungDiagram} [DecidableEq (BoundedSSYT M (μ.dropRows q))] (c : R) (F : Matrix (BoundedSSYT M (μ.dropRows q)) (BoundedSSYT M (μ.dropRows q)) R), gramMatrix R M (μ.dropRows q) * F = c • 1`
+yields a Weyl coordinate vector $`\eta` whose Gram polynomial equals
+$`c \cdot \operatorname{bideterminant}(R, \mu, h\mu, \operatorname{filling}(\operatorname{leadingWedge}(q, T_0)))`,
+both at a single place and for a finite family of places $`\Phi`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.sum_smul_bideterminant_leadingWedge_eq`: any `R`-linear polynomial
-  identity among column-strict bideterminants of `μ.dropRows q` lifts to `leadingWedge q`.
-* `TauCeti.DualWeylModule.exists_gramPoly_eq_smul_bideterminant_leadingWedge`: conditional on a
-  cleared Gram inverse `gramMatrix R M (μ.dropRows q) * F = c • 1`, every `c • Π_{T₀⁺}` lies in the
-  image of `gramPoly R (q + M) μ hμ`.
-* `exists_sum_kroneckerPi_gramMatrix_mulVec_smul_prod_bideterminant_eq_smul_prod_leadingWedge`
-  (in `TauCeti.DualWeylModule`): multi-place version over any finite family of places `Φ`.
+* {forward}`TauCeti.DualWeylModule.sum_smul_bideterminant_leadingWedge_eq`: any $`R`-linear
+  polynomial identity among column-strict bideterminants of
+  $`\mu` with its first $`q` rows dropped ({name}`YoungDiagram.dropRows`) lifts to
+  $`\operatorname{leadingWedge}(q)`.
+* {forward}`TauCeti.DualWeylModule.exists_gramPoly_eq_smul_bideterminant_leadingWedge`: conditional
+  on a cleared Gram inverse
+  {forward_lean (ns := TauCeti.DualWeylModule)}`∀ {R : Type} [CommRing R] {M q : ℕ} {μ : YoungDiagram} [DecidableEq (BoundedSSYT M (μ.dropRows q))] (c : R) (F : Matrix (BoundedSSYT M (μ.dropRows q)) (BoundedSSYT M (μ.dropRows q)) R), gramMatrix R M (μ.dropRows q) * F = c • 1`,
+  every $`c \cdot \Pi_{T_0^+}` lies in the image of $`\operatorname{gramPoly}(R, q + M, \mu, h\mu)`.
+* {forward (full := TauCeti.DualWeylModule.exists_sum_kroneckerPi_gramMatrix_mulVec_smul_prod_bideterminant_eq_smul_prod_leadingWedge)}`exists_sum_kroneckerPi_gramMatrix_mulVec_smul_prod_bideterminant_eq_smul_prod_leadingWedge`
+  (in namespace TauCeti.DualWeylModule): multi-place version over any finite family of
+  places $`\Phi`.
 
 ## Provenance
 
-Adapted and generalized from `New.exists_toPoly_eq_hookNumber_smul_leadingWedge` in
-`src/Lib/GLn/SchurModule/LeadingRows.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision `72fead1`,
-where it was stated over `ℤ` for multi-colour Borel semi-invariants with the hook number
-denominator; here it is proved over every commutative ring `R` conditional on any cleared Gram
-inverse.
+Adapted and generalized from the source's lemma
+New.exists\_toPoly\_eq\_hookNumber\_smul\_leadingWedge in
+[src/Lib/GLn/SchurModule/LeadingRows.lean][LeadingRows] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision
+[72fead1][grhlean-72fead1], where it was stated over $`\mathbb{Z}` for multi-colour Borel
+semi-invariants with the hook number denominator; here it is proved over every commutative ring $`R`
+conditional on any cleared Gram inverse.
+
+[LeadingRows]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/LeadingRows.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -57,9 +71,10 @@ section SinglePlace
 
 variable {R : Type*} [CommRing R] {q M n : ℕ} {μ : YoungDiagram}
 
-/-- **Polynomial lifting along `leadingWedge q`.** Over every commutative ring `R`, any `R`-linear
-identity among column-strict bideterminants of `μ.dropRows q` lifts to the corresponding identity
-among the lifted bideterminants `leadingWedge q T₀` of `μ`. -/
+/-- *Polynomial lifting along {lean}`leadingWedge q`.* Over every commutative ring {lean}`R`, any
+{lean}`R`-linear identity among column-strict bideterminants of {lean}`μ.dropRows q` lifts to the
+corresponding identity among the lifted bideterminants {forward_lean}`leadingWedge q T₀` of
+{lean}`μ`. -/
 theorem sum_smul_bideterminant_leadingWedge_eq (hμ : μ.colLen 0 ≤ q + n)
     {a b : ColumnStrictFilling M (μ.dropRows q) → R}
     (hab : ∑ T₀, a T₀ • bideterminant R (μ.dropRows q) (YoungDiagram.colLen_dropRows_le hμ)
@@ -113,10 +128,12 @@ theorem sum_smul_bideterminant_leadingWedge_eq (hμ : μ.colLen 0 ≤ q + n)
   exact IsLocalization.injective (Localization.Away Δ) (Submonoid.powers_le.mpr hΔ_nzd)
     ((hsum a).trans (by rw [hab, ← hsum b]))
 
-/-- **Leading-row Gram polynomial lift (single place).** Conditional on a cleared Gram inverse
-`gramMatrix R M (μ.dropRows q) * F = c • 1` over any commutative ring `R`, for every column-strict
-filling `T₀` of `μ.dropRows q` in `M` letters there exists `η : BoundedSSYT (q + M) μ → R` such that
-`gramPoly R (q + M) μ hμ η = c • bideterminant R μ hμ (leadingWedge q T₀).filling`. -/
+/-- *Leading-row Gram polynomial lift (single place).* Conditional on a cleared Gram inverse
+{lean}`gramMatrix R M (μ.dropRows q) * F = c • 1` over any commutative ring {lean}`R`, for every
+column-strict filling {lean}`T₀` of {lean}`μ.dropRows q` in {lean}`M` letters there exists $`\eta`
+of type {lean}`BoundedSSYT (q + M) μ → R` such that
+{lean}`∃ η : BoundedSSYT (q + M) μ → R, gramPoly R (q + M) μ hμ η = c • bideterminant R μ hμ (leadingWedge q T₀).filling`.
+-/
 theorem exists_gramPoly_eq_smul_bideterminant_leadingWedge
     [DecidableEq (BoundedSSYT M (μ.dropRows q))]
     {c : R} {F : Matrix (BoundedSSYT M (μ.dropRows q)) (BoundedSSYT M (μ.dropRows q)) R}
@@ -161,10 +178,10 @@ end SinglePlace
 
 section MultiPlace
 
-/-- **Multi-place leading-row Gram polynomial lift.** Conditional on per-place cleared Gram inverses
-`gramMatrix R (M τ) ((μ τ).dropRows (q τ)) * F τ = c τ • 1` for a finite family of places `Φ`, every
-lifted filling tuple `leadingWedgePi q T₀` has `η` whose multi-place Gram polynomial equals
-`(∏ τ, c τ)` times the product of the lifted bideterminants. -/
+/-- *Multi-place leading-row Gram polynomial lift.* Conditional on per-place cleared Gram inverses
+{lean}`∀ τ, gramMatrix R (M τ) ((μ τ).dropRows (q τ)) * F τ = c τ • 1` for a finite family of places
+{lean}`Φ`, every lifted filling tuple {lean}`leadingWedgePi q T₀` has $`\eta` whose multi-place Gram
+polynomial equals {lean}`(∏ τ, c τ)` times the product of the lifted bideterminants. -/
 theorem exists_sum_kroneckerPi_gramMatrix_mulVec_smul_prod_bideterminant_eq_smul_prod_leadingWedge
     {R : Type*} [CommRing R] {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
     {q M n : Φ → ℕ} {μ : Φ → YoungDiagram}

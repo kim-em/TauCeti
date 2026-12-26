@@ -9,63 +9,74 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Data.Pi.Interval
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting Gelfand-Tsetlin patterns, from the branching side
 
-Deleting the top row of a Gelfand-Tsetlin pattern with `n + 1` rows and top row `l` leaves a
-pattern with `n` rows whose own top row interlaces `l`
-(`TauCeti.GTPattern.truncateEquiv`).  Sorting those by the row they expose turns that bijection
-into a **count**: the patterns over `l` are as many as the patterns over each interlacing `m`,
-summed over `m`.  That recursion,
+Deleting the top row of a Gelfand-Tsetlin pattern with $`n + 1` rows and top row $`l` leaves a
+pattern with $`n` rows whose own top row interlaces $`l` ({name}`TauCeti.GTPattern.truncateEquiv`).
+Sorting those by the row they expose turns that bijection into a *count*: the patterns over $`l` are
+as many as the patterns over each interlacing $`m`, summed over $`m`. That recursion,
 
-`#{P : GTPattern (n + 1) | top row l} = ∑_{m ≺ l} #{Q : GTPattern n | top row m}`,
+$`\#\{P : \operatorname{GTPattern}(n + 1) \mid \text{top row } l\} = \sum_{m \prec l} \#\{Q : \operatorname{GTPattern}(n) \mid \text{top row } m\}`,
 
-is `TauCeti.GTPattern.card_topRow_succ`, and it is the combinatorial shadow of the
-multiplicity-free branching `GL (n + 1) ↓ GL n`: a basis vector of `V_l` is a constituent of the
-restriction together with a basis vector of it.  Iterating it down the chain
-`GL 1 ⊂ ⋯ ⊂ GL n` is how the Gelfand-Tsetlin dimension formula is meant to be proved — from the
-branching, by induction on `n`, and independently of the Weyl dimension formula.
+is {forward}`TauCeti.GTPattern.card_topRow_succ`, and it is the combinatorial shadow of the
+multiplicity-free branching $`\operatorname{GL}(n + 1) \downarrow \operatorname{GL}(n)`: a basis
+vector of $`V_l` is a constituent of the restriction together with a basis vector of it. Iterating
+it down the chain $`\operatorname{GL} 1 \subset \cdots \subset \operatorname{GL} n` is how the
+Gelfand-Tsetlin dimension formula is meant to be proved — from the branching, by induction on $`n`,
+and independently of the Weyl dimension formula.
 
-The sum is indexed by `TauCeti.interlacingFinset`, the sequences interlacing `l` collected into a
-`Finset`.  Interlacing is a two-sided bound at each index, so this is nothing but the interval
-`Finset.Icc` of the pointwise order on `Fin n → ℤ`, and no new finiteness argument is needed.
+The sum is indexed by {forward}`TauCeti.interlacingFinset`, the sequences interlacing $`l` collected
+into a {name}`Finset`. Interlacing is a two-sided bound at each index, so this is nothing but the
+interval {name}`Finset.Icc` of the pointwise order on {forward_lean}`Fin n → ℤ`, and no new
+finiteness argument is needed.
 
 Two further readings of the recursion are recorded. Which top rows occur at all is settled by
-`TauCeti.GTPattern.nonempty_topRow_eq_iff`: a sequence is the top row of some pattern exactly when
-it is weakly decreasing, that is, exactly when it is a dominant weight. Both directions are one-line
-consequences of the machinery — reading a top row produces a weakly decreasing sequence, and
-prepending a dominant `l` on top of the pattern built inductively over `l ∘ Fin.castSucc` produces a
-pattern over `l`. And unwinding the recursion twice gives the `GL 3` count
-`TauCeti.GTPattern.card_topRow_three` as an explicit double sum over the two free entries of the
-middle and bottom rows, which settles two worked examples: the polynomial top row `(2, 1, 0)` and
-its determinant twist `(1, 0, -1)` both carry exactly `8` patterns.
+{forward}`TauCeti.GTPattern.nonempty_topRow_eq_iff`: a sequence is the top row of some pattern
+exactly when it is weakly decreasing, that is, exactly when it is a dominant weight. Both directions
+are one-line consequences of the machinery — reading a top row produces a weakly decreasing
+sequence, and prepending a dominant $`l` on top of the pattern built inductively over
+{forward_lean}`l ∘ Fin.castSucc` produces a pattern over $`l`. And unwinding the recursion twice
+gives the $`\operatorname{GL} 3` count {forward}`TauCeti.GTPattern.card_topRow_three` as an explicit
+double sum over the two free entries of the middle and bottom rows, which settles two worked
+examples: the polynomial top row $`(2, 1, 0)` and its determinant twist $`(1, 0, -1)` both carry
+exactly $`8` patterns.
 
 ## Main definitions
 
-* `TauCeti.interlacingFinset`: the sequences interlacing a given one, as a `Finset`.
-* `TauCeti.interlacingWeights`: the dominant weights interlacing a given one, as a `Finset`.
+* {forward}`TauCeti.interlacingFinset`: the sequences interlacing a given one, as a {name}`Finset`.
+* {forward}`TauCeti.interlacingWeights`: the dominant weights interlacing a given one, as a
+  {name}`Finset`.
 
 ## Main results
 
-* `TauCeti.card_interlacingFinset`: how many sequences interlace a given one.
-* `TauCeti.GTPattern.truncateSigmaEquiv`: the patterns over `l` sorted by the row below the top.
-* `TauCeti.GTPattern.card_topRow_succ`: **the branching recursion for the pattern count**.
-* `TauCeti.GTPattern.truncateTopWeightSigmaEquiv`: the patterns with top weight `l` sorted by the
-  dominant weight of the row below the top.
-* `TauCeti.GTPattern.nonempty_topRow_eq_iff` and `TauCeti.GTPattern.card_topRow_pos_iff`: a
-  sequence is the top row of a pattern exactly when it is weakly decreasing.
-* `TauCeti.GTPattern.card_topWeight_eq_card_topRow`: counting by top weight is counting by top row.
-* `TauCeti.GTPattern.card_topRow_three`: the `GL 3` count as a double sum, and
-  `TauCeti.GTPattern.card_topRow_three_two_one_zero`,
-  `TauCeti.GTPattern.card_topRow_three_one_zero_neg_one`: two worked `GL 3` examples.
-* `TauCeti.mem_interlacingWeights_of_rowLen_split`: splitting the columns of a Young diagram `μ`
-  into `γ` (losing a box) and `κ'` (keeping a box) produces an interlacing shifted highest weight
-  in `interlacingWeights`.
+* {forward}`TauCeti.card_interlacingFinset`: how many sequences interlace a given one.
+* {forward}`TauCeti.GTPattern.truncateSigmaEquiv`: the patterns over $`l` sorted by the row below
+  the top.
+* {forward}`TauCeti.GTPattern.card_topRow_succ`: *the branching recursion for the pattern count*.
+* {forward}`TauCeti.GTPattern.truncateTopWeightSigmaEquiv`: the patterns with top weight $`l` sorted
+  by the dominant weight of the row below the top.
+* {forward}`TauCeti.GTPattern.nonempty_topRow_eq_iff` and
+  {forward}`TauCeti.GTPattern.card_topRow_pos_iff`: a sequence is the top row of a pattern exactly
+  when it is weakly decreasing.
+* {forward}`TauCeti.GTPattern.card_topWeight_eq_card_topRow`: counting by top weight is counting by
+  top row.
+* {forward}`TauCeti.GTPattern.card_topRow_three`: the $`\operatorname{GL} 3` count as a double sum,
+  and {forward}`TauCeti.GTPattern.card_topRow_three_two_one_zero`,
+  {forward}`TauCeti.GTPattern.card_topRow_three_one_zero_neg_one`: two worked $`\operatorname{GL} 3`
+  examples.
+* {forward}`TauCeti.mem_interlacingWeights_of_rowLen_split`: splitting the columns of a Young
+  diagram $`\mu` into $`\gamma` (losing a box) and $`\kappa'` (keeping a box) produces an
+  interlacing shifted highest weight in
+  {forward (full := TauCeti.interlacingWeights)}`interlacingWeights`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
 -/
 
 public section
@@ -76,35 +87,37 @@ variable {n : ℕ}
 
 /-! ### The interlacing sequences as a finite set -/
 
-/-- The sequences interlacing `l`, collected into a `Finset`.
+/-- The sequences interlacing {lean}`l`, collected into a {name}`Finset`.
 
-`TauCeti.Interlaces m l` bounds `m i` between `l i.succ` and `l i.castSucc` and says nothing else,
-so the interlacing sequences are exactly the points of an interval of the pointwise order on
-`Fin n → ℤ`; `TauCeti.mem_interlacingFinset` is that identification.  For a dominant `l` this is
-the index set of the constituents of `V_l` restricted along `GL n ↪ GL (n + 1)`. -/
+{name}`TauCeti.Interlaces` $`m` $`l` bounds $`m(i)` between $`l(i + 1)` and $`l(i)` and says nothing
+else, so the interlacing sequences are exactly the points of an interval of the pointwise order on
+{lean}`Fin n → ℤ`; {forward}`TauCeti.mem_interlacingFinset` is that identification. For a dominant
+{lean}`l` this is the index set of the constituents of $`V_l` restricted along
+$`\operatorname{GL} n \hookrightarrow \operatorname{GL} (n + 1)`. -/
 def interlacingFinset (l : Fin (n + 1) → ℤ) : Finset (Fin n → ℤ) :=
   Finset.Icc (fun i => l i.succ) (fun i => l i.castSucc)
 
-/-- The members of `TauCeti.interlacingFinset l` are exactly the sequences interlacing `l`: the
-two bounds defining the interval are the two interlacing inequalities, read at every index at
-once. -/
+/-- The members of {lean}`TauCeti.interlacingFinset l` are exactly the sequences interlacing
+{lean}`l`: the two bounds defining the interval are the two interlacing inequalities, read at every
+index at once. -/
 @[simp]
 theorem mem_interlacingFinset {l : Fin (n + 1) → ℤ} {m : Fin n → ℤ} :
     m ∈ interlacingFinset l ↔ Interlaces m l := by
   simp only [interlacingFinset, Finset.mem_Icc, Pi.le_def, interlaces_succ_iff, forall_and]
   exact and_comm
 
-/-- **How many sequences interlace `l`**: the two-sided bounds are independent from index to
-index, so the count is the product of the lengths of the intervals `[lᵢ₊₁, lᵢ]`.  For a dominant
-`l` this is the number of constituents of `V_l` restricted along `GL n ↪ GL (n + 1)`, each of
-which is multiplicity-free. -/
+/-- *How many sequences interlace {lean}`l`*: the two-sided bounds are independent from index to
+index, so the count is the product of the lengths of the intervals $`[l_{i+1}, l_i]`. For a dominant
+{lean}`l` this is the number of constituents of $`V_l` restricted along
+$`\operatorname{GL} n \hookrightarrow \operatorname{GL} (n + 1)`, each of which is
+multiplicity-free. -/
 theorem card_interlacingFinset (l : Fin (n + 1) → ℤ) :
     (interlacingFinset l).card = ∏ i : Fin n, (l i.castSucc + 1 - l i.succ).toNat := by
   rw [interlacingFinset, Pi.card_Icc]
   exact Finset.prod_congr rfl fun i _ => Int.card_Icc _ _
 
-/-- Summing over `TauCeti.interlacingFinset l` for `l : Fin 3 → ℤ` is a double sum over the two
-independent intervals `[l 1, l 0]` and `[l 2, l 1]`. -/
+/-- Summing over {lean}`TauCeti.interlacingFinset l` for {lean}`l : Fin 3 → ℤ` is a double sum over
+the two independent intervals {lean}`[l 1, l 0]` and {lean}`[l 2, l 1]`. -/
 theorem sum_interlacingFinset_three {M : Type*} [AddCommMonoid M] (l : Fin 3 → ℤ)
     (f : (Fin 2 → ℤ) → M) :
     ∑ m ∈ interlacingFinset l, f m =
@@ -120,26 +133,29 @@ theorem sum_interlacingFinset_three {M : Type*} [AddCommMonoid M] (l : Fin 3 →
     refine mem_interlacingFinset.mpr (interlaces_succ_iff.mpr fun i => ?_)
     fin_cases i; exacts [⟨hp₀.2, hp₀.1⟩, ⟨hp₁.2, hp₁.1⟩]
 
-/-- The dominant weights interlacing a dominant weight `l`, as a `Finset`.
+/-- The dominant weights interlacing a dominant weight {lean}`l`, as a {name}`Finset`.
 
 A sequence interlacing a weakly decreasing sequence is itself weakly decreasing
-(`TauCeti.Interlaces.antitone`), so these are the members of `TauCeti.interlacingFinset l`, each
-read as a dominant weight.  They index the branching rule for the rational representation `V_l` of
-`GL (n + 1)` restricted along `GL n ↪ GL (n + 1)`. -/
+({name}`TauCeti.Interlaces.antitone`), so these are the members of
+{forward_lean}`TauCeti.interlacingFinset l`, each read as a dominant weight. They index the
+branching rule for the rational representation $`V_l` of $`\operatorname{GL} (n + 1)` restricted
+along $`\operatorname{GL} n \hookrightarrow \operatorname{GL} (n + 1)`. -/
 noncomputable def interlacingWeights (l : DominantWeight (n + 1)) : Finset (DominantWeight n) :=
   (interlacingFinset l.val).preimage Subtype.val Subtype.val_injective.injOn
 
-/-- The members of `TauCeti.interlacingWeights l` are exactly the dominant weights interlacing
-`l`. -/
+/-- The members of {lean}`TauCeti.interlacingWeights l` are exactly the dominant weights interlacing
+{lean}`l`. -/
 @[simp]
 theorem mem_interlacingWeights {l : DominantWeight (n + 1)} {m : DominantWeight n} :
     m ∈ interlacingWeights l ↔ Interlaces m.val l.val := by
   rw [interlacingWeights, Finset.mem_preimage, mem_interlacingFinset]
 
-/-- **Interlacing from column splitting.** If `μ` has row lengths `γ.rowLen i + κ'.rowLen i` for
-`i < n + 1` and `μ₀` satisfies `μ₀.rowLen i + d = γ.rowLen (i + 1) + κ'.rowLen i` for `i < n`,
-then the shifted dominant weight `(weightOfShape n μ₀).shift (e + d)` interlaces
-`(weightOfShape (n + 1) μ).shift e`. -/
+/-- *Interlacing from column splitting.* If {lean}`μ` has row lengths
+$`\operatorname{rowLen}_{\gamma}(i) + \operatorname{rowLen}_{\kappa'}(i)` for $`i < n + 1` and
+{lean}`μ₀` satisfies
+$`\operatorname{rowLen}_{\mu_0}(i) + d = \operatorname{rowLen}_{\gamma}(i + 1) + \operatorname{rowLen}_{\kappa'}(i)`
+for $`i < n`, then the shifted dominant weight {lean}`(weightOfShape n μ₀).shift (e + d)` interlaces
+{lean}`(weightOfShape (n + 1) μ).shift e`. -/
 theorem mem_interlacingWeights_of_rowLen_split {μ μ₀ γ κ' : YoungDiagram} {e : ℤ} {d : ℕ}
     (hμ : ∀ i : Fin (n + 1), μ.rowLen i = γ.rowLen i + κ'.rowLen i)
     (hμ₀ : ∀ i : Fin n, μ₀.rowLen i + d = γ.rowLen (i + 1) + κ'.rowLen i) :
@@ -165,11 +181,12 @@ namespace GTPattern
 
 /-! ### The branching recursion -/
 
-/-- **The patterns over `l`, sorted by the row below the top.**  Deleting the top row of a pattern
-with `n + 1` rows and top row `l` leaves a pattern with `n` rows whose top row interlaces `l`
-(`TauCeti.GTPattern.truncateEquiv`); recording that row as the index of a `Sigma` type splits the
-patterns over `l` into the fibres of the exposed row.  This is the bookkeeping form of the
-multiplicity-free branching `GL (n + 1) ↓ GL n`. -/
+/-- *The patterns over {lean}`l`, sorted by the row below the top.* Deleting the top row of a
+pattern with $`n + 1` rows and top row {lean}`l` leaves a pattern with {lean}`n` rows whose top row
+interlaces {lean}`l` ({name}`TauCeti.GTPattern.truncateEquiv`); recording that row as the index of a
+{name}`Sigma` type splits the patterns over {lean}`l` into the fibres of the exposed row. This is
+the bookkeeping form of the multiplicity-free branching
+$`\operatorname{GL}(n + 1) \downarrow \operatorname{GL}(n)`. -/
 def truncateSigmaEquiv (l : Fin (n + 1) → ℤ) :
     {P : GTPattern (n + 1) // P.topRow = l} ≃
       Σ m : interlacingFinset l, {Q : GTPattern n // Q.topRow = (m : Fin n → ℤ)} :=
@@ -198,15 +215,16 @@ def truncateSigmaEquiv (l : Fin (n + 1) → ℤ) :
   truncateEquiv_symm_apply_coe l ⟨x.2.val,
       by rw [x.2.property]; exact mem_interlacingFinset.mp x.1.property⟩
 
-/-- **The branching recursion for the pattern count.**  The Gelfand-Tsetlin patterns with `n + 1`
-rows and top row `l` are counted by the patterns with `n` rows, summed over the sequences
-interlacing `l`.
+/-- *The branching recursion for the pattern count.* The Gelfand-Tsetlin patterns with $`n + 1` rows
+and top row {lean}`l` are counted by the patterns with {lean}`n` rows, summed over the sequences
+interlacing {lean}`l`.
 
-For a dominant `l` this is the count of a basis of `V_l` read off the multiplicity-free restriction
-`GL (n + 1) ↓ GL n`: each interlacing `m` contributes the dimension of `V_m`. For an arbitrary `l`
-it is a bijection between finite sets and nothing more; both sides vanish unless `l` is weakly
-decreasing (`TauCeti.GTPattern.card_topRow_pos_iff`). Iterated, this gives the Gelfand-Tsetlin
-dimension formula by induction on `n` from the branching, rather than from the Weyl dimension
+For a dominant {lean}`l` this is the count of a basis of $`V_l` read off the multiplicity-free
+restriction $`\operatorname{GL}(n + 1) \downarrow \operatorname{GL}(n)`: each interlacing $`m`
+contributes the dimension of $`V_m`. For an arbitrary {lean}`l` it is a bijection between finite
+sets and nothing more; both sides vanish unless {lean}`l` is weakly decreasing
+({forward}`TauCeti.GTPattern.card_topRow_pos_iff`). Iterated, this gives the Gelfand-Tsetlin
+dimension formula by induction on {lean}`n` from the branching, rather than from the Weyl dimension
 formula. -/
 theorem card_topRow_succ (l : Fin (n + 1) → ℤ) :
     Nat.card {P : GTPattern (n + 1) // P.topRow = l}
@@ -232,10 +250,11 @@ private theorem sigma_mk_topWeight_eq {l : DominantWeight (n + 1)} {Q Q' : GTPat
   subst h
   rfl
 
-/-- **The patterns with top weight `λ`, sorted by the dominant weight of their second row.**
+/-- *The patterns with top weight $`\lambda`, sorted by the dominant weight of their second row.*
 Deleting the top row identifies them with the patterns with one row fewer whose top weight
-interlaces `λ`. This is `TauCeti.GTPattern.truncateSigmaEquiv` indexed by the dominant weights
-`TauCeti.interlacingWeights λ`, the index set of the branching `GL (n + 1) ↓ GL n`. -/
+interlaces $`\lambda`. This is {name}`TauCeti.GTPattern.truncateSigmaEquiv` indexed by the dominant
+weights {name}`TauCeti.interlacingWeights` of $`\lambda`, the index set of the branching
+$`\operatorname{GL}(n + 1) \downarrow \operatorname{GL}(n)`. -/
 def truncateTopWeightSigmaEquiv (l : DominantWeight (n + 1)) :
     {P : GTPattern (n + 1) // P.topWeight = l} ≃
       Σ m : interlacingWeights l, {Q : GTPattern n // Q.topWeight = m} where
@@ -255,8 +274,8 @@ def truncateTopWeightSigmaEquiv (l : DominantWeight (n + 1)) :
     obtain rfl : Q.topWeight = m := hQ
     exact sigma_mk_topWeight_eq (truncate_extend _ _ _) _ _
 
-/-- `TauCeti.GTPattern.truncateTopWeightSigmaEquiv` sends a pattern to its truncation, indexed by
-the top weight of the truncation. -/
+/-- {name}`TauCeti.GTPattern.truncateTopWeightSigmaEquiv` sends a pattern to its truncation, indexed
+by the top weight of the truncation. -/
 theorem truncateTopWeightSigmaEquiv_apply (l : DominantWeight (n + 1))
     (P : {P : GTPattern (n + 1) // P.topWeight = l})
     (hm : P.val.truncate.topWeight ∈ interlacingWeights l) :
@@ -283,11 +302,11 @@ theorem truncate_truncateTopWeightSigmaEquiv_symm_apply_coe (l : DominantWeight 
 
 /-! ### Which sequences are top rows -/
 
-/-- **A sequence is the top row of a pattern exactly when it is weakly decreasing**, that is,
-exactly when it is a dominant weight.  Reading a top row gives a weakly decreasing sequence
-(`TauCeti.GTPattern.topRow_antitone`); conversely a weakly decreasing `l` interlaces its own
-truncation `l ∘ Fin.castSucc`, so a pattern over `l` is built by prepending `l` to a pattern
-supplied inductively. -/
+/-- *A sequence is the top row of a pattern exactly when it is weakly decreasing*, that is, exactly
+when it is a dominant weight. Reading a top row gives a weakly decreasing sequence
+({name}`TauCeti.GTPattern.topRow_antitone`); conversely a weakly decreasing {lean}`l` interlaces its
+own truncation {forward_lean}`l ∘ Fin.castSucc`, so a pattern over {lean}`l` is built by prepending
+{lean}`l` to a pattern supplied inductively. -/
 theorem nonempty_topRow_eq_iff (l : Fin n → ℤ) :
     Nonempty {P : GTPattern n // P.topRow = l} ↔ Antitone l := by
   refine ⟨fun ⟨⟨P, hP⟩⟩ => hP ▸ P.topRow_antitone, ?_⟩
@@ -301,31 +320,31 @@ theorem nonempty_topRow_eq_iff (l : Fin n → ℤ) :
       interlaces_succ_iff.mpr fun i => by rw [hQ]; exact ⟨le_rfl, hl i.castSucc_le_succ⟩
     exact ⟨⟨extend Q l h, topRow_extend _ _ _⟩⟩
 
-/-- **A top row is counted at least once exactly when it is weakly decreasing.**  The `Nat.card`
-form of `TauCeti.GTPattern.nonempty_topRow_eq_iff`, available because only finitely many patterns
-share a top row. -/
+/-- *A top row is counted at least once exactly when it is weakly decreasing.* The {name}`Nat.card`
+form of {name}`TauCeti.GTPattern.nonempty_topRow_eq_iff`, available because only finitely many
+patterns share a top row. -/
 theorem card_topRow_pos_iff (l : Fin n → ℤ) :
     0 < Nat.card {P : GTPattern n // P.topRow = l} ↔ Antitone l := by
   rw [Nat.card_pos_iff, and_iff_left (finite_topRow_eq l), nonempty_topRow_eq_iff]
 
-/-- **Counting patterns by top weight is counting them by top row.**  A
-`TauCeti.DominantWeight` is a sequence together with a proof, so fixing the top weight and fixing
-the top row cut out the same patterns.  This is what lets the recursion above feed the
-top-weight-indexed counts of `TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Shift`. -/
+/-- *Counting patterns by top weight is counting them by top row.* A {name}`TauCeti.DominantWeight`
+is a sequence together with a proof, so fixing the top weight and fixing the top row cut out the
+same patterns. This is what lets the recursion above feed the top-weight-indexed counts of
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Shift`. -/
 theorem card_topWeight_eq_card_topRow (l : DominantWeight n) :
     Nat.card {P : GTPattern n // P.topWeight = l}
       = Nat.card {P : GTPattern n // P.topRow = (l : Fin n → ℤ)} :=
   Nat.card_congr (Equiv.subtypeEquivRight fun _ => by rw [Subtype.ext_iff, topWeight_coe])
 
-/-! ### The count for `GL 3` -/
+/-! ### The count for $`\operatorname{GL} 3` -/
 
-/-- **The count for `GL 3`.**  Unwinding the branching recursion once and then the `GL 2` count
-`TauCeti.GTPattern.card_topRow_two_eq_toNat_sub_add_one`, the patterns with top row
-`(λ₀, λ₁, λ₂)` are counted by a double sum over the two entries `a ≥ b` of the middle row, each
-contributing the `(a - b + 1)` choices of bottom entry.
+/-- *The count for $`\operatorname{GL} 3`.* Unwinding the branching recursion once and then the
+$`\operatorname{GL} 2` count {name}`TauCeti.GTPattern.card_topRow_two_eq_toNat_sub_add_one`, the
+patterns with top row $`(\lambda_0, \lambda_1, \lambda_2)` are counted by a double sum over the two
+entries $`a \ge b` of the middle row, each contributing the $`(a - b + 1)` choices of bottom entry.
 
 As everywhere in this development the top row is an arbitrary integer sequence: for a top row that
-is not weakly decreasing one of the two intervals is empty and the count is `0`. -/
+is not weakly decreasing one of the two intervals is empty and the count is $`0`. -/
 theorem card_topRow_three (l : Fin 3 → ℤ) :
     Nat.card {P : GTPattern 3 // P.topRow = l}
       = ∑ a ∈ Finset.Icc (l 1) (l 0), ∑ b ∈ Finset.Icc (l 2) (l 1), (a - b + 1).toNat := by
@@ -333,20 +352,21 @@ theorem card_topRow_three (l : Fin 3 → ℤ) :
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
     card_topRow_two_eq_toNat_sub_add_one ![a, b]
 
-/-- **A worked `GL 3` example.** The top row `(2, 1, 0)` carries exactly `8` Gelfand-Tsetlin
-patterns, one for each choice of an interlacing middle row `(a, b)` with `2 ≥ a ≥ 1`, `1 ≥ b ≥ 0`
-and a bottom entry between them: the four middle rows `(1, 0)`, `(1, 1)`, `(2, 0)`, `(2, 1)` admit
-`2`, `1`, `3`, `2` bottom entries. This is the dimension of the `8`-dimensional irreducible
-representation of `GL 3` of highest weight `(2, 1, 0)`, the adjoint representation of `SL 3`. -/
+/-- *A worked $`\operatorname{GL} 3` example.* The top row $`(2, 1, 0)` carries exactly $`8`
+Gelfand-Tsetlin patterns, one for each choice of an interlacing middle row $`(a, b)` with
+$`2 \ge a \ge 1`, $`1 \ge b \ge 0` and a bottom entry between them: the four middle rows $`(1, 0)`,
+$`(1, 1)`, $`(2, 0)`, $`(2, 1)` admit $`2`, $`1`, $`3`, $`2` bottom entries. This is the dimension
+of the $`8`-dimensional irreducible representation of $`\operatorname{GL} 3` of highest weight
+$`(2, 1, 0)`, the adjoint representation of $`\operatorname{SL} 3`. -/
 theorem card_topRow_three_two_one_zero :
     Nat.card {P : GTPattern 3 // P.topRow = ![2, 1, 0]} = 8 := by
   rw [card_topRow_three]
   decide
 
-/-- **A worked rational `GL 3` example.** The top row `(1, 0, -1)` is the determinant twist of
-`(2, 1, 0)` by `-1`, and it carries the same `8` patterns — now with negative entries in some rows,
-which the sign-free interlacing of `TauCeti.GTPattern` admits. A nonnegativity constraint on the
-row-final entries would wrongly exclude them. -/
+/-- *A worked rational $`\operatorname{GL} 3` example.* The top row $`(1, 0, -1)` is the determinant
+twist of $`(2, 1, 0)` by $`-1`, and it carries the same $`8` patterns — now with negative entries in
+some rows, which the sign-free interlacing of {name}`TauCeti.GTPattern` admits. A nonnegativity
+constraint on the row-final entries would wrongly exclude them. -/
 theorem card_topRow_three_one_zero_neg_one :
     Nat.card {P : GTPattern 3 // P.topRow = ![1, 0, -1]} = 8 := by
   rw [card_topRow_three]

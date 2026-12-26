@@ -7,18 +7,21 @@ module
 
 public import TauCeti.RepresentationTheory.BaseChange.Semisimple
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple continuous representations stay semisimple under base change
 
-Over a perfect topological field `k`, the base change of a finite-dimensional continuous
+Over a perfect topological field $`k`, the base change of a finite-dimensional continuous
 representation whose underlying representation is semisimple has semisimple underlying
-representation (`TauCeti.ContinuousRep.isSemisimpleRepresentation_baseChange`), by
-`Representation.isSemisimpleRepresentation_baseChange`.
+representation ({forward}`TauCeti.ContinuousRep.isSemisimpleRepresentation_baseChange`), by
+{name}`Representation.isSemisimpleRepresentation_baseChange`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.isSemisimpleRepresentation_baseChange`.
+* {forward}`TauCeti.ContinuousRep.isSemisimpleRepresentation_baseChange`.
 -/
 
 public section
@@ -31,8 +34,9 @@ variable {Γ k V : Type*} [Monoid Γ] [TopologicalSpace Γ] [Field k] [PerfectFi
   [TopologicalSpace k] [AddCommGroup V] [Module k V] [TopologicalSpace V] [IsModuleTopology k V]
   [FiniteDimensional k V]
 
-/-- **Semisimplicity of a continuous representation is preserved by base change over a perfect
-field**: the underlying representation of `ρ.baseChange L` is semisimple when that of `ρ` is. -/
+/-- *Semisimplicity of a continuous representation is preserved by base change over a perfect
+field*: the underlying representation of {lean}`ρ.baseChange L` is semisimple when that of {lean}`ρ`
+is. -/
 instance isSemisimpleRepresentation_baseChange (ρ : ContinuousRep Γ k V)
     [ρ.toRepresentation.IsSemisimpleRepresentation] (L : Type*) [Field L] [TopologicalSpace L]
     [IsTopologicalSemiring L] [Algebra k L] [ContinuousSMul k L] [TopologicalSpace (L ⊗[k] V)]

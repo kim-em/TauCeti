@@ -581,8 +581,8 @@ private theorem symplecticActionMatrix_capCup_mul_of_val_eq {a b : Fin k}
   rw [hcalc (Matrix.J ι R), Matrix.sum_sum_J_mul_J, hDwu]
 
 omit [Fintype ι] in
-/-- Expansion of {lean}`D.symplecticActionMatrix R ι` at a doubly updated top labelling along a framing
-isolating the two arcs ending at {lean}`Sum.inr a` and {lean}`Sum.inr b`. -/
+/-- Expansion of {lean}`D.symplecticActionMatrix R ι` at a doubly updated top labelling
+along a framing isolating the two arcs ending at {lean}`Sum.inr a` and {lean}`Sum.inr b`. -/
 private theorem symplecticActionMatrix_update_update_of_congr_two {a b i₁ i₂ : Fin k}
     (hab : a ≠ b) {D : BrauerDiagram k} {φ : Equiv.Perm (Fin k ⊕ Fin k)}
     (hφ : D.IsFraming φ) {p q : Fin k ⊕ Fin k}
@@ -625,8 +625,9 @@ private theorem symplecticActionMatrix_update_update_of_congr_two {a b i₁ i₂
       sumElim_update_update_inr_of_ne x y h2a h2b]
 
 omit [Fintype ι] in
-/-- Entry of {lean}`(D.reconnect (Sum.inr a) (Sum.inr b)).symplecticActionMatrix R ι` in terms
-of a framing {lean}`D` isolating the two arcs ending at {lean}`Sum.inr a` and {lean}`Sum.inr b`. -/
+/-- Entry of {lean}`symplecticActionMatrix R ι (D.reconnect (Sum.inr a) (Sum.inr b))` in
+terms of a framing of {lean}`D` isolating the two arcs ending at {lean}`Sum.inr a` and
+{lean}`Sum.inr b`. -/
 private theorem symplecticActionMatrix_reconnect_inr_of_congr_two {a b i₁ i₂ : Fin k}
     (hab : a ≠ b) {D : BrauerDiagram k} {φ : Equiv.Perm (Fin k ⊕ Fin k)}
     (hφ : D.IsFraming φ)

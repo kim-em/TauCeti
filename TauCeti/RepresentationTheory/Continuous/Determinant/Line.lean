@@ -9,17 +9,21 @@ public import TauCeti.LinearAlgebra.ExteriorPower.ProjectiveDeterminant.BaseChan
 public import TauCeti.LinearAlgebra.ExteriorPower.ProjectiveDeterminant.Dual
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.ExteriorPower
 public import TauCeti.RepresentationTheory.Continuous.Determinant.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a continuous representation
 
-For a continuous monoid action on a finite projective module, `TauCeti.ContinuousRep.detLineRep`
-is the induced action on its invertible determinant line. Each element acts by the determinant
-of its operator. For a group this scalar is the determinant character. A trivialization, when
-one exists, identifies the line representation with the character on the coefficient ring.
+For a continuous monoid action on a finite projective module,
+{forward}`TauCeti.ContinuousRep.detLineRep` is the induced action on its invertible determinant
+line. Each element acts by the determinant of its operator. For a group this scalar is the
+determinant character. A trivialization, when one exists, identifies the line representation with
+the character on the coefficient ring.
 
 In constant rank this is the top exterior power. For varying rank the same construction
-uses `TauCeti.projectiveDeterminant` and the maps of exterior algebras on each rank locus.
+uses {name}`TauCeti.projectiveDeterminant` and the maps of exterior algebras on each rank locus.
 The line is functorial in isomorphisms, carries direct sums to tensor products and commutes
 with contragredients, restriction and extension of scalars.
 
@@ -245,7 +249,7 @@ section ConstantRank
 
 variable {d : ℕ} [TopologicalSpace (⋀[A]^d M)] [IsModuleTopology A (⋀[A]^d M)]
 
-/-- At constant rank `d`, the determinant representation is the top exterior power. -/
+/-- At constant rank {lean}`d`, the determinant representation is the top exterior power. -/
 noncomputable def detLineRepExteriorPowerIso (ρ : ContinuousRep Γ A M)
     (hd : ∀ p, rankAtStalk (R := A) M p = d) :
     Iso ρ.detLineRep (ρ.exteriorPower d) :=
@@ -274,8 +278,9 @@ section Trivialization
 
 variable [ContinuousInv G]
 
-/-- Any trivialization of the determinant line identifies its action with the character
-on the coefficient ring. For a finite ordered basis `b` take `b.projectiveDeterminantEquiv`. -/
+/-- Any trivialization of the determinant line identifies its action with the character on the
+coefficient ring. For a finite ordered basis $`b` take
+{name}`Module.Basis.projectiveDeterminantEquiv` of $`b`. -/
 noncomputable def detLineRepOfCharacterIso (ρ : ContinuousRep G A M)
     (e : projectiveDeterminant A M ≃ₗ[A] A) :
     Iso ρ.detLineRep (ofCharacter ρ.continuousDet) :=

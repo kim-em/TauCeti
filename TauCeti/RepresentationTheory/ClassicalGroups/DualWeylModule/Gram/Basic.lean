@@ -12,88 +12,105 @@ import Mathlib.Algebra.Order.Star.Rat
 import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gram matrix of a Weyl module
 
-Let `R` be a commutative ring, `μ` a Young diagram, and `n ≥ μ.colLen 0`. The Weyl module is
-`R ^ BoundedSSYT N μ`, dual to the standard bideterminant basis of the dual Weyl module, and a
-matrix acts on it through its Schur matrix (`TauCeti.DualWeylModule.schurMatrix`). This file puts
-an integral, symmetric and contravariant form on the Weyl module, built from the tensor embedding
-`ι = TauCeti.DualWeylModule.tensorEmbedding R N μ`; it is positive definite over the commutative
-star rings with a translation-invariant partial order in which `0 < star x * x` for `x ≠ 0`.
+Let $`R` be a commutative ring, $`\mu` a Young diagram, and $`n \ge \operatorname{colLen}_{\mu}(0)`.
+The Weyl module is $`R^{\operatorname{BoundedSSYT}(N, \mu)}`, dual to the standard bideterminant
+basis of the dual Weyl module, and a matrix acts on it through its Schur matrix
+({name}`TauCeti.DualWeylModule.schurMatrix`). This file puts an integral, symmetric and
+contravariant form on the Weyl module, built from the tensor embedding $`\iota`, given by
+{name}`TauCeti.DualWeylModule.tensorEmbedding` applied to $`R`, $`N` and $`\mu`; it is positive
+definite over the commutative star rings with a translation-invariant partial order in which
+{forward_lean}`0 < star x * x` for $`x \ne 0`.
 
-**The Gram matrix.** The **Weyl kernel** `K(x, y)` of two `N × n` matrices is the product over the
-columns `j` of `μ` of the leading `μ.colLen j` minors of `yᵀ * x`. By the Cauchy–Binet formula it
-is `∑ S, Π_S(x) * Π_S(y)`, the sum over the column-strict fillings `S` of `μ` of the products of
-the values of their bideterminants; expanding each `Π_S` in the standard basis gives
-`K(x, y) = ev_x ⬝ᵥ (G *ᵥ ev_y)` for the **Gram matrix** `G = ιᵀ * ι`
-(`TauCeti.DualWeylModule.gramMatrix R N μ`), `ev_x` the values of the standard bideterminants at
-`x` (`TauCeti.DualWeylModule.evalVector`). Over an infinite integral domain, `ℤ` for instance,
-`G` is the only matrix with this property. It is symmetric, and positive definite over `ℤ`, `ℚ`,
-`ℝ` and `ℂ`: indeed over every commutative star ring with a translation-invariant partial order in
-which `0 < star x * x` for every nonzero `x`.
+*The Gram matrix.* The *Weyl kernel* $`K(x, y)` of two $`N \times n` matrices is the product over
+the columns $`j` of $`\mu` of the leading $`\operatorname{colLen}_{\mu}(j)` minors of
+$`y^T \cdot x`. By the Cauchy–Binet formula it is $`\sum_S \Pi_S(x) \cdot \Pi_S(y)`, the sum over
+the column-strict fillings $`S` of $`\mu` of the products of the values of their bideterminants;
+expanding each $`\Pi_S` in the standard basis gives $`K(x, y) = ev_x \cdot (G \, ev_y)` for the
+*Gram matrix* $`G = \iota^T \cdot \iota` ({forward}`TauCeti.DualWeylModule.gramMatrix` applied to R,
+N and μ), $`ev_x` the values of the standard bideterminants at $`x`
+({name}`TauCeti.DualWeylModule.evalVector`). Over an infinite integral domain, $`\mathbb{Z}` for
+instance, $`G` is the only matrix with this property. It is symmetric, and positive definite over
+$`\mathbb{Z}`, $`\mathbb{Q}`, $`\mathbb{R}` and $`\mathbb{C}`: indeed over every commutative star
+ring with a translation-invariant partial order in which {forward_lean}`0 < star x * x` for every
+nonzero $`x`.
 
-**Contravariance.** The Gram matrix defines the symmetric bilinear pairing
-`⟨v, w⟩ = v ⬝ᵥ (G *ᵥ w)` on the Weyl module; over `ℂ` this is the bilinear form, not the
-positive definite Hermitian form `star v ⬝ᵥ (G *ᵥ w)`. For this pairing the action of a matrix `g`
-and that of its transpose `gᵀ` are adjoint, `⟨v, S(g) *ᵥ w⟩ = ⟨S(gᵀ) *ᵥ v, w⟩`, that is
-`G * S(g) = S(gᵀ)ᵀ * G`, for rectangular `g` too.
+*Contravariance.* The Gram matrix defines the symmetric bilinear pairing
+$`\langle v, w \rangle = v \cdot (G \, w)` on the Weyl module; over $`\mathbb{C}` this is the
+bilinear form, not the positive definite Hermitian form $`\operatorname{star}(v) \cdot (G \, w)`.
+For this pairing the action of a matrix $`g` and that of its transpose $`g^T` are adjoint,
+$`\langle v, S(g) \, w \rangle = \langle S(g^T) \, v, w \rangle`, that is
+$`G \cdot S(g) = S(g^T)^T \cdot G`, for rectangular $`g` too.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.weylKernel μ hμ x y`: the Weyl kernel.
-* `TauCeti.DualWeylModule.gramMatrix R N μ`: the Gram matrix `ιᵀ * ι`.
+* {forward}`TauCeti.DualWeylModule.weylKernel` applied to μ, hμ, x and y: the Weyl kernel.
+* {forward}`TauCeti.DualWeylModule.gramMatrix` applied to R, N and μ: the Gram matrix
+  $`\iota^T \cdot \iota`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.weylKernel_eq_sum`: the Cauchy–Binet expansion of the Weyl kernel.
-* `TauCeti.DualWeylModule.weylKernel_eq_mul_of_rowLen_eq_add`: the Weyl kernel is multiplicative
-  under row-wise addition of Young diagrams.
-* `TauCeti.DualWeylModule.weylKernel_map`: the Weyl kernel commutes with base change.
-* `TauCeti.DualWeylModule.weylKernel_eq_dotProduct_gramMatrix_mulVec` and
-  `TauCeti.DualWeylModule.gramMatrix_eq_iff`: the Gram matrix expands the Weyl kernel and is the
-  only matrix that expands the Weyl kernel over an infinite integral domain.
-* `TauCeti.DualWeylModule.gramMatrix_map`: the Gram matrix is integral.
-* `TauCeti.DualWeylModule.isSymm_gramMatrix` and `TauCeti.DualWeylModule.transpose_gramMatrix`:
-  the Gram matrix is symmetric.
-* `TauCeti.DualWeylModule.posSemidef_gramMatrix`: the Gram matrix is positive semidefinite over
-  every commutative star-ordered ring (in particular over `ℝ` and `ℂ`).
-* `TauCeti.DualWeylModule.posDef_gramMatrix`: the Gram matrix is positive definite over every
-  commutative star ring with a translation-invariant partial order in which `0 < star x * x` for
-  every nonzero `x`, for instance `ℤ`, `ℚ`, `ℝ` and `ℂ`.
-* `TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_eq_sum_normSq`: over `ℂ`, the Gram
-  pairing `star w ⬝ᵥ G *ᵥ w` equals `∑ k, Complex.normSq ((ι *ᵥ w) k)`.
-* `TauCeti.DualWeylModule.gramMatrix_mul_schurMatrix`: `G * S(g) = S(gᵀ)ᵀ * G`.
-* `TauCeti.DualWeylModule.conjTranspose_schurMatrix_mul_gramMatrix_mul_schurMatrix` and
-  `TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec`: star-adjoint
-  formula `S(w)ᴴ * G * S(z) = G * S(wᴴ * z)` and star-Gram norm preservation when `ιᴴ * ι = 1`.
-* `TauCeti.DualWeylModule.weylKernel_eq_det_pow_mul` and
-  `TauCeti.DualWeylModule.gramMatrix_eq_submatrix`: full columns of height `N` split off from
-  the Weyl kernel as `det (yᵀ * x) ^ d` and reindex the Gram matrix via `fullColumnsEquiv`.
-* `TauCeti.DualWeylModule.det_gramMatrix_eq_intCast`,
-  `TauCeti.DualWeylModule.det_gramMatrix_ne_zero`, and
-  `TauCeti.DualWeylModule.det_gramMatrix_mem_nonZeroDivisors`: `det G` is the cast of the integer
-  Gram determinant, is nonzero in characteristic zero, and is a non-zero-divisor over every
+* {forward}`TauCeti.DualWeylModule.weylKernel_eq_sum`: the Cauchy–Binet expansion of the Weyl
+  kernel.
+* {forward}`TauCeti.DualWeylModule.weylKernel_eq_mul_of_rowLen_eq_add`: the Weyl kernel is
+  multiplicative under row-wise addition of Young diagrams.
+* {forward}`TauCeti.DualWeylModule.weylKernel_map`: the Weyl kernel commutes with base change.
+* {forward}`TauCeti.DualWeylModule.weylKernel_eq_dotProduct_gramMatrix_mulVec` and
+  {forward}`TauCeti.DualWeylModule.gramMatrix_eq_iff`: the Gram matrix expands the Weyl kernel and
+  is the only matrix that expands the Weyl kernel over an infinite integral domain.
+* {forward}`TauCeti.DualWeylModule.gramMatrix_map`: the Gram matrix is integral.
+* {forward}`TauCeti.DualWeylModule.isSymm_gramMatrix` and
+  {forward}`TauCeti.DualWeylModule.transpose_gramMatrix`: the Gram matrix is symmetric.
+* {forward}`TauCeti.DualWeylModule.posSemidef_gramMatrix`: the Gram matrix is positive semidefinite
+  over every commutative star-ordered ring (in particular over $`\mathbb{R}` and $`\mathbb{C}`).
+* {forward}`TauCeti.DualWeylModule.posDef_gramMatrix`: the Gram matrix is positive definite over
+  every commutative star ring with a translation-invariant partial order in which
+  {forward_lean}`0 < star x * x` for every nonzero $`x`, for instance $`\mathbb{Z}`, $`\mathbb{Q}`,
+  $`\mathbb{R}` and $`\mathbb{C}`.
+* {forward}`TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_eq_sum_normSq`: over
+  $`\mathbb{C}`, the Gram pairing $`\operatorname{star}(w) \cdot G \, w` equals
+  $`\sum_k \operatorname{normSq}((\iota \, w)_k)` ({name}`Complex.normSq`).
+* {forward}`TauCeti.DualWeylModule.gramMatrix_mul_schurMatrix`: $`G \cdot S(g) = S(g^T)^T \cdot G`.
+* {forward}`TauCeti.DualWeylModule.conjTranspose_schurMatrix_mul_gramMatrix_mul_schurMatrix` and
+  {forward}`TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec`:
+  star-adjoint formula $`S(w)^H \cdot G \cdot S(z) = G \cdot S(w^H \cdot z)` and star-Gram norm
+  preservation when $`\iota^H \cdot \iota = 1`.
+* {forward}`TauCeti.DualWeylModule.weylKernel_eq_det_pow_mul` and
+  {forward}`TauCeti.DualWeylModule.gramMatrix_eq_submatrix`: full columns of height $`N` split off
+  from the Weyl kernel as $`\det (y^T \cdot x)^d` and reindex the Gram matrix via
+  {name (full := TauCeti.BoundedSSYT.fullColumnsEquiv)}`fullColumnsEquiv`.
+* {forward}`TauCeti.DualWeylModule.det_gramMatrix_eq_intCast`,
+  {forward}`TauCeti.DualWeylModule.det_gramMatrix_ne_zero`, and
+  {forward}`TauCeti.DualWeylModule.det_gramMatrix_mem_nonZeroDivisors`: $`\det G` is the cast of the
+  integer Gram determinant, is nonzero in characteristic zero, and is a non-zero-divisor over every
   torsion-free commutative ring.
-* `TauCeti.DualWeylModule.gramMatrix_apply_highestWeight`,
-  `TauCeti.DualWeylModule.gramMatrix_highestWeight_apply`,
-  `TauCeti.DualWeylModule.col_gramMatrix_highestWeight`, and
-  `TauCeti.DualWeylModule.row_gramMatrix_highestWeight`: the highest-weight column and row of the
-  Weyl Gram matrix are the standard basis vector `Pi.single (BoundedSSYT.highestWeight μ hN) 1`.
+* {forward}`TauCeti.DualWeylModule.gramMatrix_apply_highestWeight`,
+  {forward}`TauCeti.DualWeylModule.gramMatrix_highestWeight_apply`,
+  {forward}`TauCeti.DualWeylModule.col_gramMatrix_highestWeight`, and
+  {forward}`TauCeti.DualWeylModule.row_gramMatrix_highestWeight`: the highest-weight column and row
+  of the Weyl Gram matrix are the standard basis vector
+  {name}`Pi.single` at {name}`TauCeti.BoundedSSYT.highestWeight` of μ and hN, with value 1.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003): the contravariant form on Weyl modules.
 
-The construction of the Gram matrix as `ιᵀ * ι` through the Cauchy–Binet expansion of the kernel,
-and the derivation of its properties from it, follow the route of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), which proves
-these statements in `src/Lib/GLn/SchurModule/WeylKernel.lean` (`New.weylKernel`, `New.weylGram`,
-`New.fillingMatrix_transpose_mul_self`, `New.weylGramOver_posDef`, `New.weylGramOver_mul_schur`),
-where it is set up for the semi-invariants of a Borel subgroup and a basis that is not identified
-with the semistandard tableaux.
+The construction of the Gram matrix as $`\iota^T \cdot \iota` through the Cauchy–Binet expansion of
+the kernel, and the derivation of its properties from it, follow the route of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), which proves these
+statements in
+[src/Lib/GLn/SchurModule/WeylKernel.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GLn/SchurModule/WeylKernel.lean)
+(its Weyl kernel, its Weyl Gram matrix, its lemma that the transposed filling matrix times the
+filling matrix is the Gram matrix, its positive-definiteness lemma for the Gram matrix, its lemma
+relating the Gram matrix and the Schur matrix), where it is set up for the semi-invariants of a
+Borel subgroup and a basis that is not identified with the semistandard tableaux.
 -/
 
 public section
@@ -109,8 +126,9 @@ variable {R : Type*} [CommRing R] {N N' n : ℕ} {μ : YoungDiagram}
 /-! ### The Weyl kernel -/
 
 variable (μ) in
-/-- The **Weyl kernel** of two `N × n` matrices `x` and `y`, `n ≥ μ.colLen 0`: the product over the
-columns `j` of `μ` of the leading `μ.colLen j` minors of the `n × n` matrix `yᵀ * x`. -/
+/-- The *Weyl kernel* of two $`N \times n` matrices {lean}`x` and {lean}`y`, {lean}`n ≥ μ.colLen 0`:
+the product over the columns $`j` of {lean}`μ` of the leading $`\operatorname{colLen}_{\mu}(j)`
+minors of the $`n \times n` matrix $`y^T \cdot x`. -/
 noncomputable def weylKernel (hμ : μ.colLen 0 ≤ n) (x y : Matrix (Fin N) (Fin n) R) : R :=
   ∏ j : Fin (μ.rowLen 0), ((yᵀ * x).submatrix
     (Fin.castLE ((μ.colLen_anti 0 j (Nat.zero_le _)).trans hμ))
@@ -122,16 +140,16 @@ theorem weylKernel_def (hμ : μ.colLen 0 ≤ n) (x y : Matrix (Fin N) (Fin n) R
       (Fin.castLE ((μ.colLen_anti 0 j (Nat.zero_le _)).trans hμ))).det :=
   (rfl)
 
-/-- **Base change.** The Weyl kernel commutes with every homomorphism of commutative rings
-`φ : R → S`, applied entrywise to both matrices. -/
+/-- *Base change.* The Weyl kernel commutes with every homomorphism of commutative rings
+$`\varphi : R \to S`, applied entrywise to both matrices. -/
 theorem weylKernel_map {S : Type*} [CommRing S] (φ : R →+* S) (hμ : μ.colLen 0 ≤ n)
     (x y : Matrix (Fin N) (Fin n) R) :
     weylKernel μ hμ (x.map φ) (y.map φ) = φ (weylKernel μ hμ x y) := by
   simp only [weylKernel_def, map_prod, RingHom.map_det, RingHom.mapMatrix_apply, ← transpose_map,
     ← Matrix.map_mul, submatrix_map]
 
-/-- **The Cauchy–Binet expansion of the Weyl kernel**: `K(x, y) = ∑ S, Π_S(x) * Π_S(y)`, the sum
-over the column-strict fillings of `μ`. -/
+/-- *The Cauchy–Binet expansion of the Weyl kernel*: $`K(x, y) = \sum_S \Pi_S(x) \cdot \Pi_S(y)`,
+the sum over the column-strict fillings of {lean}`μ`. -/
 theorem weylKernel_eq_sum (hμ : μ.colLen 0 ≤ n) (x y : Matrix (Fin N) (Fin n) R) :
     weylKernel μ hμ x y = ∑ S : ColumnStrictFilling N μ,
       eval (fun p ↦ x p.1 p.2) (bideterminant R μ hμ S.filling) *
@@ -149,8 +167,10 @@ theorem weylKernel_eq_sum (hμ : μ.colLen 0 ≤ n) (x y : Matrix (Fin N) (Fin n
   simp only [weylKernel_def, hj, prod_univ_sum, Fintype.piFinset_univ,
     eval_bideterminant_filling, prod_mul_distrib]
 
-/-- **Multiplicativity of the Weyl kernel.** If `ν` is the row-wise sum of `μ` and `μ'`, then
-`weylKernel ν hν x y = weylKernel μ hμ x y * weylKernel μ' hμ' x y`. -/
+/-- *Multiplicativity of the Weyl kernel.* If {lean}`ν` is the row-wise sum of {lean}`μ` and
+{lean}`μ'`, then
+$`\operatorname{weylKernel}(\nu, h_\nu, x, y) = \operatorname{weylKernel}(\mu, h_\mu, x, y) \cdot \operatorname{weylKernel}(\mu', h_{\mu'}, x, y)`.
+-/
 theorem weylKernel_eq_mul_of_rowLen_eq_add {μ' ν : YoungDiagram}
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
     (hν : ν.colLen 0 ≤ n) (x y : Matrix (Fin N) (Fin n) R) :
@@ -171,24 +191,24 @@ theorem weylKernel_eq_mul_of_rowLen_eq_add {μ' ν : YoungDiagram}
 /-! ### The Gram matrix -/
 
 variable (R N μ) in
-/-- The **Gram matrix** of the Weyl module, `ιᵀ * ι` for the tensor embedding `ι`: the matrix of
-the coefficients of the expansion of the Weyl kernel in the standard bideterminants
-(`TauCeti.DualWeylModule.weylKernel_eq_dotProduct_gramMatrix_mulVec`). -/
+/-- The *Gram matrix* of the Weyl module, $`\iota^T \cdot \iota` for the tensor embedding $`\iota`:
+the matrix of the coefficients of the expansion of the Weyl kernel in the standard bideterminants
+({forward}`TauCeti.DualWeylModule.weylKernel_eq_dotProduct_gramMatrix_mulVec`). -/
 noncomputable def gramMatrix : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R :=
   (tensorEmbedding R N μ)ᵀ * tensorEmbedding R N μ
 
 theorem gramMatrix_def : gramMatrix R N μ = (tensorEmbedding R N μ)ᵀ * tensorEmbedding R N μ :=
   (rfl)
 
-/-- **Base change.** The Gram matrix commutes with every homomorphism of commutative rings
-`φ : R → S`, applied entrywise. In particular its entries are integers: it is the image of the
-Gram matrix over `ℤ`. -/
+/-- *Base change.* The Gram matrix commutes with every homomorphism of commutative rings
+$`\varphi : R \to S`, applied entrywise. In particular its entries are integers: it is the image of
+the Gram matrix over $`\mathbb{Z}`. -/
 theorem gramMatrix_map {S : Type*} [CommRing S] (φ : R →+* S) :
     (gramMatrix R N μ).map φ = gramMatrix S N μ := by
   rw [gramMatrix_def, gramMatrix_def, Matrix.map_mul, transpose_map, tensorEmbedding_map]
 
-/-- **The Gram matrix expands the Weyl kernel**: `K(x, y) = ev_x ⬝ᵥ (G *ᵥ ev_y)`, with `ev_x` the
-values of the standard bideterminants at `x`. -/
+/-- *The Gram matrix expands the Weyl kernel*: $`K(x, y) = ev_x \cdot (G \, ev_y)`, with $`ev_x` the
+values of the standard bideterminants at {lean}`x`. -/
 theorem weylKernel_eq_dotProduct_gramMatrix_mulVec (hμ : μ.colLen 0 ≤ n)
     (x y : Matrix (Fin N) (Fin n) R) :
     weylKernel μ hμ x y = evalVector μ hμ x ⬝ᵥ (gramMatrix R N μ *ᵥ evalVector μ hμ y) := by
@@ -196,9 +216,10 @@ theorem weylKernel_eq_dotProduct_gramMatrix_mulVec (hμ : μ.colLen 0 ≤ n)
     vecMul_transpose]
   simp only [← tensorEmbedding_mulVec_evalVector_apply hμ, dotProduct]
 
-/-- **Uniqueness of the Gram matrix.** Over an infinite integral domain, for instance `ℤ`, the
-Gram matrix is the only matrix `A` with `K(x, y) = ev_x ⬝ᵥ (A *ᵥ ev_y)` for all `N × n` matrices
-`x` and `y`: the evaluation vectors span the Weyl module over the field of fractions. -/
+/-- *Uniqueness of the Gram matrix.* Over an infinite integral domain, for instance $`\mathbb{Z}`,
+the Gram matrix is the only matrix {lean}`A` with $`K(x, y) = ev_x \cdot (A \, ev_y)` for all
+$`N \times n` matrices $`x` and $`y`: the evaluation vectors span the Weyl module over the field of
+fractions. -/
 theorem gramMatrix_eq_iff [IsDomain R] [Infinite R] (hμ : μ.colLen 0 ≤ n)
     {A : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R} :
     gramMatrix R N μ = A ↔ ∀ x y : Matrix (Fin N) (Fin n) R,
@@ -208,26 +229,28 @@ theorem gramMatrix_eq_iff [IsDomain R] [Infinite R] (hμ : μ.colLen 0 ≤ n)
     (span_range_algebraMap_evalVector_eq_top hμ) fun x y ↦ by
       rw [← weylKernel_eq_dotProduct_gramMatrix_mulVec hμ x y, h x y]
 
-/-- **The Gram matrix is positive definite** over every commutative star ring with a
-translation-invariant partial order in which `star x * x` is positive for every nonzero `x`: over
-`ℤ`, `ℚ` and `ℝ` (`mul_self_pos`), over `ℂ` and every commutative star-ordered ring with a proper
-star (`star_mul_self_pos_iff`), and over commutative ordered rings that are not star-ordered, such
-as `ℤ[X]` ordered by the sign of the leading coefficient. It is `ιᴴ * ι` for the injective `ι`,
-whose entries are integers (`Matrix.PosDef.conjTranspose_mul_self_of_star_mul_self_pos`). -/
+/-- *The Gram matrix is positive definite* over every commutative star ring with a
+translation-invariant partial order in which $`\operatorname{star}(x) \cdot x` is positive for every
+nonzero $`x`: over $`\mathbb{Z}`, $`\mathbb{Q}` and $`\mathbb{R}` ({name}`mul_self_pos`), over
+$`\mathbb{C}` and every commutative star-ordered ring with a proper star
+({name}`star_mul_self_pos_iff`), and over commutative ordered rings that are not star-ordered, such
+as $`\mathbb{Z}[X]` ordered by the sign of the leading coefficient. It is $`\iota^H \cdot \iota` for
+the injective $`\iota`, whose entries are integers
+({name}`Matrix.PosDef.conjTranspose_mul_self_of_star_mul_self_pos`). -/
 theorem posDef_gramMatrix [PartialOrder R] [StarRing R] [IsOrderedAddMonoid R]
     (h : ∀ x : R, x ≠ 0 → 0 < star x * x) : (gramMatrix R N μ).PosDef := by
   rw [gramMatrix_def, ← conjTranspose_tensorEmbedding]
   exact PosDef.conjTranspose_mul_self_of_star_mul_self_pos h _ tensorEmbedding_mulVec_injective
 
 /-- The Gram matrix is positive semidefinite over every commutative star-ordered ring
-(in particular over `ℝ` and `ℂ`). -/
+(in particular over $`\mathbb{R}` and $`\mathbb{C}`). -/
 theorem posSemidef_gramMatrix [PartialOrder R] [StarRing R] [StarOrderedRing R] :
     (gramMatrix R N μ).PosSemidef := by
   rw [gramMatrix_def, ← conjTranspose_tensorEmbedding]
   exact posSemidef_conjTranspose_mul_self _
 
-/-- Over `ℂ`, the Gram pairing `star w ⬝ᵥ G_μ *ᵥ w` equals the sum of squared norms of the entries
-of `tensorEmbedding ℂ N μ *ᵥ w`. -/
+/-- Over $`\mathbb{C}`, the Gram pairing $`\operatorname{star}(w) \cdot G_\mu \, w` equals the sum
+of squared norms of the entries of {lean}`tensorEmbedding ℂ N μ *ᵥ w`. -/
 theorem star_dotProduct_gramMatrix_mulVec_eq_sum_normSq (w : BoundedSSYT N μ → ℂ) :
     star w ⬝ᵥ gramMatrix ℂ N μ *ᵥ w =
       ((∑ k, Complex.normSq ((tensorEmbedding ℂ N μ *ᵥ w) k) : ℝ) : ℂ) := by
@@ -236,11 +259,11 @@ theorem star_dotProduct_gramMatrix_mulVec_eq_sum_normSq (w : BoundedSSYT N μ �
   simp [Pi.star_apply, Complex.star_def, mul_comm, Complex.mul_conj, ← Complex.ofRealHom_eq_coe,
     ← map_sum]
 
-/-- **The Gram form makes a matrix and its transpose adjoint**: `G * S(g) = S(gᵀ)ᵀ * G` for every
-rectangular matrix `g : Matrix (Fin N') (Fin N) R`. Equivalently, for the symmetric bilinear
-pairings `⟨v, w⟩ = v ⬝ᵥ (G *ᵥ w)` defined by the Gram matrices in `N'` and in `N` letters (bilinear,
-without complex conjugation), `S(g)` and `S(gᵀ)` are adjoint:
-`⟨v, S(g) *ᵥ w⟩ = ⟨S(gᵀ) *ᵥ v, w⟩`. -/
+/-- *The Gram form makes a matrix and its transpose adjoint*: $`G \cdot S(g) = S(g^T)^T \cdot G` for
+every rectangular matrix {lean}`g : Matrix (Fin N') (Fin N) R`. Equivalently, for the symmetric
+bilinear pairings $`\langle v, w \rangle = v \cdot (G \, w)` defined by the Gram matrices in
+{lean}`N'` and in {lean}`N` letters (bilinear, without complex conjugation), $`S(g)` and $`S(g^T)`
+are adjoint: $`\langle v, S(g) \, w \rangle = \langle S(g^T) \, v, w \rangle`. -/
 theorem gramMatrix_mul_schurMatrix (g : Matrix (Fin N') (Fin N) R) :
     gramMatrix R N' μ * schurMatrix μ g = (schurMatrix μ gᵀ)ᵀ * gramMatrix R N μ := by
   -- The intertwining identity at `gᵀ`, transposed: `S(gᵀ)ᵀ * ιᵀ = ιᵀ * Λ(g)`.
@@ -261,8 +284,8 @@ theorem gramMatrix_mul_schurMatrix (g : Matrix (Fin N') (Fin N) R) :
         rw [gramMatrix_def, Matrix.mul_assoc]
 
 /-- Adjoint formula for rectangular Schur matrices over a commutative star ring:
-`(schurMatrix μ w)ᴴ * gramMatrix R N μ * schurMatrix μ z =
-gramMatrix R N₁ μ * schurMatrix μ (wᴴ * z)`. -/
+{lean}`(schurMatrix μ w)ᴴ * gramMatrix R N μ * schurMatrix μ z = gramMatrix R N₁ μ * schurMatrix μ (wᴴ * z)`.
+-/
 theorem conjTranspose_schurMatrix_mul_gramMatrix_mul_schurMatrix [StarRing R] {N₁ N₂ : ℕ}
     (w : Matrix (Fin N) (Fin N₁) R) (z : Matrix (Fin N) (Fin N₂) R) :
     (schurMatrix μ w)ᴴ * gramMatrix R N μ * schurMatrix μ z =
@@ -276,9 +299,9 @@ theorem conjTranspose_schurMatrix_mul_gramMatrix_mul_schurMatrix [StarRing R] {N
     simp [Matrix.transpose_apply, Matrix.conjTranspose_apply, Matrix.map_apply, starRingEnd_apply]
   rw [hw, ← gramMatrix_mul_schurMatrix (R := R) (μ := μ) wᴴ, Matrix.mul_assoc, schurMatrix_mul]
 
-/-- If `ιᴴ * ι = 1`, then `schurMatrix μ ι` preserves the star-Gram pairing:
-`star (schurMatrix μ ι *ᵥ v) ⬝ᵥ gramMatrix R N μ *ᵥ (schurMatrix μ ι *ᵥ v) =
-star v ⬝ᵥ gramMatrix R N₁ μ *ᵥ v`. -/
+/-- If {lean}`ιᴴ * ι = 1`, then {lean}`schurMatrix μ ι` preserves the star-Gram pairing:
+{lean}`star (schurMatrix μ ι *ᵥ v) ⬝ᵥ gramMatrix R N μ *ᵥ (schurMatrix μ ι *ᵥ v) = star v ⬝ᵥ gramMatrix R N₁ μ *ᵥ v`.
+-/
 theorem star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec [StarRing R] {N₁ : ℕ}
     {ι : Matrix (Fin N) (Fin N₁) R} (hι : ιᴴ * ι = 1) (v : BoundedSSYT N₁ μ → R) :
     star (schurMatrix μ ι *ᵥ v) ⬝ᵥ gramMatrix R N μ *ᵥ (schurMatrix μ ι *ᵥ v) =
@@ -288,9 +311,10 @@ theorem star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec [StarRing R] {N₁ 
     ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec,
     conjTranspose_schurMatrix_mul_gramMatrix_mul_schurMatrix, hι, schurMatrix_one, Matrix.mul_one]
 
-/-- **Full columns of the Weyl kernel.** If `ν` is `μ` with `d` columns of full height `N`
-prepended, then `weylKernel ν hν x y = (yᵀ * x).det ^ d * weylKernel μ hμ x y` for square
-`N × N` matrices `x` and `y`. -/
+/-- *Full columns of the Weyl kernel.* If {lean}`ν` is {lean}`μ` with {lean}`d` columns of full
+height {lean}`N` prepended, then
+{lean}`weylKernel ν hν x y = (yᵀ * x).det ^ d * weylKernel μ hμ x y` for square $`N \times N`
+matrices {lean}`x` and {lean}`y`. -/
 theorem weylKernel_eq_det_pow_mul {ν : YoungDiagram} {d : ℕ}
     (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (x y : Matrix (Fin N) (Fin N) R) :
@@ -329,9 +353,9 @@ theorem weylKernel_eq_det_pow_mul {ν : YoungDiagram} {d : ℕ}
         exact YoungDiagram.colLen_add_of_rowLen_eq_add hμ hν h j
       exact hf (d + j) (μ.colLen j) hc ((μ.colLen_anti 0 j (Nat.zero_le _)).trans hμ)
 
-/-- **Full columns of the Gram matrix.** If `ν` is `μ` with `d` columns of full height `N`
-prepended, then `gramMatrix R N ν` is `gramMatrix R N μ` reindexed by deleting the full columns
-(`TauCeti.BoundedSSYT.fullColumnsEquiv`). -/
+/-- *Full columns of the Gram matrix.* If {lean}`ν` is {lean}`μ` with {lean}`d` columns of full
+height {lean}`N` prepended, then {lean}`gramMatrix R N ν` is {lean}`gramMatrix R N μ` reindexed by
+deleting the full columns ({name}`TauCeti.BoundedSSYT.fullColumnsEquiv`). -/
 theorem gramMatrix_eq_submatrix {ν : YoungDiagram} {d : ℕ}
     (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) :
@@ -356,8 +380,8 @@ theorem gramMatrix_eq_submatrix {ν : YoungDiagram} {d : ℕ}
         refine Finset.sum_congr rfl fun U _ ↦ ?_
         ring
 
-/-- The determinant of `gramMatrix R N μ` is the integer cast of the determinant of
-`gramMatrix ℤ N μ`. -/
+/-- The determinant of {lean}`gramMatrix R N μ` is the integer cast of the determinant of
+{lean}`gramMatrix ℤ N μ`. -/
 theorem det_gramMatrix_eq_intCast (N : ℕ) (μ : YoungDiagram) [DecidableEq (BoundedSSYT N μ)] :
     (gramMatrix R N μ).det = ((gramMatrix ℤ N μ).det : R) := by
   rw [← gramMatrix_map (Int.castRingHom R), ← RingHom.mapMatrix_apply, ← RingHom.map_det,
@@ -375,7 +399,7 @@ theorem det_gramMatrix_ne_zero [CharZero R] (N : ℕ) (μ : YoungDiagram)
   rw [det_gramMatrix_eq_intCast]
   exact Int.cast_ne_zero.mpr hZ
 
-/-- Over any torsion-free commutative ring, the determinant of `gramMatrix R N μ` is a
+/-- Over any torsion-free commutative ring, the determinant of {lean}`gramMatrix R N μ` is a
 non-zero-divisor. -/
 theorem det_gramMatrix_mem_nonZeroDivisors [IsAddTorsionFree R] (N : ℕ) (μ : YoungDiagram)
     [DecidableEq (BoundedSSYT N μ)] : (gramMatrix R N μ).det ∈ nonZeroDivisors R := by
@@ -384,18 +408,18 @@ theorem det_gramMatrix_mem_nonZeroDivisors [IsAddTorsionFree R] (N : ℕ) (μ : 
   rw [det_gramMatrix_eq_intCast, ← zsmul_eq_mul] at hx
   exact (IsAddTorsionFree.zsmul_eq_zero_iff_right (det_gramMatrix_ne_zero N μ)).mp hx
 
-/-- The Gram matrix `gramMatrix R N μ` is symmetric. -/
+/-- The Gram matrix {lean}`gramMatrix R N μ` is symmetric. -/
 theorem isSymm_gramMatrix : (gramMatrix R N μ).IsSymm := by
   rw [gramMatrix_def]
   exact Matrix.isSymm_transpose_mul_self _
 
-/-- The transpose of `gramMatrix R N μ` is `gramMatrix R N μ`. -/
+/-- The transpose of {lean}`gramMatrix R N μ` is {lean}`gramMatrix R N μ`. -/
 @[simp]
 theorem transpose_gramMatrix : (gramMatrix R N μ)ᵀ = gramMatrix R N μ :=
   isSymm_gramMatrix.eq
 
-/-- The highest-weight column of `gramMatrix R N μ` is the standard basis vector at
-`BoundedSSYT.highestWeight μ hN`, over every commutative ring `R`. -/
+/-- The highest-weight column of {lean}`gramMatrix R N μ` is the standard basis vector at
+{lean}`BoundedSSYT.highestWeight μ hN`, over every commutative ring {lean}`R`. -/
 @[simp]
 theorem gramMatrix_apply_highestWeight [DecidableEq (BoundedSSYT N μ)] (hN : μ.colLen 0 ≤ N)
     (U : BoundedSSYT N μ) :
@@ -430,8 +454,9 @@ theorem gramMatrix_apply_highestWeight [DecidableEq (BoundedSSYT N μ)] (hN : μ
   rw [← gramMatrix_map (Int.castRingHom ℚ), Matrix.map_apply] at hℚ
   exact Int.cast_injective (by simpa [apply_ite (Int.castRingHom ℚ)] using hℚ)
 
-/-- The highest-weight column of `gramMatrix R N μ` is the standard basis vector
-`Pi.single (BoundedSSYT.highestWeight μ hN) 1` over every commutative ring `R`. -/
+/-- The highest-weight column of {lean}`gramMatrix R N μ` is the standard basis vector
+{name}`Pi.single` at {name}`TauCeti.BoundedSSYT.highestWeight` of μ and hN, with value 1 over every
+commutative ring {lean}`R`. -/
 @[simp]
 theorem col_gramMatrix_highestWeight [DecidableEq (BoundedSSYT N μ)] (hN : μ.colLen 0 ≤ N) :
     (gramMatrix R N μ).col (BoundedSSYT.highestWeight μ hN) =
@@ -439,8 +464,8 @@ theorem col_gramMatrix_highestWeight [DecidableEq (BoundedSSYT N μ)] (hN : μ.c
   ext U
   simp [Matrix.col_apply, Pi.single_apply]
 
-/-- The highest-weight row of `gramMatrix R N μ` is the standard basis vector at
-`BoundedSSYT.highestWeight μ hN`, over every commutative ring `R`. -/
+/-- The highest-weight row of {lean}`gramMatrix R N μ` is the standard basis vector at
+{lean}`BoundedSSYT.highestWeight μ hN`, over every commutative ring {lean}`R`. -/
 @[simp]
 theorem gramMatrix_highestWeight_apply [DecidableEq (BoundedSSYT N μ)] (hN : μ.colLen 0 ≤ N)
     (U : BoundedSSYT N μ) :
@@ -448,8 +473,9 @@ theorem gramMatrix_highestWeight_apply [DecidableEq (BoundedSSYT N μ)] (hN : μ
       if U = BoundedSSYT.highestWeight μ hN then 1 else 0 := by
   rw [isSymm_gramMatrix.apply, gramMatrix_apply_highestWeight]
 
-/-- The highest-weight row of `gramMatrix R N μ` is the standard basis vector
-`Pi.single (BoundedSSYT.highestWeight μ hN) 1` over every commutative ring `R`. -/
+/-- The highest-weight row of {lean}`gramMatrix R N μ` is the standard basis vector
+{name}`Pi.single` at {name}`TauCeti.BoundedSSYT.highestWeight` of μ and hN, with value 1 over every
+commutative ring {lean}`R`. -/
 @[simp]
 theorem row_gramMatrix_highestWeight [DecidableEq (BoundedSSYT N μ)] (hN : μ.colLen 0 ≤ N) :
     (gramMatrix R N μ).row (BoundedSSYT.highestWeight μ hN) =

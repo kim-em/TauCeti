@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeylCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl's character formula for a product of general linear groups
 
-Let `R` be an integral domain, `ι` a finite index type, and for each `v : ι` let `μ v` be a
-Young diagram, `e v` an integer and `g v ∈ GL_{N v}(R)`. The character of the external tensor
-product of the representations of weights `(μ v, e v)` is recorded factorwise: `prodSchurChar` is
-defined as the product over `v` of the factor traces. The corresponding product-group
-representation object `TauCeti.DualWeylModule.prodSchurRep` and the identification
-`TauCeti.DualWeylModule.trace_prodSchurRep_eq_prodSchurChar` are proved in
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep`.
+Let $`R` be an integral domain, $`\iota` a finite index type, and for each $`v : \iota` let $`\mu v`
+be a Young diagram, $`e v` an integer and $`g v \in \operatorname{GL}_{N v}(R)`. The character of
+the external tensor product of the representations of weights $`(\mu v, e v)` is recorded
+factorwise: {forward (full := TauCeti.DualWeylModule.prodSchurChar)}`prodSchurChar` is defined as
+the product over $`v` of the factor traces. The corresponding product-group representation object
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep")}`TauCeti.DualWeylModule.prodSchurRep`
+and the identification
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep")}`TauCeti.DualWeylModule.trace_prodSchurRep_eq_prodSchurChar`
+are proved in
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.prodSchurChar_mul_prod_det_of_isRoot_charpoly`: Weyl's character
-  formula for the product: if for every `v` the units `x v a` are roots of the characteristic
-  polynomial of `g v` and `μ v` has at most `N v` rows, then the product character times the
-  product of the alternants `det (x_{v,a} ^ (N v - 1 - b))` is the product of the alternants
-  `det (x_{v,a} ^ (e v + μ v.rowLen b + N v - 1 - b))`. Reading the column index as
-  `j = N v - 1 - b` this is the formula with `det (x_{v,a} ^ j)` on the left and exponent
-  `e v + (μ v).rowLen (N v - 1 - j) + j` on the right. It is the per-factor formula
-  `TauCeti.DualWeylModule.trace_schurRep_mul_det_of_isRoot_charpoly` multiplied over `v`.
+* {forward}`TauCeti.DualWeylModule.prodSchurChar_mul_prod_det_of_isRoot_charpoly`: Weyl's character
+  formula for the product: if for every $`v` the units $`x v a` are roots of the characteristic
+  polynomial of $`g v` and $`\mu v` has at most $`N v` rows, then the product character times the
+  product of the alternants $`\det (x_{v,a}^{N v - 1 - b})` is the product of the alternants
+  $`\det (x_{v,a}^{e v + \operatorname{rowLen}(\mu v, b) + N v - 1 - b})`. Reading the column index
+  as $`j = N v - 1 - b` this is the formula with $`\det (x_{v,a}^j)` on the left and exponent
+  $`e v + \operatorname{rowLen}(\mu v, N v - 1 - j) + j` on the right. It is the per-factor formula
+  {name}`TauCeti.DualWeylModule.trace_schurRep_mul_det_of_isRoot_charpoly` multiplied over $`v`.
 
 ## Provenance
 
-The product form of the character formula follows `New.Variety.trace_weylRep` and its
-diagonalisation input `New.Variety.det_zpow_add` in
-`src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), where it is
-stated for products of general linear groups over a field.
+The product form of the character formula follows the source's trace theorem for the Weyl
+representation and its diagonalisation input the source's auxiliary determinant lemma in
+[src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), where
+it is stated for products of general linear groups over a field.
 -/
 
 public section
@@ -48,12 +54,13 @@ namespace DualWeylModule
 
 variable {R : Type*} [CommRing R] [IsDomain R] {ι : Type*} [Fintype ι]
 
-/-- **The character of a product of determinant-twisted Schur representations**, defined
-factorwise as the product over `v` of the traces of the representations of weights `(μ v, e v)`
-at `g v`. This equals the trace of the product-group representation
-`TauCeti.DualWeylModule.prodSchurRep` (see
-`TauCeti.DualWeylModule.trace_prodSchurRep_eq_prodSchurChar` in
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep`). -/
+/-- *The character of a product of determinant-twisted Schur representations*, defined factorwise as
+the product over $`v` of the traces of the representations of weights $`(\mu v, e v)` at $`g v`.
+This equals the trace of the product-group representation
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep")}`TauCeti.DualWeylModule.prodSchurRep`
+(see
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep")}`TauCeti.DualWeylModule.trace_prodSchurRep_eq_prodSchurChar`
+in {module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep`). -/
 noncomputable def prodSchurChar (N : ι → ℕ) (μ : ι → YoungDiagram) (e : ι → ℤ)
     [∀ v, DecidableEq (BoundedSSYT (N v) (μ v))]
     (g : ∀ v, GL (Fin (N v)) R) : R :=
@@ -61,7 +68,7 @@ noncomputable def prodSchurChar (N : ι → ℕ) (μ : ι → YoungDiagram) (e :
     Matrix (BoundedSSYT (N v) (μ v)) (BoundedSSYT (N v) (μ v)) R)
 
 omit [IsDomain R] in
-/-- **The product character is the product of the factor traces** (defining equation). -/
+/-- *The product character is the product of the factor traces* (defining equation). -/
 theorem prodSchurChar_def (N : ι → ℕ) (μ : ι → YoungDiagram) (e : ι → ℤ)
     [∀ v, DecidableEq (BoundedSSYT (N v) (μ v))]
     (g : ∀ v, GL (Fin (N v)) R) :
@@ -71,7 +78,7 @@ theorem prodSchurChar_def (N : ι → ℕ) (μ : ι → YoungDiagram) (e : ι �
   rw [prodSchurChar]
 
 omit [IsDomain R] in
-/-- **The product character over an empty index type is `1`** (the empty product). -/
+/-- *The product character over an empty index type is $`1`* (the empty product). -/
 @[simp]
 theorem prodSchurChar_of_isEmpty [IsEmpty ι] (N : ι → ℕ) (μ : ι → YoungDiagram)
     (e : ι → ℤ) [∀ v, DecidableEq (BoundedSSYT (N v) (μ v))]
@@ -81,7 +88,7 @@ theorem prodSchurChar_of_isEmpty [IsEmpty ι] (N : ι → ℕ) (μ : ι → Youn
   exact Fintype.prod_empty _
 
 omit [IsDomain R] in
-/-- **The product character over a `Unique` index type is the single factor trace.** -/
+/-- *The product character over a {name}`Unique` index type is the single factor trace.* -/
 @[simp]
 theorem prodSchurChar_of_unique [Unique ι] (N : ι → ℕ) (μ : ι → YoungDiagram)
     (e : ι → ℤ) [∀ v, DecidableEq (BoundedSSYT (N v) (μ v))]
@@ -93,7 +100,7 @@ theorem prodSchurChar_of_unique [Unique ι] (N : ι → ℕ) (μ : ι → YoungD
   rw [prodSchurChar_def, Fintype.prod_unique]
 
 omit [IsDomain R] in
-/-- **The product character at `g = 1` is the product of the factor dimensions**: at the
+/-- *The product character at $`g = 1` is the product of the factor dimensions*: at the
 identity each factor trace is the cardinality of the factor's tableau type. -/
 @[simp]
 theorem prodSchurChar_one (N : ι → ℕ) (μ : ι → YoungDiagram) (e : ι → ℤ)
@@ -104,8 +111,9 @@ theorem prodSchurChar_one (N : ι → ℕ) (μ : ι → YoungDiagram) (e : ι �
   exact Finset.prod_congr rfl fun v _ => by simp
 
 omit [IsDomain R] in
-/-- **The product character splits over a product of index types**: the character over
-`ι × ι'` is the product over `i : ι` of the characters over the fibres `ι'`. -/
+/-- *The product character splits over a product of index types*: the character over
+$`\iota \times \iota'` is the product over $`i : \iota` of the characters over the fibres
+{lean}`ι'`. -/
 theorem prodSchurChar_prod {ι' : Type*} [Fintype ι'] (N : ι × ι' → ℕ)
     (μ : ι × ι' → YoungDiagram) (e : ι × ι' → ℤ)
     [∀ p, DecidableEq (BoundedSSYT (N p) (μ p))]
@@ -116,13 +124,13 @@ theorem prodSchurChar_prod {ι' : Type*} [Fintype ι'] (N : ι × ι' → ℕ)
   rw [prodSchurChar_def, Fintype.prod_prod_type]
   exact Finset.prod_congr rfl fun i _ => (prodSchurChar_def _ _ _ _).symm
 
-/-- **Weyl's character formula for a product of general linear groups.** Let the units
-`x v a` be roots of the characteristic polynomial of `g v ∈ GL_{N v}(R)` for every `v`, and let
-each `μ v` have at most `N v` rows. The product character times the product of the alternants
-`det (x_{v,a} ^ (N v - 1 - b))` is the product of the alternants
-`det (x_{v,a} ^ (e v + μ v.rowLen b + N v - 1 - b))` with integer exponents. When the `x v a`
-are distinct in `a` this is the character formula at elements with distinct eigenvalues;
-otherwise both alternants at that factor vanish. -/
+/-- *Weyl's character formula for a product of general linear groups.* Let the units $`x v a` be
+roots of the characteristic polynomial of $`g v \in \operatorname{GL}_{N v}(R)` for every $`v`, and
+let each $`\mu v` have at most $`N v` rows. The product character times the product of the
+alternants $`\det (x_{v,a}^{N v - 1 - b})` is the product of the alternants
+$`\det (x_{v,a}^{e v + \operatorname{rowLen}(\mu v, b) + N v - 1 - b})` with integer exponents. When
+the $`x v a` are distinct in $`a` this is the character formula at elements with distinct
+eigenvalues; otherwise both alternants at that factor vanish. -/
 theorem prodSchurChar_mul_prod_det_of_isRoot_charpoly (N : ι → ℕ)
     (μ : ι → YoungDiagram) (e : ι → ℤ)
     [∀ v, DecidableEq (BoundedSSYT (N v) (μ v))]

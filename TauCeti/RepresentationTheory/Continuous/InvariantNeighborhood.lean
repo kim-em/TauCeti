@@ -8,28 +8,31 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant neighbourhoods of a fixed point of a bounded representation
 
-Let a group `G` act on a real normed space `V` through a continuous representation `ρ` whose
+Let a group $`G` act on a real normed space $`V` through a continuous representation $`\rho` whose
 operators form a bounded set, as they do for a finite group, or for a compact group acting
-continuously. If `x₀` is fixed by every `ρ g`, then `x₀` has arbitrarily small open convex
-neighbourhoods which are invariant under every `ρ g`
-(`ContRepresentation.nhds_basis_isOpen_convex_mapsTo`).
+continuously. If $`x_0` is fixed by every $`\rho g`, then $`x_0` has arbitrarily small open convex
+neighbourhoods which are invariant under every $`\rho g`
+({forward}`ContRepresentation.nhds_basis_isOpen_convex_mapsTo`).
 
 Invariant neighbourhoods are the domains of equivariant local constructions around a fixed point,
 such as equivariant charts, invariant primitives of invariant forms and equivariant Moser flows;
-convexity makes them star-convex with respect to `x₀`, as the Poincaré lemma requires.
+convexity makes them star-convex with respect to $`x_0`, as the Poincaré lemma requires.
 
 Without boundedness the conclusion fails: the hyperbolic one-parameter group
-`diag(eᵗ, e⁻ᵗ)` of `ℝ²` fixes `0`, but every invariant neighbourhood of `0` contains the
-coordinate axes.
+$`\operatorname{diag}(e^t, e^{-t})` of $`\mathbb{R}^2` fixes $`0`, but every invariant neighbourhood
+of $`0` contains the coordinate axes.
 
 ## Main results
 
-* `ContRepresentation.nhds_basis_isOpen_convex_mapsTo`: the open convex invariant neighbourhoods
-  of a fixed point of a bounded representation form a basis of its neighbourhoods.
+* {forward}`ContRepresentation.nhds_basis_isOpen_convex_mapsTo`: the open convex invariant
+  neighbourhoods of a fixed point of a bounded representation form a basis of its neighbourhoods.
 -/
 
 public section
@@ -40,8 +43,9 @@ namespace ContRepresentation
 
 variable {G V : Type*} [Group G] [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The open convex neighbourhoods of a point `x₀` which are invariant under a bounded continuous
-representation `ρ` fixing `x₀` form a basis of the neighbourhoods of `x₀`. -/
+/-- The open convex neighbourhoods of a point {lean}`x₀` which are invariant under a bounded
+continuous representation {lean}`ρ` fixing {lean}`x₀` form a basis of the neighbourhoods of
+{lean}`x₀`. -/
 theorem nhds_basis_isOpen_convex_mapsTo (ρ : ContRepresentation ℝ G V)
     (hρ : Bornology.IsBounded (range ρ)) {x₀ : V} (hx₀ : ∀ g, ρ g x₀ = x₀) :
     (𝓝 x₀).HasBasis (fun U : Set V ↦ IsOpen U ∧ Convex ℝ U ∧ x₀ ∈ U ∧ ∀ g, MapsTo (ρ g) U U)

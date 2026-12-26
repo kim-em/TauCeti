@@ -13,55 +13,60 @@ import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.RepresentationTheory.Compact.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl's unitarian trick
 
-Averaging the inner product of a Hilbert space over a compact group turns it into a
-`G`-invariant inner product. This file carries out that averaging for a continuous representation
-`π` of a compact group. Rather than producing a second
-`InnerProductSpace` structure on `V` — which would not make the given `π` unitary for the fixed
-instance Lean already has — the averaged form is represented by its Gram operator
+Averaging the inner product of a Hilbert space over a compact group turns it into a $`G`-invariant
+inner product. This file carries out that averaging for a continuous representation $`\pi` of a
+compact group. Rather than producing a second {name}`InnerProductSpace` structure on $`V` — which
+would not make the given $`\pi` unitary for the fixed instance Lean already has — the averaged form
+is represented by its Gram operator
 
-`gramOperator π hπ = ∫ g, (π g)† ∘ (π g) ∂(haarProb G)`,
+$`\operatorname{gramOperator}(\pi, h\pi) = \int (\pi(g))^\dagger \circ \pi(g) \, \partial(\operatorname{haarProb}(G))`,
 
-a positive-definite self-adjoint operator satisfying `⟪v, S w⟫ = ∫ g, ⟪π g v, π g w⟫`. Invariance
-of the averaged form is then the operator identity `(π g)† ∘ S ∘ (π g) = S`.
+a positive-definite self-adjoint operator satisfying
+$`\langle v, S w\rangle = \int \langle \pi(g) v, \pi(g) w\rangle \, dg`. Invariance of the averaged
+form is then the operator identity $`(\pi(g))^\dagger \circ S \circ \pi(g) = S`.
 
 ## Main definitions
 
-* `ContRepresentation.gramOperator`: the Gram operator of the Haar-averaged inner product.
+* {forward}`ContRepresentation.gramOperator`: the Gram operator of the Haar-averaged inner product.
 
 ## Main statements
 
-* `ContRepresentation.inner_gramOperator`: the defining property
-  `⟪v, S w⟫ = ∫ g, ⟪π g v, π g w⟫`.
-* `ContRepresentation.isSelfAdjoint_gramOperator` and
-  `ContRepresentation.isPositive_gramOperator`: the Gram operator is self-adjoint and
+* {forward}`ContRepresentation.inner_gramOperator`: the defining property
+  $`\langle v, S w\rangle = \int \langle \pi(g) v, \pi(g) w\rangle \, dg`.
+* {forward}`ContRepresentation.isSelfAdjoint_gramOperator` and
+  {forward}`ContRepresentation.isPositive_gramOperator`: the Gram operator is self-adjoint and
   positive.
-* `ContRepresentation.re_inner_gramOperator_self_pos`: it is positive *definite*; the
+* {forward}`ContRepresentation.re_inner_gramOperator_self_pos`: it is positive _definite_; the
   stronger quantitative bound is
-  `ContRepresentation.exists_pos_mul_norm_sq_le_re_inner_gramOperator`,
+  {forward}`ContRepresentation.exists_pos_mul_norm_sq_le_re_inner_gramOperator`,
   which bounds the averaged form below by a positive multiple of the original norm square.
-* `ContRepresentation.inner_gramOperator_map_map`: the averaged form is `G`-invariant,
-  and `ContRepresentation.adjoint_comp_gramOperator_comp` is its operator form.
-* `ContRepresentation.isUnitarizable`: the existence of an invariant positive-definite
+* {forward}`ContRepresentation.inner_gramOperator_map_map`: the averaged form is $`G`-invariant,
+  and {forward}`ContRepresentation.adjoint_comp_gramOperator_comp` is its operator form.
+* {forward}`ContRepresentation.isUnitarizable`: the existence of an invariant positive-definite
   self-adjoint operator.
-* `ContRepresentation.gramOperator_eq_one`: for an already unitary representation the
+* {forward}`ContRepresentation.gramOperator_eq_one`: for an already unitary representation the
   averaging changes nothing.
-* `ContRepresentation.exists_isSymm_bilinForm_invariant`: a finite-dimensional real representation
-  on a normed space, with no inner product given, preserves a symmetric positive-definite bilinear
-  form.
+* {forward}`ContRepresentation.exists_isSymm_bilinForm_invariant`: a finite-dimensional real
+  representation on a normed space, with no inner product given, preserves a symmetric
+  positive-definite bilinear form.
 
-This is the compact-group replacement for the invertibility of `|G|` in Maschke's theorem. The
+This is the compact-group replacement for the invertibility of $`|G|` in Maschke's theorem. The
 invariant-complement and complete-reducibility results of
-`TauCeti.RepresentationTheory.Continuous.InvariantComplement` take `IsUnitary` as a hypothesis; this
-file does not discharge that hypothesis, but the invariant form built here is the input a
-unitarization construction needs. `TauCeti.RepresentationTheory.Compact.UnitaryModel` carries that
-construction out in finite dimensions, conjugating `π` into a representation that is unitary for
-the inner product `V` was given.
+{module -checked}`TauCeti.RepresentationTheory.Continuous.InvariantComplement` take
+{name (full := ContRepresentation.IsUnitary)}`IsUnitary` as a hypothesis; this file does not
+discharge that hypothesis, but the invariant form built here is the input a unitarization
+construction needs. {module -checked}`TauCeti.RepresentationTheory.Compact.UnitaryModel` carries
+that construction out in finite dimensions, conjugating $`\pi` into a representation that is unitary
+for the inner product $`V` was given.
 
-The mathematical development follows Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+The mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -77,11 +82,11 @@ variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [Group G] [Topologica
   [CompactSpace G] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
 
 /-- The action operators of a continuous representation of a compact group are uniformly
-bounded below: there is a `c > 0` with `c * ‖v‖ ≤ ‖π g v‖` for every `g` and `v`.
+bounded below: there is a $`c > 0` with $`c \|v\| \le \|\pi(g) v\|` for every $`g` and $`v`.
 
-The bound comes from applying the inverse operator `π g⁻¹`, whose norm is bounded uniformly in `g`
-because `G` is compact and `π` is continuous. Only the seminormed-space structure is involved,
-so this is stated before the inner product enters. -/
+The bound comes from applying the inverse operator $`\pi g^{-1}`, whose norm is bounded uniformly in
+$`g` because {lean}`G` is compact and {lean}`π` is continuous. Only the seminormed-space structure
+is involved, so this is stated before the inner product enters. -/
 theorem exists_pos_mul_norm_le_norm_map (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     ∃ c : ℝ, 0 < c ∧ ∀ (g : G) (v : V), c * ‖v‖ ≤ ‖π g v‖ := by
   obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn (f := fun g : G ↦ π g)
@@ -110,10 +115,11 @@ variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
 include hπ
 
-/-- The family `g ↦ (π g)† ∘ (π g)` of positive operators, as a continuous map on the group.
+/-- The family $`g \mapsto (\pi(g))^\dagger \circ \pi(g)` of positive operators, as a continuous map
+on the group.
 
-This is the integrand of the unitarian trick: its value at `g` is the Gram operator of the
-pulled-back form `(v, w) ↦ ⟪π g v, π g w⟫`. -/
+This is the integrand of the unitarian trick: its value at $`g` is the Gram operator of the
+pulled-back form $`(v, w) \mapsto \langle \pi(g) v, \pi(g) w\rangle`. -/
 private noncomputable def gramFamily : C(G, V →L[𝕜] V) where
   toFun g := (ContinuousLinearMap.adjoint (π g)).comp (π g)
   continuous_toFun :=
@@ -121,13 +127,16 @@ private noncomputable def gramFamily : C(G, V →L[𝕜] V) where
       (hπ.clm_adjoint.prodMk hπ)
 
 /-- The Gram operator of the Haar-averaged inner product
-`⟪v, w⟫_G = ∫ g, ⟪π g v, π g w⟫ ∂(haarProb G)` of a continuous representation of a compact group.
+$`\langle v, w\rangle_G = \int \langle \pi(g) v, \pi(g) w\rangle \, \partial(\operatorname{haarProb}(G))`
+of a continuous representation of a compact group.
 
 The averaged form is recorded through this operator rather than as a second
-`InnerProductSpace` structure: Lean fixes one inner product on `V`, and it is the operator identity
-`(π g)† ∘ gramOperator π hπ ∘ (π g) = gramOperator π hπ` that expresses `G`-invariance of the
-averaged form. The real scalar action needed for integration is the canonical restriction of the
-`𝕜`-action, so no additional scalar structure on `V` is required. -/
+{name}`InnerProductSpace` structure: Lean fixes one inner product on {lean}`V`, and it is the
+operator identity
+$`(\pi(g))^\dagger \circ \operatorname{gramOperator}(\pi, h\pi) \circ \pi(g) = \operatorname{gramOperator}(\pi, h\pi)`
+that expresses {lean}`G`-invariance of the averaged form. The real scalar action needed for
+integration is the canonical restriction of the {lean}`𝕜`-action, so no additional scalar structure
+on {lean}`V` is required. -/
 noncomputable def gramOperator : V →L[𝕜] V :=
   letI := NormedSpace.restrictScalars ℝ 𝕜 V
   letI := IsScalarTower.restrictScalars ℝ 𝕜 V
@@ -164,11 +173,11 @@ theorem isSelfAdjoint_gramOperator : IsSelfAdjoint (gramOperator π hπ) :=
 
 /-! ### Positive definiteness
 
-Nondegeneracy of the averaged form is where compactness of `G` enters a second time: the operator
-norms `‖π g‖` are uniformly bounded, so `‖π g v‖` is bounded *below* by a positive multiple of
-`‖v‖`, and the average of `‖π g v‖ ^ 2` cannot collapse to zero. -/
+Nondegeneracy of the averaged form is where compactness of $`G` enters a second time: the operator
+norms $`\|\pi g\|` are uniformly bounded, so $`\|\pi g v\|` is bounded _below_ by a positive
+multiple of $`\|v\|`, and the average of $`\|\pi g v\|^2` cannot collapse to zero. -/
 
-/-- The averaged form evaluated on the diagonal is the average of `‖π g v‖ ^ 2`. -/
+/-- The averaged form evaluated on the diagonal is the average of $`\|\pi g v\|^2`. -/
 theorem inner_gramOperator_self (v : V) :
     ⟪gramOperator π hπ v, v⟫_𝕜 = ((∫ g, ‖π g v‖ ^ 2 ∂haarProb G : ℝ) : 𝕜) := by
   rw [inner_gramOperator_left, ← integral_ofReal]
@@ -194,9 +203,10 @@ theorem exists_pos_mul_norm_sq_le_re_inner_gramOperator :
     fun g ↦ pow_le_pow_left₀ (mul_nonneg hc.le (norm_nonneg v)) (hbound g v) 2
   simpa using h
 
-/-- **Positive definiteness of the averaged form.** For a nonzero vector the averaged norm square
-is strictly positive; this is what makes `⟪v, w⟫_G = ⟪gramOperator π hπ v, w⟫` an inner product
-rather than merely a positive semidefinite form. -/
+/-- *Positive definiteness of the averaged form.* For a nonzero vector the averaged norm square is
+strictly positive; this is what makes
+$`\langle v, w\rangle_G = \langle \operatorname{gramOperator}(\pi, h\pi)(v), w\rangle` an inner
+product rather than merely a positive semidefinite form. -/
 theorem re_inner_gramOperator_self_pos {v : V} (hv : v ≠ 0) :
     0 < re ⟪gramOperator π hπ v, v⟫_𝕜 := by
   obtain ⟨c, hc, hbound⟩ := exists_pos_mul_norm_sq_le_re_inner_gramOperator π hπ
@@ -213,8 +223,9 @@ theorem gramOperator_injective : Function.Injective (gramOperator π hπ) := by
 
 /-! ### Invariance -/
 
-/-- **The averaged form is `G`-invariant.** The original action preserves the averaged inner
-product `⟪v, w⟫_G = ⟪v, gramOperator π hπ w⟫`, even when it does not preserve the given one. -/
+/-- *The averaged form is {lean}`G`-invariant.* The original action preserves the averaged inner
+product $`\langle v, w\rangle_G = \langle v, \operatorname{gramOperator}(\pi, h\pi)(w)\rangle`, even
+when it does not preserve the given one. -/
 @[simp]
 theorem inner_gramOperator_map_map (g : G) (v w : V) :
     ⟪π g v, gramOperator π hπ (π g w)⟫_𝕜 = ⟪v, gramOperator π hπ w⟫_𝕜 := by
@@ -222,7 +233,8 @@ theorem inner_gramOperator_map_map (g : G) (v w : V) :
   simpa only [map_mul, mul_apply_eq_comp] using
     integral_mul_right_eq_self (μ := haarProb G) (fun h ↦ ⟪π h v, π h w⟫_𝕜) g
 
-/-- **The operator form of `G`-invariance of the averaged form:** `(π g)† ∘ S ∘ (π g) = S`. -/
+/-- *The operator form of {lean}`G`-invariance of the averaged form:*
+$`(\pi(g))^\dagger \circ S \circ \pi(g) = S`. -/
 @[simp]
 theorem adjoint_comp_gramOperator_comp (g : G) :
     (ContinuousLinearMap.adjoint (π g)).comp ((gramOperator π hπ).comp (π g)) =
@@ -234,14 +246,16 @@ theorem adjoint_comp_gramOperator_comp (g : G) :
     inner_gramOperator_map_map]
 
 omit [MeasurableSpace G] [BorelSpace G] in
-/-- **Weyl's unitarian trick.** Every continuous representation of a compact group on a Hilbert
-space carries a `G`-invariant positive-definite Hermitian form, represented by a positive-definite
-self-adjoint operator `S` with `(π g)† ∘ S ∘ (π g) = S`.
+/-- *Weyl's unitarian trick.* Every continuous representation of a compact group on a Hilbert space
+carries a {lean}`G`-invariant positive-definite Hermitian form, represented by a positive-definite
+self-adjoint operator $`S` with $`(\pi(g))^\dagger \circ S \circ \pi(g) = S`.
 
-This operator is the input to unitarization: retopologizing `V` by `⟪S ·, ·⟫`, or conjugating `π`
-by `S ^ (1 / 2)`, makes every `π g` unitary. Neither construction is carried out here, so this file
-does not itself produce an `IsUnitary` representation;
-`ContRepresentation.exists_isUnitary_congr` does, for a finite-dimensional carrier. -/
+This operator is the input to unitarization: retopologizing {lean}`V` by
+$`\langle S \cdot, \cdot\rangle`, or conjugating {lean}`π` by $`S^{1 / 2}`, makes every $`\pi g`
+unitary. Neither construction is carried out here, so this file does not itself produce an
+{name}`IsUnitary` representation;
+{name (scope := "TauCeti.RepresentationTheory.Compact.UnitaryModel")}`ContRepresentation.exists_isUnitary_congr`
+does, for a finite-dimensional carrier. -/
 theorem isUnitarizable :
     ∃ S : V →L[𝕜] V, IsSelfAdjoint S ∧ (∀ v : V, v ≠ 0 → 0 < re ⟪S v, v⟫_𝕜) ∧
       ∀ g : G, (ContinuousLinearMap.adjoint (π g)).comp (S.comp (π g)) = S := by
@@ -262,7 +276,7 @@ theorem gramOperator_eq_one (hunitary : ContRepresentation.IsUnitary π) :
 
 end Gram
 
-/-- **An invariant inner product on a real representation.** A continuous representation of a
+/-- *An invariant inner product on a real representation.* A continuous representation of a
 compact group on a finite-dimensional real normed space, which need not carry an inner product,
 preserves a symmetric positive-definite bilinear form. -/
 theorem exists_isSymm_bilinForm_invariant {G V : Type*} [Group G] [TopologicalSpace G]

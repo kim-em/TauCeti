@@ -10,30 +10,34 @@ public import TauCeti.RepresentationTheory.Semisimplification
 import TauCeti.LinearAlgebra.Charpoly.FinrankTwo
 import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-two continuous representations: recognition by trace and determinant
 
 For an endomorphism of a free module of rank two the characteristic polynomial is
-`X ^ 2 - tr X + det`, so two rank-two representations have the same characteristic polynomial at
-`g` exactly when they have the same trace and the same determinant at `g`
-(`LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two`). Combined with the density propagation
-of characteristic polynomials (`TauCeti.ContinuousRep.charpoly_eq_of_dense`), equality of traces
-and determinants on a dense subset of the acting monoid gives equality of characteristic
-polynomials everywhere; over a Hausdorff topological field the semisimplifications are then
-equivalent, by Brauer–Nesbitt. No invertibility of `2` is needed, unlike the trace-only test.
+$`X^2 - tr X + \det`, so two rank-two representations have the same characteristic polynomial at
+$`g` exactly when they have the same trace and the same determinant at $`g`
+({name}`LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two`). Combined with the density
+propagation of characteristic polynomials ({name}`TauCeti.ContinuousRep.charpoly_eq_of_dense`),
+equality of traces and determinants on a dense subset of the acting monoid gives equality of
+characteristic polynomials everywhere; over a Hausdorff topological field the semisimplifications
+are then equivalent, by Brauer–Nesbitt. No invertibility of $`2` is needed, unlike the trace-only
+test.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.charpoly_eq_of_trace_eq_of_det_eq_of_dense`: over a Hausdorff
+* {forward}`TauCeti.ContinuousRep.charpoly_eq_of_trace_eq_of_det_eq_of_dense`: over a Hausdorff
   topological commutative ring, rank-two representations with equal traces and determinants on a
   dense subset have equal characteristic polynomials everywhere.
-* `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_dense`: over a
-  Hausdorff topological field, their semisimplifications are equivalent.
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_dense`:
+  over a Hausdorff topological field, their semisimplifications are equivalent.
 
 ## References
 
-* L. V. Dieulefait and A. M. Pacetti, *A simplified proof of Serre's conjecture*,
+* L. V. Dieulefait and A. M. Pacetti, _A simplified proof of Serre's conjecture_,
   arXiv:2108.07577v2, Remark 4, p. 7.
 -/
 
@@ -51,10 +55,10 @@ variable {Γ A M₁ M₂ : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A]
 variable [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] [IsModuleTopology A M₁]
   [IsModuleTopology A M₂]
 
-/-- **Rank-two recognition on a dense subset, characteristic polynomials.** Over a Hausdorff
+/-- *Rank-two recognition on a dense subset, characteristic polynomials.* Over a Hausdorff
 topological commutative ring, two continuous representations on free modules of rank two with the
-same traces and determinants on a dense subset `s` have the same characteristic polynomials at
-every `g`. -/
+same traces and determinants on a dense subset {lean}`s` have the same characteristic polynomials at
+every {lean}`g`. -/
 theorem charpoly_eq_of_trace_eq_of_det_eq_of_dense [Nontrivial A] (h₁ : finrank A M₁ = 2)
     (h₂ : finrank A M₂ = 2) {s : Set Γ} (hs : Dense s)
     (htr : ∀ g ∈ s, LinearMap.trace A M₁ (ρ₁ g) = LinearMap.trace A M₂ (ρ₂ g))
@@ -65,7 +69,7 @@ theorem charpoly_eq_of_trace_eq_of_det_eq_of_dense [Nontrivial A] (h₁ : finran
     (LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two h₁ h₂ _ _).2
       ⟨htr x hx, hdet x hx⟩) g
 
-/-- **Rank-two recognition on a dense subset.** Over a Hausdorff topological field, two continuous
+/-- *Rank-two recognition on a dense subset.* Over a Hausdorff topological field, two continuous
 representations of dimension two with the same traces and determinants on a dense subset have
 equivalent semisimplifications. -/
 theorem nonempty_equiv_semisimplification_of_trace_eq_of_det_eq_of_dense {k V₁ V₂ : Type*}

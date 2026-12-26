@@ -8,41 +8,47 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Eigenvector
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.ContravariantForm
 import TauCeti.RepresentationTheory.ClassicalGroups.Branching.ContravariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand–Tsetlin basis of a rational Weyl module
 
-The rational Weyl module `V_λ` of `GL n ℂ` is the internal direct sum of the Gelfand–Tsetlin lines
-`TauCeti.gtLine λ P`, one for each pattern `P` with top weight `λ`. This file shows that the lines
-are pairwise orthogonal for the contravariant Hermitian form `TauCeti.weylForm`, and constructs the
-**Gelfand–Tsetlin basis** `TauCeti.gtBasis`: a basis of `V_λ` indexed by the patterns, whose vector
-at `P` is a generator of the line of `P` of norm one.
+The rational Weyl module $`V_\lambda` of $`\operatorname{GL} n \mathbb{C}` is the internal direct
+sum of the Gelfand–Tsetlin lines $`\operatorname{gtLine}(\lambda, P)`, one for each pattern $`P`
+with top weight $`\lambda`. This file shows that the lines are pairwise orthogonal for the
+contravariant Hermitian form {name}`TauCeti.weylForm`, and constructs the *Gelfand–Tsetlin basis*
+{forward}`TauCeti.gtBasis`: a basis of $`V_\lambda` indexed by the patterns, whose vector at $`P` is
+a generator of the line of $`P` of norm one.
 
 The form determines each vector up to a complex scalar of absolute value one
-(`TauCeti.exists_norm_eq_one_and_eq_smul_gtBasis`). These phases are not normalized here: the
-vectors are chosen generators, and the characteristic properties of the basis are the ones stated
-below.
+({forward}`TauCeti.exists_norm_eq_one_and_eq_smul_gtBasis`). These phases are not normalized here:
+the vectors are chosen generators, and the characteristic properties of the basis are the ones
+stated below.
 
 ## Main definitions
 
-* `TauCeti.gtBasis`: the Gelfand–Tsetlin basis of `V_λ`.
+* {forward}`TauCeti.gtBasis`: the Gelfand–Tsetlin basis of $`V_\lambda`.
 
 ## Main results
 
-* `TauCeti.weylForm_eq_zero_of_mem_gtLine`: the Gelfand–Tsetlin lines are pairwise orthogonal.
-* `TauCeti.gtBasis_mem_gtLine`, `TauCeti.span_singleton_gtBasis`: each basis vector generates the
-  line of its pattern.
-* `TauCeti.weylForm_gtBasis_self`, `TauCeti.weylForm_gtBasis_of_ne`: the basis is orthonormal.
-* `TauCeti.gtBasis_repr_apply`: its coordinates are computed by the form.
-* `TauCeti.exists_norm_eq_one_and_eq_smul_gtBasis`: uniqueness up to phases.
-* `TauCeti.lift_differential_gelfandTsetlinGenerator_apply_gtBasis`: the Gelfand–Tsetlin generators
-  are diagonal in the basis.
+* {forward}`TauCeti.weylForm_eq_zero_of_mem_gtLine`: the Gelfand–Tsetlin lines are pairwise
+  orthogonal.
+* {forward}`TauCeti.gtBasis_mem_gtLine`, {forward}`TauCeti.span_singleton_gtBasis`: each basis
+  vector generates the line of its pattern.
+* {forward}`TauCeti.weylForm_gtBasis_self`, {forward}`TauCeti.weylForm_gtBasis_of_ne`: the basis is
+  orthonormal.
+* {forward}`TauCeti.gtBasis_repr_apply`: its coordinates are computed by the form.
+* {forward}`TauCeti.exists_norm_eq_one_and_eq_smul_gtBasis`: uniqueness up to phases.
+* {forward}`TauCeti.lift_differential_gelfandTsetlinGenerator_apply_gtBasis`: the Gelfand–Tsetlin
+  generators are diagonal in the basis.
 
 ## References
 
 * I. M. Gelfand and M. L. Tsetlin, *Finite-dimensional representations of the group of unimodular
-  matrices*, Doklady Akad. Nauk SSSR **71** (1950), 825–828.
-* A. Molev, *Gelfand-Tsetlin bases for classical Lie algebras*, in Handbook of Algebra, Vol. 4
+  matrices*, Doklady Akad. Nauk SSSR *71* (1950), 825–828.
+* A. Molev, _Gelfand-Tsetlin bases for classical Lie algebras_, in Handbook of Algebra, Vol. 4
   (2006), 109–170, §2, where the basis is normalized through a contravariant form.
 -/
 
@@ -55,7 +61,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti
 
-/-- **The Gelfand–Tsetlin lines are pairwise orthogonal** for the contravariant form of `V_λ`. -/
+/-- *The Gelfand–Tsetlin lines are pairwise orthogonal* for the contravariant form of $`V_\lambda`.
+-/
 theorem weylForm_eq_zero_of_mem_gtLine : ∀ {n : ℕ} (l : DominantWeight n)
     {P Q : {P : GTPattern n // P.topWeight = l}}, P ≠ Q →
     ∀ {x y : (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule},
@@ -147,12 +154,12 @@ private theorem top_le_span_range_gtVector : ⊤ ≤ Submodule.span ℂ (Set.ran
   rw [← span_singleton_eq_gtLine l (gtVector_mem l P) (gtVector_ne_zero l P)]
   exact Submodule.span_mono (Set.singleton_subset_iff.mpr (Set.mem_range_self P))
 
-/-- **The Gelfand–Tsetlin basis** of the rational Weyl module `V_λ` of `GL n ℂ`, indexed by the
-patterns with top weight `λ`. Its vector at `P` generates the Gelfand–Tsetlin line of `P`
-(`TauCeti.gtBasis_mem_gtLine`), and the basis is orthonormal for the contravariant form
-(`TauCeti.weylForm_gtBasis_self`, `TauCeti.weylForm_gtBasis_of_ne`). These properties determine each
-vector up to a complex scalar of absolute value one
-(`TauCeti.exists_norm_eq_one_and_eq_smul_gtBasis`). -/
+/-- *The Gelfand–Tsetlin basis* of the rational Weyl module $`V_\lambda` of
+$`\operatorname{GL} n \mathbb{C}`, indexed by the patterns with top weight $`\lambda`. Its vector at
+$`P` generates the Gelfand–Tsetlin line of $`P` ({forward}`TauCeti.gtBasis_mem_gtLine`), and the
+basis is orthonormal for the contravariant form ({forward}`TauCeti.weylForm_gtBasis_self`,
+{forward}`TauCeti.weylForm_gtBasis_of_ne`). These properties determine each vector up to a complex
+scalar of absolute value one ({forward}`TauCeti.exists_norm_eq_one_and_eq_smul_gtBasis`). -/
 noncomputable def gtBasis : Basis {P : GTPattern n // P.topWeight = l} ℂ
     (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule :=
   Basis.mk (linearIndependent_gtVector l) (top_le_span_range_gtVector l)
@@ -198,8 +205,9 @@ theorem gtBasis_repr_apply (x : (weylModuleOfShape ℂ n l.detShiftShape).toSubm
     · simp [hQ, weylForm_gtBasis_of_ne l (Ne.symm hQ)]
   exact LinearMap.congr_fun h x
 
-/-- **Uniqueness of the Gelfand–Tsetlin basis up to phases.** A vector of norm one in the line of
-`P` is the vector of the Gelfand–Tsetlin basis at `P`, up to a scalar of absolute value one. -/
+/-- *Uniqueness of the Gelfand–Tsetlin basis up to phases.* A vector of norm one in the line of
+{lean}`P` is the vector of the Gelfand–Tsetlin basis at {lean}`P`, up to a scalar of absolute value
+one. -/
 theorem exists_norm_eq_one_and_eq_smul_gtBasis {P : {P : GTPattern n // P.topWeight = l}}
     {v : (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule} (hv : v ∈ gtLine l P)
     (hvv : weylForm n _ v v = 1) : ∃ c : ℂ, ‖c‖ = 1 ∧ v = c • gtBasis l P := by
@@ -211,9 +219,9 @@ theorem exists_norm_eq_one_and_eq_smul_gtBasis {P : {P : GTPattern n // P.topWei
   have h : ‖c‖ ^ 2 = 1 := by exact_mod_cast hvv
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg c) two_ne_zero).mp h
 
-/-- **The Gelfand–Tsetlin generators are diagonal in the Gelfand–Tsetlin basis.** The generator of
-degree `r` at level `k ≤ n` acts on the basis vector of a pattern `P` by the scalar
-`gelfandEigenvalue` of the row of `P` of length `k`. -/
+/-- *The Gelfand–Tsetlin generators are diagonal in the Gelfand–Tsetlin basis.* The generator of
+degree {lean}`r` at level $`k \le n` acts on the basis vector of a pattern {lean}`P` by the scalar
+{name}`gelfandEigenvalue` of the row of {lean}`P` of length {lean}`k`. -/
 theorem lift_differential_gelfandTsetlinGenerator_apply_gtBasis
     (P : {P : GTPattern n // P.topWeight = l}) {k : ℕ} (hk : k ≤ n) (r : ℕ) :
     UniversalEnvelopingAlgebra.lift ℂ (isRationalRep_rationalWeylRep n l).differential

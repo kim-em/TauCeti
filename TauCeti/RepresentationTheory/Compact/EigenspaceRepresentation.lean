@@ -10,73 +10,79 @@ public import TauCeti.RepresentationTheory.Continuous.Representative
 public import TauCeti.RepresentationTheory.Continuous.RightRegular
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-dimensional representations carried by convolution eigenspaces
 
-A compact group `G` acts on `L²(G)` by right translation, `(π g f) x = f (x * g)`
-(`(haarProb G).rightRegular 𝕜 𝕜 2`, see `MeasureTheory.Measure.rightRegular`). This action is
-isometric and strongly continuous, but nothing makes `g ↦ π g` continuous for the operator norm, so
-`L²(G)` itself does not come with the continuity hypothesis that Mathlib's `ContRepresentation` is
-usually paired with. Restricted to an eigenspace of a convolution operator at a nonzero eigenvalue
-it does: that eigenspace is finite-dimensional, right-translation invariant, and made of continuous
-functions, all of which `TauCeti.RepresentationTheory.Compact.Convolution` supplies.
+A compact group $`G` acts on $`L^2(G)` by right translation, $`(\pi(g, f))(x) = f(x \cdot g)`
+($`\operatorname{rightRegular}(\operatorname{haarProb}(G), \Bbbk, \Bbbk, 2)`, see
+{name}`MeasureTheory.Measure.rightRegular`). This action is isometric and strongly continuous, but
+nothing makes $`g \mapsto \pi g` continuous for the operator norm, so $`L^2(G)` itself does not come
+with the continuity hypothesis that Mathlib's {name}`ContRepresentation` is usually paired with.
+Restricted to an eigenspace of a convolution operator at a nonzero eigenvalue it does: that
+eigenspace is finite-dimensional, right-translation invariant, and made of continuous functions, all
+of which {module}`TauCeti.RepresentationTheory.Compact.Convolution` supplies.
 
-This file assembles those three facts into the representation itself, and reads off the
-consequence the Peter-Weyl theorem needs: the continuous representative `μ⁻¹ • (k * f)` of an
-eigenvector `f` is the conjugate of a **matrix coefficient** of that representation, hence a
-representative function, so it lies in the representative ring `𝓡(G)`. Since the eigenspaces of a
-symmetric kernel span a dense subspace of `L²(G)` and convolution is bounded from `L²(G)` into the
-uniform norm, *every* function of the form `k * f` lies in the uniform closure of `𝓡(G)`.
+This file assembles those three facts into the representation itself, and reads off the consequence
+the Peter-Weyl theorem needs: the continuous representative $`\mu^{-1} \cdot (k \cdot f)` of an
+eigenvector $`f` is the conjugate of a *matrix coefficient* of that representation, hence a
+representative function, so it lies in the representative ring $`\mathcal{R}(G)`. Since the
+eigenspaces of a symmetric kernel span a dense subspace of $`L^2(G)` and convolution is bounded from
+$`L^2(G)` into the uniform norm, _every_ function of the form $`k \cdot f` lies in the uniform
+closure of $`\mathcal{R}(G)`.
 
 This is where the finite-dimensional representations of a compact group come from. Nothing here
-presupposes that `G` has any: the representation is manufactured out of the spectral theory of a
+presupposes that $`G` has any: the representation is manufactured out of the spectral theory of a
 compact self-adjoint operator, and no point-separation property is used, so the argument does not
 quietly assume the theorem it serves.
 
 ## Main definitions
 
-* `TauCeti.convolutionEigenspaceRepresentation`: the restriction of the right regular
+* {forward}`TauCeti.convolutionEigenspaceRepresentation`: the restriction of the right regular
   representation to an eigenspace of a convolution operator.
 
 ## Main statements
 
-* `TauCeti.convolutionCLM_rightRegular`: convolution intertwines right translation on `L²(G)`
-  with right translation of continuous functions.
-* `TauCeti.continuous_convolutionEigenspaceRepresentation`: at a nonzero eigenvalue the eigenspace
-  representation is continuous, so it is a genuine finite-dimensional continuous representation
-  of `G`.
-* `TauCeti.exists_smul_convolutionCLM_eq_star_matrixCoeff`: the continuous representative of an
-  eigenvector at a nonzero eigenvalue is the conjugate of a matrix coefficient of that
+* {forward}`TauCeti.convolutionCLM_rightRegular`: convolution intertwines right translation on
+  $`L^2(G)` with right translation of continuous functions.
+* {forward}`TauCeti.continuous_convolutionEigenspaceRepresentation`: at a nonzero eigenvalue the
+  eigenspace representation is continuous, so it is a genuine finite-dimensional continuous
+  representation of $`G`.
+* {forward}`TauCeti.exists_smul_convolutionCLM_eq_star_matrixCoeff`: the continuous representative
+  of an eigenvector at a nonzero eigenvalue is the conjugate of a matrix coefficient of that
   representation, at a vector independent of the eigenvector.
-* `TauCeti.isRepresentative_smul_convolutionCLM_of_mem_eigenspace`: consequently it is a
+* {forward}`TauCeti.isRepresentative_smul_convolutionCLM_of_mem_eigenspace`: consequently it is a
   representative function.
-* `TauCeti.convolutionCLM_mem_representativeSubmodule_of_mem_iSup_eigenspace`: convolving a finite
-  sum of eigenvectors gives an element of the representative ring `𝓡(G)`.
-* `TauCeti.convolutionCLM_mem_closure_representativeSubmodule`: for a symmetric kernel, `k * f`
-  lies in the uniform closure of `𝓡(G)` for *every* `f ∈ L²(G)`.
+* {forward}`TauCeti.convolutionCLM_mem_representativeSubmodule_of_mem_iSup_eigenspace`: convolving a
+  finite sum of eigenvectors gives an element of the representative ring $`\mathcal{R}(G)`.
+* {forward}`TauCeti.convolutionCLM_mem_closure_representativeSubmodule`: for a symmetric kernel,
+  $`k \cdot f` lies in the uniform closure of $`\mathcal{R}(G)` for _every_ $`f \in L^2(G)`.
 
 ## Implementation notes
 
-Continuity of `g ↦ π g` on the eigenspace is checked pointwise, which is enough because the
-eigenspace is finite-dimensional (`continuous_clm_apply`); pointwise it is the strong continuity
-`MeasureTheory.Measure.continuous_rightRegular_apply` of the right regular representation, so no
-separate argument about continuous representatives is needed.
+Continuity of $`g \mapsto \pi g` on the eigenspace is checked pointwise, which is enough because the
+eigenspace is finite-dimensional ({name}`continuous_clm_apply`); pointwise it is the strong
+continuity {name}`MeasureTheory.Measure.continuous_rightRegular_apply` of the right regular
+representation, so no separate argument about continuous representatives is needed.
 
-The matrix coefficient is produced from the linear functional `h ↦ μ⁻¹ • (k * h) 1`, evaluation of
-the continuous representative at the identity. Its Riesz vector `y` satisfies
-`⟪y, π g f⟫ = μ⁻¹ • (k * f) g`, and Mathlib's inner product is conjugate linear in its first
-argument, so what appears directly is the *conjugate* of the matrix coefficient
-`g ↦ ⟪π g f, y⟫`. The representative functions are closed under conjugation
-(`TauCeti.IsRepresentative.star`), so nothing is lost.
+The matrix coefficient is produced from the linear functional
+$`h \mapsto \mu^{-1} \cdot (k * h)(1)`, evaluation of the continuous representative at the identity.
+Its Riesz vector $`y` satisfies $`\langle y, \pi(g, f) \rangle = \mu^{-1} \cdot (k * f)(g)`, and
+Mathlib's inner product is conjugate linear in its first argument, so what appears directly is the
+_conjugate_ of the matrix coefficient $`g \mapsto \langle \pi(g, f), y \rangle`. The representative
+functions are closed under conjugation ({name}`TauCeti.IsRepresentative.star`), so nothing is lost.
 
 ## References
 
-Combined with an approximate identity this gives the uniform density of `𝓡(G)` in `C(G)`
-(`TauCeti.dense_representativeSubmodule`), the analytic core of the Peter-Weyl theorem.
+Combined with an approximate identity this gives the uniform density of $`\mathcal{R}(G)` in $`C(G)`
+({name (scope := "TauCeti.RepresentationTheory.Compact.RepresentativeDensity")}`TauCeti.dense_representativeSubmodule`),
+the analytic core of the Peter-Weyl theorem.
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC (2016), §5.2.
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapters 3-4.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC (2016), §5.2.
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapters 3-4.
 -/
 
 public section
@@ -93,19 +99,19 @@ variable {𝕜 G : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopolo
 
 /-! ### Convolution against the right regular representation -/
 
-/-- **Convolution intertwines right translation on `L²(G)` with right translation of continuous
-functions.** This is `TauCeti.convolutionCLM_compMeasurePreserving_mul_right` phrased in terms of
-`MeasureTheory.Measure.rightRegular`. -/
+/-- *Convolution intertwines right translation on $`L^2(G)` with right translation of continuous
+functions.* This is {name}`TauCeti.convolutionCLM_compMeasurePreserving_mul_right` phrased in terms
+of {name}`MeasureTheory.Measure.rightRegular`. -/
 theorem convolutionCLM_rightRegular (k : C(G, 𝕜)) (f : Lp 𝕜 2 (haarProb G)) (g : G) :
     convolutionCLM k ((haarProb G).rightRegular 𝕜 𝕜 2 g f)
       = (convolutionCLM k f).comp (.mulRight g) := by
   rw [(haarProb G).rightRegular_apply]
   exact ContinuousMap.ext fun x => convolutionCLM_compMeasurePreserving_mul_right k f g x
 
-/-- **The eigenspaces of a convolution operator are invariant under the right regular
-representation.** This is
-`TauCeti.compMeasurePreserving_mul_right_mem_eigenspace_convolutionOperator` phrased in terms of
-`MeasureTheory.Measure.rightRegular`. -/
+/-- *The eigenspaces of a convolution operator are invariant under the right regular
+representation.* This is
+{name}`TauCeti.compMeasurePreserving_mul_right_mem_eigenspace_convolutionOperator` phrased in terms
+of {name}`MeasureTheory.Measure.rightRegular`. -/
 theorem rightRegular_mem_eigenspace_convolutionOperator (k : C(G, 𝕜)) (μ : 𝕜) (g : G)
     {f : Lp 𝕜 2 (haarProb G)}
     (hf : f ∈ Module.End.eigenspace (convolutionOperator (G := G) k).toLinearMap μ) :
@@ -116,7 +122,7 @@ theorem rightRegular_mem_eigenspace_convolutionOperator (k : C(G, 𝕜)) (μ : �
 
 /-! ### The representation on an eigenspace of a convolution operator -/
 
-/-- **The representation of `G` on an eigenspace of a convolution operator**: the right regular
+/-- *The representation of {lean}`G` on an eigenspace of a convolution operator*: the right regular
 representation restricted to the eigenspace, which is right-translation invariant because
 convolution commutes with right translation. -/
 noncomputable def convolutionEigenspaceRepresentation (k : C(G, 𝕜)) (μ : 𝕜) :
@@ -132,19 +138,19 @@ theorem coe_convolutionEigenspaceRepresentation_apply (k : C(G, 𝕜)) (μ : �
       = (haarProb G).rightRegular 𝕜 𝕜 2 g (f : Lp 𝕜 2 (haarProb G)) :=
   ContRepresentation.coe_subrepresentation_apply g f
 
-/-- **The eigenspace representation is unitary**, being a restriction of the unitary right regular
+/-- *The eigenspace representation is unitary*, being a restriction of the unitary right regular
 representation. -/
 theorem isUnitary_convolutionEigenspaceRepresentation (k : C(G, 𝕜)) (μ : 𝕜) :
     ContRepresentation.IsUnitary (convolutionEigenspaceRepresentation k μ) :=
   (haarProb G).isUnitary_rightRegular.subrepresentation _
 
-/-- **The eigenspace representation at a nonzero eigenvalue is continuous.** The eigenspace is
+/-- *The eigenspace representation at a nonzero eigenvalue is continuous.* The eigenspace is
 finite-dimensional, so continuity for the operator norm may be checked one vector at a time; on a
 vector it is the strong continuity of the right regular representation.
 
-Together with `TauCeti.finiteDimensional_eigenspace_convolutionOperator` this is the statement
+Together with {name}`TauCeti.finiteDimensional_eigenspace_convolutionOperator` this is the statement
 that a nonzero eigenspace of a convolution operator carries a finite-dimensional continuous
-representation of `G`. -/
+representation of {lean}`G`. -/
 theorem continuous_convolutionEigenspaceRepresentation (k : C(G, 𝕜)) {μ : 𝕜} (hμ : μ ≠ 0) :
     Continuous (convolutionEigenspaceRepresentation k μ) := by
   have := finiteDimensional_eigenspace_convolutionOperator k hμ
@@ -153,16 +159,16 @@ theorem continuous_convolutionEigenspaceRepresentation (k : C(G, 𝕜)) {μ : �
 
 /-! ### The eigenvectors are representative functions -/
 
-/-- **The continuous representative of an eigenvector is a matrix coefficient of the eigenspace
-representation.** For a nonzero eigenvalue `μ`, one vector `y` of the eigenspace serves for every
-eigenvector at once: it is the Riesz vector of the functional "evaluate the continuous
-representative at the identity", and `μ⁻¹ • (k * f)` is the conjugate of the matrix coefficient at
-`(f, y)`.
+/-- *The continuous representative of an eigenvector is a matrix coefficient of the eigenspace
+representation.* For a nonzero eigenvalue {lean}`μ`, one vector $`y` of the eigenspace serves for
+every eigenvector at once: it is the Riesz vector of the functional "evaluate the continuous
+representative at the identity", and $`\mu^{-1} \cdot (k \cdot f)` is the conjugate of the matrix
+coefficient at $`(f, y)`.
 
-Naming the representation, rather than only the conclusion that the function is representative,
-is what records that the finite-dimensional representations produced by the density argument are
-*unitary* (`TauCeti.isUnitary_convolutionEigenspaceRepresentation`), so that a statement proved
-for unitary representations can be fed back into it. -/
+Naming the representation, rather than only the conclusion that the function is representative, is
+what records that the finite-dimensional representations produced by the density argument are
+_unitary_ ({name}`TauCeti.isUnitary_convolutionEigenspaceRepresentation`), so that a statement
+proved for unitary representations can be fed back into it. -/
 theorem exists_smul_convolutionCLM_eq_star_matrixCoeff (k : C(G, 𝕜)) {μ : 𝕜} (hμ : μ ≠ 0) :
     ∃ y : Module.End.eigenspace (convolutionOperator (G := G) k).toLinearMap μ,
       ∀ f (hf : f ∈ Module.End.eigenspace (convolutionOperator (G := G) k).toLinearMap μ),
@@ -191,15 +197,16 @@ theorem exists_smul_convolutionCLM_eq_star_matrixCoeff (k : C(G, 𝕜)) {μ : �
   rw [ContinuousMap.star_apply, smul_apply, smul_eq_mul,
     ContRepresentation.matrixCoeff_apply, RCLike.star_def, inner_conj_symm, hg]
 
-/-- **The continuous representative of an eigenvector is a representative function.** For a nonzero
-eigenvalue `μ`, the continuous function `μ⁻¹ • (k * f)` representing an eigenvector `f` is the
-conjugate of a matrix coefficient of `TauCeti.convolutionEigenspaceRepresentation`. At `μ = 0` the
-function is `0`, which is representative for trivial reasons.
+/-- *The continuous representative of an eigenvector is a representative function.* For a nonzero
+eigenvalue {lean}`μ`, the continuous function $`\mu^{-1} \cdot (k \cdot f)` representing an
+eigenvector {lean}`f` is the conjugate of a matrix coefficient of
+{name}`TauCeti.convolutionEigenspaceRepresentation`. At $`\mu = 0` the function is $`0`, which is
+representative for trivial reasons.
 
 This is the point of the whole construction: at a nonzero eigenvalue the continuous representative
 of an eigenvector is not merely continuous, it is a matrix coefficient of a finite-dimensional
-continuous representation. At `μ = 0` the statement carries no information about `f` beyond
-`TauCeti.convolutionCLM_eq_zero_of_mem_eigenspace_zero`, which is what makes it `0`. -/
+continuous representation. At $`\mu = 0` the statement carries no information about {lean}`f` beyond
+{name}`TauCeti.convolutionCLM_eq_zero_of_mem_eigenspace_zero`, which is what makes it $`0`. -/
 theorem isRepresentative_smul_convolutionCLM_of_mem_eigenspace (k : C(G, 𝕜)) {μ : 𝕜}
     {f : Lp 𝕜 2 (haarProb G)}
     (hf : f ∈ Module.End.eigenspace (convolutionOperator (G := G) k).toLinearMap μ) :
@@ -212,8 +219,8 @@ theorem isRepresentative_smul_convolutionCLM_of_mem_eigenspace (k : C(G, 𝕜)) 
   rw [hy f hf]
   exact (isRepresentative_matrixCoeff _ _ _ _).star
 
-/-- **Convolving a finite sum of eigenvectors lies in the representative ring `𝓡(G)`.** Each
-nonzero eigenvalue contributes a matrix coefficient, and the zero eigenspace contributes
+/-- *Convolving a finite sum of eigenvectors lies in the representative ring $`\mathcal{R}(G)`.*
+Each nonzero eigenvalue contributes a matrix coefficient, and the zero eigenspace contributes
 nothing. -/
 theorem convolutionCLM_mem_representativeSubmodule_of_mem_iSup_eigenspace (k : C(G, 𝕜))
     {f : Lp 𝕜 2 (haarProb G)}
@@ -233,14 +240,14 @@ theorem convolutionCLM_mem_representativeSubmodule_of_mem_iSup_eigenspace (k : C
   · rw [map_add]
     exact add_mem hx hy
 
-/-- **Every convolution by a symmetric kernel lies in the uniform closure of the representative
-ring.** The eigenspaces of a symmetric convolution operator span a dense subspace of `L²(G)`, each
-of them convolves into `𝓡(G)`, and convolution is continuous from `L²(G)` into the uniform norm of
-`C(G)`.
+/-- *Every convolution by a symmetric kernel lies in the uniform closure of the representative
+ring.* The eigenspaces of a symmetric convolution operator span a dense subspace of $`L^2(G)`, each
+of them convolves into $`\mathcal{R}(G)`, and convolution is continuous from $`L^2(G)` into the
+uniform norm of $`C(G)`.
 
 With an approximate identity, which lets a continuous function be uniformly approximated by such
-convolutions, this gives the uniform density of `𝓡(G)` in `C(G)`, the analytic core of the
-Peter-Weyl theorem. -/
+convolutions, this gives the uniform density of $`\mathcal{R}(G)` in $`C(G)`, the analytic core of
+the Peter-Weyl theorem. -/
 theorem convolutionCLM_mem_closure_representativeSubmodule (k : C(G, 𝕜))
     (hk : ∀ g : G, k g⁻¹ = (starRingEnd 𝕜) (k g)) (f : Lp 𝕜 2 (haarProb G)) :
     convolutionCLM k f ∈ closure (representativeSubmodule 𝕜 G : Set C(G, 𝕜)) := by

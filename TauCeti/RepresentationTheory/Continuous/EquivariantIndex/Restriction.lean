@@ -8,42 +8,47 @@ module
 public import TauCeti.RepresentationTheory.Continuous.EquivariantIndex
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Restriction
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the equivariant index along continuous homomorphisms
 
-Let `T : π →ⁱL ρ` be an equivariant Fredholm operator between strongly continuous representations
-of a topological monoid `G`, and let `φ : H →ₜ* G` be a continuous homomorphism. Restricting both
-representations along `φ` makes `T` an `H`-equivariant Fredholm operator `T.restrict φ`, with the
-same kernel and cokernel, on which `H` acts through `φ`. So the equivariant index is natural in the
-group:
+Let $`T`, a continuous intertwining map from $`\pi` to $`\rho`, be an equivariant Fredholm operator
+between strongly continuous representations of a topological monoid $`G`, and let $`\varphi`, a map
+from $`H` to $`G`, be a continuous homomorphism. Restricting both representations along $`\varphi`
+makes $`T` an $`H`-equivariant Fredholm operator $`\operatorname{restrict}(T, \varphi)`, with the
+same kernel and cokernel, on which $`H` acts through $`\varphi`. So the equivariant index is natural
+in the group:
 
-`ind_H (T.restrict φ) = res_φ (ind_G T)`
+$`\operatorname{ind}_H(\operatorname{restrict}(T, \varphi)) = \operatorname{res}_\varphi(\operatorname{ind}_G(T))`
 
-in the representation ring `TauCeti.contRepRing 𝕜 H`, where `TauCeti.contRepRingRes` is the
-restriction homomorphism of representation rings. No injectivity of `φ` is needed. For the
-inclusion of a closed subgroup this is restriction of the equivariant index to a subgroup, and for
-the trivial homomorphism it is the forgetful map.
+in the representation ring {name}`TauCeti.contRepRing` of 𝕜 and $`H`, where
+{name}`TauCeti.contRepRingRes` is the restriction homomorphism of representation rings. No
+injectivity of $`\varphi` is needed. For the inclusion of a closed subgroup this is restriction of
+the equivariant index to a subgroup, and for the trivial homomorphism it is the forgetful map.
 
-When `G` acts trivially on both spaces, the kernel and cokernel are trivial representations, so the
-equivariant index is the Fredholm index `dim ker T - dim coker T` times the trivial line. Combined
-with naturality, restricting the equivariant index along the trivial homomorphism `1 : H →ₜ* G`
-forgets the action: it gives the Fredholm index of `T`, as a virtual trivial representation of `H`.
+When $`G` acts trivially on both spaces, the kernel and cokernel are trivial representations, so the
+equivariant index is the Fredholm index $`\dim \ker T - \dim \operatorname{coker} T` times the
+trivial line. Combined with naturality, restricting the equivariant index along the trivial
+homomorphism $`1` from $`H` to $`G` forgets the action: it gives the Fredholm index of $`T`, as a
+virtual trivial representation of $`H`.
 
 ## Main statements
 
-* `ContIntertwiningMap.contRepRingRes_equivariantIndex`: restricting the equivariant index along a
-  continuous homomorphism gives the equivariant index of the restricted operator.
-* `ContIntertwiningMap.equivariantIndex_eq_index_of_eq_trivial`: for trivial actions the
+* {forward}`ContIntertwiningMap.contRepRingRes_equivariantIndex`: restricting the equivariant index
+  along a continuous homomorphism gives the equivariant index of the restricted operator.
+* {forward}`ContIntertwiningMap.equivariantIndex_eq_index_of_eq_trivial`: for trivial actions the
   equivariant index is the Fredholm index.
-* `ContIntertwiningMap.contRepRingRes_one_equivariantIndex`: restricting along the trivial
+* {forward}`ContIntertwiningMap.contRepRingRes_one_equivariantIndex`: restricting along the trivial
   homomorphism forgets the action and gives the Fredholm index.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §4, for the functoriality of the equivariant index in the group.
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2, for the restriction
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2, for the restriction
   homomorphisms of representation rings.
 -/
 
@@ -59,10 +64,10 @@ variable {𝕜 G H E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace �
   {ρ : ContRepresentation 𝕜 G F} (T : π →ⁱL ρ) (hT : T.toContinuousLinearMap.IsFredholm)
   (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ w, Continuous fun g ↦ ρ g w)
 
-/-- **Restriction of the equivariant index.** For a continuous homomorphism `φ : H →ₜ* G`,
-restricting the equivariant index of a `G`-equivariant Fredholm operator `T` along `φ` gives the
-equivariant index of `T` viewed as an `H`-equivariant operator through `φ`. The homomorphism need
-not be injective. -/
+/-- *Restriction of the equivariant index.* For a continuous homomorphism {lean}`φ : H →ₜ* G`,
+restricting the equivariant index of a {lean}`G`-equivariant Fredholm operator {lean}`T` along
+{lean}`φ` gives the equivariant index of {lean}`T` viewed as an {lean}`H`-equivariant operator
+through {lean}`φ`. The homomorphism need not be injective. -/
 @[simp]
 theorem contRepRingRes_equivariantIndex (φ : H →ₜ* G) :
     contRepRingRes 𝕜 φ (T.equivariantIndex hT hπ hρ) =
@@ -90,9 +95,9 @@ theorem contRepRingRes_equivariantIndex (φ : H →ₜ* G) :
     obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective _ w
     simp
 
-/-- **For trivial actions the equivariant index is the Fredholm index**: when `G` acts trivially
-on both spaces, `ind_G T = dim ker T - dim coker T` in the representation ring, that is, the
-Fredholm index times the class of the trivial line. -/
+/-- *For trivial actions the equivariant index is the Fredholm index*: when {lean}`G` acts trivially
+on both spaces, $`\operatorname{ind}_G(T) = \dim \ker T - \dim \operatorname{coker} T` in the
+representation ring, that is, the Fredholm index times the class of the trivial line. -/
 theorem equivariantIndex_eq_index_of_eq_trivial (hπt : π = trivial 𝕜 G E)
     (hρt : ρ = trivial 𝕜 G F) :
     T.equivariantIndex hT hπ hρ = (T.toContinuousLinearMap.index : contRepRing 𝕜 G) := by
@@ -106,10 +111,10 @@ theorem equivariantIndex_eq_index_of_eq_trivial (hπt : π = trivial 𝕜 G E)
       obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective _ w; simp]
   norm_cast
 
-/-- **The forgetful map.** Restricting the equivariant index along the trivial homomorphism
-`1 : H →ₜ* G` forgets the action of `G`: it gives the Fredholm index of `T`, as a virtual trivial
-representation of `H`, that is, the Fredholm index of `T` as an integer multiple of the trivial
-line. -/
+/-- *The forgetful map.* Restricting the equivariant index along the trivial homomorphism
+{lean}`1 : H →ₜ* G` forgets the action of {lean}`G`: it gives the Fredholm index of {lean}`T`, as a
+virtual trivial representation of {lean}`H`, that is, the Fredholm index of {lean}`T` as an integer
+multiple of the trivial line. -/
 theorem contRepRingRes_one_equivariantIndex :
     contRepRingRes 𝕜 (1 : H →ₜ* G) (T.equivariantIndex hT hπ hρ) =
       (T.toContinuousLinearMap.index : contRepRing 𝕜 H) := by

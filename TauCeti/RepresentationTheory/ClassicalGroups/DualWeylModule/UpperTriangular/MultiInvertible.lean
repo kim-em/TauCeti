@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.Laurent
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 
+set_option doc.verso true
+
 /-!
 # Detecting multi-place dual Weyl polynomials on invertible triangular matrices
 
@@ -24,9 +26,9 @@ invariances. The coefficient ring may have zero divisors. No assumption that its
 points separate polynomials is needed.
 
 The argument follows the one-place criterion in
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Invertible`
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Invertible`
 and generalizes the multi-place degree and transvection proofs moved here from
-`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Product`.
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Product`.
 That module derives its converse from this criterion.
 -/
 

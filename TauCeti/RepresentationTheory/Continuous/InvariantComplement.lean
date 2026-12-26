@@ -10,64 +10,70 @@ public import Mathlib.RepresentationTheory.Semisimple
 public import Mathlib.RepresentationTheory.Submodule
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant complements of unitary continuous representations
 
-For a unitary representation of a *group* the orthogonal complement of an invariant subspace is
+For a unitary representation of a _group_ the orthogonal complement of an invariant subspace is
 again invariant, so an invariant subspace admitting an orthogonal projection has an invariant
 complement. This is the averaging-free half of complete reducibility: it needs no measure, only
 that every action operator preserves the inner product.
 
 For the subspace of fixed vectors, its orthogonal complement is invariant even for a unitary
-*monoid* representation; `IsUnitary.invariantsOrthogonal` is the resulting representation,
-which has no nonzero invariant vectors.
+_monoid_ representation;
+{forward (full := ContRepresentation.IsUnitary.invariantsOrthogonal)}`IsUnitary.invariantsOrthogonal`
+is the resulting representation, which has no nonzero invariant vectors.
 
-Invariance of a submodule is Mathlib's `Representation.invtSubmodule`, the sublattice of submodules
-invariant under every action operator, and semisimplicity is Mathlib's
-`Representation.IsSemisimpleRepresentation`, the statement that the lattice of subrepresentations is
-complemented.
+Invariance of a submodule is Mathlib's {name}`Representation.invtSubmodule`, the sublattice of
+submodules invariant under every action operator, and semisimplicity is Mathlib's
+{name}`Representation.IsSemisimpleRepresentation`, the statement that the lattice of
+subrepresentations is complemented.
 
 ## Main definitions
 
-* `ContRepresentation.IsUnitary.orthogonalSubrepresentation`: the orthogonal complement of
+* {forward}`ContRepresentation.IsUnitary.orthogonalSubrepresentation`: the orthogonal complement of
   a subrepresentation of a unitary representation, as a subrepresentation.
-* `ContRepresentation.IsUnitary.starProjectionIntertwiner`: the orthogonal projection onto
+* {forward}`ContRepresentation.IsUnitary.starProjectionIntertwiner`: the orthogonal projection onto
   an invariant subspace, as a continuous intertwining map.
 
 ## Main results
 
-* `ContRepresentation.IsUnitary.orthogonal_mem_invtSubmodule`: for a unitary representation
+* {forward}`ContRepresentation.IsUnitary.orthogonal_mem_invtSubmodule`: for a unitary representation
   of a group, the orthogonal complement of an invariant submodule is invariant. The element form is
-  `ContRepresentation.IsUnitary.apply_mem_orthogonal`.
-* `ContRepresentation.IsUnitary.isCompl_orthogonalSubrepresentation`: a subrepresentation
+  {forward}`ContRepresentation.IsUnitary.apply_mem_orthogonal`.
+* {forward}`ContRepresentation.IsUnitary.isCompl_orthogonalSubrepresentation`: a subrepresentation
   admitting an orthogonal projection is complemented by its orthogonal complement.
-* `ContRepresentation.IsUnitary.sup_orthogonalSubrepresentation_inf`: a subrepresentation
+* {forward}`ContRepresentation.IsUnitary.sup_orthogonalSubrepresentation_inf`: a subrepresentation
   together with its orthogonal complement inside a larger one recovers the larger one.
-* `ContRepresentation.IsUnitary.starProjection_apply_comm`: the orthogonal projection onto
+* {forward}`ContRepresentation.IsUnitary.starProjection_apply_comm`: the orthogonal projection onto
   an invariant subspace commutes with the action.
-* `ContRepresentation.IsUnitary.isSemisimpleRepresentation` and
-  `ContRepresentation.IsUnitary.isSemisimpleModule_asModule`: complete reducibility of a
+* {forward}`ContRepresentation.IsUnitary.isSemisimpleRepresentation` and
+  {forward}`ContRepresentation.IsUnitary.isSemisimpleModule_asModule`: complete reducibility of a
   finite-dimensional unitary continuous representation, in the subrepresentation-lattice form and
   as semisimplicity of the group-algebra module.
 
 ## Implementation notes
 
-The hypothesis that `G` is a group is essential and is not a convenience: the unilateral shift is a
-unitary representation of the monoid `ℕ` on `ℓ²` for which the orthogonal complement of an
-invariant subspace need not be invariant. What the proof uses is that the action of `g⁻¹` carries
-the invariant subspace back into itself.
+The hypothesis that $`G` is a group is essential and is not a convenience: the unilateral shift is a
+unitary representation of the monoid $`\mathbb{N}` on $`\mathcal{l}^2` for which the orthogonal
+complement of an invariant subspace need not be invariant. What the proof uses is that the action of
+$`g^{-1}` carries the invariant subspace back into itself.
 
-Nothing here assumes `V` complete. Mathlib's `ContinuousLinearMap.orthogonal_mem_invtSubmodule`
-draws the same conclusion for a single operator `T`, from invariance under `T.adjoint`, but
-`ContinuousLinearMap.adjoint` is available only on a complete space, so that route would force
-`[CompleteSpace V]` on every statement below. Instead `IsUnitary.inner_map_right` moves the action
-across the inner product by inverting the group element, which needs no completeness. Mathlib keeps
-a completeness-free counterpart of the same result for symmetric operators, namely
-`LinearMap.IsSymmetric.orthogonalComplement_mem_invtSubmodule`.
+Nothing here assumes $`V` complete. Mathlib's
+{name}`ContinuousLinearMap.orthogonal_mem_invtSubmodule` draws the same conclusion for a single
+operator $`T`, from invariance under {name}`ContinuousLinearMap.adjoint` of $`T`, but
+{name}`ContinuousLinearMap.adjoint` is available only on a complete space, so that route would force
+a {name}`CompleteSpace` instance for $`V` on every statement below. Instead
+{name (full := ContRepresentation.IsUnitary.inner_map_right)}`IsUnitary.inner_map_right` moves the
+action across the inner product by inverting the group element, which needs no completeness. Mathlib
+keeps a completeness-free counterpart of the same result for symmetric operators, namely
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Semisimple")}`LinearMap.IsSymmetric.orthogonalComplement_mem_invtSubmodule`.
 
 Complementation of a single subrepresentation asks only for an orthogonal projection onto it. The
-semisimplicity statement, which asks it of *every* subrepresentation, is stated in finite
+semisimplicity statement, which asks it of _every_ subrepresentation, is stated in finite
 dimensions, where every subspace is complete and hence has one. It is false for a general
 infinite-dimensional unitary representation, whose invariant subspaces decompose it as a Hilbert
 direct sum but not as an algebraic one.
@@ -75,7 +81,7 @@ direct sum but not as an algebraic one.
 ## References
 
 The mathematical development follows Daniel
-Bump, *Lie Groups*, second edition, Chapter 2.
+Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -151,7 +157,7 @@ theorem apply_mem_orthogonal (hπ : IsUnitary π) (hW : ∀ g, ∀ v ∈ W, π g
   rw [hπ.inner_map_right]
   exact hv _ (hW g⁻¹ u hu)
 
-/-- **Invariant complements.** For a unitary representation of a group, the orthogonal complement
+/-- *Invariant complements.* For a unitary representation of a group, the orthogonal complement
 of an invariant submodule is again invariant. -/
 theorem orthogonal_mem_invtSubmodule (hπ : IsUnitary π)
     (hW : W ∈ π.toRepresentation.invtSubmodule) : Wᗮ ∈ π.toRepresentation.invtSubmodule := by
@@ -217,7 +223,7 @@ theorem isCompl_orthogonalSubrepresentation (hπ : IsUnitary π)
 
 /-- A subrepresentation, together with its orthogonal complement taken inside a larger
 subrepresentation, recovers that larger subrepresentation. This is
-`Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection` read in the lattice of
+{name}`Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection` read in the lattice of
 subrepresentations, which is legitimate because unitarity makes the orthogonal complement
 invariant. -/
 theorem sup_orthogonalSubrepresentation_inf (hπ : IsUnitary π)
@@ -236,13 +242,13 @@ section FiniteDimensional
 
 variable [FiniteDimensional 𝕜 V]
 
-/-- **Complete reducibility.** A finite-dimensional unitary continuous representation of a group is
+/-- *Complete reducibility.* A finite-dimensional unitary continuous representation of a group is
 semisimple: every subrepresentation has a complement. -/
 theorem isSemisimpleRepresentation (hπ : IsUnitary π) :
     Representation.IsSemisimpleRepresentation π.toRepresentation :=
   ⟨fun σ => ⟨_, hπ.isCompl_orthogonalSubrepresentation σ⟩⟩
 
-/-- **Complete reducibility, algebraic form.** The group-algebra module of a finite-dimensional
+/-- *Complete reducibility, algebraic form.* The group-algebra module of a finite-dimensional
 unitary continuous representation of a group is semisimple. -/
 theorem isSemisimpleModule_asModule (hπ : IsUnitary π) :
     IsSemisimpleModule (MonoidAlgebra 𝕜 G) π.toRepresentation.asModule :=

@@ -7,18 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.Compact.TraceCoefficient.Basic
 
+set_option doc.verso true
+
 /-!
 # Irreducibility of the Peter-Weyl blocks
 
-Each Peter-Weyl block is an irreducible representation of `G × G` under left and right
+Each Peter-Weyl block is an irreducible representation of $`G \times G` under left and right
 translation. The trace-coefficient equivalence identifies this action with the two-sided
 endomorphism action of its irreducible model. Thus the summands of the equivariant Peter-Weyl
 Hilbert sum are themselves irreducible, even for infinite compact groups.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Chapter III.
-* `TauCeti.biLinHomEquivPeterWeylBlock`: the equivariant trace-coefficient comparison.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Chapter III.
+* {name}`TauCeti.biLinHomEquivPeterWeylBlock`: the equivariant trace-coefficient comparison.
 -/
 
 public section
@@ -30,7 +32,7 @@ variable {𝕜 G : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G]
   [MeasurableSpace G] [BorelSpace G]
 
 /-- The Peter-Weyl block of an irreducible model is irreducible for the biregular action of
-`G × G`. This does not require a skeleton of the unitary dual or finiteness of `G`. -/
+$`G \times G`. This does not require a skeleton of the unitary dual or finiteness of {lean}`G`. -/
 theorem isIrreducible_peterWeylBlockRep (model : IrrepModel 𝕜 G) :
     (peterWeylBlockRep model).toRepresentation.IsIrreducible := by
   let e := biLinHomEquivPeterWeylBlock model

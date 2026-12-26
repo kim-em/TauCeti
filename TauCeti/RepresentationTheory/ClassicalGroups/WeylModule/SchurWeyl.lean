@@ -8,66 +8,78 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.PowerSum
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Character
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur-Weyl decomposition of the character of a tensor power
 
-The symmetric group `S_d` and the general linear group `GL n k` act on the tensor power
-`(kⁿ)^{⊗d}` with commuting actions, and Schur-Weyl duality decomposes it under their product as
+The symmetric group $`S_d` and the general linear group $`\operatorname{GL}(n, k)` act on the tensor
+power $`(k^n)^{\otimes d}` with commuting actions, and Schur-Weyl duality decomposes it under their
+product as
 
-`(kⁿ)^{⊗d} ≅ ⊕_{μ ⊢ d} S^μ ⊗ 𝕊^μ(kⁿ)`,
+$`(k^n)^{\otimes d} \cong \bigoplus_{\mu \vdash d} S^{\mu} \otimes \mathbb{S}^{\mu}(k^n)`,
 
-with `S^μ` the Specht module and `𝕊^μ(kⁿ)` the Weyl module. This file proves the shadow of that
-decomposition on characters of `GL n k`, over a field `k` of characteristic zero: for every
-`g ∈ GL n k`,
+with $`S^{\mu}` the Specht module and $`\mathbb{S}^{\mu}(k^n)` the Weyl module. This file proves the
+shadow of that decomposition on characters of $`\operatorname{GL}(n, k)`, over a field $`k` of
+characteristic zero: for every $`g \in \operatorname{GL} n k`,
 
-`char (kⁿ)^{⊗d} (g) = ∑_{μ ⊢ d} f^μ · char 𝕊^μ(kⁿ) (g)`,
+$`\operatorname{char}(k^n)^{\otimes d}(g) = \sum_{\mu \vdash d} f^{\mu} \cdot \operatorname{char} \mathbb{S}^{\mu}(k^n)(g)`,
 
-where `f^μ = dim S^μ`, and at `g = 1` the dimension count `n^d = ∑_{μ ⊢ d} f^μ · dim 𝕊^μ(kⁿ)`.
-Only the partitions with at most `n` parts contribute, the other Weyl modules being zero
-(`TauCeti.weylModuleOfShape_eq_bot_iff`).
+where $`f^{\mu} = \dim S^{\mu}`, and at $`g = 1` the dimension count
+$`n^d = \sum_{\mu \vdash d} f^{\mu} \cdot \dim \mathbb{S}^{\mu}(k^n)`. Only the partitions with at
+most $`n` parts contribute, the other Weyl modules being zero
+({name}`TauCeti.weylModuleOfShape_eq_bot_iff`).
 
-The route is through the Specht characters `χ^μ`. The character of the Weyl module
-`𝕊_t(kⁿ) = c_t · (kⁿ)^{⊗d}` of a `μ`-tableau `t` is `f^μ / d!` times the pairing of the coefficients
-of the Young symmetrizer `c_t` with the class function `σ ↦ tr(σ ∘ g^{⊗d})` of `S_d`
-(`TauCeti.YoungTableau.char_weylRep_eq_sum`), and pairing `c_t` with a class function is pairing
-`χ^μ` with it up to the factor `f^μ` (`TauCeti.YoungTableau.sum_char_spechtSubrepresentation_smul`).
-So
+The route is through the Specht characters $`\chi^{\mu}`. The character of the Weyl module
+$`\mathbb{S}_t(k^n) = c_t \cdot (k^n)^{\otimes d}` of a $`\mu`-tableau $`t` is $`f^{\mu} / d!` times
+the pairing of the coefficients of the Young symmetrizer $`c_t` with the class function
+$`\sigma \mapsto tr(\sigma \circ g^{\otimes d})` of $`S_d`
+({name}`TauCeti.YoungTableau.char_weylRep_eq_sum`), and pairing $`c_t` with a class function is
+pairing $`\chi^{\mu}` with it up to the factor $`f^{\mu}`
+({name}`TauCeti.YoungTableau.sum_char_spechtSubrepresentation_smul`). So
 
-`char 𝕊^μ(kⁿ) (g) = (1 / d!) · ∑_{σ ∈ S_d} χ^μ(σ) · tr(σ ∘ g^{⊗d})`,
+$`\operatorname{char} \mathbb{S}^{\mu}(k^n) (g) = (1 / d!) \cdot \sum_{\sigma \in S_d} \chi^{\mu}(\sigma) \cdot tr(\sigma \circ g^{\otimes d})`,
 
 which on the diagonal torus is the Frobenius-characteristic expression
-`(1 / d!) · ∑_σ χ^μ(σ) · p_{ρ(σ)}(x)` in the power sums. Summing against the degrees `f^μ`, column
-orthogonality against the identity class (`TauCeti.sum_finrank_spechtModule_mul_spechtChar`)
-leaves only `σ = 1`, whose term is the character of the tensor power.
+$`(1 / d!) \cdot \sum_{\sigma} \chi^{\mu}(\sigma) \cdot p_{\rho(\sigma)}(x)` in the power sums.
+Summing against the degrees $`f^{\mu}`, column orthogonality against the identity class
+({name}`TauCeti.sum_finrank_spechtModule_mul_spechtChar`) leaves only $`\sigma = 1`, whose term is
+the character of the tensor power.
 
-That the character of `𝕊^μ(kⁿ)` on the torus is the Schur polynomial `s_μ` is the identity
-`(1 / d!) · ∑_σ χ^μ(σ) · p_{ρ(σ)} = s_μ` of Frobenius (`TauCeti.sum_spechtChar_smul_psumPart`);
+That the character of $`\mathbb{S}^{\mu}(k^n)` on the torus is the Schur polynomial $`s_{\mu}` is
+the identity $`(1 / d!) \cdot \sum_{\sigma} \chi^{\mu}(\sigma) \cdot p_{\rho(\sigma)} = s_{\mu}` of
+Frobenius
+({name (scope := "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic")}`TauCeti.sum_spechtChar_smul_psumPart`);
 the conclusion is drawn in
-`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Character.lean`
-(`TauCeti.char_weylRepOfShape_ofPartition_diagonal`).
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Character`
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Character")}`TauCeti.char_weylRepOfShape_ofPartition_diagonal`).
 
 ## Main results
 
-* `TauCeti.YoungTableau.char_weylRep_eq_sum_character`: the character of the Weyl module of a
-  tableau as the pairing of the Specht character with traces on the tensor power.
-* `TauCeti.char_weylRepOfShape_ofPartition_eq_sum_spechtChar`: the same for the Weyl module of a
-  partition, with the integer character `χ^μ` of `S_d`.
-* `TauCeti.char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`: **the character of
-  `𝕊^μ(kⁿ)` on the diagonal torus is `(1 / d!) · ∑_σ χ^μ(σ) · p_{ρ(σ)}`**.
-* `TauCeti.sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition`: **the character of
-  `(kⁿ)^{⊗d}` is `∑_{μ ⊢ d} f^μ · char 𝕊^μ(kⁿ)`**.
-* `TauCeti.char_weylFDRepOfShape_ofPartition_eq_sum_spechtChar`,
-  `TauCeti.char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar` and
-  `TauCeti.sum_finrank_spechtModule_mul_char_weylFDRepOfShape_ofPartition`: the bundled forms of the
-  last three, for `TauCeti.weylFDRepOfShape` and `TauCeti.tensorPowerFDRep`.
-* `TauCeti.sum_finrank_spechtModule_mul_finrank_weylModuleOfShape`: **`∑_{μ ⊢ d} f^μ · dim 𝕊^μ(kⁿ)
-  = n^d`**.
+* {forward}`TauCeti.YoungTableau.char_weylRep_eq_sum_character`: the character of the Weyl module of
+  a tableau as the pairing of the Specht character with traces on the tensor power.
+* {forward}`TauCeti.char_weylRepOfShape_ofPartition_eq_sum_spechtChar`: the same for the Weyl module
+  of a partition, with the integer character $`\chi^{\mu}` of $`S_d`.
+* {forward}`TauCeti.char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`: *the character of
+  $`\mathbb{S}^{\mu}(k^n)` on the diagonal torus is
+  $`(1 / d!) \cdot \sum_{\sigma} \chi^{\mu}(\sigma) \cdot p_{\rho(\sigma)}`*.
+* {forward}`TauCeti.sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition`: *the character of
+  $`(k^n)^{\otimes d}` is
+  $`\sum_{\mu \vdash d} f^{\mu} \cdot \operatorname{char} \mathbb{S}^{\mu}(k^n)`*.
+* {forward}`TauCeti.char_weylFDRepOfShape_ofPartition_eq_sum_spechtChar`,
+  {forward}`TauCeti.char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar` and
+  {forward}`TauCeti.sum_finrank_spechtModule_mul_char_weylFDRepOfShape_ofPartition`: the bundled
+  forms of the last three, for {name}`TauCeti.weylFDRepOfShape` and
+  {name}`TauCeti.tensorPowerFDRep`.
+* {forward}`TauCeti.sum_finrank_spechtModule_mul_finrank_weylModuleOfShape`:
+  *$`\sum_{\mu \vdash d} f^{\mu} \cdot \dim \mathbb{S}^{\mu}(k^n) = n^d`*.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 6, §6.1.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Chapter I, Section 7.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 6, §6.1.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Chapter I, Section 7.
 -/
 
 public section
@@ -86,12 +98,12 @@ namespace YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- **The character of a Weyl module through the Specht character.** For a `μ`-tableau `t` with
-`d` cells and `g ∈ GL n k`,
+/-- *The character of a Weyl module through the Specht character.* For a {lean}`μ`-tableau {lean}`t`
+with $`d` cells and $`g \in \operatorname{GL} n k`,
 
-`char 𝕊_t(kⁿ) (g) = (1 / d!) · ∑_{σ ∈ S_d} χ^μ(σ) · tr(σ ∘ g^{⊗d})`,
+$`\operatorname{char} \mathbb{S}_t(k^n) (g) = (1 / d!) \cdot \sum_{\sigma \in S_d} \chi^{\mu}(\sigma) \cdot tr(\sigma \circ g^{\otimes d})`,
 
-where `χ^μ` is the character of the Specht module `S^μ`. -/
+where $`\chi^{\mu}` is the character of the Specht module $`S^{\mu}`. -/
 theorem char_weylRep_eq_sum_character (t : YoungTableau μ) (g : GL (Fin n) k) :
     Representation.character (V := (weylModule k n t).toSubmodule) (weylRep k n t) g =
       (μ.card.factorial : k)⁻¹ *
@@ -107,8 +119,8 @@ theorem char_weylRep_eq_sum_character (t : YoungTableau μ) (g : GL (Fin n) k) :
 
 end YoungTableau
 
-/-- Transporting the symmetric group along `Fin m ≃ Fin d` does not change the normalized pairing
-of a function on `S_m` with the traces on the tensor power. -/
+/-- Transporting the symmetric group along {lean}`Fin m ≃ Fin d` does not change the normalized
+pairing of a function on $`S_m` with the traces on the tensor power. -/
 private theorem factorial_inv_mul_sum_permCongr {m d : ℕ} (h : m = d)
     (χ : Equiv.Perm (Fin m) → ℚ) (g : GL (Fin n) k) :
     (m.factorial : k)⁻¹ * ∑ σ, χ σ •
@@ -119,10 +131,11 @@ private theorem factorial_inv_mul_sum_permCongr {m d : ℕ} (h : m = d)
   simp only [finCongr_refl, Equiv.permCongr_def, Equiv.refl_symm, Equiv.refl_trans,
     Equiv.trans_refl]
 
-/-- **The character of the Weyl module of a partition through the Specht character.** For a
-partition `μ` of `d` and `g ∈ GL n k`,
+/-- *The character of the Weyl module of a partition through the Specht character.* For a
+partition {lean}`μ` of {lean}`d` and $`g \in \operatorname{GL} n k`,
 
-`char 𝕊^μ(kⁿ) (g) = (1 / d!) · ∑_{σ ∈ S_d} χ^μ(σ) · tr(σ ∘ g^{⊗d})`. -/
+$`\operatorname{char} \mathbb{S}^{\mu}(k^n) (g) = (1 / d!) \cdot \sum_{\sigma \in S_d} \chi^{\mu}(\sigma) \cdot tr(\sigma \circ g^{\otimes d})`.
+-/
 theorem char_weylRepOfShape_ofPartition_eq_sum_spechtChar {d : ℕ} (μ : d.Partition)
     (g : GL (Fin n) k) :
     Representation.character (V := (weylModuleOfShape k n (ofPartition μ)).toSubmodule)
@@ -137,8 +150,8 @@ theorem char_weylRepOfShape_ofPartition_eq_sum_spechtChar {d : ℕ} (μ : d.Part
     factorial_inv_mul_sum_permCongr (card_ofPartition μ)]
   simp_rw [← Int.cast_smul_eq_zsmul ℚ, spechtChar_cast, character_spechtModule_apply]
 
-/-- **The character of the bundled Weyl module of a partition through the Specht character**: the
-`FDRep` form of `TauCeti.char_weylRepOfShape_ofPartition_eq_sum_spechtChar`. -/
+/-- *The character of the bundled Weyl module of a partition through the Specht character*: the
+{name}`FDRep` form of {name}`TauCeti.char_weylRepOfShape_ofPartition_eq_sum_spechtChar`. -/
 theorem char_weylFDRepOfShape_ofPartition_eq_sum_spechtChar {d : ℕ} (μ : d.Partition)
     (g : GL (Fin n) k) :
     (weylFDRepOfShape k n (ofPartition μ)).character g =
@@ -146,12 +159,12 @@ theorem char_weylFDRepOfShape_ofPartition_eq_sum_spechtChar {d : ℕ} (μ : d.Pa
         LinearMap.trace k _ (permTensorAction k n d σ * tensorPowerRep k n d g) :=
   char_weylRepOfShape_ofPartition_eq_sum_spechtChar μ g
 
-/-- **The character of the Weyl module of a partition on the diagonal torus** is the
-Frobenius-characteristic expression in the power sums: for a partition `μ` of `d`,
+/-- *The character of the Weyl module of a partition on the diagonal torus* is the
+Frobenius-characteristic expression in the power sums: for a partition {lean}`μ` of {lean}`d`,
 
-`char 𝕊^μ(kⁿ) (diag x) = (1 / d!) · ∑_{σ ∈ S_d} χ^μ(σ) · p_{ρ(σ)}(x)`,
+$`\operatorname{char} \mathbb{S}^{\mu}(k^n)(\operatorname{diag}(x)) = (1 / d!) \cdot \sum_{\sigma \in S_d} \chi^{\mu}(\sigma) \cdot p_{\rho(\sigma)}(x)`,
 
-where `ρ(σ)` is the cycle type of `σ`. -/
+where $`\rho(\sigma)` is the cycle type of $`\sigma`. -/
 theorem char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar {d : ℕ} (μ : d.Partition)
     (x : Fin n → kˣ) :
     Representation.character (V := (weylModuleOfShape k n (ofPartition μ)).toSubmodule)
@@ -161,9 +174,9 @@ theorem char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar {d : ℕ} (μ
   simp_rw [char_weylRepOfShape_ofPartition_eq_sum_spechtChar,
     trace_permTensorAction_mul_tensorPowerRep_diagGL, map_sum, map_zsmul]
 
-/-- **The character of the bundled Weyl module of a partition on the diagonal torus** is the
-Frobenius-characteristic expression in the power sums: the `FDRep` form of
-`TauCeti.char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`. -/
+/-- *The character of the bundled Weyl module of a partition on the diagonal torus* is the
+Frobenius-characteristic expression in the power sums: the {name}`FDRep` form of
+{name}`TauCeti.char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`. -/
 theorem char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar {d : ℕ} (μ : d.Partition)
     (x : Fin n → kˣ) :
     (weylFDRepOfShape k n (ofPartition μ)).character (Matrix.GeneralLinearGroup.diagonal x) =
@@ -171,10 +184,10 @@ theorem char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar {d : ℕ} (
         (∑ σ : Equiv.Perm (Fin d), spechtChar μ σ • psumPart (Fin n) k σ.partition) :=
   char_weylRepOfShape_ofPartition_diagonal_eq_sum_spechtChar μ x
 
-/-- **The Schur-Weyl decomposition of the character of a tensor power.** For every `g ∈ GL n k`,
-the character of `(kⁿ)^{⊗d}` at `g` is the sum over the partitions `μ` of `d` of the characters of
-the Weyl modules `𝕊^μ(kⁿ)` at `g`, each weighted by the dimension `f^μ` of the Specht module
-`S^μ`. -/
+/-- *The Schur-Weyl decomposition of the character of a tensor power.* For every
+$`g \in \operatorname{GL} n k`, the character of $`(k^n)^{\otimes d}` at {lean}`g` is the sum over
+the partitions $`\mu` of {lean}`d` of the characters of the Weyl modules $`\mathbb{S}^{\mu}(k^n)` at
+{lean}`g`, each weighted by the dimension $`f^{\mu}` of the Specht module $`S^{\mu}`. -/
 theorem sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition (d : ℕ) (g : GL (Fin n) k) :
     ∑ μ : d.Partition, (finrank ℚ (spechtModule (R := ℚ) μ) : k) *
         Representation.character (V := (weylModuleOfShape k n (ofPartition μ)).toSubmodule)
@@ -200,8 +213,8 @@ theorem sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition (d : ℕ) (
           Finset.sum_ite_eq', Finset.mem_univ, ite_true, T, map_one, one_mul, zsmul_eq_mul,
           Int.cast_natCast, inv_mul_cancel_left₀ hd, Representation.character]
 
-/-- **The Schur-Weyl decomposition of the character of the bundled tensor power**: the `FDRep` form
-of `TauCeti.sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition`. -/
+/-- *The Schur-Weyl decomposition of the character of the bundled tensor power*: the {name}`FDRep`
+form of {name}`TauCeti.sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition`. -/
 theorem sum_finrank_spechtModule_mul_char_weylFDRepOfShape_ofPartition (d : ℕ) (g : GL (Fin n) k) :
     ∑ μ : d.Partition, (finrank ℚ (spechtModule (R := ℚ) μ) : k) *
         (weylFDRepOfShape k n (ofPartition μ)).character g =
@@ -209,8 +222,9 @@ theorem sum_finrank_spechtModule_mul_char_weylFDRepOfShape_ofPartition (d : ℕ)
   sum_finrank_spechtModule_mul_char_weylRepOfShape_ofPartition d g
 
 variable (k) in
-/-- **The Schur-Weyl dimension count**: `∑_{μ ⊢ d} f^μ · dim 𝕊^μ(kⁿ) = n^d`, where `f^μ` is the
-dimension of the Specht module `S^μ`. -/
+/-- *The Schur-Weyl dimension count*:
+$`\sum_{\mu \vdash d} f^{\mu} \cdot \dim \mathbb{S}^{\mu}(k^n) = n^d`, where $`f^{\mu}` is the
+dimension of the Specht module $`S^{\mu}`. -/
 theorem sum_finrank_spechtModule_mul_finrank_weylModuleOfShape (n d : ℕ) :
     ∑ μ : d.Partition, finrank ℚ (spechtModule (R := ℚ) μ) *
         finrank k (weylModuleOfShape k n (ofPartition μ)).toSubmodule = n ^ d := by

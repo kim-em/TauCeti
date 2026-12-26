@@ -8,31 +8,35 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurMatrix
 import TauCeti.Combinatorics.Young.OfRowLens
 
+set_option doc.verso true
+
 /-!
 # Upper triangular semi-invariants and dual Weyl modules
 
-The column-degree and elementary-column-operation definition of `TauCeti.dualWeylModule`
-agrees with the upper triangular semi-invariant description for any degree vector `d`.
-A polynomial satisfies `f(Y * B) = (∏ i, B i i ^ d i) * f(Y)` for every upper triangular
-matrix `B` exactly when it belongs to the dual Weyl module. Testing commutative algebras in
+The column-degree and elementary-column-operation definition of {name}`TauCeti.dualWeylModule`
+agrees with the upper triangular semi-invariant description for any degree vector $`d`.
+A polynomial satisfies $`f(Y B) = \left(\prod_i B_{ii}^{d_i}\right) f(Y)` for every upper triangular
+matrix $`B` exactly when it belongs to the dual Weyl module. Testing commutative algebras in
 the coefficient ring's universe suffices. The diagonal entries need not be units, and the
 coefficient ring can have zero divisors.
 
-The forward implication uses `TauCeti.DualWeylModule.sum_standardBasis_repr_smul` and
-`TauCeti.DualWeylModule.evalVector_mul_of_isUpperTriangular`, built from
-`TauCeti.DualWeylModule.schurMatrix_mulVec_evalVector` and
-`TauCeti.DualWeylModule.schurMatrix_mulVec_evalVector_one_of_blockTriangular`.
-The converse, in `TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basic`,
-tests generic column scaling and addition, using `MvPolynomial.coeff_aeval_C_X_mul_X_pow`.
-Thus the criterion is an identity of polynomials, even over finite coefficient rings;
-testing only matrices over the coefficient ring would not suffice.
+The forward implication uses {name}`TauCeti.DualWeylModule.sum_standardBasis_repr_smul` and
+{name}`TauCeti.DualWeylModule.evalVector_mul_of_isUpperTriangular`, built from
+{name}`TauCeti.DualWeylModule.schurMatrix_mulVec_evalVector` and
+{name}`TauCeti.DualWeylModule.schurMatrix_mulVec_evalVector_one_of_blockTriangular`. The converse,
+in {module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basic`, tests generic column
+scaling and addition, using
+{name (scope := "TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous")}`MvPolynomial.coeff_aeval_C_X_mul_X_pow`.
+Thus the criterion is an identity of polynomials, even over finite coefficient rings; testing only
+matrices over the coefficient ring would not suffice.
 
 ## References
 
 The semi-invariant model being characterized is used in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-`src/Lib/GLn/SchurModule/Basic.lean`. The column-operation model and the sources for its
-bideterminant basis are documented in the imported dual Weyl modules.
+[src/Lib/GLn/SchurModule/Basic.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GLn/SchurModule/Basic.lean).
+The column-operation model and the sources for its bideterminant basis are documented in the
+imported dual Weyl modules.
 -/
 
 public section
@@ -46,7 +50,7 @@ namespace TauCeti.DualWeylModule
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
   {N n : ℕ} {μ : YoungDiagram}
 
-/-- For a shape with at most `n` rows, a dual Weyl polynomial transforms under right
+/-- For a shape with at most {lean}`n` rows, a dual Weyl polynomial transforms under right
 multiplication by an upper triangular matrix through its degree character. -/
 private theorem aeval_mul_of_isUpperTriangular_shape (hμ : μ.colLen 0 ≤ n)
     {f : MvPolynomial (Fin N × Fin n) R}
@@ -88,8 +92,8 @@ theorem aeval_mul_of_isUpperTriangular
   simpa only [hrow] using aeval_mul_of_isUpperTriangular_shape hμ hfμ Y hB
 
 /-- Dual Weyl polynomials of any column degrees are exactly the upper triangular semi-invariants.
-Testing commutative algebras in the coefficient ring's universe suffices; testing just `R`-points
-does not. -/
+Testing commutative algebras in the coefficient ring's universe suffices; testing just
+{lean}`R`-points does not. -/
 theorem mem_dualWeylModule_iff_forall_aeval_mul_of_isUpperTriangular
     {d : Fin n → ℕ} {f : MvPolynomial (Fin N × Fin n) R} :
     f ∈ dualWeylModule R N d ↔
@@ -100,9 +104,10 @@ theorem mem_dualWeylModule_iff_forall_aeval_mul_of_isUpperTriangular
   exact ⟨fun hf _ _ _ Y _ hB => aeval_mul_of_isUpperTriangular hf Y hB,
     mem_dualWeylModule_of_forall_aeval_mul_of_isUpperTriangular⟩
 
-/-- Clearing the last row of a variable matrix beyond column `0` via elementary column operations
-scales any polynomial in `dualWeylModule R (N + 1) d` by the pivot `M (Fin.last N, ⟨0, hn⟩)` raised
-to the sum of the degrees of all columns other than column `0`. -/
+/-- Clearing the last row of a variable matrix beyond column $`0` via elementary column operations
+scales any polynomial in {lean}`dualWeylModule R (N + 1) d` by the pivot
+{lean}`M (Fin.last N, ⟨0, hn⟩)` raised to the sum of the degrees of all columns other than column
+$`0`. -/
 theorem aeval_ite_mul_sub_mul_eq_pow_mul_aeval_of_mem_dualWeylModule (hn : 0 < n)
     {d : Fin n → ℕ} {f : MvPolynomial (Fin (N + 1) × Fin n) R}
     (hf : f ∈ dualWeylModule R (N + 1) d) (M : Fin (N + 1) × Fin n → S) :

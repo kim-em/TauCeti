@@ -11,39 +11,45 @@ import Mathlib.RingTheory.Int.Basic
 import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.Submodule.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer dual functionals and additive-subgroup integrality for bideterminants
 
-Because `dualWeylModule ℤ N l` is saturated in `MvPolynomial (Fin N × Fin n) ℤ`
-(`TauCeti.DualWeylModule.isTorsionFree_quotient_dualWeylModule`), restricting to the finite union
-of supports of the standard bideterminants produces a saturated submodule of a finite free
-`ℤ`-module, hence a direct summand (`Submodule.exists_isCompl_iff_isTorsionFree_quotient`).
-Composing the resulting linear projection with the standard basis coordinates yields finite integer
-dual functionals on monomial coefficients
-(`TauCeti.DualWeylModule.exists_int_dual_coeffs_bideterminant`).
+Because {forward_lean (ns := TauCeti.DualWeylModule)}`dualWeylModule ℤ N l` is saturated in
+{forward_lean}`MvPolynomial (Fin N × Fin n) ℤ`
+({name}`TauCeti.DualWeylModule.isTorsionFree_quotient_dualWeylModule`), restricting to the finite
+union of supports of the standard bideterminants produces a saturated submodule of a finite free
+$`\mathbb{Z}`-module, hence a direct summand
+({name}`Submodule.exists_isCompl_iff_isTorsionFree_quotient`). Composing the resulting linear
+projection with the standard basis coordinates yields finite integer dual functionals on monomial
+coefficients ({forward}`TauCeti.DualWeylModule.exists_int_dual_coeffs_bideterminant`).
 
-Consequently, over any commutative ring `R`, if an additive subgroup `A : AddSubgroup R` contains
-all polynomial coefficients of `∑ T, x T • bideterminant R μ hμ (ssytFilling T)`, then `A`
-contains every scalar `x T`
-(`AddSubgroup.mem_of_forall_coeff_sum_smul_bideterminant_mem`).
+Consequently, over any commutative ring $`R`, if an additive subgroup $`A` of $`R` contains all
+polynomial coefficients of
+$`\sum_T x(T) \cdot \operatorname{bideterminant}(R, \mu, h\mu, \operatorname{ssytFilling}(T))`, then
+$`A` contains every scalar $`x(T)`
+({forward}`AddSubgroup.mem_of_forall_coeff_sum_smul_bideterminant_mem`).
 
 ## Main results
 
-* `TauCeti.DualWeylModule.exists_int_dual_coeffs_bideterminant`: existence of a finite set of
-  monomials and integer dual coefficients recovering the coordinates of any `ℤ`-linear combination
-  of standard bideterminants.
-* `AddSubgroup.mem_of_forall_coeff_sum_smul_bideterminant_mem`: if an additive subgroup `A ≤ R`
-  contains all coefficients of `∑ T, x T • b_T`, it contains all `x T`.
+* {forward}`TauCeti.DualWeylModule.exists_int_dual_coeffs_bideterminant`: existence of a finite set
+  of monomials and integer dual coefficients recovering the coordinates of any $`\mathbb{Z}`-linear
+  combination of standard bideterminants.
+* {forward}`AddSubgroup.mem_of_forall_coeff_sum_smul_bideterminant_mem`: if an additive subgroup
+  $`A \le R` contains all coefficients of $`\sum_T x(T) \cdot b_T`, it contains all $`x(T)`.
 
 ## References
 
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129-165.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129-165.
 
 Statements adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC),
-`grh/src/Lib/GLn/SchurModule/SchurMatrix` (`New.GL.coord_mem_of_coeff_mem`).
+72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC), the file
+grh/src/Lib/GLn/SchurModule/SchurMatrix (the source's lemma on coordinates of
+coefficient-membership).
 -/
 
 public section
@@ -52,9 +58,11 @@ open MvPolynomial Finset
 
 namespace TauCeti.DualWeylModule
 
-/-- The standard bideterminants over `ℤ` admit finite integer dual functionals on monomial
-coefficients: there exist a finite set `S` of monomials and `c : BoundedSSYT N μ → _ → ℤ` with
-`∑ m ∈ S, c T m * coeff m (b_U) = if T = U then 1 else 0`. -/
+/-- The standard bideterminants over $`\mathbb{Z}` admit finite integer dual functionals on monomial
+coefficients: there exist a finite set $`S` of monomials and integers $`c(T, m)`, indexed by
+tableaux $`T` in {lean}`BoundedSSYT N μ` and monomials $`m`, with
+$`\sum_{m \in S} c(T, m) \cdot \operatorname{coeff}(m, b_U) = \begin{cases} 1 & T = U \\ 0 & T \ne U \end{cases}`.
+-/
 theorem exists_int_dual_coeffs_bideterminant (N : ℕ) {n : ℕ} (μ : YoungDiagram)
     (hμ : μ.colLen 0 ≤ n) [DecidableEq (BoundedSSYT N μ)] :
     ∃ (S : Finset (Fin N × Fin n →₀ ℕ)) (c : BoundedSSYT N μ → (Fin N × Fin n →₀ ℕ) → ℤ),
@@ -99,9 +107,10 @@ theorem exists_int_dual_coeffs_bideterminant (N : ℕ) {n : ℕ} (μ : YoungDiag
   exact (Finset.sum_attach S _).symm.trans <| (Finset.sum_congr rfl fun m _ => by
     simp [vU, m.property, mul_comm]).trans hT
 
-/-- **Additive-subgroup integrality for the standard bideterminants.** Over any commutative ring
-`R`, if an additive subgroup `A ≤ R` contains every polynomial coefficient of
-`∑ T, x T • bideterminant R μ hμ (ssytFilling T)`, then `A` contains every scalar `x T`. -/
+/-- *Additive-subgroup integrality for the standard bideterminants.* Over any commutative ring
+{lean}`R`, if an additive subgroup $`A \le R` contains every polynomial coefficient of
+{lean}`∑ T, x T • bideterminant R μ hμ (ssytFilling T)`, then {lean}`A` contains every scalar
+{lean}`x T`. -/
 theorem _root_.AddSubgroup.mem_of_forall_coeff_sum_smul_bideterminant_mem {R : Type*} [CommRing R]
     (A : AddSubgroup R) {N n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n)
     {x : BoundedSSYT N μ → R}

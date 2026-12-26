@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
 import TauCeti.Geometry.Manifold.VectorField.Frame.ChartJet
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth-vector topology is compact convergence of chart derivatives
@@ -22,24 +25,26 @@ into the weak Whitney topology of smooth maps.
 
 For any representation and any finite family:
 
-* `ContRepresentation.LieSmoothSpace.orbitMap_injective`: the bundled orbit map is injective, and
-  `ContRepresentation.LieSmoothSpace.mem_range_orbitMap` describes its range.
-* `ContRepresentation.LieSmoothSpace.tendsto_nhds_of_tendsto_orbitMap`: weak Whitney convergence
-  of the bundled orbit maps implies convergence in the word seminorms.
+* {forward}`ContRepresentation.LieSmoothSpace.orbitMap_injective`: the bundled orbit map is
+  injective, and {forward}`ContRepresentation.LieSmoothSpace.mem_range_orbitMap` describes its
+  range.
+* {forward}`ContRepresentation.LieSmoothSpace.tendsto_nhds_of_tendsto_orbitMap`: weak Whitney
+  convergence of the bundled orbit maps implies convergence in the word seminorms.
 
 For a strongly continuous representation on a normed space and a finite spanning family:
 
-* `LieSmoothSpace.tendsto_nhds_iff_tendstoUniformlyOn_iteratedFDerivWithin_orbit`:
+* {forward (full := ContRepresentation.LieSmoothSpace.tendsto_nhds_iff_tendstoUniformlyOn_iteratedFDerivWithin_orbit)}`LieSmoothSpace.tendsto_nhds_iff_tendstoUniformlyOn_iteratedFDerivWithin_orbit`:
   convergence in the word seminorms is compact convergence of all chart derivatives.
-* `ContRepresentation.LieSmoothSpace.tendsto_nhds_iff_tendsto_orbitMap`:
+* {forward}`ContRepresentation.LieSmoothSpace.tendsto_nhds_iff_tendsto_orbitMap`:
   the same characterization in the weak Whitney topology.
-* `ContRepresentation.LieSmoothSpace.isEmbedding_orbitMap`: the bundled orbit map is an embedding.
+* {forward}`ContRepresentation.LieSmoothSpace.isEmbedding_orbitMap`: the bundled orbit map is an
+  embedding.
 
 ## References
 
-See Bernstein–Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
-[Lemma 2.15](https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern-Kroetz-2014.pdf),
-and Bruhat, *Sur les représentations induites des groupes de Lie*,
+See Bernstein–Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, [Lemma
+2.15](https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern-Kroetz-2014.pdf),
+and Bruhat, _Sur les représentations induites des groupes de Lie_,
 [§2.3](https://numdam.org/articles/10.24033/bsmf.1469/).
 -/
 
@@ -139,7 +144,7 @@ public def orbitMap (v : LieSmoothSpace I π X) : C^∞⟮I, G; 𝓘(ℝ, V), V�
   lieSmoothOrbitMap v.toSmooth
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [Fintype ι] in
-/-- The smooth orbit map of `v` is the bundled orbit map of the underlying smooth vector. -/
+/-- The smooth orbit map of {lean}`v` is the bundled orbit map of the underlying smooth vector. -/
 public theorem orbitMap_def (v : LieSmoothSpace I π X) :
     orbitMap I π X v = lieSmoothOrbitMap v.toSmooth := by
   rw [orbitMap]
@@ -199,7 +204,7 @@ public theorem orbitMap_injective : Function.Injective (orbitMap I π X) := fun 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [Fintype ι] in
 /-- A smooth map is a smooth orbit map exactly when it is the orbit of its value at the
-identity, `f g = π g (f 1)` for every `g`. -/
+identity, $`f g = \pi g (f 1)` for every $`g`. -/
 public theorem mem_range_orbitMap {f : C^∞⟮I, G; 𝓘(ℝ, V), V⟯} :
     f ∈ range (orbitMap I π X) ↔ ∀ g, f g = π g (f 1) := by
   rw [← mem_range_lieSmoothOrbitMap]

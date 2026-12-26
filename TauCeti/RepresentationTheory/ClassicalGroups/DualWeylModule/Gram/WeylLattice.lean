@@ -7,57 +7,77 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.JetInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl lattice as the normalized-Fischer dual of the dual Weyl lattice
 
-For a Young diagram `μ` with `μ.colLen 0 ≤ N` and `μ.colLen 0 ≤ n`, let `K` be a field of
-characteristic zero. Rescaling the jet (Fock) pairing by `(hookNumber K μ hN hμ)⁻¹` defines a
-`K`-bilinear form `normalizedJetPairing K μ hN hμ` on `MvPolynomial (Fin N × Fin n) K` under which
-the highest-weight bideterminant pairs to `1`.
+For a Young diagram $`\mu` with
+{forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).colLen 0 ≤ N` and
+{forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).colLen 0 ≤ n`, let $`K` be a field
+of characteristic zero. Rescaling the jet (Fock) pairing by
+$`\operatorname{hookNumber}(K, \mu, h_N, h_\mu)^{-1}` defines a $`K`-bilinear form
+$`\operatorname{normalizedJetPairing}(K, \mu, h_N, h_\mu)` on {name}`MvPolynomial` in the variables
+$`\operatorname{Fin}(N) \times \operatorname{Fin}(n)` over $`K` under which the highest-weight
+bideterminant pairs to $`1`.
 
-Under `normalizedJetPairing K μ hN hμ`, the Gram polynomial map `gramPoly K N μ hμ` sends the
-standard basis of `BoundedSSYT N μ → K` to the dual basis of the standard bideterminants
-`bideterminant K μ hμ (ssytFilling U)`, and carries the Weyl Gram pairing
-`ξ ⬝ᵥ (gramMatrix K N μ *ᵥ η)` to `normalizedJetPairing`. Consequently, over `ℤ`,
-`gramPoly ℤ N μ hμ` gives a `ℤ`-linear isomorphism (`gramPolyDualLatticeEquiv`) from
-`BoundedSSYT N μ → ℤ` onto `normalizedJetDualLattice K N μ hN hμ` — defined via
-`LinearMap.BilinForm.dualSubmodule` as the `ℤ`-submodule of
-`dualWeylModule K N (fun s : Fin n ↦ μ.rowLen s)` pairing integrally with
-`dualWeylModule ℤ N (fun s : Fin n ↦ μ.rowLen s)` under `normalizedJetPairing` (realizing the
-Weyl lattice `Δ_ℤ(μ)` inside `∇_K(μ)` in characteristic zero) — intertwining `schurMatrix μ g`
-with `mvPolynomialMulLeft (g.map (Int.castRingHom K))ᵀ` and carrying the integral Gram pairing to
-`normalizedJetPairing`.
+Under $`\operatorname{normalizedJetPairing}(K, \mu, h_N, h_\mu)`, the Gram polynomial map
+$`\operatorname{gramPoly}(K, N, \mu, h_\mu)` sends the standard basis of
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT N μ → K` to the dual basis of the standard
+bideterminants $`\operatorname{bideterminant}(K, \mu, h_\mu, \operatorname{ssytFilling}(U))`, and
+carries the Weyl Gram pairing $`\xi \cdot_v (\operatorname{gramMatrix}(K, N, \mu) *_v \eta)` to
+{forward (full := TauCeti.DualWeylModule.normalizedJetPairing)}`normalizedJetPairing`. Consequently,
+over $`\mathbb{Z}`, $`\operatorname{gramPoly}(\mathbb{Z}, N, \mu, h_\mu)` gives a
+$`\mathbb{Z}`-linear isomorphism
+({forward (full := TauCeti.DualWeylModule.gramPolyDualLatticeEquiv)}`gramPolyDualLatticeEquiv`) from
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT N μ → ℤ` onto
+$`\operatorname{normalizedJetDualLattice}(K, N, \mu, h_N, h_\mu)` — defined via
+{name}`LinearMap.BilinForm.dualSubmodule` as the $`\mathbb{Z}`-submodule of
+$`\operatorname{dualWeylModule}(K, N, s \mapsto \operatorname{rowLen}(\mu, s))` pairing integrally
+with
+{forward_lean (ns := TauCeti.DualWeylModule)}`dualWeylModule ℤ N (fun s : Fin n ↦ (μ : YoungDiagram).rowLen s)`
+under {forward (full := TauCeti.DualWeylModule.normalizedJetPairing)}`normalizedJetPairing`
+(realizing the Weyl lattice $`\Delta_{\mathbb{Z}}(\mu)` inside $`\nabla_K(\mu)` in characteristic
+zero) — intertwining $`\operatorname{schurMatrix}(\mu, g)` with
+$`\operatorname{mvPolynomialMulLeft}` of the transpose of $`g` mapped along {name}`Int.castRingHom`
+to $`K` and carrying the integral Gram pairing to
+{forward (full := TauCeti.DualWeylModule.normalizedJetPairing)}`normalizedJetPairing`.
 
 ## Main definitions and results
 
-* `TauCeti.DualWeylModule.normalizedJetPairing`,
-  `TauCeti.DualWeylModule.normalizedJetPairing_apply`: the `K`-bilinear jet pairing rescaled by
-  `(hookNumber K μ hN hμ)⁻¹`.
-* `TauCeti.DualWeylModule.normalizedJetPairing_bideterminant_highestWeight`,
-  `TauCeti.DualWeylModule.normalizedJetPairing_gramPoly_bideterminant`,
-  `TauCeti.DualWeylModule.normalizedJetPairing_gramPoly_gramPoly`,
-  `TauCeti.DualWeylModule.normalizedJetPairing_gramPoly_single`: highest-weight pairing `1`,
-  duality with the standard bideterminant basis, and isometry carrying the Weyl Gram pairing and
-  Gram matrix to `normalizedJetPairing`.
-* `TauCeti.DualWeylModule.normalizedJetDualLattice`,
-  `TauCeti.DualWeylModule.mem_normalizedJetDualLattice_iff`,
-  `TauCeti.DualWeylModule.mem_normalizedJetDualLattice_iff_bideterminant`,
-  `TauCeti.DualWeylModule.mem_normalizedJetDualLattice_iff_exists_gramPoly`: the
-  `normalizedJetPairing`-dual of `dualWeylModule ℤ` inside `dualWeylModule K`, its
-  characterization on standard bideterminants, and its identification with the image of
-  `gramPoly ℤ N μ hμ` in characteristic zero.
-* `TauCeti.DualWeylModule.gramPolyDualLatticeEquiv`,
-  `TauCeti.DualWeylModule.coe_gramPolyDualLatticeEquiv_apply`,
-  `TauCeti.DualWeylModule.gramPolyDualLatticeEquiv_symm_apply`,
-  `TauCeti.DualWeylModule.coe_gramPolyDualLatticeEquiv_schurMatrix_mulVec`,
-  `TauCeti.DualWeylModule.normalizedJetPairing_gramPolyDualLatticeEquiv`: the `ℤ`-linear
-  isomorphism `(BoundedSSYT N μ → ℤ) ≃ₗ[ℤ] normalizedJetDualLattice K N μ hN hμ`, its inverse
-  formula, its Schur equivariance, and its isometry for the Weyl Gram form.
+* {forward}`TauCeti.DualWeylModule.normalizedJetPairing`,
+  {forward}`TauCeti.DualWeylModule.normalizedJetPairing_apply`: the $`K`-bilinear jet pairing
+  rescaled by $`\operatorname{hookNumber}(K, \mu, h_N, h_\mu)^{-1}`.
+* {forward}`TauCeti.DualWeylModule.normalizedJetPairing_bideterminant_highestWeight`,
+  {forward}`TauCeti.DualWeylModule.normalizedJetPairing_gramPoly_bideterminant`,
+  {forward}`TauCeti.DualWeylModule.normalizedJetPairing_gramPoly_gramPoly`,
+  {forward}`TauCeti.DualWeylModule.normalizedJetPairing_gramPoly_single`: highest-weight pairing
+  $`1`, duality with the standard bideterminant basis, and isometry carrying the Weyl Gram pairing
+  and Gram matrix to
+  {forward (full := TauCeti.DualWeylModule.normalizedJetPairing)}`normalizedJetPairing`.
+* {forward}`TauCeti.DualWeylModule.normalizedJetDualLattice`,
+  {forward}`TauCeti.DualWeylModule.mem_normalizedJetDualLattice_iff`,
+  {forward}`TauCeti.DualWeylModule.mem_normalizedJetDualLattice_iff_bideterminant`,
+  {forward}`TauCeti.DualWeylModule.mem_normalizedJetDualLattice_iff_exists_gramPoly`: the
+  {forward (full := TauCeti.DualWeylModule.normalizedJetPairing)}`normalizedJetPairing`-dual of
+  {forward_lean (ns := TauCeti.DualWeylModule)}`dualWeylModule ℤ` inside
+  $`\operatorname{dualWeylModule}(K)`, its characterization on standard bideterminants, and its
+  identification with the image of $`\operatorname{gramPoly}(\mathbb{Z}, N, \mu, h_\mu)` in
+  characteristic zero.
+* {forward}`TauCeti.DualWeylModule.gramPolyDualLatticeEquiv`,
+  {forward}`TauCeti.DualWeylModule.coe_gramPolyDualLatticeEquiv_apply`,
+  {forward}`TauCeti.DualWeylModule.gramPolyDualLatticeEquiv_symm_apply`,
+  {forward}`TauCeti.DualWeylModule.coe_gramPolyDualLatticeEquiv_schurMatrix_mulVec`,
+  {forward}`TauCeti.DualWeylModule.normalizedJetPairing_gramPolyDualLatticeEquiv`: the
+  $`\mathbb{Z}`-linear isomorphism from $`\operatorname{BoundedSSYT}(N, \mu) \to \mathbb{Z}` onto
+  $`\operatorname{normalizedJetDualLattice}(K, N, \mu, h_N, h_\mu)`, its inverse formula, its Schur
+  equivariance, and its isometry for the Weyl Gram form.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003), II.8: duality of Weyl and dual Weyl lattices.
 -/
 
@@ -71,16 +91,16 @@ section NormalizedJetPairing
 
 variable (K : Type*) [Field K] {N n : ℕ} (μ : YoungDiagram)
 
-/-- The normalized Fischer (jet) pairing on `MvPolynomial (Fin N × Fin n) K`, rescaling
-`jetPairing` by `(hookNumber K μ hN hμ)⁻¹`. In characteristic zero, `hookNumber K μ hN hμ ≠ 0`
-so the highest-weight bideterminant pairs to `1`; when `hookNumber K μ hN hμ = 0`, the form is
-identically zero. -/
+/-- The normalized Fischer (jet) pairing on {lean}`MvPolynomial (Fin N × Fin n) K`, rescaling
+{name}`jetPairing` by {lean}`(hookNumber K μ hN hμ)⁻¹`. In characteristic zero,
+{lean}`hookNumber K μ hN hμ ≠ 0` so the highest-weight bideterminant pairs to $`1`; when
+{lean}`hookNumber K μ hN hμ = 0`, the form is identically zero. -/
 noncomputable def normalizedJetPairing (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     LinearMap.BilinForm K (MvPolynomial (Fin N × Fin n) K) :=
   (hookNumber K μ hN hμ)⁻¹ •
     jetPairing.compl₂ (MvPolynomial.coeToMvPowerSeries.algHom K).toLinearMap
 
-/-- Evaluation formula for `normalizedJetPairing`. -/
+/-- Evaluation formula for {name}`normalizedJetPairing`. -/
 theorem normalizedJetPairing_apply (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (p q : MvPolynomial (Fin N × Fin n) K) :
     normalizedJetPairing K μ hN hμ p q =
@@ -89,8 +109,8 @@ theorem normalizedJetPairing_apply (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 �
 
 variable [CharZero K]
 
-/-- In characteristic zero, the highest-weight bideterminant pairs to `1` under
-`normalizedJetPairing`. -/
+/-- In characteristic zero, the highest-weight bideterminant pairs to $`1` under
+{name}`normalizedJetPairing`. -/
 @[simp]
 theorem normalizedJetPairing_bideterminant_highestWeight (hN : μ.colLen 0 ≤ N)
     (hμ : μ.colLen 0 ≤ n) :
@@ -100,8 +120,8 @@ theorem normalizedJetPairing_bideterminant_highestWeight (hN : μ.colLen 0 ≤ N
   rw [normalizedJetPairing_apply, ← hookNumber_def hN hμ,
     inv_mul_cancel₀ (hookNumber_ne_zero hN hμ)]
 
-/-- Under `normalizedJetPairing`, `gramPoly K N μ hμ ξ` pairs with the standard bideterminant
-`b_U` to recover the coordinate `ξ U`. -/
+/-- Under {name}`normalizedJetPairing`, {lean}`gramPoly K N μ hμ ξ` pairs with the standard
+bideterminant $`b_U` to recover the coordinate {lean}`ξ U`. -/
 @[simp]
 theorem normalizedJetPairing_gramPoly_bideterminant (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (ξ : BoundedSSYT N μ → K) (U : BoundedSSYT N μ) :
@@ -110,8 +130,8 @@ theorem normalizedJetPairing_gramPoly_bideterminant (hN : μ.colLen 0 ≤ N) (h�
   rw [normalizedJetPairing_apply, jetPairing_gramPoly_bideterminant hN hμ,
     inv_mul_cancel_left₀ (hookNumber_ne_zero hN hμ)]
 
-/-- Under `normalizedJetPairing`, `gramPoly K N μ hμ` carries the Weyl Gram pairing
-`ξ ⬝ᵥ (gramMatrix K N μ *ᵥ η)` to `normalizedJetPairing`. -/
+/-- Under {name}`normalizedJetPairing`, {lean}`gramPoly K N μ hμ` carries the Weyl Gram pairing
+{lean}`ξ ⬝ᵥ (gramMatrix K N μ *ᵥ η)` to {name}`normalizedJetPairing`. -/
 theorem normalizedJetPairing_gramPoly_gramPoly (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (ξ η : BoundedSSYT N μ → K) :
     normalizedJetPairing K μ hN hμ (gramPoly K N μ hμ ξ) (gramPoly K N μ hμ η) =
@@ -119,8 +139,8 @@ theorem normalizedJetPairing_gramPoly_gramPoly (hN : μ.colLen 0 ≤ N) (hμ : �
   rw [normalizedJetPairing_apply, jetPairing_gramPoly_gramPoly hN hμ,
     inv_mul_cancel_left₀ (hookNumber_ne_zero hN hμ)]
 
-/-- In the `gramPoly`-image of the standard basis, the Gram matrix of `normalizedJetPairing` is
-`gramMatrix K N μ`. -/
+/-- In the {name}`gramPoly`-image of the standard basis, the Gram matrix of
+{name}`normalizedJetPairing` is {lean}`gramMatrix K N μ`. -/
 theorem normalizedJetPairing_gramPoly_single [DecidableEq (BoundedSSYT N μ)]
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) (T U : BoundedSSYT N μ) :
     normalizedJetPairing K μ hN hμ
@@ -135,11 +155,12 @@ section DualLattice
 
 variable (K : Type*) [Field K] (N : ℕ) {n : ℕ} (μ : YoungDiagram)
 
-/-- The `ℤ`-submodule of `dualWeylModule K N (fun s : Fin n ↦ μ.rowLen s)` pairing integrally
-with the integral dual Weyl lattice `dualWeylModule ℤ N (fun s : Fin n ↦ μ.rowLen s)` under
-`normalizedJetPairing K μ hN hμ`. In characteristic zero, this realizes the Weyl lattice `Δ_ℤ(μ)`
-inside `∇_K(μ)`; when `hookNumber K μ hN hμ = 0`, the pairing vanishes and it degenerates to all
-of `dualWeylModule K`. -/
+/-- The $`\mathbb{Z}`-submodule of {lean}`dualWeylModule K N (fun s : Fin n ↦ μ.rowLen s)` pairing
+integrally with the integral dual Weyl lattice
+{lean}`dualWeylModule ℤ N (fun s : Fin n ↦ μ.rowLen s)` under
+{lean}`normalizedJetPairing K μ hN hμ`. In characteristic zero, this realizes the Weyl lattice
+$`\Delta_{\mathbb{Z}}(\mu)` inside $`\nabla_K(\mu)`; when {lean}`hookNumber K μ hN hμ = 0`, the
+pairing vanishes and it degenerates to all of {lean}`dualWeylModule K`. -/
 noncomputable def normalizedJetDualLattice (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     Submodule ℤ (MvPolynomial (Fin N × Fin n) K) :=
   (dualWeylModule K N (fun s : Fin n ↦ μ.rowLen s)).restrictScalars ℤ ⊓
@@ -149,7 +170,7 @@ noncomputable def normalizedJetDualLattice (hN : μ.colLen 0 ≤ N) (hμ : μ.co
 
 variable {K N μ}
 
-/-- Membership in `normalizedJetDualLattice K N μ hN hμ`. -/
+/-- Membership in {lean}`normalizedJetDualLattice K N μ hN hμ`. -/
 theorem mem_normalizedJetDualLattice_iff (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     {p : MvPolynomial (Fin N × Fin n) K} :
     p ∈ normalizedJetDualLattice K N μ hN hμ ↔
@@ -159,7 +180,7 @@ theorem mem_normalizedJetDualLattice_iff (hN : μ.colLen 0 ≤ N) (hμ : μ.colL
   simp [normalizedJetDualLattice, LinearMap.BilinForm.mem_dualSubmodule, Submodule.mem_one,
     eq_comm]
 
-/-- Membership in `normalizedJetDualLattice K N μ hN hμ` need only be tested on the standard
+/-- Membership in {lean}`normalizedJetDualLattice K N μ hN hμ` need only be tested on the standard
 bideterminants. -/
 theorem mem_normalizedJetDualLattice_iff_bideterminant (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     {p : MvPolynomial (Fin N × Fin n) K} :
@@ -180,9 +201,10 @@ theorem mem_normalizedJetDualLattice_iff_bideterminant (hN : μ.colLen 0 ≤ N) 
 
 variable [CharZero K]
 
-/-- **Lattice duality.** Over a field `K` of characteristic zero,
-`normalizedJetDualLattice K N μ hN hμ` (the `normalizedJetPairing`-dual of `dualWeylModule ℤ`)
-coincides with the image of `BoundedSSYT N μ → ℤ` under `gramPoly ℤ N μ hμ`. -/
+/-- *Lattice duality.* Over a field {lean}`K` of characteristic zero,
+{lean}`normalizedJetDualLattice K N μ hN hμ` (the {name}`normalizedJetPairing`-dual of
+{lean}`dualWeylModule ℤ`) coincides with the image of {lean}`BoundedSSYT N μ → ℤ` under
+{lean}`gramPoly ℤ N μ hμ`. -/
 theorem mem_normalizedJetDualLattice_iff_exists_gramPoly (hN : μ.colLen 0 ≤ N)
     (hμ : μ.colLen 0 ≤ n) {p : MvPolynomial (Fin N × Fin n) K} :
     p ∈ normalizedJetDualLattice K N μ hN hμ ↔
@@ -203,8 +225,9 @@ theorem mem_normalizedJetDualLattice_iff_exists_gramPoly (hN : μ.colLen 0 ≤ N
 
 variable (K N μ)
 
-/-- The canonical `ℤ`-linear isomorphism
-`(BoundedSSYT N μ → ℤ) ≃ₗ[ℤ] normalizedJetDualLattice K N μ hN hμ` induced by `gramPoly ℤ N μ hμ`.
+/-- The canonical $`\mathbb{Z}`-linear isomorphism
+{lean}`(BoundedSSYT N μ → ℤ) ≃ₗ[ℤ] normalizedJetDualLattice K N μ hN hμ` induced by
+{lean}`gramPoly ℤ N μ hμ`.
 -/
 noncomputable def gramPolyDualLatticeEquiv (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     (BoundedSSYT N μ → ℤ) ≃ₗ[ℤ] normalizedJetDualLattice K N μ hN hμ :=
@@ -222,7 +245,7 @@ noncomputable def gramPolyDualLatticeEquiv (hN : μ.colLen 0 ≤ N) (hμ : μ.co
 
 variable {K N μ}
 
-/-- Underlying polynomial of `gramPolyDualLatticeEquiv`. -/
+/-- Underlying polynomial of {name}`gramPolyDualLatticeEquiv`. -/
 @[simp]
 theorem coe_gramPolyDualLatticeEquiv_apply (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (ξ : BoundedSSYT N μ → ℤ) :
@@ -230,8 +253,8 @@ theorem coe_gramPolyDualLatticeEquiv_apply (hN : μ.colLen 0 ≤ N) (hμ : μ.co
       (gramPoly ℤ N μ hμ ξ).map (Int.castRingHom K) := by
   rfl
 
-/-- The inverse of `gramPolyDualLatticeEquiv` reads off coordinates by pairing with the standard
-bideterminants under `normalizedJetPairing`. -/
+/-- The inverse of {name}`gramPolyDualLatticeEquiv` reads off coordinates by pairing with the
+standard bideterminants under {name}`normalizedJetPairing`. -/
 @[simp]
 theorem gramPolyDualLatticeEquiv_symm_apply (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (p : normalizedJetDualLattice K N μ hN hμ) (U : BoundedSSYT N μ) :
@@ -243,8 +266,8 @@ theorem gramPolyDualLatticeEquiv_symm_apply (hN : μ.colLen 0 ≤ N) (hμ : μ.c
   rw [← h, coe_gramPolyDualLatticeEquiv_apply, map_gramPoly,
     normalizedJetPairing_gramPoly_bideterminant, Function.comp_apply, eq_intCast]
 
-/-- `gramPolyDualLatticeEquiv` intertwines the integral Schur action `schurMatrix μ g` with
-`mvPolynomialMulLeft (g.map (Int.castRingHom K))ᵀ`. -/
+/-- {name}`gramPolyDualLatticeEquiv` intertwines the integral Schur action {lean}`schurMatrix μ g`
+with {lean}`mvPolynomialMulLeft (g.map (Int.castRingHom K))ᵀ`. -/
 theorem coe_gramPolyDualLatticeEquiv_schurMatrix_mulVec (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (g : Matrix (Fin N) (Fin N) ℤ) (ξ : BoundedSSYT N μ → ℤ) :
     (gramPolyDualLatticeEquiv K N μ hN hμ (schurMatrix μ g *ᵥ ξ) :
@@ -259,7 +282,8 @@ theorem coe_gramPolyDualLatticeEquiv_schurMatrix_mulVec (hN : μ.colLen 0 ≤ N)
     map_gramPoly, hmv]
   exact gramPoly_schurMatrix_mulVec hμ (g.map (Int.castRingHom K)) (Int.castRingHom K ∘ ξ)
 
-/-- `gramPolyDualLatticeEquiv` carries the integral Weyl Gram pairing to `normalizedJetPairing`. -/
+/-- {name}`gramPolyDualLatticeEquiv` carries the integral Weyl Gram pairing to
+{name}`normalizedJetPairing`. -/
 theorem normalizedJetPairing_gramPolyDualLatticeEquiv (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (ξ η : BoundedSSYT N μ → ℤ) :
     normalizedJetPairing K μ hN hμ

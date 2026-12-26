@@ -12,70 +12,82 @@ public import TauCeti.RepresentationTheory.Symmetric.Specht.Decomposition
 -- construction of `TauCeti.schurWeylDecomposition`; no statement here mentions it.
 import TauCeti.Algebra.DirectSum.FiniteSupport
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur-Weyl decomposition of a tensor power
 
-The symmetric group `S_d` and the general linear group `GL n k` act on the tensor power `(kⁿ)^{⊗d}`
-with commuting actions (`TauCeti.permTensorPowerRep`). Over a field `k` of characteristic zero,
-Schur-Weyl duality decomposes it under the product group as
+The symmetric group $`S_d` and the general linear group $`\operatorname{GL}(n, k)` act on the tensor
+power $`(k^n)^{\otimes d}` with commuting actions ({name}`TauCeti.permTensorPowerRep`). Over a field
+$`k` of characteristic zero, Schur-Weyl duality decomposes it under the product group as
 
-`⨁_{μ ⊢ d} S^μ ⊗ 𝕊^μ(kⁿ) ≅ (kⁿ)^{⊗d}`,
+$`\bigoplus_{\mu \vdash d} S^{\mu} \otimes \mathbb{S}^{\mu}(k^n) \cong (k^n)^{\otimes d}`,
 
-where `S^μ` is the Specht module of `μ`, here in its ideal presentation `k[S_d] c_μ`, and
-`𝕊^μ(kⁿ)` is the Weyl module of the shape of `μ` (`TauCeti.weylModuleOfShape`), the image of a
-Young symmetrizer in `(kⁿ)^{⊗|μ|}`. This is `TauCeti.schurWeylEquiv`, an equivalence of
-representations of `S_d × GL n k`; the summand `a ⊗ w` goes to `a · w`, with `w` read in
-`(kⁿ)^{⊗d}` by relabeling its tensor factors.
+where $`S^{\mu}` is the Specht module of $`\mu`, here in its ideal presentation $`k[S_d] c_{\mu}`,
+and $`\mathbb{S}^{\mu}(k^n)` is the Weyl module of the shape of $`\mu`
+({name}`TauCeti.weylModuleOfShape`), the image of a Young symmetrizer in $`(k^n)^{\otimes|\mu|}`.
+This is {forward}`TauCeti.schurWeylEquiv`, an equivalence of representations of
+$`S_d \times \operatorname{GL} n k`; the summand $`a \otimes w` goes to $`a \cdot w`, with $`w` read
+in $`(k^n)^{\otimes d}` by relabeling its tensor factors.
 
-Two inputs are combined. The decomposition `⨁_μ k[S_d] c_μ ⊗ c_μ M ≅ M` of any finite-dimensional
-representation of `S_d` (`Representation.youngSymmetrizerEquiv`) applies to `M = (kⁿ)^{⊗d}`, and is
-`GL n k`-equivariant because `GL n k` commutes with `k[S_d]` and so acts on each image `c_μ M`.
-That image is the Weyl module of the shape of `μ`, once the labels `Fin |μ|` of the diagram are
-identified with `Fin d` (`TauCeti.map_reindex_weylModuleOfShape`), and relabeling the tensor factors
-is an equivalence of representations of `GL n k` (`TauCeti.weylRepOfShapeEquivRange`).
+Two inputs are combined. The decomposition
+$`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes c_{\mu} M \cong M` of any finite-dimensional representation
+of $`S_d` ({name}`Representation.youngSymmetrizerEquiv`) applies to $`M = (k^n)^{\otimes d}`, and is
+$`\operatorname{GL}(n, k)`-equivariant because $`\operatorname{GL}(n, k)` commutes with $`k[S_d]`
+and so acts on each image $`c_{\mu} M`. That image is the Weyl module of the shape of $`\mu`, once
+the labels $`\operatorname{Fin}(|\mu|)` of the diagram are identified with {forward_lean}`Fin d`
+({forward}`TauCeti.map_reindex_weylModuleOfShape`), and relabeling the tensor factors is an
+equivalence of representations of $`\operatorname{GL}(n, k)`
+({forward}`TauCeti.weylRepOfShapeEquivRange`).
 
 The Weyl modules here are already known to be irreducible when nonzero
-(`TauCeti.isIrreducible_weylRepOfShape_iff`), to vanish exactly for the shapes with more than `n`
-rows, and to have the Schur polynomials as characters, so the decomposition exhibits each
-irreducible polynomial representation `𝕊^μ(kⁿ)` with multiplicity `dim S^μ`.
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Irreducible")}`TauCeti.isIrreducible_weylRepOfShape_iff`),
+to vanish exactly for the shapes with more than $`n` rows, and to have the Schur polynomials as
+characters, so the decomposition exhibits each irreducible polynomial representation
+$`\mathbb{S}^{\mu}(k^n)` with multiplicity $`\dim S^{\mu}`.
 
-Over `ℂ` the decomposition is restated with the named objects: the left factors become the complex
-Specht modules `S^μ_ℂ` (`TauCeti.spechtModuleℂ`), through the identification
-`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` of `ℂ[S_d] c_μ` with `S^μ_ℂ`, the right
-factors are the Schur functors `𝕊^μ(ℂⁿ)` (`TauCeti.schurFunctor`), and the summands of the
-partitions with more than `n` parts, whose Schur functors vanish, are dropped. This is
-`TauCeti.schurWeylDecomposition`,
+Over $`\mathbb{C}` the decomposition is restated with the named objects: the left factors become the
+complex Specht modules $`S^{\mu}_{\mathbb{C}}` ({name}`TauCeti.spechtModuleℂ`), through the
+identification {name}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` of
+$`\mathbb{C}[S_d] c_{\mu}` with $`S^{\mu}_{\mathbb{C}}`, the right factors are the Schur functors
+$`\mathbb{S}^{\mu}(\mathbb{C}^n)` ({name}`TauCeti.schurFunctor`), and the summands of the partitions
+with more than $`n` parts, whose Schur functors vanish, are dropped. This is
+{forward}`TauCeti.schurWeylDecomposition`,
 
-`(ℂⁿ)^{⊗d} ≅ ⨁_{μ ⊢ d, ℓ(μ) ≤ n} S^μ_ℂ ⊗ 𝕊^μ(ℂⁿ)`,
+$`(\mathbb{C}^n)^{\otimes d} \cong \bigoplus_{\mu \vdash d,\ \ell(\mu) \le n} S^{\mu}_{\mathbb{C}} \otimes \mathbb{S}^{\mu}(\mathbb{C}^n)`,
 
-an equivalence of representations of `S_d × GL n ℂ`, indexed by the subtype
-`{μ : d.Partition // μ.parts.card ≤ n}`; the two equivariances are also stated separately, against
-`TauCeti.permTensorAction` and `TauCeti.tensorPowerRep`.
+an equivalence of representations of $`S_d \times \operatorname{GL} n \mathbb{C}`, indexed by the
+subtype {forward_lean}`{μ : Nat.Partition d // μ.parts.card ≤ n}`; the two equivariances are also
+stated separately, against {name}`TauCeti.permTensorAction` and {name}`TauCeti.tensorPowerRep`.
 
 ## Main definitions
 
-* `TauCeti.weylRepOfShapeEquivRange`: the Weyl module of the shape of `μ` is the image of the Young
-  symmetrizer `c_μ` in `(kⁿ)^{⊗d}`, as representations of `GL n k`.
-* `TauCeti.schurWeylEquiv`: **the Schur-Weyl decomposition**
-  `⨁_μ k[S_d] c_μ ⊗ 𝕊^μ(kⁿ) ≅ (kⁿ)^{⊗d}` of representations of `S_d × GL n k`.
-* `TauCeti.schurWeylDecomposition`: **the complex Schur-Weyl decomposition**
-  `(ℂⁿ)^{⊗d} ≅ ⨁_{μ ⊢ d, ℓ(μ) ≤ n} S^μ_ℂ ⊗ 𝕊^μ(ℂⁿ)` of representations of `S_d × GL n ℂ`.
+* {forward}`TauCeti.weylRepOfShapeEquivRange`: the Weyl module of the shape of $`\mu` is the image
+  of the Young symmetrizer $`c_{\mu}` in $`(k^n)^{\otimes d}`, as representations of
+  $`\operatorname{GL}(n, k)`.
+* {forward}`TauCeti.schurWeylEquiv`: *the Schur-Weyl decomposition*
+  $`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes \mathbb{S}^{\mu}(k^n) \cong (k^n)^{\otimes d}` of
+  representations of $`S_d \times \operatorname{GL} n k`.
+* {forward}`TauCeti.schurWeylDecomposition`: *the complex Schur-Weyl decomposition*
+  $`(\mathbb{C}^n)^{\otimes d} \cong \bigoplus_{\mu \vdash d,\ \ell(\mu) \le n} S^{\mu}_{\mathbb{C}} \otimes \mathbb{S}^{\mu}(\mathbb{C}^n)`
+  of representations of $`S_d \times \operatorname{GL} n \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.map_reindex_weylModuleOfShape`: relabeling the tensor factors carries the Weyl module of
-  the shape of `μ` onto `c_μ (kⁿ)^{⊗d}`.
-* `TauCeti.schurWeylDecomposition_comp_permTensorAction` and
-  `TauCeti.schurWeylDecomposition_comp_tensorPowerRep`: the complex decomposition intertwines the
-  permutation of the tensor factors with the Specht actions, and the diagonal action of `GL n ℂ`
-  with the Schur-functor actions.
+* {forward}`TauCeti.map_reindex_weylModuleOfShape`: relabeling the tensor factors carries the Weyl
+  module of the shape of $`\mu` onto $`c_{\mu} (k^n)^{\otimes d}`.
+* {forward}`TauCeti.schurWeylDecomposition_comp_permTensorAction` and
+  {forward}`TauCeti.schurWeylDecomposition_comp_tensorPowerRep`: the complex decomposition
+  intertwines the permutation of the tensor factors with the Specht actions, and the diagonal action
+  of $`\operatorname{GL} n \mathbb{C}` with the Schur-functor actions.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 6, Theorem 6.3
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 6, Theorem 6.3
   and §6.1.
-* C. Procesi, *Lie Groups: An Approach through Invariants and Representations* (2007), Chapter 9.
+* C. Procesi, _Lie Groups: An Approach through Invariants and Representations_ (2007), Chapter 9.
 -/
 
 public section
@@ -91,8 +103,9 @@ section CommRing
 
 variable [CommRing k] [Algebra ℚ k]
 
-/-- **The Weyl module of the shape of `μ` is the image of the Young symmetrizer `c_μ`**, after
-relabeling the tensor factors of `(kⁿ)^{⊗|μ|}` along `YoungDiagram.card_ofPartition`. -/
+/-- *The Weyl module of the shape of {lean}`μ` is the image of the Young symmetrizer $`c_{\mu}`*,
+after relabeling the tensor factors of $`(k^n)^{\otimes|\mu|}` along
+{name}`YoungDiagram.card_ofPartition`. -/
 theorem map_reindex_weylModuleOfShape (μ : d.Partition) :
     (weylModuleOfShape k n (YoungDiagram.ofPartition μ)).toSubmodule.map
         (PiTensorProduct.reindex k (fun _ => Fin n → k)
@@ -102,8 +115,9 @@ theorem map_reindex_weylModuleOfShape (μ : d.Partition) :
   rw [weylModuleOfShape_toSubmodule, permTensorActionAlgHom_def,
     map_reindex_range_permTensorAction_asAlgebraHom, Nat.Partition.youngSymmetrizer_def]
 
-/-- **The Weyl module of the shape of `μ` as the image of `c_μ`**: relabeling the tensor factors
-is an equivalence of representations of `GL n k` from `𝕊^μ(kⁿ)` onto `c_μ (kⁿ)^{⊗d}`. -/
+/-- *The Weyl module of the shape of {lean}`μ` as the image of $`c_{\mu}`*: relabeling the tensor
+factors is an equivalence of representations of $`\operatorname{GL}(n, k)` from
+$`\mathbb{S}^{\mu}(k^n)` onto $`c_{\mu} (k^n)^{\otimes d}`. -/
 noncomputable def weylRepOfShapeEquivRange (μ : d.Partition) :
     (weylRepOfShape k n (YoungDiagram.ofPartition μ)).Equiv
       ((tensorPowerRep k n d).subrepresentation
@@ -118,7 +132,7 @@ noncomputable def weylRepOfShapeEquivRange (μ : d.Partition) :
       simpa using (PiTensorProduct.map_reindex (fun _ => (g : Matrix (Fin n) (Fin n) k).mulVecLin)
         (finCongr (YoungDiagram.card_ofPartition μ)) (x : ⨂[k]^_ (Fin n → k))).symm
 
-/-- The equivalence `TauCeti.weylRepOfShapeEquivRange` relabels the tensor factors. -/
+/-- The equivalence {name}`TauCeti.weylRepOfShapeEquivRange` relabels the tensor factors. -/
 @[simp]
 theorem coe_weylRepOfShapeEquivRange_apply (μ : d.Partition)
     (w : (weylModuleOfShape k n (YoungDiagram.ofPartition μ)).toSubmodule) :
@@ -131,12 +145,14 @@ end CommRing
 
 variable [Field k] [CharZero k]
 
-/-- **The Schur-Weyl decomposition of `(kⁿ)^{⊗d}`.** Over a field of characteristic zero,
-`⨁_{μ ⊢ d} k[S_d] c_μ ⊗ 𝕊^μ(kⁿ) ≅ (kⁿ)^{⊗d}` as representations of `S_d × GL n k`, where
-`k[S_d] c_μ` is the Specht module of `μ` in its ideal presentation, on which `S_d` acts by left
-multiplication, and `𝕊^μ(kⁿ)` is the Weyl module of the shape of `μ`, on which `GL n k` acts. The
-summand `a ⊗ w` of `μ` goes to `a · w`, with `w` read in `(kⁿ)^{⊗d}` by relabeling its tensor
-factors (`TauCeti.schurWeylEquiv_lof_tmul`). -/
+/-- *The Schur-Weyl decomposition of $`(k^n)^{\otimes d}`.* Over a field of characteristic zero,
+$`\bigoplus_{\mu \vdash d} k[S_d] c_{\mu} \otimes \mathbb{S}^{\mu}(k^n) \cong (k^n)^{\otimes d}` as
+representations of $`S_d \times \operatorname{GL} n k`, where $`k[S_d] c_{\mu}` is the Specht module
+of $`\mu` in its ideal presentation, on which $`S_d` acts by left multiplication, and
+$`\mathbb{S}^{\mu}(k^n)` is the Weyl module of the shape of $`\mu`, on which
+$`\operatorname{GL}(n, k)` acts. The summand $`a \otimes w` of $`\mu` goes to $`a \cdot w`, with
+$`w` read in $`(k^n)^{\otimes d}` by relabeling its tensor factors
+({forward}`TauCeti.schurWeylEquiv_lof_tmul`). -/
 noncomputable def schurWeylEquiv :
     (Representation.directSum fun μ : d.Partition => Representation.tprod
       ((Representation.ofModule' (k := k) (G := Equiv.Perm (Fin d))
@@ -165,7 +181,8 @@ noncomputable def schurWeylEquiv :
         Representation.asAlgebraHom_single_one]
       rw [h.apply_apply]
 
-/-- The Schur-Weyl decomposition sends `a ⊗ w` in the summand of `μ` to `a · w`. -/
+/-- The Schur-Weyl decomposition sends $`a \otimes w` in the summand of {lean}`μ` to $`a \cdot w`.
+-/
 @[simp]
 theorem schurWeylEquiv_lof_tmul (μ : d.Partition)
     (a : (Ideal.span {μ.youngSymmetrizer k} : Ideal (MonoidAlgebra k (Equiv.Perm (Fin d)))))
@@ -184,8 +201,8 @@ variable (n d : ℕ)
 
 section Complex
 
-/-- A summand of `TauCeti.schurWeylEquiv` whose shape has more than `n` rows is zero, since its
-Weyl module is. -/
+/-- A summand of {name}`TauCeti.schurWeylEquiv` whose shape has more than {lean}`n` rows is zero,
+since its Weyl module is. -/
 private theorem subsingleton_span_youngSymmetrizer_tensorProduct_weylModuleOfShape
     {μ : d.Partition} (hμ : n < μ.parts.card) :
     Subsingleton ((Ideal.span {μ.youngSymmetrizer ℂ} :
@@ -196,14 +213,15 @@ private theorem subsingleton_span_youngSymmetrizer_tensorProduct_weylModuleOfSha
       (by rwa [YoungDiagram.colLen_zero_ofPartition]), Subrepresentation.toSubmodule_bot]
   infer_instance
 
-/-- The summand `ℂ[S_d] c_μ ⊗ 𝕊^μ(ℂⁿ)` of `TauCeti.schurWeylEquiv` at `μ`. -/
+/-- The summand $`\mathbb{C}[S_d] c_{\mu} \otimes \mathbb{S}^{\mu}(\mathbb{C}^n)` of
+{name}`TauCeti.schurWeylEquiv` at {lean}`μ`. -/
 private abbrev schurWeylSummand (μ : d.Partition) : Type :=
   (Ideal.span {μ.youngSymmetrizer ℂ} : Ideal (MonoidAlgebra ℂ (Equiv.Perm (Fin d)))) ⊗[ℂ]
     (weylModuleOfShape ℂ n (YoungDiagram.ofPartition μ)).toSubmodule
 
-/-- The linear equivalence inverse to `TauCeti.schurWeylDecomposition`: replace each complex
-Specht module by the ideal `ℂ[S_d] c_μ`, add the zero summands of the shapes with more than `n`
-rows, and apply `TauCeti.schurWeylEquiv`. -/
+/-- The linear equivalence inverse to {forward}`TauCeti.schurWeylDecomposition`: replace each
+complex Specht module by the ideal $`\mathbb{C}[S_d] c_{\mu}`, add the zero summands of the shapes
+with more than {lean}`n` rows, and apply {name}`TauCeti.schurWeylEquiv`. -/
 private noncomputable def schurWeylDecompositionLinearEquiv :
     (⨁ μ : {μ : d.Partition // μ.parts.card ≤ n},
       (spechtModuleℂ μ.val).V ⊗[ℂ] (schurFunctor n (YoungDiagram.ofPartition μ.val)).V) ≃ₗ[ℂ]
@@ -216,7 +234,8 @@ private noncomputable def schurWeylDecompositionLinearEquiv :
         (lt_of_not_ge hμ)).symm).trans
     (schurWeylEquiv ℂ n d).toLinearEquiv
 
-/-- The linear equivalence `schurWeylDecompositionLinearEquiv` on a pure tensor of a summand. -/
+/-- The linear equivalence {name}`schurWeylDecompositionLinearEquiv` on a pure tensor of a summand.
+-/
 private theorem schurWeylDecompositionLinearEquiv_lof_tmul
     (μ : {μ : d.Partition // μ.parts.card ≤ n})
     (s : spechtModuleℂ μ.val) (w : schurFunctor n (YoungDiagram.ofPartition μ.val)) :
@@ -225,8 +244,8 @@ private theorem schurWeylDecompositionLinearEquiv_lof_tmul
         (μ.val.spanYoungSymmetrizerEquivSpechtModuleℂ.symm s ⊗ₜ w)) := by
   simp [schurWeylDecompositionLinearEquiv, DirectSum.coe_congrLinearEquiv]
 
-/-- The linear equivalence `schurWeylDecompositionLinearEquiv` intertwines the actions of
-`S_d × GL n ℂ`. -/
+/-- The linear equivalence {name}`schurWeylDecompositionLinearEquiv` intertwines the actions of
+$`S_d \times \operatorname{GL} n \mathbb{C}`. -/
 private theorem schurWeylDecompositionLinearEquiv_comp (σg : Equiv.Perm (Fin d) × GL (Fin n) ℂ) :
     (schurWeylDecompositionLinearEquiv n d).toLinearMap ∘ₗ
         Representation.directSum (fun μ : {μ : d.Partition // μ.parts.card ≤ n} =>
@@ -252,18 +271,21 @@ private theorem schurWeylDecompositionLinearEquiv_comp (σg : Equiv.Perm (Fin d)
     FDRep.of_ρ']
   exact hsw
 
-/-- **The Schur-Weyl decomposition of `(ℂⁿ)^{⊗d}` into complex Specht modules and Schur
-functors.** As representations of `S_d × GL n ℂ`,
+/-- *The Schur-Weyl decomposition of $`(\mathbb{C}^n)^{\otimes d}` into complex Specht modules and
+Schur functors.* As representations of $`S_d \times \operatorname{GL} n \mathbb{C}`,
 
-`(ℂⁿ)^{⊗d} ≅ ⨁_{μ ⊢ d, ℓ(μ) ≤ n} S^μ_ℂ ⊗ 𝕊^μ(ℂⁿ)`,
+$`(\mathbb{C}^n)^{\otimes d} \cong \bigoplus_{\mu \vdash d,\ \ell(\mu) \le n} S^{\mu}_{\mathbb{C}} \otimes \mathbb{S}^{\mu}(\mathbb{C}^n)`,
 
-where `S^μ_ℂ` is the complex Specht module (`TauCeti.spechtModuleℂ`), on which `S_d` acts, and
-`𝕊^μ(ℂⁿ)` is the Schur functor (`TauCeti.schurFunctor`), on which `GL n ℂ` acts. The sum runs over
-the partitions with at most `n` parts: the Schur functors of the other shapes vanish. The inverse
-sends the summand `s ⊗ w` of `μ` to `a · w`, where `a ∈ ℂ[S_d] c_μ` corresponds to `s` under
-`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` and `w` is read in `(ℂⁿ)^{⊗d}` by
-relabeling its tensor factors (`TauCeti.schurWeylDecomposition_symm_lof_tmul`). Restricting to the
-two factors of `S_d × GL n ℂ` gives the two equivariances separately. -/
+where $`S^{\mu}_{\mathbb{C}}` is the complex Specht module ({name}`TauCeti.spechtModuleℂ`), on which
+$`S_d` acts, and $`\mathbb{S}^{\mu}(\mathbb{C}^n)` is the Schur functor
+({name}`TauCeti.schurFunctor`), on which $`\operatorname{GL} n \mathbb{C}` acts. The sum runs over
+the partitions with at most {lean}`n` parts: the Schur functors of the other shapes vanish. The
+inverse sends the summand $`s \otimes w` of $`\mu` to $`a \cdot w`, where
+$`a \in \mathbb{C}[S_d] c_{\mu}` corresponds to $`s` under
+{name}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` and $`w` is read in
+$`(\mathbb{C}^n)^{\otimes d}` by relabeling its tensor factors
+({forward}`TauCeti.schurWeylDecomposition_symm_lof_tmul`). Restricting to the two factors of
+$`S_d \times \operatorname{GL} n \mathbb{C}` gives the two equivariances separately. -/
 noncomputable def schurWeylDecomposition :
     (permTensorPowerRep ℂ n d).Equiv
       (Representation.directSum fun μ : {μ : d.Partition // μ.parts.card ≤ n} =>
@@ -273,9 +295,9 @@ noncomputable def schurWeylDecomposition :
   .mk (schurWeylDecompositionLinearEquiv n d).symm
     (LinearEquiv.isIntertwining_symm_isIntertwining (schurWeylDecompositionLinearEquiv_comp n d))
 
-/-- The inverse of the decomposition sends `s ⊗ w` in the summand of `μ` to `a · w`, where
-`a ∈ ℂ[S_d] c_μ` corresponds to `s` and `w` is read in `(ℂⁿ)^{⊗d}` by relabeling its tensor
-factors. -/
+/-- The inverse of the decomposition sends $`s \otimes w` in the summand of {lean}`μ` to
+$`a \cdot w`, where $`a \in \mathbb{C}[S_d] c_{\mu}` corresponds to {lean}`s` and {lean}`w` is read
+in $`(\mathbb{C}^n)^{\otimes d}` by relabeling its tensor factors. -/
 @[simp]
 theorem schurWeylDecomposition_symm_lof_tmul (μ : {μ : d.Partition // μ.parts.card ≤ n})
     (s : spechtModuleℂ μ.val) (w : schurFunctor n (YoungDiagram.ofPartition μ.val)) :
@@ -287,8 +309,9 @@ theorem schurWeylDecomposition_symm_lof_tmul (μ : {μ : d.Partition // μ.parts
   rw [schurWeylDecomposition, Representation.Equiv.mk_symm, Representation.Equiv.mk_apply,
     LinearEquiv.symm_symm, schurWeylDecompositionLinearEquiv_lof_tmul, schurWeylEquiv_lof_tmul]
 
-/-- **The decomposition intertwines the symmetric groups**: the permutation of the tensor factors
-of `(ℂⁿ)^{⊗d}` corresponds to the summand-wise action of `S_d` on the complex Specht modules. -/
+/-- *The decomposition intertwines the symmetric groups*: the permutation of the tensor factors of
+$`(\mathbb{C}^n)^{\otimes d}` corresponds to the summand-wise action of $`S_d` on the complex Specht
+modules. -/
 theorem schurWeylDecomposition_comp_permTensorAction (σ : Equiv.Perm (Fin d)) :
     (schurWeylDecomposition n d).toLinearMap ∘ₗ permTensorAction ℂ n d σ =
       DirectSum.lmap (fun μ : {μ : d.Partition // μ.parts.card ≤ n} =>
@@ -302,8 +325,9 @@ theorem schurWeylDecomposition_comp_permTensorAction (σ : Equiv.Perm (Fin d)) :
   refine DirectSum.linearMap_ext ℂ fun μ => TensorProduct.ext' fun s w => ?_
   simp
 
-/-- **The decomposition intertwines the general linear groups**: the diagonal action of `GL n ℂ` on
-`(ℂⁿ)^{⊗d}` corresponds to the summand-wise action on the Schur functors. -/
+/-- *The decomposition intertwines the general linear groups*: the diagonal action of
+$`\operatorname{GL} n \mathbb{C}` on $`(\mathbb{C}^n)^{\otimes d}` corresponds to the summand-wise
+action on the Schur functors. -/
 theorem schurWeylDecomposition_comp_tensorPowerRep (g : GL (Fin n) ℂ) :
     (schurWeylDecomposition n d).toLinearMap ∘ₗ tensorPowerRep ℂ n d g =
       DirectSum.lmap (fun μ : {μ : d.Partition // μ.parts.card ≤ n} =>

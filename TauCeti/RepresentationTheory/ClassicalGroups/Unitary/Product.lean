@@ -7,22 +7,24 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.Unitary.Trick
 
+set_option doc.verso true
+
 /-!
 # Unitary restriction for a pair of general linear groups
 
-For a representation of `GL_m(ℂ) × GL_n(ℂ)`, rationality on each factor suffices for
-Weyl's unitarian trick: restricting to `U(m) × U(n)` preserves the subrepresentation lattice
-and detects intertwining. This is the restriction argument in polynomial Howe duality
-(R. Howe, *Perspectives on invariant theory*, §2.1); the single-factor results used here are
-`TauCeti.IsRationalRep.apply_mem_of_forall_unitary` and
-`TauCeti.IsRationalRep.isIntertwiningMap_of_comp_toUnits`.
+For a representation of $`\operatorname{GL}_m(\mathbb{C}) \times \operatorname{GL}_n(\mathbb{C})`,
+rationality on each factor suffices for Weyl's unitarian trick: restricting to $`U(m) \times U(n)`
+preserves the subrepresentation lattice and detects intertwining. This is the restriction argument
+in polynomial Howe duality (R. Howe, _Perspectives on invariant theory_, §2.1); the single-factor
+results used here are {name}`TauCeti.IsRationalRep.apply_mem_of_forall_unitary` and
+{name}`TauCeti.IsRationalRep.isIntertwiningMap_of_comp_toUnits`.
 -/
 
 public section
 
 open Matrix
 
-/-- An element `(g, h)` of a product acts as `(g, 1)` after `(1, h)`. -/
+/-- An element $`(g, h)` of a product acts as $`(g, 1)` after $`(1, h)`. -/
 theorem Representation.prod_apply_eq {k G H V : Type*} [CommSemiring k] [Monoid G] [Monoid H]
     [AddCommMonoid V] [Module k V] (ρ : Representation k (G × H) V) (g : G) (h : H) (v : V) :
     ρ (g, h) v = ρ (g, 1) (ρ (1, h) v) := by
@@ -76,8 +78,8 @@ theorem unitaryProdSubrepresentationOrderIso_symm_apply
     (h₂ : IsRationalRep (ρ.comp (MonoidHom.inr G[m] G[n]))) (S : Subrepresentation ρ) :
     (unitaryProdSubrepresentationOrderIso h₁ h₂).symm S = S.res uIn[m,n] := (rfl)
 
-/-- **A representation rational on both factors is irreducible exactly when its restriction to
-the product of the unitary groups is.** -/
+/-- *A representation rational on both factors is irreducible exactly when its restriction to
+the product of the unitary groups is.* -/
 theorem isIrreducible_comp_prodMap_toUnits_iff {X : Type*} [AddCommGroup X] [Module ℂ X]
     {τ : Representation ℂ (G[m] × G[n]) X}
     (h₁ : IsRationalRep (τ.comp (MonoidHom.inl G[m] G[n])))

@@ -59,8 +59,9 @@ with {forward}`TauCeti.DominantWeight.shift` only for a nonempty weight
 * {forward}`TauCeti.DominantWeight.dual`: the contragredient weight
   $`\lambda^*_i = -\lambda_{n-1-i}`.
 * {forward}`TauCeti.DominantWeight.Dominates`: the $`\operatorname{GL} n` dominance partial-sum
-  order ($`\mu` dominates $`\nu` when `TauCeti.Dominates ν.1 μ.1`, i.e., they have the same total
-  degree and every leading partial sum of $`\nu` is at most that of $`\mu`).
+  order ($`\mu` dominates $`\nu` when {name}`TauCeti.Dominates` holds of the underlying sequences
+  of $`\nu` and $`\mu`, i.e., they have the same total degree and every leading partial sum of
+  $`\nu` is at most that of $`\mu`).
 * {forward}`TauCeti.DominantWeight.detShift`: the last entry $`\lambda_n`, the determinant-twist
   exponent.
 * {forward}`TauCeti.DominantWeight.IsPolynomial`: having nonnegative entries.

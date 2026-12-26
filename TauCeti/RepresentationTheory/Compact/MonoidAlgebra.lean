@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.Compact.Convolution
 public import TauCeti.RepresentationTheory.Compact.Finite
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite group algebras as probability-Haar convolution algebras
 
 The coefficient function of a group-algebra element uses counting convolution, whereas
-`convolutionCLM` uses probability Haar measure. The linear equivalence
-`monoidAlgebraHaarEquiv` reconciles them by sending `f` to the continuous function
-`g ↦ |G| * f.coeff g`. It takes group-algebra multiplication to the existing Haar
-convolution, in the original order of the factors, and the group-algebra unit to `|G|` times
-the indicator of the identity.
+{name}`TauCeti.convolutionCLM` uses probability Haar measure. The linear equivalence
+{forward (full := TauCeti.monoidAlgebraHaarEquiv)}`monoidAlgebraHaarEquiv` reconciles them by
+sending $`f` to the continuous function $`g \mapsto |G| \cdot \operatorname{coeff}(f, g)`. It takes
+group-algebra multiplication to the existing Haar convolution, in the original order of the factors,
+and the group-algebra unit to $`|G|` times the indicator of the identity.
 -/
 
 public section
@@ -33,11 +36,11 @@ variable (𝕜 G : Type*) [Field 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd �
   [TopologicalSpace G] [DiscreteTopology G]
   [NeZero (Nat.card G : 𝕜)]
 
-/-- The monoid algebra as continuous functions with probability-Haar normalization:
-`f` is sent to `g ↦ |G| * f.coeff g`, with inverse dividing each value by `|G|`.
-The field `𝕜` may carry any topology with continuous addition and constant scalar
-multiplication, `G` needs no algebraic structure, and `(Nat.card G : 𝕜) ≠ 0`, which in
-particular forces `G` to be finite. -/
+/-- The monoid algebra as continuous functions with probability-Haar normalization: $`f` is sent to
+$`g \mapsto |G| \cdot \operatorname{coeff}(f, g)`, with inverse dividing each value by $`|G|`. The
+field {lean}`𝕜` may carry any topology with continuous addition and constant scalar multiplication,
+{lean}`G` needs no algebraic structure, and {lean}`(Nat.card G : 𝕜) ≠ 0`, which in particular forces
+{lean}`G` to be finite. -/
 noncomputable def monoidAlgebraHaarEquiv : 𝕜[G] ≃ₗ[𝕜] C(G, 𝕜) :=
   let : Finite G := Nat.finite_of_card_ne_zero fun h ↦
     NeZero.ne (Nat.card G : 𝕜) (by rw [h, Nat.cast_zero])
@@ -69,8 +72,8 @@ theorem monoidAlgebraHaarEquiv_single_apply [DecidableEq G] (a : G) (c : 𝕜) (
       if g = a then (Nat.card G : 𝕜) * c else 0 := by
   simp [Finsupp.single_apply, eq_comm, mul_ite]
 
-/-- The image of `1 : 𝕜[G]` under `monoidAlgebraHaarEquiv` has value `|G|` at `1` and zero
-elsewhere. -/
+/-- The image of $`1 : \mathbb{k}[G]` under {name}`monoidAlgebraHaarEquiv` has value $`|G|` at $`1`
+and zero elsewhere. -/
 @[simp high]
 theorem monoidAlgebraHaarEquiv_one_apply [One G] [DecidableEq G] (g : G) :
     monoidAlgebraHaarEquiv 𝕜 G 1 g = if g = 1 then (Nat.card G : 𝕜) else 0 := by
@@ -87,7 +90,7 @@ section Convolution
 variable [MeasurableSpace G] [BorelSpace G]
 
 /-- Multiplication in the group algebra corresponds to probability-Haar convolution
-under the scaling `f ↦ |G| f`. -/
+under the scaling $`f \mapsto |G| f`. -/
 theorem _root_.MonoidAlgebra.monoidAlgebraHaarEquiv_mul (f h : 𝕜[G]) :
     monoidAlgebraHaarEquiv 𝕜 G (f * h) =
       convolutionCLM (monoidAlgebraHaarEquiv 𝕜 G f)
@@ -105,7 +108,7 @@ theorem _root_.MonoidAlgebra.monoidAlgebraHaarEquiv_mul (f h : 𝕜[G]) :
   field_simp
 
 /-- Probability-Haar convolution corresponds to multiplication in the monoid algebra under the
-inverse scaling `F ↦ |G|⁻¹ F`. -/
+inverse scaling $`F \mapsto |G|^{-1} F`. -/
 @[simp]
 theorem _root_.ContinuousMap.monoidAlgebraHaarEquiv_symm_convolutionCLM_toLp
     (F H : C(G, 𝕜)) :

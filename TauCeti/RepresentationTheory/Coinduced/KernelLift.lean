@@ -9,49 +9,56 @@ public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.Smooth.Basic
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and their lifts between smooth coinduced representations
 
-Let `φ : H →* G`, `φ' : H' →* G'` be homomorphisms into topological groups and `σ`, `σ'`
-representations of `H`, `H'` on `W`, `W'`. A **kernel** (`Representation.CoindKernel`) is a smooth
-representation `ω` of `G × G'` on data `S` with a linear map `toHom : S → Hom(W, W')` such that
-`toHom (ω(φ γ, φ' δ) Φ) (σ γ w) = σ' δ (toHom Φ w)`. For `(φ(H), K)` of finite type, the **lift**
+Let $`\varphi : H \to G`, $`\varphi' : H' \to G'` be homomorphisms into topological groups and
+$`\sigma`, $`\sigma'` representations of $`H`, $`H'` on $`W`, $`W'`. A *kernel*
+({name}`Representation.CoindKernel`) is a smooth representation $`\omega` of $`G \times G'` on data
+$`S` with a linear map $`\operatorname{toHom} : S \to \operatorname{Hom}(W, W')` such that
+$`\operatorname{toHom}(\omega(\varphi(\gamma), \varphi'(\delta))\Phi)(\sigma(\gamma) w) = \sigma'(\delta)(\operatorname{toHom}(\Phi)(w))`.
+For $`(\varphi(H), K)` of finite type, the *lift*
 
-  `(lift Φ f)(h) = I_{φ(H), K}(g ↦ toHom (ω(g, h) Φ) (f g))`
+$$`(\operatorname{lift}(\Phi)(f))(h) = I_{\varphi(H), K}(g \mapsto \operatorname{toHom}(\omega(g, h)\Phi)(f(g)))`
 
-(`TauCeti.classIntegral`) maps smooth vectors of `coind φ σ` to smooth vectors of `coind φ' σ'`,
-bilinearly and equivariantly: `lift (ω(a, b) Φ) (a · f) = b · lift Φ f`.
+({name}`TauCeti.classIntegral`) maps smooth vectors of $`\operatorname{coind}(\varphi, \sigma)` to
+smooth vectors of $`\operatorname{coind}(\varphi', \sigma')`, bilinearly and equivariantly:
+$`\operatorname{lift}(\omega(a, b)\Phi)(a \cdot f) = b \cdot \operatorname{lift}(\Phi)(f)`.
 
-For framed hermitian spaces `V`, `V'`, with `φ`, `φ'` the finite rational embeddings and `σ`, `σ'`
-the coefficient representations, the smooth coinduced vectors are the algebraic modular forms
-(`TauCeti.FramedHermitianSpace.algebraicModularForms_def`), and this is the lift of algebraic
-modular forms by a kernel.
+For framed hermitian spaces $`V`, $`V'`, with $`\varphi`, $`\varphi'` the finite rational
+embeddings and $`\sigma`, $`\sigma'` the coefficient representations, the smooth coinduced vectors
+are the algebraic modular forms
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm")}`TauCeti.FramedHermitianSpace.algebraicModularForms_def`),
+and this is the lift of algebraic modular forms by a kernel.
 
 ## Main definitions
 
-* `Representation.CoindKernel φ φ' σ σ' S`: kernels with data in `S`.
-* `Representation.CoindKernel.lift`: the lift, a bilinear map between smooth vectors.
+* {name}`Representation.CoindKernel`: kernels with data in $`S`.
+* {name}`Representation.CoindKernel.lift`: the lift, a bilinear map between smooth vectors.
 
 ## Main results
 
-* `Representation.CoindKernel.integrand_mul_left`,
-  `Representation.CoindKernel.isOpen_rightTranslationStabilizer_integrand`: the integrand is left
-  invariant under `φ(H)` and has an open stabiliser.
-* `Representation.CoindKernel.lift_apply_eq_inv_relIndex_smul`: the lift as a class sum.
-* `Representation.CoindKernel.sum_lift_apply_eq_finsum`: a combination of lifts at a free level,
-  for a combination whose summed integrand is right invariant under the level.
-* `Representation.CoindKernel.lift_equivariant`: equivariance.
+* {name}`Representation.CoindKernel.integrand_mul_left`,
+  {name}`Representation.CoindKernel.isOpen_rightTranslationStabilizer_integrand`: the integrand is
+  left invariant under $`\varphi(H)` and has an open stabiliser.
+* {name}`Representation.CoindKernel.lift_apply_eq_inv_relIndex_smul`: the lift as a class sum.
+* {name}`Representation.CoindKernel.sum_lift_apply_eq_finsum`: a combination of lifts at a free
+  level, for a combination whose summed integrand is right invariant under the level.
+* {name}`Representation.CoindKernel.lift_equivariant`: equivariance.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93, §§2, 4.
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93, §§2, 4.
 
 ## Attribution
 
-The kernel and its lift follow `New.Kernel`, `New.Kernel.integrand_mem_smoothInvariants`,
-`New.Kernel.lift` and `New.Kernel.lift_equivariant` in
-[grh-lean's theta kernel file at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean)
+The kernel and its lift follow New.Kernel, New.Kernel.integrand\_mem\_smoothInvariants,
+New.Kernel.lift and New.Kernel.lift\_equivariant in [grh-lean's theta kernel file at
+72fead1](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC), there for algebraic modular forms on standard definite
 unitary groups; here for smooth vectors of any coinduced representations.
 -/
@@ -72,15 +79,19 @@ variable [AddCommMonoid W'] [Module R W'] (φ : H →* G) (φ' : H' →* G')
   (σ : Representation R H W) (σ' : Representation R H' W') (S : Type*) [AddCommMonoid S]
   [Module R S]
 
-/-- A **kernel** from `coind φ σ` to `coind φ' σ'` with data in `S`: a smooth representation `ω`
-of `G × G'` on `S` and a linear map `toHom` from `S` to `Hom(W, W')`, equivariant for `H × H'`. -/
+/-- A *kernel* from {lean}`coind φ σ` to {lean}`coind φ' σ'` with data in {lean}`S`: a smooth
+representation {forward (full := Representation.CoindKernel.ω)}`ω` of $`G \times G'` on {lean}`S`
+and a linear map {forward (full := Representation.CoindKernel.toHom)}`toHom` from {lean}`S` to
+$`\operatorname{Hom}(W, W')`, equivariant for $`H \times H'`. -/
 @[ext]
 structure CoindKernel where
-  /-- The action of `G × G'` on the data. -/
+  /-- The action of $`G \times G'` on the data. -/
   ω : Representation R (G × G') S
-  /-- The linear map from data to linear maps `W → W'`. -/
+  /-- The linear map from data to linear maps $`W \to W'`. -/
   toHom : S →ₗ[R] W →ₗ[R] W'
-  /-- Equivariance: `toHom (ω(φ γ, φ' δ) Φ) (σ γ w) = σ' δ (toHom Φ w)`. -/
+  /-- Equivariance:
+  $`\operatorname{toHom}(\omega(\varphi(\gamma), \varphi'(\delta))(\Phi))(\sigma(\gamma)(w)) = \sigma'(\delta)(\operatorname{toHom}(\Phi)(w))`.
+-/
   toHom_equivariant (γ : H) (δ : H') (Φ : S) (w : W) :
     toHom (ω (φ γ, φ' δ) Φ) (σ γ w) = σ' δ (toHom Φ w)
   /-- Every datum has an open stabiliser. -/
@@ -90,7 +101,7 @@ namespace CoindKernel
 
 variable {φ φ' σ σ' S} (k : CoindKernel φ φ' σ σ' S)
 
-/-- Acting by `y` and then by `x` on a datum is acting by `x * y`. -/
+/-- Acting by {lean}`y` and then by {lean}`x` on a datum is acting by $`x \cdot y`. -/
 theorem ω_ω (x y : G × G') (Φ : S) : k.ω x (k.ω y Φ) = k.ω (x * y) Φ := by
   rw [← mul_apply_eq_comp, ← map_mul]
 
@@ -103,15 +114,17 @@ theorem toHom_ω_right (δ : H') (Φ : S) (w : W) :
     k.toHom (k.ω (1, φ' δ) Φ) w = σ' δ (k.toHom Φ w) := by
   simpa using k.toHom_equivariant 1 δ Φ w
 
-/-- **The integrand is left invariant** under `φ(H)`:
-`toHom (ω(γ g, h) Φ) (f(γ g)) = toHom (ω(g, h) Φ) (f g)` for `f` coinduced and `γ ∈ φ(H)`. -/
+/-- *The integrand is left invariant* under $`\varphi(H)`:
+{lean}`k.toHom (k.ω (γ * g, h) Φ) (f.val (γ * g)) = k.toHom (k.ω (g, h) Φ) (f.val g)` for {lean}`f`
+coinduced and $`\gamma \in \varphi(H)`. -/
 theorem integrand_mul_left (Φ : S) (f : coindV φ σ) (h : G') {γ : G} (hγ : γ ∈ φ.range) (g : G) :
     k.toHom (k.ω (γ * g, h) Φ) (f.val (γ * g)) = k.toHom (k.ω (g, h) Φ) (f.val g) := by
   obtain ⟨γ, rfl⟩ := hγ
   rw [f.property γ g, ← k.toHom_ω_left γ (k.ω (g, h) Φ), ω_ω, Prod.mk_mul_mk, one_mul]
 
-/-- **The integrand has an open stabiliser**: for a smooth `f`, the function
-`g ↦ toHom (ω(g, h) Φ) (f g)` is fixed by right translation by an open subgroup of `G`. -/
+/-- *The integrand has an open stabiliser*: for a smooth {lean}`f`, the function
+{lean}`fun g ↦ k.toHom (k.ω (g, h) Φ) (f.val g)` is fixed by right translation by an open subgroup
+of {lean}`G`. -/
 theorem isOpen_rightTranslationStabilizer_integrand [SeparatelyContinuousMul G] (Φ : S)
     {f : coindV φ σ}
     (hf : f ∈ (coind φ σ).smoothVectors) (h : G') :
@@ -163,7 +176,7 @@ private theorem classIntegral_integrand_add (Φ Φ' : S)
 variable [SeparatelyContinuousMul G']
 
 include hK in
-/-- The lift of `f` by `Φ` as a smooth vector of `coind φ' σ'`. -/
+/-- The lift of {lean}`f` by {lean}`Φ` as a smooth vector of {lean}`coind φ' σ'`. -/
 private def liftVec (Φ : S) (f : (coind φ σ).smoothVectors.toSubmodule) :
     (coind φ' σ').smoothVectors.toSubmodule := by
   refine ⟨⟨fun h ↦ classIntegral φ.range K fun g ↦ k.toHom (k.ω (g, h) Φ) (f.val.val g),
@@ -181,8 +194,9 @@ private def liftVec (Φ : S) (f : (coind φ σ).smoothVectors.toSubmodule) :
     simpa [ω_ω] using congrArg (fun Φ' ↦ k.toHom (k.ω (g, h) Φ') (f.val.val g))
       (mem_stabilizer.1 (Subgroup.mem_comap.1 hb))
 
-/-- **The lift by a kernel**, `(lift Φ f)(h) = I_{φ(H), K}(g ↦ toHom (ω(g, h) Φ) (f g))`
-(`lift_apply`), bilinear in the datum `Φ` and the smooth coinduced vector `f`. -/
+/-- *The lift by a kernel*,
+$`(\operatorname{lift}(\Phi)(f))(h) = I_{\varphi(H), K}(g \mapsto \operatorname{toHom}(\omega(g, h)(\Phi))(f(g)))`
+({forward}`lift_apply`), bilinear in the datum $`\Phi` and the smooth coinduced vector $`f`. -/
 def lift :
     S →ₗ[R] (coind φ σ).smoothVectors.toSubmodule →ₗ[R]
       (coind φ' σ').smoothVectors.toSubmodule := by
@@ -199,15 +213,19 @@ def lift :
     simpa [liftVec] using
       (map_classIntegral_integrand k hK (DistribSMul.toAddMonoidHom W' c) Φ f h).symm
 
-/-- `(lift Φ f)(h) = I_{φ(H), K}(g ↦ toHom (ω(g, h) Φ) (f g))`. -/
+/--
+$`(\operatorname{lift}(\Phi)(f))(h) = I_{\varphi(H), K}(g \mapsto \operatorname{toHom}(\omega(g, h)(\Phi))(f(g)))`.
+-/
 @[simp]
 theorem lift_apply (Φ : S) (f : (coind φ σ).smoothVectors.toSubmodule) (h : G') :
     (k.lift hK Φ f).val.val h =
       classIntegral φ.range K fun g ↦ k.toHom (k.ω (g, h) Φ) (f.val.val g) :=
   (rfl)
 
-/-- At a finite-index level `J ⊆ K` fixing the integrand, the lift is `[K : J]⁻¹` times the
-class sum at `J`, as in `Representation.levelFormsKernelLift_apply_eq_inv_relIndex_smul`. -/
+/-- At a finite-index level $`J \subseteq K` fixing the integrand, the lift is $`[K : J]^{-1}` times
+the class sum at {lean}`J`, as in
+{name (scope := "TauCeti.RepresentationTheory.LevelForms.Kernel")}`Representation.levelFormsKernelLift_apply_eq_inv_relIndex_smul`.
+-/
 theorem lift_apply_eq_inv_relIndex_smul (Φ : S) (f : (coind φ σ).smoothVectors.toSubmodule)
     (h : G') {J : Subgroup G} (hJK : J ≤ K) [J.IsFiniteRelIndex K]
     (hJ : J ≤ rightTranslationStabilizer fun g ↦ k.toHom (k.ω (g, h) Φ) (f.val.val g)) :
@@ -216,10 +234,11 @@ theorem lift_apply_eq_inv_relIndex_smul (Φ : S) (f : (coind φ σ).smoothVector
   classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum
     (fun _ hγ g ↦ k.integrand_mul_left Φ f.val h hγ g) hJK hJ
 
-/-- **A combination of lifts at a free level.** Let the level `K` be free and let the summed
-integrand `a ↦ ∑ x, L x (toHom (ω (a, h) (Φ x)) (v x a))` be right invariant under `K`. Then
-`∑ x, L x ((lift (Φ x) (v x)) h)` is the plain sum of that integrand over representatives of the
-classes `φ(H) \ G / K`, even when no single integrand is right invariant. -/
+/-- *A combination of lifts at a free level.* Let the level {lean}`K` be free and let the summed
+integrand $`a \mapsto \sum_x L(x)(\operatorname{toHom}(\omega(a, h)(\Phi(x)))(v(x)(a)))` be right
+invariant under {lean}`K`. Then $`\sum_x L(x)((\operatorname{lift}(\Phi(x))(v(x)))(h))` is the plain
+sum of that integrand over representatives of the classes $`\varphi(H) \backslash G / K`, even when
+no single integrand is right invariant. -/
 theorem sum_lift_apply_eq_finsum {M X : Type*} [AddCommGroup M] [Module ℚ M] [Module R M]
     (s : Finset X) (L : X → W' →ₗ[R] M) (Φ : X → S)
     (v : X → (coind φ σ).smoothVectors.toSubmodule) (h : G')
@@ -241,8 +260,9 @@ theorem sum_lift_apply_eq_finsum {M X : Type*} [AddCommGroup M] [Module ℚ M] [
   exact map_classIntegral hK (L x).toAddMonoidHom
     (fun _ hγ a ↦ k.integrand_mul_left (Φ x) (v x).val h hγ a) (h_open x)
 
-/-- **The lift is equivariant**: `lift (ω(a, b) Φ) (a · f) = b · lift Φ f`, by invariance of the
-class integral under right translation by `a`. -/
+/-- *The lift is equivariant*:
+$`\operatorname{lift}(\omega(a, b)(\Phi))(a \cdot f) = b \cdot \operatorname{lift}(\Phi)(f)`, by
+invariance of the class integral under right translation by {lean}`a`. -/
 theorem lift_equivariant (a : G) (b : G') (Φ : S) (f : (coind φ σ).smoothVectors.toSubmodule) :
     k.lift hK (k.ω (a, b) Φ) ((coind φ σ).smoothVectors.toRepresentation a f) =
       (coind φ' σ').smoothVectors.toRepresentation b (k.lift hK Φ f) := by

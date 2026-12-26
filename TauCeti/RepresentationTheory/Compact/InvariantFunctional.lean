@@ -12,6 +12,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.RepresentationTheory.Compact.Averaging
 import TauCeti.RepresentationTheory.Continuous.Subrepresentation
 
+set_option doc.verso true
+
 /-!
 # Invariant functionals on a single continuous orbit
 
@@ -22,10 +24,10 @@ on the orbit. Thus invariant functionals vanish on continuous orbits in invarian
 without nonzero fixed vectors. Completeness is only needed on the subspace being averaged.
 
 This gives the compact-stabilizer vanishing argument used for Fourier coefficients of theta
-integrals in `New.Exchange.apply_eq_zero_of_forall_fixed_eq_zero` of
+integrals in the source's vanishing lemma of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Determinant/Exchange/NegativeIndices.lean).
-Normalized Haar measure and integrability of continuous orbits come from
-`TauCeti.haarProb` and `TauCeti.integrable_continuousMap`.
+Normalized Haar measure and integrability of continuous orbits come from {name}`TauCeti.haarProb`
+and {name}`TauCeti.integrable_continuousMap`.
 -/
 
 public section
@@ -54,9 +56,9 @@ theorem exists_mem_invariants_forall_apply_eq_of_continuous_orbit [CompleteSpace
     rw [← ℓ.integral_comp_comm hi]
     simp [hℓ]
 
-/-- A bounded functional constant on the orbit of `v` vanishes at `v` if that orbit is continuous
-and lies in a complete invariant subspace with no nonzero fixed vectors. The ambient space need
-not be complete; in particular a finite-dimensional invariant subspace suffices. -/
+/-- A bounded functional constant on the orbit of {lean}`v` vanishes at {lean}`v` if that orbit is
+continuous and lies in a complete invariant subspace with no nonzero fixed vectors. The ambient
+space need not be complete; in particular a finite-dimensional invariant subspace suffices. -/
 theorem apply_eq_zero_of_forall_fixed_eq_zero (π : ContRepresentation 𝕜 G V)
     {W : Submodule 𝕜 V} [CompleteSpace W] (hW : ∀ g, ∀ w ∈ W, π g w ∈ W)
     (hfixed : W ⊓ π.invariants = ⊥) {v : W} (hv : Continuous fun g ↦ π g (v : V))

@@ -9,62 +9,70 @@ public import TauCeti.Topology.Algebra.Module.Trace
 public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient.Basic
 public import Mathlib.RepresentationTheory.Character
 public import Mathlib.Analysis.InnerProductSpace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of continuous representations
 
-The character of a finite-dimensional representation is the function `g ↦ trace (π g)`. Mathlib
-builds it for a bare `Representation` and proves its algebraic identities; this file packages it
-as an element of `C(G, 𝕜)` for a representation with continuous operator-valued action, and links
-it to the matrix coefficients of
-`TauCeti/RepresentationTheory/Continuous/MatrixCoefficient/Basic.lean`.
+The character of a finite-dimensional representation is the function
+$`g \mapsto \operatorname{trace}(\pi(g))`. Mathlib builds it for a bare {name}`Representation` and
+proves its algebraic identities; this file packages it as an element of $`C(G, \mathbb{k})` for a
+representation with continuous operator-valued action, and links it to the matrix coefficients of
+{module}`TauCeti.RepresentationTheory.Continuous.MatrixCoefficient.Basic`.
 
 ## Main definitions
 
-* `ContRepresentation.character`: the character `g ↦ trace (π g)` as an element of
-  `C(G, 𝕜)`.
+* {forward}`ContRepresentation.character`: the character $`g \mapsto \operatorname{trace}(\pi(g))`
+  as an element of $`C(G, \mathbb{k})`.
 
 ## Main statements
 
-* `ContRepresentation.character_one`: the character at the identity is the dimension.
-* `ContRepresentation.character_conj`: the character is a class function.
-* `ContRepresentation.character_mul_of_mem_ker`: the character is constant on the cosets of the
-  kernel.
-* `ContRepresentation.character_eq_of_equiv`: equivalent representations have the same character.
-* `ContRepresentation.star_character`: the conjugate of the character is the sum of the
-  diagonal matrix coefficients `∑ i, ⟪π g eᵢ, eᵢ⟫` in an orthonormal basis. The conjugation is not
-  decoration: Mathlib's inner product is conjugate linear in its *first* argument, so the diagonal
-  matrix coefficient `matrixCoeff π hπ eᵢ eᵢ` is `⟪π g eᵢ, eᵢ⟫`, whereas the diagonal entry of the
-  matrix of `π g` in that basis, which the trace sums, is `⟪eᵢ, π g eᵢ⟫`.
-* `ContRepresentation.character_apply_inv`: the character of a unitary representation at an
+* {forward}`ContRepresentation.character_one`: the character at the identity is the dimension.
+* {forward}`ContRepresentation.character_conj`: the character is a class function.
+* {forward}`ContRepresentation.character_mul_of_mem_ker`: the character is constant on the cosets of
+  the kernel.
+* {forward}`ContRepresentation.character_eq_of_equiv`: equivalent representations have the same
+  character.
+* {forward}`ContRepresentation.star_character`: the conjugate of the character is the sum of the
+  diagonal matrix coefficients $`\sum_i \langle \pi(g) e_i, e_i \rangle` in an orthonormal basis.
+  The conjugation is not decoration: Mathlib's inner product is conjugate linear in its _first_
+  argument, so the diagonal matrix coefficient $`\operatorname{matrixCoeff}(\pi, h_\pi, e_i, e_i)`
+  is $`\langle \pi(g) e_i, e_i \rangle`, whereas the diagonal entry of the matrix of $`\pi g` in
+  that basis, which the trace sums, is $`\langle e_i, \pi(g) e_i \rangle`.
+* {forward}`ContRepresentation.character_apply_inv`: the character of a unitary representation at an
   inverse is the conjugate of its value.
-* `ContRepresentation.norm_character_apply_le`: a unitary character is bounded by the
+* {forward}`ContRepresentation.norm_character_apply_le`: a unitary character is bounded by the
   dimension.
-* `ContRepresentation.continuous_character_mul_self`: the character read along the squaring map
-  `g ↦ g * g` is continuous.
+* {forward}`ContRepresentation.continuous_character_mul_self`: the character read along the squaring
+  map $`g \mapsto g \cdot g` is continuous.
 
 ## Implementation notes
 
-The underlying function is Mathlib's `Representation.character`, so the identities that are purely
-algebraic — the value at `1`, invariance under conjugation, the behaviour under a product of group
-elements — are restatements of `Representation.char_one`, `Representation.char_conj` and
-`Representation.char_mul_comm` rather than new proofs. What this file adds is continuity, which
-`Representation.character` cannot see, and the orthonormal-basis bridge to matrix coefficients.
+The underlying function is Mathlib's {name}`Representation.character`, so the identities that are
+purely algebraic — the value at $`1`, invariance under conjugation, the behaviour under a product of
+group elements — are restatements of {name}`Representation.char_one`,
+{name}`Representation.char_conj` and {name}`Representation.char_mul_comm` rather than new proofs.
+What this file adds is continuity, which {name}`Representation.character` cannot see, and the
+orthonormal-basis bridge to matrix coefficients.
 
-Continuity of the trace is not automatic from continuity of `π` alone: it is continuity of the
-functional `T ↦ trace T` on `V →L[𝕜] V`, which holds because that space is finite-dimensional over
-the complete field `𝕜`. That functional is `TauCeti.traceCLM` of
-`TauCeti/Topology/Algebra/Module/Trace.lean`, shared with
-`TauCeti/RepresentationTheory/Compact/Intertwiner/Basic.lean`, which uses it to average a trace.
+Continuity of the trace is not automatic from continuity of $`\pi` alone: it is continuity of the
+functional $`T \mapsto \operatorname{trace}(T)` on the space of continuous $`\mathbb{k}`-linear maps
+from $`V` to $`V`, which holds because that space is finite-dimensional over the complete field
+$`\mathbb{k}`. That functional is {name}`TauCeti.traceCLM` of
+{module}`TauCeti.Topology.Algebra.Module.Trace`, shared with
+{module -checked}`TauCeti.RepresentationTheory.Compact.Intertwiner.Basic`, which uses it to average
+a trace.
 
 Only the trace is at stake in the sections without an inner product, so they ask no more of the
-scalars than that functional does: `𝕜` is a complete nontrivially normed field there, and becomes
-`RCLike` only where an orthonormal basis or unitarity enters.
+scalars than that functional does: $`\mathbb{k}` is a complete nontrivially normed field there, and
+becomes {name}`RCLike` only where an orthonormal basis or unitarity enters.
 
-The `L²` theory and the orthogonality relations are in
-`TauCeti/RepresentationTheory/Compact/Character/Basic.lean`. Nothing here needs a group, a measure,
-or compactness, so it is stated over a topological monoid. The mathematical development follows
-Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+The $`L^2` theory and the orthogonality relations are in
+{module -checked}`TauCeti.RepresentationTheory.Compact.Character.Basic`. Nothing here needs a group,
+a measure, or compactness, so it is stated over a topological monoid. The mathematical development
+follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -80,11 +88,11 @@ section Monoid
 variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [Monoid G]
   [TopologicalSpace G] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **The character** `g ↦ trace (π g)` of a finite-dimensional representation with continuous
-operator-valued action, as an element of `C(G, 𝕜)`.
+/-- *The character* $`g \mapsto \operatorname{trace}(\pi(g))` of a finite-dimensional representation
+with continuous operator-valued action, as an element of $`C(G, \mathbb{k})`.
 
-The underlying function is Mathlib's `Representation.character`; only the continuity is new, and it
-comes from `TauCeti.traceCLM`, the trace as a continuous linear functional. -/
+The underlying function is Mathlib's {name}`Representation.character`; only the continuity is new,
+and it comes from {name}`TauCeti.traceCLM`, the trace as a continuous linear functional. -/
 noncomputable def character (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) : C(G, 𝕜) where
   toFun := π.toRepresentation.character
   continuous_toFun := by
@@ -124,7 +132,7 @@ theorem character_eq_zero_of_subsingleton [Subsingleton V] : character π hπ = 
 
 variable {π} in
 /-- Representations whose underlying algebraic representations are equivalent have the same
-character. This is `Representation.char_iso` transported to the continuous packaging. -/
+character. This is {name}`Representation.char_iso` transported to the continuous packaging. -/
 theorem character_eq_of_equiv {W : Type*} [NormedAddCommGroup W] [NormedSpace 𝕜 W]
     [FiniteDimensional 𝕜 W] {ρ : ContRepresentation 𝕜 G W} (hρ : Continuous ρ)
     (e : π.toRepresentation.Equiv ρ.toRepresentation) : character π hπ = character ρ hρ :=
@@ -132,7 +140,7 @@ theorem character_eq_of_equiv {W : Type*} [NormedAddCommGroup W] [NormedSpace �
 
 /-- The character of the trivial representation is the constant function at the dimension: every
 action operator is the identity, whose trace is the dimension. The trivial action is constant, so
-`continuous_const` is its continuity witness. -/
+{name}`continuous_const` is its continuity witness. -/
 @[simp]
 theorem character_trivial :
     character (ContRepresentation.trivial 𝕜 G V) continuous_const =
@@ -163,24 +171,26 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G]
 variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
 /-- The character read off an orthonormal basis: it is the sum of the diagonal entries
-`⟪eᵢ, π g eᵢ⟫` of the matrix of `π g`. -/
+$`\langle e_i, \pi(g) e_i \rangle` of the matrix of {lean}`π g`. -/
 theorem character_apply_eq_sum_inner {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι 𝕜 V) (g : G) :
     character π hπ g = ∑ i, ⟪e i, π g (e i)⟫_𝕜 :=
   LinearMap.trace_eq_sum_inner _ e
 
-/-- **The conjugate of the character is the sum of the diagonal matrix coefficients.** With
-`matrixCoeff π hπ v w g = ⟪π g v, w⟫`, conjugate linear in `v`, the diagonal matrix coefficient
-`πᵢᵢ(g) = ⟪π g eᵢ, eᵢ⟫` is the *conjugate* of the diagonal entry `⟪eᵢ, π g eᵢ⟫` summed by the
-trace; the conjugation on the left is what records that. This is the identity through which the
-Schur orthogonality relations compute inner products of characters. -/
+/-- *The conjugate of the character is the sum of the diagonal matrix coefficients.* With
+{lean}`∀ v w g, matrixCoeff π hπ v w g = ⟪π g v, w⟫_𝕜`, conjugate linear in $`v`, the diagonal
+matrix coefficient $`\pi_{ii}(g) = \langle \pi(g) e_i, e_i \rangle` is the _conjugate_ of the
+diagonal entry $`\langle e_i, \pi(g) e_i \rangle` summed by the trace; the conjugation on the left
+is what records that. This is the identity through which the Schur orthogonality relations compute
+inner products of characters. -/
 theorem star_character {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι 𝕜 V) :
     star (character π hπ) = ∑ i, matrixCoeff π hπ (e i) (e i) := by
   ext g
   rw [ContinuousMap.star_apply, character_apply_eq_sum_inner π hπ e g]
   simp [inner_conj_symm]
 
-/-- The character of a unitary representation is bounded by the dimension: each of the `dim V`
-diagonal entries `⟪eᵢ, π g eᵢ⟫` has modulus at most `‖eᵢ‖ * ‖π g eᵢ‖ = 1`. -/
+/-- The character of a unitary representation is bounded by the dimension: each of the $`\dim V`
+diagonal entries $`\langle e_i, \pi(g) e_i \rangle` has modulus at most
+$`\|e_i\| \cdot \|\pi(g) e_i\| = 1`. -/
 theorem norm_character_apply_le (hunitary : IsUnitary π) (g : G) :
     ‖character π hπ g‖ ≤ Module.finrank 𝕜 V := by
   classical
@@ -202,7 +212,7 @@ variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] 
   [TopologicalSpace G] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
-/-- **The character is a class function.** This is `Representation.char_conj` transported to the
+/-- *The character is a class function.* This is {name}`Representation.char_conj` transported to the
 continuous packaging. -/
 theorem character_conj (g h : G) :
     character π hπ (h * g * h⁻¹) = character π hπ g :=
@@ -222,9 +232,9 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
-/-- The character of a **unitary** representation at an inverse is the conjugate of its value: the
-action of `g⁻¹` is the adjoint of the action of `g`, and taking adjoints conjugates the diagonal
-entries in an orthonormal basis. -/
+/-- The character of a *unitary* representation at an inverse is the conjugate of its value: the
+action of $`g^{-1}` is the adjoint of the action of {lean}`g`, and taking adjoints conjugates the
+diagonal entries in an orthonormal basis. -/
 theorem character_apply_inv (hunitary : IsUnitary π) (g : G) :
     character π hπ g⁻¹ = (starRingEnd 𝕜) (character π hπ g) := by
   set e := stdOrthonormalBasis 𝕜 V
@@ -239,7 +249,7 @@ end GroupInner
 variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [Monoid G]
   [TopologicalSpace G] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- The character read along the squaring map `g ↦ g * g` is continuous. -/
+/-- The character read along the squaring map $`g \mapsto g \cdot g` is continuous. -/
 theorem continuous_character_mul_self (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     Continuous fun g : G ↦ character π hπ (g * g) := by
   have h : (fun g : G ↦ character π hπ (g * g)) = fun g ↦ traceCLM 𝕜 V (π g * π g) := by

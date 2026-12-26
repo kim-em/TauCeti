@@ -10,51 +10,58 @@ import Mathlib.Algebra.CharP.Algebra
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Product.Rep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the contravariant form of the Weyl module
 
-Let `R` be an integral domain of characteristic zero, `Φ` a finite set of places and, at each
-place `τ`, a Young diagram `μ τ` with at most `N τ` rows. Write `S(g)` for the Kronecker product of
-the Schur matrices of a family `g` of square matrices and `v⁺` for the family of highest weight
-tableaux. The multi-place Gram matrix `G = prodGramMatrix R N μ` satisfies
-`S(g)ᵀ * G = G * S(gᵀ)` (`TauCeti.DualWeylModule.prodGramMatrix_mul_kroneckerPi_schurMatrix`) and
-`G v⁺ v⁺ = 1` (`TauCeti.DualWeylModule.gramMatrix_apply_highestWeight`). This file proves that
-these two properties determine `G`: a matrix `A` over `R` with `S(g)ᵀ * A = A * S(gᵀ)` for every
-family `g` of square integer matrices and `A v⁺ v⁺ = 1` is `G`. So `(ξ, η) ↦ ξ ⬝ᵥ (G *ᵥ η)` is the
-only bilinear form for which `S(g)` and `S(gᵀ)` are adjoint for all integer `g` and whose value at
-`(v⁺, v⁺)` is `1`.
+Let $`R` be an integral domain of characteristic zero, $`\Phi` a finite set of places and, at each
+place $`\tau`, a Young diagram $`\mu \tau` with at most $`N \tau` rows. Write $`S(g)` for the
+Kronecker product of the Schur matrices of a family $`g` of square matrices and $`v^+` for the
+family of highest weight tableaux. The multi-place Gram matrix
+$`G = \operatorname{prodGramMatrix}(R, N, \mu)` satisfies $`S(g)^T \cdot G = G \cdot S(g^T)`
+({name}`TauCeti.DualWeylModule.prodGramMatrix_mul_kroneckerPi_schurMatrix`) and $`G v^+ v^+ = 1`
+({name}`TauCeti.DualWeylModule.gramMatrix_apply_highestWeight`). This file proves that these two
+properties determine $`G`: a matrix $`A` over $`R` with $`S(g)^T \cdot A = A \cdot S(g^T)` for every
+family $`g` of square integer matrices and $`A v^+ v^+ = 1` is $`G`. So
+$`(\xi, \eta) \mapsto \xi \cdot (G \eta)` is the only bilinear form for which $`S(g)` and $`S(g^T)`
+are adjoint for all integer $`g` and whose value at $`(v^+, v^+)` is $`1`.
 
-The Hermitian analogue over `ℂ`,
-`exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq` (in
-`TauCeti.DualWeylModule`), assumes a Hermitian matrix invariant under `∏_τ U(N_τ)` and gives `G`
-up to a real factor. The statement here assumes neither symmetry nor any Hermitian property,
-holds over every integral domain of characteristic zero and uses only integer matrices.
+The Hermitian analogue over $`\mathbb{C}`,
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Uniqueness")}`TauCeti.DualWeylModule.exists_eq_real_smul_prodGramMatrix_of_isHermitian_of_conjTranspose_mul_mul_eq`
+(in the namespace TauCeti.DualWeylModule), assumes a Hermitian matrix invariant under
+$`\prod_{\tau} U(N_{\tau})` and gives $`G` up to a real factor. The statement here assumes neither
+symmetry nor any Hermitian property, holds over every integral domain of characteristic zero and
+uses only integer matrices.
 
 The proof does not use Schur's lemma. Over the fraction field, the diagonal integer matrices show
-that the row of `A - G` at `v⁺` is supported on the tableaux of the weight of `v⁺`, that is at `v⁺`,
-where it vanishes; then contravariance kills the product evaluation vectors at integer matrices,
-which span.
+that the row of $`A - G` at $`v^+` is supported on the tableaux of the weight of $`v^+`, that is at
+$`v^+`, where it vanishes; then contravariance kills the product evaluation vectors at integer
+matrices, which span.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.eq_prodGramMatrix_of_transpose_mul_eq_mul`: over an integral domain of
-  characteristic zero, a matrix contravariant for all families of square integer matrices with
-  entry `1` at `(v⁺, v⁺)` is `prodGramMatrix`.
-* `TauCeti.DualWeylModule.eq_prodGramMatrix_of_dotProduct_mulVec`: the same statement for the
-  bilinear form `(ξ, η) ↦ ξ ⬝ᵥ (A *ᵥ η)`.
-* `TauCeti.DualWeylModule.eq_gramMatrix_of_transpose_mul_eq_mul`: the one-place statement for
-  `gramMatrix`.
+* {forward}`TauCeti.DualWeylModule.eq_prodGramMatrix_of_transpose_mul_eq_mul`: over an integral
+  domain of characteristic zero, a matrix contravariant for all families of square integer matrices
+  with entry $`1` at $`(v^+, v^+)` is {forward_lean (ns := TauCeti.DualWeylModule)}`prodGramMatrix`.
+* {forward}`TauCeti.DualWeylModule.eq_prodGramMatrix_of_dotProduct_mulVec`: the same statement for
+  the bilinear form $`(\xi, \eta) \mapsto \xi \cdot (A \eta)`.
+* {forward}`TauCeti.DualWeylModule.eq_gramMatrix_of_transpose_mul_eq_mul`: the one-place statement
+  for {forward_lean (ns := TauCeti.DualWeylModule)}`gramMatrix`.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003), II.8.17.
-* R. Goodman and N. R. Wallach, *Symmetry, representations, and invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), ch. 5.
-* The Gram matrix and its contravariance follow the folder `grh` of
+* R. Goodman and N. R. Wallach, _Symmetry, representations, and invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), ch. 5.
+* The Gram matrix and its contravariance follow the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`New.weylGramOver_mul_schur`); the uniqueness statement is not part of it.
+  ([`New.weylGramOver_mul_schur`][grh-WeylKernel-458]); the uniqueness statement is not part of it.
+
+[grh-WeylKernel-458]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/WeylKernel.lean#L458
 -/
 
 public section
@@ -66,9 +73,9 @@ namespace TauCeti.DualWeylModule
 variable {K R : Type*} [Field K] [CharZero K] [CommRing R] [IsDomain R] [CharZero R]
   {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ : Φ → YoungDiagram}
 
-/-- If `D` commutes up to transposition with the Schur matrices of the diagonal integer matrices,
-then its row at the highest weight tableaux `v⁺` is supported on the tableaux of the same weight as
-`v⁺`, that is, at `v⁺`. -/
+/-- If {lean}`D` commutes up to transposition with the Schur matrices of the diagonal integer
+matrices, then its row at the highest weight tableaux $`v^+` is supported on the tableaux of the
+same weight as $`v^+`, that is, at $`v^+`. -/
 private theorem eq_highestWeight_of_apply_ne_zero (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ)
     {D : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) K}
     (hD : ∀ d : ∀ τ, Fin (N τ) → ℤ,
@@ -101,7 +108,7 @@ private theorem eq_highestWeight_of_apply_ne_zero (hμ : ∀ τ, (μ τ).colLen 
     BoundedSSYT.val_highestWeight, SemistandardYoungTableau.content_highestWeight]
 
 /-- A matrix that is contravariant for all families of square integer matrices and vanishes at
-the highest weight tableaux `(v⁺, v⁺)` is zero. -/
+the highest weight tableaux $`(v^+, v^+)` is zero. -/
 private theorem eq_zero_of_transpose_mul_eq_mul (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ)
     {D : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) K}
     (hD : ∀ g : ∀ τ, Matrix (Fin (N τ)) (Fin (N τ)) ℤ,
@@ -138,11 +145,12 @@ private theorem eq_zero_of_transpose_mul_eq_mul (hμ : ∀ τ, (μ τ).colLen 0 
   ext T U
   simpa [single_one_vecMul] using congrFun (LinearMap.congr_fun hzero (Pi.single T 1)) U
 
-/-- **Uniqueness of the contravariant form.** Over an integral domain `R` of characteristic zero,
-let each `μ τ` have at most `N τ` rows. If a matrix `A` satisfies `S(g)ᵀ * A = A * S(gᵀ)` for every
-family `g` of square integer matrices, where `S(g)` is the Kronecker product of the Schur matrices
-of the `g τ`, and `A v⁺ v⁺ = 1` for the family `v⁺` of highest weight tableaux, then `A` is the
-multi-place Gram matrix `prodGramMatrix R N μ`. -/
+/-- *Uniqueness of the contravariant form.* Over an integral domain {lean}`R` of characteristic
+zero, let each $`\mu \tau` have at most $`N \tau` rows. If a matrix {lean}`A` satisfies
+$`S(g)^T \cdot A = A \cdot S(g^T)` for every family $`g` of square integer matrices, where $`S(g)`
+is the Kronecker product of the Schur matrices of the $`g \tau`, and $`A v^+ v^+ = 1` for the family
+$`v^+` of highest weight tableaux, then {lean}`A` is the multi-place Gram matrix
+{lean}`prodGramMatrix R N μ`. -/
 theorem eq_prodGramMatrix_of_transpose_mul_eq_mul (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ)
     {A : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) R}
     (hA : ∀ g : ∀ τ, Matrix (Fin (N τ)) (Fin (N τ)) ℤ,
@@ -169,11 +177,12 @@ theorem eq_prodGramMatrix_of_transpose_mul_eq_mul (hμ : ∀ τ, (μ τ).colLen 
     simp only [transpose_transpose]
   · simp [h1, gramMatrix_apply_highestWeight]
 
-/-- **Uniqueness of the contravariant form, bilinear-form version.** Over an integral domain `R`
-of characteristic zero, let each `μ τ` have at most `N τ` rows. If the bilinear form
-`(ξ, η) ↦ ξ ⬝ᵥ (A *ᵥ η)` satisfies `⟨S(g) ξ, η⟩ = ⟨ξ, S(gᵀ) η⟩` for every family `g` of square
-integer matrices and all vectors `ξ, η`, and `A v⁺ v⁺ = 1` for the family `v⁺` of highest weight
-tableaux, then `A = prodGramMatrix R N μ`. -/
+/-- *Uniqueness of the contravariant form, bilinear-form version.* Over an integral domain {lean}`R`
+of characteristic zero, let each $`\mu \tau` have at most $`N \tau` rows. If the bilinear form
+$`(\xi, \eta) \mapsto \xi \cdot (A \eta)` satisfies
+$`\langle S(g) \xi, \eta\rangle = \langle\xi, S(g^T) \eta\rangle` for every family $`g` of square
+integer matrices and all vectors $`\xi, \eta`, and $`A v^+ v^+ = 1` for the family $`v^+` of highest
+weight tableaux, then {lean}`A = prodGramMatrix R N μ`. -/
 theorem eq_prodGramMatrix_of_dotProduct_mulVec (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ)
     {A : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) R}
     (hA : ∀ (g : ∀ τ, Matrix (Fin (N τ)) (Fin (N τ)) ℤ)
@@ -193,10 +202,10 @@ theorem eq_prodGramMatrix_of_dotProduct_mulVec (hμ : ∀ τ, (μ τ).colLen 0 �
     ← dotProduct_mulVec] at h
   simpa [mulVec_single_one] using h
 
-/-- **Uniqueness of the contravariant form, one place.** Over an integral domain `R` of
-characteristic zero, let `μ` have at most `N` rows. If `S(g)ᵀ * A = A * S(gᵀ)` for every square
-integer matrix `g`, `S(g)` its Schur matrix, and `A v⁺ v⁺ = 1` for the highest weight tableau
-`v⁺`, then `A = gramMatrix R N μ`. -/
+/-- *Uniqueness of the contravariant form, one place.* Over an integral domain {lean}`R` of
+characteristic zero, let {lean}`μ` have at most {lean}`N` rows. If
+$`S(g)^T \cdot A = A \cdot S(g^T)` for every square integer matrix $`g`, $`S(g)` its Schur matrix,
+and $`A v^+ v^+ = 1` for the highest weight tableau $`v^+`, then {lean}`A = gramMatrix R N μ`. -/
 theorem eq_gramMatrix_of_transpose_mul_eq_mul {N : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ N)
     {A : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R}
     (hA : ∀ g : Matrix (Fin N) (Fin N) ℤ,

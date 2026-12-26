@@ -8,40 +8,48 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Sobolev.BaseChange
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev seminorms define the topology of the smooth vectors
 
-Let `π` be a continuous representation of a real Lie group `G` on a normed space `V` over a normed
-field `𝕜` containing `ℝ`, and let `X₁, …, X_n` be a spanning family of its Lie algebra of
-left-invariant derivations. `ContRepresentation.LieSmoothSpace I π X` carries the topology of the
-word seminorms `P_k(v) = ∑_{|w| ≤ k} ‖dπ(X_w) v‖`. For a family `Z₁, …, Z_m` spanning
-`𝕜 ⊗[ℝ] Lie(G)` over `𝕜`, the Sobolev seminorms `Q^Z_k(v) = (∑_{|α| ≤ k} ‖dπ(Z^α) v‖²)^{1/2}` over
-the ordered monomials define the same topology: `Q^Z_k ≤ P^Z_k ≤ C_k Q^Z_k`
-(`ContRepresentation.baseChangeSobolevSeminorm_le_baseChangeWordSeminorm`,
-`ContRepresentation.exists_baseChangeWordSeminorm_le_mul_baseChangeSobolevSeminorm`), and the word
-seminorms along `Z` and along `1 ⊗ X`, which are those along `X`, bound each other
-(`ContRepresentation.baseChangeWordSeminorm_le_of_eq_sum`). The case `Z = 1 ⊗ X` is the topology
-theorem for the real Sobolev seminorms `Q_k(v) = (∑_{|α| ≤ k} ‖dπ(X^α) v‖²)^{1/2}`.
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V` over a
+normed field $`\mathbb{k}` containing $`\mathbb{R}`, and let $`X_1, \ldots, X_n` be a spanning
+family of its Lie algebra of left-invariant derivations.
+{name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` carries the topology of the word seminorms $`P_k(v) = \sum_{|w| \le k} \|d\pi(X_w) v\|`. For a
+family $`Z_1, \ldots, Z_m` spanning $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` over
+$`\mathbb{k}`, the Sobolev seminorms
+$`Q^Z_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(Z^\alpha) v\|^2\right)^{1/2}` over the ordered
+monomials define the same topology: $`Q^Z_k \le P^Z_k \le C_k Q^Z_k`
+({name}`ContRepresentation.baseChangeSobolevSeminorm_le_baseChangeWordSeminorm`,
+{name}`ContRepresentation.exists_baseChangeWordSeminorm_le_mul_baseChangeSobolevSeminorm`), and the
+word seminorms along $`Z` and along $`1 \otimes X`, which are those along $`X`, bound each other
+({name}`ContRepresentation.baseChangeWordSeminorm_le_of_eq_sum`). The case $`Z = 1 \otimes X` is the
+topology theorem for the real Sobolev seminorms
+$`Q_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(X^\alpha) v\|^2\right)^{1/2}`.
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace.sobolevSeminormFamily I π X`: the Sobolev seminorms `Q_k`
-  on `LieSmoothSpace I π X`.
-* `ContRepresentation.LieSmoothSpace.baseChangeSobolevSeminormFamily I π X Z`: the Sobolev
-  seminorms `Q^Z_k` along a family `Z` of `𝕜 ⊗[ℝ] Lie(G)` on `LieSmoothSpace I π X`.
+* {forward}`ContRepresentation.LieSmoothSpace.sobolevSeminormFamily` $`I\ \pi\ X`: the Sobolev
+  seminorms $`Q_k` on {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X`.
+* {forward}`ContRepresentation.LieSmoothSpace.baseChangeSobolevSeminormFamily` $`I\ \pi\ X\ Z`: the
+  Sobolev seminorms
+  $`Q^Z_k` along a family $`Z` of $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` on
+  {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X`.
 
 ## Main results
 
-* `ContRepresentation.LieSmoothSpace.withSeminorms_baseChangeSobolevSeminormFamily`: for a
-  `𝕜`-spanning family `Z` of `𝕜 ⊗[ℝ] Lie(G)`, the topology of `LieSmoothSpace I π X` is that of the
-  Sobolev seminorms `Q^Z_k`.
-* `ContRepresentation.LieSmoothSpace.withSeminorms_sobolevSeminormFamily`: for a spanning family,
-  the topology of `LieSmoothSpace I π X` is that of the Sobolev seminorms.
+* {forward}`ContRepresentation.LieSmoothSpace.withSeminorms_baseChangeSobolevSeminormFamily`: for a
+  $`\mathbb{k}`-spanning family $`Z` of $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)`,
+  the topology of {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` is that of the Sobolev seminorms $`Q^Z_k`.
+* {forward}`ContRepresentation.LieSmoothSpace.withSeminorms_sobolevSeminormFamily`: for a spanning
+  family, the topology of {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` is that of the Sobolev seminorms.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §2.4.2–§2.4.3.
 -/
 
@@ -69,7 +77,8 @@ namespace LieSmoothSpace
 
 variable (X : Fin m → LeftInvariantDerivation I G)
 
-/-- The Sobolev seminorms `Q_k` of `X`, `k : ℕ`, on `LieSmoothSpace I π X`. -/
+/-- The Sobolev seminorms $`Q_k` of {lean}`X`, $`k : \mathbb{N}`, on {lean}`LieSmoothSpace I π X`.
+-/
 def sobolevSeminormFamily : SeminormFamily 𝕜 (LieSmoothSpace I π X) ℕ :=
   fun k ↦ (sobolevSeminorm I π X k).comp (linearEquiv I π X).toLinearMap
 
@@ -83,8 +92,8 @@ theorem sobolevSeminormFamily_apply (k : ℕ) (v : LieSmoothSpace I π X) :
 variable [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V] {ι : Type*}
 
 variable (I π) in
-/-- The Sobolev seminorms `Q^Z_k`, `k : ℕ`, along a family `Z` of `𝕜 ⊗[ℝ] Lie(G)`, on
-`LieSmoothSpace I π X`. -/
+/-- The Sobolev seminorms $`Q^Z_k`, $`k : \mathbb{N}`, along a family {lean}`Z` of
+$`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)`, on {lean}`LieSmoothSpace I π X`. -/
 def baseChangeSobolevSeminormFamily (X : ι → LeftInvariantDerivation I G)
     (Z : Fin m → 𝕜 ⊗[ℝ] LeftInvariantDerivation I G) :
     SeminormFamily 𝕜 (LieSmoothSpace I π X) ℕ :=
@@ -97,10 +106,11 @@ theorem baseChangeSobolevSeminormFamily_apply (X : ι → LeftInvariantDerivatio
   rw [baseChangeSobolevSeminormFamily, Seminorm.comp_apply, LinearEquiv.coe_toLinearMap,
       linearEquiv_apply]
 
-/-- **The Sobolev seminorms along a basis of the complexified Lie algebra define the topology of
-the smooth vectors.** For a real spanning family `X` of `Lie(G)` and a family `Z` spanning
-`𝕜 ⊗[ℝ] Lie(G)` over `𝕜`, the topology of `LieSmoothSpace I π X`, that of the word seminorms of
-`X`, is the topology of the Sobolev seminorms `Q^Z_k`. -/
+/-- *The Sobolev seminorms along a basis of the complexified Lie algebra define the topology of the
+smooth vectors.* For a real spanning family {lean}`X` of $`\operatorname{Lie}(G)` and a family
+{lean}`Z` spanning $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` over {lean}`𝕜`, the
+topology of {lean}`LieSmoothSpace I π X`, that of the word seminorms of {lean}`X`, is the topology
+of the Sobolev seminorms $`Q^Z_k`. -/
 theorem withSeminorms_baseChangeSobolevSeminormFamily [Fintype ι]
     {X : ι → LeftInvariantDerivation I G} (hX : Submodule.span ℝ (Set.range X) = ⊤)
     {Z : Fin m → 𝕜 ⊗[ℝ] LeftInvariantDerivation I G} (hZ : Submodule.span 𝕜 (Set.range Z) = ⊤) :
@@ -123,10 +133,10 @@ theorem withSeminorms_baseChangeSobolevSeminormFamily [Fintype ι]
       (baseChangeWordSeminorm_le_of_eq_sum Z d (fun j ↦ (hd j).symm) k v.toSmooth).trans
         (mul_le_mul_of_nonneg_left (hC v.toSmooth) (by positivity))
 
-/-- **The Sobolev seminorms define the topology of the smooth vectors.** For a spanning family
-`X`, the topology of `LieSmoothSpace I π X`, that of the word seminorms `P_k`, is the topology of
-the Sobolev seminorms `Q_k`: the case `Z = 1 ⊗ X` of
-`ContRepresentation.LieSmoothSpace.withSeminorms_baseChangeSobolevSeminormFamily`. -/
+/-- *The Sobolev seminorms define the topology of the smooth vectors.* For a spanning family
+{lean}`X`, the topology of {lean}`LieSmoothSpace I π X`, that of the word seminorms $`P_k`, is the
+topology of the Sobolev seminorms $`Q_k`: the case $`Z = 1 \otimes X` of
+{name}`ContRepresentation.LieSmoothSpace.withSeminorms_baseChangeSobolevSeminormFamily`. -/
 theorem withSeminorms_sobolevSeminormFamily {X : Fin m → LeftInvariantDerivation I G}
     (hX : Submodule.span ℝ (Set.range X) = ⊤) :
     WithSeminorms (sobolevSeminormFamily I π X) := by

@@ -12,47 +12,62 @@ public import TauCeti.RepresentationTheory.Symmetric.Specht.Complex
 -- the coinvariant contraction.
 import TauCeti.RepresentationTheory.Symmetric.Specht.Retract
 import TauCeti.RepresentationTheory.Tensor.Coinvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The balanced tensor presentation of the Schur functor
 
-The tensor power `(ℂᵈ)^{⊗n}` is a right module over `ℂ[Sₙ]` through `v · σ = σ⁻¹ v`, and the
-complex Specht module `S^μ` of a partition `μ` of `n` is a left module, so they have a balanced
-tensor product `(ℂᵈ)^{⊗n} ⊗_{ℂ[Sₙ]} S^μ`: the quotient of `(ℂᵈ)^{⊗n} ⊗ S^μ` by the balancing
-relations `(v · σ) ⊗ s - v ⊗ (σ · s)`, `TauCeti.balancedSchurRelations d n μ`. The general linear
-group `GL d ℂ`, acting diagonally on the tensor power, commutes with `Sₙ` and so acts on it.
-This file proves that it is the Schur functor `𝕊^μ(ℂᵈ)` (`TauCeti.balancedSchurPresentation`):
-there is a surjective, `GL d ℂ`-equivariant linear map `(ℂᵈ)^{⊗n} ⊗ S^μ → 𝕊^μ(ℂᵈ)` whose kernel
-is exactly the span of the balancing relations. This is the classical definition
-`𝕊^μ V = V^{⊗n} ⊗_{ℂ[Sₙ]} S^μ` of the Schur functor, compared with its construction as the image
-`c_μ V^{⊗n}` of a Young symmetrizer. Both vanish when `μ` has more than `d` rows.
+The tensor power $`(\mathbb{C}^d)^{\otimes n}` is a right module over $`\mathbb{C}[S_n]` through
+$`v \cdot \sigma = \sigma^{-1} v`, and the complex Specht module $`S^{\mu}` of a partition $`\mu` of
+$`n` is a left module, so they have a balanced tensor product
+$`(\mathbb{C}^d)^{\otimes n} \otimes_{\mathbb{C}[S_n]} S^{\mu}`: the quotient of
+$`(\mathbb{C}^d)^{\otimes n} \otimes S^{\mu}` by the balancing relations
+$`(v \cdot \sigma) \otimes s - v \otimes (\sigma \cdot s)`,
+{forward_lean}`TauCeti.balancedSchurRelations d n μ`. The general linear group
+$`\operatorname{GL} d \mathbb{C}`, acting diagonally on the tensor power, commutes with $`S_n` and
+so acts on it. This file proves that it is the Schur functor $`\mathbb{S}^{\mu}(\mathbb{C}^d)`
+({forward}`TauCeti.balancedSchurPresentation`): there is a surjective,
+$`\operatorname{GL} d \mathbb{C}`-equivariant linear map
+$`(\mathbb{C}^d)^{\otimes n} \otimes S^{\mu} \to \mathbb{S}^{\mu}(\mathbb{C}^d)` whose kernel is
+exactly the span of the balancing relations. This is the classical definition
+$`\mathbb{S}^{\mu} V = V^{\otimes n} \otimes_{\mathbb{C}[S_n]} S^{\mu}` of the Schur functor,
+compared with its construction as the image $`c_{\mu} V^{\otimes n}` of a Young symmetrizer. Both
+vanish when $`\mu` has more than $`d` rows.
 
-The balanced tensor product is the coinvariants `((ℂᵈ)^{⊗n} ⊗ S^μ)_{Sₙ}`
-(`TauCeti.coinvariantsKer_tprod_eq_balancedSchurRelations`), and for a retract `W` of the regular
-representation, with idempotent `e`, the coinvariants `(V ⊗ W)_G` are the image of the antipode
-of `e` acting on `V` (`Representation.IntertwiningMap.ker_tprodContraction` and
-`Representation.IntertwiningMap.range_tprodContraction`). The proof exhibits `S^μ` as such a
-retract, with an idempotent whose antipode is a nonzero multiple of the Young symmetrizer `c_μ`
-itself (`TauCeti.exists_retract_spechtModuleℂ`). The image of `c_μ` is the Weyl module of `μ`
-(`TauCeti.weylRepOfShapeEquivRange`), which is the Schur functor.
+The balanced tensor product is the coinvariants
+$`((\mathbb{C}^d)^{\otimes n} \otimes S^{\mu})_{S_n}`
+({forward}`TauCeti.coinvariantsKer_tprod_eq_balancedSchurRelations`), and for a retract $`W` of the
+regular representation, with idempotent $`e`, the coinvariants $`(V \otimes W)_G` are the image of
+the antipode of $`e` acting on $`V` ({name}`Representation.IntertwiningMap.ker_tprodContraction` and
+{name}`Representation.IntertwiningMap.range_tprodContraction`). The proof exhibits $`S^{\mu}` as
+such a retract, with an idempotent whose antipode is a nonzero multiple of the Young symmetrizer
+$`c_{\mu}` itself ({name}`TauCeti.exists_retract_spechtModuleℂ`). The image of $`c_{\mu}` is the
+Weyl module of $`\mu` ({name}`TauCeti.weylRepOfShapeEquivRange`), which is the Schur functor.
 
 ## Main definitions
 
-* `TauCeti.balancedSchurRelations`: the balancing relations in `(ℂᵈ)^{⊗n} ⊗ S^μ`.
+* {forward}`TauCeti.balancedSchurRelations`: the balancing relations in
+  $`(\mathbb{C}^d)^{\otimes n} \otimes S^{\mu}`.
 
 ## Main results
 
-* `TauCeti.coinvariantsKer_tprod_eq_balancedSchurRelations`: they are the coinvariant kernel.
-* `TauCeti.balancedSchurRelations_le_comap_rTensor`: they are invariant under `GL d ℂ`.
-* `TauCeti.balancedSchurRelations_le_ker_lift_iff`: a bilinear map factors through the quotient
-  exactly when it is balanced.
-* `TauCeti.balancedSchurPresentation`: **the balanced tensor presentation**: the quotient by them
-  is `𝕊^μ(ℂᵈ)`, as a representation of `GL d ℂ`.
+* {forward}`TauCeti.coinvariantsKer_tprod_eq_balancedSchurRelations`: they are the coinvariant
+  kernel.
+* {forward}`TauCeti.balancedSchurRelations_le_comap_rTensor`: they are invariant under
+  $`\operatorname{GL} d \mathbb{C}`.
+* {forward}`TauCeti.balancedSchurRelations_le_ker_lift_iff`: a bilinear map factors through the
+  quotient exactly when it is balanced.
+* {forward}`TauCeti.balancedSchurPresentation`: *the balanced tensor presentation*: the quotient by
+  them is $`\mathbb{S}^{\mu}(\mathbb{C}^d)`, as a representation of
+  $`\operatorname{GL} d \mathbb{C}`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §6.1, where
-  `𝕊_λ V = V^{⊗d} ⊗_{ℂ[S_d]} V_λ` is identified with the image `V^{⊗d} c_λ`.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §6.1, where
+  $`\mathbb{S}_{\lambda} V = V^{\otimes d} \otimes_{\mathbb{C}[S_d]} V_{\lambda}` is identified with
+  the image $`V^{\otimes d} c_{\lambda}`.
 -/
 
 public section
@@ -65,33 +80,36 @@ namespace TauCeti
 
 variable (d n : ℕ) (μ : n.Partition)
 
-/-- **The balancing relations** of `(ℂᵈ)^{⊗n} ⊗ S^μ`: the complex span of
-`(v · σ) ⊗ s - v ⊗ (σ · s)` for `σ ∈ Sₙ`, where `v · σ = σ⁻¹ v` makes the tensor power a right
-module over `ℂ[Sₙ]`. The quotient by them is the balanced tensor product
-`(ℂᵈ)^{⊗n} ⊗_{ℂ[Sₙ]} S^μ`; by linearity the relations for every `a ∈ ℂ[Sₙ]` lie in the span. -/
+/-- *The balancing relations* of $`(\mathbb{C}^d)^{\otimes n} \otimes S^{\mu}`: the complex span of
+$`(v \cdot \sigma) \otimes s - v \otimes (\sigma \cdot s)` for $`\sigma \in S_n`, where
+$`v \cdot \sigma = \sigma^{-1} v` makes the tensor power a right module over $`\mathbb{C}[S_n]`. The
+quotient by them is the balanced tensor product
+$`(\mathbb{C}^d)^{\otimes n} \otimes_{\mathbb{C}[S_n]} S^{\mu}`; by linearity the relations for
+every $`a \in \mathbb{C}[S_n]` lie in the span. -/
 noncomputable def balancedSchurRelations :
     Submodule ℂ ((⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ⊗[ℂ] spechtModuleℂ μ) :=
   Submodule.span ℂ {x | ∃ (v : ⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) (s : spechtModuleℂ μ)
     (g : Equiv.Perm (Fin n)),
     x = permTensorAction ℂ d n g⁻¹ v ⊗ₜ[ℂ] s - v ⊗ₜ[ℂ] (spechtModuleℂ μ).ρ g s}
 
-/-- The balancing relations are the span of the relations `(v · σ) ⊗ s - v ⊗ (σ · s)`. -/
+/-- The balancing relations are the span of the relations
+$`(v \cdot \sigma) \otimes s - v \otimes (\sigma \cdot s)`. -/
 theorem balancedSchurRelations_def :
     balancedSchurRelations d n μ = Submodule.span ℂ {x | ∃ (v : ⨂[ℂ] (_ : Fin n), (Fin d → ℂ))
       (s : spechtModuleℂ μ) (g : Equiv.Perm (Fin n)),
       x = permTensorAction ℂ d n g⁻¹ v ⊗ₜ[ℂ] s - v ⊗ₜ[ℂ] (spechtModuleℂ μ).ρ g s} :=
   (rfl)
 
-/-- **The balancing relations are the coinvariant kernel** of the tensor product of the
+/-- *The balancing relations are the coinvariant kernel* of the tensor product of the
 permutation action with the Specht action: the balanced tensor product is the coinvariants
-`((ℂᵈ)^{⊗n} ⊗ S^μ)_{Sₙ}`. -/
+$`((\mathbb{C}^d)^{\otimes n} \otimes S^{\mu})_{S_n}`. -/
 theorem coinvariantsKer_tprod_eq_balancedSchurRelations :
     Coinvariants.ker (V := (⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ⊗[ℂ] spechtModuleℂ μ)
       ((permTensorAction ℂ d n).tprod (spechtModuleℂ μ).ρ) = balancedSchurRelations d n μ :=
   coinvariantsKer_tprod_eq_span (permTensorAction ℂ d n) (spechtModuleℂ μ).ρ
 
-/-- Each balancing relation `(v · σ) ⊗ s - v ⊗ (σ · s)` lies in the span of the balancing
-relations. -/
+/-- Each balancing relation $`(v \cdot \sigma) \otimes s - v \otimes (\sigma \cdot s)` lies in the
+span of the balancing relations. -/
 theorem sub_mem_balancedSchurRelations (v : ⨂[ℂ] (_ : Fin n), (Fin d → ℂ))
     (s : spechtModuleℂ μ) (g : Equiv.Perm (Fin n)) :
     permTensorAction ℂ d n g⁻¹ v ⊗ₜ[ℂ] s - v ⊗ₜ[ℂ] (spechtModuleℂ μ).ρ g s ∈
@@ -99,10 +117,11 @@ theorem sub_mem_balancedSchurRelations (v : ⨂[ℂ] (_ : Fin n), (Fin d → ℂ
   rw [balancedSchurRelations_def]
   exact Submodule.subset_span ⟨v, s, g, rfl⟩
 
-/-- **The universal property of the balanced tensor product**: a bilinear map out of
-`(ℂᵈ)^{⊗n} × S^μ` vanishes on the balancing relations, and so factors through the quotient by
-them (`Submodule.liftQ`, uniquely since the quotient map is onto), exactly when it is balanced,
-sending `(v · σ, s)` and `(v, σ · s)` to the same value. -/
+/-- *The universal property of the balanced tensor product*: a bilinear map out of
+$`(\mathbb{C}^d)^{\otimes n} \times S^{\mu}` vanishes on the balancing relations, and so factors
+through the quotient by them ({name}`Submodule.liftQ`, uniquely since the quotient map is onto),
+exactly when it is balanced, sending $`(v \cdot \sigma, s)` and $`(v, \sigma \cdot s)` to the same
+value. -/
 theorem balancedSchurRelations_le_ker_lift_iff {M : Type*} [AddCommGroup M] [Module ℂ M]
     (B : (⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) →ₗ[ℂ] spechtModuleℂ μ →ₗ[ℂ] M) :
     balancedSchurRelations d n μ ≤ LinearMap.ker (TensorProduct.lift B) ↔
@@ -116,9 +135,9 @@ theorem balancedSchurRelations_le_ker_lift_iff {M : Type*} [AddCommGroup M] [Mod
     rw [SetLike.mem_coe, LinearMap.mem_ker, map_sub, TensorProduct.lift.tmul,
       TensorProduct.lift.tmul, h, sub_self]
 
-/-- **The balancing relations are invariant under `GL d ℂ`** acting on the tensor-power factor,
-because that action commutes with the permutation of the tensor factors. So `GL d ℂ` acts on the
-balanced tensor product. -/
+/-- *The balancing relations are invariant under $`\operatorname{GL} d \mathbb{C}`* acting on the
+tensor-power factor, because that action commutes with the permutation of the tensor factors. So
+$`\operatorname{GL} d \mathbb{C}` acts on the balanced tensor product. -/
 theorem balancedSchurRelations_le_comap_rTensor (g : GL (Fin d) ℂ) :
     balancedSchurRelations d n μ ≤ (balancedSchurRelations d n μ).comap
       ((tensorPowerRep ℂ d n g).rTensor (spechtModuleℂ μ)) := by
@@ -128,12 +147,14 @@ theorem balancedSchurRelations_le_comap_rTensor (g : GL (Fin d) ℂ) :
     tensorPowerRep_permTensorAction_apply]
   exact sub_mem_balancedSchurRelations d n μ _ s σ
 
-/-- **The balanced tensor presentation of the Schur functor.** There is a surjective linear map
-`(ℂᵈ)^{⊗n} ⊗ S^μ → 𝕊^μ(ℂᵈ)` whose kernel is exactly the span of the balancing relations
-`(v · σ) ⊗ s - v ⊗ (σ · s)`, and which intertwines the diagonal action of `GL d ℂ` on the
-tensor-power factor with the action on the Schur functor. So it induces a `GL d ℂ`-equivariant
-equivalence `(ℂᵈ)^{⊗n} ⊗_{ℂ[Sₙ]} S^μ ≅ 𝕊^μ(ℂᵈ)`, also when `μ` has more than `d` rows, where
-both sides vanish. -/
+/-- *The balanced tensor presentation of the Schur functor.* There is a surjective linear map
+$`(\mathbb{C}^d)^{\otimes n} \otimes S^{\mu} \to \mathbb{S}^{\mu}(\mathbb{C}^d)` whose kernel is
+exactly the span of the balancing relations
+$`(v \cdot \sigma) \otimes s - v \otimes (\sigma \cdot s)`, and which intertwines the diagonal
+action of $`\operatorname{GL} d \mathbb{C}` on the tensor-power factor with the action on the Schur
+functor. So it induces a $`\operatorname{GL} d \mathbb{C}`-equivariant equivalence
+$`(\mathbb{C}^d)^{\otimes n} \otimes_{\mathbb{C}[S_n]} S^{\mu} \cong \mathbb{S}^{\mu}(\mathbb{C}^d)`,
+also when {lean}`μ` has more than {lean}`d` rows, where both sides vanish. -/
 theorem balancedSchurPresentation :
     ∃ f : ((⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ⊗[ℂ] spechtModuleℂ μ) →ₗ[ℂ]
         schurFunctor d (YoungDiagram.ofPartition μ),

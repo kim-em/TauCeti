@@ -11,46 +11,64 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.P
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.JetPairing.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Denominator
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UnitaryIrreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fock (jet) pairing inverts the Weyl Gram matrix up to the hook number
 
-For a Young diagram `μ` with `μ.colLen 0 ≤ N` and `μ.colLen 0 ≤ n`, let `jetPairingMatrix R N μ hμ`
-be the matrix of jet (Fock) pairings of the standard bideterminant basis, and let
-`hookNumber R μ hN hμ` be the hook number (the self-pairing of the highest-weight bideterminant).
+For a Young diagram $`\mu` with $`\operatorname{colLen}(\mu, 0) \le N` and
+$`\operatorname{colLen}(\mu, 0) \le n`, let $`\operatorname{jetPairingMatrix}(R, N, \mu, h_\mu)` be
+the matrix of jet (Fock) pairings of the standard bideterminant basis, and let
+$`\operatorname{hookNumber}(R, \mu, h_N, h_\mu)` be the hook number (the self-pairing of the
+highest-weight bideterminant).
 
-By `TauCeti.DualWeylModule.jetPairingMatrix_mul_schurMatrix_transpose` and
-`TauCeti.DualWeylModule.gramMatrix_mul_schurMatrix`, the product `F * G` commutes with
-`schurMatrix μ g` for every square matrix `g`. Over `ℂ`, Schur's lemma
-(`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_schurMatrix`) forces `F * G = c • 1`.
-Evaluating at the highest-weight basis vector `Pi.single T₀ 1` — which is the `T₀`-th column of
-`G` (`TauCeti.DualWeylModule.col_gramMatrix_highestWeight`) — identifies `c = hookNumber ℂ μ hN hμ`.
-Since `G` is invertible over `ℂ` (`TauCeti.DualWeylModule.det_gramMatrix_ne_zero`),
-`G * F = hookNumber • 1` holds over `ℂ`, descends to `ℤ`, base-changes to every commutative ring
-`R`, and extends to multi-place Kronecker products.
+By {name}`TauCeti.DualWeylModule.jetPairingMatrix_mul_schurMatrix_transpose` and
+{name}`TauCeti.DualWeylModule.gramMatrix_mul_schurMatrix`, the product $`F \cdot G` commutes with
+$`\operatorname{schurMatrix}(\mu, g)` for every square matrix $`g`. Over $`\mathbb{C}`, Schur's
+lemma ({name}`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_schurMatrix`) forces
+$`F \cdot G = c \cdot 1`. Evaluating at the highest-weight basis vector {name}`Pi.single` $`T_0`
+$`1` — which is the $`T_0`-th column of $`G`
+({name}`TauCeti.DualWeylModule.col_gramMatrix_highestWeight`)
+— identifies $`c = \operatorname{hookNumber}(\mathbb{C}, \mu, h_N, h_\mu)`. Since $`G` is invertible
+over $`\mathbb{C}` ({name}`TauCeti.DualWeylModule.det_gramMatrix_ne_zero`),
+$`G \cdot F = \operatorname{hookNumber} \cdot 1` holds over $`\mathbb{C}`, descends to
+$`\mathbb{Z}`, base-changes to every commutative ring $`R`, and extends to multi-place Kronecker
+products.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.gramMatrix_mul_jetPairingMatrix` and
-  `TauCeti.DualWeylModule.prodGramMatrix_mul_kroneckerPi_jetPairingMatrix`: single-place and
-  multi-place Fock-inversion identities `G * F = hookNumber • 1` over every commutative ring `R`.
-* `TauCeti.DualWeylModule.jetPairing_gramPoly_bideterminant` and
-  `TauCeti.DualWeylModule.jetPairing_gramPoly_gramPoly`: pairing `gramPoly` with a standard
-  bideterminant or another `gramPoly` recovers `hookNumber * ξ U` and
-  `hookNumber * (ξ ⬝ᵥ (G *ᵥ η))`.
+* {forward}`TauCeti.DualWeylModule.gramMatrix_mul_jetPairingMatrix` and
+  {forward}`TauCeti.DualWeylModule.prodGramMatrix_mul_kroneckerPi_jetPairingMatrix`: single-place
+  and multi-place Fock-inversion identities $`G \cdot F = \operatorname{hookNumber} \cdot 1` over
+  every commutative ring $`R`.
+* {forward}`TauCeti.DualWeylModule.jetPairing_gramPoly_bideterminant` and
+  {forward}`TauCeti.DualWeylModule.jetPairing_gramPoly_gramPoly`: pairing
+  {forward_lean (ns := TauCeti.DualWeylModule)}`gramPoly` with a standard bideterminant or another
+  {forward_lean (ns := TauCeti.DualWeylModule)}`gramPoly` recovers
+  $`\operatorname{hookNumber} \cdot \xi(U)` and
+  $`\operatorname{hookNumber} \cdot (\xi \cdot (G \eta))`.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003): duality of Weyl and dual Weyl lattices.
 
 ## Provenance
 
-Adapted and generalized from `New.weylGram_mul_fockMatrix`, `New.fockPairing_toPoly_nablaBasis`,
-and `New.fockPairing_toPoly_toPoly` in `src/Lib/GLn/SchurModule/GramMatrix.lean` of `grh-lean`
+Adapted and generalized from the source's Gram–Fock matrix product lemma, the source's lemma pairing
+a polynomial with the nabla basis, and the source's lemma pairing two polynomials in
+[src/Lib/GLn/SchurModule/GramMatrix.lean][GramMatrix] of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision
-`72fead1`, formulated here in the semistandard-tableau basis using `gramMatrix`,
-`jetPairingMatrix`, `hookNumber`, and Schur's lemma from `DualWeylModule/UnitaryIrreducible.lean`.
+[72fead1][grhlean-72fead1], formulated here in the semistandard-tableau basis using
+{forward_lean (ns := TauCeti.DualWeylModule)}`gramMatrix`,
+{forward_lean (ns := TauCeti.DualWeylModule)}`jetPairingMatrix`,
+{forward_lean (ns := TauCeti.DualWeylModule)}`hookNumber`, and Schur's lemma from
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UnitaryIrreducible`.
+
+[GramMatrix]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/GramMatrix.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,8 +81,8 @@ section SinglePlace
 
 variable {R : Type*} [CommRing R] {N n : ℕ} {μ : YoungDiagram}
 
-/-- **Fock-pairing inversion of the Weyl Gram matrix (single place).** Over every commutative ring
-`R`, `gramMatrix R N μ * jetPairingMatrix R N μ hμ = hookNumber R μ hN hμ • 1`. -/
+/-- *Fock-pairing inversion of the Weyl Gram matrix (single place).* Over every commutative ring
+{lean}`R`, {lean}`gramMatrix R N μ * jetPairingMatrix R N μ hμ = hookNumber R μ hN hμ • 1`. -/
 theorem gramMatrix_mul_jetPairingMatrix [DecidableEq (BoundedSSYT N μ)]
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     gramMatrix R N μ * jetPairingMatrix R N μ hμ = hookNumber R μ hN hμ • 1 := by
@@ -97,8 +115,8 @@ theorem gramMatrix_mul_jetPairingMatrix [DecidableEq (BoundedSSYT N μ)]
     ← gramMatrix_map (Int.castRingHom ℂ), ← Matrix.map_mul] at hTU
   exact Int.cast_injective (by simpa [Matrix.one_apply] using hTU)
 
-/-- Pairing `gramPoly R N μ hμ ξ` with a standard bideterminant `b_U` recovers `hookNumber * ξ U`,
-over every commutative ring `R`. -/
+/-- Pairing {lean}`gramPoly R N μ hμ ξ` with a standard bideterminant $`b_U` recovers
+$`\operatorname{hookNumber} \cdot \xi(U)`, over every commutative ring {lean}`R`. -/
 theorem jetPairing_gramPoly_bideterminant
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) (ξ : BoundedSSYT N μ → R) (U : BoundedSSYT N μ) :
     jetPairing (gramPoly R N μ hμ ξ)
@@ -108,8 +126,10 @@ theorem jetPairing_gramPoly_bideterminant
   simpa [gramPoly_apply] using
     jetPairing_sum_gramMatrix_mulVec_bideterminant hμ (gramMatrix_mul_jetPairingMatrix hN hμ) ξ U
 
-/-- Pairing two Gram polynomials `gramPoly R N μ hμ ξ` and `gramPoly R N μ hμ η` recovers
-`hookNumber * (ξ ⬝ᵥ (gramMatrix R N μ *ᵥ η))`, over every commutative ring `R`. -/
+/-- Pairing two Gram polynomials {lean}`gramPoly R N μ hμ ξ` and {lean}`gramPoly R N μ hμ η`
+recovers
+$`\operatorname{hookNumber} \cdot (\xi \cdot (\operatorname{gramMatrix}(R, N, \mu) \, \eta))`, over
+every commutative ring {lean}`R`. -/
 theorem jetPairing_gramPoly_gramPoly
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) (ξ η : BoundedSSYT N μ → R) :
     jetPairing (gramPoly R N μ hμ ξ)
@@ -123,10 +143,10 @@ end SinglePlace
 
 section MultiPlace
 
-/-- **Multi-place Fock-pairing inversion of the Weyl Gram matrix.** Over every commutative ring `R`
-and finite family of places `Φ`, the multi-place Gram matrix `prodGramMatrix R N μ` times the
-Kronecker product of the jet-pairing matrices equals the product of the hook numbers times the
-identity. -/
+/-- *Multi-place Fock-pairing inversion of the Weyl Gram matrix.* Over every commutative ring
+{lean}`R` and finite family of places {lean}`Φ`, the multi-place Gram matrix
+{lean}`prodGramMatrix R N μ` times the Kronecker product of the jet-pairing matrices equals the
+product of the hook numbers times the identity. -/
 theorem prodGramMatrix_mul_kroneckerPi_jetPairingMatrix {R : Type*} [CommRing R]
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N n : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]

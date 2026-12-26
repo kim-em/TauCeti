@@ -9,41 +9,58 @@ public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 public import TauCeti.LinearAlgebra.PiTensorProduct.Chain.Basic
 public import TauCeti.RepresentationTheory.Coinduced.KernelLift
 
+set_option doc.verso true
+
 /-!
 # Jointly invariant combinations of chains of kernel lifts at free levels
 
-Let `k j` be kernels (`Representation.CoindKernel`) from the smooth coinduced vectors of stage `j`
-to those of stage `j + 1`, with levels `K j`. A family `(L x, Φ x)_{x ∈ s}` is **jointly
-invariant** if `∑ x, L x (β (⨂ Φ x))` does not change when each datum `Φ x j` is moved by
-`ω (a j, a (j + 1))`, for all `a j ∈ K j` that are `1` from stage `m` on and all linear `β`.
-At free levels (all stabilizers `φ(H j) ∩ g K j g⁻¹` trivial), the combination of the chains with
-data `Φ x`, applied to `f` fixed by `K 0`, is then a plain sum over the tuples of classes in
-`φ(H j) \ G j / K j` of products of the kernels at representatives, so a sum of
-`∏_{j<m} #(φ(H j) \ G j / K j)` elements of any set containing the admissible values.
+Let $`k_j` be kernels ({name}`Representation.CoindKernel`) from the smooth coinduced vectors of
+stage $`j` to those of stage $`j + 1`, with levels $`K_j`. A family $`(L_x, \Phi_x)_{x \in s}` is
+*jointly invariant* if $`\sum_x L_x(\beta(\bigotimes \Phi_x))` does not change when each datum
+$`\Phi_{x,j}` is moved by $`\omega(a_j, a_{j+1})`, for all $`a_j \in K_j` that are $`1` from stage
+$`m` on and all linear $`\beta`. At free levels (all stabilizers $`\varphi(H_j) \cap g K_j g^{-1}`
+trivial), the combination of the chains with data $`\Phi_x`, applied to $`f` fixed by $`K_0`, is
+then a plain sum over the tuples of classes in $`\varphi(H_j) \backslash G_j / K_j` of products of
+the kernels at representatives, so a sum of
+$`\prod_{j<m} \#(\varphi(H_j) \backslash G_j / K_j)` elements of any set containing the
+admissible values.
 
 ## Main definitions and results
 
-* `Representation.CoindKernel.compUpTo_lift_ω`: equivariance of a chain of lifts.
-* `Representation.CoindKernel.IsJointlyInvariant` (with `isJointlyInvariant_iff`),
-  `Representation.CoindKernel.kernelProduct`, with `kernelProduct_zero`, `kernelProduct_succ` and
-  `tensorChainLift_tprod_eq_kernelProduct`.
-* `Representation.CoindKernel.IsJointlyInvariant.sum_compUpTo_eq_finsum`,
-  `Representation.CoindKernel.IsJointlyInvariant.sum_compUpTo_mem_nsmul`.
+* {forward}`Representation.CoindKernel.compUpTo_lift_ω`: equivariance of a chain of lifts.
+* {forward}`Representation.CoindKernel.IsJointlyInvariant` (with
+  {forward}`Representation.CoindKernel.isJointlyInvariant_iff`),
+  {forward}`Representation.CoindKernel.kernelProduct`, with
+  {forward}`Representation.CoindKernel.kernelProduct_zero`,
+  {forward}`Representation.CoindKernel.kernelProduct_succ` and
+  {forward}`Representation.CoindKernel.tensorChainLift_tprod_eq_kernelProduct`.
+* {forward}`Representation.CoindKernel.IsJointlyInvariant.sum_compUpTo_eq_finsum`,
+  {forward}`Representation.CoindKernel.IsJointlyInvariant.sum_compUpTo_mem_nsmul`.
 
-The chain is `LinearMap.compUpTo (fun j ↦ (k j).lift (hK j) (Φ j)) m f`, that is
-`TauCeti.TensorChain.lift` of the lifts on the pure tensor of the data (`lift_tprod_nat`).
+The chain is $`\operatorname{compUpTo}(j \mapsto \operatorname{lift}_{k_j}(\Phi_j))\, m\, f`
+({name}`LinearMap.compUpTo` of the {name}`Representation.CoindKernel.lift`s), that is
+{name}`TauCeti.TensorChain.lift` of the lifts on the pure tensor of the data
+({name}`TauCeti.TensorChain.lift_tprod_nat`).
 
 ## Attribution
 
-Adapted from `New.chain`, `New.IsJointlyInvariant`, `New.kernelProduct`,
-`New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct`, `New.kernelProduct_induction` and
-`New.IsJointlyInvariant.sum_chain_mem_nsmul` in
-[grh-lean's `New/UpperBound/Objects/LiftChains.lean` at `72fead1`][short-proof]
+Adapted from [New.chain][LiftChains-67], [New.IsJointlyInvariant][LiftChains-170],
+[New.kernelProduct][LiftChains-188],
+[New.IsJointlyInvariant.sum\_chain\_eq\_sum\_kernelProduct][LiftChains-225],
+[New.kernelProduct\_induction][LiftChains-284] and
+[New.IsJointlyInvariant.sum\_chain\_mem\_nsmul][LiftChains-323] in
+[grh-lean's New/UpperBound/Objects/LiftChains.lean at 72fead1][short-proof]
 (Apache 2.0, Copyright 2026 Anthropic, PBC), there for theta kernels between algebraic modular
 forms on standard definite unitary groups; here for kernels between smooth vectors of any
 coinduced representations.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+[LiftChains-67]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L67
+[LiftChains-170]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L170
+[LiftChains-188]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L188
+[LiftChains-225]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L225
+[LiftChains-284]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L284
+[LiftChains-323]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L323
 -/
 
 public section
@@ -63,10 +80,11 @@ variable {R : Type*} [CommSemiring R] {H G W S : ℕ → Type*} [∀ j, Group (H
   (k : ∀ j, CoindKernel (φ j) (φ (j + 1)) (σ j) (σ (j + 1)) (S j))
   {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- **Joint invariance** of `(L x, Φ x)_{x ∈ s}` at stage `m` for the levels `K j`: for every
-tuple `a` with `a j ∈ K j`, and `a j = 1` for `j ≥ m`, and every linear map `β` from the tensors of
-the first `m` data to the coefficients of stage `m`, moving each datum `Φ x j` by
-`ω (a j, a (j + 1))` does not change `∑ x ∈ s, L x (β (⨂ Φ x))`. -/
+/-- *Joint invariance* of $`(L x, \Phi x)_{x \in s}` at stage {lean}`m` for the levels $`K j`: for
+every tuple $`a` with $`a j \in K j`, and $`a j = 1` for $`j \ge m`, and every linear map $`\beta`
+from the tensors of the first {lean}`m` data to the coefficients of stage {lean}`m`, moving each
+datum $`\Phi x j` by $`\omega (a j, a (j + 1))` does not change
+$`\sum_{x \in s} L x (\beta (\bigotimes \Phi x))`. -/
 def IsJointlyInvariant (K : ∀ j, Subgroup (G j)) {X : Type*} (m : ℕ) (s : Finset X)
     (L : X → W m →ₗ[R] M) (Φ : X → ∀ j, S j) : Prop :=
   ∀ a : ∀ j, G j, (∀ j, a j ∈ K j) → (∀ j, m ≤ j → a j = 1) →
@@ -77,7 +95,7 @@ def IsJointlyInvariant (K : ∀ j, Subgroup (G j)) {X : Type*} (m : ℕ) (s : Fi
 -- `IsJointlyInvariant` is not exposed; this `Iff.rfl` is its characteristic lemma, so that other
 -- modules can introduce and eliminate it.
 omit [∀ j, SeparatelyContinuousMul (G j)] in
-/-- Unfolding `IsJointlyInvariant`. -/
+/-- Unfolding {name}`IsJointlyInvariant`. -/
 theorem isJointlyInvariant_iff (K : ∀ j, Subgroup (G j)) {X : Type*} (m : ℕ) (s : Finset X)
     (L : X → W m →ₗ[R] M) (Φ : X → ∀ j, S j) :
     IsJointlyInvariant k K m s L Φ ↔
@@ -88,35 +106,38 @@ theorem isJointlyInvariant_iff (K : ∀ j, Subgroup (G j)) {X : Type*} (m : ℕ)
             ∑ x ∈ s, L x (β (PiTensorProduct.tprod R fun i : Fin m ↦ Φ x i)) :=
   Iff.rfl
 
-/-- The **product of the first `m` kernels** at the points `g j`, applied to the value of `f` at
-`g 0`: factor `j` is `toHom` of the datum `Φ j` moved by `ω (g j, g (j + 1))`. -/
+/-- The *product of the first {lean}`m` kernels* at the points $`g j`, applied to the value of
+{lean}`f` at {lean}`g 0`: factor $`j` is {name}`toHom` of the datum $`\Phi j` moved by
+$`\omega (g j, g (j + 1))`. -/
 def kernelProduct (Φ : ∀ j, S j) (f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule)
     (g : ∀ j, G j) (m : ℕ) : W m :=
   LinearMap.compUpTo (M := W) (fun j ↦ (k j).toHom ((k j).ω (g j, g (j + 1)) (Φ j))) m
     (f.val.val (g 0))
 
-/-- The product of no kernels is the value of `f` at `g 0`. -/
+/-- The product of no kernels is the value of {lean}`f` at {lean}`g 0`. -/
 @[simp]
 theorem kernelProduct_zero (Φ : ∀ j, S j) (f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule)
     (g : ∀ j, G j) : kernelProduct k Φ f g 0 = f.val.val (g 0) :=
   LinearMap.compUpTo_zero_apply _ _
 
-/-- The product of `m + 1` kernels is the last kernel applied to the product of the first `m`. -/
+/-- The product of $`m + 1` kernels is the last kernel applied to the product of the first
+{lean}`m`. -/
 theorem kernelProduct_succ (Φ : ∀ j, S j) (f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule)
     (g : ∀ j, G j) (m : ℕ) :
     kernelProduct k Φ f g (m + 1) =
       (k m).toHom ((k m).ω (g m, g (m + 1)) (Φ m)) (kernelProduct k Φ f g m) :=
   LinearMap.compUpTo_succ_apply _ _ _
 
-/-- The product of the first `m` kernels at the points `g j` is linear in the tensor of the data:
-it is `TauCeti.TensorChain.lift` of the kernels at the `g j` on the pure tensor of the `Φ j`. -/
+/-- The product of the first {lean}`m` kernels at the points $`g j` is linear in the tensor of the
+data: it is {name}`TauCeti.TensorChain.lift` of the kernels at the $`g j` on the pure tensor of the
+$`\Phi j`. -/
 theorem tensorChainLift_tprod_eq_kernelProduct (Φ : ∀ j, S j)
     (f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule) (g : ∀ j, G j) (m : ℕ) :
     TensorChain.lift (fun j ↦ (k j).toHom ∘ₗ (k j).ω (g j, g (j + 1))) (f.val.val (g 0)) m
         (PiTensorProduct.tprod R fun i : Fin m ↦ Φ i) = kernelProduct k Φ f g m := by
   simp only [TensorChain.lift_tprod_nat, LinearMap.comp_apply, kernelProduct]
 
-/-- The product of the first `m` kernels depends only on the points `g j` with `j ≤ m`. -/
+/-- The product of the first {lean}`m` kernels depends only on the points $`g j` with $`j \le m`. -/
 theorem kernelProduct_congr {Φ : ∀ j, S j} {f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule}
     {g g' : ∀ j, G j} {m : ℕ} (h : ∀ j ≤ m, g j = g' j) :
     kernelProduct k Φ f g m = kernelProduct k Φ f g' m := by
@@ -124,8 +145,9 @@ theorem kernelProduct_congr {Φ : ∀ j, S j} {f : (coind (φ 0) (σ 0)).smoothV
   congr 1
   exact LinearMap.compUpTo_congr fun j hj ↦ by simp only [h j hj.le, h (j + 1) hj]
 
-/-- If a property `P` of points and coefficients holds for the values of `f` and each of the first
-`m` kernels carries it from stage `j` to stage `j + 1`, it holds for their product. -/
+/-- If a property {lean}`P` of points and coefficients holds for the values of {lean}`f` and each of
+the first {lean}`m` kernels carries it from stage $`j` to stage $`j + 1`, it holds for their
+product. -/
 theorem kernelProduct_induction (P : ∀ j, G j → W j → Prop) {Φ : ∀ j, S j} {m : ℕ}
     (h_step : ∀ j < m, ∀ (g : G j) (g' : G (j + 1)) (w : W j),
       P j g w → P (j + 1) g' ((k j).toHom ((k j).ω (g, g') (Φ j)) w))
@@ -137,7 +159,8 @@ theorem kernelProduct_induction (P : ∀ j, G j → W j → Prop) {Φ : ∀ j, S
     rw [kernelProduct_succ]
     exact h_step j j.lt_succ_self _ _ _ (ih fun i hi ↦ h_step i (by omega))
 
-/-- `β` on the first `j` factors, followed by the kernel `k j` at `(a, a')` on the last one. -/
+/-- {lean}`β` on the first {lean}`j` factors, followed by the kernel {lean}`k j` at $`(a, a')` on
+the last one. -/
 private def stepLift {j : ℕ} (a : G j) (a' : G (j + 1)) (β : (⨂[R] i : Fin j, S i) →ₗ[R] W j) :
     (⨂[R] i : Fin (j + 1), S i) →ₗ[R] W (j + 1) :=
   TensorProduct.lift ((k j).toHom.compl₁₂ ((k j).ω (a, a')) β).flip ∘ₗ
@@ -154,7 +177,7 @@ private theorem stepLift_tprod {j : ℕ} (a : G j) (a' : G (j + 1))
     LinearMap.compl₁₂_apply]
 
 omit [∀ j, SeparatelyContinuousMul (G j)] in
-/-- `stepLift_tprod` for the restriction to `Fin (j + 1)` of a sequence `ψ`. -/
+/-- {name}`stepLift_tprod` for the restriction to {lean}`Fin (j + 1)` of a sequence {lean}`ψ`. -/
 private theorem stepLift_tprod_nat {j : ℕ} (a : G j) (a' : G (j + 1))
     (β : (⨂[R] i : Fin j, S i) →ₗ[R] W j) (ψ : ∀ i, S i) :
     stepLift k a a' β (PiTensorProduct.tprod R fun i : Fin (j + 1) ↦ ψ i) =
@@ -164,8 +187,8 @@ private theorem stepLift_tprod_nat {j : ℕ} (a : G j) (a' : G (j + 1))
 variable [∀ j, Module ℚ (W j)] [Module ℚ M] {K : ∀ j, Subgroup (G j)}
   (hK : ∀ j, HasFiniteType (φ j).range (K j))
 
-/-- **Equivariance of a chain of lifts**: moving each datum `Φ j` by `ω (a j, a (j + 1))` and
-translating `f` by `a 0` translates the chain of length `m` by `a m`. -/
+/-- *Equivariance of a chain of lifts*: moving each datum $`\Phi j` by $`\omega (a j, a (j + 1))`
+and translating {lean}`f` by {lean}`a 0` translates the chain of length {lean}`m` by {lean}`a m`. -/
 theorem compUpTo_lift_ω (a : ∀ j, G j) (Φ : ∀ j, S j)
     (f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule) (m : ℕ) :
     LinearMap.compUpTo (fun j ↦ (k j).lift (hK j) ((k j).ω (a j, a (j + 1)) (Φ j))) m
@@ -177,7 +200,7 @@ theorem compUpTo_lift_ω (a : ∀ j, G j) (Φ : ∀ j, S j)
   | succ m ih => simp only [LinearMap.compUpTo_succ_apply, ih, lift_equivariant]
 
 omit [∀ j, SeparatelyContinuousMul (G j)] [∀ j, Module ℚ (W j)] [Module ℚ M] in
-/-- Absorbing the last kernel at `(a, a')` into the coefficients `L x` keeps joint invariance. -/
+/-- Absorbing the last kernel at $`(a, a')` into the coefficients $`L x` keeps joint invariance. -/
 private theorem IsJointlyInvariant.comp_toHom {X : Type*} {j : ℕ} {s : Finset X}
     {L : X → W (j + 1) →ₗ[R] M} {Φ : X → ∀ j, S j} (h_inv : IsJointlyInvariant k K (j + 1) s L Φ)
     (a : G j) (a' : G (j + 1)) :
@@ -192,7 +215,7 @@ private theorem IsJointlyInvariant.comp_toHom {X : Type*} {j : ℕ} {s : Finset 
 
 omit [Module ℚ M] in
 /-- The summed integrand of the last lift of a jointly invariant combination of chains of length
-`j + 1` is right invariant under `K j`. -/
+$`j + 1` is right invariant under {lean}`K j`. -/
 private theorem IsJointlyInvariant.integrand_mul_right {X : Type*} {j : ℕ} {s : Finset X}
     {L : X → W (j + 1) →ₗ[R] M} {Φ : X → ∀ j, S j} (h_inv : IsJointlyInvariant k K (j + 1) s L Φ)
     {f : (coind (φ 0) (σ 0)).smoothVectors.toSubmodule}
@@ -229,12 +252,13 @@ private theorem IsJointlyInvariant.integrand_mul_right {X : Type*} {j : ℕ} {s 
       Subrepresentation.coe_toRepresentation_apply, coe_coind_apply]
   · rw [stepLift_tprod_nat, hβ]
 
-/-- **A jointly invariant combination of chains at free levels is a plain sum over tuples of
-classes.** Let `(L x, Φ x)_{x ∈ s}` be jointly invariant at stage `m`, let the levels `K j`,
-`j < m`, be free and let `f` be fixed by `K 0`. Then the value at `g m` of the combination of the
-chains is the sum, over the tuples `c` of classes in `φ(H j) \ G j / K j`, `j < m`, of
-`∑ x, L x (kernelProduct (Φ x) f q m)`, where `q` lists representatives of the `c j` and then
-the points `g j`, `j ≥ m`. -/
+/-- *A jointly invariant combination of chains at free levels is a plain sum over tuples of
+classes.* Let $`(L x, \Phi x)_{x \in s}` be jointly invariant at stage {lean}`m`, let the levels
+$`K j`, $`j < m`, be free and let {lean}`f` be fixed by {lean}`K 0`. Then the value at {lean}`g m`
+of the combination of the chains is the sum, over the tuples $`c` of classes in
+$`\varphi(H j) \backslash G j / K j`, $`j < m`, of
+$`\sum_x L x (\operatorname{kernelProduct}(\Phi x, f, q, m))`, where $`q` lists representatives of
+the $`c j` and then the points $`g j`, $`j \ge m`. -/
 theorem IsJointlyInvariant.sum_compUpTo_eq_finsum {X : Type*} {m : ℕ} {s : Finset X}
     {L : X → W m →ₗ[R] M} {Φ : X → ∀ j, S j} (h_inv : IsJointlyInvariant k K m s L Φ)
     (h_free : ∀ j < m, ∀ g : G j, mackeySubgroup g (K j) (φ j).range = ⊥)
@@ -286,12 +310,13 @@ theorem IsJointlyInvariant.sum_compUpTo_eq_finsum {X : Type*} {m : ℕ} {s : Fin
         rw [dite_eq_right hij, dite_eq_left (by omega : i < i + 1), Function.update_self]
         dsimp only [Fin.last]
 
-/-- **A jointly invariant combination of chains at free levels is a sum of class-many terms.**
-Under the hypotheses of `IsJointlyInvariant.sum_compUpTo_eq_finsum`, let a property `P` hold for
-the values of `f` and be carried by each kernel `k j` with datum `Φ x j` from stage `j` to stage
-`j + 1`, and let `A` contain `∑ x, L x (β (⨂ Φ x))` for every linear `β` such that all
-`β (⨂ Φ x)` satisfy `P` at `p`. Then the value at `p` of the combination of the chains is a sum of
-`∏ j < m, #(φ(H j) \ G j / K j)` elements of `A`. -/
+/-- *A jointly invariant combination of chains at free levels is a sum of class-many terms.* Under
+the hypotheses of {name}`IsJointlyInvariant.sum_compUpTo_eq_finsum`, let a property {lean}`P` hold
+for the values of {lean}`f` and be carried by each kernel $`k j` with datum $`\Phi x j` from stage
+$`j` to stage $`j + 1`, and let {lean}`A` contain $`\sum_x L x (\beta (\bigotimes \Phi x))` for
+every linear $`\beta` such that all $`\beta (\bigotimes \Phi x)` satisfy {lean}`P` at {lean}`p`.
+Then the value at {lean}`p` of the combination of the chains is a sum of
+$`\prod_{j < m} \#(\varphi(H j) \backslash G j / K j)` elements of {lean}`A`. -/
 theorem IsJointlyInvariant.sum_compUpTo_mem_nsmul {X : Type*} {m : ℕ} {s : Finset X}
     {L : X → W m →ₗ[R] M} {Φ : X → ∀ j, S j} (h_inv : IsJointlyInvariant k K m s L Φ)
     (h_free : ∀ j < m, ∀ g : G j, mackeySubgroup g (K j) (φ j).range = ⊥)

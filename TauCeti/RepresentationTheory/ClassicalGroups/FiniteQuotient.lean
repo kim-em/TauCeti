@@ -10,19 +10,21 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FiniteQuotient
 import Mathlib.Data.FunLike.Fintype
 
+set_option doc.verso true
+
 /-!
 # General linear group representations on finite modules
 
-A representation of `GL n F` on a finite module over any semiring is
-trivial on `SL n F` if `F` has characteristic zero. In positive rank it factors uniquely
-through a representation of `Fˣ` along the determinant. Continuity is not required.
-For a finitely generated module over a finite semiring, `Module.finite_of_finite` supplies
-the finiteness hypothesis.
+A representation of $`\operatorname{GL}(n, F)` on a finite module over any semiring is trivial on
+$`\operatorname{SL}(n, F)` if $`F` has characteristic zero. In positive rank it factors uniquely
+through a representation of $`F^x` along the determinant. Continuity is not required. For a finitely
+generated module over a finite semiring, {name}`Module.finite_of_finite` supplies the finiteness
+hypothesis.
 
 In particular this applies to every finite-dimensional representation over a finite field,
 such as the finite-dimensional subrepresentations of mod-p tower cohomology. It reduces
 the search for a character subrepresentation to the corresponding question for the
-abelian group `Fˣ`.
+abelian group $`F^x`.
 
 ## References
 

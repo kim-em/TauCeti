@@ -12,10 +12,12 @@ import TauCeti.LinearAlgebra.SymmetricPower.Basis
 import TauCeti.RepresentationTheory.ClassicalGroups.Diagonal
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Cauchy
 
+set_option doc.verso true
+
 /-!
 # The characters of rectangular matrix forms
 
-The product basis of the two standard modules has diagonal eigenvalues `xᵢ yⱼ`. Taking its
+The product basis of the two standard modules has diagonal eigenvalues $`x_i y_j`. Taking its
 symmetric power gives the complete homogeneous symmetric polynomial in those eigenvalues.
 The Cauchy identity then expresses the torus character as a sum of products of Weyl characters,
 the character identity of polynomial Howe duality. Unitary diagonalization gives the same
@@ -23,8 +25,8 @@ identity everywhere on the product of unitary groups.
 
 ## References
 
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 4, (4.3).
 -/
 
@@ -37,7 +39,7 @@ namespace TauCeti
 
 variable {k : Type} [Field k] {m n : ℕ}
 
-/-- The character of degree-`d` rectangular forms on a pair of diagonal matrices is the
+/-- The character of degree-{lean}`d` rectangular forms on a pair of diagonal matrices is the
 complete homogeneous symmetric polynomial in the pairwise products of their diagonal entries. -/
 theorem char_rectangularHomogeneousMatrixRep_diagGL (d : ℕ) (x : Fin m → kˣ) (y : Fin n → kˣ) :
     (rectangularHomogeneousMatrixRep d).character (GeneralLinearGroup.diagonal x,
@@ -56,7 +58,7 @@ theorem char_rectangularHomogeneousMatrixRep_diagGL (d : ℕ) (x : Fin m → kˣ
     smul_comm (x i : k) (y j : k)]
 
 /-- The Cauchy character identity for rectangular matrix forms on the pair of diagonal tori:
-there is one product of Weyl characters per partition of the degree with at most `min m n`
+there is one product of Weyl characters per partition of the degree with at most {lean}`min m n`
 parts. -/
 theorem char_rectangularHomogeneousMatrixRep_diagGL_eq_sum [CharZero k] (d : ℕ)
     (x : Fin m → kˣ) (y : Fin n → kˣ) :
@@ -78,8 +80,9 @@ theorem char_rectangularHomogeneousMatrixRep_diagGL_eq_sum [CharZero k] (d : ℕ
   · rw [schurPoly_eq_zero_of_card_lt (σ := Fin n) _ (by simpa only [Fintype.card_fin] using hn),
       map_zero, mul_zero]
 
-/-- On `U(m) × U(n)`, the degree-`d` matrix-form character is the sum of products of the
-restricted Weyl characters, one product for each partition of `d` with at most `min m n` parts. -/
+/-- On $`U(m) \times U(n)`, the degree-{lean}`d` matrix-form character is the sum of products of the
+restricted Weyl characters, one product for each partition of {lean}`d` with at most {lean}`min m n`
+parts. -/
 theorem char_rectangularHomogeneousMatrixRep_unitary_eq_sum (d : ℕ)
     (u : unitaryGroup (Fin m) ℂ) (v : unitaryGroup (Fin n) ℂ) :
     (rectangularHomogeneousMatrixRep d).character (Unitary.toUnits u, Unitary.toUnits v) =

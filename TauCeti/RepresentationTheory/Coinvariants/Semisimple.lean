@@ -11,21 +11,24 @@ public import Mathlib.RepresentationTheory.Semisimple
 
 import TauCeti.RepresentationTheory.Coinvariants
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors and coinvariants of semisimple representations
 
-Let `ρ` be a representation of a group `G` on a vector space `V` over a field `k`. Its coinvariant
-kernel `Representation.Coinvariants.ker ρ` is the subspace spanned by the vectors `ρ g v - v`. When
-`ρ` is semisimple, `V` is spanned by the fixed vectors and the coinvariant kernel
-(`Representation.invariants_sup_coinvariantsKer_eq_top`): the coinvariant kernel is a
-subrepresentation, and each vector `v` of an invariant complement of it is fixed, because
-`ρ g v - v` lies both in the complement and in the kernel.
+Let $`\rho` be a representation of a group $`G` on a vector space $`V` over a field $`k`. Its
+coinvariant kernel {name}`Representation.Coinvariants.ker` of $`\rho` is the subspace spanned by
+the vectors $`\rho g v - v`. When $`\rho` is semisimple, $`V` is spanned by the fixed vectors and
+the coinvariant kernel ({forward}`Representation.invariants_sup_coinvariantsKer_eq_top`): the
+coinvariant kernel is a subrepresentation, and each vector $`v` of an invariant complement of it is
+fixed, because $`\rho g v - v` lies both in the complement and in the kernel.
 
-For a representation preserving a form, the vectors `ρ g v - v` are orthogonal to the fixed vectors,
-so this splitting is what decomposes a stable subspace along the fixed vectors, as for the fixed
-vectors of a symplectic representation
-(`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`).
+For a representation preserving a form, the vectors $`\rho g v - v` are orthogonal to the fixed
+vectors, so this splitting is what decomposes a stable subspace along the fixed vectors, as for the
+fixed vectors of a symplectic representation
+({name (scope := "TauCeti.Geometry.Symplectic.Invariants")}`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`).
 -/
 
 public section
@@ -35,9 +38,9 @@ namespace Representation
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V)
 
-/-- **Fixed vectors and the coinvariant kernel span a semisimple representation.** Every vector of
+/-- *Fixed vectors and the coinvariant kernel span a semisimple representation.* Every vector of
 a semisimple representation is a fixed vector plus an element of the coinvariant kernel, the span
-of the vectors `ρ g v - v`. -/
+of the vectors $`\rho g v - v`. -/
 theorem invariants_sup_coinvariantsKer_eq_top [ρ.IsSemisimpleRepresentation] :
     ρ.invariants ⊔ Coinvariants.ker ρ = ⊤ := by
   obtain ⟨D, hD⟩ := exists_isCompl ρ.coinvariantsKerSubrepresentation

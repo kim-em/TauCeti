@@ -13,49 +13,61 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 import TauCeti.RepresentationTheory.Compact.SchurOrthogonality
 import TauCeti.RepresentationTheory.Continuous.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur orthogonality for multi-place dual Weyl modules
 
-This file establishes the Schur orthogonality relations on `∏_τ U(N_τ)` (equipped with its
-normalized Haar probability measure `TauCeti.haarProb`) for the multi-place Schur-matrix
-representation `TauCeti.DualWeylModule.kroneckerPiSchurRep` and its entrywise complex conjugate
-`TauCeti.DualWeylModule.kroneckerPiConjSchurRep` (`u ↦ ρ_{μ, e}(ū)`).
+This file establishes the Schur orthogonality relations on $`\prod_{\tau} U(N_{\tau})` (equipped
+with its normalized Haar probability measure {name}`TauCeti.haarProb`) for the multi-place
+Schur-matrix representation {name}`TauCeti.DualWeylModule.kroneckerPiSchurRep` and its entrywise
+complex conjugate {name}`TauCeti.DualWeylModule.kroneckerPiConjSchurRep`
+($`u \mapsto \rho_{\mu, e}(\bar{u})`).
 
-By `TauCeti.DualWeylModule.isIrreducible_kroneckerPiSchurRep`,
-`TauCeti.DualWeylModule.isIrreducible_kroneckerPiConjSchurRep`, and the continuity of
-`schurMatrix`, both actions define strongly continuous irreducible representations of the compact
-group `∏_τ U(N_τ)` whenever `(μ τ).colLen 0 ≤ N τ` for all `τ`, and the coordinate space is
+By {name}`TauCeti.DualWeylModule.isIrreducible_kroneckerPiSchurRep`,
+{name}`TauCeti.DualWeylModule.isIrreducible_kroneckerPiConjSchurRep`, and the continuity of
+{name (full := TauCeti.DualWeylModule.schurMatrix)}`schurMatrix`, both actions define strongly
+continuous irreducible representations of the compact group $`\prod_{\tau} U(N_{\tau})` whenever
+$`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau)` for all $`\tau`, and the coordinate space is
 subsingleton otherwise. Applying dual Schur orthogonality
-(`ContRepresentation.integral_mul_eq_finrank_inv_mul`) therefore yields the orthogonality
-relations unconditionally for arbitrary linear forms and, in particular, for the invariant
-Hermitian Gram pairing `⟨a, v⟩_G = star a ⬝ᵥ prodGramMatrix ℂ N μ *ᵥ v`.
+({name}`ContRepresentation.integral_mul_eq_finrank_inv_mul`) therefore yields the orthogonality
+relations unconditionally for arbitrary linear forms and, in particular, for the invariant Hermitian
+Gram pairing
+$`\langle a, v \rangle_G = \operatorname{star}(a) \cdot \left(\operatorname{prodGramMatrix}(\mathbb{C}, N, \mu)\, v\right)`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.continuous_kroneckerPiSchurRep` and
-  `TauCeti.DualWeylModule.continuous_kroneckerPiConjSchurRep`: strong continuity of the
+* {forward}`TauCeti.DualWeylModule.continuous_kroneckerPiSchurRep` and
+  {forward}`TauCeti.DualWeylModule.continuous_kroneckerPiConjSchurRep`: strong continuity of the
   multi-place unitary actions.
-* `TauCeti.DualWeylModule.integral_kroneckerPiSchurRep_mul` and
-  `TauCeti.DualWeylModule.integral_kroneckerPiConjSchurRep_mul`: dual Schur orthogonality for
-  arbitrary complex linear forms on `(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ`.
-* `TauCeti.DualWeylModule.integral_kroneckerPiSchurRep_mul_gram` and
-  `TauCeti.DualWeylModule.integral_kroneckerPiConjSchurRep_mul_gram`: Schur orthogonality for
-  an arbitrary linear form against the multi-place Gram form `prodGramMatrix ℂ N μ`.
+* {forward}`TauCeti.DualWeylModule.integral_kroneckerPiSchurRep_mul` and
+  {forward}`TauCeti.DualWeylModule.integral_kroneckerPiConjSchurRep_mul`: dual Schur orthogonality
+  for arbitrary complex linear forms on
+  $`(\forall \tau, \operatorname{BoundedSSYT}(N(\tau), \mu(\tau))) \to \mathbb{C}`.
+* {forward}`TauCeti.DualWeylModule.integral_kroneckerPiSchurRep_mul_gram` and
+  {forward}`TauCeti.DualWeylModule.integral_kroneckerPiConjSchurRep_mul_gram`: Schur orthogonality
+  for an arbitrary linear form against the multi-place Gram form
+  $`\operatorname{prodGramMatrix}(\mathbb{C}, N, \mu)`.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, representations, and invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), ch. 5.
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. **8** (1995), 1–182.
+* R. Goodman and N. R. Wallach, _Symmetry, representations, and invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), ch. 5.
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. *8* (1995), 1–182.
 
 ## Provenance
 
-These statements follow `New.schur_orthogonality`
-(`src/Lib/GLn/SchurModule/SchurOrthogonality.lean`) of
-[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic PBC) at
-revision `72fead1`, proved here by applying `ContRepresentation.integral_mul_eq_finrank_inv_mul`
-to `kroneckerPiSchurRep` and `kroneckerPiConjSchurRep`.
+These statements follow the source's Schur orthogonality theorem
+([src/Lib/GLn/SchurModule/SchurOrthogonality.lean](https://github.com/lsernau/grh-lean/blob/72fead1/src/Lib/GLn/SchurModule/SchurOrthogonality.lean))
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic PBC) at
+revision [72fead1][grhlean-72fead1], proved here by applying
+{name}`ContRepresentation.integral_mul_eq_finrank_inv_mul` to
+{name (full := TauCeti.DualWeylModule.kroneckerPiSchurRep)}`kroneckerPiSchurRep` and
+{name (full := TauCeti.DualWeylModule.kroneckerPiConjSchurRep)}`kroneckerPiConjSchurRep`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -68,8 +80,8 @@ section MultiPlace
 
 variable {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
 
-/-- **Strong continuity of `kroneckerPiSchurRep`.** For any fixed vector `v`, the orbit map
-`u ↦ kroneckerPiSchurRep N μ e u v` on `∏_τ U(N_τ)` is continuous. -/
+/-- *Strong continuity of {name}`kroneckerPiSchurRep`.* For any fixed vector {lean}`v`, the orbit
+map {lean}`fun u ↦ kroneckerPiSchurRep N μ e u v` on $`\prod_{\tau} U(N_{\tau})` is continuous. -/
 theorem continuous_kroneckerPiSchurRep (N : Φ → ℕ) (μ : Φ → YoungDiagram)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ)
     (v : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :
@@ -85,8 +97,9 @@ theorem continuous_kroneckerPiSchurRep (N : Φ → ℕ) (μ : Φ → YoungDiagra
       (by simp only [Unitary.val_toUnits_apply]; fun_prop)).matrix_elem (p τ) (q τ)
   fun_prop
 
-/-- **Strong continuity of `kroneckerPiConjSchurRep`.** For any fixed vector `v`, the orbit map
-`u ↦ kroneckerPiConjSchurRep N μ e u v` on `∏_τ U(N_τ)` is continuous. -/
+/-- *Strong continuity of {name}`kroneckerPiConjSchurRep`.* For any fixed vector {lean}`v`, the
+orbit map {lean}`fun u ↦ kroneckerPiConjSchurRep N μ e u v` on $`\prod_{\tau} U(N_{\tau})` is
+continuous. -/
 theorem continuous_kroneckerPiConjSchurRep (N : Φ → ℕ) (μ : Φ → YoungDiagram)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ)
     (v : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :
@@ -129,9 +142,12 @@ private theorem integral_mul_eq_card_inv_mul
 
 variable [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]
 
-/-- **Dual Schur orthogonality for `kroneckerPiSchurRep`.** For any complex linear forms `ℓ, φ`
-and vectors `b, c`, integrating `ℓ (ρ(u) c) * φ (ρ(u⁻¹) b)` against normalized Haar measure on
-`∏_τ U(N_τ)` gives `(∏_τ |BoundedSSYT (N τ) (μ τ)|)⁻¹ * φ c * ℓ b`. -/
+/-- *Dual Schur orthogonality for {name}`kroneckerPiSchurRep`.* For any complex linear forms
+$`\mathcal{l}, \varphi` and vectors $`b, c`, integrating
+$`\ell(\rho(u) c) \cdot \varphi(\rho(u^{-1}) b)` against normalized Haar measure on
+$`\prod_{\tau} U(N_{\tau})` gives
+$`\left(\prod_{\tau} |\operatorname{BoundedSSYT}(N(\tau), \mu(\tau))|\right)^{-1} \cdot \varphi(c) \cdot \ell(b)`.
+-/
 theorem integral_kroneckerPiSchurRep_mul (e : Φ → ℤ)
     (ℓ φ : ((∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) →ₗ[ℂ] ℂ)
     (b c : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :
@@ -143,9 +159,9 @@ theorem integral_kroneckerPiSchurRep_mul (e : Φ → ℤ)
     (continuous_kroneckerPiSchurRep N μ e) (fun hμ ↦ isIrreducible_kroneckerPiSchurRep hμ e)
     ℓ φ b c
 
-/-- **Gram-form Schur orthogonality for `kroneckerPiSchurRep`.** Specializing the second linear
-form in `integral_kroneckerPiSchurRep_mul` to the Hermitian Gram pairing
-`v ↦ star a ⬝ᵥ prodGramMatrix ℂ N μ *ᵥ v`. -/
+/-- *Gram-form Schur orthogonality for {name}`kroneckerPiSchurRep`.* Specializing the second linear
+form in {name}`integral_kroneckerPiSchurRep_mul` to the Hermitian Gram pairing
+{lean}`fun v ↦ star a ⬝ᵥ prodGramMatrix ℂ N μ *ᵥ v`. -/
 theorem integral_kroneckerPiSchurRep_mul_gram (e : Φ → ℤ)
     (ℓ : ((∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) →ₗ[ℂ] ℂ)
     (a b c : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :
@@ -159,9 +175,12 @@ theorem integral_kroneckerPiSchurRep_mul_gram (e : Φ → ℤ)
     integral_kroneckerPiSchurRep_mul e ℓ
       (Matrix.toLinearMap₂' ℂ (prodGramMatrix ℂ N μ) (star a)) b c
 
-/-- **Dual Schur orthogonality for `kroneckerPiConjSchurRep`.** For any complex linear forms
-`ℓ, φ` and vectors `b, c`, integrating `ℓ (ρ_{μ, e}(ū) c) * φ (ρ_{μ, e}(ū⁻¹) b)` against
-normalized Haar measure on `∏_τ U(N_τ)` gives `(∏_τ |BoundedSSYT (N τ) (μ τ)|)⁻¹ * φ c * ℓ b`. -/
+/-- *Dual Schur orthogonality for {name}`kroneckerPiConjSchurRep`.* For any complex linear forms
+$`\mathcal{l}, \varphi` and vectors $`b, c`, integrating
+$`\ell(\rho_{\mu, e}(\bar{u}) c) \cdot \varphi(\rho_{\mu, e}(\bar{u}^{-1}) b)` against normalized
+Haar measure on $`\prod_{\tau} U(N_{\tau})` gives
+$`\left(\prod_{\tau} |\operatorname{BoundedSSYT}(N(\tau), \mu(\tau))|\right)^{-1} \cdot \varphi(c) \cdot \ell(b)`.
+-/
 theorem integral_kroneckerPiConjSchurRep_mul (e : Φ → ℤ)
     (ℓ φ : ((∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) →ₗ[ℂ] ℂ)
     (b c : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :
@@ -173,10 +192,12 @@ theorem integral_kroneckerPiConjSchurRep_mul (e : Φ → ℤ)
     (continuous_kroneckerPiConjSchurRep N μ e)
     (fun hμ ↦ isIrreducible_kroneckerPiConjSchurRep hμ e) ℓ φ b c
 
-/-- **Gram-form Schur orthogonality for the conjugated action `u ↦ ρ_{μ, e}(ū)`.** For any complex
-linear form `ℓ` and vectors `a, b, c`, integrating
-`ℓ (ρ_{μ, e}(ū) c) * ⟨a, ρ_{μ, e}(ū⁻¹) b⟩_G` against normalized Haar measure on `∏_τ U(N_τ)`
-gives `(∏_τ |BoundedSSYT (N τ) (μ τ)|)⁻¹ * ⟨a, c⟩_G * ℓ b`. -/
+/-- *Gram-form Schur orthogonality for the conjugated action $`u \mapsto \rho_{\mu, e}(\bar{u})`.*
+For any complex linear form {lean}`ℓ` and vectors $`a, b, c`, integrating
+$`\ell(\rho_{\mu, e}(\bar{u}) c) \cdot \langle a, \rho_{\mu, e}(\bar{u}^{-1}) b \rangle_G` against
+normalized Haar measure on $`\prod_{\tau} U(N_{\tau})` gives
+$`\left(\prod_{\tau} |\operatorname{BoundedSSYT}(N(\tau), \mu(\tau))|\right)^{-1} \cdot \langle a, c \rangle_G \cdot \ell(b)`.
+-/
 theorem integral_kroneckerPiConjSchurRep_mul_gram (e : Φ → ℤ)
     (ℓ : ((∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) →ₗ[ℂ] ℂ)
     (a b c : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :

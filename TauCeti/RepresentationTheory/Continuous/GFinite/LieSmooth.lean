@@ -10,31 +10,35 @@ public import TauCeti.RepresentationTheory.GFinite
 
 import TauCeti.Geometry.Lie.Representation
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `G`-finite vectors are smooth
+# $`G`-finite vectors are smooth
 
-Let `π` be a strongly continuous representation of a finite-dimensional real Lie group `G` on a
-normed space `V` over `ℝ` or `ℂ` (more generally over a normed field `𝕜` finite-dimensional over
-`ℝ`). Every `G`-finite vector `v` of `π` is a smooth vector: the span `W` of its orbit is a
-finite-dimensional invariant subspace, on which strong continuity is continuity in the operator
-norm, so the restriction of `π` to `W` is a continuous finite-dimensional representation. That
-restriction is smooth by automatic smoothness (`ContRepresentation.contMDiff_apply`), and the
-orbit map of `v` is its orbit map read in `V`.
+Let $`\pi` be a strongly continuous representation of a finite-dimensional real Lie group $`G` on a
+normed space $`V` over $`\mathbb{R}` or $`\mathbb{C}` (more generally over a normed field
+$`\mathbb{k}` finite-dimensional over $`\mathbb{R}`). Every $`G`-finite vector $`v` of $`\pi` is a
+smooth vector: the span $`W` of its orbit is a finite-dimensional invariant subspace, on which
+strong continuity is continuity in the operator norm, so the restriction of $`\pi` to $`W` is a
+continuous finite-dimensional representation. That restriction is smooth by automatic smoothness
+({name}`ContRepresentation.contMDiff_apply`), and the orbit map of $`v` is its orbit map read in
+$`V`.
 
-No compactness of `G` and no completeness of `V` is needed. For a compact Lie group `K` this is
-the statement that `K`-finite vectors are smooth.
+No compactness of $`G` and no completeness of $`V` is needed. For a compact Lie group $`K` this is
+the statement that $`K`-finite vectors are smooth.
 
 ## Main results
 
-* `Representation.IsGFinite.isLieSmoothVector`: a `G`-finite vector of a strongly continuous
-  representation of a Lie group is smooth.
-* `ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`: the `G`-finite vectors form a
+* {forward}`Representation.IsGFinite.isLieSmoothVector`: a $`G`-finite vector of a strongly
+  continuous representation of a Lie group is smooth.
+* {forward}`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`: the $`G`-finite vectors form a
   submodule of the smooth vectors.
 
 ## References
 
-* Bernstein, Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.
+* Bernstein, Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.
 -/
 
 public section
@@ -52,7 +56,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedSpace ℝ V] [IsScalarTower ℝ 𝕜 V]
   {π : ContRepresentation 𝕜 G V}
 
-/-- **`G`-finite vectors are smooth.** Every `G`-finite vector of a strongly continuous
+/-- *{lean}`G`-finite vectors are smooth.* Every {lean}`G`-finite vector of a strongly continuous
 representation of a finite-dimensional real Lie group is a smooth vector. -/
 theorem Representation.IsGFinite.isLieSmoothVector (hπ : ∀ v, Continuous fun g ↦ π g v) {v : V}
     (hv : π.toRepresentation.IsGFinite v) : π.IsLieSmoothVector I v := by
@@ -72,8 +76,8 @@ theorem Representation.IsGFinite.isLieSmoothVector (hπ : ∀ v, Continuous fun 
   rw [π.isLieSmoothVector_iff I, hfun]
   exact (W.subtypeL.restrictScalars ℝ).contMDiff.comp h
 
-/-- The `G`-finite vectors of a strongly continuous representation of a finite-dimensional real
-Lie group are smooth vectors. -/
+/-- The {lean}`G`-finite vectors of a strongly continuous representation of a finite-dimensional
+real Lie group are smooth vectors. -/
 theorem ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors
     (hπ : ∀ v, Continuous fun g ↦ π g v) :
     π.toRepresentation.gFiniteSubmodule ≤ π.lieSmoothVectors I := fun _ hv ↦

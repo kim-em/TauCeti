@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Decomposition
 public import Mathlib.RepresentationTheory.Character
 import Mathlib.Algebra.DirectSum.LinearMap
 
+set_option doc.verso true
+
 /-!
 # Weight multiplicities from torus characters
 
@@ -25,9 +27,9 @@ this determines the dimensions as natural numbers.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 15.
-* Formal sources: `LinearMap.trace_eq_sum_trace_restrict'` and
-  `TauCeti.linearIndependent_weightCharHom` (Artin's independence of torus characters).
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 15.
+* Formal sources: {name}`LinearMap.trace_eq_sum_trace_restrict'` and
+  {name}`TauCeti.linearIndependent_weightCharHom` (Artin's independence of torus characters).
 -/
 
 public section

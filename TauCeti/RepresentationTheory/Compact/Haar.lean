@@ -7,35 +7,40 @@ module
 
 public import TauCeti.MeasureTheory.Group.Measure
 public import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Haar measure on compact groups
 
-This file normalizes Mathlib's Haar measure on a compact topological group to a probability
-measure, and records its left, right, and inversion invariance. The right and inversion
-invariances come from
-`MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure` and
-`MeasureTheory.Measure.isInvInvariant_of_isHaarMeasure_of_isFiniteMeasure`, which hold for every
-finite Haar measure on a locally compact group.
+This file normalizes Mathlib's Haar measure on a compact topological group to a probability measure,
+and records its left, right, and inversion invariance. The right and inversion invariances come from
+{name}`MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure` and
+{name}`MeasureTheory.Measure.isInvInvariant_of_isHaarMeasure_of_isFiniteMeasure`, which hold for
+every finite Haar measure on a locally compact group.
 
-Since `haarProb` is a Haar measure and a probability measure, Mathlib's generic API applies to
-it directly: `MeasureTheory.Measure.isHaarMeasure_eq_of_isProbabilityMeasure` identifies it with
-any other Haar probability measure, and `MeasureTheory.integral_mul_left_eq_self`,
-`MeasureTheory.integral_mul_right_eq_self` and `MeasureTheory.integral_inv_eq_self` give the
-translation and inversion identities used for averaging representations.
+Since {forward (full := TauCeti.haarProb)}`haarProb` is a Haar measure and a probability measure,
+Mathlib's generic API applies to it directly:
+{name}`MeasureTheory.Measure.isHaarMeasure_eq_of_isProbabilityMeasure` identifies it with any other
+Haar probability measure, and {name}`MeasureTheory.integral_mul_left_eq_self`,
+{name}`MeasureTheory.integral_mul_right_eq_self` and {name}`MeasureTheory.integral_inv_eq_self` give
+the translation and inversion identities used for averaging representations.
 
-Normalized Haar measure is also compatible with passing to a closed subgroup of finite index.
-A measurable subgroup of finite index `n` has mass `n⁻¹` for every left-invariant probability
-measure (`Subgroup.measure_eq_inv_index`), since its `n` left cosets have equal mass and
-partition the group (`Subgroup.index_mul_measure`). If `φ : H →* G` is a continuous injective
-homomorphism of compact groups whose range has finite index `n` in `G`, then pulling
-`haarProb G` back along `φ` gives `n⁻¹ • haarProb H`
-(`TauCeti.comap_haarProb_eq_inv_index_smul`): the pullback is left-invariant with total mass
-`n⁻¹`, so it is determined by uniqueness of Haar measure. Equivalently, the restriction of
-`haarProb G` to `range φ` is `n⁻¹` times the pushforward of `haarProb H`
-(`TauCeti.restrict_haarProb_range_eq_inv_index_smul_map`). The case of the inclusion of a
-compact subgroup `K ≤ L` of finite relative index is
-`TauCeti.comap_inclusion_haarProb_eq_inv_relIndex_smul`.
+Normalized Haar measure is also compatible with passing to a closed subgroup of finite index. A
+measurable subgroup of finite index $`n` has mass $`n^{-1}` for every left-invariant probability
+measure ({name}`Subgroup.measure_eq_inv_index`), since its $`n` left cosets have equal mass and
+partition the group
+({name (full := MeasureTheory.Subgroup.index_mul_measure)}`Subgroup.index_mul_measure`). If
+$`\varphi` (a group homomorphism from $`H` to $`G`) is a continuous injective homomorphism of
+compact groups whose range has finite index $`n` in $`G`, then pulling $`\operatorname{haarProb}(G)`
+back along $`\varphi` gives $`n^{-1} \cdot \operatorname{haarProb}(H)`
+({forward}`TauCeti.comap_haarProb_eq_inv_index_smul`): the pullback is left-invariant with total
+mass $`n^{-1}`, so it is determined by uniqueness of Haar measure. Equivalently, the restriction of
+$`\operatorname{haarProb}(G)` to $`\operatorname{range}(\varphi)` is $`n^{-1}` times the pushforward
+of $`\operatorname{haarProb}(H)` ({forward}`TauCeti.restrict_haarProb_range_eq_inv_index_smul_map`).
+The case of the inclusion of a compact subgroup $`K \le L` of finite relative index is
+{forward}`TauCeti.comap_inclusion_haarProb_eq_inv_relIndex_smul`.
 -/
 
 public section
@@ -86,9 +91,9 @@ variable {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
   [MeasurableSpace H] [BorelSpace H]
 
-/-- **Normalized Haar measure on a finite-index subgroup.** Pulling the normalized Haar measure
-of `G` back along a continuous injective homomorphism `φ : H →* G` of compact groups whose range
-has finite index `n` gives `n⁻¹` times the normalized Haar measure of `H`. -/
+/-- *Normalized Haar measure on a finite-index subgroup.* Pulling the normalized Haar measure of
+{lean}`G` back along a continuous injective homomorphism {lean}`φ : H →* G` of compact groups whose
+range has finite index $`n` gives $`n^{-1}` times the normalized Haar measure of {lean}`H`. -/
 theorem comap_haarProb_eq_inv_index_smul (φ : H →* G) (hφ : Continuous φ)
     (hinj : Function.Injective φ) [φ.range.FiniteIndex] :
     (haarProb G).comap φ = (φ.range.index : ℝ≥0∞)⁻¹ • haarProb H := by
@@ -109,9 +114,9 @@ theorem comap_haarProb_eq_inv_index_smul (φ : H →* G) (hφ : Continuous φ)
     Subgroup.measure_eq_inv_index _ hmeas]
   simp
 
-/-- The restriction of the normalized Haar measure of `G` to the range of a continuous injective
-homomorphism `φ : H →* G` of compact groups, of finite index `n`, is `n⁻¹` times the pushforward
-of the normalized Haar measure of `H`. -/
+/-- The restriction of the normalized Haar measure of {lean}`G` to the range of a continuous
+injective homomorphism {lean}`φ : H →* G` of compact groups, of finite index $`n`, is $`n^{-1}`
+times the pushforward of the normalized Haar measure of {lean}`H`. -/
 theorem restrict_haarProb_range_eq_inv_index_smul_map (φ : H →* G) (hφ : Continuous φ)
     (hinj : Function.Injective φ) [φ.range.FiniteIndex] :
     (haarProb G).restrict (φ.range : Set G) =
@@ -120,10 +125,10 @@ theorem restrict_haarProb_range_eq_inv_index_smul_map (φ : H →* G) (hφ : Con
     comap_haarProb_eq_inv_index_smul φ hφ hinj, Measure.map_smul]
   exact hφ.measurable.aemeasurable
 
-/-- **Normalized Haar measure on a closed subgroup of finite index.** For subgroups `K ≤ L` of a
-group, both compact and with `K` of finite index in `L`, the pullback of the normalized Haar
-measure of `L` along the inclusion `K →* L` is `[L : K]⁻¹` times the normalized Haar measure
-of `K`. -/
+/-- *Normalized Haar measure on a closed subgroup of finite index.* For subgroups $`K \le L` of a
+group, both compact and with {lean}`K` of finite index in {lean}`L`, the pullback of the normalized
+Haar measure of {lean}`L` along the inclusion {lean}`K →* L` is $`[L : K]^{-1}` times the normalized
+Haar measure of {lean}`K`. -/
 theorem comap_inclusion_haarProb_eq_inv_relIndex_smul {X : Type*} [Group X]
     [TopologicalSpace X] [IsTopologicalGroup X] [T2Space X] [MeasurableSpace X] [BorelSpace X]
     {K L : Subgroup X} [CompactSpace K] [CompactSpace L] (hKL : K ≤ L) [K.IsFiniteRelIndex L] :

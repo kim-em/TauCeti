@@ -9,73 +9,77 @@ public import TauCeti.Combinatorics.Young.Diagram
 public import TauCeti.Combinatorics.Young.Kostka
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
 public import Mathlib.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gelfand-Tsetlin patterns are semistandard Young tableaux
 
-A Gelfand-Tsetlin pattern whose top row is a shape `μ` records a chain of shapes
+A Gelfand-Tsetlin pattern whose top row is a shape $`\mu` records a chain of shapes
 
-```text
+```
 ∅ = ν⁰ ⊆ ν¹ ⊆ ⋯ ⊆ νⁿ = μ,
 ```
 
-row `j` being the row-length sequence of `νʲ`; consecutive shapes differ by a horizontal strip
-because consecutive rows interlace.  Such a chain is the same thing as a semistandard Young
-tableau of shape `μ` with entries in `{0, …, n - 1}`: the cells carrying the entry `j` are
-exactly those of `νʲ⁺¹` and not of `νʲ`.  This file builds that bijection.
+row $`j` being the row-length sequence of $`\nu^j`; consecutive shapes differ by a horizontal strip
+because consecutive rows interlace. Such a chain is the same thing as a semistandard Young tableau
+of shape $`\mu` with entries in $`\{0, \ldots, n - 1\}`: the cells carrying the entry $`j` are
+exactly those of $`\nu^{j+1}` and not of $`\nu^j`. This file builds that bijection.
 
-Both directions are counting maps, and both rest on the same principle: a downward closed
-predicate on `ℕ` cuts an initial segment out of `Finset.range N`, so membership in the segment is
-decided by comparison with its cardinality.  Concretely, the tableau attached to a pattern `P`
-has
+Both directions are counting maps, and both rest on the same principle: a downward closed predicate
+on $`\mathbb{N}` cuts an initial segment out of {forward_lean}`Finset.range N`, so membership in the
+segment is decided by comparison with its cardinality. Concretely, the tableau attached to a pattern
+$`P` has
 
-```text
+```
 T i c = #{j < n | λᵢ,ⱼ₊₁ ≤ c},
 ```
 
-the number of rows of `P` that do *not* yet reach past `c`: for a cell `(i, c)` of `μ` this is one
-less than the number of the first shape of the chain that contains it, so that the cells carrying
-the entry `j` are exactly those of `νʲ⁺¹` and not of `νʲ`.  The pattern attached to a tableau `T`
-has `λᵢ,ⱼ` the number of cells `(i, c)` of `μ` with `T i c < j`, that is, the length of row `i` of
-the shape filled by the entries below `j`.  The interlacing inequalities and the semistandardness
-conditions are exchanged by these two formulas, and the two maps are mutually inverse.
+the number of rows of $`P` that do _not_ yet reach past $`c`: for a cell $`(i, c)` of $`\mu` this is
+one less than the number of the first shape of the chain that contains it, so that the cells
+carrying the entry $`j` are exactly those of $`\nu^{j+1}` and not of $`\nu^j`. The pattern attached
+to a tableau $`T` has $`\lambda_{i,j}` the number of cells $`(i, c)` of $`\mu` with $`T(i, c) < j`,
+that is, the length of row $`i` of the shape filled by the entries below $`j`. The interlacing
+inequalities and the semistandardness conditions are exchanged by these two formulas, and the two
+maps are mutually inverse.
 
-Nonnegativity of the entries is not assumed on `TauCeti.GTPattern`, which admits the
-determinant-twisted patterns; it is a *consequence* of the top row being a shape, since every
-entry dominates a top-row entry (`TauCeti.GTPattern.entry_nonneg`).  Only in this polynomial
+Nonnegativity of the entries is not assumed on {name}`TauCeti.GTPattern`, which admits the
+determinant-twisted patterns; it is a _consequence_ of the top row being a shape, since every
+entry dominates a top-row entry ({name}`TauCeti.GTPattern.entry_nonneg`).  Only in this polynomial
 regime is there a tableau to speak of.
 
 ## Main definitions
 
-* `TauCeti.GTPattern.tableauEntry` and `TauCeti.GTPattern.toTableau`: the tableau entry `T i c`
-  read off a pattern, and the semistandard Young tableau it assembles.
-* `SemistandardYoungTableau.patternEntry` and
-  `SemistandardYoungTableau.toGTPattern`: the pattern read off a tableau.
-* `TauCeti.gtPatternEquivSSYT`: **the bijection**, between the patterns with `n` rows and top row
-  the shape `μ` and the semistandard Young tableaux of shape `μ` with entries below `n`, that is,
-  `TauCeti.BoundedSSYT n μ`.
+* {forward}`TauCeti.GTPattern.tableauEntry` and {forward}`TauCeti.GTPattern.toTableau`: the tableau
+  entry $`T(i, c)` read off a pattern, and the semistandard Young tableau it assembles.
+* {forward}`SemistandardYoungTableau.patternEntry` and
+  {forward}`SemistandardYoungTableau.toGTPattern`: the pattern read off a tableau.
+* {forward}`TauCeti.gtPatternEquivSSYT`: *the bijection*, between the patterns with $`n` rows and
+  top row the shape $`\mu` and the semistandard Young tableaux of shape $`\mu` with entries below
+  $`n`, that is, {forward_lean}`TauCeti.BoundedSSYT n μ`.
 
 ## Main results
 
-* `TauCeti.GTPattern.lt_tableauEntry_iff` and
-  `SemistandardYoungTableau.lt_card_filter_rowLen_iff`: the two counting maps are decided
+* {forward}`TauCeti.GTPattern.lt_tableauEntry_iff` and
+  {forward}`SemistandardYoungTableau.lt_card_filter_rowLen_iff`: the two counting maps are decided
   by the pattern entries, respectively by the tableau entries.  Everything else is read off these
   two comparisons.
-* `TauCeti.card_gtPattern_topRow_eq_card_ssyt`: the patterns with a given top row are as many as
-  the semistandard tableaux of the corresponding shape with bounded entries, both counts being
-  finite by `TauCeti.GTPattern.finite_topRow_eq` and `TauCeti.finite_boundedSSYT`.
+* {forward}`TauCeti.card_gtPattern_topRow_eq_card_ssyt`: the patterns with a given top row are as
+  many as the semistandard tableaux of the corresponding shape with bounded entries, both counts
+  being finite by {name}`TauCeti.GTPattern.finite_topRow_eq` and {name}`TauCeti.finite_boundedSSYT`.
 
 ## Implementation notes
 
-With the bound `∀ i j, T i j < n` on every entry of the tableau, the bijection fails in exactly one
-case: for `n = 0` and `μ = ⊥` there is one (empty) pattern but no tableau at all, because the bound
-also constrains the entries off `μ`, which vanish. The bound is therefore imposed on the cells of
-`μ`, where it is the intended condition; whenever `μ` is nonempty the two readings agree, since a
-nonempty shape forces `n ≠ 0`.
+With the bound $`\forall i\, j,\ T(i, j) < n` on every entry of the tableau, the bijection fails in
+exactly one case: for $`n = 0` and $`\mu = \bot` there is one (empty) pattern but no tableau at all,
+because the bound also constrains the entries off $`\mu`, which vanish. The bound is therefore
+imposed on the cells of $`\mu`, where it is the intended condition; whenever $`\mu` is nonempty the
+two readings agree, since a nonempty shape forces $`n \ne 0`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
 -/
 
 public section
@@ -88,11 +92,11 @@ variable {n : ℕ} {μ : YoungDiagram}
 
 /-! ### Initial segments cut out by a downward closed predicate -/
 
-/-- Membership below the count, for a predicate that is downward closed below `N`: such a
-predicate keeps an initial segment of `Finset.range N`, so a number is counted exactly when it
-lies below `N` and satisfies the predicate.  This is the plumbing behind both counting maps of
+/-- Membership below the count, for a predicate that is downward closed below {lean}`N`: such a
+predicate keeps an initial segment of {lean}`Finset.range N`, so a number is counted exactly when it
+lies below {lean}`N` and satisfies the predicate.  This is the plumbing behind both counting maps of
 this file, each of which filters a range by a downward closed condition; it is
-`Fin.lt_card_filter_univ_iff_apply_of_imp` transported along `Finset.image_fin_univ`. -/
+{name}`Fin.lt_card_filter_univ_iff_apply_of_imp` transported along {name}`Finset.image_fin_univ`. -/
 private theorem lt_card_filter_range_iff {N : ℕ} {p : ℕ → Prop} [DecidablePred p]
     (hp : ∀ ⦃x y : ℕ⦄, y ≤ x → x < N → p x → p y) {x : ℕ} :
     x < #{y ∈ range N | p y} ↔ x < N ∧ p x := by
@@ -110,8 +114,9 @@ private theorem lt_card_filter_range_iff {N : ℕ} {p : ℕ → Prop} [Decidable
 
 namespace GTPattern
 
-/-- The top row of a pattern whose top row is the shape `μ` is the row-length sequence of `μ` at
-*every* index: past `n` both sides vanish, because `μ` has at most `n` rows. -/
+/-- The top row of a pattern whose top row is the shape {lean}`μ` is the row-length sequence of
+{lean}`μ` at _every_ index: past {lean}`n` both sides vanish, because {lean}`μ` has at most
+{lean}`n` rows. -/
 theorem entry_top_eq (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) (i : ℕ) : P i n = (μ.rowLen i : ℤ) := by
   rcases Nat.lt_or_ge i n with hi | hi
@@ -121,27 +126,28 @@ theorem entry_top_eq (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
 
 /-! ### From a pattern to a tableau -/
 
-/-- The `(i, c)` entry of the tableau attached to a Gelfand-Tsetlin pattern: the number of rows
-`j < n` of the pattern whose `i`-th entry is at most `c`.  The counted rows form an initial
-segment, so *when some row `v < n` has `c < λᵢ,ᵥ₊₁`* the count is the least such `v`: the cell
-`(i, c)` first appears in the shape `νᵛ⁺¹` of the chain recorded by the pattern, one step further
-along the chain than the value `v` carried by the cell.  When no row does, every row is counted
-and the entry is `n`. -/
+/-- The $`(i, c)` entry of the tableau attached to a Gelfand-Tsetlin pattern: the number of rows
+$`j < n` of the pattern whose {lean}`i`-th entry is at most {lean}`c`. The counted rows form an
+initial segment, so _when some row $`v < n` has $`c < \lambda_{i,v+1}`_ the count is the least such
+$`v`: the cell $`(i, c)` first appears in the shape $`\nu^{v+1}` of the chain recorded by the
+pattern, one step further along the chain than the value $`v` carried by the cell. When no row does,
+every row is counted and the entry is {lean}`n`. -/
 def tableauEntry (P : GTPattern n) (i c : ℕ) : ℕ :=
   #{j ∈ range n | P i (j + 1) ≤ (c : ℤ)}
 
-/-- The tableau entry of a pattern, unfolded: the count of the rows `j < n` whose `i`-th entry is
-at most `c`.  The body of `TauCeti.GTPattern.tableauEntry` is not exposed, so this is how the
-count is reached. -/
+/-- The tableau entry of a pattern, unfolded: the count of the rows $`j < n` whose {lean}`i`-th
+entry is at most {lean}`c`. The body of {name}`TauCeti.GTPattern.tableauEntry` is not exposed, so
+this is how the count is reached. -/
 @[simp]
 theorem tableauEntry_def (P : GTPattern n) (i c : ℕ) :
     P.tableauEntry i c = #{j ∈ range n | P i (j + 1) ≤ (c : ℤ)} :=
   (rfl)
 
-/-- **The tableau entry, read off the pattern**: `j < T i c` exactly when `j < n` and the `i`-th
-entry of row `j + 1` is at most `c`.  The `i`-th entries of a pattern increase weakly with the row
-index on the informative cells and vanish on the rest, where the bound holds anyway since `c` is a
-natural number, so the condition is downward closed in `j` and the count is an initial segment. -/
+/-- *The tableau entry, read off the pattern*: $`j < T(i, c)` exactly when $`j < n` and the
+{lean}`i`-th entry of row $`j + 1` is at most {lean}`c`. The {lean}`i`-th entries of a pattern
+increase weakly with the row index on the informative cells and vanish on the rest, where the bound
+holds anyway since {lean}`c` is a natural number, so the condition is downward closed in {lean}`j`
+and the count is an initial segment. -/
 theorem lt_tableauEntry_iff (P : GTPattern n) {i c j : ℕ} :
     j < P.tableauEntry i c ↔ j < n ∧ P i (j + 1) ≤ (c : ℤ) :=
   lt_card_filter_range_iff fun x y hxy hx hpx => by
@@ -169,9 +175,10 @@ theorem tableauEntry_mono (P : GTPattern n) (i : ℕ) {c c' : ℕ} (h : c ≤ c'
   simp only [mem_filter, mem_range] at hj ⊢
   exact ⟨hj.1, hj.2.trans (by exact_mod_cast h)⟩
 
-/-- Tableau entries increase strictly down a column, one step: the count `m` for row `i` is beaten
-by the count for row `i + 1`, because the second interlacing inequality carries each of the `m`
-rows witnessing the bound for row `i` one step up, while row `1` supplies a further witness. -/
+/-- Tableau entries increase strictly down a column, one step: the count $`m` for row {lean}`i` is
+beaten by the count for row $`i + 1`, because the second interlacing inequality carries each of the
+$`m` rows witnessing the bound for row {lean}`i` one step up, while row $`1` supplies a further
+witness. -/
 theorem tableauEntry_lt_tableauEntry_succ (P : GTPattern n) {i c : ℕ}
     (hlt : P.tableauEntry i c < n) :
     P.tableauEntry i c < P.tableauEntry (i + 1) c := by
@@ -185,8 +192,8 @@ theorem tableauEntry_lt_tableauEntry_succ (P : GTPattern n) {i c : ℕ}
     rw [hk]
     exact (P.entry_succ_succ_le_entry hkn).trans hle
 
-/-- Tableau entries increase strictly down a column.  Only the rows `i₁ ≤ i < i₂` that the chain of
-one-step comparisons passes through need to be bounded. -/
+/-- Tableau entries increase strictly down a column. Only the rows $`i_1 \le i < i_2` that the chain
+of one-step comparisons passes through need to be bounded. -/
 theorem tableauEntry_lt_tableauEntry (P : GTPattern n) {c : ℕ} :
     ∀ {i₁ i₂ : ℕ}, i₁ < i₂ → (∀ i, i₁ ≤ i → i < i₂ → P.tableauEntry i c < n) →
       P.tableauEntry i₁ c < P.tableauEntry i₂ c := by
@@ -197,9 +204,9 @@ theorem tableauEntry_lt_tableauEntry (P : GTPattern n) {c : ℕ} :
     exact fun hlt => (ih fun i hi hi' => hlt i hi (by omega)).trans
       (P.tableauEntry_lt_tableauEntry_succ (hlt k (by omega) (by omega)))
 
-/-- **The semistandard Young tableau of a Gelfand-Tsetlin pattern** whose top row is the shape
-`μ`: the cell `(i, c)` carries the entry `j` for which `νʲ⁺¹` is the first shape in the chain that
-contains it, one less than the number of that shape. -/
+/-- *The semistandard Young tableau of a Gelfand-Tsetlin pattern* whose top row is the shape
+{lean}`μ`: the cell $`(i, c)` carries the entry $`j` for which $`\nu^{j+1}` is the first shape in
+the chain that contains it, one less than the number of that shape. -/
 def toTableau (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) : SemistandardYoungTableau μ where
   entry i c := if (i, c) ∈ μ then P.tableauEntry i c else 0
@@ -215,21 +222,23 @@ def toTableau (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     exact_mod_cast YoungDiagram.mem_iff_lt_rowLen.mp hcell'
   zeros' h := ite_eq_right h
 
-/-- The tableau of a pattern, unfolded: off `μ` the entry vanishes, and on `μ` it is the count
-`TauCeti.GTPattern.tableauEntry`. -/
+/-- The tableau of a pattern, unfolded: off {lean}`μ` the entry vanishes, and on {lean}`μ` it is the
+count {name}`TauCeti.GTPattern.tableauEntry`. -/
 @[simp]
 theorem toTableau_apply (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) (i c : ℕ) :
     P.toTableau hμ hP i c = if (i, c) ∈ μ then P.tableauEntry i c else 0 :=
   (rfl)
 
-/-- On a cell of `μ` the tableau of a pattern is the count `TauCeti.GTPattern.tableauEntry`. -/
+/-- On a cell of {lean}`μ` the tableau of a pattern is the count
+{name}`TauCeti.GTPattern.tableauEntry`. -/
 theorem toTableau_apply_of_mem (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) {i c : ℕ} (h : (i, c) ∈ μ) :
     P.toTableau hμ hP i c = P.tableauEntry i c := by
   rw [toTableau_apply, ite_eq_left h]
 
-/-- The tableau of a pattern with `n` rows has entries below `n` on the cells of its shape. -/
+/-- The tableau of a pattern with {lean}`n` rows has entries below {lean}`n` on the cells of its
+shape. -/
 theorem toTableau_lt (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) {i c : ℕ} (h : (i, c) ∈ μ) :
     P.toTableau hμ hP i c < n := by
@@ -238,8 +247,9 @@ theorem toTableau_lt (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
   rw [P.entry_top_eq hμ hP]
   exact_mod_cast YoungDiagram.mem_iff_lt_rowLen.mp h
 
-/-- The defining comparison for the tableau of a pattern: the entry at a cell of `μ` is below `j`
-exactly when the `i`-th entry of row `j` of the pattern runs past `c`. -/
+/-- The defining comparison for the tableau of a pattern: the entry at a cell of {lean}`μ` is below
+{lean}`j` exactly when the {lean}`i`-th entry of row {lean}`j` of the pattern runs past {lean}`c`.
+-/
 theorem toTableau_lt_iff (P : GTPattern n) (hμ : μ.colLen 0 ≤ n)
     (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) {i c j : ℕ} (hj : j ≤ n)
     (hc : (i, c) ∈ μ) : P.toTableau hμ hP i c < j ↔ (c : ℤ) < P i j := by
@@ -261,35 +271,36 @@ namespace SemistandardYoungTableau
 
 variable {n : ℕ} {μ : YoungDiagram}
 
-/-- The `(i, j)` entry of the pattern attached to a semistandard Young tableau, as a pattern with
-`n` rows: for `j ≤ n` it is the number of cells of row `i` of `μ` whose entry is below `j`, that
-is, the length of row `i` of the shape filled by the entries `< j`.  Past the top row, `n < j`,
-the entry is forced to `0`, as a pattern with `n` rows carries no data there. -/
+/-- The $`(i, j)` entry of the pattern attached to a semistandard Young tableau, as a pattern with
+{lean}`n` rows: for $`j \le n` it is the number of cells of row {lean}`i` of {lean}`μ` whose entry
+is below {lean}`j`, that is, the length of row {lean}`i` of the shape filled by the entries $`< j`.
+Past the top row, $`n < j`, the entry is forced to $`0`, as a pattern with {lean}`n` rows carries no
+data there. -/
 def patternEntry (T : SemistandardYoungTableau μ) (n i j : ℕ) : ℤ :=
   if n < j then 0 else (#{c ∈ range (μ.rowLen i) | T i c < j} : ℤ)
 
-/-- The pattern entry of a tableau, unfolded: `0` past the top row, and otherwise the count of the
-cells of row `i` of `μ` carrying an entry below `j`.  The body of
-`SemistandardYoungTableau.patternEntry` is not exposed, so this is how the count is
+/-- The pattern entry of a tableau, unfolded: $`0` past the top row, and otherwise the count of the
+cells of row {lean}`i` of {lean}`μ` carrying an entry below {lean}`j`.  The body of
+{name}`SemistandardYoungTableau.patternEntry` is not exposed, so this is how the count is
 reached. -/
 @[simp]
 theorem patternEntry_def (T : SemistandardYoungTableau μ) (n i j : ℕ) :
     patternEntry T n i j = if n < j then 0 else (#{c ∈ range (μ.rowLen i) | T i c < j} : ℤ) :=
   (rfl)
 
-/-- **The pattern entry, read off the tableau**: `c` is counted in row `j` of the `i`-th row
-exactly when `(i, c)` is a cell of `μ` carrying an entry below `j`.  The rows of a tableau
-increase weakly, so the condition is downward closed in `c`. -/
+/-- *The pattern entry, read off the tableau*: {lean}`c` is counted in row {lean}`j` of the
+{lean}`i`-th row exactly when $`(i, c)` is a cell of {lean}`μ` carrying an entry below {lean}`j`.
+The rows of a tableau increase weakly, so the condition is downward closed in {lean}`c`. -/
 @[simp]
 theorem lt_card_filter_rowLen_iff (T : SemistandardYoungTableau μ) {i j c : ℕ} :
     c < #{c' ∈ range (μ.rowLen i) | T i c' < j} ↔ c < μ.rowLen i ∧ T i c < j :=
   TauCeti.lt_card_filter_range_iff fun _ _ hxy hx hpx =>
     (T.row_weak_of_le hxy (YoungDiagram.mem_iff_lt_rowLen.mpr hx)).trans_lt hpx
 
-/-- **The Gelfand-Tsetlin pattern of a semistandard Young tableau**, with `n` rows: row `j` is
-the row-length sequence of the shape filled by the entries `< j`.  No bound on the entries is
-needed to build the pattern; a bound is what makes its top row the whole of `μ`
-(`SemistandardYoungTableau.topRow_toGTPattern`). -/
+/-- *The Gelfand-Tsetlin pattern of a semistandard Young tableau*, with {lean}`n` rows: row $`j` is
+the row-length sequence of the shape filled by the entries $`< j`.  No bound on the entries is
+needed to build the pattern; a bound is what makes its top row the whole of {lean}`μ`
+({forward}`SemistandardYoungTableau.topRow_toGTPattern`). -/
 def toGTPattern (T : SemistandardYoungTableau μ) (n : ℕ) : TauCeti.GTPattern n where
   entry := patternEntry T n
   zeros' {i j} h := by
@@ -330,8 +341,8 @@ theorem toGTPattern_apply (T : SemistandardYoungTableau μ) (n i j : ℕ) :
     toGTPattern T n i j = patternEntry T n i j :=
   (rfl)
 
-/-- The top row of the pattern of a tableau of shape `μ` is the row-length sequence of `μ`: every
-entry lies below `n`, so the last shape of the chain is `μ` itself. -/
+/-- The top row of the pattern of a tableau of shape {lean}`μ` is the row-length sequence of
+{lean}`μ`: every entry lies below {lean}`n`, so the last shape of the chain is {lean}`μ` itself. -/
 theorem topRow_toGTPattern (T : SemistandardYoungTableau μ) (n : ℕ)
     (hT : ∀ i c : ℕ, (i, c) ∈ μ → T i c < n) (i : Fin n) :
     (toGTPattern T n).topRow i = (μ.rowLen i : ℤ) := by
@@ -342,8 +353,8 @@ theorem topRow_toGTPattern (T : SemistandardYoungTableau μ) (n : ℕ)
   simp only [patternEntry_def]
   rw [ite_eq_right (lt_irrefl n), hfil, card_range]
 
-/-- The defining comparison for the pattern of a tableau: the `i`-th entry of row `j + 1` is at
-most `c` exactly when the cell `(i, c)` carries an entry above `j`. -/
+/-- The defining comparison for the pattern of a tableau: the {lean}`i`-th entry of row $`j + 1` is
+at most {lean}`c` exactly when the cell $`(i, c)` carries an entry above {lean}`j`. -/
 theorem toGTPattern_succ_le_iff (T : SemistandardYoungTableau μ) (n : ℕ) {i c j : ℕ}
     (hj : j < n) (hc : (i, c) ∈ μ) :
     toGTPattern T n i (j + 1) ≤ (c : ℤ) ↔ j < T i c := by
@@ -360,7 +371,7 @@ namespace TauCeti
 
 /-! ### The bijection -/
 
-/-- **Reading a pattern off the tableau it names returns the pattern.** -/
+/-- *Reading a pattern off the tableau it names returns the pattern.* -/
 private theorem toGTPattern_toTableau_apply (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
     (P : GTPattern n) (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) (i j : ℕ) :
     SemistandardYoungTableau.toGTPattern (P.toTableau hμ hP) n i j = P i j := by
@@ -388,7 +399,7 @@ private theorem toGTPattern_toTableau_apply (n : ℕ) (μ : YoungDiagram) (hμ :
           (YoungDiagram.mem_iff_lt_rowLen.mpr hcr)).mpr (by omega)⟩
     rw [hset, card_range, Int.toNat_of_nonneg (hnn i j)]
 
-/-- **Naming the pattern read off a bounded tableau returns the tableau.** -/
+/-- *Naming the pattern read off a bounded tableau returns the tableau.* -/
 private theorem toTableau_toGTPattern_apply (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
     (T : SemistandardYoungTableau μ) (hT : ∀ i c : ℕ, (i, c) ∈ μ → T i c < n) (i c : ℕ) :
     (SemistandardYoungTableau.toGTPattern T n).toTableau hμ
@@ -409,15 +420,15 @@ private theorem toTableau_toGTPattern_apply (n : ℕ) (μ : YoungDiagram) (hμ :
     rw [hset, card_range]
   · rw [GTPattern.toTableau_apply, ite_eq_right hc, T.zeros hc]
 
-/-- **Gelfand-Tsetlin patterns are semistandard Young tableaux.**  For a shape `μ` with at most
-`n` rows, the patterns with `n` rows and top row `μ` correspond to the semistandard Young tableaux
-of shape `μ` whose entries lie in `{0, …, n - 1}`: row `j` of the pattern is the row-length
-sequence of the shape filled by the entries below `j`, and the cell `(i, c)` of the tableau
-carries the number of rows of the pattern whose `i`-th entry does not yet run past `c`, one less
-than the index of the first row that does.
+/-- *Gelfand-Tsetlin patterns are semistandard Young tableaux.* For a shape {lean}`μ` with at most
+{lean}`n` rows, the patterns with {lean}`n` rows and top row {lean}`μ` correspond to the
+semistandard Young tableaux of shape {lean}`μ` whose entries lie in $`\{0, \ldots, n - 1\}`: row
+$`j` of the pattern is the row-length sequence of the shape filled by the entries below $`j`, and
+the cell $`(i, c)` of the tableau carries the number of rows of the pattern whose $`i`-th entry does
+not yet run past $`c`, one less than the index of the first row that does.
 
 Together with the count of the patterns with a given top row, this is the tableau reading of the
-Gelfand-Tsetlin basis of an irreducible polynomial representation of `GL n`. -/
+Gelfand-Tsetlin basis of an irreducible polynomial representation of $`\operatorname{GL} n`. -/
 def gtPatternEquivSSYT (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) :
     {P : GTPattern n // ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)} ≃ BoundedSSYT n μ where
   toFun P := ⟨P.val.toTableau hμ P.property, fun _ _ h => P.val.toTableau_lt hμ P.property h⟩
@@ -429,7 +440,7 @@ def gtPatternEquivSSYT (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) :
     Subtype.ext (SemistandardYoungTableau.ext fun i c =>
       toTableau_toGTPattern_apply n μ hμ T.val T.property i c)
 
-/-- The bijection sends a pattern to the tableau `TauCeti.GTPattern.toTableau` it names. -/
+/-- The bijection sends a pattern to the tableau {name}`TauCeti.GTPattern.toTableau` it names. -/
 @[simp]
 theorem gtPatternEquivSSYT_apply_coe (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
     (P : {P : GTPattern n // ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)}) :
@@ -437,16 +448,16 @@ theorem gtPatternEquivSSYT_apply_coe (n : ℕ) (μ : YoungDiagram) (hμ : μ.col
   (rfl)
 
 /-- The inverse bijection sends a tableau to the pattern
-`SemistandardYoungTableau.toGTPattern` it names. -/
+{name}`SemistandardYoungTableau.toGTPattern` it names. -/
 @[simp]
 theorem gtPatternEquivSSYT_symm_apply_coe (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
     (T : BoundedSSYT n μ) :
     ((gtPatternEquivSSYT n μ hμ).symm T).val = SemistandardYoungTableau.toGTPattern T.val n :=
   (rfl)
 
-/-- **The pattern count is the tableau count**: the patterns with top row the shape `μ` are as
-many as the semistandard Young tableaux of shape `μ` with entries below `n`.  This is the form in
-which the bijection feeds the Gelfand-Tsetlin dimension count. -/
+/-- *The pattern count is the tableau count*: the patterns with top row the shape {lean}`μ` are as
+many as the semistandard Young tableaux of shape {lean}`μ` with entries below {lean}`n`. This is the
+form in which the bijection feeds the Gelfand-Tsetlin dimension count. -/
 theorem card_gtPattern_topRow_eq_card_ssyt (n : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) :
     Nat.card {P : GTPattern n // ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)}
       = Nat.card (BoundedSSYT n μ) :=

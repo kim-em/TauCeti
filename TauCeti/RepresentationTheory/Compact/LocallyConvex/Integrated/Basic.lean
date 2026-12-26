@@ -9,32 +9,38 @@ public import Mathlib.RepresentationTheory.Continuous.Basic
 public import TauCeti.MeasureTheory.Integral.LocallyConvex.Basic
 public import TauCeti.RepresentationTheory.Compact.Haar
 public import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated operator of a locally convex representation of a compact group
 
-Let `π` be a representation of a compact group `G` on a complete Hausdorff locally convex space
-`E` over `ℝ` or `ℂ` whose action `(g, v) ↦ π g v` is jointly continuous. For a continuous function
-`f` on `G` the **integrated operator** `π(f) v = ∫ g, f g • π g v` is defined with the integral
-`ContinuousMap.compactIntegral` of continuous maps into a complete locally convex space, against
-normalized Haar measure. Joint continuity makes `v ↦ (g ↦ f g • π g v)` continuous into `C(G, E)`
-with the topology of uniform convergence, so `π(f)` is a continuous linear operator. On a Banach
-space it is the Bochner integral
-(`ContRepresentation.locallyConvexIntegratedOperator_apply_eq_integral`).
+Let $`\pi` be a representation of a compact group $`G` on a complete Hausdorff locally convex space
+$`E` over $`\mathbb{R}` or $`\mathbb{C}` whose action $`(g, v) \mapsto \pi g v` is jointly
+continuous. For a continuous function $`f` on $`G` the *integrated operator*
+$`\pi(f)\, v = \int f(g) \cdot \pi(g)\, v \, dg` is defined with the integral
+{name}`ContinuousMap.compactIntegral` of continuous maps into a complete locally convex space,
+against normalized Haar measure. Joint continuity makes $`v \mapsto (g \mapsto f g \cdot \pi g v)`
+continuous into $`C(G, E)` with the topology of uniform convergence, so $`\pi(f)` is a continuous
+linear operator. On a Banach space it is the Bochner integral
+({name (scope := "TauCeti.RepresentationTheory.Compact.LocallyConvex.Integrated.Banach")}`ContRepresentation.locallyConvexIntegratedOperator_apply_eq_integral`).
 
 ## Main definitions
 
-* `ContRepresentation.locallyConvexIntegratedOperator π hπ f`: the operator `π(f)`.
-* `ContRepresentation.locallyConvexIntegratedOperatorₗ π hπ`: `π(f)` as a linear map in `f`.
+* {forward}`ContRepresentation.locallyConvexIntegratedOperator` applied to π, hπ and f: the operator
+  $`\pi(f)`.
+* {forward}`ContRepresentation.locallyConvexIntegratedOperatorₗ` applied to π and hπ: $`\pi(f)` as a
+  linear map in $`f`.
 
 ## Main results
 
-* `ContRepresentation.apply_locallyConvexIntegratedOperator`: translating `π(f) v` translates `f`
-  on the left.
-* `ContRepresentation.locallyConvexIntegratedOperator_comp`: a class function acts by an
+* {forward}`ContRepresentation.apply_locallyConvexIntegratedOperator`: translating $`\pi(f) v`
+  translates $`f` on the left.
+* {forward}`ContRepresentation.locallyConvexIntegratedOperator_comp`: a class function acts by an
   intertwiner.
-* `ContRepresentation.apply_locallyConvexIntegratedOperator_apply`: naturality of `π(f)` along
-  continuous intertwiners.
+* {forward}`ContRepresentation.apply_locallyConvexIntegratedOperator_apply`: naturality of $`\pi(f)`
+  along continuous intertwiners.
 
 ## References
 
@@ -57,16 +63,17 @@ variable {k G E : Type*} [RCLike k] [Group G] [TopologicalSpace G] [IsTopologica
 
 variable (π : ContRepresentation k G E) (hπ : Continuous fun p : G × E ↦ π p.1 p.2)
 
-/-- The weighted action `(v, g) ↦ f g • π g v`, as a continuous map of two variables. -/
+/-- The weighted action $`(v, g) \mapsto f g \cdot \pi g v`, as a continuous map of two variables.
+-/
 private def weightedAction (f : C(G, k)) : C(E × G, E) :=
   ⟨fun q ↦ f q.2 • π q.2 q.1,
     (f.continuous.comp continuous_snd).smul (hπ.comp (continuous_snd.prodMk continuous_fst))⟩
 
-/-- The **integrated operator** `π(f) v = ∫ g, f g • π g v` of a continuous function `f` on a
-representation of a compact group with jointly continuous action on a complete Hausdorff locally
-convex space, the integral being `ContinuousMap.compactIntegral` against normalized Haar measure. It
-is continuous because `v ↦ (g ↦ f g • π g v)` is continuous into `C(G, E)` with the topology of
-uniform convergence. -/
+/-- The *integrated operator* $`\pi(f)\, v = \int f(g) \cdot \pi(g)\, v \, dg` of a continuous
+function {lean}`f` on a representation of a compact group with jointly continuous action on a
+complete Hausdorff locally convex space, the integral being {name}`ContinuousMap.compactIntegral`
+against normalized Haar measure. It is continuous because $`v \mapsto (g \mapsto f g \cdot \pi g v)`
+is continuous into $`C(G, E)` with the topology of uniform convergence. -/
 def locallyConvexIntegratedOperator (f : C(G, k)) : E →L[k] E where
   toFun v := ((weightedAction π hπ f).curry v).compactIntegral (haarProb G)
   map_add' v w := by
@@ -81,7 +88,7 @@ def locallyConvexIntegratedOperator (f : C(G, k)) : E →L[k] E where
     simp [weightedAction, smul_comm (f g) c]
   cont := ContinuousMap.continuous_compactIntegral.comp (weightedAction π hπ f).curry.continuous
 
-/-- The defining integral formula for `π(f)`. -/
+/-- The defining integral formula for $`\pi(f)`. -/
 theorem locallyConvexIntegratedOperator_apply (f : C(G, k)) (v : E) :
     locallyConvexIntegratedOperator π hπ f v =
       (⟨fun g ↦ f g • π g v, f.continuous.smul (continuous_apply_of_continuous_apply_prod hπ v)⟩ :
@@ -126,7 +133,7 @@ theorem locallyConvexIntegratedOperator_zero :
   map_zero (locallyConvexIntegratedOperatorₗ π hπ)
 
 /-- Translating an integrated vector translates the acting function on the left:
-`π h (π(f) v) = π(f(h⁻¹ ·)) v`. -/
+$`\pi h (\pi(f) v) = \pi(f(h^{-1} \cdot)) v`. -/
 theorem apply_locallyConvexIntegratedOperator (f : C(G, k)) (h : G) (v : E) :
     π h (locallyConvexIntegratedOperator π hπ f v) =
       locallyConvexIntegratedOperator π hπ (f.comp (ContinuousMap.mulLeft h⁻¹)) v := by
@@ -137,7 +144,7 @@ theorem apply_locallyConvexIntegratedOperator (f : C(G, k)) (h : G) (v : E) :
   ext g
   simp [map_mul]
 
-/-- **A class function acts by an intertwiner.** -/
+/-- *A class function acts by an intertwiner.* -/
 theorem locallyConvexIntegratedOperator_comp {f : C(G, k)}
     (hf : ∀ g h : G, f (h * g * h⁻¹) = f g) (h : G) :
     (locallyConvexIntegratedOperator π hπ f).comp (π h) =
@@ -153,9 +160,9 @@ theorem locallyConvexIntegratedOperator_comp {f : C(G, k)}
   have hinv : π h⁻¹ (π h v) = v := by simpa using π.apply_inv_apply (g := h⁻¹) (v := v)
   simp [hclass, hinv, map_mul]
 
-/-- **Naturality.** A continuous linear map `T` intertwining `ρ` with `π` carries `ρ(f)` to
-`π(f)`: `T (ρ(f) x) = π(f) (T x)`. The source may be any representation of the same kind, for
-instance a finite-dimensional one. -/
+/-- *Naturality.* A continuous linear map {lean}`T` intertwining {lean}`ρ` with {lean}`π` carries
+$`\rho(f)` to $`\pi(f)`: $`T (\rho(f) x) = \pi(f) (T x)`. The source may be any representation of
+the same kind, for instance a finite-dimensional one. -/
 theorem apply_locallyConvexIntegratedOperator_apply {F : Type*} [AddCommGroup F] [Module k F]
     [Module ℝ F] [UniformSpace F] [IsUniformAddGroup F] [ContinuousSMul k F] [ContinuousSMul ℝ F]
     [LocallyConvexSpace ℝ F] [CompleteSpace F] [T2Space F]

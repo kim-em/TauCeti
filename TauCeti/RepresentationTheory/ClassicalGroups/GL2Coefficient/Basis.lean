@@ -7,31 +7,36 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.GL2Coefficient
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The monomial basis of the coefficients `V_(a,b)` of `GL₂`
+# The monomial basis of the coefficients $`V_{a,b}` of $`\operatorname{GL}_2`
 
-For integers `a ≥ b` the coefficient `V_(a,b) = Sym^{a-b}(Std) ⊗ det^b` of `GL₂`
-(`TauCeti.gl2CoefficientRep k a b`) has the monomial basis `x^i y^{a-b-i} ⊗ 1`,
-`0 ≤ i ≤ a - b`, where `x, y` is the standard basis of `k²`
-(`TauCeti.gl2CoefficientBasis k a b`). The monomial `x^i y^{a-b-i} ⊗ 1` is a weight vector of
-weight `(b + i, a - i)`: the diagonal matrix `diag(t₁, t₂)` scales it by `t₁^{b+i} t₂^{a-i}`.
-When the weight characters of `k` separate weights (for instance over an infinite field), the
-weight space of weight `(b + i, a - i)` is the line through `x^i y^{a-b-i} ⊗ 1`.
+For integers $`a \ge b` the coefficient
+$`V_{a,b} = \operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b` of $`\operatorname{GL}_2`
+({name}`TauCeti.gl2CoefficientRep` applied to $`k`, $`a`, $`b`) has the monomial basis
+$`x^i y^{a-b-i} \otimes 1`, $`0 \le i \le a - b`, where $`x, y` is the standard basis of $`k^2`
+({forward}`TauCeti.gl2CoefficientBasis` applied to $`k`, $`a`, $`b`). The monomial
+$`x^i y^{a-b-i} \otimes 1` is a weight vector of weight $`(b + i, a - i)`: the diagonal matrix
+$`\operatorname{diag}(t_1, t_2)` scales it by $`t_1^{b+i} t_2^{a-i}`. When the weight characters of
+$`k` separate weights (for instance over an infinite field), the weight space of weight
+$`(b + i, a - i)` is the line through $`x^i y^{a-b-i} \otimes 1`.
 
 ## Main definitions
 
-* `TauCeti.gl2CoefficientBasis k a b`: the monomial basis of `V_(a,b)`, indexed by
-  `Fin ((a - b).toNat + 1)`.
+* {forward}`TauCeti.gl2CoefficientBasis` applied to $`k`, $`a`, $`b`: the monomial basis of
+  $`V_{a,b}`, indexed by {forward_lean (ns := TauCeti)}`Fin (((a : ℤ) - (b : ℤ)).toNat + 1)`.
 
 ## Main results
 
-* `TauCeti.gl2CoefficientBasis_apply`: the basis vector `i` is `x^i y^{a-b-i} ⊗ 1`.
-* `TauCeti.gl2CoefficientBasis_mem_weightSpace`: it has weight `(b + i, a - i)`.
-* `TauCeti.gl2CoefficientRep_diagGL_apply_basis`: `diag(t₁, t₂)` acts on it by
-  `t₁^{b+i} t₂^{a-i}`.
-* `TauCeti.weightSpace_gl2CoefficientRep_eq_span`: the weight space of weight `(b + i, a - i)` is
-  the line through it, when weights are separated by their characters.
+* {forward}`TauCeti.gl2CoefficientBasis_apply`: the basis vector $`i` is $`x^i y^{a-b-i} \otimes 1`.
+* {forward}`TauCeti.gl2CoefficientBasis_mem_weightSpace`: it has weight $`(b + i, a - i)`.
+* {forward}`TauCeti.gl2CoefficientRep_diagGL_apply_basis`: $`\operatorname{diag}(t_1, t_2)` acts on
+  it by $`t_1^{b+i} t_2^{a-i}`.
+* {forward}`TauCeti.weightSpace_gl2CoefficientRep_eq_span`: the weight space of weight
+  $`(b + i, a - i)` is the line through it, when weights are separated by their characters.
 -/
 
 public section
@@ -45,8 +50,9 @@ namespace TauCeti
 
 variable (k : Type) [CommRing k] (a b : ℤ)
 
-/-- The **monomial basis** of `V_(a,b) = Sym^{a-b}(Std) ⊗ det^b`: the vector `i` is
-`x^i y^{a-b-i} ⊗ 1`, where `x, y` is the standard basis of `k²`. -/
+/-- The *monomial basis* of
+$`V_{a,b} = \operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b`: the vector $`i` is
+$`x^i y^{a-b-i} \otimes 1`, where $`x, y` is the standard basis of $`k^2`. -/
 def gl2CoefficientBasis : Basis (Fin ((a - b).toNat + 1)) k (GL2CoefficientSpace k a b) :=
   ((((Pi.basisFun k (Fin 2)).symmetricPower (a - b).toNat).reindex
     (symFinTwoEquiv (a - b).toNat)).tensorProduct (Basis.singleton Unit k)).reindex
@@ -54,14 +60,14 @@ def gl2CoefficientBasis : Basis (Fin ((a - b).toNat + 1)) k (GL2CoefficientSpace
 
 variable {k a b}
 
-/-- The monomial basis vector `i` is `x^i y^{a-b-i} ⊗ 1`. -/
+/-- The monomial basis vector {lean}`i` is $`x^i y^{a-b-i} \otimes 1`. -/
 @[simp]
 theorem gl2CoefficientBasis_apply (i : Fin ((a - b).toNat + 1)) :
     gl2CoefficientBasis k a b i =
       (Pi.basisFun k (Fin 2)).symmetricPower (a - b).toNat ((symFinTwoEquiv _).symm i) ⊗ₜ 1 := by
   simp [gl2CoefficientBasis]
 
-/-- **The monomial `x^i y^{a-b-i} ⊗ 1` has weight `(b + i, a - i)`.** -/
+/-- *The monomial $`x^i y^{a-b-i} \otimes 1` has weight $`(b + i, a - i)`.* -/
 theorem gl2CoefficientBasis_mem_weightSpace (hab : b ≤ a) (i : Fin ((a - b).toNat + 1)) :
     gl2CoefficientBasis k a b i ∈
       weightSpace (W := GL2CoefficientSpace k a b) (gl2CoefficientRep k a b) ![b + i, a - i] := by
@@ -78,7 +84,8 @@ theorem gl2CoefficientBasis_mem_weightSpace (hab : b ≤ a) (i : Fin ((a - b).to
   rw [gl2CoefficientBasis_apply, hl]
   exact hw
 
-/-- **The diagonal matrix `diag(t₁, t₂)` acts on `x^i y^{a-b-i} ⊗ 1` by `t₁^{b+i} t₂^{a-i}`.** -/
+/-- *The diagonal matrix $`\operatorname{diag}(t_1, t_2)` acts on $`x^i y^{a-b-i} \otimes 1` by
+$`t_1^{b+i} t_2^{a-i}`.* -/
 theorem gl2CoefficientRep_diagGL_apply_basis (hab : b ≤ a) (t : Fin 2 → kˣ)
     (i : Fin ((a - b).toNat + 1)) :
     gl2CoefficientRep k a b (GeneralLinearGroup.diagonal t)
@@ -89,9 +96,9 @@ theorem gl2CoefficientRep_diagGL_apply_basis (hab : b ≤ a) (t : Fin 2 → kˣ)
   rw [weightChar_apply, torusCharacter_def, Fin.prod_univ_two]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
 
-/-- **The weight space of weight `(b + i, a - i)` is the line through `x^i y^{a-b-i} ⊗ 1`**,
-when the weight characters of `k` separate weights (for instance over an infinite field,
-`TauCeti.weightChar_injective`). -/
+/-- *The weight space of weight $`(b + i, a - i)` is the line through $`x^i y^{a-b-i} \otimes 1`*,
+when the weight characters of {lean}`k` separate weights (for instance over an infinite field,
+{name}`TauCeti.weightChar_injective`). -/
 theorem weightSpace_gl2CoefficientRep_eq_span [IsCancelMulZero k]
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a)
     (i : Fin ((a - b).toNat + 1)) :

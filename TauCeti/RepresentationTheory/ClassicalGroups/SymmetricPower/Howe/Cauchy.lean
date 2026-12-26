@@ -14,67 +14,78 @@ import TauCeti.Algebra.DirectSum.FiniteSupport
 import TauCeti.RepresentationTheory.Symmetric.Specht.Decomposition
 import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Antipode
 import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy decomposition over a field of characteristic zero
 
-Let `k` be a field of characteristic zero. The group `GL_m(k) × GL_n(k)` acts on the degree-`d`
-forms in the entries of an `m × n` matrix by `P(Z) ↦ P(gᵀ * Z * h)`
-(`TauCeti.rectangularHomogeneousMatrixRep`). This file constructs the **Cauchy decomposition**
+Let $`k` be a field of characteristic zero. The group
+$`\operatorname{GL}_m(k) \times \operatorname{GL}_n(k)` acts on the degree-$`d` forms in the entries
+of an $`m \times n` matrix by $`P(Z) \mapsto P(g^T \cdot Z \cdot h)`
+({name}`TauCeti.rectangularHomogeneousMatrixRep`). This file constructs the *Cauchy decomposition*
 
-`⨁_{μ ⊢ d, ℓ(μ) ≤ min(m, n)} 𝕊^μ(kᵐ) ⊗ 𝕊^μ(kⁿ) ≅ k[Mat_{m × n}]_d`
+$`\bigoplus_{\mu \vdash d,\ \ell(\mu) \le \min(m, n)} \mathbb{S}^{\mu}(k^m) \otimes \mathbb{S}^{\mu}(k^n) \cong k[\operatorname{Mat}_{m \times n}]_d`
 
-(`TauCeti.cauchyDecomposition`), an equivalence of representations of `GL_m(k) × GL_n(k)` from
-the external tensor products of the Weyl modules (`TauCeti.weylModuleOfShape`) of each shape.
-A shape with more than `min m n` rows would contribute a zero summand, since one of its two Weyl
-modules vanishes (`TauCeti.weylModuleOfShape_eq_bot_iff`). The map is explicit and defined
-over `k` itself: a pair of tensors `v = ⨂ᵢ vᵢ`, `w = ⨂ᵢ wᵢ` of the two Weyl modules, read in
-`(kᵐ)^{⊗d}` and `(kⁿ)^{⊗d}`, goes to the form `Z ↦ ∏ᵢ vᵢᵀ Z wᵢ`, extended linearly.
+({forward}`TauCeti.cauchyDecomposition`), an equivalence of representations of
+$`\operatorname{GL}_m(k) \times \operatorname{GL}_n(k)` from the external tensor products of the
+Weyl modules ({name}`TauCeti.weylModuleOfShape`) of each shape. A shape with more than $`\min(m, n)`
+rows would contribute a zero summand, since one of its two Weyl modules vanishes
+({name}`TauCeti.weylModuleOfShape_eq_bot_iff`). The map is explicit and defined over $`k` itself: a
+pair of tensors $`v = \bigotimes_i v_i`, $`w = \bigotimes_i w_i` of the two Weyl modules, read in
+$`(k^m)^{\otimes d}` and $`(k^n)^{\otimes d}`, goes to the form $`Z \mapsto \prod_i v_i^{T} Z w_i`,
+extended linearly.
 
 ## The argument
 
-The pairing `(⨂ᵢ vᵢ) ⊗ (⨂ᵢ wᵢ) ↦ ∏ᵢ vᵢᵀ Z wᵢ` is `SymmetricPower.tmulTensorPower` followed by the
-identification of `Sym^d(kᵐ ⊗ kⁿ)` with the forms. It is onto and equivariant, and it is unchanged
-when the same permutation is applied to both tensor factors. So an element `a` of `k[S_d]` moves
-across it as its antipode `S(a)`, the linear extension of `σ ↦ σ⁻¹`
-(`SymmetricPower.tmulTensorPower_asAlgebraHom_tmul`).
+The pairing $`(\bigotimes_i v_i) \otimes (\bigotimes_i w_i) \mapsto \prod_i v_i^{T} Z w_i` is
+{name}`SymmetricPower.tmulTensorPower` followed by the identification of
+$`\operatorname{Sym}^d(k^m \otimes k^n)` with the forms. It is onto and equivariant, and it is
+unchanged when the same permutation is applied to both tensor factors. So an element $`a` of
+$`k[S_d]` moves across it as its antipode $`S(a)`, the linear extension of
+$`\sigma \mapsto \sigma^{-1}` ({name}`SymmetricPower.tmulTensorPower_asAlgebraHom_tmul`).
 
-Write `c` for the Young symmetrizer `c_μ` (`Nat.Partition.youngSymmetrizer`), so that the Weyl
-module of `μ` is `c (kᵐ)^{⊗d}` (`TauCeti.weylRepOfShapeEquivRange`). Every tensor of `(kᵐ)^{⊗d}` is
-a sum of tensors `a · c x` (`Representation.youngSymmetrizerEval_surjective`), and `a` moves to the
-second factor. On the first factor `c² = κ c` with `κ = d! / f^μ` a unit, and on the second
-`S(c) = S(c) c r` for an element `r` of `k[S_d]`
-(`Nat.Partition.exists_antipode_youngSymmetrizer_mul_youngSymmetrizer_mul_eq`). Hence
+Write $`c` for the Young symmetrizer $`c_{\mu}` ({name}`Nat.Partition.youngSymmetrizer`), so that
+the Weyl module of $`\mu` is $`c (k^m)^{\otimes d}` ({name}`TauCeti.weylRepOfShapeEquivRange`).
+Every tensor of $`(k^m)^{\otimes d}` is a sum of tensors $`a \cdot c x`
+({name}`Representation.youngSymmetrizerEval_surjective`), and $`a` moves to the second factor. On
+the first factor $`c^2 = \kappa c` with $`\kappa = d! / f^{\mu}` a unit, and on the second
+$`S(c) = S(c) c r` for an element $`r` of $`k[S_d]`
+({name}`Nat.Partition.exists_antipode_youngSymmetrizer_mul_youngSymmetrizer_mul_eq`). Hence
 
-`κ · ⟨c x, y⟩ = ⟨c x, S(c) y⟩ = ⟨c x, S(c) c r y⟩ = ⟨c c x, c r y⟩`,
+$`\kappa \cdot \langle c x, y\rangle = \langle c x, S(c) y\rangle = \langle c x, S(c) c r y\rangle = \langle c c x, c r y\rangle`,
 
-so every value of the pairing is a value on a pair of Weyl modules of the same shape: the sum
-map out of `⨁_μ c (kᵐ)^{⊗d} ⊗ c (kⁿ)^{⊗d}` is onto. Both sides have the same dimension by the
-Cauchy identity for characters, evaluated at the identity
-(`TauCeti.char_rectangularHomogeneousMatrixRep_diagGL_eq_sum`), so the map is bijective.
+so every value of the pairing is a value on a pair of Weyl modules of the same shape: the sum map
+out of $`\bigoplus_{\mu} c (k^m)^{\otimes d} \otimes c (k^n)^{\otimes d}` is onto. Both sides have
+the same dimension by the Cauchy identity for characters, evaluated at the identity
+({name}`TauCeti.char_rectangularHomogeneousMatrixRep_diagGL_eq_sum`), so the map is bijective.
 
-The identity `S(c) = S(c) c r` is checked on the row-superstandard tableau, where `c = a b` is the
-product of the row symmetrizer and the column antisymmetrizer: `S(c) = b a`, `a² = |R| a` and
-`(b a)² = κ (b a)` give `(b a)(a b) a = |R| κ (b a)`.
+The identity $`S(c) = S(c) c r` is checked on the row-superstandard tableau, where $`c = a b` is the
+product of the row symmetrizer and the column antisymmetrizer: $`S(c) = b a`, $`a^2 = |R| a` and
+$`(b a)^2 = \kappa (b a)` give $`(b a)(a b) a = |R| \kappa (b a)`.
 
 ## Main definitions
 
-* `TauCeti.cauchyDecomposition`: the Cauchy decomposition of the degree-`d` forms on `m × n`
-  matrices, as an equivalence of representations of `GL_m(k) × GL_n(k)`.
+* {forward}`TauCeti.cauchyDecomposition`: the Cauchy decomposition of the degree-$`d` forms on
+  $`m \times n` matrices, as an equivalence of representations of
+  $`\operatorname{GL}_m(k) \times \operatorname{GL}_n(k)`.
 
 ## Main results
 
-* `TauCeti.cauchyDecomposition_lof_tmul`: the decomposition on a pair of Weyl module vectors is the
-  pairing `SymmetricPower.tmulTensorPower` followed by the identification with forms.
-* `TauCeti.coe_cauchyDecomposition_lof_tmul_of_eq_tprod`: on a pair of pure tensors `⨂ᵢ xᵢ` and
-  `⨂ᵢ yᵢ`, the decomposition is the form `Z ↦ ∏ᵢ xᵢᵀ Z yᵢ`.
+* {forward}`TauCeti.cauchyDecomposition_lof_tmul`: the decomposition on a pair of Weyl module
+  vectors is the pairing {name}`SymmetricPower.tmulTensorPower` followed by the identification with
+  forms.
+* {forward}`TauCeti.coe_cauchyDecomposition_lof_tmul_of_eq_tprod`: on a pair of pure tensors
+  $`\bigotimes_i x_i` and $`\bigotimes_i y_i`, the decomposition is the form
+  $`Z \mapsto \prod_i x_i^{T} Z y_i`.
 
 ## References
 
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Lecture 6.
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), Lemma 4.4.8.
 -/
 
@@ -89,7 +100,8 @@ section Cauchy
 
 variable (k : Type) [Field k] [CharZero k] (m n d : ℕ)
 
-/-- The image `c_μ (kᵐ)^{⊗d}` of the Young symmetrizer of `μ` in the tensor power. -/
+/-- The image $`c_{\mu} (k^m)^{\otimes d}` of the Young symmetrizer of {lean}`μ` in the tensor
+power. -/
 private noncomputable abbrev youngSymmetrizerRange (μ : d.Partition) :
     Submodule k (⨂[k]^d (Fin m → k)) :=
   LinearMap.range ((permTensorAction k m d).asAlgebraHom (μ.youngSymmetrizer k))
@@ -107,13 +119,15 @@ private local instance finite_youngSymmetrizerRange (μ : d.Partition) :
     Module.Finite k (youngSymmetrizerRange k m d μ) :=
   Module.Finite.range _
 
-/-- The action of `GL_m(k)` on the image `c_μ (kᵐ)^{⊗d}` of the Young symmetrizer. -/
+/-- The action of $`\operatorname{GL}_m(k)` on the image $`c_{\mu} (k^m)^{\otimes d}` of the Young
+symmetrizer. -/
 private noncomputable abbrev youngSymmetrizerRangeRep (μ : d.Partition) :
     Representation k (GL (Fin m) k) (youngSymmetrizerRange k m d μ) :=
   (tensorPowerRep k m d).subrepresentation _ (range_asAlgebraHom_permTensorAction_le_comap k m d _)
 
-/-- The pairing of `(kᵐ)^{⊗d}` and `(kⁿ)^{⊗d}` into `Sym^d(kᵐ ⊗ kⁿ)`, on the sum over the
-shapes `μ` of the pairs of images of `c_μ`. -/
+/-- The pairing of $`(k^m)^{\otimes d}` and $`(k^n)^{\otimes d}` into
+$`\operatorname{Sym}^d(k^m \otimes k^n)`, on the sum over the shapes $`\mu` of the pairs of images
+of $`c_{\mu}`. -/
 private noncomputable def cauchyMap :
     (⨁ μ : d.Partition, youngSymmetrizerRange k m d μ ⊗[k] youngSymmetrizerRange k n d μ) →ₗ[k]
       Sym[k]^d ((Fin m → k) ⊗[k] (Fin n → k)) :=
@@ -130,8 +144,9 @@ private theorem cauchyMap_lof_tmul (μ : d.Partition) (v : youngSymmetrizerRange
   simp [cauchyMap]
 
 omit [CharZero k] in
-/-- `tmulTensorPower_asAlgebraHom_tmul` for the symmetric-group actions on `(kᵐ)^{⊗d}` and
-`(kⁿ)^{⊗d}`. -/
+/--
+{name (full := SymmetricPower.tmulTensorPower_asAlgebraHom_tmul)}`tmulTensorPower_asAlgebraHom_tmul`
+for the symmetric-group actions on $`(k^m)^{\otimes d}` and $`(k^n)^{\otimes d}`. -/
 private theorem tmulTensorPower_permTensorAction_tmul (a : MonoidAlgebra k (Equiv.Perm (Fin d)))
     (x : ⨂[k]^d (Fin m → k)) (y : ⨂[k]^d (Fin n → k)) :
     SymmetricPower.tmulTensorPower k (Fin d) (Fin m → k) (Fin n → k)
@@ -141,8 +156,8 @@ private theorem tmulTensorPower_permTensorAction_tmul (a : MonoidAlgebra k (Equi
   rw [permTensorAction_def, permTensorAction_def]
   exact SymmetricPower.tmulTensorPower_asAlgebraHom_tmul a x y
 
-/-- The pairing of a vector of `c_μ (kᵐ)^{⊗d}` with any vector of `(kⁿ)^{⊗d}` is a value of the
-pairing on `c_μ (kᵐ)^{⊗d} ⊗ c_μ (kⁿ)^{⊗d}`. -/
+/-- The pairing of a vector of $`c_{\mu} (k^m)^{\otimes d}` with any vector of $`(k^n)^{\otimes d}`
+is a value of the pairing on $`c_{\mu} (k^m)^{\otimes d} \otimes c_{\mu} (k^n)^{\otimes d}`. -/
 private theorem tmulTensorPower_youngSymmetrizer_tmul_mem_range (μ : d.Partition)
     (x : ⨂[k]^d (Fin m → k)) (y : ⨂[k]^d (Fin n → k)) :
     SymmetricPower.tmulTensorPower k (Fin d) (Fin m → k) (Fin n → k)
@@ -198,7 +213,7 @@ private theorem cauchyMap_surjective : Function.Surjective (cauchyMap k m n d) :
 
 variable (k m n d)
 
-/-- A shape with more than `min m n` rows has a zero Weyl module on `kᵐ` or on `kⁿ`. -/
+/-- A shape with more than {lean}`min m n` rows has a zero Weyl module on $`k^m` or on $`k^n`. -/
 private theorem weylModuleOfShape_eq_bot_or_eq_bot {μ : d.Partition}
     (hμ : ¬μ.parts.card ≤ min m n) :
     weylModuleOfShape k m (YoungDiagram.ofPartition μ) = ⊥ ∨
@@ -206,8 +221,8 @@ private theorem weylModuleOfShape_eq_bot_or_eq_bot {μ : d.Partition}
   simp_rw [weylModuleOfShape_eq_bot_iff, YoungDiagram.colLen_zero_ofPartition]
   exact min_lt_iff.mp (not_le.mp hμ)
 
-/-- A summand whose shape has more than `min m n` rows is zero, since one of its two Weyl modules
-is. -/
+/-- A summand whose shape has more than {lean}`min m n` rows is zero, since one of its two Weyl
+modules is. -/
 private theorem subsingleton_weylModuleOfShape_tensorProduct {μ : d.Partition}
     (hμ : ¬μ.parts.card ≤ min m n) :
     Subsingleton ((weylModuleOfShape k m (YoungDiagram.ofPartition μ)).toSubmodule ⊗[k]
@@ -215,7 +230,9 @@ private theorem subsingleton_weylModuleOfShape_tensorProduct {μ : d.Partition}
   rcases weylModuleOfShape_eq_bot_or_eq_bot k m n d hμ with h | h <;>
     rw [h, Subrepresentation.toSubmodule_bot] <;> infer_instance
 
-/-- **The Cauchy dimension count**: `dim k[Mat_{m × n}]_d = ∑_{μ ⊢ d} dim 𝕊^μ(kᵐ) dim 𝕊^μ(kⁿ)`. -/
+/-- *The Cauchy dimension count*:
+$`\dim k[\operatorname{Mat}_{m \times n}]_d = \sum_{\mu \vdash d} \dim \mathbb{S}^{\mu}(k^m) \dim \mathbb{S}^{\mu}(k^n)`.
+-/
 private theorem finrank_cauchySource :
     finrank k
         (⨁ μ : d.Partition, youngSymmetrizerRange k m d μ ⊗[k] youngSymmetrizerRange k n d μ) =
@@ -247,7 +264,7 @@ private theorem finrank_cauchySource :
   rfl
 
 /-- The pairing of the images of the Young symmetrizers is a linear equivalence onto
-`Sym^d(kᵐ ⊗ kⁿ)`. -/
+$`\operatorname{Sym}^d(k^m \otimes k^n)`. -/
 private noncomputable def cauchyLinearEquiv :
     (⨁ μ : d.Partition, youngSymmetrizerRange k m d μ ⊗[k] youngSymmetrizerRange k n d μ) ≃ₗ[k]
       Sym[k]^d ((Fin m → k) ⊗[k] (Fin n → k)) :=
@@ -267,7 +284,7 @@ private theorem cauchyLinearEquiv_apply
   LinearEquiv.ofBijective_apply _ _
 
 /-- The pairing of the images of the Young symmetrizers intertwines the actions of
-`GL_m(k) × GL_n(k)`. -/
+$`\operatorname{GL}_m(k) \times \operatorname{GL}_n(k)`. -/
 private theorem cauchyLinearEquiv_comp (g : GL (Fin m) k × GL (Fin n) k) :
     (cauchyLinearEquiv k m n d).toLinearMap ∘ₗ
         Representation.directSum (fun μ : d.Partition =>
@@ -282,8 +299,8 @@ private theorem cauchyLinearEquiv_comp (g : GL (Fin m) k × GL (Fin n) k) :
     LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply]
   exact SymmetricPower.tmulTensorPower_map_tmul_map _ _ _ _
 
-/-- The Cauchy decomposition with every partition of `d` as an index, the summands of the shapes
-with more than `min m n` rows being zero. -/
+/-- The Cauchy decomposition with every partition of {lean}`d` as an index, the summands of the
+shapes with more than {lean}`min m n` rows being zero. -/
 private noncomputable def cauchyDecompositionAll :
     (Representation.directSum fun μ : d.Partition =>
       (weylRepOfShape k m (YoungDiagram.ofPartition μ)).externalTensor
@@ -294,14 +311,17 @@ private noncomputable def cauchyDecompositionAll :
     (.mk (cauchyLinearEquiv k m n d) (cauchyLinearEquiv_comp k m n d))).trans
     (symmetricPowerExternalTensorStdEquivMatrixForms k m n d)
 
-/-- **The Cauchy decomposition.** Over a field `k` of characteristic zero, the degree-`d` forms
-in the entries of an `m × n` matrix, with `GL_m(k) × GL_n(k)` acting by `P(Z) ↦ P(gᵀ * Z * h)`,
-are the direct sum over the partitions `μ` of `d` with at most `min m n` rows of the external
-tensor products `𝕊^μ(kᵐ) ⊗ 𝕊^μ(kⁿ)` of the Weyl modules of shape `μ`.
+/-- *The Cauchy decomposition.* Over a field {lean}`k` of characteristic zero, the degree-{lean}`d`
+forms in the entries of an $`m \times n` matrix, with
+$`\operatorname{GL}_m(k) \times \operatorname{GL}_n(k)` acting by
+$`P(Z) \mapsto P(g^T \cdot Z \cdot h)`, are the direct sum over the partitions $`\mu` of {lean}`d`
+with at most {lean}`min m n` rows of the external tensor products
+$`\mathbb{S}^{\mu}(k^m) \otimes \mathbb{S}^{\mu}(k^n)` of the Weyl modules of shape $`\mu`.
 
-The map sends `v ⊗ w` in the summand of `μ`, with `v = ⨂ᵢ vᵢ` and `w = ⨂ᵢ wᵢ` read in the
-tensor powers, to the form `Z ↦ ∏ᵢ vᵢᵀ Z wᵢ` (`TauCeti.cauchyDecomposition_lof_tmul`,
-`TauCeti.coe_cauchyDecomposition_lof_tmul_of_eq_tprod`). -/
+The map sends $`v \otimes w` in the summand of $`\mu`, with $`v = \bigotimes_i v_i` and
+$`w = \bigotimes_i w_i` read in the tensor powers, to the form $`Z \mapsto \prod_i v_i^{T} Z w_i`
+({forward}`TauCeti.cauchyDecomposition_lof_tmul`,
+{forward}`TauCeti.coe_cauchyDecomposition_lof_tmul_of_eq_tprod`). -/
 noncomputable def cauchyDecomposition :
     (Representation.directSum fun μ : {μ : d.Partition // μ.parts.card ≤ min m n} =>
       (weylRepOfShape k m (YoungDiagram.ofPartition μ.val)).externalTensor
@@ -331,9 +351,9 @@ theorem cauchyDecomposition_lof_tmul (μ : {μ : d.Partition // μ.parts.card �
               (finCongr (YoungDiagram.card_ofPartition μ.val)) w)) := by
   simp [cauchyDecomposition, cauchyDecompositionAll, cauchyLinearEquiv_apply, cauchyMap_lof_tmul]
 
-/-- **The Cauchy pairing on pure tensors.** When the two Weyl module vectors are pure tensors
-`v = ⨂ᵢ xᵢ` and `w = ⨂ᵢ yᵢ` of the tensor powers, the Cauchy decomposition sends `v ⊗ w` to the
-form `Z ↦ ∏ᵢ xᵢᵀ Z yᵢ`. -/
+/-- *The Cauchy pairing on pure tensors.* When the two Weyl module vectors are pure tensors
+$`v = \bigotimes_i x_i` and $`w = \bigotimes_i y_i` of the tensor powers, the Cauchy decomposition
+sends $`v \otimes w` to the form $`Z \mapsto \prod_i x_i^{T} Z y_i`. -/
 theorem coe_cauchyDecomposition_lof_tmul_of_eq_tprod
     (μ : {μ : d.Partition // μ.parts.card ≤ min m n})
     (v : (weylModuleOfShape k m (YoungDiagram.ofPartition μ.val)).toSubmodule)

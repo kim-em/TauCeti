@@ -11,6 +11,8 @@ public import Mathlib.RepresentationTheory.Coinvariants
 public import Mathlib.RepresentationTheory.Subrepresentation
 import TauCeti.GroupTheory.GroupAction.Orbit.Finsum
 
+set_option doc.verso true
+
 /-!
 # Finite orbit sums and coinvariants
 
@@ -35,7 +37,7 @@ theorem sum_range_apply_mem_invariants (x : V)
   rw [map_sum, ← finsum_mem_eq_finite_toFinset_sum _ h, ← finsum_mem_eq_finite_toFinset_sum _ h]
   exact TauCeti.MulAction.finsum_mem_orbit_smul g x id
 
-/-- In a subrepresentation without fixed vectors, the size of the orbit of `x` kills its
+/-- In a subrepresentation without fixed vectors, the size of the orbit of {lean}`x` kills its
 class in the ambient coinvariants. For an infinite orbit the cardinal here is zero. -/
 theorem ncard_smul_mk_eq_zero_of_disjoint {U : Subrepresentation ρ}
     (hU : Disjoint U.toSubmodule ρ.invariants) {x : V} (hx : x ∈ U.toSubmodule) :

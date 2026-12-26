@@ -7,28 +7,31 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.MultiPlace
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.FullColumns.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing full columns at every place
 
-For diagrams `μ τ` with at most `N τ` rows, let `ν τ` be obtained by prepending `d τ`
-columns of height `N τ`. Multiplication by the product of the corresponding powers of
-full-row minors identifies the multi-place dual Weyl modules of `μ` and `ν`, over every
-commutative ring. In particular every polynomial in the latter module admits a unique
-quotient in the former module. For square blocks these minors are determinants, so this
-identification removes the determinant factors from polynomial semi-invariants after
-clearing denominators of regular functions on a product of general linear groups.
+For diagrams $`\mu \tau` with at most $`N \tau` rows, let $`\nu \tau` be obtained by prepending
+$`d \tau` columns of height $`N \tau`. Multiplication by the product of the corresponding powers of
+full-row minors identifies the multi-place dual Weyl modules of $`\mu` and $`\nu`, over every
+commutative ring. In particular every polynomial in the latter module admits a unique quotient in
+the former module. For square blocks these minors are determinants, so this identification removes
+the determinant factors from polynomial semi-invariants after clearing denominators of regular
+functions on a product of general linear groups.
 
 The basis is obtained by deleting the forced entries in the full columns of each
 semistandard tableau. The construction uses the one-place full-column factorization
 and the multi-place standard basis; it does not require the coefficient ring to be a domain.
-The theorem `TauCeti.DualWeylModule.prod_rename_bideterminant_eq_prod_pow_mul` factors the
+The theorem {forward}`TauCeti.DualWeylModule.prod_rename_bideterminant_eq_prod_pow_mul` factors the
 full-row minor powers out of each multi-place standard bideterminant.
 
 ## References
 
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129–165.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129–165.
 -/
 
 public section
@@ -37,11 +40,11 @@ open Matrix MvPolynomial
 
 namespace TauCeti.DualWeylModule
 
-/-- **Multi-place bideterminant with full columns factored out.** If `ν τ` is `μ τ` with `d τ`
-columns of full height `N τ` prepended at each place `τ`, then the multi-place standard
-bideterminant of shape `ν` equals the product of the `d τ`-th powers of the full-row minors
-`Δ_τ(y_τ)` times the multi-place bideterminant of shape `μ` obtained by deleting the full columns
-at every place. -/
+/-- *Multi-place bideterminant with full columns factored out.* If $`\nu \tau` is $`\mu \tau` with
+$`d \tau` columns of full height $`N \tau` prepended at each place $`\tau`, then the multi-place
+standard bideterminant of shape {lean}`ν` equals the product of the $`d \tau`-th powers of the
+full-row minors $`\Delta_{\tau}(y_{\tau})` times the multi-place bideterminant of shape {lean}`μ`
+obtained by deleting the full columns at every place. -/
 theorem prod_rename_bideterminant_eq_prod_pow_mul {R : Type*} [CommRing R] {Φ : Type*}
     [Fintype Φ] {N n : Φ → ℕ}
     {μ ν : Φ → YoungDiagram} {d : Φ → ℕ} (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ)

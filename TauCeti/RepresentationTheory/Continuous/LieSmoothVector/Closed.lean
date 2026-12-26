@@ -8,23 +8,28 @@ module
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived action is closable
 
-Let `π` be a strongly continuous representation of a real Lie group `G` on a Banach space `V`.
-For a left-invariant derivation `Y`, the derived action `dπ(Y)` on smooth vectors is closable: if
-smooth vectors `vₙ → v` and `dπ(Y) vₙ → z` in `V`, then `lieDerivative π Y v = z`. In the
-proof, along the one-parameter subgroup `t ↦ exp(tY)` the derivatives `π(exp tY) dπ(Y) vₙ`
-converge locally uniformly to `π(exp tY) z`, because the operators `π g` are uniformly bounded on
-compact sets (`ContRepresentation.exists_norm_apply_le_of_isCompact`), so the limit
-`t ↦ π(exp tY) v` has derivative `z` at `0`; the statement records only the resulting equation
-`lieDerivative π Y v = z`. This does not show that the limit `v` is a smooth vector.
+Let $`\pi` be a strongly continuous representation of a real Lie group $`G` on a Banach space $`V`.
+For a left-invariant derivation $`Y`, the derived action $`d\pi(Y)` on smooth vectors is closable:
+if smooth vectors $`v_n \to v` and $`d\pi(Y) v_n \to z` in $`V`, then
+$`\operatorname{lieDerivative}(\pi, Y, v) = z`. In the proof, along the one-parameter subgroup
+$`t \mapsto \exp(tY)` the derivatives $`\pi(\exp(tY))\, d\pi(Y) v_n` converge locally uniformly to
+$`\pi(\exp(tY))\, z`, because the operators $`\pi g` are uniformly bounded on compact sets
+({name}`ContRepresentation.exists_norm_apply_le_of_isCompact`), so the limit
+$`t \mapsto \pi(\exp(tY))\, v` has derivative $`z` at $`0`; the statement records only the resulting
+equation $`\operatorname{lieDerivative}(\pi, Y, v) = z`. This does not show that the limit $`v` is a
+smooth vector.
 
 ## Main results
 
-* `ContRepresentation.lieDerivative_eq_of_tendsto`: the derived action is closable, with the
-  derivative of the limit given by the limit of the derivatives.
+* {forward}`ContRepresentation.lieDerivative_eq_of_tendsto`: the derived action is closable, with
+  the derivative of the limit given by the limit of the derivatives.
 -/
 
 public section
@@ -44,9 +49,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The derived action is closable.** If `vₙ → v` and `dπ(Y) vₙ → z` in `V` for smooth
-vectors `vₙ` of a strongly continuous representation on a Banach space, then
-`lieDerivative π Y v = z`. The limit `v` itself is not shown to be a smooth vector. -/
+/-- *The derived action is closable.* If $`v_n \to v` and $`d\pi(Y) v_n \to z` in {lean}`V` for
+smooth vectors $`v_n` of a strongly continuous representation on a Banach space, then
+{lean}`lieDerivative π Y v = z`. The limit {lean}`v` itself is not shown to be a smooth vector. -/
 theorem lieDerivative_eq_of_tendsto [CompleteSpace V]
     (hπ : ∀ v, Continuous fun g ↦ π g v) (Y : LeftInvariantDerivation I G)
     {u : ℕ → V} (hu : ∀ n, IsLieSmoothVector I π (u n)) {v z : V}

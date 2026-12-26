@@ -12,57 +12,65 @@ public import TauCeti.RepresentationTheory.WeightSpace
 import TauCeti.Analysis.Complex.Circle.BigOperators
 import TauCeti.Analysis.Normed.Ring.CompactMonoid
 import TauCeti.RepresentationTheory.LinearCharacter.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight decompositions of representations of compact commutative groups
 
-Let `ρ` be a finite-dimensional complex representation of a compact commutative group `G` whose
-matrix coefficients `g ↦ f (ρ g v)` are continuous. This file proves that `ρ` is a sum of
-characters: its weight spaces
+Let $`\rho` be a finite-dimensional complex representation of a compact commutative group $`G` whose
+matrix coefficients $`g \mapsto f(\rho(g)(v))` are continuous. This file proves that $`\rho` is a
+sum of characters: its weight spaces
 
-`ρ.weightSpace c = {v | ∀ g, ρ g v = c g • v}`, for `c : G →* ℂ`,
+$`\operatorname{weightSpace}(\rho, c) = \{v \mid \forall g,\ \rho(g)(v) = c(g) \cdot v\}`, for $`c`
+a monoid homomorphism from $`G` to $`\mathbb{C}`,
 
-span `V` (`Representation.iSup_weightSpace_eq_top_of_continuous`), and each character `c` with
-`ρ.weightSpace c ≠ 0` is continuous with values in the unit circle
-(`Representation.continuous_of_weightSpace_ne_bot`,
-`Representation.norm_apply_eq_one_of_weightSpace_ne_bot`), so it defines an element
-`Representation.pontryaginDualOfWeightSpaceNeBot` of the Pontryagin dual. Hence `V` has a basis of
-weight vectors: a basis `b` and continuous characters `χⱼ : G → S¹` with `ρ g (b j) = χⱼ g • b j`
-(`Representation.exists_basis_apply_eq_smul_of_continuous`).
+span $`V` ({forward}`Representation.iSup_weightSpace_eq_top_of_continuous`), and each character $`c`
+with $`\operatorname{weightSpace}(\rho, c) \ne 0` is continuous with values in the unit circle
+({forward}`Representation.continuous_of_weightSpace_ne_bot`,
+{forward}`Representation.norm_apply_eq_one_of_weightSpace_ne_bot`), so it defines an element
+{forward}`Representation.pontryaginDualOfWeightSpaceNeBot` of the Pontryagin dual. Hence $`V` has a
+basis of weight vectors: a basis $`b` and continuous characters $`\chi_j : G \to S^1` with
+$`\rho(g)(b(j)) = \chi_j(g) \cdot b(j)`
+({forward}`Representation.exists_basis_apply_eq_smul_of_continuous`).
 
 Both statements come from complete reducibility of continuous representations of compact groups
-(`Representation.isSemisimpleRepresentation_of_continuous`): a semisimple finite-dimensional
+({name}`Representation.isSemisimpleRepresentation_of_continuous`): a semisimple finite-dimensional
 complex representation of a commutative group is the sum of its weight spaces and has a basis of
-weight vectors (`Representation.iSup_weightSpace_eq_top`,
-`Representation.exists_basis_mem_weightSpace`).
+weight vectors ({name}`Representation.iSup_weightSpace_eq_top`,
+{name}`Representation.exists_basis_mem_weightSpace`).
 
-For the torus `T = (S¹)^ι`, every continuous character is `t ↦ ∏ᵢ tᵢ ^ aᵢ` for a unique integer
-weight `a ∈ ℤ^ι` (`TauCeti.circleProductCharacter_surjective`). So a continuous finite-dimensional
-complex representation of the torus has a basis in which `t` acts diagonally by the monomials
-`∏ᵢ tᵢ ^ aⱼᵢ` (`Representation.exists_basis_apply_eq_prod_zpow_smul_of_continuous`): it is a sum
-of weight lines. Equivariant invariants of a torus representation, such as the equivariant Euler
-class of its Borel construction or the isotropy weights at a fixed point of a torus action, are
-computed through this splitting.
+For the torus $`T = (S^1)^{\iota}`, every continuous character is $`t \mapsto \prod_i t_i^{a_i}` for
+a unique integer weight $`a \in \mathbb{Z}^{\iota}`
+({name}`TauCeti.circleProductCharacter_surjective`). So a continuous finite-dimensional complex
+representation of the torus has a basis in which $`t` acts diagonally by the monomials
+$`\prod_i t_i^{a_{ji}}`
+({forward}`Representation.exists_basis_apply_eq_prod_zpow_smul_of_continuous`): it is a sum of
+weight lines. Equivariant invariants of a torus representation, such as the equivariant Euler class
+of its Borel construction or the isotropy weights at a fixed point of a torus action, are computed
+through this splitting.
 
 ## Main results
 
-* `Representation.iSup_weightSpace_eq_top_of_continuous`: the weight spaces of a continuous
+* {forward}`Representation.iSup_weightSpace_eq_top_of_continuous`: the weight spaces of a continuous
   finite-dimensional complex representation of a compact commutative group span.
-* `Representation.continuous_of_weightSpace_ne_bot`,
-  `Representation.norm_apply_eq_one_of_weightSpace_ne_bot`: a character occurring in such a
+* {forward}`Representation.continuous_of_weightSpace_ne_bot`,
+  {forward}`Representation.norm_apply_eq_one_of_weightSpace_ne_bot`: a character occurring in such a
   representation is continuous and unitary.
-* `Representation.pontryaginDualOfWeightSpaceNeBot`: such a character as an element of the
+* {forward}`Representation.pontryaginDualOfWeightSpaceNeBot`: such a character as an element of the
   Pontryagin dual.
-* `Representation.exists_basis_apply_eq_smul_of_continuous`: such a representation has a basis
-  of weight vectors with continuous characters into the circle.
-* `Representation.exists_basis_apply_eq_prod_zpow_smul_of_continuous`: for the torus `(S¹)^ι`,
-  the weights are integer vectors `a ∈ ℤ^ι`, acting by `t ↦ ∏ᵢ tᵢ ^ aᵢ`.
+* {forward}`Representation.exists_basis_apply_eq_smul_of_continuous`: such a representation has a
+  basis of weight vectors with continuous characters into the circle.
+* {forward}`Representation.exists_basis_apply_eq_prod_zpow_smul_of_continuous`: for the torus
+  $`(S^1)^{\iota}`, the weights are integer vectors $`a \in \mathbb{Z}^{\iota}`, acting by
+  $`t \mapsto \prod_i t_i^{a_i}`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter II (representations of tori).
-* D. Bump, *Lie Groups*, second edition, Springer GTM 225 (2013), Chapter 2, Proposition 2.1
+* D. Bump, _Lie Groups_, second edition, Springer GTM 225 (2013), Chapter 2, Proposition 2.1
   (complete reducibility).
 -/
 
@@ -77,7 +85,7 @@ section Continuous
 variable {G V : Type*} [TopologicalSpace G] [AddCommGroup V] [Module ℂ V]
 
 /-- A character with a nonzero weight space is read off from a matrix coefficient, so it is
-continuous as soon as the matrix coefficients of `ρ` are. -/
+continuous as soon as the matrix coefficients of {lean}`ρ` are. -/
 theorem continuous_of_weightSpace_ne_bot [Monoid G] (ρ : Representation ℂ G V)
     (hρ : ∀ (f : Module.Dual ℂ V) (v : V), Continuous fun g ↦ f (ρ g v)) {c : G →* ℂ}
     (hc : ρ.weightSpace c ≠ ⊥) : Continuous c := by
@@ -97,10 +105,10 @@ theorem norm_apply_eq_one_of_weightSpace_ne_bot (ρ : Representation ℂ G V)
   ContinuousMonoidHom.norm_apply_eq_one_of_compactSpace_of_group
     ⟨c, continuous_of_weightSpace_ne_bot ρ hρ hc⟩ g
 
-/-- A character `c : G →* ℂ` occurring in a representation of a compact group with continuous
+/-- A character {lean}`c : G →* ℂ` occurring in a representation of a compact group with continuous
 matrix coefficients, as an element of the Pontryagin dual: it is continuous
-(`Representation.continuous_of_weightSpace_ne_bot`) and circle-valued
-(`Representation.norm_apply_eq_one_of_weightSpace_ne_bot`). -/
+({name}`Representation.continuous_of_weightSpace_ne_bot`) and circle-valued
+({name}`Representation.norm_apply_eq_one_of_weightSpace_ne_bot`). -/
 def pontryaginDualOfWeightSpaceNeBot (ρ : Representation ℂ G V)
     (hρ : ∀ (f : Module.Dual ℂ V) (v : V), Continuous fun g ↦ f (ρ g v)) {c : G →* ℂ}
     (hc : ρ.weightSpace c ≠ ⊥) : PontryaginDual G where
@@ -109,8 +117,8 @@ def pontryaginDualOfWeightSpaceNeBot (ρ : Representation ℂ G V)
   map_mul' g h := Circle.ext (map_mul c g h)
   continuous_toFun := (continuous_of_weightSpace_ne_bot ρ hρ hc).subtype_mk _
 
-/-- The circle-valued character `ρ.pontryaginDualOfWeightSpaceNeBot hρ hc` takes the values of
-`c`. -/
+/-- The circle-valued character {lean}`ρ.pontryaginDualOfWeightSpaceNeBot hρ hc` takes the values of
+{lean}`c`. -/
 @[simp]
 theorem coe_pontryaginDualOfWeightSpaceNeBot_apply (ρ : Representation ℂ G V)
     (hρ : ∀ (f : Module.Dual ℂ V) (v : V), Continuous fun g ↦ f (ρ g v)) {c : G →* ℂ}
@@ -122,20 +130,20 @@ end Continuous
 variable {G V : Type*} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
-/-- **A representation of a compact commutative group is a sum of characters.** For a
+/-- *A representation of a compact commutative group is a sum of characters.* For a
 finite-dimensional complex representation of a compact commutative group with continuous matrix
-coefficients, the weight spaces `{v | ∀ g, ρ g v = c g • v}`, `c : G →* ℂ`, span the whole
-space. -/
+coefficients, the weight spaces $`\{v \mid \forall g,\ \rho(g)(v) = c(g) \cdot v\}`, $`c` a monoid
+homomorphism from $`G` to $`\mathbb{C}`, span the whole space. -/
 theorem iSup_weightSpace_eq_top_of_continuous (ρ : Representation ℂ G V)
     (hρ : ∀ (f : Module.Dual ℂ V) (v : V), Continuous fun g ↦ f (ρ g v)) :
     ⨆ c : G →* ℂ, ρ.weightSpace c = ⊤ :=
   have := isSemisimpleRepresentation_of_continuous ρ hρ
   iSup_weightSpace_eq_top ρ
 
-/-- **Weight bases of representations of compact commutative groups.** A finite-dimensional
+/-- *Weight bases of representations of compact commutative groups.* A finite-dimensional
 complex representation of a compact commutative group with continuous matrix coefficients has a
-basis `b` of weight vectors: there are continuous characters `χⱼ : G → S¹` with
-`ρ g (b j) = χⱼ g • b j` for every `g` and `j`. -/
+basis $`b` of weight vectors: there are continuous characters $`\chi_j : G \to S^1` with
+$`\rho(g)(b(j)) = \chi_j(g) \cdot b(j)` for every $`g` and $`j`. -/
 theorem exists_basis_apply_eq_smul_of_continuous (ρ : Representation ℂ G V)
     (hρ : ∀ (f : Module.Dual ℂ V) (v : V), Continuous fun g ↦ f (ρ g v)) :
     ∃ (b : Basis (Fin (finrank ℂ V)) ℂ V) (χ : Fin (finrank ℂ V) → PontryaginDual G),
@@ -148,10 +156,10 @@ theorem exists_basis_apply_eq_smul_of_continuous (ρ : Representation ℂ G V)
   rw [coe_pontryaginDualOfWeightSpaceNeBot_apply]
   exact mem_weightSpace.mp (hc j) g
 
-/-- **Weight bases of torus representations.** A finite-dimensional complex representation of
-the torus `(S¹)^ι` with continuous matrix coefficients splits into weight lines: there are a
-basis `b` and integer weights `a j ∈ ℤ^ι` such that `t` acts on `b j` by the monomial
-`∏ᵢ tᵢ ^ a j i`. -/
+/-- *Weight bases of torus representations.* A finite-dimensional complex representation of the
+torus $`(S^1)^{\iota}` with continuous matrix coefficients splits into weight lines: there are a
+basis $`b` and integer weights $`a j \in \mathbb{Z}^{\iota}` such that $`t` acts on $`b(j)` by the
+monomial $`\prod_i t_i^{a(j)(i)}`. -/
 theorem exists_basis_apply_eq_prod_zpow_smul_of_continuous {ι : Type*} [Fintype ι]
     (ρ : Representation ℂ (ι → Circle) V)
     (hρ : ∀ (f : Module.Dual ℂ V) (v : V), Continuous fun t ↦ f (ρ t v)) :

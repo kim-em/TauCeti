@@ -14,98 +14,107 @@ public import TauCeti.RepresentationTheory.Continuous.Multiplicity
 public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.RepresentationRing.Compact
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of an equivariant Fredholm operator
 
-Let a topological monoid `G` act on normed spaces `E` and `F` by strongly continuous
-representations `π` and `ρ`, and let `T : π →ⁱL ρ` be an intertwining map whose underlying operator
-is Fredholm. Its kernel and cokernel are finite-dimensional and carry genuine continuous
-representations (`ContIntertwiningMap.continuous_kerRepresentation_of_isFredholm` and
-`ContIntertwiningMap.continuous_cokerRepresentation_of_isFredholm`). The **equivariant index** of
-`T` is the virtual representation
+Let a topological monoid $`G` act on normed spaces $`E` and $`F` by strongly continuous
+representations $`\pi` and $`\rho`, and let $`T`, from $`\pi` to $`\rho`, be an intertwining map
+whose underlying operator is Fredholm. Its kernel and cokernel are finite-dimensional and carry
+genuine continuous representations
+({name}`ContIntertwiningMap.continuous_kerRepresentation_of_isFredholm` and
+{name}`ContIntertwiningMap.continuous_cokerRepresentation_of_isFredholm`). The *equivariant index*
+of $`T` is the virtual representation
 
-`ind_G T = [ker T] - [coker T]`
+$`\operatorname{ind}_G T = [\ker T] - [\operatorname{coker} T]`
 
-in the representation ring `TauCeti.contRepRing 𝕜 G` of continuous finite-dimensional
+in the representation ring {name}`TauCeti.contRepRing` 𝕜 G of continuous finite-dimensional
 representations. For a compact group acting on bundles over a compact manifold and an elliptic
 operator commuting with the action, this is the analytic index of Atiyah and Singer with values in
-`R(G)`.
+$`R(G)`.
 
-The equivariant index refines the Fredholm index: its character at `g` is the trace of `g` on the
-kernel minus its trace on the cokernel, so at `g = 1` it is `dim ker T - dim coker T`; read in `ℤ`
-rather than in `𝕜`, the virtual dimension of the equivariant index is the Fredholm index, and for
-the trivial group the identification `R(1) = ℤ` takes the equivariant index to the Fredholm index.
-It vanishes
-on invertible operators and does not change under composition with equivalences of
-representations on either side. For unitary representations on Hilbert spaces, the cokernel is the
-kernel of the adjoint, so `ind_G T = [ker T] - [ker T†]` and `ind_G T† = - ind_G T`.
+The equivariant index refines the Fredholm index: its character at $`g` is the trace of $`g` on the
+kernel minus its trace on the cokernel, so at $`g = 1` it is
+$`\dim \ker T - \dim \operatorname{coker} T`; read in $`\mathbb{Z}` rather than in $`\mathbb{k}`,
+the virtual dimension of the equivariant index is the Fredholm index, and for the trivial group the
+identification $`R(1) = \mathbb{Z}` takes the equivariant index to the Fredholm index. It vanishes
+on invertible operators and does not change under composition with equivalences of representations
+on either side. For unitary representations on Hilbert spaces, the cokernel is the kernel of the
+adjoint, so $`\operatorname{ind}_G T = [\ker T] - [\ker T^\dagger]` and
+$`\operatorname{ind}_G T^\dagger = - \operatorname{ind}_G T`.
 
-The Hom rank `TauCeti.SplitK0.homFinrank 𝕜 σ` of a finite-dimensional continuous representation
-`σ` takes `ind_G T` to `dim Hom_G(σ, ker T) - dim Hom_G(σ, coker T)`. When `𝕜` is `ℝ` or `ℂ`,
-`G` is compact and `σ` is irreducible, continuous finite-dimensional representations split into
-irreducibles, and this is the multiplicity of `σ` in `ind_G T` times the dimension of the
-self-intertwiners of `σ`; over `ℂ` it is the multiplicity itself. Over a general complete
-nontrivially normed field this reading can fail, as representations of a compact group need not
-be semisimple there. For strongly continuous unitary
-representations of a group on Hilbert spaces, this difference is the index of the action of `T`
-on the multiplicity spaces of `σ`, so it is constant along a norm-continuous family of equivariant
-Fredholm operators over a preconnected parameter set: every Hom rank of the equivariant index is
-homotopy invariant, with no compactness assumption on the group.
+The Hom rank {name}`TauCeti.SplitK0.homFinrank` over 𝕜 at σ of a finite-dimensional continuous
+representation $`\sigma` takes $`\operatorname{ind}_G T` to
+$`\dim \operatorname{Hom}_G(\sigma, \ker T) - \dim \operatorname{Hom}_G(\sigma, \operatorname{coker} T)`.
+When $`\mathbb{k}` is $`\mathbb{R}` or $`\mathbb{C}`, $`G` is compact and $`\sigma` is irreducible,
+continuous finite-dimensional representations split into irreducibles, and this is the multiplicity
+of $`\sigma` in $`\operatorname{ind}_G T` times the dimension of the self-intertwiners of $`\sigma`;
+over $`\mathbb{C}` it is the multiplicity itself. Over a general complete nontrivially normed field
+this reading can fail, as representations of a compact group need not be semisimple there. For
+strongly continuous unitary representations of a group on Hilbert spaces, this difference is the
+index of the action of $`T` on the multiplicity spaces of $`\sigma`, so it is constant along a
+norm-continuous family of equivariant Fredholm operators over a preconnected parameter set: every
+Hom rank of the equivariant index is homotopy invariant, with no compactness assumption on the
+group.
 
 For a compact group acting unitarily on Hilbert spaces, the equivariant index is a homotopy
 invariant: it is constant along a norm-continuous family of equivariant Fredholm operators over a
-preconnected parameter set, and locally constant in operator norm. Along such a family the
-dimension of the intertwiners from a fixed representation into the kernel, minus that into the
-cokernel, is constant, by
-`ContinuousOn.finrank_contIntertwiningMap_kerRepresentation_sub_cokerRepresentation_eq`.
-Applied to the irreducible pieces, this makes `ker T₀ ⊕ coker T₁` and `ker T₁ ⊕ coker T₀`
-equivalent at any two parameters, since both are semisimple; so the two indices have the same
-character, and characters detect the representation ring of a compact group
-(`TauCeti.repRingCharacter_contRepRingToRepRing_injective`).
+preconnected parameter set, and locally constant in operator norm. Along such a family the dimension
+of the intertwiners from a fixed representation into the kernel, minus that into the cokernel, is
+constant, by
+{name}`ContinuousOn.finrank_contIntertwiningMap_kerRepresentation_sub_cokerRepresentation_eq`.
+Applied to the irreducible pieces, this makes $`\ker T_0 \oplus \operatorname{coker}(T_1)` and
+$`\ker T_1 \oplus \operatorname{coker}(T_0)` equivalent at any two parameters, since both are
+semisimple; so the two indices have the same character, and characters detect the representation
+ring of a compact group ({name}`TauCeti.repRingCharacter_contRepRingToRepRing_injective`).
 
 ## Main definitions
 
-* `ContIntertwiningMap.equivariantIndex`: the virtual representation `[ker T] - [coker T]` of an
-  equivariant Fredholm operator.
+* {forward}`ContIntertwiningMap.equivariantIndex`: the virtual representation
+  $`[\ker T] - [\operatorname{coker}(T)]` of an equivariant Fredholm operator.
 
 ## Main statements
 
-* `ContIntertwiningMap.equivariantIndex_def`: the defining formula.
-* `ContIntertwiningMap.repRingCharacter_equivariantIndex`: the character of the equivariant index
-  is the difference of the characters of the kernel and the cokernel.
-* `ContIntertwiningMap.repRingCharacter_equivariantIndex_one`: evaluated at the identity, the
-  character is the Fredholm index.
-* `ContIntertwiningMap.repRingFinrank_equivariantIndex`: the virtual dimension of the equivariant
-  index is the Fredholm index, and `ContIntertwiningMap.contRepRingFinrankEquiv_equivariantIndex`
-  its form for the trivial group, through `R(1) = ℤ`.
-* `ContIntertwiningMap.homFinrank_equivariantIndex`: the Hom rank of `σ` on the equivariant
-  index is `dim Hom_G(σ, ker T) - dim Hom_G(σ, coker T)`.
-* `ContIntertwiningMap.equivariantIndex_eq_zero_of_bijective`: bijective intertwining maps have
-  equivariant index zero.
-* `ContIntertwiningMap.equivariantIndex_comp_equiv` and
-  `ContIntertwiningMap.equivariantIndex_equiv_comp`: composing with an equivalence of
+* {forward}`ContIntertwiningMap.equivariantIndex_def`: the defining formula.
+* {forward}`ContIntertwiningMap.repRingCharacter_equivariantIndex`: the character of the equivariant
+  index is the difference of the characters of the kernel and the cokernel.
+* {forward}`ContIntertwiningMap.repRingCharacter_equivariantIndex_one`: evaluated at the identity,
+  the character is the Fredholm index.
+* {forward}`ContIntertwiningMap.repRingFinrank_equivariantIndex`: the virtual dimension of the
+  equivariant index is the Fredholm index, and
+  {forward}`ContIntertwiningMap.contRepRingFinrankEquiv_equivariantIndex` its form for the trivial
+  group, through $`R(1) = \mathbb{Z}`.
+* {forward}`ContIntertwiningMap.homFinrank_equivariantIndex`: the Hom rank of $`\sigma` on the
+  equivariant index is
+  $`\dim \operatorname{Hom}_G(\sigma, \ker T) - \dim \operatorname{Hom}_G(\sigma, \operatorname{coker} T)`.
+* {forward}`ContIntertwiningMap.equivariantIndex_eq_zero_of_bijective`: bijective intertwining maps
+  have equivariant index zero.
+* {forward}`ContIntertwiningMap.equivariantIndex_comp_equiv` and
+  {forward}`ContIntertwiningMap.equivariantIndex_equiv_comp`: composing with an equivalence of
   representations does not change the equivariant index.
-* `ContIntertwiningMap.equivariantIndex_eq_sub_ker_adjoint`: for unitary representations on Hilbert
-  spaces, `ind_G T = [ker T] - [ker T†]`.
-* `ContIntertwiningMap.equivariantIndex_adjoint`: taking the adjoint negates the equivariant index.
-* `ContinuousOn.homFinrank_equivariantIndex_eq`: for unitary representations of a
-  group on Hilbert spaces, homotopy invariance of the Hom ranks of the equivariant index (its
-  multiplicities, for irreducible `σ` with scalar self-intertwiners) over a preconnected parameter
-  set.
-* `ContinuousOn.equivariantIndex_eq`: **homotopy invariance**, the equivariant index is constant
-  along a norm-continuous family of equivariant Fredholm operators on a preconnected set.
-* `ContIntertwiningMap.exists_pos_equivariantIndex_eq_of_norm_sub_lt`: **local constancy**, the
-  intertwining maps close enough to an equivariant Fredholm operator in operator norm are Fredholm
-  with the same equivariant index.
-* `ContIntertwiningMap.equivariantIndex_add_of_isCompactOperator`: compact equivariant
+* {forward}`ContIntertwiningMap.equivariantIndex_eq_sub_ker_adjoint`: for unitary representations on
+  Hilbert spaces, $`\operatorname{ind}_G T = [\ker T] - [\ker T^\dagger]`.
+* {forward}`ContIntertwiningMap.equivariantIndex_adjoint`: taking the adjoint negates the
+  equivariant index.
+* {forward}`ContinuousOn.homFinrank_equivariantIndex_eq`: for unitary representations of a group on
+  Hilbert spaces, homotopy invariance of the Hom ranks of the equivariant index (its multiplicities,
+  for irreducible $`\sigma` with scalar self-intertwiners) over a preconnected parameter set.
+* {forward}`ContinuousOn.equivariantIndex_eq`: *homotopy invariance*, the equivariant index is
+  constant along a norm-continuous family of equivariant Fredholm operators on a preconnected set.
+* {forward}`ContIntertwiningMap.exists_pos_equivariantIndex_eq_of_norm_sub_lt`: *local constancy*,
+  the intertwining maps close enough to an equivariant Fredholm operator in operator norm are
+  Fredholm with the same equivariant index.
+* {forward}`ContIntertwiningMap.equivariantIndex_add_of_isCompactOperator`: compact equivariant
   perturbations keep the equivariant index.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §§4 and 6, for the equivariant index `[ker T] - [coker T]` with values in the
-  representation ring `R(G)`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §§4 and 6, for the equivariant index $`[\ker T] - [\operatorname{coker}(T)]` with values
+  in the representation ring $`R(G)`.
 -/
 
 public section
@@ -120,12 +129,12 @@ variable {𝕜 G E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [TopologicalSpace G] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] {π : ContRepresentation 𝕜 G E} {ρ : ContRepresentation 𝕜 G F}
 
-/-- **The equivariant index** of an intertwining map `T : π →ⁱL ρ` between strongly continuous
+/-- *The equivariant index* of an intertwining map {lean}`T : π →ⁱL ρ` between strongly continuous
 representations whose underlying operator is Fredholm: the virtual representation
-`[ker T] - [coker T]` in the representation ring of continuous finite-dimensional representations.
-The kernel and cokernel representations are continuous for the operator norm by
-`ContIntertwiningMap.continuous_kerRepresentation_of_isFredholm` and
-`ContIntertwiningMap.continuous_cokerRepresentation_of_isFredholm`. -/
+$`[\ker T] - [\operatorname{coker}(T)]` in the representation ring of continuous finite-dimensional
+representations. The kernel and cokernel representations are continuous for the operator norm by
+{name}`ContIntertwiningMap.continuous_kerRepresentation_of_isFredholm` and
+{name}`ContIntertwiningMap.continuous_cokerRepresentation_of_isFredholm`. -/
 noncomputable def equivariantIndex (T : π →ⁱL ρ) (hT : T.toContinuousLinearMap.IsFredholm)
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ w, Continuous fun g ↦ ρ g w) :
     contRepRing 𝕜 G :=
@@ -162,9 +171,10 @@ theorem equivariantIndex_congr {S S' : π →ⁱL ρ} (h : S = S')
   subst h
   rfl
 
-/-- **The equivariant index from models of the kernel and the cokernel.** If the kernel and the
-cokernel of an equivariant Fredholm operator `T` are equivariantly identified with
-finite-dimensional representations `σ` and `σ'`, the equivariant index of `T` is `[σ] - [σ']`. -/
+/-- *The equivariant index from models of the kernel and the cokernel.* If the kernel and the
+cokernel of an equivariant Fredholm operator {lean}`T` are equivariantly identified with
+finite-dimensional representations {lean}`σ` and {lean}`σ'`, the equivariant index of {lean}`T` is
+$`[\sigma] - [\sigma']`. -/
 theorem equivariantIndex_eq_sub_of_linearEquiv {W W' : Type*} [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] [FiniteDimensional 𝕜 W] [NormedAddCommGroup W'] [NormedSpace 𝕜 W']
     [FiniteDimensional 𝕜 W'] (σ : ContRepresentation 𝕜 G W) (σ' : ContRepresentation 𝕜 G W')
@@ -181,9 +191,9 @@ theorem equivariantIndex_eq_sub_of_linearEquiv {W W' : Type*} [NormedAddCommGrou
   rw [equivariantIndex_def, SplitK0.of_congr (ContFDRep.ofContRepresentationIso e he _ hσ),
     SplitK0.of_congr (ContFDRep.ofContRepresentationIso e' he' _ hσ')]
 
-/-- **The character of the equivariant index** is the character of the kernel representation minus
-the character of the cokernel representation: at `g`, the trace of `g` on `ker T` minus its trace
-on `coker T`. -/
+/-- *The character of the equivariant index* is the character of the kernel representation minus the
+character of the cokernel representation: at {lean}`g`, the trace of {lean}`g` on $`\ker T` minus
+its trace on $`\operatorname{coker}(T)`. -/
 @[simp]
 theorem repRingCharacter_equivariantIndex (g : G) :
     repRingCharacter 𝕜 G (contRepRingToRepRing 𝕜 G (T.equivariantIndex hT hπ hρ)) g =
@@ -194,8 +204,8 @@ theorem repRingCharacter_equivariantIndex (g : G) :
   have := hT.finite_coker
   simp [T.equivariantIndex_def]
 
-/-- **The equivariant index refines the Fredholm index**: the character of the equivariant index at
-the identity is `dim ker T - dim coker T`. -/
+/-- *The equivariant index refines the Fredholm index*: the character of the equivariant index at
+the identity is $`\dim \ker T - \dim \operatorname{coker} T`. -/
 theorem repRingCharacter_equivariantIndex_one :
     repRingCharacter 𝕜 G (contRepRingToRepRing 𝕜 G (T.equivariantIndex hT hπ hρ)) 1 =
       (T.toContinuousLinearMap.index : 𝕜) := by
@@ -203,8 +213,8 @@ theorem repRingCharacter_equivariantIndex_one :
   have := hT.finite_coker
   simp [repRingCharacter_equivariantIndex, ContinuousLinearMap.index_eq_finrank_sub]
 
-/-- **The virtual dimension of the equivariant index is the Fredholm index**
-`dim ker T - dim coker T`, as an integer. -/
+/-- *The virtual dimension of the equivariant index is the Fredholm index*
+$`\dim \ker T - \dim \operatorname{coker} T`, as an integer. -/
 @[simp]
 theorem repRingFinrank_equivariantIndex :
     repRingFinrank 𝕜 G (contRepRingToRepRing 𝕜 G (T.equivariantIndex hT hπ hρ)) =
@@ -214,16 +224,16 @@ theorem repRingFinrank_equivariantIndex :
   have := hT.finite_coker
   simp [T.equivariantIndex_def, ContinuousLinearMap.index_eq_finrank_sub]
 
-/-- **For the trivial group the equivariant index is the Fredholm index**: the identification
-`R(G) = ℤ` of a subsingleton monoid takes the equivariant index to the Fredholm index. -/
+/-- *For the trivial group the equivariant index is the Fredholm index*: the identification
+$`R(G) = \mathbb{Z}` of a subsingleton monoid takes the equivariant index to the Fredholm index. -/
 theorem contRepRingFinrankEquiv_equivariantIndex [Subsingleton G] :
     contRepRingFinrankEquiv 𝕜 G (T.equivariantIndex hT hπ hρ) = T.toContinuousLinearMap.index := by
   simp
 
-/-- The Hom rank of a finite-dimensional continuous representation `σ` on the equivariant index
-is the dimension of the intertwiners from `σ` into the kernel minus that into the cokernel. Over
-`𝕜 = ℂ`, for a compact group `G` and an irreducible `σ`, this is the multiplicity of `σ` in the
-equivariant index. -/
+/-- The Hom rank of a finite-dimensional continuous representation {lean}`σ` on the equivariant
+index is the dimension of the intertwiners from {lean}`σ` into the kernel minus that into the
+cokernel. Over $`\mathbb{k} = \mathbb{C}`, for a compact group {lean}`G` and an irreducible
+{lean}`σ`, this is the multiplicity of {lean}`σ` in the equivariant index. -/
 @[simp]
 theorem homFinrank_equivariantIndex {V : Type*} [NormedAddCommGroup V]
     [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V] (σ : ContRepresentation 𝕜 G V)
@@ -237,7 +247,7 @@ theorem homFinrank_equivariantIndex {V : Type*} [NormedAddCommGroup V]
   rw [equivariantIndex_def, map_sub, SplitK0.homFinrank_of, SplitK0.homFinrank_of,
     ContFDRep.finrank_hom_ofContRepresentation, ContFDRep.finrank_hom_ofContRepresentation]
 
-/-- **A bijective intertwining map has equivariant index zero**: its kernel and cokernel are both
+/-- *A bijective intertwining map has equivariant index zero*: its kernel and cokernel are both
 zero. -/
 theorem equivariantIndex_eq_zero_of_bijective (h : Function.Bijective T) :
     T.equivariantIndex hT hπ hρ = 0 := by
@@ -284,10 +294,10 @@ private theorem of_kerRepresentation_eq_of_ker_eq (S : π →ⁱL ρ) (T : π �
   ext
   simp only [LinearEquiv.coe_ofEq_apply, coe_kerRepresentation_apply]
 
-/-- **Composing on the right with an equivalence does not change the equivariant index.** For an
-equivalence `e : π ≃ ρ` and an equivariant Fredholm `T : ρ →ⁱL σ`, the composite `T ∘ e` has the
-same equivariant index as `T`: `e` maps the kernel of `T ∘ e` equivariantly onto the kernel of `T`,
-and both operators have the same range. -/
+/-- *Composing on the right with an equivalence does not change the equivariant index.* For an
+equivalence $`e : \pi \simeq \rho` and an equivariant Fredholm {lean}`T : ρ →ⁱL σ`, the composite
+$`T \circ e` has the same equivariant index as {lean}`T`: {lean}`e` maps the kernel of $`T \circ e`
+equivariantly onto the kernel of {lean}`T`, and both operators have the same range. -/
 theorem equivariantIndex_comp_equiv (T : ρ →ⁱL σ) (e : π.Equiv ρ)
     (hT : T.toContinuousLinearMap.IsFredholm)
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ v, Continuous fun g ↦ ρ g v)
@@ -328,10 +338,10 @@ theorem equivariantIndex_comp_equiv (T : ρ →ⁱL σ) (e : π.Equiv ρ)
       rw [cokerRepresentation_apply_mk, Submodule.quotEquivOfEq_mk, Submodule.quotEquivOfEq_mk,
         cokerRepresentation_apply_mk]
 
-/-- **Composing on the left with an equivalence does not change the equivariant index.** For an
-equivariant Fredholm `T : π →ⁱL ρ` and an equivalence `e : ρ ≃ σ`, the composite `e ∘ T` has the
-same equivariant index as `T`: both operators have the same kernel, and `e` maps the cokernel of `T`
-equivariantly onto the cokernel of `e ∘ T`. -/
+/-- *Composing on the left with an equivalence does not change the equivariant index.* For an
+equivariant Fredholm {lean}`T : π →ⁱL ρ` and an equivalence $`e : \rho \simeq \sigma`, the composite
+$`e \circ T` has the same equivariant index as {lean}`T`: both operators have the same kernel, and
+{lean}`e` maps the cokernel of {lean}`T` equivariantly onto the cokernel of $`e \circ T`. -/
 theorem equivariantIndex_equiv_comp (T : π →ⁱL ρ) (e : ρ.Equiv σ)
     (hT : T.toContinuousLinearMap.IsFredholm)
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ v, Continuous fun g ↦ ρ g v)
@@ -381,9 +391,9 @@ variable {𝕜 G E F : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [Norm
   (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ w, Continuous fun g ↦ ρ g w)
   (hπu : π.IsUnitary) (hρu : ρ.IsUnitary)
 
-/-- **The cokernel as the kernel of the adjoint.** For unitary representations on Hilbert spaces,
-the equivariant index of `T` is the class of its kernel minus the class of the kernel of its
-adjoint, by the equivariant identification `ContIntertwiningMap.cokerEquivKerAdjoint`. The
+/-- *The cokernel as the kernel of the adjoint.* For unitary representations on Hilbert spaces,
+the equivariant index of {lean}`T` is the class of its kernel minus the class of the kernel of its
+adjoint, by the equivariant identification {name}`ContIntertwiningMap.cokerEquivKerAdjoint`. The
 instance arguments, which hold for every Fredholm operator, are the ones needed to state the
 formula. -/
 theorem equivariantIndex_eq_sub_ker_adjoint [FiniteDimensional 𝕜 T.toContinuousLinearMap.ker]
@@ -402,9 +412,10 @@ theorem equivariantIndex_eq_sub_ker_adjoint [FiniteDimensional 𝕜 T.toContinuo
   exact SplitK0.of_congr (ContFDRep.ofContRepresentationIso
     e.toContinuousLinearEquiv.toLinearEquiv e.toContIntertwiningMap.isIntertwining _ _)
 
-/-- **Taking the adjoint negates the equivariant index**: `ind_G T† = - ind_G T` for an
-equivariant Fredholm operator between unitary representations on Hilbert spaces. This refines
-`ContinuousLinearMap.index_adjoint`. -/
+/-- *Taking the adjoint negates the equivariant index*:
+$`\operatorname{ind}_G T^\dagger = - \operatorname{ind}_G T` for an equivariant Fredholm operator
+between unitary representations on Hilbert spaces. This refines
+{name}`ContinuousLinearMap.index_adjoint`. -/
 theorem equivariantIndex_adjoint :
     (T.adjoint hπu hρu).equivariantIndex
         (T.toContinuousLinearMap_adjoint hπu hρu ▸ hT.adjoint) hρ hπ =
@@ -422,12 +433,12 @@ theorem equivariantIndex_adjoint :
   exact of_kerRepresentation_eq_of_ker_eq _ _ (by rw [adjoint_adjoint]) _ _
 
 include hπu hρu in
-/-- **Homotopy invariance of the Hom ranks of the equivariant index.** Along a family of
-intertwining maps between strongly continuous unitary representations of a group on Hilbert
-spaces, continuous in operator norm and Fredholm on a preconnected set `s`, the Hom rank of every
-finite-dimensional continuous representation `σ` on the equivariant index is the same at every
-point of `s`. This is the multiplicity of `σ` when `G` is compact and `σ` is irreducible with only
-scalar self-intertwiners (as over `ℂ`). -/
+/-- *Homotopy invariance of the Hom ranks of the equivariant index.* Along a family of intertwining
+maps between strongly continuous unitary representations of a group on Hilbert spaces, continuous in
+operator norm and Fredholm on a preconnected set {lean}`s`, the Hom rank of every finite-dimensional
+continuous representation {lean}`σ` on the equivariant index is the same at every point of
+{lean}`s`. This is the multiplicity of {lean}`σ` when {lean}`G` is compact and {lean}`σ` is
+irreducible with only scalar self-intertwiners (as over $`\mathbb{C}`). -/
 theorem _root_.ContinuousOn.homFinrank_equivariantIndex_eq {X : Type*}
     [TopologicalSpace X] (σ : ContFDRep 𝕜 G)
     {A : X → π →ⁱL ρ} {s : Set X} (hA : ContinuousOn (fun x ↦ (A x).toContinuousLinearMap) s)
@@ -450,9 +461,9 @@ variable {𝕜 G E F X : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup E]
   [TopologicalSpace X] {A : X → π →ⁱL ρ} {s : Set X}
 
 /-- Along a norm-continuous family of equivariant Fredholm operators on a preconnected set, the
-kernel at `x` together with the cokernel at `y`, and the kernel at `y` together with the cokernel
-at `x`, receive intertwining maps of the same dimension from every finite-dimensional
-representation `τ`. -/
+kernel at {lean}`x` together with the cokernel at {lean}`y`, and the kernel at {lean}`y` together
+with the cokernel at {lean}`x`, receive intertwining maps of the same dimension from every
+finite-dimensional representation {lean}`τ`. -/
 private theorem finrank_intertwiningMap_prod_eq (hπu : π.IsUnitary) (hρu : ρ.IsUnitary)
     (hA : ContinuousOn (fun x ↦ (A x).toContinuousLinearMap) s)
     (hF : ∀ x ∈ s, (A x).toContinuousLinearMap.IsFredholm) (hs : IsPreconnected s)
@@ -476,10 +487,11 @@ private theorem finrank_intertwiningMap_prod_eq (hπu : π.IsUnitary) (hρu : ρ
   rw [Representation.toContRepresentation_toRepresentation] at h
   omega
 
-/-- **Homotopy invariance of the equivariant index.** Along a family of intertwining maps between
+/-- *Homotopy invariance of the equivariant index.* Along a family of intertwining maps between
 unitary representations of a compact group on Hilbert spaces, continuous in operator norm and
-Fredholm on a preconnected set `s`, the equivariant index `[ker A x] - [coker A x]` in the
-representation ring is the same at every point of `s`. -/
+Fredholm on a preconnected set {lean}`s`, the equivariant index
+$`[\ker(A, x)] - [\operatorname{coker}(A, x)]` in the representation ring is the same at every point
+of {lean}`s`. -/
 theorem _root_.ContinuousOn.equivariantIndex_eq [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G]
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ w, Continuous fun g ↦ ρ g w)
@@ -519,7 +531,7 @@ theorem _root_.ContinuousOn.equivariantIndex_eq [TopologicalSpace G] [IsTopologi
   -- `χ_ker(x) + χ_coker(y) = χ_ker(y) + χ_coker(x)` at `g`.
   linear_combination hchar
 
-/-- **Local constancy of the equivariant index.** An equivariant Fredholm operator `T₀` between
+/-- *Local constancy of the equivariant index.* An equivariant Fredholm operator {lean}`T₀` between
 unitary representations of a compact group on Hilbert spaces has a neighbourhood in operator norm
 in which every intertwining map is Fredholm with the same equivariant index. -/
 theorem exists_pos_equivariantIndex_eq_of_norm_sub_lt [TopologicalSpace G]
@@ -552,10 +564,11 @@ theorem exists_pos_equivariantIndex_eq_of_norm_sub_lt [TopologicalSpace G]
   rwa [equivariantIndex_congr (S := A 1) (by simp [A]) _ (hball _ hT).1,
     equivariantIndex_congr (S := A 0) (by simp [A]) _ h₀] at h
 
-/-- **Compact perturbations keep the equivariant index.** For an equivariant Fredholm operator `T`
-between unitary representations of a compact group on Hilbert spaces and a compact intertwining
-map `C`, the operator `T + C` is Fredholm with the same equivariant index: along the family
-`T + τ C`, `τ ∈ ℝ`, every operator is a compact perturbation of `T`, hence Fredholm. -/
+/-- *Compact perturbations keep the equivariant index.* For an equivariant Fredholm operator
+{lean}`T` between unitary representations of a compact group on Hilbert spaces and a compact
+intertwining map {lean}`C`, the operator $`T + C` is Fredholm with the same equivariant index: along
+the family $`T + \tau C`, $`\tau \in \mathbb{R}`, every operator is a compact perturbation of
+{lean}`T`, hence Fredholm. -/
 theorem equivariantIndex_add_of_isCompactOperator [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G]
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ w, Continuous fun g ↦ ρ g w)

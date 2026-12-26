@@ -12,52 +12,65 @@ public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Product
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Ultrametric
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge of a vector of a product of dual Weyl modules
 
-Let `R` be a normed field with an ultrametric absolute value (for instance `ℂ_p`), `ι : S →+* R`
-a ring homomorphism (for instance `ℂ → ℂ_p`), and `π : G →* ∏_τ GL_{N τ}(R)` a homomorphism from a
-group `G` (for instance the finite adelic points of a unitary group, read at the primes above `p`
-induced by a family of embeddings). For a weight `(μ, e)`, let `ρ = prodSchurRep μ e` be the
-determinant-twisted product Schur representation on the coordinates `∏_τ BoundedSSYT (N τ) (μ τ)`.
-The **gauge** of a coordinate vector `ξ` over `S` at `g ∈ G` is
+Let $`R` be a normed field with an ultrametric absolute value (for instance $`\mathbb{C}_p`),
+$`\iota` from $`S` to $`R` a ring homomorphism (for instance $`\mathbb{C} \to \mathbb{C}_p`), and
+$`\pi`, valued in $`\prod_\tau \operatorname{GL}_{N(\tau)}(R)`, a homomorphism from a group $`G`
+(for instance the finite adelic points of a unitary group, read at the primes above $`p` induced by
+a family of embeddings). For a weight $`(\mu, e)`, let $`\rho = \operatorname{prodSchurRep}(\mu, e)`
+be the determinant-twisted product Schur representation on the coordinates
+$`\prod_\tau \operatorname{BoundedSSYT}(N(\tau), \mu(\tau))`. The *gauge* of a coordinate vector
+$`\xi` over $`S` at $`g \in G` is
 
-`γ_g(ξ) = ‖ρ(π(g⁻¹)) ι(ξ)‖`,
+$`\gamma_g(\xi) = \|\rho(\pi(g^{-1})) \iota(\xi)\|`,
 
-the largest absolute value of a coordinate of `ρ(π(g⁻¹)) ι(ξ)`
-(`TauCeti.DualWeylModule.weylGauge`). It is an additive group seminorm on the coordinate vectors,
-so that the bounds for delta forms in nonarchimedean point-dependent seminorms apply to it.
+the largest absolute value of a coordinate of $`\rho(\pi(g^{-1})) \iota(\xi)`
+({forward}`TauCeti.DualWeylModule.weylGauge`). It is an additive group seminorm on the coordinate
+vectors, so that the bounds for delta forms in nonarchimedean point-dependent seminorms apply to it.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.weylGauge_mul_apply_of_comp_eq`: `γ_{h g}(ξ') = γ_g(ξ)` when
-  `ι(ξ') = ρ(π(h)) ι(ξ)`; for a rational point `h` acting on `ξ` this is invariance under
-  rational points.
-* `TauCeti.DualWeylModule.weylGauge_mul_of_integral`: `γ_{g k} = γ_g` when `π(k)` has entries
-  in the closed unit ball together with its inverse.
-* `TauCeti.DualWeylModule.weylGauge_smul`: `γ_g(c • ξ) = ‖ι c‖ γ_g(ξ)`.
-* `TauCeti.DualWeylModule.isNonarchimedean_weylGauge`: `γ_g(ξ + ξ') ≤ max (γ_g ξ) (γ_g ξ')`.
-* `TauCeti.DualWeylModule.weylGauge_le_one_iff_of_integral`: at an integral point `k`,
-  `γ_k(ξ) ≤ 1` exactly when every coordinate of `ι(ξ)` has absolute value at most `1`.
-* `TauCeti.DualWeylModule.norm_dotProduct_prodGramMatrix_mulVec_le_one`: if `π₁(g⁻¹)` is the
-  transpose of `π₂(g)`, then the Gram pairing of a vector of gauge at most `1` for `(ι₁, π₁)` and
-  one of gauge at most `1` for `(ι₂, π₂)` has absolute value at most `1`.
-* `TauCeti.DualWeylModule.weylGauge_natCast_mul_smul_doubleCosetClassSum_le_one`: if `c • f(x)`
-  has gauge at most `1` for every `x` and `A` is a common multiple of the stabiliser orders, then
-  `(A c) • S_{Γ,K}(f)` has gauge at most `1`.
+* {forward}`TauCeti.DualWeylModule.weylGauge_mul_apply_of_comp_eq`:
+  $`\gamma_{h g}(\xi') = \gamma_g(\xi)` when $`\iota(\xi') = \rho(\pi(h)) \iota(\xi)`; for a
+  rational point $`h` acting on $`\xi` this is invariance under rational points.
+* {forward}`TauCeti.DualWeylModule.weylGauge_mul_of_integral`: $`\gamma_{g k} = \gamma_g` when
+  $`\pi(k)` has entries in the closed unit ball together with its inverse.
+* {forward}`TauCeti.DualWeylModule.weylGauge_smul`:
+  $`\gamma_g(c \cdot \xi) = \|\iota c\| \gamma_g(\xi)`.
+* {forward}`TauCeti.DualWeylModule.isNonarchimedean_weylGauge`:
+  $`\gamma_g(\xi + \xi') \le \max(\gamma_g(\xi), \gamma_g(\xi'))`.
+* {forward}`TauCeti.DualWeylModule.weylGauge_le_one_iff_of_integral`: at an integral point $`k`,
+  $`\gamma_k(\xi) \le 1` exactly when every coordinate of $`\iota(\xi)` has absolute value at most
+  $`1`.
+* {forward}`TauCeti.DualWeylModule.norm_dotProduct_prodGramMatrix_mulVec_le_one`: if
+  $`\pi_1(g^{-1})` is the transpose of $`\pi_2(g)`, then the Gram pairing of a vector of gauge at
+  most $`1` for $`(\iota_1, \pi_1)` and one of gauge at most $`1` for $`(\iota_2, \pi_2)` has
+  absolute value at most $`1`.
+* {forward}`TauCeti.DualWeylModule.weylGauge_natCast_mul_smul_doubleCosetClassSum_le_one`: if
+  $`c \cdot f(x)` has gauge at most $`1` for every $`x` and $`A` is a common multiple of the
+  stabiliser orders, then $`(A c) \cdot S_{\Gamma,K}(f)` has gauge at most $`1`.
 
 ## Provenance
 
-Ported from `New.weylGauge` in `src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean` and
-`New.weylGauge_embFin`, `New.weylGauge_mul_of_mem_integralAbove`, `New.weylGauge_smul`,
-`New.weylGauge_add_le_max`, `New.weylGauge_le_one_iff`, `New.gramForm_mem_embValRing` and
-`New.Rows.weylGauge_classSum_le_one` in
-`src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean` of leanprover-community/riemann-hypothesis at
-bc0e48a9c6 (Apache 2.0; it descends from https://github.com/lsernau/grh-lean). There the group is
-the finite adelic unitary group of the standard definite space and `π` is the extension of the
-embeddings `x ↦ ι(Φ_τ(conj x))` of `E` into `ℂ_p` to the finite adeles; here `π` is any homomorphism
-and the weight representation is `TauCeti.DualWeylModule.prodSchurRep`.
+Ported from the source's definition New.weylGauge in
+[src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean)
+and the source's lemma New.weylGauge\_embFin, the source's lemma
+New.weylGauge\_mul\_of\_mem\_integralAbove, the source's lemma New.weylGauge\_smul, the source's
+lemma New.weylGauge\_add\_le\_max, the source's lemma New.weylGauge\_le\_one\_iff, the source's
+lemma New.gramForm\_mem\_embValRing and the source's lemma New.Rows.weylGauge\_classSum\_le\_one in
+[src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean)
+of leanprover-community/riemann-hypothesis at bc0e48a9c6 (Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There the group is the finite adelic unitary group of the
+standard definite space and $`\pi` is the extension of the embeddings
+$`x \mapsto \iota(\Phi_\tau(\operatorname{conj}(x)))` of $`E` into $`\mathbb{C}_p` to the finite
+adeles; here $`\pi` is any homomorphism and the weight representation is
+{name}`TauCeti.DualWeylModule.prodSchurRep`.
 -/
 
 public section
@@ -76,9 +89,9 @@ section Gauge
 variable (ι : S →+* R) (μ : Φ → YoungDiagram) [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]
   (e : Φ → ℤ) (π : G →* ∀ τ, GL (Fin (N τ)) R)
 
-/-- The **gauge** at `g` of a coordinate vector `ξ` of the product of dual Weyl modules of
-weight `(μ, e)`: the sup norm `‖ρ(π(g⁻¹)) *ᵥ ι(ξ)‖` of the coordinates of `ι(ξ)` translated by
-`g⁻¹`, where `ρ = prodSchurRep μ e`. -/
+/-- The *gauge* at {lean}`g` of a coordinate vector $`\xi` of the product of dual Weyl modules of
+weight $`(\mu, e)`: the sup norm $`\|\rho(\pi(g^{-1}))\,\iota(\xi)\|` of the coordinates of
+$`\iota(\xi)` translated by $`g^{-1}`, where $`\rho = \operatorname{prodSchurRep}(\mu, e)`. -/
 noncomputable def weylGauge (g : G) : AddGroupSeminorm ((∀ τ, BoundedSSYT (N τ) (μ τ)) → S) where
   toFun ξ := ‖(prodSchurRep μ e (π g⁻¹)).val *ᵥ (ι ∘ ξ)‖
   map_zero' := by simp [Function.comp_def, ← Pi.zero_def]
@@ -90,19 +103,19 @@ noncomputable def weylGauge (g : G) : AddGroupSeminorm ((∀ τ, BoundedSSYT (N 
 
 variable {ι μ e π}
 
-/-- The gauge is the sup norm of `ρ(π(g⁻¹)) *ᵥ ι(ξ)`. -/
+/-- The gauge is the sup norm of $`\rho(\pi(g^{-1}))\,\iota(\xi)`. -/
 theorem weylGauge_apply (g : G) (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → S) :
     weylGauge ι μ e π g ξ = ‖(prodSchurRep μ e (π g⁻¹)).val *ᵥ (ι ∘ ξ)‖ :=
   (rfl)
 
-/-- At `1`, the gauge is the sup norm of `ι(ξ)`. -/
+/-- At $`1`, the gauge is the sup norm of $`\iota(\xi)`. -/
 @[simp]
 theorem weylGauge_one_apply (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → S) :
     weylGauge ι μ e π 1 ξ = ‖ι ∘ ξ‖ := by
   simp [weylGauge_apply]
 
-/-- **Invariance under rational points.** If `ι(ξ') = ρ(π(h)) ι(ξ)`, then the gauge of `ξ'` at
-`h g` is the gauge of `ξ` at `g`. -/
+/-- *Invariance under rational points.* If $`\iota(\xi') = \rho(\pi(h)) \iota(\xi)`, then the gauge
+of {lean}`ξ'` at {lean}`h * g` is the gauge of {lean}`ξ` at {lean}`g`. -/
 theorem weylGauge_mul_apply_of_comp_eq (h g : G) {ξ ξ' : (∀ τ, BoundedSSYT (N τ) (μ τ)) → S}
     (hξ : ι ∘ ξ' = (prodSchurRep μ e (π h)).val *ᵥ (ι ∘ ξ)) :
     weylGauge ι μ e π (h * g) ξ' = weylGauge ι μ e π g ξ := by
@@ -110,9 +123,9 @@ theorem weylGauge_mul_apply_of_comp_eq (h g : G) {ξ ξ' : (∀ τ, BoundedSSYT 
   simp only [weylGauge_apply, hξ, mulVec_mulVec, ← Units.val_mul, ← map_mul, _root_.mul_inv_rev,
     inv_mul_cancel_right]
 
-/-- **Invariance under integral points.** If `π(k)` is the image of a family of invertible
-matrices over the closed unit ball `{x | ‖x‖ ≤ 1}` of `R`, then the gauge at `g k` is the gauge
-at `g`. -/
+/-- *Invariance under integral points.* If $`\pi(k)` is the image of a family of invertible matrices
+over the closed unit ball {lean}`{x : R | ‖x‖ ≤ 1}` of {lean}`R`, then the gauge at {lean}`g * k` is
+the gauge at {lean}`g`. -/
 theorem weylGauge_mul_of_integral [IsUltrametricDist R] (g : G) {k : G}
     (u : ∀ τ, GL (Fin (N τ)) (Subring.unitClosedBall R))
     (hk : ∀ τ, GeneralLinearGroup.map (Subring.unitClosedBall R).subtype (u τ) = π k τ) :
@@ -125,7 +138,7 @@ theorem weylGauge_mul_of_integral [IsUltrametricDist R] (g : G) {k : G}
   rw [weylGauge_apply, weylGauge_apply, _root_.mul_inv_rev, map_mul, hk']
   exact norm_prodSchurRep_map_unitClosedBall_mul_mulVec μ e (fun τ ↦ (u τ)⁻¹) _ _
 
-/-- The gauge is homogeneous for the absolute value of scalars under `ι`. -/
+/-- The gauge is homogeneous for the absolute value of scalars under {lean}`ι`. -/
 theorem weylGauge_smul (g : G) (c : S) (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → S) :
     weylGauge ι μ e π g (c • ξ) = ‖ι c‖ * weylGauge ι μ e π g ξ := by
   have hc : ι ∘ (c • ξ) = ι c • (ι ∘ ξ) := funext fun T ↦ by simp
@@ -138,8 +151,8 @@ theorem isNonarchimedean_weylGauge [IsUltrametricDist R] (g : G) :
   simp only [weylGauge_apply, Function.comp_def, Pi.add_apply, map_add, ← Pi.add_def, mulVec_add]
   exact norm_add_le_max _ _
 
-/-- At a point `k` whose image under `π` is integral together with its inverse, the gauge is the
-sup norm of `ι(ξ)`. -/
+/-- At a point {lean}`k` whose image under {lean}`π` is integral together with its inverse, the
+gauge is the sup norm of $`\iota(\xi)`. -/
 theorem weylGauge_apply_of_integral [IsUltrametricDist R] {k : G}
     (u : ∀ τ, GL (Fin (N τ)) (Subring.unitClosedBall R))
     (hk : ∀ τ, GeneralLinearGroup.map (Subring.unitClosedBall R).subtype (u τ) = π k τ)
@@ -147,8 +160,9 @@ theorem weylGauge_apply_of_integral [IsUltrametricDist R] {k : G}
     weylGauge ι μ e π k ξ = ‖ι ∘ ξ‖ := by
   rw [← one_mul k, weylGauge_mul_of_integral 1 u hk, weylGauge_one_apply]
 
-/-- At a point `k` whose image under `π` is integral together with its inverse, `ξ` has gauge at
-most `1` exactly when every coordinate of `ι(ξ)` has absolute value at most `1`. -/
+/-- At a point {lean}`k` whose image under {lean}`π` is integral together with its inverse,
+{lean}`ξ` has gauge at most $`1` exactly when every coordinate of $`\iota(\xi)` has absolute value
+at most $`1`. -/
 theorem weylGauge_le_one_iff_of_integral [IsUltrametricDist R] {k : G}
     (u : ∀ τ, GL (Fin (N τ)) (Subring.unitClosedBall R))
     (hk : ∀ τ, GeneralLinearGroup.map (Subring.unitClosedBall R).subtype (u τ) = π k τ)
@@ -163,10 +177,11 @@ section Gram
 
 variable {μ : Φ → YoungDiagram} [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] {e : Φ → ℤ}
 
-/-- **Integrality of the Gram pairing.** Let `π₁(g⁻¹)` be the transpose of `π₂(g)` (for unitary
-points, `π₁` is read through `ι ∘ conj` and `π₂` through `ι`). If `u` has gauge at most `1` at
-`g` for `(ι₁, π₁)` and `v` has gauge at most `1` at `g` for `(ι₂, π₂)`, then the Gram pairing of
-`ι₁(u)` and `ι₂(v)` has absolute value at most `1`. -/
+/-- *Integrality of the Gram pairing.* Let $`\pi_1(g^{-1})` be the transpose of $`\pi_2(g)` (for
+unitary points, {lean}`π₁` is read through $`\iota \circ \operatorname{conj}` and {lean}`π₂` through
+$`\iota`). If {lean}`u` has gauge at most $`1` at {lean}`g` for $`(\iota_1, \pi_1)` and {lean}`v`
+has gauge at most $`1` at {lean}`g` for $`(\iota_2, \pi_2)`, then the Gram pairing of $`\iota_1(u)`
+and $`\iota_2(v)` has absolute value at most $`1`. -/
 theorem norm_dotProduct_prodGramMatrix_mulVec_le_one [IsUltrametricDist R] {ι₁ ι₂ : S →+* R}
     {π₁ π₂ : G →* ∀ τ, GL (Fin (N τ)) R} {g : G}
     (hπ : ∀ τ, (π₁ g⁻¹ τ).val = (π₂ g τ).valᵀ)
@@ -201,9 +216,9 @@ variable {ι : S →+* R} {μ : Φ → YoungDiagram} [∀ τ, DecidableEq (Bound
   {e : Φ → ℤ} {π : G →* ∀ τ, GL (Fin (N τ)) R} [IsUltrametricDist R] [Module ℚ S]
   {H : Type*} [Group H] {Γ K : Subgroup H}
 
-/-- **Integrality of class sums.** If `c • f(x)` has gauge at most `1` at `g` for every `x`, and
-`A` is a common multiple of the orders of all stabilisers `Γ ∩ x K x⁻¹`, then `(A c) • S_{Γ,K}(f)`
-has gauge at most `1` at `g`. -/
+/-- *Integrality of class sums.* If $`c \cdot f(x)` has gauge at most $`1` at {lean}`g` for every
+$`x`, and {lean}`A` is a common multiple of the orders of all stabilisers $`\Gamma \cap x K x^{-1}`,
+then $`(A c) \cdot S_{\Gamma,K}(f)` has gauge at most $`1` at {lean}`g`. -/
 theorem weylGauge_natCast_mul_smul_doubleCosetClassSum_le_one (g : G) {A : ℕ}
     (hA : ∀ x, Nat.card (mackeySubgroup x K Γ) ∣ A) {c : S}
     {f : H → (∀ τ, BoundedSSYT (N τ) (μ τ)) → S}

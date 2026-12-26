@@ -12,27 +12,30 @@ import TauCeti.RepresentationTheory.Compact.Semisimple
 import TauCeti.RepresentationTheory.Continuous.Intertwining
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotypic projectors of a skeleton span a finite-dimensional representation
 
-Let `ρ` be a finite-dimensional continuous representation of a compact group `G` over an
-algebraically closed `RCLike` field `k`, and fix a skeleton `models` of the unitary dual of `G`.
-The ranges of the isotypic projectors `ContRepresentation.isotypicProjector` of the members of the
-skeleton together span the carrier of `ρ`
-(`ContRepresentation.iSup_range_isotypicProjector_eq_top`).
+Let $`\rho` be a finite-dimensional continuous representation of a compact group $`G` over an
+algebraically closed {name}`RCLike` field $`k`, and fix a skeleton $`\mathit{models}` of the unitary
+dual of $`G`. The ranges of the isotypic projectors {name}`ContRepresentation.isotypicProjector` of
+the members of the skeleton together span the carrier of $`\rho`
+({forward}`ContRepresentation.iSup_range_isotypicProjector_eq_top`).
 
-The representation `ρ` is semisimple, so every vector is a finite sum of vectors of irreducible
-subrepresentations `τ`. Each `τ` is equivalent to a member `σ` of the skeleton
-(`TauCeti.IsIrrepSkeleton.exists_nonempty_equiv`), and the isotypic projector of `σ` fixes the
-vectors of `τ`.
+The representation $`\rho` is semisimple, so every vector is a finite sum of vectors of irreducible
+subrepresentations $`\tau`. Each $`\tau` is equivalent to a member $`\sigma` of the skeleton
+({name}`TauCeti.IsIrrepSkeleton.exists_nonempty_equiv`), and the isotypic projector of $`\sigma`
+fixes the vectors of $`\tau`.
 
 This is the finite-dimensional step of
-`ContRepresentation.gFiniteSubmodule_le_iSup_locallyConvexIsotypicRange`, the decomposition of the
-`G`-finite vectors of a locally convex representation into their isotypic parts: there a
-`G`-finite vector is the image of a vector of such a `ρ` along an intertwiner, along which the
-isotypic projectors are compatible. A Banach representation uses it through
-`ContRepresentation.continuous_apply_prod`.
+{name (scope := "TauCeti.RepresentationTheory.Compact.LocallyConvex.IsotypicProjector.Basic")}`ContRepresentation.gFiniteSubmodule_le_iSup_locallyConvexIsotypicRange`,
+the decomposition of the $`G`-finite vectors of a locally convex representation into their isotypic
+parts: there a $`G`-finite vector is the image of a vector of such a $`\rho` along an intertwiner,
+along which the isotypic projectors are compatible. A Banach representation uses it through
+{name (scope := "TauCeti.RepresentationTheory.Continuous.StronglyContinuous")}`ContRepresentation.continuous_apply_prod`.
 -/
 
 public section
@@ -47,10 +50,10 @@ variable {k G V : Type*} [RCLike k] [IsAlgClosed k] [Group G] [TopologicalSpace 
   [NormedAddCommGroup V] [NormedSpace k V] [NormedSpace ℝ V] [SMulCommClass ℝ k V]
   [FiniteDimensional k V] (ρ : ContRepresentation k G V) (hρ : Continuous ρ)
 
-/-- **The isotypic projectors of a skeleton span a finite-dimensional representation.** For a
-finite-dimensional continuous representation `ρ` over an algebraically closed field and a skeleton
-`models` of the unitary dual, the ranges of the isotypic projectors of the members of the skeleton
-together span the whole carrier of `ρ`. -/
+/-- *The isotypic projectors of a skeleton span a finite-dimensional representation.* For a
+finite-dimensional continuous representation {lean}`ρ` over an algebraically closed field and a
+skeleton {lean}`models` of the unitary dual, the ranges of the isotypic projectors of the members of
+the skeleton together span the whole carrier of {lean}`ρ`. -/
 theorem iSup_range_isotypicProjector_eq_top {ι : Type*} {models : ι → IrrepModel k G}
     (h : IsIrrepSkeleton models) :
     ⨆ i, LinearMap.range ((isotypicProjector ρ hρ (models i).rep

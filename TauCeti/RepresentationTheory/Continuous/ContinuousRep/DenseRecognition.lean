@@ -11,6 +11,9 @@ import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.RepresentationTheory.BrauerNesbitt.TraceForm
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognition of continuous representations on a dense subset
@@ -18,17 +21,18 @@ import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
 Two finite-dimensional continuous representations over different coefficient fields can be
 compared by mapping their characteristic polynomials to a common Hausdorff field.
 
-* `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense`:
-  agreement on a dense subset characterizes equivalence of the semisimplifications after
-  scalar extension. This combines `TauCeti.ContinuousRep.charpoly_eq_of_dense` with
-  `Representation.nonempty_equiv_semisimplification_iff_charpoly_eq`.
-* `TauCeti.ContinuousRep.nonempty_equiv_baseChange_iff_charpoly_map_eq_of_dense`:
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense`:
+  agreement on a dense subset characterizes equivalence of the semisimplifications after scalar
+  extension. This combines {name}`TauCeti.ContinuousRep.charpoly_eq_of_dense` with
+  {name}`Representation.nonempty_equiv_semisimplification_iff_charpoly_eq`.
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_baseChange_iff_charpoly_map_eq_of_dense`:
   if the scalar extensions are semisimple, the same test characterizes their equivalence,
-  using `Representation.nonempty_equiv_iff_charpoly_eq_of_isSemisimpleRepresentation`.
-* `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dense`,
-  `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_character_map_eq_of_dense`: the trace form.
-  When the common dimension `n` has `n!` nonzero in `E`, agreement of the mapped traces on a dense
-  subset suffices, by `Representation.nonempty_equiv_of_character_eq_of_factorial_ne_zero`.
+  using {name}`Representation.nonempty_equiv_iff_charpoly_eq_of_isSemisimpleRepresentation`.
+* {forward}`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dense`,
+  {forward}`TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_character_map_eq_of_dense`: the trace
+  form. When the common dimension $`n` has $`n!` nonzero in $`E`, agreement of the mapped traces on
+  a dense subset suffices, by
+  {name}`Representation.nonempty_equiv_of_character_eq_of_factorial_ne_zero`.
 
 See Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
 pseudorepresentations of group algebras*, Example 2.31.
@@ -49,8 +53,8 @@ variable {Γ E₁ E₂ E V₁ V₂ : Type*} [Monoid Γ] [TopologicalSpace Γ]
   [TopologicalSpace V₂] [IsModuleTopology E₂ V₂]
 
 /-- For continuous representations with continuous coefficient embeddings into a common Hausdorff
-topological field `E`, the mapped characteristic polynomials agree on a dense subset
-if and only if the semisimplifications after extending to `E` are equivariantly
+topological field {lean}`E`, the mapped characteristic polynomials agree on a dense subset
+if and only if the semisimplifications after extending to {lean}`E` are equivariantly
 linearly equivalent. -/
 theorem nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense
     {ρ : ContinuousRep Γ E₁ V₁} {σ : ContinuousRep Γ E₂ V₂}
@@ -86,7 +90,7 @@ theorem nonempty_equiv_baseChange_iff_charpoly_map_eq_of_dense
   exact nonempty_equiv_semisimplification_baseChange_iff_charpoly_map_eq_of_dense h₁ h₂ hs
 
 omit [T2Space E] in
-/-- The character of the scalar extension to a topological field `E` along a
+/-- The character of the scalar extension to a topological field {lean}`E` along a
 continuous embedding is continuous. -/
 private theorem continuous_character_baseChange {ρ : ContinuousRep Γ E₁ V₁}
     (h₁ : Continuous (algebraMap E₁ E)) :
@@ -97,9 +101,9 @@ private theorem continuous_character_baseChange {ρ : ContinuousRep Γ E₁ V₁
   rw [← toRepresentation_baseChange]
   exact (ρ.baseChange E).continuous_trace_apply
 
-/-- **Recognition on a dense subset, trace form.** Let `ρ` and `σ` have the same dimension `n`
-with `n!` nonzero in `E`. If the mapped characters of `ρ` and `σ` agree on a dense subset, the
-semisimplifications of their scalar extensions to `E` are equivalent. -/
+/-- *Recognition on a dense subset, trace form.* Let {lean}`ρ` and {lean}`σ` have the same dimension
+$`n` with $`n!` nonzero in {lean}`E`. If the mapped characters of {lean}`ρ` and {lean}`σ` agree on a
+dense subset, the semisimplifications of their scalar extensions to {lean}`E` are equivalent. -/
 theorem nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dense
     {ρ : ContinuousRep Γ E₁ V₁} {σ : ContinuousRep Γ E₂ V₂}
     (h₁ : Continuous (algebraMap E₁ E)) (h₂ : Continuous (algebraMap E₂ E))
@@ -117,9 +121,10 @@ theorem nonempty_equiv_semisimplification_baseChange_of_character_map_eq_of_dens
   · simpa using hd
   · simpa using congrFun hall
 
-/-- **Recognition on a dense subset, trace form, semisimple case.** Let `ρ` and `σ` have the same
-dimension `n` with `n!` nonzero in `E`, and semisimple scalar extensions to `E`. If the mapped
-characters of `ρ` and `σ` agree on a dense subset, the scalar extensions are equivalent. -/
+/-- *Recognition on a dense subset, trace form, semisimple case.* Let {lean}`ρ` and {lean}`σ` have
+the same dimension $`n` with $`n!` nonzero in {lean}`E`, and semisimple scalar extensions to
+{lean}`E`. If the mapped characters of {lean}`ρ` and {lean}`σ` agree on a dense subset, the scalar
+extensions are equivalent. -/
 theorem nonempty_equiv_baseChange_of_character_map_eq_of_dense
     {ρ : ContinuousRep Γ E₁ V₁} {σ : ContinuousRep Γ E₂ V₂}
     [(ρ.toRepresentation.baseChange E).IsSemisimpleRepresentation]

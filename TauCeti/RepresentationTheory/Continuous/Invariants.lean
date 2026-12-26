@@ -9,63 +9,74 @@ public import Mathlib.RepresentationTheory.Continuous.TopRep
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import TauCeti.RepresentationTheory.Continuous.Subrepresentation
 import Mathlib.Dynamics.FixedPoints.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of continuous representations
 
-The invariants functor is right adjoint to the trivial-action functor, the topological
-counterpart of Mathlib's `Rep.invariantsAdjunction`.
+The invariants functor is right adjoint to the trivial-action functor, the topological counterpart
+of Mathlib's {name (scope := "Mathlib.RepresentationTheory.Invariants")}`Rep.invariantsAdjunction`.
 
-For a continuous representation `π` of a group `G` on `V` and a normal subgroup `S ≤ G`, the
-invariants of the restricted representation `π|_S` form a `G`-stable submodule of `V`, and the
-action of `G` on it factors through `G ⧸ S`. This file builds that `G ⧸ S`-representation, both in
-the unbundled language and in the category `TopRep`, together with the inclusion of the invariants
-back into the ambient object.
+For a continuous representation $`\pi` of a group $`G` on $`V` and a normal subgroup $`S \le G`, the
+invariants of the restricted representation $`\pi|_S` form a $`G`-stable submodule of $`V`, and the
+action of $`G` on it factors through $`G / S`. This file builds that $`G / S`-representation, both
+in the unbundled language and in the category {name}`TopRep`, together with the inclusion of the
+invariants back into the ambient object.
 
 It also provides the elementary continuous linear equivalence between an additive subgroup of a
 topological additive group and the invariants of a continuous representation when their underlying
 elements agree. This coefficient-level identification is independent of the quotient-representation
 construction.
 
-These are the continuous counterparts of Mathlib's `Representation.toInvariants`,
-`Representation.quotientToInvariants`, `Representation.quotientToInvariants_lift` and
-`Rep.quotientToInvariantsFunctor`. They are the coefficient half of inflation: the compatible pair
-inducing `Hⁿ(G ⧸ S, Xˢ) ⟶ Hⁿ(G, X)` on continuous cohomology consists of the quotient
-homomorphism `G → G ⧸ S` together with the inclusion `Xˢ ↪ X`.
+These are the continuous counterparts of Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.toInvariants`,
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.quotientToInvariants`,
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.quotientToInvariants_lift`
+and {name (scope := "Mathlib.RepresentationTheory.Invariants")}`Rep.quotientToInvariantsFunctor`.
+They are the coefficient half of inflation: the compatible pair inducing
+$`H^n(G / S, X^s) \longrightarrow H^n(G, X)` on continuous cohomology consists of the quotient
+homomorphism $`G \to G / S` together with the inclusion $`X^s \hookrightarrow X`.
 
 ## Main definitions
 
-* `AddSubgroup.continuousLinearEquivInvariants`: an additive subgroup is continuously linearly
-  equivalent to a representation's invariants when membership agrees.
-* `ContRepresentation.toInvariants`: the representation of `G` on the invariants of `π|_S`.
-* `ContRepresentation.quotientToInvariants`: the representation of `G ⧸ S` on the
-  invariants of `π|_S`.
-* `TopRep.trivialFunctor`: the trivial-action functor from topological modules.
-* `TopRep.invariantsAdjunction`: the adjunction between trivial actions and invariant vectors.
-* `TopRep.quotientToInvariants`: the same construction in the category `TopRep`.
-* `TopRep.quotientToInvariantsι`: the inclusion of the invariants into the ambient object,
-  as a morphism of `G`-objects.
-* `TopRep.quotientToInvariantsFunctor`: the functor `X ↦ Xˢ`.
+* {forward}`AddSubgroup.continuousLinearEquivInvariants`: an additive subgroup is continuously
+  linearly equivalent to a representation's invariants when membership agrees.
+* {forward}`ContRepresentation.toInvariants`: the representation of $`G` on the invariants of
+  $`\pi|_S`.
+* {forward}`ContRepresentation.quotientToInvariants`: the representation of $`G / S` on the
+  invariants of $`\pi|_S`.
+* {forward}`TopRep.trivialFunctor`: the trivial-action functor from topological modules.
+* {forward}`TopRep.invariantsAdjunction`: the adjunction between trivial actions and invariant
+  vectors.
+* {forward}`TopRep.quotientToInvariants`: the same construction in the category {name}`TopRep`.
+* {forward}`TopRep.quotientToInvariantsι`: the inclusion of the invariants into the ambient object,
+  as a morphism of $`G`-objects.
+* {forward}`TopRep.quotientToInvariantsFunctor`: the functor $`X \mapsto X^s`.
 
 ## Main results
 
-* `ContRepresentation.isClosed_invariants`: the invariants of a representation on a Hausdorff
-  space are closed, hence complete in a complete ambient space.
-* `TopRep.invariantsFunctor_map`, `TopRep.invariantsFunctor_map_hom`: taking invariants restricts a
-  morphism to invariant vectors, as a bundled morphism and as a continuous linear map.
-* `ContRepresentation.apply_mem_invariants_restrict`: the invariants of `π|_S` are a
-  `G`-stable submodule when `S` is normal.
-* `ContRepresentation.Equiv.map_invariants_restrict`: an equivalence of continuous representations
-  maps the vectors fixed by a restriction onto the vectors fixed by the same restriction.
-* `ContRepresentation.invariants_restrict_bot`,
-  `ContRepresentation.invariants_restrict_top`: the two degenerate subgroups.
-* `TopRep.quotientToInvariantsMap_comp_quotientToInvariantsι`: naturality of the inclusion of the
-  invariants.
-* `TopRep.isIso_invariantsResMap_quotientToInvariantsι`: taking quotient invariants and then
-  invariants under the quotient recovers the original invariants.
+* {forward}`ContRepresentation.isClosed_invariants`: the invariants of a representation on a
+  Hausdorff space are closed, hence complete in a complete ambient space.
+* {forward}`TopRep.invariantsFunctor_map`, {forward}`TopRep.invariantsFunctor_map_hom`: taking
+  invariants restricts a morphism to invariant vectors, as a bundled morphism and as a continuous
+  linear map.
+* {forward}`ContRepresentation.apply_mem_invariants_restrict`: the invariants of $`\pi|_S` are a
+  $`G`-stable submodule when $`S` is normal.
+* {forward}`ContRepresentation.Equiv.map_invariants_restrict`: an equivalence of continuous
+  representations maps the vectors fixed by a restriction onto the vectors fixed by the same
+  restriction.
+* {forward}`ContRepresentation.invariants_restrict_bot`,
+  {forward}`ContRepresentation.invariants_restrict_top`: the two degenerate subgroups.
+* {forward}`TopRep.quotientToInvariantsMap_comp_quotientToInvariantsι`: naturality of the inclusion
+  of the invariants.
+* {forward}`TopRep.isIso_invariantsResMap_quotientToInvariantsι`: taking quotient invariants and
+  then invariants under the quotient recovers the original invariants.
 
-These declarations live in the root `AddSubgroup`, `ContRepresentation` and `TopRep` namespaces,
-rather than under `TauCeti`, so that dot notation on the Mathlib types they extend elaborates.
+These declarations live in the root {name}`AddSubgroup`, {name}`ContRepresentation` and
+{name}`TopRep` namespaces, rather than under the TauCeti namespace, so that dot notation on the
+Mathlib types they extend elaborates.
 -/
 
 public section
@@ -108,7 +119,7 @@ section Closed
 variable {R G V : Type*} [Ring R] [Monoid G] [AddCommGroup V] [Module R V]
 
 /-- The invariants of a continuous representation on a Hausdorff space form a closed subspace: they
-are the intersection of the closed fixed-point sets of the operators `π g`. -/
+are the intersection of the closed fixed-point sets of the operators $`\pi g`. -/
 theorem isClosed_invariants [TopologicalSpace V] [IsTopologicalAddGroup V] [T2Space V]
     (π : ContRepresentation R G V) :
     IsClosed (π.invariants : Set V) := by
@@ -133,8 +144,8 @@ variable {R G H V W : Type*} [Ring R] [Monoid G] [Monoid H] [AddCommGroup V] [Mo
   [TopologicalSpace W] [IsTopologicalAddGroup W]
   {ρ : ContRepresentation R G V} {σ : ContRepresentation R G W}
 
-/-- An equivalence of continuous representations carries the vectors fixed by `H`, acting via
-`f : H →* G`, to vectors fixed by `H`, and only those. -/
+/-- An equivalence of continuous representations carries the vectors fixed by {lean}`H`, acting via
+{lean}`f : H →* G`, to vectors fixed by {lean}`H`, and only those. -/
 theorem Equiv.apply_mem_invariants_restrict_iff (e : ρ.Equiv σ) (f : H →* G) (v : V) :
     e v ∈ (σ.restrict f).invariants ↔ v ∈ (ρ.restrict f).invariants := by
   simp only [mem_invariants, restrict_apply_apply]
@@ -142,8 +153,8 @@ theorem Equiv.apply_mem_invariants_restrict_iff (e : ρ.Equiv σ) (f : H →* G)
   rw [← e.coe_toContIntertwiningMap, ← e.toContIntertwiningMap.isIntertwining,
     e.coe_toContIntertwiningMap, (EquivLike.injective e).eq_iff]
 
-/-- An equivalence of continuous representations maps the vectors fixed by `H`, acting via
-`f : H →* G`, onto the vectors fixed by `H`. -/
+/-- An equivalence of continuous representations maps the vectors fixed by {lean}`H`, acting via
+{lean}`f : H →* G`, onto the vectors fixed by {lean}`H`. -/
 theorem Equiv.map_invariants_restrict (e : ρ.Equiv σ) (f : H →* G) :
     (ρ.restrict f).invariants.map (e.toContinuousLinearEquiv : V →ₗ[R] W) =
       (σ.restrict f).invariants := by
@@ -164,7 +175,8 @@ variable {π S} in
 -- Not `@[simp]`: `simp` already normalizes the left-hand side to the right-hand side through
 -- `mem_invariants`, `restrict_apply_apply` and `Subtype.forall`, so the attribute would make this
 -- a `simpNF` violation. This is the `rw`-usable form of that normalization.
-/-- Membership in the invariants of `π|_S`, in terms of elements of `G` lying in `S`. -/
+/-- Membership in the invariants of $`\pi|_S`, in terms of elements of {lean}`G` lying in {lean}`S`.
+-/
 theorem mem_invariants_restrict {v : V} :
     v ∈ (π.restrict S.subtype).invariants ↔ ∀ s ∈ S, π s v = v :=
   ⟨fun hv s hs ↦ hv ⟨s, hs⟩, fun hv s ↦ hv (s : G) s.property⟩
@@ -177,13 +189,14 @@ theorem invariants_restrict_bot : (π.restrict (⊥ : Subgroup G).subtype).invar
   simp
 
 omit [S.Normal] in
-/-- The invariants of the whole group are the invariants of `π`. -/
+/-- The invariants of the whole group are the invariants of {lean}`π`. -/
 @[simp]
 theorem invariants_restrict_top : (π.restrict (⊤ : Subgroup G).subtype).invariants = π.invariants :=
   SetLike.ext fun _ ↦ by simp [mem_invariants]
 
-/-- For a normal subgroup `S`, the invariants of `π|_S` are a `G`-stable submodule: this is the
-statement that makes `toInvariants` below a representation of `G` and not merely of `S`. -/
+/-- For a normal subgroup {lean}`S`, the invariants of $`\pi|_S` are a {lean}`G`-stable submodule:
+this is the statement that makes {forward}`toInvariants` below a representation of {lean}`G` and not
+merely of {lean}`S`. -/
 theorem apply_mem_invariants_restrict (g : G) (v : V)
     (hv : v ∈ (π.restrict S.subtype).invariants) :
     π g v ∈ (π.restrict S.subtype).invariants := by
@@ -193,26 +206,29 @@ theorem apply_mem_invariants_restrict (g : G) (v : V)
   have hg : s * g = g * (g⁻¹ * s * g) := by group
   rw [← mul_apply_eq_comp, ← map_mul, hg, map_mul, mul_apply_eq_comp, hv']
 
-/-- The representation of `G` on the invariants of `π|_S`, for a normal subgroup `S ≤ G`; the
-continuous counterpart of `Representation.toInvariants`. -/
+/-- The representation of {lean}`G` on the invariants of $`\pi|_S`, for a normal subgroup
+$`S \le G`; the continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.toInvariants`. -/
 abbrev toInvariants : ContRepresentation R G (π.restrict S.subtype).invariants :=
   subrepresentation π _ (apply_mem_invariants_restrict π S)
 
 -- Not `@[simp]`: `toInvariants` is reducible, so `simp` already reaches this statement through
 -- `coe_subrepresentation_apply`.
-/-- The action on the invariants of `π|_S` is the ambient action, read on the underlying vectors. -/
+/-- The action on the invariants of $`\pi|_S` is the ambient action, read on the underlying vectors.
+-/
 theorem coe_toInvariants_apply (g : G) (v : (π.restrict S.subtype).invariants) :
     ((toInvariants π S g v : (π.restrict S.subtype).invariants) : V) = π g (v : V) :=
   coe_subrepresentation_apply g v
 
-/-- `S` acts trivially on the invariants of `π|_S`, which is what lets the `G`-action descend to
-`G ⧸ S`. -/
+/-- {lean}`S` acts trivially on the invariants of $`\pi|_S`, which is what lets the {lean}`G`-action
+descend to $`G / S`. -/
 theorem toInvariants_apply_of_mem {s : G} (hs : s ∈ S) : toInvariants π S s = 1 := by
   ext v
   simpa using v.property ⟨s, hs⟩
 
-/-- The representation of `G ⧸ S` on the invariants of `π|_S`, for a normal subgroup `S ≤ G`; the
-continuous counterpart of `Representation.quotientToInvariants`. -/
+/-- The representation of $`G / S` on the invariants of $`\pi|_S`, for a normal subgroup $`S \le G`;
+the continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.quotientToInvariants`. -/
 def quotientToInvariants :
     ContRepresentation R (G ⧸ S) (π.restrict S.subtype).invariants :=
   .ofMonoidHom (QuotientGroup.lift S (toInvariants π S).toMonoidHom
@@ -225,7 +241,7 @@ theorem quotientToInvariants_mk (g : G) :
 
 -- Not `@[simp]`: `simp` already reaches this statement through `quotientToInvariants_mk` and
 -- `coe_subrepresentation_apply`.
-/-- The `G ⧸ S`-action on the invariants of `π|_S`, read on the underlying vectors. -/
+/-- The $`G / S`-action on the invariants of $`\pi|_S`, read on the underlying vectors. -/
 theorem coe_quotientToInvariants_mk_apply (g : G) (v : (π.restrict S.subtype).invariants) :
     ((quotientToInvariants π S (g : G ⧸ S) v : (π.restrict S.subtype).invariants) : V) =
       π g (v : V) := by
@@ -322,16 +338,18 @@ theorem invariantsFunctor_map_hom {X Y : TopRep R G} (f : X ⟶ Y) :
 
 variable (X : TopRep R G) (S : Subgroup G) [S.Normal]
 
-/-- The `G ⧸ S`-object on the `S`-invariants of a topological representation, for a normal
-subgroup `S ≤ G`. This is the coefficient half of inflation. -/
+/-- The $`G / S`-object on the {lean}`S`-invariants of a topological representation, for a normal
+subgroup $`S \le G`. This is the coefficient half of inflation. -/
 abbrev quotientToInvariants : TopRep R (G ⧸ S) :=
   of (ContRepresentation.quotientToInvariants X.ρ S)
 
 -- Exposed: the `rfl`-proof of `quotientToInvariantsι_apply` below reads off the underlying map.
-/-- The inclusion `Xˢ ↪ X` of the `S`-invariants into the ambient object, as a morphism of
-`G`-objects, where `Xˢ` is a `G`-object by restriction along `G → G ⧸ S`. Together with the
-quotient homomorphism it is the compatible pair defining inflation; it is the continuous
-counterpart of `Representation.quotientToInvariants_lift`. -/
+/-- The inclusion $`X^s \hookrightarrow X` of the {lean}`S`-invariants into the ambient object, as a
+morphism of {lean}`G`-objects, where $`X^s` is a {lean}`G`-object by restriction along
+$`G \to G / S`. Together with the quotient homomorphism it is the compatible pair defining
+inflation; it is the continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Representation.quotientToInvariants_lift`.
+-/
 @[expose] def quotientToInvariantsι :
     res (QuotientGroup.mk' S : G →* G ⧸ S) (quotientToInvariants X S) ⟶ X :=
   ofHom
@@ -341,7 +359,7 @@ counterpart of `Representation.quotientToInvariants_lift`. -/
 -- `simp` reduces the carriers of the `abbrev`s `TopRep.quotientToInvariants` and `TopRep.res`, and
 -- the `abbrev` functor `TopRep.resFunctor`, in implicit type arguments before it looks a term up,
 -- so the `simp` lemmas below state their left-hand sides through `dsimp% only`.
-/-- The inclusion of the `S`-invariants into the ambient object sends an invariant vector to
+/-- The inclusion of the {lean}`S`-invariants into the ambient object sends an invariant vector to
 itself. -/
 @[simp]
 theorem quotientToInvariantsι_apply (v : (X.ρ.restrict S.subtype).invariants) :
@@ -350,7 +368,8 @@ theorem quotientToInvariantsι_apply (v : (X.ρ.restrict S.subtype).invariants) 
 
 -- Exposed: the `rfl`-proof of `coe_quotientToInvariantsMap_apply` below reads off the underlying
 -- map, and `quotientToInvariantsMap_id` and `_comp` are proved by `ext`.
-/-- A morphism `f : X ⟶ Y` of topological `G`-representations restricts to the `S`-invariants. -/
+/-- A morphism $`f : X \longrightarrow Y` of topological {lean}`G`-representations restricts to the
+{lean}`S`-invariants. -/
 @[expose] def quotientToInvariantsMap {X Y : TopRep R G} (f : X ⟶ Y) (S : Subgroup G) [S.Normal] :
     quotientToInvariants X S ⟶ quotientToInvariants Y S :=
   ofHom
@@ -359,8 +378,8 @@ theorem quotientToInvariantsι_apply (v : (X.ρ.restrict S.subtype).invariants) 
         ext v
         simpa [ContIntertwiningMap.mapInvariants_apply] using f.hom.isIntertwining g (v : X) }
 
-/-- The restriction of a morphism `f : X ⟶ Y` to the `S`-invariants sends an invariant vector `v`
-to `f v`. -/
+/-- The restriction of a morphism $`f : X \longrightarrow Y` to the {lean}`S`-invariants sends an
+invariant vector {lean}`v` to {lean}`f v`. -/
 @[simp]
 theorem coe_quotientToInvariantsMap_apply {X Y : TopRep R G} (f : X ⟶ Y)
     (v : (X.ρ.restrict S.subtype).invariants) :
@@ -381,9 +400,10 @@ theorem quotientToInvariantsMap_comp {X Y Z : TopRep R G} (f : X ⟶ Y) (g : Y �
   ext v
   rfl
 
-/-- The inclusion of the invariants is natural: restricting `f : X ⟶ Y` to the `S`-invariants and
-then including into `Y` is including into `X` and then applying `f`. This is the square that makes
-the compatible pair defining inflation natural in the coefficients. -/
+/-- The inclusion of the invariants is natural: restricting $`f : X \longrightarrow Y` to the
+{lean}`S`-invariants and then including into {lean}`Y` is including into {lean}`X` and then applying
+{lean}`f`. This is the square that makes the compatible pair defining inflation natural in the
+coefficients. -/
 @[reassoc (attr := simp)]
 theorem quotientToInvariantsMap_comp_quotientToInvariantsι {X Y : TopRep R G} (f : X ⟶ Y) :
     (dsimp% only ((resFunctor (QuotientGroup.mk' S : G →* G ⧸ S)).map
@@ -392,8 +412,8 @@ theorem quotientToInvariantsMap_comp_quotientToInvariantsι {X Y : TopRep R G} (
   ext v
   rfl
 
-/-- A `G`-invariant vector is `S`-invariant, and the element of `X^S` it becomes is invariant under
-the induced `G ⧸ S`-action. -/
+/-- A {lean}`G`-invariant vector is {lean}`S`-invariant, and the element of $`X^S` it becomes is
+invariant under the induced $`G / S`-action. -/
 private noncomputable def invariantsToQuotientToInvariants :
     invariants X ⟶ invariants (quotientToInvariants X S) :=
   TopModuleCat.ofHom
@@ -422,8 +442,9 @@ private theorem coe_invariantsResMap_quotientToInvariantsι_apply
       ((v : (X.ρ.restrict S.subtype).invariants) : X.V) := by
   rfl
 
-/-- **`(X^S)^{G/S}` is canonically isomorphic to `X^G`.** The map induced on invariants by the
-inclusion `X^S ⟶ X` is an isomorphism, with inverse preserving the underlying vector. -/
+/-- *$`(X^S)^{G/S}` is canonically isomorphic to $`X^G`.* The map induced on invariants by the
+inclusion $`X^S \longrightarrow X` is an isomorphism, with inverse preserving the underlying vector.
+-/
 theorem isIso_invariantsResMap_quotientToInvariantsι :
     IsIso (invariantsResMap (QuotientGroup.mk' S : G →* G ⧸ S)
       (quotientToInvariantsι X S)) :=
@@ -442,8 +463,9 @@ theorem isIso_invariantsResMap_quotientToInvariantsι :
 
 -- Exposed: the generated `@[simps]` field lemmas are `rfl`-proofs about this body.
 variable (R G) in
-/-- The functor sending a topological `G`-representation `X` to the `G ⧸ S`-representation on
-`Xˢ`; the continuous counterpart of `Rep.quotientToInvariantsFunctor`. -/
+/-- The functor sending a topological {lean}`G`-representation $`X` to the $`G / S`-representation
+on $`X^s`; the continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Invariants")}`Rep.quotientToInvariantsFunctor`. -/
 @[expose, simps]
 noncomputable def quotientToInvariantsFunctor (S : Subgroup G) [S.Normal] :
     TopRep R G ⥤ TopRep R (G ⧸ S) where

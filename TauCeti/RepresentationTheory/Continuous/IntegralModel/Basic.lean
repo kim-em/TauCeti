@@ -6,52 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Continuous.StableLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral models of continuous representations
 
-Let `ρ` be a jointly continuous representation (`TauCeti.ContinuousRep`) of a topological monoid
-`Γ` on a module `V` over a ring `E`, and let `O → E` be a ring map, typically the inclusion of a
-discrete valuation ring into its fraction field. An *integral model* of `ρ` over `O` is a
-`Γ`-stable full lattice `Λ ⊆ V`: a finitely generated `O`-submodule spanning `V` over `E`
-whose `O`-linearly independent subsets stay `E`-linearly independent (Mathlib's
-`Submodule.IsFullLattice E Λ`; the independence condition is automatic when `E` is the fraction
-field of a domain `O`), and preserved by every `ρ g`. For an `ℓ`-adic Galois
-representation on a `ℚ_ℓ`-vector space, an integral model is a `Γ`-stable `ℤ_ℓ`-lattice, the
-object whose reductions modulo `ℓⁿ` are the finite-level Galois representations.
+Let $`\rho` be a jointly continuous representation ({name}`TauCeti.ContinuousRep`) of a topological
+monoid $`\Gamma` on a module $`V` over a ring $`E`, and let $`O \to E` be a ring map, typically the
+inclusion of a discrete valuation ring into its fraction field. An _integral model_ of $`\rho` over
+$`O` is a $`\Gamma`-stable full lattice $`\Lambda \subseteq V`: a finitely generated $`O`-submodule
+spanning $`V` over $`E` whose $`O`-linearly independent subsets stay $`E`-linearly independent
+(Mathlib's {name}`Submodule.IsFullLattice` for $`E` and $`\Lambda`; the independence condition is
+automatic when $`E` is the fraction field of a domain $`O`), and preserved by every $`\rho g`. For
+an $`\mathcal{l}`-adic Galois representation on a $`\mathbb{Q}_{\mathcal{l}}`-vector space, an
+integral model is a $`\Gamma`-stable $`\mathbb{Z}_{\mathcal{l}}`-lattice, the object whose
+reductions modulo $`\mathcal{l}^n` are the finite-level Galois representations.
 
 This file develops the elementary theory of integral models.
 
-* `Γ` acts on `Λ` by restriction (`TauCeti.GaloisLattice.IntegralModel.toContinuousRep`), jointly
-  continuously for the subspace topology.
-* Scalar extension recovers the given representation: for a commutative ring `O`, an
-  `O`-algebra `E` that is a field, and `Λ` free, `E ⊗[O] Λ ≅ V` equivariantly through the
-  rationalization equivalence `Submodule.rationalizationEquiv`
-  (`TauCeti.GaloisLattice.IntegralModel.genericFiberIso`). This is stated for `Λ` with its
-  `O`-module topology; over the valuation ring of a field with a valuative topology, such as a
-  nonarchimedean local field, the subspace topology on a lattice is its module topology
-  (`Submodule.IsFullLattice.isModuleTopology`), and the valuation ring of a nonarchimedean local
-  field is a discrete valuation ring, so every lattice there is free.
-* The units of `E` act on integral models by homothety, and integral models are ordered by
-  inclusion. When `E` is a field and the fraction field of `O` they have sums, and when moreover
-  `O` is a principal ideal domain they have intersections.
+* $`\Gamma` acts on $`\Lambda` by restriction
+  ({forward}`TauCeti.GaloisLattice.IntegralModel.toContinuousRep`), jointly continuously for the
+  subspace topology.
+* Scalar extension recovers the given representation: for a commutative ring $`O`, an $`O`-algebra
+  $`E` that is a field, and $`\Lambda` free, $`E \otimes_{O} \Lambda \cong V` equivariantly through
+  the rationalization equivalence {name}`Submodule.rationalizationEquiv`
+  ({forward}`TauCeti.GaloisLattice.IntegralModel.genericFiberIso`). This is stated for $`\Lambda`
+  with its $`O`-module topology; over the valuation ring of a field with a valuative topology, such
+  as a nonarchimedean local field, the subspace topology on a lattice is its module topology
+  ({name}`Submodule.IsFullLattice.isModuleTopology`), and the valuation ring of a nonarchimedean
+  local field is a discrete valuation ring, so every lattice there is free.
+* The units of $`E` act on integral models by homothety, and integral models are ordered by
+  inclusion. When $`E` is a field and the fraction field of $`O` they have sums, and when moreover
+  $`O` is a principal ideal domain they have intersections.
 * A representation of a compact group on a finite-dimensional vector space over a field with a
-  valuative topology, such as a nonarchimedean local field, has an integral model over the
-  valuation ring (`TauCeti.GaloisLattice.IntegralModel.nonempty`), by the stable-lattice theorem.
-* Over a discrete valuation ring with fraction field `E`, any two integral models are
-  commensurable: `𝔪ᵃ Λ ⊆ Λ'` and `𝔪ᵃ Λ' ⊆ Λ` for some `a`
-  (`TauCeti.GaloisLattice.IntegralModel.exists_pow_le`).
+  valuative topology, such as a nonarchimedean local field, has an integral model over the valuation
+  ring ({forward}`TauCeti.GaloisLattice.IntegralModel.nonempty`), by the stable-lattice theorem.
+* Over a discrete valuation ring with fraction field $`E`, any two integral models are
+  commensurable: $`\mathfrak{m}^a \Lambda \subseteq \Lambda'` and
+  $`\mathfrak{m}^a \Lambda' \subseteq \Lambda` for some $`a`
+  ({forward}`TauCeti.GaloisLattice.IntegralModel.exists_pow_le`).
 
 ## Main definitions
 
-* `TauCeti.GaloisLattice.IntegralModel O ρ`: the integral models of `ρ` over `O`.
-* `TauCeti.GaloisLattice.IntegralModel.toContinuousRep`: the restricted action of `Γ` on `Λ`.
-* `TauCeti.GaloisLattice.IntegralModel.genericFiberIso`: the equivariant identification of the
-  scalar extension `E ⊗[O] Λ` with `V`.
+* {forward}`TauCeti.GaloisLattice.IntegralModel`: the integral models of $`\rho` over $`O`.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.toContinuousRep`: the restricted action of $`\Gamma`
+  on $`\Lambda`.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.genericFiberIso`: the equivariant identification of
+  the scalar extension $`E \otimes_{O} \Lambda` with $`V`.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1, paragraph after
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1, paragraph after
   Proposition 2.6.
 -/
 
@@ -68,16 +75,16 @@ variable {Γ : Type*} [Monoid Γ] [TopologicalSpace Γ] (O : Type*) [CommRing O]
   {E : Type*} [CommRing E] [Algebra O E] {V : Type*} [AddCommGroup V] [Module E V] [Module O V]
   [IsScalarTower O E V] [TopologicalSpace V]
 
-/-- **An integral model** of a continuous representation `ρ` of `Γ` on `V` over the coefficient
-ring `O`: a full `O`-lattice in `V` (finitely generated over `O`, spanning `V` over `E`, and
-with `O`-linearly independent subsets `E`-linearly independent) that is stable under every
-`ρ g`. -/
+/-- *An integral model* of a continuous representation {lean}`ρ` of {lean}`Γ` on {lean}`V` over the
+coefficient ring {lean}`O`: a full {lean}`O`-lattice in {lean}`V` (finitely generated over
+{lean}`O`, spanning {lean}`V` over {lean}`E`, and with {lean}`O`-linearly independent subsets
+{lean}`E`-linearly independent) that is stable under every $`\rho g`. -/
 @[ext]
 structure IntegralModel (ρ : ContinuousRep Γ E V) where
   /-- The underlying lattice. -/
   lattice : Submodule O V
-  /-- The lattice is full: finitely generated over `O`, spanning `V` over `E`, and with
-  `O`-linearly independent subsets `E`-linearly independent. -/
+  /-- The lattice is full: finitely generated over {lean}`O`, spanning {lean}`V` over {lean}`E`, and
+  with {lean}`O`-linearly independent subsets {lean}`E`-linearly independent. -/
   isFullLattice : lattice.IsFullLattice E
   /-- The lattice is stable under the action. -/
   stable : ∀ g, ∀ x ∈ lattice, ρ g x ∈ lattice
@@ -88,7 +95,7 @@ namespace IntegralModel
 
 variable {O} {ρ : ContinuousRep Γ E V}
 
-/-- The lattice of an integral model is a finite `O`-module. -/
+/-- The lattice of an integral model is a finite {lean}`O`-module. -/
 instance finite_lattice (Λ : IntegralModel O ρ) : Module.Finite O Λ.lattice :=
   IsLattice.finite E Λ.lattice
 
@@ -98,8 +105,8 @@ theorem lattice_injective : Function.Injective (lattice : IntegralModel O ρ →
 
 /-! ### The restricted action -/
 
-/-- **The restriction of `ρ` to an integral model.** `Γ` acts `O`-linearly on the lattice `Λ`,
-and the action is jointly continuous for the subspace topology on `Λ`. -/
+/-- *The restriction of {lean}`ρ` to an integral model.* {lean}`Γ` acts {lean}`O`-linearly on the
+lattice {lean}`Λ`, and the action is jointly continuous for the subspace topology on {lean}`Λ`. -/
 def toContinuousRep (Λ : IntegralModel O ρ) : ContinuousRep Γ O Λ.lattice where
   toRepresentation :=
     { toFun g :=
@@ -111,14 +118,14 @@ def toContinuousRep (Λ : IntegralModel O ρ) : ContinuousRep Γ O Λ.lattice wh
   continuous_action := (ρ.continuous_action.comp
     (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
 
-/-- The inclusion of an integral model intertwines its action with the action on `V`. -/
+/-- The inclusion of an integral model intertwines its action with the action on {lean}`V`. -/
 @[simp]
 theorem coe_toContinuousRep_apply (Λ : IntegralModel O ρ) (g : Γ) (x : Λ.lattice) :
     (Λ.toContinuousRep g x : V) = ρ g x :=
   (rfl)
 
-/-- On an integral model of the line of a character `χ`, an element `g` acts by any scalar `c`
-of the coefficient ring with `algebraMap O E c = χ g`. -/
+/-- On an integral model of the line of a character {lean}`χ`, an element {lean}`g` acts by any
+scalar {lean}`c` of the coefficient ring with {lean}`algebraMap O E c = χ g`. -/
 theorem toContinuousRep_ofCharacter_apply [TopologicalSpace E] [ContinuousMul E]
     {χ : Γ →ₜ* Eˣ} (Λ : IntegralModel O (ContinuousRep.ofCharacter χ)) {g : Γ} {c : O}
     (hc : algebraMap O E c = χ g) (x : Λ.lattice) : Λ.toContinuousRep g x = c • x :=
@@ -128,7 +135,7 @@ theorem toContinuousRep_ofCharacter_apply [TopologicalSpace E] [ContinuousMul E]
 
 /-! ### Homotheties -/
 
-/-- The units of `E` act on integral models by homothety, `c • Λ`. -/
+/-- The units of {lean}`E` act on integral models by homothety, $`c \cdot \Lambda`. -/
 instance : MulAction Eˣ (IntegralModel O ρ) where
   smul c Λ :=
     { lattice := c • Λ.lattice
@@ -173,7 +180,7 @@ variable {Γ : Type*} [Monoid Γ] [TopologicalSpace Γ] {O : Type*} [CommRing O]
 
 namespace IntegralModel
 
-/-- The sum `Λ + Λ'` of two integral models. -/
+/-- The sum $`\Lambda + \Lambda'` of two integral models. -/
 instance : Max (IntegralModel O ρ) where
   max Λ Λ' :=
     { lattice := Λ.lattice ⊔ Λ'.lattice
@@ -203,8 +210,8 @@ variable {Γ : Type*} [Monoid Γ] [TopologicalSpace Γ] {O : Type*} [CommRing O]
 
 namespace IntegralModel
 
-/-- The intersection `Λ ∩ Λ'` of two integral models over a principal ideal ring with fraction
-field `E`. -/
+/-- The intersection $`\Lambda \cap \Lambda'` of two integral models over a principal ideal ring
+with fraction field {lean}`E`. -/
 instance : Min (IntegralModel O ρ) where
   min Λ Λ' :=
     { lattice := Λ.lattice ⊓ Λ'.lattice
@@ -238,8 +245,9 @@ namespace IntegralModel
 variable (Λ : IntegralModel O ρ) [Module.Free O Λ.lattice] [IsModuleTopology O Λ.lattice]
   [TopologicalSpace (E ⊗[O] Λ.lattice)] [IsModuleTopology E (E ⊗[O] Λ.lattice)]
 
-/-- **The generic fibre of an integral model.** Extending scalars from `O` to the field
-`E` recovers the representation: `E ⊗[O] Λ ≅ V`, sending `a ⊗ x` to `a • x`. -/
+/-- *The generic fibre of an integral model.* Extending scalars from {lean}`O` to the field
+{lean}`E` recovers the representation: $`E \otimes_{O} \Lambda \cong V`, sending $`a \otimes x` to
+$`a \cdot x`. -/
 noncomputable def genericFiberIso : ContinuousRep.Iso (Λ.toContinuousRep.baseChange E) ρ :=
   .ofEquiv (.mk (rationalizationEquiv (K := E) Λ.lattice) fun g ↦ by
     ext x
@@ -268,9 +276,9 @@ variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [CompactSpace Γ]
   {V : Type*} [AddCommGroup V] [Module E V] [Module 𝒪[E] V] [IsScalarTower 𝒪[E] E V]
   [TopologicalSpace V] [IsModuleTopology E V] [FiniteDimensional E V]
 
-/-- **Existence of integral models.** A jointly continuous representation of a compact group on a
+/-- *Existence of integral models.* A jointly continuous representation of a compact group on a
 finite-dimensional vector space over a field with a valuative topology, for instance a
-nonarchimedean local field, has an integral model over the valuation ring `𝒪[E]`. -/
+nonarchimedean local field, has an integral model over the valuation ring $`\mathcal{O}[E]`. -/
 instance IntegralModel.nonempty (ρ : ContinuousRep Γ E V) : Nonempty (IntegralModel 𝒪[E] ρ) :=
   let ⟨L, hL, hρL⟩ := ρ.exists_stable_lattice
   ⟨⟨L, hL, hρL⟩⟩
@@ -284,9 +292,10 @@ variable {Γ : Type*} [Monoid Γ] [TopologicalSpace Γ] {O : Type*} [CommRing O]
   {V : Type*} [AddCommGroup V] [Module E V] [Module O V] [IsScalarTower O E V] [TopologicalSpace V]
   {ρ : ContinuousRep Γ E V}
 
-/-- **Integral models are commensurable.** Over a discrete valuation ring `O` with fraction field
-`E`, any two integral models `Λ`, `Λ'` satisfy `𝔪ᵃ Λ ⊆ Λ'` and `𝔪ᵃ Λ' ⊆ Λ` for some `a`, where
-`𝔪` is the maximal ideal of `O`. -/
+/-- *Integral models are commensurable.* Over a discrete valuation ring {lean}`O` with fraction
+field {lean}`E`, any two integral models {lean}`Λ`, {lean}`Λ'` satisfy
+$`\mathfrak{m}^a \Lambda \subseteq \Lambda'` and $`\mathfrak{m}^a \Lambda' \subseteq \Lambda` for
+some $`a`, where $`\mathfrak{m}` is the maximal ideal of {lean}`O`. -/
 theorem IntegralModel.exists_pow_le (Λ Λ' : IntegralModel O ρ) :
     ∃ a : ℕ, IsLocalRing.maximalIdeal O ^ a • Λ.lattice ≤ Λ'.lattice ∧
       IsLocalRing.maximalIdeal O ^ a • Λ'.lattice ≤ Λ.lattice := by

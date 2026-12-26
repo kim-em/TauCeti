@@ -18,79 +18,89 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.ExteriorPower
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic
 import Mathlib.LinearAlgebra.DirectSum.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational and polynomial representations of the general linear group
 
-A representation of `GL n ℂ` is **polynomial** when, in some basis of the carrier, every matrix
-entry of `ρ g` is a polynomial in the entries `gᵢⱼ`, and **rational** when every entry is such a
-polynomial divided by a power of `det g`.  The distinction is the one that separates the
-representations arising inside tensor powers of the standard representation from those needing a
-determinant twist: `TauCeti.stdRep` and its tensor, symmetric and exterior powers are polynomial, as
-is `det ^ m` for `m ≥ 0`, whereas `det ^ (-1)` is rational.
+A representation of $`\operatorname{GL} n \mathbb{C}` is *polynomial* when, in some basis of the
+carrier, every matrix entry of $`\rho g` is a polynomial in the entries $`g_{ij}`, and *rational*
+when every entry is such a polynomial divided by a power of $`\det g`. The distinction is the one
+that separates the representations arising inside tensor powers of the standard representation from
+those needing a determinant twist: {name}`TauCeti.stdRep` and its tensor, symmetric and exterior
+powers are polynomial, as is $`\det^m` for $`m \ge 0`, whereas $`\det^{-1}` is rational.
 
 The two definitions quantify existentially over a basis, and the content of this file is that this
-costs nothing: the condition holds in *one* basis exactly when it holds in *every* basis
-(`TauCeti.isRationalRep_iff_forall_mem_rationalFunctions` and its polynomial companion), because a
-change of basis rewrites each entry as a fixed linear combination of the old entries, with
-coefficients independent of `g`.  So the existential form is a genuinely basis-independent property
-of `ρ`, and the coordinate-entry form is available against whatever basis a computation has in hand.
+costs nothing: the condition holds in _one_ basis exactly when it holds in _every_ basis
+({forward}`TauCeti.isRationalRep_iff_forall_mem_rationalFunctions` and its polynomial companion),
+because a change of basis rewrites each entry as a fixed linear combination of the old entries, with
+coefficients independent of $`g`. So the existential form is a genuinely basis-independent property
+of $`\rho`, and the coordinate-entry form is available against whatever basis a computation has in
+hand.
 
 The bookkeeping is carried by two algebras of functions on the group rather than by the
-representations.  `TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions k n` collects the
-`f : GL (Fin n) k → k` that evaluate some polynomial in the matrix entries, and
-`TauCeti.Matrix.GeneralLinearGroup.rationalFunctions k n` those `f` for which some determinant power
-`det ^ m` makes `det ^ m * f` polynomial.  Both are `k`-subalgebras of the functions on the group,
-and closure under sums, products and scalars is what reduces every argument below to a single entry
+representations. {name}`TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions` applied to $`k` and
+$`n` collects the $`f : \operatorname{GL}(\operatorname{Fin}(n), k) \to k` that evaluate some
+polynomial in the matrix entries, and {name}`TauCeti.Matrix.GeneralLinearGroup.rationalFunctions`
+applied to $`k` and $`n` collects those $`f` for which some determinant power $`\det^m` makes
+$`\det^m \cdot f` polynomial. Both are $`k`-subalgebras of the functions on the group, and closure
+under sums, products and scalars is what reduces every argument below to a single entry
 computation: the change-of-basis formula is a sum of scalar multiples, the entries of a tensor
-product are products of entries, and a determinant power is one generator.  Those entry computations
-are themselves subalgebra-generic, and live in `TauCeti.RepresentationTheory.MatrixCoefficients`.
+product are products of entries, and a determinant power is one generator. Those entry
+computations are themselves subalgebra-generic, and live in
+{module}`TauCeti.RepresentationTheory.MatrixCoefficients`.
 
-The two function algebras carry an arbitrary base ring, but the two *representation-level* notions
-are stated over `ℂ`. The restriction is not cosmetic: over a finite
-field `k` the group `GL n k` is a finite set and every function on it is the evaluation of a
-polynomial in the matrix entries, so `TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions k n` is
-then the whole function algebra and every finite-dimensional representation would count as
-polynomial.  The coordinate-entry condition is faithful to the intended notion only over an infinite
-field; here the base field is `ℂ`.
+The two function algebras carry an arbitrary base ring, but the two _representation-level_ notions
+are stated over $`\mathbb{C}`. The restriction is not cosmetic: over a finite field $`k` the group
+$`\operatorname{GL}(n, k)` is a finite set and every function on it is the evaluation of a
+polynomial in the matrix entries, so {name}`TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions`
+applied to $`k` and $`n` is then the whole function algebra and every finite-dimensional
+representation would count as polynomial. The coordinate-entry condition is faithful to the intended
+notion only over an infinite field; here the base field is $`\mathbb{C}`.
 
 That the negative determinant powers are rational is
-`TauCeti.Matrix.GeneralLinearGroup.det_zpow_mem_rationalFunctions`.  Whether a *given*
+{name}`TauCeti.Matrix.GeneralLinearGroup.det_zpow_mem_rationalFunctions`.  Whether a _given_
 representation fails to be polynomial is a separate question, not addressed here; so is complete
 reducibility of rational representations, which requires the theory of reductive groups.
 
 ## Main definitions
 
-* `TauCeti.IsPolynomialRep`, `TauCeti.IsRationalRep`: a representation is polynomial, respectively
-  rational, in coordinates.
+* {forward}`TauCeti.IsPolynomialRep`, {forward}`TauCeti.IsRationalRep`: a representation is
+  polynomial, respectively rational, in coordinates.
 
 ## Main results
 
-* `TauCeti.isPolynomialRep_iff_forall_mem_polynomialFunctions` and
-  `TauCeti.isRationalRep_iff_forall_mem_rationalFunctions`: **basis independence**, the entry
+* {forward}`TauCeti.isPolynomialRep_iff_forall_mem_polynomialFunctions` and
+  {forward}`TauCeti.isRationalRep_iff_forall_mem_rationalFunctions`: *basis independence*, the entry
   condition against an arbitrary basis characterises the property.
-* `TauCeti.IsRationalRep.dual_apply_mem_rationalFunctions`: the matrix coefficients
-  `g ↦ f (ρ g w)` of a rational representation are rational functions, and
-  `TauCeti.isRationalRep_iff_forall_dual_apply_mem_rationalFunctions`: this characterises
+* {forward}`TauCeti.IsRationalRep.dual_apply_mem_rationalFunctions`: the matrix coefficients
+  $`g \mapsto f(\rho(g)(w))` of a rational representation are rational functions, and
+  {forward}`TauCeti.isRationalRep_iff_forall_dual_apply_mem_rationalFunctions`: this characterises
   rationality of a finite-dimensional representation.
-* `TauCeti.IsRationalRep.dual`: the contragredient of a rational representation is rational.
-* `TauCeti.IsRationalRep.directSum`: a finite direct sum of rational representations is rational.
-* `TauCeti.IsPolynomialRep.isRationalRep`: a polynomial representation is rational.
-* `TauCeti.isPolynomialRep_stdRep`: the standard representation is polynomial.
-* `TauCeti.isPolynomialRep_trivial` and `TauCeti.isRationalRep_trivial`: the trivial action on a
-  finite-dimensional space is polynomial, hence rational.
-* `TauCeti.isRationalRep_detPowerRep` and `TauCeti.isPolynomialRep_detPowerRep_of_nonneg`:
-  `det ^ m` is rational, and polynomial when `0 ≤ m`.
-* `TauCeti.IsPolynomialRep.tprod` and `TauCeti.IsRationalRep.tprod`: both properties pass to tensor
-  products.
-* `TauCeti.IsPolynomialRep.of_surjective` and `TauCeti.IsRationalRep.of_surjective`: both
-  properties pass to quotients.
-* `TauCeti.IsPolynomialRep.tensorPower`, `TauCeti.IsPolynomialRep.symmetricPower` and
-  `TauCeti.IsPolynomialRep.exteriorPower`, together with `TauCeti.IsRationalRep.tensorPower`,
-  `TauCeti.IsRationalRep.symmetricPower` and `TauCeti.IsRationalRep.exteriorPower`: both properties
-  pass to the functorial powers, whence `TauCeti.isPolynomialRep_tensorPowerRep`,
-  `TauCeti.isPolynomialRep_symPowerRep` and `TauCeti.isPolynomialRep_extPowerRep` for the standard
-  representation.
+* {forward}`TauCeti.IsRationalRep.dual`: the contragredient of a rational representation is
+  rational.
+* {forward}`TauCeti.IsRationalRep.directSum`: a finite direct sum of rational representations is
+  rational.
+* {forward}`TauCeti.IsPolynomialRep.isRationalRep`: a polynomial representation is rational.
+* {forward}`TauCeti.isPolynomialRep_stdRep`: the standard representation is polynomial.
+* {forward}`TauCeti.isPolynomialRep_trivial` and {forward}`TauCeti.isRationalRep_trivial`: the
+  trivial action on a finite-dimensional space is polynomial, hence rational.
+* {forward}`TauCeti.isRationalRep_detPowerRep` and
+  {forward}`TauCeti.isPolynomialRep_detPowerRep_of_nonneg`: $`\det^m` is rational, and polynomial
+  when $`0 \le m`.
+* {forward}`TauCeti.IsPolynomialRep.tprod` and {forward}`TauCeti.IsRationalRep.tprod`: both
+  properties pass to tensor products.
+* {forward}`TauCeti.IsPolynomialRep.of_surjective` and
+  {forward}`TauCeti.IsRationalRep.of_surjective`: both properties pass to quotients.
+* {forward}`TauCeti.IsPolynomialRep.tensorPower`, {forward}`TauCeti.IsPolynomialRep.symmetricPower`
+  and {forward}`TauCeti.IsPolynomialRep.exteriorPower`, together with
+  {forward}`TauCeti.IsRationalRep.tensorPower`, {forward}`TauCeti.IsRationalRep.symmetricPower` and
+  {forward}`TauCeti.IsRationalRep.exteriorPower`: both properties pass to the functorial powers,
+  whence {forward}`TauCeti.isPolynomialRep_tensorPowerRep`,
+  {forward}`TauCeti.isPolynomialRep_symPowerRep` and {forward}`TauCeti.isPolynomialRep_extPowerRep`
+  for the standard representation.
 
 -/
 
@@ -108,16 +118,16 @@ section Defs
 
 variable {n : ℕ} {W : Type v} [AddCommMonoid W] [Module ℂ W]
 
-/-- **A polynomial representation** of `GL n ℂ`: in some basis of the carrier, every matrix entry of
-`ρ g` is a polynomial in the entries of `g`.  The carrier is forced to be finite-dimensional, since
-no basis indexed by `Fin (Module.finrank ℂ W)` exists otherwise
-(`TauCeti.IsPolynomialRep.finite`).  The condition does not depend on the basis: see
-`TauCeti.isPolynomialRep_iff_forall_mem_polynomialFunctions`.
+/-- *A polynomial representation* of $`\operatorname{GL} n \mathbb{C}`: in some basis of the
+carrier, every matrix entry of $`\rho g` is a polynomial in the entries of $`g`. The carrier is
+forced to be finite-dimensional, since no basis indexed by {lean}`Fin (Module.finrank ℂ W)` exists
+otherwise ({forward}`TauCeti.IsPolynomialRep.finite`). The condition does not depend on the basis:
+see {forward}`TauCeti.isPolynomialRep_iff_forall_mem_polynomialFunctions`.
 
-The base field is `ℂ` rather than a general field because the coordinate-entry
-condition is faithful only over an infinite field: over a finite `k` the group `GL n k` is finite,
-so every function on it — hence every matrix entry of every representation — is polynomial in the
-entries of `g`. -/
+The base field is $`\mathbb{C}` rather than a general field because the coordinate-entry condition
+is faithful only over an infinite field: over a finite $`k` the group $`\operatorname{GL}(n, k)` is
+finite, so every function on it — hence every matrix entry of every representation — is polynomial
+in the entries of $`g`. -/
 def IsPolynomialRep (ρ : Representation ℂ (GL (Fin n) ℂ) W) : Prop :=
   ∃ (b : Module.Basis (Fin (Module.finrank ℂ W)) ℂ W)
     (P : Fin (Module.finrank ℂ W) → Fin (Module.finrank ℂ W) → MvPolynomial (Fin n × Fin n) ℂ),
@@ -125,7 +135,7 @@ def IsPolynomialRep (ρ : Representation ℂ (GL (Fin n) ℂ) W) : Prop :=
       LinearMap.toMatrix b b (ρ g) i j
         = MvPolynomial.eval (fun p => (g : Matrix (Fin n) (Fin n) ℂ) p.1 p.2) (P i j)
 
-/-- The coordinate-entry form of `TauCeti.IsPolynomialRep`, as a lemma. -/
+/-- The coordinate-entry form of {name}`TauCeti.IsPolynomialRep`, as a lemma. -/
 theorem isPolynomialRep_iff (ρ : Representation ℂ (GL (Fin n) ℂ) W) :
     IsPolynomialRep ρ ↔ ∃ (b : Module.Basis (Fin (Module.finrank ℂ W)) ℂ W)
       (P : Fin (Module.finrank ℂ W) → Fin (Module.finrank ℂ W) → MvPolynomial (Fin n × Fin n) ℂ),
@@ -134,11 +144,12 @@ theorem isPolynomialRep_iff (ρ : Representation ℂ (GL (Fin n) ℂ) W) :
           = MvPolynomial.eval (fun p => (g : Matrix (Fin n) (Fin n) ℂ) p.1 p.2) (P i j) :=
   (Iff.rfl)
 
-/-- **A rational representation** of `GL n ℂ`: in some basis of the carrier, every matrix entry of
-`ρ g` is a polynomial in the entries of `g` divided by a fixed power of `det g`.  The carrier is
-forced to be finite-dimensional (`TauCeti.IsRationalRep.finite`), and the condition does not depend
-on the basis: see `TauCeti.isRationalRep_iff_forall_mem_rationalFunctions`.  The base field is `ℂ`
-for the reason recorded on `TauCeti.IsPolynomialRep`. -/
+/-- *A rational representation* of $`\operatorname{GL} n \mathbb{C}`: in some basis of the carrier,
+every matrix entry of $`\rho g` is a polynomial in the entries of $`g` divided by a fixed power of
+$`\det g`. The carrier is forced to be finite-dimensional ({forward}`TauCeti.IsRationalRep.finite`),
+and the condition does not depend on the basis: see
+{forward}`TauCeti.isRationalRep_iff_forall_mem_rationalFunctions`. The base field is $`\mathbb{C}`
+for the reason recorded on {name}`TauCeti.IsPolynomialRep`. -/
 def IsRationalRep (ρ : Representation ℂ (GL (Fin n) ℂ) W) : Prop :=
   ∃ (b : Module.Basis (Fin (Module.finrank ℂ W)) ℂ W)
     (P : Fin (Module.finrank ℂ W) → Fin (Module.finrank ℂ W) → MvPolynomial (Fin n × Fin n) ℂ)
@@ -147,7 +158,7 @@ def IsRationalRep (ρ : Representation ℂ (GL (Fin n) ℂ) W) : Prop :=
         = ((g : Matrix (Fin n) (Fin n) ℂ).det ^ m)⁻¹ *
           MvPolynomial.eval (fun p => (g : Matrix (Fin n) (Fin n) ℂ) p.1 p.2) (P i j)
 
-/-- The coordinate-entry form of `TauCeti.IsRationalRep`, as a lemma. -/
+/-- The coordinate-entry form of {name}`TauCeti.IsRationalRep`, as a lemma. -/
 theorem isRationalRep_iff (ρ : Representation ℂ (GL (Fin n) ℂ) W) :
     IsRationalRep ρ ↔ ∃ (b : Module.Basis (Fin (Module.finrank ℂ W)) ℂ W)
       (P : Fin (Module.finrank ℂ W) → Fin (Module.finrank ℂ W) → MvPolynomial (Fin n × Fin n) ℂ)
@@ -176,8 +187,8 @@ section BasisIndependence
 variable {n : ℕ} {W : Type v} [AddCommMonoid W] [Module ℂ W]
 variable {ρ : Representation ℂ (GL (Fin n) ℂ) W}
 
-/-- **Polynomiality is basis independent.**  A representation is polynomial exactly when, against
-*any* chosen basis, each matrix entry is a polynomial function of the entries of `g`. -/
+/-- *Polynomiality is basis independent.*  A representation is polynomial exactly when, against
+_any_ chosen basis, each matrix entry is a polynomial function of the entries of $`g`. -/
 theorem isPolynomialRep_iff_forall_mem_polynomialFunctions {ι : Type w} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℂ W) :
     IsPolynomialRep ρ ↔
@@ -196,8 +207,8 @@ theorem isPolynomialRep_iff_forall_mem_polynomialFunctions {ι : Type w} [Fintyp
       mem_polynomialFunctions.mp (hb q.1 q.2)
     exact ⟨b.reindex e, fun i j => P (i, j), fun g i j => hP (i, j) g⟩
 
-/-- **Rationality is basis independent.**  A representation is rational exactly when, against *any*
-chosen basis, each matrix entry is a rational function of the entries of `g`. -/
+/-- *Rationality is basis independent.*  A representation is rational exactly when, against _any_
+chosen basis, each matrix entry is a rational function of the entries of $`g`. -/
 theorem isRationalRep_iff_forall_mem_rationalFunctions {ι : Type w} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℂ W) :
     IsRationalRep ρ ↔
@@ -225,7 +236,7 @@ theorem IsPolynomialRep.isRationalRep (h : IsPolynomialRep ρ) : IsRationalRep �
     polynomialFunctions_le_rationalFunctions
       (mem_polynomialFunctions.mpr ⟨P i j, fun g => hP g i j⟩)
 
-/-- **A quotient of a polynomial representation is polynomial.**  This is the form in which the
+/-- *A quotient of a polynomial representation is polynomial.*  This is the form in which the
 functorial powers below inherit polynomiality from the tensor power. -/
 theorem IsPolynomialRep.of_surjective {V : Type y} [AddCommMonoid V] [Module ℂ V]
     {σ : Representation ℂ (GL (Fin n) ℂ) V} (h : IsPolynomialRep ρ)
@@ -241,7 +252,7 @@ theorem IsPolynomialRep.of_surjective {V : Type y} [AddCommMonoid V] [Module ℂ
       (Module.finBasis ℂ V) f hf
       (fun p l => mem_polynomialFunctions.mpr ⟨P p l, fun g => hP g p l⟩) i j
 
-/-- **A quotient of a rational representation is rational.** -/
+/-- *A quotient of a rational representation is rational.* -/
 theorem IsRationalRep.of_surjective {V : Type y} [AddCommMonoid V] [Module ℂ V]
     {σ : Representation ℂ (GL (Fin n) ℂ) V} (h : IsRationalRep ρ)
     (f : Representation.IntertwiningMap ρ σ) (hf : Function.Surjective f) : IsRationalRep σ := by
@@ -265,9 +276,9 @@ section MatrixCoefficients
 variable {n : ℕ} {W : Type v} [AddCommGroup W] [Module ℂ W]
 variable {ρ : Representation ℂ (GL (Fin n) ℂ) W}
 
-/-- **The matrix coefficients of a rational representation are rational functions.** For a linear
-functional `f` and a vector `w`, the function `g ↦ f (ρ g w)` is a polynomial in the entries of
-`g` divided by a power of `det g`. -/
+/-- *The matrix coefficients of a rational representation are rational functions.* For a linear
+functional {lean}`f` and a vector {lean}`w`, the function $`g \mapsto f(\rho(g)(w))` is a polynomial
+in the entries of $`g` divided by a power of $`\det g`. -/
 theorem IsRationalRep.dual_apply_mem_rationalFunctions (h : IsRationalRep ρ)
     (f : Module.Dual ℂ W) (w : W) : (fun g => f (ρ g w)) ∈ rationalFunctions ℂ n := by
   have := h.finite
@@ -288,8 +299,8 @@ theorem IsRationalRep.dual_apply_mem_rationalFunctions (h : IsRationalRep ρ)
   exact Subalgebra.sum_mem _ fun i _ => Subalgebra.sum_mem _ fun j _ =>
     Subalgebra.smul_mem _ (hb i j) _
 
-/-- **Rationality from matrix coefficients.** A finite-dimensional representation is rational
-exactly when all its matrix coefficients `g ↦ f (ρ g w)` are rational functions. -/
+/-- *Rationality from matrix coefficients.* A finite-dimensional representation is rational
+exactly when all its matrix coefficients $`g \mapsto f(\rho(g)(w))` are rational functions. -/
 theorem isRationalRep_iff_forall_dual_apply_mem_rationalFunctions [Module.Finite ℂ W] :
     IsRationalRep ρ ↔
       ∀ (f : Module.Dual ℂ W) (w : W), (fun g => f (ρ g w)) ∈ rationalFunctions ℂ n := by
@@ -298,9 +309,10 @@ theorem isRationalRep_iff_forall_dual_apply_mem_rationalFunctions [Module.Finite
   refine (isRationalRep_iff_forall_mem_rationalFunctions b).mpr fun i j => ?_
   simpa only [LinearMap.toMatrix_apply, Module.Basis.coord_apply] using h (b.coord i) (b j)
 
-/-- **The contragredient of a rational representation is rational.** A matrix coefficient of
-`ρ.dual` is `g ↦ φ (ρ g⁻¹ w)`, a matrix coefficient of `ρ` composed with inversion, which preserves
-rational functions (`TauCeti.Matrix.GeneralLinearGroup.comp_inv_mem_rationalFunctions`). -/
+/-- *The contragredient of a rational representation is rational.* A matrix coefficient of the dual
+$`\rho^*` ({name}`Representation.dual`) is $`g \mapsto \varphi(\rho(g^{-1})(w))`, a matrix
+coefficient of $`\rho` composed with inversion, which preserves rational functions
+({name}`TauCeti.Matrix.GeneralLinearGroup.comp_inv_mem_rationalFunctions`). -/
 theorem IsRationalRep.dual {V : Type y} [AddCommMonoid V] [Module ℂ V]
     {σ : Representation ℂ (GL (Fin n) ℂ) V} (h : IsRationalRep σ) : IsRationalRep σ.dual := by
   -- The carrier is a `ℂ`-module, so its additive monoid is a group; this structure is
@@ -312,7 +324,7 @@ theorem IsRationalRep.dual {V : Type y} [AddCommMonoid V] [Module ℂ V]
   simpa [Representation.dual_apply, Module.Dual.transpose_apply] using
     comp_inv_mem_rationalFunctions (h.dual_apply_mem_rationalFunctions φ w)
 
-/-- **A finite direct sum of rational representations is rational.** A matrix coefficient of the
+/-- *A finite direct sum of rational representations is rational.* A matrix coefficient of the
 direct sum is a sum of matrix coefficients of the summands. -/
 theorem IsRationalRep.directSum {ι : Type*} [Finite ι] {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
@@ -338,7 +350,7 @@ section Examples
 
 variable (n : ℕ)
 
-/-- **The standard representation is polynomial**: in the standard basis its matrix is `g`
+/-- *The standard representation is polynomial*: in the standard basis its matrix is $`g`
 itself. -/
 @[simp]
 theorem isPolynomialRep_stdRep : IsPolynomialRep (stdRep ℂ n) := by
@@ -352,7 +364,7 @@ theorem isPolynomialRep_stdRep : IsPolynomialRep (stdRep ℂ n) := by
   rw [hentry]
   exact entry_mem_polynomialFunctions i j
 
-/-- **The trivial action on a finite-dimensional space is polynomial**: all its matrix entries
+/-- *The trivial action on a finite-dimensional space is polynomial*: all its matrix entries
 are constant. -/
 theorem isPolynomialRep_trivial (V : Type*) [AddCommMonoid V] [Module ℂ V] [Module.Finite ℂ V] :
     IsPolynomialRep (Representation.trivial ℂ (GL (Fin n) ℂ) V) := by
@@ -362,14 +374,14 @@ theorem isPolynomialRep_trivial (V : Type*) [AddCommMonoid V] [Module ℂ V] [Mo
   refine mem_polynomialFunctions.mpr ⟨MvPolynomial.C (b.repr (b j) i), fun g ↦ ?_⟩
   simp [LinearMap.toMatrix_apply]
 
-/-- **The trivial action on a finite-dimensional space is rational.** -/
+/-- *The trivial action on a finite-dimensional space is rational.* -/
 theorem isRationalRep_trivial (V : Type*) [AddCommMonoid V] [Module ℂ V] [Module.Finite ℂ V] :
     IsRationalRep (Representation.trivial ℂ (GL (Fin n) ℂ) V) :=
   (isPolynomialRep_trivial n V).isRationalRep
 
 variable {n}
 
-/-- **The determinant powers are rational representations.** -/
+/-- *The determinant powers are rational representations.* -/
 @[simp]
 theorem isRationalRep_detPowerRep (m : ℤ) : IsRationalRep (detPowerRep ℂ n m) := by
   refine (isRationalRep_iff_forall_mem_rationalFunctions
@@ -384,7 +396,7 @@ theorem isRationalRep_detPowerRep (m : ℤ) : IsRationalRep (detPowerRep ℂ n m
   rw [hentry]
   exact det_zpow_mem_rationalFunctions m
 
-/-- **The nonnegative determinant powers are polynomial representations.** -/
+/-- *The nonnegative determinant powers are polynomial representations.* -/
 @[simp]
 theorem isPolynomialRep_detPowerRep_of_nonneg {m : ℤ} (hm : 0 ≤ m) :
     IsPolynomialRep (detPowerRep ℂ n m) := by
@@ -410,7 +422,7 @@ variable {W : Type v} [AddCommMonoid W] [Module ℂ W]
   {W' : Type x} [AddCommMonoid W'] [Module ℂ W']
 variable {ρ : Representation ℂ (GL (Fin n) ℂ) W} {σ : Representation ℂ (GL (Fin n) ℂ) W'}
 
-/-- **A tensor product of polynomial representations is polynomial.** -/
+/-- *A tensor product of polynomial representations is polynomial.* -/
 theorem IsPolynomialRep.tprod (hρ : IsPolynomialRep ρ) (hσ : IsPolynomialRep σ) :
     IsPolynomialRep (ρ.tprod σ) := by
   -- `Representation.toMatrix_tprod_mem` is stated for additive groups; over the field `ℂ` they are
@@ -424,7 +436,7 @@ theorem IsPolynomialRep.tprod (hρ : IsPolynomialRep ρ) (hσ : IsPolynomialRep 
     (fun p l => mem_polynomialFunctions.mpr ⟨P p l, fun g => hP g p l⟩)
     (fun p l => mem_polynomialFunctions.mpr ⟨Q p l, fun g => hQ g p l⟩) i j
 
-/-- **A tensor product of rational representations is rational.** -/
+/-- *A tensor product of rational representations is rational.* -/
 theorem IsRationalRep.tprod (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ) :
     IsRationalRep (ρ.tprod σ) := by
   -- `Representation.toMatrix_tprod_mem` is stated for additive groups; over the field `ℂ` they are
@@ -447,7 +459,7 @@ section FunctorialPowers
 variable {n : ℕ} {W : Type} [AddCommGroup W] [Module ℂ W]
 variable {ρ : Representation ℂ (GL (Fin n) ℂ) W}
 
-/-- **A tensor power of a polynomial representation is polynomial.** -/
+/-- *A tensor power of a polynomial representation is polynomial.* -/
 theorem IsPolynomialRep.tensorPower (h : IsPolynomialRep ρ) (d : ℕ) :
     IsPolynomialRep (ρ.tensorPower d) := by
   obtain ⟨b, P, hP⟩ := h
@@ -456,7 +468,7 @@ theorem IsPolynomialRep.tensorPower (h : IsPolynomialRep ρ) (d : ℕ) :
   exact Representation.toMatrix_tensorPower_mem _ b
     (fun p l => mem_polynomialFunctions.mpr ⟨P p l, fun g => hP g p l⟩) i j
 
-/-- **A tensor power of a rational representation is rational.** -/
+/-- *A tensor power of a rational representation is rational.* -/
 theorem IsRationalRep.tensorPower (h : IsRationalRep ρ) (d : ℕ) :
     IsRationalRep (ρ.tensorPower d) := by
   obtain ⟨b, P, m, hP⟩ := h
@@ -488,25 +500,25 @@ private theorem exteriorPowerIntertwiningMap_surjective (ρ : Representation ℂ
     (d : ℕ) : Function.Surjective (exteriorPowerIntertwiningMap ρ d) :=
   exteriorPower.fromTensorPower_surjective d
 
-/-- **A symmetric power of a polynomial representation is polynomial.** -/
+/-- *A symmetric power of a polynomial representation is polynomial.* -/
 theorem IsPolynomialRep.symmetricPower (h : IsPolynomialRep ρ) (d : ℕ) :
     IsPolynomialRep (ρ.symmetricPower d) :=
   (h.tensorPower d).of_surjective (symmetricPowerIntertwiningMap ρ d)
     (symmetricPowerIntertwiningMap_surjective ρ d)
 
-/-- **A symmetric power of a rational representation is rational.** -/
+/-- *A symmetric power of a rational representation is rational.* -/
 theorem IsRationalRep.symmetricPower (h : IsRationalRep ρ) (d : ℕ) :
     IsRationalRep (ρ.symmetricPower d) :=
   (h.tensorPower d).of_surjective (symmetricPowerIntertwiningMap ρ d)
     (symmetricPowerIntertwiningMap_surjective ρ d)
 
-/-- **An exterior power of a polynomial representation is polynomial.** -/
+/-- *An exterior power of a polynomial representation is polynomial.* -/
 theorem IsPolynomialRep.exteriorPower (h : IsPolynomialRep ρ) (d : ℕ) :
     IsPolynomialRep (ρ.exteriorPower d) :=
   (h.tensorPower d).of_surjective (exteriorPowerIntertwiningMap ρ d)
     (exteriorPowerIntertwiningMap_surjective ρ d)
 
-/-- **An exterior power of a rational representation is rational.** -/
+/-- *An exterior power of a rational representation is rational.* -/
 theorem IsRationalRep.exteriorPower (h : IsRationalRep ρ) (d : ℕ) :
     IsRationalRep (ρ.exteriorPower d) :=
   (h.tensorPower d).of_surjective (exteriorPowerIntertwiningMap ρ d)
@@ -514,17 +526,17 @@ theorem IsRationalRep.exteriorPower (h : IsRationalRep ρ) (d : ℕ) :
 
 variable (n d : ℕ)
 
-/-- **The tensor powers of the standard representation are polynomial.** -/
+/-- *The tensor powers of the standard representation are polynomial.* -/
 @[simp]
 theorem isPolynomialRep_tensorPowerRep : IsPolynomialRep (tensorPowerRep ℂ n d) :=
   (isPolynomialRep_stdRep n).tensorPower d
 
-/-- **The symmetric powers of the standard representation are polynomial.** -/
+/-- *The symmetric powers of the standard representation are polynomial.* -/
 @[simp]
 theorem isPolynomialRep_symPowerRep : IsPolynomialRep (symPowerRep ℂ n d) :=
   (isPolynomialRep_stdRep n).symmetricPower d
 
-/-- **The exterior powers of the standard representation are polynomial.** -/
+/-- *The exterior powers of the standard representation are polynomial.* -/
 @[simp]
 theorem isPolynomialRep_extPowerRep : IsPolynomialRep (extPowerRep ℂ n d) :=
   (isPolynomialRep_stdRep n).exteriorPower d

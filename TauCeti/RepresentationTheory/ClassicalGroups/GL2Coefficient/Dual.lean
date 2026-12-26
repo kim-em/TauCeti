@@ -8,27 +8,31 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.GL2Coefficient
 public import TauCeti.RepresentationTheory.ClassicalGroups.Unitary.Trick
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The contragredient of `V_(a,b)` is `V_(-b,-a)`
+# The contragredient of $`V_{a,b}` is $`V_{-b,-a}`
 
-For integers `a ≥ b`, the contragredient of the algebraic coefficient
-`V_(a,b) = Sym^{a-b}(Std) ⊗ det^b` of `GL₂(ℂ)` (`TauCeti.gl2CoefficientRep ℂ a b`) is equivalent to
-`V_(-b,-a)`.
+For integers $`a \ge b`, the contragredient of the algebraic coefficient
+$`V_{a,b} = \operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b` of
+$`\operatorname{GL}_2(\mathbb{C})` ({forward_lean}`TauCeti.gl2CoefficientRep ℂ a b`) is equivalent
+to $`V_{-b,-a}`.
 
-Both are rational representations (`TauCeti.isRationalRep_gl2CoefficientRep` and
-`TauCeti.IsRationalRep.dual`), so it suffices that their characters agree on the diagonal torus
-(`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`). A torus character is the
-sum of the weight characters with their multiplicities
-(`Representation.character_diagGL_eq_finsum_finrank_weightSpace`). The character of the
-contragredient at `t` is that of `V_(a,b)` at `t⁻¹`, whose weights are the negatives of those of
-`V_(a,b)`, and the weight multiplicities of `V_(-b,-a)` are those of the contragredient
-(`TauCeti.finrank_weightSpace_dual_gl2CoefficientRep`).
+Both are rational representations ({name}`TauCeti.isRationalRep_gl2CoefficientRep` and
+{name}`TauCeti.IsRationalRep.dual`), so it suffices that their characters agree on the diagonal
+torus ({name}`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`). A torus
+character is the sum of the weight characters with their multiplicities
+({name}`Representation.character_diagGL_eq_finsum_finrank_weightSpace`). The character of the
+contragredient at $`t` is that of $`V_{a,b}` at $`t^{-1}`, whose weights are the negatives of those
+of $`V_{a,b}`, and the weight multiplicities of $`V_{-b,-a}` are those of the contragredient
+({name}`TauCeti.finrank_weightSpace_dual_gl2CoefficientRep`).
 
 ## Main results
 
-* `TauCeti.nonempty_equiv_dual_gl2CoefficientRep`: the contragredient of `V_(a,b)` is equivalent
-  to `V_(-b,-a)`.
+* {forward}`TauCeti.nonempty_equiv_dual_gl2CoefficientRep`: the contragredient of $`V_{a,b}` is
+  equivalent to $`V_{-b,-a}`.
 -/
 
 public section
@@ -39,9 +43,9 @@ open Module
 
 namespace TauCeti
 
-/-- **The contragredient of `V_(a,b)` is `V_(-b,-a)`.** For integers `a ≥ b`, the contragredient
-of the algebraic coefficient `V_(a,b)` of `GL₂(ℂ)` is equivalent to `V_(-b,-a)`: both are rational
-with the same character on the diagonal torus. -/
+/-- *The contragredient of $`V_{a,b}` is $`V_{-b,-a}`.* For integers $`a \ge b`, the contragredient
+of the algebraic coefficient $`V_{a,b}` of $`\operatorname{GL}_2(\mathbb{C})` is equivalent to
+$`V_{-b,-a}`: both are rational with the same character on the diagonal torus. -/
 theorem nonempty_equiv_dual_gl2CoefficientRep {a b : ℤ} (hab : b ≤ a) :
     Nonempty ((gl2CoefficientRep ℂ a b).dual.Equiv (gl2CoefficientRep ℂ (-b) (-a))) := by
   have hchar := weightChar_injective (K := ℂ) (κ := Fin 2)

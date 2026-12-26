@@ -10,16 +10,22 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.JetPairing.Basic
 import TauCeti.RingTheory.MvPolynomial.JetPairing.Fischer
 
+set_option doc.verso true
+
 /-!
 # Positive definiteness of the Fischer Gram matrix
 
 The jet-pairing matrix of the standard bideterminant basis is positive definite over the real or
 complex numbers: its quadratic form pairs a polynomial with its coefficientwise conjugate.
 
-The comparison is classical contravariance (see Jantzen, *Representations of Algebraic Groups*,
-II.8.17). The application to Fischer matrices of products of minors is described in
-`New.weylGram_mul_fockPairing` in `Lib/GLn/SchurModule/GramMatrix.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`.
+The comparison is classical contravariance (see Jantzen, _Representations of Algebraic Groups_,
+II.8.17). The application to Fischer matrices of products of minors is described in the external
+project's lemma relating the Weyl Gram matrix to the Fock pairing in
+[Lib/GLn/SchurModule/GramMatrix.lean][GramMatrix] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1].
+
+[GramMatrix]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/GramMatrix.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,7 +36,7 @@ open scoped Matrix ComplexOrder
 namespace TauCeti.DualWeylModule
 
 /-- Linear independence of the standard bideterminants makes their Fischer Gram matrix positive
-definite over any `RCLike` field. The shape may have no tableaux in the given alphabet. -/
+definite over any {name}`RCLike` field. The shape may have no tableaux in the given alphabet. -/
 theorem posDef_jetPairingMatrix (𝕜 : Type*) [RCLike 𝕜] {N n : ℕ} {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) : (jetPairingMatrix 𝕜 N μ hμ).PosDef := by
   refine Matrix.posDef_iff_dotProduct_mulVec.mpr ⟨conjTranspose_jetPairingMatrix hμ, ?_⟩

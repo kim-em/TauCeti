@@ -9,29 +9,33 @@ public import TauCeti.Combinatorics.Young.FullColumns
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basis
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Evaluation
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full columns of standard bideterminants
 
-Let `ν` be a Young diagram `μ` with `d` columns of the full height `N` prepended, both with at most
-`N` rows, and let `x` be the `N × n` matrix of variables, `N ≤ n`. A semistandard tableau of shape
-`ν` with entries smaller than `N` holds `0, …, N - 1` in each of these columns, so their minors
-are all the minor `Δ` of `x` on all rows and the first `N` columns. The bideterminant of the
-tableau is therefore `Δ ^ d` times the bideterminant of the tableau of shape `μ` obtained by
-deleting the full columns (`TauCeti.BoundedSSYT.fullColumnsEquiv`).
+Let $`\nu` be a Young diagram $`\mu` with $`d` columns of the full height $`N` prepended, both with
+at most $`N` rows, and let $`x` be the $`N \times n` matrix of variables, $`N \le n`. A semistandard
+tableau of shape $`\nu` with entries smaller than $`N` holds $`0, \ldots, N - 1` in each of these
+columns, so their minors are all the minor $`\Delta` of $`x` on all rows and the first $`N` columns.
+The bideterminant of the tableau is therefore $`\Delta^d` times the bideterminant of the tableau of
+shape $`\mu` obtained by deleting the full columns ({name}`TauCeti.BoundedSSYT.fullColumnsEquiv`).
 
 ## Main results
 
-* `TauCeti.DualWeylModule.bideterminant_ssytFilling_eq_pow_mul`: full columns split off as a power
-  of the leading maximal minor.
-* `TauCeti.DualWeylModule.evalVector_eq_det_pow_mul_evalVector_fullColumnsEquiv`: evaluating that
-  identity at a matrix `y` factors `evalVector ν _ y T` as `det(y₀)^d` times
-  `evalVector μ _ y (BoundedSSYT.fullColumnsEquiv hμ hν h T)`.
+* {forward}`TauCeti.DualWeylModule.bideterminant_ssytFilling_eq_pow_mul`: full columns split off as
+  a power of the leading maximal minor.
+* {forward}`TauCeti.DualWeylModule.evalVector_eq_det_pow_mul_evalVector_fullColumnsEquiv`:
+  evaluating that identity at a matrix $`y` factors $`\operatorname{evalVector}(\nu_y, T)` as
+  $`\det(y_0)^d` times $`\operatorname{evalVector}(\mu_y, T')`, where $`T'` is the image of $`T`
+  under {name}`TauCeti.BoundedSSYT.fullColumnsEquiv`.
 
 ## References
 
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129-165.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129-165.
 -/
 
 public section
@@ -44,11 +48,12 @@ namespace DualWeylModule
 
 variable {R : Type*} [CommRing R] {N n d : ℕ} {μ ν : YoungDiagram}
 
-/-- **Full columns split off as a power of the leading minor.** Let `ν` be `μ` with `d` columns of
-the full height `N` prepended, both with at most `N` rows, and `N ≤ n`. The bideterminant of a
-tableau `T` of shape `ν` with entries smaller than `N` is `Δ ^ d` times the bideterminant of the
-tableau of shape `μ` obtained by deleting these columns, `Δ` the minor of the `N × n` matrix of
-variables on all rows and the first `N` columns. -/
+/-- *Full columns split off as a power of the leading minor.* Let {lean}`ν` be {lean}`μ` with
+{lean}`d` columns of the full height {lean}`N` prepended, both with at most {lean}`N` rows, and
+$`N \le n`. The bideterminant of a tableau {lean}`T` of shape {lean}`ν` with entries smaller than
+{lean}`N` is $`\Delta^d` times the bideterminant of the tableau of shape {lean}`μ` obtained by
+deleting these columns, $`\Delta` the minor of the $`N \times n` matrix of variables on all rows and
+the first {lean}`N` columns. -/
 theorem bideterminant_ssytFilling_eq_pow_mul (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (hN : N ≤ n) (T : BoundedSSYT N ν) :
     bideterminant R ν (hν.trans hN) (ssytFilling T) =
@@ -83,10 +88,10 @@ theorem bideterminant_ssytFilling_eq_pow_mul (hμ : μ.colLen 0 ≤ N) (hν : ν
       (fun a => Fin.ext ?_) _ _
     simp [add_comm]
 
-/-- **Full columns split off from an evaluation vector:** if `ν` is `μ` with `d` columns of full
-height `N` prepended and `N ≤ n`, then `evalVector ν _ y T` is `det(y₀)^d` times
-`evalVector μ _ y (BoundedSSYT.fullColumnsEquiv hμ hν h T)`, where `y₀` is the leading `N × N`
-block of `y`. -/
+/-- *Full columns split off from an evaluation vector:* if {lean}`ν` is {lean}`μ` with {lean}`d`
+columns of full height {lean}`N` prepended and $`N \le n`, then {lean}`evalVector ν _ y T` is
+$`\det(y_0)^d` times {lean}`evalVector μ _ y (BoundedSSYT.fullColumnsEquiv hμ hν h T)`, where $`y_0`
+is the leading $`N \times N` block of {lean}`y`. -/
 theorem evalVector_eq_det_pow_mul_evalVector_fullColumnsEquiv
     (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (hN : N ≤ n)

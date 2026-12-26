@@ -8,16 +8,18 @@ module
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.MultiPlace
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change at finitely many places
 
-For a finite family of Young diagrams whose row lengths give the column degrees and whose
-numbers of rows fit the available columns, the multi-place dual Weyl module commutes with
-scalar extension. The product standard basis is carried to the corresponding basis.
-The linear dual also commutes with scalar extension. This uses
-`Module.Basis.isBaseChange_of_map_basis`, `IsBaseChange.equiv`, `IsBaseChange.toDual`
-and `IsBaseChange.dual`.
+For a finite family of Young diagrams whose row lengths give the column degrees and whose numbers of
+rows fit the available columns, the multi-place dual Weyl module commutes with scalar extension. The
+product standard basis is carried to the corresponding basis. The linear dual also commutes with
+scalar extension. This uses {name}`Module.Basis.isBaseChange_of_map_basis`,
+{name}`IsBaseChange.equiv`, {name}`IsBaseChange.toDual` and {name}`IsBaseChange.dual`.
 -/
 
 public section
@@ -31,19 +33,19 @@ variable (R S : Type*) {Φ : Type*} [DecidableEq Φ] (N : Φ → ℕ) {n : Φ �
   (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ)
 
 include hμ in
-/-- **Base change of the multi-place dual Weyl module.** For finitely many places and the row
-lengths of Young diagrams `μ τ` with at most `n τ` rows, the multi-place dual Weyl module
-over an `R`-algebra `S` is the
-base change of the one over `R`, along the change of coefficients. -/
+/-- *Base change of the multi-place dual Weyl module.* For finitely many places and the row
+lengths of Young diagrams $`\mu \tau` with at most $`n \tau` rows, the multi-place dual Weyl module
+over an {lean}`R`-algebra {lean}`S` is the
+base change of the one over {lean}`R`, along the change of coefficients. -/
 theorem isBaseChange_multiBaseChangeMap [Finite Φ] :
     IsBaseChange S (multiBaseChangeMap R S N (n := n) fun τ s ↦ (μ τ).rowLen s) :=
   have := Fintype.ofFinite Φ
   (multiStandardBasis R N hμ).isBaseChange_of_map_basis (multiStandardBasis S N hμ) _
     (multiBaseChangeMap_multiStandardBasis R S N hμ)
 
-/-- **The multi-place base change isomorphism** `S ⊗[R] ∇_R ≃ₗ[S] ∇_S` of the multi-place dual
-Weyl modules at finitely many places, of diagrams `μ τ` with at most `n τ` rows,
-sending `s ⊗ f` to `s` times the image of `f`. -/
+/-- *The multi-place base change isomorphism* $`S \otimes_R \nabla_R \simeq_{S} \nabla_S` of the
+multi-place dual Weyl modules at finitely many places, of diagrams $`\mu \tau` with at most
+$`n \tau` rows, sending $`s \otimes f` to $`s` times the image of $`f`. -/
 noncomputable def multiBaseChangeEquiv [Finite Φ] :
     S ⊗[R] multiDualWeylModule (n := n) R N (fun τ s ↦ (μ τ).rowLen s) ≃ₗ[S]
       multiDualWeylModule (n := n) S N (fun τ s ↦ (μ τ).rowLen s) :=
@@ -51,8 +53,8 @@ noncomputable def multiBaseChangeEquiv [Finite Φ] :
 
 variable {R S N}
 
-/-- The multi-place base change isomorphism sends `s ⊗ₜ f` to `s` times the coefficient image
-of `f`. -/
+/-- The multi-place base change isomorphism sends {lean}`s ⊗ₜ[R] f` to {lean}`s` times the
+coefficient image of {lean}`f`. -/
 @[simp]
 theorem multiBaseChangeEquiv_tmul [Finite Φ] (s : S)
     (f : multiDualWeylModule (n := n) R N fun τ s ↦ (μ τ).rowLen s) :
@@ -66,8 +68,9 @@ theorem multiBaseChangeEquiv_toLinearMap [Finite Φ] :
       (multiBaseChangeMap R S N (n := n) fun τ s ↦ (μ τ).rowLen s).liftBaseChange S :=
   (isBaseChange_multiBaseChangeMap R S N hμ).equiv_toLinearMap
 
-/-- The inverse comparison sends the product standard basis vector over `S` indexed by `T` to
-`1 ⊗ₜ[R]` the product standard basis vector over `R` indexed by `T`. -/
+/-- The inverse comparison sends the product standard basis vector over {lean}`S` indexed by
+{lean}`T` to $`1 \otimes_R` the product standard basis vector over {lean}`R` indexed by {lean}`T`.
+-/
 @[simp]
 theorem multiBaseChangeEquiv_symm_multiStandardBasis [Fintype Φ]
     (T : ∀ τ, BoundedSSYT (N τ) (μ τ)) :
@@ -78,11 +81,11 @@ theorem multiBaseChangeEquiv_symm_multiStandardBasis [Fintype Φ]
 
 variable (R S N)
 
-/-- Extension of linear forms on the multi-place dual Weyl module for a finite family of
-Young diagrams `μ τ` with at most `n τ` rows, using `IsBaseChange.toDual`: a form `φ` over `R`
-extends to the unique `S`-linear form taking the value `algebraMap R S (φ f)` at the coefficient
-image of each `f`
-(`TauCeti.DualWeylModule.multiWeylBaseChangeMap_apply_multiBaseChangeMap`). -/
+/-- Extension of linear forms on the multi-place dual Weyl module for a finite family of Young
+diagrams $`\mu \tau` with at most $`n \tau` rows, using {name}`IsBaseChange.toDual`: a form
+$`\varphi` over {lean}`R` extends to the unique {lean}`S`-linear form taking the value
+$`\operatorname{algebraMap}_{R,S}(\varphi(f))` at the coefficient image of each $`f`
+({forward}`TauCeti.DualWeylModule.multiWeylBaseChangeMap_apply_multiBaseChangeMap`). -/
 noncomputable def multiWeylBaseChangeMap [Finite Φ] :
     Module.Dual R (multiDualWeylModule (n := n) R N (fun τ s ↦ (μ τ).rowLen s)) →ₗ[R]
       Module.Dual S (multiDualWeylModule (n := n) S N (fun τ s ↦ (μ τ).rowLen s)) :=
@@ -90,8 +93,8 @@ noncomputable def multiWeylBaseChangeMap [Finite Φ] :
 
 variable {R S N}
 
-/-- Evaluating the extension of a form `φ` at the coefficient image of `f` gives
-`algebraMap R S (φ f)`. -/
+/-- Evaluating the extension of a form {lean}`φ` at the coefficient image of {lean}`f` gives
+{lean}`algebraMap R S (φ f)`. -/
 @[simp]
 theorem multiWeylBaseChangeMap_apply_multiBaseChangeMap [Finite Φ]
     (φ : Module.Dual R (multiDualWeylModule (n := n) R N (fun τ s ↦ (μ τ).rowLen s)))
@@ -102,7 +105,7 @@ theorem multiWeylBaseChangeMap_apply_multiBaseChangeMap [Finite Φ]
 
 variable (R S N) in
 /-- The linear dual of the multi-place dual Weyl module commutes with base change for finitely
-many places and diagrams `μ τ` with at most `n τ` rows, by `IsBaseChange.dual`. -/
+many places and diagrams $`\mu \tau` with at most $`n \tau` rows, by {name}`IsBaseChange.dual`. -/
 theorem isBaseChange_multiWeylBaseChangeMap [Finite Φ] :
     IsBaseChange S (multiWeylBaseChangeMap R S N hμ) :=
   have := Fintype.ofFinite Φ

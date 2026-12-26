@@ -12,6 +12,9 @@ public import TauCeti.RepresentationTheory.AsAlgebraHom
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 public import TauCeti.RepresentationTheory.Tensor.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor powers of the standard representation
@@ -23,26 +26,32 @@ infinite field.
 
 ## Main results
 
-* `TauCeti.tensorPowerRep` is the `d`-fold tensor power of `stdRep`.
-* `TauCeti.tensorPowerFDRep` is its bundled finite-dimensional form.
-* `TauCeti.char_tensorPowerRep`: over a commutative ring, the character of the diagonal action
-  `g^{⊗d}` is `(trace g)^d`.
-* `TauCeti.toMatrix_tensorPowerRep`: in the monomial basis, `g^{⊗d}` has the Kronecker power
-  of `g` as its matrix.
-* `TauCeti.commute_permTensorAction_tensorPowerRep` proves that the general-linear and
-  symmetric-group actions commute, and `TauCeti.commute_permTensorActionAlgHom_tensorPowerRep`
-  extends that to the whole group algebra `k[S_d]`, pointwise
-  `TauCeti.tensorPowerRep_asAlgebraHom_permTensorAction_apply`.
-* `TauCeti.permTensorPowerRep` combines the two commuting actions into one representation of
-  `S_d × GL n k`, and `TauCeti.range_asAlgebraHom_permTensorAction_le_comap` says that the image of
-  any element of `k[S_d]`, such as a Young symmetrizer, is a `GL n k`-subrepresentation.
-* `TauCeti.trace_permTensorAction_conj_mul_tensorPowerRep`: for any `g ∈ GL n k`, the trace of a
-  permutation of the tensor factors composed with `g^{⊗d}` is a class function of the permutation.
-* `TauCeti.tensorPowerPermIntertwiningMap` packages `g^{⊗d}` as an intertwining map of the
-  symmetric-group action, and `TauCeti.tensorPowerIntertwiningRep` is the resulting action of
-  `GL n k` on the `S_d`-intertwining maps into the tensor power, by composition.
-* `TauCeti.toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const` identifies the
-  image of `k[GLₙ]` with the span of all diagonal tensor operators over an infinite field.
+* {forward}`TauCeti.tensorPowerRep` is the $`d`-fold tensor power of
+  {forward_lean (ns := TauCeti)}`stdRep`.
+* {forward}`TauCeti.tensorPowerFDRep` is its bundled finite-dimensional form.
+* {forward}`TauCeti.char_tensorPowerRep`: over a commutative ring, the character of the diagonal
+  action $`g^{\otimes d}` is $`(\operatorname{trace}(g))^d`.
+* {forward}`TauCeti.toMatrix_tensorPowerRep`: in the monomial basis, $`g^{\otimes d}` has the
+  Kronecker power of $`g` as its matrix.
+* {forward}`TauCeti.commute_permTensorAction_tensorPowerRep` proves that the general-linear and
+  symmetric-group actions commute, and
+  {forward}`TauCeti.commute_permTensorActionAlgHom_tensorPowerRep` extends that to the whole group
+  algebra $`k[S_d]`, pointwise
+  {forward}`TauCeti.tensorPowerRep_asAlgebraHom_permTensorAction_apply`.
+* {forward}`TauCeti.permTensorPowerRep` combines the two commuting actions into one representation
+  of $`S_d \times \operatorname{GL} n k`, and
+  {forward}`TauCeti.range_asAlgebraHom_permTensorAction_le_comap` says that the image of any element
+  of $`k[S_d]`, such as a Young symmetrizer, is a $`\operatorname{GL}(n, k)`-subrepresentation.
+* {forward}`TauCeti.trace_permTensorAction_conj_mul_tensorPowerRep`: for any
+  $`g \in \operatorname{GL} n k`, the trace of a permutation of the tensor factors composed with
+  $`g^{\otimes d}` is a class function of the permutation.
+* {forward}`TauCeti.tensorPowerPermIntertwiningMap` packages $`g^{\otimes d}` as an intertwining map
+  of the symmetric-group action, and {forward}`TauCeti.tensorPowerIntertwiningRep` is the resulting
+  action of $`\operatorname{GL}(n, k)` on the $`S_d`-intertwining maps into the tensor power, by
+  composition.
+* {forward}`TauCeti.toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const`
+  identifies the image of $`k[\operatorname{GL}_n]` with the span of all diagonal tensor operators
+  over an infinite field.
 -/
 
 public section
@@ -62,34 +71,37 @@ section CommRing
 
 variable [CommRing k]
 
-/-- The diagonal action of `GL n k` on the `d`-fold tensor power of its standard representation. -/
+/-- The diagonal action of $`\operatorname{GL}(n, k)` on the {lean}`d`-fold tensor power of its
+standard representation. -/
 noncomputable abbrev tensorPowerRep :
     Representation k (GL (Fin n) k) (⨂[k]^d (Fin n → k)) :=
   (stdRep k n).tensorPower d
 
-/-- The tensor power of the standard representation, bundled as an object of `FDRep`. -/
+/-- The tensor power of the standard representation, bundled as an object of {name}`FDRep`. -/
 noncomputable abbrev tensorPowerFDRep : FDRep k (GL (Fin n) k) :=
   FDRep.of (tensorPowerRep k n d)
 
 /-- The character of the diagonal action on the tensor power is the corresponding power of the
 matrix trace.
 
-This is intentionally not a simp lemma: `Representation.char_tensorPower` and `char_stdRep`
-already normalize its left-hand side, so registering this specialization would violate `simpNF`. -/
+This is intentionally not a simp lemma: {name}`Representation.char_tensorPower` and
+{name}`char_stdRep` already normalize its left-hand side, so registering this specialization would
+violate the simpNF linter. -/
 theorem char_tensorPowerRep (g : GL (Fin n) k) : (tensorPowerRep k n d).character g =
       Matrix.trace (g : Matrix (Fin n) (Fin n) k) ^ d := by
   rw [Representation.char_tensorPower, char_stdRep]
 
-/-- **The matrix of `g^{⊗d}` in the monomial basis.** In the basis `TauCeti.tensorPowerBasis`, the
-diagonal action of `g` on `(kⁿ)^{⊗d}` has the Kronecker power `Matrix.kroneckerPower (Fin d) g` as
-its matrix. -/
+/-- *The matrix of $`g^{\otimes d}` in the monomial basis.* In the basis
+{name}`TauCeti.tensorPowerBasis`, the diagonal action of {lean}`g` on $`(k^n)^{\otimes d}` has the
+Kronecker power {lean}`Matrix.kroneckerPower (Fin d) (g : Matrix (Fin n) (Fin n) k)` as its matrix.
+-/
 theorem toMatrix_tensorPowerRep (g : GL (Fin n) k) :
     LinearMap.toMatrix (tensorPowerBasis k n d) (tensorPowerBasis k n d)
         (tensorPowerRep k n d g) = g.val.kroneckerPower (Fin d) := by
   rw [tensorPowerRep, Representation.tensorPower_apply, stdRep_apply]
   exact toMatrix_piTensorProductMap_tensorPowerBasis g.val
 
-/-- The actions of `GL n k` and the symmetric group on the tensor power commute.
+/-- The actions of $`\operatorname{GL}(n, k)` and the symmetric group on the tensor power commute.
 
 This is the commuting-actions half of Schur--Weyl duality; it makes no double-centralizer claim. -/
 theorem commute_permTensorAction_tensorPowerRep (σ : Equiv.Perm (Fin d)) (g : GL (Fin n) k) :
@@ -98,8 +110,8 @@ theorem commute_permTensorAction_tensorPowerRep (σ : Equiv.Perm (Fin d)) (g : G
   exact PiTensorProduct.commute_reindexRepresentation_map k (Fin n → k) (Fin d) σ (stdRep k n g)
 
 variable {k n d} in
-/-- **The trace of a permutation of the tensor factors composed with `g^{⊗d}` is a class function
-of the permutation**, because the two actions commute. -/
+/-- *The trace of a permutation of the tensor factors composed with $`g^{\otimes d}` is a class
+function of the permutation*, because the two actions commute. -/
 theorem trace_permTensorAction_conj_mul_tensorPowerRep (σ τ : Equiv.Perm (Fin d))
     (g : GL (Fin n) k) :
     LinearMap.trace k _ (permTensorAction k n d (τ * σ * τ⁻¹) * tensorPowerRep k n d g) =
@@ -116,8 +128,8 @@ theorem trace_permTensorAction_conj_mul_tensorPowerRep (σ τ : Equiv.Perm (Fin 
         rw [LinearMap.trace_mul_comm, mul_assoc]
       _ = LinearMap.trace k _ (P σ * G) := by rw [hinv, mul_one]
 
-/-- The whole group algebra `k[S_d]` commutes with the general-linear action on the tensor power,
-so a Young symmetrizer cuts out a `GL n k`-subrepresentation. -/
+/-- The whole group algebra $`k[S_d]` commutes with the general-linear action on the tensor power,
+so a Young symmetrizer cuts out a $`\operatorname{GL}(n, k)`-subrepresentation. -/
 theorem commute_permTensorActionAlgHom_tensorPowerRep
     (a : MonoidAlgebra k (Equiv.Perm (Fin d))) (g : GL (Fin n) k) :
     Commute (permTensorActionAlgHom k n d a) (tensorPowerRep k n d g) := by
@@ -133,7 +145,7 @@ theorem tensorPowerRep_permTensorAction_apply (σ : Equiv.Perm (Fin d)) (g : GL 
       permTensorAction k n d σ (tensorPowerRep k n d g v) :=
   (LinearMap.congr_fun (commute_permTensorAction_tensorPowerRep k n d σ g).eq v).symm
 
-/-- The general-linear action commutes pointwise with every element of `k[S_d]`. -/
+/-- The general-linear action commutes pointwise with every element of $`k[S_d]`. -/
 theorem tensorPowerRep_asAlgebraHom_permTensorAction_apply
     (a : MonoidAlgebra k (Equiv.Perm (Fin d))) (g : GL (Fin n) k) (v : ⨂[k]^d (Fin n → k)) :
     tensorPowerRep k n d g ((permTensorAction k n d).asAlgebraHom a v) =
@@ -142,8 +154,9 @@ theorem tensorPowerRep_asAlgebraHom_permTensorAction_apply
   rw [permTensorActionAlgHom_def] at h
   exact (LinearMap.congr_fun h.eq v).symm
 
-/-- **The image of an element of `k[S_d]` in `(kⁿ)^{⊗d}` is stable under `GL n k`**, because the
-two actions commute.  In particular a Young symmetrizer cuts out a subrepresentation. -/
+/-- *The image of an element of $`k[S_d]` in $`(k^n)^{\otimes d}` is stable under
+$`\operatorname{GL}(n, k)`*, because the two actions commute. In particular a Young symmetrizer cuts
+out a subrepresentation. -/
 theorem range_asAlgebraHom_permTensorAction_le_comap (a : MonoidAlgebra k (Equiv.Perm (Fin d)))
     (g : GL (Fin n) k) :
     LinearMap.range ((permTensorAction k n d).asAlgebraHom a) ≤
@@ -153,22 +166,23 @@ theorem range_asAlgebraHom_permTensorAction_le_comap (a : MonoidAlgebra k (Equiv
   exact ⟨tensorPowerRep k n d g x,
     (tensorPowerRep_asAlgebraHom_permTensorAction_apply k n d a g x).symm⟩
 
-/-- **The joint action of `S_d × GL n k` on `(kⁿ)^{⊗d}`**: a pair `(σ, g)` acts by permuting the
-tensor factors by `σ` after applying `g` in every factor.  It is a representation of the product
-group because the two actions commute. -/
+/-- *The joint action of $`S_d \times \operatorname{GL} n k` on $`(k^n)^{\otimes d}`*: a pair
+$`(\sigma, g)` acts by permuting the tensor factors by $`\sigma` after applying $`g` in every
+factor. It is a representation of the product group because the two actions commute. -/
 noncomputable def permTensorPowerRep :
     Representation k (Equiv.Perm (Fin d) × GL (Fin n) k) (⨂[k]^d (Fin n → k)) :=
   (permTensorAction k n d).noncommCoprod (tensorPowerRep k n d)
     (commute_permTensorAction_tensorPowerRep k n d)
 
-/-- The pair `(σ, g)` acts on `(kⁿ)^{⊗d}` as `σ ∘ g^{⊗d}`. -/
+/-- The pair $`(\sigma, g)` acts on $`(k^n)^{\otimes d}` as $`\sigma \circ g^{\otimes d}`. -/
 @[simp]
 theorem permTensorPowerRep_apply (σ : Equiv.Perm (Fin d)) (g : GL (Fin n) k) :
     permTensorPowerRep k n d (σ, g) = permTensorAction k n d σ * tensorPowerRep k n d g :=
   (rfl)
 
-/-- The operator `g^{⊗d}` on `(kⁿ)^{⊗d}` as an intertwining map of the symmetric-group action:
-the diagonal action of `GL n k` commutes with permuting the tensor factors. -/
+/-- The operator $`g^{\otimes d}` on $`(k^n)^{\otimes d}` as an intertwining map of the
+symmetric-group action: the diagonal action of $`\operatorname{GL}(n, k)` commutes with permuting
+the tensor factors. -/
 noncomputable def tensorPowerPermIntertwiningMap (g : GL (Fin n) k) :
     Representation.IntertwiningMap (permTensorAction k n d) (permTensorAction k n d) where
   toLinearMap := tensorPowerRep k n d g
@@ -180,10 +194,10 @@ theorem tensorPowerPermIntertwiningMap_apply (g : GL (Fin n) k) (x : ⨂[k]^d (F
   (rfl)
 
 variable {k n d} in
-/-- The representation of `GL n k` on the `S_d`-intertwining maps from `ρ` into `(kⁿ)^{⊗d}`, by
-composition with `g^{⊗d}`. In a split semisimple setting, when `ρ` is irreducible, this is the
-multiplicity space of `ρ` in the tensor power, with its residual action of the general linear
-group. -/
+/-- The representation of $`\operatorname{GL}(n, k)` on the $`S_d`-intertwining maps from {lean}`ρ`
+into $`(k^n)^{\otimes d}`, by composition with $`g^{\otimes d}`. In a split semisimple setting, when
+{lean}`ρ` is irreducible, this is the multiplicity space of {lean}`ρ` in the tensor power, with its
+residual action of the general linear group. -/
 noncomputable def tensorPowerIntertwiningRep {W : Type*} [AddCommGroup W] [Module k W]
     (ρ : Representation k (Equiv.Perm (Fin d)) W) :
     Representation k (GL (Fin n) k)
@@ -214,10 +228,10 @@ section InfiniteField
 
 variable [Field k] [Infinite k]
 
-/-- **The general linear group spans the same operators on `(kⁿ)^{⊗d}` as the whole endomorphism
-algebra of `kⁿ`**: the span of the diagonal operators `g^{⊗d}` for `g` invertible is the span of all
-the diagonal operators `f^{⊗d}`. This is the Zariski density of the invertible endomorphisms of
-`kⁿ`, and it needs the field to be infinite. -/
+/-- *The general linear group spans the same operators on $`(k^n)^{\otimes d}` as the whole
+endomorphism algebra of $`k^n`*: the span of the diagonal operators $`g^{\otimes d}` for $`g`
+invertible is the span of all the diagonal operators $`f^{\otimes d}`. This is the Zariski density
+of the invertible endomorphisms of $`k^n`, and it needs the field to be infinite. -/
 theorem span_range_tensorPowerRep_eq_span_range_map_const :
     Submodule.span k (Set.range (tensorPowerRep k n d)) =
       Submodule.span k (Set.range fun f : (Fin n → k) →ₗ[k] (Fin n → k) =>
@@ -238,9 +252,10 @@ theorem span_range_tensorPowerRep_eq_span_range_map_const :
       simp [Matrix.GeneralLinearGroup.coe_toLin]
   rw [hrange, PiTensorProduct.span_range_map_const_units_eq_span_range_map_const]
 
-/-- **The image of the monoid algebra `k[GLₙ]` in `End ((kⁿ)^{⊗d})` is the span of all the
-diagonal operators `f^{⊗d}`**, with `f` ranging over every endomorphism of `kⁿ` and not only the
-invertible ones. -/
+/-- *The image of the monoid algebra $`k[\operatorname{GL}_n]` in
+$`\operatorname{End} ((k^n)^{\otimes d})` is the span of all the diagonal operators
+$`f^{\otimes d}`*, with $`f` ranging over every endomorphism of $`k^n` and not only the invertible
+ones. -/
 theorem toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const :
     Subalgebra.toSubmodule (tensorPowerRep k n d).asAlgebraHom.range =
       Submodule.span k (Set.range fun f : (Fin n → k) →ₗ[k] (Fin n → k) =>

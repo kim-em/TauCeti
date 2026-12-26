@@ -11,58 +11,63 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Banach representations
 
-A *Banach representation* of a topological monoid `G` over a nontrivially normed field `𝕜` is a
-Banach space over `𝕜` with a linear action of `G` whose action map `G × V → V` is jointly
-continuous. For `𝕜 = ℚ_p` and `G` the absolute Galois group of a `p`-adic field these are the
-objects of Fontaine's category of Banach Galois representations, the ambient category in which
-almost `C`-representations live. Morphisms are the continuous equivariant linear maps; the norm is
-part of the data of an object only up to the isomorphisms of the category, which are the
-equivariant continuous linear equivalences, so objects are Banach spaces up to equivalent norms.
+A _Banach representation_ of a topological monoid $`G` over a nontrivially normed field
+$`\mathbb{k}` is a Banach space over $`\mathbb{k}` with a linear action of $`G` whose action map
+$`G \times V \to V` is jointly continuous. For $`\mathbb{k} = \mathbb{Q}_p` and $`G` the absolute
+Galois group of a $`p`-adic field these are the objects of Fontaine's category of Banach Galois
+representations, the ambient category in which almost $`C`-representations live. Morphisms are the
+continuous equivariant linear maps; the norm is part of the data of an object only up to the
+isomorphisms of the category, which are the equivariant continuous linear equivalences, so objects
+are Banach spaces up to equivalent norms.
 
-This file builds the category `TauCeti.BanachRep 𝕜 G`, with its additive structure, a zero object
-and binary biproducts, and the objects used to build its exact structure: closed invariant
-subspaces and quotients by them, with their universal properties. The quotient by the zero
-subspace is isomorphic to the representation itself, and the quotient by the whole space is
-zero. By the open mapping theorem, a morphism is an isomorphism as soon as it is bijective, and a
-surjective morphism induces an isomorphism from the quotient by its kernel. The action is a
-`TauCeti.ContinuousRep`, so joint continuity is part of every object, as for Galois
+This file builds the category {name}`TauCeti.BanachRep` 𝕜 G, with its additive structure, a zero
+object and binary biproducts, and the objects used to build its exact structure: closed invariant
+subspaces and quotients by them, with their universal properties. The quotient by the zero subspace
+is isomorphic to the representation itself, and the quotient by the whole space is zero. By the open
+mapping theorem, a morphism is an isomorphism as soon as it is bijective, and a surjective morphism
+induces an isomorphism from the quotient by its kernel. The action is a
+{name}`TauCeti.ContinuousRep`, so joint continuity is part of every object, as for Galois
 representations.
 
 ## Main definitions
 
-* `TauCeti.BanachRep 𝕜 G`: the category of Banach representations; a morphism `f` has an
-  underlying continuous linear map `f.hom`.
-* `TauCeti.BanachRep.toTopModuleCat`: the faithful forgetful functor to topological modules.
-* `TauCeti.BanachRep.prod`: the product of two Banach representations, a biproduct.
-* `TauCeti.BanachRep.subrepresentation`, `TauCeti.BanachRep.subrepresentationι`,
-  `TauCeti.BanachRep.subrepresentationLift`: a closed invariant subspace, its inclusion, and the
-  factorization of a morphism with values in it.
-* `TauCeti.BanachRep.quotient`, `TauCeti.BanachRep.quotientπ`, `TauCeti.BanachRep.quotientDesc`:
-  the quotient by a closed invariant subspace, its projection, and the factorization of a
-  morphism killing the subspace.
-* `TauCeti.BanachRep.quotientFactor`: the projection `X ⧸ W ⟶ X ⧸ W'` between quotients by
-  closed invariant subspaces `W ≤ W'`.
+* {name}`TauCeti.BanachRep` 𝕜 G: the category of Banach representations; a morphism $`f` has an
+  underlying continuous linear map {forward}`TauCeti.BanachRep.Hom.hom` of $`f` (written f.hom).
+* {forward}`TauCeti.BanachRep.toTopModuleCat`: the faithful forgetful functor to topological
+  modules.
+* {forward}`TauCeti.BanachRep.prod`: the product of two Banach representations, a biproduct.
+* {forward}`TauCeti.BanachRep.subrepresentation`, {forward}`TauCeti.BanachRep.subrepresentationι`,
+  {forward}`TauCeti.BanachRep.subrepresentationLift`: a closed invariant subspace, its inclusion,
+  and the factorization of a morphism with values in it.
+* {forward}`TauCeti.BanachRep.quotient`, {forward}`TauCeti.BanachRep.quotientπ`,
+  {forward}`TauCeti.BanachRep.quotientDesc`: the quotient by a closed invariant subspace, its
+  projection, and the factorization of a morphism killing the subspace.
+* {forward}`TauCeti.BanachRep.quotientFactor`: the projection $`X / W \longrightarrow X / W'`
+  between quotients by closed invariant subspaces $`W \le W'`.
 
 ## Main results
 
-* `TauCeti.BanachRep.isIso_iff_bijective`: a morphism is an isomorphism exactly when it is
+* {forward}`TauCeti.BanachRep.isIso_iff_bijective`: a morphism is an isomorphism exactly when it is
   bijective.
-* `TauCeti.BanachRep.isIso_quotientDesc_ker`: the first isomorphism theorem, a surjective morphism
-  induces an isomorphism from the quotient by its kernel.
-* `TauCeti.BanachRep.isZero_iff_subsingleton`: the zero objects are the zero spaces.
-* `TauCeti.BanachRep` has a zero object and binary biproducts, and the forgetful functor to
+* {forward}`TauCeti.BanachRep.isIso_quotientDesc_ker`: the first isomorphism theorem, a surjective
+  morphism induces an isomorphism from the quotient by its kernel.
+* {forward}`TauCeti.BanachRep.isZero_iff_subsingleton`: the zero objects are the zero spaces.
+* {forward}`TauCeti.BanachRep` has a zero object and binary biproducts, and the forgetful functor to
   topological modules reflects isomorphisms.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), 285–385, §1.2.
-* P. Colmez and W. Nizioł, *On the cohomology of `p`-adic analytic spaces, II: The
-  `C_st`-conjecture* (2025), §2.1.
+* P. Colmez and W. Nizioł, *On the cohomology of $`p`-adic analytic spaces, II: The
+  $`C_{\mathrm{st}}`-conjecture* (2025), §2.1.
 -/
 
 public section
@@ -73,8 +78,9 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace TauCeti
 
-/-- **A Banach representation** of the topological monoid `G` over `𝕜`: a Banach space `V` over
-`𝕜` together with a linear action of `G` whose action map `G × V → V` is jointly continuous. -/
+/-- *A Banach representation* of the topological monoid {lean}`G` over {lean}`𝕜`: a Banach space
+{forward (full := TauCeti.BanachRep.V)}`V` over {lean}`𝕜` together with a linear action of {lean}`G`
+whose action map $`G \times V \to V` is jointly continuous. -/
 structure BanachRep (𝕜 : Type u) [NontriviallyNormedField 𝕜] (G : Type v) [Monoid G]
     [TopologicalSpace G] where
   /-- The underlying Banach space. -/
@@ -82,7 +88,7 @@ structure BanachRep (𝕜 : Type u) [NontriviallyNormedField 𝕜] (G : Type v) 
   [isNormedAddCommGroup : NormedAddCommGroup V]
   [isNormedSpace : NormedSpace 𝕜 V]
   [isCompleteSpace : CompleteSpace V]
-  /-- The jointly continuous action of `G`. -/
+  /-- The jointly continuous action of {lean}`G`. -/
   ρ : ContinuousRep G 𝕜 V
 
 namespace BanachRep
@@ -189,7 +195,7 @@ theorem epi_of_surjective (f : X ⟶ Y) (hf : Function.Surjective f.hom) : Epi f
 
 /-! ### Isomorphisms -/
 
-/-- **A bijective morphism of Banach representations is an isomorphism**: by the open mapping
+/-- *A bijective morphism of Banach representations is an isomorphism*: by the open mapping
 theorem its inverse is continuous, and the inverse of an equivariant bijection is equivariant. -/
 theorem isIso_of_bijective (f : X ⟶ Y) (hf : Function.Bijective f.hom) : IsIso f := by
   let e := ContinuousLinearEquiv.ofBijective f.hom (LinearMap.ker_eq_bot.mpr hf.1)
@@ -210,14 +216,14 @@ theorem bijective_of_isIso (f : X ⟶ Y) [IsIso f] : Function.Bijective f.hom :=
   · have h := congr($(IsIso.inv_hom_id f).hom y)
     rwa [hom_comp, hom_id] at h
 
-/-- **A morphism of Banach representations is an isomorphism exactly when it is bijective.** -/
+/-- *A morphism of Banach representations is an isomorphism exactly when it is bijective.* -/
 theorem isIso_iff_bijective (f : X ⟶ Y) : IsIso f ↔ Function.Bijective f.hom :=
   ⟨fun _ => bijective_of_isIso f, isIso_of_bijective f⟩
 
 /-! ### Invariant subspaces attached to a morphism -/
 
 /-- The range of a morphism of Banach representations is invariant: it is the subrepresentation
-`Representation.IntertwiningMap.range` of the underlying intertwining map. -/
+{name}`Representation.IntertwiningMap.range` of the underlying intertwining map. -/
 theorem range_invariant (f : X ⟶ Y) :
     ∀ (g : G), ∀ y ∈ LinearMap.range (f.hom : X →ₗ[𝕜] Y), Y.ρ g y ∈ LinearMap.range
       (f.hom : X →ₗ[𝕜] Y) :=
@@ -225,7 +231,7 @@ theorem range_invariant (f : X ⟶ Y) :
     (σ := Y.ρ.toRepresentation) f.hom_comm_apply).range.apply_mem_toSubmodule
 
 /-- The kernel of a morphism of Banach representations is invariant: it is the subrepresentation
-`Representation.IntertwiningMap.ker` of the underlying intertwining map. -/
+{name}`Representation.IntertwiningMap.ker` of the underlying intertwining map. -/
 theorem ker_invariant (f : X ⟶ Y) :
     ∀ (g : G), ∀ x ∈ LinearMap.ker (f.hom : X →ₗ[𝕜] Y), X.ρ g x ∈ LinearMap.ker
       (f.hom : X →ₗ[𝕜] Y) :=
@@ -252,7 +258,7 @@ theorem sup_invariant {B B' : Submodule 𝕜 Y} (hB : ∀ (g : G), ∀ y ∈ B, 
 
 /-! ### The forgetful functor to topological modules -/
 
-/-- The forgetful functor from Banach representations to topological `𝕜`-modules. -/
+/-- The forgetful functor from Banach representations to topological {lean}`𝕜`-modules. -/
 @[expose]
 def toTopModuleCat : BanachRep.{w} 𝕜 G ⥤ TopModuleCat.{w} 𝕜 where
   obj X := TopModuleCat.of 𝕜 X
@@ -277,7 +283,7 @@ instance : (toTopModuleCat (𝕜 := 𝕜) (G := G)).ReflectsIsomorphisms where
 
 /-! ### The zero object -/
 
-/-- **The zero objects are the zero spaces.** -/
+/-- *The zero objects are the zero spaces.* -/
 theorem isZero_iff_subsingleton : IsZero X ↔ Subsingleton X := by
   rw [IsZero.iff_id_eq_zero]
   refine ⟨fun h => ⟨fun x y => ?_⟩, fun _ => hom_ext (ContinuousLinearMap.ext
@@ -292,11 +298,11 @@ instance : HasZeroObject (BanachRep.{w} 𝕜 G) :=
 
 /-! ### Products -/
 
-/-- **The product of two Banach representations**: `G` acts componentwise on `X × Y`. -/
+/-- *The product of two Banach representations*: {lean}`G` acts componentwise on $`X \times Y`. -/
 noncomputable abbrev prod (X Y : BanachRep.{w} 𝕜 G) : BanachRep.{w} 𝕜 G :=
   of (X.ρ.prod Y.ρ)
 
-/-- `G` acts componentwise on a product. -/
+/-- {lean}`G` acts componentwise on a product. -/
 theorem prod_ρ_apply (g : G) (x : prod X Y) : (prod X Y).ρ g x = (X.ρ g x.1, Y.ρ g x.2) :=
   ContinuousRep.prod_apply X.ρ Y.ρ g x
 
@@ -419,7 +425,7 @@ theorem prodFst_prodInl_add_prodSnd_prodInr :
   -- The total map sends `(a, b)` to `(a, 0) + (0, b)`.
   hom_ext (ContinuousLinearMap.ext fun ⟨a, b⟩ => Prod.ext (add_zero a) (zero_add b))
 
-/-- The product `X × Y` with its projections and inclusions, as a binary bicone. -/
+/-- The product $`X \times Y` with its projections and inclusions, as a binary bicone. -/
 @[expose, simps]
 noncomputable def prodBicone (X Y : BanachRep.{w} 𝕜 G) : BinaryBicone X Y where
   pt := prod X Y
@@ -428,7 +434,7 @@ noncomputable def prodBicone (X Y : BanachRep.{w} 𝕜 G) : BinaryBicone X Y whe
   inl := prodInl X Y
   inr := prodInr X Y
 
-/-- **The product is a biproduct.** -/
+/-- *The product is a biproduct.* -/
 noncomputable def prodBiconeIsBilimit (X Y : BanachRep.{w} 𝕜 G) : (prodBicone X Y).IsBilimit :=
   isBinaryBilimitOfTotal _ prodFst_prodInl_add_prodSnd_prodInr
 
@@ -442,12 +448,12 @@ section Subquotient
 variable (X) (W : Submodule 𝕜 X) (hW : ∀ (g : G), ∀ x ∈ W, X.ρ g x ∈ W)
   (hWc : IsClosed (W : Set X))
 
-/-- **A closed invariant subspace** of a Banach representation, with the restricted action. -/
+/-- *A closed invariant subspace* of a Banach representation, with the restricted action. -/
 noncomputable abbrev subrepresentation : BanachRep.{w} 𝕜 G :=
   haveI := hWc.completeSpace_coe
   of (X.ρ.subrepresentation W hW)
 
-/-- `G` acts on a closed invariant subspace by restriction. -/
+/-- {lean}`G` acts on a closed invariant subspace by restriction. -/
 theorem subrepresentation_ρ_apply (g : G) (x : subrepresentation X W hW hWc) :
     ((subrepresentation X W hW hWc).ρ g x : X) = X.ρ g (x : W) :=
   ContinuousRep.coe_subrepresentation_apply X.ρ W hW g x
@@ -470,7 +476,7 @@ theorem subrepresentationι_injective : Function.Injective (subrepresentationι 
 instance : Mono (subrepresentationι X W hW hWc) :=
   mono_of_injective _ (subrepresentationι_injective X W hW hWc)
 
-/-- **The universal property of a closed invariant subspace**: a morphism with values in `W`
+/-- *The universal property of a closed invariant subspace*: a morphism with values in {lean}`W`
 factors through it. -/
 noncomputable def subrepresentationLift {T : BanachRep.{w} 𝕜 G} (k : T ⟶ X)
     (hk : ∀ t, k.hom t ∈ W) : T ⟶ subrepresentation X W hW hWc :=
@@ -493,13 +499,13 @@ theorem subrepresentationLift_comp_ι {T : BanachRep.{w} 𝕜 G} (k : T ⟶ X) (
     subrepresentationLift X W hW hWc k hk ≫ subrepresentationι X W hW hWc = k :=
   hom_ext (ContinuousLinearMap.ext fun _ => rfl)
 
-/-- **The quotient** of a Banach representation by a closed invariant subspace, with the quotient
+/-- *The quotient* of a Banach representation by a closed invariant subspace, with the quotient
 norm and the descended action. -/
 noncomputable abbrev quotient : BanachRep.{w} 𝕜 G :=
   haveI : IsClosed (W : Set X) := hWc
   of (X.ρ.quotient W hW)
 
-/-- `G` acts on the quotient by acting on representatives. -/
+/-- {lean}`G` acts on the quotient by acting on representatives. -/
 theorem quotient_ρ_apply_mk (g : G) (x : X) :
     (quotient X W hW hWc).ρ g (Submodule.Quotient.mk x : X ⧸ W) =
       Submodule.Quotient.mk (X.ρ g x) :=
@@ -509,7 +515,7 @@ theorem quotient_ρ_apply_mk (g : G) (x : X) :
 noncomputable def quotientπ : X ⟶ quotient X W hW hWc :=
   ⟨W.mkQL, fun g x => (quotient_ρ_apply_mk X W hW hWc g x).symm⟩
 
-/-- The projection onto the quotient is `Submodule.mkQL`. -/
+/-- The projection onto the quotient is {name}`Submodule.mkQL`. -/
 @[simp]
 theorem quotientπ_hom : (quotientπ X W hW hWc).hom = W.mkQL :=
   (rfl)
@@ -552,8 +558,8 @@ theorem isZero_quotient_top (hW : ∀ (g : G), ∀ x ∈ (⊤ : Submodule 𝕜 X
     (hWc : IsClosed ((⊤ : Submodule 𝕜 X) : Set X)) : IsZero (quotient X ⊤ hW hWc) :=
   isZero_iff_subsingleton.mpr inferInstanceAs (Subsingleton (X ⧸ (⊤ : Submodule 𝕜 X)))
 
-/-- **The universal property of the quotient**: a morphism killing `W` factors through the
-quotient by `W`. -/
+/-- *The universal property of the quotient*: a morphism killing {lean}`W` factors through the
+quotient by {lean}`W`. -/
 noncomputable def quotientDesc {T : BanachRep.{w} 𝕜 G} (k : X ⟶ T)
     (hk : ∀ x ∈ W, k.hom x = 0) : quotient X W hW hWc ⟶ T :=
   ⟨W.liftQL k.hom hk, fun g q => by
@@ -579,7 +585,7 @@ theorem quotientπ_comp_quotientDesc {T : BanachRep.{w} 𝕜 G} (k : X ⟶ T)
 
 end Subquotient
 
-/-- **The first isomorphism theorem**: a surjective morphism of Banach representations induces
+/-- *The first isomorphism theorem*: a surjective morphism of Banach representations induces
 an isomorphism from the quotient by its kernel. -/
 theorem isIso_quotientDesc_ker {T : BanachRep.{w} 𝕜 G} (k : X ⟶ T)
     (hk : Function.Surjective k.hom) :
@@ -603,13 +609,13 @@ variable (X) {W W' : Submodule 𝕜 X} (hW : ∀ (g : G), ∀ x ∈ W, X.ρ g x 
   (hWc : IsClosed (W : Set X)) (hW' : ∀ (g : G), ∀ x ∈ W', X.ρ g x ∈ W')
   (hWc' : IsClosed (W' : Set X)) (h : W ≤ W')
 
-/-- **The projection between quotients** `X ⧸ W ⟶ X ⧸ W'` by closed invariant subspaces
-`W ≤ W'`: the morphism induced by `Submodule.factor`. -/
+/-- *The projection between quotients* $`X / W \longrightarrow X / W'` by closed invariant subspaces
+$`W \le W'`: the morphism induced by {name}`Submodule.factor`. -/
 noncomputable def quotientFactor : quotient X W hW hWc ⟶ quotient X W' hW' hWc' :=
   quotientDesc X W hW hWc (quotientπ X W' hW' hWc') fun x hx =>
     (quotientπ_hom_apply_eq_zero_iff X W' hW' hWc' x).mpr (h hx)
 
-/-- The projection between quotients is `Submodule.factor`. -/
+/-- The projection between quotients is {name}`Submodule.factor`. -/
 @[simp]
 theorem quotientFactor_hom_toLinearMap :
     (quotientFactor X hW hWc hW' hWc' h).hom.toLinearMap = Submodule.factor h :=
@@ -629,7 +635,8 @@ theorem quotientFactor_surjective :
     Function.Surjective (quotientFactor X hW hWc hW' hWc' h).hom :=
   Submodule.factor_surjective h
 
-/-- The kernel of the projection `X ⧸ W ⟶ X ⧸ W'` is the image of `W'` in `X ⧸ W`. -/
+/-- The kernel of the projection $`X / W \longrightarrow X / W'` is the image of {lean}`W'` in
+$`X / W`. -/
 theorem ker_quotientFactor :
     LinearMap.ker (quotientFactor X hW hWc hW' hWc' h).hom.toLinearMap = W'.map W.mkQ := by
   rw [quotientFactor_hom_toLinearMap, Submodule.ker_mapQ, Submodule.comap_id]

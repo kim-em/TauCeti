@@ -38,14 +38,16 @@ into the multi-place integral branching matrix theorem.
   columns of height $`q \le h < N`), nonvanishing complexification,
   $`\operatorname{GL}_N \times \operatorname{GL}_1`-equivariance over every commutative ring $`T`,
   complex $`U(N)`-equivariance, and Löwner Gram bound
-  `B_ℂᴴ * gramMatrix ℂ N κ₀ * B_ℂ ≤ (c : ℝ) ^ 2 • gramMatrix ℂ (N + 1) ν`.
+  $`B_{\mathbb{C}}^{H} \cdot \operatorname{gramMatrix}(\mathbb{C}, N, \kappa_0) \cdot B_{\mathbb{C}} \le (c : \mathbb{R})^2 \cdot \operatorname{gramMatrix}(\mathbb{C}, N + 1, \nu)`.
 * {forward}`TauCeti.DualWeylModule.exists_int_prodBranchingMatrix`: for a finite place family
   $`\Phi`, interlacing data $`(N \tau, \gamma \tau, \kappa \tau, \nu \tau, \kappa_0 \tau, q \tau)`,
-  and determinant exponents $`e : \Phi \to \mathbb{Z}`, there exists an integral matrix `br` whose
+  and determinant exponents $`e : \Phi \to \mathbb{Z}`, there exists an integral matrix $`br` whose
   complexification is nonzero, which is block-scalar equivariant over every commutative ring $`T`,
   has squared multi-place Gram operator norm at most $`(((L : \mathbb{R})^L)^3)^2` for
-  `L ≥ ∑ τ, #{cells of κ₀ τ in columns of height q τ ≤ h < N τ}`, and spans all
-  `∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant complex matrices.
+  $`L \ge \sum_{\tau} \#\{\text{cells of } \kappa_0 \tau \text{ in columns of height } q \tau \le h < N \tau\}`,
+  and spans all
+  $`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N \tau), \mathbb{C})`-equivariant
+  complex matrices.
 
 ## References
 
@@ -54,7 +56,7 @@ into the multi-place integral branching matrix theorem.
 
 ## Provenance
 
-Adapted from `New.exists_branching_matrix` in
+Adapted from the source's branching-matrix existence theorem in
 [grh/src/Lib/GLn/Branching/IntegralMap.lean][IntegralMap] and
 [grh/src/Lib/GLn/Branching/NormBound.lean][NormBound] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
@@ -139,12 +141,14 @@ private theorem exists_gramPoly_eq_smul_mvPolynomialMulLeft_mul_lt {N : ℕ} {γ
     ← bideterminant_ssytFilling_eq_pow_mul hκ'N hκ hκ_full le_rfl]
 
 /-- *Single-place integral branching matrix with Gram norm bound.* Given $`\nu = \gamma + \kappa`
-and `κ₀ = γ.dropRows 1 + κ` with {lean}`γ.colLen 0 ≤ N`, {lean}`κ.colLen 0 ≤ N`, and all columns of
-{lean}`κ` of height at least {lean}`q`, there exist $`0 < c \le ((L : \mathbb{Z})^L)^3` (for $`L`
-bounding the cells of {lean}`κ₀` in columns of height $`q \le h < N`) and an integral matrix $`B`
-with $`B_{\mathbb{C}} \ne 0`, `diagonal (Fin.snoc 1 s) * blockSucc g`-equivariance over every
-commutative ring $`T`, complex $`U(N)`-equivariance, and Löwner bound
-`B_ℂᴴ * gramMatrix ℂ N κ₀ * B_ℂ ≤ (c : ℝ) ^ 2 • gramMatrix ℂ (N + 1) ν`. -/
+and $`\kappa_0 = \operatorname{dropRows}(\gamma, 1) + \kappa` with {lean}`γ.colLen 0 ≤ N`,
+{lean}`κ.colLen 0 ≤ N`, and all columns of {lean}`κ` of height at least {lean}`q`, there exist
+$`0 < c \le ((L : \mathbb{Z})^L)^3` (for $`L` bounding the cells of {lean}`κ₀` in columns of height
+$`q \le h < N`) and an integral matrix $`B` with $`B_{\mathbb{C}} \ne 0`, equivariance under
+$`\operatorname{diagonal}(\operatorname{Fin.snoc}(1, s)) \cdot \operatorname{blockSucc}(g)`
+over every commutative ring $`T`, complex $`U(N)`-equivariance, and Löwner bound
+$`B_{\mathbb{C}}^{H} \cdot \operatorname{gramMatrix}(\mathbb{C}, N, \kappa_0) \cdot B_{\mathbb{C}} \le (c : \mathbb{R})^2 \cdot \operatorname{gramMatrix}(\mathbb{C}, N + 1, \nu)`.
+-/
 theorem exists_int_branchingMatrix_with_normBound.{u} {N : ℕ} {γ κ ν κ₀ : YoungDiagram}
     (hν : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i)
     (hκ₀ : ∀ i, κ₀.rowLen i = (γ.dropRows 1).rowLen i + κ.rowLen i)
@@ -257,13 +261,16 @@ private theorem schurRep_diagonal_snoc_blockSucc_equivariant {N : ℕ} {T : Type
   ring
 
 /-- *Multi-place integral branching matrix.* For a finite place family {lean}`Φ` with interlacing
-$`\nu \tau = \gamma \tau + \kappa \tau`, `κ₀ τ = (γ τ).dropRows 1 + κ τ` (`(γ τ).colLen 0 ≤ N τ`,
-`(κ τ).colLen 0 ≤ N τ`), column-height cutoffs $`q \tau`, and exponents $`e : \Phi \to \mathbb{Z}`,
-there exists an integral matrix `br` whose complexification is nonzero, which is block-scalar
-equivariant over every commutative ring $`T`, has squared multi-place Gram operator norm at most
-$`(((L : \mathbb{R})^L)^3)^2` whenever $`L` bounds the total, over all $`\tau`, of the cells of
-$`\kappa_0 \tau` in columns of height $`q \tau \le h < N \tau`, and spans all
-`∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant complex matrices. -/
+$`\nu \tau = \gamma \tau + \kappa \tau`,
+$`\kappa_0 \tau = \operatorname{dropRows}(\gamma \tau, 1) + \kappa \tau`
+({lean}`∀ τ, (γ τ).colLen 0 ≤ N τ`, {lean}`∀ τ, (κ τ).colLen 0 ≤ N τ`), column-height cutoffs
+$`q \tau`, and exponents $`e : \Phi \to \mathbb{Z}`, there exists an integral matrix $`br` whose
+complexification is nonzero, which is block-scalar equivariant over every commutative ring $`T`, has
+squared multi-place Gram operator norm at most $`(((L : \mathbb{R})^L)^3)^2` whenever $`L` bounds
+the total, over all $`\tau`, of the cells of $`\kappa_0 \tau` in columns of height
+$`q \tau \le h < N \tau`, and spans all
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N \tau), \mathbb{C})`-equivariant
+complex matrices. -/
 theorem exists_int_prodBranchingMatrix.{u} [DecidableEq Φ] {N : Φ → ℕ} {γ κ ν κ₀ : Φ → YoungDiagram}
     (e : Φ → ℤ) {q : Φ → ℕ}
     (hν : ∀ τ i, (ν τ).rowLen i = (γ τ).rowLen i + (κ τ).rowLen i)

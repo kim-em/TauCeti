@@ -16,45 +16,57 @@ import TauCeti.RepresentationTheory.Character.OfGL
 import TauCeti.RepresentationTheory.ClassicalGroups.Unitary.Trick
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Laurent
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence between the Schur-matrix model and the rational Weyl modules
 
-Over `ℂ`, the untwisted Schur representation `Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)`
-is a polynomial representation (`TauCeti.DualWeylModule.isPolynomialRep_ofGL_schurRep_zero`)
-because the entries of `schurMatrix μ g` are polynomials in the entries of `g`
-(`TauCeti.DualWeylModule.map_schurMatrix_mvPolynomialX`), and twisting by `det ^ e` preserves
-rationality (`TauCeti.DualWeylModule.isRationalRep_ofGL_schurRep`). On the diagonal torus
-`GeneralLinearGroup.diagonal t`, its character equals `(∏ i, t i) ^ e * s_μ(t)` by
-`Representation.character_ofGL_apply` and `TauCeti.DualWeylModule.trace_schurMatrix_diagonal`.
-When `μ.colLen 0 ≤ N`, this matches the character of
-`TauCeti.rationalWeylRep ℂ N ((weightOfShape N μ).shift e)`, so by
-`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq` the two representations are
-equivalent (`TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_rationalWeylRep`), and in
-particular `Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` is irreducible
-(`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep`).
+Over $`\mathbb{C}`, the untwisted Schur representation {name}`Representation.ofGL` of
+{name (full := TauCeti.DualWeylModule.schurRep)}`schurRep` $`\mu\ 0` is a polynomial representation
+({forward}`TauCeti.DualWeylModule.isPolynomialRep_ofGL_schurRep_zero`) because the entries of
+$`\operatorname{schurMatrix}(\mu, g)` are polynomials in the entries of $`g`
+({name}`TauCeti.DualWeylModule.map_schurMatrix_mvPolynomialX`), and twisting by $`\det^e` preserves
+rationality ({forward}`TauCeti.DualWeylModule.isRationalRep_ofGL_schurRep`). On the diagonal torus
+{name}`Matrix.GeneralLinearGroup.diagonal` of $`t`, its character equals
+$`\left(\prod_i t_i\right)^e \cdot s_\mu(t)` by {name}`Representation.character_ofGL_apply` and
+{name}`TauCeti.DualWeylModule.trace_schurMatrix_diagonal`. When
+{forward_lean}`(μ : YoungDiagram).colLen 0 ≤ N`, this matches the character of
+{forward_lean (ns := TauCeti.DualWeylModule)}`TauCeti.rationalWeylRep ℂ N ((weightOfShape N μ).shift e)`,
+so by {name}`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq` the two
+representations are equivalent
+({forward}`TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_rationalWeylRep`), and in particular
+{name}`Representation.ofGL` of {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`
+$`\mu\ e` is irreducible ({forward}`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep`).
 
 ## Main results
 
-* `TauCeti.DualWeylModule.isPolynomialRep_ofGL_schurRep_zero`:
-  `Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)` is a polynomial representation.
-* `TauCeti.DualWeylModule.isRationalRep_ofGL_schurRep`:
-  `Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` is a rational representation for every
-  `e : ℤ`.
-* `TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_rationalWeylRep`: equivalence of
-  `Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` with
-  `rationalWeylRep ℂ N ((weightOfShape N μ).shift e)` whenever `μ.colLen 0 ≤ N`.
-* `TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_weylRepOfShape`: equivalence of
-  `Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)` with `weylRepOfShape ℂ N μ`.
-* `TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep`:
-  `Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` is irreducible whenever `μ.colLen 0 ≤ N`.
-* `TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep_comp_toUnits`: its restriction to
-  `unitaryGroup (Fin N) ℂ` is irreducible whenever `μ.colLen 0 ≤ N`.
+* {forward}`TauCeti.DualWeylModule.isPolynomialRep_ofGL_schurRep_zero`:
+  {name}`Representation.ofGL` of {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`
+  $`\mu\ 0` is a polynomial representation.
+* {forward}`TauCeti.DualWeylModule.isRationalRep_ofGL_schurRep`:
+  {name}`Representation.ofGL` of {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`
+  $`\mu\ e` is a rational representation for every $`e : \mathbb{Z}`.
+* {forward}`TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_rationalWeylRep`: equivalence of
+  {name}`Representation.ofGL` of {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`
+  $`\mu\ e` with
+  {forward_lean (ns := TauCeti.DualWeylModule)}`rationalWeylRep ℂ N ((weightOfShape N μ).shift e)`
+  whenever {forward_lean}`(μ : YoungDiagram).colLen 0 ≤ N`.
+* {forward}`TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_weylRepOfShape`: equivalence of
+  {name}`Representation.ofGL` of {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`
+  $`\mu\ 0` with {forward_lean (ns := TauCeti.DualWeylModule)}`weylRepOfShape ℂ N μ`.
+* {forward}`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep`:
+  {name}`Representation.ofGL` of {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`
+  $`\mu\ e` is irreducible whenever {forward_lean}`(μ : YoungDiagram).colLen 0 ≤ N`.
+* {forward}`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep_comp_toUnits`: its restriction to
+  {forward_lean}`Matrix.unitaryGroup (Fin N) ℂ` is irreducible whenever
+  {forward_lean}`(μ : YoungDiagram).colLen 0 ≤ N`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants* (2009), Chapter 5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_ (2009), Chapter 5.
 -/
 
 public section
@@ -65,8 +77,8 @@ namespace TauCeti.DualWeylModule
 
 variable (N : ℕ) (μ : YoungDiagram) [DecidableEq (BoundedSSYT N μ)]
 
-/-- Over `ℂ`, the untwisted Schur representation `Representation.ofGL (schurRep μ 0)` is
-polynomial. -/
+/-- Over $`\mathbb{C}`, the untwisted Schur representation
+{lean}`Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)` is polynomial. -/
 @[simp]
 theorem isPolynomialRep_ofGL_schurRep_zero :
     IsPolynomialRep (Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)) := by
@@ -78,8 +90,9 @@ theorem isPolynomialRep_ofGL_schurRep_zero :
     (congrFun (congrFun (map_schurMatrix_mvPolynomialX μ (g : Matrix (Fin N) (Fin N) ℂ)) T)
       U).symm
 
-/-- Over `ℂ`, the determinant-twisted Schur representation `Representation.ofGL (schurRep μ e)` is
-rational for every `e : ℤ`. -/
+/-- Over $`\mathbb{C}`, the determinant-twisted Schur representation
+{lean}`Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` is rational for every
+$`e : \mathbb{Z}`. -/
 @[simp]
 theorem isRationalRep_ofGL_schurRep (e : ℤ) :
     IsRationalRep (Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)) := by
@@ -101,9 +114,10 @@ theorem isRationalRep_ofGL_schurRep (e : ℤ) :
     (TauCeti.Matrix.GeneralLinearGroup.det_zpow_mem_rationalFunctions e)
     (TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions_le_rationalFunctions (hpoly T U))
 
-/-- **Comparison with the rational Weyl module.** For any Young diagram `μ` with at most `N` rows
-and any integer `e`, `Representation.ofGL (schurRep μ e)` is equivalent as a
-`GL (Fin N) ℂ`-representation to `rationalWeylRep ℂ N ((weightOfShape N μ).shift e)`. -/
+/-- *Comparison with the rational Weyl module.* For any Young diagram {lean}`μ` with at most
+{lean}`N` rows and any integer {lean}`e`,
+{lean}`Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` is equivalent as a
+{lean}`GL (Fin N) ℂ`-representation to {lean}`rationalWeylRep ℂ N ((weightOfShape N μ).shift e)`. -/
 theorem nonempty_equiv_ofGL_schurRep_rationalWeylRep (hμ : μ.colLen 0 ≤ N) (e : ℤ) :
     Nonempty ((Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)).Equiv
       (rationalWeylRep ℂ N ((weightOfShape N μ).shift e))) := by
@@ -116,9 +130,9 @@ theorem nonempty_equiv_ofGL_schurRep_rationalWeylRep (hμ : μ.colLen 0 ≤ N) (
     char_rationalWeylRep_shift_weightOfShape_diagonal ℂ N hμ]
   simp [trace_schurMatrix_diagonal]
 
-/-- **Comparison with the polynomial Weyl module.** For any Young diagram `μ`,
-`Representation.ofGL (schurRep μ 0)` is equivalent as a `GL (Fin N) ℂ`-representation to
-`weylRepOfShape ℂ N μ`. -/
+/-- *Comparison with the polynomial Weyl module.* For any Young diagram {lean}`μ`,
+{lean}`Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)` is equivalent as a
+{lean}`GL (Fin N) ℂ`-representation to {lean}`weylRepOfShape ℂ N μ`. -/
 theorem nonempty_equiv_ofGL_schurRep_weylRepOfShape :
     Nonempty ((Representation.ofGL (schurRep (R := ℂ) (N := N) μ 0)).Equiv
       (weylRepOfShape ℂ N μ)) := by
@@ -130,15 +144,17 @@ theorem nonempty_equiv_ofGL_schurRep_weylRepOfShape :
     char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly]
   simp [trace_schurMatrix_diagonal]
 
-/-- For any Young diagram `μ` with at most `N` rows and any `e : ℤ`,
-`Representation.ofGL (schurRep μ e)` is an irreducible representation of `GL (Fin N) ℂ`. -/
+/-- For any Young diagram {lean}`μ` with at most {lean}`N` rows and any $`e : \mathbb{Z}`,
+{lean}`Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` is an irreducible representation of
+{lean}`GL (Fin N) ℂ`. -/
 theorem isIrreducible_ofGL_schurRep (hμ : μ.colLen 0 ≤ N) (e : ℤ) :
     (Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)).IsIrreducible := by
   obtain ⟨eW⟩ := nonempty_equiv_ofGL_schurRep_rationalWeylRep N μ hμ e
   exact eW.symm.isIrreducible (isIrreducible_rationalWeylRep ℂ N ((weightOfShape N μ).shift e))
 
-/-- For any Young diagram `μ` with at most `N` rows and any `e : ℤ`, the restriction of
-`Representation.ofGL (schurRep μ e)` to `unitaryGroup (Fin N) ℂ` is irreducible. -/
+/-- For any Young diagram {lean}`μ` with at most {lean}`N` rows and any $`e : \mathbb{Z}`, the
+restriction of {lean}`Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)` to
+{lean}`unitaryGroup (Fin N) ℂ` is irreducible. -/
 theorem isIrreducible_ofGL_schurRep_comp_toUnits (hμ : μ.colLen 0 ≤ N) (e : ℤ) :
     Representation.IsIrreducible
       ((Representation.ofGL (schurRep (R := ℂ) (N := N) μ e)).comp Unitary.toUnits) :=

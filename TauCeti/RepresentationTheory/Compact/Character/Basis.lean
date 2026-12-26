@@ -8,61 +8,65 @@ module
 public import TauCeti.MeasureTheory.Group.Inversion
 public import TauCeti.RepresentationTheory.Compact.ClassFunctionLp
 public import TauCeti.RepresentationTheory.Compact.PeterWeyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The irreducible characters are a Hilbert basis of the class functions
 
-Peter-Weyl (`TauCeti/RepresentationTheory/Compact/PeterWeyl.lean`) makes the normalized matrix
-coefficients of a skeleton of the unitary dual a Hilbert basis of `L²(G)`. This file cuts that
-basis down to the closed subspace `TauCeti.classFunctionLp` of class functions and finds the
-irreducible **characters** there: they are a Hilbert basis of the class functions, the
+Peter-Weyl ({module}`TauCeti.RepresentationTheory.Compact.PeterWeyl`) makes the normalized matrix
+coefficients of a skeleton of the unitary dual a Hilbert basis of $`L^2(G)`. This file cuts that
+basis down to the closed subspace {name}`TauCeti.classFunctionLp` of class functions and finds the
+irreducible *characters* there: they are a Hilbert basis of the class functions, the
 compact-group form of "the irreducible characters are a basis of the class functions".
 
 ## The argument
 
-Fix a finite-dimensional irreducible unitary continuous `π` and a class function `f`. The pairing
-`A v w = ⟪(π)_{v,w}, f⟫` is linear in `v` and conjugate linear in `w`, so it is `⟪w, T v⟫` for a
-unique endomorphism `T` of the carrier. Conjugation-invariance of `f` says exactly that `A` is
-unchanged when both vectors are moved by `π h`
-(`TauCeti.ContRepresentation.inner_matrixCoeffLp_map_map`), and that makes `T` an intertwiner.
-Schur's lemma over an algebraically closed field collapses `T` to a scalar, so
+Fix a finite-dimensional irreducible unitary continuous $`\pi` and a class function $`f`. The
+pairing $`A(v, w) = \langle (\pi)_{v,w}, f \rangle` is linear in $`v` and conjugate linear in $`w`,
+so it is $`\langle w, T(v) \rangle` for a unique endomorphism $`T` of the carrier.
+Conjugation-invariance of $`f` says exactly that $`A` is unchanged when both vectors are moved by
+$`\pi h` ({forward}`TauCeti.ContRepresentation.inner_matrixCoeffLp_map_map`), and that makes $`T` an
+intertwiner. Schur's lemma over an algebraically closed field collapses $`T` to a scalar, so
 
-`⟪(π)_{v,w}, f⟫ = c · ⟪w, v⟫`
+$`\langle (\pi)_{v,w}, f \rangle = c \cdot \langle w, v \rangle`
 
-(`TauCeti.ContRepresentation.exists_forall_inner_matrixCoeffLp_eq`): a class function sees only
-the *trace* direction of each Peter-Weyl block. Taking `v = w` over an orthonormal basis and
-summing identifies `c · dim V` with the pairing of `f` against the sum of the diagonal matrix
-coefficients, which is the **conjugate** of the character, not the character. Inversion
-`g ↦ g⁻¹` exchanges the two (`ContRepresentation.invLpₗᵢ_characterLp`), and it is an
-isometry preserving the class functions, so running the argument on the inverse-translate of `f`
+({forward}`TauCeti.ContRepresentation.exists_forall_inner_matrixCoeffLp_eq`): a class function sees
+only the _trace_ direction of each Peter-Weyl block. Taking $`v = w` over an orthonormal basis and
+summing identifies $`c \cdot \dim V` with the pairing of $`f` against the sum of the diagonal matrix
+coefficients, which is the *conjugate* of the character, not the character. Inversion
+$`g \mapsto g^{-1}` exchanges the two ({forward}`ContRepresentation.invLpₗᵢ_characterLp`), and it is
+an isometry preserving the class functions, so running the argument on the inverse-translate of $`f`
 is what turns orthogonality to every character into the vanishing of every Peter-Weyl coefficient.
 
 ## Main definitions
 
-* `TauCeti.characterFamily`: the characters of a family of models, as elements of the class
+* {forward}`TauCeti.characterFamily`: the characters of a family of models, as elements of the class
   functions.
-* `TauCeti.characterBasis`: **the Hilbert basis of `classFunctionLp` given by the irreducible
-  characters**, for a skeleton of the unitary dual.
-* `TauCeti.stdCharacterBasis`: the same on the chosen representatives of `TauCeti.IrrepClass`, so
-  that no skeleton has to be supplied.
+* {forward}`TauCeti.characterBasis`: *the Hilbert basis of {name}`TauCeti.classFunctionLp` given by
+  the irreducible characters*, for a skeleton of the unitary dual.
+* {forward}`TauCeti.stdCharacterBasis`: the same on the chosen representatives of
+  {name}`TauCeti.IrrepClass`, so that no skeleton has to be supplied.
 
 ## Main statements
 
-* `TauCeti.ContRepresentation.exists_forall_inner_matrixCoeffLp_eq`: against a class function, the
-  matrix coefficients of an irreducible pair off into a single scalar.
-* `TauCeti.eq_zero_of_forall_inner_characterLp_eq_zero`: **class-function completeness.** A class
-  function orthogonal to every irreducible character is zero.
-* `TauCeti.coe_characterBasis`, `TauCeti.coe_stdCharacterBasis`: the basis is the characters
-  themselves.
+* {forward}`TauCeti.ContRepresentation.exists_forall_inner_matrixCoeffLp_eq`: against a class
+  function, the matrix coefficients of an irreducible pair off into a single scalar.
+* {forward}`TauCeti.eq_zero_of_forall_inner_characterLp_eq_zero`: *class-function completeness.* A
+  class function orthogonal to every irreducible character is zero.
+* {forward}`TauCeti.coe_characterBasis`, {forward}`TauCeti.coe_stdCharacterBasis`: the basis is the
+  characters themselves.
 
 ## References
 
-The closed subspace of class functions and the membership of the characters in it are developed
-in `TauCeti/RepresentationTheory/Compact/ClassFunctionLp.lean`. The `[Finite G]` shadow of the
-statement is that the irreducible characters of a finite group are a basis of its class functions.
+The closed subspace of class functions and the membership of the characters in it are developed in
+{module}`TauCeti.RepresentationTheory.Compact.ClassFunctionLp`. The {forward_lean}`[Finite G]`
+shadow of the statement is that the irreducible characters of a finite group are a basis of its
+class functions.
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 2.
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC (2016), §5.2.
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 2.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC (2016), §5.2.
 -/
 
 public section
@@ -86,9 +90,10 @@ section
 
 variable {π : ContRepresentation 𝕜 G V} (hπ : Continuous π)
 
-/-- **A class function does not see a simultaneous move of the two defining vectors.**  Moving both
-vectors of a matrix coefficient by `π h` reparametrizes it by the conjugation `g ↦ h⁻¹ * g * h`,
-which fixes a class function and preserves the inner product. -/
+/-- *A class function does not see a simultaneous move of the two defining vectors.* Moving both
+vectors of a matrix coefficient by {lean}`π h` reparametrizes it by the conjugation
+$`g \mapsto h^{-1} \cdot g \cdot h`, which fixes a class function and preserves the inner product.
+-/
 theorem inner_matrixCoeffLp_map_map (hunitary : IsUnitary π) {f : Lp 𝕜 2 (haarProb G)}
     (hf : f ∈ classFunctionLp 𝕜 𝕜 2 (haarProb G)) (h : G) (v w : V) :
     ⟪matrixCoeffLp π hπ (π h v) (π h w), f⟫_𝕜 = ⟪matrixCoeffLp π hπ v w, f⟫_𝕜 := by
@@ -98,9 +103,9 @@ theorem inner_matrixCoeffLp_map_map (hunitary : IsUnitary π) {f : Lp 𝕜 2 (ha
     _ = ⟪matrixCoeffLp π hπ v w, f⟫_𝕜 :=
       (conjLpₗᵢ (E := 𝕜) (p := 2) (μ := haarProb G) 𝕜 h⁻¹).toLinearIsometry.inner_map_map _ _
 
-/-- **An endomorphism that represents the pairing against a class function is an intertwiner.**
-If `⟪w, T v⟫ = ⟪(π)_{v,w}, f⟫` for all `v, w` and `f` is a class function, then `T` intertwines `π`
-with itself. -/
+/-- *An endomorphism that represents the pairing against a class function is an intertwiner.* If
+$`\langle w, T(v) \rangle = \langle (\pi)_{v,w}, f \rangle` for all $`v, w` and {lean}`f` is a class
+function, then {lean}`T` intertwines {lean}`π` with itself. -/
 private lemma isIntertwiningMap_of_inner_matrixCoeffLp_eq (hunitary : IsUnitary π)
     {f : Lp 𝕜 2 (haarProb G)} (hf : f ∈ classFunctionLp 𝕜 𝕜 2 (haarProb G)) (T : V →ₗ[𝕜] V)
     (hT : ∀ v w : V, ⟪w, T v⟫_𝕜 = ⟪matrixCoeffLp π hπ v w, f⟫_𝕜) :
@@ -121,13 +126,13 @@ end
 
 variable [FiniteDimensional 𝕜 V] {π : ContRepresentation 𝕜 G V} (hπ : Continuous π)
 
-/-- **Against a class function, the matrix coefficients of an irreducible collapse to one scalar.**
-For `π` irreducible unitary and `f` a class function there is a `c` with
-`⟪(π)_{v,w}, f⟫ = c · ⟪w, v⟫` for all `v, w`.
+/-- *Against a class function, the matrix coefficients of an irreducible collapse to one scalar.*
+For {lean}`π` irreducible unitary and {lean}`f` a class function there is a $`c` with
+$`\langle (\pi)_{v,w}, f \rangle = c \cdot \langle w, v \rangle` for all $`v, w`.
 
-The pairing is `⟪w, T v⟫` for an endomorphism `T` of the carrier, and
-`TauCeti.ContRepresentation.inner_matrixCoeffLp_map_map` makes `T` an intertwiner; Schur's lemma
-over an algebraically closed field turns it into a scalar. -/
+The pairing is $`\langle w, T(v) \rangle` for an endomorphism $`T` of the carrier, and
+{name}`TauCeti.ContRepresentation.inner_matrixCoeffLp_map_map` makes $`T` an intertwiner; Schur's
+lemma over an algebraically closed field turns it into a scalar. -/
 theorem exists_forall_inner_matrixCoeffLp_eq [IsAlgClosed 𝕜] (hunitary : IsUnitary π)
     (hirr : Representation.IsIrreducible π.toRepresentation) {f : Lp 𝕜 2 (haarProb G)}
     (hf : f ∈ classFunctionLp 𝕜 𝕜 2 (haarProb G)) :
@@ -181,12 +186,12 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopo
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **Inverting the argument turns the character into the sum of the diagonal matrix
-coefficients.**  The character of a unitary representation satisfies `χ g⁻¹ = conj (χ g)`, and the
-conjugate of a character is the sum of its diagonal matrix coefficients
-(`ContRepresentation.star_character`). This is the identity that lets a statement about
-the characters be read off the Peter-Weyl basis, whose blocks are spanned by the matrix
-coefficients themselves. -/
+/-- *Inverting the argument turns the character into the sum of the diagonal matrix coefficients.*
+The character of a unitary representation satisfies $`\chi(g^{-1}) = \operatorname{conj}(\chi(g))`,
+and the conjugate of a character is the sum of its diagonal matrix coefficients
+({name}`ContRepresentation.star_character`). This is the identity that lets a statement about the
+characters be read off the Peter-Weyl basis, whose blocks are spanned by the matrix coefficients
+themselves. -/
 theorem _root_.ContRepresentation.invLpₗᵢ_characterLp (π : ContRepresentation 𝕜 G V)
     (hπ : Continuous π)
     (hunitary : IsUnitary π) {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι 𝕜 V) :
@@ -203,7 +208,7 @@ section Model
 variable {𝕜 G : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 
-/-- **Vanishing against a character kills every matrix coefficient in its irreducible block.**
+/-- *Vanishing against a character kills every matrix coefficient in its irreducible block.*
 For an irreducible model, a class function pairs with all matrix coefficients of its inverse-
 translate through one scalar. The sum of the diagonal pairings is its pairing with the character,
 so that scalar vanishes when the character pairing does. -/
@@ -246,14 +251,15 @@ variable {𝕜 G ι : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTop
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
   {models : ι → IrrepModel 𝕜 G}
 
-/-- **Class-function completeness.**  A class function in `L²(G)` orthogonal to the character of
+/-- *Class-function completeness.*  A class function in $`L^2(G)` orthogonal to the character of
 every model in a skeleton of the unitary dual is zero.
 
-The argument runs on the inverse-translate `f(·⁻¹)`, which is again a class function: inversion
-turns the pairing against a character into the pairing against the sum of the diagonal matrix
-coefficients, which by `TauCeti.ContRepresentation.exists_forall_inner_matrixCoeffLp_eq` is
-`dim V_i` times the single scalar that the whole block contributes to. That scalar therefore
-vanishes, so the inverse-translate is orthogonal to the whole Peter-Weyl basis. -/
+The argument runs on the inverse-translate $`f(\cdot^{-1})`, which is again a class function:
+inversion turns the pairing against a character into the pairing against the sum of the diagonal
+matrix coefficients, which by
+{name}`TauCeti.ContRepresentation.exists_forall_inner_matrixCoeffLp_eq` is $`\dim V_i` times the
+single scalar that the whole block contributes to. That scalar therefore vanishes, so the
+inverse-translate is orthogonal to the whole Peter-Weyl basis. -/
 theorem eq_zero_of_forall_inner_characterLp_eq_zero [IsAlgClosed 𝕜] (h : IsIrrepSkeleton models)
     {f : Lp 𝕜 2 (haarProb G)} (hf : f ∈ classFunctionLp 𝕜 𝕜 2 (haarProb G))
     (horth : ∀ i, ⟪ContRepresentation.characterLp (models i).rep (models i).continuous_rep,
@@ -293,10 +299,10 @@ section Family
 variable {𝕜 G ι : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 
-/-- **The characters of a family of models, inside the class functions.**  A character is a class
-function (`ContRepresentation.characterLp_mem_classFunctionLp`), so it is an element of
-`classFunctionLp` and not merely of `L²(G)`; the class-function completeness below is a statement
-about this family. -/
+/-- *The characters of a family of models, inside the class functions.* A character is a class
+function ({name}`ContRepresentation.characterLp_mem_classFunctionLp`), so it is an element of
+{name}`classFunctionLp` and not merely of $`L^2(G)`; the class-function completeness below is a
+statement about this family. -/
 noncomputable def characterFamily (models : ι → IrrepModel 𝕜 G) (i : ι) :
     classFunctionLp 𝕜 𝕜 2 (haarProb G) :=
   ⟨ContRepresentation.characterLp (models i).rep (models i).continuous_rep,
@@ -316,9 +322,9 @@ variable {𝕜 G ι : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G] [Topolog
   [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
   {models : ι → IrrepModel 𝕜 G}
 
-/-- **The characters of a pairwise inequivalent family are orthonormal in the class functions.**
-This is the character orthogonality of `ContRepresentation.orthonormal_characterLp`, read
-inside the subspace, where the inner product is the restriction of the one on `L²(G)`.  Only
+/-- *The characters of a pairwise inequivalent family are orthonormal in the class functions.*
+This is the character orthogonality of {name}`ContRepresentation.orthonormal_characterLp`, read
+inside the subspace, where the inner product is the restriction of the one on $`L^2(G)`.  Only
 inequivalence is used; exhaustivity of a skeleton is what the completeness below needs. -/
 theorem orthonormal_characterFamily
     (hne : Pairwise fun i j ↦
@@ -329,9 +335,9 @@ theorem orthonormal_characterFamily
     (fun i ↦ (models i).isIrreducible) hne
   exact hL2.codRestrict _ fun i ↦ ContRepresentation.characterLp_mem_classFunctionLp _ _
 
-/-- **The characters of a skeleton are complete in the class functions.**  Their span is dense:
-its orthogonal complement inside `classFunctionLp` vanishes, which is
-`TauCeti.eq_zero_of_forall_inner_characterLp_eq_zero`. -/
+/-- *The characters of a skeleton are complete in the class functions.*  Their span is dense:
+its orthogonal complement inside {name}`classFunctionLp` vanishes, which is
+{name}`TauCeti.eq_zero_of_forall_inner_characterLp_eq_zero`. -/
 theorem orthogonal_span_characterFamily_eq_bot (h : IsIrrepSkeleton models) :
     (Submodule.span 𝕜 (Set.range (characterFamily models)))ᗮ = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun f hf ↦ ?_
@@ -343,9 +349,9 @@ theorem orthogonal_span_characterFamily_eq_bot (h : IsIrrepSkeleton models) :
     rwa [Submodule.coe_inner, coe_characterFamily] at this
   exact Subtype.ext (eq_zero_of_forall_inner_characterLp_eq_zero h f.property horth)
 
-/-- **The irreducible characters are a Hilbert basis of the class functions.**  For a skeleton of
+/-- *The irreducible characters are a Hilbert basis of the class functions.*  For a skeleton of
 the unitary dual of a compact group, the characters of the models are an orthonormal
-basis of the closed subspace `classFunctionLp` of `L²(G)`.
+basis of the closed subspace {name}`classFunctionLp` of $`L^2(G)`.
 
 This is the central restriction of Peter-Weyl: a class function sees only the trace direction of
 each block of the Peter-Weyl basis, and that direction is spanned by the character. For a finite
@@ -355,7 +361,7 @@ noncomputable def characterBasis (h : IsIrrepSkeleton models) :
   HilbertBasis.mkOfOrthogonalEqBot (orthonormal_characterFamily h.pairwise_isEmpty_equiv)
     (orthogonal_span_characterFamily_eq_bot h)
 
-/-- **The class-function basis is the characters.**  As for `TauCeti.coe_peterWeylBasis`, the
+/-- *The class-function basis is the characters.*  As for {name}`TauCeti.coe_peterWeylBasis`, the
 elements are on the nose the characters of the models, not merely some orthonormal basis whose
 existence is asserted. -/
 @[simp]
@@ -365,9 +371,9 @@ theorem coe_characterBasis (h : IsIrrepSkeleton models) :
 
 variable (𝕜 G)
 
-/-- **The class-function basis, unconditionally.**  The characters of the models chosen in the
-unitary equivalence classes are a Hilbert basis of `classFunctionLp`; no skeleton is assumed,
-`TauCeti.isIrrepSkeleton_model` supplies one. -/
+/-- *The class-function basis, unconditionally.*  The characters of the models chosen in the
+unitary equivalence classes are a Hilbert basis of {name}`classFunctionLp`; no skeleton is assumed,
+{name}`TauCeti.isIrrepSkeleton_model` supplies one. -/
 noncomputable def stdCharacterBasis :
     HilbertBasis (IrrepClass 𝕜 G) 𝕜 (classFunctionLp 𝕜 𝕜 2 (haarProb G)) :=
   characterBasis (isIrrepSkeleton_model 𝕜 G)

@@ -11,6 +11,8 @@ public import TauCeti.RepresentationTheory.Coinduced.Level
 public import TauCeti.RepresentationTheory.InvariantForm.Hermitian
 import TauCeti.RepresentationTheory.Coinduced.Pairing
 
+set_option doc.verso true
+
 /-!
 # The class-sum inner product on coinduced character levels
 
@@ -21,11 +23,13 @@ For unitary actions, any class representatives may be used. At a free level the 
 are all one, giving the class-coordinate pairing used for Gram determinants of algebraic
 modular forms.
 
-The mass normalization is that of Gross, *Algebraic modular forms*, §4, and
-`New.LevelPlaces.LevelForm.inner_eq_stdClassSum` in `Lib/Adelic/AutomorphicForms/PAdicGauge.lean`
-of [lsernau/grh-lean][short-proof].
+The mass normalization is that of Gross, _Algebraic modular forms_, §4, and
+the source's lemma on the inner product as a standard class sum in
+[Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
 -/
 
 public section
@@ -47,7 +51,7 @@ section Finite
 variable [Finite (DoubleCoset.Quotient (φ.range : Set G) K)]
 
 /-- The mass-weighted inner product on a coinduced character level, in the chosen double
-coset representatives. Use `InnerProductSpace.ofCore` to install this inner product locally,
+coset representatives. Use {name}`InnerProductSpace.ofCore` to install this inner product locally,
 without specifying a global norm on the underlying space of functions. -/
 @[instance_reducible]
 noncomputable def weightSpaceCoindClassSumInnerCore

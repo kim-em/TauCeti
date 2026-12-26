@@ -9,20 +9,23 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
 public import TauCeti.RepresentationTheory.Irreducible.Absolute
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility of continuous representations
 
-`ContinuousRep.IsAbsolutelyIrreducible` uses the span of the action operators
-on a nonzero carrier. The one-dimensional case follows from
-`Representation.span_range_eq_top_of_finrank_eq_one` for the underlying representation. On a
+{forward (full := TauCeti.ContinuousRep.IsAbsolutelyIrreducible)}`ContinuousRep.IsAbsolutelyIrreducible`
+uses the span of the action operators on a nonzero carrier. The one-dimensional case follows from
+{name}`Representation.span_range_eq_top_of_finrank_eq_one` for the underlying representation. On a
 finite-dimensional carrier it is absolute irreducibility of the underlying representation
-(`ContinuousRep.isAbsolutelyIrreducible_toRepresentation_iff`), so the criteria proved for
-`Representation.IsAbsolutelyIrreducible` apply.
+({forward (full := TauCeti.ContinuousRep.isAbsolutelyIrreducible_toRepresentation_iff)}`ContinuousRep.isAbsolutelyIrreducible_toRepresentation_iff`),
+so the criteria proved for {name}`Representation.IsAbsolutelyIrreducible` apply.
 
 ## References
 
-* J.-P. Serre, *Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)*,
+* J.-P. Serre, _Sur les représentations modulaires de degré 2 de Gal(ℚ-bar/ℚ)_,
   Duke Math. J. 54 (1987), 179–230, §1.1.
 -/
 
@@ -33,8 +36,8 @@ namespace TauCeti.ContinuousRep
 variable {Γ k V : Type*} [Monoid Γ] [TopologicalSpace Γ] [Field k]
   [AddCommMonoid V] [Module k V] [TopologicalSpace V]
 
-/-- The span formulation of absolute irreducibility: the carrier of `ρ` is nonzero and
-the operators `ρ g` span `Module.End k V`. In finite dimension, Burnside’s theorem
+/-- The span formulation of absolute irreducibility: the carrier of {lean}`ρ` is nonzero and
+the operators $`\rho g` span {lean}`Module.End k V`. In finite dimension, Burnside’s theorem
 identifies this condition with irreducibility after extending scalars to an algebraic closure. -/
 @[mk_iff isAbsolutelyIrreducible_iff]
 structure IsAbsolutelyIrreducible (ρ : ContinuousRep Γ k V) : Prop where

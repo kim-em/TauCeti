@@ -9,60 +9,67 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
 public import TauCeti.RepresentationTheory.Continuous.InvariantComplement
 public import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and cokernel representations of intertwining maps
 
-Let a group `G` act on Hilbert spaces `E` and `F` by unitary representations `π` and `ρ` that are
-only *strongly* continuous, as the translation actions on spaces of `L²` sections are, and let
-`T : E → F` be a bounded operator intertwining them. The kernel of `T` is `π`-invariant and its
-range is `ρ`-invariant, so `G` acts on the kernel and on the cokernel `F ⧸ range T`. This file shows
-that when `T` is Fredholm these actions are *genuine* continuous finite-dimensional
-representations, continuous for the operator norm and not only strongly continuous. These are the
-two representations whose difference `[ker T] - [coker T]` is the equivariant index of `T`.
+Let a group $`G` act on Hilbert spaces $`E` and $`F` by unitary representations $`\pi` and $`\rho`
+that are only _strongly_ continuous, as the translation actions on spaces of $`L^2` sections are,
+and let $`T : E \to F` be a bounded operator intertwining them. The kernel of $`T` is
+$`\pi`-invariant and its range is $`\rho`-invariant, so $`G` acts on the kernel and on the cokernel
+$`F / \operatorname{range}(T)`. This file shows that when $`T` is Fredholm these actions are
+_genuine_ continuous finite-dimensional representations, continuous for the operator norm and not
+only strongly continuous. These are the two representations whose difference
+$`[\ker T] - [\operatorname{coker}(T)]` is the equivariant index of $`T`.
 
 The continuity is the finite-dimensional upgrade of strong continuity, Mathlib's
-`continuous_clm_apply`, applied to the kernel and to the quotient by
-the closed range. It needs neither unitarity nor an inner product. When `ρ` is unitary the cokernel
-is moreover identified, equivariantly and isometrically, with the orthogonal complement of the
-closed range, a subrepresentation of `ρ` which is invariant because `ρ` is unitary. That complement
-is the kernel of the adjoint, which intertwines `ρ` with `π`, so the cokernel representation is also
+{name}`continuous_clm_apply`, applied to the kernel and to the quotient by the closed range. It
+needs neither unitarity nor an inner product. When $`\rho` is unitary the cokernel is moreover
+identified, equivariantly and isometrically, with the orthogonal complement of the closed range, a
+subrepresentation of $`\rho` which is invariant because $`\rho` is unitary. That complement is the
+kernel of the adjoint, which intertwines $`\rho` with $`\pi`, so the cokernel representation is also
 the kernel representation of the adjoint.
 
-The kernel and cokernel actions are `ContIntertwiningMap.kerRepresentation` and
-`ContIntertwiningMap.cokerRepresentation`, the representations underlying the objects `TopRep.ker`
-and `TopRep.coker` of the category `TopRep`. Here they are studied as `ContRepresentation`s, the
-carrier on which continuity for the operator norm and the comparison with the orthogonal complement
-are stated.
+The kernel and cokernel actions are {name}`ContIntertwiningMap.kerRepresentation` and
+{name}`ContIntertwiningMap.cokerRepresentation`, the representations underlying the objects
+{name (scope := "TauCeti.RepresentationTheory.Continuous.TopRep.KernelCokernel")}`TopRep.ker` and
+{name (scope := "TauCeti.RepresentationTheory.Continuous.TopRep.KernelCokernel")}`TopRep.coker` of
+the category
+{name (scope := "TauCeti.RepresentationTheory.Continuous.TopRep.KernelCokernel")}`TopRep`. Here they
+are studied as {name}`ContRepresentation`s, the carrier on which continuity for the operator norm
+and the comparison with the orthogonal complement are stated.
 
 ## Main definitions
 
-* `ContIntertwiningMap.orthogonalRangeRepresentation`: for a unitary target, the action on the
-  orthogonal complement of the range.
-* `ContIntertwiningMap.cokerEquivOrthogonalRange`: the equivalence of representations between the
-  cokernel and the orthogonal complement of the range, when the range admits an orthogonal
-  projection (for instance, when it is closed in a Hilbert space).
-* `ContIntertwiningMap.cokerEquivKerAdjoint`: the equivalence of representations between the
-  cokernel and the kernel of the adjoint, for unitary representations on Hilbert spaces.
+* {forward}`ContIntertwiningMap.orthogonalRangeRepresentation`: for a unitary target, the action on
+  the orthogonal complement of the range.
+* {forward}`ContIntertwiningMap.cokerEquivOrthogonalRange`: the equivalence of representations
+  between the cokernel and the orthogonal complement of the range, when the range admits an
+  orthogonal projection (for instance, when it is closed in a Hilbert space).
+* {forward}`ContIntertwiningMap.cokerEquivKerAdjoint`: the equivalence of representations between
+  the cokernel and the kernel of the adjoint, for unitary representations on Hilbert spaces.
 
 ## Main statements
 
-* `ContIntertwiningMap.continuous_kerRepresentation`: a finite-dimensional kernel of an
+* {forward}`ContIntertwiningMap.continuous_kerRepresentation`: a finite-dimensional kernel of an
   intertwining map out of a strongly continuous representation carries a continuous representation.
-* `ContIntertwiningMap.continuous_cokerRepresentation`: likewise for a finite-dimensional cokernel
-  of an intertwining map with closed range into a strongly continuous representation.
-* `ContIntertwiningMap.continuous_kerRepresentation_of_isFredholm` and
-  `ContIntertwiningMap.continuous_cokerRepresentation_of_isFredholm`: both apply to equivariant
-  Fredholm operators between normed spaces.
-* `ContIntertwiningMap.isometry_cokerEquivOrthogonalRange` and
-  `ContIntertwiningMap.isometry_cokerEquivKerAdjoint`: the identifications of the cokernel preserve
-  norms.
+* {forward}`ContIntertwiningMap.continuous_cokerRepresentation`: likewise for a finite-dimensional
+  cokernel of an intertwining map with closed range into a strongly continuous representation.
+* {forward}`ContIntertwiningMap.continuous_kerRepresentation_of_isFredholm` and
+  {forward}`ContIntertwiningMap.continuous_cokerRepresentation_of_isFredholm`: both apply to
+  equivariant Fredholm operators between normed spaces.
+* {forward}`ContIntertwiningMap.isometry_cokerEquivOrthogonalRange` and
+  {forward}`ContIntertwiningMap.isometry_cokerEquivKerAdjoint`: the identifications of the cokernel
+  preserve norms.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, for the equivariant index `[ker T] - [coker T]` of an operator commuting with a compact
-  group action, as a virtual representation.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, for the equivariant index $`[\ker T] - [\operatorname{coker}(T)]` of an operator
+  commuting with a compact group action, as a virtual representation.
 -/
 
 public section
@@ -102,14 +109,14 @@ variable {𝕜 G E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [TopologicalSpace G] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] {π : ContRepresentation 𝕜 G E} {ρ : ContRepresentation 𝕜 G F} (T : π →ⁱL ρ)
 
-/-- **The kernel carries a continuous representation.** If an intertwining map out of a strongly
+/-- *The kernel carries a continuous representation.* If an intertwining map out of a strongly
 continuous representation has finite-dimensional kernel, then the kernel representation is
 continuous for the operator norm. -/
 theorem continuous_kerRepresentation (hπ : ∀ v, Continuous fun g ↦ π g v)
     [FiniteDimensional 𝕜 T.toContinuousLinearMap.ker] : Continuous T.kerRepresentation :=
   continuous_clm_apply.mpr (T.continuous_kerRepresentation_apply hπ)
 
-/-- **The kernel of an equivariant Fredholm operator is a continuous representation.** For a
+/-- *The kernel of an equivariant Fredholm operator is a continuous representation.* For a
 Fredholm operator intertwining strongly continuous representations, the action on its
 finite-dimensional kernel is continuous for the operator norm. -/
 theorem continuous_kerRepresentation_of_isFredholm (hT : T.toContinuousLinearMap.IsFredholm)
@@ -117,7 +124,7 @@ theorem continuous_kerRepresentation_of_isFredholm (hT : T.toContinuousLinearMap
   have := hT.finite_ker
   T.continuous_kerRepresentation hπ
 
-/-- **The cokernel carries a continuous representation.** If an intertwining map into a strongly
+/-- *The cokernel carries a continuous representation.* If an intertwining map into a strongly
 continuous representation has closed range and finite-dimensional cokernel, then the cokernel
 representation is continuous for the operator norm. -/
 theorem continuous_cokerRepresentation (hρ : ∀ w, Continuous fun g ↦ ρ g w)
@@ -126,7 +133,7 @@ theorem continuous_cokerRepresentation (hρ : ∀ w, Continuous fun g ↦ ρ g w
     Continuous T.cokerRepresentation :=
   continuous_clm_apply.mpr (T.continuous_cokerRepresentation_apply hρ)
 
-/-- **The cokernel of an equivariant Fredholm operator is a continuous representation.** For a
+/-- *The cokernel of an equivariant Fredholm operator is a continuous representation.* For a
 Fredholm operator intertwining strongly continuous representations, the action on its
 finite-dimensional cokernel is continuous for the operator norm. -/
 theorem continuous_cokerRepresentation_of_isFredholm (hT : T.toContinuousLinearMap.IsFredholm)
@@ -158,14 +165,15 @@ variable {𝕜 G E F : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup E] [No
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {π : ContRepresentation 𝕜 G E} {ρ : ContRepresentation 𝕜 G F} (T : π →ⁱL ρ)
 
-/-- For a unitary target representation `ρ`, the action of `G` on the orthogonal complement of the
-range of an intertwining map `T : π →ⁱL ρ`, which is invariant because the range is. -/
+/-- For a unitary target representation {lean}`ρ`, the action of {lean}`G` on the orthogonal
+complement of the range of an intertwining map {lean}`T : π →ⁱL ρ`, which is invariant because the
+range is. -/
 def orthogonalRangeRepresentation (hρ : ρ.IsUnitary) :
     ContRepresentation 𝕜 G T.toContinuousLinearMap.rangeᗮ :=
   ρ.subrepresentation _ fun g _ hv ↦
     hρ.apply_mem_orthogonal (fun g _ hw ↦ T.toIntertwiningMap.range.apply_mem_toSubmodule g hw) g hv
 
-/-- The representation on the orthogonal complement of the range acts as `ρ` on the underlying
+/-- The representation on the orthogonal complement of the range acts as {lean}`ρ` on the underlying
 vectors. -/
 @[simp]
 theorem coe_orthogonalRangeRepresentation_apply (hρ : ρ.IsUnitary) (g : G)
@@ -190,11 +198,13 @@ section OrthogonalProjection
 
 variable [T.toContinuousLinearMap.range.HasOrthogonalProjection]
 
-/-- **The cokernel is the orthogonal complement of the range, equivariantly.** For a unitary target
+/-- *The cokernel is the orthogonal complement of the range, equivariantly.* For a unitary target
 representation and a range admitting an orthogonal projection, Mathlib's isometric identification
-`Submodule.quotientEquivOrthogonal` of `F ⧸ range T` with `(range T)ᗮ` intertwines the cokernel
-representation with the representation on the orthogonal complement. Its inverse sends a vector of
-the orthogonal complement to its class (`cokerEquivOrthogonalRange_symm_apply`). -/
+{name}`Submodule.quotientEquivOrthogonal` of $`F / \operatorname{range}(T)` with
+$`(\operatorname{range}(T))^\perp` intertwines the cokernel representation with the representation
+on the orthogonal complement. Its inverse sends a vector of the orthogonal complement to its class
+({forward}`cokerEquivOrthogonalRange_symm_apply`).
+-/
 noncomputable def cokerEquivOrthogonalRange (hρ : ρ.IsUnitary) :
     T.cokerRepresentation.Equiv (T.orthogonalRangeRepresentation hρ) :=
   (ContRepresentation.Equiv.mk
@@ -212,7 +222,7 @@ theorem cokerEquivOrthogonalRange_symm_apply (hρ : ρ.IsUnitary)
   simp [cokerEquivOrthogonalRange]
 
 /-- The identification of the cokernel with the orthogonal complement of the range sends the class
-of `w` to the orthogonal projection of `w` onto that complement. -/
+of {lean}`w` to the orthogonal projection of {lean}`w` onto that complement. -/
 @[simp]
 theorem cokerEquivOrthogonalRange_apply_mk (hρ : ρ.IsUnitary) (w : F) :
     T.cokerEquivOrthogonalRange hρ (Submodule.Quotient.mk w) =
@@ -220,7 +230,7 @@ theorem cokerEquivOrthogonalRange_apply_mk (hρ : ρ.IsUnitary) (w : F) :
   simp [cokerEquivOrthogonalRange, Submodule.orthogonalProjectionOnto_apply_eq_projectionOnto]
 
 /-- The identification of the cokernel with the orthogonal complement of the range preserves
-norms, since it is Mathlib's isometry `Submodule.quotientEquivOrthogonal`. -/
+norms, since it is Mathlib's isometry {name}`Submodule.quotientEquivOrthogonal`. -/
 @[simp]
 theorem norm_cokerEquivOrthogonalRange_apply (hρ : ρ.IsUnitary)
     (x : F ⧸ T.toContinuousLinearMap.range) :
@@ -247,12 +257,13 @@ variable {𝕜 G E F : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup E] [In
 
 variable [T.toContinuousLinearMap.range.HasOrthogonalProjection]
 
-/-- **The cokernel is the kernel of the adjoint, equivariantly.** For unitary representations on
-Hilbert spaces and a range admitting an orthogonal projection, the cokernel representation of `T`
-is equivalent to the kernel representation of the adjoint intertwining map
-`ContIntertwiningMap.adjoint`, through the orthogonal complement of the range, which is the kernel
-of the adjoint (`ContinuousLinearMap.orthogonal_range`). This is the equivariant form of
-`ContinuousLinearMap.cokerEquivKerAdjoint`. -/
+/-- *The cokernel is the kernel of the adjoint, equivariantly.* For unitary representations on
+Hilbert spaces and a range admitting an orthogonal projection, the cokernel representation of
+{lean}`T` is equivalent to the kernel representation of the adjoint intertwining map
+{name}`ContIntertwiningMap.adjoint`, through the orthogonal complement of the range, which is the
+kernel of the adjoint ({name}`ContinuousLinearMap.orthogonal_range`). This is the equivariant form
+of {name (scope := "TauCeti.Analysis.Fredholm.Adjoint")}`ContinuousLinearMap.cokerEquivKerAdjoint`.
+-/
 noncomputable def cokerEquivKerAdjoint (hπ : π.IsUnitary) (hρ : ρ.IsUnitary) :
     T.cokerRepresentation.Equiv (T.adjoint hπ hρ).kerRepresentation :=
   (T.cokerEquivOrthogonalRange hρ).trans <| ContRepresentation.Equiv.mk
@@ -263,8 +274,8 @@ noncomputable def cokerEquivKerAdjoint (hπ : π.IsUnitary) (hρ : ρ.IsUnitary)
       ext v
       simp
 
-/-- The equivariant identification of the cokernel with the kernel of the adjoint sends the class
-of `w` to the orthogonal projection of `w` onto the orthogonal complement of the range. -/
+/-- The equivariant identification of the cokernel with the kernel of the adjoint sends the class of
+{lean}`w` to the orthogonal projection of {lean}`w` onto the orthogonal complement of the range. -/
 @[simp]
 theorem coe_cokerEquivKerAdjoint_apply_mk (hπ : π.IsUnitary) (hρ : ρ.IsUnitary) (w : F) :
     (T.cokerEquivKerAdjoint hπ hρ (Submodule.Quotient.mk w) : F) =

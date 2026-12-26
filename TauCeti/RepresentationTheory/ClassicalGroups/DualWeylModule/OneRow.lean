@@ -7,33 +7,41 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurMatrix
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur matrices for one-row diagrams and symmetric powers
 
-For any Young diagram `μ` with at most one row (`hμ : μ.colLen 0 ≤ 1`), the bounded semistandard
-tableaux of shape `μ` in `N` letters are uniquely determined by their weight `T.weight : Fin N →₀ ℕ`
-(via `TauCeti.BoundedSSYT.rowMultisetEquiv` and `TauCeti.BoundedSSYT.weight_eq_toFinsupp`). This
-file identifies the standard bideterminants and Schur matrices of one-row diagrams with monomials
-and symmetric powers over every commutative ring and for arbitrary rectangular matrices.
+For any Young diagram $`\mu` with at most one row ($`h_\mu : \operatorname{colLen}(\mu, 0) \le 1`),
+the bounded semistandard tableaux of shape $`\mu` in $`N` letters are uniquely determined by their
+weight $`\operatorname{weight}(T)`, a finitely supported function from $`\operatorname{Fin}(N)` to
+$`\mathbb{N}` (via {name}`TauCeti.BoundedSSYT.rowMultisetEquiv` and
+{name}`TauCeti.BoundedSSYT.weight_eq_toFinsupp`). This file identifies the standard bideterminants
+and Schur matrices of one-row diagrams with monomials and symmetric powers over every commutative
+ring and for arbitrary rectangular matrices.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.bideterminant_of_colLen_le_one`: for `μ.colLen 0 ≤ 1`, the standard
-  bideterminant of `T` is the monomial `∏ s, X (s, 0) ^ T.weight s` in the first-column variables.
-* `TauCeti.DualWeylModule.schurMatrix_of_colLen_le_one`: for every commutative ring `R`,
-  rectangular matrix `z : Matrix (Fin N') (Fin N) R`, and one-row tableaux `T, U` of shape `μ`,
-  `schurMatrix μ z T U` is the coefficient of `U.weight` in
-  `∏ s, (∑ t, C (z s t) * X t) ^ T.weight s`.
+* {forward}`TauCeti.DualWeylModule.bideterminant_of_colLen_le_one`: for
+  $`\operatorname{colLen}(\mu, 0) \le 1`, the standard bideterminant of $`T` is the monomial
+  $`\prod_s X(s, 0)^{\operatorname{weight}(T)(s)}` in the first-column variables.
+* {forward}`TauCeti.DualWeylModule.schurMatrix_of_colLen_le_one`: for every commutative ring $`R`,
+  rectangular matrix $`z : \operatorname{Matrix}(\operatorname{Fin}(N'), \operatorname{Fin}(N), R)`,
+  and one-row tableaux $`T, U` of shape $`\mu`, $`\operatorname{schurMatrix}(\mu, z, T, U)` is the
+  coefficient of $`\operatorname{weight}(U)` in
+  $`\prod_s \left(\sum_t C(z(s, t)) \cdot X(t)\right)^{\operatorname{weight}(T)(s)}`.
 
 ## Provenance
 
-Adapted and generalized from `New.exists_equiv_schur_one_row_eq_symPowMatrix` in
-`src/Lib/GLn/SchurModule/SchurMatrix.lean` of `grh-lean`
+Adapted and generalized from the source's lemma identifying the one-row Schur matrix with the
+symmetric power matrix in the file src/Lib/GLn/SchurModule/SchurMatrix.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where the
-statement was proved for square matrices over `ℂ` with `N > 1`; here it holds over any
-commutative ring `R`, for any rectangular matrix `z : Matrix (Fin N') (Fin N) R`, and for any
-Young diagram `μ` with `μ.colLen 0 ≤ 1`.
+statement was proved for square matrices over $`\mathbb{C}` with $`N > 1`; here it holds over any
+commutative ring $`R`, for any rectangular matrix
+$`z : \operatorname{Matrix}(\operatorname{Fin}(N'), \operatorname{Fin}(N), R)`, and for any Young
+diagram $`\mu` with $`\operatorname{colLen}(\mu, 0) \le 1`.
 -/
 
 public section
@@ -46,8 +54,9 @@ namespace DualWeylModule
 
 variable {R : Type*} [CommRing R]
 
-/-- For a one-row Young diagram (`hμ : μ.colLen 0 ≤ 1`), the standard bideterminant of `T` is the
-monomial `∏ s, X (s, 0) ^ T.weight s` in the first-column variables. -/
+/-- For a one-row Young diagram ({lean}`hμ : μ.colLen 0 ≤ 1`), the standard bideterminant of
+{lean}`T` is the monomial $`\prod_s X(s, 0)^{\operatorname{weight}(T)(s)}` in the first-column
+variables. -/
 theorem bideterminant_of_colLen_le_one {N : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ 1)
     (T : BoundedSSYT N μ) :
     bideterminant R μ hμ (ssytFilling T) =
@@ -75,10 +84,11 @@ theorem bideterminant_of_colLen_le_one {N : ℕ} {μ : YoungDiagram} (hμ : μ.c
     BoundedSSYT.weight_apply_eq_count hμ T s, BoundedSSYT.rowMultiset_def, Multiset.count_map]
   simp [Finset.card, Finset.filter_val, eq_comm]
 
-/-- **One-row Schur matrix as a symmetric power.** Over every commutative ring `R`, for any
-Young diagram `μ` with `μ.colLen 0 ≤ 1`, any rectangular matrix `z : Matrix (Fin N') (Fin N) R`,
-and tableaux `T : BoundedSSYT N' μ`, `U : BoundedSSYT N μ`, `schurMatrix μ z T U` is the
-coefficient of `U.weight` in `∏ s, (∑ t, C (z s t) * X t) ^ T.weight s`. -/
+/-- *One-row Schur matrix as a symmetric power.* Over every commutative ring {lean}`R`, for any
+Young diagram {lean}`μ` with {lean}`μ.colLen 0 ≤ 1`, any rectangular matrix
+{lean}`z : Matrix (Fin N') (Fin N) R`, and tableaux {lean}`T : BoundedSSYT N' μ`,
+{lean}`U : BoundedSSYT N μ`, {lean}`schurMatrix μ z T U` is the coefficient of {lean}`U.weight` in
+{lean}`∏ s, (∑ t, C (z s t) * X t) ^ T.weight s`. -/
 theorem schurMatrix_of_colLen_le_one {N' N : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ 1)
     (z : Matrix (Fin N') (Fin N) R) (T : BoundedSSYT N' μ) (U : BoundedSSYT N μ) :
     schurMatrix μ z T U =

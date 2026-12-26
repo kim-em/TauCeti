@@ -10,55 +10,61 @@ public import Mathlib.Topology.Algebra.UniformFilterBasis
 public import Mathlib.Topology.Metrizable.Uniformity
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Seminorm
 import TauCeti.Analysis.LocallyConvex.WithSeminorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the word seminorms on smooth vectors
 
-Let `π` be a continuous representation of a real Lie group `G` on a normed space `V` over a
-normed field `𝕜`, and fix a finite family `X : ι → LeftInvariantDerivation I G`, for
-instance a basis of the Lie algebra. The smooth vectors `lieSmoothVectors I π` carry the countable
-family of word seminorms `P_k = ContRepresentation.wordSeminorm I π X k`, `k : ℕ`. This file puts
-the topology of this family on `ContRepresentation.LieSmoothSpace I π X`, a copy (a one-field
-structure) of the smooth vectors, rather than on `lieSmoothVectors I π` itself, which keeps the
-subspace topology of `V`. The linear equivalence `ContRepresentation.LieSmoothSpace.linearEquiv`
-moves between the two. The elements are the smooth vectors for every `X`, but in general the
-topology depends on `X` (for an empty family, every `P_k` is the norm of `V`). When `X` spans the
-Lie algebra it is the usual topology of the smooth vectors; this file does not prove that.
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V` over a
+normed field $`\mathbb{k}`, and fix a finite family
+$`X : \iota \to \operatorname{LeftInvariantDerivation}(I, G)`, for instance a basis of the Lie
+algebra. The smooth vectors $`\operatorname{lieSmoothVectors}(I, \pi)` carry the countable family of
+word seminorms $`P_k = \operatorname{wordSeminorm}(I, \pi, X, k)`
+({name}`ContRepresentation.wordSeminorm`), $`k : \mathbb{N}`. This file puts the topology of this
+family on `ContRepresentation.LieSmoothSpace I π X`, a copy (a one-field structure) of the smooth
+vectors, rather than on $`\operatorname{lieSmoothVectors}(I, \pi)` itself, which keeps the subspace
+topology of $`V`. The linear equivalence {forward}`ContRepresentation.LieSmoothSpace.linearEquiv`
+moves between the two. The elements are the smooth vectors for every $`X`, but in general the
+topology depends on $`X` (for an empty family, every $`P_k` is the norm of $`V`). When $`X` spans
+the Lie algebra it is the usual topology of the smooth vectors; this file does not prove that.
 
-The word seminorm of order zero is the norm of `V`
-(`ContRepresentation.wordSeminorm_zero`). So the family separates points and the topology is
-Hausdorff; it is first countable, as the family is countable, and hence metrizable; it is
-locally convex; and the inclusion into `V` is a continuous injective linear map
-(`ContRepresentation.LieSmoothSpace.inclusion`). For `Y` in the real span of `X`, the derived
-action `dπ(Y)` is continuous, since `P_k(dπ(Y) v) ≤ C P_{k+1}(v)`.
+The word seminorm of order zero is the norm of $`V` ({name}`ContRepresentation.wordSeminorm_zero`).
+So the family separates points and the topology is Hausdorff; it is first countable, as the family
+is countable, and hence metrizable; it is locally convex; and the inclusion into $`V` is a
+continuous injective linear map ({forward}`ContRepresentation.LieSmoothSpace.inclusion`). For $`Y`
+in the real span of $`X`, the derived action $`d\pi(Y)` is continuous, since
+$`P_k(d\pi(Y) v) \le C P_{k+1}(v)`.
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace I π X`: the smooth vectors of `π`, with the topology of
-  the word seminorms of `X`.
-* `ContRepresentation.LieSmoothSpace.seminormFamily I π X`: the word seminorms `P_k` on it.
-* `ContRepresentation.LieSmoothSpace.wordJet`: the vector of all derived words of length at
-  most `k` applied to a smooth vector.
-* `ContRepresentation.LieSmoothSpace.inclusion`: the inclusion into `V`, as a continuous linear
-  map.
-* `ContRepresentation.LieSmoothSpace.derivative`: the derived action `dπ(Y)` of an element `Y`
-  of the real span of `X`, as a continuous linear map.
+* `ContRepresentation.LieSmoothSpace I π X`: the smooth vectors of $`\pi`, with the topology of
+  the word seminorms of $`X`.
+* `ContRepresentation.LieSmoothSpace.seminormFamily I π X`: the word seminorms $`P_k` on it.
+* {forward}`ContRepresentation.LieSmoothSpace.wordJet`: the vector of all derived words of length at
+  most $`k` applied to a smooth vector.
+* {forward}`ContRepresentation.LieSmoothSpace.inclusion`: the inclusion into $`V`, as a continuous
+  linear map.
+* {forward}`ContRepresentation.LieSmoothSpace.derivative`: the derived action $`d\pi(Y)` of an
+  element $`Y` of the real span of $`X`, as a continuous linear map.
 
 ## Main results
 
-* `ContRepresentation.LieSmoothSpace.withSeminorms`: the topology is that of the word
+* {forward}`ContRepresentation.LieSmoothSpace.withSeminorms`: the topology is that of the word
   seminorms.
-* `ContRepresentation.LieSmoothSpace.instT2Space`,
-  `ContRepresentation.LieSmoothSpace.instMetrizableSpace` and
-  `ContRepresentation.LieSmoothSpace.instLocallyConvexSpace`: the topology is Hausdorff,
+* {forward}`ContRepresentation.LieSmoothSpace.instT2Space`,
+  {forward}`ContRepresentation.LieSmoothSpace.instMetrizableSpace` and
+  {forward}`ContRepresentation.LieSmoothSpace.instLocallyConvexSpace`: the topology is Hausdorff,
   metrizable and locally convex.
-* `ContRepresentation.LieSmoothSpace.inclusion_injective`: the inclusion into `V` is injective.
-* `ContRepresentation.LieSmoothSpace.tendsto_nhds`: convergence is convergence in every word
-  seminorm.
+* {forward}`ContRepresentation.LieSmoothSpace.inclusion_injective`: the inclusion into $`V` is
+  injective.
+* {forward}`ContRepresentation.LieSmoothSpace.tendsto_nhds`: convergence is convergence in every
+  word seminorm.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -84,23 +90,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The smooth vectors `lieSmoothVectors I π` of a continuous representation, as a type carrying
-the topology of the word seminorms `P_k` of the family `X` (`LieSmoothSpace.withSeminorms`). It
-is a copy of the smooth vectors: the submodule `lieSmoothVectors I π` itself keeps the subspace
-topology of `V`. In general the topology depends on `X`; it is the topology of the smooth vectors
-when `X` spans the Lie algebra, for instance when `X` is a basis. -/
+/-- The smooth vectors {lean}`lieSmoothVectors I π` of a continuous representation, as a type
+carrying the topology of the word seminorms $`P_k` of the family {lean}`X`
+({forward}`LieSmoothSpace.withSeminorms`). It is a copy of the smooth vectors: the submodule
+{lean}`lieSmoothVectors I π` itself keeps the subspace topology of {lean}`V`. In general the
+topology depends on {lean}`X`; it is the topology of the smooth vectors when {lean}`X` spans the Lie
+algebra, for instance when {lean}`X` is a basis. -/
 @[ext]
 structure LieSmoothSpace (X : ι → LeftInvariantDerivation I G) where
-  /-- A smooth vector, as an element of `LieSmoothSpace I π X`. -/
+  /-- A smooth vector, as an element of {lean}`LieSmoothSpace I π X`. -/
   ofSmooth ::
-  /-- The smooth vector underlying an element of `LieSmoothSpace I π X`. -/
+  /-- The smooth vector underlying an element of {lean}`LieSmoothSpace I π X`. -/
   toSmooth : lieSmoothVectors I π
 
 namespace LieSmoothSpace
 
 variable (X : ι → LeftInvariantDerivation I G)
 
-/-- `LieSmoothSpace I π X` is a copy of the smooth vectors. -/
+/-- {lean}`LieSmoothSpace I π X` is a copy of the smooth vectors. -/
 def equiv : LieSmoothSpace I π X ≃ lieSmoothVectors I π where
   toFun := toSmooth
   invFun := ofSmooth
@@ -110,7 +117,7 @@ def equiv : LieSmoothSpace I π X ≃ lieSmoothVectors I π where
 instance instAddCommGroup : AddCommGroup (LieSmoothSpace I π X) :=
   (equiv I π X).addCommGroup
 
-/-- `LieSmoothSpace I π X` is a copy of the smooth vectors, as additive groups. -/
+/-- {lean}`LieSmoothSpace I π X` is a copy of the smooth vectors, as additive groups. -/
 def addEquiv : LieSmoothSpace I π X ≃+ lieSmoothVectors I π where
   __ := equiv I π X
   map_add' _ _ := rfl
@@ -118,7 +125,7 @@ def addEquiv : LieSmoothSpace I π X ≃+ lieSmoothVectors I π where
 instance instModule : Module 𝕜 (LieSmoothSpace I π X) :=
   (addEquiv I π X).module 𝕜
 
-/-- `LieSmoothSpace I π X` is a copy of the smooth vectors, as `𝕜`-modules. -/
+/-- {lean}`LieSmoothSpace I π X` is a copy of the smooth vectors, as {lean}`𝕜`-modules. -/
 def linearEquiv : LieSmoothSpace I π X ≃ₗ[𝕜] lieSmoothVectors I π :=
   (addEquiv I π X).linearEquiv 𝕜
 
@@ -191,7 +198,7 @@ end RealModule
 variable [FiniteDimensional ℝ E] [T2Space G] [BoundarylessManifold I G] [Fintype ι]
 
 variable (I π X) in
-/-- The word seminorms `P_k` of `X`, `k : ℕ`, on `LieSmoothSpace I π X`. -/
+/-- The word seminorms $`P_k` of {lean}`X`, $`k : \mathbb{N}`, on {lean}`LieSmoothSpace I π X`. -/
 def seminormFamily : SeminormFamily 𝕜 (LieSmoothSpace I π X) ℕ :=
   fun k ↦ (wordSeminorm I π X k).comp (linearEquiv I π X).toLinearMap
 
@@ -201,7 +208,7 @@ theorem seminormFamily_apply (k : ℕ) (v : LieSmoothSpace I π X) :
   (rfl)
 
 omit [Fintype ι] in
-/-- The family of all word derivatives through order `k`. -/
+/-- The family of all word derivatives through order {lean}`k`. -/
 def wordJet (k : ℕ) : LieSmoothSpace I π X →ₗ[𝕜] (BoundedWord ι k → V) :=
   LinearMap.pi fun w ↦ (lieSmoothVectors I π).subtype ∘ₗ wordAction I π X (List.ofFn w.2)
     ∘ₗ (linearEquiv I π X).toLinearMap
@@ -213,7 +220,8 @@ theorem wordJet_apply (k : ℕ) (v : LieSmoothSpace I π X) (w : BoundedWord ι 
     wordJet k v w = (wordAction I π X (List.ofFn w.2) v.toSmooth : V) := by
   simp [wordJet]
 
-/-- The order-`k` word seminorm is bounded by a multiple of the norm of the order-`k` word jet. -/
+/-- The order-{lean}`k` word seminorm is bounded by a multiple of the norm of the order-{lean}`k`
+word jet. -/
 theorem seminormFamily_le_card_mul_norm_wordJet (k : ℕ) (v : LieSmoothSpace I π X) :
     seminormFamily I π X k v ≤ Fintype.card (BoundedWord ι k) * ‖wordJet k v‖ := by
   simpa only [seminormFamily_apply, wordSeminorm_apply, wordJet_apply, nsmul_eq_mul]
@@ -225,7 +233,7 @@ variable (I π X)
 instance instTopologicalSpace : TopologicalSpace (LieSmoothSpace I π X) :=
   (seminormFamily I π X).moduleFilterBasis.topology'
 
-/-- **The topology of `LieSmoothSpace I π X` is that of the word seminorms `P_k`.** -/
+/-- *The topology of {lean}`LieSmoothSpace I π X` is that of the word seminorms $`P_k`.* -/
 theorem withSeminorms : WithSeminorms (seminormFamily I π X) :=
   ⟨rfl⟩
 
@@ -241,7 +249,7 @@ instance instUniformSpace : UniformSpace (LieSmoothSpace I π X) :=
 instance instIsUniformAddGroup : IsUniformAddGroup (LieSmoothSpace I π X) :=
   (seminormFamily I π X).addGroupFilterBasis.isUniformAddGroup
 
-/-- **The word seminorms separate points**: `P_0` is the norm of `V`. -/
+/-- *The word seminorms separate points*: $`P_0` is the norm of {lean}`V`. -/
 instance instT1Space : T1Space (LieSmoothSpace I π X) := by
   refine (withSeminorms I π X).T1_of_separating fun v hv ↦ ⟨0, fun h0 ↦ hv ?_⟩
   ext1
@@ -259,7 +267,7 @@ instance instFirstCountableTopology : FirstCountableTopology (LieSmoothSpace I �
     IsUniformAddGroup.uniformity_countably_generated
   UniformSpace.firstCountableTopology _
 
-/-- **The topology of the word seminorms is metrizable.** -/
+/-- *The topology of the word seminorms is metrizable.* -/
 instance instMetrizableSpace : TopologicalSpace.MetrizableSpace (LieSmoothSpace I π X) :=
   have : (uniformity (LieSmoothSpace I π X)).IsCountablyGenerated :=
     IsUniformAddGroup.uniformity_countably_generated
@@ -269,7 +277,7 @@ section LocallyConvex
 
 variable [NormedSpace ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]
 
-/-- **The topology of the word seminorms is locally convex.** -/
+/-- *The topology of the word seminorms is locally convex.* -/
 instance instLocallyConvexSpace : LocallyConvexSpace ℝ (LieSmoothSpace I π X) :=
   (withSeminorms I π X).toLocallyConvexSpace
 
@@ -278,8 +286,8 @@ instance instContinuousSMulReal : ContinuousSMul ℝ (LieSmoothSpace I π X) :=
 
 end LocallyConvex
 
-/-- **The inclusion of the smooth vectors into `V` is continuous** for the topology of the word
-seminorms, since `P_0` is the norm of `V`. -/
+/-- *The inclusion of the smooth vectors into {lean}`V` is continuous* for the topology of the word
+seminorms, since $`P_0` is the norm of {lean}`V`. -/
 def inclusion : LieSmoothSpace I π X →L[𝕜] V where
   toLinearMap := (lieSmoothVectors I π).subtype ∘ₗ (linearEquiv I π X).toLinearMap
   cont := WithSeminorms.continuous_normedSpace_rng V (withSeminorms I π X) _
@@ -292,11 +300,11 @@ theorem inclusion_apply (v : LieSmoothSpace I π X) :
     inclusion I π X v = (v.toSmooth : V) :=
   (rfl)
 
-/-- The inclusion of the smooth vectors into `V` is injective. -/
+/-- The inclusion of the smooth vectors into {lean}`V` is injective. -/
 theorem inclusion_injective : Function.Injective (inclusion I π X) := fun _ _ h ↦
   LieSmoothSpace.ext (Subtype.ext h)
 
-/-- **Convergence in `LieSmoothSpace I π X` is convergence in every word seminorm.** -/
+/-- *Convergence in {lean}`LieSmoothSpace I π X` is convergence in every word seminorm.* -/
 theorem tendsto_nhds {α : Type*} {l : Filter α} {u : α → LieSmoothSpace I π X}
     {v : LieSmoothSpace I π X} :
     Tendsto u l (𝓝 v) ↔ ∀ k, Tendsto (fun a ↦ seminormFamily I π X k (u a - v)) l (𝓝 0) :=
@@ -319,9 +327,10 @@ section Derivative
 variable [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]
 
 variable (I π X) in
-/-- **The derived action `dπ(Y)` is continuous** on `LieSmoothSpace I π X` for every `Y` in the
-real span of `X`: if `Y = ∑ i, c i • X i`, then `P_k(dπ(Y) v) ≤ (∑ i, |c i|) P_{k+1}(v)`
-(`ContRepresentation.wordSeminorm_lieSmoothVectorsDerivative_le_of_eq_sum`). -/
+/-- *The derived action $`d\pi(Y)` is continuous* on {lean}`LieSmoothSpace I π X` for every
+{lean}`Y` in the real span of {lean}`X`: if $`Y = \sum_i c(i) \cdot X(i)`, then
+$`P_k(d\pi(Y) v) \le (\sum_i |c(i)|) P_{k+1}(v)`
+({name}`ContRepresentation.wordSeminorm_lieSmoothVectorsDerivative_le_of_eq_sum`). -/
 def derivative (Y : LeftInvariantDerivation I G) (hY : Y ∈ Submodule.span ℝ (Set.range X)) :
     LieSmoothSpace I π X →L[𝕜] LieSmoothSpace I π X where
   toLinearMap := (linearEquiv I π X).symm.toLinearMap ∘ₗ lieSmoothVectorsDerivative I π Y ∘ₗ
@@ -334,7 +343,7 @@ def derivative (Y : LeftInvariantDerivation I G) (hY : Y ∈ Submodule.span ℝ 
       LinearEquiv.coe_toLinearMap, linearEquiv_apply, linearEquiv_symm_apply]
     exact wordSeminorm_lieSmoothVectorsDerivative_le_of_eq_sum X k c hc.symm v.toSmooth
 
-/-- The continuous derived action `dπ(Y)` is the derived action on the smooth vectors. -/
+/-- The continuous derived action $`d\pi(Y)` is the derived action on the smooth vectors. -/
 @[simp]
 theorem toSmooth_derivative (Y : LeftInvariantDerivation I G)
     (hY : Y ∈ Submodule.span ℝ (Set.range X)) (v : LieSmoothSpace I π X) :

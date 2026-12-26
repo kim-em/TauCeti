@@ -8,35 +8,46 @@ module
 public import TauCeti.GroupTheory.DoubleCoset.Basic
 public import TauCeti.RepresentationTheory.Coinduced
 
+set_option doc.verso true
+
 /-!
 # Evaluation on character levels in coinduced representations
 
-Let `φ : H →* G` and let `ρ` be a representation of `H` on `V`. A coinduced function satisfies
-`f (φ h * g) = ρ h (f g)`. In the character weight space for a subgroup `K` it also satisfies
-`f (g * k) = χ k • f g`. Thus its values at representatives of `φ(H) \ G / K` determine it.
-Evaluation gives a linear injection into one copy of `V` for each double coset. Its image consists
+Let $`\varphi : H \to G` be a group homomorphism and let $`\rho` be a representation of $`H` on
+$`V`. A coinduced function satisfies $`f(\varphi(h) g) = \rho(h)(f(g))`. In the character weight
+space for a subgroup $`K` it also satisfies $`f(g k) = \chi(k) \cdot f(g)`. Thus its values at
+representatives of $`\varphi(H) \backslash G / K` determine it.
+Evaluation gives a linear injection into one copy of $`V` for each double coset. Its image consists
 of the arrays fixed at each representative by the combined left and right stabilizer action.
-This characterization requires no topology, finiteness of stabilizers, or injectivity of `φ`.
+This characterization requires no topology, finiteness of stabilizers, or injectivity of $`\varphi`.
 It applies before imposing smoothness on coinduced functions, and hence to spaces of smooth
 algebraic modular forms of character level. The finite-dimensional consequences are in
-`TauCeti.RepresentationTheory.Coinduced.FiniteLevel`.
+{module -checked}`TauCeti.RepresentationTheory.Coinduced.FiniteLevel`.
 
-A separate construction, `Representation.sum_apply_mem_coindV`, builds coinduced functions
-from `V`: if `h ∈ S g` exactly when `g⁻¹ * (φ h * r) ∈ K`, then `g ↦ ∑ h ∈ S g, ρ h v` lies
-in `coindV φ ρ`.
+A separate construction, {forward}`Representation.sum_apply_mem_coindV`, builds coinduced
+functions from $`V`: if $`h \in S(g)` exactly when $`g^{-1} (\varphi(h) r) \in K`, then
+$`g \mapsto \sum_{h \in S(g)} \rho(h)(v)` lies in {name}`Representation.coindV` of $`\varphi` and
+$`\rho`.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–6.
-* [ShortProof]: grh-lean, https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  `grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean`
-  (`New.finite_levelSpace_smoothFormRep`). The finiteness statement follows this source;
-  the proof here uses Mathlib's coinduction and the existing character weight spaces.
-* `Representation.sum_apply_mem_coindV` is ported from a helper of `New.trace_eq_weighted_sum`
-  in `src/Lib/Shimura/TraceFormula/DefiniteTrace.lean` of the community Riemann hypothesis
-  repository (https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`,
-  Apache 2.0, descending from grh-lean).
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–6.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207,
+  [grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean][grh-HeckeEigenforms]
+  ([New.finite\_levelSpace\_smoothFormRep][grh-HeckeEigenforms-304]). The finiteness statement
+  follows this source; the proof here uses Mathlib's coinduction and the existing character weight
+  spaces.
+* {forward}`Representation.sum_apply_mem_coindV` is ported from a helper of
+  [New.trace\_eq\_weighted\_sum][rh-DefiniteTrace-203] in
+  [src/Lib/Shimura/TraceFormula/DefiniteTrace.lean][rh-DefiniteTrace] of the community Riemann
+  hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, revision
+  bc0e48a9c6, Apache 2.0, descending from grh-lean).
+
+[grh-HeckeEigenforms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean
+[grh-HeckeEigenforms-304]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean#L304
+[rh-DefiniteTrace]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean
+[rh-DefiniteTrace-203]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean#L203
 -/
 
 public section
@@ -59,8 +70,8 @@ variable {R H G V : Type*} [CommSemiring R] [Group H] [Group G]
   [AddCommMonoid V] [Module R V]
   (ρ : Representation R H V) (φ : H →* G) {K : Subgroup G} (χ : K →* R)
 
-/-- Transporting a value fixed by the double coset stabilizer of `x` gives the same result for
-any two left-right factorizations of a point in the double coset of `x`. -/
+/-- Transporting a value fixed by the double coset stabilizer of {lean}`x` gives the same result for
+any two left-right factorizations of a point in the double coset of {lean}`x`. -/
 theorem smul_apply_eq_of_mul_mul_eq_of_stabilizer_fixed {x : G} {v : V}
     (hv : ∀ (h : H) (k : K), φ h * x * k = x → χ k • ρ h v = v)
     {a b : H} {u w : K} (he : φ a * x * u = φ b * x * w) : χ u • ρ a v = χ w • ρ b v := by
@@ -84,7 +95,7 @@ variable {R H G V : Type*} [CommSemiring R] [Group H] [Group G]
   (c : DoubleCoset.Quotient (φ.range : Set G) K → G)
 
 /-- Evaluation of a coinduced function of character level at a family of double coset
-representatives. This is injective when `c` represents every class. -/
+representatives. This is injective when {lean}`c` represents every class. -/
 def weightSpaceCoindEval :
     weightSpace ((coind φ ρ).comp K.subtype) χ →ₗ[R]
       (DoubleCoset.Quotient (φ.range : Set G) K → V) :=
@@ -92,7 +103,7 @@ def weightSpaceCoindEval :
     ((coindV φ ρ).subtype.comp
       (weightSpace ((coind φ ρ).comp K.subtype) χ).subtype)
 
-/-- Evaluation at `q` is the value of the underlying function at `c q`. -/
+/-- Evaluation at {lean}`q` is the value of the underlying function at {lean}`c q`. -/
 -- Evaluate before `MonoidHom.coe_range` normalizes the dependent double coset index type.
 @[simp↓]
 theorem weightSpaceCoindEval_apply
@@ -175,8 +186,9 @@ section Sum
 variable {R H G V : Type*} [CommSemiring R] [Group H] [Group G] [AddCommMonoid V] [Module R V]
   {φ : H →* G} {ρ : Representation R H V} {K : Subgroup G}
 
-/-- Let `S g` be finite sets of elements of `H` with `h ∈ S g ↔ g⁻¹ * (φ h * r) ∈ K`. Then for
-every `v ∈ V` the function `g ↦ ∑ h ∈ S g, ρ h v` is equivariant along `φ`. -/
+/-- Let $`S(g)` be finite sets of elements of {lean}`H` with
+$`h \in S(g) \leftrightarrow g^{-1} \cdot (\varphi(h) \cdot r) \in K`. Then for every $`v \in V` the
+function {lean}`fun g ↦ ∑ h ∈ S g, ρ h v` is equivariant along {lean}`φ`. -/
 theorem sum_apply_mem_coindV (r : G) (S : G → Finset H)
     (h_mem_S : ∀ (g : G) (h : H), h ∈ S g ↔ g⁻¹ * (φ h * r) ∈ K) (v : V) :
     (fun g ↦ ∑ h ∈ S g, ρ h v) ∈ coindV φ ρ := by

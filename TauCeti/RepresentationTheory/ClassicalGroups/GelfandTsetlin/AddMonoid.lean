@@ -8,30 +8,38 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
 public import Mathlib.Algebra.Order.Monoid.Basic
 public import Mathlib.Algebra.Order.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive monoid of Gelfand-Tsetlin patterns
 
-The interlacing inequalities defining a Gelfand-Tsetlin pattern are homogeneous linear
-inequalities between entries, so patterns can be added entrywise: `TauCeti.GTPattern n` is an
-ordered cancellative commutative monoid for the pointwise addition and order of its entries.  It is
-not a group, since negating a pattern reverses its inequalities.  The polynomial patterns are the
+The interlacing inequalities defining a Gelfand-Tsetlin pattern are homogeneous linear inequalities
+between entries, so patterns can be added entrywise: {forward_lean}`TauCeti.GTPattern n` is an
+ordered cancellative commutative monoid for the pointwise addition and order of its entries. It is
+not a group, since negating a pattern reverses its inequalities. The polynomial patterns are the
 nonnegative ones for this order: those whose top weight is polynomial.
 
 ## Main definitions
 
-* `TauCeti.GTPattern.instAddCancelCommMonoid`, `TauCeti.GTPattern.instPartialOrder` and
-  `TauCeti.GTPattern.instIsOrderedCancelAddMonoid`: the entrywise additive and order structures.
-* `TauCeti.GTPattern.coeFnAddMonoidHom`: the array of entries, as an additive monoid homomorphism.
-* `TauCeti.GTPattern.const n m`: the pattern all of whose informative entries equal `m`.
+* {forward}`TauCeti.GTPattern.instAddCancelCommMonoid`,
+  {forward}`TauCeti.GTPattern.instPartialOrder` and
+  {forward}`TauCeti.GTPattern.instIsOrderedCancelAddMonoid`: the entrywise additive and order
+  structures.
+* {forward}`TauCeti.GTPattern.coeFnAddMonoidHom`: the array of entries, as an additive monoid
+  homomorphism.
+* {forward_lean}`TauCeti.GTPattern.const n m`: the pattern all of whose informative entries equal
+  $`m`.
 
 ## Main results
 
-* `TauCeti.GTPattern.zero_le_iff_topRow`: a pattern is nonnegative exactly when its top row is.
-* `TauCeti.GTPattern.zero_le_iff_isPolynomial`: a pattern is nonnegative exactly when its top
-  weight is polynomial.
-* `TauCeti.GTPattern.rowWeight_add` and `TauCeti.GTPattern.rowWeight_nsmul`: row weights respect
-  addition and natural scaling.
+* {forward}`TauCeti.GTPattern.zero_le_iff_topRow`: a pattern is nonnegative exactly when its top row
+  is.
+* {forward}`TauCeti.GTPattern.zero_le_iff_isPolynomial`: a pattern is nonnegative exactly when its
+  top weight is polynomial.
+* {forward}`TauCeti.GTPattern.rowWeight_add` and {forward}`TauCeti.GTPattern.rowWeight_nsmul`: row
+  weights respect addition and natural scaling.
 -/
 
 public section
@@ -140,8 +148,10 @@ theorem rowWeight_nsmul (k : ℕ) (P : GTPattern n) : (k • P).rowWeight = k �
 
 /-! ### Constant patterns -/
 
-/-- The constant pattern: every informative entry equals `m`.  Adding it to a pattern is the
-determinant shift by `m` (`TauCeti.GTPattern.shift_eq_add_const`). -/
+/-- The constant pattern: every informative entry equals {lean}`m`. Adding it to a pattern is the
+determinant shift by {lean}`m`
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Shift")}`TauCeti.GTPattern.shift_eq_add_const`).
+-/
 def const (n : ℕ) (m : ℤ) : GTPattern n where
   entry i j := if i < j ∧ j ≤ n then m else 0
   zeros' h := by

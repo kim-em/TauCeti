@@ -13,6 +13,8 @@ import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
 import TauCeti.RepresentationTheory.Irreducible.Dual
 
+set_option doc.verso true
+
 /-!
 # Contragredients of rational Weyl modules
 
@@ -24,7 +26,7 @@ original prefix bounds to prefix bounds for the dual.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Lectures 14–15.
 -/
 
@@ -69,8 +71,8 @@ private theorem sum_le_sum_of_weightSpace_dual_rationalWeylRep_ne_bot
     sub_le_sub_iff_right] at hbound
   exact hbound
 
-/-- The contragredient of `V_λ` for `GLₙ(ℂ)` is the rational Weyl module
-of highest weight `(-λₙ, …, -λ₁)`. -/
+/-- The contragredient of $`V_\lambda` for $`\operatorname{GL}_n(\mathbb{C})` is the rational Weyl
+module of highest weight $`(-\lambda_n, \ldots, -\lambda_1)`. -/
 theorem nonempty_equiv_dual_rationalWeylRep (l : DominantWeight n) :
     Nonempty ((rationalWeylRep ℂ n l).dual.Equiv (rationalWeylRep ℂ n l.dual)) := by
   have : (rationalWeylRep ℂ n l).dual.IsIrreducible :=

@@ -12,28 +12,34 @@ import TauCeti.Geometry.Lie.InvariantVectorField.Frame
 import TauCeti.Geometry.Manifold.VectorField.Frame.Bound
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Seminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame derivatives of orbit maps of smooth vectors
 
-Let `π` be a continuous representation of a real Lie group `G` on a normed space `V`, and let
-`X : ι → LeftInvariantDerivation I G` be a family of left-invariant derivations. For a smooth
-vector `v`, the iterated derivatives of the orbit map `g ↦ π g v` along the left-invariant vector
-fields of `X` (`TauCeti.frameDerivWord`) are the orbit maps of the derived actions
-`dπ(X_w) v = ContRepresentation.wordAction I π X w v` of words.
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V`, and let
+$`X : \iota \to \operatorname{LeftInvariantDerivation}(I, G)` be a family of left-invariant
+derivations. For a smooth vector $`v`, the iterated derivatives of the orbit map
+$`g \mapsto \pi g v` along the left-invariant vector fields of $`X` ({name}`TauCeti.frameDerivWord`)
+are the orbit maps of the derived actions $`d\pi(X_w) v`, given by
+{name}`ContRepresentation.wordAction` as $`\operatorname{wordAction}(I, \pi, X, w, v)` of words.
 
 The bundled orbit map has coordinate derivatives controlled on compact chart targets by the
 word seminorms. Subtraction gives the corresponding distance estimate for two orbit maps.
 
 ## Main results
 
-* `ContRepresentation.frameDerivWord_orbit`: `L_w (g ↦ π g v) = (g ↦ π g (dπ(X_w) v))`.
-* `ContRepresentation.lieSmoothOrbitMap`: the orbit map bundled as a smooth map, injective by
-  `ContRepresentation.lieSmoothOrbitMap_injective`, with range described by
-  `ContRepresentation.mem_range_lieSmoothOrbitMap`.
-* `ContRepresentation.iteratedFDerivWithin_orbit_sub_apply`: chart derivatives respect subtraction.
-* `ContRepresentation.LieSmoothSpace.exists_norm_iteratedFDerivWithin_orbit_le` and
-  `ContRepresentation.LieSmoothSpace.exists_dist_iteratedFDerivWithin_orbit_le`:
+* {forward}`ContRepresentation.frameDerivWord_orbit`:
+  $`L_w (g \mapsto \pi g v) = (g \mapsto \pi g (d\pi(X_w) v))`.
+* {forward}`ContRepresentation.lieSmoothOrbitMap`: the orbit map bundled as a smooth map, injective
+  by {forward}`ContRepresentation.lieSmoothOrbitMap_injective`, with range described by
+  {forward}`ContRepresentation.mem_range_lieSmoothOrbitMap`.
+* {forward}`ContRepresentation.iteratedFDerivWithin_orbit_sub_apply`: chart derivatives respect
+  subtraction.
+* {forward}`ContRepresentation.LieSmoothSpace.exists_norm_iteratedFDerivWithin_orbit_le` and
+  {forward}`ContRepresentation.LieSmoothSpace.exists_dist_iteratedFDerivWithin_orbit_le`:
   the norm and distance bounds on compact chart targets, for any finite spanning family.
 -/
 
@@ -60,9 +66,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **Frame derivatives of orbit maps.** The iterated derivatives of the orbit map
-`g ↦ π g v` of a smooth vector along the left-invariant vector fields of a family `X` of
-left-invariant derivations are the orbit maps of the derived actions `dπ(X_w) v` of words. -/
+/-- *Frame derivatives of orbit maps.* The iterated derivatives of the orbit map
+$`g \mapsto \pi g v` of a smooth vector along the left-invariant vector fields of a family {lean}`X`
+of left-invariant derivations are the orbit maps of the derived actions $`d\pi(X_w) v` of words. -/
 theorem frameDerivWord_orbit [BoundarylessManifold I G]
     (X : ι → LeftInvariantDerivation I G) (w : List ι)
     (v : lieSmoothVectors I π) :
@@ -159,7 +165,7 @@ theorem lieSmoothOrbitMap_injective :
 
 omit [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [I.Boundaryless] in
 /-- A smooth map is a bundled orbit map exactly when it is the orbit of its value at the
-identity, `f g = π g (f 1)` for every `g`. -/
+identity, $`f g = \pi g (f 1)` for every $`g`. -/
 theorem mem_range_lieSmoothOrbitMap {f : C^∞⟮I, G; 𝓘(ℝ, V), V⟯} :
     f ∈ range (lieSmoothOrbitMap (I := I) (π := π)) ↔ ∀ g, f g = π g (f 1) := by
   refine ⟨fun ⟨v, hv⟩ g ↦ ?_, fun h ↦ ?_⟩
@@ -194,8 +200,8 @@ end Chart
 
 namespace LieSmoothSpace
 
-/-- The norm bound `exists_norm_iteratedFDerivWithin_orbit_le` for the word seminorms of a
-basis `b` of the Lie algebra. -/
+/-- The norm bound {forward}`exists_norm_iteratedFDerivWithin_orbit_le` for the word seminorms of a
+basis {lean}`b` of the Lie algebra. -/
 private theorem exists_norm_iteratedFDerivWithin_orbit_le_of_basis [I.Boundaryless]
     [Fintype ι] (hπ : ∀ v, Continuous fun g ↦ π g v)
     (b : Module.Basis ι ℝ (LeftInvariantDerivation I G)) (x : G) (m : ℕ) {K : Set E}
@@ -226,11 +232,12 @@ private theorem exists_norm_iteratedFDerivWithin_orbit_le_of_basis [I.Boundaryle
     exact (hB _ ⟨z, hz, rfl⟩ _).trans
       (mul_le_mul_of_nonneg_left (norm_wordAction_le_wordSeminorm b hw v) hB0)
 
-/-- **Chart derivatives of orbit maps are bounded by word seminorms.** For a finite family `X`
-spanning the Lie algebra, a chart `ψ = extChartAt I x`, an order `m` and a compact set `K` in the
-chart target, there is `Q ≥ 0` with `‖D^m (g ↦ π g v) ∘ ψ⁻¹‖ ≤ Q * P_m(v)` on `K` for every
-smooth vector `v`. So the orbit map is continuous from the word-seminorm topology to the topology
-of compact convergence of all coordinate derivatives. -/
+/-- *Chart derivatives of orbit maps are bounded by word seminorms.* For a finite family {lean}`X`
+spanning the Lie algebra, a chart $`\psi = \operatorname{extChartAt}(I, x)`, an order {lean}`m` and
+a compact set {lean}`K` in the chart target, there is $`Q \ge 0` with
+$`\|D^m (g \mapsto \pi g v) \circ \psi^{-1}\| \le Q \cdot P_m(v)` on {lean}`K` for every smooth
+vector $`v`. So the orbit map is continuous from the word-seminorm topology to the topology of
+compact convergence of all coordinate derivatives. -/
 theorem exists_norm_iteratedFDerivWithin_orbit_le [I.Boundaryless] [Fintype ι]
     (hπ : ∀ v, Continuous fun g ↦ π g v) {X : ι → LeftInvariantDerivation I G}
     (hX : Submodule.span ℝ (range X) = ⊤) (x : G) (m : ℕ) {K : Set E}

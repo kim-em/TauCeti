@@ -10,46 +10,58 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.JetPai
 public import TauCeti.RingTheory.MvPolynomial.JetPairing.Basic
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominator bounds and jet-pairing identities from a cleared Gram inverse
 
-Given a cleared right inverse `gramMatrix R N μ * F = c • 1` of the Gram matrix of a Weyl module
-over a commutative ring `R`, multiplication by `c` clears denominators in both directions:
+Given a cleared right inverse $`\operatorname{gramMatrix}(R, N, \mu) \cdot F = c \cdot 1` of the
+Gram matrix of a Weyl module over a commutative ring $`R`, multiplication by $`c` clears
+denominators in both directions:
 
-* Every `f ∈ dualWeylModule R N (fun s : Fin n ↦ μ.rowLen s)` satisfies
-  `c • f = ∑ T, (gramMatrix R N μ *ᵥ ζ) T • bideterminant R μ hμ (ssytFilling T)` for a
-  coordinate vector `ζ : BoundedSSYT N μ → R`.
-* Every target vector `w : BoundedSSYT N μ → R` has a pullback `η : BoundedSSYT N μ → R` with
-  `gramMatrix R N μ *ᵥ η = c • w` (and similarly for the multi-place Gram matrix `prodGramMatrix`
-  over a finite family `Φ`).
-* When `F` is the jet-pairing matrix of the standard bideterminant basis, the Gram polynomial
-  pairing recovers `c * ξ U` on basis elements and `c * (ξ ⬝ᵥ (gramMatrix R N μ *ᵥ η))` on pairs
-  of Gram polynomials.
+* Every $`f \in \operatorname{dualWeylModule}(R, N, s \mapsto \operatorname{rowLen}(\mu, s))` with
+  $`s` ranging over $`\operatorname{Fin}(n)` satisfies
+  $`c \cdot f = \sum_T (\operatorname{gramMatrix}(R, N, \mu) \cdot \zeta)(T) \cdot \operatorname{bideterminant}(R, \mu, h_\mu, \operatorname{ssytFilling}(T))`
+  for a coordinate vector {forward_lean (ns := TauCeti.DualWeylModule)}`(ζ : BoundedSSYT N μ → R)`.
+* Every target vector {forward_lean (ns := TauCeti.DualWeylModule)}`(w : BoundedSSYT N μ → R)` has a
+  pullback {forward_lean (ns := TauCeti.DualWeylModule)}`(η : BoundedSSYT N μ → R)` with
+  $`\operatorname{gramMatrix}(R, N, \mu) \cdot \eta = c \cdot w` (and similarly for the multi-place
+  Gram matrix {forward_lean (ns := TauCeti.DualWeylModule)}`prodGramMatrix` over a finite family
+  $`\Phi`).
+* When $`F` is the jet-pairing matrix of the standard bideterminant basis, the Gram polynomial
+  pairing recovers $`c \cdot \xi(U)` on basis elements and
+  $`c \cdot (\xi \cdot (\operatorname{gramMatrix}(R, N, \mu) \cdot \eta))` on pairs of Gram
+  polynomials.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.gramMatrix_mul_map_eq_smul`: base change of a cleared Gram inverse
-  `gramMatrix R N μ * F = c • 1` along any ring homomorphism `φ : R →+* S`.
-* `TauCeti.DualWeylModule.exists_sum_gramMatrix_mulVec_smul_bideterminant_eq_smul`: every
-  `f ∈ dualWeylModule R N (fun s : Fin n ↦ μ.rowLen s)` has `c • f` in the image of the Gram
-  polynomial map.
-* `TauCeti.DualWeylModule.exists_gramMatrix_mulVec_eq_smul`: cleared-denominator pullback of any
-  vector `w : BoundedSSYT N μ → R`.
-* `TauCeti.DualWeylModule.exists_prodGramMatrix_mulVec_eq_smul`: multi-place version for
-  `prodGramMatrix` over any finite family of places `Φ`.
-* `TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_bideterminant`: pairing a Gram
-  polynomial with a standard bideterminant recovers `c * ξ U`.
-* `TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_sum`: pairing two Gram polynomials
-  recovers `c * (ξ ⬝ᵥ (gramMatrix R N μ *ᵥ η))`.
+* {forward}`TauCeti.DualWeylModule.gramMatrix_mul_map_eq_smul`: base change of a cleared Gram
+  inverse $`\operatorname{gramMatrix}(R, N, \mu) \cdot F = c \cdot 1` along any ring homomorphism
+  $`\varphi` from $`R` to $`S`.
+* {forward}`TauCeti.DualWeylModule.exists_sum_gramMatrix_mulVec_smul_bideterminant_eq_smul`: every
+  $`f \in \operatorname{dualWeylModule}(R, N, s \mapsto \operatorname{rowLen}(\mu, s))` with $`s`
+  ranging over $`\operatorname{Fin}(n)` has $`c \cdot f` in the image of the Gram polynomial map.
+* {forward}`TauCeti.DualWeylModule.exists_gramMatrix_mulVec_eq_smul`: cleared-denominator pullback
+  of any vector {forward_lean (ns := TauCeti.DualWeylModule)}`(w : BoundedSSYT N μ → R)`.
+* {forward}`TauCeti.DualWeylModule.exists_prodGramMatrix_mulVec_eq_smul`: multi-place version for
+  {forward_lean (ns := TauCeti.DualWeylModule)}`prodGramMatrix` over any finite family of places
+  $`\Phi`.
+* {forward}`TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_bideterminant`: pairing a Gram
+  polynomial with a standard bideterminant recovers $`c \cdot \xi(U)`.
+* {forward}`TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_sum`: pairing two Gram
+  polynomials recovers $`c \cdot (\xi \cdot (\operatorname{gramMatrix}(R, N, \mu) \cdot \eta))`.
 
 ## Provenance
 
-Adapted and generalized from `New.GL.exists_toPoly_eq_smul_of_weylGram_mul`,
-`New.exists_weylGram_mulVec_eq_hookNumber_smul`, `New.fockPairing_toPoly_nablaBasis`, and
-`New.fockPairing_toPoly_toPoly` in `src/Lib/GLn/SchurModule/GramMatrix.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
-an arbitrary commutative ring `R` and arbitrary cleared inverse `gramMatrix R N μ * F = c • 1`.
+Adapted and generalized from the source's GL lemma that a cleared Weyl Gram inverse gives polynomial
+preimages, the source's hook-number pullback lemma for the Weyl Gram matrix, the source's lemma
+pairing a polynomial with the nabla basis under the Fock pairing, and the source's lemma pairing two
+such polynomials under the Fock pairing in the file src/Lib/GLn/SchurModule/GramMatrix.lean of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized to an arbitrary commutative ring $`R` and arbitrary cleared inverse
+$`\operatorname{gramMatrix}(R, N, \mu) \cdot F = c \cdot 1`.
 -/
 
 public section
@@ -62,8 +74,8 @@ namespace DualWeylModule
 
 variable {R : Type*} [CommRing R] {N n : ℕ} {μ : YoungDiagram}
 
-/-- Base change of a cleared Gram inverse `gramMatrix R N μ * F = c • 1` along any ring
-homomorphism `φ : R →+* S`. -/
+/-- Base change of a cleared Gram inverse {lean}`gramMatrix R N μ * F = c • 1` along any ring
+homomorphism {lean}`φ : R →+* S`. -/
 theorem gramMatrix_mul_map_eq_smul {S : Type*} [CommRing S] (φ : R →+* S)
     [DecidableEq (BoundedSSYT N μ)] {c : R}
     {F : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R}
@@ -72,10 +84,11 @@ theorem gramMatrix_mul_map_eq_smul {S : Type*} [CommRing S] (φ : R →+* S)
   rw [← gramMatrix_map φ, ← Matrix.map_mul, hGF,
     Matrix.map_smul' _ _ _ (map_mul _), Matrix.map_one _ (map_zero _) (map_one _)]
 
-/-- **Dual Weyl module denominator bound.** Given a cleared inverse `gramMatrix R N μ * F = c • 1`,
-every `f ∈ dualWeylModule R N (fun s : Fin n ↦ μ.rowLen s)` satisfies
-`c • f = ∑ T, (gramMatrix R N μ *ᵥ ζ) T • bideterminant R μ hμ (ssytFilling T)` for some
-`ζ : BoundedSSYT N μ → R`. -/
+/-- *Dual Weyl module denominator bound.* Given a cleared inverse
+{lean}`gramMatrix R N μ * F = c • 1`, every
+{lean}`f ∈ dualWeylModule R N (fun s : Fin n ↦ μ.rowLen s)` satisfies
+$`c \cdot f = \sum_T (\operatorname{gramMatrix}(R, N, \mu) \cdot \zeta)(T) \cdot \operatorname{bideterminant}(R, \mu, h_\mu, \operatorname{ssytFilling}(T))`
+for some {forward_lean (ns := TauCeti.DualWeylModule)}`(ζ : BoundedSSYT N μ → R)`. -/
 theorem exists_sum_gramMatrix_mulVec_smul_bideterminant_eq_smul [DecidableEq (BoundedSSYT N μ)]
     {c : R} {F : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R}
     (hGF : gramMatrix R N μ * F = c • 1) (hμ : μ.colLen 0 ≤ n)
@@ -90,18 +103,20 @@ theorem exists_sum_gramMatrix_mulVec_smul_bideterminant_eq_smul [DecidableEq (Bo
   rw [mulVec_mulVec_eq_smul_of_mul_eq_smul hGF d, Finset.smul_sum]
   exact Finset.sum_congr rfl fun T _ ↦ smul_assoc c (d T) _
 
-/-- **Cleared-denominator pullback for the Gram matrix.** Given a cleared inverse
-`gramMatrix R N μ * F = c • 1`, every vector `w : BoundedSSYT N μ → R` has a pullback
-`η : BoundedSSYT N μ → R` with `gramMatrix R N μ *ᵥ η = c • w`. -/
+/-- *Cleared-denominator pullback for the Gram matrix.* Given a cleared inverse
+{lean}`gramMatrix R N μ * F = c • 1`, every vector {lean}`w : BoundedSSYT N μ → R` has a pullback
+{forward_lean (ns := TauCeti.DualWeylModule)}`(η : BoundedSSYT N μ → R)` with
+$`\operatorname{gramMatrix}(R, N, \mu) \cdot \eta = c \cdot w`. -/
 theorem exists_gramMatrix_mulVec_eq_smul [DecidableEq (BoundedSSYT N μ)] {c : R}
     {F : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R}
     (hGF : gramMatrix R N μ * F = c • 1) (w : BoundedSSYT N μ → R) :
     ∃ η : BoundedSSYT N μ → R, gramMatrix R N μ *ᵥ η = c • w :=
   ⟨F *ᵥ w, mulVec_mulVec_eq_smul_of_mul_eq_smul hGF w⟩
 
-/-- **Multi-place cleared-denominator pullback.** Over a finite family of places `Φ`, if
-`gramMatrix R (N τ) (μ τ) * F τ = c τ • 1` at each `τ`, then every vector `w` has a pullback `η`
-with `prodGramMatrix R N μ *ᵥ η = (∏ τ, c τ) • w`. -/
+/-- *Multi-place cleared-denominator pullback.* Over a finite family of places {lean}`Φ`, if
+$`\operatorname{gramMatrix}(R, N(\tau), \mu(\tau)) \cdot F(\tau) = c(\tau) \cdot 1` at each $`\tau`,
+then every vector {lean}`w` has a pullback $`\eta` with
+$`\operatorname{prodGramMatrix}(R, N, \mu) \cdot \eta = \left(\prod_\tau c(\tau)\right) \cdot w`. -/
 theorem exists_prodGramMatrix_mulVec_eq_smul {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
     {N : Φ → ℕ} {μ : Φ → YoungDiagram} [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]
     {c : Φ → R} {F : ∀ τ, Matrix (BoundedSSYT (N τ) (μ τ)) (BoundedSSYT (N τ) (μ τ)) R}
@@ -114,9 +129,11 @@ theorem exists_prodGramMatrix_mulVec_eq_smul {Φ : Type*} [Fintype Φ] [Decidabl
     simp only [hGF, kroneckerPi_smul, kroneckerPi_one]
   exact ⟨kroneckerPi F *ᵥ w, mulVec_mulVec_eq_smul_of_mul_eq_smul hprod w⟩
 
-/-- **Jet pairing of a Gram polynomial with a standard bideterminant.** If the jet-pairing matrix
-`jetPairingMatrix R N μ hμ` satisfies `gramMatrix R N μ * jetPairingMatrix R N μ hμ = c • 1`, then
-pairing `∑ T, (gramMatrix R N μ *ᵥ ξ) T • b_T` with `b_U` equals `c * ξ U`. -/
+/-- *Jet pairing of a Gram polynomial with a standard bideterminant.* If the jet-pairing matrix
+{lean}`jetPairingMatrix R N μ hμ` satisfies
+{lean}`gramMatrix R N μ * jetPairingMatrix R N μ hμ = c • 1`, then pairing
+$`\sum_T (\operatorname{gramMatrix}(R, N, \mu) \cdot \xi)(T) \cdot b_T` with $`b_U` equals
+{lean}`c * ξ U`. -/
 theorem jetPairing_sum_gramMatrix_mulVec_bideterminant [DecidableEq (BoundedSSYT N μ)]
     (hμ : μ.colLen 0 ≤ n) {c : R}
     (hGF : gramMatrix R N μ * jetPairingMatrix R N μ hμ = c • 1)
@@ -139,9 +156,9 @@ theorem jetPairing_sum_gramMatrix_mulVec_bideterminant [DecidableEq (BoundedSSYT
         rw [← mulVec_mulVec, mulVec, dotProduct]
     _ = c * ξ U := by rw [hFT, Pi.smul_apply, smul_eq_mul]
 
-/-- **Jet pairing of two Gram polynomials.** Under
-`gramMatrix R N μ * jetPairingMatrix R N μ hμ = c • 1`, pairing the Gram polynomials of `ξ` and `η`
-equals `c * (ξ ⬝ᵥ (gramMatrix R N μ *ᵥ η))`. -/
+/-- *Jet pairing of two Gram polynomials.* Under
+{lean}`gramMatrix R N μ * jetPairingMatrix R N μ hμ = c • 1`, pairing the Gram polynomials of
+{lean}`ξ` and {lean}`η` equals {lean}`c * (ξ ⬝ᵥ (gramMatrix R N μ *ᵥ η))`. -/
 theorem jetPairing_sum_gramMatrix_mulVec_sum [DecidableEq (BoundedSSYT N μ)]
     (hμ : μ.colLen 0 ≤ n) {c : R}
     (hGF : gramMatrix R N μ * jetPairingMatrix R N μ hμ = c • 1)

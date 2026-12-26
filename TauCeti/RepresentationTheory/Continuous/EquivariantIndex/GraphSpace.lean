@@ -9,47 +9,52 @@ public import TauCeti.RepresentationTheory.Continuous.EquivariantIndex
 public import TauCeti.RepresentationTheory.Continuous.GraphSpace
 public import TauCeti.RepresentationTheory.Continuous.HermitianDilation
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of closed operators on a common domain
 
-Let a compact group `G` act on Hilbert spaces `H` and `K` by strongly continuous unitary
-representations `π` and `ρ`, let `ι : D →L H` be an injective operator from a Banach space, and let
-`A : D →L K`. The partial operator `ι x ↦ A x`, with domain `range ι`
-(`LinearMap.domainOperator`), is the form taken by an elliptic operator of order `m` realized in
-`L²` with domain the Sobolev space `H^m`. When it is closed and commutes with the actions, it is an
-intertwining map from its graph space (`LinearPMap.graphSndIntertwiningMap`), and when it is
-Fredholm it has an equivariant index `[ker] - [coker]` in the representation ring of `G`
-(`ContIntertwiningMap.equivariantIndex`).
+Let a compact group $`G` act on Hilbert spaces $`H` and $`K` by strongly continuous unitary
+representations $`\pi` and $`\rho`, let $`\iota : D \to L H` be an injective operator from a Banach
+space, and let $`A : D \to L K`. The partial operator $`\iota x \mapsto A x`, with domain
+$`\operatorname{range}(\iota)` ({name}`LinearMap.domainOperator`), is the form taken by an elliptic
+operator of order $`m` realized in $`L^2` with domain the Sobolev space $`H^m`. When it is closed
+and commutes with the actions, it is an intertwining map from its graph space
+({name}`LinearPMap.graphSndIntertwiningMap`), and when it is Fredholm it has an equivariant index
+$`[\ker] - [\operatorname{coker}]` in the representation ring of $`G`
+({name}`ContIntertwiningMap.equivariantIndex`).
 
-Operators `A'` with the same domain have graph spaces equivalent to that of `A` as
-representations (`ContinuousLinearMap.domainOperatorGraphSpaceRepresentationEquiv`), so all of
-them can be read as intertwining maps on the single graph space of `A`, through which they are
-`A'` composed with a fixed isomorphism onto `D`. This turns the homotopy invariance of the
-equivariant index on fixed Hilbert spaces into statements about the operators `A' : D →L K`:
+Operators $`A'` with the same domain have graph spaces equivalent to that of $`A` as
+representations ({name}`ContinuousLinearMap.domainOperatorGraphSpaceRepresentationEquiv`), so all of
+them can be read as intertwining maps on the single graph space of $`A`, through which they are
+$`A'` composed with a fixed isomorphism onto $`D`. This turns the homotopy invariance of the
+equivariant index on fixed Hilbert spaces into statements about the operators $`A' : D \to L K`:
 
-* **Compact perturbations.** If `A' - A` is compact, then `A` and `A'` have the same
-  equivariant index
-  (`equivariantIndex_graphSndIntertwiningMap_eq_of_isCompactOperator_sub` in
-  `ContinuousLinearMap`).
-  For elliptic operators this says that perturbations of lower order keep the equivariant index.
-* **Continuous families.** Along a family `x ↦ A x` continuous in the norm of `D →L K`, the
+* *Compact perturbations.* If $`A' - A` is compact, then $`A` and $`A'` have the same equivariant
+  index
+  ({forward (full := ContinuousLinearMap.equivariantIndex_graphSndIntertwiningMap_eq_of_isCompactOperator_sub)}`equivariantIndex_graphSndIntertwiningMap_eq_of_isCompactOperator_sub`
+  in {name}`ContinuousLinearMap`). For elliptic operators this says that perturbations of lower
+  order keep the equivariant index.
+* *Continuous families.* Along a family $`x \mapsto A x` continuous in the norm of $`D \to L K`, the
   equivariant index is locally constant
-  (`ContinuousLinearMap.isLocallyConstant_equivariantIndex_graphSndIntertwiningMap`).
-  For elliptic operators of order `m` the norm of `D →L K` is that of operators
-  `H^m → L²`, so the equivariant index is constant along homotopies of elliptic operators
-  continuous from `H^m` to `L²`.
+  ({forward}`ContinuousLinearMap.isLocallyConstant_equivariantIndex_graphSndIntertwiningMap`).
+  For elliptic operators of order $`m` the norm of $`D \to L K` is that of operators
+  $`H^m \to L^2`, so the equivariant index is constant along homotopies of elliptic operators
+  continuous from $`H^m` to $`L^2`.
 
-For any closed densely defined equivariant operator `f`, Fredholm on its graph space, the
-equivariant index is the class of the kernel of `f` minus the class of the kernel of its adjoint
-(`LinearPMap.equivariantIndex_graphSndIntertwiningMap`): the kernel of `f.graphSnd` is that of
-`f` through the first projection (`LinearPMap.kerRepresentationGraphSndEquiv`), and its cokernel
-is the orthogonal complement of the range of `f`, which is `ker f†`
-(`LinearPMap.orthogonal_range_eq_ker_adjoint`).
+For any closed densely defined equivariant operator $`f`, Fredholm on its graph space, the
+equivariant index is the class of the kernel of $`f` minus the class of the kernel of its adjoint
+({forward}`LinearPMap.equivariantIndex_graphSndIntertwiningMap`): the kernel of
+{name}`LinearPMap.graphSnd` for $`f` is that of $`f` through the first projection
+({name}`LinearPMap.kerRepresentationGraphSndEquiv`), and its
+cokernel is the orthogonal complement of the range of $`f`, which is $`\ker f^\dagger`
+({name}`LinearPMap.orthogonal_range_eq_ker_adjoint`).
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6 (the index of an equivariant elliptic operator depends only on the homotopy class
   of its symbol).
 -/
@@ -70,12 +75,12 @@ variable {𝕜 G D H K : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [Is
   (hπu : π.IsUnitary) (hρu : ρ.IsUnitary)
 
 include hπu hρu in
-/-- **Compact perturbations on a common domain keep the equivariant index.** Let `A, A' : D →L K`
-be such that the partial operators `ι x ↦ A x` and `ι x ↦ A' x`, with domain `range ι`, are closed,
-commute with unitary representations `π` and `ρ` of a compact group, and are Fredholm on their
-graph spaces. If `A' - A` is compact, they have the same equivariant index. (That `A'` is Fredholm
-follows from the other hypotheses; it is assumed only because its equivariant index takes it as an
-argument.) -/
+/-- *Compact perturbations on a common domain keep the equivariant index.* Let $`A, A' : D \to L K`
+be such that the partial operators $`\iota x \mapsto A x` and $`\iota x \mapsto A' x`, with domain
+$`\operatorname{range}(\iota)`, are closed, commute with unitary representations {lean}`π` and
+{lean}`ρ` of a compact group, and are Fredholm on their graph spaces. If $`A' - A` is compact, they
+have the same equivariant index. (That {lean}`A'` is Fredholm follows from the other hypotheses; it
+is assumed only because its equivariant index takes it as an argument.) -/
 theorem equivariantIndex_graphSndIntertwiningMap_eq_of_isCompactOperator_sub
     {A A' : D →L[𝕜] K}
     (hcl : (ι.toLinearMap.domainOperator A.toLinearMap hι).IsClosed)
@@ -118,11 +123,11 @@ theorem equivariantIndex_graphSndIntertwiningMap_eq_of_isCompactOperator_sub
           (isUnitary_graphSpaceRepresentation hf hπu hρu) hρu hF hC'
 
 include hπu hρu in
-/-- **The equivariant index is locally constant along continuous families on a common domain.**
-Let `x ↦ A x` be a family of operators `D →L K`, continuous in operator norm, such that each
-partial operator `ι y ↦ A x y`, with domain `range ι`, is closed, commutes with unitary
-representations `π` and `ρ` of a compact group, and is Fredholm on its graph space. Then its
-equivariant index is a locally constant function of `x`. -/
+/-- *The equivariant index is locally constant along continuous families on a common domain.* Let
+$`x \mapsto A x` be a family of operators $`D \to L K`, continuous in operator norm, such that each
+partial operator $`\iota y \mapsto A x y`, with domain $`\operatorname{range}(\iota)`, is closed,
+commutes with unitary representations {lean}`π` and {lean}`ρ` of a compact group, and is Fredholm on
+its graph space. Then its equivariant index is a locally constant function of $`x`. -/
 theorem isLocallyConstant_equivariantIndex_graphSndIntertwiningMap {X : Type*}
     [TopologicalSpace X] {A : X → D →L[𝕜] K} (hA : Continuous A)
     (hcl : ∀ x, (ι.toLinearMap.domainOperator (A x).toLinearMap hι).IsClosed)
@@ -178,13 +183,15 @@ variable {𝕜 G E F : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [Norm
   [CompleteSpace F] {f : E →ₗ.[𝕜] F} {π : ContRepresentation 𝕜 G E}
   {ρ : ContRepresentation 𝕜 G F}
 
-/-- **The equivariant index of a closed operator** is the class of its kernel minus the class of
-the kernel of its adjoint. Let `f` be a closed densely defined operator commuting with strongly
-continuous unitary representations `π` and `ρ` on Hilbert spaces, whose bounded realization
-`f.graphSnd` on its graph space is Fredholm. Then the equivariant index of the intertwining map
-`f.graphSnd` is `[ker f] - [ker f†]`, where `G` acts on `ker f` by restriction of `π` and on
-`ker f†` by restriction of `ρ`. The instance arguments, which hold for every such Fredholm `f`,
-are the ones needed to state the formula. -/
+/-- *The equivariant index of a closed operator* is the class of its kernel minus the class of the
+kernel of its adjoint. Let {lean}`f` be a closed densely defined operator commuting with strongly
+continuous unitary representations {lean}`π` and {lean}`ρ` on Hilbert spaces, whose bounded
+realization {lean}`f.graphSnd` on its graph space is Fredholm. Then the equivariant index of the
+intertwining map {lean}`f.graphSnd` is $`[\ker f] - [\ker f^\dagger]`, where {lean}`G` acts on
+{lean}`ker f` by restriction of {lean}`π` and on {lean}`ker f†` by restriction of {lean}`ρ`. The
+instance arguments, which hold for every such Fredholm {lean}`f`, are the ones needed to state the
+formula.
+-/
 theorem equivariantIndex_graphSndIntertwiningMap (hf : f.IsEquivariant π ρ) (hcl : f.IsClosed)
     (hd : Dense (f.domain : Set E)) (hπu : π.IsUnitary) (hρu : ρ.IsUnitary)
     (hF : (graphSndIntertwiningMap hf).toContinuousLinearMap.IsFredholm)

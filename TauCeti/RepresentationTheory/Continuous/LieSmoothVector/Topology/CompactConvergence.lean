@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
 
+set_option doc.verso true
+
 /-!
 # Compact convergence of orbit derivatives of smooth vectors
 
@@ -20,7 +22,7 @@ implication it suffices to evaluate each word derivative at the identity.
 
 ## References
 
-* W. Casselman, *Canonical Extensions of Harish-Chandra Modules to Representations of G*,
+* W. Casselman, _Canonical Extensions of Harish-Chandra Modules to Representations of G_,
   Canadian Journal of Mathematics 41 (1989), Lemmas 1.1–1.2.
 -/
 

@@ -23,12 +23,13 @@ the new row, each shortened by that box, form a diagram $`\gamma`, and the colum
 box form a diagram $`\kappa`. Expanding the branching vector along the new row leaves, in the
 $`N \times n` matrix of variables, the product of the highest-weight bideterminant of $`\gamma` with
 its rows permuted and the highest-weight bideterminant of $`\kappa`. This polynomial lies in the
-dual Weyl module of $`\nu`, where `ν.rowLen = γ.rowLen + κ.rowLen`, so the hook number of $`\nu`
-times it is the Gram polynomial of an integral vector. This file shows that a possibly smaller
-multiplier suffices: the hook number of the diagram formed by the columns of $`\nu` of height at
-least $`q`, as soon as every column of $`\kappa` has height at least $`q` and the permutation
-$`\sigma` of the rows satisfies $`a \le \sigma a + 1` for every row $`a`. The columns of height
-below $`q` then do not count in the bound $`(L^L)^3`.
+dual Weyl module of $`\nu`, where
+$`\operatorname{rowLen}(\nu) = \operatorname{rowLen}(\gamma) + \operatorname{rowLen}(\kappa)`, so
+the hook number of $`\nu` times it is the Gram polynomial of an integral vector. This file shows
+that a possibly smaller multiplier suffices: the hook number of the diagram formed by the columns of
+$`\nu` of height at least $`q`, as soon as every column of $`\kappa` has height at least $`q` and
+the permutation $`\sigma` of the rows satisfies $`a \le \sigma a + 1` for every row $`a`. The
+columns of height below $`q` then do not count in the bound $`(L^L)^3`.
 
 ## Main results
 
@@ -42,18 +43,23 @@ below $`q` then do not count in the bound $`(L^L)^3`.
 
 ## Provenance
 
-Ported from `New.GL.exists_smul_weylKernel_mul_weylKernel_eq_toPoly` and
-`New.GL.exists_smul_weylKernel_mul_eq_toPoly` (with the auxiliary
-`New.GL.exists_hookNumber_smul_eq_of_comulMatrix_mulVec_eq`, `New.GL.exists_add_eq_of_add_eq` and
-`New.GL.diagramWeight_add_le_of_ne_zero`) in [src/Lib/GLn/Branching/NormBound.lean][NormBound] of
-leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0) at commit [bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from `grh-lean`
-(https://github.com/lsernau/grh-lean). There the statements are over products of general linear
+Ported from the source's theorem on a scaled product of two Weyl kernels being a Gram polynomial and
+[New.GL.exists\_smul\_weylKernel\_mul\_eq\_toPoly][NormBound-494] (with the auxiliary
+[New.GL.exists\_hookNumber\_smul\_eq\_of\_comulMatrix\_mulVec\_eq][NormBound-406],
+[New.GL.exists\_add\_eq\_of\_add\_eq][NormBound-373] and
+the source's auxiliary lemma bounding diagram weights) in
+[src/Lib/GLn/Branching/NormBound.lean][NormBound] of leanprover-community/riemann-hypothesis
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0) at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from
+[grh-lean](https://github.com/lsernau/grh-lean). There the statements are over products of general linear
 groups in the multi-coloured model; here they are stated for one $`\operatorname{GL}_N` in the
 semistandard tableau model, with the short and long columns split by
 {name}`YoungDiagram.ofRowLensFin` and {name}`YoungDiagram.dropRows`.
 
 [NormBound]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Branching/NormBound.lean
+[NormBound-373]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Branching/NormBound.lean#L373
+[NormBound-406]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Branching/NormBound.lean#L406
+[NormBound-494]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Branching/NormBound.lean#L494
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
@@ -70,7 +76,7 @@ variable {N n : ℕ}
 /-- The hook number of $`\nu = \gamma + \kappa` times the product of the Gram polynomials of the
 evaluation vector of {lean}`γ` at the permutation matrix of {lean}`σ` and of the highest-weight
 vector of {lean}`κ` is the Gram polynomial of an integral vector $`\zeta`, and $`\zeta` has weight
-`a ↦ γ.rowLen (σ a) + κ.rowLen a`. -/
+{lean}`fun a : Fin N ↦ γ.rowLen (σ a) + κ.rowLen a`. -/
 private theorem exists_gramPoly_eq_hookNumber_smul_gramPoly_mul {γ κ ν : YoungDiagram}
     [DecidableEq (BoundedSSYT N κ)] (hγκ : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i)
     (hνN : ν.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) (hγN : γ.colLen 0 ≤ N) (hγn : γ.colLen 0 ≤ n)
@@ -111,9 +117,10 @@ private theorem exists_gramPoly_eq_hookNumber_smul_gramPoly_mul {γ κ ν : Youn
   simp only [pow_add, Finset.prod_mul_distrib, eκ]
 
 /-- Cancelling the factor of {lean}`β`. Let $`\nu = \beta + \alpha` and $`\gamma = \beta + \gamma'`,
-and write $`e_{\mu}` for the evaluation vector `evalVector μ _ (σ.permMatrix ℤ)`. If the Gram
-polynomial of {lean}`ζ` is the hook number of {lean}`ν` times $`P_{\gamma}(e_{\gamma}) \cdot G` and
-the multiplication matrix sends {lean}`ζ` to the pure tensor of $`e_{\beta}` and {lean}`b`, then the
+and write $`e_{\mu}` for the evaluation vector
+$`\operatorname{evalVector}(\mu, \_, \operatorname{permMatrix}(\sigma))`. If the Gram polynomial of
+{lean}`ζ` is the hook number of {lean}`ν` times $`P_{\gamma}(e_{\gamma}) \cdot G` and the
+multiplication matrix sends {lean}`ζ` to the pure tensor of $`e_{\beta}` and {lean}`b`, then the
 Gram polynomial of {lean}`b` is the hook number of {lean}`ν` times
 $`P_{\gamma'}(e_{\gamma'}) \cdot G`. -/
 private theorem gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq {β α γ γ' ν : YoungDiagram}
@@ -185,10 +192,11 @@ private theorem exists_gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq {β α
 /-- *Integrality of a product of two extremal bideterminants, with a small denominator.* Let
 $`\nu = \beta + \alpha = \gamma + \kappa` and $`\gamma = \beta + \gamma'` (as sums of row lengths),
 let {lean}`σ` be a permutation of the {lean}`N` rows, and suppose that every letter $`a` with
-`β.rowLen (σ a) ≠ 0` satisfies `β.rowLen (σ a) + α.rowLen 0 ≤ γ.rowLen (σ a) + κ.rowLen a`. Then the
-hook number of {lean}`α` times the product of the highest-weight bideterminant of {lean}`γ` with
-rows permuted by {lean}`σ` and the highest-weight bideterminant of {lean}`κ` is the Gram polynomial
-of an integral vector for {lean}`ν`. -/
+$`\operatorname{rowLen}(\beta, \sigma(a)) \neq 0` satisfies
+$`\operatorname{rowLen}(\beta, \sigma(a)) + \operatorname{rowLen}(\alpha, 0) \le \operatorname{rowLen}(\gamma, \sigma(a)) + \operatorname{rowLen}(\kappa, a)`.
+Then the hook number of {lean}`α` times the product of the highest-weight bideterminant of {lean}`γ`
+with rows permuted by {lean}`σ` and the highest-weight bideterminant of {lean}`κ` is the Gram
+polynomial of an integral vector for {lean}`ν`. -/
 theorem exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul
     {β α γ γ' κ ν : YoungDiagram}
     (hν : ∀ i, ν.rowLen i = β.rowLen i + α.rowLen i)
@@ -225,11 +233,11 @@ theorem exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul
       (gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq hν hγ hνN hνn hγN hγn hβN hαn hγ'N
         hγ'n σ hζ hb)
 
-/-- Splitting off the long columns. With `A = ν.rowLen (q - 1)`, the first $`A` columns of
-{lean}`ν`, which are its columns of height at least {lean}`q`, form a diagram $`\alpha`, its other
-columns form $`\beta`, and the columns of {lean}`γ` of height at least {lean}`q` form $`\gamma'`. If
-every column of {lean}`κ` has height at least {lean}`q` and $`a \le \sigma a + 1` for every row
-$`a`, these satisfy the hypotheses of
+/-- Splitting off the long columns. With $`A` equal to {lean}`ν.rowLen (q - 1)`, the first $`A`
+columns of {lean}`ν`, which are its columns of height at least {lean}`q`, form a diagram $`\alpha`,
+its other columns form $`\beta`, and the columns of {lean}`γ` of height at least {lean}`q` form
+$`\gamma'`. If every column of {lean}`κ` has height at least {lean}`q` and $`a \le \sigma a + 1` for
+every row $`a`, these satisfy the hypotheses of
 {name}`exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul`. -/
 private theorem exists_rowLen_eq_add_of_le_add_one {γ κ ν : YoungDiagram}
     (hγκ : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i) (hνN : ν.colLen 0 ≤ N) {q : ℕ}

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basis
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.AggregateWeight
 
+set_option doc.verso true
+
 /-!
 # Row degrees in standard bideterminant coordinates
 
@@ -17,10 +19,12 @@ at that row. In coordinates indexed by classes and by products of standard bases
 of these degrees is the same for every row. The formula counts the powers charged when one
 row of variables is scaled in integral coordinates on a space of forms.
 
-The total-degree computation is the mean-degree step `New.Data.sumDegreeOf_eq` and
-`New.Data.mul_sumDegreeOf_le` in `grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean`
-of lsernau/grh-lean (revision `72fead1`). Here the average is computed exactly from the
-semistandard tableau basis.
+The total-degree computation is the mean-degree step the source's lemma computing the sum of degrees
+exactly (sumDegreeOf\_eq in the source's namespace New.Data) and the source's lemma bounding the
+scaled sum of degrees in
+[grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). Here
+the average is computed exactly from the semistandard tableau basis.
 -/
 
 public section
@@ -29,8 +33,8 @@ open Finset MvPolynomial
 
 namespace TauCeti.DualWeylModule
 
-/-- The degree of a standard bideterminant in the variables in row `a` is the number of
-occurrences of `a` in its tableau. -/
+/-- The degree of a standard bideterminant in the variables in row {lean}`a` is the number of
+occurrences of {lean}`a` in its tableau. -/
 @[simp] theorem weightedTotalDegree_bideterminant_ssytFilling (R : Type*)
     [CommRing R] [Nontrivial R] {N n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n)
     (T : BoundedSSYT N μ) (a : Fin N) :
@@ -47,7 +51,7 @@ occurrences of `a` in its tableau. -/
     (hhom.weighted_total_degree hp))
 
 /-- In a family of standard bideterminant bases, take one basis coordinate at each place and
-add its degrees in row `a`. Summing over all such choices and all classes, then multiplying by
+add its degrees in row {lean}`a`. Summing over all such choices and all classes, then multiplying by
 the number of rows, gives the number of coordinates times the total size of the shapes. -/
 theorem card_mul_sum_prod_sum_weightedTotalDegree_standardBasis (R : Type*) [CommRing R]
     [Nontrivial R] {C σ : Type*} [Fintype C] [Fintype σ] [DecidableEq σ] {N : ℕ}

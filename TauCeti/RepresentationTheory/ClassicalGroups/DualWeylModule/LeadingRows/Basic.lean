@@ -11,64 +11,82 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Tensor
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Data.Fin.Cast
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading-row fillings of a Young diagram and the Levi-summand lift
 
-Removing the first `q` rows from a Young diagram `μ` produces `μ.dropRows q`
-(`YoungDiagram.dropRows`). Given a column-strict filling `T₀` of `μ.dropRows q` in `M` letters,
-`ColumnStrictFilling.leadingWedge q T₀` prepends the leading letters `0, …, q - 1` (truncated to
-`0, …, μ.colLen j - 1` in columns of height `< q`) and shifts the entries of `T₀` by `q`, giving
-a column-strict filling of `μ` in `q + M` letters.
+Removing the first $`q` rows from a Young diagram $`\mu` produces
+{forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).dropRows q`
+({name}`YoungDiagram.dropRows`). Given a column-strict filling $`T_0` of
+{forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).dropRows q` in $`M` letters,
+{forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling.leadingWedge q T₀` prepends the
+leading letters $`0, \ldots, q - 1` (truncated to $`0, \ldots, \operatorname{colLen}(\mu, j) - 1` in
+columns of height $`< q`) and shifts the entries of $`T_0` by $`q`, giving a column-strict filling
+of $`\mu` in $`q + M` letters.
 
-The matrix `leadingWedgeMatrix R q M μ` sends each basis tensor `T₀` to
-`ColumnStrictFilling.leadingWedge q T₀`. Evaluated on block-diagonal matrices
-`Matrix.fromBlocksOne q y = diag(1_q, y)`, the bideterminants of column-strict fillings vanish
-outside the range of `leadingWedge q` and restrict to the bideterminants of `μ.dropRows q` on the
-range. Consequently, `leadingWedgeMatrix` intertwines the evaluation vectors `evalVector` of `y`
-and `Matrix.fromBlocksOne q y` under `tensorEmbedding`, and maps the image of
-`tensorEmbedding R M (μ.dropRows q)` into the image of `tensorEmbedding R (q + M) μ` over every
-commutative ring `R`.
+The matrix $`\operatorname{leadingWedgeMatrix}(R, q, M, \mu)` sends each basis tensor $`T_0` to
+{forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling.leadingWedge q T₀`. Evaluated on
+block-diagonal matrices $`\operatorname{fromBlocksOne}(q, y) = \operatorname{diag}(1_q, y)`, the
+bideterminants of column-strict fillings vanish outside the range of
+$`\operatorname{leadingWedge}(q)` and restrict to the bideterminants of
+{forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).dropRows q` on the range.
+Consequently, {forward (full := TauCeti.DualWeylModule.leadingWedgeMatrix)}`leadingWedgeMatrix`
+intertwines the evaluation vectors {name}`TauCeti.DualWeylModule.evalVector` of $`y` and
+$`\operatorname{fromBlocksOne}(q, y)` under
+{forward_lean (ns := TauCeti.DualWeylModule)}`tensorEmbedding`, and maps the image of
+$`\operatorname{tensorEmbedding}(R, M, \operatorname{dropRows}(\mu, q))` into the image of
+$`\operatorname{tensorEmbedding}(R, q + M, \mu)` over every commutative ring $`R`.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.leadingWedgeMatrix R q M μ`: the indicator matrix sending each basis
-  tensor `T₀` of `μ.dropRows q` to `ColumnStrictFilling.leadingWedge q T₀`.
-* `TauCeti.DualWeylModule.leadingWedgePi`: the corresponding lift on tuples of fillings for a
-  finite family of places `τ : Φ` with independent row cutoffs `q τ`.
+* $`\operatorname{leadingWedgeMatrix}(R, q, M, \mu)`: the indicator matrix sending each basis
+  tensor $`T_0` of {forward_lean (ns := TauCeti.DualWeylModule)}`(μ : YoungDiagram).dropRows q` to
+  {forward_lean (ns := TauCeti.DualWeylModule)}`ColumnStrictFilling.leadingWedge q T₀`.
+* {forward}`TauCeti.DualWeylModule.leadingWedgePi`: the corresponding lift on tuples of fillings for
+  a finite family of places $`\tau : \Phi` with independent row cutoffs $`q \tau`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.leadingWedgeMatrix_mulVec_leadingWedge`,
-  `TauCeti.DualWeylModule.leadingWedgeMatrix_mulVec_of_notMem_range`, and
-  `TauCeti.DualWeylModule.kroneckerPi_leadingWedgeMatrix_apply`: action of `leadingWedgeMatrix` on
-  vectors and indicator entries of its Kronecker product `Matrix.kroneckerPi`.
-* `TauCeti.DualWeylModule.eval_columnMinor_fromBlocks_leadingWedge`,
-  `TauCeti.DualWeylModule.eval_bideterminant_fromBlocks_leadingWedge`,
-  `TauCeti.DualWeylModule.eval_bideterminant_fromBlocksOne_leadingWedge`, and
-  `TauCeti.DualWeylModule.eval_bideterminant_fromBlocksOne_eq_zero`: Schur-complement evaluation of
-  column-strict bideterminants at block matrices `fromBlocks A B C D` (with `[Invertible A]`) and
-  specialization to `Matrix.fromBlocksOne q y`.
-* `TauCeti.DualWeylModule.leadingWedgeMatrix_mulVec_tensorEmbedding_evalVector` and
-  `TauCeti.DualWeylModule.kroneckerPi_leadingWedgeMatrix_mulVec_prodTensorEmbedding_prodEvalVector`:
+* {forward}`TauCeti.DualWeylModule.leadingWedgeMatrix_mulVec_leadingWedge`,
+  {forward}`TauCeti.DualWeylModule.leadingWedgeMatrix_mulVec_of_notMem_range`, and
+  {forward}`TauCeti.DualWeylModule.kroneckerPi_leadingWedgeMatrix_apply`: action of
+  {forward (full := TauCeti.DualWeylModule.leadingWedgeMatrix)}`leadingWedgeMatrix` on vectors and
+  indicator entries of its Kronecker product {name}`Matrix.kroneckerPi`.
+* {forward}`TauCeti.DualWeylModule.eval_columnMinor_fromBlocks_leadingWedge`,
+  {forward}`TauCeti.DualWeylModule.eval_bideterminant_fromBlocks_leadingWedge`,
+  {forward}`TauCeti.DualWeylModule.eval_bideterminant_fromBlocksOne_leadingWedge`, and
+  {forward}`TauCeti.DualWeylModule.eval_bideterminant_fromBlocksOne_eq_zero`: Schur-complement
+  evaluation of column-strict bideterminants at block matrices
+  $`\operatorname{fromBlocks}(A, B, C, D)` (with an {name}`Invertible` instance on $`A`)
+  and specialization to
+  $`\operatorname{fromBlocksOne}(q, y)`.
+* {forward}`TauCeti.DualWeylModule.leadingWedgeMatrix_mulVec_tensorEmbedding_evalVector` and
+  {forward}`TauCeti.DualWeylModule.kroneckerPi_leadingWedgeMatrix_mulVec_prodTensorEmbedding_prodEvalVector`:
   evaluation compatibility for one place and for a finite family of places with independent cutoffs
-  `q τ`, over every commutative ring `R`.
-* `TauCeti.DualWeylModule.tensorEmbedding_mul_submatrix_leadingWedgeMatrix`,
-  `TauCeti.DualWeylModule.exists_tensorEmbedding_mulVec_eq_leadingWedgeMatrix`, and
-  `TauCeti.DualWeylModule.exists_prodTensorEmbedding_mulVec_eq`: matrix intertwining
+  $`q \tau`, over every commutative ring $`R`.
+* {forward}`TauCeti.DualWeylModule.tensorEmbedding_mul_submatrix_leadingWedgeMatrix`,
+  {forward}`TauCeti.DualWeylModule.exists_tensorEmbedding_mulVec_eq_leadingWedgeMatrix`, and
+  {forward}`TauCeti.DualWeylModule.exists_prodTensorEmbedding_mulVec_eq`: matrix intertwining
   identity and tensor-image preservation for one place and for a finite family of places with
-  independent cutoffs `q τ`, over every commutative ring `R`.
+  independent cutoffs $`q \tau`, over every commutative ring $`R`.
 
 ## Provenance
 
-Adapted and generalized from `New.flatColumns`, `New.leadingWedge`, `New.blockArray`,
-`New.leadingWedgeMatrix`, `New.aeval_fillingPoly_leadingWedge`,
-`New.leadingWedgeMatrix_mulVec_weylEval`, and
-`New.exists_fillingMatrix_mulVec_eq_leadingWedgeMatrix_mulVec` in
-`src/Lib/GLn/SchurModule/LeadingRows.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision `72fead1`,
-where these results were stated over `ℤ` for multi-colour Borel semi-invariants; here they are
-proved over every commutative ring `R` in the standard bideterminant basis.
+Adapted and generalized from New.flatColumns, New.leadingWedge, New.blockArray,
+New.leadingWedgeMatrix, New.aeval\_fillingPoly\_leadingWedge,
+New.leadingWedgeMatrix\_mulVec\_weylEval, and
+New.exists\_fillingMatrix\_mulVec\_eq\_leadingWedgeMatrix\_mulVec in
+[src/Lib/GLn/SchurModule/LeadingRows.lean][LeadingRows] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision
+[72fead1][grhlean-72fead1], where these results were stated over $`\mathbb{Z}` for multi-colour
+Borel semi-invariants; here they are proved over every commutative ring $`R` in the standard
+bideterminant basis.
+
+[LeadingRows]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/LeadingRows.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -81,8 +99,8 @@ section LeadingWedgeMatrixBasic
 
 variable {R : Type*} [Zero R] [One R] {q M : ℕ} {μ : YoungDiagram}
 
-/-- The indicator matrix sending each basis tensor `T₀` of `μ.dropRows q` in `M` letters to
-`leadingWedge q T₀` of `μ` in `q + M` letters. -/
+/-- The indicator matrix sending each basis tensor $`T_0` of {lean}`μ.dropRows q` in {lean}`M`
+letters to {forward_lean}`leadingWedge q T₀` of {lean}`μ` in $`q + M` letters. -/
 def leadingWedgeMatrix (R : Type*) [Zero R] [One R] (q M : ℕ) (μ : YoungDiagram)
     [DecidableEq (ColumnStrictFilling (q + M) μ)] :
     Matrix (ColumnStrictFilling (q + M) μ) (ColumnStrictFilling M (μ.dropRows q)) R :=
@@ -131,10 +149,11 @@ section Evaluation
 
 variable {R : Type*} [CommRing R] {q M n : ℕ} {μ : YoungDiagram}
 
-/-- **Per-column Schur-complement evaluation of `leadingWedge q T₀`.** At a block matrix
-`X = (fromBlocks A B C D).submatrix finSumFinEquiv.symm finSumFinEquiv.symm` with `[Invertible A]`,
-the `j`-th column minor of `leadingWedge q T₀` evaluates to the leading minor of `A` (when
-`μ.colLen j ≤ q`) or `A.det` times the `j`-th column minor of `T₀` at `D - C * ⅟A * B`. -/
+/-- *Per-column Schur-complement evaluation of {lean}`leadingWedge q T₀`.* At a block matrix
+$`X = \operatorname{fromBlocks}(A, B, C, D)` reindexed on both sides by the inverse of
+{name}`finSumFinEquiv` with {lean}`[Invertible A]`, the {lean}`j`-th column minor of
+{lean}`leadingWedge q T₀` evaluates to the leading minor of {lean}`A` (when {lean}`μ.colLen j ≤ q`)
+or {lean}`A.det` times the {lean}`j`-th column minor of {lean}`T₀` at {lean}`D - C * ⅟A * B`. -/
 theorem eval_columnMinor_fromBlocks_leadingWedge (hμ : μ.colLen 0 ≤ q + n)
     (A : Matrix (Fin q) (Fin q) R) [Invertible A] (B : Matrix (Fin q) (Fin n) R)
     (C : Matrix (Fin M) (Fin q) R) (D : Matrix (Fin M) (Fin n) R)
@@ -194,11 +213,12 @@ theorem eval_columnMinor_fromBlocks_leadingWedge (hμ : μ.colLen 0 ≤ q + n)
     ext a b
     simp [Matrix.mul_apply, r, c]
 
-/-- **Schur-complement evaluation of `leadingWedge q T₀`.** At a block matrix
-`X = (fromBlocks A B C D).submatrix finSumFinEquiv.symm finSumFinEquiv.symm` with `[Invertible A]`,
-evaluating `bideterminant R μ hμ (leadingWedge q T₀).filling` yields the bideterminant of `T₀` at
-the Schur complement `D - C * ⅟A * B`, multiplied by a product of leading minors of `A` independent
-of `T₀`. -/
+/-- *Schur-complement evaluation of {lean}`leadingWedge q T₀`.* At a block matrix
+$`X = \operatorname{fromBlocks}(A, B, C, D)` reindexed on both sides by the inverse of
+{name}`finSumFinEquiv` with {lean}`[Invertible A]`, evaluating
+{lean}`bideterminant R μ hμ (leadingWedge q T₀).filling` yields the bideterminant of {lean}`T₀` at
+the Schur complement {lean}`D - C * ⅟A * B`, multiplied by a product of leading minors of {lean}`A`
+independent of {lean}`T₀`. -/
 theorem eval_bideterminant_fromBlocks_leadingWedge (hμ : μ.colLen 0 ≤ q + n)
     (A : Matrix (Fin q) (Fin q) R) [Invertible A] (B : Matrix (Fin q) (Fin n) R)
     (C : Matrix (Fin M) (Fin q) R) (D : Matrix (Fin M) (Fin n) R)
@@ -218,8 +238,9 @@ theorem eval_bideterminant_fromBlocks_leadingWedge (hμ : μ.colLen 0 ≤ q + n)
   exact Finset.prod_congr rfl fun j _ ↦
     eval_columnMinor_fromBlocks_leadingWedge hμ A B C D T₀ j
 
-/-- For every column `j`, evaluating the `j`-th column minor of `leadingWedge q T₀` at
-`Matrix.fromBlocksOne q y` equals the `j`-th column minor of `T₀` at `y`. -/
+/-- For every column {lean}`j`, evaluating the {lean}`j`-th column minor of
+{lean}`leadingWedge q T₀` at {lean}`Matrix.fromBlocksOne q y` equals the {lean}`j`-th column minor
+of {lean}`T₀` at {lean}`y`. -/
 theorem eval_columnMinor_fromBlocksOne_leadingWedge (hμ : μ.colLen 0 ≤ q + n)
     (y : Matrix (Fin M) (Fin n) R) (T₀ : ColumnStrictFilling M (μ.dropRows q)) (j : ℕ) :
     eval (fun p ↦ fromBlocksOne q y p.fst p.snd)
@@ -242,8 +263,8 @@ theorem eval_columnMinor_fromBlocksOne_leadingWedge (hμ : μ.colLen 0 ≤ q + n
   rw [hpref]
   simp
 
-/-- Evaluating the bideterminant of `leadingWedge q T₀` at `Matrix.fromBlocksOne q y` recovers the
-bideterminant of `T₀` at `y`. -/
+/-- Evaluating the bideterminant of {lean}`leadingWedge q T₀` at {lean}`Matrix.fromBlocksOne q y`
+recovers the bideterminant of {lean}`T₀` at {lean}`y`. -/
 theorem eval_bideterminant_fromBlocksOne_leadingWedge (hμ : μ.colLen 0 ≤ q + n)
     (y : Matrix (Fin M) (Fin n) R) (T₀ : ColumnStrictFilling M (μ.dropRows q)) :
     eval (fun p ↦ fromBlocksOne q y p.fst p.snd)
@@ -256,8 +277,8 @@ theorem eval_bideterminant_fromBlocksOne_leadingWedge (hμ : μ.colLen 0 ≤ q +
     map_prod, map_prod]
   exact Finset.prod_congr rfl fun j _ ↦ eval_columnMinor_fromBlocksOne_leadingWedge hμ y T₀ j
 
-/-- Evaluating the bideterminant of a column-strict filling `S` outside the range of
-`leadingWedge q` at `Matrix.fromBlocksOne q y` gives `0`. -/
+/-- Evaluating the bideterminant of a column-strict filling {lean}`S` outside the range of
+{lean}`leadingWedge q` at {lean}`Matrix.fromBlocksOne q y` gives $`0`. -/
 theorem eval_bideterminant_fromBlocksOne_eq_zero (hμ : μ.colLen 0 ≤ q + n)
     (y : Matrix (Fin M) (Fin n) R) {S : ColumnStrictFilling (q + M) μ}
     (hS : S ∉ Set.range (leadingWedge (M := M) (μ := μ) q)) :
@@ -296,10 +317,11 @@ theorem eval_bideterminant_fromBlocksOne_eq_zero (hμ : μ.colLen 0 ≤ q + n)
   rw [fromBlocksOne_apply_castAdd]
   simp only [hne, ↓reduceIte]
 
-/-- **Evaluation compatibility of `leadingWedgeMatrix`:** for every commutative ring `R` and every
-`M × n` matrix `y`,
-`leadingWedgeMatrix R q M μ *ᵥ (tensorEmbedding R M (μ.dropRows q) *ᵥ evalVector _ _ y) =
-  tensorEmbedding R (q + M) μ *ᵥ evalVector μ hμ (Matrix.fromBlocksOne q y)`. -/
+/-- *Evaluation compatibility of {name}`leadingWedgeMatrix`:* for every commutative ring {lean}`R`
+and every $`M \times n` matrix {lean}`y`,
+{lean}`(leadingWedgeMatrix R q M μ).mulVec ((tensorEmbedding R M (μ.dropRows q)).mulVec (evalVector _ _ y))`
+$`=` {lean}`(tensorEmbedding R (q + M) μ).mulVec (evalVector μ hμ (Matrix.fromBlocksOne q y))`.
+-/
 theorem leadingWedgeMatrix_mulVec_tensorEmbedding_evalVector
     [DecidableEq (ColumnStrictFilling (q + M) μ)] (hμ : μ.colLen 0 ≤ q + n)
     (y : Matrix (Fin M) (Fin n) R) :
@@ -316,10 +338,10 @@ theorem leadingWedgeMatrix_mulVec_tensorEmbedding_evalVector
   · rw [leadingWedgeMatrix_mulVec_of_notMem_range _ hS,
       eval_bideterminant_fromBlocksOne_eq_zero hμ y hS]
 
-/-- **Matrix intertwining for `leadingWedgeMatrix`:** over every commutative ring `R`, the SSYT
-submatrix of `leadingWedgeMatrix R q M μ * tensorEmbedding R M (μ.dropRows q)` intertwines
-`tensorEmbedding R (q + M) μ` with
-`leadingWedgeMatrix R q M μ * tensorEmbedding R M (μ.dropRows q)`. -/
+/-- *Matrix intertwining for {name}`leadingWedgeMatrix`:* over every commutative ring {lean}`R`, the
+SSYT submatrix of {lean}`leadingWedgeMatrix R q M μ * tensorEmbedding R M (μ.dropRows q)`
+intertwines {lean}`tensorEmbedding R (q + M) μ` with
+{lean}`leadingWedgeMatrix R q M μ * tensorEmbedding R M (μ.dropRows q)`. -/
 theorem tensorEmbedding_mul_submatrix_leadingWedgeMatrix
     [DecidableEq (ColumnStrictFilling (q + M) μ)] :
     tensorEmbedding R (q + M) μ *
@@ -353,9 +375,9 @@ theorem tensorEmbedding_mul_submatrix_leadingWedgeMatrix
   simpa only [Matrix.mulVec_apply_eq_sum, Matrix.map_apply, v, Y, φ,
     evalVector_mvPolynomialX, smul_eq_C_mul] using congrFun h S
 
-/-- **Tensor-image preservation:** over every commutative ring `R`, `leadingWedgeMatrix R q M μ`
-maps the image of `tensorEmbedding R M (μ.dropRows q)` into the image of
-`tensorEmbedding R (q + M) μ`. -/
+/-- *Tensor-image preservation:* over every commutative ring {lean}`R`,
+{lean}`leadingWedgeMatrix R q M μ` maps the image of {lean}`tensorEmbedding R M (μ.dropRows q)` into
+the image of {lean}`tensorEmbedding R (q + M) μ`. -/
 theorem exists_tensorEmbedding_mulVec_eq_leadingWedgeMatrix
     [DecidableEq (ColumnStrictFilling (q + M) μ)] (ζ : BoundedSSYT M (μ.dropRows q) → R) :
     ∃ η : BoundedSSYT (q + M) μ → R,
@@ -372,8 +394,8 @@ section MultiPlace
 
 variable {Φ : Type*} {q M n : Φ → ℕ} {μ : Φ → YoungDiagram}
 
-/-- Lifting a family of column-strict fillings of `(μ τ).dropRows (q τ)` by inserting the first
-`q τ` rows at each place `τ : Φ`. -/
+/-- Lifting a family of column-strict fillings of {lean}`(μ τ).dropRows (q τ)` by inserting the
+first {lean}`q τ` rows at each place $`\tau : \Phi`. -/
 def leadingWedgePi (q : Φ → ℕ)
     (T₀ : ∀ τ, ColumnStrictFilling (M τ) ((μ τ).dropRows (q τ))) :
     ∀ τ, ColumnStrictFilling (q τ + M τ) (μ τ) :=
@@ -385,8 +407,8 @@ theorem leadingWedgePi_apply (q : Φ → ℕ)
     leadingWedgePi q T₀ τ = leadingWedge (q τ) (T₀ τ) :=
   (rfl)
 
-/-- The Kronecker product of one-place `leadingWedgeMatrix` matrices is the indicator matrix of
-`leadingWedgePi q`. -/
+/-- The Kronecker product of one-place {name}`leadingWedgeMatrix` matrices is the indicator matrix
+of {lean}`leadingWedgePi q`. -/
 theorem kroneckerPi_leadingWedgeMatrix_apply [Fintype Φ] {R : Type*} [CommMonoidWithZero R]
     [DecidableEq (∀ τ, ColumnStrictFilling (q τ + M τ) (μ τ))]
     [∀ τ, DecidableEq (ColumnStrictFilling (q τ + M τ) (μ τ))]
@@ -396,10 +418,11 @@ theorem kroneckerPi_leadingWedgeMatrix_apply [Fintype Φ] {R : Type*} [CommMonoi
       if S = leadingWedgePi q T₀ then 1 else 0 := by
   simp [kroneckerPi_apply, Finset.prod_boole, funext_iff]
 
-/-- **Multi-place evaluation compatibility:** for a finite family of places `τ : Φ` with
-independent row cutoffs `q τ` and matrices `y τ`, `kroneckerPi` of `leadingWedgeMatrix` intertwines
-the product tensor-embedding evaluation vectors of `y` and
-`fun τ ↦ Matrix.fromBlocksOne (q τ) (y τ)` over every commutative ring `R`. -/
+/-- *Multi-place evaluation compatibility:* for a finite family of places $`\tau : \Phi` with
+independent row cutoffs $`q \tau` and matrices $`y \tau`,
+{name (full := Matrix.kroneckerPi)}`kroneckerPi` of {name}`leadingWedgeMatrix` intertwines the
+product tensor-embedding evaluation vectors of {lean}`y` and
+{lean}`fun τ ↦ Matrix.fromBlocksOne (q τ) (y τ)` over every commutative ring {lean}`R`. -/
 theorem kroneckerPi_leadingWedgeMatrix_mulVec_prodTensorEmbedding_prodEvalVector [Fintype Φ]
     [DecidableEq Φ] {R : Type*} [CommRing R]
     [∀ τ, DecidableEq (ColumnStrictFilling (q τ + M τ) (μ τ))]
@@ -417,10 +440,11 @@ theorem kroneckerPi_leadingWedgeMatrix_mulVec_prodTensorEmbedding_prodEvalVector
   exact Finset.prod_congr rfl fun τ _ ↦
     congrFun (leadingWedgeMatrix_mulVec_tensorEmbedding_evalVector (hμ τ) (y τ)) (S τ)
 
-/-- **Multi-place tensor-image preservation:** for a finite family of places `τ : Φ` with
-independent row cutoffs `q τ`, `kroneckerPi` of `leadingWedgeMatrix` maps the image of the product
-tensor embedding of `fun τ ↦ (μ τ).dropRows (q τ)` into that of `μ` over every commutative ring
-`R`. -/
+/-- *Multi-place tensor-image preservation:* for a finite family of places $`\tau : \Phi` with
+independent row cutoffs $`q \tau`, {name (full := Matrix.kroneckerPi)}`kroneckerPi` of
+{name}`leadingWedgeMatrix` maps the image of the product tensor embedding of
+{lean}`fun τ ↦ (μ τ).dropRows (q τ)` into that of {lean}`μ` over every commutative ring {lean}`R`.
+-/
 theorem exists_prodTensorEmbedding_mulVec_eq [Fintype Φ] [DecidableEq Φ]
     {R : Type*} [CommRing R]
     [∀ τ, DecidableEq (ColumnStrictFilling (q τ + M τ) (μ τ))]

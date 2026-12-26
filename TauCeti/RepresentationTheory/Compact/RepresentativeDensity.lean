@@ -8,84 +8,92 @@ module
 public import Mathlib.Topology.Algebra.StarSubalgebra
 public import TauCeti.RepresentationTheory.Compact.ApproximateIdentity
 public import TauCeti.RepresentationTheory.Compact.EigenspaceRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The representative ring is dense in `C(G)`: the analytic core of Peter-Weyl
+# The representative ring is dense in $`C(G)`: the analytic core of Peter-Weyl
 
-The **representative ring** `𝓡(G)` of `TauCeti/RepresentationTheory/Continuous/Representative.lean`
-is the span, inside `C(G, 𝕜)`, of the matrix coefficients of the finite-dimensional continuous
-representations of `G`. This file proves that on a compact group it is **uniformly dense** in
-`C(G, 𝕜)`; no separation axiom is needed for density, only for the point-separation corollaries
-below, which read closedness of points off `isClosed_singleton` and so ask for `[T1Space G]`. That
+The *representative ring* $`\mathcal{R}(G)` of
+{module}`TauCeti.RepresentationTheory.Continuous.Representative` is the span, inside
+$`C(G, \mathbb{k})`, of the matrix coefficients of the finite-dimensional continuous representations
+of $`G`. This file proves that on a compact group it is *uniformly dense* in $`C(G, \mathbb{k})`; no
+separation axiom is needed for density, only for the point-separation corollaries below, which read
+closedness of points off {name}`isClosed_singleton` and so ask for {name}`T1Space` on $`G`. That
 density is the analytic core of the Peter-Weyl theorem: it is what makes the matrix coefficients
-span a dense subspace of `L²(G)`, and hence what a Hilbert basis of `L²(G)` can be assembled from.
+span a dense subspace of $`L^2(G)`, and hence what a Hilbert basis of $`L^2(G)` can be assembled
+from.
 
 Two halves already available meet here, and neither of them presupposes any separation property of
-`𝓡(G)`.
+$`\mathcal{R}(G)`.
 
-* Every convolution `k * f` by a *symmetric* kernel lies in the uniform closure of `𝓡(G)`
-  (`TauCeti.convolutionCLM_mem_closure_representativeSubmodule`). This is the spectral half: the
-  eigenspaces of the compact self-adjoint operator `convolutionOperator k` span a dense subspace of
-  `L²(G)`, each of them is finite-dimensional and translation invariant, hence carries a
-  finite-dimensional continuous representation, and the continuous representative of an eigenvector
-  is one of its matrix coefficients.
+* Every convolution $`k \cdot f` by a _symmetric_ kernel lies in the uniform closure of
+  $`\mathcal{R}(G)` ({name}`TauCeti.convolutionCLM_mem_closure_representativeSubmodule`). This is
+  the spectral half: the eigenspaces of the compact self-adjoint operator
+  $`\operatorname{convolutionOperator}(k)` span a dense subspace of $`L^2(G)`, each of them is
+  finite-dimensional and translation invariant, hence carries a finite-dimensional continuous
+  representation, and the continuous representative of an eigenvector is one of its matrix
+  coefficients.
 * Convolution against a mollifying kernel supported near the identity moves a continuous function
   by an arbitrarily small amount in the uniform norm
-  (`TauCeti.exists_isMollifier_norm_convolutionCLM_toLp_sub_le`), and a mollifying kernel is
-  symmetric (`TauCeti.IsMollifier.inv_apply_eq_conj`). This is the approximate-identity half.
+  ({name}`TauCeti.exists_isMollifier_norm_convolutionCLM_toLp_sub_le`), and a mollifying kernel is
+  symmetric ({name}`TauCeti.IsMollifier.inv_apply_eq_conj`). This is the approximate-identity half.
 
 Putting them together, a continuous function is a uniform limit of functions in the closure of
-`𝓡(G)`, so it lies in that closure: `TauCeti.dense_representativeSubmodule`.
+$`\mathcal{R}(G)`, so it lies in that closure: {forward}`TauCeti.dense_representativeSubmodule`.
 
-**Point separation is a corollary, never an input.** Once density is known, and provided the points
-of `G` are closed, `𝓡(G)` separates the points of `G` because `C(G, 𝕜)` does: the values `0` and `1`
-of a Urysohn function at two distinct points cannot both be approximated to within `1/2` by a
-function taking equal values there. Closed points are exactly what this last step needs, and
-nothing before it, which is why only the results below carry `[T1Space G]`. Since a span separates
-two points only if one of its generators does, this upgrades to the statement that the
-*finite-dimensional continuous representations themselves* separate the points of a compact
-Hausdorff group (`TauCeti.exists_contRepresentation_apply_ne`): distinct group elements act
+*Point separation is a corollary, never an input.* Once density is known, and provided the points of
+$`G` are closed, $`\mathcal{R}(G)` separates the points of $`G` because $`C(G, \mathbb{k})` does:
+the values $`0` and $`1` of a Urysohn function at two distinct points cannot both be approximated to
+within $`1/2` by a function taking equal values there. Closed points are exactly what this last step
+needs, and nothing before it, which is why only the results below carry {name}`T1Space` on $`G`.
+Since a span separates two points only if one of its generators does, this upgrades to the statement
+that the _finite-dimensional continuous representations themselves_ separate the points of a compact
+Hausdorff group ({forward}`TauCeti.exists_contRepresentation_apply_ne`): distinct group elements act
 differently in some finite-dimensional continuous representation.
 
-Finally the density is transported to `L²(G)`. The continuous functions are dense in `L²` of a
-finite measure on a compact space (`ContinuousMap.toLp_denseRange`) and `𝓡(G)` is uniformly dense
-in them, so the images of the matrix coefficients span a dense subspace of `L²(G)`, whose
-orthogonal complement is therefore trivial. That vanishing complement is the hypothesis of
-`HilbertBasis.mkOfOrthogonalEqBot`, so it is the form used to construct the Peter-Weyl Hilbert
-basis.
+Finally the density is transported to $`L^2(G)`. The continuous functions are dense in $`L^2` of a
+finite measure on a compact space ({name}`ContinuousMap.toLp_denseRange`) and $`\mathcal{R}(G)` is
+uniformly dense in them, so the images of the matrix coefficients span a dense subspace of
+$`L^2(G)`, whose orthogonal complement is therefore trivial. That vanishing complement is the
+hypothesis of {name}`HilbertBasis.mkOfOrthogonalEqBot`, so it is the form used to construct the
+Peter-Weyl Hilbert basis.
 
 ## Implementation notes
 
 The uniform density and the point separation drawn from it are purely topological statements, so
-they take no measurable structure on `G`: the Haar measure their proofs run through is built on the
-Borel σ-algebra installed inside those proofs. Only the `L²` statements name a measure, and they
-alone carry `[MeasurableSpace G] [BorelSpace G]`.
+they take no measurable structure on $`G`: the Haar measure their proofs run through is built on the
+Borel σ-algebra installed inside those proofs. Only the $`L^2` statements name a measure, and they
+alone carry {name}`MeasurableSpace` and {name}`BorelSpace` instances on $`G`.
 
-The separation hypothesis on the point-separation results is spelled `[T1Space G]`, the closedness
-of points that the Urysohn step consumes, rather than `[T2Space G]`. On a topological group the two
-are the same condition: such a group is regular (`IsTopologicalGroup.regularSpace`), so `T1Space G`
-already delivers `T3Space G`. These are therefore the usual compact Hausdorff statements, with the
+The separation hypothesis on the point-separation results is spelled {name}`T1Space` on $`G`, the
+closedness of points that the Urysohn step consumes, rather than {name}`T2Space`. On a topological
+group the two are the same condition: such a group is regular
+({name}`IsTopologicalGroup.regularSpace`), so {name}`T1Space` for $`G` already delivers
+{name}`T3Space` for $`G`. These are therefore the usual compact Hausdorff statements, with the
 separation axiom stated at the strength the proof actually uses.
 
 ## Main statements
 
-* `TauCeti.dense_representativeSubmodule`: **the Peter-Weyl density theorem.** The representative
-  ring is uniformly dense in `C(G, 𝕜)`.
-* `TauCeti.representativeStarSubalgebra_dense`: the same, read on the representative
-  `*`-subalgebra: its topological closure is everything.
-* `TauCeti.representativeStarSubalgebra_separatesPoints`: **point separation, as a corollary.**
-* `TauCeti.exists_contRepresentation_apply_ne`: **a compact Hausdorff group has enough
-  finite-dimensional representations.** Two distinct elements act differently in some
+* {forward}`TauCeti.dense_representativeSubmodule`: *the Peter-Weyl density theorem.* The
+  representative ring is uniformly dense in $`C(G, \mathbb{k})`.
+* {forward}`TauCeti.representativeStarSubalgebra_dense`: the same, read on the representative
+  $`*`-subalgebra: its topological closure is everything.
+* {forward}`TauCeti.representativeStarSubalgebra_separatesPoints`: *point separation, as a
+  corollary.*
+* {forward}`TauCeti.exists_contRepresentation_apply_ne`: *a compact Hausdorff group has enough
+  finite-dimensional representations.* Two distinct elements act differently in some
   finite-dimensional continuous representation.
-* `TauCeti.dense_image_toLp_representativeSubmodule` and
-  `TauCeti.orthogonal_map_toLp_representativeSubmodule_eq_bot`: the representative ring is dense in
-  `L²(G)`, equivalently its orthogonal complement there vanishes.
+* {forward}`TauCeti.dense_image_toLp_representativeSubmodule` and
+  {forward}`TauCeti.orthogonal_map_toLp_representativeSubmodule_eq_bot`: the representative ring is
+  dense in $`L^2(G)`, equivalently its orthogonal complement there vanishes.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC (2016), §5.2.
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 2.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC (2016), §5.2.
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 2.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III.
 -/
 
@@ -108,9 +116,9 @@ variable {𝕜 G : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopolo
 /-! ### Uniform density -/
 
 variable (𝕜 G) in
-/-- **The Peter-Weyl density theorem.** The representative ring `𝓡(G)` of a compact group is
-uniformly dense in `C(G, 𝕜)`. Hausdorffness is not needed: the mollifiers the proof runs on are
-built without it. -/
+/-- *The Peter-Weyl density theorem.* The representative ring $`\mathcal{R}(G)` of a compact group
+is uniformly dense in $`C(G, \mathbb{k})`. Hausdorffness is not needed: the mollifiers the proof
+runs on are built without it. -/
 theorem dense_representativeSubmodule : Dense (representativeSubmodule 𝕜 G : Set C(G, 𝕜)) := by
   let : MeasurableSpace G := borel G
   have : BorelSpace G := ⟨rfl⟩
@@ -126,16 +134,16 @@ theorem dense_representativeSubmodule : Dense (representativeSubmodule 𝕜 G : 
 
 variable (𝕜 G) in
 /-- The representative ring is dense, read as an equality of submodules: its topological closure is
-the whole of `C(G, 𝕜)`. -/
+the whole of $`C(G, \mathbb{k})`. -/
 theorem representativeSubmodule_topologicalClosure_eq_top :
     (representativeSubmodule 𝕜 G).topologicalClosure = ⊤ :=
   Submodule.dense_iff_topologicalClosure_eq_top.1 (dense_representativeSubmodule 𝕜 G)
 
 variable (𝕜 G) in
-/-- **The representative `*`-subalgebra is dense in `C(G, 𝕜)`.** The span carrying the algebra
-structure is the same set as `TauCeti.representativeSubmodule`, so this is
-`TauCeti.dense_representativeSubmodule` again; stating it on the `*`-subalgebra is what makes it
-available to the Stone-Weierstrass vocabulary. -/
+/-- *The representative $`*`-subalgebra is dense in $`C(G, \mathbb{k})`.* The span carrying the
+algebra structure is the same set as {name}`TauCeti.representativeSubmodule`, so this is
+{name}`TauCeti.dense_representativeSubmodule` again; stating it on the $`*`-subalgebra is what makes
+it available to the Stone-Weierstrass vocabulary. -/
 theorem representativeStarSubalgebra_dense :
     (representativeStarSubalgebra 𝕜 G).topologicalClosure = ⊤ := by
   have hcoe : (representativeStarSubalgebra 𝕜 G : Set C(G, 𝕜))
@@ -147,9 +155,9 @@ theorem representativeStarSubalgebra_dense :
 
 /-! ### Point separation -/
 
-/-- **The representative ring separates the points of a compact Hausdorff group.**
+/-- *The representative ring separates the points of a compact Hausdorff group.*
 
-Point separation is a *corollary* of `TauCeti.dense_representativeSubmodule`, and the
+Point separation is a _corollary_ of {name}`TauCeti.dense_representativeSubmodule`, and the
 non-circular route to Peter-Weyl depends on its never being assumed beforehand. -/
 theorem exists_mem_representativeSubmodule_apply_ne [T1Space G] (x y : G) (hxy : x ≠ y) :
     ∃ f ∈ representativeSubmodule 𝕜 G, f x ≠ f y := by
@@ -177,13 +185,13 @@ theorem exists_mem_representativeSubmodule_apply_ne [T1Space G] (x y : G) (hxy :
   rw [hFx, hFy] at hlt
   simp at hlt
 
-/-- The representative `*`-subalgebra separates points. -/
+/-- The representative $`*`-subalgebra separates points. -/
 theorem representativeStarSubalgebra_separatesPoints [T1Space G] (x y : G) (hxy : x ≠ y) :
     ∃ f ∈ representativeStarSubalgebra 𝕜 G, f x ≠ f y := by
   obtain ⟨f, hf, hne⟩ := exists_mem_representativeSubmodule_apply_ne (𝕜 := 𝕜) x y hxy
   exact ⟨f, mem_representativeStarSubalgebra_iff.2 hf, hne⟩
 
-/-- **A single representative function already separates two distinct points**, and not merely a
+/-- *A single representative function already separates two distinct points*, and not merely a
 linear combination of representative functions. -/
 theorem exists_isRepresentative_apply_ne [T1Space G] (x y : G) (hxy : x ≠ y) :
     ∃ f : C(G, 𝕜), IsRepresentative f ∧ f x ≠ f y := by
@@ -196,8 +204,8 @@ theorem exists_isRepresentative_apply_ne [T1Space G] (x y : G) (hxy : x ≠ y) :
   obtain ⟨g, hg, hgxy⟩ := exists_mem_representativeSubmodule_apply_ne (𝕜 := 𝕜) x y hxy
   exact hgxy (LinearMap.eqOn_span hall (representativeSubmodule_eq_span 𝕜 G ▸ hg))
 
-/-- **A compact Hausdorff group has enough finite-dimensional representations.** Two distinct
-elements of `G` act differently in some finite-dimensional continuous representation.
+/-- *A compact Hausdorff group has enough finite-dimensional representations.* Two distinct
+elements of {lean}`G` act differently in some finite-dimensional continuous representation.
 
 This is the group-theoretic content of Peter-Weyl density: the finite-dimensional continuous
 representations of a compact Hausdorff group are jointly faithful. -/
@@ -209,21 +217,21 @@ theorem exists_contRepresentation_apply_ne [T1Space G] (x y : G) (hxy : x ≠ y)
   refine ⟨n, π, hπ, fun hcon => hne ?_⟩
   rw [matrixCoeff_apply, matrixCoeff_apply, hcon]
 
-/-! ### Density in `L²(G)` -/
+/-! ### Density in $`L^2(G)` -/
 
 section LTwo
 
 variable [MeasurableSpace G] [BorelSpace G]
 
 variable (𝕜 G) in
-/-- **The representative ring is dense in `L²(G)`.** -/
+/-- *The representative ring is dense in $`L^2(G)`.* -/
 theorem dense_image_toLp_representativeSubmodule :
     Dense (ContinuousMap.toLp 2 (haarProb G) 𝕜 '' (representativeSubmodule 𝕜 G : Set C(G, 𝕜))) :=
   (ContinuousMap.toLp_denseRange (E := 𝕜) (p := 2) (haarProb G) 𝕜 (by simp)).dense_image
     (ContinuousMap.toLp 2 (haarProb G) 𝕜).continuous (dense_representativeSubmodule 𝕜 G)
 
 variable (𝕜 G) in
-/-- The image of the representative ring in `L²(G)` has topological closure everything. -/
+/-- The image of the representative ring in $`L^2(G)` has topological closure everything. -/
 theorem map_toLp_representativeSubmodule_topologicalClosure_eq_top :
     ((representativeSubmodule 𝕜 G).map
       (ContinuousMap.toLp 2 (haarProb G) 𝕜 :
@@ -233,10 +241,10 @@ theorem map_toLp_representativeSubmodule_topologicalClosure_eq_top :
   exact dense_image_toLp_representativeSubmodule 𝕜 G
 
 variable (𝕜 G) in
-/-- **The matrix coefficients have trivial orthogonal complement in `L²(G)`.** This is the form in
-which the density is consumed by `HilbertBasis.mkOfOrthogonalEqBot`, which turns an orthonormal
-system with vanishing orthogonal complement into a Hilbert basis; Schur orthogonality supplies the
-orthonormality, and this supplies the completeness. -/
+/-- *The matrix coefficients have trivial orthogonal complement in $`L^2(G)`.* This is the form in
+which the density is consumed by {name}`HilbertBasis.mkOfOrthogonalEqBot`, which turns an
+orthonormal system with vanishing orthogonal complement into a Hilbert basis; Schur orthogonality
+supplies the orthonormality, and this supplies the completeness. -/
 theorem orthogonal_map_toLp_representativeSubmodule_eq_bot :
     ((representativeSubmodule 𝕜 G).map
       (ContinuousMap.toLp 2 (haarProb G) 𝕜 :

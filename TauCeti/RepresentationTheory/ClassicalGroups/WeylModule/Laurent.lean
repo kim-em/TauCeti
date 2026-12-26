@@ -8,61 +8,66 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Character
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.FullColumns
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character of a rational Weyl module is a Laurent symmetric polynomial
 
-A Young diagram has nonnegative row lengths, so Schur polynomials only reach the *polynomial*
-representations of `GL n`.  The character of the rational Weyl module
-`TauCeti.rationalWeylRep k n λ` of a general dominant weight `λ` is instead a **Laurent** symmetric
-polynomial on the diagonal torus: with `m = λₙ` the determinant-twist exponent
-(`TauCeti.DominantWeight.detShift`) and `μ` the polynomial part of `λ`
-(`TauCeti.DominantWeight.detShiftShape`),
+A Young diagram has nonnegative row lengths, so Schur polynomials only reach the _polynomial_
+representations of $`\operatorname{GL} n`. The character of the rational Weyl module $`V_\lambda`,
+built by {name}`TauCeti.rationalWeylRep` from $`k`, $`n` and $`\lambda` of a general dominant weight
+$`\lambda` is instead a *Laurent* symmetric polynomial on the diagonal torus: with $`m = \lambda_n`
+the determinant-twist exponent ({name}`TauCeti.DominantWeight.detShift`) and $`\mu` the polynomial
+part of $`\lambda` ({name}`TauCeti.DominantWeight.detShiftShape`),
 
-`χ_{V_λ}(diag t) = (∏ᵢ tᵢ)^m · s_μ(t)`,
+$`\chi_{V_\lambda}(\operatorname{diag}(t)) = (\prod_i t_i)^m \cdot s_\mu(t)`,
 
 the determinant character to a possibly negative power times a genuine Schur polynomial.  That is
-`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly`.
+{forward}`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly`.
 
-The presentation of `λ` as a shifted diagram is not unique unless the diagram is required to have
-at most `n - 1` rows, and the formula does not care which presentation is used:
-`TauCeti.char_rationalWeylRep_shift_weightOfShape_diagonal` evaluates the character of
-`V_{ν + m·(1, …, 1)}` as `(∏ᵢ tᵢ)^m · s_ν(t)` for *every* Young diagram `ν` with at most `n` rows,
-not only for the polynomial part.  Two facts combine to give it.  Shifting a weight multiplies the
-torus character by a power of the determinant
-(`TauCeti.char_rationalWeylRep_shift_diagonal`), the twist being invisible to the polynomial part.
-And a weight that is already the weight of a diagram `ν` needs no twist at all: the rational Weyl
-module of `TauCeti.weightOfShape n ν` has the same character as the Weyl module `𝕊^ν(kⁿ)`
-(`TauCeti.char_rationalWeylRep_weightOfShape_diagonal`), even when `ν` has a nonzero `n`-th row
-and the canonical presentation therefore carries a nontrivial determinant twist.  That last
-identity is the representation-theoretic reading of
-`TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add`: the full column block that the
+The presentation of $`\lambda` as a shifted diagram is not unique unless the diagram is required to
+have at most $`n - 1` rows, and the formula does not care which presentation is used:
+{forward}`TauCeti.char_rationalWeylRep_shift_weightOfShape_diagonal` evaluates the character of
+$`V_{\nu + m\cdot(1, \ldots, 1)}` as $`(\prod_i t_i)^m \cdot s_\nu(t)` for _every_ Young diagram
+$`\nu` with at most $`n` rows, not only for the polynomial part. Two facts combine to give it.
+Shifting a weight multiplies the torus character by a power of the determinant
+({forward}`TauCeti.char_rationalWeylRep_shift_diagonal`), the twist being invisible to the
+polynomial part. And a weight that is already the weight of a diagram $`\nu` needs no twist at all:
+the rational Weyl module of {forward_lean}`TauCeti.weightOfShape n ν` has the same character as the
+Weyl module $`\mathbb{S}^{\nu}(k^n)`
+({forward}`TauCeti.char_rationalWeylRep_weightOfShape_diagonal`), even when $`\nu` has a nonzero
+$`n`-th row and the canonical presentation therefore carries a nontrivial determinant twist. That
+last identity is the representation-theoretic reading of
+{name}`TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add`: the full column block that the
 canonical presentation strips off the diagram is exactly the determinant character it puts back.
 
-Identifying `TauCeti.rationalWeylRep k n λ` as *the* irreducible of highest weight `λ` belongs to
-the highest-weight classification and is not claimed here, so these are statements about the
-construction, not yet about a classified irreducible.
+Identifying $`V_\lambda`, built by {name}`TauCeti.rationalWeylRep` from $`k`, $`n` and $`\lambda` as
+_the_ irreducible of highest weight $`\lambda` belongs to the highest-weight classification and is
+not claimed here, so these are statements about the construction, not yet about a classified
+irreducible.
 
 ## Main results
 
-* `TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly` and its bundled form
-  `TauCeti.char_rationalWeylFDRep_diagonal_eq_eval_diagramSchurPoly`: **the torus character of a
-  rational Weyl module is a determinant twist of a Schur polynomial**.
-* `TauCeti.char_rationalWeylRep_shift_diagonal` and its bundled form
-  `TauCeti.char_rationalWeylFDRep_shift_diagonal`: shifting the weight by `m` multiplies the torus
-  character by the `m`-th power of the determinant.
-* `TauCeti.char_rationalWeylRep_weightOfShape_diagonal` and its bundled form
-  `TauCeti.char_rationalWeylFDRep_weightOfShape_diagonal`: on the weight of a Young diagram the
-  rational Weyl module has the character of the Weyl module of that diagram.
-* `TauCeti.char_rationalWeylRep_shift_weightOfShape_diagonal` and its bundled form
-  `TauCeti.char_rationalWeylFDRep_shift_weightOfShape_diagonal`: **the Laurent character read off
-  an arbitrary presentation** `λ = ν + m·(1, …, 1)` of the weight.
+* {forward}`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly` and its bundled form
+  {forward}`TauCeti.char_rationalWeylFDRep_diagonal_eq_eval_diagramSchurPoly`: *the torus character
+  of a rational Weyl module is a determinant twist of a Schur polynomial*.
+* {forward}`TauCeti.char_rationalWeylRep_shift_diagonal` and its bundled form
+  {forward}`TauCeti.char_rationalWeylFDRep_shift_diagonal`: shifting the weight by $`m` multiplies
+  the torus character by the $`m`-th power of the determinant.
+* {forward}`TauCeti.char_rationalWeylRep_weightOfShape_diagonal` and its bundled form
+  {forward}`TauCeti.char_rationalWeylFDRep_weightOfShape_diagonal`: on the weight of a Young diagram
+  the rational Weyl module has the character of the Weyl module of that diagram.
+* {forward}`TauCeti.char_rationalWeylRep_shift_weightOfShape_diagonal` and its bundled form
+  {forward}`TauCeti.char_rationalWeylFDRep_shift_weightOfShape_diagonal`: *the Laurent character
+  read off an arbitrary presentation* $`\lambda = \nu + m\cdot(1, \ldots, 1)` of the weight.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15, where the
-  rational representations of `GL n` are the determinant twists of the polynomial ones and their
-  characters are the corresponding Laurent symmetric functions.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15, where the
+  rational representations of $`\operatorname{GL} n` are the determinant twists of the polynomial
+  ones and their characters are the corresponding Laurent symmetric functions.
 -/
 
 public section
@@ -75,9 +80,9 @@ universe u
 
 variable (k : Type u) [Field k] [CharZero k] (n : ℕ)
 
-/-- **The torus character of a rational Weyl module is a Laurent symmetric polynomial**: it is the
-determinant character to the power `λₙ` times the Schur polynomial of the polynomial part of `λ`.
-Both factors are needed, the power being negative exactly when `λₙ` is. -/
+/-- *The torus character of a rational Weyl module is a Laurent symmetric polynomial*: it is the
+determinant character to the power $`\lambda_n` times the Schur polynomial of the polynomial part of
+$`\lambda`. Both factors are needed, the power being negative exactly when $`\lambda_n` is. -/
 theorem char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly (l : DominantWeight n)
     (t : Fin n → kˣ) :
     Representation.character (V := ↥(weylModuleOfShape k n l.detShiftShape).toSubmodule)
@@ -87,7 +92,7 @@ theorem char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly (l : DominantWeig
   rw [char_rationalWeylRep, det_diagGL, char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly]
 
 /-- The Laurent character of the bundled rational Weyl module, the same identity read in
-`FDRep`. -/
+{name}`FDRep`. -/
 theorem char_rationalWeylFDRep_diagonal_eq_eval_diagramSchurPoly (l : DominantWeight n)
     (t : Fin n → kˣ) :
     (rationalWeylFDRep k n l).character (GeneralLinearGroup.diagonal t) =
@@ -95,9 +100,9 @@ theorem char_rationalWeylFDRep_diagonal_eq_eval_diagramSchurPoly (l : DominantWe
         eval (fun i => (t i : k)) (diagramSchurPoly n k l.detShiftShape) :=
   char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly k n l t
 
-/-- **Shifting a dominant weight by `m` twists the torus character by `det ^ m`.**  The polynomial
-part of a weight is unchanged by the shift, so the two characters differ by the determinant factor
-alone. -/
+/-- *Shifting a dominant weight by {lean}`m` twists the torus character by $`\det^m`.* The
+polynomial part of a weight is unchanged by the shift, so the two characters differ by the
+determinant factor alone. -/
 theorem char_rationalWeylRep_shift_diagonal (l : DominantWeight n) (m : ℤ) (t : Fin n → kˣ) :
     Representation.character (V := ↥(weylModuleOfShape k n (l.shift m).detShiftShape).toSubmodule)
         (rationalWeylRep k n (l.shift m)) (GeneralLinearGroup.diagonal t) =
@@ -120,11 +125,11 @@ theorem char_rationalWeylFDRep_shift_diagonal (l : DominantWeight n) (m : ℤ) (
           (GeneralLinearGroup.diagonal t) :=
   char_rationalWeylRep_shift_diagonal k n l m t
 
-/-- **On the weight of a Young diagram the determinant twist is invisible**: the rational Weyl
-module of `TauCeti.weightOfShape n ν` has the torus character of the Weyl module `𝕊^ν(kⁿ)`.  The
-canonical presentation of that weight strips the full column block of height `n` off `ν` and
-records it as a power of the determinant, and
-`TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add` says that the two cancel. -/
+/-- *On the weight of a Young diagram the determinant twist is invisible*: the rational Weyl module
+of {lean}`TauCeti.weightOfShape n ν` has the torus character of the Weyl module
+$`\mathbb{S}^{\nu}(k^n)`. The canonical presentation of that weight strips the full column block of
+height {lean}`n` off {lean}`ν` and records it as a power of the determinant, and
+{name}`TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add` says that the two cancel. -/
 theorem char_rationalWeylRep_weightOfShape_diagonal {ν : YoungDiagram} (hν : ν.colLen 0 ≤ n)
     (t : Fin n → kˣ) :
     Representation.character
@@ -159,12 +164,12 @@ theorem char_rationalWeylFDRep_weightOfShape_diagonal {ν : YoungDiagram} (hν :
       (weylFDRepOfShape k n ν).character (GeneralLinearGroup.diagonal t) :=
   char_rationalWeylRep_weightOfShape_diagonal k n hν t
 
-/-- **The Laurent character of a rational Weyl module, read off an arbitrary presentation of its
-weight**: for every Young diagram `ν` with at most `n` rows and every `m`, the torus character of
-`V_{ν + m·(1, …, 1)}` is `(∏ᵢ tᵢ)^m · s_ν(t)`.  The canonical presentation
-`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly` is the case where `ν` has at most
-`n - 1` rows; here the number of rows is only bounded by `n`, so the shift `m` need not be the
-last entry of the weight. -/
+/-- *The Laurent character of a rational Weyl module, read off an arbitrary presentation of its
+weight*: for every Young diagram {lean}`ν` with at most {lean}`n` rows and every {lean}`m`, the
+torus character of $`V_{\nu + m\cdot(1, \ldots, 1)}` is $`(\prod_i t_i)^m \cdot s_\nu(t)`. The
+canonical presentation {name}`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly` is the
+case where {lean}`ν` has at most $`n - 1` rows; here the number of rows is only bounded by
+{lean}`n`, so the shift {lean}`m` need not be the last entry of the weight. -/
 theorem char_rationalWeylRep_shift_weightOfShape_diagonal {ν : YoungDiagram}
     (hν : ν.colLen 0 ≤ n) (m : ℤ) (t : Fin n → kˣ) :
     Representation.character

@@ -7,33 +7,44 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Induced.Basic
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius reciprocity for continuous induction
 
-Let `H` be a subgroup of a locally compact group `Γ`, `σ` a jointly continuous representation of
-`H` on `U`, and `ρ` one of `Γ` on `M`. This file proves that continuous induction
-`TauCeti.ContinuousRep.ind H σ` satisfies both Frobenius reciprocities with restriction
-`TauCeti.ContinuousRep.res` along the inclusion `ι : H →ₜ* Γ`.
+Let $`H` be a subgroup of a locally compact group $`\Gamma`, $`\sigma` a jointly continuous
+representation of $`H` on $`U`, and $`\rho` one of $`\Gamma` on $`M`. This file proves that
+continuous induction {name}`TauCeti.ContinuousRep.ind` of $`H` and $`\sigma` satisfies both
+Frobenius reciprocities with restriction {name}`TauCeti.ContinuousRep.res` along the continuous
+inclusion $`\iota \colon H \to \Gamma`.
 
-* **Coinduction form.** `Hom_H(Res M, U) ≃ Hom_Γ(M, Ind U)`, by `f ↦ (m ↦ (x ↦ f (ρ x m)))`,
-  with inverse `F ↦ (m ↦ F m 1)`. This holds for every subgroup `H`.
-* **Induction form.** For `H` open of finite index, `Hom_Γ(Ind U, M) ≃ Hom_H(U, Res M)`. The
-  forward map restricts `F` to the functions `e_u` supported on `H`, `e_u (h) = σ h u`
-  (`TauCeti.ContinuousRep.indSingle`); the inverse sends `f` to
-  `φ ↦ ∑_{x H ∈ Γ/H} ρ x (f (φ x⁻¹))`, which does not depend on the representatives `x` because
-  `f` is `H`-equivariant. The two round trips are the identity `f u = ρ r (f (e_u r⁻¹))` for
-  `r ∈ H` and the decomposition `φ = ∑_{x H} x • e_{φ x⁻¹}` of an element of the induced module
-  into its pieces on the cosets `H x⁻¹` (`TauCeti.ContinuousRep.finsum_ind_indSingle`).
+* *Coinduction form.*
+  $`\operatorname{Hom}_H(\operatorname{Res} M, U) \simeq \operatorname{Hom}_{\Gamma}(M, \operatorname{Ind} U)`,
+  by $`f \mapsto (m \mapsto (x \mapsto f(\rho(x, m))))`, with inverse
+  $`F \mapsto (m \mapsto F m 1)`. This holds for every subgroup $`H`.
+* *Induction form.* For $`H` open of finite index,
+  $`\operatorname{Hom}_{\Gamma}(\operatorname{Ind} U, M) \simeq \operatorname{Hom}_H(U, \operatorname{Res} M)`.
+  The forward map restricts $`F` to the functions $`e_u` supported on $`H`, $`e_u (h) = \sigma h u`
+  ({name}`TauCeti.ContinuousRep.indSingle`); the inverse sends $`f` to
+  $`\varphi \mapsto \sum_{x H \in \Gamma/H} \rho(x, f(\varphi(x^{-1})))`, which does not depend on
+  the representatives $`x` because $`f` is $`H`-equivariant. The two round trips are the identity
+  $`f(u) = \rho(r, f(e_u(r^{-1})))` for $`r \in H` and the decomposition
+  $`\varphi = \sum_{x H} x \cdot e_{\varphi x^{-1}}` of an element of the induced module into its
+  pieces on the cosets $`H x^{-1}` ({name}`TauCeti.ContinuousRep.finsum_ind_indSingle`).
 
-The names follow Mathlib's `Rep.resCoindHomEquiv` and `Rep.indResHomEquiv`.
+The names follow Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Coinduced")}`Rep.resCoindHomEquiv` and
+{name (scope := "Mathlib.RepresentationTheory.Induced")}`Rep.indResHomEquiv`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.resIndHomEquiv`: Frobenius reciprocity
-  `Hom_H(Res M, U) ≃ Hom_Γ(M, Ind U)`.
-* `TauCeti.ContinuousRep.indResHomEquiv`: Frobenius reciprocity
-  `Hom_Γ(Ind U, M) ≃ Hom_H(U, Res M)` for `H` open of finite index.
+* {forward}`TauCeti.ContinuousRep.resIndHomEquiv`: Frobenius reciprocity
+  $`\operatorname{Hom}_H(\operatorname{Res} M, U) \simeq \operatorname{Hom}_{\Gamma}(M, \operatorname{Ind} U)`.
+* {forward}`TauCeti.ContinuousRep.indResHomEquiv`: Frobenius reciprocity
+  $`\operatorname{Hom}_{\Gamma}(\operatorname{Ind} U, M) \simeq \operatorname{Hom}_H(U, \operatorname{Res} M)`
+  for $`H` open of finite index.
 -/
 
 public section
@@ -52,8 +63,9 @@ section Coinduction
 
 variable [LocallyCompactSpace Γ] {ρ : ContinuousRep Γ A M} {σ : ContinuousRep H A U}
 
-/-- The morphism `m ↦ (x ↦ f (ρ x m))` from `ρ` to the induced representation attached to a
-morphism `f` from the restriction of `ρ` to `σ`: the forward map of `resIndHomEquiv`. -/
+/-- The morphism $`m \mapsto (x \mapsto f(\rho(x, m)))` from {lean}`ρ` to the induced representation
+attached to a morphism {lean}`f` from the restriction of {lean}`ρ` to {lean}`σ`: the forward map of
+{forward}`resIndHomEquiv`. -/
 private noncomputable def homIndOfHomRes
     (f : Hom (ρ.res (ContinuousMonoidHom.subgroupSubtype H)) σ) : Hom ρ (ind H σ) where
   toFun m := ⟨⟨fun x => f (ρ x m), f.cont.comp (ρ.continuous_orbit m)⟩,
@@ -71,8 +83,9 @@ private theorem homIndOfHomRes_apply_apply
   rw [← Hom.coe_toIntertwiningMap]
   rfl
 
-/-- The morphism `m ↦ F m 1` from the restriction of `ρ` to `σ` attached to a morphism
-`F : ρ ⟶ ind H σ`: the inverse map of `resIndHomEquiv`. -/
+/-- The morphism $`m \mapsto F m 1` from the restriction of {lean}`ρ` to {lean}`σ` attached to a
+morphism $`F : \rho \longrightarrow \operatorname{ind}(H, \sigma)`: the inverse map of
+{forward}`resIndHomEquiv`. -/
 private noncomputable def homResOfHomInd (F : Hom ρ (ind H σ)) :
     Hom (ρ.res (ContinuousMonoidHom.subgroupSubtype H)) σ where
   toFun m := (F m : C(Γ, U)) 1
@@ -89,10 +102,12 @@ private theorem homResOfHomInd_apply (F : Hom ρ (ind H σ)) (m : M) :
   rw [← Hom.coe_toIntertwiningMap]
   rfl
 
-/-- **Frobenius reciprocity, coinduction form.** Morphisms of continuous representations of `H`
-from the restriction of `ρ` to `σ` correspond to morphisms of continuous representations of `Γ`
-from `ρ` to the induced representation `ind H σ`: `f` goes to `m ↦ (x ↦ f (ρ x m))`, and `F`
-comes from `m ↦ F m 1`. No hypothesis on `H` is needed. -/
+/-- *Frobenius reciprocity, coinduction form.* Morphisms of continuous representations of {lean}`H`
+from the restriction of {lean}`ρ` to {lean}`σ` correspond to morphisms of continuous representations
+of {lean}`Γ` from {lean}`ρ` to the induced representation {lean}`ind H σ`: $`f` goes to
+$`m \mapsto (x \mapsto f(\rho(x, m)))`, and $`F` comes from $`m \mapsto F m 1`. No hypothesis on
+{lean}`H` is needed.
+-/
 noncomputable def resIndHomEquiv :
     Hom (ρ.res (ContinuousMonoidHom.subgroupSubtype H)) σ ≃ Hom ρ (ind H σ) where
   toFun := homIndOfHomRes
@@ -119,13 +134,14 @@ section Induction
 
 variable {ρ : ContinuousRep Γ A M} {σ : ContinuousRep H A U}
 
-/-- The term `ρ x (f (φ x⁻¹))` of the sum defining the inverse map of `indResHomEquiv`. -/
+/-- The term {lean}`ρ x (f ((φ : C(Γ, U)) x⁻¹))` of the sum defining the inverse map of
+{forward}`indResHomEquiv`. -/
 private noncomputable def indHomTerm (f : Hom σ (ρ.res (ContinuousMonoidHom.subgroupSubtype H)))
     (φ : indV H σ) (x : Γ) : M :=
   ρ x (f ((φ : C(Γ, U)) x⁻¹))
 
 omit [IsTopologicalGroup Γ] in
-/-- The term `ρ x (f (φ x⁻¹))` depends only on the coset `x H`. -/
+/-- The term {lean}`ρ x (f ((φ : C(Γ, U)) x⁻¹))` depends only on the coset {lean}`(x : Γ ⧸ H)`. -/
 private theorem indHomTerm_eq_of_mk_eq
     (f : Hom σ (ρ.res (ContinuousMonoidHom.subgroupSubtype H)))
     (φ : indV H σ) {x y : Γ} (hxy : (x : Γ ⧸ H) = y) :
@@ -140,9 +156,10 @@ private theorem indHomTerm_eq_of_mk_eq
 
 variable [LocallyCompactSpace Γ] (hH : IsOpen (H : Set Γ))
 
-/-- The morphism `u ↦ F e_u` from `σ` to the restriction of `ρ` attached to a morphism
-`F : ind H σ ⟶ ρ`, where `e_u` is the element of the induced module supported on `H`
-(`TauCeti.ContinuousRep.indSingle`): the forward map of `indResHomEquiv`. -/
+/-- The morphism $`u \mapsto F e_u` from {lean}`σ` to the restriction of {lean}`ρ` attached to a
+morphism $`F : \operatorname{ind}(H, \sigma) \longrightarrow \rho`, where $`e_u` is the element of
+the induced module supported on {lean}`H` ({name}`TauCeti.ContinuousRep.indSingle`): the forward map
+of {forward}`indResHomEquiv`. -/
 private noncomputable def homResOfIndHom (F : Hom (ind H σ) ρ) :
     Hom σ (ρ.res (ContinuousMonoidHom.subgroupSubtype H)) where
   toFun u := F (indSingle σ hH u)
@@ -161,10 +178,11 @@ private theorem homResOfIndHom_apply (F : Hom (ind H σ) ρ) (u : U) :
 
 variable [ContinuousAdd M] [H.FiniteIndex]
 
-/-- The morphism `φ ↦ ∑_{x H ∈ Γ / H} ρ x (f (φ x⁻¹))` from the induced representation to `ρ`
-attached to a morphism `f` from `σ` to the restriction of `ρ`, for `H` of finite index: the
-inverse map of `indResHomEquiv`. The terms do not depend on the representatives `x`
-(`indHomTerm_eq_of_mk_eq`). -/
+/-- The morphism $`\varphi \mapsto \sum_{x H \in \Gamma / H} \rho(x, f(\varphi(x^{-1})))` from the
+induced representation to {lean}`ρ` attached to a morphism {lean}`f` from {lean}`σ` to the
+restriction of {lean}`ρ`, for {lean}`H` of finite index: the inverse map of
+{forward}`indResHomEquiv`. The terms do not depend on the representatives $`x`
+({name}`indHomTerm_eq_of_mk_eq`). -/
 private noncomputable def indHomOfHomRes
     (f : Hom σ (ρ.res (ContinuousMonoidHom.subgroupSubtype H))) : Hom (ind H σ) ρ where
   toFun φ := ∑ᶠ q : Γ ⧸ H, indHomTerm f φ q.out
@@ -199,10 +217,11 @@ private theorem indHomOfHomRes_apply
   rw [← Hom.coe_toIntertwiningMap]
   rfl
 
-/-- **Frobenius reciprocity, induction form.** For an open subgroup `H` of finite index,
-morphisms of continuous representations of `Γ` from the induced representation `ind H σ` to `ρ`
-correspond to morphisms of continuous representations of `H` from `σ` to the restriction of
-`ρ`: `F` goes to `u ↦ F e_u`, and `f` comes from `φ ↦ ∑_{x H ∈ Γ / H} ρ x (f (φ x⁻¹))`. -/
+/-- *Frobenius reciprocity, induction form.* For an open subgroup {lean}`H` of finite index,
+morphisms of continuous representations of {lean}`Γ` from the induced representation {lean}`ind H σ`
+to {lean}`ρ` correspond to morphisms of continuous representations of {lean}`H` from {lean}`σ` to
+the restriction of {lean}`ρ`: $`F` goes to $`u \mapsto F e_u`, and $`f` comes from
+$`\varphi \mapsto \sum_{x H \in \Gamma / H} \rho(x, f(\varphi(x^{-1})))`. -/
 noncomputable def indResHomEquiv :
     Hom (ind H σ) ρ ≃ Hom σ (ρ.res (ContinuousMonoidHom.subgroupSubtype H)) where
   toFun := homResOfIndHom hH

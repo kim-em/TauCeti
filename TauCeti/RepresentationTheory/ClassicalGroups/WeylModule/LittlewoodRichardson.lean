@@ -13,92 +13,111 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Laurent
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
 public import TauCeti.RepresentationTheory.Rep.DirectSum.Character
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.LittlewoodRichardson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products of Weyl modules: the Littlewood–Richardson rule for `GL n ℂ` and `𝔤𝔩ₙ`
+# Tensor products of Weyl modules: the Littlewood–Richardson rule for
+$`\operatorname{GL} n \mathbb{C}` and $`\mathfrak{gl}_n`
 
-For Young diagrams `λ` and `μ`, the tensor product of the Weyl modules
-`𝕊^λ(ℂⁿ) = TauCeti.weylModuleOfShape ℂ n λ` and `𝕊^μ(ℂⁿ)`, as a representation of `GL n ℂ`,
+For Young diagrams $`\lambda` and $`\mu`, the tensor product of the Weyl modules
+$`\mathbb{S}^{\lambda}(\mathbb{C}^n) = \operatorname{weylModuleOfShape}(\mathbb{C}, n, \lambda)` and
+$`\mathbb{S}^{\mu}(\mathbb{C}^n)`, as a representation of $`\operatorname{GL} n \mathbb{C}`,
 decomposes as
 
-`𝕊^λ(ℂⁿ) ⊗ 𝕊^μ(ℂⁿ) ≅ ⨁_ν 𝕊^ν(ℂⁿ) ^ c_ν`,
+$`\mathbb{S}^{\lambda}(\mathbb{C}^n) \otimes \mathbb{S}^{\mu}(\mathbb{C}^n) \cong \bigoplus_{\nu} \mathbb{S}^{\nu}(\mathbb{C}^n)^{c_{\nu}}`,
 
-the sum running over the partitions `ν` of `|λ| + |μ|`, where `c_ν` is the number of
-`λ`-Yamanouchi semistandard tableaux `T` of shape `μ` with entries below `n` whose content added
-to `λ` is `ν` (`TauCeti.nonempty_equiv_tprod_weylRepOfShape`). The decomposition is indexed by
-these tableaux themselves, each contributing one copy of `𝕊^ν(ℂⁿ)`.
+the sum running over the partitions $`\nu` of $`|\lambda| + |\mu|`, where $`c_{\nu}` is the number
+of $`\lambda`-Yamanouchi semistandard tableaux $`T` of shape $`\mu` with entries below $`n` whose
+content added to $`\lambda` is $`\nu` ({forward}`TauCeti.nonempty_equiv_tprod_weylRepOfShape`). The
+decomposition is indexed by these tableaux themselves, each contributing one copy of
+$`\mathbb{S}^{\nu}(\mathbb{C}^n)`.
 
-When `ν` has at most `n` rows, the entries of such a tableau are row indices of `ν`, so they are
-automatically below `n` and `c_ν` is the Littlewood–Richardson coefficient `c^ν_{λμ}` in
-Stembridge's form. The Littlewood–Richardson coefficients `c^ν_{λμ}` for `ν` with at most `n` rows
-are thus the tensor-product multiplicities of the polynomial irreducible representations of
-`GL n ℂ`. For `ν` with more than `n` rows the bounded count `c_ν` can be smaller than `c^ν_{λμ}`
-(for `n = 1` and `λ = μ = (1)`, it is `0` for `ν = (1, 1)` while `c^ν_{λμ} = 1`), but this does
-not affect the decomposition: Weyl modules of diagrams with more than `n` rows are zero, as is
-`𝕊^λ(ℂⁿ)` itself when `λ` has more than `n` rows, so no bound on the number of rows is needed in
-the statement.
+When $`\nu` has at most $`n` rows, the entries of such a tableau are row indices of $`\nu`, so they
+are automatically below $`n` and $`c_{\nu}` is the Littlewood–Richardson coefficient
+$`c^{\nu}_{\lambda\mu}` in Stembridge's form. The Littlewood–Richardson coefficients
+$`c^{\nu}_{\lambda\mu}` for $`\nu` with at most $`n` rows are thus the tensor-product multiplicities
+of the polynomial irreducible representations of $`\operatorname{GL} n \mathbb{C}`. For $`\nu` with
+more than $`n` rows the bounded count $`c_{\nu}` can be smaller than $`c^{\nu}_{\lambda\mu}` (for
+$`n = 1` and $`\lambda = \mu = (1)`, it is $`0` for $`\nu = (1, 1)` while
+$`c^{\nu}_{\lambda\mu} = 1`), but this does not affect the decomposition: Weyl modules of diagrams
+with more than $`n` rows are zero, as is $`\mathbb{S}^{\lambda}(\mathbb{C}^n)` itself when
+$`\lambda` has more than $`n` rows, so no bound on the number of rows is needed in the statement.
 
-Both sides are rational representations of `GL n ℂ` (`TauCeti.IsRationalRep.tprod` and
-`TauCeti.IsRationalRep.directSum`), and rational representations whose characters agree on the
-diagonal torus are equivalent
-(`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`). On the torus the character
-of a Weyl module is its Schur polynomial
-(`TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`), and the character of a tensor
-product is the product of the characters, so the two characters agree by the Littlewood–Richardson
-rule for Schur polynomials, `TauCeti.diagramSchurPoly_mul_diagramSchurPoly`.
+Both sides are rational representations of $`\operatorname{GL} n \mathbb{C}`
+({name}`TauCeti.IsRationalRep.tprod` and {name}`TauCeti.IsRationalRep.directSum`), and rational
+representations whose characters agree on the diagonal torus are equivalent
+({name}`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`). On the torus the
+character of a Weyl module is its Schur polynomial
+({name}`TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`), and the character of a
+tensor product is the product of the characters, so the two characters agree by the
+Littlewood–Richardson rule for Schur polynomials,
+{name}`TauCeti.diagramSchurPoly_mul_diagramSchurPoly`.
 
-The same holds for the rational Weyl modules `V_λ = TauCeti.rationalWeylRep ℂ n λ` of arbitrary
-dominant weights, whose entries may be negative. Writing `λ = λ₀ + a·(1, …, 1)` and
-`μ = μ₀ + b·(1, …, 1)` with polynomial parts `λ₀`, `μ₀` and `a = λₙ`, `b = μₙ`, the tensor product
-`V_λ ⊗ V_μ` is the determinant twist by `det ^ (a + b)` of `𝕊^{λ₀}(ℂⁿ) ⊗ 𝕊^{μ₀}(ℂⁿ)`, so
+The same holds for the rational Weyl modules $`V_{\lambda}`, given by
+{name}`TauCeti.rationalWeylRep` applied to $`\mathbb{C}`, $`n` and $`\lambda` of arbitrary dominant
+weights, whose entries may be negative. Writing $`\lambda = \lambda_0 + a\cdot(1, \ldots, 1)` and
+$`\mu = \mu_0 + b\cdot(1, \ldots, 1)` with polynomial parts $`\lambda_0`, $`\mu_0` and
+$`a = \lambda_n`, $`b = \mu_n`, the tensor product $`V_{\lambda} \otimes V_{\mu}` is the determinant
+twist by $`\det^{a + b}` of
+$`\mathbb{S}^{\lambda_0}(\mathbb{C}^n) \otimes \mathbb{S}^{\mu_0}(\mathbb{C}^n)`, so
 
-`V_λ ⊗ V_μ ≅ ⨁_ν V_{ν + (a + b)·(1, …, 1)} ^ c^ν_{λ₀μ₀}`
+$`V_{\lambda} \otimes V_{\mu} \cong \bigoplus_{\nu} V_{\nu + (a + b)\cdot(1, \ldots, 1)}^{c^{\nu}_{\lambda_0\mu_0}}`
 
-(`TauCeti.nonempty_equiv_tprod_rationalWeylRep`). Here, unlike in the polynomial form, the sum has
-to be restricted to the partitions `ν` with at most `n` rows: the weight `TauCeti.weightOfShape n ν`
-records only the first `n` rows of `ν`, so its rational Weyl module is not zero when `ν` has more
-rows. Those partitions contribute nothing to the character, since their Schur polynomials in `n`
-variables vanish. On the torus the character of `V_λ` is the Laurent polynomial
-`(∏ᵢ tᵢ) ^ a · s_{λ₀}(t)` (`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly`), and
-the proof is otherwise the one above.
+({forward}`TauCeti.nonempty_equiv_tprod_rationalWeylRep`). Here, unlike in the polynomial form, the
+sum has to be restricted to the partitions $`\nu` with at most $`n` rows: the weight
+{forward_lean}`TauCeti.weightOfShape n ν` records only the first $`n` rows of $`\nu`, so its
+rational Weyl module is not zero when $`\nu` has more rows. Those partitions contribute nothing to
+the character, since their Schur polynomials in $`n` variables vanish. On the torus the character of
+$`V_{\lambda}` is the Laurent polynomial $`\left(\prod_i t_i\right)^a \cdot s_{\lambda_0}(t)`
+({name}`TauCeti.char_rationalWeylRep_diagonal_eq_eval_diagramSchurPoly`), and the proof is otherwise
+the one above.
 
 Indexing the decomposition by Littlewood–Richardson tableaux instead
-(`TauCeti.nonempty_equiv_tprod_weylRepOfShape_lrTableau`) and restricting it to the partitions `ν`
-with at most `n` rows, it differentiates to the Lie algebra `𝔤𝔩ₙ(ℂ)`. A rational representation
-differentiates to a `𝔤𝔩ₙ`-module (`TauCeti.IsRationalRep.differential`), compatibly with
-equivalences, tensor products and direct sums, and the Weyl module `𝕊^ν(ℂⁿ)` of a diagram with at
-most `n` rows differentiates to the named irreducible `L(ν) = TauCeti.glIrreducible n ν` of highest
-weight the row lengths of `ν`. This gives **the Littlewood–Richardson rule for `𝔤𝔩ₙ`**: for Young
-diagrams `λ` and `μ` with at most `n` rows,
+({forward}`TauCeti.nonempty_equiv_tprod_weylRepOfShape_lrTableau`) and restricting it to the
+partitions $`\nu` with at most $`n` rows, it differentiates to the Lie algebra
+$`\mathfrak{gl}_n(\mathbb{C})`. A rational representation differentiates to a
+$`\mathfrak{gl}_n`-module ({name}`TauCeti.IsRationalRep.differential`), compatibly with
+equivalences, tensor products and direct sums, and the Weyl module $`\mathbb{S}^{\nu}(\mathbb{C}^n)`
+of a diagram with at most $`n` rows differentiates to the named irreducible $`L(\nu)`, given by
+{name}`TauCeti.glIrreducible` applied to $`n` and $`\nu` of highest weight the row lengths of
+$`\nu`. This gives *the Littlewood–Richardson rule for $`\mathfrak{gl}_n`*: for Young diagrams
+$`\lambda` and $`\mu` with at most $`n` rows,
 
-`L(λ) ⊗ L(μ) ≅ ⨁_ν L(ν) ^ c^ν_{λμ}`, with `c^ν_{λμ} = Nat.card (LRTableau λ ν μ)`,
+$`L(\lambda) \otimes L(\mu) \cong \bigoplus_{\nu} L(\nu)^{c^{\nu}_{\lambda\mu}}`, with
+$`c^{\nu}_{\lambda\mu} = \#\operatorname{LRTableau}(\lambda, \nu, \mu)`
+(the {name}`Nat.card` of {name}`TauCeti.LRTableau`),
 
-the sum running over the partitions `ν` of `|λ| + |μ|` with at most `n` rows
-(`TauCeti.nonempty_lieModuleEquiv_tensorProduct_glIrreducible`). Since the `L(ν)` of distinct
-diagrams with at most `n` rows are not isomorphic, the multiplicity of `L(ν)` in `L(λ) ⊗ L(μ)` is
-the Littlewood–Richardson coefficient for every diagram `ν` with at most `n` rows, and in particular
-vanishes unless `λ ⊆ ν` and `|ν| = |λ| + |μ|`
-(`TauCeti.isotypicMultiplicity_tensorProduct_glIrreducible`).
+the sum running over the partitions $`\nu` of $`|\lambda| + |\mu|` with at most $`n` rows
+({forward}`TauCeti.nonempty_lieModuleEquiv_tensorProduct_glIrreducible`). Since the $`L(\nu)` of
+distinct diagrams with at most $`n` rows are not isomorphic, the multiplicity of $`L(\nu)` in
+$`L(\lambda) \otimes L(\mu)` is the Littlewood–Richardson coefficient for every diagram $`\nu` with
+at most $`n` rows, and in particular vanishes unless $`\lambda \subseteq \nu` and
+$`|\nu| = |\lambda| + |\mu|` ({forward}`TauCeti.isotypicMultiplicity_tensorProduct_glIrreducible`).
 
 ## Main results
 
-* `TauCeti.nonempty_equiv_tprod_weylRepOfShape`: **the Littlewood–Richardson rule for `GL n ℂ`**,
-  the decomposition of `𝕊^λ(ℂⁿ) ⊗ 𝕊^μ(ℂⁿ)` as an equivalence of representations;
-  `TauCeti.nonempty_equiv_tprod_weylRepOfShape_lrTableau` is the same decomposition indexed by
-  Littlewood–Richardson tableaux.
-* `TauCeti.nonempty_equiv_tprod_rationalWeylRep`: the Littlewood–Richardson rule for the rational
-  Weyl modules `V_λ ⊗ V_μ` of two dominant weights.
-* `TauCeti.nonempty_lieModuleEquiv_tensorProduct_glIrreducible`: **the Littlewood–Richardson rule
-  for `𝔤𝔩ₙ`**, the decomposition of `L(λ) ⊗ L(μ)` as an equivalence of `𝔤𝔩ₙ`-modules.
-* `TauCeti.isotypicMultiplicity_tensorProduct_glIrreducible`: **the multiplicity of `L(ν)` in
-  `L(λ) ⊗ L(μ)` is `Nat.card (LRTableau λ ν μ)`.**
+* {forward}`TauCeti.nonempty_equiv_tprod_weylRepOfShape`: *the Littlewood–Richardson rule for
+  $`\operatorname{GL} n \mathbb{C}`*, the decomposition of
+  $`\mathbb{S}^{\lambda}(\mathbb{C}^n) \otimes \mathbb{S}^{\mu}(\mathbb{C}^n)` as an equivalence of
+  representations; {forward}`TauCeti.nonempty_equiv_tprod_weylRepOfShape_lrTableau` is the same
+  decomposition indexed by Littlewood–Richardson tableaux.
+* {forward}`TauCeti.nonempty_equiv_tprod_rationalWeylRep`: the Littlewood–Richardson rule for the
+  rational Weyl modules $`V_{\lambda} \otimes V_{\mu}` of two dominant weights.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_tensorProduct_glIrreducible`: *the Littlewood–Richardson
+  rule for $`\mathfrak{gl}_n`*, the decomposition of $`L(\lambda) \otimes L(\mu)` as an equivalence
+  of $`\mathfrak{gl}_n`-modules.
+* {forward}`TauCeti.isotypicMultiplicity_tensorProduct_glIrreducible`: *the multiplicity of
+  $`L(\nu)` in $`L(\lambda) \otimes L(\mu)` is
+  $`\#\operatorname{LRTableau}(\lambda, \nu, \mu)`.*
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 6, §6.1, and
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 6, §6.1, and
   Appendix A.1.
-* J. R. Stembridge, *A concise proof of the Littlewood–Richardson rule*, Electron. J. Combin.
-  **9** (2002), Note 5.
+* J. R. Stembridge, _A concise proof of the Littlewood–Richardson rule_, Electron. J. Combin.
+  *9* (2002), Note 5.
 -/
 
 public section
@@ -151,12 +170,13 @@ private theorem nonempty_equiv_tprod_directSum_of_forall_character_diagGL_eq
   rw [Pi.mul_apply, Representation.char_directSum, h]
 
 open scoped Classical in
-/-- **The Littlewood–Richardson rule for `GL n ℂ`.** The tensor product of the Weyl modules of
-two Young diagrams `λ` and `μ` is equivalent to the direct sum of the Weyl modules `𝕊^ν(ℂⁿ)`, one
-for each `λ`-Yamanouchi semistandard tableau `T` of shape `μ` with entries below `n`, where `ν` is
-the partition of `|λ| + |μ|` with `λ + c(T) = ν`. So when `ν` has at most `n` rows, `𝕊^ν(ℂⁿ)`
-occurs with multiplicity the Littlewood–Richardson coefficient `c^ν_{λμ}`; the summands for `ν` with
-more than `n` rows are zero. -/
+/-- *The Littlewood–Richardson rule for $`\operatorname{GL} n \mathbb{C}`.* The tensor product of
+the Weyl modules of two Young diagrams $`\lambda` and {lean}`μ` is equivalent to the direct sum of
+the Weyl modules $`\mathbb{S}^{\nu}(\mathbb{C}^n)`, one for each $`\lambda`-Yamanouchi semistandard
+tableau $`T` of shape {lean}`μ` with entries below {lean}`n`, where $`\nu` is the partition of
+$`|\lambda| + |\mu|` with $`\lambda + c(T) = \nu`. So when $`\nu` has at most {lean}`n` rows,
+$`\mathbb{S}^{\nu}(\mathbb{C}^n)` occurs with multiplicity the Littlewood–Richardson coefficient
+$`c^{\nu}_{\lambda\mu}`; the summands for $`\nu` with more than {lean}`n` rows are zero. -/
 theorem nonempty_equiv_tprod_weylRepOfShape (lam μ : YoungDiagram) :
     Nonempty (Representation.Equiv ((weylRepOfShape ℂ n lam).tprod (weylRepOfShape ℂ n μ))
       (Representation.directSum fun p : Σ ν : (lam.card + μ.card).Partition,
@@ -177,14 +197,18 @@ theorem nonempty_equiv_tprod_weylRepOfShape (lam μ : YoungDiagram) :
     card_univ, Fintype.card_subtype]
 
 open scoped Classical in
-/-- **The Littlewood–Richardson rule for the rational representations of `GL n ℂ`.** Write the
-dominant weights `λ` and `μ` as `λ₀ + a·(1, …, 1)` and `μ₀ + b·(1, …, 1)` with `a = λₙ`,
-`b = μₙ` and polynomial parts `λ₀ = λ.detShiftShape`, `μ₀ = μ.detShiftShape`. The tensor product
-of the rational Weyl modules `V_λ ⊗ V_μ` is equivalent to the direct sum of the rational Weyl
-modules `V_{ν + (a + b)·(1, …, 1)}`, one for each partition `ν` of `|λ₀| + |μ₀|` with at most `n`
-rows and each `λ₀`-Yamanouchi semistandard tableau `T` of shape `μ₀` with entries below `n` with
-`λ₀ + c(T) = ν`. So `V_{ν + (a + b)·(1, …, 1)}` occurs with multiplicity the Littlewood–Richardson
-coefficient `c^ν_{λ₀μ₀}`; each summand is irreducible by `TauCeti.isIrreducible_rationalWeylRep`.
+/-- *The Littlewood–Richardson rule for the rational representations of
+$`\operatorname{GL} n \mathbb{C}`.* Write the dominant weights $`\lambda` and $`\mu` as
+$`\lambda_0 + a\cdot(1, \ldots, 1)` and $`\mu_0 + b\cdot(1, \ldots, 1)` with $`a = \lambda_n`,
+$`b = \mu_n` and polynomial parts $`\lambda_0 = \operatorname{detShiftShape}(\lambda)`,
+$`\mu_0 = \operatorname{detShiftShape}(\mu)`. The tensor product of the rational Weyl modules
+$`V_{\lambda} \otimes V_{\mu}` is equivalent to the direct sum of the rational Weyl modules
+$`V_{\nu + (a + b)\cdot(1, \ldots, 1)}`, one for each partition $`\nu` of $`|\lambda_0| + |\mu_0|`
+with at most {lean}`n` rows and each $`\lambda_0`-Yamanouchi semistandard tableau $`T` of shape
+$`\mu_0` with entries below {lean}`n` with $`\lambda_0 + c(T) = \nu`. So
+$`V_{\nu + (a + b)\cdot(1, \ldots, 1)}` occurs with multiplicity the Littlewood–Richardson
+coefficient $`c^{\nu}_{\lambda_0\mu_0}`; each summand is irreducible by
+{name}`TauCeti.isIrreducible_rationalWeylRep`.
 -/
 theorem nonempty_equiv_tprod_rationalWeylRep (l m : DominantWeight n) :
     Nonempty (Representation.Equiv ((rationalWeylRep ℂ n l).tprod (rationalWeylRep ℂ n m))
@@ -212,10 +236,12 @@ theorem nonempty_equiv_tprod_rationalWeylRep (l m : DominantWeight n) :
 
 variable {n} in
 open CategoryTheory MonoidalCategory in
-/-- The `FDRep` tensor-product form of `TauCeti.nonempty_equiv_tprod_rationalWeylRep`:
-`(rationalWeylFDRep ℂ n lam ⊗ rationalWeylFDRep ℂ n μ).ρ` is equivalent to the direct sum of
-`rationalWeylFDRep ℂ n ((weightOfShape n (ofPartition p.1.val)).shift (lam.detShift + μ.detShift))`
-indexed by `λ₀`-Yamanouchi semistandard tableaux of shape `μ₀`. -/
+/-- The {name}`FDRep` tensor-product form of {name}`TauCeti.nonempty_equiv_tprod_rationalWeylRep`:
+the representation underlying
+$`\operatorname{rationalWeylFDRep}(\mathbb{C}, n, \mathrm{lam}) \otimes \operatorname{rationalWeylFDRep}(\mathbb{C}, n, \mu)`
+is equivalent to the direct sum of
+$`\operatorname{rationalWeylFDRep}(\mathbb{C}, n, \operatorname{shift}(\operatorname{weightOfShape}(n, \operatorname{ofPartition}(p_1)), \operatorname{detShift}(\mathrm{lam}) + \operatorname{detShift}(\mu)))`
+indexed by $`\lambda_0`-Yamanouchi semistandard tableaux of shape $`\mu_0`. -/
 theorem nonempty_equiv_tensor_rationalWeylFDRep (lam μ : DominantWeight n) :
     Nonempty (Representation.Equiv
       (rationalWeylFDRep ℂ n lam ⊗ rationalWeylFDRep ℂ n μ).ρ
@@ -230,11 +256,15 @@ theorem nonempty_equiv_tensor_rationalWeylFDRep (lam μ : DominantWeight n) :
   let ⟨e⟩ := nonempty_equiv_tprod_rationalWeylRep n lam μ
   ⟨(FDRep.tprodEquiv _ _).trans e⟩
 
-/-- **The Littlewood–Richardson rule for `GL n ℂ`, with Littlewood–Richardson tableaux.** The
-tensor product of the Weyl modules of two Young diagrams `λ` and `μ` is equivalent to the direct
-sum of the Weyl modules `𝕊^ν(ℂⁿ)`, one for each partition `ν` of `|λ| + |μ|` with at most `n` rows
-and each Littlewood–Richardson tableau of shape `ν / λ` and content `μ`. So `𝕊^ν(ℂⁿ)` occurs with
-multiplicity the Littlewood–Richardson coefficient `c^ν_{λμ} = Nat.card (LRTableau λ ν μ)`. -/
+/-- *The Littlewood–Richardson rule for $`\operatorname{GL} n \mathbb{C}`, with
+Littlewood–Richardson tableaux.* The tensor product of the Weyl modules of two Young diagrams
+$`\lambda` and {lean}`μ` is equivalent to the direct sum of the Weyl modules
+$`\mathbb{S}^{\nu}(\mathbb{C}^n)`, one for each partition $`\nu` of $`|\lambda| + |\mu|` with at
+most {lean}`n` rows and each Littlewood–Richardson tableau of shape $`\nu / \lambda` and content
+{lean}`μ`. So $`\mathbb{S}^{\nu}(\mathbb{C}^n)` occurs with multiplicity the Littlewood–Richardson
+coefficient
+$`c^{\nu}_{\lambda\mu} = \#\operatorname{LRTableau}(\lambda, \nu, \mu)`,
+the {name}`Nat.card` of {name}`LRTableau`. -/
 theorem nonempty_equiv_tprod_weylRepOfShape_lrTableau (lam μ : YoungDiagram) :
     Nonempty (Representation.Equiv ((weylRepOfShape ℂ n lam).tprod (weylRepOfShape ℂ n μ))
       (Representation.directSum fun p : Σ ν : {ν : (lam.card + μ.card).Partition //
@@ -255,12 +285,15 @@ theorem nonempty_equiv_tprod_weylRepOfShape_lrTableau (lam μ : YoungDiagram) :
     card_univ, Nat.card_eq_fintype_card]
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- **The Littlewood–Richardson rule for `𝔤𝔩ₙ`.** For Young diagrams `λ` and `μ` with at most `n`
-rows, the tensor product of the irreducible `𝔤𝔩ₙ(ℂ)`-modules `L(λ) = glIrreducible n λ` and `L(μ)`
-of highest weights the row-length vectors of `λ` and `μ` is the direct sum of the modules `L(ν)`,
-one for each partition `ν` of `|λ| + |μ|` with at most `n` rows and each Littlewood–Richardson
-tableau of shape `ν / λ` and content `μ`. So `L(ν)` occurs with multiplicity the
-Littlewood–Richardson coefficient `c^ν_{λμ} = Nat.card (LRTableau λ ν μ)`. -/
+/-- *The Littlewood–Richardson rule for $`\mathfrak{gl}_n`.* For Young diagrams $`\lambda` and
+{lean}`μ` with at most {lean}`n` rows, the tensor product of the irreducible
+$`\mathfrak{gl}_n(\mathbb{C})`-modules $`L(\lambda) = \operatorname{glIrreducible}(n, \lambda)` and
+$`L(\mu)` of highest weights the row-length vectors of $`\lambda` and {lean}`μ` is the direct sum of
+the modules $`L(\nu)`, one for each partition $`\nu` of $`|\lambda| + |\mu|` with at most {lean}`n`
+rows and each Littlewood–Richardson tableau of shape $`\nu / \lambda` and content {lean}`μ`. So
+$`L(\nu)` occurs with multiplicity the Littlewood–Richardson coefficient
+$`c^{\nu}_{\lambda\mu} = \#\operatorname{LRTableau}(\lambda, \nu, \mu)`,
+the {name}`Nat.card` of {name}`LRTableau`. -/
 theorem nonempty_lieModuleEquiv_tensorProduct_glIrreducible {lam μ : YoungDiagram}
     (hlam : lam.colLen 0 ≤ n) (hμ : μ.colLen 0 ≤ n) :
     Nonempty ((glIrreducible n fun i ↦ (lam.rowLen i : ℂ)) ⊗[ℂ]
@@ -294,12 +327,15 @@ theorem nonempty_lieModuleEquiv_tensorProduct_glIrreducible {lam μ : YoungDiagr
     (IsRationalRep.directSumLieModuleEquiv hν e)⟩
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- **The Littlewood–Richardson coefficients are the tensor-product multiplicities of `𝔤𝔩ₙ`.** For
-Young diagrams `λ`, `μ` and `ν` with at most `n` rows, the irreducible `𝔤𝔩ₙ(ℂ)`-module
-`L(ν) = glIrreducible n ν` occurs in `L(λ) ⊗ L(μ)` with multiplicity the Littlewood–Richardson
-coefficient `c^ν_{λμ} = Nat.card (LRTableau λ ν μ)`: this is the dimension of the space of
-`𝔤𝔩ₙ`-module maps `L(ν) → L(λ) ⊗ L(μ)`. In particular it is zero unless `λ ⊆ ν` and
-`|ν| = |λ| + |μ|`. -/
+/-- *The Littlewood–Richardson coefficients are the tensor-product multiplicities of
+$`\mathfrak{gl}_n`.* For Young diagrams $`\lambda`, {lean}`μ` and {lean}`ν` with at most {lean}`n`
+rows, the irreducible $`\mathfrak{gl}_n(\mathbb{C})`-module
+$`L(\nu) = \operatorname{glIrreducible}(n, \nu)` occurs in $`L(\lambda) \otimes L(\mu)` with
+multiplicity the Littlewood–Richardson coefficient
+$`c^{\nu}_{\lambda\mu}` = {lean}`Nat.card (LRTableau lam ν μ)`: this is
+the dimension of the space of $`\mathfrak{gl}_n`-module maps
+$`L(\nu) \to L(\lambda) \otimes L(\mu)`. In particular it is zero unless $`\lambda \subseteq \nu`
+and $`|\nu| = |\lambda| + |\mu|`. -/
 theorem isotypicMultiplicity_tensorProduct_glIrreducible {lam μ ν : YoungDiagram}
     (hlam : lam.colLen 0 ≤ n) (hμ : μ.colLen 0 ≤ n) (hν : ν.colLen 0 ≤ n) :
     LieModule.isotypicMultiplicity ℂ (Matrix (Fin n) (Fin n) ℂ)

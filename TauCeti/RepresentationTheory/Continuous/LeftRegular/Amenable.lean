@@ -10,24 +10,27 @@ public import TauCeti.GroupTheory.Amenable.FreeGroup
 public import TauCeti.RepresentationTheory.Continuous.LeftRegular.Foelner
 public import TauCeti.RepresentationTheory.Continuous.SpectralGap
 import TauCeti.Topology.Algebra.InfiniteSum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost invariant vectors of the discrete regular representation
 
-For a group `G`, the counting-measure regular representation on `ℓ²(G)` has almost invariant
-vectors exactly when `G` has Følner sets, that is, exactly when `G` is amenable as a discrete
-group. One direction, from Følner sets to normalized indicator vectors, is
-`MeasureTheory.Measure.hasAlmostInvariantVectors_count_leftRegular`. The converse proved here
-passes through Reiter's condition: an almost invariant unit vector `ξ ∈ ℓ²(G)` gives the
-probability density `|ξ|²`, and
+For a group $`G`, the counting-measure regular representation on $`\mathcal{l}^2(G)` has almost
+invariant vectors exactly when $`G` has Følner sets, that is, exactly when $`G` is amenable as a
+discrete group. One direction, from Følner sets to normalized indicator vectors, is
+{name}`MeasureTheory.Measure.hasAlmostInvariantVectors_count_leftRegular`. The converse proved here
+passes through Reiter's condition: an almost invariant unit vector $`\xi \in \mathcal{l}^2(G)` gives
+the probability density $`|\xi|^2`, and
 
-```text
+```
 ∑_x | |ξ (g⁻¹ x)|² - |ξ x|² | ≤ 2 ‖λ g ξ - ξ‖₂
 ```
 
-by the Cauchy–Schwarz inequality. Truncating `|ξ|²` to a finite set carrying almost all of its
+by the Cauchy–Schwarz inequality. Truncating $`|\xi|^2` to a finite set carrying almost all of its
 mass gives a finitely supported almost invariant density, and its superlevel sets contain Følner
-sets (`TauCeti.exists_finset_card_smul_symmDiff_lt_of_sum_tsum_lt`).
+sets ({name}`TauCeti.exists_finset_card_smul_symmDiff_lt_of_sum_tsum_lt`).
 
 For an infinite group the regular representation has no nonzero invariant vector, so it has
 spectral gap exactly when the group has no Følner sets. In particular the regular representation
@@ -36,25 +39,26 @@ gap.
 
 ## Main statements
 
-* `MeasureTheory.Measure.hasFoelnerSets_of_hasAlmostInvariantVectors_count_leftRegular`: almost
-  invariant vectors in `ℓ²(G)` give Følner sets.
-* `MeasureTheory.Measure.hasAlmostInvariantVectors_count_leftRegular_iff` and
-  `MeasureTheory.Measure.amenable_iff_hasAlmostInvariantVectors_count_leftRegular`: the regular
-  representation has almost invariant vectors exactly when `G` has Følner sets, exactly when `G`
-  is amenable.
-* `MeasureTheory.Measure.hasSpectralGap_count_leftRegular_iff`: for infinite `G`, spectral gap of
-  the regular representation is equivalent to the absence of Følner sets.
-* `MeasureTheory.Measure.hasSpectralGap_count_leftRegular_of_not_hasFoelnerSets`: without Følner
-  sets, the regular representation has spectral gap.
-* `MeasureTheory.Measure.hasSpectralGap_count_leftRegular_of_not_amenable` and
-  `MeasureTheory.Measure.hasSpectralGap_count_leftRegular_freeGroup`: the regular representation of
-  a nonamenable discrete group, and of a free group on at least two generators, has spectral gap.
+* {forward}`MeasureTheory.Measure.hasFoelnerSets_of_hasAlmostInvariantVectors_count_leftRegular`:
+  almost invariant vectors in $`\mathcal{l}^2(G)` give Følner sets.
+* {forward}`MeasureTheory.Measure.hasAlmostInvariantVectors_count_leftRegular_iff` and
+  {forward}`MeasureTheory.Measure.amenable_iff_hasAlmostInvariantVectors_count_leftRegular`: the
+  regular representation has almost invariant vectors exactly when $`G` has Følner sets, exactly
+  when $`G` is amenable.
+* {forward}`MeasureTheory.Measure.hasSpectralGap_count_leftRegular_iff`: for infinite $`G`, spectral
+  gap of the regular representation is equivalent to the absence of Følner sets.
+* {forward}`MeasureTheory.Measure.hasSpectralGap_count_leftRegular_of_not_hasFoelnerSets`: without
+  Følner sets, the regular representation has spectral gap.
+* {forward}`MeasureTheory.Measure.hasSpectralGap_count_leftRegular_of_not_amenable` and
+  {forward}`MeasureTheory.Measure.hasSpectralGap_count_leftRegular_freeGroup`: the regular
+  representation of a nonamenable discrete group, and of a free group on at least two generators,
+  has spectral gap.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Theorem G.3.2 and the proof of
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Theorem G.3.2 and the proof of
   Proposition G.5.2.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Definition 15.1.1 and
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Definition 15.1.1 and
   Remark 15.1.2.
 -/
 
@@ -67,9 +71,9 @@ namespace MeasureTheory.Measure
 
 variable {G 𝕜 : Type*} [MeasurableSpace G] [RCLike 𝕜] [Group G] [MeasurableMul G]
 
-/-- Truncating the density `|f|²` of a unit vector `f ∈ ℓ²(G)` to a finite set `S` carrying all
-but `η` of its mass gives a function moved in `ℓ¹` by left translation by `g` by at most
-`2 ‖λ g f - f‖ + 2η`. -/
+/-- Truncating the density $`|f|^2` of a unit vector $`f \in \mathcal{l}^2(G)` to a finite set
+{lean}`S` carrying all but {lean}`η` of its mass gives a function moved in $`\mathcal{l}^1` by left
+translation by {lean}`g` by at most $`2 \|\lambda(g) f - f\| + 2\eta`. -/
 private theorem tsum_abs_indicator_sub_le {f : Lp 𝕜 2 (count : Measure G)} (hf : ‖f‖ = 1)
     {S : Finset G} {η : ℝ} (hS : 1 - η < ∑ x ∈ S, ‖f x‖ ^ 2) (g : G) :
     ∑' x, |(↑S : Set G).indicator (‖f ·‖ ^ 2) (g⁻¹ • x) - (↑S : Set G).indicator (‖f ·‖ ^ 2) x|
@@ -112,10 +116,10 @@ private theorem tsum_abs_indicator_sub_le {f : Lp 𝕜 2 (count : Measure G)} (h
         rw [sum_add_distrib, sum_add_distrib]
         linarith [hr T]
 
-/-- **Almost invariant vectors in `ℓ²(G)` give Følner sets.** If the counting-measure regular
-representation of `G` has almost invariant vectors, then `G` has Følner sets. This is the
-discrete converse of the `P₂` criterion; no countability of `G` and no measurability of singletons
-is needed. -/
+/-- *Almost invariant vectors in $`\mathcal{l}^2(G)` give Følner sets.* If the counting-measure
+regular representation of {lean}`G` has almost invariant vectors, then {lean}`G` has Følner sets.
+This is the discrete converse of the $`P_2` criterion; no countability of {lean}`G` and no
+measurability of singletons is needed. -/
 theorem hasFoelnerSets_of_hasAlmostInvariantVectors_count_leftRegular
     (h : ((count : Measure G).leftRegular 𝕜 𝕜 2).HasAlmostInvariantVectors) :
     TauCeti.HasFoelnerSets G := by
@@ -150,47 +154,47 @@ theorem hasFoelnerSets_of_hasAlmostInvariantVectors_count_leftRegular
         rw [hpS]
         nlinarith [min_le_right δ (1 / 2)]
 
-/-- The counting-measure regular representation on `ℓ²(G)` has almost invariant vectors exactly
-when `G` has Følner sets. -/
+/-- The counting-measure regular representation on $`\mathcal{l}^2(G)` has almost invariant vectors
+exactly when {lean}`G` has Følner sets. -/
 theorem hasAlmostInvariantVectors_count_leftRegular_iff [MeasurableSingletonClass G] :
     ((count : Measure G).leftRegular 𝕜 𝕜 2).HasAlmostInvariantVectors ↔
       TauCeti.HasFoelnerSets G :=
   ⟨hasFoelnerSets_of_hasAlmostInvariantVectors_count_leftRegular,
     hasAlmostInvariantVectors_count_leftRegular⟩
 
-/-- **The `P₂` criterion** (Hulanicki–Reiter) for discrete groups: a discrete group is amenable
-exactly when its regular representation on `ℓ²(G)` has almost invariant vectors. -/
+/-- *The $`P_2` criterion* (Hulanicki–Reiter) for discrete groups: a discrete group is amenable
+exactly when its regular representation on $`\mathcal{l}^2(G)` has almost invariant vectors. -/
 theorem amenable_iff_hasAlmostInvariantVectors_count_leftRegular [MeasurableSingletonClass G]
     [TopologicalSpace G] [DiscreteTopology G] :
     TauCeti.Amenable G ↔ ((count : Measure G).leftRegular 𝕜 𝕜 2).HasAlmostInvariantVectors := by
   rw [hasAlmostInvariantVectors_count_leftRegular_iff, TauCeti.amenable_iff_hasFoelnerSets]
 
-/-- For an infinite group `G`, the regular representation on `ℓ²(G)` has spectral gap exactly
-when `G` has no Følner sets. Finite groups have Følner sets and spectral gap, so the
-infiniteness hypothesis is needed. -/
+/-- For an infinite group {lean}`G`, the regular representation on $`\mathcal{l}^2(G)` has spectral
+gap exactly when {lean}`G` has no Følner sets. Finite groups have Følner sets and spectral gap, so
+the infiniteness hypothesis is needed. -/
 theorem hasSpectralGap_count_leftRegular_iff [MeasurableSingletonClass G] [Infinite G] :
     ((count : Measure G).leftRegular 𝕜 𝕜 2).HasSpectralGap ↔ ¬TauCeti.HasFoelnerSets G := by
   rw [ContRepresentation.hasSpectralGap_iff_not_hasAlmostInvariantVectors_of_invariants_eq_bot
     (invariants_count_leftRegular (p := 2) ENNReal.ofNat_ne_top),
     hasAlmostInvariantVectors_count_leftRegular_iff]
 
-/-- If `G` has no Følner sets, its regular representation on `ℓ²(G)` has spectral gap. No
-topology on `G`, infiniteness or measurability of singletons is needed. -/
+/-- If {lean}`G` has no Følner sets, its regular representation on $`\mathcal{l}^2(G)` has spectral
+gap. No topology on {lean}`G`, infiniteness or measurability of singletons is needed. -/
 theorem hasSpectralGap_count_leftRegular_of_not_hasFoelnerSets (hG : ¬TauCeti.HasFoelnerSets G) :
     ((count : Measure G).leftRegular 𝕜 𝕜 2).HasSpectralGap :=
   ContRepresentation.hasSpectralGap_of_not_hasAlmostInvariantVectors fun h ↦
     hG (hasFoelnerSets_of_hasAlmostInvariantVectors_count_leftRegular h)
 
-/-- **Spectral gap of the regular representation of a nonamenable group.** If a discrete group is
-not amenable, its regular representation on `ℓ²(G)` has spectral gap. -/
+/-- *Spectral gap of the regular representation of a nonamenable group.* If a discrete group is
+not amenable, its regular representation on $`\mathcal{l}^2(G)` has spectral gap. -/
 theorem hasSpectralGap_count_leftRegular_of_not_amenable [TopologicalSpace G]
     [DiscreteTopology G] (hG : ¬TauCeti.Amenable G) :
     ((count : Measure G).leftRegular 𝕜 𝕜 2).HasSpectralGap :=
   hasSpectralGap_count_leftRegular_of_not_hasFoelnerSets
     (mt TauCeti.amenable_iff_hasFoelnerSets.mpr hG)
 
-/-- The regular representation on `ℓ²` of a free group on at least two generators has spectral
-gap. -/
+/-- The regular representation on $`\mathcal{l}^2` of a free group on at least two generators has
+spectral gap. -/
 theorem hasSpectralGap_count_leftRegular_freeGroup {α : Type*} [Nontrivial α]
     [MeasurableSpace (FreeGroup α)] [MeasurableMul (FreeGroup α)] :
     ((count : Measure (FreeGroup α)).leftRegular 𝕜 𝕜 2).HasSpectralGap := by

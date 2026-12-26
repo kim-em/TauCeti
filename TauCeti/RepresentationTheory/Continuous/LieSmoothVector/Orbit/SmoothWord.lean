@@ -7,18 +7,24 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.Action
 import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of translated derived words
 
-Every derived word evaluated on a translated smooth vector gives a smooth orbit
-coordinate with values in the original normed space
-(`ContRepresentation.contMDiff_wordAction_lieSmoothVectorsAction_apply`). The theorem allows
-an arbitrary family of derivations, with no finiteness or spanning hypothesis. For a finite
-family, finitely many of these coordinates assemble into a smooth orbit of a finite word jet,
-which is how `TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.SmoothOrbit`
-tests the lifted orbit against continuous real functionals. The proof rewrites the translated
-word by `wordAction_mul_lieSmoothVectorsAction` in its pointwise form.
+Every derived word evaluated on a translated smooth vector gives a smooth orbit coordinate with
+values in the original normed space
+({forward}`ContRepresentation.contMDiff_wordAction_lieSmoothVectorsAction_apply`). The theorem
+allows an arbitrary family of derivations, with no finiteness or spanning hypothesis. For a finite
+family, finitely many of these coordinates assemble into a smooth orbit of a finite word jet, which
+is how
+{module -checked}`TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.SmoothOrbit`
+tests the lifted orbit against continuous real functionals. The proof rewrites the translated word
+by
+{name (full := ContRepresentation.wordAction_mul_lieSmoothVectorsAction)}`wordAction_mul_lieSmoothVectorsAction`
+in its pointwise form.
 -/
 
 open scoped ContDiff Manifold

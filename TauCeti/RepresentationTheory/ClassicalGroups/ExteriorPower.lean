@@ -10,6 +10,9 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Determinant
 public import TauCeti.RepresentationTheory.ClassicalGroups.Diagonal
 public import TauCeti.RepresentationTheory.ExteriorPower
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of the standard representation
@@ -17,31 +20,35 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 This file specializes exterior powers of representations to the standard representation of the
 general linear group. The resulting action applies a matrix to every factor of a pure wedge.
 
-In the top degree `d = n` the action collapses to a scalar: a matrix acts on `⋀[k]^n (Fin n → k)`
-by its determinant, so that exterior power is the determinant representation.
+In the top degree $`d = n` the action collapses to a scalar: a matrix acts on
+$`\textstyle\bigwedge_k^n (\operatorname{Fin}(n) \to k)` by its determinant, so that exterior power
+is the determinant representation.
 
 ## Main definitions
 
-* `TauCeti.extPowerRep` is the exterior-power representation of `GL n k`.
-* `TauCeti.extPowerFDRep` is its bundled finite-dimensional form.
-* `TauCeti.topExtPowerEquivDet` identifies the top exterior power with the determinant
-  representation, and `TauCeti.extPowerFDRepDetIso` is its bundled form.
+* {forward}`TauCeti.extPowerRep` is the exterior-power representation of $`\operatorname{GL}(n, k)`.
+* {forward}`TauCeti.extPowerFDRep` is its bundled finite-dimensional form.
+* {forward}`TauCeti.topExtPowerEquivDet` identifies the top exterior power with the determinant
+  representation, and {forward}`TauCeti.extPowerFDRepDetIso` is its bundled form.
 
 ## Main results
 
-* `TauCeti.char_extPowerRep_diagonal` identifies the character on diagonal matrices with an
+* {forward}`TauCeti.char_extPowerRep_diagonal` identifies the character on diagonal matrices with an
   elementary symmetric polynomial.
-* `TauCeti.extPowerRep_self_apply` and `TauCeti.char_extPowerRep_self` compute the top-degree
-  action and character as the determinant.
+* {forward}`TauCeti.extPowerRep_self_apply` and {forward}`TauCeti.char_extPowerRep_self` compute the
+  top-degree action and character as the determinant.
 
-Vanishing of `⋀[k]^d (Fin n → k)`, and hence `extPowerRep k n d`, once `n < d` is given by
-`exteriorPower.eq_zero_of_finrank_lt` in `TauCeti.LinearAlgebra.ExteriorPower.Basic`. The
-degree-zero and degree-one identifications of `extPowerRep k n` are the generic
-`(stdRep k n).exteriorPowerZeroEquiv` and `(stdRep k n).exteriorPowerOneEquiv`.
+Vanishing of $`\textstyle\bigwedge_k^d (\operatorname{Fin}(n) \to k)`, and hence
+{forward}`TauCeti.extPowerRep` applied to $`k`, $`n` and $`d`, once $`n < d` is given by
+{name}`exteriorPower.eq_zero_of_finrank_lt` in {module}`TauCeti.LinearAlgebra.ExteriorPower.Basic`.
+The degree-zero and degree-one identifications of {forward_lean (ns := TauCeti)}`extPowerRep k n`
+are the generic {name}`Representation.exteriorPowerZeroEquiv` applied to
+{forward_lean (ns := TauCeti)}`stdRep k n` and {name}`Representation.exteriorPowerOneEquiv` applied
+to {forward_lean (ns := TauCeti)}`stdRep k n`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -60,28 +67,30 @@ section CommRing
 
 variable [CommRing k]
 
-/-- The `d`th exterior power of the standard representation of `GL n k`. -/
+/-- The {lean}`d`th exterior power of the standard representation of $`\operatorname{GL}(n, k)`. -/
 noncomputable abbrev extPowerRep :
     Representation k (GL (Fin n) k) (⋀[k]^d (Fin n → k)) :=
   (stdRep k n).exteriorPower d
 
-/-- The exterior power of the standard representation, bundled as an object of `FDRep`. -/
+/-- The exterior power of the standard representation, bundled as an object of {name}`FDRep`. -/
 noncomputable abbrev extPowerFDRep : FDRep k (GL (Fin n) k) :=
   FDRep.of (extPowerRep k n d)
 
 /-- In the top degree a matrix acts on the exterior power by multiplication by its determinant.
 
-This is deliberately not a `simp` lemma: `Representation.exteriorPower_apply` and `stdRep_apply`
-already rewrite the left-hand side to `exteriorPower.map n (Matrix.mulVecLin ↑g)`, so it is not in
-`simp` normal form and the rewrite could never fire. The `simp`-normal statement is
-`Module.Basis.map_exteriorPower_top_eq_det_smul`, applied here to `Pi.basisFun k (Fin n)`. -/
+This is deliberately not a {tactic}`simp` lemma: {name}`Representation.exteriorPower_apply` and
+{name}`stdRep_apply` already rewrite the left-hand side to
+{lean}`exteriorPower.map n (Matrix.mulVecLin (↑g : Matrix (Fin n) (Fin n) k))`, so it is not in
+{tactic}`simp` normal form and the rewrite could never fire. The {tactic}`simp`-normal statement is
+{name}`Module.Basis.map_exteriorPower_top_eq_det_smul`, applied here to
+{lean}`Pi.basisFun k (Fin n)`. -/
 theorem extPowerRep_self_apply (g : GL (Fin n) k) :
     extPowerRep k n n g = Matrix.det (g : Matrix (Fin n) (Fin n) k) • LinearMap.id := by
   rw [Representation.exteriorPower_apply, stdRep_apply,
     (Pi.basisFun k (Fin n)).map_exteriorPower_top_eq_det_smul, Matrix.det_mulVecLin]
 
-/-- **The top exterior power of the standard representation is the determinant representation.**
-The identification sends a wedge of `n` vectors to the determinant of the matrix they form. -/
+/-- *The top exterior power of the standard representation is the determinant representation.*
+The identification sends a wedge of {lean}`n` vectors to the determinant of the matrix they form. -/
 noncomputable def topExtPowerEquivDet : (extPowerRep k n n).Equiv (detRep k n) :=
   .mk ((Pi.basisFun k (Fin n)).exteriorPowerTopEquiv) fun g ↦ by
     refine LinearMap.ext fun x ↦ ?_
@@ -89,14 +98,15 @@ noncomputable def topExtPowerEquivDet : (extPowerRep k n n).Equiv (detRep k n) :
       extPowerRep_self_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq, map_smul,
       smul_eq_mul, detPowerRep_apply, zpow_one, Matrix.GeneralLinearGroup.val_det_apply]
 
-/-- The underlying linear equivalence of `TauCeti.topExtPowerEquivDet` is the top-degree
+/-- The underlying linear equivalence of {name}`TauCeti.topExtPowerEquivDet` is the top-degree
 identification of the exterior power with the scalars. -/
 @[simp]
 theorem topExtPowerEquivDet_toLinearEquiv :
     (topExtPowerEquivDet k n).toLinearEquiv = (Pi.basisFun k (Fin n)).exteriorPowerTopEquiv :=
   (rfl)
 
-/-- The identification sends a wedge of `n` vectors to the determinant of the matrix they form. -/
+/-- The identification sends a wedge of {lean}`n` vectors to the determinant of the matrix they
+form. -/
 @[simp]
 theorem topExtPowerEquivDet_apply_ιMulti (v : Fin n → (Fin n → k)) :
     topExtPowerEquivDet k n (exteriorPower.ιMulti k n v) = (Matrix.of v).det := by
@@ -105,7 +115,7 @@ theorem topExtPowerEquivDet_apply_ιMulti (v : Fin n → (Fin n → k)) :
     Module.Basis.exteriorPowerTopEquiv_apply_ιMulti, Pi.basisFun_det_apply]
 
 /-- The identification of the top exterior power with the determinant representation, bundled as
-an isomorphism in `FDRep`. -/
+an isomorphism in {name}`FDRep`. -/
 noncomputable def extPowerFDRepDetIso : extPowerFDRep k n n ≅ detFDRep k n :=
   Action.mkIso (topExtPowerEquivDet k n).toLinearEquiv.toFGModuleCatIso fun g ↦ by
     apply FGModuleCat.hom_ext
@@ -132,8 +142,8 @@ section Field
 
 variable [Field k]
 
-/-- The character of the `d`th exterior power on a diagonal matrix is the `d`th elementary
-symmetric polynomial in its diagonal entries. -/
+/-- The character of the {lean}`d`th exterior power on a diagonal matrix is the {lean}`d`th
+elementary symmetric polynomial in its diagonal entries. -/
 @[simp]
 theorem char_extPowerRep_diagonal (t : Fin n → kˣ) : (extPowerRep k n d).character
     (GeneralLinearGroup.diagonal t) =
@@ -151,9 +161,9 @@ theorem char_extPowerRep_diagonal (t : Fin n → kˣ) : (extPowerRep k n d).char
 
 /-- The character of the top exterior power of the standard representation is the determinant.
 
-This is deliberately not a `simp` lemma: on a diagonal matrix its left-hand side is also matched by
-`TauCeti.char_extPowerRep_diagonal`, whose elementary-symmetric right-hand side is a different
-normal form. -/
+This is deliberately not a {tactic}`simp` lemma: on a diagonal matrix its left-hand side is also
+matched by {name}`TauCeti.char_extPowerRep_diagonal`, whose elementary-symmetric right-hand side is
+a different normal form. -/
 theorem char_extPowerRep_self (g : GL (Fin n) k) :
     (extPowerRep k n n).character g = Matrix.det (g : Matrix (Fin n) (Fin n) k) := by
   rw [Representation.char_iso (topExtPowerEquivDet k n), char_detPowerRep k n 1 g, zpow_one,

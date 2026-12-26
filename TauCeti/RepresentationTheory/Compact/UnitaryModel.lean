@@ -8,48 +8,52 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Positive.Definite
 public import TauCeti.RepresentationTheory.Compact.Unitarizable
 public import TauCeti.RepresentationTheory.Continuous.Representative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary model of a finite-dimensional representation of a compact group
 
-Weyl's unitarian trick, in `TauCeti/RepresentationTheory/Compact/Unitarizable.lean`, averages the
-inner product of a continuous representation `π` of a compact group over Haar measure and records
-the averaged form through its Gram operator `S`, a positive-definite self-adjoint operator with
-`(π g)† ∘ S ∘ (π g) = S`. That is an invariant form, not yet a unitary representation: Lean fixes
-one `InnerProductSpace` structure on the carrier, and `π` is in general not unitary for it.
+Weyl's unitarian trick, in {module}`TauCeti.RepresentationTheory.Compact.Unitarizable`, averages the
+inner product of a continuous representation $`\pi` of a compact group over Haar measure and records
+the averaged form through its Gram operator $`S`, a positive-definite self-adjoint operator with
+$`\pi(g)^\dagger \circ S \circ \pi(g) = S`. That is an invariant form, not yet a unitary
+representation: Lean fixes one {name}`InnerProductSpace` structure on the carrier, and $`\pi` is in
+general not unitary for it.
 
-This file closes the gap in finite dimensions. Changing coordinates by the automorphism `A` that
-standardizes the invariant form
-(`TauCeti.exists_continuousLinearEquiv_inner_map_map`, morally `A = S ^ (-1 / 2)`) conjugates `π`
-into a representation that *is* unitary for the given inner product:
+This file closes the gap in finite dimensions. Changing coordinates by the automorphism $`A` that
+standardizes the invariant form ({name}`TauCeti.exists_continuousLinearEquiv_inner_map_map`, morally
+$`A = S^{-1 / 2}`) conjugates $`\pi` into a representation that _is_ unitary for the given inner
+product:
 
-`ContRepresentation.exists_isUnitary_congr` produces `e : V ≃L[𝕜] V` with
-`IsUnitary (congr e π)`.
+{forward}`ContRepresentation.exists_isUnitary_congr` produces a continuous $`\Bbbk`-linear
+equivalence $`e` from $`V` to $`V` with $`\operatorname{IsUnitary}(\operatorname{congr}(e, \pi))`.
 
-What this buys is a replacement of `π` by an equivalent representation, not by `π` itself, so a
-property may be proved for unitary representations alone exactly when it is invariant under
+What this buys is a replacement of $`\pi` by an equivalent representation, not by $`\pi` itself, so
+a property may be proved for unitary representations alone exactly when it is invariant under
 conjugation by a continuous linear automorphism. The two consequences recorded here are the form
 that fact is consumed in, and both are of that kind: a matrix coefficient of an arbitrary
-finite-dimensional continuous representation is a matrix coefficient of a unitary one, and hence
-the representative ring `𝓡(G)` is spanned by the matrix coefficients of the **unitary**
+finite-dimensional continuous representation is a matrix coefficient of a unitary one, and hence the
+representative ring $`\mathcal{R}(G)` is spanned by the matrix coefficients of the *unitary*
 finite-dimensional continuous representations alone.
 
 ## Main statements
 
-* `ContRepresentation.exists_isUnitary_congr`: a finite-dimensional continuous
+* {forward}`ContRepresentation.exists_isUnitary_congr`: a finite-dimensional continuous
   representation of a compact group is conjugate to a unitary one.
-* `ContRepresentation.exists_isUnitary_congr_euclideanSpace`: the same for a representation on a
-  finite-dimensional normed space, which is conjugate to a unitary representation on the standard
-  model `EuclideanSpace 𝕜 (Fin (dim V))`.
-* `ContRepresentation.exists_isUnitary_matrixCoeff_eq`: its matrix coefficients are matrix
+* {forward}`ContRepresentation.exists_isUnitary_congr_euclideanSpace`: the same for a representation
+  on a finite-dimensional normed space, which is conjugate to a unitary representation on the
+  standard model $`\operatorname{EuclideanSpace}(\Bbbk, \operatorname{Fin}(\dim V))`.
+* {forward}`ContRepresentation.exists_isUnitary_matrixCoeff_eq`: its matrix coefficients are matrix
   coefficients of a unitary representation.
-* `TauCeti.isRepresentative_iff_exists_isUnitary`: a representative function is a matrix
+* {forward}`TauCeti.isRepresentative_iff_exists_isUnitary`: a representative function is a matrix
   coefficient of a unitary representation on a standard model.
 
 ## Implementation notes
 
 The conjugating automorphism is not asked to be canonical:
-`TauCeti.exists_continuousLinearEquiv_inner_map_map` exports only its existence. Nothing
+{name}`TauCeti.exists_continuousLinearEquiv_inner_map_map` exports only its existence. Nothing
 downstream needs more, since the unitary structure it produces is unique up to a unitary
 equivalence anyway.
 
@@ -58,7 +62,7 @@ theorem; the Gram operator itself is built for an arbitrary Hilbert-space carrie
 
 Unitarization allows the matrix coefficients of arbitrary representations to be expanded in those
 of unitary irreducible representations. The mathematical development follows Daniel Bump,
-*Lie Groups*, second edition, Chapter 2.
+_Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -78,14 +82,15 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopo
 private local instance instCompleteSpaceUnitaryModel : CompleteSpace V :=
   FiniteDimensional.completeSpace 𝕜 V
 
-/-- **A finite-dimensional continuous representation of a compact group is conjugate to a unitary
-one.** There is a continuous linear automorphism `e` of the carrier for which the transported
-representation `ContinuousLinearEquiv.congr e π` preserves the inner product.
+/-- *A finite-dimensional continuous representation of a compact group is conjugate to a unitary
+one.* There is a continuous linear automorphism $`e` of the carrier for which the transported
+representation, {name}`ContinuousLinearEquiv.congr` applied to $`e` and $`\pi`,
+preserves the inner product.
 
 This is the unitarian trick in its usable form. Haar averaging supplies the invariant
-positive-definite form `⟪S ·, ·⟫`; the automorphism `A` carrying the standard inner product to
-that form (`TauCeti.exists_continuousLinearEquiv_inner_map_map`) conjugates the invariance of the
-form into unitarity of `A⁻¹ ∘ π · ∘ A`. -/
+positive-definite form $`\langle S \cdot, \cdot \rangle`; the automorphism $`A` carrying the
+standard inner product to that form ({name}`TauCeti.exists_continuousLinearEquiv_inner_map_map`)
+conjugates the invariance of the form into unitarity of $`A^{-1} \circ \pi \cdot \circ A`. -/
 theorem exists_isUnitary_congr (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     ∃ e : V ≃L[𝕜] V, IsUnitary (ContinuousLinearEquiv.congr e π) := by
   borelize G
@@ -105,12 +110,12 @@ theorem exists_isUnitary_congr (π : ContRepresentation 𝕜 G V) (hπ : Continu
   exact ⟨A.symm, (isUnitary_iff_norm_map _).mpr fun g ↦
     (LinearMap.norm_map_iff_inner_map_map _).mpr (hunitary g)⟩
 
-/-- **A matrix coefficient of a finite-dimensional continuous representation of a compact group is
-a matrix coefficient of a unitary one**, on the same carrier and at suitably moved vectors.
+/-- *A matrix coefficient of a finite-dimensional continuous representation of a compact group is
+a matrix coefficient of a unitary one*, on the same carrier and at suitably moved vectors.
 
 Matrix coefficients depend only on the equivalence class of a representation
-(`ContinuousLinearEquiv.matrixCoeff_congr_adjoint`), so the conjugate unitary model produced
-by `ContRepresentation.exists_isUnitary_congr` produces every matrix coefficient of the
+({name}`ContinuousLinearEquiv.matrixCoeff_congr_adjoint`), so the conjugate unitary model produced
+by {name}`ContRepresentation.exists_isUnitary_congr` produces every matrix coefficient of the
 original. -/
 theorem exists_isUnitary_matrixCoeff_eq (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
     (v w : V) :
@@ -129,12 +134,13 @@ section EuclideanModel
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **A finite-dimensional continuous representation of a compact group on a normed space is
-conjugate to a unitary representation on the standard model** `EuclideanSpace 𝕜 (Fin (dim V))`.
+/-- *A finite-dimensional continuous representation of a compact group on a normed space is
+conjugate to a unitary representation on the standard model*
+$`\operatorname{EuclideanSpace}(\Bbbk, \operatorname{Fin}(\dim V))`.
 
-No inner product on `V` is needed. Since the transport is an equivalence of representations, this
-brings the theory of unitary representations to bear on any property that is invariant under such
-equivalences, the character being one (`ContinuousLinearEquiv.character_congr`). -/
+No inner product on {lean}`V` is needed. Since the transport is an equivalence of representations,
+this brings the theory of unitary representations to bear on any property that is invariant under
+such equivalences, the character being one ({name}`ContinuousLinearEquiv.character_congr`). -/
 theorem exists_isUnitary_congr_euclideanSpace (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     ∃ e : V ≃L[𝕜] EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 V)),
       IsUnitary (ContinuousLinearEquiv.congr e π) := by
@@ -154,14 +160,14 @@ section Representative
 variable {𝕜 G : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G]
 
-/-- **The representative functions of a compact group are the matrix coefficients of its unitary
-finite-dimensional continuous representations.** Restricting the representations allowed in the
-definition of `TauCeti.IsRepresentative` to the unitary ones changes nothing.
+/-- *The representative functions of a compact group are the matrix coefficients of its unitary
+finite-dimensional continuous representations.* Restricting the representations allowed in the
+definition of {name}`TauCeti.IsRepresentative` to the unitary ones changes nothing.
 
 The forward direction is unitarization; the reverse is the definition. Consequently the
-representative ring `𝓡(G)`, whose uniform density in `C(G, 𝕜)` is the analytic core of the
-Peter-Weyl theorem, is spanned by the matrix coefficients of unitary representations, which are
-the ones Schur orthogonality applies to. -/
+representative ring $`\mathcal{R}(G)`, whose uniform density in $`C(G, \mathbb{k})` is the analytic
+core of the Peter-Weyl theorem, is spanned by the matrix coefficients of unitary representations,
+which are the ones Schur orthogonality applies to. -/
 theorem isRepresentative_iff_exists_isUnitary {f : C(G, 𝕜)} :
     IsRepresentative f ↔ ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n)))
       (hπ : Continuous π), ContRepresentation.IsUnitary π ∧

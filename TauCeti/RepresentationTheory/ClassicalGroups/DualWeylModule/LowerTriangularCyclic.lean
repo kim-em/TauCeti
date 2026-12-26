@@ -15,29 +15,40 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cyclic vectors for the lower triangular subgroup of `GL_N` inside `GL_{N+1}`
+# Cyclic vectors for the lower triangular subgroup of $`\operatorname{GL}_N` inside
+$`\operatorname{GL}_{N+1}`
 
-This file proves the cyclic-vector property of the lower triangular subgroup of `GL_N` acting on
-the dual Weyl module coordinates of `GL_{N+1}` via `Matrix.blockSucc`, which underlies
-multiplicity-at-most-one branching from `GL_{N+1}` to `GL_N`.
+This file proves the cyclic-vector property of the lower triangular subgroup of
+$`\operatorname{GL}_N` acting on the dual Weyl module coordinates of $`\operatorname{GL}_{N+1}` via
+{name}`Matrix.blockSucc`, which underlies multiplicity-at-most-one branching from
+$`\operatorname{GL}_{N+1}` to $`\operatorname{GL}_N`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.exists_cyclic_lowerTriangular`: over any `RCLike` field `𝕜` (`ℝ` or
-  `ℂ`), there exists a vector `v : BoundedSSYT (N + 1) μ → 𝕜` whose translates
-  `schurMatrix μ (blockSucc g) *ᵥ v` for invertible lower triangular `g : GL (Fin N) 𝕜` span
-  the entire coordinate space.
+* {forward}`TauCeti.DualWeylModule.exists_cyclic_lowerTriangular`: over any {name}`RCLike` field
+  $`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`), there exists a vector $`v` of type
+  {forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT (N + 1) μ → 𝕜` whose translates
+  $`\operatorname{schurMatrix}(\mu, \operatorname{blockSucc}(g)) \cdot v` for invertible lower
+  triangular $`g` in {forward_lean (ns := TauCeti.DualWeylModule)}`GL (Fin N) 𝕜` span the entire
+  coordinate space.
 
 ## Provenance
 
-Adapted and generalized from `New.GL.exists_upperTriangular_decomp` and
-`New.GL.exists_cyclic_lower_triangular` in `src/Lib/GLn/Branching/IntegralMap.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-revision `72fead1`, where these results were stated over `ℂ` for products of general linear
-groups in orthogonality form; here the cyclic-vector theorem holds over any `RCLike` field `𝕜`
-and is stated directly as a span over the lower triangular subgroup of `GL_N`.
+Adapted and generalized from the source's upper-triangular decomposition lemma and the source's
+cyclic lower-triangular vector theorem in [src/Lib/GLn/Branching/IntegralMap.lean][IntegralMap] of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic PBC), revision
+[72fead1][grhlean-72fead1], where these results were stated over $`\mathbb{C}` for products of
+general linear groups in orthogonality form; here the cyclic-vector theorem holds over any
+{name}`RCLike` field $`\mathbb{k}` and is stated directly as a span over the lower triangular
+subgroup of $`\operatorname{GL}_N`.
+
+[IntegralMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/IntegralMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,10 +61,10 @@ namespace DualWeylModule
 
 variable {N : ℕ} {μ : YoungDiagram}
 
-/-- Over any commutative ring `R`, there exist a matrix `u` and an `R`-linear map `U` on
-`(N + 1) × (N + 1)` matrices such that for every `M`, `1 + U M` is upper triangular and
-`u + (M - u * U M) = blockSucc ((1 + M - U M).submatrix Fin.castSucc Fin.castSucc) * u`, where
-`(1 + M - U M).submatrix Fin.castSucc Fin.castSucc` is lower triangular. -/
+/-- Over any commutative ring {lean}`R`, there exist a matrix $`u` and an {lean}`R`-linear map $`U`
+on $`(N + 1) \times (N + 1)` matrices such that for every $`M`, $`1 + U(M)` is upper triangular and
+$`u + (M - u \cdot U(M)) = \operatorname{blockSucc}(A) \cdot u`, where the submatrix $`A` of
+$`1 + M - U(M)` along {name}`Fin.castSucc` in both indices is lower triangular. -/
 private theorem exists_lowerTriangular_upperTriangular_decomp (R : Type*) [CommRing R] (N : ℕ) :
     ∃ (u : Matrix (Fin (N + 1)) (Fin (N + 1)) R)
       (U : Matrix (Fin (N + 1)) (Fin (N + 1)) R →ₗ[R] Matrix (Fin (N + 1)) (Fin (N + 1)) R),
@@ -104,9 +115,10 @@ private theorem exists_lowerTriangular_upperTriangular_decomp (R : Type*) [CommR
     simp [U, U₀, ne_of_gt hlt', not_lt_of_gt hlt']
 
 open scoped Matrix.Norms.Operator in
-/-- Over any `RCLike` field `𝕜`, there exists a matrix `u` of size `N + 1` whose double orbit
-`blockSucc g * u * B`, with `g : GL (Fin N) 𝕜` lower triangular and `B` upper triangular,
-contains a neighbourhood of `u`. -/
+/-- Over any {name}`RCLike` field {lean}`𝕜`, there exists a matrix $`u` of size $`N + 1` whose
+double orbit $`\operatorname{blockSucc}(g) \cdot u \cdot B`, with $`g` in
+{forward_lean (ns := TauCeti.DualWeylModule)}`GL (Fin N) 𝕜` lower triangular and $`B` upper
+triangular, contains a neighbourhood of $`u`. -/
 private theorem exists_lowerTriangular_upperTriangular_nhds (𝕜 : Type*) [RCLike 𝕜] (N : ℕ) :
     ∃ u : Matrix (Fin (N + 1)) (Fin (N + 1)) 𝕜,
       {z | ∃ (g : GL (Fin N) 𝕜) (B : Matrix (Fin (N + 1)) (Fin (N + 1)) 𝕜),
@@ -152,9 +164,11 @@ private theorem exists_lowerTriangular_upperTriangular_nhds (𝕜 : Type*) [RCLi
   · simp [φ, gFun, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, (hdecomp M).right]
 
 open scoped Matrix.Norms.Operator in
-/-- Over any `RCLike` field `𝕜`, there exists a vector `v : BoundedSSYT (N + 1) μ → 𝕜` whose
-translates `schurMatrix μ (blockSucc g) *ᵥ v` for invertible lower triangular `g : GL (Fin N) 𝕜`
-span the entire coordinate space. -/
+/-- Over any {name}`RCLike` field {lean}`𝕜`, there exists a vector $`v` of type
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT (N + 1) μ → 𝕜` whose translates
+$`\operatorname{schurMatrix}(\mu, \operatorname{blockSucc}(g)) \cdot v` for invertible lower
+triangular $`g` in {forward_lean (ns := TauCeti.DualWeylModule)}`GL (Fin N) 𝕜` span the entire
+coordinate space. -/
 theorem exists_cyclic_lowerTriangular {𝕜 : Type*} [RCLike 𝕜] (hμ : μ.colLen 0 ≤ N + 1) :
     ∃ v : BoundedSSYT (N + 1) μ → 𝕜,
       Submodule.span 𝕜 (Set.range fun g :

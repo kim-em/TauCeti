@@ -7,32 +7,38 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Induced.Basic
 import TauCeti.GroupTheory.Complement.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous induction commutes with duality
 
-Let `H` be an open subgroup of finite index of a locally compact group `Γ` and `σ` a continuous
-representation of `H` on a finite projective `A`-module `U`, with module topologies. The pairing
+Let $`H` be an open subgroup of finite index of a locally compact group $`\Gamma` and $`\sigma` a
+continuous representation of $`H` on a finite projective $`A`-module $`U`, with module topologies.
+The pairing
 
-`⟨φ, f⟩ = ∑_{Hx ∈ H\Γ} φ(x)(f(x))`
+$`\langle\varphi, f\rangle = \sum_{Hx \in H\backslash\Gamma} \varphi(x)(f(x))`
 
-of `Ind_H^Γ U^∨` with `Ind_H^Γ U` is well defined, since `x ↦ φ(x)(f(x))` is invariant under left
-translation by `H`, and identifies the induced representation of the contragredient with the
-contragredient of the induced representation:
+of $`\operatorname{Ind}_H^{\Gamma} U^\vee` with $`\operatorname{Ind}_H^{\Gamma} U` is well defined,
+since $`x \mapsto \varphi(x)(f(x))` is invariant under left translation by $`H`, and identifies the
+induced representation of the contragredient with the contragredient of the induced representation:
 
-`Ind_H^Γ (σ^∨) ≅ (Ind_H^Γ σ)^∨`
+$`\operatorname{Ind}_H^{\Gamma} (\sigma^\vee) \cong (\operatorname{Ind}_H^{\Gamma} \sigma)^\vee`
 
-(`TauCeti.ContinuousRep.indDualIso`). It is computed as the sum over a finite right transversal `S`
-of `H` (`TauCeti.ContinuousRep.indDualLinearEquiv_apply`); the sum does not depend on `S`
-(`TauCeti.ContinuousRep.indDualIso_apply_eq_finsum`,
-`TauCeti.ContinuousRep.indDualIso_eq_indDualIso`), and `Γ`-equivariance is the invariance of such
-sums under right translation of the transversal (`Subgroup.IsComplement.finsum_comp_mul_right`).
-In the coordinates of `S` the map is `LinearMap.lsum`, so it is bijective.
+({forward}`TauCeti.ContinuousRep.indDualIso`). It is computed as the sum over a finite right
+transversal $`S` of $`H` ({forward}`TauCeti.ContinuousRep.indDualLinearEquiv_apply`); the sum does
+not depend on $`S` ({forward}`TauCeti.ContinuousRep.indDualIso_apply_eq_finsum`,
+{forward}`TauCeti.ContinuousRep.indDualIso_eq_indDualIso`), and $`\Gamma`-equivariance is the
+invariance of such sums under right translation of the transversal
+({name}`Subgroup.IsComplement.finsum_comp_mul_right`). In the coordinates of $`S` the map is
+{name}`LinearMap.lsum`, so it is bijective.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.indDualIso`: `Ind_H^Γ (σ^∨) ≅ (Ind_H^Γ σ)^∨` as an isomorphism of
-  continuous representations.
+* {forward}`TauCeti.ContinuousRep.indDualIso`:
+  $`\operatorname{Ind}_H^{\Gamma} (\sigma^\vee) \cong (\operatorname{Ind}_H^{\Gamma} \sigma)^\vee`
+  as an isomorphism of continuous representations.
 -/
 
 public section
@@ -50,15 +56,18 @@ variable {Γ A U : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup �
   {H : Subgroup Γ} (hH : IsOpen (H : Set Γ)) {S : Set Γ}
   (hS : Subgroup.IsComplement (H : Set Γ) S) [Finite S] (σ : ContinuousRep H A U)
 
-/-- The linear equivalence `Ind_H^Γ U^∨ ≃ (Ind_H^Γ U)^∨` of the duality pairing
-`⟨φ, f⟩ = ∑_{s ∈ S} φ(s)(f(s))`, built in the coordinates of a finite right transversal `S`. -/
+/-- The linear equivalence
+$`\operatorname{Ind}_H^{\Gamma} U^\vee \simeq (\operatorname{Ind}_H^{\Gamma} U)^\vee` of the duality
+pairing $`\langle\varphi, f\rangle = \sum_{s \in S} \varphi(s)(f(s))`, built in the coordinates of a
+finite right transversal {lean}`S`. -/
 noncomputable def indDualLinearEquiv : indV H σ.dual ≃ₗ[A] Module.Dual A (indV H σ) :=
   haveI := Fintype.ofFinite S
   haveI := Classical.decEq S
   (indVEquivPi σ.dual hH hS).toLinearEquiv ≪≫ₗ LinearMap.lsum A (fun _ : S ↦ U) A ≪≫ₗ
     (indVEquivPi σ hH hS).toLinearEquiv.dualMap
 
-/-- The duality pairing is the sum over the transversal, `⟨φ, f⟩ = ∑_{s ∈ S} φ(s)(f(s))`. -/
+/-- The duality pairing is the sum over the transversal,
+$`\langle\varphi, f\rangle = \sum_{s \in S} \varphi(s)(f(s))`. -/
 @[simp]
 theorem indDualLinearEquiv_apply (φ : indV H σ.dual) (f : indV H σ) :
     indDualLinearEquiv hH hS σ φ f =
@@ -69,17 +78,20 @@ theorem indDualLinearEquiv_apply (φ : indV H σ.dual) (f : indV H σ) :
     ContinuousLinearEquiv.coe_toLinearEquiv, LinearMap.lsum_apply]
   simp [indVEquivPi_apply]
 
-/-- The pairing `φ(x)(f(y))` of `Ind_H^Γ U^∨` with `Ind_H^Γ U` is invariant under left translation
-of both `x` and `y` by `H`. -/
+/-- The pairing $`\varphi(x)(f(y))` of $`\operatorname{Ind}_H^{\Gamma} U^\vee` with
+$`\operatorname{Ind}_H^{\Gamma} U` is invariant under left translation of both {lean}`x` and
+{lean}`y` by {lean}`H`. -/
 private theorem pairing_mul_left (φ : indV H σ.dual) (f : indV H σ) {h : Γ} (hh : h ∈ H)
     (x y : Γ) : (φ : C(Γ, Module.Dual A U)) (h * x) ((f : C(Γ, U)) (h * y)) =
       (φ : C(Γ, Module.Dual A U)) x ((f : C(Γ, U)) y) := by
   rw [(mem_indV _).1 φ.property ⟨h, hh⟩ x, (mem_indV _).1 f.property ⟨h, hh⟩ y]
   simp [← mul_apply_eq_comp, ← map_mul]
 
-/-- **Continuous induction commutes with duality**: for `H` open of finite index and `U` finite
-projective, `Ind_H^Γ (σ^∨) ≅ (Ind_H^Γ σ)^∨` through the pairing
-`⟨φ, f⟩ = ∑_{Hx ∈ H\Γ} φ(x)(f(x))`. -/
+/-- *Continuous induction commutes with duality*: for {lean}`H` open of finite index and {lean}`U`
+finite projective,
+$`\operatorname{Ind}_H^{\Gamma} (\sigma^\vee) \cong (\operatorname{Ind}_H^{\Gamma} \sigma)^\vee`
+through the pairing $`\langle\varphi, f\rangle = \sum_{Hx \in H\backslash\Gamma} \varphi(x)(f(x))`.
+-/
 noncomputable def indDualIso [LocallyCompactSpace Γ] [Module.Finite A (indV H σ)]
     [Module.Projective A (indV H σ)] [IsModuleTopology A (indV H σ)]
     [TopologicalSpace (Module.Dual A (indV H σ))]
@@ -99,7 +111,8 @@ noncomputable def indDualIso [LocallyCompactSpace Γ] [Module.Finite A (indV H �
       simpa using hS.finsum_comp_mul_right
         (fun y ↦ (φ : C(Γ, Module.Dual A U)) y ((f : C(Γ, U)) (y * g⁻¹))) hc g)
 
-/-- `indDualIso` pairs `φ` with `f` by `⟨φ, f⟩ = ∑_{s ∈ S} φ(s)(f(s))`. -/
+/-- {name}`indDualIso` pairs {lean}`φ` with {lean}`f` by
+$`\langle\varphi, f\rangle = \sum_{s \in S} \varphi(s)(f(s))`. -/
 @[simp]
 theorem indDualIso_apply [LocallyCompactSpace Γ] [Module.Finite A (indV H σ)]
     [Module.Projective A (indV H σ)] [IsModuleTopology A (indV H σ)]
@@ -109,8 +122,9 @@ theorem indDualIso_apply [LocallyCompactSpace Γ] [Module.Finite A (indV H σ)]
   have := isModuleTopology_indV σ.dual hH hS
   rw [indDualIso, Iso.ofEquiv_apply, Representation.Equiv.mk_apply, indDualLinearEquiv_apply]
 
-/-- `indDualIso` pairs `φ` with `f` by the sum `⟨φ, f⟩ = ∑_{t ∈ T} φ(t)(f(t))` over any right
-transversal `T` of `H`, not only the transversal `S` used to build it. -/
+/-- {name}`indDualIso` pairs {lean}`φ` with {lean}`f` by the sum
+$`\langle\varphi, f\rangle = \sum_{t \in T} \varphi(t)(f(t))` over any right transversal {lean}`T`
+of {lean}`H`, not only the transversal {lean}`S` used to build it. -/
 theorem indDualIso_apply_eq_finsum [LocallyCompactSpace Γ] [Module.Finite A (indV H σ)]
     [Module.Projective A (indV H σ)] [IsModuleTopology A (indV H σ)]
     [TopologicalSpace (Module.Dual A (indV H σ))]
@@ -121,7 +135,7 @@ theorem indDualIso_apply_eq_finsum [LocallyCompactSpace Γ] [Module.Finite A (in
   exact hS.finsum_eq hT (fun y ↦ (φ : C(Γ, Module.Dual A U)) y ((f : C(Γ, U)) y))
     fun h hh y ↦ pairing_mul_left σ φ f hh y y
 
-/-- `indDualIso` does not depend on the choice of the finite right transversal. -/
+/-- {name}`indDualIso` does not depend on the choice of the finite right transversal. -/
 theorem indDualIso_eq_indDualIso [LocallyCompactSpace Γ] [Module.Finite A (indV H σ)]
     [Module.Projective A (indV H σ)] [IsModuleTopology A (indV H σ)]
     [TopologicalSpace (Module.Dual A (indV H σ))]

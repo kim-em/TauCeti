@@ -13,51 +13,61 @@ import TauCeti.Algebra.Lie.Submodule.Atom
 import TauCeti.RepresentationTheory.ClassicalGroups.Branching.Differential
 import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Differential
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand–Tsetlin lines are joint eigenlines of the Gelfand–Tsetlin generators
 
-The rational Weyl module `V_λ` of `GL n ℂ` is a module over `U(𝔤𝔩ₙ)` through the differential of
-its action. The **Gelfand–Tsetlin generators** `TauCeti.gelfandTsetlinGenerator` are the images in
-`U(𝔤𝔩ₙ)` of the Gelfand invariants `Cᵣ = trace (𝔼 ^ r)` of the upper-left corners
-`𝔤𝔩₁ ⊂ 𝔤𝔩₂ ⊂ ⋯ ⊂ 𝔤𝔩ₙ`. This file proves that they are simultaneously diagonal on the
-Gelfand–Tsetlin decomposition of `V_λ` (`TauCeti.isInternal_gtLine`), with eigenvalues explicit
-in the pattern: on the line `TauCeti.gtLine λ P` of a pattern `P`, the generator of degree `r` at
-level `k` acts by the scalar `TauCeti.gelfandEigenvalue` of the row `(P 0 k, …, P (k - 1) k)` of
-`P` of length `k`.
+The rational Weyl module $`V_\lambda` of $`\operatorname{GL} n \mathbb{C}` is a module over
+$`U(\mathfrak{gl}_n)` through the differential of its action. The *Gelfand–Tsetlin generators*
+{name}`TauCeti.gelfandTsetlinGenerator` are the images in $`U(\mathfrak{gl}_n)` of the Gelfand
+invariants $`C_r = \operatorname{trace}(\mathbb{E}^r)` of the upper-left corners
+$`\mathfrak{gl}_1 \subset \mathfrak{gl}_2 \subset \cdots \subset \mathfrak{gl}_n`. This file proves
+that they are simultaneously diagonal on the Gelfand–Tsetlin decomposition of $`V_\lambda`
+({name}`TauCeti.isInternal_gtLine`), with eigenvalues explicit in the pattern: on the line
+$`\operatorname{gtLine}(\lambda, P)` of a pattern $`P`, the generator of degree $`r` at level $`k`
+acts by the scalar {name}`TauCeti.gelfandEigenvalue` of the row $`(P 0 k, \ldots, P (k - 1) k)` of
+$`P` of length $`k`.
 
 The argument has two steps.
 
-* **Central character.** The Gelfand invariants are central in `U(𝔤𝔩ₙ)`, and they act on a
-  highest weight vector of weight `μ` by `gelfandEigenvalue μ r`. The differential of `V_λ` is an
-  irreducible `𝔤𝔩ₙ`-module with a highest weight vector of weight `λ`, so `Cᵣ` acts on all of `V_λ`
-  by `gelfandEigenvalue λ r`. This is the top level `k = n`, where the row of `P` is `λ`.
-* **Branching.** Below the top level the generator is the image of a generator of `U(𝔤𝔩ₙ₋₁)`
-  along the corner embedding, and differentiation commutes with restriction along the block
-  inclusion (`TauCeti.IsRationalRep.lift_differential_comp_glBlockSucc`). The line of `P` is the
-  image of the line of its truncation under an intertwiner `V_μ → V_λ`, which intertwines the
-  enveloping-algebra actions (`TauCeti.IsRationalRep.map_lift_differential_apply`), so the
-  eigenvalue is inherited from the truncation by induction on `n`.
+* *Central character.* The Gelfand invariants are central in $`U(\mathfrak{gl}_n)`, and they act on
+  a highest weight vector of weight $`\mu` by $`\operatorname{gelfandEigenvalue}(\mu, r)`. The
+  differential of $`V_\lambda` is an irreducible $`\mathfrak{gl}_n`-module with a highest weight
+  vector of weight $`\lambda`, so $`C_r` acts on all of $`V_\lambda` by
+  $`\operatorname{gelfandEigenvalue}(\lambda, r)`. This is the top level $`k = n`, where the row of
+  $`P` is $`\lambda`.
+* *Branching.* Below the top level the generator is the image of a generator of
+  $`U(\mathfrak{gl}_{n-1})` along the corner embedding, and differentiation commutes with
+  restriction along the block inclusion
+  ({name}`TauCeti.IsRationalRep.lift_differential_comp_glBlockSucc`). The line of $`P` is the image
+  of the line of its truncation under an intertwiner $`V_\mu \to V_\lambda`, which intertwines the
+  enveloping-algebra actions ({name}`TauCeti.IsRationalRep.map_lift_differential_apply`), so the
+  eigenvalue is inherited from the truncation by induction on $`n`.
 
-Together with `TauCeti.GTPattern.eq_of_forall_gelfandEigenvalue_eq`, which says that these
-eigenvalues determine the pattern, this identifies the Gelfand–Tsetlin decomposition as the joint
-eigenspace decomposition of the Gelfand–Tsetlin generators.
+Together with
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Eigenvalue")}`TauCeti.GTPattern.eq_of_forall_gelfandEigenvalue_eq`,
+which says that these eigenvalues determine the pattern, this identifies the Gelfand–Tsetlin
+decomposition as the joint eigenspace decomposition of the Gelfand–Tsetlin generators.
 
 ## Main results
 
-* `TauCeti.lift_differential_rationalWeylRep_gelfandInvariant_apply`: the Gelfand invariant `Cᵣ`
-  of `𝔤𝔩ₙ` acts on `V_λ` by the scalar `gelfandEigenvalue λ r`.
-* `TauCeti.lift_differential_gelfandTsetlinGenerator_apply_of_mem_gtLine`: on the
-  Gelfand–Tsetlin line of a pattern `P`, the generator of degree `r` at level `k` acts by the
-  scalar `gelfandEigenvalue` of the row of `P` of length `k`.
+* {forward}`TauCeti.lift_differential_rationalWeylRep_gelfandInvariant_apply`: the Gelfand invariant
+  $`C_r` of $`\mathfrak{gl}_n` acts on $`V_\lambda` by the scalar
+  $`\operatorname{gelfandEigenvalue}(\lambda, r)`.
+* {forward}`TauCeti.lift_differential_gelfandTsetlinGenerator_apply_of_mem_gtLine`: on the
+  Gelfand–Tsetlin line of a pattern $`P`, the generator of degree $`r` at level $`k` acts by the
+  scalar {name}`TauCeti.gelfandEigenvalue` of the row of $`P` of length $`k`.
 
 ## References
 
 * I. M. Gelfand and M. L. Tsetlin, *Finite-dimensional representations of the group of unimodular
-  matrices*, Doklady Akad. Nauk SSSR **71** (1950), 825–828.
-* A. Molev, *Gelfand-Tsetlin bases for classical Lie algebras*, in Handbook of Algebra, Vol. 4
+  matrices*, Doklady Akad. Nauk SSSR *71* (1950), 825–828.
+* A. Molev, _Gelfand-Tsetlin bases for classical Lie algebras_, in Handbook of Algebra, Vol. 4
   (2006), 109–170, §2.
-* A. Molev, *Yangians and Classical Lie Algebras* (2007), Chapter 7.
+* A. Molev, _Yangians and Classical Lie Algebras_ (2007), Chapter 7.
 -/
 
 public section
@@ -68,9 +78,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti
 
-/-- **The central character of a rational Weyl module.** The Gelfand invariant
-`Cᵣ = trace (𝔼 ^ r)` of `U(𝔤𝔩ₙ)` acts on the rational Weyl module `V_λ`, through the differential
-of its action, by the scalar `gelfandEigenvalue λ r`. -/
+/-- *The central character of a rational Weyl module.* The Gelfand invariant
+$`C_r = \operatorname{trace}(\mathbb{E}^r)` of $`U(\mathfrak{gl}_n)` acts on the rational Weyl
+module $`V_\lambda`, through the differential of its action, by the scalar
+$`\operatorname{gelfandEigenvalue}(\lambda, r)`. -/
 theorem lift_differential_rationalWeylRep_gelfandInvariant_apply {n : ℕ} (l : DominantWeight n)
     (r : ℕ) (v : (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule) :
     UniversalEnvelopingAlgebra.lift ℂ (isRationalRep_rationalWeylRep n l).differential
@@ -96,9 +107,10 @@ theorem lift_differential_rationalWeylRep_gelfandInvariant_apply {n : ℕ} (l : 
   exact gelfandInvariant_smul_of_isGlHighestWeightVector_of_lieSpan_eq_top hw
     (lieSpan_singleton_eq_top_of_ne_zero hw0) r v
 
-/-- The top level of `TauCeti.lift_differential_gelfandTsetlinGenerator_apply_of_mem_gtLine`:
-the Gelfand invariants of `𝔤𝔩ₙ` act on all of `V_λ` by the eigenvalue of the top row of a pattern
-with top weight `λ`. -/
+/-- The top level of
+{forward}`TauCeti.lift_differential_gelfandTsetlinGenerator_apply_of_mem_gtLine`: the Gelfand
+invariants of $`\mathfrak{gl}_n` act on all of $`V_\lambda` by the eigenvalue of the top row of a
+pattern with top weight $`\lambda`. -/
 private theorem lift_differential_gelfandTsetlinGenerator_self_apply {n : ℕ}
     (l : DominantWeight n) (P : {P : GTPattern n // P.topWeight = l}) (r : ℕ)
     (v : (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule) :
@@ -111,10 +123,11 @@ private theorem lift_differential_gelfandTsetlinGenerator_self_apply {n : ℕ}
   obtain ⟨P, rfl⟩ := P
   rw [GTPattern.topWeight_coe, GTPattern.topRow_apply]
 
-/-- **The Gelfand–Tsetlin lines are joint eigenlines of the Gelfand–Tsetlin generators.** On the
-Gelfand–Tsetlin line of a pattern `P` with top weight `λ`, inside the rational Weyl module `V_λ`
-of `GL n ℂ`, the Gelfand–Tsetlin generator of degree `r` at level `k ≤ n` acts through the
-differential by the scalar `gelfandEigenvalue` of the row `(P 0 k, …, P (k - 1) k)` of `P`. -/
+/-- *The Gelfand–Tsetlin lines are joint eigenlines of the Gelfand–Tsetlin generators.* On the
+Gelfand–Tsetlin line of a pattern {lean}`P` with top weight $`\lambda`, inside the rational Weyl
+module $`V_\lambda` of $`\operatorname{GL} n \mathbb{C}`, the Gelfand–Tsetlin generator of degree
+{lean}`r` at level $`k \le n` acts through the differential by the scalar {name}`gelfandEigenvalue`
+of the row $`(P 0 k, \ldots, P (k - 1) k)` of {lean}`P`. -/
 theorem lift_differential_gelfandTsetlinGenerator_apply_of_mem_gtLine {n : ℕ}
     (l : DominantWeight n) (P : {P : GTPattern n // P.topWeight = l}) {k : ℕ} (hk : k ≤ n) (r : ℕ)
     {v : (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule} (hv : v ∈ gtLine l P) :

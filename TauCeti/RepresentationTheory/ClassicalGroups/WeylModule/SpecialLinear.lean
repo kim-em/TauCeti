@@ -12,98 +12,113 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.CentralCharact
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Classification
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl modules restricted to the special linear group
 
-The rational Weyl module `TauCeti.rationalWeylRep` of a dominant weight `λ` is the determinant
-twist `det^{λₙ} ⊗ 𝕊^μ(kⁿ)` of the Weyl module of the polynomial part `μ` of `λ`, and that twist is
-exactly what the special linear subgroup cannot see: `det` is constantly `1` on `SL n k`.  This
-file restricts the Weyl modules along the inclusion `SL n k ↪ GL n k` and records that
-invisibility.
+The rational Weyl module {name}`TauCeti.rationalWeylRep` of a dominant weight $`\lambda` is the
+determinant twist $`\det^{\lambda_n} \otimes \mathbb{S}^\mu(k^n)` of the Weyl module of the
+polynomial part $`\mu` of $`\lambda`, and that twist is exactly what the special linear subgroup
+cannot see: $`\det` is constantly $`1` on $`\operatorname{SL}(n, k)`. This file restricts the Weyl
+modules along the inclusion $`\operatorname{SL} n k \hookrightarrow \operatorname{GL} n k` and
+records that invisibility.
 
-The carrier-level form is `TauCeti.rationalWeylSLRep_eq_weylSLRepOfShape`: the rational Weyl
-module of `λ` restricts to the Weyl module of its polynomial part
-`TauCeti.DominantWeight.detShiftShape`, and here it is an equality of representations, not merely
-an isomorphism, because `TauCeti.rationalWeylRep` is built on the carrier of that Weyl module.
-The twist-by-twist form, which says the same thing for an arbitrary representation of `GL n k`, is
-`TauCeti.tprodDetPowerSLEquiv`, beside the determinant powers themselves.
+The carrier-level form is {forward}`TauCeti.rationalWeylSLRep_eq_weylSLRepOfShape`: the rational
+Weyl module of $`\lambda` restricts to the Weyl module of its polynomial part
+{name}`TauCeti.DominantWeight.detShiftShape`, and here it is an equality of representations, not
+merely an isomorphism, because {name}`TauCeti.rationalWeylRep` is built on the carrier of that Weyl
+module. The twist-by-twist form, which says the same thing for an arbitrary representation of
+$`\operatorname{GL}(n, k)`, is {name}`TauCeti.tprodDetPowerSLEquiv`, beside the determinant powers
+themselves.
 
-Rewriting the shape with `TauCeti.DominantWeight.detShiftShape_shift` turns the carrier-level form
-into the statement that the restriction depends on `λ` only through its class modulo the constant
-weights `m·(1, …, 1)`, and `TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff` says that
-the polynomial part is a complete invariant of that class.  Those classes are indexed by the Young
-diagrams of at most `n - 1` rows
-(`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred` and
-`TauCeti.DominantWeight.detShiftShape_weightOfShape`), so the Weyl modules of such diagrams
-already exhaust the restrictions.  On the bundled representations, where there is no carrier to
-rewrite, that invariance is stated outright as `TauCeti.rationalWeylSLFDRep_shift`.
+Rewriting the shape with {name}`TauCeti.DominantWeight.detShiftShape_shift` turns the carrier-level
+form into the statement that the restriction depends on $`\lambda` only through its class modulo the
+constant weights $`m\cdot(1, \ldots, 1)`, and
+{name}`TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff` says that the polynomial part is a
+complete invariant of that class. Those classes are indexed by the Young diagrams of at most
+$`n - 1` rows ({name}`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred` and
+{name}`TauCeti.DominantWeight.detShiftShape_weightOfShape`), so the Weyl modules of such diagrams
+already exhaust the restrictions. On the bundled representations, where there is no carrier to
+rewrite, that invariance is stated outright as {forward}`TauCeti.rationalWeylSLFDRep_shift`.
 
-Over `ℂ`, these restrictions are irreducible exactly when the shape has at most `n` rows.
+Over $`\mathbb{C}`, these restrictions are irreducible exactly when the shape has at most $`n` rows.
 In particular every rational Weyl module restricts irreducibly. The underlying restriction theorem
-`Representation.isIrreducible_comp_toGL_iff` is available over any algebraically closed field.
+{name}`Representation.isIrreducible_comp_toGL_iff` is available over any algebraically closed field.
 Algebraic closure enters through that restriction theorem;
-`TauCeti.isIrreducible_weylRepOfShape_iff` for the original `GL` module requires only a field of
-characteristic zero.
+{name}`TauCeti.isIrreducible_weylRepOfShape_iff` for the original $`\operatorname{GL}` module
+requires only a field of characteristic zero.
 
-Conversely, over an algebraically closed field of characteristic zero the restriction sees the
-class of `λ` modulo the constant weights and nothing less: `V_λ` and `V_λ'` restrict to equivalent
-representations of `SL n k` exactly when `λ' = λ + m·(1, …, 1)`
-(`TauCeti.nonempty_equiv_rationalWeylSLRep_iff`). Scalar matrices act on `V_λ` by the power
-`∑ᵢ λᵢ` of the scalar, so by `Representation.nonempty_equiv_comp_toGL_iff` an equivalence of the
-restrictions is an equivalence of `GL n k`-representations between a determinant twist
-`det ^ t ⊗ V_λ` and `V_λ'`; comparing highest weights gives `λ' = λ + t·(1, …, 1)`. Equivalently,
-the Weyl modules of distinct Young diagrams with at most `n - 1` rows restrict to non-isomorphic
-representations of `SL n k` (`TauCeti.nonempty_equiv_weylSLRepOfShape_iff`).
+Conversely, over an algebraically closed field of characteristic zero the restriction sees the class
+of $`\lambda` modulo the constant weights and nothing less: $`V_\lambda` and $`V_{\lambda'}`
+restrict to equivalent representations of $`\operatorname{SL}(n, k)` exactly when
+$`\lambda' = \lambda + m\cdot(1, \ldots, 1)`
+({forward}`TauCeti.nonempty_equiv_rationalWeylSLRep_iff`). Scalar matrices act on $`V_\lambda` by
+the power $`\sum_i \lambda_i` of the scalar, so by
+{name}`Representation.nonempty_equiv_comp_toGL_iff` an equivalence of the restrictions is an
+equivalence of $`\operatorname{GL}(n, k)`-representations between a determinant twist
+$`\det^t \otimes V_\lambda` and $`V_{\lambda'}`; comparing highest weights gives
+$`\lambda' = \lambda + t\cdot(1, \ldots, 1)`. Equivalently, the Weyl modules of distinct Young
+diagrams with at most $`n - 1` rows restrict to non-isomorphic representations of
+$`\operatorname{SL}(n, k)` ({forward}`TauCeti.nonempty_equiv_weylSLRepOfShape_iff`).
 
-Over `ℂ` these restrictions are all the irreducible rational representations of `SL n ℂ`
-(`TauCeti.IsRationalSLRep.exists_nonempty_equiv_rationalWeylSLRep`). The determinant-one scalar
-matrices act on an irreducible `ρ` by a power character `z ↦ z ^ a`, so `ρ` extends to a
-representation `Representation.extendToGL` of `GL n ℂ`, which is irreducible and again rational
-(`TauCeti.IsRationalSLRep.isRationalRep_extendToGL`). The classification for `GL n ℂ` makes the
-extension some `V_λ`, and restricting back gives `ρ`. Together with the injectivity above, this is
-the theorem of the highest weight for `SL n ℂ`: the irreducible rational representations are
-indexed by the Young diagrams with at most `n - 1` rows, equivalently by the dominant weights modulo
-the constant weights (`TauCeti.IsRationalSLRep.existsUnique_nonempty_equiv_weylSLRepOfShape`).
+Over $`\mathbb{C}` these restrictions are all the irreducible rational representations of
+$`\operatorname{SL} n \mathbb{C}`
+({forward}`TauCeti.IsRationalSLRep.exists_nonempty_equiv_rationalWeylSLRep`). The determinant-one
+scalar matrices act on an irreducible $`\rho` by a power character $`z \mapsto z^a`, so $`\rho`
+extends to a representation {name}`Representation.extendToGL` of $`\operatorname{GL} n \mathbb{C}`,
+which is irreducible and again rational ({name}`TauCeti.IsRationalSLRep.isRationalRep_extendToGL`).
+The classification for $`\operatorname{GL} n \mathbb{C}` makes the extension some $`V_\lambda`, and
+restricting back gives $`\rho`. Together with the injectivity above, this is the theorem of the
+highest weight for $`\operatorname{SL} n \mathbb{C}`: the irreducible rational representations are
+indexed by the Young diagrams with at most $`n - 1` rows, equivalently by the dominant weights
+modulo the constant weights
+({forward}`TauCeti.IsRationalSLRep.existsUnique_nonempty_equiv_weylSLRepOfShape`).
 
 ## Main definitions
 
-* `TauCeti.weylSLRepOfShape`: the Weyl module of a Young diagram, as a representation of
-  `SL n k`, with `TauCeti.weylSLFDRepOfShape` its bundled form.
-* `TauCeti.rationalWeylSLRep`: the rational Weyl module of a dominant weight, as a representation
-  of `SL n k`, with `TauCeti.rationalWeylSLFDRep` its bundled form.
+* {forward}`TauCeti.weylSLRepOfShape`: the Weyl module of a Young diagram, as a representation of
+  $`\operatorname{SL}(n, k)`, with {forward}`TauCeti.weylSLFDRepOfShape` its bundled form.
+* {forward}`TauCeti.rationalWeylSLRep`: the rational Weyl module of a dominant weight, as a
+  representation of $`\operatorname{SL}(n, k)`, with {forward}`TauCeti.rationalWeylSLFDRep` its
+  bundled form.
 
 ## Main results
 
-* `TauCeti.rationalWeylSLRep_eq_weylSLRepOfShape`: **the determinant twist disappears on
-  `SL n k`** -- the rational Weyl module of `λ` restricts to the Weyl module of the polynomial
-  part of `λ`.
-* `TauCeti.rationalWeylSLFDRep_shift`: **the restriction only depends on `λ` modulo the constant
-  weights**.
-* `TauCeti.isIrreducible_weylSLRepOfShape_iff`: over `ℂ`, the restriction is irreducible
-  exactly when the shape has at most `n` rows.
-* `TauCeti.simple_rationalWeylSLFDRep`: every rational Weyl module over `ℂ` stays simple
-  on restriction.
-* `TauCeti.nonempty_equiv_rationalWeylSLRep_iff` and
-  `TauCeti.nonempty_iso_rationalWeylSLFDRep_iff`: **the restrictions of `V_λ` and `V_λ'` to
-  `SL n k` are isomorphic exactly when `λ` and `λ'` differ by a constant weight.**
-* `TauCeti.nonempty_equiv_weylSLRepOfShape_iff`: Young diagrams with at most `n - 1` rows are
-  recovered from the restrictions of their Weyl modules to `SL n k`.
-* `TauCeti.isRationalSLRep_weylSLRepOfShape`: the restricted Weyl modules are rational.
-* `TauCeti.isRationalSLRep_rationalWeylSLRep`: the restrictions of the rational Weyl modules are
-  rational.
-* `TauCeti.IsRationalSLRep.exists_nonempty_equiv_rationalWeylSLRep`: **every irreducible rational
-  representation of `SL n ℂ` is the restriction of a rational Weyl module.**
-* `TauCeti.IsRationalSLRep.existsUnique_nonempty_equiv_weylSLRepOfShape` and
-  `FDRep.existsUnique_nonempty_iso_weylSLFDRepOfShape`: **the highest-weight classification for
-  `SL n ℂ`**, by the Young diagrams with at most `n - 1` rows.
+* {forward}`TauCeti.rationalWeylSLRep_eq_weylSLRepOfShape`: *the determinant twist disappears on
+  $`\operatorname{SL}(n, k)`* -- the rational Weyl module of $`\lambda` restricts to the Weyl module
+  of the polynomial part of $`\lambda`.
+* {forward}`TauCeti.rationalWeylSLFDRep_shift`: *the restriction only depends on $`\lambda` modulo
+  the constant weights*.
+* {forward}`TauCeti.isIrreducible_weylSLRepOfShape_iff`: over $`\mathbb{C}`, the restriction is
+  irreducible exactly when the shape has at most $`n` rows.
+* {forward}`TauCeti.simple_rationalWeylSLFDRep`: every rational Weyl module over $`\mathbb{C}` stays
+  simple on restriction.
+* {forward}`TauCeti.nonempty_equiv_rationalWeylSLRep_iff` and
+  {forward}`TauCeti.nonempty_iso_rationalWeylSLFDRep_iff`: *the restrictions of $`V_\lambda` and
+  $`V_{\lambda'}` to $`\operatorname{SL}(n, k)` are isomorphic exactly when $`\lambda` and
+  $`\lambda'` differ by a constant weight.*
+* {forward}`TauCeti.nonempty_equiv_weylSLRepOfShape_iff`: Young diagrams with at most $`n - 1` rows
+  are recovered from the restrictions of their Weyl modules to $`\operatorname{SL}(n, k)`.
+* {forward}`TauCeti.isRationalSLRep_weylSLRepOfShape`: the restricted Weyl modules are rational.
+* {forward}`TauCeti.isRationalSLRep_rationalWeylSLRep`: the restrictions of the rational Weyl
+  modules are rational.
+* {forward}`TauCeti.IsRationalSLRep.exists_nonempty_equiv_rationalWeylSLRep`: *every irreducible
+  rational representation of $`\operatorname{SL} n \mathbb{C}` is the restriction of a rational Weyl
+  module.*
+* {forward}`TauCeti.IsRationalSLRep.existsUnique_nonempty_equiv_weylSLRepOfShape` and
+  {forward}`FDRep.existsUnique_nonempty_iso_weylSLFDRepOfShape`: *the highest-weight classification
+  for $`\operatorname{SL} n \mathbb{C}`*, by the Young diagrams with at most $`n - 1` rows.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15, where the
-  rational representations of `GL n` over an algebraically closed field of characteristic zero are
-  the determinant twists of the polynomial ones and the irreducible representations of `SL n` are
-  indexed by the dominant weights modulo `(1, …, 1)`.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15, where the
+  rational representations of $`\operatorname{GL} n` over an algebraically closed field of
+  characteristic zero are the determinant twists of the polynomial ones and the irreducible
+  representations of $`\operatorname{SL} n` are indexed by the dominant weights modulo
+  $`(1, \ldots, 1)`.
 -/
 
 public section
@@ -118,8 +133,8 @@ variable (k : Type u) [CommRing k] [Algebra ℚ k] (n : ℕ)
 
 /-! ## The Weyl module of a shape -/
 
-/-- **The Weyl module of a Young diagram as a representation of `SL n k`**, restricting
-`TauCeti.weylRepOfShape` along the inclusion of the special linear group. -/
+/-- *The Weyl module of a Young diagram as a representation of $`\operatorname{SL}(n, k)`*,
+restricting {name}`TauCeti.weylRepOfShape` along the inclusion of the special linear group. -/
 noncomputable def weylSLRepOfShape (μ : YoungDiagram) :
     Representation k (Matrix.SpecialLinearGroup (Fin n) k)
       ↥(weylModuleOfShape k n μ).toSubmodule :=
@@ -132,8 +147,9 @@ theorem weylSLRepOfShape_apply (μ : YoungDiagram) (g : Matrix.SpecialLinearGrou
 
 /-! ## The rational Weyl module of a dominant weight -/
 
-/-- **The rational Weyl module of a dominant weight as a representation of `SL n k`**, restricting
-`TauCeti.rationalWeylRep` along the inclusion of the special linear group. -/
+/-- *The rational Weyl module of a dominant weight as a representation of
+$`\operatorname{SL}(n, k)`*, restricting {name}`TauCeti.rationalWeylRep` along the inclusion of the
+special linear group. -/
 noncomputable def rationalWeylSLRep (l : DominantWeight n) :
     Representation k (Matrix.SpecialLinearGroup (Fin n) k)
       ↥(weylModuleOfShape k n l.detShiftShape).toSubmodule :=
@@ -141,22 +157,24 @@ noncomputable def rationalWeylSLRep (l : DominantWeight n) :
 
 /-- The restricted action of a rational Weyl module, read at the image of the matrix.
 
-This is deliberately not a `simp` lemma: `TauCeti.rationalWeylSLRep_eq_weylSLRepOfShape` is the
-normal form, and it already rewrites the left-hand side here. -/
+This is deliberately not a {tactic}`simp` lemma:
+{forward}`TauCeti.rationalWeylSLRep_eq_weylSLRepOfShape` is the normal form, and it already rewrites
+the left-hand side here. -/
 theorem rationalWeylSLRep_apply (l : DominantWeight n)
     (g : Matrix.SpecialLinearGroup (Fin n) k) :
     rationalWeylSLRep k n l g = rationalWeylRep k n l (Matrix.SpecialLinearGroup.toGL g) :=
   (rfl)
 
-/-- **The determinant twist disappears on the special linear group**: the rational Weyl module of
-a dominant weight `λ` restricts to the Weyl module of the polynomial part of `λ`.  The two are
-equal, not merely isomorphic, because `TauCeti.rationalWeylRep` twists the action on the carrier
-of that very Weyl module.
+/-- *The determinant twist disappears on the special linear group*: the rational Weyl module of a
+dominant weight $`\lambda` restricts to the Weyl module of the polynomial part of $`\lambda`. The
+two are equal, not merely isomorphic, because {name}`TauCeti.rationalWeylRep` twists the action on
+the carrier of that very Weyl module.
 
-Rewriting the shape with `TauCeti.DominantWeight.detShiftShape_shift` turns this into the
-statement that the restriction depends on `λ` only through its class modulo the constant weights
-`m·(1, …, 1)`, and `TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff` says that the
-polynomial part is a complete invariant of that class. -/
+Rewriting the shape with {name}`TauCeti.DominantWeight.detShiftShape_shift` turns this into the
+statement that the restriction depends on $`\lambda` only through its class modulo the constant
+weights $`m\cdot(1, \ldots, 1)`, and
+{name}`TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff` says that the polynomial part is a
+complete invariant of that class. -/
 @[simp]
 theorem rationalWeylSLRep_eq_weylSLRepOfShape (l : DominantWeight n) :
     rationalWeylSLRep k n l = weylSLRepOfShape k n l.detShiftShape := by
@@ -172,27 +190,29 @@ section Bundled
 
 variable (k : Type u) [CommRing k] [Algebra ℚ k] [IsNoetherianRing k] (n : ℕ)
 
-/-- The Weyl module of a shape over `SL n k`, bundled as an object of `FDRep`, in parallel with
-`TauCeti.weylFDRepOfShape`: the Noetherian hypothesis is all the bundling asks, a submodule of the
-tensor power being finitely generated as soon as the base ring is Noetherian. -/
+/-- The Weyl module of a shape over $`\operatorname{SL}(n, k)`, bundled as an object of
+{name}`FDRep`, in parallel with {name}`TauCeti.weylFDRepOfShape`: the Noetherian hypothesis is all
+the bundling asks, a submodule of the tensor power being finitely generated as soon as the base ring
+is Noetherian. -/
 noncomputable abbrev weylSLFDRepOfShape (μ : YoungDiagram) :
     FDRep k (Matrix.SpecialLinearGroup (Fin n) k) :=
   FDRep.of (V := ↥(weylModuleOfShape k n μ).toSubmodule) (weylSLRepOfShape k n μ)
 
-/-- The rational Weyl module of a dominant weight over `SL n k`, bundled as an object of `FDRep`,
-in parallel with `TauCeti.rationalWeylFDRep`. -/
+/-- The rational Weyl module of a dominant weight over $`\operatorname{SL}(n, k)`, bundled as an
+object of {name}`FDRep`, in parallel with {name}`TauCeti.rationalWeylFDRep`. -/
 noncomputable abbrev rationalWeylSLFDRep (l : DominantWeight n) :
     FDRep k (Matrix.SpecialLinearGroup (Fin n) k) :=
   FDRep.of (V := ↥(weylModuleOfShape k n l.detShiftShape).toSubmodule) (rationalWeylSLRep k n l)
 
-/-- **The restriction depends on the weight only modulo the constant weights**: `λ` and
-`λ + m·(1, …, 1)` restrict to the same representation of `SL n k`.  Bundled as an equality of
-`FDRep` objects this says so outright, with no carrier to rewrite by hand: the two sides are built
-on the Weyl modules of the polynomial parts of `λ + m·(1, …, 1)` and of `λ`, which
-`TauCeti.DominantWeight.detShiftShape_shift` identifies.  Together with
-`TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff`, which says that the polynomial part
-is a complete invariant of the class of `λ`, this is the sense in which the restricted rational
-Weyl modules are indexed by the dominant weights modulo the constant weights. -/
+/-- *The restriction depends on the weight only modulo the constant weights*: $`\lambda` and
+$`\lambda + m\cdot(1, \ldots, 1)` restrict to the same representation of $`\operatorname{SL}(n, k)`.
+Bundled as an equality of {name}`FDRep` objects this says so outright, with no carrier to rewrite by
+hand: the two sides are built on the Weyl modules of the polynomial parts of
+$`\lambda + m\cdot(1, \ldots, 1)` and of $`\lambda`, which
+{name}`TauCeti.DominantWeight.detShiftShape_shift` identifies. Together with
+{name}`TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff`, which says that the polynomial
+part is a complete invariant of the class of $`\lambda`, this is the sense in which the restricted
+rational Weyl modules are indexed by the dominant weights modulo the constant weights. -/
 @[simp]
 theorem rationalWeylSLFDRep_shift (l : DominantWeight n) (m : ℤ) :
     rationalWeylSLFDRep k n (l.shift m) = rationalWeylSLFDRep k n l := by
@@ -209,8 +229,8 @@ variable (k : Type u) [Field k] [CharZero k] (n : ℕ)
 
 /-! ## Characters -/
 
-/-- The character of the Weyl module of a shape over `SL n k` is the character of the Weyl module
-over `GL n k`, read at the image of the matrix. -/
+/-- The character of the Weyl module of a shape over $`\operatorname{SL}(n, k)` is the character of
+the Weyl module over $`\operatorname{GL}(n, k)`, read at the image of the matrix. -/
 @[simp]
 theorem char_weylSLRepOfShape (μ : YoungDiagram) (g : Matrix.SpecialLinearGroup (Fin n) k) :
     Representation.character (V := ↥(weylModuleOfShape k n μ).toSubmodule)
@@ -223,8 +243,8 @@ end Field
 
 section Complex
 
-/-- A Weyl module over `ℂ` stays irreducible upon restriction to `SL n ℂ` exactly when
-its shape has at most `n` rows. -/
+/-- A Weyl module over $`\mathbb{C}` stays irreducible upon restriction to
+$`\operatorname{SL} n \mathbb{C}` exactly when its shape has at most {lean}`n` rows. -/
 @[simp]
 theorem isIrreducible_weylSLRepOfShape_iff (n : ℕ) (μ : YoungDiagram) :
     Representation.IsIrreducible (V := ↥(weylModuleOfShape ℂ n μ).toSubmodule)
@@ -237,15 +257,16 @@ theorem isIrreducible_weylSLRepOfShape_iff (n : ℕ) (μ : YoungDiagram) :
   · exact (Representation.isIrreducible_comp_toGL_iff _).mpr
       ((isIrreducible_weylRepOfShape_iff μ).mpr hn)
 
-/-- The Weyl module of a shape, bundled over `SL n ℂ`, is simple exactly when the shape
-has at most `n` rows. -/
+/-- The Weyl module of a shape, bundled over $`\operatorname{SL} n \mathbb{C}`, is simple exactly
+when the shape has at most {lean}`n` rows. -/
 @[simp]
 theorem simple_weylSLFDRepOfShape_iff (n : ℕ) (μ : YoungDiagram) :
     CategoryTheory.Simple (weylSLFDRepOfShape ℂ n μ) ↔ μ.colLen 0 ≤ n := by
   rw [FDRep.simple_iff_isIrreducible]
   exact isIrreducible_weylSLRepOfShape_iff n μ
 
-/-- Every rational Weyl module over `ℂ` restricts irreducibly to `SL n ℂ`. -/
+/-- Every rational Weyl module over $`\mathbb{C}` restricts irreducibly to
+$`\operatorname{SL} n \mathbb{C}`. -/
 instance isIrreducible_rationalWeylSLRep (n : ℕ) (l : DominantWeight n) :
     Representation.IsIrreducible (V := ↥(weylModuleOfShape ℂ n l.detShiftShape).toSubmodule)
       (rationalWeylSLRep ℂ n l) := by
@@ -253,7 +274,8 @@ instance isIrreducible_rationalWeylSLRep (n : ℕ) (l : DominantWeight n) :
   exact (isIrreducible_weylSLRepOfShape_iff n l.detShiftShape).mpr
     l.colLen_zero_detShiftShape_le
 
-/-- Every bundled rational Weyl module over `ℂ` restricts to a simple `SL n ℂ` representation. -/
+/-- Every bundled rational Weyl module over $`\mathbb{C}` restricts to a simple
+$`\operatorname{SL} n \mathbb{C}` representation. -/
 instance simple_rationalWeylSLFDRep (n : ℕ) (l : DominantWeight n) :
     CategoryTheory.Simple (rationalWeylSLFDRep ℂ n l) :=
   (FDRep.simple_iff_isIrreducible _).mpr (isIrreducible_rationalWeylSLRep n l)
@@ -268,10 +290,11 @@ open CategoryTheory
 
 variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ}
 
-/-- **The restrictions of rational Weyl modules to `SL n k` are isomorphic exactly when the dominant
-weights differ by a constant weight.** Over an algebraically closed field of characteristic zero,
-`V_λ` and `V_λ'` restrict to equivalent representations of `SL n k` exactly when
-`λ' = λ + m·(1, …, 1)` for an integer `m`. -/
+/-- *The restrictions of rational Weyl modules to $`\operatorname{SL}(n, k)` are isomorphic exactly
+when the dominant weights differ by a constant weight.* Over an algebraically closed field of
+characteristic zero, $`V_\lambda` and $`V_{\lambda'}` restrict to equivalent representations of
+$`\operatorname{SL}(n, k)` exactly when $`\lambda' = \lambda + m\cdot(1, \ldots, 1)` for an integer
+$`m`. -/
 theorem nonempty_equiv_rationalWeylSLRep_iff {l l' : DominantWeight n} :
     Nonempty ((rationalWeylSLRep k n l).Equiv (rationalWeylSLRep k n l')) ↔
       ∃ m : ℤ, l' = l.shift m := by
@@ -314,9 +337,9 @@ theorem nonempty_equiv_rationalWeylSLRep_iff {l l' : DominantWeight n} :
   · subst hm
     exact ⟨FDRep.isoToEquiv (eqToIso (rationalWeylSLFDRep_shift k n l m).symm)⟩
 
-/-- **The bundled restrictions of rational Weyl modules to `SL n k` are isomorphic exactly when the
-dominant weights differ by a constant weight**, over an algebraically closed field of
-characteristic zero. -/
+/-- *The bundled restrictions of rational Weyl modules to $`\operatorname{SL}(n, k)` are isomorphic
+exactly when the dominant weights differ by a constant weight*, over an algebraically closed field
+of characteristic zero. -/
 theorem nonempty_iso_rationalWeylSLFDRep_iff {l l' : DominantWeight n} :
     Nonempty (rationalWeylSLFDRep k n l ≅ rationalWeylSLFDRep k n l') ↔
       ∃ m : ℤ, l' = l.shift m := by
@@ -324,10 +347,10 @@ theorem nonempty_iso_rationalWeylSLFDRep_iff {l l' : DominantWeight n} :
   rintro ⟨m, rfl⟩
   exact ⟨eqToIso (rationalWeylSLFDRep_shift k n l m).symm⟩
 
-/-- **A Young diagram with at most `n - 1` rows is recovered from the restriction of its Weyl module
-to `SL n k`**, over an algebraically closed field of characteristic zero. The row bound on both
-diagrams is needed: adding a full column of height `n` to a diagram does not change the restriction,
-since it twists the `GL n k`-module by the determinant. -/
+/-- *A Young diagram with at most $`n - 1` rows is recovered from the restriction of its Weyl module
+to $`\operatorname{SL}(n, k)`*, over an algebraically closed field of characteristic zero. The row
+bound on both diagrams is needed: adding a full column of height {lean}`n` to a diagram does not
+change the restriction, since it twists the $`\operatorname{GL}(n, k)`-module by the determinant. -/
 theorem nonempty_equiv_weylSLRepOfShape_iff {μ ν : YoungDiagram} (hμ : μ.colLen 0 ≤ n - 1)
     (hν : ν.colLen 0 ≤ n - 1) :
     Nonempty ((weylSLRepOfShape k n μ).Equiv (weylSLRepOfShape k n ν)) ↔ μ = ν := by
@@ -338,7 +361,7 @@ theorem nonempty_equiv_weylSLRepOfShape_iff {μ ν : YoungDiagram} (hμ : μ.col
 
 end Classification
 
-/-! ## The irreducible rational representations of `SL n ℂ` -/
+/-! ## The irreducible rational representations of $`\operatorname{SL} n \mathbb{C}` -/
 
 section RationalClassification
 
@@ -346,12 +369,12 @@ open CategoryTheory
 
 variable {n : ℕ}
 
-/-- The restriction of a rational Weyl module to `SL n ℂ` is rational. -/
+/-- The restriction of a rational Weyl module to $`\operatorname{SL} n \mathbb{C}` is rational. -/
 theorem isRationalSLRep_rationalWeylSLRep (l : DominantWeight n) :
     IsRationalSLRep (rationalWeylSLRep ℂ n l) :=
   (isRationalRep_rationalWeylRep n l).comp_toGL
 
-/-- The Weyl module of a shape is a rational representation of `SL n ℂ`. -/
+/-- The Weyl module of a shape is a rational representation of $`\operatorname{SL} n \mathbb{C}`. -/
 @[simp]
 theorem isRationalSLRep_weylSLRepOfShape (n : ℕ) (μ : YoungDiagram) :
     IsRationalSLRep (weylSLRepOfShape ℂ n μ) :=
@@ -362,9 +385,9 @@ namespace IsRationalSLRep
 variable {W : Type*} [AddCommGroup W] [Module ℂ W]
   {ρ : Representation ℂ (Matrix.SpecialLinearGroup (Fin n) ℂ) W}
 
-/-- **Every irreducible rational representation of `SL n ℂ` is the restriction of a rational Weyl
-module**: it is equivalent to the restriction `TauCeti.rationalWeylSLRep` of `V_λ` for some
-dominant weight `λ`. -/
+/-- *Every irreducible rational representation of $`\operatorname{SL} n \mathbb{C}` is the
+restriction of a rational Weyl module*: it is equivalent to the restriction
+{name}`TauCeti.rationalWeylSLRep` of $`V_\lambda` for some dominant weight $`\lambda`. -/
 theorem exists_nonempty_equiv_rationalWeylSLRep (hρ : IsRationalSLRep ρ) [ρ.IsIrreducible] :
     ∃ l : DominantWeight n, Nonempty (ρ.Equiv (rationalWeylSLRep ℂ n l)) := by
   have := hρ.finite
@@ -383,11 +406,12 @@ theorem exists_nonempty_equiv_rationalWeylSLRep (hρ : IsRationalSLRep ρ) [ρ.I
   simpa [rationalWeylSLRep_apply] using Representation.IntertwiningMap.isIntertwining _ _
     e.toIntertwiningMap (Matrix.SpecialLinearGroup.toGL s) v
 
-/-- **The highest-weight classification of the irreducible rational representations of
-`SL n ℂ`**: an irreducible rational representation is equivalent to the restriction of the Weyl
-module of exactly one Young diagram with at most `n - 1` rows. Equivalently, by
-`TauCeti.nonempty_equiv_rationalWeylSLRep_iff`, it is the restriction of `V_λ` for a dominant
-weight `λ` determined up to the constant weights `m·(1, …, 1)`. -/
+/-- *The highest-weight classification of the irreducible rational representations of
+$`\operatorname{SL} n \mathbb{C}`*: an irreducible rational representation is equivalent to the
+restriction of the Weyl module of exactly one Young diagram with at most $`n - 1` rows.
+Equivalently, by {name}`TauCeti.nonempty_equiv_rationalWeylSLRep_iff`, it is the restriction of
+$`V_\lambda` for a dominant weight $`\lambda` determined up to the constant weights
+$`m\cdot(1, \ldots, 1)`. -/
 theorem existsUnique_nonempty_equiv_weylSLRepOfShape (hρ : IsRationalSLRep ρ)
     [ρ.IsIrreducible] :
     ∃! μ : YoungDiagram, μ.colLen 0 ≤ n - 1 ∧ Nonempty (ρ.Equiv (weylSLRepOfShape ℂ n μ)) := by
@@ -410,9 +434,9 @@ open CategoryTheory TauCeti
 
 variable {n : ℕ}
 
-/-- **The highest-weight classification in `FDRep`**: a simple finite-dimensional representation
-of `SL n ℂ` whose action is rational is isomorphic to the restricted Weyl module of exactly one
-Young diagram with at most `n - 1` rows. -/
+/-- *The highest-weight classification in {name}`FDRep`*: a simple finite-dimensional representation
+of $`\operatorname{SL} n \mathbb{C}` whose action is rational is isomorphic to the restricted Weyl
+module of exactly one Young diagram with at most $`n - 1` rows. -/
 theorem existsUnique_nonempty_iso_weylSLFDRepOfShape
     (V : FDRep ℂ (Matrix.SpecialLinearGroup (Fin n) ℂ)) [Simple V] (hV : IsRationalSLRep V.ρ) :
     ∃! μ : YoungDiagram, μ.colLen 0 ≤ n - 1 ∧ Nonempty (V ≅ weylSLFDRepOfShape ℂ n μ) := by

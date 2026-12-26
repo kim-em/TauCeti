@@ -14,20 +14,23 @@ public import TauCeti.RepresentationTheory.Continuous.LeftRegular.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Twisted left translation for Borel circle multipliers
 
-For a normalized circle-valued factor set `ω` with trivial coefficient action,
-`TauCeti.FactorSet.twistedLeftRegular` acts on `L²(G, μ)` by
-`λ(s) f (x) = ω(s, s⁻¹x) f(s⁻¹x)` almost everywhere. It is the product of a unitary
-multiplication operator (`MeasureTheory.Lp.multiplicationStarAlgHom`) and ordinary
-left translation (`MeasureTheory.Measure.leftRegular`).
+For a normalized circle-valued factor set $`\omega` with trivial coefficient action,
+{forward}`TauCeti.FactorSet.twistedLeftRegular` acts on $`L^2(G, \mu)` by
+$`\lambda(s) f(x) = \omega(s, s^{-1}x) f(s^{-1}x)` almost everywhere. It is the product of a
+unitary multiplication operator ({name}`MeasureTheory.Lp.multiplicationStarAlgHom`) and ordinary
+left translation ({name}`MeasureTheory.Measure.leftRegular`).
 
-The family satisfies `λ(s) λ(t) = ω(s,t) • λ(st)`. A merely Borel multiplier need not
-give continuous orbits, but every matrix coefficient `s ↦ ⟪f, λ(s) g⟫` is measurable.
-When `L²(G, μ)` is separable, the family is Borel into the strong unitary group.
+The family satisfies $`\lambda(s) \lambda(t) = \omega(s,t) \cdot \lambda(st)`. A merely Borel
+multiplier need not give continuous orbits, but every matrix coefficient
+$`s \mapsto \langle f, \lambda(s) g \rangle` is measurable.
+When $`L^2(G, \mu)` is separable, the family is Borel into the strong unitary group.
 This gives the regular example of the projective representations in Dana Williams,
-*Crossed Products of C*-Algebras*,
+_Crossed Products of C\*-Algebras_,
 Appendix D, Proposition D.28; see also Lemma D.43 for the coefficient criterion.
 -/
 
@@ -47,14 +50,15 @@ section Translation
 variable [MeasurableMul G] [μ.IsMulLeftInvariant]
 
 /-- The projective left-regular family of a measurable circle multiplier, with the phase
-acting **after** ordinary left translation. -/
+acting *after* ordinary left translation. -/
 def twistedLeftRegular (s : G) : StrongUnitary ℂ (Lp ℂ 2 μ) :=
   .ofUnitary (Unitary.map (StarMonoidHom.ofClass (Lp.multiplicationStarAlgHom (𝕜 := ℂ) μ ℂ))
     (Lp.unitaryOfCircle (f := fun x ↦ ω (s, s⁻¹ * x))
       (hω.comp (measurable_const.prodMk (measurable_const_mul _))).aemeasurable) *
     ⟨μ.leftRegular ℂ ℂ 2 s, μ.isUnitary_leftRegular.mem_unitary s⟩)
 
-/-- The twisted translation formula, with the null set allowed to depend on `s` and `f`. -/
+/-- The twisted translation formula, with the null set allowed to depend on {lean}`s` and {lean}`f`.
+-/
 theorem coeFn_twistedLeftRegular (s : G) (f : Lp ℂ 2 μ) :
     ω.twistedLeftRegular hω μ s f =ᵐ[μ] fun x ↦ (ω (s, s⁻¹ * x) : ℂ) * f (s⁻¹ * x) := by
   simp only [twistedLeftRegular, StrongUnitary.ofUnitary_apply, Submonoid.coe_mul, Unitary.coe_map,
@@ -110,7 +114,7 @@ theorem toCLM_twistedLeftRegular_trivial (s : G) :
   refine EventuallyEq.trans ?_ (μ.coeFn_leftRegular (𝕜 := ℂ) 2 s f).symm
   simpa using coeFn_twistedLeftRegular (trivial G Circle) measurable_trivial μ s f
 
-/-- On counting measure, translation sends `δₜ` to `ω(s,t) δₛₜ`. -/
+/-- On counting measure, translation sends $`\delta_t` to $`\omega(s,t) \delta_{st}`. -/
 @[simp]
 theorem twistedLeftRegular_countHilbertBasis [MeasurableSingletonClass G] (s t : G) :
     ω.twistedLeftRegular hω Measure.count s (L2.countHilbertBasis ℂ G t) =
@@ -134,7 +138,7 @@ end Translation
 
 variable [MeasurableMul₂ G] [MeasurableInv G] [μ.IsMulLeftInvariant]
 
-/-- Matrix coefficients are measurable without a separability hypothesis on `L²`. -/
+/-- Matrix coefficients are measurable without a separability hypothesis on $`L^2`. -/
 theorem measurable_inner_twistedLeftRegular (f g : Lp ℂ 2 μ) :
     Measurable fun s ↦ ⟪f, ω.twistedLeftRegular hω μ s g⟫_ℂ := by
   -- Use the fixed test vector to localize all the integrals to the same σ-finite set.
@@ -155,7 +159,7 @@ theorem measurable_inner_twistedLeftRegular (f g : Lp ℂ 2 μ) :
       ((Lp.stronglyMeasurable g).comp_measurable h))
 
 /-- The projective left-regular family is Borel in the strong operator topology when
-`L²(G, μ)` is separable, in particular for Haar measure on a second-countable locally
+$`L^2(G, \mu)` is separable, in particular for Haar measure on a second-countable locally
 compact Hausdorff group. -/
 theorem measurable_twistedLeftRegular [SeparableSpace (Lp ℂ 2 μ)] :
     Measurable (ω.twistedLeftRegular hω μ) :=

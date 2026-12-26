@@ -11,47 +11,61 @@ import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.FullColumns.Basis
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Integrality
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-place integer dual functionals and additive-subgroup integrality
 
-For a finite index type `Φ` of places, dimensions `N, n : Φ → ℕ`, and Young diagrams
-`μ : Φ → YoungDiagram` with `(μ τ).colLen 0 ≤ n τ`, multiplying the one-place integer dual
-functionals (`TauCeti.DualWeylModule.exists_int_dual_coeffs_bideterminant` and
-`TauCeti.DualWeylModule.exists_int_dual_coeffs_pow_mul_bideterminant`) over `τ : Φ` via
-`MvPolynomial.exists_int_dual_coeffs_prod_rename` yields finite integer dual functionals on
+For a finite index type $`\Phi` of places, dimensions $`N, n : \Phi \to \mathbb{N}`, and Young
+diagrams $`\mu : \Phi \to` {name}`YoungDiagram` with
+$`\operatorname{colLen}(\mu(\tau), 0) \le n(\tau)`, multiplying the one-place integer dual
+functionals ({name}`TauCeti.DualWeylModule.exists_int_dual_coeffs_bideterminant` and
+{name}`TauCeti.DualWeylModule.exists_int_dual_coeffs_pow_mul_bideterminant`) over $`\tau : \Phi` via
+{name}`MvPolynomial.exists_int_dual_coeffs_prod_rename` yields finite integer dual functionals on
 monomial coefficients of multi-place products of standard and determinant-shifted standard
 bideterminants.
 
-Consequently, over every commutative ring `R`, if an additive subgroup `A : AddSubgroup R` contains
-every polynomial coefficient of a linear combination of multi-place standard bideterminants
-`∏ τ, rename (Sigma.mk τ) b_{U τ}` (where `b_{U τ}` is the standard bideterminant of `U τ`) or of
-multi-place determinant-shifted standard bideterminants
-`∏ τ, rename (Sigma.mk τ) (Δ_τ ^ d τ * b_{U τ})` with `d τ` full columns of height `N τ` factored
-out at each place `τ` (where `Δ_τ` is the minor of the `N τ × n τ` matrix of variables on all rows
-and the first `N τ` columns), then `A` contains every scalar coefficient
-(`AddSubgroup.mem_of_forall_coeff_sum_smul_prod_bideterminant_mem` and
-`AddSubgroup.mem_of_forall_coeff_sum_smul_prod_pow_mul_bideterminant_mem`).
+Consequently, over every commutative ring $`R`, if an additive subgroup $`A :` {name}`AddSubgroup`
+$`R` contains every polynomial coefficient of a linear combination of multi-place standard
+bideterminants
+$`\prod_{\tau} \operatorname{rename}(\operatorname{Sigma.mk}(\tau))(b_{U \tau})`
+(where $`b_{U \tau}` is the standard bideterminant of $`U \tau`) or of multi-place
+determinant-shifted standard bideterminants
+$`\prod_{\tau} \operatorname{rename}(\operatorname{Sigma.mk}(\tau))(\Delta_{\tau}^{d \tau} \cdot b_{U \tau})`
+with $`d \tau` full columns of height $`N \tau` factored out at each place $`\tau` (where
+$`\Delta_{\tau}` is the minor of the
+$`N \tau \times n \tau` matrix of variables on all rows and the first $`N \tau` columns), then $`A`
+contains every scalar coefficient
+({forward}`AddSubgroup.mem_of_forall_coeff_sum_smul_prod_bideterminant_mem` and
+{forward}`AddSubgroup.mem_of_forall_coeff_sum_smul_prod_pow_mul_bideterminant_mem`).
 
 ## Main results
 
-* `TauCeti.DualWeylModule.exists_int_dual_coeffs_prod_bideterminant`: finite integer dual
-  functionals on monomial coefficients recovering the coordinates of any `ℤ`-linear combination of
-  multi-place standard bideterminants.
-* `AddSubgroup.mem_of_forall_coeff_sum_smul_prod_bideterminant_mem`: multi-place additive-subgroup
-  integrality for standard bideterminants over any commutative ring `R`.
-* `AddSubgroup.mem_of_forall_coeff_sum_smul_prod_pow_mul_bideterminant_mem`: multi-place
+* {forward}`TauCeti.DualWeylModule.exists_int_dual_coeffs_prod_bideterminant`: finite integer dual
+  functionals on monomial coefficients recovering the coordinates of any $`\mathbb{Z}`-linear
+  combination of multi-place standard bideterminants.
+* {forward}`AddSubgroup.mem_of_forall_coeff_sum_smul_prod_bideterminant_mem`: multi-place
+  additive-subgroup integrality for standard bideterminants over any commutative ring $`R`.
+* {forward}`AddSubgroup.mem_of_forall_coeff_sum_smul_prod_pow_mul_bideterminant_mem`: multi-place
   additive-subgroup integrality for determinant-shifted standard bideterminants
-  `∏ τ, rename (Sigma.mk τ) (Δ_τ ^ d τ * b_{U τ})` over any commutative ring `R`, where `Δ_τ` is the
-  leading `N τ × N τ` minor and `b_{U τ}` is the standard bideterminant of `U τ`.
+  $`\prod_{\tau} \operatorname{rename}(\operatorname{Sigma.mk}(\tau))(\Delta_{\tau}^{d \tau} \cdot b_{U \tau})`
+  over any commutative ring $`R`, where
+  $`\Delta_{\tau}` is the leading $`N \tau \times N \tau` minor and $`b_{U \tau}` is the standard
+  bideterminant of $`U \tau`.
 
 ## References
 
-* C. De Concini, D. Eisenbud, and C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129–165.
+* C. De Concini, D. Eisenbud, and C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129–165.
 
-Adapted from `src/Lib/GLn/SchurModule/SchurMatrix.lean` (`New.GL.coord_mem_of_coeff_mem`) in
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from
+[src/Lib/GLn/SchurModule/SchurMatrix.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GLn/SchurModule/SchurMatrix.lean)
+([New.GL.coord\_mem\_of\_coeff\_mem][grh-SchurMatrix-377]) in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC).
+
+[grh-SchurMatrix-377]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/SchurMatrix.lean#L377
 -/
 
 public section
@@ -60,10 +74,11 @@ open Matrix MvPolynomial Finset
 
 namespace TauCeti.DualWeylModule
 
-/-- Multi-place products of standard bideterminants over `ℤ` admit finite integer dual functionals
-on monomial coefficients: there exist a finite set `S` of monomials and `c` such that
-`∑ m ∈ S, c T m * coeff m (∏ τ, rename (Sigma.mk τ) b_{U τ}) = if T = U then 1 else 0`, where
-`b_{U τ}` is the standard bideterminant of `U τ`. -/
+/-- Multi-place products of standard bideterminants over $`\mathbb{Z}` admit finite integer dual
+functionals on monomial coefficients: there exist a finite set $`S` of monomials and $`c` such that
+$`\sum_{m \in S} c(T, m) \cdot \operatorname{coeff}_m\left(\prod_{\tau} \operatorname{rename}(\operatorname{Sigma.mk}(\tau))(b_{U \tau})\right) = \begin{cases} 1 & T = U \\ 0 & T \ne U \end{cases}`
+where
+$`b_{U \tau}` is the standard bideterminant of $`U \tau`. -/
 theorem exists_int_dual_coeffs_prod_bideterminant {Φ : Type*} [Fintype Φ] {N n : Φ → ℕ}
     (μ : Φ → YoungDiagram) (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ)
     [DecidableEq (∀ τ, BoundedSSYT (N τ) (μ τ))] :
@@ -79,10 +94,10 @@ theorem exists_int_dual_coeffs_prod_bideterminant {Φ : Type*} [Fintype Φ] {N n
     (fun τ u ↦ bideterminant ℤ (μ τ) (hμ τ) (ssytFilling u))
     (fun τ ↦ exists_int_dual_coeffs_bideterminant (N τ) (μ τ) (hμ τ))
 
-/-- **Multi-place additive-subgroup integrality for standard bideterminants.** Over any commutative
-ring `R`, if an additive subgroup `A ≤ R` contains every polynomial coefficient of
-`∑ U, x U • ∏ τ, rename (Sigma.mk τ) (bideterminant R (μ τ) (hμ τ) (ssytFilling (U τ)))`, then `A`
-contains every scalar `x T`. -/
+/-- *Multi-place additive-subgroup integrality for standard bideterminants.* Over any commutative
+ring {lean}`R`, if an additive subgroup $`A \le R` contains every polynomial coefficient of
+{lean}`∑ U, x U • ∏ τ, rename (Sigma.mk τ) (bideterminant R (μ τ) (hμ τ) (ssytFilling (U τ)))`, then
+{lean}`A` contains every scalar {lean}`x T`. -/
 theorem _root_.AddSubgroup.mem_of_forall_coeff_sum_smul_prod_bideterminant_mem {R : Type*}
     [CommRing R] (A : AddSubgroup R) {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N n : Φ → ℕ}
     {μ : Φ → YoungDiagram} (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ)
@@ -99,12 +114,15 @@ theorem _root_.AddSubgroup.mem_of_forall_coeff_sum_smul_prod_bideterminant_mem {
       (bideterminant ℤ (μ τ) (hμ τ) (ssytFilling (U τ)))) hc
     (fun m ↦ by simpa only [map_prod, map_rename, map_bideterminant] using hx m) T
 
-/-- **Multi-place additive-subgroup integrality for determinant-shifted standard bideterminants.**
-Over any commutative ring `R`, if `(μ τ).colLen 0 ≤ N τ ≤ n τ` at every place `τ` and an additive
-subgroup `A ≤ R` contains every polynomial coefficient of
-`∑ U, x U • ∏ τ, rename (Sigma.mk τ) (Δ_τ ^ d τ * b_{U τ})` (where `Δ_τ` is the minor of the
-`N τ × n τ` matrix of variables on all rows and the first `N τ` columns, and `b_{U τ}` is the
-standard bideterminant of `U τ`), then `A` contains every scalar `x T`. -/
+/-- *Multi-place additive-subgroup integrality for determinant-shifted standard bideterminants.*
+Over any commutative ring {lean}`R`, if
+$`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau) \le n(\tau)` at every place $`\tau` and an
+additive subgroup $`A \le R` contains every polynomial coefficient of
+$`\sum_{U} x(U) \cdot \prod_{\tau} \operatorname{rename}(\operatorname{Sigma.mk}(\tau))(\Delta_{\tau}^{d \tau} \cdot b_{U \tau})`
+(where $`\Delta_{\tau}` is the minor of
+the $`N \tau \times n \tau` matrix of variables on all rows and the first $`N \tau` columns, and
+$`b_{U \tau}` is the standard bideterminant of $`U \tau`), then {lean}`A` contains every scalar
+{lean}`x T`. -/
 theorem _root_.AddSubgroup.mem_of_forall_coeff_sum_smul_prod_pow_mul_bideterminant_mem {R : Type*}
     [CommRing R] (A : AddSubgroup R) {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N n d : Φ → ℕ}
     {μ : Φ → YoungDiagram} (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ) (hN : ∀ τ, N τ ≤ n τ)

@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Rational.PolynomialAction
 public import TauCeti.RepresentationTheory.ClassicalGroups.Unitary.Product
 
+set_option doc.verso true
+
 /-!
 # The unitary restriction of forms on rectangular matrices
 
-For the substitution `P(Z) ↦ P(gᵀ * Z * h)` each factor acts polynomially
-(`TauCeti.isPolynomialRep_rectangularHomogeneousMatrixRep_comp_inl` and `_comp_inr`). Thus
+For the substitution $`P(Z) \mapsto P(g^T \cdot Z \cdot h)` each factor acts polynomially
+({name}`TauCeti.isPolynomialRep_rectangularHomogeneousMatrixRep_comp_inl` and
+{name}`TauCeti.isPolynomialRep_rectangularHomogeneousMatrixRep_comp_inr`). Thus
 Weyl's unitarian trick for a pair of general linear groups applies to the homogeneous
-forms in this action, as used in R. Howe, *Perspectives on invariant theory*, §2.1: restricting
-the action to `U(m) × U(n)` does not change which subspaces of forms are irreducible
+forms in this action, as used in R. Howe, _Perspectives on invariant theory_, §2.1: restricting
+the action to $`U(m) \times U(n)` does not change which subspaces of forms are irreducible
 constituents. The subrepresentation lattices themselves correspond through
-`TauCeti.unitaryProdSubrepresentationOrderIso` applied to the two polynomiality results.
+{name}`TauCeti.unitaryProdSubrepresentationOrderIso` applied to the two polynomiality results.
 -/
 
 public section
@@ -26,8 +29,8 @@ open Matrix MvPolynomial
 
 namespace TauCeti
 
-/-- **The two-sided action on degree-`d` forms on rectangular matrices is irreducible exactly
-when its restriction to `U(m) × U(n)` is.** -/
+/-- *The two-sided action on degree-{lean}`d` forms on rectangular matrices is irreducible exactly
+when its restriction to $`U(m) \times U(n)` is.* -/
 theorem isIrreducible_rectangularHomogeneousMatrixRep_comp_prodMap_toUnits_iff (m n d : ℕ) :
     Representation.IsIrreducible ((rectangularHomogeneousMatrixRep d).comp (MonoidHom.prodMap
       (Unitary.toUnits : Matrix.unitaryGroup (Fin m) ℂ →* GL (Fin m) ℂ)

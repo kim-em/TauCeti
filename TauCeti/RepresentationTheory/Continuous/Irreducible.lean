@@ -13,6 +13,8 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.RepresentationTheory.Continuous.Basic
 import TauCeti.RepresentationTheory.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Topologically irreducible representations
 
@@ -21,15 +23,15 @@ invariant subspace is either zero or the whole space. Algebraic irreducibility t
 invariant subspace. The definition applies to monoid actions by continuous linear maps.
 
 On a nonzero space, a representation is topologically irreducible precisely when every nonzero
-vector has dense scalar orbit span. On a `T₁` space, an idempotent operator commuting with a
-topologically irreducible representation is `0` or `1`, since its range is a closed invariant
+vector has dense scalar orbit span. On a $`T_1` space, an idempotent operator commuting with a
+topologically irreducible representation is $`0` or $`1`, since its range is a closed invariant
 subspace. Algebraic irreducibility implies topological irreducibility.
 The converse holds for Hausdorff finite-dimensional spaces over a complete nontrivially normed
 field.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Definition A.1.7.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Definition A.1.7.
 -/
 
 public section
@@ -121,8 +123,8 @@ section Idempotent
 variable {R G V : Type*} [Ring R] [Monoid G] [AddCommGroup V] [TopologicalSpace V]
   [IsTopologicalAddGroup V] [Module R V] [T1Space V] {π : ContRepresentation R G V}
 
-/-- An idempotent operator commuting with a topologically irreducible representation is `0` or
-`1`: its range is a closed invariant subspace. -/
+/-- An idempotent operator commuting with a topologically irreducible representation is $`0` or
+$`1`: its range is a closed invariant subspace. -/
 theorem IsTopologicallyIrreducible.eq_zero_or_eq_one_of_isIdempotentElem
     (hirr : π.IsTopologicallyIrreducible) {p : V →L[R] V} (hp : IsIdempotentElem p)
     (hcomm : ∀ g, π g * p = p * π g) : p = 0 ∨ p = 1 := by

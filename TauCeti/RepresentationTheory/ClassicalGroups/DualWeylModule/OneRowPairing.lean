@@ -10,66 +10,84 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.B
 public import TauCeti.RingTheory.MvPolynomial.JetPairing.Basic
 import Mathlib.Algebra.Group.Torsion
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-row bideterminants, Gram matrix, hook number, and multinomial span
 
-When a Young diagram `μ` has at most one row (`μ.colLen 0 ≤ 1`), every column minor of a filling
-`T` is a `1 × 1` determinant, so `bideterminant R μ hμ T` is a single monomial in the first column
-of variables with exponent `rowEntryCount μ T a` at `(a, 0)`
-(`TauCeti.DualWeylModule.bideterminant_eq_monomial_of_colLen_le_one`). Its Fock (jet) pairing
-with another one-row bideterminant is `∏ a, (rowEntryCount μ T a)!` when the row-multiplicity
-vectors agree and `0` otherwise
-(`TauCeti.DualWeylModule.jetPairing_bideterminant_of_colLen_le_one`).
+When a Young diagram $`\mu` has at most one row ($`\operatorname{colLen}(\mu, 0) \le 1`), every
+column minor of a filling $`T` is a $`1 \times 1` determinant, so
+$`\operatorname{bideterminant}(R, \mu, h\mu, T)` is a single monomial in the first column of
+variables with exponent {forward_lean (ns := TauCeti.DualWeylModule)}`rowEntryCount μ T a` at
+$`(a, 0)` ({forward}`TauCeti.DualWeylModule.bideterminant_eq_monomial_of_colLen_le_one`). Its Fock
+(jet) pairing with another one-row bideterminant is
+{forward_lean (ns := TauCeti.DualWeylModule)}`∏ a, Nat.factorial (rowEntryCount μ T a)` when the
+row-multiplicity vectors agree and $`0` otherwise
+({forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_of_colLen_le_one`).
 
-Expanding the one-row Weyl kernel `(∑ a, y a 0 * x a 0) ^ (μ.rowLen 0)` by the multinomial theorem
-and applying `TauCeti.DualWeylModule.gramMatrix_eq_iff` shows that `gramMatrix R N μ` is diagonal
-with diagonal entries `Nat.multinomial Finset.univ (rowEntryCount μ (ssytFilling U))`
-(`TauCeti.DualWeylModule.gramMatrix_of_colLen_le_one`). Consequently:
-* the one-row hook number equals `(μ.rowLen 0)!`
-  (`TauCeti.DualWeylModule.jetPairing_bideterminant_highest_of_colLen_le_one`);
-* pairing `P_μ(ξ) := ∑ U, (gramMatrix R N μ *ᵥ ξ) U • b_U` against `b_V` recovers
-  `(μ.rowLen 0)! * ξ V`
-  (`TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_bideterminant_of_colLen_le_one`);
-* over an additively torsion-free commutative ring `R` with a subring `A`, `P_μ(ξ)` lies in the
-  `A`-span of the multinomial-weighted standard bideterminants iff every coordinate `ξ U` lies in
-  `A` (`TauCeti.DualWeylModule.mem_span_multinomial_bideterminant_iff`).
+Expanding the one-row Weyl kernel
+$`\left(\sum_a y_{a,0} \, x_{a,0}\right)^{\operatorname{rowLen}(\mu, 0)}` by the multinomial theorem
+and applying {name}`TauCeti.DualWeylModule.gramMatrix_eq_iff` shows that
+$`\operatorname{gramMatrix}(R, N, \mu)` is diagonal with diagonal entries
+{forward_lean (ns := TauCeti.DualWeylModule)}`Nat.multinomial Finset.univ (rowEntryCount μ (ssytFilling U))`
+({forward}`TauCeti.DualWeylModule.gramMatrix_of_colLen_le_one`). Consequently:
+* the one-row hook number equals $`\operatorname{rowLen}(\mu, 0)!`
+  ({forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_highest_of_colLen_le_one`);
+* pairing $`P_{\mu}(\xi) := \sum_U (\operatorname{gramMatrix}(R, N, \mu) *_{v} \xi)(U) \bullet b_U`
+  against $`b_V` recovers $`\operatorname{rowLen}(\mu, 0)! \cdot \xi(V)`
+  ({forward}`TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_bideterminant_of_colLen_le_one`);
+* over an additively torsion-free commutative ring $`R` with a subring $`A`, $`P_{\mu}(\xi)` lies in
+  the $`A`-span of the multinomial-weighted standard bideterminants iff every coordinate $`\xi U`
+  lies in $`A` ({forward}`TauCeti.DualWeylModule.mem_span_multinomial_bideterminant_iff`).
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.rowEntryCount`: multiplicity of row index `a : Fin N` in row `0` of `T`.
+* {forward}`TauCeti.DualWeylModule.rowEntryCount`: multiplicity of row index $`a` of type
+  {forward_lean}`Fin N` in row $`0` of $`T`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.rowEntryCount_def`: defining formula for `rowEntryCount`.
-* `TauCeti.DualWeylModule.sum_rowEntryCount`: `∑ a, rowEntryCount μ T a = μ.rowLen 0`.
-* `TauCeti.DualWeylModule.rowEntryCount_ssytFilling`: `rowEntryCount` agrees with
-  `SemistandardYoungTableau.content` on one-row tableaux.
-* `TauCeti.DualWeylModule.bideterminant_eq_monomial_of_colLen_le_one`: one-row bideterminant as a
-  monomial.
-* `TauCeti.DualWeylModule.rowEntryCount_ssytFilling_injective`: injectivity of `rowEntryCount` on
-  one-row `BoundedSSYT`.
-* `TauCeti.DualWeylModule.jetPairing_bideterminant_of_colLen_le_one`: one-row Fock pairing.
-* `TauCeti.DualWeylModule.jetPairing_bideterminant_highest_of_colLen_le_one`: one-row hook number.
-* `TauCeti.DualWeylModule.weylKernel_of_colLen_le_one`: one-row Weyl kernel as a power of a dot
-  product.
-* `TauCeti.DualWeylModule.exists_boundedSSYT_rowEntryCount_eq`: every composition of `μ.rowLen 0`
-  arises as the first-row multiplicities of a one-row `BoundedSSYT`.
-* `TauCeti.DualWeylModule.gramMatrix_of_colLen_le_one`: one-row Gram matrix is diagonal with
-  multinomial entries.
-* `TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_bideterminant_of_colLen_le_one`:
-  one-row Fock pairing of `P_μ(ξ)` against `b_V` equals `(μ.rowLen 0)! * ξ V`.
-* `TauCeti.DualWeylModule.mem_span_multinomial_bideterminant_iff`: `P_μ(ξ)` lies in the `A`-span
-  of the multinomial-weighted standard bideterminants iff every coordinate `ξ U` lies in `A`.
+* {forward}`TauCeti.DualWeylModule.rowEntryCount_def`: defining formula for
+  {forward (full := TauCeti.DualWeylModule.rowEntryCount)}`rowEntryCount`.
+* {forward}`TauCeti.DualWeylModule.sum_rowEntryCount`:
+  {forward_lean (ns := TauCeti.DualWeylModule)}`∑ a, rowEntryCount μ T a = μ.rowLen 0`.
+* {forward}`TauCeti.DualWeylModule.rowEntryCount_ssytFilling`:
+  {forward (full := TauCeti.DualWeylModule.rowEntryCount)}`rowEntryCount` agrees with
+  {name}`SemistandardYoungTableau.content` on one-row tableaux.
+* {forward}`TauCeti.DualWeylModule.bideterminant_eq_monomial_of_colLen_le_one`: one-row
+  bideterminant as a monomial.
+* {forward}`TauCeti.DualWeylModule.rowEntryCount_ssytFilling_injective`: injectivity of
+  {forward (full := TauCeti.DualWeylModule.rowEntryCount)}`rowEntryCount` on one-row
+  {forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT`.
+* {forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_of_colLen_le_one`: one-row Fock pairing.
+* {forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_highest_of_colLen_le_one`: one-row hook
+  number.
+* {forward}`TauCeti.DualWeylModule.weylKernel_of_colLen_le_one`: one-row Weyl kernel as a power of a
+  dot product.
+* {forward}`TauCeti.DualWeylModule.exists_boundedSSYT_rowEntryCount_eq`: every composition of
+  $`\operatorname{rowLen}(\mu, 0)` arises as the first-row multiplicities of a one-row
+  {forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT`.
+* {forward}`TauCeti.DualWeylModule.gramMatrix_of_colLen_le_one`: one-row Gram matrix is diagonal
+  with multinomial entries.
+* {forward}`TauCeti.DualWeylModule.jetPairing_sum_gramMatrix_mulVec_bideterminant_of_colLen_le_one`:
+  one-row Fock pairing of $`P_{\mu}(\xi)` against $`b_V` equals
+  $`\operatorname{rowLen}(\mu, 0)! \cdot \xi(V)`.
+* {forward}`TauCeti.DualWeylModule.mem_span_multinomial_bideterminant_iff`: $`P_{\mu}(\xi)` lies in
+  the $`A`-span of the multinomial-weighted standard bideterminants iff every coordinate $`\xi U`
+  lies in $`A`.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003): the contravariant form on Weyl modules.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), `src/Lib/GLn/SchurModule/GramMatrix.lean` (`New.prod_tableauPoly_one_row`,
-`New.hookNumber_one_row`, `New.toPoly_mem_span_multinomialMonomial_iff`).
+PBC),
+[src/Lib/GLn/SchurModule/GramMatrix.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GLn/SchurModule/GramMatrix.lean)
+(the source's one-row tableau-polynomial product lemma, the source's one-row hook-number lemma, the
+source's multinomial-monomial span membership lemma).
 -/
 
 public section
@@ -82,18 +100,19 @@ namespace DualWeylModule
 
 variable {R : Type*} {N n : ℕ}
 
-/-- The multiplicity of row index `a : Fin N` in the first row of a filling `T` of `μ`. -/
+/-- The multiplicity of row index {lean}`a : Fin N` in the first row of a filling {lean}`T` of
+{lean}`μ`. -/
 def rowEntryCount (μ : YoungDiagram) (T : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) (a : Fin N) : ℕ :=
   (Finset.univ.filter fun j : Fin (μ.rowLen 0) ↦
     T 0 j (YoungDiagram.mem_iff_lt_rowLen.mpr j.isLt) = a).card
 
-/-- Defining formula for `rowEntryCount`. -/
+/-- Defining formula for {name}`rowEntryCount`. -/
 theorem rowEntryCount_def (μ : YoungDiagram) (T : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) (a : Fin N) :
     rowEntryCount μ T a = (Finset.univ.filter fun j : Fin (μ.rowLen 0) ↦
       T 0 j (YoungDiagram.mem_iff_lt_rowLen.mpr j.isLt) = a).card :=
   (rfl)
 
-/-- The first-row entry multiplicities of any filling `T` sum to `μ.rowLen 0`. -/
+/-- The first-row entry multiplicities of any filling {lean}`T` sum to {lean}`μ.rowLen 0`. -/
 @[simp]
 theorem sum_rowEntryCount (μ : YoungDiagram) (T : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) :
     ∑ a : Fin N, rowEntryCount μ T a = μ.rowLen 0 := by
@@ -101,8 +120,8 @@ theorem sum_rowEntryCount (μ : YoungDiagram) (T : ∀ i j : ℕ, (i, j) ∈ μ 
     (t := Finset.univ) (f := fun j : Fin (μ.rowLen 0) ↦
       T 0 j (YoungDiagram.mem_iff_lt_rowLen.mpr j.isLt)) (fun _ _ ↦ Finset.mem_univ _)).symm
 
-/-- For a one-row Young diagram, `rowEntryCount` of a bounded semistandard tableau agrees with
-`SemistandardYoungTableau.content`. -/
+/-- For a one-row Young diagram, {name}`rowEntryCount` of a bounded semistandard tableau agrees with
+{name}`SemistandardYoungTableau.content`. -/
 theorem rowEntryCount_ssytFilling {μ : YoungDiagram} (hrow : μ.colLen 0 ≤ 1)
     (U : BoundedSSYT N μ) (a : Fin N) :
     rowEntryCount μ (ssytFilling U) a = SemistandardYoungTableau.content U.val a := by
@@ -111,8 +130,9 @@ theorem rowEntryCount_ssytFilling {μ : YoungDiagram} (hrow : μ.colLen 0 ≤ 1)
   simp [rowEntryCount_def, Finset.card, Finset.filter_val, Fin.ext_iff, eq_comm]
 
 variable (R) in
-/-- For a Young diagram with at most one row (`μ.colLen 0 ≤ 1`), `bideterminant R μ hμ T` is the
-first-column monomial with exponent `rowEntryCount μ T a` at `(a, 0)`. -/
+/-- For a Young diagram with at most one row ({lean}`μ.colLen 0 ≤ 1`),
+{lean}`bideterminant R μ hμ T` is the first-column monomial with exponent
+{forward_lean}`rowEntryCount μ T a` at $`(a, 0)`. -/
 theorem bideterminant_eq_monomial_of_colLen_le_one [CommRing R] {μ : YoungDiagram}
     (hrow : μ.colLen 0 ≤ 1) (hμ : μ.colLen 0 ≤ n) (T : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) :
     bideterminant R μ hμ T =
@@ -152,8 +172,8 @@ theorem rowEntryCount_ssytFilling_injective {μ : YoungDiagram} (hrow : μ.colLe
   simpa only [BoundedSSYT.rowMultisetEquiv_apply_coe] using h'
 
 variable (R) in
-/-- Exact Fock pairing of two one-row bideterminants: `∏ a, (rowEntryCount μ T a)!` when their
-first-row multiplicities agree, and `0` otherwise. -/
+/-- Exact Fock pairing of two one-row bideterminants: {lean}`∏ a, (rowEntryCount μ T a)!` when their
+first-row multiplicities agree, and $`0` otherwise. -/
 theorem jetPairing_bideterminant_of_colLen_le_one [CommRing R] {μ : YoungDiagram}
     (hrow : μ.colLen 0 ≤ 1) (hμ : μ.colLen 0 ≤ n) (T T' : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) :
     jetPairing (bideterminant R μ hμ T)
@@ -184,8 +204,8 @@ theorem jetPairing_bideterminant_of_colLen_le_one [CommRing R] {μ : YoungDiagra
     simp [hne, hc]
 
 variable (R) in
-/-- **One-row hook number.** For `μ.colLen 0 ≤ 1`, the Fock self-pairing of the highest-weight
-bideterminant equals `(μ.rowLen 0)!`. -/
+/-- *One-row hook number.* For {lean}`μ.colLen 0 ≤ 1`, the Fock self-pairing of the highest-weight
+bideterminant equals {lean}`(μ.rowLen 0)!`. -/
 theorem jetPairing_bideterminant_highest_of_colLen_le_one [CommRing R] {μ : YoungDiagram}
     (hrow : μ.colLen 0 ≤ 1) (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     jetPairing (bideterminant R μ hμ fun i j hij ↦
@@ -205,8 +225,8 @@ theorem jetPairing_bideterminant_highest_of_colLen_le_one [CommRing R] {μ : You
     simp [YoungDiagram.rowLen_eq_zero_iff.mpr (by omega)]
 
 variable (R) in
-/-- For a Young diagram with at most one row (`μ.colLen 0 ≤ 1`), the Weyl kernel of two `N × 1`
-matrices is the `μ.rowLen 0`-th power of the dot product of their columns. -/
+/-- For a Young diagram with at most one row ({lean}`μ.colLen 0 ≤ 1`), the Weyl kernel of two
+$`N \times 1` matrices is the {lean}`μ.rowLen 0`-th power of the dot product of their columns. -/
 theorem weylKernel_of_colLen_le_one [CommRing R] {μ : YoungDiagram} (hrow : μ.colLen 0 ≤ 1)
     (x y : Matrix (Fin N) (Fin 1) R) :
     weylKernel μ hrow x y = (∑ a : Fin N, y a 0 * x a 0) ^ (μ.rowLen 0) := by
@@ -218,8 +238,8 @@ theorem weylKernel_of_colLen_le_one [CommRing R] {μ : YoungDiagram} (hrow : μ.
     rw [Matrix.det_unique]
     simp [Matrix.mul_apply, Fin.eq_zero]
 
-/-- Every multiplicity vector `c : Fin N → ℕ` summing to `μ.rowLen 0` is realized as the first-row
-entry counts of a bounded semistandard Young tableau when `μ.colLen 0 ≤ 1`. -/
+/-- Every multiplicity vector {lean}`c : Fin N → ℕ` summing to {lean}`μ.rowLen 0` is realized as the
+first-row entry counts of a bounded semistandard Young tableau when {lean}`μ.colLen 0 ≤ 1`. -/
 theorem exists_boundedSSYT_rowEntryCount_eq {μ : YoungDiagram} (hrow : μ.colLen 0 ≤ 1)
     {c : Fin N → ℕ} (hc : ∑ a : Fin N, c a = μ.rowLen 0) :
     ∃ U : BoundedSSYT N μ, rowEntryCount μ (ssytFilling U) = c := by
@@ -231,9 +251,9 @@ theorem exists_boundedSSYT_rowEntryCount_eq {μ : YoungDiagram} (hrow : μ.colLe
   simp [s, Multiset.count_sum', Multiset.count_nsmul, Multiset.count_singleton]
 
 variable (R) in
-/-- **One-row Gram matrix.** For a Young diagram `μ` with at most one row (`μ.colLen 0 ≤ 1`),
-`gramMatrix R N μ` is diagonal with diagonal entries given by the multinomial coefficients of the
-first-row entry multiplicities. -/
+/-- *One-row Gram matrix.* For a Young diagram {lean}`μ` with at most one row
+({lean}`μ.colLen 0 ≤ 1`), {lean}`gramMatrix R N μ` is diagonal with diagonal entries given by the
+multinomial coefficients of the first-row entry multiplicities. -/
 theorem gramMatrix_of_colLen_le_one [CommRing R] {μ : YoungDiagram}
     [DecidableEq (BoundedSSYT N μ)] (hrow : μ.colLen 0 ≤ 1) :
     gramMatrix R N μ = Matrix.diagonal fun U : BoundedSSYT N μ ↦
@@ -266,8 +286,9 @@ theorem gramMatrix_of_colLen_le_one [CommRing R] {μ : YoungDiagram}
     exact Finset.prod_congr rfl fun a _ ↦ by rw [← mul_pow, mul_comm]
 
 variable (R) in
-/-- **One-row dual pairing.** Pairing `P_μ(ξ) := ∑ U, (gramMatrix R N μ *ᵥ ξ) U • b_U` against `b_V`
-recovers `(μ.rowLen 0)! * ξ V`. -/
+/-- *One-row dual pairing.* Pairing
+$`P_{\mu}(\xi) := \sum_U (\operatorname{gramMatrix}(R, N, \mu) *_{v} \xi)(U) \bullet b_U` against
+$`b_V` recovers {lean}`(μ.rowLen 0)! * ξ V`. -/
 theorem jetPairing_sum_gramMatrix_mulVec_bideterminant_of_colLen_le_one [CommRing R]
     {μ : YoungDiagram} (hrow : μ.colLen 0 ≤ 1) (hμ : μ.colLen 0 ≤ n) (ξ : BoundedSSYT N μ → R)
     (V : BoundedSSYT N μ) :
@@ -291,9 +312,11 @@ theorem jetPairing_sum_gramMatrix_mulVec_bideterminant_of_colLen_le_one [CommRin
   rw [mul_right_comm, mul_comm (Nat.multinomial _ _ : R), hspec]
 
 variable (R) in
-/-- **Integrality in the one-row multinomial basis.** Over an additively torsion-free commutative
-ring `R` with a subring `A`, `P_μ(ξ) := ∑ U, (gramMatrix R N μ *ᵥ ξ) U • b_U` lies in the `A`-span
-of the multinomial-weighted standard bideterminants iff every coordinate `ξ U` lies in `A`. -/
+/-- *Integrality in the one-row multinomial basis.* Over an additively torsion-free commutative ring
+{lean}`R` with a subring {lean}`A`,
+$`P_{\mu}(\xi) := \sum_U (\operatorname{gramMatrix}(R, N, \mu) *_{v} \xi)(U) \bullet b_U` lies in
+the {lean}`A`-span of the multinomial-weighted standard bideterminants iff every coordinate $`\xi U`
+lies in {lean}`A`. -/
 theorem mem_span_multinomial_bideterminant_iff [CommRing R] [IsAddTorsionFree R]
     {μ : YoungDiagram} (hrow : μ.colLen 0 ≤ 1) (hμ : μ.colLen 0 ≤ n) (A : Subring R)
     (ξ : BoundedSSYT N μ → R) :

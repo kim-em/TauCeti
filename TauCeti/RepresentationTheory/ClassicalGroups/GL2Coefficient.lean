@@ -11,45 +11,52 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.SymmetricPower
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Tensor
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Dual
 import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Combinatorics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The algebraic coefficients `V_(a,b)` of `GL₂`
+# The algebraic coefficients $`V_{a,b}` of $`\operatorname{GL}_2`
 
-For integers `a ≥ b`, the algebraic representation `V_(a,b) = Sym^{a-b}(Std) ⊗ det^b` of `GL₂`
-(`TauCeti.gl2CoefficientRep k a b`) is the coefficient system of weight `(a, b)`. This file gives
-its coordinate description:
+For integers $`a \ge b`, the algebraic representation
+$`V_{a,b} = \operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b` of $`\operatorname{GL}_2`
+({forward}`TauCeti.gl2CoefficientRep` applied to $`k`, $`a`, $`b`) is the coefficient system of
+weight $`(a, b)`. This file gives its coordinate description:
 
-* a scalar matrix `z` acts by `z ^ (a + b)`, over any commutative ring `k`;
-* over a field `k`, it has dimension `a - b + 1`;
-* over a nontrivial commutative ring `k` without zero divisors whose weight characters separate
-  weights (for instance an infinite field, `TauCeti.weightChar_injective`), its weights are the
-  `(a - i, b + i)` for `0 ≤ i ≤ a - b`, and in particular `(a, b)` is a weight;
+* a scalar matrix $`z` acts by $`z^{a + b}`, over any commutative ring $`k`;
+* over a field $`k`, it has dimension $`a - b + 1`;
+* over a nontrivial commutative ring $`k` without zero divisors whose weight characters separate
+  weights (for instance an infinite field, {name}`TauCeti.weightChar_injective`), its weights are
+  the $`(a - i, b + i)` for $`0 \le i \le a - b`, and in particular $`(a, b)` is a weight;
 * over such a field, each weight has multiplicity one;
-* its contragredient has scalar weight `-(a + b)` and, over such a field, the weights of
-  `V_(-b,-a)` with the same multiplicities, so its highest weight is `(-b, -a)`.
+* its contragredient has scalar weight $`-(a + b)` and, over such a field, the weights of
+  $`V_{-b,-a}` with the same multiplicities, so its highest weight is $`(-b, -a)`.
 
 The weights are read off from those of the symmetric power
-(`TauCeti.RepresentationTheory.ClassicalGroups.Weight.SymmetricPower`) and the translation of
-weights by the determinant twist (`TauCeti.weightSpace_tprod_detPowerRep`).
+({module}`TauCeti.RepresentationTheory.ClassicalGroups.Weight.SymmetricPower`) and the translation
+of weights by the determinant twist ({name}`TauCeti.weightSpace_tprod_detPowerRep`).
 
 ## Main definitions
 
-* `TauCeti.GL2CoefficientSpace k a b`: its carrier `Sym^{a-b}(k²) ⊗ k`.
-* `TauCeti.gl2CoefficientRep k a b`: the representation `Sym^{a-b}(Std) ⊗ det^b` of `GL₂(k)`.
+* {forward}`TauCeti.GL2CoefficientSpace` applied to $`k`, $`a`, $`b`: its carrier
+  $`\operatorname{Sym}^{a-b}(k^2) \otimes k`.
+* {forward}`TauCeti.gl2CoefficientRep` applied to $`k`, $`a`, $`b`: the representation
+  $`\operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b` of $`\operatorname{GL}_2(k)`.
 
 ## Main results
 
-* `TauCeti.finrank_gl2CoefficientRep`: `dim V_(a,b) = a - b + 1`.
-* `TauCeti.weightSpace_gl2CoefficientRep_ne_bot_iff`: the weights of `V_(a,b)` are the `l` with
-  `b ≤ l 0`, `b ≤ l 1` and `l 0 + l 1 = a + b`.
-* `TauCeti.finrank_weightSpace_gl2CoefficientRep`: each weight has multiplicity one.
-* `TauCeti.gl2CoefficientRep_scalar`: a scalar matrix `z` acts by `z ^ (a + b)`.
-* `TauCeti.gl2CoefficientRep_dual_scalar`: on the contragredient, by `z ^ (-(a + b))`.
-* `TauCeti.finrank_weightSpace_dual_gl2CoefficientRep`: the weight multiplicities of the
-  contragredient of `V_(a,b)` are those of `V_(-b,-a)`.
-* `TauCeti.weightSpace_dual_gl2CoefficientRep_highest_ne_bot`: `(-b, -a)` is a weight of the
-  contragredient of `V_(a,b)`.
-* `TauCeti.isRationalRep_gl2CoefficientRep`: `V_(a,b)` is a rational representation of `GL₂(ℂ)`.
+* {forward}`TauCeti.finrank_gl2CoefficientRep`: $`\dim V_{a,b} = a - b + 1`.
+* {forward}`TauCeti.weightSpace_gl2CoefficientRep_ne_bot_iff`: the weights of $`V_{a,b}` are the
+  $`l` with $`b \le l 0`, $`b \le l 1` and $`l(0) + l(1) = a + b`.
+* {forward}`TauCeti.finrank_weightSpace_gl2CoefficientRep`: each weight has multiplicity one.
+* {forward}`TauCeti.gl2CoefficientRep_scalar`: a scalar matrix $`z` acts by $`z^{a + b}`.
+* {forward}`TauCeti.gl2CoefficientRep_dual_scalar`: on the contragredient, by $`z^{-(a + b)}`.
+* {forward}`TauCeti.finrank_weightSpace_dual_gl2CoefficientRep`: the weight multiplicities of the
+  contragredient of $`V_{a,b}` are those of $`V_{-b,-a}`.
+* {forward}`TauCeti.weightSpace_dual_gl2CoefficientRep_highest_ne_bot`: $`(-b, -a)` is a weight of
+  the contragredient of $`V_{a,b}`.
+* {forward}`TauCeti.isRationalRep_gl2CoefficientRep`: $`V_{a,b}` is a rational representation of
+  $`\operatorname{GL}_2(\mathbb{C})`.
 -/
 
 public section
@@ -65,17 +72,18 @@ section CommRing
 
 variable (k : Type) [CommRing k] (a b : ℤ)
 
-/-- The carrier `Sym^{a-b}(k²) ⊗ k` of the coefficient `V_(a,b)`. -/
+/-- The carrier $`\operatorname{Sym}^{a-b}(k^2) \otimes k` of the coefficient $`V_{a,b}`. -/
 abbrev GL2CoefficientSpace : Type := Sym[k]^(a - b).toNat (Fin 2 → k) ⊗[k] k
 
-/-- The **algebraic coefficient** `V_(a,b) = Sym^{a-b}(Std) ⊗ det^b` of `GL₂`, for integers
-`a ≥ b` (for `a < b` the symmetric power has exponent `0`). -/
+/-- The *algebraic coefficient*
+$`V_{a,b} = \operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b` of $`\operatorname{GL}_2`,
+for integers $`a \ge b` (for $`a < b` the symmetric power has exponent $`0`). -/
 abbrev gl2CoefficientRep : Representation k (GL (Fin 2) k) (GL2CoefficientSpace k a b) :=
   (symPowerRep k 2 (a - b).toNat).tprod (detPowerRep k 2 b)
 
 variable {k a b}
 
-/-- **A scalar matrix `z` acts on `V_(a,b)` by `z ^ (a + b)`.** -/
+/-- *A scalar matrix {lean}`z` acts on $`V_{a,b}` by $`z^{a + b}`.* -/
 theorem gl2CoefficientRep_scalar (hab : b ≤ a) (z : kˣ) (x : GL2CoefficientSpace k a b) :
     gl2CoefficientRep k a b (GeneralLinearGroup.scalar (Fin 2) z) x =
       ((z ^ (a + b) : kˣ) : k) • x := by
@@ -90,7 +98,7 @@ theorem gl2CoefficientRep_scalar (hab : b ≤ a) (z : kˣ) (x : GL2CoefficientSp
     simp only [detPowerRep_apply, GeneralLinearGroup.det_scalar, Fintype.card_fin, ← smul_eq_mul,
       TensorProduct.tmul_smul, ← TensorProduct.smul_tmul', smul_smul]
 
-/-- **A scalar matrix `z` acts on the contragredient of `V_(a,b)` by `z ^ (-(a + b))`.** -/
+/-- *A scalar matrix {lean}`z` acts on the contragredient of $`V_{a,b}` by $`z^{-(a + b)}`.* -/
 theorem gl2CoefficientRep_dual_scalar (hab : b ≤ a) (z : kˣ)
     (f : Dual k (GL2CoefficientSpace k a b)) :
     (gl2CoefficientRep k a b).dual (GeneralLinearGroup.scalar (Fin 2) z) f =
@@ -99,7 +107,7 @@ theorem gl2CoefficientRep_dual_scalar (hab : b ≤ a) (z : kˣ)
   rw [Representation.dual_apply, Dual.transpose_apply, LinearMap.comp_apply, ← map_inv,
     gl2CoefficientRep_scalar hab, map_smul, LinearMap.smul_apply, _root_.inv_zpow']
 
-/-- The weight spaces of `V_(a,b)` span it. -/
+/-- The weight spaces of $`V_{a,b}` span it. -/
 theorem iSup_weightSpace_gl2CoefficientRep_eq_top :
     ⨆ l : Fin 2 → ℤ, weightSpace (W := GL2CoefficientSpace k a b) (gl2CoefficientRep k a b) l =
       ⊤ :=
@@ -112,9 +120,10 @@ section IsCancelMulZero
 
 variable {k : Type} [CommRing k] [IsCancelMulZero k] [Nontrivial k] {a b : ℤ}
 
-/-- **The weights of `V_(a,b)`**, when the weight characters of `k` separate weights (for
-instance over an infinite field, `TauCeti.weightChar_injective`), are the `l` with `b ≤ l 0`,
-`b ≤ l 1` and `l 0 + l 1 = a + b`, that is, the `(a - i, b + i)` for `0 ≤ i ≤ a - b`. -/
+/-- *The weights of $`V_{a,b}`*, when the weight characters of {lean}`k` separate weights (for
+instance over an infinite field, {name}`TauCeti.weightChar_injective`), are the {lean}`l` with
+{lean}`b ≤ l 0`, {lean}`b ≤ l 1` and {lean}`l 0 + l 1 = a + b`, that is, the $`(a - i, b + i)` for
+$`0 \le i \le a - b`. -/
 theorem weightSpace_gl2CoefficientRep_ne_bot_iff
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a) (l : Fin 2 → ℤ) :
     weightSpace (W := GL2CoefficientSpace k a b) (gl2CoefficientRep k a b) l ≠ ⊥ ↔
@@ -124,8 +133,9 @@ theorem weightSpace_gl2CoefficientRep_ne_bot_iff
   simp only [Fin.forall_fin_two, Fin.sum_univ_two, Pi.sub_apply, Int.toNat_sub_of_le hab]
   omega
 
-/-- **The highest weight `(a, b)` is a weight** of `V_(a,b)`, when the weight characters of `k`
-separate weights (for instance over an infinite field, `TauCeti.weightChar_injective`). -/
+/-- *The highest weight $`(a, b)` is a weight* of $`V_{a,b}`, when the weight characters of
+{lean}`k` separate weights (for instance over an infinite field,
+{name}`TauCeti.weightChar_injective`). -/
 theorem weightSpace_gl2CoefficientRep_highest_ne_bot
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a) :
     weightSpace (W := GL2CoefficientSpace k a b) (gl2CoefficientRep k a b) ![a, b] ≠ ⊥ :=
@@ -137,14 +147,14 @@ section Field
 
 variable {k : Type} [Field k] {a b : ℤ}
 
-/-- **`dim V_(a,b) = a - b + 1`.** -/
+/-- *$`\dim V_{a,b} = a - b + 1`.* -/
 theorem finrank_gl2CoefficientRep (hab : b ≤ a) :
     (finrank k (GL2CoefficientSpace k a b) : ℤ) = a - b + 1 := by
   simp [finrank_tensorProduct, SymmetricPower.finrank_eq, Nat.multichoose_two,
     Int.toNat_sub_of_le hab]
 
-/-- **Every weight of `V_(a,b)` has multiplicity one**, when the weight characters of `k`
-separate weights (for instance over an infinite field, `TauCeti.weightChar_injective`). -/
+/-- *Every weight of $`V_{a,b}` has multiplicity one*, when the weight characters of {lean}`k`
+separate weights (for instance over an infinite field, {name}`TauCeti.weightChar_injective`). -/
 theorem finrank_weightSpace_gl2CoefficientRep
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) {l : Fin 2 → ℤ}
     (hl : b ≤ l 0 ∧ b ≤ l 1 ∧ l 0 + l 1 = a + b) :
@@ -157,7 +167,7 @@ theorem finrank_weightSpace_gl2CoefficientRep
   rw [weightSpace_tprod_detPowerRep, Submodule.comap_equiv_eq_map_symm,
     LinearEquiv.finrank_map_eq, ← hs, finrank_weightSpace_symPowerRep hchar s]
 
-/-- The weight multiplicities of `V_(a,b)`: one on the weights `(a - i, b + i)`, zero
+/-- The weight multiplicities of $`V_{a,b}`: one on the weights $`(a - i, b + i)`, zero
 elsewhere. -/
 theorem finrank_weightSpace_gl2CoefficientRep_eq_ite
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a) (l : Fin 2 → ℤ)
@@ -169,9 +179,9 @@ theorem finrank_weightSpace_gl2CoefficientRep_eq_ite
   · rw [← (weightSpace_gl2CoefficientRep_ne_bot_iff hchar hab l).not, not_not] at hl
     rw [hl, finrank_bot]
 
-/-- **The contragredient of `V_(a,b)` has the weights of `V_(-b,-a)`, with the same
-multiplicities**, when the weight characters of `k` separate weights (for instance over an
-infinite field, `TauCeti.weightChar_injective`). -/
+/-- *The contragredient of $`V_{a,b}` has the weights of $`V_{-b,-a}`, with the same
+multiplicities*, when the weight characters of {lean}`k` separate weights (for instance over an
+infinite field, {name}`TauCeti.weightChar_injective`). -/
 theorem finrank_weightSpace_dual_gl2CoefficientRep
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a) (l : Fin 2 → ℤ) :
     finrank k (weightSpace (gl2CoefficientRep k a b).dual l) =
@@ -186,9 +196,9 @@ theorem finrank_weightSpace_dual_gl2CoefficientRep
   apply propext
   omega
 
-/-- **The weights of the contragredient of `V_(a,b)`** are those of `V_(-b,-a)`: the `l` with
-`l 0 ≤ -b`, `l 1 ≤ -b` and `l 0 + l 1 = -(a + b)`, when the weight characters of `k` separate
-weights. -/
+/-- *The weights of the contragredient of $`V_{a,b}`* are those of $`V_{-b,-a}`: the {lean}`l` with
+{lean}`l 0 ≤ -b`, {lean}`l 1 ≤ -b` and {lean}`l 0 + l 1 = -(a + b)`, when the weight characters of
+{lean}`k` separate weights. -/
 theorem weightSpace_dual_gl2CoefficientRep_ne_bot_iff
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a) (l : Fin 2 → ℤ) :
     weightSpace (gl2CoefficientRep k a b).dual l ≠ ⊥ ↔
@@ -198,8 +208,8 @@ theorem weightSpace_dual_gl2CoefficientRep_ne_bot_iff
   simp only [Pi.neg_apply]
   omega
 
-/-- **The highest weight `(-b, -a)` is a weight** of the contragredient of `V_(a,b)`, when the
-weight characters of `k` separate weights. -/
+/-- *The highest weight $`(-b, -a)` is a weight* of the contragredient of $`V_{a,b}`, when the
+weight characters of {lean}`k` separate weights. -/
 theorem weightSpace_dual_gl2CoefficientRep_highest_ne_bot
     (hchar : Function.Injective (weightChar k (κ := Fin 2))) (hab : b ≤ a) :
     weightSpace (gl2CoefficientRep k a b).dual ![-b, -a] ≠ ⊥ :=
@@ -208,9 +218,9 @@ theorem weightSpace_dual_gl2CoefficientRep_highest_ne_bot
 
 end Field
 
-/-- **`V_(a,b)` is a rational representation of `GL₂(ℂ)`**: it is the tensor product of a
-symmetric power of the standard representation, which is polynomial, and a power of the
-determinant. -/
+/-- *$`V_{a,b}` is a rational representation of $`\operatorname{GL}_2(\mathbb{C})`*: it is the
+tensor product of a symmetric power of the standard representation, which is polynomial, and a power
+of the determinant. -/
 theorem isRationalRep_gl2CoefficientRep (a b : ℤ) : IsRationalRep (gl2CoefficientRep ℂ a b) :=
   (isPolynomialRep_symPowerRep 2 _).isRationalRep.tprod (isRationalRep_detPowerRep b)
 

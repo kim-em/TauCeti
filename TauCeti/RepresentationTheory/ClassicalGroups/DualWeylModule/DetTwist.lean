@@ -9,17 +9,23 @@ public import Mathlib.Algebra.Star.Unitary
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurMatrix
 import TauCeti.Algebra.Star.Unitary.Basic
 
+set_option doc.verso true
+
 /-!
 # Evaluation vectors for determinant-twisted Weyl coefficients
 
 The Schur action on bideterminant evaluations can be twisted by any integer power of the
-determinant. To produce integral vectors in a moved unitary frame, scale the evaluation at `Y * Z`
-by a power of `det Y` or of its conjugate, according to the sign of the twist. The conjugate
-allows the same construction at negative weights without inverting an integral determinant.
+determinant. To produce integral vectors in a moved unitary frame, scale the evaluation at
+$`Y \cdot Z` by a power of $`\det Y` or of its conjugate, according to the sign of the twist. The
+conjugate allows the same construction at negative weights without inverting an integral
+determinant.
 
-This is the determinant correction used for short coefficients in `New.span_isShort_eq_top` in
-[lsernau/grh-lean, New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean).
-We use `DualWeylModule.schurMatrix_mulVec_evalVector` in standard bideterminant coordinates.
+This is the determinant correction used for short coefficients in the external project's lemma on
+spanning by short coefficients in [lsernau/grh-lean,
+New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean).
+We use
+{name (full := TauCeti.DualWeylModule.schurMatrix_mulVec_evalVector)}`DualWeylModule.schurMatrix_mulVec_evalVector`
+in standard bideterminant coordinates.
 -/
 
 public noncomputable section
@@ -31,8 +37,9 @@ namespace TauCeti.DualWeylModule
 
 variable {R : Type*} [CommRing R] [StarRing R] {N n : ℕ} (μ : YoungDiagram)
 
-/-- An evaluation vector in the column frame `Y`, with determinant twist `e`. Positive twists
-use `det Y`, and negative twists use `star (det Y)` rather than the inverse determinant. -/
+/-- An evaluation vector in the column frame {lean}`Y`, with determinant twist {lean}`e`. Positive
+twists use {lean}`det Y`, and negative twists use {lean}`star (det Y)` rather than the inverse
+determinant. -/
 def detTwistEvalVector (e : ℤ) (hμ : μ.colLen 0 ≤ n) (Y : Matrix (Fin N) (Fin N) R)
     (Z : Matrix (Fin N) (Fin n) R) : BoundedSSYT N μ → R :=
   (Y.det ^ e.toNat * star Y.det ^ (-e).toNat) • evalVector μ hμ (Y * Z)
@@ -78,9 +85,9 @@ theorem schurRep_mulVec_detTwistEvalVector [DecidableEq (BoundedSSYT N μ)]
   rw [det_mul, star_mul, ← GeneralLinearGroup.val_det_apply, hstar]
   cases e <;> simp [mul_pow, mul_comm]
 
-/-- In a frame of unitary determinant, determinant-corrected evaluations have integral
-coordinates as soon as the columns of `Y` are integral in that frame and the array `Z` is
-integral. The coefficient ring need only be a star-stable subring of the ambient ring. -/
+/-- In a frame of unitary determinant, determinant-corrected evaluations have integral coordinates
+as soon as the columns of {lean}`Y` are integral in that frame and the array {lean}`Z` is integral.
+The coefficient ring need only be a star-stable subring of the ambient ring. -/
 theorem schurRep_inv_mulVec_detTwistEvalVector_mem [DecidableEq (BoundedSSYT N μ)]
     {S : Type*} [SetLike S R] [SubringClass S R] (O : S) (hO : ∀ ⦃r : R⦄, r ∈ O → star r ∈ O)
     (e : ℤ) (hμ : μ.colLen 0 ≤ n)

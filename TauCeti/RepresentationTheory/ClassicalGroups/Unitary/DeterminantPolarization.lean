@@ -13,33 +13,40 @@ import TauCeti.Combinatorics.Young.Rect.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UnitaryIrreducible
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
 import TauCeti.RingTheory.MvPolynomial.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization of determinant products by unitary matrices
 
 Products of determinants of rectangular pairings with place-dependent row and column index types
-`n τ` and `p τ` are finite linear combinations of products of powers of determinants obtained from
-unitary frames (`TauCeti.exists_prod_det_mul_eq_sum_unitary`). For each fixed universe, the same
-coefficients work after evaluation in every commutative complex algebra in that universe, so
-arbitrary rectangular test matrices may be
-replaced by unitary translates of a single coordinate frame.
+$`n \tau` and $`p \tau` are finite linear combinations of products of powers of determinants
+obtained from unitary frames ({forward}`TauCeti.exists_prod_det_mul_eq_sum_unitary`). For each fixed
+universe, the same coefficients work after evaluation in every commutative complex algebra in that
+universe, so arbitrary rectangular test matrices may be replaced by unitary translates of a single
+coordinate frame.
 
 The proof deduces the identity from the polynomial-module unitary irreducibility of multi-place
 dual Weyl modules
-(`TauCeti.DualWeylModule.span_range_prodMvPolynomialMulLeft_eq_multiDualWeylModule`) after
-reindexing each place via `Fintype.equivFin`.
+({name}`TauCeti.DualWeylModule.span_range_prodMvPolynomialMulLeft_eq_multiDualWeylModule`) after
+reindexing each place via {name}`Fintype.equivFin`.
 
-The statement is `New.exists_pairedDetProd_eq_sum_unitary` of grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `Lib/GLn/SchurModule/Polarisation.lean`,
-generalized to place-dependent finite row and column index types.
+The statement is the source's theorem on paired determinant products as sums over unitary matrices
+of grh-lean (https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [Lib/GLn/SchurModule/Polarisation.lean][Polarisation], generalized to place-dependent
+finite row and column index types.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Polarisation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/Polarisation.lean
 -/
 
 open Matrix MvPolynomial TauCeti.DualWeylModule
 
 namespace TauCeti
 
-/-- Unitary polarization of determinant products for `Fin`-indexed row types. -/
+/-- Unitary polarization of determinant products for {name}`Fin`-indexed row types. -/
 private theorem exists_prod_det_mul_eq_sum_unitary_fin.{u} {Φ : Type*} [Fintype Φ]
     {N : Φ → ℕ} {p : Φ → Type*} [∀ τ, Fintype (p τ)] [∀ τ, DecidableEq (p τ)]
     {Ω : Φ → Type*} [∀ τ, Fintype (Ω τ)]
@@ -93,11 +100,13 @@ private theorem exists_prod_det_mul_eq_sum_unitary_fin.{u} {Φ : Type*} [Fintype
 
 public section
 
-/-- **Unitary polarization of determinant products.** Fix place-dependent embeddings
-`r τ : p τ ↪ n τ` of the column indices into the row indices. A product of determinants
-`det (A τ j * Y τ)` is a finite linear combination of products of powers of
-`det (((u τ).submatrix id (r τ))ᵀ * Y τ)`, with `u τ` unitary. For each fixed universe, the same
-coefficients work over every commutative complex algebra in that universe. -/
+/-- *Unitary polarization of determinant products.* Fix place-dependent embeddings
+$`r \tau : p \tau \hookrightarrow n \tau` of the column indices into the row indices. A product of
+determinants $`\det(A(\tau, j) \cdot Y(\tau))` is a finite linear combination of products of powers
+of
+$`\det\left(\operatorname{submatrix}(u(\tau), \operatorname{id}, r(\tau))^{T} \cdot Y(\tau)\right)`,
+with $`u \tau` unitary. For each fixed universe, the same coefficients work over every commutative
+complex algebra in that universe. -/
 theorem exists_prod_det_mul_eq_sum_unitary.{u} {Φ : Type*} [Fintype Φ]
     {n p : Φ → Type*} [∀ τ, Fintype (n τ)] [∀ τ, DecidableEq (n τ)]
     [∀ τ, Fintype (p τ)] [∀ τ, DecidableEq (p τ)]

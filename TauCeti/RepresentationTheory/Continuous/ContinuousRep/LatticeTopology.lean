@@ -10,36 +10,41 @@ public import TauCeti.Algebra.Module.LocalizedModule.BaseChange
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
 public import TauCeti.Topology.Algebra.Module.GroupAction
 public import TauCeti.Topology.Algebra.Module.LatticeTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous representations of compact monoids on localized modules
 
-Let `ρ` be a jointly continuous representation of a compact monoid `G` on an `R`-module `M` with a
-group topology, and `f : M → V` a localization of `M` at a submonoid `S` of `R`. Then `G` acts on
-`V` by the localized operators, and this action is jointly continuous for the lattice topology
-`TauCeti.latticeTopology S f` (`TauCeti.ContinuousRep.continuous_map_action_latticeTopology`).
-No Hausdorff or finiteness hypothesis is needed on `M`. The motivating case is a Galois group `G`
-acting continuously on an `ℓ`-adic cohomology group `M` with its inverse-limit topology, and its
-action on the rational cohomology `ℚ_ℓ ⊗[ℤ_ℓ] M` (`TauCeti.ContinuousRep.latticeBaseChange`).
+Let $`\rho` be a jointly continuous representation of a compact monoid $`G` on an $`R`-module $`M`
+with a group topology, and $`f : M \to V` a localization of $`M` at a submonoid $`S` of $`R`. Then
+$`G` acts on $`V` by the localized operators, and this action is jointly continuous for the lattice
+topology {name}`TauCeti.latticeTopology` of $`S` and $`f`
+({forward}`TauCeti.ContinuousRep.continuous_map_action_latticeTopology`). No Hausdorff or finiteness
+hypothesis is needed on $`M`. The motivating case is a Galois group $`G` acting continuously on an
+$`\mathcal{l}`-adic cohomology group $`M` with its inverse-limit topology, and its action on the
+rational cohomology $`\mathbb{Q}_{\mathcal{l}} \otimes_{\mathbb{Z}_{\mathcal{l}}} M`
+({forward}`TauCeti.ContinuousRep.latticeBaseChange`).
 
-Compactness enters twice. Every open lattice `Ω` contains the `G`-stable lattice
-`⋂_g g⁻¹ Ω` (`TauCeti.ContinuousRep.isOpenLattice_iInf_comap`): each orbit `G • m` is compact, so
-it lies in one of the increasing open subgroups `f⁻¹(s⁻¹ Ω)`, and by the tube lemma the elements
-`m` whose whole orbit stays in a given open submodule form an open submodule
-(`Submodule.isOpen_invariantCore`). Joint continuity at `(g₀, v₀)` then follows from the
-continuity of the orbit map of `v₀`, through that of `M`.
+Compactness enters twice. Every open lattice $`\Omega` contains the $`G`-stable lattice
+$`\bigcap_g g^{-1} \Omega` ({forward}`TauCeti.ContinuousRep.isOpenLattice_iInf_comap`): each orbit
+$`G \cdot m` is compact, so it lies in one of the increasing open subgroups
+$`f^{-1}(s^{-1} \Omega)`, and by the tube lemma the elements $`m` whose whole orbit stays in a given
+open submodule form an open submodule ({name}`Submodule.isOpen_invariantCore`). Joint continuity at
+$`(g_0, v_0)` then follows from the continuity of the orbit map of $`v_0`, through that of $`M`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.latticeBaseChange S K ρ`: the extension of scalars of `ρ` to a
-  localization `K` of `R` at `S`, on `K ⊗[R] M` with the lattice topology.
+* $`\operatorname{latticeBaseChange}(S, K, \rho)`: the extension of scalars of $`\rho` to a
+  localization $`K` of $`R` at $`S`, on $`K \otimes_{R} M` with the lattice topology.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.isOpenLattice_iInf_comap`: the `G`-stable part of an open lattice is an
-  open lattice.
-* `TauCeti.ContinuousRep.continuous_map_action_latticeTopology`: the localized action is jointly
-  continuous.
+* {forward}`TauCeti.ContinuousRep.isOpenLattice_iInf_comap`: the $`G`-stable part of an open lattice
+  is an open lattice.
+* {forward}`TauCeti.ContinuousRep.continuous_map_action_latticeTopology`: the localized action is
+  jointly continuous.
 -/
 
 public section
@@ -52,10 +57,10 @@ variable {G R M V : Type*} [Monoid G] [TopologicalSpace G] [CompactSpace G] [Com
   (S : Submonoid R) [AddCommGroup M] [Module R M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [AddCommGroup V] [Module R V] (f : M →ₗ[R] V) [IsLocalizedModule S f]
 
-/-- **The `G`-stable part of an open lattice is an open lattice.** For a jointly continuous
-representation `ρ` of a compact monoid on `M`, the intersection of the preimages of an open
-lattice `Ω` under the localized operators `IsLocalizedModule.map S f f (ρ g)` is again an open
-lattice. -/
+/-- *The {lean}`G`-stable part of an open lattice is an open lattice.* For a jointly continuous
+representation {lean}`ρ` of a compact monoid on {lean}`M`, the intersection of the preimages of an
+open lattice {lean}`Ω` under the localized operators
+{lean}`fun g => IsLocalizedModule.map S f f (ρ g)` is again an open lattice. -/
 theorem isOpenLattice_iInf_comap (ρ : ContinuousRep G R M) {Ω : Submodule R V}
     (hΩ : IsOpenLattice S f Ω) :
     IsOpenLattice S f (⨅ g, Ω.comap (IsLocalizedModule.map S f f (ρ g))) where
@@ -91,9 +96,10 @@ theorem isOpenLattice_iInf_comap (ρ : ContinuousRep G R M) {Ω : Submodule R V}
     ext m
     simp [Submodule.mem_iInf, Submodule.mem_invariantCore, hsmul]
 
-/-- **The localized action of a compact monoid is jointly continuous.** For a jointly continuous
-representation `ρ` of a compact monoid `G` on `M`, the action map `G × V → V` of the localized
-operators `IsLocalizedModule.map S f f (ρ g)` is continuous for the lattice topology on `V`. -/
+/-- *The localized action of a compact monoid is jointly continuous.* For a jointly continuous
+representation {lean}`ρ` of a compact monoid {lean}`G` on {lean}`M`, the action map
+$`G \times V \to V` of the localized operators {lean}`fun g => IsLocalizedModule.map S f f (ρ g)` is
+continuous for the lattice topology on {lean}`V`. -/
 theorem continuous_map_action_latticeTopology (ρ : ContinuousRep G R M) :
     letI := latticeTopology S f
     Continuous fun p : G × V ↦ IsLocalizedModule.map S f f (ρ p.1) p.2 := by
@@ -124,10 +130,12 @@ theorem continuous_map_action_latticeTopology (ρ : ContinuousRep G R M) :
 
 variable (K : Type*) [CommRing K] [Algebra R K] [IsLocalization S K]
 
-/-- **Extension of scalars to a localization, with the lattice topology.** A jointly continuous
-representation `ρ` of a compact monoid on `M` extends to the localization `K ⊗[R] M` of `M` at
-`S`, a `K`-module with the lattice topology, by `Representation.baseChange`. For `R = ℤ_ℓ`,
-`S` the powers of `ℓ` and `K = ℚ_ℓ` this is the rational representation `M[1/ℓ]`. -/
+/-- *Extension of scalars to a localization, with the lattice topology.* A jointly continuous
+representation {lean}`ρ` of a compact monoid on {lean}`M` extends to the localization
+$`K \otimes_{R} M` of {lean}`M` at {lean}`S`, a {lean}`K`-module with the lattice topology, by
+{name}`Representation.baseChange`. For $`R = \mathbb{Z}_{\mathcal{l}}`, {lean}`S` the powers of
+$`\mathcal{l}` and $`K = \mathbb{Q}_{\mathcal{l}}` this is the rational representation
+$`M[1/\mathcal{l}]`. -/
 noncomputable def latticeBaseChange (ρ : ContinuousRep G R M) :
     @ContinuousRep G K (K ⊗[R] M) _ _ _ _ _ (latticeTopology S (TensorProduct.mk R K M 1)) :=
   @ContinuousRep.mk G K (K ⊗[R] M) _ _ _ _ _ (latticeTopology S (TensorProduct.mk R K M 1))
@@ -141,7 +149,8 @@ noncomputable def latticeBaseChange (ρ : ContinuousRep G R M) :
       exact (LinearMap.congr_fun (IsLocalization.restrictScalars_baseChange_eq_map S K (ρ p.1))
         p.2).symm)
 
-/-- The underlying representation of `latticeBaseChange` is `Representation.baseChange`. -/
+/-- The underlying representation of {name}`latticeBaseChange` is {name}`Representation.baseChange`.
+-/
 @[simp]
 theorem toRepresentation_latticeBaseChange (ρ : ContinuousRep G R M) :
     letI := latticeTopology S (TensorProduct.mk R K M 1)

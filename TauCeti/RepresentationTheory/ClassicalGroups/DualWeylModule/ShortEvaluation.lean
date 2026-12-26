@@ -15,6 +15,8 @@ import TauCeti.Combinatorics.Young.Diagram
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
 import TauCeti.RingTheory.RootsOfUnity.Complex.Exp
 
+set_option doc.verso true
+
 /-!
 # Spanning, integrality and norm bounds for Weyl evaluations
 
@@ -22,17 +24,20 @@ The squared Gram norm of a Weyl evaluation vector is a product of Gram determina
 initial segments of the columns of the evaluation matrix. Hadamard's inequality bounds it
 in terms of the column lengths, with total degree equal to twice the number of boxes.
 Evaluating at matrices of roots of unity and applying an invertible frame and a unit scalar
-gives spanning vectors over `ℂ`. Separately, a framed evaluation has a norm bound under any
-ring map into an `RCLike` field when the image of the frame has entrywise norm at most `C`
+gives spanning vectors over {lean}`ℂ`. Separately, a framed evaluation has a norm bound under any
+ring map into an {name}`RCLike` field when the image of the frame has entrywise norm at most $`C`
 and that of the input has entrywise norm at most one. For integrality it suffices that the
 corrected frame (the product of the local change of coordinates with the frame), the input
 array and the scalar have entries in the coefficient subring.
 
 This is the coefficient estimate for the short delta forms in
-`New.weylNormSq_det_smul_weylRep_mulVec_weylEval_le` and `New.span_isShort_eq_top` of
-[lsernau/grh-lean, `ShortColumns.lean`][short-proof].
+[New.weylNormSq\_det\_smul\_weylRep\_mulVec\_weylEval\_le][ShortColumns-281] and
+[New.span\_isShort\_eq\_top][ShortColumns-369] of
+[lsernau/grh-lean, ShortColumns.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[ShortColumns-281]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L281
+[ShortColumns-369]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L369
 -/
 
 public section
@@ -61,8 +66,8 @@ theorem star_evalVector_dotProduct_gramMatrix_mulVec {𝕜 : Type*} [RCLike 𝕜
   simp only [transpose_apply, submatrix_apply, gram_apply, EuclideanSpace.inner_toLp_toLp,
     Matrix.mul_apply, dotProduct, map_apply, starRingEnd_apply, Pi.star_apply]
 
-/-- If every column has squared Euclidean norm at most `D`, the squared Weyl Gram norm of
-its evaluation vector is at most `D` to the number of boxes. This also handles empty diagrams
+/-- If every column has squared Euclidean norm at most {lean}`D`, the squared Weyl Gram norm of
+its evaluation vector is at most {lean}`D` to the number of boxes. This also handles empty diagrams
 and evaluation matrices whose initial column segments are linearly dependent. -/
 theorem norm_star_evalVector_dotProduct_gramMatrix_mulVec_le {𝕜 : Type*} [RCLike 𝕜]
     {N n : ℕ} (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) (x : Matrix (Fin N) (Fin n) 𝕜) {D : ℝ}
@@ -79,8 +84,8 @@ theorem norm_star_evalVector_dotProduct_gramMatrix_mulVec_le {𝕜 : Type*} [RCL
     rw [PiLp.norm_sq_eq_of_L2]
     exact hD _
 
-/-- Evaluation vectors on a box with infinite sides still span the Weyl module in dual
-basis coordinates after applying an invertible frame `B` and multiplying by a unit `c`. -/
+/-- Evaluation vectors on a box with infinite sides still span the Weyl module in dual basis
+coordinates after applying an invertible frame {lean}`B` and multiplying by a unit {lean}`c`. -/
 theorem span_range_smul_evalVector_mul_eq_top_of_infinite {K : Type*} [Field K] {N n : ℕ}
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) {s : Fin N × Fin n → Set K}
     (hs : ∀ p, (s p).Infinite) (B : (Matrix (Fin N) (Fin N) K)ˣ) (c : Kˣ) :
@@ -109,8 +114,8 @@ theorem span_range_smul_evalVector_mul_eq_top_of_infinite {K : Type*} [Field K] 
     refine ⟨⟨Matrix.of fun a i ↦ x.val (a, i), fun a i ↦ x.prop.1 _ (Set.mem_univ _)⟩, ?_⟩
     simp [F, schurMatrix_mulVec_evalVector]
 
-/-- Evaluate on arrays of roots of unity, apply the invertible frame `B`, and multiply by
-unit scalar `c`. The resulting vectors span the Weyl module in dual basis coordinates. -/
+/-- Evaluate on arrays of roots of unity, apply the invertible frame {lean}`B`, and multiply by
+unit scalar {lean}`c`. The resulting vectors span the Weyl module in dual basis coordinates. -/
 theorem span_range_smul_evalVector_mul_eq_top {N n : ℕ} (μ : YoungDiagram)
     (hμ : μ.colLen 0 ≤ n) (B : (Matrix (Fin N) (Fin N) ℂ)ˣ) (c : ℂˣ) :
     Submodule.span ℂ (Set.range fun x : {x : Matrix (Fin N) (Fin n) ℂ //
@@ -118,9 +123,9 @@ theorem span_range_smul_evalVector_mul_eq_top {N n : ℕ} (μ : YoungDiagram)
   span_range_smul_evalVector_mul_eq_top_of_infinite μ hμ
     (s := fun _ ↦ {z : ℂ | IsOfFinOrder z}) (fun _ ↦ infinite_setOf_isOfFinOrder_complex) B c
 
-/-- A Weyl evaluation in a frame becomes integral in the local coordinates if the
-corrected frame `T * B` and the input array `x` have entries in the coefficient subring `S`,
-and the scalar `c` (for instance a determinant factor) lies in `S`. -/
+/-- A Weyl evaluation in a frame becomes integral in the local coordinates if the corrected frame
+$`T \cdot B` and the input array {lean}`x` have entries in the coefficient subring {lean}`S`, and
+the scalar {lean}`c` (for instance a determinant factor) lies in {lean}`S`. -/
 theorem schurMatrix_mulVec_smul_evalVector_mul_apply_mem {R : Type*} [CommRing R] {M N n : ℕ}
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) (S : Subring R)
     (T : Matrix (Fin M) (Fin N) R) (B : Matrix (Fin N) (Fin N) R)
@@ -137,10 +142,10 @@ theorem schurMatrix_mulVec_smul_evalVector_mul_apply_mem {R : Type*} [CommRing R
     evalVector_map, Pi.smul_apply, smul_eq_mul]
   exact S.mul_mem hc (evalVector μ hμ y j).property
 
-/-- If every `‖σ (B a i)‖ ≤ C` and every `‖σ (x a i)‖ ≤ 1`, the squared Gram norm of
-`σ ∘ (c • evalVector μ hμ (B * x))` is at most `‖σ c‖ ^ 2 * (N * (N * C) ^ 2) ^ μ.card`.
-The input bound holds in particular for images of roots of unity, and `c` can account for a
-separate determinant factor. -/
+/-- If every $`\|\sigma (B a i)\| \le C` and every $`\|\sigma (x a i)\| \le 1`, the squared Gram
+norm of {lean}`σ ∘ (c • evalVector μ hμ (B * x))` is at most
+{lean}`‖σ c‖ ^ 2 * (N * (N * C) ^ 2) ^ μ.card`. The input bound holds in particular for images of
+roots of unity, and {lean}`c` can account for a separate determinant factor. -/
 theorem norm_star_smul_evalVector_mul_dotProduct_gramMatrix_mulVec_le
     {R 𝕜 : Type*} [CommRing R] [RCLike 𝕜] {N n : ℕ}
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) (B : Matrix (Fin N) (Fin N) R)

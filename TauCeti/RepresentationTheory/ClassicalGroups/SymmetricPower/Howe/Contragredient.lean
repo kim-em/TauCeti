@@ -15,17 +15,20 @@ import TauCeti.RepresentationTheory.ClassicalGroups.InverseTranspose
 import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Howe.Cauchy
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Howe duality for inverse-left substitution on rectangular forms
 
-For `GL_m(k) × GL_n(k)` over a field `k` of characteristic zero, the inverse-left action
-`P(Z) ↦ P(g⁻¹ * Z * h)` on degree-`d` forms decomposes into matching-shape Schur tensor products
-with the first factor dualized. We pull back the Cauchy decomposition along inverse transpose
-on the first factor and identify the changed Weyl action with its linear dual. Restriction over
-`ℂ` gives the corresponding decomposition for `U(m) × U(n)`.
+For $`\operatorname{GL}_m(k) \times \operatorname{GL}_n(k)` over a field $`k` of characteristic
+zero, the inverse-left action $`P(Z) \mapsto P(g^{-1} \cdot Z \cdot h)` on degree-$`d` forms
+decomposes into matching-shape Schur tensor products with the first factor dualized. We pull back
+the Cauchy decomposition along inverse transpose on the first factor and identify the changed Weyl
+action with its linear dual. Restriction over $`\mathbb{C}` gives the corresponding decomposition
+for $`U(m) \times U(n)`.
 
 This is the inverse-left convention in polynomial Howe duality; see R. Howe,
-*Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
+_Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
 -/
 
 public section
@@ -36,8 +39,9 @@ open scoped TensorProduct
 namespace TauCeti
 
 /-- The inverse-left Cauchy decomposition over a field of characteristic zero: for
-`P(Z) ↦ P(g⁻¹ * Z * h)`, the summands are the matching-shape Schur tensor products with the
-first factor dualized, indexed by partitions of `d` with at most `min m n` rows. -/
+$`P(Z) \mapsto P(g^{-1} \cdot Z \cdot h)`, the summands are the matching-shape Schur tensor products
+with the first factor dualized, indexed by partitions of {lean}`d` with at most {lean}`min m n`
+rows. -/
 theorem nonempty_equiv_rectangularHomogeneousMatrixRepInvLeft (k : Type) [Field k] [CharZero k]
     (m n d : ℕ) :
     Nonempty (Representation.Equiv
@@ -68,8 +72,8 @@ theorem nonempty_equiv_rectangularHomogeneousMatrixRepInvLeft (k : Type) [Field 
   exact (nonempty_equiv_comp_inverseTranspose_dual
     (V := (weylModuleOfShape k m shape).toSubmodule) ρ).some.externalTensor (.refl σ)
 
-/-- The compact Howe decomposition for `P(Z) ↦ P(g⁻¹ * Z * h)`: dualize the first Schur
-factor, retaining the same partitions of `d` with at most `min m n` rows. -/
+/-- The compact Howe decomposition for $`P(Z) \mapsto P(g^{-1} \cdot Z \cdot h)`: dualize the first
+Schur factor, retaining the same partitions of {lean}`d` with at most {lean}`min m n` rows. -/
 theorem nonempty_equiv_rectangularHomogeneousMatrixRepInvLeft_unitary (m n d : ℕ) :
     Nonempty (Representation.Equiv ((rectangularHomogeneousMatrixRepInvLeft d).comp
       ((Unitary.toUnits : unitaryGroup (Fin m) ℂ →* GL (Fin m) ℂ).prodMap

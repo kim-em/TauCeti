@@ -6,35 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Multiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted Cartan embeddings of Weyl modules
 
-Let `μ`, `μ'`, `ν` be Young diagrams with `ν.rowLen i = μ.rowLen i + μ'.rowLen i` for every `i`,
-and let `mulMatrix R N h` be the multiplication matrix embedding the Weyl module of shape `ν` into
-the tensor product of those of shapes `μ` and `μ'`. Composing `mulMatrix R N h` on the second
-factor with a matrix `J : Matrix (BoundedSSYT M μ'') (BoundedSSYT N μ') R` yields the twisted
-Cartan map `(1 ⊗ₖ J) * mulMatrix R N h` (motivated by taking `J` to be the complementary-minor
-duality matrix for `GL_N`).
+Let $`\mu`, $`\mu'`, $`\nu` be Young diagrams with
+{forward_lean}`(ν : YoungDiagram).rowLen i = (μ : YoungDiagram).rowLen i + (μ' : YoungDiagram).rowLen i`
+for every $`i`, and let $`\operatorname{mulMatrix}(R, N, h)` be the multiplication matrix embedding
+the Weyl module of shape $`\nu` into the tensor product of those of shapes $`\mu` and $`\mu'`.
+Composing $`\operatorname{mulMatrix}(R, N, h)` on the second factor with a matrix
+$`J \in \operatorname{Matrix}(\operatorname{BoundedSSYT}(M, \mu''), \operatorname{BoundedSSYT}(N, \mu'), R)`
+yields the twisted Cartan map $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` (motivated
+by taking $`J` to be the complementary-minor duality matrix for $`\operatorname{GL}_N`).
 
 ## Main results
 
-* `TauCeti.DualWeylModule.one_kronecker_mul_mulMatrix_map`: base change of
-  `(1 ⊗ₖ J) * mulMatrix R N h` along any ring homomorphism `φ : R →+* S`.
-* `TauCeti.DualWeylModule.exists_mul_one_kronecker_mul_mulMatrix_eq_one`: if `J` has a left
-  inverse `K` (`K * J = 1`), then `(1 ⊗ₖ J) * mulMatrix R N h` has a left inverse over `R`.
-* `TauCeti.DualWeylModule.one_kronecker_mul_mulMatrix_mulVec_evalVector`: action of
-  `(1 ⊗ₖ J) * mulMatrix R N h` on `evalVector ν hν y`.
-* `TauCeti.DualWeylModule.schurMatrix_kronecker_schurMatrix_mul_one_kronecker_mul_mulMatrix`: if
-  `schurMatrix μ'' g' * J = c • (J' * schurMatrix μ' z)`, then
-  `(schurMatrix μ z ⊗ₖ schurMatrix μ'' g') * ((1 ⊗ₖ J) * mulMatrix R N h) =
-  c • (((1 ⊗ₖ J') * mulMatrix R N' h) * schurMatrix ν z)`.
+* {forward}`TauCeti.DualWeylModule.one_kronecker_mul_mulMatrix_map`: base change of
+  $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` along any ring homomorphism
+  $`\varphi \colon R \to S`.
+* {forward}`TauCeti.DualWeylModule.exists_mul_one_kronecker_mul_mulMatrix_eq_one`: if $`J` has a
+  left inverse $`K` ($`K \cdot J = 1`), then
+  $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` has a left inverse over $`R`.
+* {forward}`TauCeti.DualWeylModule.one_kronecker_mul_mulMatrix_mulVec_evalVector`: action of
+  $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` on
+  $`\operatorname{evalVector}(\nu, h_\nu, y)`.
+* {forward}`TauCeti.DualWeylModule.schurMatrix_kronecker_schurMatrix_mul_one_kronecker_mul_mulMatrix`:
+  if
+  $`\operatorname{schurMatrix}(\mu'', g') \cdot J = c \cdot (J' \cdot \operatorname{schurMatrix}(\mu', z))`,
+  then
+  $`(\operatorname{schurMatrix}(\mu, z) \otimes_k \operatorname{schurMatrix}(\mu'', g')) \cdot ((1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)) = c \cdot (((1 \otimes_k J') \cdot \operatorname{mulMatrix}(R, N', h)) \cdot \operatorname{schurMatrix}(\nu, z))`.
 
 ## Attribution
 
-Adapted and generalized from `New.GL.nonempty_mixedCartanEmbedding` in `grh/src/Lib/GLn/Dual.lean`
-of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-revision `72fead1`.
+Adapted and generalized from the source's lemma on the nonemptiness of the mixed Cartan embedding in
+[grh/src/Lib/GLn/Dual.lean][Dual] of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic PBC), revision [72fead1][grhlean-72fead1].
+
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,7 +59,8 @@ namespace TauCeti.DualWeylModule
 variable {R : Type*} [CommRing R] {N M n : ℕ} {μ μ' μ'' ν : YoungDiagram}
   {h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i}
 
-/-- Base change of `(1 ⊗ₖ J) * mulMatrix R N h` along any ring homomorphism `φ : R →+* S`. -/
+/-- Base change of $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` along any ring
+homomorphism {lean}`φ : R →+* S`. -/
 theorem one_kronecker_mul_mulMatrix_map [DecidableEq (BoundedSSYT N μ)]
     {S : Type*} [CommRing S] (φ : R →+* S)
     (J : Matrix (BoundedSSYT M μ'') (BoundedSSYT N μ') R) :
@@ -58,7 +71,8 @@ theorem one_kronecker_mul_mulMatrix_map [DecidableEq (BoundedSSYT N μ)]
   ext ⟨i₁, i₂⟩ ⟨j₁, j₂⟩
   simp [Matrix.kroneckerMap_apply, Matrix.one_apply, apply_ite φ]
 
-/-- If `K * J = 1`, then `(1 ⊗ₖ J) * mulMatrix R N h` has a left inverse over `R`. -/
+/-- If $`K \cdot J = 1`, then $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` has a left
+inverse over {lean}`R`. -/
 theorem exists_mul_one_kronecker_mul_mulMatrix_eq_one [DecidableEq (BoundedSSYT N μ)]
     [DecidableEq (BoundedSSYT N μ')] [DecidableEq (BoundedSSYT N ν)]
     {J : Matrix (BoundedSSYT M μ'') (BoundedSSYT N μ') R}
@@ -71,9 +85,10 @@ theorem exists_mul_one_kronecker_mul_mulMatrix_eq_one [DecidableEq (BoundedSSYT 
   rw [Matrix.mul_assoc, ← Matrix.mul_assoc (1 ⊗ₖ K), ← Matrix.mul_kronecker_mul, Matrix.one_mul,
     hKJ, Matrix.one_kronecker_one, Matrix.one_mul, hP]
 
-/-- Action of `(1 ⊗ₖ J) * mulMatrix R N h` on the evaluation vector `evalVector ν hν y`: it sends
-`evalVector ν hν y` to the product of `evalVector μ _ y` in the first coordinate and
-`J *ᵥ evalVector μ' _ y` in the second. -/
+/-- Action of $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)` on the evaluation vector
+{lean}`evalVector ν hν y`: it sends {lean}`evalVector ν hν y` to the product of
+{lean}`evalVector μ _ y` in the first coordinate and {lean}`J *ᵥ evalVector μ' _ y` in the second.
+-/
 theorem one_kronecker_mul_mulMatrix_mulVec_evalVector [DecidableEq (BoundedSSYT N μ)]
     (hν : ν.colLen 0 ≤ n) (y : Matrix (Fin N) (Fin n) R)
     (J : Matrix (BoundedSSYT M μ'') (BoundedSSYT N μ') R) :
@@ -91,10 +106,10 @@ theorem one_kronecker_mul_mulMatrix_mulVec_evalVector [DecidableEq (BoundedSSYT 
   refine Finset.sum_congr rfl fun j₂ _ ↦ ?_
   ring
 
-/-- Intertwining property of `(1 ⊗ₖ J) * mulMatrix R N h`: if
-`schurMatrix μ'' g' * J = c • (J' * schurMatrix μ' z)`, then
-`(schurMatrix μ z ⊗ₖ schurMatrix μ'' g') * ((1 ⊗ₖ J) * mulMatrix R N h) =
-c • (((1 ⊗ₖ J') * mulMatrix R N' h) * schurMatrix ν z)`. -/
+/-- Intertwining property of $`(1 \otimes_k J) \cdot \operatorname{mulMatrix}(R, N, h)`: if
+{lean}`schurMatrix μ'' g' * J = c • (J' * schurMatrix μ' z)`, then
+{lean}`(schurMatrix μ z ⊗ₖ schurMatrix μ'' g') * ((1 ⊗ₖ J) * mulMatrix R N h) = c • (((1 ⊗ₖ J') * mulMatrix R N' h) * schurMatrix ν z)`.
+-/
 theorem schurMatrix_kronecker_schurMatrix_mul_one_kronecker_mul_mulMatrix
     {N' M' : ℕ} [DecidableEq (BoundedSSYT N μ)] [DecidableEq (BoundedSSYT N' μ)]
     (z : Matrix (Fin N') (Fin N) R) (g' : Matrix (Fin M') (Fin M) R)

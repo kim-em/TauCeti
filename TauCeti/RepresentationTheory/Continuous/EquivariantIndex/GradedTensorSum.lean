@@ -16,64 +16,73 @@ public import TauCeti.RepresentationTheory.Continuous.Unitary.HilbertSum
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.External
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of the graded tensor sum of two Hermitian dilations
 
-Let `A : V₀ → V₁` be a closed densely defined operator commuting with unitary representations `π₀`
-and `π₁` of a group `G`, and `B : W₀ → W₁` one commuting with unitary representations `ρ₀` and
-`ρ₁` of a group `H`. Their Hermitian dilations `D_A = [[0, A†], [A, 0]]` and `D_B`, graded by
-`Γ = 1 ⊕ -1`, commute with `π₀ ⊕ π₁` and `ρ₀ ⊕ ρ₁`, and so does the graded tensor sum
+Let $`A : V_0 \to V_1` be a closed densely defined operator commuting with unitary representations
+$`\pi_0` and $`\pi_1` of a group $`G`, and $`B : W_0 \to W_1` one commuting with unitary
+representations $`\rho_0` and $`\rho_1` of a group $`H`. Their Hermitian dilations
+$`D_A = \begin{pmatrix} 0 & A^\dagger \\ A & 0 \end{pmatrix}` and $`D_B`, graded by
+$`\Gamma = 1 \oplus -1`, commute with $`\pi_0 \oplus \pi_1` and $`\rho_0 \oplus \rho_1`, and so does
+the graded tensor sum
 
-`D = D_A ⊗ 1 + Γ ⊗ D_B`
+$`D = D_A \otimes 1 + \Gamma \otimes D_B`
 
-with the external tensor product representation `(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)` of `G × H`
-(`HilbertBasis.isEquivariant_gradedTensorSum_of_hermitianDilation`). Its even-to-odd part `D⁺` for
-the total grading `Γ ⊗ Γ` is an intertwining map (`LinearPMap.evenToOddIntertwiningMap`). This is
-the operator by which Atiyah and Singer multiply a `G`-equivariant elliptic operator and an
-`H`-equivariant one, and this file proves that its equivariant index is multiplicative:
+with the external tensor product representation
+$`(\pi_0 \oplus \pi_1) \hat{\boxtimes} (\rho_0 \oplus \rho_1)` of $`G \times H`
+({name}`HilbertBasis.isEquivariant_gradedTensorSum_of_hermitianDilation`). Its even-to-odd part
+$`D^+` for the total grading $`\Gamma \otimes \Gamma` is an intertwining map
+({name}`LinearPMap.evenToOddIntertwiningMap`). This is the operator by which Atiyah and Singer
+multiply a $`G`-equivariant elliptic operator and an $`H`-equivariant one, and this file proves that
+its equivariant index is multiplicative:
 
-`ind_{G × H} D⁺ = ind_G A ⊠ ind_H B`
+$`\operatorname{ind}_{G \times H} D^+ = \operatorname{ind}_G A \boxtimes \operatorname{ind}_H B`
 
-in the representation ring of continuous finite-dimensional representations of `G × H`
-(`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`).
-This refines the product formula for the index (`HilbertBasis.index_evenToOddPart_gradedTensorSum`
-with `HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_sub_of_hermitianDilation`), which is
-its character at the identity. Here `D⁺` is unbounded, a bounded operator on the graph space of
-`D`, so the formula applies to the realizations of elliptic operators of positive order; the
-bounded external product block of two bounded operators is treated in
-`ContIntertwiningMap.equivariantIndex_externalProductBlockCompletion`.
+in the representation ring of continuous finite-dimensional representations of $`G \times H`
+({forward}`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`).
+This refines the product formula for the index
+({name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.EvenToOdd")}`HilbertBasis.index_evenToOddPart_gradedTensorSum`
+with {name}`HilbertBasis.finrank_ker_gradedTensorSum_inf_eigenspace_sub_of_hermitianDilation`),
+which is its character at the identity. Here $`D^+` is unbounded, a bounded operator on the graph
+space of $`D`, so the formula applies to the realizations of elliptic operators of positive order;
+the bounded external product block of two bounded operators is treated in
+{name (scope := "TauCeti.RepresentationTheory.Continuous.EquivariantIndex.ExternalProduct")}`ContIntertwiningMap.equivariantIndex_externalProductBlockCompletion`.
 
 The proof makes the kernel computations of
-`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` and
-`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` equivariant:
+{name}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation` and
+{name}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation` equivariant:
 
-`ker D ∩ E⁺ ≅ (ker A ⊠ ker B) ⊕ (ker A† ⊠ ker B†)` and
-`ker D ∩ E⁻ ≅ (ker A† ⊠ ker B) ⊕ (ker A ⊠ ker B†)`
+$`\ker D \cap E^+ \cong (\ker A \boxtimes \ker B) \oplus (\ker A^\dagger \boxtimes \ker B^\dagger)`
+and
+$`\ker D \cap E^- \cong (\ker A^\dagger \boxtimes \ker B) \oplus (\ker A \boxtimes \ker B^\dagger)`
 
-as representations of `G × H`
-(`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation_externalTensor_prod_apply`,
-`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation_externalTensor_prod_apply`). The
-equivariant index of `D⁺` is the class of the first minus that of the second
-(`LinearPMap.equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv`), and that of `A`
-is `[ker A] - [ker A†]` (`LinearPMap.equivariantIndex_graphSndIntertwiningMap`), so both sides
-expand to
+as representations of $`G \times H`
+({forward}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation_externalTensor_prod_apply`,
+{forward}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation_externalTensor_prod_apply`).
+The equivariant index of $`D^+` is the class of the first minus that of the second
+({name}`LinearPMap.equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv`), and that of
+$`A` is $`[\ker A] - [\ker A^\dagger]`
+({name}`LinearPMap.equivariantIndex_graphSndIntertwiningMap`), so both sides expand to
 
-`[ker A ⊠ ker B] + [ker A† ⊠ ker B†] - [ker A† ⊠ ker B] - [ker A ⊠ ker B†]`.
+$`[\ker A \boxtimes \ker B] + [\ker A^\dagger \boxtimes \ker B^\dagger] - [\ker A^\dagger \boxtimes \ker B] - [\ker A \boxtimes \ker B^\dagger]`.
 
 ## Main statements
 
-* `HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation_externalTensor_prod_apply`,
-  `HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation_externalTensor_prod_apply`: the
-  identifications of the even and odd parts of `ker D` are equivariant for `G × H`.
-* `HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`:
-  `ind_{G × H} D⁺ = ind_G A ⊠ ind_H B`.
+* {forward}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation_externalTensor_prod_apply`,
+  {forward}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation_externalTensor_prod_apply`:
+  the identifications of the even and odd parts of $`\ker D` are equivariant for $`G \times H`.
+* {forward}`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`:
+  $`\operatorname{ind}_{G \times H} D^+ = \operatorname{ind}_G A \boxtimes \operatorname{ind}_H B`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9, for the product of a `G`-equivariant and an `H`-equivariant elliptic operator and
-  the multiplicativity of its index in `R(G × H)`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9, for the product of a $`G`-equivariant and an $`H`-equivariant elliptic operator and
+  the multiplicativity of its index in $`R(G \times H)`.
 -/
 
 public section
@@ -105,11 +114,12 @@ variable {ι κ 𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Group G] [G
 variable [FiniteDimensional 𝕜 A.hermitianDilation.ker] [FiniteDimensional 𝕜 B.hermitianDilation.ker]
 
 include hA hAd hB hBd hb hc hAπ hBρ hπ₀u hπ₁u hρ₀u hρ₁u in
-/-- **The even part of the kernel of `D`, equivariantly.** The identification of the vectors of
-`ker (D_A ⊗ 1 + Γ ⊗ D_B)` fixed by the total grading with `(ker A ⊗ ker B) × (ker A† ⊗ ker B†)`
-(`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`) intertwines the external tensor
-products of the actions on `ker A`, `ker B`, `ker A†` and `ker B†` with the action of `G × H` on
-the even part of `ker D`. -/
+/-- *The even part of the kernel of $`D`, equivariantly.* The identification of the vectors of
+$`\ker (D_A \otimes 1 + \Gamma \otimes D_B)` fixed by the total grading with
+{lean}`(A.ker ⊗[𝕜] B.ker) × (A†.ker ⊗[𝕜] B†.ker)`
+({name}`HilbertBasis.gradedTensorSumKerEvenEquivOfHermitianDilation`) intertwines the external
+tensor products of the actions on {lean}`ker A`, {lean}`ker B`, {lean}`ker A†` and {lean}`ker B†`
+with the action of $`G \times H` on the even part of $`\ker D`. -/
 theorem gradedTensorSumKerEvenEquivOfHermitianDilation_externalTensor_prod_apply (g : G × H)
     (p : (A.ker ⊗[𝕜] B.ker) × (A†.ker ⊗[𝕜] B†.ker)) :
     gradedTensorSumKerEvenEquivOfHermitianDilation hA hAd hB hBd hb hc
@@ -130,11 +140,12 @@ theorem gradedTensorSumKerEvenEquivOfHermitianDilation_externalTensor_prod_apply
   all_goals simp
 
 include hA hAd hB hBd hb hc hAπ hBρ hπ₀u hπ₁u hρ₀u hρ₁u in
-/-- **The odd part of the kernel of `D`, equivariantly.** The identification of the vectors of
-`ker (D_A ⊗ 1 + Γ ⊗ D_B)` negated by the total grading with `(ker A† ⊗ ker B) × (ker A ⊗ ker B†)`
-(`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation`) intertwines the external tensor
-products of the actions on `ker A†`, `ker B`, `ker A` and `ker B†` with the action of `G × H` on
-the odd part of `ker D`. -/
+/-- *The odd part of the kernel of $`D`, equivariantly.* The identification of the vectors of
+$`\ker (D_A \otimes 1 + \Gamma \otimes D_B)` negated by the total grading with
+{lean}`(A†.ker ⊗[𝕜] B.ker) × (A.ker ⊗[𝕜] B†.ker)`
+({name}`HilbertBasis.gradedTensorSumKerOddEquivOfHermitianDilation`) intertwines the external tensor
+products of the actions on {lean}`ker A†`, {lean}`ker B`, {lean}`ker A` and {lean}`ker B†` with the
+action of $`G \times H` on the odd part of $`\ker D`. -/
 theorem gradedTensorSumKerOddEquivOfHermitianDilation_externalTensor_prod_apply (g : G × H)
     (p : (A†.ker ⊗[𝕜] B.ker) × (A.ker ⊗[𝕜] B†.ker)) :
     gradedTensorSumKerOddEquivOfHermitianDilation hA hAd hB hBd hb hc
@@ -155,18 +166,21 @@ theorem gradedTensorSumKerOddEquivOfHermitianDilation_externalTensor_prod_apply 
   all_goals simp
 
 include hA hAd hB hBd hb hc hAπ hBρ hπ₀u hπ₁u hρ₀u hρ₁u in
-/-- **The equivariant index of the graded tensor sum is multiplicative.** Let `A : V₀ → V₁` and
-`B : W₀ → W₁` be closed densely defined operators commuting with strongly continuous unitary
-representations `π₀, π₁` of a group `G` and `ρ₀, ρ₁` of a group `H`, Fredholm on their graph
-spaces, and let `b` and `c` be Hilbert bases of eigenvectors of their Hermitian dilations, whose
-kernels are finite-dimensional. If the graded tensor sum `D = D_A ⊗ 1 + Γ ⊗ D_B` has closed range,
-the even-to-odd part `D⁺` of `D` for the total grading `Γ ⊗ Γ`, an intertwining map of
-representations of `G × H`, has equivariant index
+/-- *The equivariant index of the graded tensor sum is multiplicative.* Let $`A : V_0 \to V_1` and
+$`B : W_0 \to W_1` be closed densely defined operators commuting with strongly continuous unitary
+representations $`\pi_0, \pi_1` of a group {lean}`G` and $`\rho_0, \rho_1` of a group {lean}`H`,
+Fredholm on their graph spaces, and let {lean}`b` and {lean}`c` be Hilbert bases of eigenvectors of
+their Hermitian dilations, whose kernels are finite-dimensional. If the graded tensor sum
+$`D = D_A \otimes 1 + \Gamma \otimes D_B` has closed range, the even-to-odd part $`D^+` of $`D` for
+the total grading $`\Gamma \otimes \Gamma`, an intertwining map of representations of $`G \times H`,
+has equivariant index
 
-`ind_{G × H} D⁺ = ind_G A ⊠ ind_H B`.
+$`\operatorname{ind}_{G \times H} D^+ = \operatorname{ind}_G A \boxtimes \operatorname{ind}_H B`.
 
-The Fredholm hypotheses `hF`, `hFA` and `hFB` are the arguments the equivariant indices take; `hF`
-follows from the others by `HilbertBasis.isFredholm_evenToOddPart_gradedTensorSum`. -/
+The Fredholm hypotheses {lean}`hF`, {lean}`hFA` and {lean}`hFB` are the arguments the equivariant
+indices take; {lean}`hF` follows from the others by
+{name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.EvenToOdd")}`HilbertBasis.isFredholm_evenToOddPart_gradedTensorSum`.
+-/
 theorem equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation
     [TopologicalSpace G] [TopologicalSpace H]
     (hR : IsClosed (LinearMap.range (b.gradedTensorSum c lam mu

@@ -12,30 +12,37 @@ import TauCeti.RepresentationTheory.ClassicalGroups.Unitary.Rectangular
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
 import TauCeti.RepresentationTheory.Invariants
 
+set_option doc.verso true
+
 /-!
 # Polynomial Howe duality for a pair of complex general linear groups
 
-On degree-`d` forms on rectangular matrices, the two-sided transpose action
-`P(Z) ↦ P(gᵀ * Z * h)` of `GL_m(ℂ) × GL_n(ℂ)` splits into the external tensor products of
-Schur modules of matching shape. The shapes are the partitions of `d` with at most `min m n`
-rows; the summands are irreducible and pairwise inequivalent.
+On degree-$`d` forms on rectangular matrices, the two-sided transpose action
+$`P(Z) \mapsto P(g^T \cdot Z \cdot h)` of
+$`\operatorname{GL}_m(\mathbb{C}) \times \operatorname{GL}_n(\mathbb{C})` splits into the external
+tensor products of Schur modules of matching shape. The shapes are the partitions of $`d` with at
+most $`\min(m, n)` rows; the summands are irreducible and pairwise inequivalent.
 
-The decomposition itself is the case `k = ℂ` of the Cauchy decomposition
-`TauCeti.cauchyDecomposition`, which holds over every field of characteristic zero. Irreducibility
-and inequivalence of the summands come from the compact group: each factor acts rationally both
-on the forms and on the summands, so Weyl's unitarian trick transports these properties of the
-compact summands `TauCeti.unitaryHoweSummand` to the full groups.
+The decomposition itself is the case $`k = \mathbb{C}` of the Cauchy decomposition
+{name}`TauCeti.cauchyDecomposition`, which holds over every field of characteristic zero.
+Irreducibility and inequivalence of the summands come from the compact group: each factor acts
+rationally both on the forms and on the summands, so Weyl's unitarian trick transports these
+properties of the compact summands {name}`TauCeti.unitaryHoweSummand` to the full groups.
 
 ## References
 
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
-* The decomposition with irreducible, pairwise inequivalent summands is
-  `GlobalTheory.Published.GLHoweDuality`, stated through `GlobalTheory.GLDuality.DualAlong`, in
-  Levent Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>, commit `9c9f665`, in
-  `src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/`
-  `IrreducibleDistinctUnitary.lean`. Here irreducibility and inequivalence are obtained from the
-  compact group by Weyl's unitarian trick.
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
+* The decomposition with irreducible, pairwise inequivalent summands is the theorem
+  GlobalTheory.Published.GLHoweDuality, stated through the definition
+  GlobalTheory.GLDuality.DualAlong, in Levent Alpöge's Lean formalization of the Riemann hypothesis
+  for Dirichlet L-functions, {url}`https://github.com/leanprover-community/riemann-hypothesis`,
+  commit [9c9f665][riemannhypothesis-9c9f665], in
+  [src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/](https://github.com/leanprover-community/riemann-hypothesis/tree/9c9f665/src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula)
+  [IrreducibleDistinctUnitary.lean][IrreducibleDistinctUnitary]. Here irreducibility and
+  inequivalence are obtained from the compact group by Weyl's unitarian trick.
+
+[riemannhypothesis-9c9f665]: https://github.com/leanprover-community/riemann-hypothesis/tree/9c9f665ed79ce0fa8da61bd803b7a4bf1ad62ed0
+[IrreducibleDistinctUnitary]: https://github.com/leanprover-community/riemann-hypothesis/blob/9c9f665ed79ce0fa8da61bd803b7a4bf1ad62ed0/src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/IrreducibleDistinctUnitary.lean
 -/
 
 public section
@@ -48,7 +55,7 @@ namespace TauCeti
 -- Use the same additive-group structure as the compact summand for irreducibility.
 attribute [local instance] weylTensorAddCommGroup
 
-/-- The Howe summand of shape `μ` for the full general linear groups: the external tensor
+/-- The Howe summand of shape {lean}`μ` for the full general linear groups: the external tensor
 product of the two Schur modules of that shape. -/
 noncomputable def generalLinearHoweSummand (m n : ℕ) (μ : YoungDiagram) :
     Representation ℂ (GL (Fin m) ℂ × GL (Fin n) ℂ)
@@ -115,10 +122,11 @@ summand for the same pair of groups exactly when their shapes agree. -/
     (isRationalRep_generalLinearHoweSummand_comp_inr m n ν)]
   simp [hμ]
 
-/-- **Polynomial Howe duality for `GL_m(ℂ) × GL_n(ℂ)`.** Under the action
-`P(Z) ↦ P(gᵀ * Z * h)`, degree-`d` rectangular forms split as the direct sum of the external
-products of the two Schur modules of each shape, indexed by partitions of `d` with at most
-`min m n` rows. The decomposition includes the case of rank zero. -/
+/-- *Polynomial Howe duality for
+$`\operatorname{GL}_m(\mathbb{C}) \times \operatorname{GL}_n(\mathbb{C})`.* Under the action
+$`P(Z) \mapsto P(g^T \cdot Z \cdot h)`, degree-{lean}`d` rectangular forms split as the direct sum
+of the external products of the two Schur modules of each shape, indexed by partitions of {lean}`d`
+with at most {lean}`min m n` rows. The decomposition includes the case of rank zero. -/
 theorem nonempty_equiv_rectangularHomogeneousMatrixRep (m n d : ℕ) :
     Nonempty (Representation.Equiv
       (rectangularHomogeneousMatrixRep (m := Fin m) (n := Fin n) (R := ℂ) d)

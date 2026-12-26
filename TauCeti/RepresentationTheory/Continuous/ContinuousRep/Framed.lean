@@ -9,53 +9,67 @@ public import TauCeti.RepresentationTheory.Continuous.Determinant.Basic
 public import TauCeti.RepresentationTheory.OfGL
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.Topology.Algebra.Group.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed continuous representations
 
-A continuous homomorphism `ρ : Γ →ₜ* GL_n(A)`, for the units topology on
-`GL_n(A) = Matrix.GeneralLinearGroup n A`, is a *framed* representation. It defines the continuous
-representation `TauCeti.ContinuousRep.ofFramed ρ` on `n → A`, by matrix multiplication. Conversely a
-continuous representation `ρ` of a group with continuous inversion on a module with a finite basis
-`b` and its module topology has a frame `TauCeti.ContinuousRep.frame b ρ : Γ →ₜ* GL_n(A)`, the
-matrices of the `ρ g` in `b`, with `ofFramed (frame b ρ) ≅ ρ`, the converse
-`frame (Pi.basisFun A n) (ofFramed ρ) = ρ` and the change-of-basis formula
-`frame b' ρ = (b'.toMatrix b) (frame b ρ) (b.toMatrix b')`.
+A continuous monoid homomorphism ({name}`ContinuousMonoidHom`)
+$`\rho : \Gamma \to \operatorname{GL}_n(A)`, for the units topology on $`\operatorname{GL}_n(A)`,
+the group {name}`Matrix.GeneralLinearGroup` of $`n` and $`A`, is a _framed_ representation. It
+defines the continuous representation $`\operatorname{ofFramed}(\rho)` on $`n \to A`, by matrix
+multiplication. Conversely a continuous representation $`\rho` of a group with continuous inversion
+on a module with a finite basis $`b` and its module topology has a frame
+$`\operatorname{frame}(b, \rho)`, a continuous monoid homomorphism from $`\Gamma` to
+$`\operatorname{GL}_n(A)`, the matrices of the $`\rho g` in $`b`,
+with $`\operatorname{ofFramed}(\operatorname{frame}(b, \rho)) \cong \rho`, the converse
+$`\operatorname{frame}(\operatorname{basisFun}(A, n), \operatorname{ofFramed}(\rho)) = \rho` for the
+standard basis {name}`Pi.basisFun`, and the change-of-basis formula
+$`\operatorname{frame}(b', \rho) = P \cdot \operatorname{frame}(b, \rho) \cdot Q`, with $`P` the
+matrix {name}`Module.Basis.toMatrix` of $`b'` and $`b`, and $`Q` that of $`b` and $`b'`.
 
-Two framed representations are isomorphic exactly when they are conjugate under `GL_n(A)`
-(`TauCeti.ContinuousRep.nonempty_iso_ofFramed_iff`), and the determinant character of `ofFramed ρ`
-is `det ∘ ρ` (`TauCeti.ContinuousRep.det_ofFramed`). A continuous ring homomorphism `f : A → B`
-changes the coefficients of a framed representation entrywise (`TauCeti.ContinuousRep.framedMap`),
-functorially in `f`.
+Two framed representations are isomorphic exactly when they are conjugate under
+$`\operatorname{GL}_n(A)` ({forward}`TauCeti.ContinuousRep.nonempty_iso_ofFramed_iff`), and the
+determinant character of $`\operatorname{ofFramed}(\rho)` is $`\det \circ \rho`
+({forward}`TauCeti.ContinuousRep.det_ofFramed`). A continuous ring homomorphism $`f : A \to B`
+changes the coefficients of a framed representation entrywise
+({forward}`TauCeti.ContinuousRep.framedMap`), functorially in $`f`.
 
-For a group with continuous inversion, a homomorphism `Γ →* GL_n(A)` is continuous, hence framed,
-exactly when its matrix entries are continuous (`MonoidHom.continuous_iff_continuous_matrix_elem`
-in `TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic`).
+For a group with continuous inversion, a homomorphism from $`\Gamma` to $`\operatorname{GL}_n(A)` is
+continuous, hence framed, exactly when its matrix entries are continuous
+({name (scope := "TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic")}`MonoidHom.continuous_iff_continuous_matrix_elem`
+in {module -checked}`TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.ofFramed ρ`: the continuous representation on `n → A` of a framed
-  representation `ρ : Γ →ₜ* GL_n(A)`, with underlying linear representation `Representation.ofGL ρ`.
-* `TauCeti.ContinuousRep.frame b ρ`: the frame of a continuous representation in a basis `b`.
-* `TauCeti.ContinuousRep.ofFramedFrameIso b ρ`: `ofFramed (frame b ρ) ≅ ρ`.
-* `TauCeti.ContinuousRep.framedMap f hf ρ`: entrywise coefficient change along a continuous
-  `f : A →+* B`.
+* $`\operatorname{ofFramed}(\rho)`: the continuous representation on $`n \to A` of a framed
+  representation $`\rho`, a continuous monoid homomorphism from $`\Gamma` to
+  $`\operatorname{GL}_n(A)`,, with underlying linear representation
+  {name}`Representation.ofGL` of $`\rho`.
+* $`\operatorname{frame}(b, \rho)`: the frame of a continuous representation in a basis $`b`.
+* $`\operatorname{ofFramedFrameIso}(b, \rho)`:
+  $`\operatorname{ofFramed}(\operatorname{frame}(b, \rho)) \cong \rho`.
+* $`\operatorname{framedMap}(f, hf, \rho)`: entrywise coefficient change along a continuous
+  ring homomorphism $`f` from $`A` to $`B`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.frame_pi_basisFun_ofFramed`: the frame of `ofFramed ρ` in the standard
-  basis is `ρ`.
-* `TauCeti.ContinuousRep.frame_eq_mul_mul`: the change-of-basis formula.
-* `TauCeti.ContinuousRep.nonempty_iso_ofFramed_iff`: isomorphism classes of framed
-  representations are `GL_n(A)`-conjugacy classes.
-* `TauCeti.ContinuousRep.det_ofFramed`: `det (ofFramed ρ) = det ∘ ρ`.
+* {forward}`TauCeti.ContinuousRep.frame_pi_basisFun_ofFramed`: the frame of
+  $`\operatorname{ofFramed}(\rho)` in the standard basis is $`\rho`.
+* {forward}`TauCeti.ContinuousRep.frame_eq_mul_mul`: the change-of-basis formula.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_ofFramed_iff`: isomorphism classes of framed
+  representations are $`\operatorname{GL}_n(A)`-conjugacy classes.
+* {forward}`TauCeti.ContinuousRep.det_ofFramed`:
+  $`\det(\operatorname{ofFramed}(\rho)) = \det \circ \rho`.
 
 ## References
 
-* H. Darmon, F. Diamond, R. Taylor, *Fermat's Last Theorem*, revised version (2007) of Current
+* H. Darmon, F. Diamond, R. Taylor, _Fermat's Last Theorem_, revised version (2007) of Current
   Developments in Mathematics 1995, §2.1, p. 52.
-* K. A. Ribet, *A modular construction of unramified p-extensions of `ℚ(μ_p)`*, Invent. Math. 34
-  (1976), §2, p. 154.
+* K. A. Ribet, _A modular construction of unramified p-extensions of $`\mathbb{Q}(\mu_p)`_, Invent.
+  Math. 34 (1976), §2, p. 154.
 -/
 
 public section
@@ -71,8 +85,9 @@ variable {Γ A : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topologi
 
 section ofFramed
 
-/-- **The continuous representation of a framed representation** `ρ : Γ →ₜ* GL_n(A)`: `g` acts
-on `n → A` by the matrix `ρ g`. Joint continuity is continuity of the matrix entries. -/
+/-- *The continuous representation of a framed representation* $`\rho`, a continuous monoid
+homomorphism from $`\Gamma` to $`\operatorname{GL}_n(A)`,: $`g` acts on $`n \to A` by the matrix
+$`\rho g`. Joint continuity is continuity of the matrix entries. -/
 def ofFramed (ρ : Γ →ₜ* GL n A) : ContinuousRep Γ A (n → A) where
   toRepresentation := Representation.ofGL (ρ : Γ →* GL n A)
   continuous_action := by
@@ -99,8 +114,9 @@ theorem toRepresentation_ofFramed (ρ : Γ →ₜ* GL n A) :
 
 end ofFramed
 
-/-- **Isomorphism classes of framed representations are conjugacy classes**: `ofFramed ρ` and
-`ofFramed σ` are isomorphic exactly when `σ = P ρ P⁻¹` for some `P ∈ GL_n(A)`. -/
+/-- *Isomorphism classes of framed representations are conjugacy classes*: {lean}`ofFramed ρ` and
+{lean}`ofFramed σ` are isomorphic exactly when $`\sigma = P \rho P^{-1}` for some
+$`P \in \operatorname{GL}_n(A)`. -/
 theorem nonempty_iso_ofFramed_iff (ρ σ : Γ →ₜ* GL n A) :
     Nonempty (Iso (ofFramed ρ) (ofFramed σ)) ↔ ∃ P : GL n A, ∀ g, σ g = P * ρ g * P⁻¹ := by
   constructor
@@ -119,7 +135,7 @@ section Group
 
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
 
-/-- **The determinant of a framed representation** is the determinant of its matrices. -/
+/-- *The determinant of a framed representation* is the determinant of its matrices. -/
 @[simp]
 theorem det_ofFramed (ρ : Γ →ₜ* GL n A) :
     (ofFramed ρ).det = Matrix.GeneralLinearGroup.det.comp (ρ : Γ →* GL n A) := by
@@ -134,8 +150,8 @@ section Frame
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ] {M : Type*}
   [AddCommGroup M] [Module A M] [TopologicalSpace M] [IsModuleTopology A M]
 
-/-- **The frame of a continuous representation** in a finite basis `b`: the matrices of the `ρ g`
-in `b`, a continuous homomorphism into `GL_n(A)`. -/
+/-- *The frame of a continuous representation* in a finite basis {lean}`b`: the matrices of the
+$`\rho g` in {lean}`b`, a continuous homomorphism into $`\operatorname{GL}_n(A)`. -/
 def frame (b : Module.Basis n A M) (ρ : ContinuousRep Γ A M) : Γ →ₜ* GL n A where
   toMonoidHom := (Units.map (LinearMap.toMatrixAlgEquiv b).toMonoidHom).comp
     ρ.toRepresentation.asGroupHom
@@ -146,23 +162,27 @@ theorem coe_frame_apply (b : Module.Basis n A M) (ρ : ContinuousRep Γ A M) (g 
     (frame b ρ g : Matrix n n A) = LinearMap.toMatrix b b (ρ g) :=
   (rfl)
 
-/-- **A framed representation is the frame of its representation** in the standard basis. -/
+/-- *A framed representation is the frame of its representation* in the standard basis. -/
 @[simp]
 theorem frame_pi_basisFun_ofFramed (ρ : Γ →ₜ* GL n A) : frame (Pi.basisFun A n) (ofFramed ρ) = ρ :=
   ContinuousMonoidHom.ext fun g => Units.ext <| by
     rw [coe_frame_apply, LinearMap.toMatrix_eq_toMatrix', ofFramed_apply_eq_toLin',
       Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin]
 
-/-- **Change of basis for frames**: `frame b' ρ = (b'.toMatrix b) (frame b ρ) (b.toMatrix b')`,
-where `b'.toMatrix b` and `b.toMatrix b'` are inverse matrices. -/
+/-- *Change of basis for frames*:
+$`\operatorname{frame}(b', \rho) = P \cdot \operatorname{frame}(b, \rho) \cdot Q`, with $`P` the
+matrix {name}`Module.Basis.toMatrix` of $`b'` and $`b`, and $`Q` that of $`b` and $`b'`, where
+{lean}`b'.toMatrix b` and {lean}`b.toMatrix b'` are inverse matrices. -/
 theorem frame_eq_mul_mul {n' : Type*} [Fintype n'] [DecidableEq n'] (b : Module.Basis n A M)
     (b' : Module.Basis n' A M) (ρ : ContinuousRep Γ A M) (g : Γ) :
     (frame b' ρ g : Matrix n' n' A) =
       b'.toMatrix b * (frame b ρ g : Matrix n n A) * b.toMatrix b' := by
   simp
 
-/-- **A continuous representation is the framed representation of its frame**: the coordinate
-isomorphism `n → A ≃ M` of the basis `b` is an isomorphism `ofFramed (frame b ρ) ≅ ρ`. -/
+/-- *A continuous representation is the framed representation of its frame*: the coordinate
+isomorphism $`n \to A \simeq M` of the basis {lean}`b` is an isomorphism
+$`\operatorname{ofFramed}(\operatorname{frame}(b, \rho)) \cong \rho`.
+-/
 def ofFramedFrameIso (b : Module.Basis n A M) (ρ : ContinuousRep Γ A M) :
     Iso (ofFramed (frame b ρ)) ρ :=
   Iso.ofEquiv (.mk b.equivFun.symm fun g => LinearMap.ext fun v => b.equivFun.injective <| by
@@ -177,7 +197,7 @@ theorem ofFramedFrameIso_apply (b : Module.Basis n A M) (ρ : ContinuousRep Γ A
     ofFramedFrameIso b ρ v = b.equivFun.symm v :=
   Iso.ofEquiv_apply _ _
 
-/-- The inverse of `ofFramedFrameIso b ρ` takes `x : M` to its coordinates in `b`. -/
+/-- The inverse of {lean}`ofFramedFrameIso b ρ` takes $`x : M` to its coordinates in {lean}`b`. -/
 @[simp]
 theorem ofFramedFrameIso_symm_apply (b : Module.Basis n A M) (ρ : ContinuousRep Γ A M) (x : M) :
     (ofFramedFrameIso b ρ).symm x = b.equivFun x := by
@@ -190,8 +210,8 @@ section Map
 
 variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
 
-/-- **Entrywise coefficient change** of a framed representation along a continuous ring
-homomorphism `f : A → B`. -/
+/-- *Entrywise coefficient change* of a framed representation along a continuous ring
+homomorphism $`f : A \to B`. -/
 def framedMap (f : A →+* B) (hf : Continuous f) (ρ : Γ →ₜ* GL n A) : Γ →ₜ* GL n B where
   toMonoidHom := (Matrix.GeneralLinearGroup.map f).comp (ρ : Γ →* GL n A)
   continuous_toFun := hf.generalLinearGroup_map.comp ρ.continuous

@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Tensor
 
 import Mathlib.Data.Matrix.PEquiv
 import TauCeti.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary column tensors
@@ -21,15 +24,18 @@ column reversal is used to construct pairings of complementary Weyl lattices.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.tensorComplement`: the signed permutation matrix.
-* `TauCeti.DualWeylModule.sign_mul_tensorCompound_complEquiv_apply`: Jacobi's identity on
+* {forward}`TauCeti.DualWeylModule.tensorComplement`: the signed permutation matrix.
+* {forward}`TauCeti.DualWeylModule.sign_mul_tensorCompound_complEquiv_apply`: Jacobi's identity on
   tensor entries at complementary fillings.
-* `TauCeti.DualWeylModule.tensorComplement_mul_tensorCompound`: the intertwining identity for
-  the signed permutation matrix.
+* {forward}`TauCeti.DualWeylModule.tensorComplement_mul_tensorCompound`: the intertwining identity
+  for the signed permutation matrix.
 
-This construction is the tensor step of `New.GL.exists_star_matrix` in `Lib/GLn/Dual.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+This construction is the tensor step of the source's lemma that each matrix has a star matrix in
+[Lib/GLn/Dual.lean][Dual] of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,9 +54,9 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- The signed complement matrix sends the tensor of `S` to the tensor of its complementary
+/-- The signed complement matrix sends the tensor of $`S` to the tensor of its complementary
 filling multiplied by the product of the column shuffle signs. Its natural coefficient ring is
-`ℤ`, and the same formula works over any ring. -/
+$`\mathbb{Z}`, and the same formula works over any ring. -/
 noncomputable def tensorComplement : Matrix (ColumnStrictFilling N ν) (ColumnStrictFilling N μ) R :=
   open Classical in
   (ColumnStrictFilling.complEquiv e h).symm.toPEquiv.toMatrix *
@@ -69,7 +75,8 @@ theorem tensorComplement_apply [DecidableEq (ColumnStrictFilling N ν)]
   · rw [ite_eq_left hSU, ite_eq_left hSU.symm]
   · rw [ite_eq_right hSU, ite_eq_right (Ne.symm hSU)]
 
-/-- The coordinate at the complement of `S` is the coordinate at `S` times its shuffle sign. -/
+/-- The coordinate at the complement of {lean}`S` is the coordinate at {lean}`S` times its shuffle
+sign. -/
 @[simp] theorem tensorComplement_mulVec_apply (v : ColumnStrictFilling N μ → R)
     (S : ColumnStrictFilling N μ) :
     (tensorComplement e h *ᵥ v) (ColumnStrictFilling.complEquiv e h S) =
@@ -138,8 +145,8 @@ theorem sign_mul_tensorCompound_complEquiv_apply (A B : Matrix (Fin N) (Fin N) R
     Matrix.compound_compl_eq_det_mul_compound_inv_transpose (by simpa using h j)
       (Matrix.isUnit_det_of_right_inverse hAB) (S j) (T j)
 
-/-- In the complementary tensor bases, the action of `A` corresponds to the action of its
-inverse transpose `B`, multiplied by one copy of `det A` per column. -/
+/-- In the complementary tensor bases, the action of {lean}`A` corresponds to the action of its
+inverse transpose {lean}`B`, multiplied by one copy of {lean}`det A` per column. -/
 theorem tensorComplement_mul_tensorCompound (A B : Matrix (Fin N) (Fin N) R)
     (hAB : A * Bᵀ = 1) :
     tensorComplement e h * tensorCompound μ A =

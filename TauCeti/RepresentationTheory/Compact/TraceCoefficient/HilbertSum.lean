@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Compact.TraceCoefficient.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant Peter-Weyl Hilbert sum
 
-The normalized trace isometries identify `L²(G)` with the Hilbert sum of the
-Hilbert-Schmidt endomorphism spaces of the irreducible models. In these coordinates,
-bi-translation acts separately on each summand by `T ↦ π g ∘ T ∘ π h⁻¹`.
-The reconstruction formula uses `√(dim V_π) · trace (T ∘ π x⁻¹)` on each summand.
+The normalized trace isometries identify $`L^2(G)` with the Hilbert sum of the Hilbert-Schmidt
+endomorphism spaces of the irreducible models. In these coordinates, bi-translation acts separately
+on each summand by $`T \mapsto \pi g \circ T \circ \pi h^{-1}`. The reconstruction formula uses
+$`\sqrt{\dim V_{\pi}} \cdot \operatorname{trace}(T \circ \pi(x^{-1}))` on each summand.
 
 ## References
 
-* Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+* Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -31,7 +34,7 @@ variable {𝕜 G ι : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G]
   [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MeasurableSpace G] [BorelSpace G] {models : ι → IrrepModel 𝕜 G}
 
-/-- The normalized trace embeddings form a Hilbert sum of `L²(G)` over a skeleton of the unitary
+/-- The normalized trace embeddings form a Hilbert sum of $`L^2(G)` over a skeleton of the unitary
 dual. The summands carry the Hilbert-Schmidt inner product on row-column coordinates. -/
 theorem isHilbertSum_traceCoeffBlock (h : IsIrrepSkeleton models) :
     IsHilbertSum 𝕜 (fun i => EuclideanSpace 𝕜 (Fin (models i).dim × Fin (models i).dim))
@@ -51,15 +54,15 @@ theorem isHilbertSum_traceCoeffBlock (h : IsIrrepSkeleton models) :
     simp only [hrange]
     exact (topologicalClosure_iSup_peterWeylBlock h).ge
 
-/-- The Peter-Weyl isometry from `L²(G)` to the Hilbert sum of Hilbert-Schmidt endomorphism spaces,
-using normalized trace coefficients for its inverse. -/
+/-- The Peter-Weyl isometry from $`L^2(G)` to the Hilbert sum of Hilbert-Schmidt endomorphism
+spaces, using normalized trace coefficients for its inverse. -/
 noncomputable def peterWeylTraceEquiv (h : IsIrrepSkeleton models) :
     Lp 𝕜 2 (haarProb G) ≃ₗᵢ[𝕜]
       lp (fun i => EuclideanSpace 𝕜 (Fin (models i).dim × Fin (models i).dim)) 2 :=
   (isHilbertSum_traceCoeffBlock h).linearIsometryEquiv
 
 /-- Each row-column coordinate is the inner product with the corresponding transposed
-Peter-Weyl block basis vector, viewed in `L²(G)`. -/
+Peter-Weyl block basis vector, viewed in $`L^2(G)`. -/
 @[simp]
 theorem peterWeylTraceEquiv_apply (h : IsIrrepSkeleton models)
     (f : Lp 𝕜 2 (haarProb G)) (i : ι) (j k : Fin (models i).dim) :
@@ -73,7 +76,7 @@ theorem peterWeylTraceEquiv_apply (h : IsIrrepSkeleton models)
   rw [← hs, LinearIsometryEquiv.inner_map_eq_flip, LinearIsometryEquiv.symm_symm,
     lp.inner_single_left, EuclideanSpace.inner_single_left, map_one, one_mul]
 
-/-- Reconstruct an `L²` function as the sum of its normalized trace coefficients. -/
+/-- Reconstruct an $`L^2` function as the sum of its normalized trace coefficients. -/
 theorem peterWeylTraceEquiv_symm_apply (h : IsIrrepSkeleton models)
     (a : lp (fun i => EuclideanSpace 𝕜 (Fin (models i).dim × Fin (models i).dim)) 2) :
     (peterWeylTraceEquiv h).symm a = ∑' i,
@@ -85,7 +88,7 @@ theorem peterWeylTraceEquiv_symm_apply (h : IsIrrepSkeleton models)
   exact tsum_congr fun i => coe_traceCoeffBlockIsometry (models i) (a i)
 
 /-- The biregular action transported to the Peter-Weyl Hilbert sum. It is the componentwise
-two-sided matrix action, as characterized by `peterWeylTraceRep_apply`. -/
+two-sided matrix action, as characterized by {forward}`peterWeylTraceRep_apply`. -/
 noncomputable def peterWeylTraceRep (h : IsIrrepSkeleton models) :
     ContRepresentation 𝕜 (G × G)
       (lp (fun i => EuclideanSpace 𝕜 (Fin (models i).dim × Fin (models i).dim)) 2) :=

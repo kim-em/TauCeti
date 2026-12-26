@@ -8,26 +8,30 @@ module
 public import Mathlib.Algebra.Polynomial.Laurent
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basic
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual Weyl modules and invertible upper triangular matrices
 
-A polynomial `f` in an `N × n` matrix of variables lies in the dual Weyl module of column degrees
-`d` exactly when `f(Y * B) = (∏ i, B i i ^ d i) * f(Y)` for all matrices `Y` and all upper
-triangular matrices `B` over all commutative algebras
-(`TauCeti.DualWeylModule.mem_dualWeylModule_iff_forall_aeval_mul_of_isUpperTriangular`). This
-file shows that far fewer tests suffice: one matrix `Y` over one commutative algebra `S`, provided
-that evaluation at `Y` is injective on polynomials, and the *invertible* upper triangular matrices
-`B` over the Laurent polynomials `S[T;T⁻¹]`
-(`TauCeti.DualWeylModule.mem_dualWeylModule_of_forall_isUnit_det_aeval_mul`).
+A polynomial $`f` in an $`N \times n` matrix of variables lies in the dual Weyl module of column
+degrees $`d` exactly when $`f(Y B) = \left(\prod_i B(i, i)^{d(i)}\right) f(Y)` for all matrices $`Y`
+and all upper triangular matrices $`B` over all commutative algebras
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Basic")}`TauCeti.DualWeylModule.mem_dualWeylModule_iff_forall_aeval_mul_of_isUpperTriangular`).
+This file shows that far fewer tests suffice: one matrix $`Y` over one commutative algebra $`S`,
+provided that evaluation at $`Y` is injective on polynomials, and the _invertible_ upper triangular
+matrices $`B` over the Laurent polynomials $`S[T;T^{-1}]`
+({forward}`TauCeti.DualWeylModule.mem_dualWeylModule_of_forall_isUnit_det_aeval_mul`).
 
-This is the form of the criterion met for functions on a group: there `Y` is the generic matrix
-of `GLₙ` over its coordinate algebra, and only points of the group of invertible upper triangular
-matrices are available.
+This is the form of the criterion met for functions on a group: there $`Y` is the generic matrix of
+$`\operatorname{GL}_n` over its coordinate algebra, and only points of the group of invertible upper
+triangular matrices are available.
 
-The two families of tests used are the diagonal matrices `diag(1, …, T, …, 1)`, which read off the
-column degrees through `MvPolynomial.isWeightedHomogeneous_of_aeval_single_eq`, and the
-transvections `1 + T·e_{st}` with `s < t`, which are the column operations of the definition.
+The two families of tests used are the diagonal matrices
+$`\operatorname{diag}(1, \ldots, T, \ldots, 1)`, which read off the column degrees through
+{name}`MvPolynomial.isWeightedHomogeneous_of_aeval_single_eq`, and the transvections
+$`1 + T\cdot e_{st}` with $`s < t`, which are the column operations of the definition.
 -/
 
 public section
@@ -40,11 +44,11 @@ namespace TauCeti.DualWeylModule
 variable {R S : Type*} [CommSemiring R] [CommRing S] [Algebra R S] {N n : ℕ} {d : Fin n → ℕ}
   {f : MvPolynomial (Fin N × Fin n) R}
 
-/-- **Column operations from transvections over Laurent polynomials.** Let `Y` be an `N × n`
-matrix over a commutative `R`-algebra `S` at which the evaluation of polynomials is injective. If
-the value of `f` at `Y` does not change when `Y` is multiplied by the transvection `1 + T·e_{st}`
-over the Laurent polynomials `S[T;T⁻¹]`, then the column operation `x ↦ x·(1 + T·e_{st})` fixes
-`f`. -/
+/-- *Column operations from transvections over Laurent polynomials.* Let {lean}`Y` be an
+$`N \times n` matrix over a commutative {lean}`R`-algebra {lean}`S` at which the evaluation of
+polynomials is injective. If the value of {lean}`f` at {lean}`Y` does not change when {lean}`Y` is
+multiplied by the transvection $`1 + T\cdot e_{st}` over the Laurent polynomials {lean}`S[T;T⁻¹]`,
+then the column operation $`x \mapsto x\cdot(1 + T\cdot e_{st})` fixes {lean}`f`. -/
 theorem columnOperation_eq_C_of_aeval_mul_transvection_eq (Y : Matrix (Fin N) (Fin n) S)
     (hY : Function.Injective (aeval (R := R) fun p : Fin N × Fin n ↦ Y p.1 p.2)) {s t : Fin n}
     (hf : aeval (fun p : Fin N × Fin n ↦ (Y.map LaurentPolynomial.C *
@@ -86,11 +90,11 @@ theorem columnOperation_eq_C_of_aeval_mul_transvection_eq (Y : Matrix (Fin N) (F
   rw [hC, ← hf]
   exact congr($hcomp f)
 
-/-- **Invertible upper triangular matrices over Laurent polynomials detect dual Weyl modules.**
-Let `Y` be an `N × n` matrix over a commutative `R`-algebra `S` at which the evaluation of
-polynomials is injective. If `f(Y * B) = (∏ i, B i i ^ d i) * f(Y)` for every invertible upper
-triangular matrix `B` over the Laurent polynomials `S[T;T⁻¹]`, then `f` lies in the dual Weyl
-module of column degrees `d`. -/
+/-- *Invertible upper triangular matrices over Laurent polynomials detect dual Weyl modules.* Let
+{lean}`Y` be an $`N \times n` matrix over a commutative {lean}`R`-algebra {lean}`S` at which the
+evaluation of polynomials is injective. If $`f(Y B) = \left(\prod_i B(i, i)^{d(i)}\right) f(Y)` for
+every invertible upper triangular matrix $`B` over the Laurent polynomials {lean}`S[T;T⁻¹]`, then
+{lean}`f` lies in the dual Weyl module of column degrees {lean}`d`. -/
 theorem mem_dualWeylModule_of_forall_isUnit_det_aeval_mul (Y : Matrix (Fin N) (Fin n) S)
     (hY : Function.Injective (aeval (R := R) fun p : Fin N × Fin n ↦ Y p.1 p.2))
     (hf : ∀ B : Matrix (Fin n) (Fin n) S[T;T⁻¹], B.IsUpperTriangular → IsUnit B.det →

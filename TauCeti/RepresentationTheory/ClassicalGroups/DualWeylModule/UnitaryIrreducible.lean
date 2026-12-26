@@ -20,65 +20,87 @@ import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeylEquiv
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.RepresentationTheory.Tensor.Pi.External
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's lemma and unitary irreducibility for multi-place dual Weyl modules
 
-For a finite family of places `Φ`, the `Matrix.kroneckerPi` action of `∏_τ U(N_τ)` on
-`(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ` (`TauCeti.DualWeylModule.kroneckerPiSchurRep`) is equivalent
-in the tensor product of the standard bases to `Representation.piExternalTensor` of the one-place
-unitary representations `TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep_comp_toUnits`, hence
-is irreducible whenever `(μ τ).colLen 0 ≤ N τ` for all `τ`
-(`TauCeti.DualWeylModule.isIrreducible_kroneckerPiSchurRep`). This yields:
+For a finite family of places $`\Phi`, the {name}`Matrix.kroneckerPi` action of
+$`\prod_{\tau} U(N_{\tau})` on
+$`\left(\prod_{\tau} \operatorname{BoundedSSYT}(N(\tau), \mu(\tau))\right) \to \mathbb{C}`
+({forward}`TauCeti.DualWeylModule.kroneckerPiSchurRep`) is equivalent in the tensor product of the
+standard bases to {name}`Representation.piExternalTensor` of the one-place unitary representations
+{name}`TauCeti.DualWeylModule.isIrreducible_ofGL_schurRep_comp_toUnits`, hence is irreducible
+whenever $`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau)` for all $`\tau`
+({forward}`TauCeti.DualWeylModule.isIrreducible_kroneckerPiSchurRep`). This yields:
 
-* **Schur's lemma:** any complex matrix commuting with the `∏_τ U(N_τ)` action via `schurRep` or
-  `schurMatrix` is a scalar multiple of the identity (unconditionally, since when some `μ τ` has
-  more than `N τ` rows the coordinate index is empty);
-* **Irreducibility:** the `∏_τ U(N_τ)` translates (and their entrywise-conjugated translates) of
-  any nonzero vector span the full coordinate space.
+* *Schur's lemma:* any complex matrix commuting with the $`\prod_{\tau} U(N_{\tau})` action via
+  {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep` or
+  {name (full := TauCeti.DualWeylModule.schurMatrix)}`schurMatrix` is a scalar multiple of the
+  identity (unconditionally, since when some $`\mu \tau` has more than $`N \tau` rows the coordinate
+  index is empty);
+* *Irreducibility:* the $`\prod_{\tau} U(N_{\tau})` translates (and their entrywise-conjugated
+  translates) of any nonzero vector span the full coordinate space.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.kroneckerPiSchurRep`: the representation of
-  `∀ τ, unitaryGroup (Fin (N τ)) ℂ` on `(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ` obtained by
-  restricting `Matrix.kroneckerPi` of `schurRep` along `Unitary.toUnits`.
-* `TauCeti.DualWeylModule.kroneckerPiConjSchurRep`: the entrywise complex-conjugated unitary
-  representation `u ↦ ρ_{μ, e}(ū)` obtained by precomposing `kroneckerPiSchurRep` with
-  `Matrix.UnitaryGroup.conj`.
+* {forward}`TauCeti.DualWeylModule.kroneckerPiSchurRep`: the representation of
+  $`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})` on
+  $`\left(\prod_{\tau} \operatorname{BoundedSSYT}(N(\tau), \mu(\tau))\right) \to \mathbb{C}`
+  obtained by restricting {name}`Matrix.kroneckerPi` of
+  {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep` along {name}`Unitary.toUnits`.
+* {forward}`TauCeti.DualWeylModule.kroneckerPiConjSchurRep`: the entrywise complex-conjugated
+  unitary representation $`u \mapsto \rho_{\mu, e}(\bar{u})` obtained by precomposing
+  {forward (full := TauCeti.DualWeylModule.kroneckerPiSchurRep)}`kroneckerPiSchurRep` with
+  {name}`Matrix.UnitaryGroup.conj`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.isIrreducible_kroneckerPiSchurRep` and
-  `TauCeti.DualWeylModule.isIrreducible_kroneckerPiConjSchurRep`: multi-place unitary
-  irreducibility of `kroneckerPiSchurRep N μ e` and `kroneckerPiConjSchurRep N μ e` when
-  `(μ τ).colLen 0 ≤ N τ` for every `τ`.
-* `TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_kroneckerPi_schurRep`,
-  `TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_kroneckerPi_schurMatrix`, and
-  `TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_schurMatrix`: Schur's lemma for
-  multi-place and single-place `schurRep` and `schurMatrix` on unitary groups.
-* `TauCeti.DualWeylModule.span_range_kroneckerPi_schurRep_mulVec_eq_top`,
-  `TauCeti.DualWeylModule.span_range_kroneckerPi_schurMatrix_mulVec_eq_top`, and
-  `TauCeti.DualWeylModule.span_range_kroneckerPi_schurRep_conj_mulVec_eq_top`: spanning of
-  translates of any nonzero vector under `∏_τ U(N_τ)` (for `schurRep`, untwisted `schurMatrix`,
-  and entrywise complex conjugation).
-* `TauCeti.DualWeylModule.span_range_prodMvPolynomialMulLeft_eq_multiDualWeylModule` and
-  `TauCeti.DualWeylModule.span_range_mvPolynomialMulLeft_eq_dualWeylModule`: polynomial-module form
-  of unitary irreducibility for multi-place and single-place dual Weyl modules.
+* {forward}`TauCeti.DualWeylModule.isIrreducible_kroneckerPiSchurRep` and
+  {forward}`TauCeti.DualWeylModule.isIrreducible_kroneckerPiConjSchurRep`: multi-place unitary
+  irreducibility of
+  {forward (full := TauCeti.DualWeylModule.kroneckerPiSchurRep)}`kroneckerPiSchurRep` and
+  {forward (full := TauCeti.DualWeylModule.kroneckerPiConjSchurRep)}`kroneckerPiConjSchurRep`
+  at $`N`, $`\mu`, $`e` when
+  $`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau)` for every $`\tau`.
+* {forward}`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_kroneckerPi_schurRep`,
+  {forward}`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_kroneckerPi_schurMatrix`, and
+  {forward}`TauCeti.DualWeylModule.exists_eq_smul_one_of_commute_schurMatrix`: Schur's lemma for
+  multi-place and single-place {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep` and
+  {name (full := TauCeti.DualWeylModule.schurMatrix)}`schurMatrix` on unitary groups.
+* {forward}`TauCeti.DualWeylModule.span_range_kroneckerPi_schurRep_mulVec_eq_top`,
+  {forward}`TauCeti.DualWeylModule.span_range_kroneckerPi_schurMatrix_mulVec_eq_top`, and
+  {forward}`TauCeti.DualWeylModule.span_range_kroneckerPi_schurRep_conj_mulVec_eq_top`: spanning of
+  translates of any nonzero vector under $`\prod_{\tau} U(N_{\tau})` (for
+  {name (full := TauCeti.DualWeylModule.schurRep)}`schurRep`, untwisted
+  {name (full := TauCeti.DualWeylModule.schurMatrix)}`schurMatrix`, and entrywise complex
+  conjugation).
+* {forward}`TauCeti.DualWeylModule.span_range_prodMvPolynomialMulLeft_eq_multiDualWeylModule` and
+  {forward}`TauCeti.DualWeylModule.span_range_mvPolynomialMulLeft_eq_dualWeylModule`:
+  polynomial-module form of unitary irreducibility for multi-place and single-place dual Weyl
+  modules.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, representations, and invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), ch. 5.
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. **8** (1995), 1–182.
+* R. Goodman and N. R. Wallach, _Symmetry, representations, and invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), ch. 5.
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. *8* (1995), 1–182.
 
 ## Provenance
 
-These statements follow `New.mem_range_scalar_of_commute_schur`
-(`src/Lib/GLn/SchurModule/WeylKernel.lean`) and `New.span_conjWeylRep_eq_top`,
-`New.mem_span_rowSubst_unitary` (`src/Lib/GLn/SchurModule/Polarisation.lean`) of
+These statements follow the source's scalar-commutant lemma for Schur modules
+([src/Lib/GLn/SchurModule/WeylKernel.lean][WeylKernel]) and the source's spanning lemma for the
+conjugated Weyl representation, the source's lemma on unitary row substitutions
+([src/Lib/GLn/SchurModule/Polarisation.lean][Polarisation]) of
 [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic PBC) at
-revision `72fead1`, proved here via Weyl's unitarian trick and external tensor products of
-irreducible representations in the semistandard-tableau basis.
+revision [72fead1][grhlean-72fead1], proved here via Weyl's unitarian trick and external tensor
+products of irreducible representations in the semistandard-tableau basis.
+
+[WeylKernel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/WeylKernel.lean
+[Polarisation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/Polarisation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,9 +113,9 @@ section MultiPlace
 
 variable {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
 
-/-- The representation of `∀ τ, unitaryGroup (Fin (N τ)) ℂ` on
-`(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ` obtained by restricting `Matrix.kroneckerPi` of `schurRep`
-along `Unitary.toUnits`. -/
+/-- The representation of {lean}`∀ τ, unitaryGroup (Fin (N τ)) ℂ` on
+{lean}`(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ` obtained by restricting {name}`Matrix.kroneckerPi` of
+{name}`schurRep` along {name}`Unitary.toUnits`. -/
 noncomputable def kroneckerPiSchurRep (N : Φ → ℕ) (μ : Φ → YoungDiagram)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ) :
     Representation ℂ (∀ τ, unitaryGroup (Fin (N τ)) ℂ)
@@ -117,8 +139,10 @@ theorem kroneckerPiSchurRep_apply (N : Φ → ℕ) (μ : Φ → YoungDiagram)
           Matrix (BoundedSSYT (N τ) (μ τ)) (BoundedSSYT (N τ) (μ τ)) ℂ)) *ᵥ v := by
   simp only [kroneckerPiSchurRep, MonoidHom.coe_mk, OneHom.coe_mk, Matrix.mulVecLin_apply]
 
-/-- **Multi-place unitary irreducibility:** whenever `(μ τ).colLen 0 ≤ N τ` for every `τ`,
-`kroneckerPiSchurRep N μ e` is an irreducible complex representation of `∏_τ U(N_τ)`. -/
+/-- *Multi-place unitary irreducibility:* whenever
+$`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau)` for every $`\tau`,
+{lean}`kroneckerPiSchurRep N μ e` is an irreducible complex representation of
+$`\prod_{\tau} U(N_{\tau})`. -/
 theorem isIrreducible_kroneckerPiSchurRep {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ) (e : Φ → ℤ) :
     (kroneckerPiSchurRep N μ e).IsIrreducible := by
@@ -138,8 +162,8 @@ theorem isIrreducible_kroneckerPiSchurRep {N : Φ → ℕ} {μ : Φ → YoungDia
   simpa only [kroneckerPiSchurRep_apply, eEquiv, b, ρ, Module.Basis.equivFun_apply,
     piExternalTensor_apply, MonoidHom.comp_apply] using hcoord.symm
 
-/-- The entrywise complex-conjugated unitary representation `u ↦ ρ_{μ, e}(ū)` of `∏_τ U(N_τ)` on
-`(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ`. -/
+/-- The entrywise complex-conjugated unitary representation $`u \mapsto \rho_{\mu, e}(\bar{u})` of
+$`\prod_{\tau} U(N_{\tau})` on {lean}`(∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ`. -/
 noncomputable def kroneckerPiConjSchurRep (N : Φ → ℕ) (μ : Φ → YoungDiagram)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ) :
     Representation ℂ (∀ τ, unitaryGroup (Fin (N τ)) ℂ)
@@ -147,7 +171,8 @@ noncomputable def kroneckerPiConjSchurRep (N : Φ → ℕ) (μ : Φ → YoungDia
   (kroneckerPiSchurRep N μ e).comp
     (MulEquiv.piCongrRight fun τ ↦ Matrix.UnitaryGroup.conj (n := Fin (N τ)) (R := ℂ)).toMonoidHom
 
-/-- `kroneckerPiConjSchurRep` is `kroneckerPiSchurRep` precomposed with entrywise conjugation. -/
+/-- {name}`kroneckerPiConjSchurRep` is {name}`kroneckerPiSchurRep` precomposed with entrywise
+conjugation. -/
 theorem kroneckerPiConjSchurRep_apply_eq (N : Φ → ℕ) (μ : Φ → YoungDiagram)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ)
     (u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ) :
@@ -167,8 +192,9 @@ theorem kroneckerPiConjSchurRep_apply (N : Φ → ℕ) (μ : Φ → YoungDiagram
   simp only [kroneckerPiConjSchurRep, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     MulEquiv.piCongrRight_apply, kroneckerPiSchurRep_apply, Matrix.UnitaryGroup.toUnits_conj]
 
-/-- **Multi-place unitary irreducibility for the conjugated action:** whenever
-`(μ τ).colLen 0 ≤ N τ` for every `τ`, `kroneckerPiConjSchurRep N μ e` is irreducible. -/
+/-- *Multi-place unitary irreducibility for the conjugated action:* whenever
+$`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau)` for every $`\tau`,
+{lean}`kroneckerPiConjSchurRep N μ e` is irreducible. -/
 theorem isIrreducible_kroneckerPiConjSchurRep {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]
     (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ) (e : Φ → ℤ) :
@@ -177,9 +203,9 @@ theorem isIrreducible_kroneckerPiConjSchurRep {N : Φ → ℕ} {μ : Φ → Youn
   exact (f.isIrreducible_comp_equiv_iff (kroneckerPiSchurRep N μ e)).mpr
     (isIrreducible_kroneckerPiSchurRep hμ e)
 
-/-- **Schur's lemma for multi-place `schurRep`:** any complex matrix commuting with
-`kroneckerPi (fun τ ↦ schurRep (μ τ) (e τ) (u τ))` for all `u ∈ ∏_τ U(N_τ)` is a scalar multiple
-of the identity. -/
+/-- *Schur's lemma for multi-place {name}`schurRep`:* any complex matrix commuting with
+$`\operatorname{kroneckerPi}(\tau \mapsto \operatorname{schurRep}(\mu(\tau), e(\tau), u(\tau)))` for
+all $`u \in \prod_{\tau} U(N_{\tau})` is a scalar multiple of the identity. -/
 theorem exists_eq_smul_one_of_commute_kroneckerPi_schurRep {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ)
     {M : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) ℂ}
@@ -199,9 +225,9 @@ theorem exists_eq_smul_one_of_commute_kroneckerPi_schurRep {N : Φ → ℕ} {μ 
   · have := BoundedSSYT.isEmpty_pi_of_not_forall_colLen_le hμ
     exact ⟨0, Matrix.ext fun p _ ↦ this.elim p⟩
 
-/-- **Schur's lemma for multi-place `schurMatrix`:** any complex matrix commuting with
-`kroneckerPi (fun τ ↦ schurMatrix (μ τ) (u τ))` for all `u ∈ ∏_τ U(N_τ)` is a scalar multiple of
-the identity. -/
+/-- *Schur's lemma for multi-place {name}`schurMatrix`:* any complex matrix commuting with
+$`\operatorname{kroneckerPi}(\tau \mapsto \operatorname{schurMatrix}(\mu(\tau), u(\tau)))` for all
+$`u \in \prod_{\tau} U(N_{\tau})` is a scalar multiple of the identity. -/
 theorem exists_eq_smul_one_of_commute_kroneckerPi_schurMatrix {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))]
     {M : Matrix (∀ τ, BoundedSSYT (N τ) (μ τ)) (∀ τ, BoundedSSYT (N τ) (μ τ)) ℂ}
@@ -213,8 +239,8 @@ theorem exists_eq_smul_one_of_commute_kroneckerPi_schurMatrix {N : Φ → ℕ} {
   simpa only [Pi.zero_apply, coe_schurRep_apply, zpow_zero, Units.val_one, one_smul,
     Unitary.val_toUnits_apply] using hM u
 
-/-- **Schur's lemma for single-place `schurMatrix`:** any complex matrix commuting with
-`schurMatrix μ u` for all `u ∈ U(N)` is a scalar multiple of the identity. -/
+/-- *Schur's lemma for single-place {name}`schurMatrix`:* any complex matrix commuting with
+$`\operatorname{schurMatrix}(\mu, u)` for all $`u \in U(N)` is a scalar multiple of the identity. -/
 theorem exists_eq_smul_one_of_commute_schurMatrix {N : ℕ} {μ : YoungDiagram}
     [DecidableEq (BoundedSSYT N μ)]
     {M : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) ℂ}
@@ -238,9 +264,9 @@ theorem exists_eq_smul_one_of_commute_schurMatrix {N : ℕ} {μ : YoungDiagram}
   refine ⟨c, Matrix.ext fun T U ↦ ?_⟩
   simpa [Matrix.one_apply, funext_iff] using congrFun (congrFun hc (fun _ ↦ T)) (fun _ ↦ U)
 
-/-- **Multi-place unitary irreducibility (spanning translates):** for any `e : Φ → ℤ` and any
-nonzero vector `v`, the translates of `v` under `∏_τ U(N_τ)` acting by `kroneckerPi` of `schurRep`
-span the entire coordinate space. -/
+/-- *Multi-place unitary irreducibility (spanning translates):* for any $`e : \Phi \to \mathbb{Z}`
+and any nonzero vector {lean}`v`, the translates of {lean}`v` under $`\prod_{\tau} U(N_{\tau})`
+acting by {name}`kroneckerPi` of {name}`schurRep` span the entire coordinate space. -/
 theorem span_range_kroneckerPi_schurRep_mulVec_eq_top {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ)
     {v : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ} (hv : v ≠ 0) :
@@ -253,9 +279,10 @@ theorem span_range_kroneckerPi_schurRep_mulVec_eq_top {N : Φ → ℕ} {μ : Φ 
   · have := BoundedSSYT.isEmpty_pi_of_not_forall_colLen_le hμ
     exact absurd (Subsingleton.elim _ _) hv
 
-/-- **Multi-place unitary irreducibility for the untwisted Schur matrices:** for any nonzero vector
-`v`, the translates `kroneckerPi (fun τ ↦ schurMatrix (μ τ) (u τ)) *ᵥ v` as `u` ranges over
-`∏_τ U(N_τ)` span the entire coordinate space. -/
+/-- *Multi-place unitary irreducibility for the untwisted Schur matrices:* for any nonzero vector
+{lean}`v`, the translates
+{lean}`fun u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ ↦ kroneckerPi (fun τ ↦ schurMatrix (μ τ) (u τ : Matrix (Fin (N τ)) (Fin (N τ)) ℂ)) *ᵥ v`
+as $`u` ranges over $`\prod_{\tau} U(N_{\tau})` span the entire coordinate space. -/
 theorem span_range_kroneckerPi_schurMatrix_mulVec_eq_top {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     {v : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ} (hv : v ≠ 0) :
     Submodule.span ℂ (Set.range fun u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ ↦
@@ -266,9 +293,10 @@ theorem span_range_kroneckerPi_schurMatrix_mulVec_eq_top {N : Φ → ℕ} {μ : 
     Unitary.val_toUnits_apply] using
     span_range_kroneckerPi_schurRep_mulVec_eq_top (N := N) (μ := μ) 0 hv
 
-/-- **Multi-place unitary irreducibility for the conjugated action `u ↦ ρ_{μ, e}(ū)`:** for any
-`e : Φ → ℤ` and any nonzero vector `v`, the translates of `v` under `∏_τ U(N_τ)` acting via
-entrywise complex conjugation span the entire coordinate space. -/
+/-- *Multi-place unitary irreducibility for the conjugated action
+$`u \mapsto \rho_{\mu, e}(\bar{u})`:* for any $`e : \Phi \to \mathbb{Z}` and any nonzero vector
+{lean}`v`, the translates of {lean}`v` under $`\prod_{\tau} U(N_{\tau})` acting via entrywise
+complex conjugation span the entire coordinate space. -/
 theorem span_range_kroneckerPi_schurRep_conj_mulVec_eq_top {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (e : Φ → ℤ)
     {v : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ} (hv : v ≠ 0) :
@@ -291,11 +319,13 @@ section PolynomialModule
 open MvPolynomial
 open scoped ComplexOrder
 
-/-- **Unitary irreducibility of multi-place dual Weyl modules.** Assuming `(μ τ).colLen 0 ≤ n τ`
-at every place `τ`, for every nonzero polynomial
-`f ∈ multiDualWeylModule ℂ N (fun τ s ↦ (μ τ).rowLen s)`, the `ℂ`-span of the translates
-`prodMvPolynomialMulLeft (fun τ ↦ (u τ)ᵀ) f` as `u` ranges over `∏ τ, U(N τ)` equals
-`multiDualWeylModule ℂ N (fun τ s ↦ (μ τ).rowLen s)`. -/
+/-- *Unitary irreducibility of multi-place dual Weyl modules.* Assuming
+$`\operatorname{colLen}(\mu(\tau), 0) \le n(\tau)` at every place $`\tau`, for every nonzero
+polynomial {lean}`f ∈ multiDualWeylModule ℂ N (fun τ s ↦ (μ τ).rowLen s)`, the $`\mathbb{C}`-span of
+the translates
+{lean}`fun u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ ↦ prodMvPolynomialMulLeft (fun τ ↦ (u τ : Matrix (Fin (N τ)) (Fin (N τ)) ℂ)ᵀ) f`
+as $`u` ranges over $`\prod_{\tau} U(N(\tau))` equals
+{lean}`multiDualWeylModule ℂ N (fun τ s ↦ (μ τ).rowLen s)`. -/
 theorem span_range_prodMvPolynomialMulLeft_eq_multiDualWeylModule {Φ : Type*} [Finite Φ]
     [DecidableEq Φ] {N n : Φ → ℕ} {μ : Φ → YoungDiagram} (hμ : ∀ τ, (μ τ).colLen 0 ≤ n τ)
     {f : MvPolynomial (Σ τ : Φ, Fin (N τ) × Fin (n τ)) ℂ}
@@ -337,10 +367,10 @@ theorem span_range_prodMvPolynomialMulLeft_eq_multiDualWeylModule {Φ : Type*} [
     refine Submodule.span_mono ?_ (Submodule.apply_mem_span_image_of_mem_span φ hw)
     rintro _ ⟨_, ⟨u, rfl⟩, rfl⟩; exact ⟨u, hcomm u v⟩
 
-/-- **Unitary irreducibility of single-place dual Weyl modules.** Assuming `μ.colLen 0 ≤ n`, for
-every nonzero polynomial `f ∈ dualWeylModule ℂ N (fun s ↦ μ.rowLen s)`, the `ℂ`-span of the
-translates `mvPolynomialMulLeft (u : Matrix _ _ ℂ)ᵀ f` as `u` ranges over `U(N)` equals
-`dualWeylModule ℂ N (fun s ↦ μ.rowLen s)`. -/
+/-- *Unitary irreducibility of single-place dual Weyl modules.* Assuming {lean}`μ.colLen 0 ≤ n`, for
+every nonzero polynomial {lean}`f ∈ dualWeylModule ℂ N (fun s ↦ μ.rowLen s)`, the $`\mathbb{C}`-span
+of the translates $`\operatorname{mvPolynomialMulLeft}(u^{T}, f)` as $`u` ranges over $`U(N)` equals
+{lean}`dualWeylModule ℂ N (fun s ↦ μ.rowLen s)`. -/
 theorem span_range_mvPolynomialMulLeft_eq_dualWeylModule {N n : ℕ} {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) {f : MvPolynomial (Fin N × Fin n) ℂ}
     (hf : f ∈ dualWeylModule ℂ N (fun s ↦ μ.rowLen s)) (hf_ne : f ≠ 0) :

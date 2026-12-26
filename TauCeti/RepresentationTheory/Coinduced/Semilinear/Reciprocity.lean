@@ -7,33 +7,36 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Ker
 public import TauCeti.RepresentationTheory.Coinduced.Semilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius reciprocity for semilinear representations
 
-Let `H` be a submonoid of `G`, let `E` be a semilinear representation of `G`, and let `D` be a
-semilinear representation of `H`. The lift of an `H`-equivariant map `E → D` to the coinduced module
-is a bijection onto the `G`-equivariant maps from `E` to the coinduced module. This file states the
-bijection as an equivalence.
+Let $`H` be a submonoid of $`G`, let $`E` be a semilinear representation of $`G`, and let $`D` be a
+semilinear representation of $`H`. The lift of an $`H`-equivariant map $`E \to D` to the coinduced
+module is a bijection onto the $`G`-equivariant maps from $`E` to the coinduced module. This file
+states the bijection as an equivalence.
 
-The lift of an injective map is injective. If `E` is irreducible, then the lift of every nonzero map
-is injective. So an irreducible semilinear representation is a subrepresentation of the module that
-is coinduced from each nonzero `H`-equivariant quotient of it. For `H` the trivial submonoid, the
-coinduced module is the regular representation.
+The lift of an injective map is injective. If $`E` is irreducible, then the lift of every nonzero
+map is injective. So an irreducible semilinear representation is a subrepresentation of the module
+that is coinduced from each nonzero $`H`-equivariant quotient of it. For $`H` the trivial submonoid,
+the coinduced module is the regular representation.
 
 ## Main definitions
 
-* `TauCeti.SemilinearCoind.liftEquiv`: **Frobenius reciprocity**.
+* {forward}`TauCeti.SemilinearCoind.liftEquiv`: *Frobenius reciprocity*.
 
 ## Main results
 
-* `TauCeti.SemilinearCoind.lift_injective`: the lift of an injective map is injective.
-* `TauCeti.SemilinearCoind.lift_injective_of_ne_zero`: for an irreducible representation, the lift
-  of a nonzero map is injective.
+* {forward}`TauCeti.SemilinearCoind.lift_injective`: the lift of an injective map is injective.
+* {forward}`TauCeti.SemilinearCoind.lift_injective_of_ne_zero`: for an irreducible representation,
+  the lift of a nonzero map is injective.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview* (2005),
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_ (2005),
   Lemma 4.2.7 and Corollary 4.2.9.
 -/
 
@@ -48,8 +51,9 @@ variable {G S L D E : Type*} [Monoid G] [SetLike S G] [SubmonoidClass S G] {H : 
   [AddCommMonoid D] [Module L D] [DistribMulAction H D] [SMulDistribClass H L D]
   [AddCommMonoid E] [Module L E] [DistribMulAction G E] [SMulDistribClass G L E]
 
-/-- **Frobenius reciprocity** for semilinear representations: the `H`-equivariant linear maps from
-`E` to `D` correspond to the `G`-equivariant linear maps from `E` to the coinduced module. -/
+/-- *Frobenius reciprocity* for semilinear representations: the {lean}`H`-equivariant linear maps
+from {lean}`E` to {lean}`D` correspond to the {lean}`G`-equivariant linear maps from {lean}`E` to
+the coinduced module. -/
 def liftEquiv :
     {f : E →ₗ[L] D // ∀ (h : H) (x : E), f (h • x) = h • f x} ≃
       {Φ : E →ₗ[L] SemilinearCoind L H D // ∀ (k : G) (x : E), Φ (k • x) = k • Φ x} where
@@ -58,13 +62,13 @@ def liftEquiv :
   left_inv f := Subtype.ext (evalOne_comp_lift f.val f.property)
   right_inv Φ := Subtype.ext (lift_evalOne_comp Φ.property)
 
-/-- Frobenius reciprocity sends an `H`-equivariant map to its lift. -/
+/-- Frobenius reciprocity sends an {lean}`H`-equivariant map to its lift. -/
 @[simp]
 theorem coe_liftEquiv_apply (f : {f : E →ₗ[L] D // ∀ (h : H) (x : E), f (h • x) = h • f x}) :
     (liftEquiv f : E →ₗ[L] SemilinearCoind L H D) = lift f.val f.property :=
   (rfl)
 
-/-- The inverse of Frobenius reciprocity is the composite with evaluation at `1`. -/
+/-- The inverse of Frobenius reciprocity is the composite with evaluation at $`1`. -/
 @[simp]
 theorem coe_liftEquiv_symm_apply
     (Φ : {Φ : E →ₗ[L] SemilinearCoind L H D // ∀ (k : G) (x : E), Φ (k • x) = k • Φ x}) :
@@ -79,8 +83,8 @@ theorem lift_injective {f : E →ₗ[L] D} (hf : ∀ (h : H) (x : E), f (h • x
 
 end Equiv
 
-/-- If `⊥` and `⊤` are the only invariant submodules of `E`, then the lift of a nonzero
-`H`-equivariant map from `E` is injective. -/
+/-- If {lean}`(⊥ : Submodule L E)` and {lean}`(⊤ : Submodule L E)` are the only invariant submodules
+of {lean}`E`, then the lift of a nonzero {lean}`H`-equivariant map from {lean}`E` is injective. -/
 theorem lift_injective_of_ne_zero {G S L D E : Type*} [Monoid G] [SetLike S G]
     [SubmonoidClass S G] {H : S} [Ring L] [MulSemiringAction G L]
     [AddCommGroup D] [Module L D] [DistribMulAction H D] [SMulDistribClass H L D]

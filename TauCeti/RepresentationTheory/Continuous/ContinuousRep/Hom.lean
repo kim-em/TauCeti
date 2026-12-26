@@ -6,45 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of jointly continuous representations
 
-A morphism between two jointly continuous representations `ρ : ContinuousRep Γ A M` and
-`σ : ContinuousRep Γ A N` is an `A`-linear continuous map `M → N` that intertwines the actions of
-`Γ`. Joint continuity is a condition on the objects `ρ` and `σ`, not an extra condition on maps
-between them, so when `A` is a ring and `M`, `N` are topological additive groups, morphisms of
-`ContinuousRep` agree with Mathlib's `ContIntertwiningMap` on the underlying `ContRepresentation`s.
+A morphism between two jointly continuous representations $`\rho` of type
+{name}`TauCeti.ContinuousRep` over $`\Gamma`, $`A`, $`M` and $`\sigma` of type
+{name}`TauCeti.ContinuousRep` over $`\Gamma`, $`A`, $`N` is an $`A`-linear continuous map $`M \to N`
+that intertwines the actions of $`\Gamma`. Joint continuity is a condition on the objects $`\rho`
+and $`\sigma`, not an extra condition on maps between them, so when $`A` is a ring and $`M`, $`N`
+are topological additive groups, morphisms of
+{forward_lean (ns := TauCeti.ContinuousRep.Hom)}`ContinuousRep` agree with Mathlib's
+{name}`ContIntertwiningMap` on the underlying {name}`ContRepresentation`s.
 
-When `M` carries its `A`-module topology (`IsModuleTopology A M`) and `N` is a topological
-`A`-module (`ContinuousAdd N`, `ContinuousSMul A N`), every `A`-linear map `M →ₗ[A] N` is
-automatically continuous. Forgetting continuity therefore identifies `ContinuousRep.Hom ρ σ` with
-the algebraic intertwiner space
-`Representation.IntertwiningMap ρ.toRepresentation σ.toRepresentation`
-(`Hom.intertwiningMapAddEquiv`, `Hom.intertwiningMapEquiv`).
+When $`M` carries its $`A`-module topology ({name}`IsModuleTopology` for $`A` and $`M`) and $`N`
+is a topological $`A`-module ({name}`ContinuousAdd` for $`N`, {name}`ContinuousSMul` for $`A` and
+$`N`), every $`A`-linear map from $`M` to $`N` is automatically continuous. Forgetting continuity
+therefore identifies the type {forward}`TauCeti.ContinuousRep.Hom` of morphisms from $`\rho` to
+$`\sigma` with the algebraic intertwiner space {name}`Representation.IntertwiningMap` between the
+underlying representations ({name}`TauCeti.ContinuousRep.toRepresentation`) of $`\rho` and $`\sigma`
+({forward (full := TauCeti.ContinuousRep.Hom.intertwiningMapAddEquiv)}`Hom.intertwiningMapAddEquiv`,
+{forward (full := TauCeti.ContinuousRep.Hom.intertwiningMapEquiv)}`Hom.intertwiningMapEquiv`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.Hom ρ σ`: equivariant continuous `A`-linear maps from `ρ` to `σ`, with
-  identity `Hom.id`, composition `Hom.comp`, and additive, module, and endomorphism-ring instances.
-* `TauCeti.ContinuousRep.Hom.ofContinuousLinearMap`: builds a morphism from a continuous linear map
-  and pointwise equivariance.
-* `TauCeti.ContinuousRep.Hom.ofIntertwiningMap`: automatic continuity of algebraic intertwining maps
-  out of a module carrying its module topology.
-* `TauCeti.ContinuousRep.Hom.intertwiningMapAddEquiv` and
-  `TauCeti.ContinuousRep.Hom.intertwiningMapEquiv`: additive and `A`-linear equivalences between
-  `Hom ρ σ` and `Representation.IntertwiningMap ρ.toRepresentation σ.toRepresentation`.
-* `TauCeti.ContinuousRep.Hom.equivContIntertwiningMap`: additive equivalence with
-  `ContIntertwiningMap ρ.toContRepresentation σ.toContRepresentation`.
-* `TauCeti.ContinuousRep.Iso.toHom` and `TauCeti.ContinuousRep.Iso.ofHomInv`: conversion between
-  isomorphisms and mutually inverse morphisms.
-* `TauCeti.ContinuousRep.Hom.baseChange`: scalar extension of a morphism along a continuous
+* {forward}`TauCeti.ContinuousRep.Hom` $`\rho` $`\sigma`: equivariant continuous $`A`-linear maps
+  from $`\rho` to $`\sigma`, with identity {forward (full := TauCeti.ContinuousRep.Hom.id)}`Hom.id`,
+  composition {forward (full := TauCeti.ContinuousRep.Hom.comp)}`Hom.comp`, and additive, module,
+  and endomorphism-ring instances.
+* {forward}`TauCeti.ContinuousRep.Hom.ofContinuousLinearMap`: builds a morphism from a continuous
+  linear map and pointwise equivariance.
+* {forward}`TauCeti.ContinuousRep.Hom.ofIntertwiningMap`: automatic continuity of algebraic
+  intertwining maps out of a module carrying its module topology.
+* {forward}`TauCeti.ContinuousRep.Hom.intertwiningMapAddEquiv` and
+  {forward}`TauCeti.ContinuousRep.Hom.intertwiningMapEquiv`: additive and $`A`-linear equivalences
+  between $`\operatorname{Hom} \rho \sigma` and the algebraic intertwiner space
+  {name}`Representation.IntertwiningMap` between the underlying representations.
+* {forward}`TauCeti.ContinuousRep.Hom.equivContIntertwiningMap`: additive equivalence with
+  {name}`ContIntertwiningMap` between the underlying {name}`ContRepresentation`s.
+* {forward}`TauCeti.ContinuousRep.Iso.toHom` and {forward}`TauCeti.ContinuousRep.Iso.ofHomInv`:
+  conversion between isomorphisms and mutually inverse morphisms.
+* {forward}`TauCeti.ContinuousRep.Hom.baseChange`: scalar extension of a morphism along a continuous
   coefficient map.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1.
-* G. Böckle, M. Harris, C. Khare and J. A. Thorne, *Potential automorphy of `G`-local systems*, §2.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1.
+* G. Böckle, M. Harris, C. Khare and J. A. Thorne, _Potential automorphy of $`G`-local systems_, §2.
 -/
 
 public section
@@ -61,7 +72,7 @@ variable {Γ A M N P Q : Type*} [Monoid Γ] [TopologicalSpace Γ] [Semiring A]
   [AddCommMonoid P] [Module A P] [TopologicalSpace P]
   [AddCommMonoid Q] [Module A Q] [TopologicalSpace Q]
 
-/-- **A morphism of continuous representations**: an equivariant continuous `A`-linear map. -/
+/-- *A morphism of continuous representations*: an equivariant continuous {lean}`A`-linear map. -/
 structure Hom (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) extends
     toIntertwiningMap : ρ.toRepresentation.IntertwiningMap σ.toRepresentation,
     toContinuousLinearMap : M →L[A] N
@@ -124,12 +135,12 @@ theorem toIntertwiningMap_apply (f : Hom ρ σ) (x : M) : f.toIntertwiningMap x 
 theorem toContinuousLinearMap_apply (f : Hom ρ σ) (x : M) : f.toContinuousLinearMap x = f x :=
   (rfl)
 
-/-- **Extensionality of morphisms.** Two morphisms agreeing on every vector are equal. -/
+/-- *Extensionality of morphisms.* Two morphisms agreeing on every vector are equal. -/
 @[ext]
 theorem ext {f g : Hom ρ σ} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext _ _ h
 
-/-- **A morphism of continuous representations is equivariant.** -/
+/-- *A morphism of continuous representations is equivariant.* -/
 theorem isIntertwining (f : Hom ρ σ) (g : Γ) (x : M) : f (ρ g x) = σ g (f x) :=
   f.toIntertwiningMap.isIntertwining _ _ g x
 
@@ -139,20 +150,20 @@ def ofContinuousLinearMap (f : M →L[A] N) (hf : ∀ g x, f (ρ g x) = σ g (f 
   toIntertwiningMap := f.toLinearMap.intertwiningMap_of_isIntertwiningMap _ _ hf
   cont := f.cont
 
-/-- Evaluating `ofContinuousLinearMap` evaluates the given continuous linear map. -/
+/-- Evaluating {name}`ofContinuousLinearMap` evaluates the given continuous linear map. -/
 @[simp]
 theorem ofContinuousLinearMap_apply (f : M →L[A] N) (hf : ∀ g x, f (ρ g x) = σ g (f x)) (x : M) :
     ofContinuousLinearMap f hf x = f x :=
   (rfl)
 
-/-- The continuous linear map underlying `ofContinuousLinearMap` is the original map. -/
+/-- The continuous linear map underlying {name}`ofContinuousLinearMap` is the original map. -/
 @[simp]
 theorem toContinuousLinearMap_ofContinuousLinearMap (f : M →L[A] N)
     (hf : ∀ g x, f (ρ g x) = σ g (f x)) :
     (ofContinuousLinearMap f hf).toContinuousLinearMap = f :=
   (rfl)
 
-/-- Re-bundling a morphism through `ofContinuousLinearMap` returns the original morphism. -/
+/-- Re-bundling a morphism through {name}`ofContinuousLinearMap` returns the original morphism. -/
 @[simp]
 theorem ofContinuousLinearMap_toContinuousLinearMap (f : Hom ρ σ) :
     ofContinuousLinearMap f.toContinuousLinearMap f.isIntertwining = f :=
@@ -209,7 +220,7 @@ theorem toIntertwiningMap_comp (f : Hom σ τ) (g : Hom ρ σ) :
     (f.comp g).toIntertwiningMap = f.toIntertwiningMap.comp g.toIntertwiningMap :=
   (rfl)
 
-/-- Forgetting equivariance sends the identity morphism to `ContinuousLinearMap.id`. -/
+/-- Forgetting equivariance sends the identity morphism to {name}`ContinuousLinearMap.id`. -/
 @[simp]
 theorem toContinuousLinearMap_id :
     (id ρ).toContinuousLinearMap = ContinuousLinearMap.id A M :=
@@ -265,7 +276,7 @@ instance : Mul (Hom ρ ρ) where
 
 instance : IsMulApplyEqComp (Hom ρ ρ) where
 
-/-- The multiplicative identity of the endomorphism monoid is `Hom.id`. -/
+/-- The multiplicative identity of the endomorphism monoid is {name}`Hom.id`. -/
 theorem one_def : (1 : Hom ρ ρ) = id ρ :=
   (rfl)
 
@@ -273,7 +284,7 @@ theorem one_def : (1 : Hom ρ ρ) = id ρ :=
 theorem mul_def (f g : Hom ρ ρ) : f * g = f.comp g :=
   (rfl)
 
-/-- Forgetting equivariance preserves `1`. -/
+/-- Forgetting equivariance preserves $`1`. -/
 @[simp]
 theorem toContinuousLinearMap_one : (1 : Hom ρ ρ).toContinuousLinearMap = 1 :=
   (rfl)
@@ -463,7 +474,7 @@ instance [ContinuousAdd V₂] : Module R (Hom ρ₁ ρ₂) :=
 
 end Module
 
-/-! ### Comparison with `ContIntertwiningMap` -/
+/-! ### Comparison with {name}`ContIntertwiningMap` -/
 
 section ContIntertwiningMap
 
@@ -479,14 +490,14 @@ theorem toContinuousLinearMap_comp_eq_comp (f : Hom ρ₁ ρ₂) (g : Γ) :
   ext x
   simpa using f.isIntertwining g x
 
-/-- The Mathlib `ContIntertwiningMap` underlying a morphism of `ContinuousRep`s. -/
+/-- The Mathlib {name}`ContIntertwiningMap` underlying a morphism of {name}`ContinuousRep`s. -/
 def toContIntertwiningMap (f : Hom ρ₁ ρ₂) :
     ContIntertwiningMap ρ₁.toContRepresentation ρ₂.toContRepresentation where
   toContinuousLinearMap := f.toContinuousLinearMap
   isIntertwining' g := f.toContinuousLinearMap_comp_eq_comp g
 
-/-- Every `ContIntertwiningMap` between the underlying `ContRepresentation`s is a morphism of
-`ContinuousRep`s. -/
+/-- Every {name}`ContIntertwiningMap` between the underlying {name}`ContRepresentation`s is a
+morphism of {name}`ContinuousRep`s. -/
 def ofContIntertwiningMap
     (f : ContIntertwiningMap ρ₁.toContRepresentation ρ₂.toContRepresentation) :
     Hom ρ₁ ρ₂ where
@@ -496,27 +507,28 @@ def ofContIntertwiningMap
     exact f.isIntertwining g x
   cont := f.cont
 
-/-- Evaluating `toContIntertwiningMap` agrees with evaluating the morphism. -/
+/-- Evaluating {name}`toContIntertwiningMap` agrees with evaluating the morphism. -/
 @[simp]
 theorem toContIntertwiningMap_apply (f : Hom ρ₁ ρ₂) (x : V) :
     f.toContIntertwiningMap x = f x :=
   (rfl)
 
-/-- Evaluating `ofContIntertwiningMap` agrees with evaluating the `ContIntertwiningMap`. -/
+/-- Evaluating {name}`ofContIntertwiningMap` agrees with evaluating the {name}`ContIntertwiningMap`.
+-/
 @[simp]
 theorem ofContIntertwiningMap_apply
     (f : ContIntertwiningMap ρ₁.toContRepresentation ρ₂.toContRepresentation) (x : V) :
     ofContIntertwiningMap f x = f x :=
   (rfl)
 
-/-- `toContIntertwiningMap` sends the identity morphism to `ContIntertwiningMap.id`. -/
+/-- {name}`toContIntertwiningMap` sends the identity morphism to {name}`ContIntertwiningMap.id`. -/
 @[simp]
 theorem toContIntertwiningMap_id :
     (id ρ₁).toContIntertwiningMap = .id := by
   ext
   rfl
 
-/-- `toContIntertwiningMap` commutes with composition. -/
+/-- {name}`toContIntertwiningMap` commutes with composition. -/
 @[simp]
 theorem toContIntertwiningMap_comp {U : Type*} [AddCommGroup U] [Module R U] [TopologicalSpace U]
     [IsTopologicalAddGroup U] {ρ₃ : ContinuousRep Γ R U} (f : Hom ρ₂ ρ₃) (g : Hom ρ₁ ρ₂) :
@@ -524,8 +536,9 @@ theorem toContIntertwiningMap_comp {U : Type*} [AddCommGroup U] [Module R U] [To
   ext
   rfl
 
-/-- Morphisms of `ContinuousRep`s form a full subcategory of `ContRepresentation`: they are
-additively equivalent to `ContIntertwiningMap`s between the underlying `ContRepresentation`s. -/
+/-- Morphisms of {name}`ContinuousRep`s form a full subcategory of {name}`ContRepresentation`: they
+are additively equivalent to {name}`ContIntertwiningMap`s between the underlying
+{name}`ContRepresentation`s. -/
 def equivContIntertwiningMap :
     Hom ρ₁ ρ₂ ≃+ ContIntertwiningMap ρ₁.toContRepresentation ρ₂.toContRepresentation where
   toFun := toContIntertwiningMap
@@ -555,8 +568,8 @@ variable {R V W : Type*} [CommRing R]
   [ContinuousConstSMul R W]
   {ρ₁ : ContinuousRep Γ R V} {ρ₂ : ContinuousRep Γ R W}
 
-/-- Over a commutative ring, morphisms of `ContinuousRep`s are `R`-linearly equivalent to
-`ContIntertwiningMap`s between the underlying `ContRepresentation`s. -/
+/-- Over a commutative ring, morphisms of {name}`ContinuousRep`s are {lean}`R`-linearly equivalent
+to {name}`ContIntertwiningMap`s between the underlying {name}`ContRepresentation`s. -/
 def linearEquivContIntertwiningMap :
     Hom ρ₁ ρ₂ ≃ₗ[R] ContIntertwiningMap ρ₁.toContRepresentation ρ₂.toContRepresentation where
   __ := equivContIntertwiningMap
@@ -581,14 +594,14 @@ section AutomaticContinuity
 
 variable [TopologicalSpace A] [IsModuleTopology A M] [ContinuousAdd N] [ContinuousSMul A N]
 
-/-- **Automatic continuity of morphisms.** From a module carrying its module topology into any
-topological `A`-module, every equivariant `A`-linear map is a morphism of continuous
+/-- *Automatic continuity of morphisms.* From a module carrying its module topology into any
+topological {lean}`A`-module, every equivariant {lean}`A`-linear map is a morphism of continuous
 representations. -/
 def ofIntertwiningMap (f : ρ.toRepresentation.IntertwiningMap σ.toRepresentation) : Hom ρ σ where
   toIntertwiningMap := f
   cont := IsModuleTopology.continuous_of_linearMap f.toLinearMap
 
-/-- `ofIntertwiningMap` has the same values as the underlying intertwining map. -/
+/-- {name}`ofIntertwiningMap` has the same values as the underlying intertwining map. -/
 @[simp]
 theorem ofIntertwiningMap_apply (f : ρ.toRepresentation.IntertwiningMap σ.toRepresentation)
     (x : M) : ofIntertwiningMap f x = f x :=
@@ -601,14 +614,14 @@ theorem toIntertwiningMap_ofIntertwiningMap
     (ofIntertwiningMap f).toIntertwiningMap = f :=
   (rfl)
 
-/-- Re-bundling a morphism through `ofIntertwiningMap` returns the original morphism. -/
+/-- Re-bundling a morphism through {name}`ofIntertwiningMap` returns the original morphism. -/
 @[simp]
 theorem ofIntertwiningMap_toIntertwiningMap (f : Hom ρ σ) :
     ofIntertwiningMap f.toIntertwiningMap = f :=
   (rfl)
 
-/-- **Automatic continuity as an additive equivalence.** When the source carries its module topology
-and the target is a topological `A`-module, forgetting continuity identifies morphisms of
+/-- *Automatic continuity as an additive equivalence.* When the source carries its module topology
+and the target is a topological {lean}`A`-module, forgetting continuity identifies morphisms of
 continuous representations with algebraic intertwining maps. -/
 def intertwiningMapAddEquiv :
     Hom ρ σ ≃+ ρ.toRepresentation.IntertwiningMap σ.toRepresentation where
@@ -635,14 +648,14 @@ section AutomaticContinuityIdComp
 
 variable [TopologicalSpace A]
 
-/-- `ofIntertwiningMap` sends the identity intertwining map to `Hom.id`. -/
+/-- {name}`ofIntertwiningMap` sends the identity intertwining map to {name}`Hom.id`. -/
 @[simp]
 theorem ofIntertwiningMap_id [IsModuleTopology A M] :
     haveI := IsModuleTopology.toContinuousAdd A M
     ofIntertwiningMap (.id ρ.toRepresentation) = id ρ :=
   (rfl)
 
-/-- `ofIntertwiningMap` preserves composition. -/
+/-- {name}`ofIntertwiningMap` preserves composition. -/
 @[simp]
 theorem ofIntertwiningMap_comp [IsModuleTopology A M] [IsModuleTopology A N]
     [ContinuousAdd P] [ContinuousSMul A P]
@@ -661,9 +674,10 @@ variable {R V₁ V₂ : Type*} [CommSemiring R] [TopologicalSpace R]
   [AddCommMonoid V₂] [Module R V₂] [TopologicalSpace V₂] [ContinuousAdd V₂] [ContinuousSMul R V₂]
   {ρ₁ : ContinuousRep Γ R V₁} {ρ₂ : ContinuousRep Γ R V₂}
 
-/-- **Automatic continuity as an `R`-linear equivalence.** Over a commutative semiring, when the
-source carries its module topology and the target is a topological `R`-module, forgetting
-continuity is an `R`-linear isomorphism between `Hom ρ₁ ρ₂` and the algebraic intertwining maps. -/
+/-- *Automatic continuity as an {lean}`R`-linear equivalence.* Over a commutative semiring, when the
+source carries its module topology and the target is a topological {lean}`R`-module, forgetting
+continuity is an {lean}`R`-linear isomorphism between {lean}`Hom ρ₁ ρ₂` and the algebraic
+intertwining maps. -/
 def intertwiningMapEquiv :
     Hom ρ₁ ρ₂ ≃ₗ[R] ρ₁.toRepresentation.IntertwiningMap ρ₂.toRepresentation where
   __ := intertwiningMapAddEquiv
@@ -695,22 +709,23 @@ def toHom (e : Iso ρ σ) : Hom ρ σ where
   toIntertwiningMap := e.toRepresentationEquiv.toIntertwiningMap
   cont := e.continuous_toFun
 
-/-- `Iso.toHom` has the same underlying function as the isomorphism. -/
+/-- {name}`Iso.toHom` has the same underlying function as the isomorphism. -/
 @[simp]
 theorem coe_toHom (e : Iso ρ σ) : ⇑e.toHom = e :=
   (rfl)
 
-/-- Evaluating `Iso.toHom` evaluates the isomorphism. -/
+/-- Evaluating {name}`Iso.toHom` evaluates the isomorphism. -/
 theorem toHom_apply (e : Iso ρ σ) (x : M) : e.toHom x = e x :=
   (rfl)
 
-/-- The algebraic intertwining map of `e.toHom` is that of `e.toRepresentationEquiv`. -/
+/-- The algebraic intertwining map of {lean}`e.toHom` is that of {lean}`e.toRepresentationEquiv`. -/
 @[simp]
 theorem toIntertwiningMap_toHom (e : Iso ρ σ) :
     e.toHom.toIntertwiningMap = e.toRepresentationEquiv.toIntertwiningMap :=
   (rfl)
 
-/-- The continuous linear map of `e.toHom` is `e.toContinuousLinearEquiv.toContinuousLinearMap`. -/
+/-- The continuous linear map of {lean}`e.toHom` is
+{lean}`e.toContinuousLinearEquiv.toContinuousLinearMap`. -/
 @[simp]
 theorem toContinuousLinearMap_toHom (e : Iso ρ σ) :
     e.toHom.toContinuousLinearMap = e.toContinuousLinearEquiv.toContinuousLinearMap :=
@@ -722,7 +737,7 @@ theorem toHom_refl : (refl ρ).toHom = .id ρ := by
   ext
   simp
 
-/-- `Iso.trans` reverses into `Hom.comp`, matching function composition order. -/
+/-- {name}`Iso.trans` reverses into {name}`Hom.comp`, matching function composition order. -/
 @[simp]
 theorem toHom_trans (e : Iso ρ σ) (f : Iso σ τ) :
     (e.trans f).toHom = f.toHom.comp e.toHom := by
@@ -741,7 +756,7 @@ theorem symm_toHom_comp_toHom (e : Iso ρ σ) : e.symm.toHom.comp e.toHom = .id 
   ext
   simp
 
-/-- `Iso.toHom` commutes with `Iso.ofEquiv` and `Hom.ofIntertwiningMap`. -/
+/-- {name}`Iso.toHom` commutes with {name}`Iso.ofEquiv` and {name}`Hom.ofIntertwiningMap`. -/
 @[simp]
 theorem toHom_ofEquiv [TopologicalSpace A] [IsModuleTopology A M] [IsModuleTopology A N]
     (e : ρ.toRepresentation.Equiv σ.toRepresentation) :
@@ -817,7 +832,7 @@ def intertwiningMapOfBaseChange
     rw [toRepresentation_baseChange, toRepresentation_baseChange]
     exact f.isIntertwining' g
 
-/-- `intertwiningMapOfBaseChange` preserves the underlying linear map. -/
+/-- {name}`intertwiningMapOfBaseChange` preserves the underlying linear map. -/
 @[simp]
 theorem intertwiningMapOfBaseChange_toLinearMap
     (f : (ρ.toRepresentation.baseChange B).IntertwiningMap (σ.toRepresentation.baseChange B)) :
@@ -825,18 +840,18 @@ theorem intertwiningMapOfBaseChange_toLinearMap
   (rfl)
 
 /-- Extension of scalars of a morphism of continuous representations along a continuous coefficient
-map `A → B`. -/
+map $`A \to B`. -/
 noncomputable def Hom.baseChange (f : Hom ρ σ) : Hom (ρ.baseChange B) (σ.baseChange B) :=
   haveI := IsModuleTopology.toContinuousAdd B (B ⊗[A] N)
   .ofIntertwiningMap (intertwiningMapOfBaseChange B (f.toIntertwiningMap.baseChange B))
 
-/-- The linear map underlying `f.baseChange B` is the base change of `f.toLinearMap`. -/
+/-- The linear map underlying {lean}`f.baseChange B` is the base change of {lean}`f.toLinearMap`. -/
 @[simp]
 theorem Hom.toLinearMap_baseChange (f : Hom ρ σ) :
     (f.baseChange B).toLinearMap = f.toLinearMap.baseChange B :=
   f.toIntertwiningMap.toLinearMap_baseChange B
 
-/-- On pure tensors, `Hom.baseChange` acts on the second factor. -/
+/-- On pure tensors, {name}`Hom.baseChange` acts on the second factor. -/
 @[simp]
 theorem Hom.baseChange_tmul (f : Hom ρ σ) (b : B) (x : M) :
     f.baseChange B (b ⊗ₜ x) = b ⊗ₜ f x :=
@@ -875,7 +890,7 @@ theorem Hom.baseChange_comp [TopologicalSpace (B ⊗[A] P)] [IsModuleTopology B 
   apply Hom.toLinearMap_injective
   simp [LinearMap.baseChange_comp]
 
-/-- Scalar extension commutes with `Iso.toHom`. -/
+/-- Scalar extension commutes with {name}`Iso.toHom`. -/
 @[simp]
 theorem Iso.toHom_baseChange (e : Iso ρ σ) :
     (e.baseChange B).toHom = e.toHom.baseChange B := by

@@ -8,10 +8,12 @@ module
 public import TauCeti.RepresentationTheory.Coinduced.Level
 import TauCeti.LinearAlgebra.Span.Pi
 
+set_option doc.verso true
+
 /-!
 # Spanning a coinduced character level by bounded forms
 
-`Representation.mem_range_weightSpaceCoindEval_iff` characterizes the values that can be
+{name}`Representation.mem_range_weightSpaceCoindEval_iff` characterizes the values that can be
 prescribed at double-coset representatives by their stabilizer relations. This permits extending
 a coefficient vector by zero away from its own class. For finitely many classes, if the stabilizers
 act trivially and the pointwise constraint contains zero at each representative and is preserved by
@@ -21,12 +23,15 @@ and a size bound, both transported by the left and right covariance laws.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–6, for the double-coset
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–6, for the double-coset
   model.
 
-This is the passage from vectors to short delta forms in `New.isShort_deltaForm` and
-`New.span_isShort_eq_top` in `New/UpperBound/Size/ShortColumns.lean` of
+This is the passage from vectors to short delta forms in the source's lemma on short delta forms and
+the source's spanning lemma for short vectors in
+[New/UpperBound/Size/ShortColumns.lean][ShortColumns] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
 
 public section

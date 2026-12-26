@@ -22,77 +22,87 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Order.SupIndep
 -- `Subrepresentation`, whose weight spaces are the traces of the ambient ones.
 public import Mathlib.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the diagonal torus of the general linear group
 
-A vector `w` of a representation `ρ` of `GL n k` has **weight** `l : Fin n → ℤ` when every
-invertible diagonal matrix `GeneralLinearGroup.diagonal t` scales it by `∏ i, tᵢ ^ lᵢ`. The vectors
-of weight `l` form
-the **weight space** `TauCeti.weightSpace ρ l`, and this file builds that space and the two facts
-that make weights a decomposition rather than a labelling: the weight spaces are independent, and
-the standard representation is the internal direct sum of its weight spaces, which are its
-coordinate lines.
+A vector $`w` of a representation $`\rho` of $`\operatorname{GL}(n, k)` has *weight*
+{forward_lean (ns := TauCeti)}`(l : Fin n → ℤ)` when every invertible diagonal matrix
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` scales it by
+$`\prod_i t_i^{l_i}`. The vectors of weight $`l` form the *weight space*
+$`\operatorname{weightSpace}(\rho, l)`, and this file builds that space and the two facts that make
+weights a decomposition rather than a labelling: the weight spaces are independent, and the standard
+representation is the internal direct sum of its weight spaces, which are its coordinate lines.
 
-The scalar `∏ i, tᵢ ^ lᵢ` is the split-torus character `TauCeti.weightChar k l`, built in
-`TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic`. The weight space is an intersection of
-eigenspaces, one for each point of the torus, so independence is that of the joint eigenspaces of a
-representation indexed by characters — `TauCeti.iSupIndep_iInf_eigenspace_unitHom` — transported
-along `l ↦ TauCeti.weightChar k l`. That transport needs the map to be injective, and that is
-where the coefficients enter: over `𝔽₂` the torus is trivial
-(`TauCeti.diagonalTorus_eq_bot`), every `l` gives the same character, and the whole module is a
-weight space for every weight at once, so nothing is independent. Rather than fix the coefficients,
-every statement below that separates weights takes `Function.Injective (weightChar k)` as a
-hypothesis. `TauCeti.weightChar_injective` discharges it over an infinite field, and
-`TauCeti.weightChar_injective_of_algebraRat` over a field that is a `ℚ`-algebra.
+The scalar $`\prod_i t_i^{l_i}` is the split-torus character {name}`TauCeti.weightChar` of $`k` at
+$`l`, built in {module}`TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic`. The weight space is an
+intersection of eigenspaces, one for each point of the torus, so independence is that of the joint
+eigenspaces of a representation indexed by characters —
+{name}`TauCeti.iSupIndep_iInf_eigenspace_unitHom` — transported along
+$`l \mapsto \operatorname{weightChar}(k, l)`. That transport needs the map to be injective, and that
+is where the coefficients enter: over $`\mathbb{F}_2` the torus is trivial
+({name}`TauCeti.diagonalTorus_eq_bot`), every $`l` gives the same character, and the whole module is
+a weight space for every weight at once, so nothing is independent. Rather than fix the
+coefficients, every statement below that separates weights takes {name}`Function.Injective` of
+{name (full := TauCeti.weightChar)}`weightChar` $`k` as a hypothesis.
+{name}`TauCeti.weightChar_injective` discharges it over an infinite field, and
+{name}`TauCeti.weightChar_injective_of_algebraRat` over a field that is a $`\mathbb{Q}`-algebra.
 
 The definitions themselves need only a commutative ring, and are stated there.
 
 ## Main definitions
 
-* `TauCeti.weightSpace`: the space of vectors on which the diagonal torus acts through
-  `TauCeti.weightChar`.
+* {forward}`TauCeti.weightSpace`: the space of vectors on which the diagonal torus acts through
+  {name}`TauCeti.weightChar`.
 
 ## Main results
 
-* `TauCeti.iSupIndep_weightSpace`: **the weight spaces of a representation of `GL n k` are
-  independent**, as soon as distinct weights give distinct characters.
-* `TauCeti.weightSpace_stdRep_single` and `TauCeti.weightSpace_stdRep_eq_bot`: the weight spaces of
-  the standard representation are exactly its coordinate lines, the line `k ∙ eᵢ` carrying the
-  weight `Pi.single i 1` and every other weight space vanishing.
-* `TauCeti.isInternal_weightSpace_of_iSup_eq_top`: **a representation whose weight spaces span it
-  is their internal direct sum**, as soon as distinct weights give distinct characters.
-* `TauCeti.isCompl_weightSpace_iSup_ne`: in such a representation, each weight space is
+* {forward}`TauCeti.iSupIndep_weightSpace`: *the weight spaces of a representation of
+  $`\operatorname{GL}(n, k)` are independent*, as soon as distinct weights give distinct characters.
+* {forward}`TauCeti.weightSpace_stdRep_single` and {forward}`TauCeti.weightSpace_stdRep_eq_bot`: the
+  weight spaces of the standard representation are exactly its coordinate lines, the line
+  $`k \cdot e_i` carrying the weight {forward_lean}`(Pi.single i 1 : Fin n → ℤ)` and every other
+  weight space vanishing.
+* {forward}`TauCeti.isInternal_weightSpace_of_iSup_eq_top`: *a representation whose weight spaces
+  span it is their internal direct sum*, as soon as distinct weights give distinct characters.
+* {forward}`TauCeti.isCompl_weightSpace_iSup_ne`: in such a representation, each weight space is
   complementary to the span of the others.
-* `TauCeti.isInternal_weightSpace_stdRep`: **the standard representation is the internal direct sum
-  of its weight spaces.**
-* `TauCeti.weightSpace_detPowerRep`: all of `det ^ m` has the constant weight `m`, that is, its
-  weight space at the constant sequence `m` is `⊤`. Over a general commutative ring this says
-  nothing about the other weight spaces — over `𝔽₂` all of them are `⊤` as well.
-* `TauCeti.map_weightSpace_le_of_commute`: **an operator commuting with the torus action preserves
-  every weight space**, so when the ambient representation is the internal direct sum of its weight
-  spaces, a subrepresentation the operator cuts out inherits that decomposition.
-* `Subrepresentation.weightSpace_toRepresentation`: **the weight spaces of a
-  subrepresentation are the traces of the ambient ones**, with
-  `Subrepresentation.weightSpace_toRepresentation_eq_bot_iff` giving the criterion for a weight
-  not to occur in the subrepresentation.
-* `Representation.IntertwiningMap.map_weightSpace_le` and `Representation.Equiv.map_weightSpace`:
-  **intertwining maps preserve weights**, and an equivalence of representations matches their
-  weight spaces, so that the weights of a representation are an isomorphism invariant
-  (`Representation.Equiv.weightSpace_eq_bot_iff`).
-* `TauCeti.eq_of_forall_sum_filter_lt_le` and
-  `Representation.Equiv.eq_of_forall_sum_filter_lt_le`: the dominance order on integer weights is
-  antisymmetric, and hence a highest weight is an isomorphism invariant.
+* {forward}`TauCeti.isInternal_weightSpace_stdRep`: *the standard representation is the internal
+  direct sum of its weight spaces.*
+* {forward}`TauCeti.weightSpace_detPowerRep`: all of $`\det^m` has the constant weight $`m`, that
+  is, its weight space at the constant sequence $`m` is $`\top`. Over a general commutative ring
+  this says nothing about the other weight spaces — over $`\mathbb{F}_2` all of them are $`\top` as
+  well.
+* {forward}`TauCeti.map_weightSpace_le_of_commute`: *an operator commuting with the torus action
+  preserves every weight space*, so when the ambient representation is the internal direct sum of
+  its weight spaces, a subrepresentation the operator cuts out inherits that decomposition.
+* {forward}`Subrepresentation.weightSpace_toRepresentation`: *the weight spaces of a
+  subrepresentation are the traces of the ambient ones*, with
+  {forward}`Subrepresentation.weightSpace_toRepresentation_eq_bot_iff` giving the criterion for a
+  weight not to occur in the subrepresentation.
+* {forward}`Representation.IntertwiningMap.map_weightSpace_le` and
+  {forward}`Representation.Equiv.map_weightSpace`: *intertwining maps preserve weights*, and an
+  equivalence of representations matches their weight spaces, so that the weights of a
+  representation are an isomorphism invariant
+  ({forward}`Representation.Equiv.weightSpace_eq_bot_iff`).
+* {forward}`TauCeti.eq_of_forall_sum_filter_lt_le` and
+  {forward}`Representation.Equiv.eq_of_forall_sum_filter_lt_le`: the dominance order on integer
+  weights is antisymmetric, and hence a highest weight is an isomorphism invariant.
 
 ## Implementation notes
 
-The weight space is indexed by `l : Fin n → ℤ`, not by a character of the torus, because that is the
-index the highest-weight theory runs on; `TauCeti.weightChar` is the translation between the two,
-and the separation hypothesis says the translation is faithful.
+The weight space is indexed by {forward_lean (ns := TauCeti)}`(l : Fin n → ℤ)`, not by a character
+of the torus, because that is the index the highest-weight theory runs on;
+{name}`TauCeti.weightChar` is the translation between the two, and the separation hypothesis says
+the translation is faithful.
 
-The intersection defining `TauCeti.weightSpace` runs over `t : Fin n → kˣ` rather than over
-`TauCeti.diagonalTorus k n` itself: `Matrix.GeneralLinearGroup.diagonal` is onto the torus
-(`TauCeti.mem_diagonalTorus_iff_exists_diagGL`), so the two conditions agree, and the
+The intersection defining {forward}`TauCeti.weightSpace` runs over
+$`t \colon \operatorname{Fin}(n) \to k^\times` rather than over {name}`TauCeti.diagonalTorus` of
+$`k` and $`n` itself: {name}`Matrix.GeneralLinearGroup.diagonal` is onto the torus
+({name}`TauCeti.mem_diagonalTorus_iff_exists_diagGL`), so the two conditions agree, and the
 coordinatewise form is the one every computation below uses.
 
 Weight spaces are intersections of honest eigenspaces, not of generalised ones: a torus element
@@ -100,7 +110,7 @@ acts on a weight vector by an honest scalar, and independence is available in th
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -118,8 +128,9 @@ variable {W : Type v} [AddCommGroup W] [Module k W]
 
 /-! ## The weight spaces of a representation -/
 
-/-- The **weight space** of weight `l : Fin n → ℤ`: the vectors that every invertible diagonal
-matrix `GeneralLinearGroup.diagonal t` scales by `∏ i, tᵢ ^ lᵢ`. -/
+/-- The *weight space* of weight {lean}`l : Fin n → ℤ`: the vectors that every invertible diagonal
+matrix {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` scales
+by $`\prod_i t_i^{l_i}`. -/
 def weightSpace (ρ : Representation k (GL (Fin n) k) W) (l : Fin n → ℤ) : Submodule k W :=
   ⨅ t : Fin n → kˣ, Module.End.eigenspace (ρ (GeneralLinearGroup.diagonal t))
       ((weightChar k l t : kˣ) : k)
@@ -153,14 +164,14 @@ theorem apply_scalar_of_mem_weightSpace {ρ : Representation k (GL (Fin n) k) W}
   rw [weightChar_apply, torusCharacter_def, Finset.prod_zpow_eq_zpow_sum, diagGL_const] at h
   exact h
 
-/-- **An operator commuting with the torus action preserves every weight space.**  A weight space
+/-- *An operator commuting with the torus action preserves every weight space.*  A weight space
 is a joint eigenspace of the torus, and an operator commuting with an endomorphism carries each of
 its eigenvectors to an eigenvector of the same eigenvalue.
 
 The operator therefore acts on each weight space separately, which is how a subrepresentation cut
-out of `W` by such an operator inherits a weight decomposition of `W` — when `W` has one, that is;
-the statement itself says nothing about whether the weight spaces of `W` span it or are
-independent. -/
+out of {lean}`W` by such an operator inherits a weight decomposition of {lean}`W` — when {lean}`W`
+has one, that is; the statement itself says nothing about whether the weight spaces of {lean}`W`
+span it or are independent. -/
 theorem map_weightSpace_le_of_commute {ρ : Representation k (GL (Fin n) k) W} (l : Fin n → ℤ)
     {φ : Module.End k W} (hφ : ∀ t : Fin n → kˣ, Commute φ (ρ (GeneralLinearGroup.diagonal t))) :
     (weightSpace ρ l).map φ ≤ weightSpace ρ l := by
@@ -170,7 +181,7 @@ theorem map_weightSpace_le_of_commute {ρ : Representation k (GL (Fin n) k) W} (
   intro t
   rw [← (hφ t).apply_apply, hw t, map_smul]
 
-/-- The span of the weight spaces other than `l` is stable under the torus. -/
+/-- The span of the weight spaces other than {lean}`l` is stable under the torus. -/
 theorem iSup_weightSpace_ne_le_comap {ρ : Representation k (GL (Fin n) k) W} (l : Fin n → ℤ)
     (t : Fin n → kˣ) :
     (⨆ (l' : Fin n → ℤ) (_ : l' ≠ l), weightSpace ρ l') ≤
@@ -193,9 +204,9 @@ open TauCeti
 variable {k : Type u} [CommRing k] {n : ℕ}
 variable {W : Type v} [AddCommGroup W] [Module k W]
 
-/-- **The weight spaces of a subrepresentation are the traces of the ambient ones**: a vector of a
-subrepresentation has weight `l` exactly when it has weight `l` in the ambient representation, the
-torus acting on it by the same scalar either way. -/
+/-- *The weight spaces of a subrepresentation are the traces of the ambient ones*: a vector of a
+subrepresentation has weight {lean}`l` exactly when it has weight {lean}`l` in the ambient
+representation, the torus acting on it by the same scalar either way. -/
 theorem weightSpace_toRepresentation {ρ : Representation k (GL (Fin n) k) W}
     (S : Subrepresentation ρ) (l : Fin n → ℤ) :
     weightSpace S.toRepresentation l = (weightSpace ρ l).comap S.toSubmodule.subtype := by
@@ -204,8 +215,8 @@ theorem weightSpace_toRepresentation {ρ : Representation k (GL (Fin n) k) W}
   refine forall_congr' fun t => ?_
   rw [Subrepresentation.toRepresentation_apply_coe, Submodule.coe_smul]
 
-/-- **A subrepresentation has no vector of weight `l` exactly when it meets the ambient weight
-space trivially.**  This is the form in which a weight is ruled out for a subrepresentation cut out
+/-- *A subrepresentation has no vector of weight {lean}`l` exactly when it meets the ambient weight
+space trivially.*  This is the form in which a weight is ruled out for a subrepresentation cut out
 of a weight-decomposed module. -/
 theorem weightSpace_toRepresentation_eq_bot_iff {ρ : Representation k (GL (Fin n) k) W}
     (S : Subrepresentation ρ) (l : Fin n → ℤ) :
@@ -222,9 +233,9 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 variable {V W : Type*} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
 variable {ρ : Representation k (GL (Fin n) k) V} {σ : Representation k (GL (Fin n) k) W}
 
-/-- **An intertwining map carries vectors of weight `l` to vectors of weight `l`**: it commutes
-with every torus element, so it maps each joint eigenvector to a joint eigenvector with the same
-eigenvalues. -/
+/-- *An intertwining map carries vectors of weight {lean}`l` to vectors of weight {lean}`l`*: it
+commutes with every torus element, so it maps each joint eigenvector to a joint eigenvector with the
+same eigenvalues. -/
 theorem map_weightSpace_le (f : IntertwiningMap ρ σ) (l : Fin n → ℤ) :
     (weightSpace ρ l).map f.toLinearMap ≤ weightSpace σ l := by
   rintro _ ⟨v, hv, rfl⟩
@@ -247,8 +258,8 @@ end Representation.IntertwiningMap
 
 namespace TauCeti
 
-/-- **The dominance order on integer vectors is antisymmetric**: two vectors each of whose partial
-sums `∑_{j < m}` bounds the other's agree. -/
+/-- *The dominance order on integer vectors is antisymmetric*: two vectors each of whose partial
+sums $`\sum_{j < m}` bounds the other's agree. -/
 theorem eq_of_forall_sum_filter_lt_le {n : ℕ} {a b : Fin n → ℤ}
     (hab : ∀ m : ℕ, ∑ j ∈ Finset.univ.filter fun j : Fin n => (j : ℕ) < m, a j ≤
       ∑ j ∈ Finset.univ.filter fun j : Fin n => (j : ℕ) < m, b j)
@@ -277,24 +288,24 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 variable {V W : Type*} [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
 variable {ρ : Representation k (GL (Fin n) k) V} {σ : Representation k (GL (Fin n) k) W}
 
-/-- **An equivalence of representations of `GL n k` carries each weight space onto the weight
-space of the same weight**, so isomorphic representations have the same weights, with the same
-multiplicities. -/
+/-- *An equivalence of representations of $`\operatorname{GL}(n, k)` carries each weight space onto
+the weight space of the same weight*, so isomorphic representations have the same weights, with the
+same multiplicities. -/
 theorem map_weightSpace (e : ρ.Equiv σ) (l : Fin n → ℤ) :
     (weightSpace ρ l).map (e.toLinearEquiv : V →ₗ[k] W) = weightSpace σ l := by
   refine le_antisymm (e.toIntertwiningMap.map_weightSpace_le l) fun w hw => ?_
   refine ⟨e.symm w, e.symm.toIntertwiningMap.map_weightSpace_le l ⟨w, hw, rfl⟩, ?_⟩
   exact e.apply_symm_apply w
 
-/-- **Isomorphic representations of `GL n k` have the same weights**: a weight space of one
-vanishes exactly when the corresponding weight space of the other does. -/
+/-- *Isomorphic representations of $`\operatorname{GL}(n, k)` have the same weights*: a weight space
+of one vanishes exactly when the corresponding weight space of the other does. -/
 theorem weightSpace_eq_bot_iff (e : ρ.Equiv σ) (l : Fin n → ℤ) :
     weightSpace ρ l = ⊥ ↔ weightSpace σ l = ⊥ := by
   rw [← e.map_weightSpace l, Submodule.map_eq_bot_iff]
 
-/-- **A highest weight is an isomorphism invariant.** If the weight `a` occurs in `ρ` and dominates
-every weight of `ρ`, and `b` plays the same role for `σ`, then a representation equivalence
-`e : ρ ≃ σ` forces `a = b`. -/
+/-- *A highest weight is an isomorphism invariant.* If the weight {lean}`a` occurs in {lean}`ρ` and
+dominates every weight of {lean}`ρ`, and {lean}`b` plays the same role for {lean}`σ`, then a
+representation equivalence $`e : \rho \simeq \sigma` forces $`a = b`. -/
 theorem eq_of_forall_sum_filter_lt_le (e : ρ.Equiv σ) {a b : Fin n → ℤ}
     (ha : weightSpace ρ a ≠ ⊥)
     (hρ : ∀ l, weightSpace ρ l ≠ ⊥ → ∀ m : ℕ,
@@ -319,15 +330,16 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 
 /-! ## The standard representation and the determinant powers -/
 
-/-- The `i`-th standard basis vector has weight `Pi.single i 1`: a diagonal matrix scales it by its
-`i`-th entry. -/
+/-- The {lean}`i`-th standard basis vector has weight {forward_lean}`(Pi.single i 1 : Fin n → ℤ)`: a
+diagonal matrix scales it by its {lean}`i`-th entry. -/
 theorem basisFun_mem_weightSpace_stdRep (i : Fin n) :
     Pi.basisFun k (Fin n) i ∈ weightSpace (stdRep k n) (Pi.single i 1) := by
   rw [mem_weightSpace_iff]
   intro t
   rw [stdRep_diagGL_apply_basisFun, weightChar_single]
 
-/-- The coordinate line `k ∙ eᵢ` consists of vectors of weight `Pi.single i 1`. -/
+/-- The coordinate line $`k \cdot e_i` consists of vectors of weight
+{forward_lean}`(Pi.single i 1 : Fin n → ℤ)`. -/
 theorem span_basisFun_le_weightSpace_stdRep (i : Fin n) :
     Submodule.span k {Pi.basisFun k (Fin n) i} ≤ weightSpace (stdRep k n) (Pi.single i 1) := by
   rw [Submodule.span_le, Set.singleton_subset_iff]
@@ -342,10 +354,10 @@ theorem iSup_weightSpace_stdRep_eq_top :
   exact le_iSup (fun l : Fin n → ℤ ↦ weightSpace (stdRep k n) l) (Pi.single i 1)
     (basisFun_mem_weightSpace_stdRep i)
 
-/-- **All of `det ^ m` has weight the constant sequence `m`**: a diagonal matrix acts on it by the
-`m`-th power of the product of its entries. Over a commutative ring this leaves the other weight
-spaces of `det ^ m` unconstrained — over `𝔽₂` the torus is trivial, so every one of them is `⊤`
-too. -/
+/-- *All of $`\det^m` has weight the constant sequence {lean}`m`*: a diagonal matrix acts on it by
+the {lean}`m`-th power of the product of its entries. Over a commutative ring this leaves the other
+weight spaces of $`\det^m` unconstrained — over $`\mathbb{F}_2` the torus is trivial, so every one
+of them is $`\top` too. -/
 @[simp]
 theorem weightSpace_detPowerRep (m : ℤ) :
     weightSpace (detPowerRep k n m) (fun _ ↦ m) = ⊤ := by
@@ -358,15 +370,16 @@ end CommRing
 
 /-! ## The weight spaces of the standard representation
 
-Here the coefficients must separate weights, in the sense that `l ↦ weightChar k l` is injective;
-`TauCeti.weightChar_injective` supplies that over an infinite field. -/
+Here the coefficients must separate weights, in the sense that
+$`l \mapsto \operatorname{weightChar}(k, l)` is injective; {name}`TauCeti.weightChar_injective`
+supplies that over an infinite field. -/
 
 section Domain
 
 variable {k : Type u} [CommRing k] [IsDomain k] {n : ℕ}
 
-/-- **A nonzero coordinate pins the weight.** If a vector of weight `l` in the standard
-representation has a nonzero `j`-th coordinate then `l = Pi.single j 1`. -/
+/-- *A nonzero coordinate pins the weight.* If a vector of weight {lean}`l` in the standard
+representation has a nonzero {lean}`j`-th coordinate then {lean}`l = Pi.single j 1`. -/
 theorem eq_single_of_mem_weightSpace_stdRep
     (hchar : Function.Injective (weightChar k (κ := Fin n))) {l : Fin n → ℤ} {w : Fin n → k}
     (hw : w ∈ weightSpace (stdRep k n) l) {j : Fin n} (hj : w j ≠ 0) :
@@ -377,7 +390,8 @@ theorem eq_single_of_mem_weightSpace_stdRep
   rw [weightChar_single]
   exact Units.ext (mul_right_cancel₀ hj h).symm
 
-/-- Off the weights `Pi.single i 1` the standard representation has no weight vectors. -/
+/-- Off the weights {forward_lean}`(Pi.single i 1 : Fin n → ℤ)` the standard representation has no
+weight vectors. -/
 theorem weightSpace_stdRep_eq_bot (hchar : Function.Injective (weightChar k (κ := Fin n)))
     {l : Fin n → ℤ} (hl : ∀ i : Fin n, l ≠ Pi.single i 1) :
     weightSpace (stdRep k n) l = ⊥ := by
@@ -385,7 +399,7 @@ theorem weightSpace_stdRep_eq_bot (hchar : Function.Injective (weightChar k (κ 
   by_contra hj
   exact hl j (eq_single_of_mem_weightSpace_stdRep hchar hw hj)
 
-/-- **The weight spaces of the standard representation are its coordinate lines.** -/
+/-- *The weight spaces of the standard representation are its coordinate lines.* -/
 theorem weightSpace_stdRep_single (hchar : Function.Injective (weightChar k (κ := Fin n)))
     (i : Fin n) :
     weightSpace (stdRep k n) (Pi.single i 1) = Submodule.span k {Pi.basisFun k (Fin n) i} := by
@@ -410,19 +424,19 @@ section Field
 variable {k : Type u} [Field k] {n : ℕ}
 variable {W : Type v} [AddCommGroup W] [Module k W]
 
-/-- **The weight spaces of a representation of `GL n k` are independent**, as soon as distinct
-weights give distinct characters of the torus. The weight spaces are the joint eigenspaces of the
-representation `t ↦ ρ (GeneralLinearGroup.diagonal t)` of the torus indexed by the characters
-`weightChar k l`, and
-those are independent; the hypothesis makes the weight recoverable from its character, so indexing
-by weights keeps them distinct. -/
+/-- *The weight spaces of a representation of $`\operatorname{GL}(n, k)` are independent*, as soon
+as distinct weights give distinct characters of the torus. The weight spaces are the joint
+eigenspaces of the representation {lean}`fun t : Fin n → kˣ ↦ ρ (GeneralLinearGroup.diagonal t)` of
+the torus indexed by the characters $`\operatorname{weightChar}(k, l)`, and those are independent;
+the hypothesis makes the weight recoverable from its character, so indexing by weights keeps them
+distinct. -/
 theorem iSupIndep_weightSpace (hchar : Function.Injective (weightChar k (κ := Fin n)))
     (ρ : Representation k (GL (Fin n) k) W) :
     iSupIndep fun l : Fin n → ℤ ↦ weightSpace ρ l :=
   (iSupIndep_iInf_eigenspace_unitHom
       (ρ := (ρ : GL (Fin n) k →* Module.End k W).comp GeneralLinearGroup.diagonal)).comp hchar
 
-/-- **Spanning is the whole of the weight-space decomposition.** Once distinct weights give
+/-- *Spanning is the whole of the weight-space decomposition.* Once distinct weights give
 distinct characters, the weight spaces are independent for free, so a representation whose weight
 spaces span it is their internal direct sum. -/
 theorem isInternal_weightSpace_of_iSup_eq_top
@@ -440,7 +454,7 @@ theorem isCompl_weightSpace_iSup_ne (hchar : Function.Injective (weightChar k (�
     IsCompl (weightSpace ρ l) (⨆ (l' : Fin n → ℤ) (_ : l' ≠ l), weightSpace ρ l') :=
   (iSupIndep_weightSpace hchar ρ).isCompl_biSup_ne h l
 
-/-- **The standard representation is the internal direct sum of its weight spaces**: the
+/-- *The standard representation is the internal direct sum of its weight spaces*: the
 weight-space decomposition in its smallest instance. -/
 theorem isInternal_weightSpace_stdRep (hchar : Function.Injective (weightChar k (κ := Fin n))) :
     DirectSum.IsInternal fun l : Fin n → ℤ ↦ weightSpace (stdRep k n) l :=

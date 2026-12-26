@@ -8,53 +8,60 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.EvenToOdd
 public import TauCeti.RepresentationTheory.Continuous.EquivariantIndex
 public import TauCeti.RepresentationTheory.Continuous.EvenToOdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of the even-to-odd part of an equivariant odd operator
 
-Let a monoid `G` act on a Hilbert space `E` by a strongly continuous representation `π`, let `Γ`
-be a grading of `E` commuting with `π`, and let `D` be a self-adjoint operator with closed range,
-commuting with `π` and anticommuting with `Γ`. The even-to-odd part `D⁺ : dom D ∩ E⁺ → E⁻` of `D`
-(`LinearPMap.evenToOddIntertwiningMap`) is an intertwining map, and when it is Fredholm its
-equivariant index (`ContIntertwiningMap.equivariantIndex`) is
+Let a monoid $`G` act on a Hilbert space $`E` by a strongly continuous representation $`\pi`, let
+$`\Gamma` be a grading of $`E` commuting with $`\pi`, and let $`D` be a self-adjoint operator with
+closed range, commuting with $`\pi` and anticommuting with $`\Gamma`. The even-to-odd part
+$`D^+ : \operatorname{dom}(D) \cap E^+ \to E^-` of $`D`
+({name}`LinearPMap.evenToOddIntertwiningMap`) is an intertwining map, and when it is Fredholm its
+equivariant index ({name}`ContIntertwiningMap.equivariantIndex`) is
 
-`ind_G D⁺ = [ker D ∩ E⁺] - [ker D ∩ E⁻]`
+$`\operatorname{ind}_G D^+ = [\ker D \cap E^+] - [\ker D \cap E^-]`
 
-(`LinearPMap.equivariantIndex_evenToOddIntertwiningMap`), where `G` acts on the two parts of the
-kernel of `D` by restriction of `π` (`LinearPMap.kerInfEigenspaceRepresentation`). This refines the
-index formula `LinearPMap.index_evenToOddPart`: its two identifications, of `ker D⁺` with
-`ker D ∩ E⁺` through the first projection and of `coker D⁺` with `ker D ∩ E⁻`
-(`LinearPMap.kerEvenToOddPartEquiv`, `LinearPMap.cokerEvenToOddPartEquiv`), commute with the
-actions. When the two parts of the kernel are themselves identified with other representations,
-the formula is read through these identifications
-(`LinearPMap.equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv`); for the graded
-tensor sum `D_A ⊗ 1 + Γ ⊗ D_B` of two Hermitian dilations they are tensor products of kernels, and
-this gives the product formula for the equivariant index
-(`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`).
+({forward}`LinearPMap.equivariantIndex_evenToOddIntertwiningMap`), where $`G` acts on the two parts
+of the kernel of $`D` by restriction of $`\pi` ({name}`LinearPMap.kerInfEigenspaceRepresentation`).
+This refines the index formula {name}`LinearPMap.index_evenToOddPart`: its two identifications, of
+$`\ker D^+` with $`\ker D \cap E^+` through the first projection and of $`\operatorname{coker}(D^+)`
+with $`\ker D \cap E^-` ({name}`LinearPMap.kerEvenToOddPartEquiv`,
+{name}`LinearPMap.cokerEvenToOddPartEquiv`), commute with the actions. When the two parts of the
+kernel are themselves identified with other representations, the formula is read through these
+identifications
+({forward}`LinearPMap.equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv`); for the
+graded tensor sum $`D_A \otimes 1 + \Gamma \otimes D_B` of two Hermitian dilations they are tensor
+products of kernels, and this gives the product formula for the equivariant index
+({name (scope := "TauCeti.RepresentationTheory.Continuous.EquivariantIndex.GradedTensorSum")}`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`).
 
-The even part `dom D ∩ E⁺` of the graph space is a subspace of a subspace of `E × E`, and its
-normed space structure is not found by instance search from that of `E` in the presence of an
-inner product. The statements therefore give the carriers of `D⁺` explicitly, so that their
-instances are unified with those in the type of `LinearPMap.evenToOddIntertwiningMap`, as in
-`LinearPMap.isUnitary_evenGraphSpaceRepresentation`. For concrete Hilbert spaces, such as spaces of
-`L²` sections, even these statements are too slow to elaborate, so the equivariant index of `D⁺`
-for an operator `D` that is Fredholm on its graph space is also given a name,
-`LinearPMap.evenToOddEquivariantIndex`, whose arguments involve only `E`.
+The even part $`\operatorname{dom}(D) \cap E^+` of the graph space is a subspace of a subspace of
+$`E \times E`, and its normed space structure is not found by instance search from that of $`E` in
+the presence of an inner product. The statements therefore give the carriers of $`D^+` explicitly,
+so that their instances are unified with those in the type of
+{name}`LinearPMap.evenToOddIntertwiningMap`, as in
+{name}`LinearPMap.isUnitary_evenGraphSpaceRepresentation`. For concrete Hilbert spaces, such as
+spaces of $`L^2` sections, even these statements are too slow to elaborate, so the equivariant index
+of $`D^+` for an operator $`D` that is Fredholm on its graph space is also given a name,
+{forward}`LinearPMap.evenToOddEquivariantIndex`, whose arguments involve only $`E`.
 
 ## Main statements
 
-* `LinearPMap.isFredholm_evenToOddIntertwiningMap`: `D⁺` is Fredholm when `D` is Fredholm on its
-  graph space.
-* `LinearPMap.evenToOddEquivariantIndex`: the equivariant index of `D⁺` for such `D`, with
-  `LinearPMap.evenToOddEquivariantIndex_eq_sub`: it is `[ker D ∩ E⁺] - [ker D ∩ E⁻]`.
-* `LinearPMap.equivariantIndex_evenToOddIntertwiningMap`:
-  `ind_G D⁺ = [ker D ∩ E⁺] - [ker D ∩ E⁻]`.
-* `LinearPMap.equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv`: the same, read
-  through equivariant identifications of `ker D ∩ E⁺` and `ker D ∩ E⁻`.
+* {forward}`LinearPMap.isFredholm_evenToOddIntertwiningMap`: $`D^+` is Fredholm when $`D` is
+  Fredholm on its graph space.
+* {forward}`LinearPMap.evenToOddEquivariantIndex`: the equivariant index of $`D^+` for such $`D`,
+  with {forward}`LinearPMap.evenToOddEquivariantIndex_eq_sub`: it is
+  $`[\ker D \cap E^+] - [\ker D \cap E^-]`.
+* {forward}`LinearPMap.equivariantIndex_evenToOddIntertwiningMap`:
+  $`\operatorname{ind}_G D^+ = [\ker D \cap E^+] - [\ker D \cap E^-]`.
+* {forward}`LinearPMap.equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv`: the same,
+  read through equivariant identifications of $`\ker D \cap E^+` and $`\ker D \cap E^-`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6 (the equivariant index) and §9 (the even-to-odd part of the graded product).
 -/
 
@@ -64,7 +71,7 @@ open CategoryTheory ContRepresentation Module Module.End TauCeti
 
 namespace LinearPMap
 
-/-! ### The equivariant index of the even-to-odd part, as a function of `D` -/
+/-! ### The equivariant index of the even-to-odd part, as a function of $`D` -/
 
 section Normed
 
@@ -73,10 +80,10 @@ variable {𝕜 G E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] 
   {π : ContRepresentation 𝕜 G E}
 
 omit [CompleteSpace 𝕜] [TopologicalSpace G] in
-/-- **The even-to-odd part is Fredholm.** If `D` is Fredholm on its graph space and anticommutes
-with an involution `Γ`, its even-to-odd part `D⁺ : dom D ∩ E⁺ → E⁻`, as an intertwining map, is
-Fredholm. This is `LinearPMap.isFredholm_evenToOddPart`, stated with the instances in the type of
-`LinearPMap.evenToOddIntertwiningMap`. -/
+/-- *The even-to-odd part is Fredholm.* If {lean}`D` is Fredholm on its graph space and anticommutes
+with an involution {lean}`Γ`, its even-to-odd part $`D^+ : \operatorname{dom}(D) \cap E^+ \to E^-`,
+as an intertwining map, is Fredholm. This is {name}`LinearPMap.isFredholm_evenToOddPart`, stated
+with the instances in the type of {name}`LinearPMap.evenToOddIntertwiningMap`. -/
 theorem isFredholm_evenToOddIntertwiningMap
     (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) (hD : D.IsEquivariant π π)
     (hΓπ : ∀ g, Commute Γ (π g)) (hΓinv : Function.Involutive Γ) (hF : D.graphSnd.IsFredholm) :
@@ -84,17 +91,18 @@ theorem isFredholm_evenToOddIntertwiningMap
   rw [toContinuousLinearMap_evenToOddIntertwiningMap]
   exact isFredholm_evenToOddPart hΓ hΓinv hF
 
-/-- **The equivariant index of the even-to-odd part.** Let `D` commute with a strongly continuous
-representation `π` and anticommute with an involution `Γ` that commutes with `π`, and let `D` be
-Fredholm on its graph space. Then its even-to-odd part `D⁺ : dom D ∩ E⁺ → E⁻`
-(`LinearPMap.evenToOddIntertwiningMap`) is Fredholm
-(`LinearPMap.isFredholm_evenToOddIntertwiningMap`), and this is its equivariant index
-`ind_G D⁺ = [ker D⁺] - [coker D⁺]` (`LinearPMap.evenToOddEquivariantIndex_def`),
-the virtual representation computed by `LinearPMap.evenToOddEquivariantIndex_eq_sub`.
+/-- *The equivariant index of the even-to-odd part.* Let {lean}`D` commute with a strongly
+continuous representation {lean}`π` and anticommute with an involution {lean}`Γ` that commutes with
+{lean}`π`, and let {lean}`D` be Fredholm on its graph space. Then its even-to-odd part
+$`D^+ : \operatorname{dom}(D) \cap E^+ \to E^-` ({name}`LinearPMap.evenToOddIntertwiningMap`) is
+Fredholm ({name}`LinearPMap.isFredholm_evenToOddIntertwiningMap`), and this is its equivariant index
+$`\operatorname{ind}_G D^+ = [\ker D^+] - [\operatorname{coker} D^+]`
+({forward}`LinearPMap.evenToOddEquivariantIndex_def`), the virtual representation computed by
+{forward}`LinearPMap.evenToOddEquivariantIndex_eq_sub`.
 
-Its instances on the even part of the graph space are those in the type of `D⁺`, and its arguments
-involve only `E`, so that it can be stated for concrete spaces `E`, for which instance search on
-that subspace of a subspace of `E × E` is too slow. -/
+Its instances on the even part of the graph space are those in the type of $`D^+`, and its arguments
+involve only {lean}`E`, so that it can be stated for concrete spaces {lean}`E`, for which instance
+search on that subspace of a subspace of $`E \times E` is too slow. -/
 noncomputable def evenToOddEquivariantIndex
     (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) (hD : D.IsEquivariant π π)
     (hΓπ : ∀ g, Commute Γ (π g)) (hΓinv : Function.Involutive Γ) (hF : D.graphSnd.IsFredholm)
@@ -106,8 +114,8 @@ noncomputable def evenToOddEquivariantIndex
     (continuous_evenGraphSpaceRepresentation_apply hΓ hD hΓπ hπ)
     (continuous_eigenspaceRepresentation_apply hΓπ (-1) hπ)
 
-/-- `LinearPMap.evenToOddEquivariantIndex` is the equivariant index of the intertwining map
-`D⁺` (`LinearPMap.evenToOddIntertwiningMap`). -/
+/-- {name}`LinearPMap.evenToOddEquivariantIndex` is the equivariant index of the intertwining map
+$`D^+` ({name}`LinearPMap.evenToOddIntertwiningMap`). -/
 theorem evenToOddEquivariantIndex_def
     (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) (hD : D.IsEquivariant π π)
     (hΓπ : ∀ g, Commute Γ (π g)) (hΓinv : Function.Involutive Γ) (hF : D.graphSnd.IsFredholm)
@@ -131,16 +139,17 @@ variable {𝕜 G E : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G] [Norme
   [InnerProductSpace 𝕜 E] [CompleteSpace E] {D : E →ₗ.[𝕜] E} {Γ : E →L[𝕜] E}
   {π : ContRepresentation 𝕜 G E}
 
-/-- **The equivariant index of the even-to-odd part.** Let `D` be a self-adjoint operator with
-closed range on a Hilbert space `E`, commuting with a strongly continuous representation `π` and
-anticommuting with an involution `Γ` that commutes with `π`. If the even-to-odd part
-`D⁺ : dom D ∩ E⁺ → E⁻` is Fredholm, its equivariant index is
+/-- *The equivariant index of the even-to-odd part.* Let {lean}`D` be a self-adjoint operator with
+closed range on a Hilbert space {lean}`E`, commuting with a strongly continuous representation
+{lean}`π` and anticommuting with an involution {lean}`Γ` that commutes with {lean}`π`. If the
+even-to-odd part $`D^+ : \operatorname{dom}(D) \cap E^+ \to E^-` is Fredholm, its equivariant index
+is
 
-`ind_G D⁺ = [ker D ∩ E⁺] - [ker D ∩ E⁻]`,
+$`\operatorname{ind}_G D^+ = [\ker D \cap E^+] - [\ker D \cap E^-]`,
 
-where `G` acts on both parts of the kernel of `D` by restriction of `π`. This refines
-`LinearPMap.index_evenToOddPart`. The instance arguments, which hold whenever `D⁺` is Fredholm,
-are the ones needed to state the formula. -/
+where {lean}`G` acts on both parts of the kernel of {lean}`D` by restriction of {lean}`π`. This
+refines {name}`LinearPMap.index_evenToOddPart`. The instance arguments, which hold whenever $`D^+`
+is Fredholm, are the ones needed to state the formula. -/
 theorem equivariantIndex_evenToOddIntertwiningMap
     (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) (hD : D.IsEquivariant π π)
     (hΓπ : ∀ g, Commute Γ (π g)) (hΓinv : Function.Involutive Γ) (hDs : IsSelfAdjoint D)
@@ -196,14 +205,16 @@ theorem equivariantIndex_evenToOddIntertwiningMap
     -- `D⁺ (g w) = π g (D⁺ w) = π g y - π g k`, since `D⁺` commutes with the action of `G`.
     simpa [map_sub] using congr(π g $(congrArg Subtype.val hw))
 
-/-- **The equivariant index of the even-to-odd part is the graded kernel.** Let `D` be a
+/-- *The equivariant index of the even-to-odd part is the graded kernel.* Let {lean}`D` be a
 self-adjoint operator, Fredholm on its graph space, commuting with a strongly continuous
-representation `π` and anticommuting with an involution `Γ` that commutes with `π`. Then
+representation {lean}`π` and anticommuting with an involution {lean}`Γ` that commutes with
+{lean}`π`. Then
 
-`ind_G D⁺ = [ker D ∩ E⁺] - [ker D ∩ E⁻]`,
+$`\operatorname{ind}_G D^+ = [\ker D \cap E^+] - [\ker D \cap E^-]`,
 
-where `G` acts on both parts of the kernel of `D` by restriction of `π`. The instance arguments,
-which hold since `D` is Fredholm, are the ones needed to state the formula. -/
+where {lean}`G` acts on both parts of the kernel of {lean}`D` by restriction of {lean}`π`. The
+instance arguments, which hold since {lean}`D` is Fredholm, are the ones needed to state the
+formula. -/
 theorem evenToOddEquivariantIndex_eq_sub
     (hΓ : ∀ x y, (x, y) ∈ D.graph → (Γ x, -Γ y) ∈ D.graph) (hD : D.IsEquivariant π π)
     (hΓπ : ∀ g, Commute Γ (π g)) (hΓinv : Function.Involutive Γ) (hDs : IsSelfAdjoint D)
@@ -218,10 +229,11 @@ theorem evenToOddEquivariantIndex_eq_sub
   equivariantIndex_evenToOddIntertwiningMap hΓ hD hΓπ hΓinv hDs
     (by simpa only [range_graphSnd] using hF.isClosed_range) _ hπ
 
-/-- **The equivariant index of the even-to-odd part, from models of the parts of the kernel.**
-Under the hypotheses of `LinearPMap.equivariantIndex_evenToOddIntertwiningMap`, if the even and
-odd parts `ker D ∩ E⁺` and `ker D ∩ E⁻` of the kernel of `D` are equivariantly identified with
-finite-dimensional representations `σ` and `σ'`, then `ind_G D⁺ = [σ] - [σ']`. -/
+/-- *The equivariant index of the even-to-odd part, from models of the parts of the kernel.* Under
+the hypotheses of {name}`LinearPMap.equivariantIndex_evenToOddIntertwiningMap`, if the even and odd
+parts $`\ker D \cap E^+` and $`\ker D \cap E^-` of the kernel of {lean}`D` are equivariantly
+identified with finite-dimensional representations {lean}`σ` and {lean}`σ'`, then
+$`\operatorname{ind}_G D^+ = [\sigma] - [\sigma']`. -/
 theorem equivariantIndex_evenToOddIntertwiningMap_eq_sub_of_linearEquiv {W W' : Type*}
     [NormedAddCommGroup W] [NormedSpace 𝕜 W] [FiniteDimensional 𝕜 W] [NormedAddCommGroup W']
     [NormedSpace 𝕜 W'] [FiniteDimensional 𝕜 W']

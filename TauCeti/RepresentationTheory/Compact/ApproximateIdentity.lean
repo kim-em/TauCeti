@@ -8,69 +8,79 @@ module
 public import TauCeti.Order.Filter.SmallSets
 public import TauCeti.RepresentationTheory.Compact.Convolution
 public import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate identities on a compact group
 
-Convolution against a continuous kernel smooths an `L²` class into a continuous function
-(`TauCeti.convolutionCLM`). This file supplies the kernels that make that smoothing harmless: for
-every neighbourhood `U` of the identity there is a **mollifying kernel** supported in `U`, and
-convolving a continuous function against a kernel supported in a small enough neighbourhood
-changes it by as little as one likes in the uniform norm.
+Convolution against a continuous kernel smooths an $`L^2` class into a continuous function
+({name}`TauCeti.convolutionCLM`). This file supplies the kernels that make that smoothing harmless:
+for every neighbourhood $`U` of the identity there is a *mollifying kernel* supported in $`U`, and
+convolving a continuous function against a kernel supported in a small enough neighbourhood changes
+it by as little as one likes in the uniform norm.
 
-A mollifying kernel is bundled as `TauCeti.IsMollifier U k`: the kernel is nonnegative, invariant
-under inversion, has unit mass for normalized Haar measure, and vanishes off `U`. Inversion
-invariance of a nonnegative kernel is the symmetry `k g⁻¹ = conj (k g)`, so `convolutionOperator k`
-is self-adjoint (`TauCeti.IsMollifier.isSelfAdjoint_convolutionOperator`); this is one of the two
-hypotheses of the spectral theorem for compact self-adjoint operators, the other, compactness,
+A mollifying kernel is bundled as {forward}`TauCeti.IsMollifier` applied to $`U` and $`k`: the
+kernel is nonnegative, invariant under inversion, has unit mass for normalized Haar measure, and
+vanishes off $`U`. Inversion invariance of a nonnegative kernel is the symmetry
+$`k(g^{-1}) = \operatorname{conj}(k(g))`, so $`\operatorname{convolutionOperator}(k)` is
+self-adjoint ({forward}`TauCeti.IsMollifier.isSelfAdjoint_convolutionOperator`); this is one of the
+two hypotheses of the spectral theorem for compact self-adjoint operators, the other, compactness,
 being no concern of this file.
 
 ## Main definitions
 
-* `TauCeti.IsMollifier`: `k` is a nonnegative, inversion-invariant, unit-mass continuous kernel
-  vanishing outside `U`.
+* {forward}`TauCeti.IsMollifier`: $`k` is a nonnegative, inversion-invariant, unit-mass continuous
+  kernel vanishing outside $`U`.
 
 ## Main statements
 
-* `TauCeti.exists_mem_nhds_one_norm_sub_le`: uniform continuity of a continuous function on a
-  compact group, in the form `‖f (z⁻¹ * x) - f x‖ ≤ ε` for `z` near `1`, uniformly in `x`.
-* `TauCeti.exists_isMollifier`: mollifying kernels exist supported in any neighbourhood of `1`.
-* `TauCeti.IsMollifier.norm_convolutionCLM_toLp_sub_le`: the uniform estimate
-  `‖k * f - f‖ ≤ ε` for a kernel supported where `f` varies by at most `ε`.
-* `TauCeti.exists_isMollifier_norm_convolutionCLM_toLp_sub_le`: **the approximate identity.** For
-  every continuous `f`, every `ε > 0` and every neighbourhood `U` of `1` there is a mollifying
-  kernel supported in `U` with `‖k * f - f‖ ≤ ε`.
-* `TauCeti.tendsto_convolutionCLM_toLp`: the same statement as convergence of a net of kernels
-  whose supports shrink to `1`.
-* `TauCeti.exists_isMollifier_tendsto_convolutionCLM_toLp`: **the approximate identity as a single
-  family.** One mollifying kernel for each neighbourhood of `1`, whose convolutions converge
-  uniformly to `f` as the neighbourhood shrinks, simultaneously for every continuous `f`.
+* {forward}`TauCeti.exists_mem_nhds_one_norm_sub_le`: uniform continuity of a continuous function on
+  a compact group, in the form $`\|f(z^{-1} x) - f(x)\| \le \varepsilon` for $`z` near $`1`,
+  uniformly in $`x`.
+* {forward}`TauCeti.exists_isMollifier`: mollifying kernels exist supported in any neighbourhood of
+  $`1`.
+* {forward}`TauCeti.IsMollifier.norm_convolutionCLM_toLp_sub_le`: the uniform estimate
+  $`\|k \cdot f - f\| \le \varepsilon` for a kernel supported where $`f` varies by at most
+  $`\varepsilon`.
+* {forward}`TauCeti.exists_isMollifier_norm_convolutionCLM_toLp_sub_le`: *the approximate identity.*
+  For every continuous $`f`, every $`\varepsilon > 0` and every neighbourhood $`U` of $`1` there is
+  a mollifying kernel supported in $`U` with $`\|k \cdot f - f\| \le \varepsilon`.
+* {forward}`TauCeti.tendsto_convolutionCLM_toLp`: the same statement as convergence of a net of
+  kernels whose supports shrink to $`1`.
+* {forward}`TauCeti.exists_isMollifier_tendsto_convolutionCLM_toLp`: *the approximate identity as a
+  single family.* One mollifying kernel for each neighbourhood of $`1`, whose convolutions converge
+  uniformly to $`f` as the neighbourhood shrinks, simultaneously for every continuous $`f`.
 
 ## Implementation notes
 
 Uniform continuity is obtained from the same currying trick that builds the kernel sections in
-`TauCeti/RepresentationTheory/Compact/Convolution.lean`: the left translates `z ↦ (x ↦ f (z⁻¹ * x))`
-assemble into a *continuous* map `G → C(G, 𝕜)` for the uniform norm, and continuity at `z = 1` is
-exactly the uniform estimate. No uniform structure on `G` is mentioned.
+{module}`TauCeti.RepresentationTheory.Compact.Convolution`: the left translates
+$`z \mapsto (x \mapsto f(z^{-1} x))` assemble into a _continuous_ map $`G \to C(G, \mathbb{k})` for
+the uniform norm, and continuity at $`z = 1` is exactly the uniform estimate. No uniform structure
+on $`G` is mentioned.
 
 The kernels themselves come from Urysohn's lemma, in the form that asks for a regular, locally
 compact space: a compact topological group is both whether or not it is Hausdorff, so the
-construction needs no `T2Space G`, and the mollifier results below do not assume it. A bump at the
-identity supported in a *symmetric* neighbourhood is made inversion invariant by adding its
-composition with inversion, and then normalized by its mass, which is positive because Haar measure
-is positive on nonempty open sets.
+construction needs no {name}`T2Space` hypothesis on $`G`, and the mollifier results below do not
+assume it. A bump at the identity supported in a _symmetric_ neighbourhood is made inversion
+invariant by adding its composition with inversion, and then normalized by its mass, which is
+positive because Haar measure is positive on nonempty open sets.
 
-Kernels take values in `𝕜` rather than in `ℝ` because that is what `convolutionCLM` consumes;
-nonnegativity is stated with the scoped `ComplexOrder` instance on an `RCLike` field, for which
-`0 ≤ z` means `z` is real and nonnegative.
+Kernels take values in $`\mathbb{k}` rather than in $`\mathbb{R}` because that is what
+{name}`TauCeti.convolutionCLM` consumes; nonnegativity is stated with the scoped instance
+{name}`RCLike.toPartialOrder` on an {name}`RCLike` field, for which $`0 \le z` means $`z` is real
+and nonnegative.
 
 ## References
 
-This is the approximate-identity half of the uniform density of the matrix coefficients in `C(G)`
-(`TauCeti.dense_representativeSubmodule`), the analytic core of the Peter-Weyl theorem.
+This is the approximate-identity half of the uniform density of the matrix coefficients in $`C(G)`
+({name (scope := "TauCeti.RepresentationTheory.Compact.RepresentativeDensity")}`TauCeti.dense_representativeSubmodule`),
+the analytic core of the Peter-Weyl theorem.
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC (2016), Chapter 5.
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 2.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC (2016), Chapter 5.
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 2.
 -/
 
 public section
@@ -88,8 +98,8 @@ variable {𝕜 E G : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Group G] [Topo
 
 /-! ### Uniform continuity on a compact group -/
 
-/-- The left translates `z ↦ (x ↦ f (z⁻¹ * x))` of a continuous function on a compact group,
-as a continuous map into `C(G, E)` with the uniform norm. -/
+/-- The left translates $`z \mapsto (x \mapsto f(z^{-1} x))` of a continuous function on a compact
+group, as a continuous map into $`C(G, E)` with the uniform norm. -/
 private noncomputable def leftTranslateCM (f : C(G, E)) : C(G, C(G, E)) :=
   ContinuousMap.curry
     (f.comp ⟨fun p : G × G => p.1⁻¹ * p.2, continuous_fst.inv.mul continuous_snd⟩)
@@ -105,13 +115,13 @@ private theorem leftTranslateCM_one (f : C(G, E)) : leftTranslateCM f 1 = f := b
   rw [leftTranslateCM_apply, inv_one, one_mul]
 
 omit [MeasurableSpace G] [BorelSpace G] in
-/-- **Uniform continuity of a continuous function on a compact group.** For every `ε > 0` there is
-a neighbourhood `V` of the identity such that translating the argument by any `z ∈ V` moves the
-value of `f` by at most `ε`, *uniformly* in the argument.
+/-- *Uniform continuity of a continuous function on a compact group.* For every $`\varepsilon > 0`
+there is a neighbourhood $`V` of the identity such that translating the argument by any $`z \in V`
+moves the value of {lean}`f` by at most {lean}`ε`, _uniformly_ in the argument.
 
-The uniform structure of `G` is not mentioned: the statement is continuity at `z = 1` of the map
-sending `z` to the left translate of `f` by `z`, which is continuous into `C(G, E)` for the
-uniform norm because `G` is compact. -/
+The uniform structure of {lean}`G` is not mentioned: the statement is continuity at $`z = 1` of the
+map sending $`z` to the left translate of {lean}`f` by $`z`, which is continuous into $`C(G, E)` for
+the uniform norm because {lean}`G` is compact. -/
 theorem exists_mem_nhds_one_norm_sub_le (f : C(G, E)) {ε : ℝ} (hε : 0 < ε) :
     ∃ V ∈ 𝓝 (1 : G), ∀ z ∈ V, ∀ x : G, ‖f (z⁻¹ * x) - f x‖ ≤ ε := by
   have htendsto : Tendsto (leftTranslateCM (E := E) (G := G) f) (𝓝 1) (𝓝 f) := by
@@ -127,13 +137,14 @@ theorem exists_mem_nhds_one_norm_sub_le (f : C(G, E)) {ε : ℝ} (hε : 0 < ε) 
 
 /-! ### Mollifying kernels -/
 
-/-- A **mollifying kernel supported in `U`**: a continuous kernel on a compact group which is
+/-- A *mollifying kernel supported in {lean}`U`*: a continuous kernel on a compact group which is
 nonnegative, invariant under inversion, of unit mass for normalized Haar measure, and zero outside
-`U`.
+{lean}`U`.
 
-Nonnegativity is taken in the scoped `ComplexOrder` order of the `RCLike` field `𝕜`, so it says in
-particular that `k` is real-valued. Together with inversion invariance it gives the symmetry
-`k g⁻¹ = conj (k g)` that makes `convolutionOperator k` self-adjoint. -/
+Nonnegativity is taken in the scoped order {name}`RCLike.toPartialOrder` of the {name}`RCLike`
+field {lean}`𝕜`, so it says in particular that {lean}`k` is real-valued. Together with inversion
+invariance it gives the symmetry $`k(g^{-1}) = \operatorname{conj}(k(g))` that makes
+{lean}`convolutionOperator k` self-adjoint. -/
 structure IsMollifier (U : Set G) (k : C(G, 𝕜)) : Prop where
   /-- A mollifying kernel is nonnegative, hence real-valued. -/
   nonneg : ∀ g, 0 ≤ k g
@@ -141,7 +152,7 @@ structure IsMollifier (U : Set G) (k : C(G, 𝕜)) : Prop where
   inv_apply : ∀ g, k g⁻¹ = k g
   /-- A mollifying kernel has unit mass for normalized Haar measure. -/
   integral_eq_one : ∫ g, k g ∂(haarProb G) = 1
-  /-- A mollifying kernel supported in `U` vanishes outside `U`. -/
+  /-- A mollifying kernel supported in {lean}`U` vanishes outside {lean}`U`. -/
   eq_zero_of_notMem : ∀ g ∉ U, k g = 0
 
 namespace IsMollifier
@@ -157,19 +168,20 @@ theorem apply_eq_norm (h : IsMollifier U k) (g : G) : k g = (‖k g‖ : 𝕜) :
   (RCLike.norm_of_nonneg' (h.nonneg g)).symm
 
 /-- A mollifying kernel is symmetric in the sense required for self-adjointness of the associated
-convolution operator: inversion invariance and real-valuedness combine to `k g⁻¹ = conj (k g)`. -/
+convolution operator: inversion invariance and real-valuedness combine to
+$`k(g^{-1}) = \operatorname{conj}(k(g))`. -/
 theorem inv_apply_eq_conj (h : IsMollifier U k) (g : G) : k g⁻¹ = (starRingEnd 𝕜) (k g) := by
   rw [h.inv_apply]
   exact (RCLike.conj_eq_iff_im.2 (RCLike.nonneg_iff.1 (h.nonneg g)).2).symm
 
-/-- **The convolution operator of a mollifying kernel is self-adjoint.** This is one of the two
+/-- *The convolution operator of a mollifying kernel is self-adjoint.* This is one of the two
 hypotheses of the spectral theorem for compact self-adjoint operators; compactness of
-`convolutionOperator k` is a separate matter, not established here. -/
+{lean}`convolutionOperator k` is a separate matter, not established here. -/
 theorem isSelfAdjoint_convolutionOperator (h : IsMollifier U k) :
     IsSelfAdjoint (convolutionOperator k) :=
   _root_.TauCeti.isSelfAdjoint_convolutionOperator k h.inv_apply_eq_conj
 
-/-- A mollifying kernel has unit `L¹` norm. -/
+/-- A mollifying kernel has unit $`L^1` norm. -/
 theorem integral_norm_eq_one (h : IsMollifier U k) : ∫ g, ‖k g‖ ∂(haarProb G) = 1 := by
   have hcast : ((∫ g, ‖k g‖ ∂(haarProb G) : ℝ) : 𝕜) = 1 := by
     rw [← integral_ofReal, ← h.integral_eq_one]
@@ -179,9 +191,9 @@ theorem integral_norm_eq_one (h : IsMollifier U k) : ∫ g, ‖k g‖ ∂(haarPr
 end IsMollifier
 
 omit [CompactSpace G] [MeasurableSpace G] [BorelSpace G] in
-/-- **A symmetric open neighbourhood of the identity carries a symmetric bump.** If `W` is open,
-contains `1`, and is closed under inversion, then some continuous real function is nonnegative,
-invariant under inversion, vanishes off `W`, and is positive at `1`. -/
+/-- *A symmetric open neighbourhood of the identity carries a symmetric bump.* If {lean}`W` is open,
+contains $`1`, and is closed under inversion, then some continuous real function is nonnegative,
+invariant under inversion, vanishes off {lean}`W`, and is positive at $`1`. -/
 private theorem exists_symmetric_bump [LocallyCompactSpace G] {W : Set G} (hWopen : IsOpen W)
     (hW1 : (1 : G) ∈ W) (hWsymm : ∀ g ∈ W, g⁻¹ ∈ W) :
     ∃ ψ : C(G, ℝ), (∀ g, 0 ≤ ψ g) ∧ (∀ g, ψ g⁻¹ = ψ g) ∧ (∀ g ∉ W, ψ g = 0) ∧ 0 < ψ 1 := by
@@ -202,7 +214,7 @@ private theorem exists_symmetric_bump [LocallyCompactSpace G] {W : Set G} (hWope
     norm_num
 
 variable (𝕜) in
-/-- **Mollifying kernels exist, supported in any prescribed neighbourhood of the identity.**
+/-- *Mollifying kernels exist, supported in any prescribed neighbourhood of the identity.*
 
 The kernel is built from a Urysohn bump at the identity supported in a symmetric open
 neighbourhood, made inversion invariant by adding its composition with inversion, and normalized by
@@ -239,8 +251,9 @@ theorem exists_isMollifier {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
 
 /-! ### Approximate-identity estimates -/
 
-/-- **The approximate-identity estimate.** If a mollifying kernel is supported where `f` varies by
-at most `ε`, then convolving `f` against it changes `f` by at most `ε` in the uniform norm. -/
+/-- *The approximate-identity estimate.* If a mollifying kernel is supported where {lean}`f` varies
+by at most {lean}`ε`, then convolving {lean}`f` against it changes {lean}`f` by at most {lean}`ε` in
+the uniform norm. -/
 theorem IsMollifier.norm_convolutionCLM_toLp_sub_le {U : Set G} {k : C(G, 𝕜)}
     (h : IsMollifier U k) (f : C(G, 𝕜)) {ε : ℝ} (hε : 0 ≤ ε)
     (hf : ∀ z ∈ U, ∀ x : G, ‖f (z⁻¹ * x) - f x‖ ≤ ε) :
@@ -264,11 +277,11 @@ theorem IsMollifier.norm_convolutionCLM_toLp_sub_le {U : Set G} {k : C(G, 𝕜)}
     _ = ε := by rw [integral_mul_const, h.integral_norm_eq_one, one_mul]
 
 variable (𝕜) in
-/-- **Approximate identities exist on a compact group.** For every continuous `f`, every `ε > 0`
-and every neighbourhood `U` of the identity there is a mollifying kernel supported in `U` whose
-convolution with `f` is uniformly within `ε` of `f`.
+/-- *Approximate identities exist on a compact group.* For every continuous {lean}`f`, every
+$`\varepsilon > 0` and every neighbourhood {lean}`U` of the identity there is a mollifying kernel
+supported in {lean}`U` whose convolution with {lean}`f` is uniformly within {lean}`ε` of {lean}`f`.
 
-This is the input to the uniform density of the matrix coefficients in `C(G)`: a continuous
+This is the input to the uniform density of the matrix coefficients in $`C(G)`: a continuous
 function is approximated by convolutions, and convolutions are decomposed spectrally into finitely
 many matrix coefficients. -/
 theorem exists_isMollifier_norm_convolutionCLM_toLp_sub_le (f : C(G, 𝕜)) {ε : ℝ}
@@ -281,14 +294,14 @@ theorem exists_isMollifier_norm_convolutionCLM_toLp_sub_le (f : C(G, 𝕜)) {ε 
     hk.norm_convolutionCLM_toLp_sub_le f hε.le fun z hz => hfV z hz.2⟩
 
 variable (𝕜) in
-/-- **The mollifying convolution operators are jointly nondegenerate.** No nonzero continuous
+/-- *The mollifying convolution operators are jointly nondegenerate.* No nonzero continuous
 function is annihilated by every mollifying convolution operator, because convolving against a
 kernel supported near the identity moves a function by less than its own norm.
 
 This is why the Peter-Weyl argument can start: together with the self-adjointness above, and with
-compactness of `convolutionOperator k` established elsewhere, it supplies a *nonzero* operator to
-feed to the spectral theorem. Nonvanishing and self-adjointness are what is proved here;
-compactness is not. -/
+compactness of $`\operatorname{convolutionOperator}(k)` established elsewhere, it supplies a
+_nonzero_ operator to feed to the spectral theorem. Nonvanishing and self-adjointness are what is
+proved here; compactness is not. -/
 theorem exists_isMollifier_convolutionOperator_toLp_ne_zero {f : C(G, 𝕜)} (hf : f ≠ 0)
     {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ k : C(G, 𝕜), IsMollifier U k ∧
@@ -303,9 +316,9 @@ theorem exists_isMollifier_convolutionOperator_toLp_ne_zero {f : C(G, 𝕜)} (hf
   rw [hconv, zero_sub, norm_neg]
   exact half_lt_self hfpos
 
-/-- **The approximate identity as a net.** If the kernels `k i` are eventually mollifying kernels
-whose supporting neighbourhoods `U i` eventually shrink inside every neighbourhood of the identity,
-then `k i * f` converges uniformly to `f` for every continuous `f`. -/
+/-- *The approximate identity as a net.* If the kernels $`k(i)` are eventually mollifying kernels
+whose supporting neighbourhoods $`U(i)` eventually shrink inside every neighbourhood of the
+identity, then $`k(i) \cdot f` converges uniformly to {lean}`f` for every continuous {lean}`f`. -/
 theorem tendsto_convolutionCLM_toLp {ι : Type*} {l : Filter ι} {U : ι → Set G} {k : ι → C(G, 𝕜)}
     (hk : ∀ᶠ i in l, IsMollifier (U i) (k i)) (hU : ∀ V ∈ 𝓝 (1 : G), ∀ᶠ i in l, U i ⊆ V)
     (f : C(G, 𝕜)) :
@@ -318,15 +331,15 @@ theorem tendsto_convolutionCLM_toLp {ι : Type*} {l : Filter ι} {U : ι → Set
     (half_lt_self hε)
 
 variable (𝕜 G) in
-/-- **The approximate identity itself: a single family of mollifying kernels that works for every
-function.** There is a kernel `k U` for each neighbourhood `U` of the identity, mollifying and
-supported in `U`, such that for *every* continuous `f` the convolutions `k U * f` converge
-uniformly to `f` as `U` shrinks to the identity.
+/-- *The approximate identity itself: a single family of mollifying kernels that works for every
+function.* There is a kernel $`k(U)` for each neighbourhood $`U` of the identity, mollifying and
+supported in $`U`, such that for _every_ continuous $`f` the convolutions $`k(U) \cdot f` converge
+uniformly to $`f` as $`U` shrinks to the identity.
 
-The neighbourhoods of `1` are ordered by inclusion and the limit is taken along `atBot`, which is
-nontrivial since they are directed downward, so the convergence has content. Unlike
-`TauCeti.exists_isMollifier_norm_convolutionCLM_toLp_sub_le`, where the kernel may depend on the
-function being approximated, the family here is chosen once and for all. -/
+The neighbourhoods of $`1` are ordered by inclusion and the limit is taken along {name}`atBot`,
+which is nontrivial since they are directed downward, so the convergence has content. Unlike
+{name}`TauCeti.exists_isMollifier_norm_convolutionCLM_toLp_sub_le`, where the kernel may depend on
+the function being approximated, the family here is chosen once and for all. -/
 theorem exists_isMollifier_tendsto_convolutionCLM_toLp :
     ∃ k : {U : Set G // U ∈ 𝓝 (1 : G)} → C(G, 𝕜), (∀ U, IsMollifier U.val (k U)) ∧
       ∀ f : C(G, 𝕜),

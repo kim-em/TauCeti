@@ -11,44 +11,49 @@ public import TauCeti.RepresentationTheory.Subrepresentation
 public import TauCeti.RepresentationTheory.Continuous.Character
 
 import TauCeti.RepresentationTheory.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility for compact groups
 
-A finite-dimensional representation of a compact group over `ℝ` or `ℂ` whose matrix coefficients
-are continuous is semisimple: every subrepresentation has an invariant complement. This is
-Maschke's theorem with Haar averaging in place of the average over a finite group.
+A finite-dimensional representation of a compact group over $`\mathbb{R}` or $`\mathbb{C}` whose
+matrix coefficients are continuous is semisimple: every subrepresentation has an invariant
+complement. This is Maschke's theorem with Haar averaging in place of the average over a finite
+group.
 
-The statement is about a plain `Representation` on a vector space without any chosen topology or
-inner product, so that it applies to representations built algebraically, such as the restriction
-of a rational representation of `GL n ℂ` to the unitary group. The continuity hypothesis is
-stated through linear functionals: `g ↦ f (ρ g v)` is continuous for every vector `v` and every
-linear functional `f`.
+The statement is about a plain {name}`Representation` on a vector space without any chosen topology
+or inner product, so that it applies to representations built algebraically, such as the restriction
+of a rational representation of $`\operatorname{GL} n \mathbb{C}` to the unitary group. The
+continuity hypothesis is stated through linear functionals: $`g \mapsto f(\rho(g)(v))` is continuous
+for every vector $`v` and every linear functional $`f`.
 
 The proof transports the representation, along a basis, to a continuous representation on the
-Euclidean space `EuclideanSpace 𝕜 (Fin d)`. The unitarian trick
-(`ContRepresentation.exists_isUnitary_congr`) conjugates that one into a unitary representation,
-in which the orthogonal complement of a subrepresentation is invariant
-(`ContRepresentation.IsUnitary.isCompl_orthogonalSubrepresentation`); pulling that complement back
-along the composite equivalence gives the complement in the original representation.
+Euclidean space {forward_lean}`EuclideanSpace 𝕜 (Fin d)`. The unitarian trick
+({name}`ContRepresentation.exists_isUnitary_congr`) conjugates that one into a unitary
+representation, in which the orthogonal complement of a subrepresentation is invariant
+({name}`ContRepresentation.IsUnitary.isCompl_orthogonalSubrepresentation`); pulling that complement
+back along the composite equivalence gives the complement in the original representation.
 
 Combined with the fact that semisimple representations in characteristic zero are determined by
-their characters (`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`),
-complete reducibility shows that a continuous finite-dimensional representation of a compact group
-is determined up to equivalence by its character.
+their characters
+({name}`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`), complete
+reducibility shows that a continuous finite-dimensional representation of a compact group is
+determined up to equivalence by its character.
 
 ## Main results
 
-* `Representation.isSemisimpleRepresentation_of_continuous`: a finite-dimensional representation
-  of a compact group with continuous matrix coefficients is semisimple.
-* `ContRepresentation.isSemisimpleRepresentation_of_continuous`: so is a representation on a
-  finite-dimensional normed space that is continuous in operator norm.
-* `ContRepresentation.nonempty_equiv_iff_character_eq`: such representations are determined up to
-  equivalence by their characters.
+* {forward}`Representation.isSemisimpleRepresentation_of_continuous`: a finite-dimensional
+  representation of a compact group with continuous matrix coefficients is semisimple.
+* {forward}`ContRepresentation.isSemisimpleRepresentation_of_continuous`: so is a representation on
+  a finite-dimensional normed space that is continuous in operator norm.
+* {forward}`ContRepresentation.nonempty_equiv_iff_character_eq`: such representations are determined
+  up to equivalence by their characters.
 
 ## References
 
-* D. Bump, *Lie Groups*, second edition, Springer GTM 225 (2013), Chapter 2, Proposition 2.1.
+* D. Bump, _Lie Groups_, second edition, Springer GTM 225 (2013), Chapter 2, Proposition 2.1.
 -/
 
 public section
@@ -60,8 +65,8 @@ namespace Representation
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **Complete reducibility for compact groups.** A finite-dimensional representation of a compact
-group whose matrix coefficients `g ↦ f (ρ g v)` are continuous is semisimple: every
+/-- *Complete reducibility for compact groups.* A finite-dimensional representation of a compact
+group whose matrix coefficients $`g \mapsto f(\rho(g)(v))` are continuous is semisimple: every
 subrepresentation has an invariant complement. -/
 theorem isSemisimpleRepresentation_of_continuous (ρ : Representation 𝕜 G V)
     (hρ : ∀ (f : Module.Dual 𝕜 V) (v : V), Continuous fun g => f (ρ g v)) :
@@ -105,9 +110,9 @@ theorem isSemisimpleRepresentation_of_continuous (ρ : Representation 𝕜 G V)
   simpa [S, q, Submodule.comap_map_eq_of_injective T'.injective] using
     (Submodule.orderIsoMapComap T').symm.isCompl hc
 
-/-- **Complete reducibility for continuous representations of compact groups.** A representation
-of a compact group on a finite-dimensional normed space over `ℝ` or `ℂ`, continuous in operator
-norm, is semisimple. -/
+/-- *Complete reducibility for continuous representations of compact groups.* A representation of a
+compact group on a finite-dimensional normed space over $`\mathbb{R}` or $`\mathbb{C}`, continuous
+in operator norm, is semisimple. -/
 theorem _root_.ContRepresentation.isSemisimpleRepresentation_of_continuous {V : Type*}
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
     (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
@@ -115,10 +120,11 @@ theorem _root_.ContRepresentation.isSemisimpleRepresentation_of_continuous {V : 
   Representation.isSemisimpleRepresentation_of_continuous _ fun f v ↦
     (LinearMap.continuous_of_finiteDimensional f).comp (continuous_clm_apply.mp hπ v)
 
-/-- **Continuous representations of a compact group are determined by their characters.** Two
-representations of a compact group on finite-dimensional normed spaces over `ℝ` or `ℂ`, continuous
-in operator norm, are equivalent exactly when their characters agree: both are semisimple, and
-semisimple representations in characteristic zero are determined by their characters. -/
+/-- *Continuous representations of a compact group are determined by their characters.* Two
+representations of a compact group on finite-dimensional normed spaces over $`\mathbb{R}` or
+$`\mathbb{C}`, continuous in operator norm, are equivalent exactly when their characters agree: both
+are semisimple, and semisimple representations in characteristic zero are determined by their
+characters. -/
 theorem _root_.ContRepresentation.nonempty_equiv_iff_character_eq {V W : Type*}
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V] [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] [FiniteDimensional 𝕜 W] {π : ContRepresentation 𝕜 G V} (hπ : Continuous π)

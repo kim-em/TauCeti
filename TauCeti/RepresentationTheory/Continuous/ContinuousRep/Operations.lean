@@ -11,79 +11,90 @@ public import TauCeti.RepresentationTheory.Character.Twist
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Hom
 public import TauCeti.RepresentationTheory.LinHom.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations on jointly continuous representations
 
 This file builds the standard operations on jointly continuous representations
-`TauCeti.ContinuousRep Γ A M`: restriction along a continuous homomorphism, tensor products with
-the diagonal action, the Hom representation `g • f = σ g ∘ f ∘ ρ g⁻¹`, and the twist by a
-continuous character. Together with the contragredient `TauCeti.ContinuousRep.dual` and extension
-of scalars `TauCeti.ContinuousRep.baseChange` of the defining file, these are the operations
-on Galois representations used throughout the arithmetic theory.
+$`\operatorname{ContinuousRep}(\Gamma, A, M)`: restriction along a continuous homomorphism, tensor
+products with the diagonal action, the Hom representation
+$`g \cdot f = \sigma g \circ f \circ \rho g^{-1}`, and the twist by a continuous character. Together
+with the contragredient {name}`TauCeti.ContinuousRep.dual` and extension of scalars
+{name}`TauCeti.ContinuousRep.baseChange` of the defining file, these are the operations on Galois
+representations used throughout the arithmetic theory.
 
-Each operation is jointly continuous for the module topology on its carrier. For the tensor
-product, the pure tensors of finite generating families span `M ⊗[A] N`, and their orbits are
+Each operation is jointly continuous for the module topology on its carrier. For the tensor product,
+the pure tensors of finite generating families span $`M \otimes_{A} N`, and their orbits are
 continuous because every bilinear map out of a product of modules with their module topologies is
-continuous once one factor is finite. For the Hom representation, a finite dual basis of the
-finite projective module `M` writes every `f : M →ₗ[A] N` as `∑ j, φ j ⬝ f (b j)`, and the
-coefficients of `σ g ∘ f ∘ ρ g⁻¹` are continuous in `(g, f)`. For the twist, the scalar `χ g`
-depends continuously on `g`.
+continuous once one factor is finite. For the Hom representation, a finite dual basis of the finite
+projective module $`M` writes every $`A`-linear map $`f` from $`M` to $`N` as
+$`\sum_j \varphi(j) \cdot f(b(j))`, and the coefficients of $`\sigma g \circ f \circ \rho g^{-1}`
+are continuous in $`(g, f)`. For the twist, the scalar $`\chi g` depends continuously on $`g`.
 
 The comparisons between the operations hold for finite projective carriers: the evaluation
-isomorphism `M ≅ M^∨∨`, the isomorphism `M^∨ ⊗ N ≅ Hom_A(M, N)` (Mathlib's
-`dualTensorHomEquiv`, as the equivalence of representations
-`Representation.Equiv.dualTensorHomOfProjective`), and the
-identification of the twist `M(χ)` with the tensor product `M ⊗ A(χ)`. Twisting by `1` does
-nothing and twisting twice multiplies the characters. The contragredient of a twist is the twist
-of the contragredient by the inverse character, `M(χ)^∨ = M^∨(χ⁻¹)`, and evaluation at `1`,
-`Hom_A(A, A) ≅ A`, identifies the contragredient of the line of `χ` with the line of `χ⁻¹`.
-The invariants of the Hom representation are the morphisms of continuous representations.
-Evaluation `M^∨ ⊗ M → A` is a morphism to the trivial representation, and the scalar map
-`A → Hom_A(M, M)`, `a ↦ a • id`, and coevaluation `A → M ⊗ M^∨` are morphisms from it.
-Restriction is functorial and commutes with products, tensor products, Hom, the contragredient,
-twists and character lines.
+isomorphism $`M \cong M^{\vee\vee}`, the isomorphism
+$`M^\vee \otimes N \cong \operatorname{Hom}_A(M, N)` (Mathlib's {name}`dualTensorHomEquiv`, as the
+equivalence of representations {name}`Representation.Equiv.dualTensorHomOfProjective`), and the
+identification of the twist $`M(\chi)` with the tensor product $`M \otimes A(\chi)`. Twisting by
+$`1` does nothing and twisting twice multiplies the characters. The contragredient of a twist is the
+twist of the contragredient by the inverse character, $`M(\chi)^\vee = M^\vee(\chi^{-1})`, and
+evaluation at $`1`, $`\operatorname{Hom}_A(A, A) \cong A`, identifies the contragredient of the line
+of $`\chi` with the line of $`\chi^{-1}`. The invariants of the Hom representation are the morphisms
+of continuous representations. Evaluation $`M^\vee \otimes M \to A` is a morphism to the trivial
+representation, and the scalar map $`A \to \operatorname{Hom}_A(M, M)`, $`a \mapsto a \cdot id`, and
+coevaluation $`A \to M \otimes M^\vee` are morphisms from it. Restriction is functorial and commutes
+with products, tensor products, Hom, the contragredient, twists and character lines.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.res`: restriction along a continuous monoid homomorphism `Γ' →ₜ* Γ`.
-* `TauCeti.ContinuousRep.descend`: descent of a representation along an open surjective
-  continuous homomorphism `φ : Γ →ₜ* Γ'` whose kernel acts trivially.
-* `TauCeti.ContinuousRep.tprod`: the tensor product `ρ ⊗ σ` on `M ⊗[A] N`.
-* `TauCeti.ContinuousRep.tprodCommIso`: the braiding `M ⊗ N ≅ N ⊗ M`.
-* `TauCeti.ContinuousRep.linHom`: the Hom representation on `M →ₗ[A] N`, using
-  `Representation.linHom`.
-* `TauCeti.ContinuousRep.twist`: the twist `M(χ)` by a continuous character, using
-  `Representation.charTwist`.
-* `TauCeti.ContinuousRep.dualDualIso`: `M ≅ M^∨∨` for finite projective `M`.
-* `TauCeti.ContinuousRep.dualTensorIsoHom`: `M^∨ ⊗ N ≅ Hom_A(M, N)` for finite projective `M`.
-* `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist`: `M ⊗ A(χ) ≅ M(χ)`.
-* `TauCeti.ContinuousRep.dualOfCharacterIso`: `A(χ)^∨ ≅ A(χ⁻¹)`.
-* `TauCeti.ContinuousRep.invariantsLinHomEquiv`: the invariants of `Hom_A(M, N)` are the morphisms
-  `ρ ⟶ σ` of continuous representations.
-* `TauCeti.ContinuousRep.evaluation` and `TauCeti.ContinuousRep.scalarToLinHom`: the evaluation
-  morphism `M^∨ ⊗ M → A` and the scalar morphism `A → Hom_A(M, M)`, `a ↦ a • id`.
-* `TauCeti.ContinuousRep.coevaluation`: the coevaluation morphism `A → M ⊗ M^∨`.
+* {forward}`TauCeti.ContinuousRep.res`: restriction along a continuous monoid homomorphism
+  from $`\Gamma'` to $`\Gamma`.
+* {forward}`TauCeti.ContinuousRep.descend`: descent of a representation along an open surjective
+  continuous homomorphism $`\varphi` from $`\Gamma` to $`\Gamma'` whose kernel acts trivially.
+* {forward}`TauCeti.ContinuousRep.tprod`: the tensor product $`\rho \otimes \sigma` on
+  $`M \otimes_{A} N`.
+* {forward}`TauCeti.ContinuousRep.tprodCommIso`: the braiding $`M \otimes N \cong N \otimes M`.
+* {forward}`TauCeti.ContinuousRep.linHom`: the Hom representation on $`\operatorname{Hom}_A(M, N)`,
+  using {name}`Representation.linHom`.
+* {forward}`TauCeti.ContinuousRep.twist`: the twist $`M(\chi)` by a continuous character, using
+  {name}`Representation.charTwist`.
+* {forward}`TauCeti.ContinuousRep.dualDualIso`: $`M \cong M^{\vee\vee}` for finite projective $`M`.
+* {forward}`TauCeti.ContinuousRep.dualTensorIsoHom`:
+  $`M^\vee \otimes N \cong \operatorname{Hom}_A(M, N)` for finite projective $`M`.
+* {forward}`TauCeti.ContinuousRep.tprodOfCharacterIsoTwist`: $`M \otimes A(\chi) \cong M(\chi)`.
+* {forward}`TauCeti.ContinuousRep.dualOfCharacterIso`: $`A(\chi)^\vee \cong A(\chi^{-1})`.
+* {forward}`TauCeti.ContinuousRep.invariantsLinHomEquiv`: the invariants of
+  $`\operatorname{Hom}_A(M, N)` are the morphisms $`\rho \longrightarrow \sigma` of continuous
+  representations.
+* {forward}`TauCeti.ContinuousRep.evaluation` and {forward}`TauCeti.ContinuousRep.scalarToLinHom`:
+  the evaluation morphism $`M^\vee \otimes M \to A` and the scalar morphism
+  $`A \to \operatorname{Hom}_A(M, M)`, $`a \mapsto a \cdot id`.
+* {forward}`TauCeti.ContinuousRep.coevaluation`: the coevaluation morphism
+  $`A \to M \otimes M^\vee`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.res_id` and `TauCeti.ContinuousRep.res_res`: restriction along the
-  identity is the identity, and restriction composes.
-* `TauCeti.ContinuousRep.res_descend`, `TauCeti.ContinuousRep.eq_descend_of_res_eq` and
-  `TauCeti.ContinuousRep.exists_res_eq_iff`: the descent restricts back to `ρ` and is the unique
-  such representation, and `ρ` is a restriction along an open surjection exactly when the kernel
-  acts trivially.
-* `TauCeti.ContinuousRep.twist_one` and `TauCeti.ContinuousRep.twist_twist`: `M(1) = M` and
-  `M(ψ)(χ) = M(χψ)`.
-* `TauCeti.ContinuousRep.dual_twist`: `M(χ)^∨ = M^∨(χ⁻¹)`.
-* `TauCeti.ContinuousRep.res_prod`, `TauCeti.ContinuousRep.res_tprod`,
-  `TauCeti.ContinuousRep.res_linHom`, `TauCeti.ContinuousRep.res_dual`,
-  `TauCeti.ContinuousRep.res_twist` and `TauCeti.ContinuousRep.res_ofCharacter`: restriction
-  commutes with the operations.
+* {forward}`TauCeti.ContinuousRep.res_id` and {forward}`TauCeti.ContinuousRep.res_res`: restriction
+  along the identity is the identity, and restriction composes.
+* {forward}`TauCeti.ContinuousRep.res_descend`,
+  {forward}`TauCeti.ContinuousRep.eq_descend_of_res_eq` and
+  {forward}`TauCeti.ContinuousRep.exists_res_eq_iff`: the descent restricts back to $`\rho` and is
+  the unique such representation, and $`\rho` is a restriction along an open surjection exactly when
+  the kernel acts trivially.
+* {forward}`TauCeti.ContinuousRep.twist_one` and {forward}`TauCeti.ContinuousRep.twist_twist`:
+  $`M(1) = M` and $`M(\psi)(\chi) = M(\chi\psi)`.
+* {forward}`TauCeti.ContinuousRep.dual_twist`: $`M(\chi)^\vee = M^\vee(\chi^{-1})`.
+* {forward}`TauCeti.ContinuousRep.res_prod`, {forward}`TauCeti.ContinuousRep.res_tprod`,
+  {forward}`TauCeti.ContinuousRep.res_linHom`, {forward}`TauCeti.ContinuousRep.res_dual`,
+  {forward}`TauCeti.ContinuousRep.res_twist` and {forward}`TauCeti.ContinuousRep.res_ofCharacter`:
+  restriction commutes with the operations.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1.
 -/
 
 public section
@@ -100,9 +111,9 @@ variable {Γ Γ' Γ'' A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [Monoid Γ'
   [Monoid Γ''] [TopologicalSpace Γ''] [Semiring A] [AddCommMonoid M] [Module A M]
   [TopologicalSpace M]
 
-/-- **Restriction of a continuous representation** along a continuous monoid homomorphism
-`φ : Γ' →ₜ* Γ`, for instance the inclusion of a closed subgroup or the map of absolute Galois
-groups induced by a field extension: `g'` acts by `ρ (φ g')`. -/
+/-- *Restriction of a continuous representation* along a continuous monoid homomorphism
+{lean}`φ : Γ' →ₜ* Γ`, for instance the inclusion of a closed subgroup or the map of absolute Galois
+groups induced by a field extension: $`g'` acts by $`\rho(\varphi(g'))`. -/
 def res (ρ : ContinuousRep Γ A M) (φ : Γ' →ₜ* Γ) : ContinuousRep Γ' A M where
   toRepresentation := ρ.toRepresentation.comp φ.toMonoidHom
   continuous_action := ρ.continuous_action.comp (φ.continuous.prodMap continuous_id)
@@ -121,8 +132,8 @@ theorem toRepresentation_res (ρ : ContinuousRep Γ A M) (φ : Γ' →ₜ* Γ) :
 theorem res_id (ρ : ContinuousRep Γ A M) : ρ.res (ContinuousMonoidHom.id Γ) = ρ :=
   (rfl)
 
-/-- Restriction composes: restricting along `φ` and then along `ψ` is restricting along
-`φ ∘ ψ`. -/
+/-- Restriction composes: restricting along {lean}`φ` and then along {lean}`ψ` is restricting along
+$`\varphi \circ \psi`. -/
 @[simp]
 theorem res_res (ρ : ContinuousRep Γ A M) (φ : Γ' →ₜ* Γ) (ψ : Γ'' →ₜ* Γ') :
     (ρ.res φ).res ψ = ρ.res (φ.comp ψ) :=
@@ -175,14 +186,15 @@ section Descend
 variable {Γ Γ' A M : Type*} [Group Γ] [TopologicalSpace Γ] [Group Γ'] [TopologicalSpace Γ']
   [Semiring A] [AddCommMonoid M] [Module A M] [TopologicalSpace M]
 
-/-- The kernel of `φ` acts trivially in every restriction along `φ`. -/
+/-- The kernel of {lean}`φ` acts trivially in every restriction along {lean}`φ`. -/
 theorem ker_le_ker_res (ρ : ContinuousRep Γ' A M) (φ : Γ →ₜ* Γ') :
     φ.toMonoidHom.ker ≤ (ρ.res φ).toRepresentation.ker := fun g hg ↦ by
   rw [MonoidHom.mem_ker] at hg ⊢
   rw [toRepresentation_res, MonoidHom.comp_apply, hg, map_one]
 
-/-- The homomorphism `Γ' →* End M` underlying `descend`, `φ g ↦ ρ g`, built through the first
-isomorphism theorem `Γ ⧸ ker φ ≃* Γ'`. -/
+/-- The homomorphism {lean}`Γ' →* Module.End A M` underlying {forward}`descend`,
+$`\varphi g \mapsto \rho g`, built through the first isomorphism theorem
+{lean}`Γ ⧸ φ.toMonoidHom.ker ≃* Γ'`. -/
 private noncomputable def descendHom (ρ : ContinuousRep Γ A M) (φ : Γ →ₜ* Γ')
     (hφs : Function.Surjective φ) (h : φ.toMonoidHom.ker ≤ ρ.toRepresentation.ker) :
     Representation A Γ' M :=
@@ -196,9 +208,9 @@ private theorem descendHom_apply (ρ : ContinuousRep Γ A M) (φ : Γ →ₜ* Γ
   simpa [descendHom] using congrArg (QuotientGroup.lift _ ρ.toRepresentation h)
     ((MulEquiv.symm_apply_eq _).2 (QuotientGroup.liftEquiv_mk _ hφs rfl g).symm)
 
-/-- **Descent along an open surjection.** If `φ : Γ →ₜ* Γ'` is an open surjective continuous
-homomorphism whose kernel acts trivially through `ρ`, then `ρ` descends to a continuous
-representation of `Γ'` in which `φ g` acts by `ρ g`. -/
+/-- *Descent along an open surjection.* If {lean}`φ : Γ →ₜ* Γ'` is an open surjective continuous
+homomorphism whose kernel acts trivially through {lean}`ρ`, then {lean}`ρ` descends to a continuous
+representation of {lean}`Γ'` in which $`\varphi g` acts by $`\rho g`. -/
 noncomputable def descend (ρ : ContinuousRep Γ A M) (φ : Γ →ₜ* Γ') (hφo : IsOpenMap φ)
     (hφs : Function.Surjective φ) (h : φ.toMonoidHom.ker ≤ ρ.toRepresentation.ker) :
     ContinuousRep Γ' A M where
@@ -218,18 +230,18 @@ noncomputable def descend (ρ : ContinuousRep Γ A M) (φ : Γ →ₜ* Γ') (hφ
 variable {ρ : ContinuousRep Γ A M} {φ : Γ →ₜ* Γ'} {hφo : IsOpenMap φ}
   {hφs : Function.Surjective φ} {h : φ.toMonoidHom.ker ≤ ρ.toRepresentation.ker}
 
-/-- In the descended representation, `φ g` acts by `ρ g`. -/
+/-- In the descended representation, {lean}`φ g` acts by {lean}`ρ g`. -/
 @[simp]
 theorem descend_apply (g : Γ) : ρ.descend φ hφo hφs h (φ g) = ρ g :=
   descendHom_apply ρ φ hφs h g
 
-/-- The descended representation restricts back to `ρ` along `φ`. -/
+/-- The descended representation restricts back to {lean}`ρ` along {lean}`φ`. -/
 @[simp]
 theorem res_descend : (ρ.descend φ hφo hφs h).res φ = ρ :=
   ext fun g x ↦ by rw [res_apply, descend_apply]
 
-/-- **Uniqueness of the descent.** A representation of `Γ'` restricting to `ρ` along the
-surjection `φ` is `ρ.descend φ hφo hφs h`. -/
+/-- *Uniqueness of the descent.* A representation of {lean}`Γ'` restricting to {lean}`ρ` along the
+surjection {lean}`φ` is {lean}`ρ.descend φ hφo hφs h`. -/
 theorem eq_descend_of_res_eq {ρ' : ContinuousRep Γ' A M} (h' : ρ'.res φ = ρ) :
     ρ' = ρ.descend φ hφo hφs h := by
   refine ext fun g' x ↦ ?_
@@ -237,9 +249,9 @@ theorem eq_descend_of_res_eq {ρ' : ContinuousRep Γ' A M} (h' : ρ'.res φ = ρ
   rw [descend_apply, ← h', res_apply]
 
 variable (φ) in
-/-- **The factorisation criterion.** Along an open surjective continuous homomorphism `φ`, a
-continuous representation `ρ` is a restriction along `φ` exactly when the kernel of `φ` acts
-trivially. -/
+/-- *The factorisation criterion.* Along an open surjective continuous homomorphism {lean}`φ`, a
+continuous representation {lean}`ρ` is a restriction along {lean}`φ` exactly when the kernel of
+{lean}`φ` acts trivially. -/
 theorem exists_res_eq_iff (hφo : IsOpenMap φ) (hφs : Function.Surjective φ) :
     (∃ ρ' : ContinuousRep Γ' A M, ρ'.res φ = ρ) ↔ φ.toMonoidHom.ker ≤ ρ.toRepresentation.ker :=
   ⟨fun ⟨ρ', hρ'⟩ ↦ hρ' ▸ ker_le_ker_res ρ' φ, fun h ↦ ⟨ρ.descend φ hφo hφs h, res_descend⟩⟩
@@ -254,7 +266,7 @@ variable {Γ A M N : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topo
   [Module.Finite A N] [TopologicalSpace (M ⊗[A] N)] [IsModuleTopology A (M ⊗[A] N)]
 
 /-- The diagonal action on the tensor product of two finite modules is jointly continuous for the
-module topology on `M ⊗[A] N`. -/
+module topology on $`M \otimes_{A} N`. -/
 private theorem continuous_tprod_action (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     Continuous fun p : Γ × (M ⊗[A] N) =>
       ρ.toRepresentation.tprod σ.toRepresentation p.1 p.2 := by
@@ -272,9 +284,9 @@ private theorem continuous_tprod_action (ρ : ContinuousRep Γ A M) (σ : Contin
   exact (hmk.comp ((ρ.continuous_orbit (m ij.1)).prodMk (σ.continuous_orbit (n ij.2)))).congr
     fun g => by simp
 
-/-- **The tensor product of two continuous representations** on finite modules: `Γ` acts on
-`M ⊗[A] N` diagonally, `g • (x ⊗ y) = ρ g x ⊗ σ g y`, jointly continuously for the module
-topology on `M ⊗[A] N`. -/
+/-- *The tensor product of two continuous representations* on finite modules: {lean}`Γ` acts on
+$`M \otimes_{A} N` diagonally, $`g \cdot (x \otimes y) = \rho g x \otimes \sigma g y`, jointly
+continuously for the module topology on $`M \otimes_{A} N`. -/
 noncomputable def tprod (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     ContinuousRep Γ A (M ⊗[A] N) where
   toRepresentation := ρ.toRepresentation.tprod σ.toRepresentation
@@ -304,8 +316,8 @@ theorem res_tprod {Γ' : Type*} [Monoid Γ'] [TopologicalSpace Γ'] (ρ : Contin
 
 variable [TopologicalSpace (N ⊗[A] M)] [IsModuleTopology A (N ⊗[A] M)]
 
-/-- **The braiding** `M ⊗ N ≅ N ⊗ M`, `x ⊗ y ↦ y ⊗ x`: Mathlib's
-`Representation.TensorProduct.comm` as an isomorphism of continuous representations. -/
+/-- *The braiding* $`M \otimes N \cong N \otimes M`, $`x \otimes y \mapsto y \otimes x`: Mathlib's
+{name}`Representation.TensorProduct.comm` as an isomorphism of continuous representations. -/
 noncomputable def tprodCommIso (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     Iso (ρ.tprod σ) (σ.tprod ρ) :=
   Iso.ofEquiv (Representation.TensorProduct.comm ρ.toRepresentation σ.toRepresentation)
@@ -333,10 +345,10 @@ section Twist
 variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [TopologicalSpace A]
   [AddCommMonoid M] [Module A M] [TopologicalSpace M] [ContinuousSMul A M]
 
-/-- **The twist `M(χ)` of a continuous representation by a continuous character** `χ : Γ →ₜ* Aˣ`:
-the same carrier, with `g` acting by `χ g • ρ g`. It is the tensor product with the line of `χ`
-(`TauCeti.ContinuousRep.tprodOfCharacterIsoTwist`), realised on `M` itself by
-`Representation.charTwist`. -/
+/-- *The twist $`M(\chi)` of a continuous representation by a continuous character*
+{lean}`χ : Γ →ₜ* Aˣ`: the same carrier, with $`g` acting by $`\chi g \cdot \rho g`. It is the tensor
+product with the line of {lean}`χ` ({forward}`TauCeti.ContinuousRep.tprodOfCharacterIsoTwist`),
+realised on {lean}`M` itself by {name}`Representation.charTwist`. -/
 def twist (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) : ContinuousRep Γ A M where
   toRepresentation := Representation.charTwist (χ : Γ →* Aˣ) ρ.toRepresentation
   continuous_action :=
@@ -353,24 +365,24 @@ theorem twist_apply (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) (g : Γ) (
     ρ.twist χ g x = (χ g : A) • ρ g x :=
   Representation.charTwist_apply_apply _ _ g x
 
-/-- **The twist acts by `χ g • ρ g`**, as an equation of endomorphisms: the whole-map form of
-`TauCeti.ContinuousRep.twist_apply`. -/
+/-- *The twist acts by {lean}`χ g • ρ g`*, as an equation of endomorphisms: the whole-map form of
+{name}`TauCeti.ContinuousRep.twist_apply`. -/
 theorem twist_apply_eq_smul (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) (g : Γ) :
     ρ.twist χ g = (χ g : A) • ρ g :=
   LinearMap.ext (twist_apply ρ χ g)
 
-/-- **Twisting by the trivial character changes nothing**: `M(1) = M`. -/
+/-- *Twisting by the trivial character changes nothing*: $`M(1) = M`. -/
 @[simp]
 theorem twist_one (ρ : ContinuousRep Γ A M) : ρ.twist 1 = ρ :=
   ext fun g x => by simp
 
-/-- **Twisting twice multiplies the characters**: `M(ψ)(χ) = M(χψ)`. -/
+/-- *Twisting twice multiplies the characters*: $`M(\psi)(\chi) = M(\chi\psi)`. -/
 @[simp]
 theorem twist_twist [ContinuousMul A] (ρ : ContinuousRep Γ A M) (χ ψ : Γ →ₜ* Aˣ) :
     (ρ.twist ψ).twist χ = ρ.twist (χ * ψ) :=
   ext fun g x => by simp [mul_smul]
 
-/-- The twist of the trivial line by `χ` is the line of `χ`. -/
+/-- The twist of the trivial line by {lean}`χ` is the line of {lean}`χ`. -/
 @[simp]
 theorem twist_trivial [ContinuousMul A] (χ : Γ →ₜ* Aˣ) : (trivial Γ A A).twist χ = ofCharacter χ :=
   ext fun g x => by simp
@@ -381,7 +393,7 @@ theorem res_twist {Γ' : Type*} [Monoid Γ'] [TopologicalSpace Γ'] (ρ : Contin
     (χ : Γ →ₜ* Aˣ) (φ : Γ' →ₜ* Γ) : (ρ.twist χ).res φ = (ρ.res φ).twist (χ.comp φ) :=
   ext fun _ _ => by simp
 
-/-- Restriction of the line of `χ` is the line of the restricted character. -/
+/-- Restriction of the line of {lean}`χ` is the line of the restricted character. -/
 @[simp]
 theorem res_ofCharacter {Γ' : Type*} [Monoid Γ'] [TopologicalSpace Γ'] [ContinuousMul A]
     (χ : Γ →ₜ* Aˣ) (φ : Γ' →ₜ* Γ) : (ofCharacter χ).res φ = ofCharacter (χ.comp φ) :=
@@ -395,9 +407,10 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsTopologicalRing A] [AddCommGroup M] [Module A M] [TopologicalSpace M] [IsModuleTopology A M]
   [Module.Finite A M] [TopologicalSpace (M ⊗[A] A)] [IsModuleTopology A (M ⊗[A] A)]
 
-/-- **The twist is the tensor product with the line of the character**: `M ⊗ A(χ) ≅ M(χ)`, along
-`TensorProduct.rid`. This is `Representation.tprodOfLinearCharacterEquivCharTwist` as an
-isomorphism of continuous representations. -/
+/-- *The twist is the tensor product with the line of the character*:
+$`M \otimes A(\chi) \cong M(\chi)`, along {name}`TensorProduct.rid`. This is
+{name}`Representation.tprodOfLinearCharacterEquivCharTwist` as an isomorphism of continuous
+representations. -/
 noncomputable def tprodOfCharacterIsoTwist (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) :
     haveI := IsModuleTopology.toContinuousSMul A M
     Iso (ρ.tprod (ofCharacter χ)) (ρ.twist χ) :=
@@ -430,8 +443,8 @@ variable {Γ A M N : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [AddCommGroup N] [Module A N] [TopologicalSpace N] [IsModuleTopology A N]
   [TopologicalSpace (M →ₗ[A] N)] [IsModuleTopology A (M →ₗ[A] N)]
 
-/-- The conjugation action on `Hom_A(M, N)` for a finite projective `M` is jointly continuous for
-the module topology on `M →ₗ[A] N`. -/
+/-- The conjugation action on $`\operatorname{Hom}_A(M, N)` for a finite projective {lean}`M` is
+jointly continuous for the module topology on {lean}`M →ₗ[A] N`. -/
 private theorem continuous_linHom_action (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     Continuous fun p : Γ × (M →ₗ[A] N) =>
       ρ.toRepresentation.linHom σ.toRepresentation p.1 p.2 := by
@@ -458,9 +471,10 @@ private theorem continuous_linHom_action (ρ : ContinuousRep Γ A M) (σ : Conti
   refine h.congr fun p => LinearMap.ext fun x => ?_
   simpa [map_sum] using congr(σ p.1 (p.2 $(hb (ρ p.1⁻¹ x))))
 
-/-- **The Hom representation** of two continuous representations, for a finite projective
-source: `Γ` acts on `Hom_A(M, N)` by `g • f = σ g ∘ f ∘ ρ g⁻¹` (Mathlib's
-`Representation.linHom`), jointly continuously for the module topology on `M →ₗ[A] N`. -/
+/-- *The Hom representation* of two continuous representations, for a finite projective source:
+{lean}`Γ` acts on $`\operatorname{Hom}_A(M, N)` by $`g \cdot f = \sigma g \circ f \circ \rho g^{-1}`
+(Mathlib's {name}`Representation.linHom`), jointly continuously for the module topology on
+{lean}`M →ₗ[A] N`. -/
 def linHom (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) : ContinuousRep Γ A (M →ₗ[A] N) where
   toRepresentation := ρ.toRepresentation.linHom σ.toRepresentation
   continuous_action := continuous_linHom_action ρ σ
@@ -486,9 +500,10 @@ theorem res_linHom {Γ' : Type*} [Group Γ'] [TopologicalSpace Γ'] [ContinuousI
     (ρ.linHom σ).res φ = (ρ.res φ).linHom (σ.res φ) :=
   ext fun g f => LinearMap.ext fun x => by simp
 
-/-- **The invariants of the Hom representation are the morphisms of continuous representations**:
-`Hom_A(M, N)^Γ = Hom_Γ(M, N)`, from Mathlib's `Representation.invariantsEquivIntertwiningMap`.
-Every intertwining map is continuous for the module topologies. -/
+/-- *The invariants of the Hom representation are the morphisms of continuous representations*:
+$`\operatorname{Hom}_A(M, N)^{\Gamma} = \operatorname{Hom}_{\Gamma}(M, N)`, from Mathlib's
+{name}`Representation.invariantsEquivIntertwiningMap`. Every intertwining map is continuous for the
+module topologies. -/
 noncomputable def invariantsLinHomEquiv (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     (ρ.linHom σ).toRepresentation.invariants ≃ Hom ρ σ :=
   haveI := IsModuleTopology.toContinuousAdd A N
@@ -528,8 +543,8 @@ theorem res_dual {Γ' : Type*} [Group Γ'] [TopologicalSpace Γ'] [ContinuousInv
     (ρ : ContinuousRep Γ A M) (φ : Γ' →ₜ* Γ) : ρ.dual.res φ = (ρ.res φ).dual :=
   ext fun g ψ => LinearMap.ext fun x => by simp
 
-/-- **The contragredient of a twist** is the twist of the contragredient by the inverse character:
-`M(χ)^∨ = M^∨(χ⁻¹)`. -/
+/-- *The contragredient of a twist* is the twist of the contragredient by the inverse character:
+$`M(\chi)^\vee = M^\vee(\chi^{-1})`. -/
 @[simp]
 theorem dual_twist (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) :
     haveI := IsModuleTopology.toContinuousSMul A M
@@ -544,8 +559,8 @@ section DualDual
 variable [TopologicalSpace (Module.Dual A (Module.Dual A M))]
   [IsModuleTopology A (Module.Dual A (Module.Dual A M))]
 
-/-- **The double dual**: evaluation `x ↦ (ψ ↦ ψ x)` is an isomorphism `M ≅ M^∨∨` of continuous
-representations for a finite projective `M`. -/
+/-- *The double dual*: evaluation $`x \mapsto (\psi \mapsto \psi x)` is an isomorphism
+$`M \cong M^{\vee\vee}` of continuous representations for a finite projective {lean}`M`. -/
 noncomputable def dualDualIso (ρ : ContinuousRep Γ A M) : Iso ρ ρ.dual.dual :=
   Iso.ofEquiv <| .mk (Module.evalEquiv A M) fun g => LinearMap.ext fun x => LinearMap.ext
     fun ψ => by simp [Module.Dual.transpose_apply]
@@ -562,10 +577,11 @@ variable {N : Type*} [AddCommGroup N] [Module A N] [TopologicalSpace N] [IsModul
   [IsModuleTopology A (Module.Dual A M ⊗[A] N)]
   [TopologicalSpace (M →ₗ[A] N)] [IsModuleTopology A (M →ₗ[A] N)]
 
-/-- **`M^∨ ⊗ N ≅ Hom_A(M, N)`** for a finite projective `M`: Mathlib's `dualTensorHomEquiv`,
-`ψ ⊗ y ↦ (x ↦ ψ x • y)`, is an isomorphism of continuous representations. It is
-`Representation.Equiv.dualTensorHomOfProjective` with the automatic continuity of
-`TauCeti.ContinuousRep.Iso.ofEquiv`. -/
+/-- *$`M^\vee \otimes N \cong \operatorname{Hom}_A(M, N)`* for a finite projective {lean}`M`:
+Mathlib's {name}`dualTensorHomEquiv`, $`\psi \otimes y \mapsto (x \mapsto \psi x \cdot y)`, is an
+isomorphism of continuous representations. It is
+{name}`Representation.Equiv.dualTensorHomOfProjective` with the automatic continuity of
+{name}`TauCeti.ContinuousRep.Iso.ofEquiv`. -/
 noncomputable def dualTensorIsoHom (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     Iso (ρ.dual.tprod σ) (ρ.linHom σ) :=
   let e := Representation.Equiv.dualTensorHomOfProjective ρ.toRepresentation σ.toRepresentation
@@ -586,9 +602,9 @@ variable {Γ A : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [TopologicalSpace (Module.Dual A A)] [IsModuleTopology A (Module.Dual A A)]
 
-/-- **The contragredient of a character line is the line of the inverse character**:
-evaluation at `1` is an isomorphism `A(χ)^∨ ≅ A(χ⁻¹)`. A dual defined by the transpose without
-the inverse would return `χ` instead. -/
+/-- *The contragredient of a character line is the line of the inverse character*: evaluation at
+$`1` is an isomorphism $`A(\chi)^\vee \cong A(\chi^{-1})`. A dual defined by the transpose without
+the inverse would return {lean}`χ` instead. -/
 noncomputable def dualOfCharacterIso (χ : Γ →ₜ* Aˣ) : Iso (ofCharacter χ).dual (ofCharacter χ⁻¹) :=
   Iso.ofEquiv (.mk (LinearMap.ringLmapEquivSelf A A A) fun g => LinearMap.ext fun ψ => by
     simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.ringLmapEquivSelf_apply,
@@ -616,7 +632,8 @@ variable {Γ A M : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [TopologicalSpace (Module.Dual A M)] [IsModuleTopology A (Module.Dual A M)]
   [TopologicalSpace (Module.Dual A M ⊗[A] M)] [IsModuleTopology A (Module.Dual A M ⊗[A] M)]
 
-/-- **The evaluation morphism** `M^∨ ⊗ M → A`, `ψ ⊗ x ↦ ψ x`, to the trivial representation. -/
+/-- *The evaluation morphism* $`M^\vee \otimes M \to A`, $`\psi \otimes x \mapsto \psi x`, to the
+trivial representation. -/
 noncomputable def evaluation (ρ : ContinuousRep Γ A M) : Hom (ρ.dual.tprod ρ) (trivial Γ A A) :=
   Hom.ofIntertwiningMap
     { toLinearMap := contractLeft A M
@@ -638,10 +655,10 @@ variable {Γ A M : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [Module.Finite A M] [Module.Projective A M]
   [TopologicalSpace (M →ₗ[A] M)] [IsModuleTopology A (M →ₗ[A] M)]
 
-/-- **The scalar morphism** `A → Hom_A(M, M)`, `a ↦ a • id`, from the trivial
-representation. Composed with the inverse of `TauCeti.ContinuousRep.dualTensorIsoHom` and the
-braiding `TauCeti.ContinuousRep.tprodCommIso` from `M^∨ ⊗ M` to `M ⊗ M^∨`, it gives the
-coevaluation `TauCeti.ContinuousRep.coevaluation`. -/
+/-- *The scalar morphism* $`A \to \operatorname{Hom}_A(M, M)`, $`a \mapsto a \cdot id`, from the
+trivial representation. Composed with the inverse of {name}`TauCeti.ContinuousRep.dualTensorIsoHom`
+and the braiding {name}`TauCeti.ContinuousRep.tprodCommIso` from $`M^\vee \otimes M` to
+$`M \otimes M^\vee`, it gives the coevaluation {forward}`TauCeti.ContinuousRep.coevaluation`. -/
 noncomputable def scalarToLinHom (ρ : ContinuousRep Γ A M) : Hom (trivial Γ A A) (ρ.linHom ρ) :=
   haveI := IsModuleTopology.toContinuousAdd A (M →ₗ[A] M)
   haveI := IsModuleTopology.toContinuousSMul A (M →ₗ[A] M)
@@ -668,14 +685,16 @@ variable {Γ A M : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousInv Γ]
   [TopologicalSpace (M ⊗[A] Module.Dual A M)] [IsModuleTopology A (M ⊗[A] Module.Dual A M)]
   [TopologicalSpace (M →ₗ[A] M)] [IsModuleTopology A (M →ₗ[A] M)]
 
-/-- **The coevaluation morphism** `A → M ⊗ M^∨` from the trivial representation, for a finite
-projective `M`: the element of `M ⊗ M^∨` corresponding to `a • id` under
-`Hom_A(M, M) ≅ M^∨ ⊗ M ≅ M ⊗ M^∨`. As for Mathlib's `coevaluation`, the target is `M ⊗ M^∨`, so
-that it pairs with the evaluation `TauCeti.ContinuousRep.evaluation` on `M^∨ ⊗ M`. -/
+/-- *The coevaluation morphism* $`A \to M \otimes M^\vee` from the trivial representation, for a
+finite projective {lean}`M`: the element of $`M \otimes M^\vee` corresponding to $`a \cdot id` under
+$`\operatorname{Hom}_A(M, M) \cong M^\vee \otimes M \cong M \otimes M^\vee`. As for Mathlib's
+{name}`coevaluation`, the target is $`M \otimes M^\vee`, so that it pairs with the evaluation
+{name}`TauCeti.ContinuousRep.evaluation` on $`M^\vee \otimes M`. -/
 noncomputable def coevaluation (ρ : ContinuousRep Γ A M) : Hom (trivial Γ A A) (ρ.tprod ρ.dual) :=
   (tprodCommIso ρ.dual ρ).toHom.comp ((dualTensorIsoHom ρ ρ).symm.toHom.comp (scalarToLinHom ρ))
 
-/-- Under `M ⊗ M^∨ ≅ M^∨ ⊗ M ≅ Hom_A(M, M)`, the coevaluation of `a` is `a • id`. -/
+/-- Under $`M \otimes M^\vee \cong M^\vee \otimes M \cong \operatorname{Hom}_A(M, M)`, the
+coevaluation of {lean}`a` is $`a \cdot id`. -/
 @[simp]
 theorem dualTensorIsoHom_tprodCommIso_coevaluation (ρ : ContinuousRep Γ A M) (a : A) :
     dualTensorIsoHom ρ ρ (tprodCommIso ρ ρ.dual (coevaluation ρ a)) = a • LinearMap.id := by

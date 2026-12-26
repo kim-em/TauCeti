@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Compact.FormalDegree.Basic
 public import TauCeti.RepresentationTheory.Continuous.TensorProduct
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso true
+
 /-!
 # Formal degree of a compact external tensor product
 

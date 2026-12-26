@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.Bas
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Character
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
 
+set_option doc.verso true
+
 /-!
 # Weight multiplicities and highest-weight lines of Weyl modules
 
@@ -19,14 +21,14 @@ the row lengths of the shape, has multiplicity one. Determinant twisting gives t
 one-dimensional highest-weight space for the rational Weyl module of every dominant weight.
 
 These dimension results hold over any field of characteristic zero. The polynomial highest-weight
-result requires the shape to have at most `n` rows; the rational result applies to every dominant
+result requires the shape to have at most $`n` rows; the rational result applies to every dominant
 integer weight, including negative entries and rank zero. Together with the dominance bounds and
 irreducibility, they supply the highest-weight line for comparison with highest-weight modules.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lectures 6 and 15.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter I, §5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lectures 6 and 15.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, Chapter I, §5.
 -/
 
 public section

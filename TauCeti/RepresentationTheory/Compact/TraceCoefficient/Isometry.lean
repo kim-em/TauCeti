@@ -8,23 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Compact.TraceCoefficient.Basic
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import TauCeti.RepresentationTheory.Continuous.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized trace coefficients and Hilbert-Schmidt coordinates
 
-For an irreducible unitary representation of dimension `d`, the trace coefficient
-`T ↦ (x ↦ trace (T ∘ π x⁻¹))` scales the Hilbert-Schmidt inner product by `d⁻¹`.
-Thus multiplying it by `√d` identifies the Hilbert-Schmidt space isometrically with the
-Peter-Weyl block. We use `EuclideanSpace 𝕜 (Fin d × Fin d)` for the Hilbert-Schmidt
-space: the coordinate `(i, j)` is the matrix entry in row `i`, column `j`.
+For an irreducible unitary representation of dimension $`d`, the trace coefficient
+$`T \mapsto (x \mapsto \operatorname{trace}(T \circ \pi(x^{-1})))` scales the Hilbert-Schmidt inner
+product by $`d^{-1}`. Thus multiplying it by $`\sqrt{d}` identifies the Hilbert-Schmidt space
+isometrically with the Peter-Weyl block. We use {forward_lean}`EuclideanSpace 𝕜 (Fin d × Fin d)` for
+the Hilbert-Schmidt space: the coordinate $`(i, j)` is the matrix entry in row $`i`, column $`j`.
 
 The normalized trace identification intertwines the two-sided action on operators with
-bi-translation on `L²(G)`. Over a skeleton of the unitary dual its images form a Hilbert
+bi-translation on $`L^2(G)`. Over a skeleton of the unitary dual its images form a Hilbert
 sum, providing the isometric block maps for the equivariant Peter-Weyl decomposition.
 
 ## References
 
-* Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+* Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -70,8 +73,8 @@ noncomputable def traceCoeffBlockIsometry (model : IrrepModel 𝕜 G) :
   (EuclideanSpace.basisFun _ 𝕜).equiv (peterWeylBlockOrthonormalBasis model)
     (Equiv.prodComm _ _)
 
-/-- A matrix unit maps to `√d` times its trace coefficient, with the column index in the first
-vector of the matrix coefficient. -/
+/-- A matrix unit maps to $`\sqrt{d}` times its trace coefficient, with the column index in the
+first vector of the matrix coefficient. -/
 @[simp]
 theorem traceCoeffBlockIsometry_single (model : IrrepModel 𝕜 G)
     (p : Fin model.dim × Fin model.dim) :
@@ -80,7 +83,8 @@ theorem traceCoeffBlockIsometry_single (model : IrrepModel 𝕜 G)
   rw [← EuclideanSpace.basisFun_apply]
   exact OrthonormalBasis.equiv_apply_basis _ _ _ p
 
-/-- The isometry is `√d` times the trace coefficient of the matrix represented by its argument. -/
+/-- The isometry is $`\sqrt{d}` times the trace coefficient of the matrix represented by its
+argument. -/
 theorem coe_traceCoeffBlockIsometry (model : IrrepModel 𝕜 G)
     (a : EuclideanSpace 𝕜 (Fin model.dim × Fin model.dim)) :
     (traceCoeffBlockIsometry model a : Lp 𝕜 2 (haarProb G)) =
@@ -123,7 +127,7 @@ theorem coe_traceCoeffBlockIsometry (model : IrrepModel 𝕜 G)
   exact congr($h a)
 
 /-- The two-sided action on Hilbert-Schmidt matrices corresponding to a model. Its matrix form
-is postcomposition by `π g` and precomposition by `π h⁻¹`. -/
+is postcomposition by $`\pi g` and precomposition by $`\pi h^{-1}`. -/
 noncomputable def peterWeylMatrixRep (model : IrrepModel 𝕜 G) :
     ContRepresentation 𝕜 (G × G) (EuclideanSpace 𝕜 (Fin model.dim × Fin model.dim)) :=
   ContinuousLinearEquiv.congr (traceCoeffBlockIsometry model).symm.toContinuousLinearEquiv
@@ -147,8 +151,9 @@ theorem continuous_peterWeylMatrixRep (model : IrrepModel 𝕜 G) :
     Continuous (peterWeylMatrixRep model) :=
   ContinuousLinearEquiv.continuous_congr _ (continuous_peterWeylBlockRep model)
 
-/-- In operator form, the action on Hilbert-Schmidt matrices is `T ↦ π g ∘ T ∘ π h⁻¹`.
-This characterizes the transported action without referring to Peter-Weyl blocks. -/
+/-- In operator form, the action on Hilbert-Schmidt matrices is
+$`T \mapsto \pi g \circ T \circ \pi h^{-1}`. This characterizes the transported action without
+referring to Peter-Weyl blocks. -/
 theorem toEuclideanCLM_peterWeylMatrixRep (model : IrrepModel 𝕜 G) (p : G × G)
     (a : EuclideanSpace 𝕜 (Fin model.dim × Fin model.dim)) :
     Matrix.toEuclideanCLM (n := Fin model.dim) (𝕜 := 𝕜)

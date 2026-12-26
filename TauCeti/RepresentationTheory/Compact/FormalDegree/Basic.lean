@@ -8,22 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Compact.SchurOrthogonality
 public import TauCeti.RepresentationTheory.Continuous.Unitary.FormalDegree
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal degree of an irreducible representation of a compact group
 
-For a compact group `G` with normalized Haar measure `haarProb G`, every finite-dimensional
-irreducible unitary representation `π`, continuous in the operator norm, is square integrable with
-formal degree its dimension: by Schur orthogonality,
+For a compact group $`G` with normalized Haar measure $`\operatorname{haarProb}(G)`, every
+finite-dimensional irreducible unitary representation $`\pi`, continuous in the operator norm, is
+square integrable with formal degree its dimension: by Schur orthogonality,
 
-`∫ |⟪π(g) v, w⟫|² dg = ‖v‖² ‖w‖² / dim π`
+$`\int |\langle \pi(g) v, w \rangle|^2 \, dg = \|v\|^2 \|w\|^2 / \dim \pi`
 
-(`ContRepresentation.hasFormalDegree_haarProb_finrank`), so
-`formalDegree π (haarProb G) = dim π` (`ContRepresentation.formalDegree_haarProb_eq_finrank`).
+({forward}`ContRepresentation.hasFormalDegree_haarProb_finrank`), so
+$`\operatorname{formalDegree}(\pi, \operatorname{haarProb}(G)) = \dim \pi`
+({forward}`ContRepresentation.formalDegree_haarProb_eq_finrank`).
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
   (square-integrable representations and their formal degrees).
 -/
 
@@ -39,9 +43,10 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G] [Topologi
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [NormedSpace ℝ V] [SMulCommClass ℝ 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- **Formal degree on a compact group.** For normalized Haar measure, a finite-dimensional
-irreducible unitary representation has formal degree `dim π`:
-`∫ |⟪π(g) v, w⟫|² dg = ‖v‖² ‖w‖² / dim π`, by Schur orthogonality. -/
+/-- *Formal degree on a compact group.* For normalized Haar measure, a finite-dimensional
+irreducible unitary representation has formal degree $`\dim \pi`:
+$`\int |\langle \pi(g) v, w \rangle|^2 \, dg = \|v\|^2 \|w\|^2 / \dim \pi`, by Schur orthogonality.
+-/
 theorem hasFormalDegree_haarProb_finrank (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
     (hunitary : IsUnitary π) (hirr : Representation.IsIrreducible π.toRepresentation) :
     HasFormalDegree π (haarProb G) (Module.finrank 𝕜 V) where

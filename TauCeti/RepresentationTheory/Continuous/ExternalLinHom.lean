@@ -7,19 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.LinHom.External
 public import TauCeti.RepresentationTheory.Continuous.LinHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing algebraic and continuous external Hom
 
 For a finite-dimensional normed domain, every linear map is continuous.
-`ContRepresentation.externalLinHomEquiv` makes this identification equivariant for the
+{forward}`ContRepresentation.externalLinHomEquiv` makes this identification equivariant for the
 two-sided Hom action. The algebraic convention puts the domain group first, whereas
-`ContRepresentation.biLinHom` puts the codomain group first, so the comparison explicitly
+{name}`ContRepresentation.biLinHom` puts the codomain group first, so the comparison explicitly
 pulls back along the factor swap. No finiteness or topology on the groups is required;
 in particular the comparison applies to finite discrete groups.
 
-This uses the existing `ContRepresentation.biLinHom` action and Mathlib's
-`LinearMap.toContinuousLinearMap` equivalence.
+This uses the existing {name}`ContRepresentation.biLinHom` action and Mathlib's
+{name}`LinearMap.toContinuousLinearMap` equivalence.
 -/
 
 public section

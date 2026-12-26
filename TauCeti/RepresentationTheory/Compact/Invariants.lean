@@ -6,82 +6,88 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Compact.Integrated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar averaging projects onto the invariants, and the character integral counts them
 
-For a finite group `G` whose order is invertible in the scalars, Mathlib averages the action
+For a finite group $`G` whose order is invertible in the scalars, Mathlib averages the action
 operators of a representation over the group and gets a projection onto the invariant subspace
-(`Representation.averageMap`, `Representation.isProj_averageMap`). This file is the compact-group
-form of that construction: the finite average is replaced by the Haar integral
+({name}`Representation.averageMap`, {name}`Representation.isProj_averageMap`). This file is the
+compact-group form of that construction: the finite average is replaced by the Haar integral
 
-`haarAverageMap π hπ = ∫ g, π g ∂(haarProb G)`,
+$`\operatorname{haarAverageMap}(\pi, h\pi) = \int \pi(g) \, d\operatorname{haarProb}(G)`,
 
-the integrated operator of the constant function `1`, and normalized Haar measure plays the role of
-the factor `1/|G|` — it is what makes the average of a constant that constant, so that the operator
+the integrated operator of the constant function $`1`, and normalized Haar measure plays the role of
+the factor $`1/|G|` — it is what makes the average of a constant that constant, so that the operator
 restricts to the identity on the invariants.
 
 The two invariance properties of the average are the two translation invariances of Haar measure:
-left invariance gives `π h ∘ P = P`, and right invariance — unimodularity, automatic on a compact
-group — gives `P ∘ π h = P`. Together they make `P` a self-intertwiner whose image is exactly the
-invariant subspace `ContRepresentation.invariants`, and `P` is idempotent because it fixes that
-image pointwise.
+left invariance gives $`\pi h \circ P = P`, and right invariance — unimodularity, automatic on a
+compact group — gives $`P \circ \pi h = P`. Together they make $`P` a self-intertwiner whose image
+is exactly the invariant subspace {name}`ContRepresentation.invariants`, and $`P` is idempotent
+because it fixes that image pointwise.
 
 In finite dimension the trace of a projection is the dimension of its image, and the trace of the
 integrated operator is the Haar integral of the character
-(`ContRepresentation.trace_integratedOperator`). The two readings of the same trace give the
+({name}`ContRepresentation.trace_integratedOperator`). The two readings of the same trace give the
 counting theorem
 
-`dim V^G = ∫ g, χ_π g ∂(haarProb G)`,
+$`\dim V^G = \int \chi_\pi(g) \, d\operatorname{haarProb}(G)`,
 
-the compact form of the finite-group identity `dim V^G = |G|⁻¹ ∑ χ_π g`. It is the tool that turns
-character integrals into dimensions: applied to the symmetric and exterior squares it computes the
-Frobenius-Schur indicator, and applied to `Hom(V, W)` it computes the dimension of the space of
-intertwiners `V → W` (which for complex scalars and irreducible `V` is the multiplicity of `V` in
-`W`, but over `ℝ` counts each copy with the dimension of its endomorphism division algebra).
+the compact form of the finite-group identity $`\dim V^G = |G|^{-1} \sum \chi_\pi(g)`. It is the
+tool that turns character integrals into dimensions: applied to the symmetric and exterior squares
+it computes the Frobenius-Schur indicator, and applied to $`\operatorname{Hom}(V, W)` it computes
+the dimension of the space of intertwiners $`V \to W` (which for complex scalars and irreducible
+$`V` is the multiplicity of $`V` in $`W`, but over $`\mathbb{R}` counts each copy with the dimension
+of its endomorphism division algebra).
 
 ## Main definitions
 
-* `ContRepresentation.haarAverageMap`: the Haar average `∫ g, π g` of the action operators.
+* {forward}`ContRepresentation.haarAverageMap`: the Haar average $`\int \pi(g) \, dg` of the action
+  operators.
 
 ## Main results
 
-* `ContRepresentation.isProj_haarAverageMap`: the Haar average is a projection onto the
-  invariant subspace, with `ContRepresentation.range_haarAverageMap` identifying its range
-  and `ContRepresentation.haarAverageMap_comp_self` its idempotence.
-* `ContRepresentation.trace_haarAverageMap`: its trace is `∫ g, χ_π g`.
-* `ContRepresentation.integral_character_eq_finrank_invariants`: **the Haar integral of the
-  character is the dimension of the invariants.**
-* `ContRepresentation.integral_character_eq_zero_iff`: that integral vanishes exactly when
+* {forward}`ContRepresentation.isProj_haarAverageMap`: the Haar average is a projection onto the
+  invariant subspace, with {forward}`ContRepresentation.range_haarAverageMap` identifying its range
+  and {forward}`ContRepresentation.haarAverageMap_comp_self` its idempotence.
+* {forward}`ContRepresentation.trace_haarAverageMap`: its trace is $`\int \chi_\pi(g) \, dg`.
+* {forward}`ContRepresentation.integral_character_eq_finrank_invariants`: *the Haar integral of the
+  character is the dimension of the invariants.*
+* {forward}`ContRepresentation.integral_character_eq_zero_iff`: that integral vanishes exactly when
   there is no nonzero invariant vector.
 
 ## Implementation notes
 
-`haarAverageMap` is defined as `integratedOperator π hπ 1` rather than as a fresh Haar average, so
-that the trace computation is the one already proved for the integrated operator and no second
-Bochner-integral bookkeeping is needed. Right absorption is proved vectorwise from
-`TauCeti.haarAverage_comp_mulRight`, applied to the orbit map `g ↦ π g v`. The constant function
-`1` is a class function, so `ContRepresentation.integratedOperator_comp` then gives left
-absorption from right absorption. Both identities hold without completeness; completeness enters
-when the average is shown to fix every invariant vector and hence to be a projection onto the
-invariants.
+{forward (full := ContRepresentation.haarAverageMap)}`haarAverageMap` is defined as
+{name}`ContRepresentation.integratedOperator` applied to π, hπ and the constant function 1 rather
+than as a fresh Haar average, so that the trace computation is the one already proved for the
+integrated operator and no second Bochner-integral bookkeeping is needed. Right absorption is proved
+vectorwise from {name}`TauCeti.haarAverage_comp_mulRight`, applied to the orbit map
+$`g \mapsto \pi g v`. The constant function $`1` is a class function, so
+{name}`ContRepresentation.integratedOperator_comp` then gives left absorption from right absorption.
+Both identities hold without completeness; completeness enters when the average is shown to fix
+every invariant vector and hence to be a projection onto the invariants.
 
-The invariant subspace is Mathlib's `ContRepresentation.invariants`, not a new definition, and the
-projection is packaged through Mathlib's `LinearMap.IsProj` so that `LinearMap.IsProj.trace`
-applies verbatim.
+The invariant subspace is Mathlib's {name}`ContRepresentation.invariants`, not a new definition, and
+the projection is packaged through Mathlib's {name}`LinearMap.IsProj` so that
+{name}`LinearMap.IsProj.trace` applies verbatim.
 
-The declarations here live in the root `ContRepresentation` namespace, alongside
-`ContRepresentation.integratedOperator` and `ContRepresentation.character`, so that
-`π.haarAverageMap hπ` elaborates.
+The declarations here live in the root {name}`ContRepresentation` namespace, alongside
+{name}`ContRepresentation.integratedOperator` and {name}`ContRepresentation.character`, so that
+{forward}`ContRepresentation.haarAverageMap` in dot notation on π with argument hπ elaborates.
 
 ## References
 
 This projection is the trivial-isotypic case of the character-weighted projections in
-`TauCeti/RepresentationTheory/Compact/Character/Projection.lean`. Its multiplicity count is used
-for the Frobenius-Schur indicator `∫ g, χ_π (g * g)`, whose trichotomy reads that integral as
-the difference of the dimensions of the invariants of the symmetric and exterior squares. The
-mathematical development follows Daniel Bump, *Lie Groups*, second edition, Chapter 2, and
-T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+{module -checked}`TauCeti.RepresentationTheory.Compact.Character.Projection`. Its multiplicity count
+is used for the Frobenius-Schur indicator $`\int \chi_\pi(g \cdot g) \, dg`, whose trichotomy reads
+that integral as the difference of the dimensions of the invariants of the symmetric and exterior
+squares. The mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2,
+and T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
 Chapter II.
 -/
 
@@ -101,9 +107,9 @@ variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
 include hπ
 
-/-- The orbit map `g ↦ π g v` of a vector, as a continuous map on the group. It is the integrand of
-the Haar average below, in the bundled form that `TauCeti.haarAverage` and its translation
-invariance lemmas take. -/
+/-- The orbit map $`g \mapsto \pi g v` of a vector, as a continuous map on the group. It is the
+integrand of the Haar average below, in the bundled form that {name}`TauCeti.haarAverage` and its
+translation invariance lemmas take. -/
 private noncomputable def orbitMap (v : V) : C(G, V) :=
   ⟨fun g ↦ π g v, (ContinuousLinearMap.apply 𝕜 V v).continuous.comp hπ⟩
 
@@ -114,12 +120,12 @@ omit [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 private theorem orbitMap_apply (v : V) (g : G) : orbitMap π hπ v g = π g v :=
   (rfl)
 
-/-- **The Haar average of the action operators** `∫ g, π g ∂(haarProb G)`, the integrated operator
-of the constant function `1`.
+/-- *The Haar average of the action operators* {lean}`∫ g, π g ∂(haarProb G)`, the integrated
+operator of the constant function $`1`.
 
-This is the compact-group form of Mathlib's `Representation.averageMap`: normalized Haar measure
-replaces the factor `1/|G|`, and the results below show that it is again a projection onto the
-invariant subspace. -/
+This is the compact-group form of Mathlib's {name}`Representation.averageMap`: normalized Haar
+measure replaces the factor $`1/|G|`, and the results below show that it is again a projection onto
+the invariant subspace. -/
 noncomputable def haarAverageMap : V →L[𝕜] V :=
   integratedOperator π hπ 1
 
@@ -129,8 +135,8 @@ theorem haarAverageMap_apply (v : V) :
   rw [haarAverageMap, integratedOperator_apply]
   simp
 
-/-- The Haar average, evaluated at a vector, is `TauCeti.haarAverage` of that vector's orbit map.
-This is the form in which the translation invariance of Haar averaging applies below. -/
+/-- The Haar average, evaluated at a vector, is {name}`TauCeti.haarAverage` of that vector's orbit
+map. This is the form in which the translation invariance of Haar averaging applies below. -/
 private theorem haarAverageMap_apply_eq_haarAverage (v : V) :
     haarAverageMap π hπ v = haarAverage G (𝕜 := 𝕜) (orbitMap π hπ v) := by
   rw [haarAverageMap_apply, haarAverage_apply]
@@ -145,14 +151,14 @@ combining this with right absorption gives left absorption as well, without comp
 omit [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [NormedSpace ℝ V]
   [SMulCommClass ℝ 𝕜 V] in
 /-- Precomposing the orbit map with right translation is the orbit map of the translated vector:
-`g ↦ π (g * h) v` is `g ↦ π g (π h v)`. -/
+{lean}`fun g : G => π (g * h) v` is {lean}`fun g : G => π g (π h v)`. -/
 private theorem orbitMap_comp_mulRight (h : G) (v : V) :
     (orbitMap π hπ v).comp (ContinuousMap.mulRight h) = orbitMap π hπ (π h v) := by
   ext g
   simp [map_mul, mul_apply_eq_comp]
 
-/-- **The Haar average absorbs the action on the right**: `P ∘ π h = P`. This is right invariance of
-normalized Haar measure, which holds because a compact group is unimodular. -/
+/-- *The Haar average absorbs the action on the right*: $`P \circ \pi h = P`. This is right
+invariance of normalized Haar measure, which holds because a compact group is unimodular. -/
 @[simp]
 theorem haarAverageMap_comp (h : G) :
     (haarAverageMap π hπ).comp (π h) = haarAverageMap π hπ := by
@@ -163,13 +169,14 @@ theorem haarAverageMap_comp (h : G) :
     _ = haarAverage G (𝕜 := 𝕜) (orbitMap π hπ v) := haarAverage_comp_mulRight G _ _
     _ = haarAverageMap π hπ v := (haarAverageMap_apply_eq_haarAverage π hπ v).symm
 
-/-- The Haar average absorbs the action on the right, applied to a vector: `P (π h v) = P v`. -/
+/-- The Haar average absorbs the action on the right, applied to a vector: $`P(\pi(h)(v)) = P(v)`.
+-/
 @[simp]
 theorem haarAverageMap_comp_apply (h : G) (v : V) :
     haarAverageMap π hπ (π h v) = haarAverageMap π hπ v :=
   DFunLike.congr_fun (haarAverageMap_comp π hπ h) v
 
-/-- **The Haar average absorbs the action on the left**: `π h ∘ P = P`. -/
+/-- *The Haar average absorbs the action on the left*: $`\pi h \circ P = P`. -/
 @[simp]
 theorem comp_haarAverageMap (h : G) :
     (π h).comp (haarAverageMap π hπ) = haarAverageMap π hπ := by
@@ -179,7 +186,7 @@ theorem comp_haarAverageMap (h : G) :
         (integratedOperator_comp π hπ (f := 1) (by simp) h).symm
     _ = _ := haarAverageMap_comp π hπ h
 
-/-- The Haar average absorbs the action on the left, applied to a vector: `π h (P v) = P v`. -/
+/-- The Haar average absorbs the action on the left, applied to a vector: $`\pi(h)(P(v)) = P(v)`. -/
 @[simp]
 theorem comp_haarAverageMap_apply (h : G) (v : V) :
     π h (haarAverageMap π hπ v) = haarAverageMap π hπ v :=
@@ -187,9 +194,10 @@ theorem comp_haarAverageMap_apply (h : G) (v : V) :
 
 /-! ### The projection onto the invariants -/
 
-/-- The Haar average lands in the invariant subspace. This is not itself a `simp` lemma — its
-statement is not in simp normal form, since `ContRepresentation.mem_invariants` unfolds the
-membership — but `simp` proves it from `ContRepresentation.comp_haarAverageMap_apply`. -/
+/-- The Haar average lands in the invariant subspace. This is not itself a {tactic}`simp` lemma —
+its statement is not in simp normal form, since {name}`ContRepresentation.mem_invariants` unfolds
+the membership — but {tactic}`simp` proves it from
+{name}`ContRepresentation.comp_haarAverageMap_apply`. -/
 theorem haarAverageMap_invariant (v : V) : haarAverageMap π hπ v ∈ π.invariants :=
   fun h ↦ comp_haarAverageMap_apply π hπ h v
 
@@ -204,15 +212,15 @@ theorem haarAverageMap_id {v : V} (hv : v ∈ π.invariants) :
   rw [haarAverageMap_apply]
   simp [hconst]
 
-/-- **Haar averaging is a projection onto the invariants.** -/
+/-- *Haar averaging is a projection onto the invariants.* -/
 theorem isProj_haarAverageMap :
     LinearMap.IsProj π.invariants (haarAverageMap π hπ : V →ₗ[𝕜] V) where
   map_mem := haarAverageMap_invariant π hπ
   map_id _ hv := haarAverageMap_id π hπ hv
 
 omit [CompleteSpace V] in
-/-- The Haar average is idempotent. If `V` is not complete the average is zero, by the junk value
-of the Bochner integral. -/
+/-- The Haar average is idempotent. If {lean}`V` is not complete the average is zero, by the junk
+value of the Bochner integral. -/
 @[simp]
 theorem haarAverageMap_comp_self :
     (haarAverageMap π hπ).comp (haarAverageMap π hπ) = haarAverageMap π hπ := by
@@ -240,11 +248,11 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopo
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedSpace ℝ V] [SMulCommClass ℝ 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- Completeness of `V` is not an extra hypothesis on the results below: a finite-dimensional
-normed space over an `RCLike` field is already complete. Mathlib keeps
-`FiniteDimensional.completeSpace`
+/-- Completeness of {lean}`V` is not an extra hypothesis on the results below: a finite-dimensional
+normed space over an {name}`RCLike` field is already complete. Mathlib keeps
+{name}`FiniteDimensional.completeSpace`
 out of the global instance set, so it is installed here as a local instance instead, exactly as in
-`TauCeti/RepresentationTheory/Compact/Integrated.lean`. -/
+{module}`TauCeti.RepresentationTheory.Compact.Integrated`. -/
 local instance instCompleteSpaceInvariants : CompleteSpace V :=
   FiniteDimensional.completeSpace 𝕜 V
 
@@ -260,13 +268,14 @@ theorem trace_haarAverageMap :
   simp
 
 omit [NormedSpace ℝ V] [SMulCommClass ℝ 𝕜 V] in
-/-- **The Haar integral of the character is the dimension of the invariants**,
-`∫ g, χ_π g ∂(haarProb G) = dim V^G`.
+/-- *The Haar integral of the character is the dimension of the invariants*,
+$`\int \chi_\pi(g) \, d\operatorname{haarProb}(G) = \dim V^G`.
 
-Both sides are the trace of the Haar average `∫ g, π g`: on the left because the trace of an
-integrated operator is the integral of the traces, on the right because that average is a
+Both sides are the trace of the Haar average $`\int \pi(g) \, dg`: on the left because the trace of
+an integrated operator is the integral of the traces, on the right because that average is a
 projection onto the invariants. This is the compact-group form of the finite-group count
-`dim V^G = |G|⁻¹ ∑ g, χ_π g`, and the tool that turns character integrals into dimensions. -/
+$`\dim V^G = |G|^{-1} \sum_g \chi_\pi(g)`, and the tool that turns character integrals into
+dimensions. -/
 theorem integral_character_eq_finrank_invariants :
     ∫ g, character π hπ g ∂haarProb G = (Module.finrank 𝕜 π.invariants : 𝕜) := by
   let : NormedSpace ℝ V := NormedSpace.restrictScalars ℝ 𝕜 V
@@ -274,7 +283,7 @@ theorem integral_character_eq_finrank_invariants :
   rw [← trace_haarAverageMap π hπ, (isProj_haarAverageMap π hπ).trace]
 
 omit [NormedSpace ℝ V] [SMulCommClass ℝ 𝕜 V] in
-/-- **The character integral vanishes exactly when there is no nonzero invariant vector.** -/
+/-- *The character integral vanishes exactly when there is no nonzero invariant vector.* -/
 theorem integral_character_eq_zero_iff :
     ∫ g, character π hπ g ∂haarProb G = 0 ↔ π.invariants = ⊥ := by
   rw [integral_character_eq_finrank_invariants π hπ, Nat.cast_eq_zero,

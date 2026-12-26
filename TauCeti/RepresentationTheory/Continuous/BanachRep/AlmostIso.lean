@@ -10,57 +10,66 @@ public import TauCeti.RepresentationTheory.Continuous.BanachRep.Basic
 import TauCeti.LinearAlgebra.Dimension.Prod
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost isomorphisms of Banach representations
 
-Two Banach representations `X` and `Y` of a topological monoid `G` over a complete nontrivially
-normed field `𝕜` are *almost isomorphic* when they become isomorphic after dividing each by a
-finite-dimensional invariant subspace: there are such subspaces `A ⊆ X` and `B ⊆ Y` and an
-isomorphism `X ⧸ A ≅ Y ⧸ B` of Banach representations. Finite-dimensional subspaces of a Banach
-space over a complete field are closed, so both quotients are again Banach representations.
+Two Banach representations $`X` and $`Y` of a topological monoid $`G` over a complete nontrivially
+normed field $`\mathbb{k}` are _almost isomorphic_ when they become isomorphic after dividing each
+by a finite-dimensional invariant subspace: there are such subspaces $`A \subseteq X` and
+$`B \subseteq Y` and an isomorphism $`X / A \cong Y / B` of Banach representations.
+Finite-dimensional subspaces of a Banach space over a complete field are closed, so both quotients
+are again Banach representations.
 
-This is Fontaine's notion, on which the category of almost `C`-representations is built: a
-Banach representation of the absolute Galois group of a `p`-adic field is an almost
-`C`-representation when it is almost isomorphic to a finite power `C^d` of the completed
-algebraic closure. The *height* of an almost isomorphism is the signed integer
-`dim A - dim B`. For almost `C`-representations of the Galois group of a finite extension of
-`ℚ_p` it is independent of the choice of almost isomorphism, by Fontaine's structure theorem; in
-general it is an invariant of the almost isomorphism only.
+This is Fontaine's notion, on which the category of almost $`C`-representations is built: a Banach
+representation of the absolute Galois group of a $`p`-adic field is an almost $`C`-representation
+when it is almost isomorphic to a finite power $`C^d` of the completed algebraic closure. The
+_height_ of an almost isomorphism is the signed integer $`\dim A - \dim B`. For almost
+$`C`-representations of the Galois group of a finite extension of $`\mathbb{Q}_p` it is independent
+of the choice of almost isomorphism, by Fontaine's structure theorem; in general it is an invariant
+of the almost isomorphism only.
 
-Almost isomorphism is an equivalence relation. Reflexivity and symmetry are immediate.
-Transitivity uses a common refinement: if `X ⧸ A ≅ Y ⧸ B` and `Y ⧸ B' ≅ Z ⧸ C`, both
-isomorphisms are refined to quotients by the finite-dimensional subspace `B ⊔ B'` of `Y`, and the
-heights add up.
+Almost isomorphism is an equivalence relation. Reflexivity and symmetry are immediate. Transitivity
+uses a common refinement: if $`X / A \cong Y / B` and $`Y / B' \cong Z / C`, both isomorphisms are
+refined to quotients by the finite-dimensional subspace $`B \sqcup B'` of $`Y`, and the heights add
+up.
 
 ## Main definitions
 
-* `TauCeti.BanachRep.AlmostIso X Y`: an almost isomorphism, given by finite-dimensional invariant
-  subspaces `left ⊆ X`, `right ⊆ Y` and an isomorphism `iso` of the quotients.
-* `TauCeti.BanachRep.AlmostIso.height`: the integer `dim left - dim right`.
-* `TauCeti.BanachRep.AlmostIso.refl`, `TauCeti.BanachRep.AlmostIso.symm` and
-  `TauCeti.BanachRep.AlmostIso.trans`: almost isomorphism is an equivalence relation.
-* `TauCeti.BanachRep.AlmostIso.ofSurjective`: a surjective morphism `X ⟶ Y ⧸ B` with
-  finite-dimensional kernel gives an almost isomorphism.
-* `TauCeti.BanachRep.AlmostIso.ofIso`, `TauCeti.BanachRep.AlmostIso.toQuotient` and
-  `TauCeti.BanachRep.AlmostIso.ofFiniteDimensional`: an isomorphism, the projection onto a
-  quotient by a finite-dimensional invariant subspace, and any two finite-dimensional
+* {forward}`TauCeti.BanachRep.AlmostIso` $`X` $`Y`: an almost isomorphism, given by
+  finite-dimensional invariant subspaces $`\operatorname{left} \subseteq X`,
+  $`\operatorname{right} \subseteq Y` and an isomorphism
+  {forward (full := TauCeti.BanachRep.AlmostIso.iso)}`iso` of the quotients.
+* {forward}`TauCeti.BanachRep.AlmostIso.height`: the integer
+  $`\dim(\operatorname{left}) - \dim(\operatorname{right})`.
+* {forward}`TauCeti.BanachRep.AlmostIso.refl`, {forward}`TauCeti.BanachRep.AlmostIso.symm` and
+  {forward}`TauCeti.BanachRep.AlmostIso.trans`: almost isomorphism is an equivalence relation.
+* {forward}`TauCeti.BanachRep.AlmostIso.ofSurjective`: a surjective morphism
+  $`X \longrightarrow Y / B` with finite-dimensional kernel gives an almost isomorphism.
+* {forward}`TauCeti.BanachRep.AlmostIso.ofIso`, {forward}`TauCeti.BanachRep.AlmostIso.toQuotient`
+  and {forward}`TauCeti.BanachRep.AlmostIso.ofFiniteDimensional`: an isomorphism, the projection
+  onto a quotient by a finite-dimensional invariant subspace, and any two finite-dimensional
   representations give almost isomorphisms.
 
 ## Main results
 
-* `TauCeti.BanachRep.AlmostIso.height_symm` and `TauCeti.BanachRep.AlmostIso.height_trans`: the
-  height changes sign under inversion and is additive under composition.
-* `TauCeti.BanachRep.AlmostIso.prod` and `TauCeti.BanachRep.AlmostIso.height_prod` give the
-  product of two almost isomorphisms and show that their heights add.
-* `TauCeti.BanachRep.AlmostIso.equivalence`: being almost isomorphic is an equivalence relation.
+* {forward}`TauCeti.BanachRep.AlmostIso.height_symm` and
+  {forward}`TauCeti.BanachRep.AlmostIso.height_trans`: the height changes sign under inversion and
+  is additive under composition.
+* {forward}`TauCeti.BanachRep.AlmostIso.prod` and {forward}`TauCeti.BanachRep.AlmostIso.height_prod`
+  give the product of two almost isomorphisms and show that their heights add.
+* {forward}`TauCeti.BanachRep.AlmostIso.equivalence`: being almost isomorphic is an equivalence
+  relation.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), 285–385, §1.4.
-* P. Colmez and W. Nizioł, *On the cohomology of `p`-adic analytic spaces, II: The
-  `C_st`-conjecture* (2025), §2.2.1 and Remark 2.3.
+* P. Colmez and W. Nizioł, *On the cohomology of $`p`-adic analytic spaces, II: The
+  $`C_{\mathrm{st}}`-conjecture* (2025), §2.2.1 and Remark 2.3.
 -/
 
 public section
@@ -76,19 +85,20 @@ namespace BanachRep
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {G : Type v} [Monoid G]
   [TopologicalSpace G] {X Y Z : BanachRep.{w} 𝕜 G}
 
-/-- **An almost isomorphism** between Banach representations `X` and `Y`: finite-dimensional
-invariant subspaces `left ⊆ X` and `right ⊆ Y` together with an isomorphism
-`X ⧸ left ≅ Y ⧸ right` of Banach representations. -/
+/-- *An almost isomorphism* between Banach representations {lean}`X` and {lean}`Y`:
+finite-dimensional invariant subspaces $`\operatorname{left} \subseteq X` and
+$`\operatorname{right} \subseteq Y` together with an isomorphism
+$`X / \operatorname{left} \cong Y / \operatorname{right}` of Banach representations. -/
 structure AlmostIso (X Y : BanachRep.{w} 𝕜 G) where
-  /-- The finite-dimensional invariant subspace divided out of `X`. -/
+  /-- The finite-dimensional invariant subspace divided out of {lean}`X`. -/
   left : Submodule 𝕜 X
-  /-- The finite-dimensional invariant subspace divided out of `Y`. -/
+  /-- The finite-dimensional invariant subspace divided out of {lean}`Y`. -/
   right : Submodule 𝕜 Y
   [finiteDimensional_left : FiniteDimensional 𝕜 left]
   [finiteDimensional_right : FiniteDimensional 𝕜 right]
-  /-- The subspace divided out of `X` is invariant. -/
+  /-- The subspace divided out of {lean}`X` is invariant. -/
   left_invariant : ∀ (g : G), ∀ x ∈ left, X.ρ g x ∈ left
-  /-- The subspace divided out of `Y` is invariant. -/
+  /-- The subspace divided out of {lean}`Y` is invariant. -/
   right_invariant : ∀ (g : G), ∀ y ∈ right, Y.ρ g y ∈ right
   /-- The isomorphism between the two quotients. -/
   iso : quotient X left left_invariant left.isClosed_of_finiteDimensional ≅
@@ -106,8 +116,8 @@ noncomputable def height (e : AlmostIso X Y) : ℤ :=
 theorem height_def (e : AlmostIso X Y) : e.height = finrank 𝕜 e.left - finrank 𝕜 e.right :=
   (rfl)
 
-/-- The morphism `X ⟶ Y ⧸ right` underlying an almost isomorphism: the projection onto
-`X ⧸ left`, followed by the isomorphism of quotients. -/
+/-- The morphism $`X \longrightarrow Y / \operatorname{right}` underlying an almost isomorphism: the
+projection onto $`X / \operatorname{left}`, followed by the isomorphism of quotients. -/
 noncomputable def proj (e : AlmostIso X Y) :
     X ⟶ quotient Y e.right e.right_invariant e.right.isClosed_of_finiteDimensional :=
   quotientπ X e.left e.left_invariant e.left.isClosed_of_finiteDimensional ≫ e.iso.hom
@@ -119,7 +129,8 @@ theorem proj_def (e : AlmostIso X Y) :
 theorem proj_surjective (e : AlmostIso X Y) : Function.Surjective e.proj.hom :=
   ((bijective_of_isIso e.iso.hom).2.comp (quotientπ_surjective _ _ _ _) :)
 
-/-- The kernel of the morphism `X ⟶ Y ⧸ right` is the subspace divided out of `X`. -/
+/-- The kernel of the morphism $`X \longrightarrow Y / \operatorname{right}` is the subspace divided
+out of {lean}`X`. -/
 @[simp]
 theorem ker_proj (e : AlmostIso X Y) : LinearMap.ker e.proj.hom.toLinearMap = e.left := by
   ext x
@@ -135,7 +146,7 @@ instance (e : AlmostIso X Y) : FiniteDimensional 𝕜 (LinearMap.ker e.proj.hom.
 
 /-! ### Constructions -/
 
-/-- **The identity almost isomorphism**, dividing out the zero subspace on both sides. -/
+/-- *The identity almost isomorphism*, dividing out the zero subspace on both sides. -/
 @[expose] noncomputable def refl (X : BanachRep.{w} 𝕜 G) : AlmostIso X X where
   left := ⊥
   right := ⊥
@@ -159,7 +170,7 @@ theorem refl_iso (X : BanachRep.{w} 𝕜 G) : (refl X).iso = Iso.refl _ :=
 theorem height_refl (X : BanachRep.{w} 𝕜 G) : (refl X).height = 0 := by
   rw [height_def, refl_left, refl_right, sub_self]
 
-/-- **The inverse almost isomorphism**, exchanging the two sides. -/
+/-- *The inverse almost isomorphism*, exchanging the two sides. -/
 @[expose] noncomputable def symm (e : AlmostIso X Y) : AlmostIso Y X where
   left := e.right
   right := e.left
@@ -179,8 +190,8 @@ theorem symm_right (e : AlmostIso X Y) : e.symm.right = e.left :=
 theorem symm_iso (e : AlmostIso X Y) : e.symm.iso = e.iso.symm :=
   (rfl)
 
-/-- The morphism underlying the inverse almost isomorphism is the projection onto `Y ⧸ right`,
-followed by the inverse of the isomorphism of quotients. -/
+/-- The morphism underlying the inverse almost isomorphism is the projection onto
+$`Y / \operatorname{right}`, followed by the inverse of the isomorphism of quotients. -/
 @[simp]
 theorem symm_proj (e : AlmostIso X Y) :
     e.symm.proj =
@@ -195,8 +206,8 @@ theorem height_symm (e : AlmostIso X Y) : e.symm.height = -e.height := by
 theorem symm_symm (e : AlmostIso X Y) : e.symm.symm = e :=
   (rfl)
 
-/-- **A surjective morphism `X ⟶ Y ⧸ B` with finite-dimensional kernel is an almost
-isomorphism**, dividing out its kernel on the left and `B` on the right. -/
+/-- *A surjective morphism $`X \longrightarrow Y / B` with finite-dimensional kernel is an almost
+isomorphism*, dividing out its kernel on the left and {lean}`B` on the right. -/
 @[expose] noncomputable def ofSurjective (B : Submodule 𝕜 Y) [FiniteDimensional 𝕜 B]
     (hB : ∀ (g : G), ∀ y ∈ B, Y.ρ g y ∈ B)
     (f : X ⟶ quotient Y B hB B.isClosed_of_finiteDimensional) (hf : Function.Surjective f.hom)
@@ -225,7 +236,8 @@ theorem ofSurjective_right (B : Submodule 𝕜 Y) [FiniteDimensional 𝕜 B]
     [FiniteDimensional 𝕜 (LinearMap.ker f.hom.toLinearMap)] : (ofSurjective B hB f hf).right = B :=
   (rfl)
 
-/-- The morphism underlying the almost isomorphism built from a surjective morphism `f` is `f`. -/
+/-- The morphism underlying the almost isomorphism built from a surjective morphism {lean}`f` is
+{lean}`f`. -/
 @[simp]
 theorem ofSurjective_proj (B : Submodule 𝕜 Y) [FiniteDimensional 𝕜 B]
     (hB : ∀ (g : G), ∀ y ∈ B, Y.ρ g y ∈ B)
@@ -242,7 +254,7 @@ theorem height_ofSurjective (B : Submodule 𝕜 Y) [FiniteDimensional 𝕜 B]
       finrank 𝕜 (LinearMap.ker f.hom.toLinearMap) - finrank 𝕜 B :=
   (rfl)
 
-/-- **An isomorphism is an almost isomorphism**, dividing out the zero subspace on both sides. -/
+/-- *An isomorphism is an almost isomorphism*, dividing out the zero subspace on both sides. -/
 @[expose] noncomputable def ofIso (f : X ≅ Y) : AlmostIso X Y where
   left := ⊥
   right := ⊥
@@ -260,8 +272,8 @@ theorem ofIso_left (f : X ≅ Y) : (ofIso f).left = ⊥ :=
 theorem ofIso_right (f : X ≅ Y) : (ofIso f).right = ⊥ :=
   (rfl)
 
-/-- The morphism underlying the almost isomorphism built from an isomorphism `f` is `f` followed
-by the projection onto the quotient by the zero subspace. -/
+/-- The morphism underlying the almost isomorphism built from an isomorphism {lean}`f` is {lean}`f`
+followed by the projection onto the quotient by the zero subspace. -/
 @[simp]
 theorem ofIso_proj (f : X ≅ Y) :
     (ofIso f).proj =
@@ -272,8 +284,8 @@ theorem ofIso_proj (f : X ≅ Y) :
 theorem height_ofIso (f : X ≅ Y) : (ofIso f).height = 0 := by
   rw [height_def, ofIso_left, ofIso_right, finrank_bot, finrank_bot, sub_self]
 
-/-- **A representation is almost isomorphic to its quotient by a finite-dimensional invariant
-subspace** `A`, dividing out `A` on the left and the zero subspace on the right. -/
+/-- *A representation is almost isomorphic to its quotient by a finite-dimensional invariant
+subspace* {lean}`A`, dividing out {lean}`A` on the left and the zero subspace on the right. -/
 @[expose] noncomputable def toQuotient (X : BanachRep.{w} 𝕜 G) (A : Submodule 𝕜 X)
     [FiniteDimensional 𝕜 A] (hA : ∀ (g : G), ∀ x ∈ A, X.ρ g x ∈ A) :
     AlmostIso X (quotient X A hA A.isClosed_of_finiteDimensional) where
@@ -312,7 +324,7 @@ theorem height_toQuotient (X : BanachRep.{w} 𝕜 G) (A : Submodule 𝕜 X) [Fin
     (hA : ∀ (g : G), ∀ x ∈ A, X.ρ g x ∈ A) : (toQuotient X A hA).height = finrank 𝕜 A := by
   rw [height_def, toQuotient_left, toQuotient_right, finrank_bot, Nat.cast_zero, sub_zero]
 
-/-- **Two finite-dimensional representations are almost isomorphic**, dividing out each of them
+/-- *Two finite-dimensional representations are almost isomorphic*, dividing out each of them
 entirely. -/
 noncomputable def ofFiniteDimensional (X Y : BanachRep.{w} 𝕜 G) [FiniteDimensional 𝕜 X]
     [FiniteDimensional 𝕜 Y] : AlmostIso X Y where
@@ -351,9 +363,10 @@ private theorem ker_proj_comp_quotientFactor :
       (B.map e.right.mkQ).comap e.proj.hom.toLinearMap := by
   rw [hom_comp, ContinuousLinearMap.toLinearMap_comp, LinearMap.ker_comp, ker_quotientFactor]
 
-/-- **Refining an almost isomorphism**: an almost isomorphism `X ⧸ A ≅ Y ⧸ right` induces one
-dividing out any larger finite-dimensional invariant subspace `B ⊇ right` of `Y`, with the
-preimage of `B ⧸ right` divided out of `X`. -/
+/-- *Refining an almost isomorphism*: an almost isomorphism $`X / A \cong Y / \operatorname{right}`
+induces one dividing out any larger finite-dimensional invariant subspace
+$`B \supseteq \operatorname{right}` of {lean}`Y`, with the preimage of $`B / \operatorname{right}`
+divided out of {lean}`X`. -/
 @[expose] noncomputable def refineRight : AlmostIso X Y :=
   have : FiniteDimensional 𝕜 (LinearMap.ker
       (e.proj ≫ quotientFactor Y _ _ hB B.isClosed_of_finiteDimensional h).hom.toLinearMap) := by
@@ -363,7 +376,8 @@ preimage of `B ⧸ right` divided out of `X`. -/
     rw [hom_comp, ContinuousLinearMap.coe_comp]
     exact (quotientFactor_surjective Y _ _ hB _ h).comp e.proj_surjective)
 
-/-- Refining an almost isomorphism divides out of `X` the preimage of `B ⧸ right`. -/
+/-- Refining an almost isomorphism divides out of {lean}`X` the preimage of
+$`B / \operatorname{right}`. -/
 @[simp]
 theorem refineRight_left :
     (e.refineRight B hB h).left = (B.map e.right.mkQ).comap e.proj.hom.toLinearMap :=
@@ -374,7 +388,7 @@ theorem refineRight_right : (e.refineRight B hB h).right = B :=
   (rfl)
 
 /-- The morphism underlying a refined almost isomorphism is the original one followed by the
-projection `Y ⧸ right ⟶ Y ⧸ B`. -/
+projection $`Y / \operatorname{right} \longrightarrow Y / B`. -/
 @[simp]
 theorem refineRight_proj :
     (e.refineRight B hB h).proj =
@@ -382,7 +396,7 @@ theorem refineRight_proj :
   quotientπ_comp_quotientDesc X _ _ _ _ _
 
 /-- Refining an almost isomorphism does not change its height: the subspaces divided out on
-both sides grow by the dimension of `B ⧸ right`. -/
+both sides grow by the dimension of $`B / \operatorname{right}`. -/
 @[simp]
 theorem height_refineRight : (e.refineRight B hB h).height = e.height := by
   have hX := LinearMap.finrank_comap_of_surjective e.proj_surjective (B.map e.right.mkQ)
@@ -398,9 +412,9 @@ theorem height_refineRight : (e.refineRight B hB h).height = e.height := by
 
 end Refine
 
-/-- **Composition of almost isomorphisms**: if `X ⧸ A ≅ Y ⧸ B` and `Y ⧸ B' ≅ Z ⧸ C`, both are
-refined to almost isomorphisms dividing out `B ⊔ B'` from `Y` (`refineRight`), and composed
-there. -/
+/-- *Composition of almost isomorphisms*: if $`X / A \cong Y / B` and $`Y / B' \cong Z / C`, both
+are refined to almost isomorphisms dividing out $`B \sqcup B'` from {lean}`Y` ({name}`refineRight`),
+and composed there. -/
 @[expose] noncomputable def trans (e : AlmostIso X Y) (f : AlmostIso Y Z) : AlmostIso X Z where
   left := (e.refineRight _ (sup_invariant e.right_invariant f.left_invariant) le_sup_left).left
   right := (f.symm.refineRight _ (sup_invariant e.right_invariant f.left_invariant)
@@ -410,20 +424,21 @@ there. -/
   iso := (e.refineRight _ (sup_invariant e.right_invariant f.left_invariant) le_sup_left).iso ≪≫
     (f.symm.refineRight _ (sup_invariant e.right_invariant f.left_invariant) le_sup_right).iso.symm
 
-/-- A composite almost isomorphism divides out of `X` the preimage of `(B ⊔ B') ⧸ B`. -/
+/-- A composite almost isomorphism divides out of {lean}`X` the preimage of $`(B \sqcup B') / B`. -/
 @[simp]
 theorem trans_left (e : AlmostIso X Y) (f : AlmostIso Y Z) :
     (e.trans f).left = ((e.right ⊔ f.left).map e.right.mkQ).comap e.proj.hom.toLinearMap :=
   refineRight_left e _ (sup_invariant e.right_invariant f.left_invariant) le_sup_left
 
-/-- A composite almost isomorphism divides out of `Z` the preimage of `(B ⊔ B') ⧸ B'`. -/
+/-- A composite almost isomorphism divides out of {lean}`Z` the preimage of $`(B \sqcup B') / B'`.
+-/
 @[simp]
 theorem trans_right (e : AlmostIso X Y) (f : AlmostIso Y Z) :
     (e.trans f).right = ((e.right ⊔ f.left).map f.left.mkQ).comap f.symm.proj.hom.toLinearMap :=
   refineRight_left f.symm _ (sup_invariant e.right_invariant f.left_invariant) le_sup_right
 
 /-- A composite almost isomorphism is the composite of the two refinements of its factors
-dividing out `B ⊔ B'` from `Y`. -/
+dividing out $`B \sqcup B'` from {lean}`Y`. -/
 theorem trans_iso (e : AlmostIso X Y) (f : AlmostIso Y Z) :
     (e.trans f).iso =
       (e.refineRight _ (sup_invariant e.right_invariant f.left_invariant) le_sup_left).iso ≪≫
@@ -431,7 +446,7 @@ theorem trans_iso (e : AlmostIso X Y) (f : AlmostIso Y Z) :
           le_sup_right).iso.symm :=
   (rfl)
 
-/-- **The height is additive under composition of almost isomorphisms.** -/
+/-- *The height is additive under composition of almost isomorphisms.* -/
 @[simp]
 theorem height_trans (e : AlmostIso X Y) (f : AlmostIso Y Z) :
     (e.trans f).height = e.height + f.height := by
@@ -451,7 +466,7 @@ theorem height_trans (e : AlmostIso X Y) (f : AlmostIso Y Z) :
   -- `symm_right`, which `rw` cannot apply under the dependent `mkQ`, so `ring1!` matches them.
   linear_combination (norm := ring1!) he - hf
 
-/-- **Being almost isomorphic is an equivalence relation.** -/
+/-- *Being almost isomorphic is an equivalence relation.* -/
 theorem equivalence :
     Equivalence fun X Y : BanachRep.{w} 𝕜 G => Nonempty (AlmostIso X Y) where
   refl X := ⟨refl X⟩
@@ -483,7 +498,7 @@ private noncomputable def prodQuotientIso :
     (e.prodQuotientπ d).hom.isClosed_ker (e.prodQuotientπ d) fun _ hx => hx)
 
 /-- The product of two almost isomorphisms, obtained by mapping both products onto
-the common target `(Y ⧸ e.right) × (T ⧸ d.right)`. -/
+the common target {lean}`(Y ⧸ e.right) × (T ⧸ d.right)`. -/
 noncomputable def prod : AlmostIso (BanachRep.prod X Z) (BanachRep.prod Y T) :=
   let l := prodMap e.proj d.proj
   have := isIso_quotientDesc_ker l (prodMap_surjective e.proj_surjective d.proj_surjective)

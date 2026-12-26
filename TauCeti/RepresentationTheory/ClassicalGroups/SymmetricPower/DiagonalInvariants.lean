@@ -9,17 +9,19 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Matrix
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Diagonal
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
+set_option doc.verso true
+
 /-!
 # The diagonal invariant model of rectangular matrix forms
 
-For the action `P(Z) ↦ P(gᵀ * Z * h)`, degree-`d` matrix forms identify equivariantly with
-simultaneous permutation invariants in the product of the two standard tensor powers, as long
-as `d!` is invertible. This puts matrix forms in the model where the Schur–Weyl decomposition
-can be applied to each standard tensor power.
+For the action $`P(Z) \mapsto P(g^T \cdot Z \cdot h)`, degree-$`d` matrix forms identify
+equivariantly with simultaneous permutation invariants in the product of the two standard tensor
+powers, as long as $`d!` is invertible. This puts matrix forms in the model where the Schur–Weyl
+decomposition can be applied to each standard tensor power.
 
-See R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
+See R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
 The two-sided action is identified with the symmetric-power action by
-`TauCeti.symmetricPowerExternalTensorStdEquivMatrixForms`.
+{name}`TauCeti.symmetricPowerExternalTensorStdEquivMatrixForms`.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace TauCeti
 
 variable {R : Type} [CommRing R] {m n d : ℕ}
 
-/-- Degree-`d` forms on `m × n` matrices are the diagonal permutation invariants in the product
-of the two standard tensor powers, equivariantly for the two general linear groups. -/
+/-- Degree-{lean}`d` forms on $`m \times n` matrices are the diagonal permutation invariants in the
+product of the two standard tensor powers, equivariantly for the two general linear groups. -/
 noncomputable def matrixFormsEquivDiagonalTensorInvariants (h : IsUnit (d ! : R)) :
     (rectangularHomogeneousMatrixRep (m := Fin m) (n := Fin n) (R := R) d).Equiv
       ((stdRep R m).diagonalTensorInvariants (stdRep R n) d) :=
@@ -58,7 +60,7 @@ theorem coe_matrixFormsEquivDiagonalTensorInvariants_prod_X (h : IsUnit (d ! : R
     Representation.coe_symmetricPowerExternalTensorEquiv_tprod]
 
 /-- The inverse identification recombines the two tensor powers, divides the symmetric tensor
-by `d!` and reads it as a matrix form. -/
+by $`d!` and reads it as a matrix form. -/
 theorem matrixFormsEquivDiagonalTensorInvariants_symm_apply (h : IsUnit (d ! : R))
     (z : (((PiTensorProduct.reindexRepresentation R (Fin m → R) (Fin d)).tprod
       (PiTensorProduct.reindexRepresentation R (Fin n → R) (Fin d))).invariants)) :

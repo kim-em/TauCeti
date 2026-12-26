@@ -7,74 +7,90 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeylCharacter.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-place Schur matrices and product-group representations
 
-Let `Φ` be a finite index type (of places), `N, N' : Φ → ℕ`, and `μ : Φ → YoungDiagram`. Taking
-the Kronecker product `Matrix.kroneckerPi` of the one-place Schur matrices
-`TauCeti.DualWeylModule.schurMatrix (μ τ) (z τ)` yields the multi-place Schur matrix
-`TauCeti.DualWeylModule.prodSchurMatrix μ z` and, for `N' = N` and determinant exponents
-`e : Φ → ℤ`, the product-group representation `TauCeti.DualWeylModule.prodSchurRep μ e` from
-`∀ τ, GL (Fin (N τ)) R` to `GL (∀ τ, BoundedSSYT (N τ) (μ τ)) R`.
+Let $`\Phi` be a finite index type (of places), $`N, N' : \Phi \to \mathbb{N}`, and
+$`\mu : \Phi \to \operatorname{YoungDiagram}`. Taking the Kronecker product
+{name}`Matrix.kroneckerPi` of the one-place Schur matrices
+$`\operatorname{schurMatrix}(\mu(\tau), z(\tau))` yields the multi-place Schur matrix
+$`\operatorname{prodSchurMatrix}(\mu, z)` and, for $`N' = N` and determinant exponents
+$`e : \Phi \to \mathbb{Z}`, the product-group representation $`\operatorname{prodSchurRep}(\mu, e)`
+from $`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), R)` to
+$`\operatorname{GL}\left(\prod_{\tau} \operatorname{BoundedSSYT}(N(\tau), \mu(\tau)), R\right)`.
 
 This supplies the actual product-group representation object whose character is
-`TauCeti.DualWeylModule.prodSchurChar` (in `DualWeylModule.WeylCharacter.Product`), establishing
-base change, multiplicativity, homogeneity, the diagonal action, and the untwisted diagonal
-alternant identity for `prodSchurMatrix`, and identifying `Matrix.trace (prodSchurRep μ e g)` with
-`prodSchurChar` (combining directly with `prodSchurChar_mul_prod_det_of_isRoot_charpoly`).
+{name}`TauCeti.DualWeylModule.prodSchurChar` (in
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeylCharacter.Product`),
+establishing base change, multiplicativity, homogeneity, the diagonal action, and the untwisted
+diagonal alternant identity for
+{forward (full := TauCeti.DualWeylModule.prodSchurMatrix)}`prodSchurMatrix`, and identifying
+$`\operatorname{trace}(\operatorname{prodSchurRep}(\mu, e, g))` with
+{name (full := TauCeti.DualWeylModule.prodSchurChar)}`prodSchurChar` (combining directly with
+{name (full := TauCeti.DualWeylModule.prodSchurChar_mul_prod_det_of_isRoot_charpoly)}`prodSchurChar_mul_prod_det_of_isRoot_charpoly`).
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.prodSchurMatrix`: the multi-place Schur matrix
-  `Matrix.kroneckerPi (fun τ ↦ schurMatrix (μ τ) (z τ))`.
-* `TauCeti.DualWeylModule.prodSchurRep`: the product-group representation
-  `g ↦ (∏ τ, det (g τ) ^ e τ) • prodSchurMatrix μ g` as a group homomorphism
-  `(∀ τ, GL (Fin (N τ)) R) →* GL (∀ τ, BoundedSSYT (N τ) (μ τ)) R`.
+* {forward}`TauCeti.DualWeylModule.prodSchurMatrix`: the multi-place Schur matrix
+  $`\operatorname{kroneckerPi}(\tau \mapsto \operatorname{schurMatrix}(\mu(\tau), z(\tau)))`.
+* {forward}`TauCeti.DualWeylModule.prodSchurRep`: the product-group representation
+  $`g \mapsto \left(\prod_{\tau} \det(g(\tau))^{e(\tau)}\right) \cdot \operatorname{prodSchurMatrix}(\mu, g)`
+  as a group homomorphism from $`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), R)` to
+  $`\operatorname{GL}\left(\prod_{\tau} \operatorname{BoundedSSYT}(N(\tau), \mu(\tau)), R\right)`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.prodSchurMatrix_def` and `TauCeti.DualWeylModule.prodSchurMatrix_apply`:
-  Kronecker-product definition and entry formula as the product over `τ` of the one-place Schur
-  matrix entries.
-* `TauCeti.DualWeylModule.prodSchurMatrix_map`: base change along any ring homomorphism `φ`.
-* `TauCeti.DualWeylModule.map_prodSchurMatrix_mvPolynomialX`: `prodSchurMatrix μ z` is obtained by
-  evaluating the universal integer-polynomial multi-place Schur matrix at `z`.
-* `TauCeti.DualWeylModule.continuous_prodSchurMatrix`: continuity of `prodSchurMatrix μ` over any
-  topological commutative ring.
-* `TauCeti.DualWeylModule.conjTranspose_prodSchurMatrix`: conjugate transpose identity for
-  `prodSchurMatrix μ z` over any commutative star ring.
-* `TauCeti.DualWeylModule.prodSchurMatrix_one`, `TauCeti.DualWeylModule.prodSchurMatrix_mul`,
-  `TauCeti.DualWeylModule.submatrix_prodSchurMatrix_mul_eq_det_pow_smul`,
-  `TauCeti.DualWeylModule.prodSchurMatrix_smul`: identity, rectangular multiplicativity,
+* {forward}`TauCeti.DualWeylModule.prodSchurMatrix_def` and
+  {forward}`TauCeti.DualWeylModule.prodSchurMatrix_apply`: Kronecker-product definition and entry
+  formula as the product over $`\tau` of the one-place Schur matrix entries.
+* {forward}`TauCeti.DualWeylModule.prodSchurMatrix_map`: base change along any ring homomorphism
+  $`\varphi`.
+* {forward}`TauCeti.DualWeylModule.map_prodSchurMatrix_mvPolynomialX`:
+  $`\operatorname{prodSchurMatrix}(\mu, z)` is obtained by evaluating the universal
+  integer-polynomial multi-place Schur matrix at $`z`.
+* {forward}`TauCeti.DualWeylModule.continuous_prodSchurMatrix`: continuity of
+  $`\operatorname{prodSchurMatrix}(\mu)` over any topological commutative ring.
+* {forward}`TauCeti.DualWeylModule.conjTranspose_prodSchurMatrix`: conjugate transpose identity for
+  $`\operatorname{prodSchurMatrix}(\mu, z)` over any commutative star ring.
+* {forward}`TauCeti.DualWeylModule.prodSchurMatrix_one`,
+  {forward}`TauCeti.DualWeylModule.prodSchurMatrix_mul`,
+  {forward}`TauCeti.DualWeylModule.submatrix_prodSchurMatrix_mul_eq_det_pow_smul`,
+  {forward}`TauCeti.DualWeylModule.prodSchurMatrix_smul`: identity, rectangular multiplicativity,
   right-multiplication with full-column determinant factors, and factorwise homogeneity
-  `∏ τ, t τ ^ (μ τ).card`.
-* `TauCeti.DualWeylModule.prodSchurMatrix_diagonal`,
-  `TauCeti.DualWeylModule.prodSchurMatrix_mulVec_evalVector_one_of_blockTriangular`,
-  `TauCeti.DualWeylModule.trace_prodSchurMatrix`,
-  `TauCeti.DualWeylModule.trace_prodSchurMatrix_diagonal_mul_prod_det`: diagonal action by
+  $`\prod_{\tau} t(\tau)^{\operatorname{card}(\mu(\tau))}`.
+* {forward}`TauCeti.DualWeylModule.prodSchurMatrix_diagonal`,
+  {forward}`TauCeti.DualWeylModule.prodSchurMatrix_mulVec_evalVector_one_of_blockTriangular`,
+  {forward}`TauCeti.DualWeylModule.trace_prodSchurMatrix`,
+  {forward}`TauCeti.DualWeylModule.trace_prodSchurMatrix_diagonal_mul_prod_det`: diagonal action by
   products of tableau content monomials, upper-triangular highest-weight action, trace
   factorization, and the untwisted Weyl character alternant identity for arbitrary (possibly
   singular) diagonal families.
-* `TauCeti.DualWeylModule.coe_prodSchurRep_eq_kroneckerPi`,
-  `TauCeti.DualWeylModule.coe_prodSchurRep_apply`, and
-  `TauCeti.DualWeylModule.coe_prodSchurRep_mulSingle`: matrix formulas for `prodSchurRep`.
-* `TauCeti.DualWeylModule.prodSchurRep_map`: base change of `prodSchurRep`.
-* `TauCeti.DualWeylModule.trace_prodSchurRep_eq_prodSchurChar`: the trace of `prodSchurRep μ e g`
-  equals `prodSchurChar N μ e g`.
+* {forward}`TauCeti.DualWeylModule.coe_prodSchurRep_eq_kroneckerPi`,
+  {forward}`TauCeti.DualWeylModule.coe_prodSchurRep_apply`, and
+  {forward}`TauCeti.DualWeylModule.coe_prodSchurRep_mulSingle`: matrix formulas for
+  {forward (full := TauCeti.DualWeylModule.prodSchurRep)}`prodSchurRep`.
+* {forward}`TauCeti.DualWeylModule.prodSchurRep_map`: base change of
+  {forward (full := TauCeti.DualWeylModule.prodSchurRep)}`prodSchurRep`.
+* {forward}`TauCeti.DualWeylModule.trace_prodSchurRep_eq_prodSchurChar`: the trace of
+  $`\operatorname{prodSchurRep}(\mu, e, g)` equals $`\operatorname{prodSchurChar}(N, \mu, e, g)`.
 
 ## References
 
-* C. De Concini, D. Eisenbud, and C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129–165.
-* K. Akin, D. A. Buchsbaum, and J. Weyman, *Schur functors and Schur complexes*, Adv. Math.
-  **44** (1982), 207–278.
+* C. De Concini, D. Eisenbud, and C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129–165.
+* K. Akin, D. A. Buchsbaum, and J. Weyman, _Schur functors and Schur complexes_, Adv. Math.
+  *44* (1982), 207–278.
 
-Adapted from `src/Lib/GLn/SchurModule/SchurMatrix.lean` (`New.schur_apply_eq_prod`,
-`New.schur_map`, `New.continuous_schur`, `New.schur_one`, `New.schur_mul_left`,
-`New.schur_mul_right`, `New.schur_smul`, `New.schur_diagonal`, `New.weylRep`,
-`New.weyl_character`) in `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from
+[src/Lib/GLn/SchurModule/SchurMatrix.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GLn/SchurModule/SchurMatrix.lean)
+(the source's entry-product formula, its base-change lemma, its continuity lemma, its identity
+lemma, its left multiplicativity lemma, its right multiplicativity lemma, its homogeneity lemma, its
+diagonal-action lemma, its Weyl representation, its Weyl character identity) in [grh-lean](https://github.com/lsernau/grh-lean)
+(Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -91,22 +107,22 @@ variable {R : Type*} [CommRing R] {Φ : Type*} [Fintype Φ]
 variable {N N' N'' : Φ → ℕ}
 
 /-- The multi-place Schur matrix of a family of rectangular matrices
-`z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R`, defined as the Kronecker product of the
-one-place Schur matrices `schurMatrix (μ τ) (z τ)`. -/
+{lean}`z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R`, defined as the Kronecker product of the
+one-place Schur matrices $`\operatorname{schurMatrix}(\mu(\tau), z(\tau))`. -/
 noncomputable def prodSchurMatrix (μ : Φ → YoungDiagram)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R) :
     Matrix (∀ τ : Φ, BoundedSSYT (N' τ) (μ τ)) (∀ τ : Φ, BoundedSSYT (N τ) (μ τ)) R :=
   kroneckerPi fun τ ↦ schurMatrix (μ τ) (z τ)
 
-/-- `prodSchurMatrix μ z` is the Kronecker product of the one-place Schur matrices
-`schurMatrix (μ τ) (z τ)`. -/
+/-- {lean}`prodSchurMatrix μ z` is the Kronecker product of the one-place Schur matrices
+$`\operatorname{schurMatrix}(\mu(\tau), z(\tau))`. -/
 theorem prodSchurMatrix_def (μ : Φ → YoungDiagram)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R) :
     prodSchurMatrix μ z = kroneckerPi fun τ ↦ schurMatrix (μ τ) (z τ) :=
   (rfl)
 
-/-- Each entry of `prodSchurMatrix μ z` is the product over `τ` of the corresponding entries of the
-one-place Schur matrices `schurMatrix (μ τ) (z τ)`. -/
+/-- Each entry of {lean}`prodSchurMatrix μ z` is the product over $`\tau` of the corresponding
+entries of the one-place Schur matrices $`\operatorname{schurMatrix}(\mu(\tau), z(\tau))`. -/
 @[simp]
 theorem prodSchurMatrix_apply (μ : Φ → YoungDiagram)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R)
@@ -114,16 +130,16 @@ theorem prodSchurMatrix_apply (μ : Φ → YoungDiagram)
     prodSchurMatrix μ z T U = ∏ τ : Φ, schurMatrix (μ τ) (z τ) (T τ) (U τ) :=
   kroneckerPi_apply _ T U
 
-/-- Base change of `prodSchurMatrix` along any ring homomorphism `φ : R →+* S`. -/
+/-- Base change of {name}`prodSchurMatrix` along any ring homomorphism {lean}`φ : R →+* S`. -/
 theorem prodSchurMatrix_map {S : Type*} [CommRing S] (μ : Φ → YoungDiagram) (φ : R →+* S)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R) :
     (prodSchurMatrix μ z).map φ = prodSchurMatrix μ (fun τ ↦ (z τ).map φ) := by
   rw [prodSchurMatrix, map_kroneckerPi]
   simp only [prodSchurMatrix, schurMatrix_map]
 
-/-- **Integer polynomiality of multi-place Schur matrices.** The entries of `prodSchurMatrix μ z`
-are obtained by evaluating the universal integer-polynomial multi-place Schur matrix at the entries
-of `z`. -/
+/-- *Integer polynomiality of multi-place Schur matrices.* The entries of
+{lean}`prodSchurMatrix μ z` are obtained by evaluating the universal integer-polynomial multi-place
+Schur matrix at the entries of {lean}`z`. -/
 theorem map_prodSchurMatrix_mvPolynomialX (μ : Φ → YoungDiagram)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R) :
     (prodSchurMatrix μ fun τ ↦
@@ -141,8 +157,8 @@ theorem map_prodSchurMatrix_mvPolynomialX (μ : Φ → YoungDiagram)
   ext τ b a
   simp
 
-/-- **Continuity of multi-place Schur matrices.** Over any topological commutative ring,
-`prodSchurMatrix μ` depends continuously on the family of matrices `z`. -/
+/-- *Continuity of multi-place Schur matrices.* Over any topological commutative ring,
+$`\operatorname{prodSchurMatrix}(\mu)` depends continuously on the family of matrices $`z`. -/
 theorem continuous_prodSchurMatrix [TopologicalSpace R] [IsTopologicalSemiring R]
     (μ : Φ → YoungDiagram) :
     Continuous (prodSchurMatrix (R := R) (N := N) (N' := N') μ) := by
@@ -155,7 +171,7 @@ theorem continuous_prodSchurMatrix [TopologicalSpace R] [IsTopologicalSemiring R
   fun_prop
 
 /-- The conjugate transpose of a multi-place Schur matrix is the transpose of the multi-place Schur
-matrix of the entrywise conjugate family, over any commutative star ring `R`. -/
+matrix of the entrywise conjugate family, over any commutative star ring {lean}`R`. -/
 theorem conjTranspose_prodSchurMatrix [StarRing R] (μ : Φ → YoungDiagram)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R) :
     (prodSchurMatrix μ z)ᴴ = (prodSchurMatrix μ (fun τ ↦ (z τ).map star))ᵀ := by
@@ -170,8 +186,8 @@ theorem prodSchurMatrix_one (μ : Φ → YoungDiagram)
   classical
   simp only [prodSchurMatrix, schurMatrix_one, kroneckerPi_one]
 
-/-- Rectangular multiplicativity of `prodSchurMatrix`:
-`prodSchurMatrix μ (fun τ ↦ g τ * z τ) = prodSchurMatrix μ g * prodSchurMatrix μ z`. -/
+/-- Rectangular multiplicativity of {name}`prodSchurMatrix`:
+{lean}`prodSchurMatrix μ (fun τ ↦ g τ * z τ) = prodSchurMatrix μ g * prodSchurMatrix μ z`. -/
 @[simp]
 theorem prodSchurMatrix_mul [DecidableEq Φ] (μ : Φ → YoungDiagram)
     (g : ∀ τ : Φ, Matrix (Fin (N'' τ)) (Fin (N' τ)) R)
@@ -179,10 +195,10 @@ theorem prodSchurMatrix_mul [DecidableEq Φ] (μ : Φ → YoungDiagram)
     prodSchurMatrix μ (fun τ ↦ g τ * z τ) = prodSchurMatrix μ g * prodSchurMatrix μ z := by
   simp only [prodSchurMatrix, schurMatrix_mul, kroneckerPi_mul]
 
-/-- Right-multiplication of `prodSchurMatrix` with full columns split off: if for each `τ` the
-shape `ν τ` is `μ τ` with `d τ` full columns of height `N τ` prepended, then reindexing the source
-tableaux by `BoundedSSYT.fullColumnsEquiv` splits off the determinant factor
-`∏ τ, (g τ).det ^ d τ`. -/
+/-- Right-multiplication of {name}`prodSchurMatrix` with full columns split off: if for each $`\tau`
+the shape $`\nu \tau` is $`\mu \tau` with $`d \tau` full columns of height $`N \tau` prepended, then
+reindexing the source tableaux by {name}`BoundedSSYT.fullColumnsEquiv` splits off the determinant
+factor {lean}`∏ τ, (g τ).det ^ d τ`. -/
 theorem submatrix_prodSchurMatrix_mul_eq_det_pow_smul [DecidableEq Φ] {d : Φ → ℕ}
     {μ ν : Φ → YoungDiagram} (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ) (hν : ∀ τ, (ν τ).colLen 0 ≤ N τ)
     (h : ∀ τ i, i < N τ → (ν τ).rowLen i = (μ τ).rowLen i + d τ)
@@ -207,8 +223,8 @@ theorem submatrix_prodSchurMatrix_mul_eq_det_pow_smul [DecidableEq Φ] {d : Φ �
   exact congrFun (congrFun (submatrix_schurMatrix_mul_eq_det_pow_smul (hμ τ) (hν τ) (h τ)
     (z τ) (g τ)) T) U
 
-/-- Factorwise homogeneity of `prodSchurMatrix`: scaling the `τ`-th matrix by `t τ` scales
-`prodSchurMatrix` by `∏ τ, t τ ^ (μ τ).card`. -/
+/-- Factorwise homogeneity of {name}`prodSchurMatrix`: scaling the $`\tau`-th matrix by $`t \tau`
+scales {name}`prodSchurMatrix` by {lean}`∏ τ, t τ ^ (μ τ).card`. -/
 @[simp]
 theorem prodSchurMatrix_smul (μ : Φ → YoungDiagram) (t : Φ → R)
     (z : ∀ τ : Φ, Matrix (Fin (N' τ)) (Fin (N τ)) R) :
@@ -216,8 +232,8 @@ theorem prodSchurMatrix_smul (μ : Φ → YoungDiagram) (t : Φ → R)
       (∏ τ : Φ, t τ ^ (μ τ).card) • prodSchurMatrix μ z := by
   simp only [prodSchurMatrix, schurMatrix_smul, kroneckerPi_smul]
 
-/-- Diagonal families act diagonally through `prodSchurMatrix`, by the product over `τ` of the
-weight monomials of the factor tableaux. -/
+/-- Diagonal families act diagonally through {name}`prodSchurMatrix`, by the product over $`\tau` of
+the weight monomials of the factor tableaux. -/
 theorem prodSchurMatrix_diagonal (μ : Φ → YoungDiagram)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (x : ∀ τ : Φ, Fin (N τ) → R) :
     prodSchurMatrix μ (fun τ ↦ diagonal (x τ)) =
@@ -226,7 +242,7 @@ theorem prodSchurMatrix_diagonal (μ : Φ → YoungDiagram)
   simp only [prodSchurMatrix, schurMatrix_diagonal, kroneckerPi_diagonal]
 
 /-- Upper-triangular families act on the multi-place identity evaluation vector by the weight
-`∏ τ, ∏ a, B τ a a ^ (μ τ).rowLen a`. -/
+{lean}`∏ τ, ∏ a, B τ a a ^ (μ τ).rowLen a`. -/
 theorem prodSchurMatrix_mulVec_evalVector_one_of_blockTriangular [DecidableEq Φ]
     (μ : Φ → YoungDiagram) (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ)
     {B : ∀ τ : Φ, Matrix (Fin (N τ)) (Fin (N τ)) R} (hB : ∀ τ, (B τ).BlockTriangular id) :
@@ -243,17 +259,18 @@ theorem prodSchurMatrix_mulVec_evalVector_one_of_blockTriangular [DecidableEq Φ
   simpa only [Pi.smul_apply, smul_eq_mul] using
     congrFun (schurMatrix_mulVec_evalVector_one_of_blockTriangular (μ τ) (hμ τ) (hB τ)) (T τ)
 
-/-- The trace of `prodSchurMatrix μ z` is the product over `τ` of the factor traces
-`trace (schurMatrix (μ τ) (z τ))`. -/
+/-- The trace of {lean}`prodSchurMatrix μ z` is the product over $`\tau` of the factor traces
+{tactic}`trace (schurMatrix (μ τ) (z τ))`. -/
 theorem trace_prodSchurMatrix [DecidableEq Φ] (μ : Φ → YoungDiagram)
     (z : ∀ τ : Φ, Matrix (Fin (N τ)) (Fin (N τ)) R) :
     trace (prodSchurMatrix μ z) = ∏ τ : Φ, trace (schurMatrix (μ τ) (z τ)) := by
   rw [prodSchurMatrix, trace_kroneckerPi]
 
-/-- **Untwisted Weyl character formula for `prodSchurMatrix` on arbitrary diagonal families.**
-If each `μ τ` has at most `N τ` rows, then for any `x : ∀ τ, Fin (N τ) → R` (including singular
-diagonal matrices), the trace of `prodSchurMatrix μ (fun τ ↦ diagonal (x τ))` times the product of
-the Vandermonde alternants equals the product of the shifted alternants. -/
+/-- *Untwisted Weyl character formula for {name}`prodSchurMatrix` on arbitrary diagonal families.*
+If each $`\mu \tau` has at most $`N \tau` rows, then for any {lean}`x : ∀ τ, Fin (N τ) → R`
+(including singular diagonal matrices), the trace of
+{lean}`prodSchurMatrix μ (fun τ ↦ diagonal (x τ))` times the product of the Vandermonde alternants
+equals the product of the shifted alternants. -/
 theorem trace_prodSchurMatrix_diagonal_mul_prod_det [DecidableEq Φ] (μ : Φ → YoungDiagram)
     (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ) (x : ∀ τ : Φ, Fin (N τ) → R) :
     trace (prodSchurMatrix μ (fun τ ↦ diagonal (x τ))) *
@@ -264,8 +281,9 @@ theorem trace_prodSchurMatrix_diagonal_mul_prod_det [DecidableEq Φ] (μ : Φ �
   exact Finset.prod_congr rfl fun τ _ ↦ trace_schurMatrix_diagonal_mul_det (μ τ) (hμ τ) (x τ)
 
 /-- The multi-place determinant-twisted Schur representation
-`g ↦ (∏ τ, det (g τ) ^ e τ) • prodSchurMatrix μ g` as a group homomorphism from
-`∏ τ, GL (Fin (N τ)) R` to `GL (∀ τ, BoundedSSYT (N τ) (μ τ)) R`. -/
+$`g \mapsto \left(\prod_{\tau} \det(g(\tau))^{e(\tau)}\right) \cdot \operatorname{prodSchurMatrix}(\mu, g)`
+as a group homomorphism from {lean}`∀ τ, GL (Fin (N τ)) R` to
+{lean}`GL (∀ τ, BoundedSSYT (N τ) (μ τ)) R`. -/
 noncomputable def prodSchurRep [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : Φ → ℤ)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] :
     (∀ τ : Φ, GL (Fin (N τ)) R) →* GL (∀ τ : Φ, BoundedSSYT (N τ) (μ τ)) R :=
@@ -277,8 +295,8 @@ noncomputable def prodSchurRep [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : 
       map_mul' := fun g h ↦ by
         simp only [Pi.mul_apply, map_mul, Units.val_mul, kroneckerPi_mul] }
 
-/-- Underlying matrix of `prodSchurRep μ e g` as a Kronecker product of one-place `schurRep`
-matrices. -/
+/-- Underlying matrix of {lean}`prodSchurRep μ e g` as a Kronecker product of one-place
+{name}`schurRep` matrices. -/
 theorem coe_prodSchurRep_eq_kroneckerPi [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : Φ → ℤ)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (g : ∀ τ : Φ, GL (Fin (N τ)) R) :
     (prodSchurRep μ e g : Matrix (∀ τ : Φ, BoundedSSYT (N τ) (μ τ))
@@ -288,7 +306,9 @@ theorem coe_prodSchurRep_eq_kroneckerPi [DecidableEq Φ] (μ : Φ → YoungDiagr
           (BoundedSSYT (N τ) (μ τ)) R) := by
   simp only [prodSchurRep, MonoidHom.coe_toHomUnits, MonoidHom.coe_mk, OneHom.coe_mk]
 
-/-- `prodSchurRep μ e g` equals `(∏ τ, det (g τ) ^ e τ) • prodSchurMatrix μ g`. -/
+/-- {lean}`prodSchurRep μ e g` equals
+$`\left(\prod_{\tau} \det(g(\tau))^{e(\tau)}\right) \cdot \operatorname{prodSchurMatrix}(\mu, g)`.
+-/
 @[simp]
 theorem coe_prodSchurRep_apply [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : Φ → ℤ)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (g : ∀ τ : Φ, GL (Fin (N τ)) R) :
@@ -298,7 +318,8 @@ theorem coe_prodSchurRep_apply [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : 
         prodSchurMatrix μ (fun τ ↦ (g τ : Matrix (Fin (N τ)) (Fin (N τ)) R)) := by
   simp only [coe_prodSchurRep_eq_kroneckerPi, coe_schurRep_apply, kroneckerPi_smul, prodSchurMatrix]
 
-/-- `prodSchurRep` commutes with base change along any ring homomorphism `φ : R →+* S`. -/
+/-- {name}`prodSchurRep` commutes with base change along any ring homomorphism {lean}`φ : R →+* S`.
+-/
 theorem prodSchurRep_map {S : Type*} [CommRing S] [DecidableEq Φ] (μ : Φ → YoungDiagram)
     (e : Φ → ℤ) [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (φ : R →+* S)
     (g : ∀ τ : Φ, GL (Fin (N τ)) R) :
@@ -308,8 +329,9 @@ theorem prodSchurRep_map {S : Type*} [CommRing S] [DecidableEq Φ] (μ : Φ → 
   simp only [coe_prodSchurRep_eq_kroneckerPi, schurRep_map, GeneralLinearGroup.val_map_apply,
     map_kroneckerPi]
 
-/-- Evaluating `prodSchurRep` on a single-coordinate group element `Pi.mulSingle τ₀ k` gives a
-Kronecker product equal to `1` at every place `τ ≠ τ₀` and `schurRep (μ τ₀) (e τ₀) k` at `τ₀`. -/
+/-- Evaluating {name}`prodSchurRep` on a single-coordinate group element
+{lean}`Pi.mulSingle (M := fun τ ↦ GL (Fin (N τ)) R) τ₀ k` gives a Kronecker product equal to $`1` at
+every place $`\tau \ne \tau_0` and {lean}`schurRep (μ τ₀) (e τ₀) k` at {lean}`τ₀`. -/
 theorem coe_prodSchurRep_mulSingle [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : Φ → ℤ)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (τ₀ : Φ) (k : GL (Fin (N τ₀)) R) :
     (prodSchurRep μ e (Pi.mulSingle (M := fun τ ↦ GL (Fin (N τ)) R) τ₀ k) :
@@ -327,8 +349,8 @@ theorem coe_prodSchurRep_mulSingle [DecidableEq Φ] (μ : Φ → YoungDiagram) (
     rw [Pi.mulSingle_eq_same, Function.update_self]
   · rw [Pi.mulSingle_eq_of_ne hτ, Function.update_of_ne hτ]
 
-/-- The trace of the product-group representation `prodSchurRep μ e g` equals
-`prodSchurChar N μ e g`. -/
+/-- The trace of the product-group representation {lean}`prodSchurRep μ e g` equals
+{lean}`prodSchurChar N μ e g`. -/
 theorem trace_prodSchurRep_eq_prodSchurChar [DecidableEq Φ] (μ : Φ → YoungDiagram) (e : Φ → ℤ)
     [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ τ))] (g : ∀ τ : Φ, GL (Fin (N τ)) R) :
     trace (prodSchurRep μ e g : Matrix (∀ τ : Φ, BoundedSSYT (N τ) (μ τ))

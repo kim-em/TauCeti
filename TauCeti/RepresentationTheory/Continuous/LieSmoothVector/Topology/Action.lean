@@ -8,39 +8,46 @@ module
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.BasisChange
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Enveloping
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Each group element acts continuously on the smooth vectors
 
-Let `π` be a continuous representation of a real Lie group `G` on a normed space `V`, and let `X`
-be a finite family of left-invariant derivations. By adjoint covariance
-`π(g) dπ(Y) π(g)⁻¹ = dπ(Ad(g) Y)` (`ContRepresentation.lieSmoothVectorsDerivative_Ad`), the
-operator of a word moves past `π(g)`: `dπ(X_w) π(g) = π(g) dπ((Ad(g⁻¹) X)_w)`. Hence, if
-`‖π(g) v‖ ≤ C ‖v‖`, the word seminorms satisfy `P^X_k(π(g) v) ≤ C P^{Ad(g⁻¹) X}_k(v)`.
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V`, and let
+$`X` be a finite family of left-invariant derivations. By adjoint covariance
+$`\pi(g)\, d\pi(Y)\, \pi(g)^{-1} = d\pi(\operatorname{Ad}(g) Y)`
+({name}`ContRepresentation.lieSmoothVectorsDerivative_Ad`), the operator of a word moves past
+$`\pi(g)`: $`d\pi(X_w)\, \pi(g) = \pi(g)\, d\pi((\operatorname{Ad}(g^{-1}) X)_w)`. Hence, if
+$`\|\pi(g) v\| \le C \|v\|`, the word seminorms satisfy
+$`P^X_k(\pi(g) v) \le C\, P^{\operatorname{Ad}(g^{-1}) X}_k(v)`.
 
-When `X` spans the Lie algebra, every `Ad(g⁻¹) X_j` is a real combination of the `X_i`, so
-`P^{Ad(g⁻¹) X}_k` is bounded by a multiple of `P^X_k`
-(`ContRepresentation.wordSeminorm_le_of_eq_sum`) and each `π(g)` is continuous on
-`LieSmoothSpace I π X`. This makes the smooth vectors, with the topology of the word seminorms, a
-continuous representation of `G` in the sense of `ContRepresentation` (each operator continuous).
+When $`X` spans the Lie algebra, every $`\operatorname{Ad}(g^{-1}) X_j` is a real combination of the
+$`X_i`, so $`P^{\operatorname{Ad}(g^{-1}) X}_k` is bounded by a multiple of $`P^X_k`
+({name}`ContRepresentation.wordSeminorm_le_of_eq_sum`) and each $`\pi(g)` is continuous on
+$`\operatorname{LieSmoothSpace}(I, \pi, X)`. This makes the smooth vectors, with the topology of the
+word seminorms, a continuous representation of $`G` in the sense of {name}`ContRepresentation` (each
+operator continuous).
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace.contRepresentation`: for a spanning family `X`, the action
-  of `G` on `LieSmoothSpace I π X` by continuous linear maps.
+* {forward}`ContRepresentation.LieSmoothSpace.contRepresentation`: for a spanning family $`X`, the
+  action of $`G` on $`\operatorname{LieSmoothSpace}(I, \pi, X)` by continuous linear maps.
 
 ## Main results
 
-* `ContRepresentation.wordAction_mul_lieSmoothVectorsAction`:
-  `dπ(X_w) π(g) = π(g) dπ((Ad(g⁻¹) X)_w)` on smooth vectors.
-* `ContRepresentation.wordSeminorm_lieSmoothVectorsAction_le`:
-  `P^X_k(π(g) v) ≤ C P^{Ad(g⁻¹) X}_k(v)` when `‖π(g) u‖ ≤ C ‖u‖` for all `u`.
-* `ContRepresentation.LieSmoothSpace.continuous_lieSmoothVectorsAction`: for a spanning family,
-  each `π(g)` is continuous for the topology of the word seminorms.
+* {forward}`ContRepresentation.wordAction_mul_lieSmoothVectorsAction`:
+  $`d\pi(X_w)\, \pi(g) = \pi(g)\, d\pi((\operatorname{Ad}(g^{-1}) X)_w)` on smooth vectors.
+* {forward}`ContRepresentation.wordSeminorm_lieSmoothVectorsAction_le`:
+  $`P^X_k(\pi(g) v) \le C\, P^{\operatorname{Ad}(g^{-1}) X}_k(v)` when $`\|\pi(g) u\| \le C \|u\|`
+  for all $`u`.
+* {forward}`ContRepresentation.LieSmoothSpace.continuous_lieSmoothVectorsAction`: for a spanning
+  family, each $`\pi(g)` is continuous for the topology of the word seminorms.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -63,8 +70,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Words move past the group action.** On smooth vectors,
-`dπ(X_w) π(g) = π(g) dπ((Ad(g⁻¹) X)_w)`. -/
+/-- *Words move past the group action.* On smooth vectors,
+$`d\pi(X_w)\, \pi(g) = \pi(g)\, d\pi((\operatorname{Ad}(g^{-1}) X)_w)`. -/
 theorem wordAction_mul_lieSmoothVectorsAction {R : Type*} [Ring R] [Module R V]
     [SMulCommClass ℝ R V] [ContinuousConstSMul R V] {π : ContRepresentation R G V} (g : G)
     (X : ι → LeftInvariantDerivation I G) (w : List ι) :
@@ -91,8 +98,8 @@ theorem coe_wordAction_lieSmoothVectorsAction_apply {R : Type*} [Ring R] [Module
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 V] [SMulCommClass ℝ 𝕜 V]
   {π : ContRepresentation 𝕜 G V} [Fintype ι]
 
-/-- **The word seminorms of a translate.** If `‖π(g) u‖ ≤ C ‖u‖` for every `u`, then
-`P^X_k(π(g) v) ≤ C P^{Ad(g⁻¹) X}_k(v)`. -/
+/-- *The word seminorms of a translate.* If $`\|\pi(g) u\| \le C \|u\|` for every $`u`, then
+$`P^X_k(\pi(g) v) \le C\, P^{\operatorname{Ad}(g^{-1}) X}_k(v)`. -/
 theorem wordSeminorm_lieSmoothVectorsAction_le (X : ι → LeftInvariantDerivation I G) (k : ℕ)
     (g : G) {C : ℝ} (hC : ∀ u : V, ‖π g u‖ ≤ C * ‖u‖) (v : lieSmoothVectors I π) :
     wordSeminorm I π X k (lieSmoothVectorsAction I π g v) ≤
@@ -106,10 +113,10 @@ namespace LieSmoothSpace
 
 variable [NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]
 
-/-- **Each `π(g)` is continuous on the smooth vectors.** For a family `X` spanning the Lie
-algebra, each `π(g)` is continuous for the topology of the word seminorms along `X`: if
-`Ad(g⁻¹) X_j = ∑ i, c j i • X i` and `‖π(g) u‖ ≤ C ‖u‖`, then
-`P^X_k(π(g) v) ≤ C (1 + ∑ j, ∑ i, |c j i|)^k P^X_k(v)`. -/
+/-- *Each $`\pi(g)` is continuous on the smooth vectors.* For a family {lean}`X` spanning the Lie
+algebra, each $`\pi(g)` is continuous for the topology of the word seminorms along {lean}`X`: if
+$`\operatorname{Ad}(g^{-1}) X_j = \sum_i c(j, i) X_i` and $`\|\pi(g) u\| \le C \|u\|`, then
+$`P^X_k(\pi(g) v) \le C \left(1 + \sum_j \sum_i |c(j, i)|\right)^k P^X_k(v)`. -/
 theorem continuous_lieSmoothVectorsAction {X : ι → LeftInvariantDerivation I G}
     (hX : Submodule.span ℝ (Set.range X) = ⊤) (g : G) :
     Continuous ((linearEquiv I π X).symm.toLinearMap ∘ₗ (lieSmoothVectorsAction I π g) ∘ₗ
@@ -131,8 +138,8 @@ theorem continuous_lieSmoothVectorsAction {X : ι → LeftInvariantDerivation I 
     (wordSeminorm_le_of_eq_sum X c (fun j ↦ (hc j).symm) k v.toSmooth) (norm_nonneg L)
 
 variable (I π X) in
-/-- **The smooth vectors are a continuous representation.** For a family `X` spanning the Lie
-algebra, `G` acts on `LieSmoothSpace I π X` by continuous linear maps. -/
+/-- *The smooth vectors are a continuous representation.* For a family {lean}`X` spanning the Lie
+algebra, {lean}`G` acts on {lean}`LieSmoothSpace I π X` by continuous linear maps. -/
 def contRepresentation (X : ι → LeftInvariantDerivation I G)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) : ContRepresentation 𝕜 G (LieSmoothSpace I π X) :=
   .ofMonoidHom
@@ -141,7 +148,7 @@ def contRepresentation (X : ι → LeftInvariantDerivation I G)
       map_one' := by ext v; simp [linearEquiv_symm_apply]
       map_mul' g h := by ext v; simp [linearEquiv_symm_apply] }
 
-/-- The continuous action on `LieSmoothSpace I π X` is the action on smooth vectors. -/
+/-- The continuous action on {lean}`LieSmoothSpace I π X` is the action on smooth vectors. -/
 @[simp]
 theorem toSmooth_contRepresentation_apply (X : ι → LeftInvariantDerivation I G)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) (g : G) (v : LieSmoothSpace I π X) :

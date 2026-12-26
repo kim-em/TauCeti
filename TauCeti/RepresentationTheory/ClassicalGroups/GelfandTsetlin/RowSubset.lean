@@ -12,42 +12,48 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Weight
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-subset patterns generate the polynomial Gelfand-Tsetlin patterns
 
-The **row-subset pattern** `TauCeti.GTPattern.rowSubset I` of a set `I` of rows of an `n × n`
-matrix has row `j` equal to `(1, …, 1, 0, …, 0)`, with as many ones as there are elements of `I`
-below `j`.  Under the correspondence `λ_{c,j} = ∑_{r < j} e(r, c)` between exponents `e` of the
-matrix entries `z_{r,c}` and patterns, it is the exponent `∏_c z_{i_c, c}` of the main diagonal of
-the minor on the rows `I = {i_0 < ⋯ < i_{d-1}}` and the first `d` columns.  The main result is that
-these `2 ^ n` patterns generate the polynomial patterns as an additive monoid: every nonnegative
-pattern is the sum of its threshold patterns `[λ_{c,j} ≥ k]`, `k ≥ 1`, and a pattern with entries
-in `{0, 1}` is a row-subset pattern.  In particular the monoid of polynomial patterns is finitely
-generated, and the pattern of all rows is the constant pattern `1`, whose addition is the
-determinant shift `TauCeti.GTPattern.shift 1`.
+The *row-subset pattern* {forward_lean}`TauCeti.GTPattern.rowSubset I` of a set $`I` of rows of an
+$`n \times n` matrix has row $`j` equal to $`(1, \ldots, 1, 0, \ldots, 0)`, with as many ones as
+there are elements of $`I` below $`j`. Under the correspondence
+$`\lambda_{c,j} = \sum_{r < j} e(r, c)` between exponents $`e` of the matrix entries $`z_{r,c}` and
+patterns, it is the exponent $`\prod_c z_{i_c, c}` of the main diagonal of the minor on the rows
+$`I = \{i_0 < \cdots < i_{d-1}\}` and the first $`d` columns. The main result is that these $`2^n`
+patterns generate the polynomial patterns as an additive monoid: every nonnegative pattern is the
+sum of its threshold patterns $`[\lambda_{c,j} \ge k]`, $`k \ge 1`, and a pattern with entries in
+$`\{0, 1\}` is a row-subset pattern. In particular the monoid of polynomial patterns is finitely
+generated, and the pattern of all rows is the constant pattern $`1`, whose addition is the
+determinant shift {name}`TauCeti.GTPattern.shift` $`1`.
 
 ## Main definitions
 
-* `TauCeti.GTPattern.rowSubset I`: the row-subset pattern of `I : Finset (Fin n)`.
+* {forward_lean}`TauCeti.GTPattern.rowSubset I`: the row-subset pattern of
+  {forward_lean}`(I : Finset (Fin n))`.
 
 ## Main results
 
-* `TauCeti.GTPattern.rowSubset_univ`: the pattern of all rows is the constant pattern `1`.
-* `TauCeti.GTPattern.rowSubset_injective`: distinct row subsets give distinct patterns.
-* `TauCeti.GTPattern.rowWeight_rowSubset`: the weight of the pattern of `I` is the indicator
-  of `I`.
-* `TauCeti.GTPattern.mem_range_rowSubset`: the row-subset patterns are exactly the patterns with
-  entries in `{0, 1}`.
-* `TauCeti.GTPattern.closure_range_rowSubset`: the row-subset patterns generate the nonnegative
-  patterns, and `TauCeti.GTPattern.fg_nonneg`: that monoid is finitely generated.
+* {forward}`TauCeti.GTPattern.rowSubset_univ`: the pattern of all rows is the constant pattern $`1`.
+* {forward}`TauCeti.GTPattern.rowSubset_injective`: distinct row subsets give distinct patterns.
+* {forward}`TauCeti.GTPattern.rowWeight_rowSubset`: the weight of the pattern of $`I` is the
+  indicator of $`I`.
+* {forward}`TauCeti.GTPattern.mem_range_rowSubset`: the row-subset patterns are exactly the patterns
+  with entries in $`\{0, 1\}`.
+* {forward}`TauCeti.GTPattern.closure_range_rowSubset`: the row-subset patterns generate the
+  nonnegative patterns, and {forward}`TauCeti.GTPattern.fg_nonneg`: that monoid is finitely
+  generated.
 
 ## References
 
-* E. Miller and B. Sturmfels, *Combinatorial Commutative Algebra*, GTM 227, Springer, 2005,
+* E. Miller and B. Sturmfels, _Combinatorial Commutative Algebra_, GTM 227, Springer, 2005,
   Chapter 14 (Gelfand-Tsetlin patterns as the initial semigroup of the flag-minor algebra).
 * M. Kogan and E. Miller, *Toric degeneration of Schubert varieties and Gelfand-Tsetlin
-  polytopes*, Adv. Math. **193** (2005), 1-17.
+  polytopes*, Adv. Math. *193* (2005), 1-17.
 -/
 
 public section
@@ -62,10 +68,10 @@ variable {n : ℕ}
 
 /-! ### Row-subset patterns -/
 
-/-- The **row-subset pattern** of a set `I` of rows: its row `j` consists of
-`#{r ∈ I | r < j}` ones followed by zeros.  For `I = {i_0 < ⋯ < i_{d-1}}` its entry `λ_{c,j}` is
-`1` exactly when `c < d` and `i_c < j`; this is the pattern `∑_{r < j} e(r, c)` of the diagonal
-exponent `e` of `∏_{c < d} z_{i_c, c}`. -/
+/-- The *row-subset pattern* of a set {lean}`I` of rows: its row $`j` consists of
+$`\#\{r \in I \mid r < j\}` ones followed by zeros. For $`I = \{i_0 < \cdots < i_{d-1}\}` its entry
+$`\lambda_{c,j}` is $`1` exactly when $`c < d` and $`i_c < j`; this is the pattern
+$`\sum_{r < j} e(r, c)` of the diagonal exponent $`e` of $`\prod_{c < d} z_{i_c, c}`. -/
 def rowSubset (I : Finset (Fin n)) : GTPattern n where
   entry c j := if j ≤ n ∧ c < #{r ∈ I | r.val < j} then 1 else 0
   zeros' := by
@@ -83,7 +89,7 @@ theorem rowSubset_apply (I : Finset (Fin n)) (c j : ℕ) :
     rowSubset I c j = if j ≤ n ∧ c < #{r ∈ I | r.val < j} then 1 else 0 :=
   (rfl)
 
-/-- The top row of the pattern of `I` consists of `#I` ones followed by zeros. -/
+/-- The top row of the pattern of {lean}`I` consists of {lean}`#I` ones followed by zeros. -/
 @[simp]
 theorem topRow_rowSubset (I : Finset (Fin n)) :
     (rowSubset I).topRow = fun i : Fin n => if (i : ℕ) < #I then (1 : ℤ) else 0 := by
@@ -99,8 +105,8 @@ theorem rowSubset_empty : rowSubset (∅ : Finset (Fin n)) = 0 := by
   ext c j
   simp [rowSubset_apply, zero_apply]
 
-/-- **The pattern of all rows is the constant pattern `1`**, the pattern of the determinant;
-adding it is the determinant shift `TauCeti.GTPattern.shift 1`. -/
+/-- *The pattern of all rows is the constant pattern $`1`*, the pattern of the determinant;
+adding it is the determinant shift {name}`TauCeti.GTPattern.shift` $`1`. -/
 @[simp]
 theorem rowSubset_univ : rowSubset (univ : Finset (Fin n)) = const n 1 := by
   ext c j
@@ -109,7 +115,8 @@ theorem rowSubset_univ : rowSubset (univ : Finset (Fin n)) = const n 1 := by
   · simp only [h, true_and, and_true, min_eq_right h]
   · simp [h]
 
-/-- The first `i` entries of row `j ≤ n` of the pattern of `I` sum to `min i #{r ∈ I | r < j}`. -/
+/-- The first {lean}`i` entries of row $`j \le n` of the pattern of {lean}`I` sum to
+$`\min(i, \#\{r \in I \mid r < j\})`. -/
 theorem sum_range_rowSubset (I : Finset (Fin n)) {j : ℕ} (hj : j ≤ n) (i : ℕ) :
     ∑ c ∈ range i, rowSubset I c j = (min i #{r ∈ I | r.val < j} : ℕ) := by
   induction i with
@@ -118,13 +125,13 @@ theorem sum_range_rowSubset (I : Finset (Fin n)) {j : ℕ} (hj : j ≤ n) (i : �
     rw [sum_range_succ, ih, rowSubset_apply]
     split_ifs <;> omega
 
-/-- Row `j ≤ n` of the pattern of `I` sums to `#{r ∈ I | r < j}`. -/
+/-- Row $`j \le n` of the pattern of {lean}`I` sums to $`\#\{r \in I \mid r < j\}`. -/
 @[simp]
 theorem rowSum_rowSubset (I : Finset (Fin n)) {j : ℕ} (hj : j ≤ n) :
     (rowSubset I).rowSum j = #{r ∈ I | r.val < j} := by
   rw [rowSum_def, sum_range_rowSubset I hj, min_eq_right (card_filter_val_lt_le I j)]
 
-/-- The weight of the pattern of `I` is the indicator of `I`. -/
+/-- The weight of the pattern of {lean}`I` is the indicator of {lean}`I`. -/
 @[simp]
 theorem rowWeight_rowSubset (I : Finset (Fin n)) :
     (rowSubset I).rowWeight = fun r => if r ∈ I then 1 else 0 := by
@@ -134,7 +141,7 @@ theorem rowWeight_rowSubset (I : Finset (Fin n)) :
   rw [rowWeight_eq_rowSum_sub, rowSum_rowSubset I r.isLt, rowSum_rowSubset I r.isLt.le, h]
   split_ifs <;> simp
 
-/-- **Distinct row subsets give distinct patterns**, so the row-subset patterns are `2 ^ n`
+/-- *Distinct row subsets give distinct patterns*, so the row-subset patterns are $`2^n`
 distinct patterns. -/
 theorem rowSubset_injective : Function.Injective (rowSubset (n := n)) := by
   intro I J h
@@ -147,8 +154,8 @@ theorem rowSubset_injective : Function.Injective (rowSubset (n := n)) := by
 
 /-! ### The row-subset patterns generate the nonnegative patterns -/
 
-/-- In a pattern with entries in `{0, 1}`, row `j` is `(1, …, 1, 0, …, 0)`: an informative entry
-is `1` exactly when it lies before the number of ones of its row. -/
+/-- In a pattern with entries in $`\{0, 1\}`, row {lean}`j` is $`(1, \ldots, 1, 0, \ldots, 0)`: an
+informative entry is $`1` exactly when it lies before the number of ones of its row. -/
 private theorem eq_one_iff_lt_card {Q : GTPattern n} (hQ : ∀ i j, Q i j = 0 ∨ Q i j = 1)
     {c j : ℕ} (hc : c < j) : Q c j = 1 ↔ c < #{c ∈ range j | Q c j = 1} := by
   have hcard : #{c ∈ range j | Q c j = 1} = #{i : Fin j | Q i j = 1} := by
@@ -163,7 +170,7 @@ private theorem eq_one_iff_lt_card {Q : GTPattern n} (hQ : ∀ i j, Q i j = 0 �
   have := Q.entry_anti hcc' c'.isLt
   rcases hQ c j with h | h <;> omega
 
-/-- A pattern with entries in `{0, 1}` is a row-subset pattern.  The rows of `I` are those at
+/-- A pattern with entries in $`\{0, 1\}` is a row-subset pattern.  The rows of $`I` are those at
 which the number of ones increases. -/
 private theorem exists_eq_rowSubset {Q : GTPattern n} (hQ : ∀ i j, Q i j = 0 ∨ Q i j = 1) :
     ∃ I : Finset (Fin n), Q = rowSubset I := by
@@ -223,7 +230,7 @@ private theorem exists_eq_rowSubset {Q : GTPattern n} (hQ : ∀ i j, Q i j = 0 �
     · rw [Q.entry_eq_zero (Or.inr (by omega)), ite_eq_right (by have := hk_le j; omega)]
   · rw [Q.entry_eq_zero (Or.inl (by omega)), ite_eq_right (by omega)]
 
-/-- **The row-subset patterns are exactly the patterns with entries in `{0, 1}`.** -/
+/-- *The row-subset patterns are exactly the patterns with entries in $`\{0, 1\}`.* -/
 theorem mem_range_rowSubset {Q : GTPattern n} :
     Q ∈ Set.range rowSubset ↔ ∀ i j, Q i j = 0 ∨ Q i j = 1 := by
   refine ⟨?_, fun hQ => ?_⟩
@@ -233,7 +240,7 @@ theorem mem_range_rowSubset {Q : GTPattern n} :
   · obtain ⟨I, hI⟩ := exists_eq_rowSubset hQ
     exact ⟨I, hI.symm⟩
 
-/-- The threshold pattern `[λ_{i,j} ≥ k]` of a pattern, on its informative cells. -/
+/-- The threshold pattern $`[\lambda_{i,j} \ge k]` of a pattern, on its informative cells. -/
 private def threshold (P : GTPattern n) (k : ℤ) : GTPattern n where
   entry i j := if i < j ∧ j ≤ n ∧ k ≤ P i j then 1 else 0
   zeros' := by
@@ -250,8 +257,8 @@ private theorem threshold_apply (P : GTPattern n) (k : ℤ) (i j : ℕ) :
     threshold P k i j = if i < j ∧ j ≤ n ∧ k ≤ P i j then 1 else 0 :=
   (rfl)
 
-/-- A nonnegative pattern is the sum of its threshold patterns `[λ_{i,j} ≥ k]`, `1 ≤ k ≤ N`, for
-any bound `N` on its entries. -/
+/-- A nonnegative pattern is the sum of its threshold patterns $`[\lambda_{i,j} \ge k]`,
+$`1 \le k \le N`, for any bound {lean}`N` on its entries. -/
 private theorem sum_threshold {P : GTPattern n} (hP : 0 ≤ P) {N : ℤ} (hN : ∀ i j, P i j ≤ N) :
     ∑ k ∈ Icc 1 N, threshold P k = P := by
   ext i j
@@ -267,9 +274,9 @@ private theorem sum_threshold {P : GTPattern n} (hP : 0 ≤ P) {N : ℤ} (hN : �
   · rw [P.entry_eq_zero (by omega)]
     exact sum_eq_zero fun k _ => ite_eq_right fun h' => h ⟨h'.1, h'.2.1⟩
 
-/-- **The row-subset patterns generate the nonnegative patterns.**  The additive monoid of
-polynomial Gelfand-Tsetlin patterns is generated by the `2 ^ n` patterns
-`TauCeti.GTPattern.rowSubset I`, `I ⊆ {0, …, n - 1}`. -/
+/-- *The row-subset patterns generate the nonnegative patterns.*  The additive monoid of
+polynomial Gelfand-Tsetlin patterns is generated by the $`2^n` patterns
+{forward_lean}`TauCeti.GTPattern.rowSubset I`, $`I \subseteq \{0, \ldots, n - 1\}`. -/
 theorem closure_range_rowSubset :
     AddSubmonoid.closure (Set.range (rowSubset (n := n))) = AddSubmonoid.nonneg (GTPattern n) := by
   apply le_antisymm
@@ -285,7 +292,7 @@ theorem closure_range_rowSubset :
     rw [threshold_apply]
     split_ifs <;> simp
 
-/-- **The monoid of polynomial Gelfand-Tsetlin patterns is finitely generated.** -/
+/-- *The monoid of polynomial Gelfand-Tsetlin patterns is finitely generated.* -/
 theorem fg_nonneg : (AddSubmonoid.nonneg (GTPattern n)).FG :=
   AddSubmonoid.fg_iff _ |>.2 ⟨_, closure_range_rowSubset, Set.finite_range _⟩
 

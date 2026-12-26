@@ -12,83 +12,89 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.TensorPower
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic
 -- Weight spaces are nonzero along the whole Weyl-group orbit.
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The highest weight of a Weyl module
 
-The Weyl module of a `μ`-tableau `t` is the image of the Young symmetrizer `c_t` acting on the
-tensor power `(kⁿ)^{⊗|μ|}` of the standard representation of `GL n k`.  The tensor power is the
-internal direct sum of its weight spaces, which are the coordinate subspaces spanned by the
-monomial basis vectors of a given content, and `c_t` preserves each of them, so the Weyl module
-inherits a weight decomposition. This file proves that decomposition, bounds the surviving weights
-from above, and shows that the shape weight attains the bound.
+The Weyl module of a $`\mu`-tableau $`t` is the image of the Young symmetrizer $`c_t` acting on the
+tensor power $`(k^n)^{\otimes|\mu|}` of the standard representation of $`\operatorname{GL}(n, k)`.
+The tensor power is the internal direct sum of its weight spaces, which are the coordinate subspaces
+spanned by the monomial basis vectors of a given content, and $`c_t` preserves each of them, so the
+Weyl module inherits a weight decomposition. This file proves that decomposition, bounds the
+surviving weights from above, and shows that the shape weight attains the bound.
 
-The answer is the **dominance bound**: writing `r` for the row filling of `t`
-(`TauCeti.YoungTableau.rowFilling`, the filling of the labels by their row indices), every weight
-`l` of the Weyl module satisfies
+The answer is the *dominance bound*: writing $`r` for the row filling of $`t`
+({name}`TauCeti.YoungTableau.rowFilling`, the filling of the labels by their row indices), every
+weight $`l` of the Weyl module satisfies
 
-`∑_{j < m} l j ≤ ∑_{j < m} μ.rowLen j`
+$`\sum_{j < m} l(j) \le \sum_{j < m} \operatorname{rowLen}_\mu(j)`
 
-for every bound `m`. The same bound holds for the weakly decreasing rearrangement
-`TauCeti.dominantWeightOf l`, and the right-hand side is the weight `TauCeti.weightOfShape n μ`
-of the shape itself. Over a field that is a `ℚ`-algebra, when `μ.colLen 0 ≤ n`, this weight occurs
-and is the highest weight of the Weyl module in the dominance order, carried by the image of the
-monomial basis vector `e_r`.
-When `n < μ.colLen 0`, the Weyl module is zero (`TauCeti.YoungTableau.weylModule_eq_bot`).
+for every bound $`m`. The same bound holds for the weakly decreasing rearrangement
+{forward_lean}`TauCeti.dominantWeightOf l`, and the right-hand side is the weight
+{forward_lean}`TauCeti.weightOfShape n μ` of the shape itself. Over a field that is a
+$`\mathbb{Q}`-algebra, when $`\operatorname{colLen}_\mu(0) \le n`, this weight occurs and is the
+highest weight of the Weyl module in the dominance order, carried by the image of the monomial basis
+vector $`e_r`. When $`n < \operatorname{colLen}_\mu(0)`, the Weyl module is zero
+({name}`TauCeti.YoungTableau.weylModule_eq_bot`).
 
 Both halves come from the vanishing criterion of
-`TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic`, read one monomial basis vector at
-a time.  The symmetrizer annihilates `e_p` as soon as the filling `p` gives two labels of one
-column the same basis index; so a filling whose basis vector survives is injective on columns, and
-such a filling takes small values no more often than the row index does
-(`TauCeti.YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt`), which is the displayed
-inequality once both counts are read as partial sums of contents.  Conversely, when
-`μ.colLen 0 ≤ n`, `e_r` itself has content the row lengths of `μ` and is not annihilated,
-so the bound is attained.
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic`, read one monomial basis
+vector at a time. The symmetrizer annihilates $`e_p` as soon as the filling $`p` gives two labels of
+one column the same basis index; so a filling whose basis vector survives is injective on columns,
+and such a filling takes small values no more often than the row index does
+({name}`TauCeti.YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt`), which is the displayed
+inequality once both counts are read as partial sums of contents. Conversely, when
+$`\operatorname{colLen}_\mu(0) \le n`, $`e_r` itself has content the row lengths of $`\mu` and is
+not annihilated, so the bound is attained.
 
-The dominance bound is proved over a field that is a `ℚ`-algebra: it has characteristic zero,
-so it is infinite and its weight characters separate weights, which is the hypothesis under which
-the weight spaces of the tensor power are its coordinate subspaces. The occurrence of the shape
-weight only requires a nontrivial commutative `ℚ`-algebra.
+The dominance bound is proved over a field that is a $`\mathbb{Q}`-algebra: it has characteristic
+zero, so it is infinite and its weight characters separate weights, which is the hypothesis under
+which the weight spaces of the tensor power are its coordinate subspaces. The occurrence of the
+shape weight only requires a nontrivial commutative $`\mathbb{Q}`-algebra.
 
 ## Main results
 
-* `TauCeti.YoungTableau.weightOfMultiset_ofFn_rowFilling`: **the content of the row filling is the
-  weight of the shape.**
-* `TauCeti.YoungTableau.weightSpace_weylRep_eq_bot_of_card_filter_lt`: **a weight whose partial
-  sums exceed those of the row lengths does not occur in the Weyl module**, with
-  `TauCeti.YoungTableau.weylModule_toSubmodule_inf_weightSpace_eq_bot` its form inside the tensor
-  power.
-* `TauCeti.YoungTableau.sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`: **the partial
-  sums of each weight are bounded by those of the shape**, and
-  `TauCeti.YoungTableau.sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`:
+* {forward}`TauCeti.YoungTableau.weightOfMultiset_ofFn_rowFilling`: *the content of the row filling
+  is the weight of the shape.*
+* {forward}`TauCeti.YoungTableau.weightSpace_weylRep_eq_bot_of_card_filter_lt`: *a weight whose
+  partial sums exceed those of the row lengths does not occur in the Weyl module*, with
+  {forward}`TauCeti.YoungTableau.weylModule_toSubmodule_inf_weightSpace_eq_bot` its form inside the
+  tensor power.
+* {forward}`TauCeti.YoungTableau.sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`: *the
+  partial sums of each weight are bounded by those of the shape*, and
+  {forward}`TauCeti.YoungTableau.sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`:
   the same bound for its dominant representative.
-* `TauCeti.YoungTableau.nonneg_and_sum_eq_of_weightSpace_weylRep_ne_bot`: the weights are
-  nonnegative of total degree `|μ|`, so the bounds give the dominance comparison.
-* `TauCeti.YoungTableau.weightSpace_weylRep_weightOfShape_ne_bot`: **when `μ.colLen 0 ≤ n`,
-  the weight of the shape occurs in the Weyl module**, so over a field it is the highest weight.
-* `TauCeti.isInternal_weightSpace_weylRepOfShape`: the inherited weight decomposition of the
-  shape-indexed Weyl module.
-* `TauCeti.weightSpace_weylRepOfShape_eq_bot_iff`: transfers vanishing between the shape-indexed
-  Weyl module and its row-superstandard tableau.
-* `TauCeti.sum_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot`,
-  `TauCeti.sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot`, and
-  `TauCeti.nonneg_and_sum_eq_of_weightSpace_weylRepOfShape_ne_bot`: the bounds and total degree for
-  the shape-indexed Weyl module, hence for `TauCeti.schurFunctor`.
-* `TauCeti.weightSpace_weylRepOfShape_weightOfShape_ne_bot`: occurrence in the shape-indexed Weyl
-  module when `μ.colLen 0 ≤ n`.
+* {forward}`TauCeti.YoungTableau.nonneg_and_sum_eq_of_weightSpace_weylRep_ne_bot`: the weights are
+  nonnegative of total degree $`|\mu|`, so the bounds give the dominance comparison.
+* {forward}`TauCeti.YoungTableau.weightSpace_weylRep_weightOfShape_ne_bot`: *when
+  $`\operatorname{colLen}_\mu(0) \le n`, the weight of the shape occurs in the Weyl module*, so over
+  a field it is the highest weight.
+* {forward}`TauCeti.isInternal_weightSpace_weylRepOfShape`: the inherited weight decomposition of
+  the shape-indexed Weyl module.
+* {forward}`TauCeti.weightSpace_weylRepOfShape_eq_bot_iff`: transfers vanishing between the
+  shape-indexed Weyl module and its row-superstandard tableau.
+* {forward}`TauCeti.sum_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot`,
+  {forward}`TauCeti.sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot`,
+  and {forward}`TauCeti.nonneg_and_sum_eq_of_weightSpace_weylRepOfShape_ne_bot`: the bounds and
+  total degree for the shape-indexed Weyl module, hence for {name}`TauCeti.schurFunctor`.
+* {forward}`TauCeti.weightSpace_weylRepOfShape_weightOfShape_ne_bot`: occurrence in the
+  shape-indexed Weyl module when $`\operatorname{colLen}_\mu(0) \le n`.
 
 ## Implementation notes
 
-The weight spaces of the Weyl module are spelled `weightSpace (W := _) (weylRep k n t) l`, with the
-carrier supplied.  `TauCeti.weightSpace` asks for an additive *group*, while a subrepresentation
-carries the additive monoid structure of a submodule, and the elaborator will not invert
-`AddCommGroup.toAddCommMonoid` while the carrier is still a metavariable; naming the carrier lets
-instance search produce the group structure first.
+The weight spaces of the Weyl module are spelled as {name}`TauCeti.weightSpace` of
+{name}`TauCeti.YoungTableau.weylRep` $`k\ n\ t` at the weight $`l`, with the carrier argument
+$`W` supplied explicitly as a hole. {name}`TauCeti.weightSpace` asks for an additive _group_,
+while a subrepresentation carries the additive monoid structure of a submodule, and the elaborator
+will not invert {name}`AddCommGroup.toAddCommMonoid` while the carrier is still a metavariable;
+naming the carrier lets instance search produce the group structure first.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lectures 6 and 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lectures 6 and 15.
 -/
 
 public section
@@ -107,10 +113,10 @@ section CommRing
 
 variable [CommRing k] [Algebra ℚ k]
 
-/-! ## The content of the row filling -/
+/-! # The content of the row filling -/
 
-/-- **The content of the row filling is the weight of the shape**: the number of labels of a
-`μ`-tableau lying in row `j` is the length of that row. -/
+/-- *The content of the row filling is the weight of the shape*: the number of labels of a
+{lean}`μ`-tableau lying in row $`j` is the length of that row. -/
 theorem weightOfMultiset_ofFn_rowFilling (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) :
     weightOfMultiset (Sym.ofFn (rowFilling t hn) : Multiset (Fin n)) = (weightOfShape n μ).val := by
   classical
@@ -120,11 +126,12 @@ theorem weightOfMultiset_ofFn_rowFilling (t : YoungTableau μ) (hn : μ.colLen 0
     Finset.filter_congr fun x _ => rowFilling_eq_iff t hn x j
   rw [weightOfMultiset_ofFn_apply, weightOfShape_apply, hset, card_filter_rowIndex_eq]
 
-/-! ## The dominance bound -/
+/-! # The dominance bound -/
 
-/-- **The symmetrizer annihilates a monomial basis vector whose filling takes small values too
-often.**  If more labels satisfy `p x < m` than lie in the first `m` rows of `t`, then `p` is not
-injective on the columns of `t`, so two labels of one column carry the same basis index. -/
+/-- *The symmetrizer annihilates a monomial basis vector whose filling takes small values too
+often.* If more labels satisfy $`p(x) < m` than lie in the first {lean}`m` rows of {lean}`t`, then
+{lean}`p` is not injective on the columns of {lean}`t`, so two labels of one column carry the same
+basis index. -/
 private theorem
     permTensorActionAlgHom_youngSymmetrizerOver_tensorPowerBasis_eq_zero_of_card_filter_lt
     (t : YoungTableau μ) {p : Fin μ.card → Fin n} {m : ℕ}
@@ -146,10 +153,10 @@ section Field
 
 variable [Field k] [Algebra ℚ k]
 
-/-- **The symmetrizer annihilates a weight space whose partial sum `∑_{j < m} l j` exceeds the
-number of labels in the first `m` rows of `t`.** The weight space is spanned by the monomial basis
-vectors of content `l`, and the partial sums of a content count the places at which the filling
-takes a small value. -/
+/-- *The symmetrizer annihilates a weight space whose partial sum $`\sum_{j < m} l j` exceeds the
+number of labels in the first {lean}`m` rows of {lean}`t`.* The weight space is spanned by the
+monomial basis vectors of content {lean}`l`, and the partial sums of a content count the places at
+which the filling takes a small value. -/
 private theorem weightSpace_tensorPowerRep_le_ker_of_card_filter_lt (t : YoungTableau μ)
     {l : Fin n → ℤ} {m : ℕ}
     (h : ((Finset.univ.filter fun x => rowIndex t x < m).card : ℤ) <
@@ -169,10 +176,11 @@ private theorem weightSpace_tensorPowerRep_le_ker_of_card_filter_lt (t : YoungTa
   rw [hl] at h
   exact Nat.cast_lt.mp h
 
-/-- **The Weyl module meets a weight space trivially when its partial sum `∑_{j < m} l j`
-exceeds the number of labels in the first `m` rows of `t`.** The tensor power is spanned by its
+/-- *The Weyl module meets a weight space trivially when its partial sum $`\sum_{j < m} l j` exceeds
+the number of labels in the first {lean}`m` rows of {lean}`t`.* The tensor power is spanned by its
 weight spaces and the symmetrizer preserves each of them, so the image of the symmetrizer lies in
-the sum of the weight spaces away from `l`, which is disjoint from the weight space at `l`. -/
+the sum of the weight spaces away from {lean}`l`, which is disjoint from the weight space at
+{lean}`l`. -/
 theorem weylModule_toSubmodule_inf_weightSpace_eq_bot (t : YoungTableau μ)
     {l : Fin n → ℤ} {m : ℕ}
     (h : ((Finset.univ.filter fun x => rowIndex t x < m).card : ℤ) <
@@ -202,8 +210,8 @@ theorem weylModule_toSubmodule_inf_weightSpace_eq_bot (t : YoungTableau μ)
         exact disjoint_iff.mp
           (iSupIndep_weightSpace (weightChar_injective_of_algebraRat k) _ l)
 
-/-- **A weight whose partial sums exceed those of the row lengths does not occur in the Weyl
-module.** -/
+/-- *A weight whose partial sums exceed those of the row lengths does not occur in the Weyl
+module.* -/
 theorem weightSpace_weylRep_eq_bot_of_card_filter_lt (t : YoungTableau μ)
     {l : Fin n → ℤ} {m : ℕ}
     (h : ((Finset.univ.filter fun x => rowIndex t x < m).card : ℤ) <
@@ -212,12 +220,12 @@ theorem weightSpace_weylRep_eq_bot_of_card_filter_lt (t : YoungTableau μ)
   ((weylModule k n t).weightSpace_toRepresentation_eq_bot_iff l).mpr
     (weylModule_toSubmodule_inf_weightSpace_eq_bot t h)
 
-/-- **The weights of the Weyl module are dominated by the weight of its shape**: every weight `l`
-of the Weyl module satisfies the dominance inequalities
+/-- *The weights of the Weyl module are dominated by the weight of its shape*: every weight
+{lean}`l` of the Weyl module satisfies the dominance inequalities
 
-`∑_{j < m} l j ≤ ∑_{j < m} μ.rowLen j`,
+$`\sum_{j < m} l(j) \le \sum_{j < m} \operatorname{rowLen}_\mu(j)`,
 
-the right-hand side being the corresponding partial sum of `TauCeti.weightOfShape n μ`. -/
+the right-hand side being the corresponding partial sum of {lean}`TauCeti.weightOfShape n μ`. -/
 theorem sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot (t : YoungTableau μ)
     {l : Fin n → ℤ}
     (hl : weightSpace (W := (weylModule k n t).toSubmodule) (weylRep k n t) l ≠ ⊥) (m : ℕ) :
@@ -236,7 +244,7 @@ theorem sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot (t : YoungTableau
       rw [Subrepresentation.weightSpace_toRepresentation_eq_bot_iff, weylModule_eq_bot t hn,
         Subrepresentation.toSubmodule_bot, bot_inf_eq])).elim
 
-/-- **The dominant representative of every Weyl-module weight is dominated by the shape weight**:
+/-- *The dominant representative of every Weyl-module weight is dominated by the shape weight*:
 permuting the coordinates preserves occurrence, so the partial-sum bound applies after sorting. -/
 theorem sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot
     (t : YoungTableau μ) {l : Fin n → ℤ}
@@ -247,11 +255,11 @@ theorem sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot
     (fun hbot => hl ((weightSpace_eq_bot_dominantWeightOf_iff
       (W := (weylModule k n t).toSubmodule) (weylRep k n t) l).mp hbot)) m
 
-/-- **The weights of the Weyl module are nonnegative and of total degree `|μ|`**: a weight of a
-subrepresentation is a weight of the ambient tensor power, whose weights are the exponent vectors
-of the degree-`|μ|` monomials in `n` variables.  Together with the dominance bound this is the
-statement that every weight of the Weyl module is dominated by `TauCeti.weightOfShape n μ` in the
-dominance order on the weights of degree `|μ|`. -/
+/-- *The weights of the Weyl module are nonnegative and of total degree $`|\mu|`*: a weight of a
+subrepresentation is a weight of the ambient tensor power, whose weights are the exponent vectors of
+the degree-$`|\mu|` monomials in {lean}`n` variables. Together with the dominance bound this is the
+statement that every weight of the Weyl module is dominated by {lean}`TauCeti.weightOfShape n μ` in
+the dominance order on the weights of degree $`|\mu|`. -/
 theorem nonneg_and_sum_eq_of_weightSpace_weylRep_ne_bot (t : YoungTableau μ) {l : Fin n → ℤ}
     (hl : weightSpace (W := (weylModule k n t).toSubmodule) (weylRep k n t) l ≠ ⊥) :
     (∀ i, 0 ≤ l i) ∧ ∑ i, l i = μ.card := by
@@ -260,7 +268,7 @@ theorem nonneg_and_sum_eq_of_weightSpace_weylRep_ne_bot (t : YoungTableau μ) {l
 
 end Field
 
-/-! ## The highest weight -/
+/-! # The highest weight -/
 
 section CommRing
 
@@ -274,13 +282,14 @@ private theorem tensorPowerBasis_rowFilling_mem_weightSpace {R : Type u} [CommRi
   rw [← weightOfMultiset_ofFn_rowFilling t hn]
   exact basis_mem_weightSpace_tensorPowerRep _
 
-/-- **When `μ.colLen 0 ≤ n`, the weight of the shape occurs in the Weyl module**: the image under
-the symmetrizer of the monomial basis vector of the row filling is a nonzero vector of that weight.
+/-- *When {lean}`μ.colLen 0 ≤ n`, the weight of the shape occurs in the Weyl module*: the image
+under the symmetrizer of the monomial basis vector of the row filling is a nonzero vector of that
+weight.
 
 Over a field, together with
-`TauCeti.YoungTableau.sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`, this says that
-`TauCeti.weightOfShape n μ` is the highest weight, in the dominance order, of the Weyl module of
-any `μ`-tableau whose shape satisfies `μ.colLen 0 ≤ n`. -/
+{name}`TauCeti.YoungTableau.sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`, this says that
+{lean}`TauCeti.weightOfShape n μ` is the highest weight, in the dominance order, of the Weyl module
+of any {lean}`μ`-tableau whose shape satisfies {lean}`μ.colLen 0 ≤ n`. -/
 theorem weightSpace_weylRep_weightOfShape_ne_bot [Nontrivial k] (t : YoungTableau μ)
     (hn : μ.colLen 0 ≤ n) :
     weightSpace (W := (weylModule k n t).toSubmodule) (weylRep k n t)
@@ -304,12 +313,12 @@ end CommRing
 
 end YoungTableau
 
-/-! ## The Weyl module of a shape -/
+/-! # The Weyl module of a shape -/
 
 variable {k : Type u} {n : ℕ}
 
 variable (k) (n) in
-/-- Over a field that is a `ℚ`-algebra, the integer weight spaces of a Weyl module form an
+/-- Over a field that is a $`\mathbb{Q}`-algebra, the integer weight spaces of a Weyl module form an
 internal direct sum. The rational algebra structure is required to define the Weyl module. -/
 theorem isInternal_weightSpace_weylRepOfShape [Field k] [Algebra ℚ k] (μ : YoungDiagram) :
     DirectSum.IsInternal fun l : Fin n → ℤ =>
@@ -335,9 +344,10 @@ section Field
 
 variable [Field k] [Algebra ℚ k]
 
-/-- **The weights of the Weyl module of a shape are dominated by the weight of that shape**: the
-shape-indexed form of `TauCeti.YoungTableau.sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot`
-at the row-superstandard tableau. -/
+/-- *The weights of the Weyl module of a shape are dominated by the weight of that shape*: the
+shape-indexed form of
+{name}`TauCeti.YoungTableau.sum_le_sum_weightOfShape_of_weightSpace_weylRep_ne_bot` at the
+row-superstandard tableau. -/
 theorem sum_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot {μ : YoungDiagram}
     {l : Fin n → ℤ}
     (hl : weightSpace (W := (weylModuleOfShape k n μ).toSubmodule) (weylRepOfShape k n μ) l ≠ ⊥)
@@ -348,8 +358,8 @@ theorem sum_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot {μ : Youn
     (StandardYoungTableau.rowSuperstandard μ).toTableau
     (fun hbot => hl ((weightSpace_weylRepOfShape_eq_bot_iff μ l).mpr hbot)) m
 
-/-- **The dominant representatives of shape-indexed Weyl-module weights are dominated by the
-shape weight**, by the bound for the row-superstandard tableau. -/
+/-- *The dominant representatives of shape-indexed Weyl-module weights are dominated by the
+shape weight*, by the bound for the row-superstandard tableau. -/
 theorem sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_ne_bot
     {μ : YoungDiagram} {l : Fin n → ℤ}
     (hl : weightSpace (W := (weylModuleOfShape k n μ).toSubmodule) (weylRepOfShape k n μ) l ≠ ⊥)
@@ -360,7 +370,7 @@ theorem sum_dominantWeightOf_le_sum_weightOfShape_of_weightSpace_weylRepOfShape_
     (k := k) (StandardYoungTableau.rowSuperstandard μ).toTableau
     (fun hbot => hl ((weightSpace_weylRepOfShape_eq_bot_iff μ l).mpr hbot)) m
 
-/-- **The weights of the shape-indexed Weyl module are nonnegative of total degree `|μ|`**,
+/-- *The weights of the shape-indexed Weyl module are nonnegative of total degree $`|\mu|`*,
 since it is a subrepresentation of that tensor power of the standard representation. -/
 theorem nonneg_and_sum_eq_of_weightSpace_weylRepOfShape_ne_bot {μ : YoungDiagram} {l : Fin n → ℤ}
     (hl : weightSpace (W := (weylModuleOfShape k n μ).toSubmodule) (weylRepOfShape k n μ) l ≠ ⊥) :
@@ -375,9 +385,9 @@ section CommRing
 
 variable [CommRing k] [Algebra ℚ k] [Nontrivial k]
 
-/-- **When `μ.colLen 0 ≤ n`, the weight of a shape occurs in the Weyl module of that shape.**
-Over a field it is therefore the highest weight of `TauCeti.weylRepOfShape` — and hence, over `ℂ`,
-of `TauCeti.schurFunctor` — in the dominance order. -/
+/-- *When {lean}`μ.colLen 0 ≤ n`, the weight of a shape occurs in the Weyl module of that shape.*
+Over a field it is therefore the highest weight of {name}`TauCeti.weylRepOfShape` — and hence, over
+$`\mathbb{C}`, of {name}`TauCeti.schurFunctor` — in the dominance order. -/
 theorem weightSpace_weylRepOfShape_weightOfShape_ne_bot {μ : YoungDiagram}
     (hn : μ.colLen 0 ≤ n) :
     weightSpace (W := (weylModuleOfShape k n μ).toSubmodule) (weylRepOfShape k n μ)

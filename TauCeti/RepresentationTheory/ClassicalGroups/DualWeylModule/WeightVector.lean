@@ -11,54 +11,66 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Multip
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.LinearAlgebra.Matrix.Permutation
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight vectors of dual Weyl modules
 
-Let `μ` be a Young diagram and `R` a commutative ring. The Schur matrix of a diagonal matrix
-`Matrix.diagonal x` acts diagonally on the standard coordinate space `BoundedSSYT N μ → R`,
-multiplying the `T`-th coordinate by `∏ a, x a ^ BoundedSSYT.weight T a`
-(`TauCeti.DualWeylModule.schurMatrix_diagonal`). A vector `ζ : BoundedSSYT N μ → R` is a
-*weight vector* of weight `w : Fin N → ℕ` if
-`schurMatrix μ (Matrix.diagonal x) *ᵥ ζ = (∏ a, x a ^ w a) • ζ` for every `x : Fin N → R`.
+Let $`\mu` be a Young diagram and $`R` a commutative ring. The Schur matrix of a diagonal matrix
+{name}`Matrix.diagonal` of $`x` acts diagonally on the standard coordinate space
+{forward_lean (ns := TauCeti.DualWeylModule)}`BoundedSSYT N μ → R`, multiplying the $`T`-th
+coordinate by $`\prod_a x(a)^{\operatorname{weight}(T)(a)}`, where $`\operatorname{weight}` is
+{name}`TauCeti.BoundedSSYT.weight` ({name}`TauCeti.DualWeylModule.schurMatrix_diagonal`). A vector
+{forward_lean (ns := TauCeti.DualWeylModule)}`(ζ : BoundedSSYT N μ → R)` is a _weight vector_ of
+weight {forward_lean (ns := TauCeti.DualWeylModule)}`(w : Fin N → ℕ)` if
+$`\operatorname{schurMatrix}(\mu, \operatorname{diagonal}(x)) \zeta = \left(\prod_a x(a)^{w(a)}\right) \zeta`
+for every {forward_lean (ns := TauCeti.DualWeylModule)}`(x : Fin N → R)`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.schurMatrix_diagonal_mulVec_eq_smul_iff` (combining
-  `TauCeti.DualWeylModule.schurMatrix_diagonal_mulVec_eq_smul_of_support` and
-  `TauCeti.DualWeylModule.weight_eq_of_schurMatrix_diagonal_mulVec_eq_smul`): over an additively
-  torsion-free commutative ring, a vector has diagonal weight `w` if and only if every tableau in
-  its support has weight `w`.
-* `TauCeti.DualWeylModule.schurMatrix_mulVec_eq_smul_iff_gramPoly`: over an additively
-  torsion-free commutative ring, `ζ` is an eigenvector of `schurMatrix μ z` with eigenvalue `c` if
-  and only if `gramPoly R N μ hμ ζ` is an eigenvector of `mvPolynomialMulLeft zᵀ` with
-  eigenvalue `c`.
-* `TauCeti.DualWeylModule.weight_add_eq_of_mulMatrix_mulVec_ne_zero`: if `ν` has row lengths
-  `μ.rowLen + μ'.rowLen` and `ζ` has weight `w`, then every pair `(T, T')` in the support of
-  `mulMatrix R N h *ᵥ ζ` satisfies `BoundedSSYT.weight T a + BoundedSSYT.weight T' a = w a`.
-* `TauCeti.DualWeylModule.le_weight_add_rowLen_of_mulMatrix_mulVec_ne_zero`: since each letter
-  occurs at most `μ'.rowLen 0` times in any semistandard tableau of shape `μ'`, every pair
-  `(T, T')` in the support of `mulMatrix R N h *ᵥ ζ` satisfies
-  `w a ≤ BoundedSSYT.weight T a + μ'.rowLen 0`.
-* `TauCeti.DualWeylModule.exists_eq_smul_evalVector_permMatrix`: over an additively torsion-free
-  commutative ring, a vector supported on tableaux in which every letter `a` occurs at least
-  `μ.rowLen (σ a)` times is a multiple of the evaluation vector `evalVector μ hN (σ.permMatrix R)`.
-* `TauCeti.DualWeylModule.exists_mulMatrix_mulVec_eq_evalVector_permMatrix`: under a weight
+* {forward}`TauCeti.DualWeylModule.schurMatrix_diagonal_mulVec_eq_smul_iff` (combining
+  {forward}`TauCeti.DualWeylModule.schurMatrix_diagonal_mulVec_eq_smul_of_support` and
+  {forward}`TauCeti.DualWeylModule.weight_eq_of_schurMatrix_diagonal_mulVec_eq_smul`): over an
+  additively torsion-free commutative ring, a vector has diagonal weight $`w` if and only if every
+  tableau in its support has weight $`w`.
+* {forward}`TauCeti.DualWeylModule.schurMatrix_mulVec_eq_smul_iff_gramPoly`: over an additively
+  torsion-free commutative ring, $`\zeta` is an eigenvector of $`\operatorname{schurMatrix}(\mu, z)`
+  with eigenvalue $`c` if and only if $`\operatorname{gramPoly}(R, N, \mu, h_{\mu}, \zeta)` is an
+  eigenvector of $`\operatorname{mvPolynomialMulLeft}(z^T)` with eigenvalue $`c`.
+* {forward}`TauCeti.DualWeylModule.weight_add_eq_of_mulMatrix_mulVec_ne_zero`: if $`\nu` has row
+  lengths $`\operatorname{rowLen}(\mu) + \operatorname{rowLen}(\mu')` and $`\zeta` has weight $`w`,
+  then every pair $`(T, T')` in the support of $`\operatorname{mulMatrix}(R, N, h) \zeta` satisfies
+  $`\operatorname{weight}(T)(a) + \operatorname{weight}(T')(a) = w(a)` for every $`a`.
+* {forward}`TauCeti.DualWeylModule.le_weight_add_rowLen_of_mulMatrix_mulVec_ne_zero`: since each
+  letter occurs at most $`\operatorname{rowLen}(\mu', 0)` times in any semistandard tableau of shape
+  $`\mu'`, every pair $`(T, T')` in the support of $`\operatorname{mulMatrix}(R, N, h) \zeta`
+  satisfies $`w(a) \le \operatorname{weight}(T)(a) + \operatorname{rowLen}(\mu', 0)` for every $`a`.
+* {forward}`TauCeti.DualWeylModule.exists_eq_smul_evalVector_permMatrix`: over an additively
+  torsion-free commutative ring, a vector supported on tableaux in which every letter $`a` occurs at
+  least $`\operatorname{rowLen}(\mu, \sigma(a))` times is a multiple of the evaluation vector
+  $`\operatorname{evalVector}(\mu, h_N, \operatorname{permMatrix}(\sigma, R))`.
+* {forward}`TauCeti.DualWeylModule.exists_mulMatrix_mulVec_eq_evalVector_permMatrix`: under a weight
   inequality, the multiplication matrix sends a weight vector to a pure tensor whose first factor
   is such an evaluation vector.
 
 ## Provenance
 
-Adapted and generalized from `New.GL.schur_diagonal_mulVec_eq_smul_of_toPoly_eq`,
-`New.GL.tableauWeight_add_eq_of_comulMatrix_mulVec_ne_zero`, and the weight lower bound in
-`New.GL.exists_comulMatrix_mulVec_eq_vec` in `src/Lib/GLn/Branching/NormBound.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision `72fead1`,
-where these results were stated over `ℤ` for products of general linear groups; here they are stated
-for `GL_N` in the standard bideterminant basis over any additively torsion-free commutative ring.
-The last two results are ported from `New.GL.eq_smul_weylEval_of_diagramWeight_le` and
-`New.GL.exists_comulMatrix_mulVec_eq_vec` in `src/Lib/GLn/Branching/NormBound.lean` of
-leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0) at commit `bc0e48a9c6`, which descends from `grh-lean`.
+Adapted and generalized from the source's lemma on diagonal Schur matrices acting by scalars, the
+source's lemma on tableau weights in the support of the comultiplication matrix, and the weight
+lower bound in the source's existence lemma for the comultiplication matrix in
+src/Lib/GLn/Branching/NormBound.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic PBC), revision 72fead1, where these results were stated over $`\mathbb{Z}`
+for products of general linear groups; here they are stated for $`\operatorname{GL}_N` in the
+standard bideterminant basis over any additively torsion-free commutative ring. The last two results
+are ported from the source's lemma that a vector of bounded diagram weight is a multiple of a Weyl
+evaluation and the source's existence lemma for the comultiplication matrix in
+src/Lib/GLn/Branching/NormBound.lean of leanprover-community/riemann-hypothesis
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0) at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from grh-lean.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -73,8 +85,8 @@ namespace DualWeylModule
 
 variable {R : Type*} [CommRing R] {N n : ℕ} {μ μ' ν : YoungDiagram}
 
-/-- If every tableau `T` in the support of `ζ` has weight `w`, then `ζ` is a weight vector of
-weight `w` for the diagonal Schur action. -/
+/-- If every tableau $`T` in the support of {lean}`ζ` has weight {lean}`w`, then {lean}`ζ` is a
+weight vector of weight {lean}`w` for the diagonal Schur action. -/
 theorem schurMatrix_diagonal_mulVec_eq_smul_of_support {ζ : BoundedSSYT N μ → R} {w : Fin N → ℕ}
     (hζ : ∀ T : BoundedSSYT N μ, ζ T ≠ 0 → ∀ a : Fin N, BoundedSSYT.weight T a = w a)
     (x : Fin N → R) :
@@ -86,8 +98,9 @@ theorem schurMatrix_diagonal_mulVec_eq_smul_of_support {ζ : BoundedSSYT N μ �
   · simp [hT]
   · exact congrArg (· * ζ T) (Finset.prod_congr rfl fun a _ ↦ by rw [hζ T hT a])
 
-/-- Over an additively torsion-free commutative ring, if `ζ` is a weight vector of weight `w` for
-the diagonal Schur action, then every tableau `T` in the support of `ζ` has weight `w`. -/
+/-- Over an additively torsion-free commutative ring, if {lean}`ζ` is a weight vector of weight
+{lean}`w` for the diagonal Schur action, then every tableau {lean}`T` in the support of {lean}`ζ`
+has weight {lean}`w`. -/
 theorem weight_eq_of_schurMatrix_diagonal_mulVec_eq_smul [IsAddTorsionFree R]
     {ζ : BoundedSSYT N μ → R} {w : Fin N → ℕ}
     (hζ : ∀ x : Fin N → R, schurMatrix μ (diagonal x) *ᵥ ζ = (∏ a : Fin N, x a ^ w a) • ζ)
@@ -98,9 +111,9 @@ theorem weight_eq_of_schurMatrix_diagonal_mulVec_eq_smul [IsAddTorsionFree R]
   simpa only [schurMatrix_diagonal, mulVec_diagonal, Pi.smul_apply, smul_eq_mul] using
     congrFun (hζ x) T
 
-/-- Over an additively torsion-free commutative ring, a vector `ζ : BoundedSSYT N μ → R` is a
-weight vector of weight `w` for the diagonal Schur action if and only if every tableau in its
-support has weight `w`. -/
+/-- Over an additively torsion-free commutative ring, a vector {lean}`ζ : BoundedSSYT N μ → R` is a
+weight vector of weight {lean}`w` for the diagonal Schur action if and only if every tableau in its
+support has weight {lean}`w`. -/
 theorem schurMatrix_diagonal_mulVec_eq_smul_iff [IsAddTorsionFree R]
     {ζ : BoundedSSYT N μ → R} {w : Fin N → ℕ} :
     (∀ x : Fin N → R, schurMatrix μ (diagonal x) *ᵥ ζ = (∏ a : Fin N, x a ^ w a) • ζ) ↔
@@ -108,9 +121,9 @@ theorem schurMatrix_diagonal_mulVec_eq_smul_iff [IsAddTorsionFree R]
   ⟨fun hζ _ hT a ↦ weight_eq_of_schurMatrix_diagonal_mulVec_eq_smul hζ hT a,
     schurMatrix_diagonal_mulVec_eq_smul_of_support⟩
 
-/-- Over an additively torsion-free commutative ring, `ζ` is an eigenvector of `schurMatrix μ z`
-with eigenvalue `c` if and only if `gramPoly R N μ hμ ζ` is an eigenvector of
-`mvPolynomialMulLeft zᵀ` with eigenvalue `c`. -/
+/-- Over an additively torsion-free commutative ring, {lean}`ζ` is an eigenvector of
+{lean}`schurMatrix μ z` with eigenvalue {lean}`c` if and only if {lean}`gramPoly R N μ hμ ζ` is an
+eigenvector of $`\operatorname{mvPolynomialMulLeft}(z^T)` with eigenvalue {lean}`c`. -/
 theorem schurMatrix_mulVec_eq_smul_iff_gramPoly [IsAddTorsionFree R] (hμ : μ.colLen 0 ≤ n)
     (z : Matrix (Fin N) (Fin N) R) (ζ : BoundedSSYT N μ → R) (c : R) :
     schurMatrix μ z *ᵥ ζ = c • ζ ↔
@@ -118,9 +131,9 @@ theorem schurMatrix_mulVec_eq_smul_iff_gramPoly [IsAddTorsionFree R] (hμ : μ.c
   ⟨fun h ↦ by rw [← gramPoly_schurMatrix_mulVec hμ z ζ, h, map_smul],
     fun h ↦ gramPoly_injective hμ (by rw [gramPoly_schurMatrix_mulVec hμ z ζ, h, map_smul])⟩
 
-/-- Over an additively torsion-free commutative ring, if `ζ` is a weight vector of weight `w` for
-`ν = μ + μ'` and `(mulMatrix R N h *ᵥ ζ) (T, T') ≠ 0`, then the weights of `T` and `T'` sum to
-`w`. -/
+/-- Over an additively torsion-free commutative ring, if {lean}`ζ` is a weight vector of weight
+{lean}`w` for $`\nu = \mu + \mu'` and $`(\operatorname{mulMatrix}(R, N, h) \zeta)(T, T') \ne 0`,
+then the weights of {lean}`T` and {lean}`T'` sum to {lean}`w`. -/
 theorem weight_add_eq_of_mulMatrix_mulVec_ne_zero [IsAddTorsionFree R]
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
     {ζ : BoundedSSYT N ν → R} {w : Fin N → ℕ}
@@ -140,9 +153,9 @@ theorem weight_add_eq_of_mulMatrix_mulVec_ne_zero [IsAddTorsionFree R]
   simpa only [schurMatrix_diagonal, diagonal_kronecker_diagonal, mulVec_diagonal, mulVec_smul,
     Pi.smul_apply, smul_eq_mul, ← Finset.prod_mul_distrib, ← pow_add] using hcomm
 
-/-- Over an additively torsion-free commutative ring, if `ζ` is a weight vector of weight `w` for
-`ν = μ + μ'` and `(mulMatrix R N h *ᵥ ζ) (T, T') ≠ 0`, then
-`w a ≤ BoundedSSYT.weight T a + μ'.rowLen 0` for every letter `a`. -/
+/-- Over an additively torsion-free commutative ring, if {lean}`ζ` is a weight vector of weight
+{lean}`w` for $`\nu = \mu + \mu'` and $`(\operatorname{mulMatrix}(R, N, h) \zeta)(T, T') \ne 0`,
+then {lean}`w a ≤ BoundedSSYT.weight T a + μ'.rowLen 0` for every letter {lean}`a`. -/
 theorem le_weight_add_rowLen_of_mulMatrix_mulVec_ne_zero [IsAddTorsionFree R]
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
     {ζ : BoundedSSYT N ν → R} {w : Fin N → ℕ}
@@ -153,8 +166,8 @@ theorem le_weight_add_rowLen_of_mulMatrix_mulVec_ne_zero [IsAddTorsionFree R]
   rw [← weight_add_eq_of_mulMatrix_mulVec_ne_zero h hζ hT a]
   exact Nat.add_le_add_left (BoundedSSYT.weight_le_rowLen_zero T' a) _
 
-/-- Moving a weight vector of weight `w` by the Schur matrix of the permutation matrix of `σ`
-gives a weight vector of weight `w ∘ σ`. -/
+/-- Moving a weight vector of weight {lean}`w` by the Schur matrix of the permutation matrix of
+{lean}`σ` gives a weight vector of weight $`w \circ \sigma`. -/
 theorem schurMatrix_diagonal_mulVec_schurMatrix_permMatrix_mulVec
     {ζ : BoundedSSYT N μ → R} {w : Fin N → ℕ}
     (hζ : ∀ x : Fin N → R, schurMatrix μ (diagonal x) *ᵥ ζ = (∏ a, x a ^ w a) • ζ)
@@ -166,7 +179,7 @@ theorem schurMatrix_diagonal_mulVec_schurMatrix_permMatrix_mulVec
   congr 1
   exact Fintype.prod_equiv σ.symm _ _ fun a ↦ by simp
 
-/-- The Schur matrix of the permutation matrix of `σ⁻¹` undoes that of `σ`. -/
+/-- The Schur matrix of the permutation matrix of $`\sigma^{-1}` undoes that of {lean}`σ`. -/
 theorem schurMatrix_permMatrix_inv_mulVec_schurMatrix_permMatrix_mulVec (σ : Equiv.Perm (Fin N))
     (v : BoundedSSYT N μ → R) :
     schurMatrix μ ((σ⁻¹).permMatrix R) *ᵥ (schurMatrix μ (σ.permMatrix R) *ᵥ v) = v := by
@@ -174,9 +187,9 @@ theorem schurMatrix_permMatrix_inv_mulVec_schurMatrix_permMatrix_mulVec (σ : Eq
   rw [mulVec_mulVec, ← schurMatrix_mul, ← Matrix.permMatrix_mul, mul_inv_cancel,
     Matrix.permMatrix_one, schurMatrix_one, one_mulVec]
 
-/-- Over an additively torsion-free commutative ring, a vector supported on tableaux in which
-every letter `a` occurs at least `μ.rowLen (σ a)` times is a multiple of the evaluation vector of
-the permutation matrix of `σ`. -/
+/-- Over an additively torsion-free commutative ring, a vector supported on tableaux in which every
+letter $`a` occurs at least $`\operatorname{rowLen}(\mu, \sigma(a))` times is a multiple of the
+evaluation vector of the permutation matrix of {lean}`σ`. -/
 theorem exists_eq_smul_evalVector_permMatrix [IsAddTorsionFree R] (hN : μ.colLen 0 ≤ N)
     (σ : Equiv.Perm (Fin N)) {v : BoundedSSYT N μ → R}
     (hv : ∀ T, v T ≠ 0 → ∀ a, μ.rowLen (σ a) ≤ BoundedSSYT.weight T a) :
@@ -214,9 +227,10 @@ theorem exists_eq_smul_evalVector_permMatrix [IsAddTorsionFree R] (hN : μ.colLe
   simpa only [inv_inv] using
     (schurMatrix_permMatrix_inv_mulVec_schurMatrix_permMatrix_mulVec σ⁻¹ v).symm
 
-/-- If a weight vector `ζ` for `ν` has weight `w` with `μ.rowLen (σ a) + μ'.rowLen 0 ≤ w a`
-whenever `μ.rowLen (σ a) ≠ 0`, the multiplication matrix sends `ζ` to a pure tensor whose `μ`-factor
-is the evaluation vector `evalVector μ hN (σ.permMatrix R)`. -/
+/-- If a weight vector {lean}`ζ` for {lean}`ν` has weight {lean}`w` with
+$`\operatorname{rowLen}(\mu, \sigma(a)) + \operatorname{rowLen}(\mu', 0) \le w(a)` whenever
+$`\operatorname{rowLen}(\mu, \sigma(a)) \ne 0`, the multiplication matrix sends {lean}`ζ` to a pure
+tensor whose {lean}`μ`-factor is the evaluation vector {lean}`evalVector μ hN (σ.permMatrix R)`. -/
 theorem exists_mulMatrix_mulVec_eq_evalVector_permMatrix [IsAddTorsionFree R]
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i) (hN : μ.colLen 0 ≤ N)
     (σ : Equiv.Perm (Fin N)) {ζ : BoundedSSYT N ν → R} {w : Fin N → ℕ}

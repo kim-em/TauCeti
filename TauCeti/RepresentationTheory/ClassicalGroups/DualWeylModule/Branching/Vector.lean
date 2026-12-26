@@ -9,55 +9,74 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import TauCeti.LinearAlgebra.Matrix.BlockSucc
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Poly
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Branching vector and branching kernel for `GL_{N+1} ↓ GL_N × GL_1`
+# Branching vector and branching kernel for
+$`\operatorname{GL}_{N+1} \downarrow \operatorname{GL}_N \times \operatorname{GL}_1`
 
-For Young diagrams `γ` (with at most `N + 1` rows) and `κ` (with at most `N` rows), the
-**branching vector** `TauCeti.DualWeylModule.branchVector` is the product of two highest-weight
-bideterminants in the `(N + 1) × n` matrix of variables:
+For Young diagrams $`\gamma` (with at most $`N + 1` rows) and $`\kappa` (with at most $`N` rows),
+the *branching vector* {forward}`TauCeti.DualWeylModule.branchVector` is the product of two
+highest-weight bideterminants in the $`(N + 1) \times n` matrix of variables:
 
-* for `γ`, the highest-weight bideterminant rotated cyclically so that the last row `Fin.last N`
-  stands first (and therefore appears in every column of `γ` of positive height);
-* for `κ`, the highest-weight bideterminant in the standard row order (so that `Fin.last N` does
-  not appear in any column of `κ`).
+* for $`\gamma`, the highest-weight bideterminant rotated cyclically so that the last row
+  {forward_lean}`Fin.last N` stands first (and therefore appears in every column of $`\gamma` of
+  positive height);
+* for $`\kappa`, the highest-weight bideterminant in the standard row order (so that
+  {forward_lean}`Fin.last N` does not appear in any column of $`\kappa`).
 
-Evaluating `mvPolynomialMulLeft (Matrix.blockSucc xᵀ) (branchVector ...)` at a matrix `y` yields
-the **branching kernel** `TauCeti.DualWeylModule.branchKernel`.
+Evaluating
+$`\operatorname{mvPolynomialMulLeft}(\operatorname{blockSucc}(x^T), \operatorname{branchVector}(\ldots))`
+at a matrix $`y` yields the *branching kernel* {forward}`TauCeti.DualWeylModule.branchKernel`.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.branchVector`: the branching vector polynomial for `(γ, κ)`.
-* `TauCeti.DualWeylModule.branchKernel`: the branching kernel at `x : Matrix (Fin N) (Fin N) R`
-  and `y : Matrix (Fin (N + 1)) (Fin n) R`.
+* {forward}`TauCeti.DualWeylModule.branchVector`: the branching vector polynomial for
+  $`(\gamma, \kappa)`.
+* {forward}`TauCeti.DualWeylModule.branchKernel`: the branching kernel at $`x` of type
+  {forward_lean (ns := TauCeti.DualWeylModule)}`Matrix (Fin N) (Fin N) R` and $`y` of type
+  {forward_lean (ns := TauCeti.DualWeylModule)}`Matrix (Fin (N + 1)) (Fin n) R`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.branchVector_def` and `TauCeti.DualWeylModule.branchKernel_def`:
-  definitional unfoldings.
-* `TauCeti.DualWeylModule.branchVector_ne_zero`: `branchVector R` is nonzero over every nontrivial
-  commutative ring `R`.
-* `TauCeti.DualWeylModule.branchVector_eq_gramPoly_mul_gramPoly`: factorization of `branchVector`
-  into the product of two evaluation `gramPoly` polynomials.
-* `TauCeti.DualWeylModule.map_branchVector` and `TauCeti.DualWeylModule.map_branchKernel`:
-  commutation with base change along any ring homomorphism `φ : R →+* S`.
-* `TauCeti.DualWeylModule.branchVector_mem_dualWeylModule`: `branchVector` lies in the dual Weyl
-  module of column degrees `γ.rowLen c + κ.rowLen c`.
-* `TauCeti.DualWeylModule.mvPolynomialMulLeft_diagonal_branchVector`: diagonal torus weight of
-  `branchVector`.
-* `TauCeti.DualWeylModule.mvPolynomialMulLeft_diagonal_snoc_branchVector`: scaling the last row
-  by `s` multiplies `branchVector` by `s ^ γ.rowLen 0`.
-* `TauCeti.DualWeylModule.branchKernel_mul_blockSucc`: equivariance of `branchKernel` under
-  `diag(1, …, 1, s) * blockSucc g`.
+* {forward}`TauCeti.DualWeylModule.branchVector_def` and
+  {forward}`TauCeti.DualWeylModule.branchKernel_def`: definitional unfoldings.
+* {forward}`TauCeti.DualWeylModule.branchVector_ne_zero`:
+  {forward (full := TauCeti.DualWeylModule.branchVector)}`branchVector` over $`R` is nonzero over
+  every nontrivial commutative ring $`R`.
+* {forward}`TauCeti.DualWeylModule.branchVector_eq_gramPoly_mul_gramPoly`: factorization of
+  {forward (full := TauCeti.DualWeylModule.branchVector)}`branchVector` into the product of two
+  evaluation {forward_lean (ns := TauCeti.DualWeylModule)}`gramPoly` polynomials.
+* {forward}`TauCeti.DualWeylModule.map_branchVector` and
+  {forward}`TauCeti.DualWeylModule.map_branchKernel`: commutation with base change along any ring
+  homomorphism $`\varphi` from $`R` to $`S`.
+* {forward}`TauCeti.DualWeylModule.branchVector_mem_dualWeylModule`:
+  {forward (full := TauCeti.DualWeylModule.branchVector)}`branchVector` lies in the dual Weyl module
+  of column degrees $`\operatorname{rowLen}(\gamma, c) + \operatorname{rowLen}(\kappa, c)`.
+* {forward}`TauCeti.DualWeylModule.mvPolynomialMulLeft_diagonal_branchVector`: diagonal torus weight
+  of {forward (full := TauCeti.DualWeylModule.branchVector)}`branchVector`.
+* {forward}`TauCeti.DualWeylModule.mvPolynomialMulLeft_diagonal_snoc_branchVector`: scaling the last
+  row by $`s` multiplies {forward (full := TauCeti.DualWeylModule.branchVector)}`branchVector` by
+  $`s^{\operatorname{rowLen}(\gamma, 0)}`.
+* {forward}`TauCeti.DualWeylModule.branchKernel_mul_blockSucc`: equivariance of
+  {forward (full := TauCeti.DualWeylModule.branchKernel)}`branchKernel` under
+  $`\operatorname{diag}(1, \ldots, 1, s) \cdot \operatorname{blockSucc}(g)`.
 
 ## Provenance
 
-Adapted from `New.GL.branchVector`, `New.GL.rowSubst_branchVector`, `New.GL.branchKernel`,
-`New.GL.map_branchKernel`, and `New.GL.branchKernel_blockScalar` in
-`src/Lib/GLn/Branching/NormBound.lean` and `src/Lib/GLn/Branching/IntegralMap.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-revision `72fead1`, specialized here to a single `GL_{N+1}` in the standard bideterminant model
-over any commutative ring `R`.
+Adapted from the source's branching vector, its row-substitution lemma for the branching vector, its
+branching kernel, its base-change lemma for the branching kernel, and its block-scalar lemma for the
+branching kernel in [src/Lib/GLn/Branching/NormBound.lean][NormBound] and
+[src/Lib/GLn/Branching/IntegralMap.lean][IntegralMap] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision
+[72fead1][grhlean-72fead1], specialized here to a single $`\operatorname{GL}_{N+1}` in the standard
+bideterminant model over any commutative ring $`R`.
+
+[NormBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/NormBound.lean
+[IntegralMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/IntegralMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -71,9 +90,10 @@ namespace DualWeylModule
 variable {R : Type*} [CommRing R] {N n : ℕ} {γ κ : YoungDiagram}
 
 variable (R) in
-/-- The **branching vector** for `(γ, κ)` in `MvPolynomial (Fin (N + 1) × Fin n) R`: the product
-of the highest-weight bideterminant of `γ` with rows rotated cyclically so `Fin.last N` is first,
-and the highest-weight bideterminant of `κ` in the standard row order. -/
+/-- The *branching vector* for $`(\gamma, \kappa)` in {lean}`MvPolynomial (Fin (N + 1) × Fin n) R`:
+the product of the highest-weight bideterminant of {lean}`γ` with rows rotated cyclically so
+{lean}`Fin.last N` is first, and the highest-weight bideterminant of {lean}`κ` in the standard row
+order. -/
 noncomputable def branchVector (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) :
     MvPolynomial (Fin (N + 1) × Fin n) R :=
@@ -82,7 +102,7 @@ noncomputable def branchVector (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 
     (bideterminant R γ hγn (ssytFilling (BoundedSSYT.highestWeight γ hγ))) *
   bideterminant R κ hκn (ssytFilling (BoundedSSYT.highestWeight κ (hκ.trans (Nat.le_succ N))))
 
-/-- Definitional unfolding of `branchVector`. -/
+/-- Definitional unfolding of {name}`branchVector`. -/
 theorem branchVector_def (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) :
     branchVector R hγ hκ hγn hκn =
@@ -93,7 +113,8 @@ theorem branchVector_def (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
         (ssytFilling (BoundedSSYT.highestWeight κ (hκ.trans (Nat.le_succ N)))) :=
   (rfl)
 
-/-- The branching vector `branchVector R` is nonzero over every nontrivial commutative ring `R`. -/
+/-- The branching vector {lean}`branchVector R` is nonzero over every nontrivial commutative ring
+{lean}`R`. -/
 theorem branchVector_ne_zero [Nontrivial R] (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) :
     branchVector R hγ hκ hγn hκn ≠ 0 := by
@@ -148,9 +169,10 @@ theorem branchVector_ne_zero [Nontrivial R] (hγ : γ.colLen 0 ≤ N + 1) (hκ :
   have hev := congrArg (eval (fun p ↦ y p.1 p.2)) h0
   rw [branchVector_def, map_mul, hγ_eval, hκ_eval, mul_one, map_zero] at hev; exact one_ne_zero hev
 
-/-- **Factorization of `branchVector` into two evaluation Gram polynomials.** Over any commutative
-ring `R`, `branchVector R hγ hκ hγn hκn` equals the product of `gramPoly` at the `finRotate`
-permutation evaluation vector for `γ` and `gramPoly` at the identity evaluation vector for `κ`. -/
+/-- *Factorization of {name}`branchVector` into two evaluation Gram polynomials.* Over any
+commutative ring {lean}`R`, {lean}`branchVector R hγ hκ hγn hκn` equals the product of
+{name}`gramPoly` at the {name}`finRotate` permutation evaluation vector for {lean}`γ` and
+{name}`gramPoly` at the identity evaluation vector for {lean}`κ`. -/
 theorem branchVector_eq_gramPoly_mul_gramPoly (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) :
     branchVector R hγ hκ hγn hκn =
@@ -164,7 +186,8 @@ theorem branchVector_eq_gramPoly_mul_gramPoly (hγ : γ.colLen 0 ≤ N + 1) (hκ
   rw [branchVector_def, gramPoly_evalVector hγ, hP,
     evalVector_one_eq_single_highestWeight, gramPoly_single_highestWeight]
 
-/-- `branchVector` commutes with base change along any ring homomorphism `φ : R →+* S`. -/
+/-- {name}`branchVector` commutes with base change along any ring homomorphism {lean}`φ : R →+* S`.
+-/
 @[simp]
 theorem map_branchVector {S : Type*} [CommRing S] (φ : R →+* S)
     (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
@@ -178,7 +201,9 @@ theorem map_branchVector {S : Type*} [CommRing S] (φ : R →+* S)
   rw [branchVector_def, branchVector_def, map_mul, map_mvPolynomialMulLeft, hP,
     map_bideterminant, map_bideterminant]
 
-/-- `branchVector` lies in the dual Weyl module of column degrees `γ.rowLen c + κ.rowLen c`. -/
+/-- {name}`branchVector` lies in the dual Weyl module of column degrees
+$`\operatorname{rowLen}(\gamma, c) + \operatorname{rowLen}(\kappa, c)`.
+-/
 theorem branchVector_mem_dualWeylModule (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) :
     branchVector R hγ hκ hγn hκn ∈
@@ -188,8 +213,9 @@ theorem branchVector_mem_dualWeylModule (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.
     (mvPolynomialMulLeft_mem_dualWeylModule _ (bideterminant_mem_dualWeylModule R γ hγn _))
     (bideterminant_mem_dualWeylModule R κ hκn _)
 
-/-- Diagonal torus action on `branchVector`: `mvPolynomialMulLeft (diagonal t)` scales
-`branchVector` by `∏ a, t a ^ (γ.rowLen (finRotate (N + 1) a) + κ.rowLen a)`. -/
+/-- Diagonal torus action on {name}`branchVector`:
+$`\operatorname{mvPolynomialMulLeft}(\operatorname{diagonal}(t))` scales {name}`branchVector` by
+{lean}`∏ a, t a ^ (γ.rowLen (finRotate (N + 1) a) + κ.rowLen a)`. -/
 theorem mvPolynomialMulLeft_diagonal_branchVector (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) (t : Fin (N + 1) → R) :
     mvPolynomialMulLeft (diagonal t) (branchVector R hγ hκ hγn hκn) =
@@ -227,7 +253,8 @@ theorem mvPolynomialMulLeft_diagonal_branchVector (hγ : γ.colLen 0 ≤ N + 1) 
   rw [map_mul, h1, h2, smul_mul_smul_comm]
   simp only [pow_add, Finset.prod_mul_distrib]
 
-/-- Scaling the last row `Fin.last N` by `s` multiplies `branchVector` by `s ^ γ.rowLen 0`. -/
+/-- Scaling the last row {lean}`Fin.last N` by {lean}`s` multiplies {name}`branchVector` by
+{lean}`s ^ γ.rowLen 0`. -/
 theorem mvPolynomialMulLeft_diagonal_snoc_branchVector (hγ : γ.colLen 0 ≤ N + 1)
     (hκ : κ.colLen 0 ≤ N) (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n) (s : R) :
     mvPolynomialMulLeft (diagonal (Fin.snoc 1 s)) (branchVector R hγ hκ hγn hκn) =
@@ -238,15 +265,16 @@ theorem mvPolynomialMulLeft_diagonal_snoc_branchVector (hγ : γ.colLen 0 ≤ N 
   rw [Fin.prod_univ_castSucc]
   simp [hκN]
 
-/-- The **branching kernel** at `x : Matrix (Fin N) (Fin N) R` and
-`y : Matrix (Fin (N + 1)) (Fin n) R`: the evaluation of `branchVector` at `blockSucc xᵀ * y`. -/
+/-- The *branching kernel* at {lean}`x : Matrix (Fin N) (Fin N) R` and
+{lean}`y : Matrix (Fin (N + 1)) (Fin n) R`: the evaluation of {name}`branchVector` at
+$`\operatorname{blockSucc}(x^T) \cdot y`. -/
 noncomputable def branchKernel (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n)
     (x : Matrix (Fin N) (Fin N) R) (y : Matrix (Fin (N + 1)) (Fin n) R) : R :=
   eval (fun p ↦ y p.fst p.snd)
     (mvPolynomialMulLeft (blockSucc xᵀ) (branchVector R hγ hκ hγn hκn))
 
-/-- Definitional unfolding of `branchKernel`. -/
+/-- Definitional unfolding of {name}`branchKernel`. -/
 theorem branchKernel_def (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n)
     (x : Matrix (Fin N) (Fin N) R) (y : Matrix (Fin (N + 1)) (Fin n) R) :
@@ -255,7 +283,8 @@ theorem branchKernel_def (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
         (mvPolynomialMulLeft (blockSucc xᵀ) (branchVector R hγ hκ hγn hκn)) :=
   (rfl)
 
-/-- `branchKernel` commutes with base change along any ring homomorphism `φ : R →+* S`. -/
+/-- {name}`branchKernel` commutes with base change along any ring homomorphism {lean}`φ : R →+* S`.
+-/
 @[simp]
 theorem map_branchKernel {S : Type*} [CommRing S] (φ : R →+* S)
     (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
@@ -268,9 +297,10 @@ theorem map_branchKernel {S : Type*} [CommRing S] (φ : R →+* S)
     ← MvPolynomial.eval₂_id, MvPolynomial.hom_eval₂]
   simp
 
-/-- **Equivariance of `branchKernel` under `GL_N × GL_1`.** Left-multiplying `y` by
-`diagonal (Fin.snoc 1 s) * blockSucc g` multiplies `branchKernel` by `s ^ γ.rowLen 0` and
-replaces `x` by `gᵀ * x`. -/
+/-- *Equivariance of {name}`branchKernel` under $`\operatorname{GL}_N \times \operatorname{GL}_1`.*
+Left-multiplying {lean}`y` by
+$`\operatorname{diag}(1, \ldots, 1, s) \cdot \operatorname{blockSucc}(g)` multiplies
+{name}`branchKernel` by {lean}`s ^ γ.rowLen 0` and replaces {lean}`x` by $`g^T \cdot x`. -/
 theorem branchKernel_mul_blockSucc (hγ : γ.colLen 0 ≤ N + 1) (hκ : κ.colLen 0 ≤ N)
     (hγn : γ.colLen 0 ≤ n) (hκn : κ.colLen 0 ≤ n)
     (g x : Matrix (Fin N) (Fin N) R) (s : R) (y : Matrix (Fin (N + 1)) (Fin n) R) :

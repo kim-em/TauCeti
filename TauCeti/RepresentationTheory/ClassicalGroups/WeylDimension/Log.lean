@@ -11,11 +11,13 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Analysis.SpecialFunctions.Log.Factorial
 
+set_option doc.verso true
+
 /-!
 # The Weyl dimension formula in logarithmic coordinates
 
 Group the factors of the Weyl dimension formula by their right index. The denominator for
-index `j` is `j!`; this makes it possible to cancel the contribution from an initial segment
+index $`j` is $`j!`; this makes it possible to cancel the contribution from an initial segment
 where the shifted weights are successive integers.
 -/
 
@@ -58,9 +60,9 @@ theorem log_weylDimension_eq_sum {n : ℕ} (l : DominantWeight n) :
       exact sum_comm
     _ = _ := by simp only [sum_sub_distrib, Fin.sum_log_sub_eq_log_factorial]
 
-/-- When the first `a` entries of a dominant weight are constant, their internal pairs contribute
-`1` to the Weyl quotient. After adding back the remaining factorial denominators, the log degree
-is the sum of the log differences with right index in the tail. -/
+/-- When the first {lean}`a` entries of a dominant weight are constant, their internal pairs
+contribute $`1` to the Weyl quotient. After adding back the remaining factorial denominators, the
+log degree is the sum of the log differences with right index in the tail. -/
 theorem log_weylDimension_add_sum_tail_log_factorial {a m : ℕ} (l : DominantWeight (a + m))
     (hl : ∀ i j : Fin (a + m), i < j → j.val < a → l.val i = l.val j) :
     log (weylDimension l : ℝ) + ∑ j : Fin m, log ((a + j.val).factorial : ℝ) =

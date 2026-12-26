@@ -9,63 +9,75 @@ public import Mathlib.GroupTheory.Complement
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Continuity
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Hom
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous induction from an open subgroup
 
-Let `H` be an open subgroup of a topological group `Γ` and `σ` a jointly continuous
-representation of `H` on an `A`-module `U`. The *induced module* `indV H σ` consists of the
-continuous functions `f : Γ → U` with `f (h * x) = σ h (f x)`; it is Mathlib's
-`ContRepresentation.coindV` along the inclusion `H → Γ`, with the compact-open topology. The
-*induced representation* `ind H σ` lets `g` act by `(g • f) x = f (x * g)`; its operators are
-those of Mathlib's `ContRepresentation.coind`.
+Let $`H` be an open subgroup of a topological group $`\Gamma` and $`\sigma` a jointly continuous
+representation of $`H` on an $`A`-module $`U`. The _induced module_
+$`\operatorname{indV}(H, \sigma)` consists of the continuous functions $`f : \Gamma \to U` with
+$`f(h \cdot x) = \sigma(h, f(x))`; it is Mathlib's {name}`ContRepresentation.coindV` along the
+inclusion $`H \to \Gamma`, with the compact-open topology. The _induced representation_
+$`\operatorname{ind}(H, \sigma)` lets $`g` act by $`(g \cdot f)(x) = f(x \cdot g)`; its operators
+are those of Mathlib's {name}`ContRepresentation.coind`.
 
-Because `H` is open, every function `f : Γ → U` with `f (h * x) = σ h (f x)` is continuous: near
-a point `x` it is `y ↦ σ (y * x⁻¹) (f x)` on the open coset `H * x`. A version with parameters
-shows that, for a right transversal `S` of `H` (Mathlib's `Subgroup.IsComplement`), evaluation on
-`S` is an `A`-linear homeomorphism from `indV H σ` onto `S → U`, with inverse
-`u ↦ (h * s ↦ σ h (u s))`. So for `H` of finite index the topology on `indV H σ` is the module
-topology when the one on `U` is. For `Γ` locally compact the action of `Γ` on `indV H σ` is
-jointly continuous, so `ind H σ` is a `TauCeti.ContinuousRep`, functorial in `σ`. Its invariants
-are the constant functions with value in `U^H`, so evaluation at `1` identifies them with the
-invariants of `σ`. The element `e_u` supported on `H`, with `e_u h = σ h u`, generates the induced
-module: for `H` of finite index every element is a sum of translates of such elements, one for each
-coset of `H`.
+Because $`H` is open, every function $`f : \Gamma \to U` with $`f(h \cdot x) = \sigma(h, f(x))` is
+continuous: near a point $`x` it is $`y \mapsto \sigma(y \cdot x^{-1}, f(x))` on the open coset
+$`H \cdot x`. A version with parameters shows that, for a right transversal $`S` of $`H` (Mathlib's
+{name}`Subgroup.IsComplement`), evaluation on $`S` is an $`A`-linear homeomorphism from
+$`\operatorname{indV}(H, \sigma)` onto $`S \to U`, with inverse
+$`u \mapsto (h \cdot s \mapsto \sigma(h, u(s)))`. So for $`H` of finite index the topology on
+$`\operatorname{indV}(H, \sigma)` is the module topology when the one on $`U` is. For $`\Gamma`
+locally compact the action of $`\Gamma` on $`\operatorname{indV}(H, \sigma)` is jointly continuous,
+so $`\operatorname{ind}(H, \sigma)` is a {name}`TauCeti.ContinuousRep`, functorial in $`\sigma`. Its
+invariants are the constant functions with value in $`U^H`, so evaluation at $`1` identifies them
+with the invariants of $`\sigma`. The element $`e_u` supported on $`H`, with $`e_u h = \sigma h u`,
+generates the induced module: for $`H` of finite index every element is a sum of translates of such
+elements, one for each coset of $`H`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.indV`: the induced module.
-* `TauCeti.ContinuousRep.transversalExtend`: the equivariant extension `h * s ↦ σ h (u s)` of
-  values on a right transversal.
-* `TauCeti.ContinuousRep.indVMk`: the element of the induced module given by an equivariant
+* {forward}`TauCeti.ContinuousRep.indV`: the induced module.
+* {forward}`TauCeti.ContinuousRep.transversalExtend`: the equivariant extension
+  $`h \cdot s \mapsto \sigma(h, u(s))` of values on a right transversal.
+* {forward}`TauCeti.ContinuousRep.indVMk`: the element of the induced module given by an equivariant
   function, which is automatically continuous.
-* `TauCeti.ContinuousRep.ind`: the induced continuous representation.
-* `TauCeti.ContinuousRep.Hom.ind`, `TauCeti.ContinuousRep.Iso.ind`: functoriality of induction.
-* `TauCeti.ContinuousRep.indSingle`: the element `e_u` of the induced module supported on `H`.
-* `TauCeti.ContinuousRep.indVEquivPi`: evaluation on a right transversal, as a linear
-  homeomorphism `indV H σ ≃L[A] (S → U)`.
-* `TauCeti.ContinuousRep.indInvariantsEquiv`: Shapiro's lemma on invariants,
-  `(ind H σ)^Γ ≃ U^H` by evaluation at `1`.
-* `TauCeti.ContinuousRep.indTrivialEquiv`: the induction of the trivial representation on `U`
-  as the module of functions `H\Γ → U` on the right cosets.
+* {forward}`TauCeti.ContinuousRep.ind`: the induced continuous representation.
+* {forward}`TauCeti.ContinuousRep.Hom.ind`, {forward}`TauCeti.ContinuousRep.Iso.ind`: functoriality
+  of induction.
+* {forward}`TauCeti.ContinuousRep.indSingle`: the element $`e_u` of the induced module supported on
+  $`H`.
+* {forward}`TauCeti.ContinuousRep.indVEquivPi`: evaluation on a right transversal, as a linear
+  homeomorphism $`\operatorname{indV}(H, \sigma) \simeq_{L[A]} (S \to U)`.
+* {forward}`TauCeti.ContinuousRep.indInvariantsEquiv`: Shapiro's lemma on invariants,
+  $`(\operatorname{ind}(H, \sigma))^{\Gamma} \simeq U^H` by evaluation at $`1`.
+* {forward}`TauCeti.ContinuousRep.indTrivialEquiv`: the induction of the trivial representation on
+  $`U` as the module of functions {forward_lean}`H\Γ → U` on the right cosets.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.toContRepresentation_ind`: the operators of `ind H σ` are those of
-  Mathlib's `ContRepresentation.coind`.
-* `TauCeti.ContinuousRep.isModuleTopology_indV`: for a finite right transversal, the topology of
-  the induced module is the module topology.
-* `TauCeti.ContinuousRep.moduleFinite_indV`,
-  `TauCeti.ContinuousRep.isModuleTopology_indV_of_finiteIndex`: for `H` of finite index, the
-  induced module of a finite module is finite, and carries the module topology when `U` does.
-* `TauCeti.ContinuousRep.finrank_indV`: the induced module has rank `[Γ : H] · rank U`.
-* `TauCeti.ContinuousRep.ind_apply_indSingle`: `h • e_u = e_{σ h u}` for `h ∈ H`.
-* `TauCeti.ContinuousRep.Hom.ind_indSingle`: naturality of `e_u`, `f.ind e_u = e_{f u}`.
-* `TauCeti.ContinuousRep.finsum_ind_indSingle`: every element of the induced module is the sum of
-  its pieces on the cosets of `H`.
-* `TauCeti.ContinuousRep.indTrivialEquiv_ind`: `Ind 1` is the permutation representation on
-  `H\Γ`, with `g` acting by `Hx ↦ Hxg`; `TauCeti.ContinuousRep.finrank_indV_trivial`: for `H` of
-  finite index it has rank `[Γ : H]`.
+* {forward}`TauCeti.ContinuousRep.toContRepresentation_ind`: the operators of
+  $`\operatorname{ind}(H, \sigma)` are those of Mathlib's {name}`ContRepresentation.coind`.
+* {forward}`TauCeti.ContinuousRep.isModuleTopology_indV`: for a finite right transversal, the
+  topology of the induced module is the module topology.
+* {forward}`TauCeti.ContinuousRep.moduleFinite_indV`,
+  {forward}`TauCeti.ContinuousRep.isModuleTopology_indV_of_finiteIndex`: for $`H` of finite index,
+  the induced module of a finite module is finite, and carries the module topology when $`U` does.
+* {forward}`TauCeti.ContinuousRep.finrank_indV`: the induced module has rank
+  $`[\Gamma : H] \cdot \operatorname{rank} U`.
+* {forward}`TauCeti.ContinuousRep.ind_apply_indSingle`: $`h \cdot e_u = e_{\sigma h u}` for
+  $`h \in H`.
+* {forward}`TauCeti.ContinuousRep.Hom.ind_indSingle`: naturality of $`e_u`,
+  $`\operatorname{ind}(f)(e_u) = e_{f(u)}`.
+* {forward}`TauCeti.ContinuousRep.finsum_ind_indSingle`: every element of the induced module is the
+  sum of its pieces on the cosets of $`H`.
+* {forward}`TauCeti.ContinuousRep.indTrivialEquiv_ind`: $`\operatorname{Ind} 1` is the permutation
+  representation on $`H \backslash \Gamma`, with $`g` acting by $`Hx \mapsto Hxg`;
+  {forward}`TauCeti.ContinuousRep.finrank_indV_trivial`: for $`H` of finite index it has rank
+  $`[\Gamma : H]`.
 -/
 
 public section
@@ -83,19 +95,19 @@ variable {Γ A U : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup �
 
 variable {S : Set Γ} (σ : ContinuousRep H A U) (hS : Subgroup.IsComplement (H : Set Γ) S)
 
-/-- The equivariant function `h * s ↦ σ h (u s)` attached to values `u : S → U` on a right
-transversal `S`. -/
+/-- The equivariant function $`h \cdot s \mapsto \sigma(h, u(s))` attached to values $`u : S \to U`
+on a right transversal {lean}`S`. -/
 noncomputable def transversalExtend (u : S → U) (x : Γ) : U :=
   σ (hS.equiv x).1 (u (hS.equiv x).2)
 
 omit [IsTopologicalGroup Γ] in
-/-- The extension from a right transversal at `x` is `σ h (u s)`, where `x = h * s` is the
-decomposition of `x` along `H` and the transversal. -/
+/-- The extension from a right transversal at {lean}`x` is $`\sigma(h, u(s))`, where
+$`x = h \cdot s` is the decomposition of {lean}`x` along {lean}`H` and the transversal. -/
 theorem transversalExtend_apply (u : S → U) (x : Γ) :
     transversalExtend σ hS u x = σ (hS.equiv x).1 (u (hS.equiv x).2) := (rfl)
 
 omit [IsTopologicalGroup Γ] in
-/-- The extension from a right transversal is `H`-equivariant. -/
+/-- The extension from a right transversal is {lean}`H`-equivariant. -/
 theorem transversalExtend_mul (u : S → U) (h : H) (x : Γ) :
     transversalExtend σ hS u (h * x) = σ h (transversalExtend σ hS u x) := by
   rw [transversalExtend_apply, transversalExtend_apply, hS.equiv_mul_left h x, map_mul,
@@ -111,7 +123,7 @@ theorem transversalExtend_apply_of_mem (u : S → U) {s : Γ} (hs : s ∈ S) :
   exact congr($(map_one σ) (u ⟨s, hs⟩))
 
 omit [IsTopologicalGroup Γ] in
-/-- The extension from a right transversal at a point `s : S` is `u s`. -/
+/-- The extension from a right transversal at a point $`s : S` is {lean}`u s`. -/
 @[simp]
 theorem transversalExtend_apply_coe (u : S → U) (s : S) :
     transversalExtend σ hS u s = u s :=
@@ -137,9 +149,9 @@ variable {Γ A U : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup �
 section Induced
 
 variable (H) in
-/-- **The induced module.** The continuous functions `f : Γ → U` with `f (h * x) = σ h (f x)`,
-with the compact-open topology: Mathlib's `ContRepresentation.coindV` along the inclusion of
-`H`. -/
+/-- *The induced module.* The continuous functions $`f : \Gamma \to U` with
+$`f(h \cdot x) = \sigma(h, f(x))`, with the compact-open topology: Mathlib's
+{name}`ContRepresentation.coindV` along the inclusion of {lean}`H`. -/
 abbrev indV (σ : ContinuousRep H A U) : Submodule A C(Γ, U) :=
   σ.toContRepresentation.coindV (ContinuousMonoidHom.subgroupSubtype H)
 
@@ -149,7 +161,7 @@ theorem mem_indV {σ : ContinuousRep H A U} (f : C(Γ, U)) :
   simp
 
 /-- The element of the induced module given by an equivariant function, which is continuous
-because `H` is open. -/
+because {lean}`H` is open. -/
 def indVMk (σ : ContinuousRep H A U) (hH : IsOpen (H : Set Γ)) (f : Γ → U)
     (hf : ∀ (h : H) x, f (h * x) = σ h (f x)) : indV H σ :=
   ⟨⟨f, continuous_of_apply_mul σ hH hf⟩, (mem_indV _).2 hf⟩
@@ -163,9 +175,9 @@ theorem indVMk_apply (σ : ContinuousRep H A U) (hH : IsOpen (H : Set Γ)) (f : 
 variable [LocallyCompactSpace Γ]
 
 variable (H) in
-/-- **The induced continuous representation.** `Γ` acts on the induced module by
-`(g • f) x = f (x * g)`. For `Γ` locally compact the action is jointly continuous, since
-composition of continuous maps is. -/
+/-- *The induced continuous representation.* {lean}`Γ` acts on the induced module by
+$`(g \cdot f)(x) = f(x \cdot g)`. For {lean}`Γ` locally compact the action is jointly continuous,
+since composition of continuous maps is. -/
 noncomputable def ind (σ : ContinuousRep H A U) : ContinuousRep Γ A (indV H σ) where
   toRepresentation :=
     (σ.toContRepresentation.coind (ContinuousMonoidHom.subgroupSubtype H)).toRepresentation
@@ -181,8 +193,8 @@ theorem ind_apply_apply (σ : ContinuousRep H A U) (g : Γ) (f : indV H σ) (x :
     (ind H σ g f : C(Γ, U)) x = (f : C(Γ, U)) (x * g) :=
   (rfl)
 
-/-- **Agreement with Mathlib's coinduction.** The operators of the induced continuous
-representation are those of Mathlib's `ContRepresentation.coind`. -/
+/-- *Agreement with Mathlib's coinduction.* The operators of the induced continuous
+representation are those of Mathlib's {name}`ContRepresentation.coind`. -/
 theorem toContRepresentation_ind (σ : ContinuousRep H A U) :
     (ind H σ).toContRepresentation =
       σ.toContRepresentation.coind (ContinuousMonoidHom.subgroupSubtype H) :=
@@ -201,8 +213,9 @@ variable {V W : Type*} [AddCommGroup V] [Module A V] [TopologicalSpace V]
   [TopologicalSpace W] [IsTopologicalAddGroup W] [ContinuousSMul A W]
   {σ : ContinuousRep H A U} {τ : ContinuousRep H A V} {υ : ContinuousRep H A W}
 
-/-- **Functoriality of induction.** A morphism `f : σ ⟶ τ` of continuous representations of `H`
-induces the morphism `φ ↦ f ∘ φ` of induced representations. -/
+/-- *Functoriality of induction.* A morphism $`f : \sigma \longrightarrow \tau` of continuous
+representations of {lean}`H` induces the morphism $`\varphi \mapsto f \circ \varphi` of induced
+representations. -/
 noncomputable def Hom.ind (f : Hom σ τ) :
     Hom (ContinuousRep.ind H σ) (ContinuousRep.ind H τ) where
   toFun φ := ⟨(⟨f, f.cont⟩ : C(U, V)).comp φ, (mem_indV _).2 fun h x => by
@@ -226,7 +239,7 @@ theorem Hom.ind_id : (Hom.id σ).ind = Hom.id (ContinuousRep.ind H σ) :=
 theorem Hom.ind_comp (f : Hom τ υ) (f' : Hom σ τ) : (f.comp f').ind = f.ind.comp f'.ind :=
   Hom.ext fun _ => Subtype.ext (ContinuousMap.ext fun _ => by simp)
 
-/-- **Functoriality of induction** for isomorphisms: an isomorphism `σ ≅ τ` induces an
+/-- *Functoriality of induction* for isomorphisms: an isomorphism $`\sigma \cong \tau` induces an
 isomorphism of induced representations. -/
 noncomputable def Iso.ind (e : Iso σ τ) :
     Iso (ContinuousRep.ind H σ) (ContinuousRep.ind H τ) where
@@ -258,7 +271,7 @@ section Single
 
 variable (σ : ContinuousRep H A U) (hH : IsOpen (H : Set Γ))
 
-/-- The equivariant function supported on `H` with value `σ h u` at `h ∈ H`. -/
+/-- The equivariant function supported on {lean}`H` with value $`\sigma h u` at $`h \in H`. -/
 private noncomputable def indSingleFun (u : U) (x : Γ) : U :=
   open Classical in if hx : x ∈ H then σ ⟨x, hx⟩ u else 0
 
@@ -283,8 +296,8 @@ private theorem indSingleFun_mul (u : U) (h : H) (x : Γ) :
   · rw [indSingleFun_of_notMem σ u hx, map_zero,
       indSingleFun_of_notMem σ u fun hm => hx ((H.mul_mem_cancel_left h.property).1 hm)]
 
-/-- The element `e_u` of the induced module supported on the open subgroup `H`, with value `σ h u`
-at `h ∈ H`. -/
+/-- The element $`e_u` of the induced module supported on the open subgroup {lean}`H`, with value
+$`\sigma h u` at $`h \in H`. -/
 noncomputable def indSingle : U →L[A] indV H σ where
   toFun u := indVMk σ hH (indSingleFun σ u) (indSingleFun_mul σ u)
   map_add' u v := Subtype.ext (ContinuousMap.ext fun x => by
@@ -317,7 +330,7 @@ theorem indSingle_apply_of_notMem (u : U) {x : Γ} (hx : x ∉ H) :
 
 variable [LocallyCompactSpace Γ]
 
-/-- An element `h ∈ H` acts on `e_u` by acting on `u`: `h • e_u = e_{σ h u}`. -/
+/-- An element $`h \in H` acts on $`e_u` by acting on {lean}`u`: $`h \cdot e_u = e_{\sigma h u}`. -/
 @[simp]
 theorem ind_apply_indSingle (h : H) (u : U) :
     ind H σ h (indSingle σ hH u) = indSingle σ hH (σ h u) := by
@@ -330,7 +343,8 @@ theorem ind_apply_indSingle (h : H) (u : U) :
       hx ((H.mul_mem_cancel_right h.property).1 hm)]
 
 variable {σ} in
-/-- **Naturality of `e_u`.** The morphism induced by `f : σ ⟶ τ` sends `e_u` to `e_{f u}`. -/
+/-- *Naturality of $`e_u`.* The morphism induced by $`f : \sigma \longrightarrow \tau` sends $`e_u`
+to $`e_{f u}`. -/
 @[simp]
 theorem Hom.ind_indSingle {V : Type*} [AddCommGroup V] [Module A V] [TopologicalSpace V]
     [IsTopologicalAddGroup V] [ContinuousSMul A V] {τ : ContinuousRep H A V} (f : Hom σ τ)
@@ -342,9 +356,9 @@ theorem Hom.ind_indSingle {V : Type*} [AddCommGroup V] [Module A V] [Topological
   · rw [indSingle_apply_of_mem σ hH u hx, indSingle_apply_of_mem τ hH _ hx, f.isIntertwining]
   · rw [indSingle_apply_of_notMem σ hH u hx, indSingle_apply_of_notMem τ hH _ hx, map_zero]
 
-/-- **Decomposition along the cosets.** For `H` open of finite index, every element `φ` of the
-induced module is the sum over `x H ∈ Γ / H` of the translates `x • e_{φ x⁻¹}`, the piece of `φ`
-supported on the coset `H x⁻¹`. -/
+/-- *Decomposition along the cosets.* For {lean}`H` open of finite index, every element {lean}`φ` of
+the induced module is the sum over $`x H \in \Gamma / H` of the translates
+$`x \cdot e_{\varphi x^{-1}}`, the piece of {lean}`φ` supported on the coset $`H x^{-1}`. -/
 theorem finsum_ind_indSingle [H.FiniteIndex] (φ : indV H σ) :
     ∑ᶠ q : Γ ⧸ H, ind H σ q.out (indSingle σ hH ((φ : C(Γ, U)) q.out⁻¹)) = φ := by
   have := Fintype.ofFinite (Γ ⧸ H)
@@ -370,9 +384,9 @@ section Transversal
 variable {S : Set Γ} (σ : ContinuousRep H A U) (hH : IsOpen (H : Set Γ))
   (hS : Subgroup.IsComplement (H : Set Γ) S)
 
-/-- **The transversal isomorphism.** For a right transversal `S` of the open subgroup `H`,
-evaluation on `S` is an `A`-linear homeomorphism from the induced module onto `S → U`, with
-inverse `u ↦ (h * s ↦ σ h (u s))`. -/
+/-- *The transversal isomorphism.* For a right transversal {lean}`S` of the open subgroup {lean}`H`,
+evaluation on {lean}`S` is an {lean}`A`-linear homeomorphism from the induced module onto
+$`S \to U`, with inverse $`u \mapsto (h \cdot s \mapsto \sigma(h, u(s)))`. -/
 noncomputable def indVEquivPi : indV H σ ≃L[A] (S → U) where
   toFun f s := (f : C(Γ, U)) s
   invFun u := ⟨⟨transversalExtend σ hS u,
@@ -403,15 +417,15 @@ theorem indVEquivPi_symm_apply (u : S → U) (x : Γ) :
   (rfl)
 
 include hH hS in
-/-- **The topology of the induced module is the module topology.** For an open subgroup with a
-finite right transversal, if `U` carries the module topology then so does the induced module. -/
+/-- *The topology of the induced module is the module topology.* For an open subgroup with a finite
+right transversal, if {lean}`U` carries the module topology then so does the induced module. -/
 theorem isModuleTopology_indV [Finite S] [IsModuleTopology A U] :
     IsModuleTopology A (indV H σ) :=
   IsModuleTopology.iso (indVEquivPi σ hH hS).symm
 
 include hH hS in
-/-- **The rank of the induced module.** For a finite right transversal `S` and `U` free of
-finite rank, the induced module has rank `#S · rank U`. -/
+/-- *The rank of the induced module.* For a finite right transversal {lean}`S` and {lean}`U` free of
+finite rank, the induced module has rank $`\# S \cdot \operatorname{rank} U`. -/
 theorem finrank_indV [StrongRankCondition A] [Module.Free A U] [Module.Finite A U] [Finite S] :
     Module.finrank A (indV H σ) = Nat.card S * Module.finrank A U := by
   have := Fintype.ofFinite S
@@ -425,7 +439,7 @@ section FiniteIndex
 variable [H.FiniteIndex] (σ : ContinuousRep H A U) (hH : IsOpen (H : Set Γ))
 
 include hH in
-/-- **The induced module is finite.** For an open subgroup of finite index, the induced module of
+/-- *The induced module is finite.* For an open subgroup of finite index, the induced module of
 a finite module is finite. -/
 theorem moduleFinite_indV [Module.Finite A U] : Module.Finite A (indV H σ) :=
   haveI hT := (default : H.RightTransversal).property
@@ -433,7 +447,7 @@ theorem moduleFinite_indV [Module.Finite A U] : Module.Finite A (indV H σ) :=
   .equiv (indVEquivPi σ hH hT).symm.toLinearEquiv
 
 include hH in
-/-- For an open subgroup of finite index, if `U` carries the module topology then so does the
+/-- For an open subgroup of finite index, if {lean}`U` carries the module topology then so does the
 induced module. -/
 theorem isModuleTopology_indV_of_finiteIndex [IsModuleTopology A U] :
     IsModuleTopology A (indV H σ) :=
@@ -453,7 +467,7 @@ variable {Γ A U : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup �
 
 omit [IsTopologicalGroup Γ] in
 /-- An element of the induced module of the trivial representation is constant on right cosets
-of `H`. -/
+of {lean}`H`. -/
 theorem indV_trivial_apply_eq_of_rightRel (f : indV H (trivial H A U)) {x y : Γ}
     (hxy : QuotientGroup.rightRel H x y) : (f : C(Γ, U)) x = (f : C(Γ, U)) y := by
   rw [QuotientGroup.rightRel_apply] at hxy
@@ -461,8 +475,9 @@ theorem indV_trivial_apply_eq_of_rightRel (f : indV H (trivial H A U)) {x y : Γ
   rw [inv_mul_cancel_right, trivial_apply] at h
   exact h.symm
 
-/-- **`Ind 1` is the module of functions on the right cosets `H\Γ`.** More generally, the
-induction of the trivial representation on `U` is the module of functions `H\Γ → U`. -/
+/-- *$`\operatorname{Ind} 1` is the module of functions on the right cosets $`H \backslash \Gamma`.*
+More generally, the induction of the trivial representation on {lean}`U` is the module of functions
+{forward_lean}`H\Γ → U`. -/
 noncomputable def indTrivialEquiv :
     indV H (trivial H A U) ≃ₗ[A] (Quotient (QuotientGroup.rightRel H) → U) where
   toFun f := Quotient.lift (f : C(Γ, U)) fun _ _ ↦ indV_trivial_apply_eq_of_rightRel f
@@ -484,15 +499,15 @@ theorem indTrivialEquiv_symm_apply (φ : Quotient (QuotientGroup.rightRel H) →
     ((indTrivialEquiv (A := A) hH).symm φ : C(Γ, U)) x = φ (Quotient.mk _ x) :=
   (rfl)
 
-/-- **`Ind 1` is the permutation representation.** Under `indTrivialEquiv`, `g` acts by right
-translation of the right cosets, `Hx ↦ Hxg`. -/
+/-- *$`\operatorname{Ind} 1` is the permutation representation.* Under {name}`indTrivialEquiv`,
+{lean}`g` acts by right translation of the right cosets, $`Hx \mapsto Hxg`. -/
 theorem indTrivialEquiv_ind [LocallyCompactSpace Γ] (g : Γ) (f : indV H (trivial H A U)) (x : Γ) :
     indTrivialEquiv hH (ind H (trivial H A U) g f) (Quotient.mk _ x) =
       indTrivialEquiv hH f (Quotient.mk _ (x * g)) := by
   rw [indTrivialEquiv_apply_mk, indTrivialEquiv_apply_mk, ind_apply_apply]
 
 include hH in
-/-- For `H` of finite index, `Ind 1` has rank `[Γ : H]`. -/
+/-- For {lean}`H` of finite index, $`\operatorname{Ind} 1` has rank $`[\Gamma : H]`. -/
 theorem finrank_indV_trivial [IsTopologicalRing A] [StrongRankCondition A] [H.FiniteIndex] :
     Module.finrank A (indV H (trivial H A A)) = H.index := by
   have := H.fintypeQuotientOfFiniteIndex
@@ -507,7 +522,7 @@ variable {Γ A U : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup �
   [LocallyCompactSpace Γ] [CommRing A] [TopologicalSpace A] [AddCommGroup U] [Module A U]
   [TopologicalSpace U] [IsTopologicalAddGroup U] [ContinuousSMul A U] {H : Subgroup Γ}
 
-/-- A `Γ`-invariant element of the induced module is a constant function: `f x = f 1`. -/
+/-- A {lean}`Γ`-invariant element of the induced module is a constant function: $`f(x) = f(1)`. -/
 theorem ind_apply_eq_apply_one_of_mem_invariants {σ : ContinuousRep H A U}
     (f : (ind H σ).toRepresentation.invariants) (x : Γ) :
     (f.val : C(Γ, U)) x = (f.val : C(Γ, U)) 1 := by
@@ -515,9 +530,10 @@ theorem ind_apply_eq_apply_one_of_mem_invariants {σ : ContinuousRep H A U}
   simp only [coe_toRepresentation, ind_apply_apply, one_mul] at hc
   exact hc
 
-/-- **Shapiro's lemma on invariants.** Evaluation at `1` identifies the invariants of the induced
-representation with the invariants of `σ`. A `Γ`-invariant `f` is constant, `f x = f 1`, and
-`f 1 = f h = σ h (f 1)`; conversely each `H`-invariant vector gives a constant function. -/
+/-- *Shapiro's lemma on invariants.* Evaluation at $`1` identifies the invariants of the induced
+representation with the invariants of {lean}`σ`. A {lean}`Γ`-invariant $`f` is constant,
+$`f(x) = f(1)`, and $`f 1 = f h = \sigma h (f 1)`; conversely each {lean}`H`-invariant vector gives
+a constant function. -/
 noncomputable def indInvariantsEquiv (σ : ContinuousRep H A U) :
     (ind H σ).toRepresentation.invariants ≃ₗ[A] σ.toRepresentation.invariants where
   toFun f := ⟨(f.val : C(Γ, U)) 1, fun h => by

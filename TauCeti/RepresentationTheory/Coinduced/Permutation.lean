@@ -7,30 +7,36 @@ module
 
 public import TauCeti.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maps out of a transitive permutation representation are coinduced
 
-Let a group `G` act transitively on a set `X`, let `x` be a point of `X`, and let `M` be a
-representation of `G`. A linear map `F : k[X] → M` is determined by the function
-`g ↦ g • F [g⁻¹ • x]`, and these functions are the vectors of the representation coinduced from the
-restriction of `M` to the stabilizer of `x`. This gives an isomorphism of representations
-`Hom(k[X], M) ≅ Coind_{Stab x}^G Res M`, the adjunct of the evaluation `F ↦ F [x]`.
+Let a group $`G` act transitively on a set $`X`, let $`x` be a point of $`X`, and let $`M` be a
+representation of $`G`. A linear map $`F : k[X] \to M` is determined by the function
+$`g \mapsto g \cdot F [g^{-1} \cdot x]`, and these functions are the vectors of the representation
+coinduced from the restriction of $`M` to the stabilizer of $`x`. This gives an isomorphism of
+representations
+$`\operatorname{Hom}(k[X], M) \cong \operatorname{Coind}_{\operatorname{Stab} x}^G \operatorname{Res} M`,
+the adjunct of the evaluation $`F \mapsto F [x]`.
 
 ## Main definitions
 
-* `TauCeti.ihomOfMulActionIsoCoind`: the isomorphism `Hom(k[X], M) ≅ Coind_{Stab x}^G Res M`.
+* {forward}`TauCeti.ihomOfMulActionIsoCoind`: the isomorphism
+  $`\operatorname{Hom}(k[X], M) \cong \operatorname{Coind}_{\operatorname{Stab} x}^G \operatorname{Res} M`.
 
 ## Main results
 
-* `TauCeti.resCoindToHom_stabilizerEvalHom_hom_apply`: the isomorphism sends `F` to
-  `g ↦ g • F [g⁻¹ • x]`.
-* `TauCeti.isIso_resCoindToHom_stabilizerEvalHom`: the adjunct of the evaluation at `x` is an
-  isomorphism.
+* {forward}`TauCeti.resCoindToHom_stabilizerEvalHom_hom_apply`: the isomorphism sends $`F` to
+  $`g \mapsto g \cdot F [g^{-1} \cdot x]`.
+* {forward}`TauCeti.isIso_resCoindToHom_stabilizerEvalHom`: the adjunct of the evaluation at $`x` is
+  an isomorphism.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter III, §5.
 -/
 
@@ -46,8 +52,8 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] {X : Type u} [MulAction G X]
 
-/-- The adjunct of the evaluation at `x` sends a linear map `F : k[X] → M` to the function
-`g ↦ g • F [g⁻¹ • x]`. -/
+/-- The adjunct of the evaluation at {lean}`x` sends a linear map $`F : k[X] \to M` to the function
+$`g \mapsto g \cdot F [g^{-1} \cdot x]`. -/
 theorem resCoindToHom_stabilizerEvalHom_hom_apply (x : X) (M : Rep.{u} k G)
     (F : MonoidAlgebra k X →ₗ[k] M) (g : G) :
     ((Rep.resCoindToHom (stabilizer G x).subtype _ _ (stabilizerEvalHom x M)).hom F).val g =
@@ -56,9 +62,10 @@ theorem resCoindToHom_stabilizerEvalHom_hom_apply (x : X) (M : Rep.{u} k G)
     ((stabilizerEvalHom_hom_apply x M _).trans
       (Representation.linHom_ofMulAction_apply_single M.ρ g F x))
 
-/-- **The maps out of a transitive permutation representation are coinduced.** For a transitive
-action, the adjunct `Hom(k[X], M) ⟶ Coind_{Stab x}^G Res M` of the evaluation at `x` is an
-isomorphism. -/
+/-- *The maps out of a transitive permutation representation are coinduced.* For a transitive
+action, the adjunct
+$`\operatorname{Hom}(k[X], M) \longrightarrow \operatorname{Coind}_{\operatorname{Stab} x}^G \operatorname{Res} M`
+of the evaluation at {lean}`x` is an isomorphism. -/
 instance isIso_resCoindToHom_stabilizerEvalHom [IsPretransitive G X] (x : X) (M : Rep.{u} k G) :
     IsIso (Rep.resCoindToHom (stabilizer G x).subtype _ _ (stabilizerEvalHom x M)) := by
   -- `Hom(k[X], M)` is the product of copies of `M` over `X`, and `g` carries the factor at `y` to
@@ -82,15 +89,16 @@ instance isIso_resCoindToHom_stabilizerEvalHom [IsPretransitive G X] (x : X) (M 
     (Rep.epi_iff_surjective _).2 hb.2
   exact isIso_of_mono_of_epi _
 
-/-- For a transitive action and a point `x`, the isomorphism of representations
-`Hom(k[X], M) ≅ Coind_{Stab x}^G Res M`, the adjunct of the evaluation at `x`. It sends `F` to
-`g ↦ g • F [g⁻¹ • x]` (`TauCeti.resCoindToHom_stabilizerEvalHom_hom_apply`). -/
+/-- For a transitive action and a point {lean}`x`, the isomorphism of representations
+$`\operatorname{Hom}(k[X], M) \cong \operatorname{Coind}_{\operatorname{Stab} x}^G \operatorname{Res} M`,
+the adjunct of the evaluation at {lean}`x`. It sends $`F` to $`g \mapsto g \cdot F [g^{-1} \cdot x]`
+({name}`TauCeti.resCoindToHom_stabilizerEvalHom_hom_apply`). -/
 def ihomOfMulActionIsoCoind [IsPretransitive G X] (x : X) (M : Rep.{u} k G) :
     (Rep.ihom (Rep.ofMulAction k G X)).obj M ≅
       Rep.coind (stabilizer G x).subtype (Rep.res (stabilizer G x).subtype M) :=
   asIso (Rep.resCoindToHom (stabilizer G x).subtype _ _ (stabilizerEvalHom x M))
 
-/-- The isomorphism is the adjunct of the evaluation at `x`. -/
+/-- The isomorphism is the adjunct of the evaluation at {lean}`x`. -/
 @[simp]
 theorem ihomOfMulActionIsoCoind_hom [IsPretransitive G X] (x : X) (M : Rep.{u} k G) :
     (ihomOfMulActionIsoCoind x M).hom =

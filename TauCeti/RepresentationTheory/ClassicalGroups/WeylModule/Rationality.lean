@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.Rational
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rationality of Weyl representations
@@ -14,12 +17,12 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rational
 Weyl modules are images of Young symmetrizers acting on tensor powers of the standard
 representation.  The tensor power is polynomial, and the canonical map from it onto the image is
 a surjective intertwining map.  Since polynomiality passes to quotients, this realizes every Weyl
-representation over `ℂ` as a polynomial representation.
+representation over $`\mathbb{C}` as a polynomial representation.
 
 A rational Weyl representation is a Weyl representation tensored with an integral determinant
 power.  Determinant powers are rational and tensor products of rational representations are
 rational, so the tensor-product presentation
-`TauCeti.tprodEquivRationalWeylRep` proves rationality of every rational Weyl representation.
+{name}`TauCeti.tprodEquivRationalWeylRep` proves rationality of every rational Weyl representation.
 
 These facts provide the coordinate-regularity input for restricting rational Weyl representations
 along inclusions of general linear groups.  They do not assert that rational Weyl representations
@@ -27,8 +30,8 @@ exhaust the rational representations; that requires the highest-weight classific
 
 ## Main results
 
-* `TauCeti.isPolynomialRep_weylRepOfShape`: a Weyl representation is polynomial.
-* `TauCeti.isRationalRep_rationalWeylRep`: a rational Weyl representation is rational.
+* {forward}`TauCeti.isPolynomialRep_weylRepOfShape`: a Weyl representation is polynomial.
+* {forward}`TauCeti.isRationalRep_rationalWeylRep`: a rational Weyl representation is rational.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace TauCeti
 
 /-! ## Polynomial Weyl representations -/
 
-/-- **A Weyl representation over `ℂ` is polynomial.**  It is the image of its Young symmetrizer
-on a tensor power of the polynomial standard representation. -/
+/-- *A Weyl representation over $`\mathbb{C}` is polynomial.* It is the image of its Young
+symmetrizer on a tensor power of the polynomial standard representation. -/
 @[simp]
 theorem isPolynomialRep_weylRepOfShape (n : ℕ) (μ : YoungDiagram) :
     IsPolynomialRep (weylRepOfShape ℂ n μ) :=
@@ -49,7 +52,7 @@ theorem isPolynomialRep_weylRepOfShape (n : ℕ) (μ : YoungDiagram) :
 
 /-! ## Rational Weyl representations -/
 
-/-- **A rational Weyl representation over `ℂ` is rational.**  Its tensor-product presentation
+/-- *A rational Weyl representation over $`\mathbb{C}` is rational.* Its tensor-product presentation
 is the product of a rational determinant power with a polynomial Weyl representation. -/
 @[simp]
 theorem isRationalRep_rationalWeylRep (n : ℕ) (l : DominantWeight n) :

@@ -10,37 +10,51 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Multip
 import Mathlib.Analysis.Complex.Basic
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram isometry and norm submultiplicativity for the multiplication matrix
 
-When `ν` is the row-wise sum of Young diagrams `μ` and `μ'`
-(`∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i`), write
-`P_κ(w) := ∑ U, (gramMatrix ℂ N κ *ᵥ w) U • bideterminant ℂ κ hκ (ssytFilling U)` for the
-bideterminant combination with coefficients `G_κ *ᵥ w`, and
-`‖w‖²_G := (star w ⬝ᵥ gramMatrix ℂ N κ *ᵥ w).re` for the squared Gram norm. This file proves:
+When $`\nu` is the row-wise sum of Young diagrams $`\mu` and $`\mu'`
+($`\forall i,\ \nu_i = \mu_i + \mu'_i` (row lengths)), write
+$`P_{\kappa}(w) := \sum_{U} (\operatorname{gramMatrix}(\mathbb{C}, N, \kappa)\, w)_U \cdot \operatorname{bideterminant}(\mathbb{C}, \kappa, h_{\kappa}, \operatorname{ssytFilling}(U))`
+for the bideterminant combination with coefficients $`G_{\kappa} w`, and
+$`\|w\|^2_G := \operatorname{Re}(w^* \cdot \operatorname{gramMatrix}(\mathbb{C}, N, \kappa)\, w)`
+for the squared Gram norm. This file proves:
 
-* `TauCeti.DualWeylModule.transpose_mulMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mulMatrix`:
-  over every commutative ring `R`, the multiplication matrix `C = mulMatrix R N h` is an isometry
-  for the Gram matrices: `Cᵀ * ((G_μ ⊗ₖ G_{μ'}) * C) = G_ν`.
-* `TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_le_mul_of_vecMul_eq` and
-  `TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_le_mul_of_sum_bideterminant_eq`:
-  over `ℂ`, if vectors `ξ, η, ζ` satisfy `(G_μ *ᵥ ξ ⊗ G_{μ'} *ᵥ η) ᵥ* C = G_ν *ᵥ ζ`
-  (equivalently `P_ν(ζ) = P_μ(ξ) * P_{μ'}(η)`), then `‖ζ‖²_G ≤ ‖ξ‖²_G * ‖η‖²_G`.
-* `TauCeti.DualWeylModule.gramPoly_eq_mul_of_mulMatrix_mulVec_eq`: over every commutative ring, if
-  `C *ᵥ ζ` is the pure tensor of `ξ` and `η`, then the Gram polynomial of `ζ` is the product of
-  those of `ξ` and `η`.
+* {forward}`TauCeti.DualWeylModule.transpose_mulMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mulMatrix`:
+  over every commutative ring $`R`, the multiplication matrix
+  $`C = \operatorname{mulMatrix}(R, N, h)` is an isometry for the Gram matrices:
+  $`C^{\top} ((G_{\mu} \otimes_K G_{\mu'}) C) = G_{\nu}`.
+* {forward}`TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_le_mul_of_vecMul_eq` and
+  {forward}`TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_le_mul_of_sum_bideterminant_eq`:
+  over $`\mathbb{C}`, if vectors $`\xi, \eta, \zeta` satisfy
+  $`(G_{\mu} \xi \otimes G_{\mu'} \eta) \cdot C = G_{\nu} \zeta` (equivalently
+  $`P_{\nu}(\zeta) = P_{\mu}(\xi) \cdot P_{\mu'}(\eta)`), then
+  $`\|\zeta\|^2_G \le \|\xi\|^2_G \cdot \|\eta\|^2_G`.
+* {forward}`TauCeti.DualWeylModule.gramPoly_eq_mul_of_mulMatrix_mulVec_eq`: over every commutative
+  ring, if $`C \zeta` is the pure tensor of $`\xi` and $`\eta`, then the Gram polynomial of $`\zeta`
+  is the product of those of $`\xi` and $`\eta`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), file `src/Lib/GLn/SchurModule/GramMatrix.lean` (`New.GL.comulMatrix_isometry` and
-`New.weylNormSq_le_mul_of_toPoly_eq`), formulated in the single-group semistandard-tableau model
-`TauCeti.DualWeylModule` and extended to arbitrary commutative rings for the Gram isometry.
-`TauCeti.DualWeylModule.gramPoly_eq_mul_of_mulMatrix_mulVec_eq` is ported from
-`New.GL.toPoly_eq_mul_of_comulMatrix_mulVec_eq` in `src/Lib/GLn/Branching/NormBound.lean` of
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
+PBC), file [src/Lib/GLn/SchurModule/GramMatrix.lean][GramMatrix] (the source's Gram isometry lemma
+for the comultiplication matrix and the source's lemma bounding the Weyl norm of a product
+polynomial), formulated in the single-group semistandard-tableau model the TauCeti dual Weyl module
+namespace and extended to arbitrary commutative rings for the Gram isometry.
+{forward}`TauCeti.DualWeylModule.gramPoly_eq_mul_of_mulMatrix_mulVec_eq` is ported from the source's
+lemma that the polynomial is multiplicative when the comultiplication matrix maps a vector to a pure
+tensor in [src/Lib/GLn/Branching/NormBound.lean][NormBound] of
 leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0) at commit `bc0e48a9c6`, here without the hypothesis that the ring is an infinite domain.
+Apache 2.0) at commit [bc0e48a9c6][riemannhypothesis-bc0e48a], here without the hypothesis that the
+ring is an infinite domain.
+
+[GramMatrix]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/SchurModule/GramMatrix.lean
+[NormBound]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Branching/NormBound.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -52,8 +66,9 @@ namespace TauCeti.DualWeylModule
 
 variable {R : Type*} [CommRing R] {N n : ℕ} {μ μ' ν : YoungDiagram}
 
-/-- **The multiplication matrix is a Gram isometry.** Over every commutative ring `R`,
-`Cᵀ * ((G_μ ⊗ₖ G_{μ'}) * C) = G_ν` for `C = mulMatrix R N h`. -/
+/-- *The multiplication matrix is a Gram isometry.* Over every commutative ring {lean}`R`,
+$`C^{\top} ((G_{\mu} \otimes_K G_{\mu'}) C) = G_{\nu}` for $`C = \operatorname{mulMatrix}(R, N, h)`.
+-/
 theorem transpose_mulMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mulMatrix
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i) :
     (mulMatrix R N h)ᵀ * ((gramMatrix R N μ ⊗ₖ gramMatrix R N μ') * mulMatrix R N h) =
@@ -72,9 +87,11 @@ theorem transpose_mulMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mulMatrix
   simpa only [Matrix.map_mul, transpose_map, Matrix.map_kronecker, mulMatrix_map,
     gramMatrix_map] using hmap
 
-/-- **Submultiplicativity of the Weyl Gram norm (coordinate form).** Over `ℂ`, if the coordinate
-vectors `ξ, η, ζ` satisfy `(G_μ *ᵥ ξ ⊗ G_{μ'} *ᵥ η) ᵥ* C = G_ν *ᵥ ζ`, then
-`(star ζ ⬝ᵥ G_ν *ᵥ ζ).re ≤ (star ξ ⬝ᵥ G_μ *ᵥ ξ).re * (star η ⬝ᵥ G_{μ'} *ᵥ η).re`. -/
+/-- *Submultiplicativity of the Weyl Gram norm (coordinate form).* Over $`\mathbb{C}`, if the
+coordinate vectors $`\xi, \eta, \zeta` satisfy
+$`(G_{\mu} \xi \otimes G_{\mu'} \eta) \cdot C = G_{\nu} \zeta`, then
+$`\operatorname{Re}(\zeta^* G_{\nu} \zeta) \le \operatorname{Re}(\xi^* G_{\mu} \xi) \cdot \operatorname{Re}(\eta^* G_{\mu'} \eta)`.
+-/
 theorem re_star_dotProduct_gramMatrix_mulVec_le_mul_of_vecMul_eq
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
     (ξ : BoundedSSYT N μ → ℂ) (η : BoundedSSYT N μ' → ℂ) (ζ : BoundedSSYT N ν → ℂ)
@@ -121,10 +138,11 @@ theorem re_star_dotProduct_gramMatrix_mulVec_le_mul_of_vecMul_eq
   exact sub_nonneg.mp <| hnonneg.trans_eq <| by
     simp only [star_sub, sub_dotProduct, dotProduct_sub, Complex.sub_re, hvu, huv, huu]; ring
 
-/-- **Submultiplicativity of the Weyl Gram norm (polynomial form).** Over `ℂ`, if the bideterminant
-combination with coefficients `G_ν *ᵥ ζ` equals the product of the combinations with coefficients
-`G_μ *ᵥ ξ` (shape `μ`) and `G_{μ'} *ᵥ η` (shape `μ'`), then
-`(star ζ ⬝ᵥ G_ν *ᵥ ζ).re ≤ (star ξ ⬝ᵥ G_μ *ᵥ ξ).re * (star η ⬝ᵥ G_{μ'} *ᵥ η).re`. -/
+/-- *Submultiplicativity of the Weyl Gram norm (polynomial form).* Over $`\mathbb{C}`, if the
+bideterminant combination with coefficients $`G_{\nu} \zeta` equals the product of the combinations
+with coefficients $`G_{\mu} \xi` (shape {lean}`μ`) and $`G_{\mu'} \eta` (shape {lean}`μ'`), then
+$`\operatorname{Re}(\zeta^* G_{\nu} \zeta) \le \operatorname{Re}(\xi^* G_{\mu} \xi) \cdot \operatorname{Re}(\eta^* G_{\mu'} \eta)`.
+-/
 theorem re_star_dotProduct_gramMatrix_mulVec_le_mul_of_sum_bideterminant_eq
     (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i) (hν : ν.colLen 0 ≤ n)
     (ξ : BoundedSSYT N μ → ℂ) (η : BoundedSSYT N μ' → ℂ) (ζ : BoundedSSYT N ν → ℂ)
@@ -142,8 +160,8 @@ theorem re_star_dotProduct_gramMatrix_mulVec_le_mul_of_sum_bideterminant_eq
     (gramMatrix ℂ N μ *ᵥ ξ) (gramMatrix ℂ N μ' *ᵥ η)).trans hpoly.symm
   exact funext fun U ↦ (linearIndependent_bideterminant_ssytFilling ℂ N ν hν).eq_coords_of_eq hsum U
 
-/-- If the multiplication matrix sends `ζ` to the pure tensor of `ξ` and `η`, the Gram polynomial
-of `ζ` is the product of those of `ξ` and `η`. -/
+/-- If the multiplication matrix sends {lean}`ζ` to the pure tensor of {lean}`ξ` and {lean}`η`, the
+Gram polynomial of {lean}`ζ` is the product of those of {lean}`ξ` and {lean}`η`. -/
 theorem gramPoly_eq_mul_of_mulMatrix_mulVec_eq (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
     (hν : ν.colLen 0 ≤ n) {ζ : BoundedSSYT N ν → R} {ξ : BoundedSSYT N μ → R}
     {η : BoundedSSYT N μ' → R} (hζ : mulMatrix R N h *ᵥ ζ = fun p ↦ ξ p.1 * η p.2) :

@@ -9,40 +9,48 @@ public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.RepresentationTheory.Irreducible
 public import Mathlib.RepresentationTheory.Semisimple
 public import Mathlib.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twist of a representation by a ring automorphism
 
-Let `σ` be a ring automorphism of a semiring `A` (for instance `σ ∈ Aut(ℂ)`). The `σ`-twist of an
-`A`-module `V` is the same additive monoid with `a` acting as `σ⁻¹(a)`; it is `A ⊗_{A,σ} V`, through
-`a ⊗ v ↦ σ⁻¹(a) • v`. A representation `ρ` of `G` on `V` gives the `σ`-twisted representation `ρ^σ`
-on it, with the same operators: they are additive and commute with every `σ⁻¹(a)`. The twist keeps
-the stabilizer of every vector, the invariants and the subrepresentations, so over a field it
-preserves irreducibility and semisimplicity.
+Let $`\sigma` be a ring automorphism of a semiring $`A` (for instance
+$`\sigma \in \operatorname{Aut}(\mathbb{C})`). The $`\sigma`-twist of an $`A`-module $`V` is the
+same additive monoid with $`a` acting as $`\sigma^{-1}(a)`; it is $`A \otimes_{A,\sigma} V`, through
+$`a \otimes v \mapsto \sigma^{-1}(a) \cdot v`. A representation $`\rho` of $`G` on $`V` gives the
+$`\sigma`-twisted representation $`\rho^{\sigma}` on it, with the same operators: they are additive
+and commute with every $`\sigma^{-1}(a)`. The twist keeps the stabilizer of every vector, the
+invariants and the subrepresentations, so over a field it preserves irreducibility and
+semisimplicity.
 
 ## Main definitions
 
-* `TauCeti.CoeffTwist σ V`: the `A`-module `V` with `a` acting as `σ⁻¹(a)`, and
-  `TauCeti.CoeffTwist.of σ V : V ≃+ CoeffTwist σ V` the identity map.
-* `TauCeti.CoeffTwist.ofSemilinearEquiv σ V`: the identity map as a `σ`-semilinear equivalence.
-* `Representation.coeffTwist σ ρ`: the `σ`-twist `ρ^σ` of a representation.
-* `Representation.IntertwiningMap.coeffTwist σ f`: the twist of an intertwining map.
-* `Representation.invariantsCoeffTwistEquiv σ ρ`: the `σ`-semilinear identification of the
-  invariants of `ρ` and of `ρ^σ`.
-* `Representation.subrepresentationCoeffTwistOrderIso σ ρ`: the subrepresentations of `ρ` and
-  `ρ^σ` are the same subsets.
+* {forward}`TauCeti.CoeffTwist` σ V: the $`A`-module $`V` with $`a` acting as $`\sigma^{-1}(a)`, and
+  {forward}`TauCeti.CoeffTwist.of` σ V, an additive equivalence from V to
+  {forward}`TauCeti.CoeffTwist` σ V (CoeffTwist σ V) the identity map.
+* {forward}`TauCeti.CoeffTwist.ofSemilinearEquiv` σ V: the identity map as a $`\sigma`-semilinear
+  equivalence.
+* {forward}`Representation.coeffTwist` σ ρ: the $`\sigma`-twist $`\rho^{\sigma}` of a
+  representation.
+* {forward}`Representation.IntertwiningMap.coeffTwist` σ f: the twist of an intertwining map.
+* {forward}`Representation.invariantsCoeffTwistEquiv` σ ρ: the $`\sigma`-semilinear identification
+  of the invariants of $`\rho` and of $`\rho^{\sigma}`.
+* {forward}`Representation.subrepresentationCoeffTwistOrderIso` σ ρ: the subrepresentations of
+  $`\rho` and $`\rho^{\sigma}` are the same subsets.
 
 ## Main results
 
-* `Representation.stabilizer_coeffTwist`: twisting keeps stabilizers.
-* `Representation.isIrreducible_coeffTwist_iff`: over a field, `ρ^σ` is irreducible exactly when
-  `ρ` is.
-* `Representation.isSemisimpleRepresentation_coeffTwist_iff`: over a field, `ρ^σ` is semisimple
-  exactly when `ρ` is.
+* {forward}`Representation.stabilizer_coeffTwist`: twisting keeps stabilizers.
+* {forward}`Representation.isIrreducible_coeffTwist_iff`: over a field, $`\rho^{\sigma}` is
+  irreducible exactly when $`\rho` is.
+* {forward}`Representation.isSemisimpleRepresentation_coeffTwist_iff`: over a field,
+  $`\rho^{\sigma}` is semisimple exactly when $`\rho` is.
 
 ## References
 
-* J. Bernstein, *Second adjointness for representations of reductive p-adic groups*, 1987
+* J. Bernstein, _Second adjointness for representations of reductive p-adic groups_, 1987
   manuscript, §2.0, Generalization, p. 9.
 -/
 
@@ -52,8 +60,9 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 
 namespace TauCeti
 
-/-- The **`σ`-twist** of an `A`-module `V` by a ring automorphism `σ` of `A`: the additive monoid
-`V`, on which `a ∈ A` acts as `σ⁻¹(a)`. It is `A ⊗_{A,σ} V` through `a ⊗ v ↦ σ⁻¹(a) • v`. -/
+/-- The *$`\sigma`-twist* of an {lean}`A`-module {lean}`V` by a ring automorphism $`\sigma` of
+{lean}`A`: the additive monoid {lean}`V`, on which $`a \in A` acts as $`\sigma^{-1}(a)`. It is
+$`A \otimes_{A,\sigma} V` through $`a \otimes v \mapsto \sigma^{-1}(a) \cdot v`. -/
 @[expose]
 def CoeffTwist {A : Type*} [Semiring A] (_σ : A ≃+* A) (V : Type*) : Type _ := V
 
@@ -69,26 +78,26 @@ instance instAddCommGroup [AddCommGroup V] : AddCommGroup (CoeffTwist σ V) :=
 
 variable [AddCommMonoid V] [Module A V]
 
-/-- `a ∈ A` acts on the `σ`-twist of `V` as `σ⁻¹(a)` acts on `V`. -/
+/-- $`a \in A` acts on the {lean}`σ`-twist of {lean}`V` as $`\sigma^{-1}(a)` acts on {lean}`V`. -/
 instance instModule : Module A (CoeffTwist σ V) := Module.compHom V (σ.symm : A →+* A)
 
-/-- The identity map of `V`, as an additive equivalence onto its `σ`-twist. -/
+/-- The identity map of {lean}`V`, as an additive equivalence onto its {lean}`σ`-twist. -/
 @[expose]
 def of : V ≃+ CoeffTwist σ V := AddEquiv.refl V
 
 variable {σ V}
 
-/-- `a` acts on the `σ`-twist as `σ⁻¹(a)` acts on `V`. -/
+/-- {lean}`a` acts on the {lean}`σ`-twist as $`\sigma^{-1}(a)` acts on {lean}`V`. -/
 @[simp]
 theorem smul_of (a : A) (v : V) : a • of σ V v = of σ V (σ.symm a • v) :=
   (rfl)
 
-/-- Moving `a • v` to the `σ`-twist turns `a` into `σ(a)`. -/
+/-- Moving $`a \cdot v` to the {lean}`σ`-twist turns {lean}`a` into $`\sigma(a)`. -/
 theorem of_smul (a : A) (v : V) : of σ V (a • v) = σ a • of σ V v := by
   rw [smul_of, RingEquiv.symm_apply_apply]
 
 variable (σ V) in
-/-- `of σ V` as a `σ`-semilinear equivalence. -/
+/-- {lean}`of σ V` as a {lean}`σ`-semilinear equivalence. -/
 def ofSemilinearEquiv : V ≃ₛₗ[(σ : A →+* A)] CoeffTwist σ V where
   __ := of σ V
   map_smul' := of_smul
@@ -103,7 +112,7 @@ theorem ofSemilinearEquiv_symm_apply (x : CoeffTwist σ V) :
   (rfl)
 
 omit [Module A V] in
-/-- Every vector of the `σ`-twist comes from `V`. -/
+/-- Every vector of the {lean}`σ`-twist comes from {lean}`V`. -/
 @[elab_as_elim]
 theorem induction {motive : CoeffTwist σ V → Prop} (h : ∀ v, motive (of σ V v))
     (x : CoeffTwist σ V) : motive x :=
@@ -122,8 +131,8 @@ section Monoid
 variable {A G V : Type*} [CommSemiring A] [Monoid G] [AddCommMonoid V] [Module A V]
   (σ : A ≃+* A) (ρ : Representation A G V)
 
-/-- The **`σ`-twist** `ρ^σ` of a representation by a ring automorphism `σ` of `A`: the same
-operators, on the `σ`-twist of `V`. -/
+/-- The *{lean}`σ`-twist* $`\rho^{\sigma}` of a representation by a ring automorphism {lean}`σ` of
+{lean}`A`: the same operators, on the {lean}`σ`-twist of {lean}`V`. -/
 -- Exposed: downstream constructions use that `ρ^σ(g)` is `ρ(g)` on vectors by definition.
 @[expose]
 def coeffTwist : Representation A G (CoeffTwist σ V) where
@@ -144,15 +153,15 @@ theorem coeffTwist_apply_of (g : G) (v : V) :
   (rfl)
 
 variable (σ ρ) in
-/-- The `σ`-twist of a restriction is the restriction of the `σ`-twist. -/
+/-- The {lean}`σ`-twist of a restriction is the restriction of the {lean}`σ`-twist. -/
 theorem coeffTwist_comp {H : Type*} [Monoid H] (f : H →* G) :
     (ρ.coeffTwist σ).comp f = Representation.coeffTwist σ (ρ.comp f) :=
   (rfl)
 
 variable (σ ρ) in
-/-- **The subrepresentations of `ρ` and `ρ^σ` are the same subsets of `V`**: a subset is stable
-under `ρ` and closed under the action of `A` exactly when it is stable under `ρ^σ` and closed under
-the twisted action, because `σ` is bijective. -/
+/-- *The subrepresentations of {lean}`ρ` and $`\rho^{\sigma}` are the same subsets of {lean}`V`*: a
+subset is stable under {lean}`ρ` and closed under the action of {lean}`A` exactly when it is stable
+under $`\rho^{\sigma}` and closed under the twisted action, because {lean}`σ` is bijective. -/
 def subrepresentationCoeffTwistOrderIso :
     Subrepresentation ρ ≃o Subrepresentation (ρ.coeffTwist σ) where
   toFun W :=
@@ -175,19 +184,20 @@ theorem mem_subrepresentationCoeffTwistOrderIso_symm (W : Subrepresentation (ρ.
     (v : V) : v ∈ (subrepresentationCoeffTwistOrderIso σ ρ).symm W ↔ CoeffTwist.of σ V v ∈ W :=
   Iff.rfl
 
-/-- **Twisting preserves irreducibility**, in both directions, over a field. -/
+/-- *Twisting preserves irreducibility*, in both directions, over a field. -/
 theorem isIrreducible_coeffTwist_iff {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
     {σ : k ≃+* k} {ρ : Representation k G V} : IsIrreducible (ρ.coeffTwist σ) ↔ IsIrreducible ρ :=
   (subrepresentationCoeffTwistOrderIso σ ρ).isSimpleOrder_iff.symm
 
-/-- **Twisting preserves semisimplicity**, in both directions, over a field. -/
+/-- *Twisting preserves semisimplicity*, in both directions, over a field. -/
 theorem isSemisimpleRepresentation_coeffTwist_iff {k V : Type*} [Field k] [AddCommGroup V]
     [Module k V] {σ : k ≃+* k} {ρ : Representation k G V} :
     IsSemisimpleRepresentation (ρ.coeffTwist σ) ↔ IsSemisimpleRepresentation ρ :=
   (subrepresentationCoeffTwistOrderIso σ ρ).complementedLattice_iff.symm
 
 variable (σ) in
-/-- The intertwining map `ρ^σ → ρ'^σ` with the same underlying function as `f : ρ → ρ'`. -/
+/-- The intertwining map $`\rho^{\sigma} \to \rho'^{\sigma}` with the same underlying function as
+$`f : \rho \to \rho'`. -/
 -- Exposed, as `Representation.coeffTwist`: it is `f` on vectors by definition.
 @[expose]
 def IntertwiningMap.coeffTwist {W : Type*} [AddCommMonoid W] [Module A W]
@@ -217,7 +227,7 @@ section Group
 variable {A G V : Type*} [CommSemiring A] [Group G] [AddCommMonoid V] [Module A V]
   {σ : A ≃+* A} {ρ : Representation A G V}
 
-/-- **Twisting keeps stabilizers.** -/
+/-- *Twisting keeps stabilizers.* -/
 @[simp]
 theorem stabilizer_coeffTwist (v : V) :
     (ρ.coeffTwist σ).stabilizer (CoeffTwist.of σ V v) = ρ.stabilizer v := by
@@ -231,8 +241,8 @@ section Invariants
 variable {A G V : Type*} [CommRing A] [Group G] [AddCommGroup V] [Module A V]
   {σ : A ≃+* A} {ρ : Representation A G V}
 
-/-- The `σ`-semilinear bijection `V^G → (V^σ)^G` between the invariants of `ρ` and of its
-`σ`-twist, the identity on vectors. -/
+/-- The {lean}`σ`-semilinear bijection $`V^G \to (V^{\sigma})^G` between the invariants of {lean}`ρ`
+and of its {lean}`σ`-twist, the identity on vectors. -/
 noncomputable def invariantsCoeffTwistEquiv (σ : A ≃+* A) (ρ : Representation A G V) :
     invariants ρ ≃ₛₗ[(σ : A →+* A)] invariants (ρ.coeffTwist σ) :=
   (CoeffTwist.ofSemilinearEquiv σ V).ofSubmodules _ _ <| by

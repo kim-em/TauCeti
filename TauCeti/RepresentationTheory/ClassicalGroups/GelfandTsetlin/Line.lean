@@ -9,54 +9,62 @@ public import TauCeti.Algebra.DirectSum.Sigma
 public import TauCeti.RepresentationTheory.ClassicalGroups.Branching.Canonical
 import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Dimension
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand–Tsetlin lines of a rational Weyl module
 
-Restricting the rational Weyl module `V_λ` of `GL (n + 1) ℂ` along the block inclusion
-`GL n ℂ ↪ GL (n + 1) ℂ` decomposes it, without multiplicity, into copies of the `V_μ` with `μ`
-interlacing `λ`, and the copy of each `V_μ` is a canonical subspace of `V_λ`
-(`TauCeti.existsUnique_subrepresentation_rationalWeylRep_comp_glBlockSucc`). Iterating down the
-chain `GL 0 ⊂ GL 1 ⊂ ⋯ ⊂ GL n` splits `V_λ` into subspaces indexed by the successive choices of
-interlacing weights, that is, by the Gelfand–Tsetlin patterns `P` with top weight `λ`. At the
-bottom of the chain the module is a line, so every piece is a line: the **Gelfand–Tsetlin line**
-`TauCeti.gtLine λ P`.
+Restricting the rational Weyl module $`V_{\lambda}` of $`\operatorname{GL} (n + 1) \mathbb{C}` along
+the block inclusion
+$`\operatorname{GL} n \mathbb{C} \hookrightarrow \operatorname{GL} (n + 1) \mathbb{C}` decomposes
+it, without multiplicity, into copies of the $`V_{\mu}` with $`\mu` interlacing $`\lambda`, and the
+copy of each $`V_{\mu}` is a canonical subspace of $`V_{\lambda}`
+({name}`TauCeti.existsUnique_subrepresentation_rationalWeylRep_comp_glBlockSucc`). Iterating down
+the chain
+$`\operatorname{GL} 0 \subset \operatorname{GL} 1 \subset \cdots \subset \operatorname{GL} n` splits
+$`V_{\lambda}` into subspaces indexed by the successive choices of interlacing weights, that is, by
+the Gelfand–Tsetlin patterns $`P` with top weight $`\lambda`. At the bottom of the chain the module
+is a line, so every piece is a line: the *Gelfand–Tsetlin line*
+$`\operatorname{gtLine}(\lambda, P)`.
 
-The line of a pattern with `n + 1` rows is the image of the line of its truncation under an
-embedding of `V_μ` in the restriction of `V_λ`, where `μ` is the second row. Such an embedding is
-unique up to a nonzero scalar, because `V_μ` occurs once, so the line does not depend on the
-embedding: `TauCeti.gtLine_succ` holds for every nonzero intertwiner. The lines are canonical; a
-basis of `V_λ` indexed by the patterns further requires a normalized vector in each line.
+The line of a pattern with $`n + 1` rows is the image of the line of its truncation under an
+embedding of $`V_{\mu}` in the restriction of $`V_{\lambda}`, where $`\mu` is the second row. Such
+an embedding is unique up to a nonzero scalar, because $`V_{\mu}` occurs once, so the line does not
+depend on the embedding: {forward}`TauCeti.gtLine_succ` holds for every nonzero intertwiner. The
+lines are canonical; a basis of $`V_{\lambda}` indexed by the patterns further requires a normalized
+vector in each line.
 
-The decomposition into lines is an internal direct sum, `TauCeti.isInternal_gtLine`, so the
-lines of the patterns with top weight `λ` are independent and span `V_λ`. This is the
-decomposition underlying the Gelfand–Tsetlin basis, whose vectors are normalized generators of
+The decomposition into lines is an internal direct sum, {forward}`TauCeti.isInternal_gtLine`, so the
+lines of the patterns with top weight $`\lambda` are independent and span $`V_{\lambda}`. This is
+the decomposition underlying the Gelfand–Tsetlin basis, whose vectors are normalized generators of
 these lines.
 
 ## Main definitions
 
-* `TauCeti.gtLine`: the Gelfand–Tsetlin line of a pattern in the rational Weyl module of its top
-  weight.
+* {forward}`TauCeti.gtLine`: the Gelfand–Tsetlin line of a pattern in the rational Weyl module of
+  its top weight.
 
 ## Main results
 
-* `TauCeti.exists_intertwiningMap_ne_zero_of_mem_interlacingWeights`: an interlacing weight `μ`
-  has a nonzero intertwiner from `V_μ` to the restriction of `V_λ`.
-* `TauCeti.gtLine_succ`: the line of a pattern is the image of the line of its truncation under
-  any nonzero intertwiner from the Weyl module of the second row.
-* `TauCeti.finrank_gtLine`: each Gelfand–Tsetlin line is one-dimensional.
-* `TauCeti.span_singleton_eq_gtLine`: a nonzero vector of a line spans it.
-* `TauCeti.isInternal_gtLine`: the rational Weyl module is the internal direct sum of the
+* {forward}`TauCeti.exists_intertwiningMap_ne_zero_of_mem_interlacingWeights`: an interlacing weight
+  $`\mu` has a nonzero intertwiner from $`V_{\mu}` to the restriction of $`V_{\lambda}`.
+* {forward}`TauCeti.gtLine_succ`: the line of a pattern is the image of the line of its truncation
+  under any nonzero intertwiner from the Weyl module of the second row.
+* {forward}`TauCeti.finrank_gtLine`: each Gelfand–Tsetlin line is one-dimensional.
+* {forward}`TauCeti.span_singleton_eq_gtLine`: a nonzero vector of a line spans it.
+* {forward}`TauCeti.isInternal_gtLine`: the rational Weyl module is the internal direct sum of the
   Gelfand–Tsetlin lines of the patterns with its top weight.
-* `TauCeti.finrank_rationalWeylFDRep_eq_card_gtPattern`: the rational Weyl module `V_λ` has
-  dimension the number of Gelfand–Tsetlin patterns with top weight `λ`.
+* {forward}`TauCeti.finrank_rationalWeylFDRep_eq_card_gtPattern`: the rational Weyl module
+  $`V_{\lambda}` has dimension the number of Gelfand–Tsetlin patterns with top weight $`\lambda`.
 
 ## References
 
 * I. M. Gelfand and M. L. Tsetlin, *Finite-dimensional representations of the group of unimodular
-  matrices*, Doklady Akad. Nauk SSSR **71** (1950), 825–828.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants* (2009), Section 8.1.
+  matrices*, Doklady Akad. Nauk SSSR *71* (1950), 825–828.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_ (2009), Section 8.1.
 -/
 
 public section
@@ -65,13 +73,14 @@ open Module Representation
 
 namespace TauCeti
 
-/-- **The Gelfand–Tsetlin line** of a pattern `P` with top weight `λ`, a subspace of the rational
-Weyl module `V_λ` of `GL n ℂ`.
+/-- *The Gelfand–Tsetlin line* of a pattern $`P` with top weight $`\lambda`, a subspace of the
+rational Weyl module $`V_{\lambda}` of $`\operatorname{GL} n \mathbb{C}`.
 
-For `n = 0` it is the whole module, which is a line. For `n + 1` rows it is the image of the line
-of the truncation of `P`, inside the Weyl module `V_μ` of the second row `μ`, under a nonzero
-intertwiner from `V_μ` to the restriction of `V_λ` to `GL n ℂ`. The choice of intertwiner does not
-matter (`TauCeti.gtLine_succ`). -/
+For $`n = 0` it is the whole module, which is a line. For $`n + 1` rows it is the image of the line
+of the truncation of $`P`, inside the Weyl module $`V_{\mu}` of the second row $`\mu`, under a
+nonzero intertwiner from $`V_{\mu}` to the restriction of $`V_{\lambda}` to
+$`\operatorname{GL} n \mathbb{C}`. The choice of intertwiner does not matter
+({forward}`TauCeti.gtLine_succ`). -/
 noncomputable def gtLine : ∀ {n : ℕ} (l : DominantWeight n),
     {P : GTPattern n // P.topWeight = l} →
       Submodule ℂ (weylModuleOfShape ℂ n l.detShiftShape).toSubmodule
@@ -80,7 +89,8 @@ noncomputable def gtLine : ∀ {n : ℕ} (l : DominantWeight n),
       (Classical.epsilon fun f : IntertwiningMap (rationalWeylRep ℂ n P.val.truncate.topWeight)
         ((rationalWeylRep ℂ (n + 1) l).comp (glBlockSucc ℂ n)) ↦ f ≠ 0).toLinearMap
 
-/-- For `GL 0 ℂ` the Gelfand–Tsetlin line of the unique pattern is the whole Weyl module. -/
+/-- For $`\operatorname{GL} 0 \mathbb{C}` the Gelfand–Tsetlin line of the unique pattern is the
+whole Weyl module. -/
 @[simp]
 theorem gtLine_zero (l : DominantWeight 0) (P : {P : GTPattern 0 // P.topWeight = l}) :
     gtLine l P = ⊤ := by
@@ -88,7 +98,8 @@ theorem gtLine_zero (l : DominantWeight 0) (P : {P : GTPattern 0 // P.topWeight 
 
 variable {n : ℕ}
 
-/-- An interlacing weight `μ` has a nonzero intertwiner from `V_μ` to the restriction of `V_λ`. -/
+/-- An interlacing weight $`\mu` has a nonzero intertwiner from $`V_{\mu}` to the restriction of
+$`V_{\lambda}`. -/
 theorem exists_intertwiningMap_ne_zero_of_mem_interlacingWeights {l : DominantWeight (n + 1)}
     {m : DominantWeight n} (hm : m ∈ interlacingWeights l) :
     ∃ f : IntertwiningMap (rationalWeylRep ℂ n m)
@@ -103,8 +114,9 @@ theorem exists_intertwiningMap_ne_zero_of_mem_interlacingWeights {l : DominantWe
   have := Module.nontrivial_of_finrank_eq_succ hdim
   exact exists_ne 0
 
-/-- Two nonzero intertwiners from `V_μ` to the restriction of `V_λ`, for `μ` interlacing `λ`,
-carry every subspace of `V_μ` to the same subspace of `V_λ`: they differ by a nonzero scalar. -/
+/-- Two nonzero intertwiners from $`V_{\mu}` to the restriction of $`V_{\lambda}`, for $`\mu`
+interlacing $`\lambda`, carry every subspace of $`V_{\mu}` to the same subspace of $`V_{\lambda}`:
+they differ by a nonzero scalar. -/
 private theorem map_eq_map_of_ne_zero {l : DominantWeight (n + 1)} {m : DominantWeight n}
     (hm : m ∈ interlacingWeights l)
     {f g : IntertwiningMap (rationalWeylRep ℂ n m)
@@ -124,9 +136,10 @@ private theorem map_eq_map_of_ne_zero {l : DominantWeight (n + 1)} {m : Dominant
     exact hg (zero_smul ℂ f)
   rw [IntertwiningMap.toLinearMap_smul, Submodule.map_smul _ _ _ hc]
 
-/-- **The Gelfand–Tsetlin line does not depend on the embedding.** The line of a pattern `P` with
-`n + 1` rows is the image of the line of its truncation under *every* nonzero intertwiner from the
-Weyl module of the second row of `P` to the restriction of `V_λ` to `GL n ℂ`. -/
+/-- *The Gelfand–Tsetlin line does not depend on the embedding.* The line of a pattern {lean}`P`
+with $`n + 1` rows is the image of the line of its truncation under _every_ nonzero intertwiner from
+the Weyl module of the second row of {lean}`P` to the restriction of $`V_{\lambda}` to
+$`\operatorname{GL} n \mathbb{C}`. -/
 theorem gtLine_succ (l : DominantWeight (n + 1)) (P : {P : GTPattern (n + 1) // P.topWeight = l})
     (f : IntertwiningMap (rationalWeylRep ℂ n P.val.truncate.topWeight)
       ((rationalWeylRep ℂ (n + 1) l).comp (glBlockSucc ℂ n))) (hf : f ≠ 0) :
@@ -138,7 +151,7 @@ theorem gtLine_succ (l : DominantWeight (n + 1)) (P : {P : GTPattern (n + 1) // 
   exact map_eq_map_of_ne_zero hm
     (Classical.epsilon_spec (exists_intertwiningMap_ne_zero_of_mem_interlacingWeights hm)) hf _
 
-/-- **Each Gelfand–Tsetlin line is a line.** -/
+/-- *Each Gelfand–Tsetlin line is a line.* -/
 @[simp]
 theorem finrank_gtLine : ∀ {n : ℕ} (l : DominantWeight n)
     (P : {P : GTPattern n // P.topWeight = l}), finrank ℂ (gtLine l P) = 1
@@ -168,8 +181,9 @@ theorem span_singleton_eq_gtLine {n : ℕ} (l : DominantWeight n)
   exact (eq_span_singleton_of_mem_of_finrank_eq_one (finrank_gtLine l P) hv hv0).symm
 
 open scoped Classical in
-/-- **The Gelfand–Tsetlin decomposition.** The rational Weyl module `V_λ` of `GL n ℂ` is the
-internal direct sum of the Gelfand–Tsetlin lines of the patterns with top weight `λ`. -/
+/-- *The Gelfand–Tsetlin decomposition.* The rational Weyl module $`V_{\lambda}` of
+$`\operatorname{GL} n \mathbb{C}` is the internal direct sum of the Gelfand–Tsetlin lines of the
+patterns with top weight $`\lambda`. -/
 theorem isInternal_gtLine : ∀ {n : ℕ} (l : DominantWeight n), DirectSum.IsInternal (gtLine l)
   | 0, l =>
     -- The ring and the carrier are given explicitly: left to unification, the semiring structure
@@ -214,10 +228,10 @@ theorem isInternal_gtLine : ∀ {n : ℕ} (l : DominantWeight n), DirectSum.IsIn
       (hsigma.submodule_iSupIndep.comp (GTPattern.truncateTopWeightSigmaEquiv l).injective)
       ((GTPattern.truncateTopWeightSigmaEquiv l).iSup_comp.trans hsigma.submodule_iSup_eq_top)
 
-/-- **The Gelfand–Tsetlin dimension count.** The rational Weyl module `V_λ` of `GL n ℂ` has
-dimension the number of Gelfand–Tsetlin patterns with top weight `λ`: by
-`TauCeti.isInternal_gtLine` it is the internal direct sum of the lines of these patterns, each of
-dimension one (`TauCeti.finrank_gtLine`). -/
+/-- *The Gelfand–Tsetlin dimension count.* The rational Weyl module $`V_{\lambda}` of
+$`\operatorname{GL} n \mathbb{C}` has dimension the number of Gelfand–Tsetlin patterns with top
+weight $`\lambda`: by {name}`TauCeti.isInternal_gtLine` it is the internal direct sum of the lines
+of these patterns, each of dimension one ({name}`TauCeti.finrank_gtLine`). -/
 theorem finrank_rationalWeylFDRep_eq_card_gtPattern {n : ℕ} (l : DominantWeight n) :
     finrank ℂ (rationalWeylFDRep ℂ n l) = Nat.card {P : GTPattern n // P.topWeight = l} := by
   classical

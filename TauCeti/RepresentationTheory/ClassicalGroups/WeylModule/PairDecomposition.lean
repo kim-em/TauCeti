@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Decomposit
 public import TauCeti.RepresentationTheory.Rep.DirectSum.Basic
 public import TauCeti.RepresentationTheory.Tensor.External
 
+set_option doc.verso true
+
 /-!
 # The paired Schur–Weyl decomposition
 
@@ -19,7 +21,7 @@ polynomials from the action of the general linear groups on those polynomials.
 
 ## References
 
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
 -/
 
 public section
@@ -48,7 +50,7 @@ permutation. -/
       TensorProduct.map (permTensorPowerRep k n d (σ, g)) (permTensorPowerRep k m d (σ, h)) := by
   simp [permTensorPowerPairRep]
 
-/-- The block for `μ, ν`: the symmetric group acts on the tensor product of the Specht modules
+/-- The block for $`\mu, \nu`: the symmetric group acts on the tensor product of the Specht modules
 and the two general linear groups act on the external tensor product of the Schur functors. -/
 noncomputable def schurWeylPairBlock (μ ν : d.Partition) :
     Representation ℂ (Equiv.Perm (Fin d) × (GL (Fin n) ℂ × GL (Fin m) ℂ))

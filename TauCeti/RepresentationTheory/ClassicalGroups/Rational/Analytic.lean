@@ -11,24 +11,29 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.Analy
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic rational representations
 
-Every rational representation of `GL n ℂ` has complex-analytic matrix coefficients. For a normed
-complex carrier, it gives a complex-analytic homomorphism into the invertible continuous linear
-operators, with their native open-submanifold structure. Rationality supplies the finite
-dimensionality and completeness of the carrier.
+Every rational representation of $`\operatorname{GL} n \mathbb{C}` has complex-analytic matrix
+coefficients. For a normed complex carrier, it gives a complex-analytic homomorphism into the
+invertible continuous linear operators, with their native open-submanifold structure. Rationality
+supplies the finite dimensionality and completeness of the carrier.
 
 ## Main results
 
-* `TauCeti.IsRationalRep.contMDiff_dual_apply`: matrix coefficients are complex analytic.
-* `TauCeti.IsRationalRep.contMDiff_toContinuousLinearMap`: so is the operator-valued action.
-* `TauCeti.IsRationalRep.contMDiff_toHomUnits`: holomorphy with values in the invertible operators.
+* {forward}`TauCeti.IsRationalRep.contMDiff_dual_apply`: matrix coefficients are complex analytic.
+* {forward}`TauCeti.IsRationalRep.contMDiff_toContinuousLinearMap`: so is the operator-valued
+  action.
+* {forward}`TauCeti.IsRationalRep.contMDiff_toHomUnits`: holomorphy with values in the invertible
+  operators.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §8, Proposition (8.6), pp.154–155: algebraic matrix coefficients yield a
   holomorphic representation; Proposition (8.7) identifies the classical complexifications.
 -/

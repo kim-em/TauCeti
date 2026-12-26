@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.MarkedRow.Basic
 public import TauCeti.RingTheory.Valuation.ColengthDvd
 
+set_option doc.verso true
+
 /-!
 # Colength of the direct marked-row lattice
 
@@ -16,8 +18,9 @@ at class representatives. At the direct shift, integrality is equivalent to powe
 of the mirror coordinates. Over a valuation ring the determinant cost is one power of the
 level scalar per marked-row occurrence, summed over all class and tableau coordinates.
 
-The local comparison corresponds to `New.Data.colengthDvd_integralFormsAt_diagPointN` in
-[lsernau/grh-lean, `New/UpperBound/Divisibility/ColengthAtLevel.lean`][short-proof].
+The local comparison corresponds to
+[New.Data.colengthDvd\_integralFormsAt\_diagPointN][short-proof] in
+[lsernau/grh-lean, New/UpperBound/Divisibility/ColengthAtLevel.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean
 -/
@@ -43,8 +46,8 @@ private def markedRowCoordinateTest
     ((markedRowScale μ j u).comp (e a.1))).restrictScalars O
 
 /-- The submodule of vectors with integral coordinates at each evaluation after scaling the
-marked rows by `u`. The scaling is applied to the values of the evaluations, so one uses the
-inverse lattice shift for `u`. -/
+marked rows by {lean}`u`. The scaling is applied to the values of the evaluations, so one uses the
+inverse lattice shift for {lean}`u`. -/
 def markedRowIntegralVectors (e : C → V →ₗ[K] ⨂[K] w, (BoundedSSYT n (μ w) → K))
     (u : ι → K) : Submodule O V :=
   Submodule.integralVectors O (markedRowCoordinateTest μ j O e u)
@@ -113,8 +116,9 @@ theorem markedRowIntegralVectors_one_le
 
 end Finite
 
-/-- A vector in the lattice tested at `p * u` belongs to the lattice tested at `u` exactly
-when each of its integral coordinates is divisible in `O` by `p` to its marked-row degree. -/
+/-- A vector in the lattice tested at $`p \cdot u` belongs to the lattice tested at {lean}`u`
+exactly when each of its integral coordinates is divisible in {lean}`O` by {lean}`p` to its
+marked-row degree. -/
 theorem mem_markedRowIntegralVectors_iff_dvd [Fintype ι]
     (e : C → V →ₗ[K] ⨂[K] w, (BoundedSSYT n (μ w) → K))
     (p : Kˣ) (hp : (p : K) ∈ O) (u : ι → K)
@@ -130,10 +134,10 @@ theorem mem_markedRowIntegralVectors_iff_dvd [Fintype ι]
   rw [← Subtype.coe_inj]
   simp only [coe_markedRowCoord, Subring.coe_mul, Subring.coe_pow]
 
-/-- In the ambient lattice tested at `p * u`, the sublattice tested at `u` has colength
-dividing `p` to the sum of the marked-row degrees over all evaluations and tableaux.
+/-- In the ambient lattice tested at $`p \cdot u`, the sublattice tested at {lean}`u` has colength
+dividing {lean}`p` to the sum of the marked-row degrees over all evaluations and tableaux.
 The evaluations need not be independent or surjective. For complementary direct and mirror
-shifts, take `u w` to be `p⁻¹` on the direct factors and `1` on the others. -/
+shifts, take $`u(w)` to be $`p^{-1}` on the direct factors and $`1` on the others. -/
 theorem colengthDvd_markedRowIntegralVectors [Fintype ι] [DecidableEq ι] [Fintype C]
     [PreValuationRing O] (e : C → V →ₗ[K] ⨂[K] w, (BoundedSSYT n (μ w) → K))
     (p : Kˣ) (hp : (p : K) ∈ O)

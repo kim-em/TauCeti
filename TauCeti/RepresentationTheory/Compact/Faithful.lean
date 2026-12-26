@@ -10,54 +10,61 @@ public import TauCeti.RepresentationTheory.Compact.RepresentativeDensity
 public import TauCeti.RepresentationTheory.Compact.UnitaryModel
 public import TauCeti.RepresentationTheory.Continuous.Unitary.HilbertSum
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-kernel and faithful unitary representations of compact Hausdorff groups
 
-On a compact Hausdorff group `G`, Peter–Weyl density separates every pair of distinct points by a
-finite-dimensional continuous representation (`TauCeti.exists_contRepresentation_apply_ne`), and
-Weyl's unitarian trick conjugates any such representation to a unitary one
-(`ContRepresentation.exists_isUnitary_congr`).
+On a compact Hausdorff group $`G`, Peter–Weyl density separates every pair of distinct points by a
+finite-dimensional continuous representation ({name}`TauCeti.exists_contRepresentation_apply_ne`),
+and Weyl's unitarian trick conjugates any such representation to a unitary one
+({name}`ContRepresentation.exists_isUnitary_congr`).
 
 This file combines those two ingredients with finite Hilbert direct sums to deduce the global
-structural consequences for compact Hausdorff groups, uniformly over any `𝕜` with `[RCLike 𝕜]`
-(so simultaneously for complex unitary representations and for real orthogonal representations):
+structural consequences for compact Hausdorff groups, uniformly over any $`\mathbb{k}` with
+{forward_lean}`[RCLike 𝕜]` (so simultaneously for complex unitary representations and for real
+orthogonal representations):
 
-1. **Point separation by unitary representations** (`TauCeti.exists_isUnitary_apply_ne`): any two
-   distinct elements of `G` act differently in some continuous unitary representation on
-   `EuclideanSpace 𝕜 (Fin n)`.
-2. **The Peter–Weyl small-kernel theorem** (`TauCeti.exists_isUnitary_ker_subset`): for every
-   identity neighbourhood `U ∈ 𝓝 (1 : G)`, there is a continuous unitary representation on
-   `EuclideanSpace 𝕜 (Fin n)` whose kernel is contained in `U`. Indeed, `(interior U)ᶜ` is compact
-   and avoids `1`, so finitely many open non-fixation sets `{g | ρ x g ≠ 1}` cover it; the finite
-   Hilbert direct sum of the corresponding unitary representations has kernel inside
-   `interior U ⊆ U` and transports isometrically along `(stdOrthonormalBasis 𝕜 W).repr` to
-   `EuclideanSpace 𝕜 (Fin n)`.
-3. **Characterization of no small subgroups**
-   (`TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`): a compact Hausdorff group has no
-   small subgroups if and only if it admits a faithful continuous unitary representation on
-   `EuclideanSpace 𝕜 (Fin n)`, equivalently a closed topological-group embedding into
-   `Matrix.unitaryGroup (Fin n) 𝕜`
-   (`TauCeti.HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup`).
+1. *Point separation by unitary representations* ({forward}`TauCeti.exists_isUnitary_apply_ne`): any
+   two distinct elements of $`G` act differently in some continuous unitary representation on
+   {forward_lean}`EuclideanSpace 𝕜 (Fin n)`.
+2. *The Peter–Weyl small-kernel theorem* ({forward}`TauCeti.exists_isUnitary_ker_subset`): for every
+   identity neighbourhood $`U \in \mathcal{N} (1 : G)`, there is a continuous unitary representation
+   on {forward_lean}`EuclideanSpace 𝕜 (Fin n)` whose kernel is contained in $`U`. Indeed,
+   $`(\operatorname{interior} U)^c` is compact and avoids $`1`, so finitely many open non-fixation
+   sets $`\{g \mid \rho(x, g) \ne 1\}` cover it; the finite Hilbert direct sum of the corresponding
+   unitary representations has kernel inside $`\operatorname{interior}(U) \subseteq U` and
+   transports isometrically along the map {name}`OrthonormalBasis.repr` of
+   {name}`stdOrthonormalBasis` for 𝕜 and $`W` to {forward_lean}`EuclideanSpace 𝕜 (Fin n)`.
+3. *Characterization of no small subgroups*
+   ({forward}`TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`): a compact Hausdorff group
+   has no small subgroups if and only if it admits a faithful continuous unitary representation on
+   {forward_lean}`EuclideanSpace 𝕜 (Fin n)`, equivalently a closed topological-group embedding into
+   {name}`Matrix.unitaryGroup` of {name}`Fin` $`n`-indexed matrices over 𝕜
+   ({forward}`TauCeti.HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup`).
 
 ## Main results
 
-* `TauCeti.exists_isUnitary_apply_ne`, `TauCeti.exists_isUnitary_apply_ne_one`: unitary point
-  separation on compact Hausdorff groups.
-* `TauCeti.exists_isUnitary_ker_subset`: **the Peter–Weyl small-kernel theorem.**
-* `TauCeti.HasNoSmallSubgroups.exists_faithful_isUnitary`: a compact Hausdorff group with no small
-  subgroups admits a faithful continuous finite-dimensional unitary representation.
-* `TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`: `HasNoSmallSubgroups G` holds if and
-  only if `G` has a faithful continuous unitary representation on `EuclideanSpace 𝕜 (Fin n)`.
-* `TauCeti.HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup`: closed topological
-  embedding of a compact Hausdorff NSS group into `Matrix.unitaryGroup (Fin n) 𝕜`.
+* {forward}`TauCeti.exists_isUnitary_apply_ne`, {forward}`TauCeti.exists_isUnitary_apply_ne_one`:
+  unitary point separation on compact Hausdorff groups.
+* {forward}`TauCeti.exists_isUnitary_ker_subset`: *the Peter–Weyl small-kernel theorem.*
+* {forward}`TauCeti.HasNoSmallSubgroups.exists_faithful_isUnitary`: a compact Hausdorff group with
+  no small subgroups admits a faithful continuous finite-dimensional unitary representation.
+* {forward}`TauCeti.hasNoSmallSubgroups_iff_exists_faithful_isUnitary`:
+  {name}`TauCeti.HasNoSmallSubgroups` $`G` holds if and only if $`G` has a faithful continuous
+  unitary representation on {forward_lean}`EuclideanSpace 𝕜 (Fin n)`.
+* {forward}`TauCeti.HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup`: closed
+  topological embedding of a compact Hausdorff NSS group into {name}`Matrix.unitaryGroup` of
+  {name}`Fin` $`n`-indexed matrices over 𝕜.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §4 (Corollary 4.2 and Theorem 4.4).
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC (2016), Corollary 5.14.
-* T. Tao, *Hilbert's Fifth Problem and Related Topics*, AMS GSM 153 (2014), Theorem 1.2.5.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC (2016), Corollary 5.14.
+* T. Tao, _Hilbert's Fifth Problem and Related Topics_, AMS GSM 153 (2014), Theorem 1.2.5.
 -/
 
 public section
@@ -74,8 +81,8 @@ section CompactGroup
 variable {𝕜 G : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [T1Space G]
 
-/-- **Unitary point separation.** Any two distinct elements of a compact Hausdorff group are
-separated by a continuous unitary representation on `EuclideanSpace 𝕜 (Fin n)`. -/
+/-- *Unitary point separation.* Any two distinct elements of a compact Hausdorff group are
+separated by a continuous unitary representation on {forward_lean}`EuclideanSpace 𝕜 (Fin n)`. -/
 theorem exists_isUnitary_apply_ne (x y : G) (hxy : x ≠ y) :
     ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n))),
       Continuous π ∧ π.IsUnitary ∧ π x ≠ π y := by
@@ -86,16 +93,16 @@ theorem exists_isUnitary_apply_ne (x y : G) (hxy : x ≠ y) :
   exact e.conjContinuousAlgEquiv.injective ((hcoe x).symm.trans (hcon.trans (hcoe y)))
 
 /-- Every non-identity element of a compact Hausdorff group acts nontrivially in some continuous
-unitary representation on `EuclideanSpace 𝕜 (Fin n)`. -/
+unitary representation on {forward_lean}`EuclideanSpace 𝕜 (Fin n)`. -/
 theorem exists_isUnitary_apply_ne_one {g : G} (hg : g ≠ 1) :
     ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n))),
       Continuous π ∧ π.IsUnitary ∧ π g ≠ 1 := by
   obtain ⟨n, π, hπc, hπu, hne⟩ := exists_isUnitary_apply_ne (𝕜 := 𝕜) g 1 hg
   exact ⟨n, π, hπc, hπu, by rwa [map_one] at hne⟩
 
-/-- **The Peter–Weyl small-kernel theorem.** Every identity neighbourhood `U ∈ 𝓝 (1 : G)` in a
+/-- *The Peter–Weyl small-kernel theorem.* Every identity neighbourhood {lean}`U ∈ 𝓝 (1 : G)` in a
 compact Hausdorff group contains the kernel of a continuous unitary representation on
-`EuclideanSpace 𝕜 (Fin n)`. -/
+{forward_lean}`EuclideanSpace 𝕜 (Fin n)`. -/
 theorem exists_isUnitary_ker_subset {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n))),
       Continuous π ∧ π.IsUnitary ∧ ((π.toMonoidHom.ker : Subgroup G) : Set G) ⊆ U := by
@@ -145,9 +152,9 @@ theorem exists_isUnitary_ker_subset {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
   exact hgx ((ContRepresentation.hilbertSum_apply_eq_one_iff
     (fun i : s ↦ ρ i.val) (fun i : s ↦ hρu i.val) g).mp hσ1 ⟨x, hxs⟩)
 
-/-- **Faithful unitary representation of a compact group with no small subgroups.** Every compact
-Hausdorff group satisfying `TauCeti.HasNoSmallSubgroups` admits an injective continuous unitary
-representation on `EuclideanSpace 𝕜 (Fin n)`. -/
+/-- *Faithful unitary representation of a compact group with no small subgroups.* Every compact
+Hausdorff group satisfying {name}`TauCeti.HasNoSmallSubgroups` admits an injective continuous
+unitary representation on {forward_lean}`EuclideanSpace 𝕜 (Fin n)`. -/
 theorem HasNoSmallSubgroups.exists_faithful_isUnitary (hG : HasNoSmallSubgroups G) :
     ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n))),
       Continuous π ∧ π.IsUnitary ∧ Function.Injective π := by
@@ -159,9 +166,9 @@ theorem HasNoSmallSubgroups.exists_faithful_isUnitary (hG : HasNoSmallSubgroups 
   exact ⟨n, π, hπc, hπu, hinj⟩
 
 variable (𝕜) in
-/-- **A compact Hausdorff group has no small subgroups if and only if it admits a faithful
-continuous finite-dimensional unitary representation** (over `𝕜`, so in particular over `ℂ` or over
-`ℝ`). -/
+/-- *A compact Hausdorff group has no small subgroups if and only if it admits a faithful continuous
+finite-dimensional unitary representation* (over {lean}`𝕜`, so in particular over $`\mathbb{C}` or
+over $`\mathbb{R}`). -/
 theorem hasNoSmallSubgroups_iff_exists_faithful_isUnitary :
     HasNoSmallSubgroups G ↔
       ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n))),
@@ -171,7 +178,8 @@ theorem hasNoSmallSubgroups_iff_exists_faithful_isUnitary :
 
 variable (𝕜) in
 /-- Every compact Hausdorff group with no small subgroups embeds as a closed topological subgroup
-into `Matrix.unitaryGroup (Fin n) 𝕜` for some `n : ℕ`. -/
+into {name}`Matrix.unitaryGroup` of {name}`Fin` $`n`-indexed matrices over 𝕜 for some
+$`n : \mathbb{N}`. -/
 theorem HasNoSmallSubgroups.exists_isClosedEmbedding_matrixUnitaryGroup
     (hG : HasNoSmallSubgroups G) :
     ∃ (n : ℕ) (f : G →ₜ* Matrix.unitaryGroup (Fin n) 𝕜), Topology.IsClosedEmbedding f := by

@@ -13,66 +13,72 @@ public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Externa
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Prod
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of an external product
 
-Let `A : π₀ →ⁱL π₁` be an intertwining map between unitary representations of a group `G` on Hilbert
-spaces `V₀`, `V₁`, and `B : ρ₀ →ⁱL ρ₁` one between unitary representations of a group `H` on
-Hilbert spaces `W₀`, `W₁`. Their *external product block*
+Let $`A`, from $`\pi_0` to $`\pi_1`, be an intertwining map between unitary representations of a
+group $`G` on Hilbert spaces $`V_0`, $`V_1`, and $`B`, from $`\rho_0` to $`\rho_1`, one between
+unitary representations of a group $`H` on Hilbert spaces $`W_0`, $`W_1`. Their _external product
+block_
 
-`D = [[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]] : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`D = \begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix} : (V_0 \mathbin{\hat{\otimes}} W_0) \oplus (V_1 \mathbin{\hat{\otimes}} W_1) \to (V_1 \mathbin{\hat{\otimes}} W_0) \oplus (V_0 \mathbin{\hat{\otimes}} W_1)`
 
-(`ContIntertwiningMap.externalProductBlockCompletion`) intertwines the actions of `G × H`. It is the
-even-to-odd part of the graded tensor product `D_A ⊗ 1 + Γ ⊗ D_B`, the operator by which Atiyah and
-Singer multiply a `G`-equivariant elliptic operator and an `H`-equivariant one. This file proves
-that **the equivariant index is multiplicative**: when `A` and `B` are Fredholm and the four
-representations strongly continuous,
+({name}`ContIntertwiningMap.externalProductBlockCompletion`) intertwines the actions of
+$`G \times H`. It is the even-to-odd part of the graded tensor product
+$`D_A \otimes 1 + \Gamma \otimes D_B`, the operator by which Atiyah and Singer multiply a
+$`G`-equivariant elliptic operator and an $`H`-equivariant one. This file proves that *the
+equivariant index is multiplicative*: when $`A` and $`B` are Fredholm and the four representations
+strongly continuous,
 
-`ind_{G × H} D = ind_G A ⊠ ind_H B`
+$`\operatorname{ind}_{G \times H} D = \operatorname{ind}_G A \boxtimes \operatorname{ind}_H B`
 
-in the representation ring of continuous finite-dimensional representations of `G × H`
-(`ContIntertwiningMap.equivariantIndex_externalProductBlockCompletion`). This refines the
-multiplicativity of the Fredholm index (`ContinuousLinearMap.index_externalProductBlockCompletion`),
-which is its character at the identity.
+in the representation ring of continuous finite-dimensional representations of $`G \times H`
+({forward}`ContIntertwiningMap.equivariantIndex_externalProductBlockCompletion`). This refines the
+multiplicativity of the Fredholm index
+({name}`ContinuousLinearMap.index_externalProductBlockCompletion`), which is its character at the
+identity.
 
 The proof makes the kernel computations of
-`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv` and
-`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv` equivariant:
+{name}`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv` and
+{name}`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv` equivariant:
 
-`ker D ≅ (ker A ⊠ ker B) ⊕ (ker A† ⊠ ker B†)` and
-`ker D† ≅ (ker A† ⊠ ker B) ⊕ (ker A ⊠ ker B†)`
+$`\ker D \cong (\ker A \boxtimes \ker B) \oplus (\ker A^\dagger \boxtimes \ker B^\dagger)` and
+$`\ker D^\dagger \cong (\ker A^\dagger \boxtimes \ker B) \oplus (\ker A \boxtimes \ker B^\dagger)`
 
-as representations of `G × H`
-(`ContIntertwiningMap.kerExternalProductBlockCompletionEquiv_kerRepresentation_apply`,
-`ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply`). Since
-`ind T = [ker T] - [ker T†]` for unitary representations
-(`ContIntertwiningMap.equivariantIndex_eq_sub_ker_adjoint`), and the class of the external tensor
-product `σ ⊠ τ` of two continuous finite-dimensional representations is the external product of
-their classes (`ContRepresentation.contRepRingExternalTensor_of_ofContRepresentation`), both sides
-expand to
+as representations of $`G \times H`
+({forward}`ContIntertwiningMap.kerExternalProductBlockCompletionEquiv_kerRepresentation_apply`,
+{forward}`ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply`).
+Since $`\operatorname{ind} T = [\ker T] - [\ker T^\dagger]` for unitary representations
+({name}`ContIntertwiningMap.equivariantIndex_eq_sub_ker_adjoint`), and the class of the external
+tensor product $`\sigma \boxtimes \tau` of two continuous finite-dimensional representations is the
+external product of their classes
+({name}`ContRepresentation.contRepRingExternalTensor_of_ofContRepresentation`), both sides expand to
 
-`[ker A ⊠ ker B] + [ker A† ⊠ ker B†] - [ker A† ⊠ ker B] - [ker A ⊠ ker B†]`.
+$`[\ker A \boxtimes \ker B] + [\ker A^\dagger \boxtimes \ker B^\dagger] - [\ker A^\dagger \boxtimes \ker B] - [\ker A \boxtimes \ker B^\dagger]`.
 
 ## Main definitions
 
-* `ContIntertwiningMap.kerExternalProductBlockCompletionEquiv` and
-  `ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv`: the kernels of `D` and of its
-  adjoint as products of tensor products of kernels.
+* {forward}`ContIntertwiningMap.kerExternalProductBlockCompletionEquiv` and
+  {forward}`ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv`: the kernels of $`D`
+  and of its adjoint as products of tensor products of kernels.
 
 ## Main statements
 
-* `ContIntertwiningMap.kerExternalProductBlockCompletionEquiv_kerRepresentation_apply` and
-  `ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply`: these
-  identifications are equivariant for `G × H`.
-* `ContIntertwiningMap.equivariantIndex_externalProductBlockCompletion`: the equivariant index of
-  the external product block is the external product of the equivariant indices.
+* {forward}`ContIntertwiningMap.kerExternalProductBlockCompletionEquiv_kerRepresentation_apply` and
+  {forward}`ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply`:
+  these identifications are equivariant for $`G \times H`.
+* {forward}`ContIntertwiningMap.equivariantIndex_externalProductBlockCompletion`: the equivariant
+  index of the external product block is the external product of the equivariant indices.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9, for the product of a `G`-equivariant and an `H`-equivariant elliptic operator and
-  the multiplicativity of its index in `R(G × H)`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9, for the product of a $`G`-equivariant and an $`H`-equivariant elliptic operator and
+  the multiplicativity of its index in $`R(G \times H)`.
 -/
 
 public section
@@ -93,8 +99,8 @@ variable {𝕜 G H V V' W W' : Type*} [RCLike 𝕜] [Monoid G] [Monoid H]
   {π : ContRepresentation 𝕜 G V} {π' : ContRepresentation 𝕜 G V'}
   {ρ : ContRepresentation 𝕜 H W} {ρ' : ContRepresentation 𝕜 H W'}
 
-/-- The inclusion `ker T ⊗ ker S → V ⊗ W` intertwines the external tensor product of the kernel
-representations with that of `π` and `ρ`. -/
+/-- The inclusion $`\ker T \otimes \ker S \to V \otimes W` intertwines the external tensor product
+of the kernel representations with that of {lean}`π` and {lean}`ρ`. -/
 theorem mapIncl_externalTensor_kerRepresentation_apply (T : π →ⁱL π') (S : ρ →ⁱL ρ')
     (g : G × H) (x : T.toContinuousLinearMap.ker ⊗[𝕜] S.toContinuousLinearMap.ker) :
     mapIncl T.toContinuousLinearMap.ker S.toContinuousLinearMap.ker
@@ -115,9 +121,10 @@ variable {𝕜 G H X₀ X₁ Y₀ Y₁ X₀' X₁' Y₀' Y₁' Z : Type*} [RCLik
   [InnerProductSpace 𝕜 X₁'] [NormedAddCommGroup Y₀'] [InnerProductSpace 𝕜 Y₀']
   [NormedAddCommGroup Y₁'] [InnerProductSpace 𝕜 Y₁'] [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- If the inverse of an identification `e` of a submodule `M` of `(X₀ ⊗̂ Y₀) ⊕ (X₁ ⊗̂ Y₁)` with
-`(p ⊗ q) × (p' ⊗ q')` is the inclusion of tensors, then every `w ∈ M` is the pair of inclusions of
-the components of `e w`. -/
+/-- If the inverse of an identification {lean}`e` of a submodule {lean}`M` of
+$`(X_0 \mathbin{\hat{\otimes}} Y_0) \oplus (X_1 \mathbin{\hat{\otimes}} Y_1)` with
+$`(p \otimes q) \times (p' \otimes q')` is the inclusion of tensors, then every $`w \in M` is the
+pair of inclusions of the components of {lean}`e w`. -/
 private theorem toLp_coe_mapIncl_apply
     {M : Submodule 𝕜 (WithLp 2 (Completion (X₀ ⊗[𝕜] Y₀) × Completion (X₁ ⊗[𝕜] Y₁)))}
     {p : Submodule 𝕜 X₀} {q : Submodule 𝕜 Y₀} {p' : Submodule 𝕜 X₁} {q' : Submodule 𝕜 Y₁}
@@ -130,10 +137,11 @@ private theorem toLp_coe_mapIncl_apply
       (w : WithLp 2 (Completion (X₀ ⊗[𝕜] Y₀) × Completion (X₁ ⊗[𝕜] Y₁))) := by
   rw [← he, e.symm_apply_apply]
 
-/-- An identification `e` of the kernel of an intertwining map `D` out of
-`(π₀ ⊠̂ ρ₀) ⊕ (π₁ ⊠̂ ρ₁)` with `(ker T ⊗ ker S) × (ker T' ⊗ ker S')`, whose inverse is the inclusion
-of tensors of kernel vectors, intertwines the kernel representation of `D` with the external tensor
-products of the kernel representations of `T`, `S`, `T'` and `S'`. -/
+/-- An identification {lean}`e` of the kernel of an intertwining map {lean}`D` out of
+$`(\pi_0 \mathbin{\hat{\boxtimes}} \rho_0) \oplus (\pi_1 \mathbin{\hat{\boxtimes}} \rho_1)` with
+$`(\ker T \otimes \ker S) \times (\ker T' \otimes \ker S')`, whose inverse is the inclusion of
+tensors of kernel vectors, intertwines the kernel representation of {lean}`D` with the external
+tensor products of the kernel representations of {lean}`T`, {lean}`S`, {lean}`T'` and {lean}`S'`. -/
 private theorem apply_kerRepresentation_of_coe_symm_apply
     {π₀ : ContRepresentation 𝕜 G X₀} {π₁ : ContRepresentation 𝕜 G X₁}
     {ρ₀ : ContRepresentation 𝕜 H Y₀} {ρ₁ : ContRepresentation 𝕜 H Y₁}
@@ -179,10 +187,10 @@ variable {𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Group G] [Group H
   [FiniteDimensional 𝕜 B.toContinuousLinearMap.adjoint.ker]
 
 /-- The kernel of the equivariant external product block, identified with
-`(ker A ⊗ ker B) × (ker A† ⊗ ker B†)` by
-`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv`.
+$`(\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)` by
+{name}`ContinuousLinearMap.kerExternalProductBlockCompletionEquiv`.
 This identification is equivariant
-(`ContIntertwiningMap.kerExternalProductBlockCompletionEquiv_kerRepresentation_apply`). -/
+({forward}`ContIntertwiningMap.kerExternalProductBlockCompletionEquiv_kerRepresentation_apply`). -/
 def kerExternalProductBlockCompletionEquiv :
     (A.externalProductBlockCompletion B hπ₀ hπ₁ hρ₀ hρ₁).toContinuousLinearMap.ker ≃ₗ[𝕜]
       (A.toContinuousLinearMap.ker ⊗[𝕜] B.toContinuousLinearMap.ker) ×
@@ -239,9 +247,10 @@ theorem coe_mapIncl_kerExternalProductBlockCompletionEquiv_apply_snd
     (coe_kerExternalProductBlockCompletionEquiv_symm_apply A B hπ₀ hπ₁ hρ₀ hρ₁) w,
     WithLp.toLp_snd]
 
-/-- **The kernel of the external product block, equivariantly**: the identification of the kernel
-of `D` with `(ker A ⊗ ker B) × (ker A† ⊗ ker B†)` intertwines the action of `G × H` on the kernel
-with the external tensor products of the kernel representations of `A`, `B`, `A†` and `B†`. -/
+/-- *The kernel of the external product block, equivariantly*: the identification of the kernel of
+$`D` with $`(\ker A \otimes \ker B) \times (\ker A^\dagger \otimes \ker B^\dagger)` intertwines the
+action of $`G \times H` on the kernel with the external tensor products of the kernel
+representations of {lean}`A`, {lean}`B`, {lean}`A.adjoint hπ₀ hπ₁` and {lean}`B.adjoint hρ₀ hρ₁`. -/
 theorem kerExternalProductBlockCompletionEquiv_kerRepresentation_apply (g : G × H)
     (w : (A.externalProductBlockCompletion B hπ₀ hπ₁ hρ₀ hρ₁).toContinuousLinearMap.ker) :
     kerExternalProductBlockCompletionEquiv A B hπ₀ hπ₁ hρ₀ hρ₁
@@ -254,10 +263,11 @@ theorem kerExternalProductBlockCompletionEquiv_kerRepresentation_apply (g : G ×
     (coe_kerExternalProductBlockCompletionEquiv_symm_apply A B hπ₀ hπ₁ hρ₀ hρ₁) g w
 
 /-- The kernel of the adjoint of the equivariant external product block, identified with
-`(ker A† ⊗ ker B) × (ker A ⊗ ker B†)` by
-`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv`. This identification is
+$`(\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)` by
+{name}`ContinuousLinearMap.kerAdjointExternalProductBlockCompletionEquiv`. This identification is
 equivariant
-(`ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply`). -/
+({forward}`ContIntertwiningMap.kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply`).
+-/
 def kerAdjointExternalProductBlockCompletionEquiv :
     ((A.externalProductBlockCompletion B hπ₀ hπ₁ hρ₀ hρ₁).adjoint
         ((hπ₀.externalTensorCompletion hρ₀).withLpProd (hπ₁.externalTensorCompletion hρ₁))
@@ -326,9 +336,10 @@ theorem coe_mapIncl_kerAdjointExternalProductBlockCompletionEquiv_apply_snd
     (coe_kerAdjointExternalProductBlockCompletionEquiv_symm_apply A B hπ₀ hπ₁ hρ₀ hρ₁) w,
     WithLp.toLp_snd]
 
-/-- **The kernel of the adjoint of the external product block, equivariantly**: the identification
-of the kernel of `D†` with `(ker A† ⊗ ker B) × (ker A ⊗ ker B†)` intertwines the action of `G × H`
-on the kernel with the external tensor products of the kernel representations. -/
+/-- *The kernel of the adjoint of the external product block, equivariantly*: the identification of
+the kernel of $`D^\dagger` with
+$`(\ker A^\dagger \otimes \ker B) \times (\ker A \otimes \ker B^\dagger)` intertwines the action of
+$`G \times H` on the kernel with the external tensor products of the kernel representations. -/
 theorem kerAdjointExternalProductBlockCompletionEquiv_kerRepresentation_apply (g : G × H)
     (w : ((A.externalProductBlockCompletion B hπ₀ hπ₁ hρ₀ hρ₁).adjoint
         ((hπ₀.externalTensorCompletion hρ₀).withLpProd (hπ₁.externalTensorCompletion hρ₁))
@@ -359,9 +370,9 @@ variable {𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Group G] [Group H
   {ρ₀ : ContRepresentation 𝕜 H W₀} {ρ₁ : ContRepresentation 𝕜 H W₁}
 
 omit [TopologicalSpace G] [TopologicalSpace H] in
-/-- **The equivariant external product block of Fredholm maps is Fredholm.** This is
-`ContinuousLinearMap.IsFredholm.externalProductBlockCompletion` for the underlying operator of
-`ContIntertwiningMap.externalProductBlockCompletion`. -/
+/-- *The equivariant external product block of Fredholm maps is Fredholm.* This is
+{name}`ContinuousLinearMap.IsFredholm.externalProductBlockCompletion` for the underlying operator of
+{name}`ContIntertwiningMap.externalProductBlockCompletion`. -/
 theorem isFredholm_externalProductBlockCompletion {A : π₀ →ⁱL π₁} {B : ρ₀ →ⁱL ρ₁}
     (hA : A.toContinuousLinearMap.IsFredholm) (hB : B.toContinuousLinearMap.IsFredholm)
     (hπ₀ : π₀.IsUnitary) (hπ₁ : π₁.IsUnitary) (hρ₀ : ρ₀.IsUnitary) (hρ₁ : ρ₁.IsUnitary) :
@@ -369,12 +380,13 @@ theorem isFredholm_externalProductBlockCompletion {A : π₀ →ⁱL π₁} {B :
   rw [toContinuousLinearMap_externalProductBlockCompletion]
   exact hA.externalProductBlockCompletion hB
 
-/-- **The equivariant index is multiplicative.** Let `A : π₀ →ⁱL π₁` and `B : ρ₀ →ⁱL ρ₁` be
-Fredholm intertwining maps between strongly continuous unitary representations of groups `G` and
-`H` on Hilbert spaces. The equivariant index of their external product block
-`D = [[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]]`, an intertwining map of representations of `G × H`, is
-the external product `ind_G A ⊠ ind_H B` of their equivariant indices. This refines
-`ContinuousLinearMap.index_externalProductBlockCompletion`. -/
+/-- *The equivariant index is multiplicative.* Let {lean}`A : π₀ →ⁱL π₁` and {lean}`B : ρ₀ →ⁱL ρ₁`
+be Fredholm intertwining maps between strongly continuous unitary representations of groups
+{lean}`G` and {lean}`H` on Hilbert spaces. The equivariant index of their external product block
+$`D = \begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix}`,
+an intertwining map of representations of $`G \times H`, is the external product
+$`\operatorname{ind}_G A \boxtimes \operatorname{ind}_H B` of their equivariant indices. This
+refines {name}`ContinuousLinearMap.index_externalProductBlockCompletion`. -/
 theorem equivariantIndex_externalProductBlockCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁)
     (hA : A.toContinuousLinearMap.IsFredholm) (hB : B.toContinuousLinearMap.IsFredholm)
     (hπ₀ : π₀.IsUnitary) (hπ₁ : π₁.IsUnitary) (hρ₀ : ρ₀.IsUnitary) (hρ₁ : ρ₁.IsUnitary)

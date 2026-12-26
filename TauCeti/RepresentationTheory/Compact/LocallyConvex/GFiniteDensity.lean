@@ -13,49 +13,56 @@ public import TauCeti.RepresentationTheory.GFinite
 import TauCeti.Analysis.LocallyConvex.Separation
 import TauCeti.RepresentationTheory.Compact.Averaging
 import TauCeti.RepresentationTheory.Compact.RepresentativeDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of the `G`-finite vectors in a locally convex representation of a compact group
+# Density of the $`G`-finite vectors in a locally convex representation of a compact group
 
-Let `π` be a representation of a compact group `G` on a complete Hausdorff locally convex space
-`E` over `ℝ` or `ℂ`, with continuous orbits `g ↦ π g v`. This file proves that the `G`-finite
-vectors, those whose orbit spans a finite-dimensional subspace, are dense in `E`
-(`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`). This applies for instance to
-the Fréchet space of smooth vectors of a Banach representation of a compact Lie group; the Banach
-theorem `ContRepresentation.dense_gFiniteSubmodule` is the special case of a Banach space.
+Let $`\pi` be a representation of a compact group $`G` on a complete Hausdorff locally convex space
+$`E` over $`\mathbb{R}` or $`\mathbb{C}`, with continuous orbits $`g \mapsto \pi g v`. This file
+proves that the $`G`-finite vectors, those whose orbit spans a finite-dimensional subspace, are
+dense in $`E` ({forward}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`). This
+applies for instance to the Fréchet space of smooth vectors of a Banach representation of a compact
+Lie group; the Banach theorem
+{name (scope := "TauCeti.RepresentationTheory.Compact.GFiniteDensity")}`ContRepresentation.dense_gFiniteSubmodule`
+is the special case of a Banach space.
 
-The proof smooths a vector against continuous functions on `G`, using the integral
-`ContinuousMap.compactIntegral` of continuous maps into a complete locally convex space and
-continuous seminorms in place of a norm. For `a ∈ C(G, 𝕜)` and `v ∈ E` put
+The proof smooths a vector against continuous functions on $`G`, using the integral
+{name}`ContinuousMap.compactIntegral` of continuous maps into a complete locally convex space and
+continuous seminorms in place of a norm. For $`a \in C(G, \mathbb{k})` and $`v \in E` put
 
-`T_a v = ∫ g, a g • π g⁻¹ v`,
+$`T_a v = \int a(g) \cdot \pi(g^{-1}) v \, dg`,
 
 against normalized Haar measure. Right invariance of Haar measure gives
-`π h (T_a v) = T_{a(· h)} v`, so `T_a v` is `G`-finite when `a` is a representative function, whose
-right translates span a finite-dimensional space. A locally convex space is polynormable, so every
-neighbourhood of `v` contains a translate `v + {x | p x < 1}` of the unit ball of a continuous
-seminorm `p` (`PolynormableSpace.hasBasis_zero_ball`). For a continuous seminorm,
-`p (∫ f) ≤ ∫ g, p (f g)`, so:
+$`\pi(h)(T_a v) = T_{a(\cdot\, h)} v`, so $`T_a v` is $`G`-finite when $`a` is a representative
+function, whose right translates span a finite-dimensional space. A locally convex space is
+polynormable, so every neighbourhood of $`v` contains a translate $`v + \{x \mid p(x) < 1\}` of the
+unit ball of a continuous seminorm $`p` ({name}`PolynormableSpace.hasBasis_zero_ball`). For a
+continuous seminorm, $`p\left(\int f\right) \le \int p(f(g)) \, dg`, so:
 
-* if `u` is a mollifying kernel supported where `p (π g⁻¹ v - v) < 1 / 2`, then
-  `p (T_u v - v) ≤ 1 / 2`, since `u` is a probability density;
-* if `M` bounds `p (π g⁻¹ v)` on the compact group, then `p (T_a v - T_u v) ≤ ‖a - u‖ M`, and
-  representative functions are uniformly dense in `C(G, 𝕜)`.
+* if $`u` is a mollifying kernel supported where $`p(\pi(g^{-1}) v - v) < 1 / 2`, then
+  $`p(T_u v - v) \le 1 / 2`, since $`u` is a probability density;
+* if $`M` bounds $`p(\pi(g^{-1}) v)` on the compact group, then
+  $`p (T_a v - T_u v) \le \|a - u\| M`, and representative functions are uniformly dense in
+  $`C(G, \mathbb{k})`.
 
-Only continuity of each orbit is used. Neither joint continuity of `(g, v) ↦ π g v` nor any bound on
-the operators `π g` enters.
+Only continuity of each orbit is used. Neither joint continuity of $`(g, v) \mapsto \pi g v` nor any
+bound on the operators $`\pi g` enters.
 
 ## Main statements
 
-* `ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`: the `G`-finite vectors of a
-  representation of a compact group with continuous orbits on a complete Hausdorff locally convex
-  space are dense.
-* `ContRepresentation.continuousLinearMap_ext_of_isGFinite_of_locallyConvexSpace`: two continuous
-  linear maps out of such a representation that agree on the `G`-finite vectors are equal.
+* {forward}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`: the $`G`-finite
+  vectors of a representation of a compact group with continuous orbits on a complete Hausdorff
+  locally convex space are dense.
+* {forward}`ContRepresentation.continuousLinearMap_ext_of_isGFinite_of_locallyConvexSpace`: two
+  continuous linear maps out of such a representation that agree on the $`G`-finite vectors are
+  equal.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), §4.1, pp. 20–22.
 * R. Beuzart-Plessis, P.-H. Chaudouard, M. Zydor, *The global Gan–Gross–Prasad conjecture for
   unitary groups: the endoscopic case*, Publ. Math. IHÉS 135 (2022), Appendix A.
@@ -77,7 +84,8 @@ section Smoothing
 variable [ContinuousSMul ℝ E] [MeasurableSpace G] [BorelSpace G] (π : ContRepresentation 𝕜 G E)
   (hπ : ∀ v, Continuous fun g ↦ π g v)
 
-/-- The continuous map `g ↦ a g • π g⁻¹ v` whose integral smooths `v` against `a`. -/
+/-- The continuous map $`g \mapsto a g \cdot \pi g^{-1} v` whose integral smooths {lean}`v` against
+{lean}`a`. -/
 private noncomputable def weightedOrbit (a : C(G, 𝕜)) (v : E) : C(G, E) :=
   ⟨fun g ↦ a g • π g⁻¹ v, a.continuous.smul ((hπ v).comp continuous_inv)⟩
 
@@ -89,7 +97,8 @@ private theorem weightedOrbit_apply (a : C(G, 𝕜)) (v : E) (g : G) :
 
 variable [CompleteSpace E] [T2Space E]
 
-/-- Smoothing a vector against continuous functions: `a ↦ ∫ g, a g • π g⁻¹ v`. -/
+/-- Smoothing a vector against continuous functions:
+$`a \mapsto \int a(g) \cdot \pi(g^{-1}) v \, dg`. -/
 private noncomputable def smoothing (v : E) : C(G, 𝕜) →ₗ[𝕜] E where
   toFun a := (weightedOrbit π hπ a v).compactIntegral (haarProb G)
   map_add' a b := by
@@ -116,15 +125,15 @@ private theorem apply_smoothing (v : E) (a : C(G, 𝕜)) (h : G) :
   ext g
   simp [weightedOrbit_apply, map_mul]
 
-/-- Smoothing against a representative function produces a `G`-finite vector. -/
+/-- Smoothing against a representative function produces a {lean}`G`-finite vector. -/
 private theorem isGFinite_smoothing (v : E) {a : C(G, 𝕜)}
     (ha : a ∈ representativeSubmodule 𝕜 G) :
     π.toRepresentation.IsGFinite (smoothing π hπ v a) := by
   have := finiteDimensional_span_range_comp_mulRight ha
   exact Representation.IsGFinite.of_apply_eq (smoothing π hπ v) (apply_smoothing π hπ v a)
 
-/-- If a continuous seminorm is bounded by `M` along the orbit of `v`, smoothing `v` against `a`
-gives a vector of seminorm at most `‖a‖ * M`. -/
+/-- If a continuous seminorm is bounded by {lean}`M` along the orbit of {lean}`v`, smoothing
+{lean}`v` against {lean}`a` gives a vector of seminorm at most $`\|a\| \cdot M`. -/
 private theorem seminorm_smoothing_le (p : Seminorm 𝕜 E) (hp : Continuous p) (v : E) {M : ℝ}
     (hM : ∀ g, p (π g⁻¹ v) ≤ M) (a : C(G, 𝕜)) : p (smoothing π hπ v a) ≤ ‖a‖ * M := by
   refine ((p.restrictScalars ℝ).apply_compactIntegral_le hp _).trans ?_
@@ -136,8 +145,8 @@ private theorem seminorm_smoothing_le (p : Seminorm 𝕜 E) (hp : Continuous p) 
         exact mul_le_mul (a.norm_coe_le_norm g) (hM g) (apply_nonneg p _) (norm_nonneg _)
     _ = ‖a‖ * M := by simp
 
-/-- Smoothing against a mollifying kernel supported where the orbit stays `δ`-close to `v` in a
-continuous seminorm moves `v` by at most `δ` in that seminorm. -/
+/-- Smoothing against a mollifying kernel supported where the orbit stays {lean}`δ`-close to
+{lean}`v` in a continuous seminorm moves {lean}`v` by at most {lean}`δ` in that seminorm. -/
 private theorem seminorm_smoothing_sub_le (p : Seminorm 𝕜 E) (hp : Continuous p) (v : E)
     {U : Set G} {u : C(G, 𝕜)} (hu : IsMollifier U u) {δ : ℝ} (hU : ∀ g ∈ U, p (π g⁻¹ v - v) ≤ δ) :
     p (smoothing π hπ v u - v) ≤ δ := by
@@ -165,8 +174,8 @@ private theorem seminorm_smoothing_sub_le (p : Seminorm 𝕜 E) (hp : Continuous
     _ = δ := by rw [integral_mul_const, hu.integral_norm_eq_one, one_mul]
 
 include hπ in
-/-- Every vector is within `1` of a `G`-finite vector in a given continuous seminorm: smooth it
-against a representative function uniformly close to a mollifying kernel. -/
+/-- Every vector is within $`1` of a {lean}`G`-finite vector in a given continuous seminorm: smooth
+it against a representative function uniformly close to a mollifying kernel. -/
 private theorem exists_isGFinite_seminorm_sub_lt_one (p : Seminorm 𝕜 E) (hp : Continuous p)
     (v : E) :
     ∃ w, π.toRepresentation.IsGFinite w ∧ p (w - v) < 1 := by
@@ -202,11 +211,12 @@ private theorem exists_isGFinite_seminorm_sub_lt_one (p : Seminorm 𝕜 E) (hp :
 
 end Smoothing
 
-/-- **The `G`-finite vectors are dense**, for a representation `π` of a compact group with
+/-- *The {lean}`G`-finite vectors are dense*, for a representation {lean}`π` of a compact group with
 continuous orbits on a complete Hausdorff locally convex space: the vectors whose orbit spans a
 finite-dimensional subspace are dense.
 
-Only continuity of each orbit `g ↦ π g v` is assumed, not joint continuity of the action. -/
+Only continuity of each orbit $`g \mapsto \pi g v` is assumed, not joint continuity of the action.
+-/
 theorem dense_gFiniteSubmodule_of_locallyConvexSpace [CompleteSpace E] [T2Space E]
     (π : ContRepresentation 𝕜 G E) (hπ : ∀ v, Continuous fun g ↦ π g v) :
     Dense (π.toRepresentation.gFiniteSubmodule : Set E) := by
@@ -221,9 +231,9 @@ theorem dense_gFiniteSubmodule_of_locallyConvexSpace [CompleteSpace E] [T2Space 
   refine ⟨w, ?_, (Representation.mem_gFiniteSubmodule _).2 hw⟩
   simpa using hpt (show w - v ∈ p.ball 0 1 by rwa [Seminorm.mem_ball_zero])
 
-/-- Two continuous linear maps out of a representation of a compact group with continuous orbits
-on a complete Hausdorff locally convex space that agree on the `G`-finite vectors are equal, since
-those vectors are dense. -/
+/-- Two continuous linear maps out of a representation of a compact group with continuous orbits on
+a complete Hausdorff locally convex space that agree on the {lean}`G`-finite vectors are equal,
+since those vectors are dense. -/
 theorem continuousLinearMap_ext_of_isGFinite_of_locallyConvexSpace [CompleteSpace E] [T2Space E]
     (π : ContRepresentation 𝕜 G E) (hπ : ∀ v, Continuous fun g ↦ π g v) {F : Type*}
     [TopologicalSpace F] [T2Space F] [AddCommMonoid F] [Module 𝕜 F] {T T' : E →L[𝕜] F}

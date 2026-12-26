@@ -9,38 +9,42 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 public import TauCeti.LinearAlgebra.SymmetricPower.Algebra
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 public import TauCeti.RingTheory.MvPolynomial.BinaryMonomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of the standard representation as homogeneous polynomials
 
-Multiplying out a pure symmetric tensor identifies the symmetric power `Symᵈ(Rⁿ)` with the forms
-of degree `d` in `n` variables (`SymmetricPower.equivHomogeneous` followed by
-`TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivMvPolynomial`). This file proves that this
-dictionary intertwines the symmetric power `TauCeti.symPowerRep` of the standard representation
-with the substitution of standard vectors `TauCeti.polynomialRep`
-(`TauCeti.symPowerRepEquivPolynomialRep`). In two variables it sends the pure symmetric tensor
-with `d - i` copies of the first standard vector and `i` copies of the second to the binary
-monomial `TauCeti.polynomialMonomial k d i`.
+Multiplying out a pure symmetric tensor identifies the symmetric power $`\operatorname{Sym}^d(R^n)`
+with the forms of degree $`d` in $`n` variables ({name}`SymmetricPower.equivHomogeneous` followed by
+{name}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivMvPolynomial`). This file proves that this
+dictionary intertwines the symmetric power {name}`TauCeti.symPowerRep` of the standard
+representation with the substitution of standard vectors {name}`TauCeti.polynomialRep`
+({forward}`TauCeti.symPowerRepEquivPolynomialRep`). In two variables it sends the pure symmetric
+tensor with $`d - i` copies of the first standard vector and $`i` copies of the second to the binary
+monomial {name}`TauCeti.polynomialMonomial` with parameters $`k`, $`d` and $`i`.
 
 ## Main definitions
 
-* `TauCeti.symPowerRepEquivPolynomialRep`: the symmetric power of the standard representation
-  of `GL n k` is equivalent to the forms of degree `d` in `n` variables.
+* {forward}`TauCeti.symPowerRepEquivPolynomialRep`: the symmetric power of the standard
+  representation of $`\operatorname{GL}(n, k)` is equivalent to the forms of degree $`d` in $`n`
+  variables.
 
 ## Main results
 
-* `TauCeti.coe_symPowerRepEquivPolynomialRep_tprod`: the dictionary multiplies out a pure
+* {forward}`TauCeti.coe_symPowerRepEquivPolynomialRep_tprod`: the dictionary multiplies out a pure
   symmetric tensor.
-* `TauCeti.coe_symPowerRepEquivPolynomialRep_symPowerRep`: the dictionary intertwines the
+* {forward}`TauCeti.coe_symPowerRepEquivPolynomialRep_symPowerRep`: the dictionary intertwines the
   symmetric power of the standard representation with substitution.
-* `TauCeti.coe_symPowerRepEquivPolynomialRep_tprod_ite`: the dictionary sends the pure tensor
-  with `d - i` copies of the first and `i` copies of the second standard vector of `k²` to the
-  binary monomial.
+* {forward}`TauCeti.coe_symPowerRepEquivPolynomialRep_tprod_ite`: the dictionary sends the pure
+  tensor with $`d - i` copies of the first and $`i` copies of the second standard vector of $`k^2`
+  to the binary monomial.
 
 ## References
 
-* P. Etingof, *Lie Groups and Lie Algebras*, arXiv:2201.09397v5, §11.4, p. 63: the
-  representations of `SL₂` on homogeneous polynomials in two variables.
+* P. Etingof, _Lie Groups and Lie Algebras_, arXiv:2201.09397v5, §11.4, p. 63: the
+  representations of $`\operatorname{SL}_2` on homogeneous polynomials in two variables.
 -/
 
 public section
@@ -66,10 +70,10 @@ private theorem coe_symmetricPowerHomogeneous_tprod (m : Fin d → Fin n → k) 
     _root_.SymmetricAlgebra.equivMvPolynomial_ι, Module.Basis.constr_apply_fintype,
     Pi.basisFun_equivFun, LinearEquiv.refl_apply, smul_eq_C_mul]
 
-/-- **The symmetric power of the standard representation is the representation on forms**:
-multiplying out symmetric tensors identifies `Symᵈ(kⁿ)` with the forms of degree `d` in `n`
-variables, intertwining the symmetric power of the standard representation of `GL n k` with the
-substitution of standard vectors. -/
+/-- *The symmetric power of the standard representation is the representation on forms*: multiplying
+out symmetric tensors identifies $`\operatorname{Sym}^d(k^n)` with the forms of degree {lean}`d` in
+{lean}`n` variables, intertwining the symmetric power of the standard representation of
+$`\operatorname{GL}(n, k)` with the substitution of standard vectors. -/
 noncomputable def symPowerRepEquivPolynomialRep :
     (symPowerRep k n d).Equiv (polynomialRep (Fin n) k d) :=
   .mk ((SymmetricPower.equivHomogeneous d).trans
@@ -80,9 +84,9 @@ noncomputable def symPowerRepEquivPolynomialRep :
       Representation.symmetricPower_apply_tprod, stdRep_apply_apply, coe_polynomialRep_apply,
       coe_symmetricPowerHomogeneous_tprod, map_prod, polynomialAction_sum_C_mul_X]
 
-/-- The underlying linear equivalence of `TauCeti.symPowerRepEquivPolynomialRep` is the dictionary
-`SymmetricPower.equivHomogeneous` followed by
-`TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivMvPolynomial`. -/
+/-- The underlying linear equivalence of {name}`TauCeti.symPowerRepEquivPolynomialRep` is the
+dictionary {name}`SymmetricPower.equivHomogeneous` followed by
+{name}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivMvPolynomial`. -/
 @[simp]
 theorem symPowerRepEquivPolynomialRep_toLinearEquiv :
     (symPowerRepEquivPolynomialRep k n d).toLinearEquiv =
@@ -91,15 +95,15 @@ theorem symPowerRepEquivPolynomialRep_toLinearEquiv :
           (Pi.basisFun k (Fin n)) d) :=
   (rfl)
 
-/-- The equivalence `TauCeti.symPowerRepEquivPolynomialRep` multiplies out a pure symmetric
-tensor of vectors `mᵢ`, as a product of the linear forms with coefficient vectors `mᵢ`. -/
+/-- The equivalence {name}`TauCeti.symPowerRepEquivPolynomialRep` multiplies out a pure symmetric
+tensor of vectors $`m_i`, as a product of the linear forms with coefficient vectors $`m_i`. -/
 @[simp]
 theorem coe_symPowerRepEquivPolynomialRep_tprod (m : Fin d → Fin n → k) :
     (symPowerRepEquivPolynomialRep k n d (⨂ₛ[k] i, m i) : MvPolynomial (Fin n) k) =
       ∏ i, ∑ j, C (m i j) * X j :=
   coe_symmetricPowerHomogeneous_tprod k n d m
 
-/-- The equivalence `TauCeti.symPowerRepEquivPolynomialRep` sends a pure symmetric tensor of
+/-- The equivalence {name}`TauCeti.symPowerRepEquivPolynomialRep` sends a pure symmetric tensor of
 standard basis vectors to the product of the corresponding variables. -/
 theorem coe_symPowerRepEquivPolynomialRep_tprod_single (f : Fin d → Fin n) :
     (symPowerRepEquivPolynomialRep k n d (⨂ₛ[k] i, Pi.single (f i) 1) :
@@ -111,8 +115,8 @@ theorem coe_symPowerRepEquivPolynomialRep_tprod_single (f : Fin d → Fin n) :
   simp
 
 variable {n} in
-/-- In degree `0` the inverse of `TauCeti.symPowerRepEquivPolynomialRep` sends the constant
-polynomial `1` to the unit tensor. -/
+/-- In degree $`0` the inverse of {name}`TauCeti.symPowerRepEquivPolynomialRep` sends the constant
+polynomial $`1` to the unit tensor. -/
 theorem symPowerRepEquivPolynomialRep_symm_one :
     (symPowerRepEquivPolynomialRep k n 0).symm ⟨1, isHomogeneous_one (Fin n) k⟩ =
       ⨂ₛ[k] i : Fin 0, Fin.elim0 i := by
@@ -121,8 +125,8 @@ theorem symPowerRepEquivPolynomialRep_symm_one :
   ext : 1
   simp [coe_symPowerRepEquivPolynomialRep_tprod]
 
-/-- The equivalence `TauCeti.symPowerRepEquivPolynomialRep` intertwines the symmetric power of the
-standard representation with the substitution of standard vectors. -/
+/-- The equivalence {name}`TauCeti.symPowerRepEquivPolynomialRep` intertwines the symmetric power of
+the standard representation with the substitution of standard vectors. -/
 theorem coe_symPowerRepEquivPolynomialRep_symPowerRep (g : GL (Fin n) k)
     (x : Sym[k]^d(Fin n → k)) :
     (symPowerRepEquivPolynomialRep k n d (symPowerRep k n d g x) : MvPolynomial (Fin n) k) =
@@ -137,9 +141,10 @@ section Dictionary
 
 variable {k : Type} [CommRing k] {d i : ℕ}
 
-/-- **The dictionary on binary monomials**: the equivalence `TauCeti.symPowerRepEquivPolynomialRep`
-sends the pure symmetric tensor with `d - i` copies of the first standard vector of `k²` followed
-by `i` copies of the second to the binary monomial `e_i^d = x ^ (d - i) * y ^ i`. -/
+/-- *The dictionary on binary monomials*: the equivalence
+{name}`TauCeti.symPowerRepEquivPolynomialRep` sends the pure symmetric tensor with $`d - i` copies
+of the first standard vector of $`k^2` followed by {lean}`i` copies of the second to the binary
+monomial $`e_i^d = x^{d - i} \cdot y^i`. -/
 theorem coe_symPowerRepEquivPolynomialRep_tprod_ite (h : i ≤ d) :
     (symPowerRepEquivPolynomialRep k 2 d
         (⨂ₛ[k] l : Fin d, Pi.single (if (l : ℕ) < d - i then 0 else 1) 1) :
@@ -155,9 +160,9 @@ theorem coe_symPowerRepEquivPolynomialRep_tprod_ite (h : i ≤ d) :
       Fintype.card_fin] at hcard
     omega
 
-/-- The inverse of `TauCeti.symPowerRepEquivPolynomialRep` sends the binary monomial
-`e_i^d = x ^ (d - i) * y ^ i` to the pure symmetric tensor with `d - i` copies of the first
-standard vector of `k²` followed by `i` copies of the second. -/
+/-- The inverse of {name}`TauCeti.symPowerRepEquivPolynomialRep` sends the binary monomial
+$`e_i^d = x^{d - i} \cdot y^i` to the pure symmetric tensor with $`d - i` copies of the first
+standard vector of $`k^2` followed by {lean}`i` copies of the second. -/
 theorem symPowerRepEquivPolynomialRep_symm_polynomialMonomial (h : i ≤ d) :
     (symPowerRepEquivPolynomialRep k 2 d).symm
         ⟨polynomialMonomial k d i, polynomialMonomial_mem_homogeneousSubmodule k d i⟩ =

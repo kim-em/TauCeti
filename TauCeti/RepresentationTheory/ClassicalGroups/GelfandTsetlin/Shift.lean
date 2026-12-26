@@ -7,51 +7,59 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.AddMonoid
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Tableau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant shifts of Gelfand-Tsetlin patterns
 
-Tensoring a rational representation of `GL n` by a power of the determinant adds the same integer
-to every component of its highest weight.  On a Gelfand-Tsetlin pattern the corresponding operation
-adds that integer to every entry in the triangular array.  This file constructs that translation as
-an equivalence and uses it to reduce patterns over an arbitrary dominant weight to the polynomial
-case.
+Tensoring a rational representation of $`\operatorname{GL} n` by a power of the determinant adds the
+same integer to every component of its highest weight. On a Gelfand-Tsetlin pattern the
+corresponding operation adds that integer to every entry in the triangular array. This file
+constructs that translation as an equivalence and uses it to reduce patterns over an arbitrary
+dominant weight to the polynomial case.
 
-For a dominant weight `l` of nonzero rank, subtracting its last entry gives the polynomial weight
-`l.shift (-l.detShift)`, whose Young diagram is `l.detShiftShape`.  A weight of rank zero has no
-last entry; there `TauCeti.DominantWeight.detShift` is `0` and the normalization does nothing, so
-the rank-zero case needs no separate treatment below.  The equivalence
-`TauCeti.GTPattern.detShiftEquivBoundedSSYT` therefore identifies the patterns with top weight `l`
-with the bounded semistandard Young tableaux of that normalized shape.  It is the rational-weight
-bridge between the Gelfand-Tsetlin pattern count and the existing pattern-tableau correspondence;
-the determinant twist changes no pattern-fiber cardinality.
+For a dominant weight $`l` of nonzero rank, subtracting its last entry gives the polynomial weight
+{forward_lean (ns := TauCeti)}`(l : DominantWeight n).shift (-l.detShift)`, whose Young diagram is
+{forward_lean (ns := TauCeti)}`(l : DominantWeight n).detShiftShape`. A weight of rank zero has no
+last entry; there {name}`TauCeti.DominantWeight.detShift` is $`0` and the normalization does
+nothing, so the rank-zero case needs no separate treatment below. The equivalence
+{forward}`TauCeti.GTPattern.detShiftEquivBoundedSSYT` therefore identifies the patterns with top
+weight $`l` with the bounded semistandard Young tableaux of that normalized shape. It is the
+rational-weight bridge between the Gelfand-Tsetlin pattern count and the existing pattern-tableau
+correspondence; the determinant twist changes no pattern-fiber cardinality.
 
-In the entrywise additive monoid of patterns the shift by `m` is addition of the constant pattern
-`TauCeti.GTPattern.const n m`, and every pattern becomes a polynomial pattern, one with
-nonnegative entries, after a shift by a natural number.
+In the entrywise additive monoid of patterns the shift by $`m` is addition of the constant pattern
+{forward_lean}`TauCeti.GTPattern.const n m`, and every pattern becomes a polynomial pattern, one
+with nonnegative entries, after a shift by a natural number.
 
 ## Main definitions
 
-* `TauCeti.GTPattern.shift`: add an integer to every informative entry of a pattern.
-* `TauCeti.GTPattern.shiftEquiv`: translation of all patterns by a fixed integer.
-* `TauCeti.GTPattern.shiftTopWeightEquiv`: translation between the fibers over `l` and `l.shift m`.
-* `TauCeti.GTPattern.detShiftEquivBoundedSSYT`: patterns over an arbitrary dominant weight are
-  equivalent to bounded semistandard tableaux of its determinant-normalized shape.
+* {forward}`TauCeti.GTPattern.shift`: add an integer to every informative entry of a pattern.
+* {forward}`TauCeti.GTPattern.shiftEquiv`: translation of all patterns by a fixed integer.
+* {forward}`TauCeti.GTPattern.shiftTopWeightEquiv`: translation between the fibers over $`l` and
+  {forward_lean (ns := TauCeti)}`(l : DominantWeight n).shift (m : ℤ)`.
+* {forward}`TauCeti.GTPattern.detShiftEquivBoundedSSYT`: patterns over an arbitrary dominant weight
+  are equivalent to bounded semistandard tableaux of its determinant-normalized shape.
 
 ## Main results
 
-* `TauCeti.GTPattern.topWeight_shift`: shifting a pattern shifts its top weight.
-* `TauCeti.GTPattern.rowWeight_shift`: shifting adds the same integer to every weight coordinate.
-* `TauCeti.GTPattern.card_topWeight_shift`: determinant translation preserves the pattern count.
-* `TauCeti.GTPattern.card_topWeight_eq_card_boundedSSYT_detShiftShape`: the corresponding pattern
-  and tableau fibers have the same cardinality.
-* `TauCeti.GTPattern.shift_eq_add_const`: the determinant shift by `m` adds `const n m`.
-* `TauCeti.GTPattern.exists_zero_le_shift`: every pattern becomes nonnegative after a determinant
-  shift by a natural number.
+* {forward}`TauCeti.GTPattern.topWeight_shift`: shifting a pattern shifts its top weight.
+* {forward}`TauCeti.GTPattern.rowWeight_shift`: shifting adds the same integer to every weight
+  coordinate.
+* {forward}`TauCeti.GTPattern.card_topWeight_shift`: determinant translation preserves the pattern
+  count.
+* {forward}`TauCeti.GTPattern.card_topWeight_eq_card_boundedSSYT_detShiftShape`: the corresponding
+  pattern and tableau fibers have the same cardinality.
+* {forward}`TauCeti.GTPattern.shift_eq_add_const`: the determinant shift by $`m` adds
+  {forward_lean (ns := TauCeti.GTPattern)}`const n m`.
+* {forward}`TauCeti.GTPattern.exists_zero_le_shift`: every pattern becomes nonnegative after a
+  determinant shift by a natural number.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
 -/
 
 public section
@@ -64,8 +72,9 @@ variable {n : ℕ}
 
 /-! ### Translation of patterns -/
 
-/-- Add `m` to every informative entry of a Gelfand-Tsetlin pattern.  Entries outside the triangle
-remain zero, so the representation of a pattern by an unrestricted function stays extensional. -/
+/-- Add {lean}`m` to every informative entry of a Gelfand-Tsetlin pattern. Entries outside the
+triangle remain zero, so the representation of a pattern by an unrestricted function stays
+extensional. -/
 def shift (P : GTPattern n) (m : ℤ) : GTPattern n where
   entry i j := if i < j ∧ j ≤ n then P i j + m else 0
   zeros' h := by
@@ -115,8 +124,8 @@ theorem shift_shift (P : GTPattern n) (m m' : ℤ) :
     simp only [add_assoc]
   · rw [shift_apply_of_not_lt_le _ _ h, shift_apply_of_not_lt_le _ _ h]
 
-/-- Translation by `m` is a bijection on Gelfand-Tsetlin patterns, with inverse translation by
-`-m`. -/
+/-- Translation by {lean}`m` is a bijection on Gelfand-Tsetlin patterns, with inverse translation by
+$`-m`. -/
 def shiftEquiv (n : ℕ) (m : ℤ) : GTPattern n ≃ GTPattern n where
   toFun P := P.shift m
   invFun P := P.shift (-m)
@@ -158,8 +167,8 @@ theorem topWeight_shift (P : GTPattern n) (m : ℤ) :
     _ = (P.topWeight : Fin n → ℤ) i + m := by rw [topWeight_coe]
     _ = (P.topWeight.shift m : Fin n → ℤ) i := (DominantWeight.shift_apply _ _ _).symm
 
-/-- Shifting every pattern entry by `m` identifies the patterns of top weight `l` with the patterns
-of top weight `l.shift m`. -/
+/-- Shifting every pattern entry by {lean}`m` identifies the patterns of top weight {lean}`l` with
+the patterns of top weight {lean}`l.shift m`. -/
 def shiftTopWeightEquiv (l : DominantWeight n) (m : ℤ) :
     {P : GTPattern n // P.topWeight = l} ≃
       {P : GTPattern n // P.topWeight = l.shift m} where
@@ -180,7 +189,7 @@ theorem shiftTopWeightEquiv_apply_coe (l : DominantWeight n) (m : ℤ)
     (shiftTopWeightEquiv l m P).val = P.val.shift m :=
   (rfl)
 
-/-- The inverse of `TauCeti.GTPattern.shiftTopWeightEquiv` subtracts the same translation from
+/-- The inverse of {name}`TauCeti.GTPattern.shiftTopWeightEquiv` subtracts the same translation from
 every entry. -/
 @[simp]
 theorem shiftTopWeightEquiv_symm_apply_coe (l : DominantWeight n) (m : ℤ)
@@ -242,10 +251,11 @@ private theorem shiftedTopWeightFiberEquivShape_symm_apply_coe (l : DominantWeig
     ((shiftedTopWeightFiberEquivShape l).symm P).val = P.val := by
   rw [shiftedTopWeightFiberEquivShape, Equiv.subtypeEquivRight_symm_apply]
 
-/-- **Determinant normalization of Gelfand-Tsetlin patterns.**  Patterns whose top weight is an
-arbitrary dominant weight `l` correspond to bounded semistandard tableaux of the Young diagram of
-`l - l.detShift`.  The first step subtracts `l.detShift` from every pattern entry; the existing
-pattern-tableau equivalence then applies to the resulting polynomial top weight. -/
+/-- *Determinant normalization of Gelfand-Tsetlin patterns.* Patterns whose top weight is an
+arbitrary dominant weight {lean}`l` correspond to bounded semistandard tableaux of the Young diagram
+of {lean}`l.shift (-l.detShift)`. The first step subtracts {lean}`l.detShift` from every pattern
+entry; the existing pattern-tableau equivalence then applies to the resulting polynomial top weight.
+-/
 noncomputable def detShiftEquivBoundedSSYT (l : DominantWeight n) :
     {P : GTPattern n // P.topWeight = l} ≃ BoundedSSYT n l.detShiftShape := by
   exact (shiftTopWeightEquiv l (-l.detShift)).trans <|
@@ -286,16 +296,16 @@ theorem detShiftEquivBoundedSSYT_symm_apply_coe (l : DominantWeight n)
     shiftedTopWeightFiberEquivShape_symm_apply_coe, shiftTopWeightEquiv_symm_apply_coe,
     neg_neg]
 
-/-- **The rational pattern count reduces to the polynomial tableau count.**  The Gelfand-Tsetlin
-patterns over any dominant weight `l` are as numerous as the bounded semistandard tableaux of the
-determinant-normalized shape `l.detShiftShape`. -/
+/-- *The rational pattern count reduces to the polynomial tableau count.* The Gelfand-Tsetlin
+patterns over any dominant weight {lean}`l` are as numerous as the bounded semistandard tableaux of
+the determinant-normalized shape {lean}`l.detShiftShape`. -/
 theorem card_topWeight_eq_card_boundedSSYT_detShiftShape (l : DominantWeight n) :
     Nat.card {P : GTPattern n // P.topWeight = l} = Nat.card (BoundedSSYT n l.detShiftShape) :=
   Nat.card_congr (detShiftEquivBoundedSSYT l)
 
 /-! ### Determinant shifts as additions of constant patterns -/
 
-/-- **The determinant shift is addition of a constant pattern.** -/
+/-- *The determinant shift is addition of a constant pattern.* -/
 theorem shift_eq_add_const (P : GTPattern n) (m : ℤ) : P.shift m = P + const n m := by
   ext i j
   rw [add_apply, shift_apply, const_apply]
@@ -309,7 +319,7 @@ theorem rowWeight_shift (P : GTPattern n) (m : ℤ) :
     (P.shift m).rowWeight = fun r => P.rowWeight r + m := by
   rw [shift_eq_add_const, rowWeight_add, rowWeight_const, Pi.add_def]
 
-/-- **Every pattern is a polynomial pattern up to a determinant shift**: some shift by a natural
+/-- *Every pattern is a polynomial pattern up to a determinant shift*: some shift by a natural
 number makes all of its entries nonnegative. -/
 theorem exists_zero_le_shift (P : GTPattern n) : ∃ m : ℕ, 0 ≤ P.shift m := by
   refine ⟨(∑ i ∈ Finset.range (n + 1), ∑ j ∈ Finset.range (n + 1), |P i j|).toNat,

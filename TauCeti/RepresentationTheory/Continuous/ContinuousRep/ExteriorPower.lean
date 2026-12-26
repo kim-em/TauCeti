@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Continuity
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 public import TauCeti.RepresentationTheory.Continuous.ExteriorPower
 
+set_option doc.verso true
+
 /-!
 # Exterior powers of jointly continuous representations
 
@@ -16,8 +18,8 @@ The exterior powers of a finite module with a jointly continuous action again ca
 jointly continuous actions for the module topology. In particular the top exterior power
 can be compared with the determinant representation when the rank is constant.
 
-Joint continuity follows from `Representation.continuous_exteriorPower_apply` by the orbit
-criterion `TauCeti.ContinuousRep.ofOrbit` for finite modules.
+Joint continuity follows from {name}`Representation.continuous_exteriorPower_apply` by the orbit
+criterion {name}`TauCeti.ContinuousRep.ofOrbit` for finite modules.
 -/
 
 public section

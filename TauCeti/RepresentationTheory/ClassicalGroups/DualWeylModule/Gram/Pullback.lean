@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.B
 import TauCeti.Algebra.Star.Pi
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback bounds for tensor products of Weyl Gram forms
 
@@ -19,7 +21,8 @@ changes the scalar and the input vector, not the integral matrices. Thus the bou
 absolute value of the image of the scalar, without requiring the endomorphism to preserve
 absolute values or commute with complex conjugation.
 
-For branching matrices, this tensor step occurs in `New.Data.weylNormSq_restrictToY_le` of
+For branching matrices, this tensor step occurs in the source's lemma bounding the Weyl norm square
+under restriction of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainValuation.lean).
 -/
 
@@ -30,10 +33,10 @@ open scoped ComplexOrder MatrixOrder
 
 namespace TauCeti.DualWeylModule
 
-/-- The squared Gram length after applying a scalar times a tensor of integral matrices,
-then applying `σ` to the entries, is at most the squared Gram length of the conjugate
-input times `‖σ c‖² · exp (∑ s, e s)`. The hypotheses are one-place pullback bounds, in the
-Löwner order, for the standard Weyl Gram matrices. The matrices may be arbitrary integral
+/-- The squared Gram length after applying a scalar times a tensor of integral matrices, then
+applying {lean}`σ` to the entries, is at most the squared Gram length of the conjugate input times
+$`\|\sigma(c)\|^2 \cdot \exp\left(\sum_s e(s)\right)`. The hypotheses are one-place pullback bounds,
+in the Löwner order, for the standard Weyl Gram matrices. The matrices may be arbitrary integral
 matrices, in particular branching matrices. -/
 theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_le {S : Type*} [Fintype S] [DecidableEq S]
     (n m : S → ℕ) (μ ν : S → YoungDiagram)

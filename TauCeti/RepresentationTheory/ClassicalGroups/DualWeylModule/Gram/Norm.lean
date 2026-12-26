@@ -12,59 +12,77 @@ import Mathlib.Analysis.Matrix.PosDef
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular-value operator norm bounds for Schur matrices in the Weyl Gram norm
 
-For a rectangular matrix `z : Matrix (Fin N') (Fin N) ℂ` and Young diagrams `μ`, `ν` with `ν`
-obtained by prepending `d` full columns of height `N` to `μ`, the Hermitian adjoint formula
-(`TauCeti.DualWeylModule.conjTranspose_submatrix_schurMatrix_mul_gramMatrix_mul`) expresses the
-Gram norm squared of `S_ν(z) *ᵥ ξ` as `det(zᴴ * z)^d` times
-`star ξ ⬝ᵥ (gramMatrix ℂ N μ *ᵥ (schurMatrix μ (zᴴ * z) *ᵥ ξ))`.
+For a rectangular matrix
+$`z : \operatorname{Matrix}(\operatorname{Fin}(N'), \operatorname{Fin}(N), \mathbb{C})` and Young
+diagrams $`\mu`, $`\nu` with $`\nu` obtained by prepending $`d` full columns of height $`N` to
+$`\mu`, the Hermitian adjoint formula
+({name}`TauCeti.DualWeylModule.conjTranspose_submatrix_schurMatrix_mul_gramMatrix_mul`) expresses
+the Gram norm squared of $`S_\nu(z)\,\xi` as $`\det(z^H z)^d` times
+$`\operatorname{star}(\xi) \cdot (\operatorname{gramMatrix}(\mathbb{C}, N, \mu)\,(\operatorname{schurMatrix}(\mu, z^H z)\,\xi))`.
 
-Diagonalizing the positive semidefinite matrix `zᴴ * z` into its decreasing eigenvalue list
-`ρ = hH.eigenvalues₀` (`0 ≤ ρ`, `Antitone ρ`, `∑ i, ρ i = ∑ a, ∑ b, ‖z a b‖ ^ 2`) and conjugating
-the unitary factor onto `ξ` (which preserves the Gram norm by unitary invariance) reduces the bound
-to a non-negative antitone diagonal matrix `diagonal ρ`. On the tensor embedding, `diagonal ρ` acts
-diagonally (`TauCeti.DualWeylModule.tensorCompound_diagonal`), and each column-strict filling `S`
-contributes a product bounded above by `∏ i : Fin N, ρ i ^ μ.rowLen i`
-(`TauCeti.ColumnStrictFilling.prod_le_prod_pow_rowLen`). Multiplying by
-`det(zᴴ * z)^d = ∏ i : Fin N, ρ i ^ d` yields the bound with exponents `ν.rowLen i`, both at a
-single place and for any finite family of places `Φ`.
+Diagonalizing the positive semidefinite matrix $`z^H z` into its decreasing eigenvalue list $`\rho`
+given by {name}`Matrix.IsHermitian.eigenvalues₀` applied to the Hermitian proof hH ($`0 \le \rho`,
+$`\operatorname{Antitone}(\rho)`, $`\sum_i \rho(i) = \sum_a \sum_b \|z(a, b)\|^2`) and conjugating
+the unitary factor onto $`\xi` (which preserves the Gram norm by unitary invariance) reduces the
+bound to a non-negative antitone diagonal matrix $`\operatorname{diagonal}(\rho)`. On the tensor
+embedding, $`\operatorname{diagonal}(\rho)` acts diagonally
+({name}`TauCeti.DualWeylModule.tensorCompound_diagonal`), and each column-strict filling $`S`
+contributes a product bounded above by
+$`\prod_{i : \operatorname{Fin}(N)} \rho(i)^{\operatorname{rowLen}(\mu, i)}`
+({name}`TauCeti.ColumnStrictFilling.prod_le_prod_pow_rowLen`). Multiplying by
+$`\det(z^H z)^d = \prod_{i : \operatorname{Fin}(N)} \rho(i)^d` yields the bound with exponents
+$`\operatorname{rowLen}(\nu, i)`, both at a single place and for any finite family of places
+$`\Phi`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.kroneckerPi_gramMatrix_eq_conjTranspose_mul` and
-  `TauCeti.DualWeylModule.re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_eq_sum_norm_sq`: the
-  Kronecker product of Weyl Gram matrices factors as `Eᴴ * E`, and over `ℂ` the real part of the
-  multi-place Weyl Gram pairing equals the sum of squared norms of the tensor-embedded coordinates.
-* `TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_schurMatrix_diagonal_le`,
-  `re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_diagonal_le`, and
-  `re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_conj_diagonal_le` (in
-  `TauCeti.DualWeylModule`): single-place, multi-place, and unitary-conjugate Gram norm bounds for
-  non-negative antitone diagonal matrices.
-* `TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec_le` gives the
-  single-place bound for the full Schur matrix over `ℝ` or `ℂ`, with the weights given explicitly
-  by the sorted eigenvalues and no shape-fit assumption. Its existential form also gives the sum
-  of the weights.
-* `TauCeti.DualWeylModule.exists_re_star_dotProduct_gramMatrix_mulVec_submatrix_schurMatrix_le` and
-  `exists_re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_submatrix_schurMatrix_le` (in
-  `TauCeti.DualWeylModule`): single-place and multi-place operator norm bounds in the Weyl Gram
-  norm with `d` full columns split off.
+* {forward}`TauCeti.DualWeylModule.kroneckerPi_gramMatrix_eq_conjTranspose_mul` and
+  {forward}`TauCeti.DualWeylModule.re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_eq_sum_norm_sq`:
+  the Kronecker product of Weyl Gram matrices factors as $`E^H E`, and over $`\mathbb{C}` the real
+  part of the multi-place Weyl Gram pairing equals the sum of squared norms of the tensor-embedded
+  coordinates.
+* {forward}`TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_schurMatrix_diagonal_le`,
+  {forward (full := TauCeti.DualWeylModule.re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_diagonal_le)}`re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_diagonal_le`,
+  and
+  {forward (full := TauCeti.DualWeylModule.re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_conj_diagonal_le)}`re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_conj_diagonal_le`
+  (in the namespace TauCeti.DualWeylModule): single-place, multi-place, and unitary-conjugate Gram
+  norm bounds for non-negative antitone diagonal matrices.
+* {forward}`TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec_le` gives
+  the single-place bound for the full Schur matrix over $`\mathbb{R}` or $`\mathbb{C}`, with the
+  weights given explicitly by the sorted eigenvalues and no shape-fit assumption. Its existential
+  form also gives the sum of the weights.
+* {forward}`TauCeti.DualWeylModule.exists_re_star_dotProduct_gramMatrix_mulVec_submatrix_schurMatrix_le`
+  and
+  {forward (full := TauCeti.DualWeylModule.exists_re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_submatrix_schurMatrix_le)}`exists_re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_submatrix_schurMatrix_le`
+  (in the namespace TauCeti.DualWeylModule): single-place and multi-place operator norm bounds in
+  the Weyl Gram norm with $`d` full columns split off.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003), II.8.17.
-* R. Goodman and N. R. Wallach, *Symmetry, representations, and invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), ch. 5.
+* R. Goodman and N. R. Wallach, _Symmetry, representations, and invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), ch. 5.
 
 ## Provenance
 
-Adapted and generalized from `New.weylNormSq_schur_le` in `src/Lib/GLn/SchurModule/SchurNorm.lean`
-of `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-revision `72fead1`, formulated here in the semistandard-tableau basis using `gramMatrix`,
-`tensorCompound`, and Mathlib's decreasing eigenvalues `Matrix.IsHermitian.eigenvalues₀`.
+Adapted and generalized from the source's lemma New.weylNormSq_schur_le in
+[src/Lib/GLn/SchurModule/SchurNorm.lean][SchurNorm] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), revision
+[72fead1][grhlean-72fead1], formulated here in the semistandard-tableau basis using
+{forward_lean (ns := TauCeti.DualWeylModule)}`gramMatrix`,
+{name (full := TauCeti.DualWeylModule.tensorCompound)}`tensorCompound`, and Mathlib's decreasing
+eigenvalues {name}`Matrix.IsHermitian.eigenvalues₀`.
+
+[SchurNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/SchurNorm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -114,7 +132,7 @@ private theorem posSemidef_smul_one_sub_tensorCompound (B : Matrix (Fin n) (Fin 
     hD.mul_mul_conjTranspose_same V
 
 /-- The squared Weyl Gram norm of the Schur image is at most the squared Weyl Gram norm of
-its input times the product of the eigenvalues of `Aᴴ * A` in decreasing order, each raised to
+its input times the product of the eigenvalues of $`A^H A` in decreasing order, each raised to
 its row length. This includes full-height columns and does not require full rank. -/
 theorem re_star_dotProduct_gramMatrix_mulVec_schurMatrix_mulVec_le
     (A : Matrix (Fin m) (Fin n) 𝕜) (v : BoundedSSYT n μ → 𝕜) :
@@ -162,7 +180,7 @@ end SinglePlace
 
 section Diagonal
 
-/-- The Kronecker product of Weyl Gram matrices factors as `Eᴴ * E`, where `E` is the Kronecker
+/-- The Kronecker product of Weyl Gram matrices factors as $`E^H E`, where $`E` is the Kronecker
 product of the tensor embeddings. -/
 theorem kroneckerPi_gramMatrix_eq_conjTranspose_mul {R : Type*} [CommRing R] [StarRing R]
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ : Φ → YoungDiagram} :
@@ -172,8 +190,9 @@ theorem kroneckerPi_gramMatrix_eq_conjTranspose_mul {R : Type*} [CommRing R] [St
   simp only [gramMatrix_def, Matrix.conjTranspose_kroneckerPi, ← Matrix.kroneckerPi_mul,
     conjTranspose_tensorEmbedding]
 
-/-- Over `ℂ`, the real part of the multi-place Weyl Gram pairing `star ξ ⬝ᵥ G *ᵥ ξ` equals the
-sum of squared norms `∑ S, ‖(E *ᵥ ξ) S‖ ^ 2` of the tensor-embedded coordinates. -/
+/-- Over $`\mathbb{C}`, the real part of the multi-place Weyl Gram pairing
+$`\operatorname{star}(\xi) \cdot (G\,\xi)` equals the sum of squared norms
+$`\sum_S \|(E\,\xi)(S)\|^2` of the tensor-embedded coordinates. -/
 theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_eq_sum_norm_sq
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     (ξ : (∀ τ, BoundedSSYT (N τ) (μ τ)) → ℂ) :
@@ -184,10 +203,13 @@ theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_eq_sum_norm_sq
   simp only [dotProduct, Pi.star_apply, Complex.re_sum, Complex.star_def,
     Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
 
-/-- **Multi-place diagonal Gram norm bound.** For a family of non-negative antitone tuples
-`ρ τ : Fin (N τ) → ℝ`, the real part of the Weyl Gram pairing of `ξ` with
-`kroneckerPi (fun τ ↦ schurMatrix (μ τ) (diagonal (ρ τ))) *ᵥ ξ` is at most
-`(∏ τ, ∏ i, ρ τ i ^ (μ τ).rowLen i) * ‖ξ‖²_G`. -/
+/-- *Multi-place diagonal Gram norm bound.* For a family of non-negative antitone tuples
+$`\rho(\tau) : \operatorname{Fin}(N(\tau)) \to \mathbb{R}`, the real part of the Weyl Gram pairing
+of {lean}`ξ` with
+$`\operatorname{kroneckerPi}(\tau \mapsto \operatorname{schurMatrix}(\mu(\tau), \operatorname{diagonal}(\rho(\tau))))\,\xi`
+is at most
+$`\left(\prod_\tau \prod_i \rho(\tau, i)^{\operatorname{rowLen}(\mu(\tau), i)}\right) \|\xi\|_G^2`.
+-/
 theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_diagonal_le
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     {ρ : ∀ τ, Fin (N τ) → ℝ} (hρ_nn : ∀ τ i, 0 ≤ ρ τ i) (hρ_anti : ∀ τ, Antitone (ρ τ))
@@ -231,9 +253,11 @@ theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_diagonal_le
     (fun τ _ ↦ Finset.prod_nonneg fun j _ ↦ Finset.prod_nonneg fun i _ ↦ hρ_nn τ i)
     fun τ _ ↦ (S τ).prod_le_prod_pow_rowLen (hρ_nn τ) (hρ_anti τ)
 
-/-- **Single-place diagonal Gram norm bound.** For a non-negative antitone tuple `ρ : Fin N → ℝ`,
-the real part of the Weyl Gram pairing of `ξ` with `schurMatrix μ (diagonal ρ) *ᵥ ξ` is at most
-`(∏ i : Fin N, ρ i ^ μ.rowLen i) * ‖ξ‖²_G`. -/
+/-- *Single-place diagonal Gram norm bound.* For a non-negative antitone tuple
+{lean}`ρ : Fin N → ℝ`, the real part of the Weyl Gram pairing of {lean}`ξ` with
+$`\operatorname{schurMatrix}(\mu, \operatorname{diagonal}(\rho))\,\xi` is at most
+$`\left(\prod_{i : \operatorname{Fin}(N)} \rho(i)^{\operatorname{rowLen}(\mu, i)}\right) \|\xi\|_G^2`.
+-/
 theorem re_star_dotProduct_gramMatrix_mulVec_schurMatrix_diagonal_le
     {N : ℕ} {μ : YoungDiagram} {ρ : Fin N → ℝ} (hρ_nn : ∀ i, 0 ≤ ρ i) (hρ_anti : Antitone ρ)
     (ξ : BoundedSSYT N μ → ℂ) :
@@ -251,9 +275,9 @@ end Diagonal
 
 section SingularValue
 
-/-- **Multi-place unitary-conjugate diagonal Gram norm bound.** Conjugating a non-negative antitone
+/-- *Multi-place unitary-conjugate diagonal Gram norm bound.* Conjugating a non-negative antitone
 diagonal matrix by a unitary matrix at each place preserves the Weyl Gram norm bound by unitary
-invariance (`star_dotProduct_prodGramMatrix_mulVec_schurMatrix`). -/
+invariance ({name}`star_dotProduct_prodGramMatrix_mulVec_schurMatrix`). -/
 theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_conj_diagonal_le
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ] {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     {ρ : ∀ τ, Fin (N τ) → ℝ} (hρ_nn : ∀ τ i, 0 ≤ ρ τ i) (hρ_anti : ∀ τ, Antitone (ρ τ))
@@ -294,11 +318,15 @@ theorem re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_conj_diagon
   rw [hSconj, hconj, hnorm_η]
   exact re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_schurMatrix_diagonal_le hρ_nn hρ_anti η
 
-/-- **Multi-place singular-value operator norm bound in the Weyl Gram norm.** For any finite family
-of places `Φ`, rectangular complex matrices `z τ : Matrix (Fin (N' τ)) (Fin (N τ)) ℂ`, and diagrams
-`ν τ` obtained by prepending `d τ` full columns of height `N τ` to `μ τ`, there exist non-negative
-antitone `ρ τ : Fin (N τ) → ℝ` with `∑ i, ρ τ i = ∑ a, ∑ b, ‖z τ a b‖ ^ 2` such that for every
-`ξ`, `‖S_ν(z) *ᵥ ξ‖²_{G'} ≤ (∏ τ, ∏ i : Fin (N τ), ρ τ i ^ (ν τ).rowLen i) * ‖ξ‖²_G`. -/
+/-- *Multi-place singular-value operator norm bound in the Weyl Gram norm.* For any finite family of
+places {lean}`Φ`, rectangular complex matrices
+$`z(\tau) : \operatorname{Matrix}(\operatorname{Fin}(N'(\tau)), \operatorname{Fin}(N(\tau)), \mathbb{C})`,
+and diagrams $`\nu \tau` obtained by prepending $`d \tau` full columns of height $`N \tau` to
+$`\mu \tau`, there exist non-negative antitone
+$`\rho(\tau) : \operatorname{Fin}(N(\tau)) \to \mathbb{R}` with
+$`\sum_i \rho(\tau, i) = \sum_a \sum_b \|z(\tau, a, b)\|^2` such that for every $`\xi`,
+$`\|S_\nu(z)\,\xi\|_{G'}^2 \le \left(\prod_\tau \prod_{i : \operatorname{Fin}(N(\tau))} \rho(\tau, i)^{\operatorname{rowLen}(\nu(\tau), i)}\right) \|\xi\|_G^2`.
+-/
 theorem exists_re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_submatrix_schurMatrix_le
     {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
     {N N' : Φ → ℕ} {μ ν : Φ → YoungDiagram} {d : Φ → ℕ}
@@ -362,11 +390,13 @@ theorem exists_re_star_dotProduct_kroneckerPi_gramMatrix_mulVec_submatrix_schurM
   rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ ↦ by rw [h τ i i.isLt, pow_add, mul_comm]
 
-/-- **Single-place singular-value operator norm bound in the Weyl Gram norm.** For a rectangular
-complex matrix `z : Matrix (Fin N') (Fin N) ℂ` and a diagram `ν` obtained by prepending `d` full
-columns of height `N` to `μ`, there exist non-negative antitone `ρ : Fin N → ℝ` with
-`∑ i, ρ i = ∑ a, ∑ b, ‖z a b‖ ^ 2` such that for every `ξ`,
-`‖S_ν(z) *ᵥ ξ‖²_{G'} ≤ (∏ i : Fin N, ρ i ^ ν.rowLen i) * ‖ξ‖²_G`. -/
+/-- *Single-place singular-value operator norm bound in the Weyl Gram norm.* For a rectangular
+complex matrix {lean}`z : Matrix (Fin N') (Fin N) ℂ` and a diagram {lean}`ν` obtained by prepending
+{lean}`d` full columns of height {lean}`N` to {lean}`μ`, there exist non-negative antitone
+$`\rho : \operatorname{Fin}(N) \to \mathbb{R}` with $`\sum_i \rho(i) = \sum_a \sum_b \|z(a, b)\|^2`
+such that for every $`\xi`,
+$`\|S_\nu(z)\,\xi\|_{G'}^2 \le \left(\prod_{i : \operatorname{Fin}(N)} \rho(i)^{\operatorname{rowLen}(\nu, i)}\right) \|\xi\|_G^2`.
+-/
 theorem exists_re_star_dotProduct_gramMatrix_mulVec_submatrix_schurMatrix_le
     {N N' d : ℕ} {μ ν : YoungDiagram}
     (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N) (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d)

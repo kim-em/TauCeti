@@ -14,69 +14,73 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Rational
 -- The restriction of a rational function to the diagonal torus; this module also re-exports
 -- `TauCeti.laurentFunctions` and `TauCeti.linearIndependent_weightCharHom`.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LaurentFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight-space decomposition of a rational representation
 
-A rational representation of `GL n ℂ` is the internal direct sum of its weight spaces: the
-diagonal torus is simultaneously diagonalizable on it, and every joint eigencharacter occurring in
-it is among the monomial characters `t ↦ ∏ i, tᵢ ^ lᵢ` of the torus. Which of those characters
-actually occur — equivalently, which weight spaces are nonzero — is not determined here; the
-decomposition is indexed by all of `Fin n → ℤ`. This file proves that
-(`TauCeti.IsRationalRep.isInternal_weightSpace`), completing the decomposition that
-`TauCeti.RepresentationTheory.ClassicalGroups.Weight.Basic` establishes only for the standard
-representation.
+A rational representation of $`\operatorname{GL} n \mathbb{C}` is the internal direct sum of its
+weight spaces: the diagonal torus is simultaneously diagonalizable on it, and every joint
+eigencharacter occurring in it is among the monomial characters $`t \mapsto \prod_i t_i^{l_i}` of
+the torus. Which of those characters actually occur — equivalently, which weight spaces are nonzero
+— is not determined here; the decomposition is indexed by all of {forward_lean}`Fin n → ℤ`. This
+file proves that ({forward}`TauCeti.IsRationalRep.isInternal_weightSpace`), completing the
+decomposition that {module}`TauCeti.RepresentationTheory.ClassicalGroups.Weight.Basic` establishes
+only for the standard representation.
 
 Rationality is what carries the argument, and it cannot be dropped: an abstract representation of
-the torus `(ℂˣ)ⁿ` on a finite-dimensional space need not be diagonalizable at all, and even a
-diagonalizable one has joint eigencharacters that are arbitrary homomorphisms `(ℂˣ)ⁿ → ℂˣ`,
-almost none of which is a monomial `t ↦ ∏ tᵢ ^ lᵢ`. Rationality forces both.
+the torus $`(\mathbb{C}^x)^n` on a finite-dimensional space need not be diagonalizable at all, and
+even a diagonalizable one has joint eigencharacters that are arbitrary homomorphisms
+$`(\mathbb{C}^x)^n \to \mathbb{C}^x`, almost none of which is a monomial
+$`t \mapsto \prod t_i^{l_i}`. Rationality forces both.
 
-The proof is the **Laurent expansion** of the torus action. Restricted along
-`Matrix.GeneralLinearGroup.diagonal`, the
-matrix entries of `ρ` are Laurent functions on the torus
-(`TauCeti.comp_diagGL_mem_laurentFunctions`), so `ρ (GeneralLinearGroup.diagonal t)` is a finite sum
-`∑_l (∏ i, tᵢ ^ lᵢ) • A l` with coefficients `A l` in `Module.End ℂ W` that do not depend on `t`
-(`TauCeti.IsRationalRep.exists_forall_diagGL_eq_sum_smul`). Comparing the expansion of
-`ρ (GeneralLinearGroup.diagonal (s * t))` with that of
-`ρ (GeneralLinearGroup.diagonal s) ∘ ρ (GeneralLinearGroup.diagonal t)` and using the linear
-independence
-of distinct characters
-(`TauCeti.linearIndependent_weightCharHom`) identifies the coefficients term by term:
-`ρ (GeneralLinearGroup.diagonal s)`
-acts on the image of `A l` by the character of `l`, so that image lies in the weight space of `l`
-(`TauCeti.apply_mem_weightSpace_of_forall_diagGL_eq_sum_smul`). Evaluating the expansion at `t = 1`
-writes the identity as `∑_l A l`, so every vector is a sum of weight vectors.
+The proof is the *Laurent expansion* of the torus action. Restricted along
+{name}`Matrix.GeneralLinearGroup.diagonal`, the matrix entries of $`\rho` are Laurent functions on
+the torus ({name}`TauCeti.comp_diagGL_mem_laurentFunctions`), so $`\rho(\operatorname{diag}(t))`
+is a finite sum $`\sum_l \left(\prod_i t_i^{l_i}\right) \cdot A(l)` with coefficients $`A(l)` in the
+ring {name}`Module.End` of $`\mathbb{C}`-linear endomorphisms of $`W` that do not depend on $`t`
+({forward}`TauCeti.IsRationalRep.exists_forall_diagGL_eq_sum_smul`). Comparing the expansion of
+$`\rho(\operatorname{diag}(s t))` with that of
+$`\rho(\operatorname{diag}(s)) \circ \rho(\operatorname{diag}(t))` and using the linear
+independence of distinct characters ({name}`TauCeti.linearIndependent_weightCharHom`) identifies the
+coefficients term by term: $`\rho(\operatorname{diag}(s))` acts on the image of $`A(l)` by the
+character of $`l`, so that image lies in the weight space of $`l`
+({forward}`TauCeti.apply_mem_weightSpace_of_forall_diagGL_eq_sum_smul`). Evaluating the expansion at
+$`t = 1` writes the identity as $`\sum_l A l`, so every vector is a sum of weight vectors.
 
 The tensor, symmetric and exterior powers of the standard representation are polynomial
-(`TauCeti.isPolynomialRep_tensorPowerRep` and its companions), hence rational
-(`TauCeti.IsPolynomialRep.isRationalRep`), so their decompositions are instances of the theorem
-below and are not restated as separate declarations.
+({name}`TauCeti.isPolynomialRep_tensorPowerRep` and its companions), hence rational
+({name}`TauCeti.IsPolynomialRep.isRationalRep`), so their decompositions are instances of the
+theorem below and are not restated as separate declarations.
 
-No `[FiniteDimensional ℂ W]` hypothesis is assumed: it is implied by `TauCeti.IsRationalRep.finite`,
-and an unused hypothesis on the statement would be both weaker and flagged by the linter.
+No {name}`FiniteDimensional` hypothesis on $`W` is assumed: it is implied by
+{name}`TauCeti.IsRationalRep.finite`, and an unused hypothesis on the statement would be both weaker
+and flagged by the linter.
 
 ## Main results
 
-* `TauCeti.IsRationalRep.exists_forall_diagGL_eq_sum_smul`: the Laurent expansion of a rational
-  representation on the diagonal torus.
-* `TauCeti.apply_mem_weightSpace_of_forall_diagGL_eq_sum_smul`: the coefficients of such an
+* {forward}`TauCeti.IsRationalRep.exists_forall_diagGL_eq_sum_smul`: the Laurent expansion of a
+  rational representation on the diagonal torus.
+* {forward}`TauCeti.apply_mem_weightSpace_of_forall_diagGL_eq_sum_smul`: the coefficients of such an
   expansion take their values in the weight space of their exponent. This step mentions no
   rationality, so it is stated over an arbitrary infinite field; only the three results whose
-  hypothesis is the `ℂ`-pinned `TauCeti.IsRationalRep` are stated over `ℂ`.
-* `TauCeti.IsRationalRep.iSup_weightSpace_eq_top` and
-  `TauCeti.IsRationalRep.isInternal_weightSpace`: **a rational representation of `GL n ℂ` is the
-  internal direct sum of its weight spaces.**
-* `TauCeti.IsRationalRep.exists_weightSpace_ne_bot`: a nonzero rational representation has a
-  weight.
-* `TauCeti.finite_setOf_weightSpace_ne_bot`: a finite-dimensional representation has only finitely
-  many weights. This reads off the independence of the weight spaces alone, so it needs neither
-  rationality nor an infinite field.
+  hypothesis is the $`\mathbb{C}`-pinned {name}`TauCeti.IsRationalRep` are stated over
+  $`\mathbb{C}`.
+* {forward}`TauCeti.IsRationalRep.iSup_weightSpace_eq_top` and
+  {forward}`TauCeti.IsRationalRep.isInternal_weightSpace`: *a rational representation of
+  $`\operatorname{GL} n \mathbb{C}` is the internal direct sum of its weight spaces.*
+* {forward}`TauCeti.IsRationalRep.exists_weightSpace_ne_bot`: a nonzero rational representation has
+  a weight.
+* {forward}`TauCeti.finite_setOf_weightSpace_ne_bot`: a finite-dimensional representation has only
+  finitely many weights. This reads off the independence of the weight spaces alone, so it needs
+  neither rationality nor an infinite field.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants* (2009), Section 1.5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_ (2009), Section 1.5.
 -/
 
 public section
@@ -94,10 +98,10 @@ section Expansion
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ρ : Representation ℂ (GL (Fin n) ℂ) W}
 
-/-- **The Laurent expansion of a rational representation on the diagonal torus.** The action of
-`GeneralLinearGroup.diagonal t` is a finite sum `∑ l ∈ S, (∏ i, tᵢ ^ lᵢ) • A l` whose coefficients
-`A l` do not depend
-on `t`: the matrix entries of `ρ` restrict to Laurent functions on the torus, and a Laurent
+/-- *The Laurent expansion of a rational representation on the diagonal torus.* The action of
+$`\operatorname{diag}(t)` ({name}`Matrix.GeneralLinearGroup.diagonal`) is a finite sum
+$`\sum_{l \in S} \left(\prod_i t_i^{l_i}\right) \cdot A(l)` whose coefficients $`A(l)` do not depend
+on $`t`: the matrix entries of {lean}`ρ` restrict to Laurent functions on the torus, and a Laurent
 function is a finite combination of characters. -/
 theorem IsRationalRep.exists_forall_diagGL_eq_sum_smul (h : IsRationalRep ρ) :
     ∃ (S : Finset (Fin n → ℤ)) (A : (Fin n → ℤ) → Module.End ℂ W),
@@ -137,10 +141,10 @@ variable {K : Type v} [Field K] [Infinite K]
 variable {W : Type u} [AddCommGroup W] [Module K W]
 variable {ρ : Representation K (GL (Fin n) K) W}
 
-/-- **The coefficient operators are torus-equivariant against every functional.** If a
-representation expands over a finite set of characters with `End`-valued coefficients, then each
-coefficient `A l` scales by its own character `l` under the diagonal torus, as tested by any
-linear functional. -/
+/-- *The coefficient operators are torus-equivariant against every functional.* If a representation
+expands over a finite set of characters with $`\operatorname{End}`-valued coefficients, then each
+coefficient {lean}`A l` scales by its own character {lean}`l` under the diagonal torus, as tested by
+any linear functional. -/
 private theorem apply_diagGL_coeff_eq_weightCharHom_mul {S : Finset (Fin n → ℤ)}
     {A : (Fin n → ℤ) → Module.End K W}
     (hA : ∀ t : Fin n → Kˣ, ρ (GeneralLinearGroup.diagonal t) = ∑ l ∈ S, weightCharHom K l t • A l)
@@ -185,10 +189,11 @@ private theorem apply_diagGL_coeff_eq_weightCharHom_mul {S : Finset (Fin n → �
     rw [Finset.sum_congr rfl fun l' _ ↦ e5 l', Finset.sum_sub_distrib, e4, sub_self]
   exact sub_eq_zero.mp (hli S _ hsum l hl)
 
-/-- **The coefficients of a Laurent expansion take their values in the weight spaces.** If the
-torus acts through a finite sum `∑ l ∈ S, (∏ i, tᵢ ^ lᵢ) • A l`, then every value of `A l` is a
-weight vector of weight `l`. Nothing is claimed here about `A l` being idempotent, or acting as
-the identity on the weight space of `l`; only its image is located.
+/-- *The coefficients of a Laurent expansion take their values in the weight spaces.* If the torus
+acts through a finite sum $`\sum_{l \in S} \left(\prod_i t_i^{l_i}\right) \cdot A(l)`, then every
+value of {lean}`A l` is a weight vector of weight {lean}`l`. Nothing is claimed here about
+{lean}`A l` being idempotent, or acting as the identity on the weight space of {lean}`l`; only its
+image is located.
 
 Nothing in this statement refers to rationality, so the base field is an arbitrary infinite field:
 the argument only needs distinct characters of the torus to stay linearly independent. -/
@@ -210,7 +215,7 @@ section Decomposition
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ρ : Representation ℂ (GL (Fin n) ℂ) W}
 
-/-- **The weight spaces of a rational representation span it.** Evaluating the Laurent expansion
+/-- *The weight spaces of a rational representation span it.* Evaluating the Laurent expansion
 at the identity of the torus writes the identity endomorphism as the sum of the expansion
 coefficients, and each of those takes its values in a weight space. -/
 theorem IsRationalRep.iSup_weightSpace_eq_top (h : IsRationalRep ρ) :
@@ -229,7 +234,7 @@ theorem IsRationalRep.iSup_weightSpace_eq_top (h : IsRationalRep ρ) :
   exact Submodule.sum_mem _ fun l hl ↦ Submodule.mem_iSup_of_mem l
     (apply_mem_weightSpace_of_forall_diagGL_eq_sum_smul hA hl w)
 
-/-- **A nonzero rational representation has a weight.** Its weight spaces span it, so they cannot
+/-- *A nonzero rational representation has a weight.* Its weight spaces span it, so they cannot
 all be zero. -/
 theorem IsRationalRep.exists_weightSpace_ne_bot [Nontrivial W] (h : IsRationalRep ρ) :
     ∃ l : Fin n → ℤ, weightSpace ρ l ≠ ⊥ := by
@@ -238,13 +243,13 @@ theorem IsRationalRep.exists_weightSpace_ne_bot [Nontrivial W] (h : IsRationalRe
   simp only [hbot, iSup_bot] at htop
   exact bot_ne_top htop
 
-/-- **The weight-space decomposition.** A rational representation of `GL n ℂ` is the internal direct
-sum of its weight spaces: the diagonal torus is simultaneously diagonalizable on it, and the
-decomposition is indexed by the integer weights `l`, the summand at `l` being the joint eigenspace
-of the character `t ↦ ∏ i, tᵢ ^ lᵢ`. The sum runs over all of `Fin n → ℤ`; which weights actually
-occur — that is, for which `l` the summand is nonzero — is not part of the statement. It is named
-for its conclusion, matching the standard- representation case
-`TauCeti.isInternal_weightSpace_stdRep`. -/
+/-- *The weight-space decomposition.* A rational representation of $`\operatorname{GL} n \mathbb{C}`
+is the internal direct sum of its weight spaces: the diagonal torus is simultaneously diagonalizable
+on it, and the decomposition is indexed by the integer weights $`l`, the summand at $`l` being the
+joint eigenspace of the character $`t \mapsto \prod_i t_i^{l_i}`. The sum runs over all of
+{lean}`Fin n → ℤ`; which weights actually occur — that is, for which $`l` the summand is nonzero —
+is not part of the statement. It is named for its conclusion, matching the standard- representation
+case {name}`TauCeti.isInternal_weightSpace_stdRep`. -/
 theorem IsRationalRep.isInternal_weightSpace (h : IsRationalRep ρ) :
     DirectSum.IsInternal fun l : Fin n → ℤ ↦ weightSpace ρ l :=
   isInternal_weightSpace_of_iSup_eq_top weightChar_injective h.iSup_weightSpace_eq_top
@@ -256,10 +261,10 @@ section Finiteness
 variable {K : Type v} [Field K]
 variable {W : Type u} [AddCommGroup W] [Module K W]
 
-/-- **A finite-dimensional representation has only finitely many weights.** Its weight spaces are
+/-- *A finite-dimensional representation has only finitely many weights.* Its weight spaces are
 independent as soon as distinct weights give distinct characters, and an independent family of
 submodules of a finite-dimensional module has only finitely many nonzero members. For a rational
-representation the finiteness hypothesis comes from `TauCeti.IsRationalRep.finite`. -/
+representation the finiteness hypothesis comes from {name}`TauCeti.IsRationalRep.finite`. -/
 theorem finite_setOf_weightSpace_ne_bot [Module.Finite K W]
     (hchar : Function.Injective (weightChar K (κ := Fin n)))
     (ρ : Representation K (GL (Fin n) K) W) :

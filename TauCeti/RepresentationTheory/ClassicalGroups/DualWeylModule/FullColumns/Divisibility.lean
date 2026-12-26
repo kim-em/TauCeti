@@ -8,27 +8,30 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.FullColumns.Basis
 import TauCeti.Combinatorics.Young.OfRowLens
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual Weyl polynomials with full columns are divisible by the leading minor
 
-Let `ν` be a Young diagram `μ` with `m` columns of the full height `N` prepended, both with at
-most `N` rows, and let `Δ` be the minor of the `N × n` matrix of variables on all rows and the
-first `N` columns, `N ≤ n`. The standard bideterminants of shape `ν` are `Δ ^ m` times those of
-shape `μ` (`TauCeti.DualWeylModule.fullColumnsBasis`), so every member of the dual Weyl module of
-`ν` is `Δ ^ m` times a member of the dual Weyl module of `μ`
-(`TauCeti.DualWeylModule.exists_eq_pow_mul_of_mem_dualWeylModule_rowLen`).
+Let $`\nu` be a Young diagram $`\mu` with $`m` columns of the full height $`N` prepended, both with
+at most $`N` rows, and let $`\Delta` be the minor of the $`N \times n` matrix of variables on all
+rows and the first $`N` columns, $`N \le n`. The standard bideterminants of shape $`\nu` are
+$`\Delta^m` times those of shape $`\mu` ({name}`TauCeti.DualWeylModule.fullColumnsBasis`), so every
+member of the dual Weyl module of $`\nu` is $`\Delta^m` times a member of the dual Weyl module of
+$`\mu` ({forward}`TauCeti.DualWeylModule.exists_eq_pow_mul_of_mem_dualWeylModule_rowLen`).
 
-For a square matrix of variables `Δ` is the determinant, and the statement reads in terms of
-column degrees: the dual Weyl module of the column degrees `d + m` is `det ^ m` times the dual
-Weyl module of the column degrees `d`
-(`TauCeti.DualWeylModule.mem_dualWeylModule_add_iff_exists_eq_det_pow_mul`). This is the twist by
-a power of the determinant character.
+For a square matrix of variables $`\Delta` is the determinant, and the statement reads in terms of
+column degrees: the dual Weyl module of the column degrees $`d + m` is $`\det^m` times the dual Weyl
+module of the column degrees $`d`
+({forward}`TauCeti.DualWeylModule.mem_dualWeylModule_add_iff_exists_eq_det_pow_mul`). This is the
+twist by a power of the determinant character.
 
 ## References
 
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129-165.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129-165.
 -/
 
 public section
@@ -39,10 +42,11 @@ namespace TauCeti.DualWeylModule
 
 variable {R : Type*} [CommRing R] {N n m : ℕ} {μ ν : YoungDiagram}
 
-/-- **Dividing by the leading minor.** Let `ν` be `μ` with `m` columns of the full height `N`
-prepended, both with at most `N` rows, and `N ≤ n`. Every member of the dual Weyl module of `ν`
-is `Δ ^ m` times a member of the dual Weyl module of `μ`, where `Δ` is the minor of the `N × n`
-matrix of variables on all rows and the first `N` columns. -/
+/-- *Dividing by the leading minor.* Let {lean}`ν` be {lean}`μ` with {lean}`m` columns of the full
+height {lean}`N` prepended, both with at most {lean}`N` rows, and $`N \le n`. Every member of the
+dual Weyl module of {lean}`ν` is $`\Delta^m` times a member of the dual Weyl module of {lean}`μ`,
+where $`\Delta` is the minor of the $`N \times n` matrix of variables on all rows and the first
+{lean}`N` columns. -/
 theorem exists_eq_pow_mul_of_mem_dualWeylModule_rowLen (hμ : μ.colLen 0 ≤ N)
     (hν : ν.colLen 0 ≤ N) (h : ∀ i < N, ν.rowLen i = μ.rowLen i + m) (hN : N ≤ n)
     {f : MvPolynomial (Fin N × Fin n) R}
@@ -60,7 +64,7 @@ theorem exists_eq_pow_mul_of_mem_dualWeylModule_rowLen (hμ : μ.colLen 0 ≤ N)
     rw [Submodule.coe_smul, coe_fullColumnsBasis, mul_smul_comm]
 
 /-- The determinant of the square matrix of variables lies in the dual Weyl module of the
-constant column degrees `1`. -/
+constant column degrees $`1`. -/
 theorem det_mvPolynomialX_mem_dualWeylModule :
     (mvPolynomialX (Fin n) (Fin n) R).det ∈ dualWeylModule R n fun _ : Fin n ↦ 1 := by
   have h := mvPolynomialMinor_mem_dualWeylModule R (le_refl n) (id : Fin n → Fin n)
@@ -69,9 +73,9 @@ theorem det_mvPolynomialX_mem_dualWeylModule :
   funext s
   simp
 
-/-- **Twisting by the determinant.** For a square matrix of variables, the dual Weyl module of
-the column degrees `d + m` consists of the products of `det ^ m` and the members of the dual Weyl
-module of the column degrees `d`. -/
+/-- *Twisting by the determinant.* For a square matrix of variables, the dual Weyl module of
+the column degrees $`d + m` consists of the products of $`\det^m` and the members of the dual Weyl
+module of the column degrees {lean}`d`. -/
 theorem mem_dualWeylModule_add_iff_exists_eq_det_pow_mul {d : Fin n → ℕ}
     {f : MvPolynomial (Fin n × Fin n) R} :
     (f ∈ dualWeylModule R n fun i ↦ d i + m) ↔

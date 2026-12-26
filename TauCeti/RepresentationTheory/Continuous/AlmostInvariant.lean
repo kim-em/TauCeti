@@ -12,25 +12,28 @@ import TauCeti.RepresentationTheory.Invariants
 import TauCeti.Topology.MetricSpace.SimultaneousApproximation
 import TauCeti.RepresentationTheory.RelativeNorm
 
+set_option doc.verso true
+
 /-!
 # Almost invariant vectors
 
 A representation has almost invariant vectors if every finite set of group elements moves some
 unit vector by arbitrarily little. Restriction along a homomorphism preserves this condition, and
-almost invariant vectors yield a directed net of unit vectors whose displacements tend to `0` at
+almost invariant vectors yield a directed net of unit vectors whose displacements tend to $`0` at
 every element of the monoid. Its failure is characterized by a finite quadratic lower bound on
 orbit displacements. For finite groups it is equivalent to the existence of a nonzero invariant
 vector, without unitarity or completeness assumptions. Almost invariant vectors also have
 arbitrarily small total squared displacement on any finite set.
 
-The quantitative averaging lemma works for a subgroup `S` of finite index: averaging the translates
-of an `S`-invariant vector over the coset representatives of `S` gives a vector invariant under the
-whole group, and it is close to the original vector when those representatives move it little. This
-is the averaging step in the finite-index transfer of relative property (T); for a finite group,
-taking `S = ⊥`, it produces an invariant vector close to a vector whose entire orbit is close to it.
+The quantitative averaging lemma works for a subgroup $`S` of finite index: averaging the translates
+of an $`S`-invariant vector over the coset representatives of $`S` gives a vector invariant under
+the whole group, and it is close to the original vector when those representatives move it little.
+This is the averaging step in the finite-index transfer of relative property (T); for a finite
+group, taking $`S = \bot`, it produces an invariant vector close to a vector whose entire orbit is
+close to it.
 
-The definition follows Anantharaman–Popa, *An Introduction to II₁ Factors*, Definition 14.1.1.
-The average over coset representatives is `Representation.relNorm`, divided by the index.
+The definition follows Anantharaman–Popa, _An Introduction to II₁ Factors_, Definition 14.1.1.
+The average over coset representatives is {name}`Representation.relNorm`, divided by the index.
 -/
 
 public section
@@ -100,8 +103,8 @@ theorem HasAlmostInvariantVectors.exists_sum_norm_sq_lt
   have hmul := (div_mul_cancel₀ ε hd.ne').symm
   nlinarith
 
-/-- Extract a directed net of unit vectors whose displacements tend to `0` at every monoid element
-from `ContRepresentation.HasAlmostInvariantVectors`. -/
+/-- Extract a directed net of unit vectors whose displacements tend to $`0` at every monoid element
+from {name}`ContRepresentation.HasAlmostInvariantVectors`. -/
 theorem HasAlmostInvariantVectors.exists_unit_net_tendsto_sub_zero
     (hρ : ρ.HasAlmostInvariantVectors) :
     ∃ v : Finset G × ℕ → V, (∀ p, ‖v p‖ = 1) ∧
@@ -164,9 +167,10 @@ section FiniteIndex
 
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
 
-/-- Let `v` be fixed by a subgroup `S` of finite index. If each chosen representative of the
-cosets of `S` moves `v` by less than `ε`, then averaging the translates of `v` over these
-representatives produces a vector fixed by the whole group within `ε` of `v`. -/
+/-- Let {lean}`v` be fixed by a subgroup {lean}`S` of finite index. If each chosen representative of
+the cosets of {lean}`S` moves {lean}`v` by less than {lean}`ε`, then averaging the translates of
+{lean}`v` over these representatives produces a vector fixed by the whole group within {lean}`ε` of
+{lean}`v`. -/
 theorem exists_invariant_norm_sub_lt_of_finiteIndex (ρ : ContRepresentation 𝕜 G V)
     {S : Subgroup G} [S.FiniteIndex] {v : V} (hv : v ∈ (ρ.restrict S.subtype).invariants)
     {ε : ℝ} (hε : ∀ q : G ⧸ S, ‖ρ q.out v - v‖ < ε) :
@@ -196,8 +200,8 @@ section Finite
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [Finite G] [NormedAddCommGroup V]
   [NormedSpace 𝕜 V]
 
-/-- If every group element moves a vector by less than `ε`, averaging produces an invariant
-vector within `ε` of it. This does not require the representation to be unitary. -/
+/-- If every group element moves a vector by less than {lean}`ε`, averaging produces an invariant
+vector within {lean}`ε` of it. This does not require the representation to be unitary. -/
 theorem exists_invariant_norm_sub_lt (ρ : ContRepresentation 𝕜 G V) {v : V} {ε : ℝ}
     (hv : ∀ g, ‖ρ g v - v‖ < ε) :
     ∃ w : V, w ∈ ρ.invariants ∧ ‖w - v‖ < ε :=

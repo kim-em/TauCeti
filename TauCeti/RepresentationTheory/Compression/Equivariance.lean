@@ -7,18 +7,24 @@ module
 
 public import TauCeti.RepresentationTheory.Unitary
 
+set_option doc.verso true
+
 /-!
 # Equivariance from compressed matrix coefficients
 
-Given a linear map `P` into a unitary representation `ρ`, write `C(g) = P† ρ(g) P`.
-Right covariance of `C` at the two test elements `1` and `t⁻¹` already forces `ρ(t) P = P A`
-for the proposed source operator `A`. This does not require `P` to be injective. For a unitary
-source action of a subgroup, adjoints give left covariance, which is inherited by the residual
-obtained by subtracting the source action extended by zero.
+Given a linear map $`P` into a unitary representation $`\rho`, write $`C(g) = P^\dagger \rho(g) P`.
+Right covariance of $`C` at the two test elements $`1` and $`t^{-1}` already forces
+$`\rho(t) P = P A` for the proposed source operator $`A`. This does not require $`P` to be
+injective. For a unitary source action of a subgroup, adjoints give left covariance, which is
+inherited by the residual obtained by subtracting the source action extended by zero.
 
-The compression and residual identities correspond to `rep_comp_eq_comp_besselTranslate`
-and `adjoint_comp_rep_mul_left` in `New/Spanning/Unfolding/Moments.lean` of
+The compression and residual identities correspond to the source's lemma on composing the
+representation with the Bessel translate and [adjoint\_comp\_rep\_mul\_left][Moments-382] in
+[New/Spanning/Unfolding/Moments.lean][Moments] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src).
+
+[Moments]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean
+[Moments-382]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L382
 -/
 
 public section
@@ -31,9 +37,9 @@ variable {𝕜 G S T : Type*} [RCLike 𝕜] [Group G]
   [NormedAddCommGroup S] [InnerProductSpace 𝕜 S] [FiniteDimensional 𝕜 S]
   [NormedAddCommGroup T] [InnerProductSpace 𝕜 T] [FiniteDimensional 𝕜 T]
 
-/-- The covariance of a compressed action at the identity and at the inverse of `t`
-characterizes intertwining at `t`. No injectivity of `P` or isometry property for the proposed
-source operator is needed. -/
+/-- The covariance of a compressed action at the identity and at the inverse of {lean}`t`
+characterizes intertwining at {lean}`t`. No injectivity of {lean}`P` or isometry property for the
+proposed source operator is needed. -/
 theorem comp_eq_comp_iff_adjoint_comp_eq_and_adjoint_comp_inv_eq (ρ : Representation 𝕜 G T)
     {t : G} (hρ : ∀ y, ‖ρ t y‖ = ‖y‖) (P : S →ₗ[𝕜] T) (A : End 𝕜 S) :
     ρ t ∘ₗ P = P ∘ₗ A ↔
@@ -68,8 +74,8 @@ theorem comp_eq_comp_iff_adjoint_comp_eq_and_adjoint_comp_inv_eq (ρ : Represent
       rw [← ker_adjoint_comp_self D, hD, ker_zero]
     exact sub_eq_zero.mp (ker_eq_top.mp hker)
 
-/-- Norm preservation and intertwining at `h⁻¹` give left covariance of the compressed
-operators under translation by `φ h`, at any `g`. -/
+/-- Norm preservation and intertwining at $`h^{-1}` give left covariance of the compressed
+operators under translation by {lean}`φ h`, at any {lean}`g`. -/
 theorem adjoint_comp_mul_eq_of_intertwines (ρ : Representation 𝕜 G T)
     {H : Type*} [Group H] (φ : H →* G) (σ : Representation 𝕜 H S) (h : H)
     (hρ : ∀ y, ‖ρ (φ h⁻¹) y‖ = ‖y‖) (hσ : ∀ x, ‖σ h⁻¹ x‖ = ‖x‖)
@@ -84,7 +90,7 @@ theorem adjoint_comp_mul_eq_of_intertwines (ρ : Representation 𝕜 G T)
   rw [hAdj]
 
 /-- Subtracting the zero extension of the subgroup model preserves left covariance under
-translation by `h`, assuming norm preservation and intertwining at `h⁻¹`. -/
+translation by {lean}`h`, assuming norm preservation and intertwining at $`h^{-1}`. -/
 theorem adjoint_comp_comp_sub_extend_mul_eq_of_intertwines (ρ : Representation 𝕜 G T)
     (H : Subgroup G) (σ : Representation 𝕜 H S) (h : H)
     (hρ : ∀ y, ‖ρ (↑h⁻¹) y‖ = ‖y‖) (hσ : ∀ x, ‖σ h⁻¹ x‖ = ‖x‖)

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 public import Mathlib.LinearAlgebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the orthogonal group
@@ -17,10 +20,12 @@ bilinear pairing, and the corresponding character formulas.
 
 ## Main definitions
 
-* `TauCeti.stdOrthogonalRep` is the standard representation of `Matrix.orthogonalGroup`.
-* `TauCeti.stdOrthogonalFDRep` is its finite-dimensional bundled form.
-* `TauCeti.stdOrthogonalDualRep` is its contragredient.
-* `TauCeti.stdOrthogonalRepEquivDual` is the equivariant self-duality induced by the dot product.
+* {forward}`TauCeti.stdOrthogonalRep` is the standard representation of
+  {name}`Matrix.orthogonalGroup`.
+* {forward}`TauCeti.stdOrthogonalFDRep` is its finite-dimensional bundled form.
+* {forward}`TauCeti.stdOrthogonalDualRep` is its contragredient.
+* {forward}`TauCeti.stdOrthogonalRepEquivDual` is the equivariant self-duality induced by the dot
+  product.
 -/
 
 public section
@@ -111,7 +116,7 @@ theorem stdOrthogonalRep_dotProduct_stdOrthogonalRep
 noncomputable def stdOrthogonalRepToDual : (Fin n → k) ≃ₗ[k] Module.Dual k (Fin n → k) :=
   (Pi.basisFun k (Fin n)).toDualEquiv
 
-/-- `stdOrthogonalRepToDual` evaluates as the coordinate dot product. -/
+/-- {name}`stdOrthogonalRepToDual` evaluates as the coordinate dot product. -/
 theorem stdOrthogonalRepToDual_apply (v w : Fin n → k) :
     stdOrthogonalRepToDual k n v w = v ⬝ᵥ w := by
   rw [stdOrthogonalRepToDual, Module.Basis.toDualEquiv_apply]
@@ -124,7 +129,7 @@ theorem stdOrthogonalRep_injective : Function.Injective (stdOrthogonalRep k n) :
   apply stdRep_injective k n
   simpa only [stdOrthogonalRep, MonoidHom.comp_apply] using gh
 
-/-- The standard representation of the orthogonal group, bundled as an object of `FDRep`. -/
+/-- The standard representation of the orthogonal group, bundled as an object of {name}`FDRep`. -/
 noncomputable abbrev stdOrthogonalFDRep : FDRep k (Matrix.orthogonalGroup (Fin n) k) :=
   FDRep.of (stdOrthogonalRep k n)
 
@@ -179,7 +184,8 @@ theorem stdOrthogonalRepEquivDual_apply (v w : Fin n → k) :
     stdOrthogonalRepEquivDual k n v w = v ⬝ᵥ w :=
   stdOrthogonalRepToDual_apply k n v w
 
-/-- The dual standard representation of the orthogonal group, bundled as an object of `FDRep`. -/
+/-- The dual standard representation of the orthogonal group, bundled as an object of {name}`FDRep`.
+-/
 noncomputable abbrev stdOrthogonalDualFDRep : FDRep k (Matrix.orthogonalGroup (Fin n) k) :=
   FDRep.of (stdOrthogonalDualRep k n)
 

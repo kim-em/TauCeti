@@ -9,15 +9,17 @@ public import TauCeti.RepresentationTheory.Compact.Intertwiner.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 import Mathlib.Analysis.InnerProductSpace.Trace
 
+set_option doc.verso true
+
 /-!
 # Schur averaging for a multiplicity-one summand
 
-If `e : V → W` is an isometric intertwiner and generates the intertwiner space, then pairing a
-matrix coefficient of `W` with one of `V` only sees their components along the summand `e(V)`.
-The adjoint of `e` reads those components in the coordinates of `V`. This is the compact-group
+If $`e : V \to W` is an isometric intertwiner and generates the intertwiner space, then pairing a
+matrix coefficient of $`W` with one of $`V` only sees their components along the summand $`e(V)`.
+The adjoint of $`e` reads those components in the coordinates of $`V`. This is the compact-group
 calculation used for pairings of scalar automorphic forms after restriction of their types.
-The proof uses the Haar averaging and trace argument of Schur orthogonality (Bump, *Lie Groups*,
-2nd ed., Chapter 2), with `ContRepresentation.averageIntertwiner` for the two different types.
+The proof uses the Haar averaging and trace argument of Schur orthogonality (Bump, _Lie Groups_,
+2nd ed., Chapter 2), with {name}`ContRepresentation.averageIntertwiner` for the two different types.
 -/
 
 public section
@@ -31,9 +33,10 @@ variable {𝕜 H V W : Type*} [RCLike 𝕜] [Group H] [TopologicalSpace H] [IsTo
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [CompleteSpace W]
 
-/-- If all intertwiners into `ρ` are scalar multiples of the isometric embedding `e`, then the
-Haar pairing of a coefficient of `π` with a coefficient of `ρ`, multiplied by `dim V`, is the
-product of two pairings obtained by projecting the vectors of `ρ` along the adjoint of `e`. -/
+/-- If all intertwiners into {lean}`ρ` are scalar multiples of the isometric embedding {lean}`e`,
+then the Haar pairing of a coefficient of {lean}`π` with a coefficient of {lean}`ρ`, multiplied by
+$`\dim V`, is the product of two pairings obtained by projecting the vectors of {lean}`ρ` along the
+adjoint of {lean}`e`. -/
 theorem schur_orthogonality_branching (π : ContRepresentation 𝕜 H V) (hπ : Continuous π)
     (ρ : ContRepresentation 𝕜 H W) (hρ : Continuous ρ) (hunitary : ρ.IsUnitary)
     (e : ContIntertwiningMap π ρ) (he : Isometry e)

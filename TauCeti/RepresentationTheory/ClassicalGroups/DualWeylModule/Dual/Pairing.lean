@@ -8,30 +8,39 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Basic
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant pairings for dual Weyl modules
 
-Algebraic properties of bilinear pairings `v' ⬝ᵥ (gramMatrix R N μ' * J) *ᵥ v` on Weyl modules,
-motivated by the complementary-minor duality of `GL_N`:
+Algebraic properties of bilinear pairings
+$`v' \cdot (\operatorname{gramMatrix}(R, N, \mu') \cdot J) v` on Weyl modules, motivated by the
+complementary-minor duality of $`\operatorname{GL}_N`:
 
-* `TauCeti.DualWeylModule.dotProduct_gramMatrix_mul_mulVec_schurMatrix` and
-  `TauCeti.DualWeylModule.dotProduct_gramMatrix_mul_mulVec_det_zpow_smul_schurMatrix`: invariance
-  of `v' ⬝ᵥ (G_{μ'} * J) *ᵥ v` from the intertwining relation
-  `schurMatrix μ' g'ᵀ * J = J * ((a * b) • schurMatrix μ g)` with `g' * g = 1` (without assuming
-  invertibility of `J` or Gram isometry).
-* `TauCeti.DualWeylModule.exists_star_dotProduct_gramMatrix_mulVec_eq_and_dotProduct_map_eq`:
-  given a Gram isometry `Jᵀ * G_{μ'} * J = G_μ` and a star-invariant ring homomorphism
-  `φ : R →+* S`, represents `u ↦ u ⬝ᵥ (G_{μ'} * J).map φ *ᵥ v` as `star v' ⬝ᵥ G_{μ'} *ᵥ u` for
-  a vector `v'` with the same star-Gram norm as `v`.
+* {forward}`TauCeti.DualWeylModule.dotProduct_gramMatrix_mul_mulVec_schurMatrix` and
+  {forward}`TauCeti.DualWeylModule.dotProduct_gramMatrix_mul_mulVec_det_zpow_smul_schurMatrix`:
+  invariance of $`v' \cdot (G_{\mu'} \cdot J) v` from the intertwining relation
+  $`\operatorname{schurMatrix}(\mu', g'^T) \cdot J = J \cdot ((a \cdot b) \cdot \operatorname{schurMatrix}(\mu, g))`
+  with $`g' \cdot g = 1` (without assuming invertibility of $`J` or Gram isometry).
+* {forward}`TauCeti.DualWeylModule.exists_star_dotProduct_gramMatrix_mulVec_eq_and_dotProduct_map_eq`:
+  given a Gram isometry $`J^T \cdot G_{\mu'} \cdot J = G_{\mu}` and a star-invariant ring
+  homomorphism $`\varphi` from $`R` to $`S`, represents
+  $`u \mapsto u \cdot \varphi(G_{\mu'} \cdot J) v` (with $`\varphi` applied entrywise) as
+  $`\operatorname{star}(v') \cdot G_{\mu'} u` for a vector $`v'` with the same star-Gram norm as
+  $`v`.
 
 ## Attribution
 
-Adapted and generalized from `New.GL.exists_weylGram_mul_eq_hookNumber_dual_smul`,
-`New.IsHCParam.dotProduct_weylGram_mul_mulVec_weylRep`, and
-`New.exists_isDualPairing_of_isHCParam` in `grh/src/Lib/GLn/Dual.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-revision `72fead1`.
+Adapted and generalized from the source's lemma relating the Weyl Gram matrix to the hook-number
+dual, the source's lemma on invariance of the Weyl Gram pairing under the Weyl representation, and
+the source's lemma constructing a dual pairing from an HC parameter in
+[grh/src/Lib/GLn/Dual.lean][Dual] of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic PBC), revision [72fead1][grhlean-72fead1].
+
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,9 +51,9 @@ namespace TauCeti.DualWeylModule
 
 variable {R : Type*} [CommRing R] {N : ℕ} {μ μ' : YoungDiagram}
 
-/-- Invariance of `v' ⬝ᵥ (gramMatrix R N μ' * J) *ᵥ v`: if `g' * g = 1` and
-`schurMatrix μ' g'ᵀ * J = J * ((a * b) • schurMatrix μ g)`, then the pairing is invariant under
-`(a • schurMatrix μ' g, b • schurMatrix μ g)`. -/
+/-- Invariance of {lean}`v' ⬝ᵥ (gramMatrix R N μ' * J) *ᵥ v`: if $`g' \cdot g = 1` and
+{lean}`schurMatrix μ' g'ᵀ * J = J * ((a * b) • schurMatrix μ g)`, then the pairing is invariant
+under {lean}`(a • schurMatrix μ' g, b • schurMatrix μ g)`. -/
 theorem dotProduct_gramMatrix_mul_mulVec_schurMatrix
     {J : Matrix (BoundedSSYT N μ') (BoundedSSYT N μ) R}
     {g g' : Matrix (Fin N) (Fin N) R} {a b : R}
@@ -73,10 +82,11 @@ theorem dotProduct_gramMatrix_mul_mulVec_schurMatrix
     _ = v' ⬝ᵥ (gramMatrix R N μ' * J) *ᵥ v := by
       rw [hgg', schurMatrix_one, Matrix.one_mulVec]
 
-/-- Invariance of the dual pairing under determinant-twisted `GL_N(R)` actions: if
-`schurMatrix μ' (g⁻¹ : GL (Fin N) R).valᵀ * J = J * (((g.det ^ (e' + e) : Rˣ) : R) •
-schurMatrix μ g.val)`, then `v' ⬝ᵥ (gramMatrix R N μ' * J) *ᵥ v` is invariant under
-`(g.det ^ e' • schurMatrix μ' g, g.det ^ e • schurMatrix μ g)`. -/
+/-- Invariance of the dual pairing under determinant-twisted $`\operatorname{GL}_N(R)` actions: if
+{lean}`schurMatrix μ' (g⁻¹ : GL (Fin N) R).valᵀ * J = J * (((g.det ^ (e' + e) : Rˣ) : R) • schurMatrix μ g.val)`,
+then {lean}`v' ⬝ᵥ (gramMatrix R N μ' * J) *ᵥ v` is invariant under
+{lean}`((((g.det ^ e' : Rˣ) : R) • schurMatrix μ' g.val), (((g.det ^ e : Rˣ) : R) • schurMatrix μ g.val))`.
+-/
 theorem dotProduct_gramMatrix_mul_mulVec_det_zpow_smul_schurMatrix
     {J : Matrix (BoundedSSYT N μ') (BoundedSSYT N μ) R}
     (g : GL (Fin N) R) (e' e : ℤ)
@@ -89,10 +99,13 @@ theorem dotProduct_gramMatrix_mul_mulVec_det_zpow_smul_schurMatrix
   dotProduct_gramMatrix_mul_mulVec_schurMatrix
     (Units.inv_mul g) (by simpa [_root_.zpow_add, Units.val_mul] using hJ) v' v
 
-/-- For a Gram isometry `Jᵀ * gramMatrix R N μ' * J = gramMatrix R N μ` and a ring homomorphism
-`φ : R →+* S` into a commutative star ring with `star (φ x) = φ x`, every `v` admits `v'` with
-`star v' ⬝ᵥ gramMatrix S N μ' *ᵥ v' = star v ⬝ᵥ gramMatrix S N μ *ᵥ v` and
-`u ⬝ᵥ (gramMatrix R N μ' * J).map φ *ᵥ v = star v' ⬝ᵥ gramMatrix S N μ' *ᵥ u` for all `u`. -/
+/-- For a Gram isometry {lean}`Jᵀ * gramMatrix R N μ' * J = gramMatrix R N μ` and a ring
+homomorphism {lean}`φ : R →+* S` into a commutative star ring with
+$`\operatorname{star}(\varphi(x)) = \varphi(x)`, every {lean}`v` admits $`v'` with
+$`\operatorname{star}(v') \cdot \operatorname{gramMatrix}(S, N, \mu') v' = \operatorname{star}(v) \cdot \operatorname{gramMatrix}(S, N, \mu) v`
+and
+$`u \cdot \varphi(\operatorname{gramMatrix}(R, N, \mu') \cdot J) v = \operatorname{star}(v') \cdot \operatorname{gramMatrix}(S, N, \mu') u`
+(with $`\varphi` applied entrywise) for all $`u`. -/
 theorem exists_star_dotProduct_gramMatrix_mulVec_eq_and_dotProduct_map_eq
     {S : Type*} [CommRing S] [StarRing S] (φ : R →+* S) (hφ : ∀ x, star (φ x) = φ x)
     {J : Matrix (BoundedSSYT N μ') (BoundedSSYT N μ) R}

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.Instances.RealVectorSpace
 
+set_option doc.verso true
+
 /-!
 # Norm-smooth conjugation preserves smooth vectors
 

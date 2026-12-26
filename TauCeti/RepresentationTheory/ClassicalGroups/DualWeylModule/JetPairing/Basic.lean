@@ -13,59 +13,70 @@ public import TauCeti.RingTheory.MvPolynomial.JetPairing.Basic
 import Mathlib.Data.Nat.Factorial.BigOperators
 import TauCeti.Combinatorics.Young.Diagram
 import TauCeti.RingTheory.MvPolynomial.JetPairing.LinearSubstitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity and factorial upper bound for the jet (Fock) self-pairing of bideterminants
 
-On the polynomial model of dual Weyl modules, `MvPolynomial.jetPairing` serves as the Fock
+On the polynomial model of dual Weyl modules, {name}`MvPolynomial.jetPairing` serves as the Fock
 (contravariant) pairing. Positivity and explicit size bounds for the self-pairing of bideterminants
 supply the denominator positivity and growth estimates needed in Gram-matrix and integrality bounds
 for dual Weyl modules.
 
-For a Young diagram `μ` with `μ.colLen 0 ≤ N` and `μ.colLen 0 ≤ n`, the highest-weight
-bideterminant `v_μ := bideterminant R μ hμ (ssytFilling (BoundedSSYT.highestWeight μ hN))` is
-nonzero over any nontrivial commutative ring (`bideterminant_highestWeight_ne_zero`), so its jet
-self-pairing is strictly positive over any commutative linearly ordered strict ordered ring
-(`TauCeti.DualWeylModule.jetPairing_bideterminant_highestWeight_pos`). Moreover, expanding the
-column minors of any filling `T` over permutations (`bideterminant_eq_sum_monomial`) bounds the jet
-self-pairing of `bideterminant R μ hμ T` by `(μ.card ! : R) ^ 3`
-(`TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_factorial_cube`), and hence by
-`((L : R) ^ L) ^ 3` whenever `μ.card ≤ L`
-(`TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_pow_three`).
+For a Young diagram $`\mu` with $`\operatorname{colLen}(\mu, 0) \le N` and
+$`\operatorname{colLen}(\mu, 0) \le n`, the highest-weight bideterminant
+$`v_{\mu} := \operatorname{bideterminant}(R, \mu, h\mu, \operatorname{ssytFilling}(\operatorname{highestWeight}(\mu, hN)))`
+is nonzero over any nontrivial commutative ring
+({name (full := TauCeti.DualWeylModule.bideterminant_highestWeight_ne_zero)}`bideterminant_highestWeight_ne_zero`),
+so its jet self-pairing is strictly positive over any commutative linearly ordered strict ordered
+ring ({forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_highestWeight_pos`). Moreover,
+expanding the column minors of any filling $`T` over permutations
+({name (full := TauCeti.DualWeylModule.bideterminant_eq_sum_monomial)}`bideterminant_eq_sum_monomial`)
+bounds the jet self-pairing of $`\operatorname{bideterminant}(R, \mu, h\mu, T)` by
+$`(\operatorname{card}(\mu)! : R)^3`
+({forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_factorial_cube`), and hence by
+$`((L : R)^L)^3` whenever $`\operatorname{card}(\mu) \le L`
+({forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_pow_three`).
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.jetPairingMatrix`: the matrix of jet pairings of the standard
+* {forward}`TauCeti.DualWeylModule.jetPairingMatrix`: the matrix of jet pairings of the standard
   bideterminant basis.
-* `TauCeti.DualWeylModule.hookNumber`: the hook number, the jet self-pairing of the highest-weight
-  standard bideterminant.
+* {forward}`TauCeti.DualWeylModule.hookNumber`: the hook number, the jet self-pairing of the
+  highest-weight standard bideterminant.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.jetPairing_bideterminant_highestWeight_pos`: `0 < jetPairing v_μ v_μ`.
-* `TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_factorial_cube`: self-pairing
-  `≤ (μ.card ! : R) ^ 3`.
-* `TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_pow_three`: self-pairing
-  `≤ ((L : R) ^ L) ^ 3` for `μ.card ≤ L`.
-* `TauCeti.DualWeylModule.map_jetPairing_bideterminant`,
-  `TauCeti.DualWeylModule.jetPairingMatrix_map`, and `TauCeti.DualWeylModule.hookNumber_map`:
-  base change of bideterminant jet pairings, the jet-pairing matrix, and the hook number along any
-  ring homomorphism.
-* `TauCeti.DualWeylModule.hookNumber_ne_zero`: `hookNumber R μ hN hμ ≠ 0` in every commutative ring
-  of characteristic zero.
-* `TauCeti.DualWeylModule.jetPairingMatrix_mul_schurMatrix_transpose`: for a rectangular row map
-  `g`, the jet-pairing matrices satisfy `F * (schurMatrix μ g)ᵀ = schurMatrix μ gᵀ * F'`.
-* `TauCeti.DualWeylModule.star_dotProduct_jetPairingMatrix_mulVec`: the quadratic-form coordinates
-  come from the jet pairing with the coefficients of the first polynomial conjugated.
+* {forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_highestWeight_pos`:
+  $`0 < \operatorname{jetPairing}(v_{\mu}, v_{\mu})`.
+* {forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_factorial_cube`: self-pairing
+  $`\le (\operatorname{card}(\mu)! : R)^3`.
+* {forward}`TauCeti.DualWeylModule.jetPairing_bideterminant_self_le_pow_three`: self-pairing
+  $`\le ((L : R)^L)^3` for $`\operatorname{card}(\mu) \le L`.
+* {forward}`TauCeti.DualWeylModule.map_jetPairing_bideterminant`,
+  {forward}`TauCeti.DualWeylModule.jetPairingMatrix_map`, and
+  {forward}`TauCeti.DualWeylModule.hookNumber_map`: base change of bideterminant jet pairings, the
+  jet-pairing matrix, and the hook number along any ring homomorphism.
+* {forward}`TauCeti.DualWeylModule.hookNumber_ne_zero`:
+  $`\operatorname{hookNumber}(R, \mu, hN, h\mu) \ne 0` in every commutative ring of characteristic
+  zero.
+* {forward}`TauCeti.DualWeylModule.jetPairingMatrix_mul_schurMatrix_transpose`: for a rectangular
+  row map $`g`, the jet-pairing matrices satisfy
+  $`F \cdot (\operatorname{schurMatrix}(\mu, g))^T = \operatorname{schurMatrix}(\mu, g^T) \cdot F'`.
+* {forward}`TauCeti.DualWeylModule.star_dotProduct_jetPairingMatrix_mulVec`: the quadratic-form
+  coordinates come from the jet pairing with the coefficients of the first polynomial conjugated.
 
 ## References
 
-* J. C. Jantzen, *Representations of algebraic groups*, 2nd ed., Math. Surveys Monogr. **107**,
+* J. C. Jantzen, _Representations of algebraic groups_, 2nd ed., Math. Surveys Monogr. *107*,
   Amer. Math. Soc. (2003): the contravariant form on Weyl modules.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), `src/Lib/GLn/SchurModule/WeylKernel.lean` (`New.hookNumber_pos`,
-`New.fockPairing_tableauPoly_le`, `New.hookNumber_le`), for multi-coloured tableaux over `ℤ`.
+PBC), the file src/Lib/GLn/SchurModule/WeylKernel.lean (the source's positivity lemma for hook
+numbers, the source's bound on the Fock pairing of tableau polynomials, the source's upper bound
+on hook numbers), for multi-coloured tableaux over $`\mathbb{Z}`.
 -/
 
 public section
@@ -80,8 +91,8 @@ namespace DualWeylModule
 variable {R : Type*} {N n : ℕ}
 
 variable (R) in
-/-- **Positivity of the jet self-pairing of the highest-weight bideterminant.** Over any
-commutative linearly ordered strict ordered ring, `0 < jetPairing v_μ v_μ`. -/
+/-- *Positivity of the jet self-pairing of the highest-weight bideterminant.* Over any commutative
+linearly ordered strict ordered ring, $`0 < \operatorname{jetPairing}(v_{\mu}, v_{\mu})`. -/
 theorem jetPairing_bideterminant_highestWeight_pos [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (μ : YoungDiagram) (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     0 < jetPairing (bideterminant R μ hμ (ssytFilling (BoundedSSYT.highestWeight μ hN)))
@@ -90,8 +101,8 @@ theorem jetPairing_bideterminant_highestWeight_pos [CommRing R] [LinearOrder R]
   jetPairing_self_pos (bideterminant_highestWeight_ne_zero R μ hN hμ)
 
 variable (R) in
-/-- **Factorial cube upper bound.** Over any commutative partially ordered ring, the jet
-self-pairing of `bideterminant R μ hμ T` is at most `(μ.card ! : R) ^ 3`. -/
+/-- *Factorial cube upper bound.* Over any commutative partially ordered ring, the jet
+self-pairing of {lean}`bideterminant R μ hμ T` is at most {lean}`(μ.card ! : R) ^ 3`. -/
 theorem jetPairing_bideterminant_self_le_factorial_cube [CommRing R] [PartialOrder R]
     [IsOrderedRing R] (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
     (T : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) :
@@ -122,8 +133,8 @@ theorem jetPairing_bideterminant_self_le_factorial_cube [CommRing R] [PartialOrd
         (mul_le_mul hS hS (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
 
 variable (R) in
-/-- **Polynomial-exponential upper bound.** If `μ.card ≤ L`, then for every filling `T` of `μ`, the
-jet self-pairing of `bideterminant R μ hμ T` is at most `((L : R) ^ L) ^ 3`. -/
+/-- *Polynomial-exponential upper bound.* If {lean}`μ.card ≤ L`, then for every filling {lean}`T` of
+{lean}`μ`, the jet self-pairing of {lean}`bideterminant R μ hμ T` is at most $`((L : R)^L)^3`. -/
 theorem jetPairing_bideterminant_self_le_pow_three [CommRing R] [PartialOrder R]
     [IsOrderedRing R] (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n)
     (T : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) {L : ℕ} (hL : μ.card ≤ L) :
@@ -136,7 +147,7 @@ theorem jetPairing_bideterminant_self_le_pow_three [CommRing R] [PartialOrder R]
     (pow_le_pow_left₀ (Nat.cast_nonneg _) hfac 3)
 
 /-- Base change of the jet pairing of two bideterminants along any ring homomorphism
-`f : R →+* S`. -/
+{lean}`f : R →+* S`. -/
 theorem map_jetPairing_bideterminant [CommRing R] {S : Type*} [CommRing S] (f : R →+* S)
     {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) (T U : ∀ i j : ℕ, (i, j) ∈ μ → Fin N) :
     f (jetPairing (bideterminant R μ hμ T)
@@ -149,15 +160,15 @@ theorem map_jetPairing_bideterminant [CommRing R] {S : Type*} [CommRing S] (f : 
   rw [MvPowerSeries.coeff_map, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe,
     ← map_bideterminant R f, MvPolynomial.coeff_map]
 
-/-- The **jet-pairing (Fock) matrix** of the standard bideterminant basis: its `(T, U)` entry is
-`MvPolynomial.jetPairing b_T b_U`. -/
+/-- The *jet-pairing (Fock) matrix* of the standard bideterminant basis: its $`(T, U)` entry is
+{name}`MvPolynomial.jetPairing` of $`b_T` and $`b_U`. -/
 noncomputable def jetPairingMatrix (R : Type*) [CommRing R] (N : ℕ) (μ : YoungDiagram)
     (hμ : μ.colLen 0 ≤ n) : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R :=
   Matrix.of fun T U ↦
     jetPairing (bideterminant R μ hμ (ssytFilling T))
       (bideterminant R μ hμ (ssytFilling U) : MvPowerSeries (Fin N × Fin n) R)
 
-/-- Entry formula for `jetPairingMatrix`. -/
+/-- Entry formula for {name}`jetPairingMatrix`. -/
 @[simp]
 theorem jetPairingMatrix_apply [CommRing R] {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n)
     (T U : BoundedSSYT N μ) :
@@ -166,21 +177,21 @@ theorem jetPairingMatrix_apply [CommRing R] {μ : YoungDiagram} (hμ : μ.colLen
         (bideterminant R μ hμ (ssytFilling U) : MvPowerSeries (Fin N × Fin n) R) :=
   (rfl)
 
-/-- Base change of `jetPairingMatrix` along any ring homomorphism `f : R →+* S`. -/
+/-- Base change of {name}`jetPairingMatrix` along any ring homomorphism {lean}`f : R →+* S`. -/
 theorem jetPairingMatrix_map [CommRing R] {S : Type*} [CommRing S] (f : R →+* S)
     {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) :
     (jetPairingMatrix R N μ hμ).map f = jetPairingMatrix S N μ hμ :=
   Matrix.ext fun T U ↦ map_jetPairing_bideterminant f hμ (ssytFilling T) (ssytFilling U)
 
-/-- The **hook number** `H(μ)` of a Young diagram `μ` with `μ.colLen 0 ≤ N` and `μ.colLen 0 ≤ n`:
-the jet self-pairing of the highest-weight standard bideterminant. -/
+/-- The *hook number* $`H(\mu)` of a Young diagram {lean}`μ` with {lean}`μ.colLen 0 ≤ N` and
+{lean}`μ.colLen 0 ≤ n`: the jet self-pairing of the highest-weight standard bideterminant. -/
 noncomputable def hookNumber (R : Type*) [CommRing R] {N n : ℕ} (μ : YoungDiagram)
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) : R :=
   jetPairing (bideterminant R μ hμ (ssytFilling (BoundedSSYT.highestWeight μ hN)))
     (bideterminant R μ hμ (ssytFilling (BoundedSSYT.highestWeight μ hN)) :
       MvPowerSeries (Fin N × Fin n) R)
 
-/-- Defining formula of `hookNumber`. -/
+/-- Defining formula of {name}`hookNumber`. -/
 theorem hookNumber_def [CommRing R] {μ : YoungDiagram} (hN : μ.colLen 0 ≤ N)
     (hμ : μ.colLen 0 ≤ n) :
     hookNumber R μ hN hμ =
@@ -189,14 +200,14 @@ theorem hookNumber_def [CommRing R] {μ : YoungDiagram} (hN : μ.colLen 0 ≤ N)
           MvPowerSeries (Fin N × Fin n) R) :=
   (rfl)
 
-/-- Base change of `hookNumber` along any ring homomorphism `f : R →+* S`. -/
+/-- Base change of {name}`hookNumber` along any ring homomorphism {lean}`f : R →+* S`. -/
 theorem hookNumber_map [CommRing R] {S : Type*} [CommRing S] (f : R →+* S) {μ : YoungDiagram}
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     f (hookNumber R μ hN hμ) = hookNumber S μ hN hμ :=
   map_jetPairing_bideterminant f hμ _ _
 
-/-- The hook number `hookNumber R μ hN hμ` is nonzero in every commutative ring of characteristic
-zero. -/
+/-- The hook number {lean}`hookNumber R μ hN hμ` is nonzero in every commutative ring of
+characteristic zero. -/
 theorem hookNumber_ne_zero [CommRing R] [CharZero R] {μ : YoungDiagram}
     (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n) :
     hookNumber R μ hN hμ ≠ 0 := by

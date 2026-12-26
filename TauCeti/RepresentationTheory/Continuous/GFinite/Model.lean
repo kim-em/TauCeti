@@ -9,27 +9,32 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.RepresentationTheory.Continuous.Basic
 public import TauCeti.RepresentationTheory.GFinite
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite-dimensional models of `G`-finite vectors
+# Finite-dimensional models of $`G`-finite vectors
 
-Let `π` be a representation of a topological monoid `G` on a Hausdorff topological vector space `E`
-over a complete nontrivially normed field `k`, with continuous orbits `g ↦ π g v`. A `G`-finite
-vector `v` of `π` lies in a finite-dimensional invariant subspace `S`. Choosing a basis identifies
-`S` with `Fin n → k`, with the sup norm, and transports the restriction of `π` to a representation
-`ρ` of `G` on `Fin n → k`, continuous in the operator norm since its orbits are continuous and the
-space is finite-dimensional. The inclusion of `S` then becomes a continuous linear map
-`T : (Fin n → k) →L[k] E` intertwining `ρ` with `π` that hits `v`
-(`ContRepresentation.exists_model_of_isGFinite`).
+Let $`\pi` be a representation of a topological monoid $`G` on a Hausdorff topological vector space
+$`E` over a complete nontrivially normed field $`k`, with continuous orbits $`g \mapsto \pi g v`. A
+$`G`-finite vector $`v` of $`\pi` lies in a finite-dimensional invariant subspace $`S`. Choosing a
+basis identifies $`S` with {forward_lean}`Fin n → k`, with the sup norm, and transports the
+restriction of $`\pi` to a representation $`\rho` of $`G` on {forward_lean}`Fin n → k`, continuous
+in the operator norm since its orbits are continuous and the space is finite-dimensional. The
+inclusion of $`S` then becomes a continuous linear map $`T` from {forward_lean}`Fin n → k` to $`E`
+intertwining $`\rho` with $`\pi` that hits $`v`
+({forward}`ContRepresentation.exists_model_of_isGFinite`).
 
-This reduces statements about `G`-finite vectors of a representation on a general space, for
+This reduces statements about $`G`-finite vectors of a representation on a general space, for
 instance on a locally convex space with no norm, to statements about finite-dimensional normed
 continuous representations, along an intertwiner.
 
 ## Main statements
 
-* `ContRepresentation.exists_model_of_isGFinite`: every `G`-finite vector is the image `T x` of a
-  vector of a continuous representation on `Fin n → k` along a continuous intertwiner `T`.
+* {forward}`ContRepresentation.exists_model_of_isGFinite`: every $`G`-finite vector is the image
+  $`T(x)` of a vector of a continuous representation on {forward_lean}`Fin n → k` along a continuous
+  intertwiner $`T`.
 -/
 
 public section
@@ -40,10 +45,10 @@ variable {k G E : Type*} [NontriviallyNormedField k] [CompleteSpace k] [Monoid G
   [TopologicalSpace G] [AddCommGroup E] [Module k E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul k E] [T2Space E]
 
-/-- **A `G`-finite vector comes from a finite-dimensional normed model.** For a representation `π`
-with continuous orbits and a `G`-finite vector `v`, there is a continuous representation `ρ` on
-`Fin n → k`, with the sup norm, and a continuous linear map `T` intertwining `ρ` with `π` such that
-`v = T x` for some `x`. -/
+/-- *A {lean}`G`-finite vector comes from a finite-dimensional normed model.* For a representation
+{lean}`π` with continuous orbits and a {lean}`G`-finite vector {lean}`v`, there is a continuous
+representation $`\rho` on {forward_lean}`Fin n → k`, with the sup norm, and a continuous linear map
+$`T` intertwining $`\rho` with {lean}`π` such that $`v = T(x)` for some $`x`. -/
 theorem exists_model_of_isGFinite (π : ContRepresentation k G E)
     (hπ : ∀ v, Continuous fun g ↦ π g v) {v : E} (hv : π.toRepresentation.IsGFinite v) :
     ∃ (n : ℕ) (ρ : ContRepresentation k G (Fin n → k)) (_ : Continuous ρ)

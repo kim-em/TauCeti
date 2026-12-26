@@ -7,34 +7,39 @@ module
 
 public import TauCeti.RepresentationTheory.Compact.Integrated
 public import TauCeti.RepresentationTheory.Compact.LocallyConvex.Integrated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated operator of a Banach representation
 
-Let `π` be a representation of a compact group `G` on a Banach space `V` over `ℝ` or `ℂ` whose
-action `(g, v) ↦ π g v` is jointly continuous. A strongly continuous representation, one whose
-orbits `g ↦ π g v` are continuous, has this property by the Banach–Steinhaus theorem
-(`ContRepresentation.continuous_apply_prod`), even though `g ↦ π g` need not be
-continuous in the operator norm. The locally convex integrated operator
-`ContRepresentation.locallyConvexIntegratedOperator` of a continuous function `f` on `G` is then
-given by the Bochner integral
+Let $`\pi` be a representation of a compact group $`G` on a Banach space $`V` over $`\mathbb{R}` or
+$`\mathbb{C}` whose action $`(g, v) \mapsto \pi g v` is jointly continuous. A strongly continuous
+representation, one whose orbits $`g \mapsto \pi g v` are continuous, has this property by the
+Banach–Steinhaus theorem ({name}`ContRepresentation.continuous_apply_prod`), even though
+$`g \mapsto \pi g` need not be continuous in the operator norm. The locally convex integrated
+operator {name}`ContRepresentation.locallyConvexIntegratedOperator` of a continuous function $`f` on
+$`G` is then given by the Bochner integral
 
-`π(f) v = ∫ g, f g • π g v ∂(haarProb G)`,
+$`\pi(f) v = \int g, f(g) \cdot \pi(g) v \, \partial(\operatorname{haarProb}(G))`,
 
-and when `π` is continuous in the operator norm it is `ContRepresentation.integratedOperator`.
+and when $`\pi` is continuous in the operator norm it is
+{name}`ContRepresentation.integratedOperator`.
 
 ## Main results
 
-* `ContRepresentation.locallyConvexIntegratedOperator_apply_eq_integral`: on a Banach space,
-  `π(f) v` is the Bochner integral of the weighted orbit.
-* `ContRepresentation.locallyConvexIntegratedOperator_eq_integratedOperator`: for an operator-norm
-  continuous representation, `π(f)` is `integratedOperator`.
+* {forward}`ContRepresentation.locallyConvexIntegratedOperator_apply_eq_integral`: on a Banach
+  space, $`\pi(f) v` is the Bochner integral of the weighted orbit.
+* {forward}`ContRepresentation.locallyConvexIntegratedOperator_eq_integratedOperator`: for an
+  operator-norm continuous representation, $`\pi(f)` is
+  {name}`ContRepresentation.integratedOperator`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III.
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §4.1.
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §4.1.
 -/
 
 public section
@@ -57,7 +62,7 @@ theorem locallyConvexIntegratedOperator_apply_eq_integral (f : C(G, k)) (v : V) 
   simp only [ContinuousMap.coe_mk]
 
 /-- For a representation that is continuous in the operator norm, the integrated operator is
-`integratedOperator`. -/
+{name}`integratedOperator`. -/
 theorem locallyConvexIntegratedOperator_eq_integratedOperator (hπ' : Continuous π)
     (f : C(G, k)) :
     locallyConvexIntegratedOperator π hπ f = integratedOperator π hπ' f := by

@@ -7,32 +7,39 @@ module
 
 public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about continuous representations
 
-This file records elementary identities for Mathlib's `ContRepresentation` that hold for any
+This file records elementary identities for Mathlib's {name}`ContRepresentation` that hold for any
 group, without topology on the group or measure theory. Forgetting continuity leaves the action
 on each vector unchanged.
 
 ## Main results
 
-* `ContRepresentation.toRepresentation_apply`: evaluation agrees with the continuous action.
-* `ContRepresentation.comp_inv_self`: the action operator of `g` composed with that of `g⁻¹` is
-  the identity.
-* `ContRepresentation.map_mul_inv_comp`: `ρ (h * g)⁻¹ ∘ ρ h = ρ g⁻¹`.
-* `ContRepresentation.comp_comp_inv_eq`: an intertwining relation `S ∘ ρ g = ρ' g ∘ T` gives
-  `ρ' g ∘ T ∘ ρ g⁻¹ = S`.
-* `ContRepresentation.apply_inr_apply_inl`: in a representation of a semidirect product
-  `N ⋊[φ] K`, the operator of `k : K` intertwines the action of `n : N` with that of `φ k n`.
-* `ContRepresentation.map_ofAdd_mul_map_ofAdd`, `ContRepresentation.map_ofAdd_comm`,
-  `ContRepresentation.map_ofAdd_neg_mul_map_ofAdd`,
-  `ContRepresentation.map_ofAdd_mul_map_ofAdd_neg`: multiplication, commutativity, and inverse
-  cancellation for representations of `Multiplicative M`.
+* {forward}`ContRepresentation.toRepresentation_apply`: evaluation agrees with the continuous
+  action.
+* {forward}`ContRepresentation.comp_inv_self`: the action operator of $`g` composed with that of
+  $`g^{-1}` is the identity.
+* {forward}`ContRepresentation.map_mul_inv_comp`: $`\rho((h g)^{-1}) \circ \rho(h) = \rho(g^{-1})`.
+* {forward}`ContRepresentation.comp_comp_inv_eq`: an intertwining relation
+  $`S \circ \rho g = \rho' g \circ T` gives $`\rho' g \circ T \circ \rho g^{-1} = S`.
+* {forward}`ContRepresentation.apply_inr_apply_inl`: in a representation of a semidirect product
+  $`N \rtimes[\varphi] K`, the operator of $`k : K` intertwines the action of $`n : N` with that of
+  $`\varphi k n`.
+* {forward}`ContRepresentation.map_ofAdd_mul_map_ofAdd`,
+  {forward}`ContRepresentation.map_ofAdd_comm`,
+  {forward}`ContRepresentation.map_ofAdd_neg_mul_map_ofAdd`,
+  {forward}`ContRepresentation.map_ofAdd_mul_map_ofAdd_neg`: multiplication, commutativity, and
+  inverse cancellation for representations of {forward_lean}`Multiplicative M`.
 
 ## References
 
-* `Mathlib.RepresentationTheory.Continuous.Basic`, for `ContRepresentation.toRepresentation`.
+* {module}`Mathlib.RepresentationTheory.Continuous.Basic`, for
+  {name}`ContRepresentation.toRepresentation`.
 -/
 
 public section
@@ -55,7 +62,7 @@ theorem comp_inv_self {R G V : Type*} [Ring R] [Group G] [AddCommGroup V] [Topol
   rw [← ContinuousLinearMap.mul_def, ← map_mul, mul_inv_cancel, map_one]
   rfl
 
-/-- The action of `(h * g)⁻¹` undoes that of `h` up to the action of `g⁻¹`. -/
+/-- The action of $`(h \cdot g)^{-1}` undoes that of {lean}`h` up to the action of $`g^{-1}`. -/
 theorem map_mul_inv_apply {R G V : Type*} [Ring R] [Group G] [AddCommGroup V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V] (ρ : ContRepresentation R G V)
     (h g : G) (v : V) :
@@ -64,14 +71,14 @@ theorem map_mul_inv_apply {R G V : Type*} [Ring R] [Group G] [AddCommGroup V]
   congr 1
   simpa using ρ.apply_inv_apply (g := h⁻¹) (v := v)
 
-/-- `ρ (h * g)⁻¹ ∘ ρ h = ρ g⁻¹`. -/
+/-- {lean}`ρ (h * g)⁻¹ ∘ ρ h = ρ g⁻¹`. -/
 theorem map_mul_inv_comp {R G V : Type*} [Ring R] [Group G] [AddCommGroup V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V] (ρ : ContRepresentation R G V)
     (h g : G) :
     ρ (h * g)⁻¹ ∘L ρ h = ρ g⁻¹ :=
   ContinuousLinearMap.ext fun v ↦ ρ.map_mul_inv_apply h g v
 
-/-- If `S ∘ ρ g = ρ' g ∘ T`, then `ρ' g ∘ T ∘ ρ g⁻¹ = S`. -/
+/-- If {lean}`S ∘ ρ g = ρ' g ∘ T`, then {lean}`ρ' g ∘ T ∘ ρ g⁻¹ = S`. -/
 theorem comp_comp_inv_eq {R G V V' : Type*} [Ring R] [Group G] [AddCommGroup V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V] [AddCommGroup V']
     [TopologicalSpace V'] [IsTopologicalAddGroup V'] [Module R V'] (ρ : ContRepresentation R G V)
@@ -81,8 +88,9 @@ theorem comp_comp_inv_eq {R G V V' : Type*} [Ring R] [Group G] [AddCommGroup V]
     ContinuousLinearMap.comp_id]
 
 open SemidirectProduct in
-/-- In a representation of a semidirect product `N ⋊[φ] K`, the operator of `k : K` intertwines
-the action of `n : N` with the action of `φ k n`: `ρ k (ρ n v) = ρ (φ k n) (ρ k v)`. -/
+/-- In a representation of a semidirect product $`N \rtimes[\varphi] K`, the operator of $`k : K`
+intertwines the action of $`n : N` with the action of {lean}`φ k n`:
+$`\rho(k)(\rho(n)(v)) = \rho(\varphi(k)(n))(\rho(k)(v))`. -/
 theorem apply_inr_apply_inl {R N K V : Type*} [Ring R] [Group N] [Group K] [AddCommGroup V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V] {φ : K →* MulAut N}
     (ρ : ContRepresentation R (N ⋊[φ] K) V) (k : K) (n : N) (v : V) :
@@ -95,27 +103,29 @@ section Multiplicative
 variable {R M V : Type*} [Ring R] [AddCommGroup V] [TopologicalSpace V]
   [IsTopologicalAddGroup V] [Module R V]
 
-/-- Applying a continuous representation of `Multiplicative M` at `ofAdd s` and `ofAdd t`
-multiplies to the action at `ofAdd (s + t)`. -/
+/-- Applying a continuous representation of {lean}`Multiplicative M` at $`\operatorname{ofAdd}(s)`
+and $`\operatorname{ofAdd}(t)` multiplies to the action at $`\operatorname{ofAdd}(s + t)`. -/
 theorem map_ofAdd_mul_map_ofAdd [AddMonoid M]
     (π : ContRepresentation R (Multiplicative M) V) (s t : M) :
     π (.ofAdd s) * π (.ofAdd t) = π (.ofAdd (s + t)) := by
   rw [← map_mul, ← ofAdd_add]
 
-/-- A continuous representation of `Multiplicative M` for an additive commutative monoid has
+/-- A continuous representation of {lean}`Multiplicative M` for an additive commutative monoid has
 commuting action operators. -/
 theorem map_ofAdd_comm [AddCommMonoid M]
     (π : ContRepresentation R (Multiplicative M) V) (s t : M) :
     π (.ofAdd s) * π (.ofAdd t) = π (.ofAdd t) * π (.ofAdd s) := by
   rw [map_ofAdd_mul_map_ofAdd, add_comm, map_ofAdd_mul_map_ofAdd]
 
-/-- Multiplying the action of `ofAdd (-t)` on the left by `ofAdd t` gives the identity. -/
+/-- Multiplying the action of $`\operatorname{ofAdd}(-t)` on the left by $`\operatorname{ofAdd}(t)`
+gives the identity. -/
 theorem map_ofAdd_neg_mul_map_ofAdd [AddGroup M]
     (π : ContRepresentation R (Multiplicative M) V) (t : M) :
     π (.ofAdd (-t)) * π (.ofAdd t) = 1 := by
   rw [map_ofAdd_mul_map_ofAdd, neg_add_cancel, ofAdd_zero, map_one]
 
-/-- Multiplying the action of `ofAdd t` on the right by `ofAdd (-t)` gives the identity. -/
+/-- Multiplying the action of $`\operatorname{ofAdd}(t)` on the right by $`\operatorname{ofAdd}(-t)`
+gives the identity. -/
 theorem map_ofAdd_mul_map_ofAdd_neg [AddGroup M]
     (π : ContRepresentation R (Multiplicative M) V) (t : M) :
     π (.ofAdd t) * π (.ofAdd (-t)) = 1 := by

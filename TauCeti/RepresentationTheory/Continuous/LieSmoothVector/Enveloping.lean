@@ -11,50 +11,58 @@ public import TauCeti.Geometry.Lie.Adjoint.Derivation
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The enveloping algebra acting on smooth vectors
 
-Let `π` be a continuous representation of a real Lie group `G` on a real normed space `V`, with
-coefficients in a ring `R`. The group acts on the submodule `lieSmoothVectors I π` of smooth
-vectors, and the derived action `lieSmoothVectorsDerivedAction I π` is a homomorphism of real Lie
-algebras from the left-invariant derivations of `G` to the `R`-linear endomorphisms of the smooth
-vectors. This file adds:
+Let $`\pi` be a continuous representation of a real Lie group $`G` on a real normed space $`V`, with
+coefficients in a ring $`R`. The group acts on the submodule
+$`\operatorname{lieSmoothVectors}(I, \pi)` of smooth vectors, and the derived action
+$`\operatorname{lieSmoothVectorsDerivedAction}(I, \pi)` is a homomorphism of real Lie algebras from
+the left-invariant derivations of $`G` to the $`R`-linear endomorphisms of the smooth vectors. This
+file adds:
 
-* the adjoint covariance `π(g) dπ(X) π(g)⁻¹ = dπ(Ad(g) X)`, for every `g`, so with no
-  connectedness hypothesis on `G`;
-* the induced action of the universal enveloping algebra `U(𝔤)` of the real Lie algebra, which
-  makes the smooth vectors a `U(𝔤)`-module, together with its adjoint covariance;
-* for commutative coefficients `R` (for instance `R = ℂ`), the `R`-linear extension of the derived
-  action to `R ⊗[ℝ] 𝔤`, with `dπ(a ⊗ X) = a • dπ(X)` (so `dπ(i ⊗ X) = i • dπ(X)` for complex
-  representations), the induced module structure over `U(R ⊗[ℝ] 𝔤)`, and the Lie module structure
-  over `R ⊗[ℝ] 𝔤` with `⁅x, v⁆ = dπ(x) v`, whose `U(R ⊗[ℝ] 𝔤)`-representation is that action.
+* the adjoint covariance $`\pi(g)\, d\pi(X)\, \pi(g)^{-1} = d\pi(\operatorname{Ad}(g) X)`, for every
+  $`g`, so with no connectedness hypothesis on $`G`;
+* the induced action of the universal enveloping algebra $`U(\mathfrak{g})` of the real Lie algebra,
+  which makes the smooth vectors a $`U(\mathfrak{g})`-module, together with its adjoint covariance;
+* for commutative coefficients $`R` (for instance $`R = \mathbb{C}`), the $`R`-linear extension of
+  the derived action to $`R \otimes_{\mathbb{R}} \mathfrak{g}`, with
+  $`d\pi(a \otimes X) = a \cdot d\pi(X)` (so $`d\pi(i \otimes X) = i \cdot d\pi(X)` for complex
+  representations), the induced module structure over $`U(R \otimes_{\mathbb{R}} \mathfrak{g})`, and
+  the Lie module structure over $`R \otimes_{\mathbb{R}} \mathfrak{g}` with $`[x, v] = d\pi(x)\, v`,
+  whose $`U(R \otimes_{\mathbb{R}} \mathfrak{g})`-representation is that action.
 
 ## Main definitions
 
-* `ContRepresentation.lieSmoothVectorsEnvelopingAction I π`: the action of `U(𝔤)` on the smooth
-  vectors, an `ℝ`-algebra homomorphism into the `R`-linear endomorphisms.
-* `ContRepresentation.lieSmoothVectorsBaseChangeDerivedAction I π`: the `R`-linear extension of the
-  derived action to `R ⊗[ℝ] 𝔤`.
-* `ContRepresentation.lieSmoothVectorsBaseChangeEnvelopingAction I π`: the action of
-  `U(R ⊗[ℝ] 𝔤)` on the smooth vectors.
-* `ContRepresentation.instLieModuleTensorProductLieSmoothVectors`: the Lie module structure of the
-  smooth vectors over `R ⊗[ℝ] 𝔤`.
+* {forward}`ContRepresentation.lieSmoothVectorsEnvelopingAction`: the action of
+  $`U(\mathfrak{g})` on the smooth vectors, an $`\mathbb{R}`-algebra homomorphism into the
+  $`R`-linear endomorphisms.
+* {forward}`ContRepresentation.lieSmoothVectorsBaseChangeDerivedAction`: the $`R`-linear extension
+  of the derived action to $`R \otimes_{\mathbb{R}} \mathfrak{g}`.
+* {forward}`ContRepresentation.lieSmoothVectorsBaseChangeEnvelopingAction`: the action of
+  $`U(R \otimes_{\mathbb{R}} \mathfrak{g})` on the smooth vectors.
+* {forward}`ContRepresentation.instLieModuleTensorProductLieSmoothVectors`: the Lie module structure
+  of the smooth vectors over $`R \otimes_{\mathbb{R}} \mathfrak{g}`.
 
 ## Main results
 
-* `ContRepresentation.lieDerivative_Ad`: the derived action of `Ad(g) X` is the conjugate of the
-  derived action of `X` by `π(g)`.
-* `ContRepresentation.lieSmoothVectorsDerivative_Ad`: the same identity for the derived
+* {forward}`ContRepresentation.lieDerivative_Ad`: the derived action of $`\operatorname{Ad}(g) X` is
+  the conjugate of the derived action of $`X` by $`\pi(g)`.
+* {forward}`ContRepresentation.lieSmoothVectorsDerivative_Ad`: the same identity for the derived
   endomorphisms of the smooth vectors.
-* `ContRepresentation.lieSmoothVectorsEnvelopingAction_map_Ad`: the adjoint covariance of the
-  `U(𝔤)`-action.
-* `ContRepresentation.representation_lieSmoothVectors`: the `U(R ⊗[ℝ] 𝔤)`-representation of the
-  Lie module of smooth vectors is `lieSmoothVectorsBaseChangeEnvelopingAction I π`.
+* {forward}`ContRepresentation.lieSmoothVectorsEnvelopingAction_map_Ad`: the adjoint covariance of
+  the $`U(\mathfrak{g})`-action.
+* {forward}`ContRepresentation.representation_lieSmoothVectors`: the
+  $`U(R \otimes_{\mathbb{R}} \mathfrak{g})`-representation of the Lie module of smooth vectors is
+  {forward}`ContRepresentation.lieSmoothVectorsBaseChangeEnvelopingAction`.
 
 ## References
 
-* Bernstein, Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.
+* Bernstein, Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.
 -/
 
 public section
@@ -82,8 +90,9 @@ variable {R : Type*} [Ring R] [Module R V] (π : ContRepresentation R G V)
 open TauCeti.Lie
 
 variable {I} in
-/-- **Adjoint covariance of the derived action.** For every group element `g`, the derived action
-of `Ad(g) X` is the conjugate `π(g) dπ(X) π(g)⁻¹` of the derived action of `X`. -/
+/-- *Adjoint covariance of the derived action.* For every group element {lean}`g`, the derived
+action of $`\operatorname{Ad}(g) X` is the conjugate $`\pi(g)\, d\pi(X)\, \pi(g)^{-1}` of the
+derived action of {lean}`X`. -/
 theorem lieDerivative_Ad (g : G) (X : LeftInvariantDerivation I G) (v : V) :
     lieDerivative π (Ad (I := I) g X) v = π g (lieDerivative π X (π g⁻¹ v)) := by
   let L : V →L[ℝ] V := (π g : V →+ V).toRealLinearMap (π g).continuous
@@ -105,8 +114,9 @@ theorem lieDerivative_Ad (g : G) (X : LeftInvariantDerivation I G) (v : V) :
 
 variable [SMulCommClass ℝ R V] [ContinuousConstSMul R V]
 
-/-- **Adjoint covariance of the derived endomorphisms.** On smooth vectors,
-`π(g) dπ(X) π(g)⁻¹ = dπ(Ad(g) X)` for every group element `g`. -/
+/-- *Adjoint covariance of the derived endomorphisms.* On smooth vectors,
+$`\pi(g)\, d\pi(X)\, \pi(g)^{-1} = d\pi(\operatorname{Ad}(g) X)` for every group element {lean}`g`.
+-/
 theorem lieSmoothVectorsDerivative_Ad (g : G) (X : LeftInvariantDerivation I G) :
     lieSmoothVectorsDerivative I π (Ad (I := I) g X) =
       lieSmoothVectorsAction I π g * lieSmoothVectorsDerivative I π X *
@@ -122,9 +132,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R : Type*} [Ring R] [Module R V] (π : ContRepresentation R G V)
   [Algebra ℝ R] [IsScalarTower ℝ R V] [ContinuousConstSMul R V]
 
-/-- **The `U(𝔤)`-action on smooth vectors.** The derived representation of the real Lie algebra
-of left-invariant derivations extends uniquely to an algebra homomorphism out of its universal
-enveloping algebra. -/
+/-- *The $`U(\mathfrak{g})`-action on smooth vectors.* The derived representation of the real Lie
+algebra of left-invariant derivations extends uniquely to an algebra homomorphism out of its
+universal enveloping algebra. -/
 def lieSmoothVectorsEnvelopingAction :
     UniversalEnvelopingAlgebra ℝ (LeftInvariantDerivation I G) →ₐ[ℝ]
       Module.End R (lieSmoothVectors I π) :=
@@ -137,8 +147,8 @@ theorem lieSmoothVectorsEnvelopingAction_ι (X : LeftInvariantDerivation I G) :
   rw [lieSmoothVectorsEnvelopingAction, UniversalEnvelopingAlgebra.lift_ι_apply,
     lieSmoothVectorsDerivedAction_apply]
 
-/-- `lieSmoothVectorsEnvelopingAction_ι` in `simp`-normal form, where the canonical map into
-`U(𝔤)` is written through the tensor algebra. -/
+/-- {name}`lieSmoothVectorsEnvelopingAction_ι` in {tactic}`simp`-normal form, where the canonical
+map into $`U(\mathfrak{g})` is written through the tensor algebra. -/
 @[simp]
 theorem lieSmoothVectorsEnvelopingAction_mkAlgHom_ι (X : LeftInvariantDerivation I G) :
     lieSmoothVectorsEnvelopingAction I π
@@ -147,8 +157,9 @@ theorem lieSmoothVectorsEnvelopingAction_mkAlgHom_ι (X : LeftInvariantDerivatio
       lieSmoothVectorsDerivative I π X :=
   lieSmoothVectorsEnvelopingAction_ι I π X
 
-/-- **Adjoint covariance of the `U(𝔤)`-action.** Conjugating the action of `u ∈ U(𝔤)` by `π(g)`
-gives the action of the image of `u` under the automorphism of `U(𝔤)` induced by `Ad(g)`. -/
+/-- *Adjoint covariance of the $`U(\mathfrak{g})`-action.* Conjugating the action of
+$`u \in U(\mathfrak{g})` by $`\pi(g)` gives the action of the image of {lean}`u` under the
+automorphism of $`U(\mathfrak{g})` induced by $`\operatorname{Ad}(g)`. -/
 theorem lieSmoothVectorsEnvelopingAction_map_Ad (g : G)
     (u : UniversalEnvelopingAlgebra ℝ (LeftInvariantDerivation I G)) :
     lieSmoothVectorsEnvelopingAction I π
@@ -170,18 +181,20 @@ theorem lieSmoothVectorsEnvelopingAction_map_Ad (g : G)
     simp only [map_mul, ha, hb, mul_assoc, ← mul_assoc (lieSmoothVectorsAction I π g⁻¹) _ _, hinv,
       one_mul]
 
-/-- **The `U(𝔤)`-module of smooth vectors**, through `lieSmoothVectorsEnvelopingAction`. -/
+/-- *The $`U(\mathfrak{g})`-module of smooth vectors*, through
+{name}`lieSmoothVectorsEnvelopingAction`. -/
 instance instModuleUniversalEnvelopingAlgebraLieSmoothVectors :
     Module (UniversalEnvelopingAlgebra ℝ (LeftInvariantDerivation I G)) (lieSmoothVectors I π) :=
   Module.compHom _ (lieSmoothVectorsEnvelopingAction I π).toRingHom
 
-/-- An element of `U(𝔤)` acts on a smooth vector through `lieSmoothVectorsEnvelopingAction`. -/
+/-- An element of $`U(\mathfrak{g})` acts on a smooth vector through
+{name}`lieSmoothVectorsEnvelopingAction`. -/
 theorem envelopingAlgebra_smul_lieSmoothVectors_def
     (u : UniversalEnvelopingAlgebra ℝ (LeftInvariantDerivation I G)) (w : lieSmoothVectors I π) :
     u • w = lieSmoothVectorsEnvelopingAction I π u w :=
   (rfl)
 
-/-- The `U(𝔤)`-action on smooth vectors commutes with the coefficients. -/
+/-- The $`U(\mathfrak{g})`-action on smooth vectors commutes with the coefficients. -/
 instance instSMulCommClassUniversalEnvelopingAlgebraLieSmoothVectors :
     SMulCommClass (UniversalEnvelopingAlgebra ℝ (LeftInvariantDerivation I G)) R
       (lieSmoothVectors I π) where
@@ -197,36 +210,39 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R] [Module R V] (π : ContRepresentation R G V)
   [Algebra ℝ R] [IsScalarTower ℝ R V] [ContinuousConstSMul R V]
 
-/-- **The derived action extended to `R ⊗[ℝ] 𝔤`.** For commutative coefficients `R`, the derived
-representation extends `R`-linearly to the base change of the real Lie algebra; for a complex
-representation this is the complex-linear extension to `𝔤 = Lie(G) ⊗ ℂ`. -/
+/-- *The derived action extended to $`R \otimes_{\mathbb{R}} \mathfrak{g}`.* For commutative
+coefficients {lean}`R`, the derived representation extends {lean}`R`-linearly to the base change of
+the real Lie algebra; for a complex representation this is the complex-linear extension to
+$`\mathfrak{g} = \operatorname{Lie}(G) \otimes \mathbb{C}`. -/
 def lieSmoothVectorsBaseChangeDerivedAction :
     R ⊗[ℝ] LeftInvariantDerivation I G →ₗ⁅R⁆ Module.End R (lieSmoothVectors I π) :=
   LieHom.liftBaseChange R (lieSmoothVectorsDerivedAction I π)
 
-/-- The extended derived action sends `a ⊗ X` to `a • dπ(X)`; for a complex representation,
-`dπ(i ⊗ X) = i • dπ(X)`. -/
+/-- The extended derived action sends $`a \otimes X` to $`a \cdot d\pi(X)`; for a complex
+representation, $`d\pi(i \otimes X) = i \cdot d\pi(X)`. -/
 @[simp]
 theorem lieSmoothVectorsBaseChangeDerivedAction_tmul (a : R) (X : LeftInvariantDerivation I G) :
     lieSmoothVectorsBaseChangeDerivedAction I π (a ⊗ₜ X) = a • lieSmoothVectorsDerivative I π X :=
   (LieHom.liftBaseChange_tmul R (lieSmoothVectorsDerivedAction I π) a X).trans
     (by rw [lieSmoothVectorsDerivedAction_apply])
 
-/-- The action of the enveloping algebra `U(R ⊗[ℝ] 𝔤)` on the smooth vectors, extending the
-derived action of `R ⊗[ℝ] 𝔤`. -/
+/-- The action of the enveloping algebra $`U(R \otimes_{\mathbb{R}} \mathfrak{g})` on the smooth
+vectors, extending the derived action of $`R \otimes_{\mathbb{R}} \mathfrak{g}`. -/
 def lieSmoothVectorsBaseChangeEnvelopingAction :
     UniversalEnvelopingAlgebra R (R ⊗[ℝ] LeftInvariantDerivation I G) →ₐ[R]
       Module.End R (lieSmoothVectors I π) :=
   UniversalEnvelopingAlgebra.lift R (lieSmoothVectorsBaseChangeDerivedAction I π)
 
-/-- An element of `R ⊗[ℝ] 𝔤` acts on smooth vectors by its extended derived endomorphism. -/
+/-- An element of $`R \otimes_{\mathbb{R}} \mathfrak{g}` acts on smooth vectors by its extended
+derived endomorphism. -/
 theorem lieSmoothVectorsBaseChangeEnvelopingAction_ι (x : R ⊗[ℝ] LeftInvariantDerivation I G) :
     lieSmoothVectorsBaseChangeEnvelopingAction I π (UniversalEnvelopingAlgebra.ι R x) =
       lieSmoothVectorsBaseChangeDerivedAction I π x := by
   rw [lieSmoothVectorsBaseChangeEnvelopingAction, UniversalEnvelopingAlgebra.lift_ι_apply]
 
-/-- `lieSmoothVectorsBaseChangeEnvelopingAction_ι` in `simp`-normal form, where the canonical map
-into `U(R ⊗[ℝ] 𝔤)` is written through the tensor algebra. -/
+/-- {name}`lieSmoothVectorsBaseChangeEnvelopingAction_ι` in {tactic}`simp`-normal form, where the
+canonical map into $`U(R \otimes_{\mathbb{R}} \mathfrak{g})` is written through the tensor algebra.
+-/
 @[simp]
 theorem lieSmoothVectorsBaseChangeEnvelopingAction_mkAlgHom_ι
     (x : R ⊗[ℝ] LeftInvariantDerivation I G) :
@@ -236,52 +252,55 @@ theorem lieSmoothVectorsBaseChangeEnvelopingAction_mkAlgHom_ι
       lieSmoothVectorsBaseChangeDerivedAction I π x :=
   lieSmoothVectorsBaseChangeEnvelopingAction_ι I π x
 
-/-- An element `a ⊗ X` of `R ⊗[ℝ] 𝔤` acts on smooth vectors by `a • dπ(X)`. -/
+/-- An element $`a \otimes X` of $`R \otimes_{\mathbb{R}} \mathfrak{g}` acts on smooth vectors by
+$`a \cdot d\pi(X)`. -/
 theorem lieSmoothVectorsBaseChangeEnvelopingAction_ι_tmul (a : R)
     (X : LeftInvariantDerivation I G) :
     lieSmoothVectorsBaseChangeEnvelopingAction I π (UniversalEnvelopingAlgebra.ι R (a ⊗ₜ X)) =
       a • lieSmoothVectorsDerivative I π X := by
   simp [UniversalEnvelopingAlgebra.ι_apply]
 
-/-- **The `U(R ⊗[ℝ] 𝔤)`-module of smooth vectors**, through
-`lieSmoothVectorsBaseChangeEnvelopingAction`. -/
+/-- *The $`U(R \otimes_{\mathbb{R}} \mathfrak{g})`-module of smooth vectors*, through
+{name}`lieSmoothVectorsBaseChangeEnvelopingAction`. -/
 instance instModuleUniversalEnvelopingAlgebraTensorProductLieSmoothVectors :
     Module (UniversalEnvelopingAlgebra R (R ⊗[ℝ] LeftInvariantDerivation I G))
       (lieSmoothVectors I π) :=
   Module.compHom _ (lieSmoothVectorsBaseChangeEnvelopingAction I π).toRingHom
 
-/-- An element of `U(R ⊗[ℝ] 𝔤)` acts on a smooth vector through
-`lieSmoothVectorsBaseChangeEnvelopingAction`. -/
+/-- An element of $`U(R \otimes_{\mathbb{R}} \mathfrak{g})` acts on a smooth vector through
+{name}`lieSmoothVectorsBaseChangeEnvelopingAction`. -/
 theorem baseChangeEnvelopingAlgebra_smul_lieSmoothVectors_def
     (u : UniversalEnvelopingAlgebra R (R ⊗[ℝ] LeftInvariantDerivation I G))
     (w : lieSmoothVectors I π) :
     u • w = lieSmoothVectorsBaseChangeEnvelopingAction I π u w :=
   (rfl)
 
-/-- **The smooth vectors are a Lie module over `R ⊗[ℝ] Lie(G)`**, through the extended derived
-action: `⁅x, v⁆ = dπ(x) v`. -/
+/-- *The smooth vectors are a Lie module over $`R \otimes_{\mathbb{R}} \operatorname{Lie}(G)`*,
+through the extended derived action: $`[x, v] = d\pi(x)\, v`. -/
 instance instLieRingModuleTensorProductLieSmoothVectors :
     LieRingModule (R ⊗[ℝ] LeftInvariantDerivation I G) (lieSmoothVectors I π) :=
   LieRingModule.compLieHom _ (lieSmoothVectorsBaseChangeDerivedAction I π)
 
-/-- The bracket of `x ∈ R ⊗[ℝ] Lie(G)` with a smooth vector is the extended derived action. -/
+/-- The bracket of $`x \in R \otimes_{\mathbb{R}} \operatorname{Lie}(G)` with a smooth vector is the
+extended derived action. -/
 theorem lie_lieSmoothVectors_def (x : R ⊗[ℝ] LeftInvariantDerivation I G)
     (v : lieSmoothVectors I π) : ⁅x, v⁆ = lieSmoothVectorsBaseChangeDerivedAction I π x v := by
   rw [LieRingModule.compLieHom_apply, Module.End.lie_apply]
 
-/-- The bracket of `a ⊗ X` with a smooth vector is `a • dπ(X) v`. -/
+/-- The bracket of $`a \otimes X` with a smooth vector is $`a \cdot d\pi(X)\, v`. -/
 @[simp]
 theorem tmul_lie_lieSmoothVectors (a : R) (X : LeftInvariantDerivation I G)
     (v : lieSmoothVectors I π) : ⁅a ⊗ₜ[ℝ] X, v⁆ = a • lieSmoothVectorsDerivative I π X v := by
   rw [lie_lieSmoothVectors_def, lieSmoothVectorsBaseChangeDerivedAction_tmul, LinearMap.smul_apply]
 
-/-- **The `R`-Lie module of smooth vectors** over `R ⊗[ℝ] Lie(G)`. -/
+/-- *The {lean}`R`-Lie module of smooth vectors* over
+$`R \otimes_{\mathbb{R}} \operatorname{Lie}(G)`. -/
 instance instLieModuleTensorProductLieSmoothVectors :
     LieModule R (R ⊗[ℝ] LeftInvariantDerivation I G) (lieSmoothVectors I π) :=
   LieModule.compLieHom _ (lieSmoothVectorsBaseChangeDerivedAction I π)
 
-/-- **The `U(R ⊗[ℝ] 𝔤)`-representation of the Lie module of smooth vectors** is the enveloping
-action `lieSmoothVectorsBaseChangeEnvelopingAction`. -/
+/-- *The $`U(R \otimes_{\mathbb{R}} \mathfrak{g})`-representation of the Lie module of smooth
+vectors* is the enveloping action {name}`lieSmoothVectorsBaseChangeEnvelopingAction`. -/
 @[simp]
 theorem representation_lieSmoothVectors :
     TauCeti.UniversalEnvelopingAlgebra.representation R (R ⊗[ℝ] LeftInvariantDerivation I G)

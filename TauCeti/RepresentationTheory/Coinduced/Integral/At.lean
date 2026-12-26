@@ -7,16 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Coinduced
 
+set_option doc.verso true
+
 /-!
 # Integral coinduced functions at a base point
 
 An integral submodule in the value representation gives an integrality test on coinduced
-functions. At base point `a` the value at `x` is tested in the translate of the coefficient
-lattice by `x * a`. Right translation carries one such test to another whenever the translation
+functions. At base point $`a` the value at $`x` is tested in the translate of the coefficient
+lattice by $`x \cdot a`. Right translation carries one such test to another whenever the translation
 parameter, expressed relative to the two base points, preserves the coefficient lattice.
 
 This is the integrality convention used for the level-prime lattice comparison in
-`New.Data.upOperator_mem_integralFormsAt` of [grh-lean][grh].
+the lemma stating that the up operator preserves the integral forms at a prime of [grh-lean][grh].
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean
 -/
@@ -28,9 +30,9 @@ namespace Representation
 variable {O k G H W : Type*} [Semiring O] [Semiring k] [SMul O k]
   [Monoid G] [Group H] [AddCommMonoid W] [Module k W] [Module O W] [IsScalarTower O k W]
 
-/-- Coinduced functions whose value at each `x : H` belongs to the coefficient lattice transported
-by `σ (x * a)`, where `a` is the base point. The action `σ` need not be the action used to impose
-equivariance under `G`. -/
+/-- Coinduced functions whose value at each $`x : H` belongs to the coefficient lattice transported
+by $`\sigma(x \cdot a)`, where {lean}`a` is the base point. The action {lean}`σ` need not be the
+action used to impose equivariance under {lean}`G`. -/
 def coindIntegralAt (σ : Representation k H W) {j : G →* H} {τ : Representation k G W}
     (S : Submodule O W) (a : H) : Submodule O (coindV j τ) :=
   (Submodule.pi Set.univ (fun x : H ↦ S.comap ((σ (x * a)⁻¹).restrictScalars O))).comap
@@ -65,8 +67,8 @@ theorem le_coindIntegralAt_iff (σ : Representation k H W) {j : G →* H}
   · intro h f hf
     exact (σ.mem_coindIntegralAt S).mpr fun x ↦ h x hf
 
-/-- Right translation by `u` sends functions integral at `a` to functions integral at `b`
-if `b⁻¹ * u * a` preserves the coefficient lattice. -/
+/-- Right translation by {lean}`u` sends functions integral at {lean}`a` to functions integral at
+{lean}`b` if $`b^{-1} \cdot u \cdot a` preserves the coefficient lattice. -/
 theorem coind_mem_coindIntegralAt (σ : Representation k H W) {j : G →* H}
     {τ : Representation k G W} {S : Submodule O W} {a b u : H} {f : coindV j τ}
     (hf : f ∈ σ.coindIntegralAt S a)

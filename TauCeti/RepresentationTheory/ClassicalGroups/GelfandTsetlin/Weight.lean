@@ -12,67 +12,89 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row sums and weights of Gelfand–Tsetlin patterns
 
-In a Gelfand–Tsetlin pattern `P : TauCeti.GTPattern n`, row `j ≤ n` records the highest weight of
-the constituent at level `GL j` along the branching chain `GL 1 ⊂ ⋯ ⊂ GL n`. Summing the entries of
-row `j` gives `TauCeti.GTPattern.rowSum P j` (with `rowSum P 0 = 0`), the exponent with which the
-central torus of `GL j` acts on the corresponding Gelfand–Tsetlin line, so the diagonal torus of
-`GL n` acts by the successive row-sum differences
+In a Gelfand–Tsetlin pattern {forward_lean}`(P : TauCeti.GTPattern n)`, row $`j \le n` records the
+highest weight of the constituent at level $`\operatorname{GL} j` along the branching chain
+$`\operatorname{GL} 1 \subset \cdots \subset \operatorname{GL} n`. Summing the entries of row $`j`
+gives {forward_lean}`TauCeti.GTPattern.rowSum P j` (with
+{forward_lean (ns := TauCeti.GTPattern)}`rowSum P 0 = 0`), the exponent with which the central torus
+of $`\operatorname{GL} j` acts on the corresponding Gelfand–Tsetlin line, so the diagonal torus of
+$`\operatorname{GL} n` acts by the successive row-sum differences
 
-`wt(P)_r = rowSum P (r + 1) - rowSum P r`
+$`\operatorname{wt}(P)_r = \operatorname{rowSum}(P, r + 1) - \operatorname{rowSum}(P, r)`
 
-(`TauCeti.GTPattern.rowWeight`, `TauCeti.GTPattern.rowWeight_eq_rowSum_sub`). Because `P` may
-have negative entries, `P.rowWeight : Fin n → ℤ` is an arbitrary integer weight rather than a
-nonnegative composition or an antitone sequence: its entries sum to `∑ i, P.topRow i`, every
-component lies between the last and first entries of `P.topRow`, and shifting every informative
-entry of `P` by `m` adds `m` to every component of `P.rowWeight`. In the polynomial regime, where
-`TauCeti.gtPatternEquivSSYT` identifies patterns with bounded semistandard Young tableaux,
-`P.rowWeight` agrees with Tau Ceti's `SemistandardYoungTableau.content`.
+({name}`TauCeti.GTPattern.rowWeight`, {forward}`TauCeti.GTPattern.rowWeight_eq_rowSum_sub`). Because
+$`P` may have negative entries, {forward_lean}`((P : TauCeti.GTPattern n).rowWeight : Fin n → ℤ)` is
+an arbitrary integer weight rather than a nonnegative composition or an antitone sequence: its
+entries sum to {forward_lean}`∑ i, (P : TauCeti.GTPattern n).topRow i`, every component lies between
+the last and first entries of {forward_lean}`(P : TauCeti.GTPattern n).topRow`, and shifting every
+informative entry of $`P` by $`m` adds $`m` to every component of
+{forward_lean}`(P : TauCeti.GTPattern n).rowWeight`. In the polynomial regime, where
+{name}`TauCeti.gtPatternEquivSSYT` identifies patterns with bounded semistandard Young tableaux,
+{forward_lean}`(P : TauCeti.GTPattern n).rowWeight` agrees with Tau Ceti's
+{name}`SemistandardYoungTableau.content`.
 
 ## Main definitions
 
-* `TauCeti.GTPattern.rowSum`: the sum `∑ k ∈ Finset.range j, P k j` of row `j` of a pattern.
-* `TauCeti.GTPattern.rowWeightAddMonoidHom`: `GTPattern.rowWeight` bundled as an additive monoid
-  homomorphism `GTPattern n →+ (Fin n → ℤ)`.
-* `TauCeti.GTPattern.truncateRowWeightSigmaEquiv`: the weight-refined branching equivalence along
-  `GL (n + 1) ↓ GL n`.
-* `TauCeti.GTPattern.highest`: the highest-weight pattern of a dominant weight, whose rows are
-  initial segments of its top row.
+* {forward}`TauCeti.GTPattern.rowSum`: the sum
+  {forward_lean}`∑ k ∈ Finset.range j, (P : TauCeti.GTPattern n) k j` of row $`j` of a pattern.
+* {forward}`TauCeti.GTPattern.rowWeightAddMonoidHom`:
+  {name (full := TauCeti.GTPattern.rowWeight)}`GTPattern.rowWeight` bundled as an additive monoid
+  homomorphism {forward_lean (ns := TauCeti.GTPattern)}`GTPattern n →+ (Fin n → ℤ)`.
+* {forward}`TauCeti.GTPattern.truncateRowWeightSigmaEquiv`: the weight-refined branching equivalence
+  along $`\operatorname{GL} (n + 1) \downarrow \operatorname{GL} n`.
+* {forward}`TauCeti.GTPattern.highest`: the highest-weight pattern of a dominant weight, whose rows
+  are initial segments of its top row.
 
 ## Main results
 
-* `TauCeti.GTPattern.prefixSum_rowWeight`, `TauCeti.GTPattern.rowSum_le_prefixSum_topRow`, and
-  `TauCeti.GTPattern.dominates_rowWeight_topRow`: leading prefix sums of `P.rowWeight` recover
-  `P.rowSum`, and `P.topRow` dominates `P.rowWeight` (`TauCeti.Dominates P.rowWeight P.topRow`).
-* `TauCeti.GTPattern.entry_diag_le_rowWeight`, `TauCeti.GTPattern.rowWeight_le_entry_zero`, and
-  `TauCeti.GTPattern.rowWeight_mem_Icc`: every entry of `P.rowWeight` lies between the last and
-  first entries of row `r + 1`, hence of `P.topRow`, so nonnegative patterns have nonnegative
-  weights (`rowWeight_nonneg`); a dominant row weight is dominated by `P.topWeight`
-  (`TauCeti.GTPattern.topWeight_dominates_of_rowWeight_eq`).
-* `TauCeti.GTPattern.eq_highest_iff`: a pattern whose weight is its top row is the highest-weight
-  pattern.
-* `TauCeti.GTPattern.rowWeight_eq_iff_truncate`: the weight of a pattern is determined by the weight
-  of its truncation and the degree increment of its top row.
-* `TauCeti.GTPattern.card_topRow_rowWeight_succ`, `TauCeti.GTPattern.card_topRow_rowWeight_zero`,
-  `TauCeti.GTPattern.card_topRow_rowWeight_one`,
-  `TauCeti.GTPattern.eq_of_topRow_eq_of_rowWeight_eq_two`,
-  `TauCeti.GTPattern.nonempty_topRow_rowWeight_two_iff`,
-  `TauCeti.GTPattern.card_topRow_rowWeight_two`,
-  `TauCeti.GTPattern.card_topRow_rowWeight_three`, and
-  `TauCeti.GTPattern.card_three_adjoint_rowWeight_zero`: branching weight-fibre recursion, low-rank
-  uniqueness, and explicit counts.
-* `SemistandardYoungTableau.rowWeight_toGTPattern`, `TauCeti.GTPattern.natCast_content_toTableau`,
-  `TauCeti.GTPattern.content_toTableau`, and `TauCeti.GTPattern.content_toTableau_eq_zero`: under
-  the pattern–tableau correspondence, `GTPattern.rowWeight` equals tableau `content`.
+* {forward}`TauCeti.GTPattern.prefixSum_rowWeight`,
+  {forward}`TauCeti.GTPattern.rowSum_le_prefixSum_topRow`, and
+  {forward}`TauCeti.GTPattern.dominates_rowWeight_topRow`: leading prefix sums of
+  {forward_lean}`(P : TauCeti.GTPattern n).rowWeight` recover
+  {forward_lean}`(P : TauCeti.GTPattern n).rowSum`, and
+  {forward_lean}`(P : TauCeti.GTPattern n).topRow` dominates
+  {forward_lean}`(P : TauCeti.GTPattern n).rowWeight`
+  ({forward_lean}`TauCeti.Dominates (P : TauCeti.GTPattern n).rowWeight (P : TauCeti.GTPattern n).topRow`).
+* {forward}`TauCeti.GTPattern.entry_diag_le_rowWeight`,
+  {forward}`TauCeti.GTPattern.rowWeight_le_entry_zero`, and
+  {forward}`TauCeti.GTPattern.rowWeight_mem_Icc`: every entry of
+  {forward_lean}`(P : TauCeti.GTPattern n).rowWeight` lies between the last and first entries of row
+  $`r + 1`, hence of {forward_lean}`(P : TauCeti.GTPattern n).topRow`, so nonnegative patterns have
+  nonnegative weights ({forward (full := TauCeti.GTPattern.rowWeight_nonneg)}`rowWeight_nonneg`); a
+  dominant row weight is dominated by {forward_lean}`(P : TauCeti.GTPattern n).topWeight`
+  ({forward}`TauCeti.GTPattern.topWeight_dominates_of_rowWeight_eq`).
+* {forward}`TauCeti.GTPattern.eq_highest_iff`: a pattern whose weight is its top row is the
+  highest-weight pattern.
+* {forward}`TauCeti.GTPattern.rowWeight_eq_iff_truncate`: the weight of a pattern is determined by
+  the weight of its truncation and the degree increment of its top row.
+* {forward}`TauCeti.GTPattern.card_topRow_rowWeight_succ`,
+  {forward}`TauCeti.GTPattern.card_topRow_rowWeight_zero`,
+  {forward}`TauCeti.GTPattern.card_topRow_rowWeight_one`,
+  {forward}`TauCeti.GTPattern.eq_of_topRow_eq_of_rowWeight_eq_two`,
+  {forward}`TauCeti.GTPattern.nonempty_topRow_rowWeight_two_iff`,
+  {forward}`TauCeti.GTPattern.card_topRow_rowWeight_two`,
+  {forward}`TauCeti.GTPattern.card_topRow_rowWeight_three`, and
+  {forward}`TauCeti.GTPattern.card_three_adjoint_rowWeight_zero`: branching weight-fibre recursion,
+  low-rank uniqueness, and explicit counts.
+* {forward}`SemistandardYoungTableau.rowWeight_toGTPattern`,
+  {forward}`TauCeti.GTPattern.natCast_content_toTableau`,
+  {forward}`TauCeti.GTPattern.content_toTableau`, and
+  {forward}`TauCeti.GTPattern.content_toTableau_eq_zero`: under the pattern–tableau correspondence,
+  {name (full := TauCeti.GTPattern.rowWeight)}`GTPattern.rowWeight` equals tableau
+  {forward_lean (ns := SemistandardYoungTableau)}`content`.
 
 ## References
 
 * I. M. Gelfand and M. L. Tsetlin, *Finite-dimensional representations of the group of unimodular
-  matrices*, Dokl. Akad. Nauk SSSR **71** (1950), 825–828.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
+  matrices*, Dokl. Akad. Nauk SSSR *71* (1950), 825–828.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
 -/
 
 public section
@@ -85,8 +107,8 @@ variable {n : ℕ}
 
 /-! ### Row sums -/
 
-/-- The sum `∑ k ∈ Finset.range j, P k j` of the `j` informative entries in row `j` of a
-Gelfand–Tsetlin pattern `P` (zero at `j = 0` and for `n < j`). -/
+/-- The sum {lean}`∑ k ∈ Finset.range j, P k j` of the {lean}`j` informative entries in row
+{lean}`j` of a Gelfand–Tsetlin pattern {lean}`P` (zero at $`j = 0` and for $`n < j`). -/
 def rowSum (P : GTPattern n) (j : ℕ) : ℤ := ∑ k ∈ Finset.range j, P k j
 
 theorem rowSum_def (P : GTPattern n) (j : ℕ) :
@@ -98,19 +120,19 @@ theorem rowSum_def (P : GTPattern n) (j : ℕ) :
 @[simp] theorem rowSum_eq_zero_of_lt (P : GTPattern n) {j : ℕ} (hj : n < j) : P.rowSum j = 0 := by
   simp [rowSum_def, P.entry_eq_zero_of_lt hj]
 
-/-- Summing row `j` past index `j` adds only off-triangle zeros, so any `Finset.range i` with
-`j ≤ i` computes `P.rowSum j`. -/
+/-- Summing row {lean}`j` past index {lean}`j` adds only off-triangle zeros, so any
+{lean}`Finset.range i` with $`j \le i` computes {lean}`P.rowSum j`. -/
 theorem sum_range_entry_eq_rowSum (P : GTPattern n) {i j : ℕ} (hij : j ≤ i) :
     ∑ k ∈ Finset.range i, P k j = P.rowSum j :=
   (Finset.sum_subset (Finset.range_mono hij) fun _ _ hkj =>
     P.entry_eq_zero_of_le (Nat.not_lt.mp (mt Finset.mem_range.mpr hkj))).symm
 
-/-- The sum of row `n` is the sum of `P.topRow`. -/
+/-- The sum of row {lean}`n` is the sum of {lean}`P.topRow`. -/
 theorem rowSum_top (P : GTPattern n) : P.rowSum n = ∑ i : Fin n, P.topRow i := by
   rw [rowSum_def, ← Fin.sum_univ_eq_sum_range]; simp [topRow_apply]
 
-/-- Leading partial sums of `P.topRow` agree with `Finset.range` sums of row `n`, since entries
-past `n` vanish. -/
+/-- Leading partial sums of {lean}`P.topRow` agree with {name}`Finset.range` sums of row {lean}`n`,
+since entries past {lean}`n` vanish. -/
 theorem prefixSum_topRow (P : GTPattern n) (k : ℕ) :
     TauCeti.prefixSum k P.topRow = ∑ i ∈ Finset.range k, P i n := by
   have htop : P.topRow = fun i : Fin n => P i.val n := funext P.topRow_apply
@@ -118,8 +140,8 @@ theorem prefixSum_topRow (P : GTPattern n) (k : ℕ) :
   exact Finset.sum_subset (Finset.range_mono (min_le_left k n)) fun i hi hi' =>
     P.entry_eq_zero_of_le (by simp only [Finset.mem_range, lt_min_iff] at hi hi'; omega)
 
-/-- For `j ≤ n`, the sum of row `j` is at most the leading partial sum of `P.topRow` of length
-`j`. -/
+/-- For $`j \le n`, the sum of row {lean}`j` is at most the leading partial sum of {lean}`P.topRow`
+of length {lean}`j`. -/
 theorem rowSum_le_prefixSum_topRow (P : GTPattern n) {j : ℕ} (hj : j ≤ n) :
     P.rowSum j ≤ TauCeti.prefixSum j P.topRow := by
   rw [rowSum_def, P.prefixSum_topRow]
@@ -157,28 +179,30 @@ theorem rowSum_le_prefixSum_topRow (P : GTPattern n) {j : ℕ} (hj : j ≤ n) :
 
 /-! ### Torus weights of patterns -/
 
-/-- The row weight of `P` is the successive row-sum difference `P.rowSum (r + 1) - P.rowSum r`. -/
+/-- The row weight of {lean}`P` is the successive row-sum difference
+{lean}`P.rowSum (r + 1) - P.rowSum r`. -/
 theorem rowWeight_eq_rowSum_sub (P : GTPattern n) (r : Fin n) :
     P.rowWeight r = P.rowSum (r.val + 1) - P.rowSum r.val :=
   P.rowWeight_apply r
 
-/-- The `0`-th weight component of a nonempty pattern is its single bottom-row entry `P 0 1`. -/
+/-- The $`0`-th weight component of a nonempty pattern is its single bottom-row entry {lean}`P 0 1`.
+-/
 theorem rowWeight_apply_zero (P : GTPattern (n + 1)) : P.rowWeight 0 = P 0 1 := by
   rw [rowWeight_eq_rowSum_sub, Fin.val_zero, zero_add, rowSum_one, rowSum_zero, sub_zero]
 
-/-- A rank-`1` pattern has a single row, so its torus weight equals its top row. -/
+/-- A rank-$`1` pattern has a single row, so its torus weight equals its top row. -/
 theorem rowWeight_eq_topRow (P : GTPattern 1) : P.rowWeight = P.topRow := by
   ext i; rw [Subsingleton.elim i 0, rowWeight_apply_zero, topRow_apply, Fin.val_zero]
 
-/-- The last weight coordinate of a pattern with `n + 1` rows is the difference between the sums of
+/-- The last weight coordinate of a pattern with $`n + 1` rows is the difference between the sums of
 its top two rows. -/
 theorem rowWeight_last (P : GTPattern (n + 1)) :
     P.rowWeight (Fin.last n) = (∑ i, P.topRow i) - ∑ i, P.truncate.topRow i := by
   rw [rowWeight_eq_rowSum_sub, Fin.val_last, P.rowSum_top, ← P.rowSum_truncate le_rfl,
     P.truncate.rowSum_top]
 
-/-- `GTPattern.rowWeight` bundled as an additive monoid homomorphism
-`GTPattern n →+ (Fin n → ℤ)`. -/
+/-- {name}`GTPattern.rowWeight` bundled as an additive monoid homomorphism
+{lean}`GTPattern n →+ (Fin n → ℤ)`. -/
 def rowWeightAddMonoidHom : GTPattern n →+ (Fin n → ℤ) :=
   { toFun := rowWeight, map_zero' := rowWeight_zero, map_add' := rowWeight_add }
 
@@ -186,7 +210,8 @@ def rowWeightAddMonoidHom : GTPattern n →+ (Fin n → ℤ) :=
     rowWeightAddMonoidHom P = P.rowWeight :=
   (rfl)
 
-/-- Summing the first `j ≤ n` components of `P.rowWeight` telescopes to `P.rowSum j`. -/
+/-- Summing the first $`j \le n` components of {lean}`P.rowWeight` telescopes to {lean}`P.rowSum j`.
+-/
 theorem prefixSum_rowWeight (P : GTPattern n) {j : ℕ} (hj : j ≤ n) :
     TauCeti.prefixSum j P.rowWeight = P.rowSum j := by
   rw [show P.rowWeight = fun r : Fin n => P.rowSum (r.val + 1) - P.rowSum r.val from
@@ -194,23 +219,25 @@ theorem prefixSum_rowWeight (P : GTPattern n) {j : ℕ} (hj : j ≤ n) :
     TauCeti.prefixSum_eq_sum_range j (fun k => P.rowSum (k + 1) - P.rowSum k),
     min_eq_left hj, Finset.sum_range_sub, P.rowSum_zero, sub_zero]
 
-/-- The highest weight `P.topRow` dominates `P.rowWeight` in the leading-partial-sum order
-(`TauCeti.Dominates P.rowWeight P.topRow`: equal total sums and
-`∑_{j < k} P.rowWeight j ≤ ∑_{j < k} P.topRow j` for all `k ≤ n`). -/
+/-- The highest weight {lean}`P.topRow` dominates {lean}`P.rowWeight` in the leading-partial-sum
+order ({lean}`TauCeti.Dominates P.rowWeight P.topRow`: equal total sums and
+$`\sum_{j < k} \operatorname{rowWeight}(P)_j \le \sum_{j < k} \operatorname{topRow}(P)_j` for all
+$`k \le n`). -/
 theorem dominates_rowWeight_topRow (P : GTPattern n) : TauCeti.Dominates P.rowWeight P.topRow :=
   TauCeti.dominates_def.mpr ⟨P.sum_rowWeight.symm, fun k hk => by
     rw [← TauCeti.prefixSum_eq_sum_castLE hk, ← TauCeti.prefixSum_eq_sum_castLE hk,
       P.prefixSum_rowWeight hk]
     exact P.rowSum_le_prefixSum_topRow hk⟩
 
-/-- When `P.rowWeight` is a dominant weight `w`, the top weight `P.topWeight` dominates `w`. -/
+/-- When {lean}`P.rowWeight` is a dominant weight {lean}`w`, the top weight {lean}`P.topWeight`
+dominates {lean}`w`. -/
 theorem topWeight_dominates_of_rowWeight_eq (P : GTPattern n) {w : DominantWeight n}
     (hw : P.rowWeight = w.val) : P.topWeight.Dominates w := by
   rw [DominantWeight.dominates_def, topWeight_coe, ← hw]
   exact P.dominates_rowWeight_topRow
 
-/-- Because `P k r ≤ P k (r + 1)` for `k < r < n`, the `r`-th weight coordinate is at least the
-last informative entry `P r (r + 1)` of row `r + 1`. -/
+/-- Because $`P k r \le P k (r + 1)` for $`k < r < n`, the {lean}`r`-th weight coordinate is at
+least the last informative entry {lean}`P r (r + 1)` of row $`r + 1`. -/
 theorem entry_diag_le_rowWeight (P : GTPattern n) (r : Fin n) :
     P r.val (r.val + 1) ≤ P.rowWeight r := by
   have hsum : P.rowWeight r = P r.val (r.val + 1) +
@@ -221,8 +248,8 @@ theorem entry_diag_le_rowWeight (P : GTPattern n) (r : Fin n) :
       P.entry_le_entry_succ_row (Finset.mem_range.mp hk) r.isLt
   linarith
 
-/-- Because `P (k + 1) (r + 1) ≤ P k r` for `r < n`, the `r`-th weight coordinate is at most the
-first entry `P 0 (r + 1)` of row `r + 1`. -/
+/-- Because $`P (k + 1) (r + 1) \le P k r` for $`r < n`, the {lean}`r`-th weight coordinate is at
+most the first entry {lean}`P 0 (r + 1)` of row $`r + 1`. -/
 theorem rowWeight_le_entry_zero (P : GTPattern n) (r : Fin n) :
     P.rowWeight r ≤ P 0 (r.val + 1) := by
   have hsum : P.rowWeight r = P 0 (r.val + 1) +
@@ -232,7 +259,8 @@ theorem rowWeight_le_entry_zero (P : GTPattern n) (r : Fin n) :
     Finset.sum_nonpos fun k _ => sub_nonpos.mpr <| P.entry_succ_succ_le_entry r.isLt
   linarith
 
-/-- Every entry of `P.rowWeight` lies between the last and first entries of `P.topRow`. -/
+/-- Every entry of {lean}`P.rowWeight` lies between the last and first entries of {lean}`P.topRow`.
+-/
 theorem rowWeight_mem_Icc (P : GTPattern n) (r : Fin n) :
     P.rowWeight r ∈
       Set.Icc (P.topRow ⟨n - 1, by have := r.isLt; omega⟩)
@@ -246,9 +274,10 @@ theorem rowWeight_nonneg {P : GTPattern n} (hP : 0 ≤ P) (r : Fin n) : 0 ≤ P.
 
 /-! ### The highest-weight pattern -/
 
-/-- The **highest-weight pattern** of a dominant weight `μ`: every row is an initial segment of
-`μ`, that is `highest μ i j = μ i` for `i < j ≤ n`. Its top row and its weight are both `μ`, and it
-is the only pattern with this property (`TauCeti.GTPattern.eq_highest_iff`). -/
+/-- The *highest-weight pattern* of a dominant weight {lean}`μ`: every row is an initial segment of
+{lean}`μ`, that is $`\operatorname{highest}(\mu, i, j) = \mu(i)` for $`i < j \le n`. Its top row and
+its weight are both {lean}`μ`, and it is the only pattern with this property
+({forward}`TauCeti.GTPattern.eq_highest_iff`). -/
 def highest (μ : DominantWeight n) : GTPattern n where
   entry i j := if h : i < j ∧ j ≤ n then μ.val ⟨i, by omega⟩ else 0
   zeros' h := dite_eq_right (by omega)
@@ -268,7 +297,7 @@ theorem highest_apply (μ : DominantWeight n) (i j : ℕ) :
   funext i
   rw [topRow_apply, highest_apply_of_lt_of_le μ i.isLt le_rfl]
 
-/-- Row `j ≤ n` of the highest-weight pattern of `μ` sums to `μ₁ + ⋯ + μⱼ`. -/
+/-- Row $`j \le n` of the highest-weight pattern of {lean}`μ` sums to $`\mu_1 + \cdots + \mu_j`. -/
 @[simp] theorem rowSum_highest (μ : DominantWeight n) {j : ℕ} (hj : j ≤ n) :
     (highest μ).rowSum j = TauCeti.prefixSum j μ.val := by
   rw [← topRow_highest μ, prefixSum_topRow, rowSum_def]
@@ -281,8 +310,8 @@ theorem highest_apply (μ : DominantWeight n) (i j : ℕ) :
   rw [rowWeight_eq_rowSum_sub, rowSum_highest μ r.isLt, rowSum_highest μ r.isLt.le,
     TauCeti.prefixSum_succ r.isLt, add_sub_cancel_left]
 
-/-- **A pattern whose weight is its top row is the highest-weight pattern**: `P` is the
-highest-weight pattern of `μ` exactly when its top row and its weight are both `μ`. -/
+/-- *A pattern whose weight is its top row is the highest-weight pattern*: {lean}`P` is the
+highest-weight pattern of {lean}`μ` exactly when its top row and its weight are both {lean}`μ`. -/
 theorem eq_highest_iff {P : GTPattern n} {μ : DominantWeight n} :
     P = highest μ ↔ P.topRow = μ.val ∧ P.rowWeight = μ.val := by
   -- Each row sum is the matching prefix sum of the top row, while each entry is at most the
@@ -300,8 +329,9 @@ theorem eq_highest_iff {P : GTPattern n} {μ : DominantWeight n} :
 
 /-! ### Branching recursion and low-rank weight fibres -/
 
-/-- A pattern `P` with `n + 1` rows has torus weight `w` if and only if its truncation has torus
-weight `Fin.init w` and the degree increment between its top two rows equals `w (Fin.last n)`. -/
+/-- A pattern {lean}`P` with $`n + 1` rows has torus weight {lean}`w` if and only if its truncation
+has torus weight {lean}`Fin.init w` and the degree increment between its top two rows equals
+{lean}`w (Fin.last n)`. -/
 theorem rowWeight_eq_iff_truncate (P : GTPattern (n + 1)) (w : Fin (n + 1) → ℤ) :
     P.rowWeight = w ↔
       P.truncate.rowWeight = Fin.init w ∧
@@ -310,9 +340,10 @@ theorem rowWeight_eq_iff_truncate (P : GTPattern (n + 1)) (w : Fin (n + 1) → �
   refine and_congr_left fun _ => forall_congr' fun r => ?_
   rw [← P.rowWeight_truncate r, Fin.init_def]
 
-/-- **Weight-refined branching equivalence**: patterns with `n + 1` rows, top row `l`, and torus
-weight `w` correspond to interlacing rows `m` paired with `n`-row patterns of top row `m`, torus
-weight `Fin.init w`, and degree increment `|l| - |m| = w (Fin.last n)`. -/
+/-- *Weight-refined branching equivalence*: patterns with $`n + 1` rows, top row {lean}`l`, and
+torus weight {lean}`w` correspond to interlacing rows $`m` paired with {lean}`n`-row patterns of top
+row $`m`, torus weight {lean}`Fin.init w`, and degree increment
+$`|l| - |m|` = {lean}`w (Fin.last n)`. -/
 def truncateRowWeightSigmaEquiv (l w : Fin (n + 1) → ℤ) :
     {P : GTPattern (n + 1) // P.topRow = l ∧ P.rowWeight = w} ≃
       Σ m : interlacingFinset l,
@@ -357,9 +388,10 @@ def truncateRowWeightSigmaEquiv (l w : Fin (n + 1) → ℤ) :
       x.2.val.extend l (by rw [x.2.property.1]; exact mem_interlacingFinset.mp x.1.property) := by
   simp [truncateRowWeightSigmaEquiv]
 
-/-- **Branching recursion for weight-fibre counts.** A rank-`(n + 1)` Gelfand–Tsetlin pattern of
-top row `l` has weight `w` if and only if `∑ r, w r = ∑ i, l i` and its truncation has weight
-`Fin.init w`, so weight-fibre cardinalities sum over `TauCeti.interlacingFinset l`. -/
+/-- *Branching recursion for weight-fibre counts.* A rank-$`(n + 1)` Gelfand–Tsetlin pattern of top
+row {lean}`l` has weight {lean}`w` if and only if {lean}`∑ r, w r = ∑ i, l i` and its truncation has
+weight {lean}`Fin.init w`, so weight-fibre cardinalities sum over
+{lean}`TauCeti.interlacingFinset l`. -/
 theorem card_topRow_rowWeight_succ (l w : Fin (n + 1) → ℤ) :
     Nat.card {P : GTPattern (n + 1) // P.topRow = l ∧ P.rowWeight = w} =
       if ∑ r, w r = ∑ i, l i then
@@ -392,18 +424,18 @@ theorem card_topRow_rowWeight_succ (l w : Fin (n + 1) → ℤ) :
   · exact Nat.card_eq_zero.mpr (Or.inl ⟨fun ⟨P, hPt, hPw⟩ =>
       hsum (by rw [← hPw, ← hPt, P.sum_rowWeight])⟩)
 
-/-- At rank `0`, the unique empty pattern has empty top row and empty weight. -/
+/-- At rank $`0`, the unique empty pattern has empty top row and empty weight. -/
 instance uniqueTopRowRowWeightZero (l w : Fin 0 → ℤ) :
     Unique {P : GTPattern 0 // P.topRow = l ∧ P.rowWeight = w} where
   default := ⟨default, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
   uniq _ := Subtype.ext (Subsingleton.elim _ _)
 
-/-- Every rank-`0` weight fibre consists of the single empty pattern. -/
+/-- Every rank-$`0` weight fibre consists of the single empty pattern. -/
 theorem card_topRow_rowWeight_zero (l w : Fin 0 → ℤ) :
     Nat.card {P : GTPattern 0 // P.topRow = l ∧ P.rowWeight = w} = 1 :=
   Nat.card_unique
 
-/-- A rank-`1` weight fibre is a single pattern when the weight equals the top row, and empty
+/-- A rank-$`1` weight fibre is a single pattern when the weight equals the top row, and empty
 otherwise. -/
 theorem card_topRow_rowWeight_one (l w : Fin 1 → ℤ) :
     Nat.card {P : GTPattern 1 // P.topRow = l ∧ P.rowWeight = w} =
@@ -420,7 +452,7 @@ theorem card_topRow_rowWeight_one (l w : Fin 1 → ℤ) :
     rw [hw, htop] at h0
     exact congrFun h0.symm 0
 
-/-- Two rank-`2` patterns with the same top row and weight are equal. -/
+/-- Two rank-$`2` patterns with the same top row and weight are equal. -/
 theorem eq_of_topRow_eq_of_rowWeight_eq_two {P Q : GTPattern 2} (ht : P.topRow = Q.topRow)
     (hw : P.rowWeight = Q.rowWeight) : P = Q := by
   ext i j; by_cases hij : i < j ∧ j ≤ 2
@@ -431,15 +463,15 @@ theorem eq_of_topRow_eq_of_rowWeight_eq_two {P Q : GTPattern 2} (ht : P.topRow =
     · simpa [topRow_apply] using congrFun ht 1
   · rw [P.entry_eq_zero (by omega), Q.entry_eq_zero (by omega)]
 
-/-- Every `GL 2` weight space is multiplicity-free: patterns with fixed top row and weight form a
-subsingleton. -/
+/-- Every $`\operatorname{GL} 2` weight space is multiplicity-free: patterns with fixed top row and
+weight form a subsingleton. -/
 instance subsingleton_topRow_rowWeight_two (l w : Fin 2 → ℤ) :
     Subsingleton {P : GTPattern 2 // P.topRow = l ∧ P.rowWeight = w} :=
   ⟨fun P Q => Subtype.ext
     (eq_of_topRow_eq_of_rowWeight_eq_two (P.property.1.trans Q.property.1.symm)
     (P.property.2.trans Q.property.2.symm))⟩
 
-/-- Cardinality of a rank-`2` Gelfand–Tsetlin weight fibre over an integer sequence `l`. -/
+/-- Cardinality of a rank-$`2` Gelfand–Tsetlin weight fibre over an integer sequence {lean}`l`. -/
 theorem card_topRow_rowWeight_two (l w : Fin 2 → ℤ) :
     Nat.card {P : GTPattern 2 // P.topRow = l ∧ P.rowWeight = w} =
       if w 0 + w 1 = l 0 + l 1 ∧ l 1 ≤ w 0 ∧ w 0 ≤ l 0 then 1 else 0 := by
@@ -466,8 +498,8 @@ theorem card_topRow_rowWeight_two (l w : Fin 2 → ℤ) :
     have hmem := P.rowWeight_mem_Icc 0; rw [hPw, hPt] at hmem
     exact ⟨hs, hmem.1, hmem.2⟩
 
-/-- A rank-`2` pattern with top row `l` and weight `w` exists if and only if
-`w 0 + w 1 = l 0 + l 1` and `l 1 ≤ w 0 ≤ l 0`. -/
+/-- A rank-$`2` pattern with top row {lean}`l` and weight {lean}`w` exists if and only if
+{lean}`w 0 + w 1 = l 0 + l 1` and $`l 1 \le w 0 \le l 0`. -/
 theorem nonempty_topRow_rowWeight_two_iff (l w : Fin 2 → ℤ) :
     Nonempty {P : GTPattern 2 // P.topRow = l ∧ P.rowWeight = w} ↔
       w 0 + w 1 = l 0 + l 1 ∧ l 1 ≤ w 0 ∧ w 0 ≤ l 0 := by
@@ -476,14 +508,15 @@ theorem nonempty_topRow_rowWeight_two_iff (l w : Fin 2 → ℤ) :
   rw [← Nat.card_pos_iff, card_topRow_rowWeight_two]
   split_ifs with h <;> simp [h]
 
-/-- Rank-`2` check: the weight-`(1, 1)` Gelfand–Tsetlin fibre over `(2, 0)` has cardinality `1`. -/
+/-- Rank-$`2` check: the weight-$`(1, 1)` Gelfand–Tsetlin fibre over $`(2, 0)` has cardinality $`1`.
+-/
 theorem card_topRow_rowWeight_two_two_zero_one_one :
     Nat.card {P : GTPattern 2 // P.topRow = ![2, 0] ∧ P.rowWeight = ![1, 1]} = 1 := by
   rw [card_topRow_rowWeight_two]; decide
 
-/-- Explicit `GL 3` weight-fibre cardinality formula obtained by unwinding
-`card_topRow_rowWeight_succ` and `card_topRow_rowWeight_two` over the interlacing middle-row entries
-`a ∈ [l 1, l 0]` and `b ∈ [l 2, l 1]`. -/
+/-- Explicit $`\operatorname{GL} 3` weight-fibre cardinality formula obtained by unwinding
+{name}`card_topRow_rowWeight_succ` and {name}`card_topRow_rowWeight_two` over the interlacing
+middle-row entries $`a \in [l 1, l 0]` and $`b \in [l 2, l 1]`. -/
 theorem card_topRow_rowWeight_three (l w : Fin 3 → ℤ) :
     Nat.card {P : GTPattern 3 // P.topRow = l ∧ P.rowWeight = w} =
       if w 0 + w 1 + w 2 = l 0 + l 1 + l 2 then
@@ -497,8 +530,9 @@ theorem card_topRow_rowWeight_three (l w : Fin 3 → ℤ) :
     rw [card_topRow_rowWeight_two]; simp [Fin.init_def]
   · rfl
 
-/-- Rank-`3` check: the weight-`0` Gelfand–Tsetlin fibre over the `SL 3` adjoint weight `(1, 0, -1)`
-has cardinality `2` (the `2`-dimensional zero weight space of `𝔰𝔩₃`). -/
+/-- Rank-$`3` check: the weight-$`0` Gelfand–Tsetlin fibre over the $`\operatorname{SL} 3` adjoint
+weight $`(1, 0, -1)` has cardinality $`2` (the $`2`-dimensional zero weight space of
+$`\mathfrak{sl}_3`). -/
 theorem card_three_adjoint_rowWeight_zero :
     Nat.card {P : GTPattern 3 // P.topRow = ![1, 0, -1] ∧ P.rowWeight = 0} = 2 := by
   rw [card_topRow_rowWeight_three]; decide
@@ -509,8 +543,9 @@ namespace SemistandardYoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- For `j ≤ n`, row `j` of `T.toGTPattern n` sums to the number of cells of `μ` carrying entries
-below `j`, i.e., `∑ k ∈ Finset.range j, (T.content k : ℤ)`. -/
+/-- For $`j \le n`, row {lean}`j` of {lean}`T.toGTPattern n` sums to the number of cells of
+{lean}`μ` carrying entries below {lean}`j`, i.e., {lean}`∑ k ∈ Finset.range j, (T.content k : ℤ)`.
+-/
 theorem rowSum_toGTPattern (T : SemistandardYoungTableau μ) (n : ℕ) {j : ℕ} (hj : j ≤ n) :
     (T.toGTPattern n).rowSum j = ∑ k ∈ Finset.range j, (T.content k : ℤ) := by
   have hnj : ¬ n < j := Nat.not_lt.mpr hj
@@ -523,8 +558,8 @@ theorem rowSum_toGTPattern (T : SemistandardYoungTableau μ) (n : ℕ) {j : ℕ}
   exact Finset.sum_subset (Finset.range_mono (le_max_left j (μ.colLen 0))) fun i _ hi =>
     (T.toGTPattern n).entry_eq_zero_of_le (Nat.not_lt.mp (Finset.mem_range.not.mp hi))
 
-/-- The weight of the Gelfand–Tsetlin pattern read off a semistandard Young tableau `T` agrees on
-`Fin n` with `T.content`. -/
+/-- The weight of the Gelfand–Tsetlin pattern read off a semistandard Young tableau {lean}`T` agrees
+on {lean}`Fin n` with {lean}`T.content`. -/
 @[simp] theorem rowWeight_toGTPattern (T : SemistandardYoungTableau μ) (n : ℕ) :
     (T.toGTPattern n).rowWeight = fun r => (T.content r.val : ℤ) := by
   ext r; rw [TauCeti.GTPattern.rowWeight_eq_rowSum_sub, T.rowSum_toGTPattern n r.isLt,
@@ -534,8 +569,8 @@ end SemistandardYoungTableau
 
 namespace TauCeti.GTPattern
 
-/-- Under `TauCeti.GTPattern.toTableau`, the content of the semistandard Young tableau attached to
-a pattern `P` of shape `μ` equals `P.rowWeight`. -/
+/-- Under {name}`TauCeti.GTPattern.toTableau`, the content of the semistandard Young tableau
+attached to a pattern {lean}`P` of shape {lean}`μ` equals {lean}`P.rowWeight`. -/
 @[simp] theorem natCast_content_toTableau {n : ℕ} (P : GTPattern n) {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) (r : Fin n) :
     ((P.toTableau hμ hP).content r.val : ℤ) = P.rowWeight r := by
@@ -544,14 +579,16 @@ a pattern `P` of shape `μ` equals `P.rowWeight`. -/
     rwa [gtPatternEquivSSYT_symm_apply_coe, gtPatternEquivSSYT_apply_coe] at h
   rw [← congrFun (SemistandardYoungTableau.rowWeight_toGTPattern (P.toTableau hμ hP) n) r, hinv]
 
-/-- Under `TauCeti.GTPattern.toTableau`, the `ℕ`-valued content of the semistandard Young tableau
-attached to a pattern `P` of shape `μ` equals `(P.rowWeight r).toNat` on `r : Fin n`. -/
+/-- Under {name}`TauCeti.GTPattern.toTableau`, the $`\mathbb{N}`-valued content of the semistandard
+Young tableau attached to a pattern {lean}`P` of shape {lean}`μ` equals
+{lean}`(P.rowWeight r).toNat` on {lean}`r : Fin n`. -/
 theorem content_toTableau {n : ℕ} (P : GTPattern n) {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) (r : Fin n) :
     (P.toTableau hμ hP).content r.val = (P.rowWeight r).toNat := by
   rw [← P.natCast_content_toTableau hμ hP r, Int.toNat_natCast]
 
-/-- For `n ≤ k`, `P.toTableau hμ hP` uses no letter `k`, so `(P.toTableau hμ hP).content k = 0`. -/
+/-- For $`n \le k`, {lean}`P.toTableau hμ hP` uses no letter {lean}`k`, so
+{lean}`(P.toTableau hμ hP).content k = 0`. -/
 @[simp] theorem content_toTableau_eq_zero {n : ℕ} (P : GTPattern n) {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) (hP : ∀ i : Fin n, P.topRow i = (μ.rowLen i : ℤ)) {k : ℕ}
     (hk : n ≤ k) : (P.toTableau hμ hP).content k = 0 := by

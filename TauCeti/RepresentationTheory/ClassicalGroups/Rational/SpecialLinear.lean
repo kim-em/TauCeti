@@ -12,53 +12,64 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.SpecialLinear
 -- `MvPolynomial.eval_eq_sum_homogeneousComponent_of_eval_smul`, the averaging over roots of unity.
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational representations of the special linear group
 
-A representation of `SL n ℂ` is **rational** when, in some basis of the carrier, every matrix entry
-of `ρ s` is a polynomial in the entries `sᵢⱼ` (`TauCeti.IsRationalSLRep`). On `SL n ℂ` the
-determinant is `1`, so this is the restriction of the condition `TauCeti.IsRationalRep` on
-`GL n ℂ`, and a rational representation of `GL n ℂ` restricts to a rational representation of
-`SL n ℂ` (`TauCeti.IsRationalRep.comp_toGL`).
+A representation of $`\operatorname{SL} n \mathbb{C}` is *rational* when, in some basis of the
+carrier, every matrix entry of $`\rho s` is a polynomial in the entries $`s_{ij}`
+({forward}`TauCeti.IsRationalSLRep`). On $`\operatorname{SL} n \mathbb{C}` the determinant is $`1`,
+so this is the restriction of the condition {name}`TauCeti.IsRationalRep` on
+$`\operatorname{GL} n \mathbb{C}`, and a rational representation of
+$`\operatorname{GL} n \mathbb{C}` restricts to a rational representation of
+$`\operatorname{SL} n \mathbb{C}` ({forward}`TauCeti.IsRationalRep.comp_toGL`).
 
-The point of this file is the converse. If the determinant-one scalar matrices act on `ρ` by
-`z ↦ z ^ a`, then `ρ` extends to the representation `Representation.extendToGL` of `GL n ℂ`,
-acting on `toGL s * scalar z` by `z ^ a • ρ s`, and that extension is again rational
-(`TauCeti.IsRationalSLRep.isRationalRep_extendToGL`). This is not automatic: `z` is an `n`-th root
-of `det g`, not a polynomial function of `g`.
+The point of this file is the converse. If the determinant-one scalar matrices act on $`\rho` by
+$`z \mapsto z^a`, then $`\rho` extends to the representation {name}`Representation.extendToGL` of
+$`\operatorname{GL} n \mathbb{C}`, acting on
+$`\operatorname{toGL}(s) \cdot \operatorname{scalar}(z)` by $`z^a \cdot \rho s`, and that extension
+is again rational ({forward}`TauCeti.IsRationalSLRep.isRationalRep_extendToGL`). This is not
+automatic: $`z` is an $`n`-th root of $`\det g`, not a polynomial function of $`g`.
 
 ## The argument
 
-Let `P` be a polynomial giving a matrix entry of `ρ` on `SL n ℂ`, and `ζ` a primitive `n`-th root of
-unity. Multiplying `s` by the scalar matrix `ζ ^ j` multiplies the entry by `ζ ^ (j a)`, while it
-multiplies the homogeneous component of degree `d` of `P` by `ζ ^ (j d)`. Averaging over `j` with
-the weights `ζ ^ (-j a)` kills every component whose degree is not congruent to `a` modulo `n`, so
-the entry is already given by the components of degree `d ≡ a (mod n)`. On such a component, the
-substitution `s = z⁻¹ g` produces the factor `z ^ (a - d) = (z ^ n) ^ ((a - d) / n)`, an integral
-power of `det g = z ^ n`. So each entry of the extension is a sum of determinant powers times
-polynomials in the entries of `g`, a rational function.
+Let $`P` be a polynomial giving a matrix entry of $`\rho` on $`\operatorname{SL} n \mathbb{C}`, and
+$`\zeta` a primitive $`n`-th root of unity. Multiplying $`s` by the scalar matrix $`\zeta^j`
+multiplies the entry by $`\zeta^{j a}`, while it multiplies the homogeneous component of degree $`d`
+of $`P` by $`\zeta^{j d}`. Averaging over $`j` with the weights $`\zeta^{-j a}` kills every
+component whose degree is not congruent to $`a` modulo $`n`, so the entry is already given by the
+components of degree $`d \equiv a(\operatorname{mod}(n))`. On such a component, the substitution
+$`s = z^{-1} g` produces the factor $`z^{a - d} = (z^n)^{(a - d) / n}`, an integral power of
+$`\det g = z^n`. So each entry of the extension is a sum of determinant powers times polynomials in
+the entries of $`g`, a rational function.
 
 ## Main definitions
 
-* `TauCeti.IsRationalSLRep`: a representation of `SL n ℂ` is rational in coordinates.
+* {forward}`TauCeti.IsRationalSLRep`: a representation of $`\operatorname{SL} n \mathbb{C}` is
+  rational in coordinates.
 
 ## Main results
 
-* `TauCeti.isRationalSLRep_iff_exists_toMatrix_eq_eval`: rationality can be checked against any
-  finite basis.
-* `TauCeti.IsRationalRep.comp_toGL`: a rational representation of `GL n ℂ` restricts to a rational
-  representation of `SL n ℂ`.
-* `TauCeti.IsRationalSLRep.of_surjective` and `Representation.Equiv.isRationalSLRep_iff`:
-  rationality passes to quotients and across equivalences.
-* `TauCeti.IsRationalRep.of_comp_toGL`: a representation with rational restriction and a scalar
-  power character is rational.
-* `TauCeti.IsRationalSLRep.isRationalRep_extendToGL`: **the extension of a rational
-  representation of `SL n ℂ` to `GL n ℂ` is rational.**
+* {forward}`TauCeti.isRationalSLRep_iff_exists_toMatrix_eq_eval`: rationality can be checked against
+  any finite basis.
+* {forward}`TauCeti.IsRationalRep.comp_toGL`: a rational representation of
+  $`\operatorname{GL} n \mathbb{C}` restricts to a rational representation of
+  $`\operatorname{SL} n \mathbb{C}`.
+* {forward}`TauCeti.IsRationalSLRep.of_surjective` and
+  {forward}`Representation.Equiv.isRationalSLRep_iff`: rationality passes to quotients and across
+  equivalences.
+* {forward}`TauCeti.IsRationalRep.of_comp_toGL`: a representation with rational restriction and a
+  scalar power character is rational.
+* {forward}`TauCeti.IsRationalSLRep.isRationalRep_extendToGL`: *the extension of a rational
+  representation of $`\operatorname{SL} n \mathbb{C}` to $`\operatorname{GL} n \mathbb{C}` is
+  rational.*
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -69,12 +80,13 @@ namespace TauCeti
 
 variable {n : ℕ} {W : Type*} [AddCommMonoid W] [Module ℂ W]
 
-/-- **A rational representation** of `SL n ℂ`: in some basis of the carrier, every matrix entry of
-`ρ s` is a polynomial in the entries of `s`. Since `det s = 1`, no determinant denominator is
-needed, and this is the condition `TauCeti.IsRationalRep` read on the special linear group. The
-carrier is forced to be finite-dimensional (`TauCeti.IsRationalSLRep.finite`), and the condition
-does not depend on the basis: see `TauCeti.isRationalSLRep_iff_exists_toMatrix_eq_eval`. The base
-field is `ℂ` for the reason recorded on `TauCeti.IsPolynomialRep`. -/
+/-- *A rational representation* of $`\operatorname{SL} n \mathbb{C}`: in some basis of the carrier,
+every matrix entry of $`\rho s` is a polynomial in the entries of $`s`. Since $`\det s = 1`, no
+determinant denominator is needed, and this is the condition {name}`TauCeti.IsRationalRep` read on
+the special linear group. The carrier is forced to be finite-dimensional
+({forward}`TauCeti.IsRationalSLRep.finite`), and the condition does not depend on the basis: see
+{forward}`TauCeti.isRationalSLRep_iff_exists_toMatrix_eq_eval`. The base field is $`\mathbb{C}` for
+the reason recorded on {name}`TauCeti.IsPolynomialRep`. -/
 def IsRationalSLRep (ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W) : Prop :=
   ∃ (b : Module.Basis (Fin (Module.finrank ℂ W)) ℂ W)
     (P : Fin (Module.finrank ℂ W) → Fin (Module.finrank ℂ W) → MvPolynomial (Fin n × Fin n) ℂ),
@@ -82,7 +94,7 @@ def IsRationalSLRep (ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W)
       LinearMap.toMatrix b b (ρ s) i j
         = MvPolynomial.eval (fun p => (s : Matrix (Fin n) (Fin n) ℂ) p.1 p.2) (P i j)
 
-/-- The coordinate-entry form of `TauCeti.IsRationalSLRep`, as a lemma. -/
+/-- The coordinate-entry form of {name}`TauCeti.IsRationalSLRep`, as a lemma. -/
 theorem isRationalSLRep_iff (ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W) :
     IsRationalSLRep ρ ↔ ∃ (b : Module.Basis (Fin (Module.finrank ℂ W)) ℂ W)
       (P : Fin (Module.finrank ℂ W) → Fin (Module.finrank ℂ W) → MvPolynomial (Fin n × Fin n) ℂ),
@@ -91,15 +103,16 @@ theorem isRationalSLRep_iff (ρ : Representation ℂ (SpecialLinearGroup (Fin n)
           = MvPolynomial.eval (fun p => (s : Matrix (Fin n) (Fin n) ℂ) p.1 p.2) (P i j) :=
   (Iff.rfl)
 
-/-- The carrier of a rational representation of `SL n ℂ` is finite-dimensional. -/
+/-- The carrier of a rational representation of $`\operatorname{SL} n \mathbb{C}` is
+finite-dimensional. -/
 theorem IsRationalSLRep.finite {ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W}
     (h : IsRationalSLRep ρ) : Module.Finite ℂ W := by
   obtain ⟨b, -⟩ := h
   exact Module.Finite.of_basis b
 
-/-- **Rationality on `SL n ℂ` is basis independent.** A representation of `SL n ℂ` is rational
-exactly when, against *any* chosen finite basis, each matrix entry of `ρ s` is a polynomial in the
-entries of `s`. -/
+/-- *Rationality on $`\operatorname{SL} n \mathbb{C}` is basis independent.* A representation of
+$`\operatorname{SL} n \mathbb{C}` is rational exactly when, against _any_ chosen finite basis, each
+matrix entry of $`\rho s` is a polynomial in the entries of $`s`. -/
 theorem isRationalSLRep_iff_exists_toMatrix_eq_eval
     {ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W} {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℂ W) :
@@ -141,15 +154,16 @@ theorem isRationalSLRep_iff_exists_toMatrix_eq_eval
       (hA _).mp (h q.1 q.2)
     exact ⟨b.reindex e, fun i j => Q (i, j), fun s i j => hQ (i, j) s⟩
 
-/-- **A rational representation of `GL n ℂ` restricts to a rational representation of
-`SL n ℂ`**: the determinant denominator is `1` on the special linear group. -/
+/-- *A rational representation of $`\operatorname{GL} n \mathbb{C}` restricts to a rational
+representation of $`\operatorname{SL} n \mathbb{C}`*: the determinant denominator is $`1` on the
+special linear group. -/
 theorem IsRationalRep.comp_toGL {ρ : Representation ℂ (GL (Fin n) ℂ) W} (h : IsRationalRep ρ) :
     IsRationalSLRep (ρ.comp SpecialLinearGroup.toGL) := by
   obtain ⟨b, P, m, hP⟩ := (isRationalRep_iff ρ).mp h
   refine ⟨b, P, fun s i j => ?_⟩
   simpa using hP (SpecialLinearGroup.toGL s) i j
 
-/-- **A quotient of a rational representation of `SL n ℂ` is rational.** -/
+/-- *A quotient of a rational representation of $`\operatorname{SL} n \mathbb{C}` is rational.* -/
 theorem IsRationalSLRep.of_surjective {V : Type*} [AddCommMonoid V] [Module ℂ V]
     {ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W}
     {σ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) V} (h : IsRationalSLRep ρ)
@@ -179,7 +193,8 @@ theorem IsRationalSLRep.of_surjective {V : Type*} [AddCommMonoid V] [Module ℂ 
     (fun (p : Fin n × Fin n) (s : SpecialLinearGroup (Fin n) ℂ) =>
       (s : Matrix (Fin n) (Fin n) ℂ) p.1 p.2) (Pi.evalAlgHom ℂ (fun _ => ℂ) s) (Q (i, j))
 
-/-- **Rationality of a representation of `SL n ℂ` is invariant under equivalence.** -/
+/-- *Rationality of a representation of $`\operatorname{SL} n \mathbb{C}` is invariant under
+equivalence.* -/
 theorem _root_.Representation.Equiv.isRationalSLRep_iff {V : Type*} [AddCommMonoid V]
     [Module ℂ V] {ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W}
     {σ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) V} (e : ρ.Equiv σ) :
@@ -187,15 +202,15 @@ theorem _root_.Representation.Equiv.isRationalSLRep_iff {V : Type*} [AddCommMono
   ⟨fun h => h.of_surjective e.toIntertwiningMap e.toLinearEquiv.surjective,
     fun h => h.of_surjective e.symm.toIntertwiningMap e.symm.toLinearEquiv.surjective⟩
 
-/-! ### The extension to `GL n ℂ` is rational -/
+/-! ### The extension to $`\operatorname{GL} n \mathbb{C}` is rational -/
 
 variable {ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W} {a : ℤ}
   {ι : Type*} [Fintype ι] [DecidableEq ι] {b : Module.Basis ι ℂ W} {i j : ι}
   {Q : MvPolynomial (Fin n × Fin n) ℂ}
 
-/-- If a matrix entry of `ρ` is the polynomial `Q` on `SL n ℂ`, and the determinant-one scalar
-matrices act by `z ↦ z ^ a`, then that entry is already given by the homogeneous components of `Q`
-of degree congruent to `a` modulo `n`. -/
+/-- If a matrix entry of {lean}`ρ` is the polynomial {lean}`Q` on $`\operatorname{SL} n \mathbb{C}`,
+and the determinant-one scalar matrices act by $`z \mapsto z^a`, then that entry is already given by
+the homogeneous components of {lean}`Q` of degree congruent to {lean}`a` modulo {lean}`n`. -/
 private theorem toMatrix_apply_eq_sum_homogeneousComponent [NeZero n]
     (ha : ∀ (s : SpecialLinearGroup (Fin n) ℂ) (z : ℂˣ),
       SpecialLinearGroup.toGL s = _root_.Matrix.GeneralLinearGroup.scalar (Fin n) z →
@@ -234,10 +249,11 @@ private theorem toMatrix_apply_eq_sum_homogeneousComponent [NeZero n]
       Units.val_zpow_eq_zpow_val, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
   rw [hent, ← hQ, hact, map_smul, Matrix.smul_apply, smul_eq_mul, hQ]
 
-/-- **The matrix entries of the extension.** If a matrix entry of `ρ` is the polynomial `Q` on
-`SL n ℂ`, the corresponding entry of `Representation.extendToGL ρ a ha` at `g` is the sum, over the
-degrees `d ≡ a (mod n)`, of `det g ^ ((a - d) / n)` times the homogeneous component of degree `d`
-of `Q` evaluated at `g`. -/
+/-- *The matrix entries of the extension.* If a matrix entry of {lean}`ρ` is the polynomial
+{lean}`Q` on $`\operatorname{SL} n \mathbb{C}`, the corresponding entry of
+{lean}`Representation.extendToGL ρ a ha` at {lean}`g` is the sum, over the degrees
+$`d \equiv a(\operatorname{mod}(n))`, of $`\det g^{(a - d) / n}` times the homogeneous component of
+degree $`d` of {lean}`Q` evaluated at {lean}`g`. -/
 private theorem toMatrix_extendToGL_apply [NeZero n]
     (ha : ∀ (s : SpecialLinearGroup (Fin n) ℂ) (z : ℂˣ),
       SpecialLinearGroup.toGL s = _root_.Matrix.GeneralLinearGroup.scalar (Fin n) z →
@@ -276,11 +292,12 @@ private theorem toMatrix_extendToGL_apply [NeZero n]
       Units.val_inv_eq_inv_val,
     zpow_natCast, Units.val_pow_eq_pow_val, inv_pow]
 
-/-- **The extension of a rational representation of `SL n ℂ` to `GL n ℂ` is rational.** If the
-determinant-one scalar matrices act on a rational `ρ` by `z ↦ z ^ a`, the representation
-`Representation.extendToGL ρ a ha` of `GL n ℂ`, acting on `toGL s * scalar z` by `z ^ a • ρ s`, is
-rational: its matrix entries are sums of integral powers of `det` times polynomials in the
-entries. -/
+/-- *The extension of a rational representation of $`\operatorname{SL} n \mathbb{C}` to
+$`\operatorname{GL} n \mathbb{C}` is rational.* If the determinant-one scalar matrices act on a
+rational {lean}`ρ` by $`z \mapsto z^a`, the representation {lean}`Representation.extendToGL ρ a ha`
+of $`\operatorname{GL} n \mathbb{C}`, acting on
+$`\operatorname{toGL}(s) \cdot \operatorname{scalar}(z)` by $`z^a \cdot \rho s`, is rational: its
+matrix entries are sums of integral powers of {name}`det` times polynomials in the entries. -/
 theorem IsRationalSLRep.isRationalRep_extendToGL (hρ : IsRationalSLRep ρ) (a : ℤ)
     (ha : ∀ (s : SpecialLinearGroup (Fin n) ℂ) (z : ℂˣ),
       SpecialLinearGroup.toGL s = _root_.Matrix.GeneralLinearGroup.scalar (Fin n) z →
@@ -312,9 +329,10 @@ theorem IsRationalSLRep.isRationalRep_extendToGL (hρ : IsRationalSLRep ρ) (a :
   exact Subalgebra.sum_mem _ fun d _ => Subalgebra.mul_mem _ (det_zpow_mem_rationalFunctions _)
     (polynomialFunctions_le_rationalFunctions (mem_polynomialFunctions.mpr ⟨_, fun _ => rfl⟩))
 
-/-- **A representation of `GL n ℂ` is rational once its restriction to `SL n ℂ` is rational and
-the scalar matrices act through a power `z ↦ z ^ a` of the scalar.** It is the unique extension
-of its restriction with this scalar character, and that extension preserves rationality. -/
+/-- *A representation of $`\operatorname{GL} n \mathbb{C}` is rational once its restriction to
+$`\operatorname{SL} n \mathbb{C}` is rational and the scalar matrices act through a power
+$`z \mapsto z^a` of the scalar.* It is the unique extension of its restriction with this scalar
+character, and that extension preserves rationality. -/
 theorem IsRationalRep.of_comp_toGL {σ : Representation ℂ (GL (Fin n) ℂ) W}
     (h : IsRationalSLRep (σ.comp SpecialLinearGroup.toGL)) {a : ℤ}
     (ha : ∀ z : ℂˣ, σ (_root_.Matrix.GeneralLinearGroup.scalar (Fin n) z) =

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.MultiPlace
 import TauCeti.RingTheory.MvPolynomial.Evaluation.Valuation
 
+set_option doc.verso true
+
 /-!
 # Testing Schur jets on products of bideterminants
 
@@ -21,9 +23,12 @@ bounds the multiplicative valuations of the jets of all products of Schur entrie
 rows. Full-height columns can be kept in the tableaux; their determinant factors are then
 part of the evaluation vector.
 
-This is the Schur-to-bideterminant comparison of `New.exists_norm_schurJet_le_norm_jet_minorProd`
-in [grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean),
+This is the Schur-to-bideterminant comparison of
+[New.exists\_norm\_schurJet\_le\_norm\_jet\_minorProd][Count-800] in
+[grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean),
 using semistandard bideterminants and the multiplicative valuation directly.
+
+[Count-800]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean#L800
 -/
 
 public section

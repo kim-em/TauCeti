@@ -9,21 +9,24 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.RepresentationTheory.Continuous.Basic
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of averages along a continuous representation
 
-Left invariance of a measure makes averaging along a representation equivariant: for a
-continuous representation `σ` of a group `G` on a real normed space `F` and any map `c` from a
-`G`-space to `F`, the average `y ↦ ∫ g, σ g (c (g⁻¹ • y)) ∂μ` intertwines the action with `σ`
-whenever `μ` is left-invariant. Neither compactness of `G` nor integrability of the integrand is
-needed. With normalized Haar measure on a compact group this is the Bochner average that
-linearizes a compact group action at a fixed point.
+Left invariance of a measure makes averaging along a representation equivariant: for a continuous
+representation $`\sigma` of a group $`G` on a real normed space $`F` and any map $`c` from a
+$`G`-space to $`F`, the average $`y \mapsto \int \sigma(g)(c(g^{-1} \cdot y)) \, d\mu(g)`
+intertwines the action with $`\sigma` whenever $`\mu` is left-invariant. Neither compactness of $`G`
+nor integrability of the integrand is needed. With normalized Haar measure on a compact group this
+is the Bochner average that linearizes a compact group action at a fixed point.
 
 ## Main results
 
-* `ContRepresentation.integral_apply_inv_smul_smul`: equivariance of the integral average
-  `y ↦ ∫ g, σ g (c (g⁻¹ • y)) ∂μ`.
+* {forward}`ContRepresentation.integral_apply_inv_smul_smul`: equivariance of the integral average
+  $`y \mapsto \int \sigma(g)(c(g^{-1} \cdot y)) \, d\mu(g)`.
 -/
 
 public section
@@ -32,9 +35,10 @@ open MeasureTheory
 
 namespace ContRepresentation
 
-/-- **Equivariance of the integral Bochner average.** For a left-invariant measure `μ` on `G`, a
-continuous representation `σ` and any map `c : X → F` from a `G`-space, the average
-`y ↦ ∫ g, σ g (c (g⁻¹ • y)) ∂μ` intertwines the action on `X` with `σ`. -/
+/-- *Equivariance of the integral Bochner average.* For a left-invariant measure {lean}`μ` on
+{lean}`G`, a continuous representation {lean}`σ` and any map $`c : X \to F` from a {lean}`G`-space,
+the average $`y \mapsto \int \sigma(g)(c(g^{-1} \cdot y)) \, d\mu(g)` intertwines the action on
+{lean}`X` with {lean}`σ`. -/
 theorem integral_apply_inv_smul_smul {G X F : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul G] (μ : Measure G) [μ.IsMulLeftInvariant] [MulAction G X]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (σ : ContRepresentation ℝ G F) (c : X → F) (h : G)

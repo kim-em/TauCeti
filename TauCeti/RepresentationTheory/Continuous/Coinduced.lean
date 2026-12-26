@@ -14,85 +14,104 @@ public import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.RepresentationTheory.Continuous.Intertwining
 import TauCeti.Topology.Algebra.Group.Quotient.Section
 import TauCeti.Topology.ContinuousMap.Precomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps into and out of coinduced representations, and invariants of coinduced representations
 
-For a continuous representation `π` of `G` on `V`, Mathlib's coinduced representation
-`π.coind₁` acts on `C(G, V)` by `(g • f) x = π g (f (g⁻¹ * x))`, so an invariant `f` satisfies
-`π g (f x) = f (g * x)`. Evaluation at a point does not carry invariants of `π.coind₁` to
-invariants of `π`, but a sum of evaluations over a transversal of a finite-index subgroup `U` does,
-as soon as `f` is invariant under right translation by `U`: left multiplication by `g` permutes the
-cosets of `U`, and right translation by `U` absorbs the change of representatives.
+For a continuous representation $`\pi` of $`G` on $`V`, Mathlib's coinduced representation
+{name}`ContRepresentation.coind₁` of π acts on $`C(G, V)` by
+$`(g \cdot f)(x) = \pi(g, f(g^{-1} \cdot x))`, so an invariant $`f` satisfies
+$`\pi(g, f(x)) = f(g \cdot x)`. Evaluation at a point does not carry invariants of
+$`\operatorname{coind}_1(\pi)` to invariants of $`\pi`, but a sum of evaluations over a transversal
+of a finite-index subgroup $`U` does, as soon as $`f` is invariant under right translation by $`U`:
+left multiplication by $`g` permutes the cosets of $`U`, and right translation by $`U` absorbs the
+change of representatives.
 
-When the action map `G × V → V` is jointly continuous, Mathlib's `coindEquivCoind₁` identifies
-both `π.coind₁` and the coinduction of the trivial representation on `V` with coinduction from the
-trivial group. Composing the two gives the untwisting `F ↦ (x ↦ π x⁻¹ (F x))`, which turns the
-action `F ↦ (x ↦ π g (F (g⁻¹ x)))` of `π.coind₁` into left translation.
+When the action map $`G \times V \to V` is jointly continuous, Mathlib's
+{name}`ContRepresentation.coindEquivCoind₁` identifies both {name}`ContRepresentation.coind₁` of π
+and the coinduction of the trivial representation on $`V` with coinduction from the trivial group.
+Composing the two gives the untwisting $`F \mapsto (x \mapsto \pi(x^{-1}, F(x)))`, which turns the
+action $`F \mapsto (x \mapsto \pi(g, F(g^{-1} x)))` of $`\operatorname{coind}_1(\pi)` into left
+translation.
 
-For a normal subgroup `Z` whose quotient map is proper, for instance when `G` is compact and `Z`
-closed, the functions in `C(G, V)` invariant under left translation by `Z` are the continuous
-functions on `G ⧸ Z`. Combined with the untwisting, this gives the projection formula
-`(π.coind₁)^Z ≅ C(G ⧸ Z, V)`: the untwisting is an equivalence of representations of `G ⧸ Z` from
-the `Z`-invariant functions of `π.coind₁`, with their diagonal action, to the functions on `G ⧸ Z`
-with left translation.
+For a normal subgroup $`Z` whose quotient map is proper, for instance when $`G` is compact and $`Z`
+closed, the functions in $`C(G, V)` invariant under left translation by $`Z` are the continuous
+functions on $`G / Z`. Combined with the untwisting, this gives the projection formula
+$`(\operatorname{coind}_1(\pi))^Z \cong C(G / Z, V)`: the untwisting is an equivalence of
+representations of $`G / Z` from the $`Z`-invariant functions of $`\operatorname{coind}_1(\pi)`,
+with their diagonal action, to the functions on $`G / Z` with left translation.
 
-An intertwining map `f` into `σ.coind₁` is determined by its values at `1`, since equivariance
-gives `f v x = σ x (f (π x⁻¹ v) 1)`. Conversely a linear map `φ : V → W`, not assumed equivariant,
-spreads to the intertwining map `v ↦ (x ↦ σ x (φ (π x⁻¹ v)))` into `σ.coind₁` whose value at `1`
-is `φ`, as soon as this formula is jointly continuous in `v` and `x`. This is Frobenius reciprocity
-for `coind₁`, which up to the twist of the action is coinduction from the trivial subgroup; the
-continuity hypothesis is why it is stated as a lift rather than as an adjunction on all of `TopRep`.
-For locally constant coinduction from a subgroup of a compact group, on smooth discrete
-representations, the adjunction itself is `TauCeti.smoothDiscreteResCoindAdjunction`.
+An intertwining map $`f` into {name}`ContRepresentation.coind₁` of σ is determined by its values at
+$`1`, since equivariance gives $`f(v)(x) = \sigma(x, f(\pi(x^{-1}, v))(1))`. Conversely a linear map
+$`\varphi : V \to W`, not assumed equivariant, spreads to the intertwining map
+$`v \mapsto (x \mapsto \sigma(x, \varphi(\pi(x^{-1}, v))))` into {name}`ContRepresentation.coind₁`
+of σ whose value at $`1` is $`\varphi`, as soon as this formula is jointly continuous in $`v` and
+$`x`. This is Frobenius reciprocity for {name}`ContRepresentation.coind₁`, which up to the twist of
+the action is coinduction from the trivial subgroup; the continuity hypothesis is why it is stated
+as a lift rather than as an adjunction on all of {name}`TopRep`. For locally constant coinduction
+from a subgroup of a compact group, on smooth discrete representations, the adjunction itself is
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Adjunction")}`TauCeti.smoothDiscreteResCoindAdjunction`.
 
-For a continuous group homomorphism `φ : J →ₜ* H` and a continuous `J`-representation `π` on
-`V`, Mathlib defines the coinduced representation `π.coind φ` on `π.coindV φ ≤ C(H, V)`, the
-submodule of continuous functions `f : H → V` satisfying `f (φ j * h) = π j (f h)`, with `H`
-acting by right translation `(h • f) x = f (x * h)`. This file also provides the
-`ContRepresentation` API for `π.coind φ`: evaluation at `1` (`ContRepresentation.coindEvalOne`),
-postcomposition (`ContRepresentation.coindMap`), sections (`ContRepresentation.coindSection`) and
-surjectivity of `coindEvalOne` from a continuous equivariant map or quotient section, and the
-equivalence `ContRepresentation.coindIdEquiv` when `φ = id`. This `π.coind φ` API is adapted from
-the closed Tau Ceti PR #50128 by chrisflav.
+For a continuous group homomorphism $`\varphi : J \to H` and a continuous $`J`-representation $`\pi`
+on $`V`, Mathlib defines the coinduced representation {name}`ContRepresentation.coind` of π along φ
+on {name}`ContRepresentation.coindV` of π along φ, a submodule of $`C(H, V)`, the submodule of
+continuous functions $`f : H \to V` satisfying $`f(\varphi(j) \cdot h) = \pi(j, f(h))`, with $`H`
+acting by right translation $`(h \cdot f)(x) = f(x \cdot h)`. This file also provides the
+{name}`ContRepresentation` API for {name}`ContRepresentation.coind` of π along φ: evaluation at $`1`
+({forward}`ContRepresentation.coindEvalOne`), postcomposition
+({forward}`ContRepresentation.coindMap`), sections ({forward}`ContRepresentation.coindSection`) and
+surjectivity of {forward (full := ContRepresentation.coindEvalOne)}`coindEvalOne` from a continuous
+equivariant map or quotient section, and the equivalence {forward}`ContRepresentation.coindIdEquiv`
+when $`\varphi = id`. This {name}`ContRepresentation.coind` of π along φ API is adapted from the
+closed Tau Ceti PR #50128 by chrisflav.
 
 ## Main definitions
 
-* `ContRepresentation.coind₁EquivTrivial`: if the action map is jointly continuous, the untwisting
-  `F ↦ (x ↦ π x⁻¹ (F x))` is an equivalence of `π.coind₁` with the coinduction of the trivial
-  representation on `V`.
-* `ContRepresentation.continuousMapQuotientEquiv`: the `Z`-invariant functions in `C(G, V)` are
-  `C(G ⧸ Z, V)`, as representations of `G ⧸ Z`.
-* `ContRepresentation.invariantsCoind₁EquivQuotient`: the projection formula, identifying the
-  `Z`-invariant functions of `π.coind₁` with `C(G ⧸ Z, V)` as representations of `G ⧸ Z`.
-* `ContRepresentation.coind₁Lift`: the intertwining map into `σ.coind₁` spread from a linear map.
-* `ContRepresentation.coindEvalOne`: evaluation at `1 : H` as a continuous `J`-intertwining map
-  `(π.coind φ).restrict φ →ⁱL π`.
-* `ContRepresentation.coindMap`: postcomposition along a `J`-intertwining map.
-* `ContRepresentation.coindSection`: the continuous linear map `v ↦ (h ↦ π (w h) v)` into
-  `π.coindV φ` attached to a continuous `J`-equivariant map `w : C(H, J)` when `π` is jointly
-  continuous. It is a right inverse to `coindEvalOne` when `w 1 = 1`.
-* `ContRepresentation.coindIdEquiv`: equivalence `(π.coind id).Equiv π` when `π` is jointly
-  continuous.
+* {forward}`ContRepresentation.coind₁EquivTrivial`: if the action map is jointly continuous, the
+  untwisting $`F \mapsto (x \mapsto \pi(x^{-1}, F(x)))` is an equivalence of
+  $`\operatorname{coind}_1(\pi)` with the coinduction of the trivial representation on $`V`.
+* {forward}`ContRepresentation.continuousMapQuotientEquiv`: the $`Z`-invariant functions in
+  $`C(G, V)` are $`C(G / Z, V)`, as representations of $`G / Z`.
+* {forward}`ContRepresentation.invariantsCoind₁EquivQuotient`: the projection formula, identifying
+  the $`Z`-invariant functions of $`\operatorname{coind}_1(\pi)` with $`C(G / Z, V)` as
+  representations of $`G / Z`.
+* {forward}`ContRepresentation.coind₁Lift`: the intertwining map into
+  {name}`ContRepresentation.coind₁` of σ spread from a linear map.
+* {forward}`ContRepresentation.coindEvalOne`: evaluation at $`1 : H` as a continuous
+  $`J`-intertwining map from the restriction ({name}`ContRepresentation.restrict`) along φ of
+  {name}`ContRepresentation.coind` of π along φ to π.
+* {forward}`ContRepresentation.coindMap`: postcomposition along a $`J`-intertwining map.
+* {forward}`ContRepresentation.coindSection`: the continuous linear map
+  $`v \mapsto (h \mapsto \pi(w(h), v))` into {name}`ContRepresentation.coindV` of π along φ attached
+  to a continuous $`J`-equivariant map $`w : C(H, J)` when $`\pi` is jointly continuous. It is a
+  right inverse to {forward (full := ContRepresentation.coindEvalOne)}`coindEvalOne` when
+  $`w(1) = 1`.
+* {forward}`ContRepresentation.coindIdEquiv`: equivalence {name}`ContRepresentation.Equiv` between
+  {name}`ContRepresentation.coind` of π along id and π when $`\pi` is jointly continuous.
 
 ## Main results
 
-* `ContRepresentation.mem_invariants_restrict_coind₁_trivial_iff`: a function on `G` is invariant
-  under left translation by `Z` exactly when it factors through `G ⧸ Z`.
-* `ContRepresentation.coind₁Lift_apply_one`: the lift of `φ` evaluates at `1` to `φ`.
-* `ContIntertwiningMap.coind₁_ext`: intertwining maps into `σ.coind₁` agreeing at `1` are equal.
-* `ContRepresentation.sum_apply_out_mem_invariants`: summing an invariant element of the coinduced
-  representation `C(G, V)` over a transversal of a finite-index subgroup stabilizing it under right
-  translation gives an invariant element of `V`.
-* `ContRepresentation.coindEvalOne_surjective_of_equivariant_map` and
-  `ContRepresentation.coindEvalOne_surjective_of_quotientSection`: surjectivity of evaluation at
-  `1` from an equivariant map or a quotient section.
-* `ContRepresentation.coindEvalOne_id_bijective`: along the identity, evaluation at `1` is
+* {forward}`ContRepresentation.mem_invariants_restrict_coind₁_trivial_iff`: a function on $`G` is
+  invariant under left translation by $`Z` exactly when it factors through $`G / Z`.
+* {forward}`ContRepresentation.coind₁Lift_apply_one`: the lift of $`\varphi` evaluates at $`1` to
+  $`\varphi`.
+* {forward}`ContIntertwiningMap.coind₁_ext`: intertwining maps into
+  {name}`ContRepresentation.coind₁` of σ agreeing at $`1` are equal.
+* {forward}`ContRepresentation.sum_apply_out_mem_invariants`: summing an invariant element of the
+  coinduced representation $`C(G, V)` over a transversal of a finite-index subgroup stabilizing it
+  under right translation gives an invariant element of $`V`.
+* {forward}`ContRepresentation.coindEvalOne_surjective_of_equivariant_map` and
+  {forward}`ContRepresentation.coindEvalOne_surjective_of_quotientSection`: surjectivity of
+  evaluation at $`1` from an equivariant map or a quotient section.
+* {forward}`ContRepresentation.coindEvalOne_id_bijective`: along the identity, evaluation at $`1` is
   bijective when the action map is jointly continuous.
 
 ## References
 
-* G. Dospinescu, V. Paškūnas and B. Schraen, *Infinitesimal characters in arithmetic families*,
+* G. Dospinescu, V. Paškūnas and B. Schraen, _Infinitesimal characters in arithmetic families_,
   arXiv:2012.01041 (2020), §7, proofs of Corollaries 7.7–7.8, for the projection formula.
 -/
 
@@ -110,8 +129,8 @@ variable {R J H V W U : Type*}
   [AddCommGroup W] [Module R W] [TopologicalSpace W] [IsTopologicalAddGroup W] [ContinuousSMul R W]
   [AddCommGroup U] [Module R U] [TopologicalSpace U] [IsTopologicalAddGroup U] [ContinuousSMul R U]
 
-/-- Evaluation at `1 : H` as a continuous `J`-intertwining map from the restriction along
-`φ : J →ₜ* H` of the coinduced representation `π.coind φ` to `π`. -/
+/-- Evaluation at $`1 : H` as a continuous {lean}`J`-intertwining map from the restriction along
+{lean}`φ : J →ₜ* H` of the coinduced representation {lean}`π.coind φ` to {lean}`π`. -/
 def coindEvalOne (φ : J →ₜ* H) (π : ContRepresentation R J V) :
     (π.coind φ).restrict (φ : J →* H) →ⁱL π where
   toContinuousLinearMap :=
@@ -123,14 +142,14 @@ def coindEvalOne (φ : J →ₜ* H) (π : ContRepresentation R J V) :
     ext f
     simpa [one_mul, mul_one] using f.property j 1
 
-/-- Evaluation at `1` sends `f ∈ π.coindV φ` to `f.val 1`. -/
+/-- Evaluation at $`1` sends {lean}`f.val ∈ π.coindV φ` to {lean}`f.val 1`. -/
 @[simp]
 theorem coindEvalOne_apply (φ : J →ₜ* H) (π : ContRepresentation R J V) (f : π.coindV φ) :
     coindEvalOne φ π f = f.val 1 :=
   (rfl)
 
-/-- Postcomposition along a continuous `J`-intertwining map `f : π₁ →ⁱL π₂` induces a
-continuous `H`-intertwining map `π₁.coind φ →ⁱL π₂.coind φ`. -/
+/-- Postcomposition along a continuous {lean}`J`-intertwining map {lean}`f : π₁ →ⁱL π₂` induces a
+continuous {lean}`H`-intertwining map {lean}`π₁.coind φ →ⁱL π₂.coind φ`. -/
 def coindMap (φ : J →ₜ* H)
     {π₁ : ContRepresentation R J V} {π₂ : ContRepresentation R J W}
     (f : π₁ →ⁱL π₂) : π₁.coind φ →ⁱL π₂.coind φ where
@@ -164,7 +183,7 @@ theorem coindMap_comp (φ : J →ₜ* H) {π₁ : ContRepresentation R J V}
   ext x h
   simp
 
-/-- Naturality of `coindEvalOne` with respect to maps on the coefficient representation. -/
+/-- Naturality of {name}`coindEvalOne` with respect to maps on the coefficient representation. -/
 theorem comp_coindEvalOne (φ : J →ₜ* H) {π₁ : ContRepresentation R J V}
     {π₂ : ContRepresentation R J W} (f : π₁ →ⁱL π₂) :
     f.comp (coindEvalOne φ π₁) =
@@ -182,9 +201,10 @@ variable {R J H V : Type*}
   [Group H] [TopologicalSpace H]
   [AddCommGroup V] [Module R V] [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul R V]
 
-/-- Given a jointly continuous `J`-action on `V` and a continuous `J`-equivariant map `w : C(H, J)`
-with `w (φ j * h) = j * w h`, sending `v : V` to `h ↦ π (w h) v` defines a continuous `R`-linear
-map into `π.coindV φ`. When `w 1 = 1`, this is a right inverse to `coindEvalOne`. -/
+/-- Given a jointly continuous {lean}`J`-action on {lean}`V` and a continuous {lean}`J`-equivariant
+map $`w : C(H, J)` with $`w(\varphi(j) \cdot h) = j \cdot w(h)`, sending $`v : V` to
+$`h \mapsto \pi(w(h), v)` defines a continuous {lean}`R`-linear map into {lean}`π.coindV φ`. When
+{lean}`w 1 = 1`, this is a right inverse to {name}`coindEvalOne`. -/
 def coindSection (φ : J →ₜ* H) (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2)
     (w : C(H, J)) (hw : ∀ (j : J) (h : H), w (φ j * h) = j * w h) :
@@ -199,7 +219,7 @@ def coindSection (φ : J →ₜ* H) (π : ContRepresentation R J V)
     refine Continuous.subtype_mk (ContinuousMap.continuous_of_continuous_uncurry _ ?_) _
     exact hπ.comp ((w.continuous.comp continuous_snd).prodMk continuous_fst)
 
-/-- Pointwise evaluation of `coindSection`. -/
+/-- Pointwise evaluation of {name}`coindSection`. -/
 @[simp]
 theorem coindSection_apply_val_apply (φ : J →ₜ* H) (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2)
@@ -209,7 +229,7 @@ theorem coindSection_apply_val_apply (φ : J →ₜ* H) (π : ContRepresentation
 
 variable [IsTopologicalGroup H]
 
-/-- If `w 1 = 1`, then `coindSection` is a right inverse to `coindEvalOne`. -/
+/-- If {lean}`w 1 = 1`, then {name}`coindSection` is a right inverse to {name}`coindEvalOne`. -/
 theorem coindEvalOne_comp_coindSection (φ : J →ₜ* H) (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2)
     (w : C(H, J)) (hw : ∀ (j : J) (h : H), w (φ j * h) = j * w h) (hw1 : w 1 = 1) :
@@ -218,16 +238,17 @@ theorem coindEvalOne_comp_coindSection (φ : J →ₜ* H) (π : ContRepresentati
   ext v
   simp [ContIntertwiningMap.toContinuousLinearMap_apply, hw1]
 
-/-- For a continuous homomorphism `φ : J →ₜ* H` admitting a continuous `J`-equivariant map
-`w : C(H, J)` and a jointly continuous `J`-representation `π`, evaluation at `1` is surjective. -/
+/-- For a continuous homomorphism {lean}`φ : J →ₜ* H` admitting a continuous {lean}`J`-equivariant
+map $`w : C(H, J)` and a jointly continuous {lean}`J`-representation {lean}`π`, evaluation at $`1`
+is surjective. -/
 theorem coindEvalOne_surjective_of_equivariant_map (φ : J →ₜ* H) (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2)
     (w : C(H, J)) (hw : ∀ (j : J) (h : H), w (φ j * h) = j * w h) :
     Function.Surjective (coindEvalOne φ π) := fun v ↦
   ⟨coindSection φ π hπ w hw (π (w 1)⁻¹ v), by simp⟩
 
-/-- For a subgroup `J ≤ H` whose quotient `H → H ⧸ J` admits a continuous section and a
-jointly continuous `J`-representation `π`, evaluation at `1` is surjective. -/
+/-- For a subgroup $`J \le H` whose quotient $`H \to H / J` admits a continuous section and a
+jointly continuous {lean}`J`-representation {lean}`π`, evaluation at $`1` is surjective. -/
 theorem coindEvalOne_surjective_of_quotientSection (J : Subgroup H)
     (π : ContRepresentation R J V) (hπ : Continuous fun p : J × V ↦ π p.1 p.2)
     (s : H ⧸ J → H) (hs : Continuous s)
@@ -241,9 +262,9 @@ theorem coindEvalOne_surjective_of_quotientSection (J : Subgroup H)
 
 variable [IsTopologicalGroup J]
 
-/-- For `φ = id` on `J` and a jointly continuous `J`-action on `V`, evaluation at `1` is an
-equivalence `(π.coind (ContinuousMonoidHom.id J)).Equiv π`, with inverse
-`v ↦ (j ↦ π j v)`. -/
+/-- For $`\varphi = id` on {lean}`J` and a jointly continuous {lean}`J`-action on {lean}`V`,
+evaluation at $`1` is an equivalence {lean}`(π.coind (ContinuousMonoidHom.id J)).Equiv π`, with
+inverse $`v \mapsto (j \mapsto \pi j v)`. -/
 def coindIdEquiv (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2) :
     (π.coind (ContinuousMonoidHom.id J)).Equiv π :=
@@ -264,21 +285,21 @@ def coindIdEquiv (π : ContRepresentation R J V)
       (coindSection (ContinuousMonoidHom.id J) π hπ (ContinuousMap.id J) hw).continuous
     isIntertwining' := (coindEvalOne (ContinuousMonoidHom.id J) π).isIntertwining' }
 
-/-- The forward map of `coindIdEquiv` is evaluation at `1`. -/
+/-- The forward map of {name}`coindIdEquiv` is evaluation at $`1`. -/
 @[simp]
 theorem coindIdEquiv_apply (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2) (f : π.coindV (ContinuousMonoidHom.id J)) :
     coindIdEquiv π hπ f = f.val 1 :=
   (rfl)
 
-/-- The inverse of `coindIdEquiv` sends `v` to the orbit map `j ↦ π j v`. -/
+/-- The inverse of {name}`coindIdEquiv` sends {lean}`v` to the orbit map $`j \mapsto \pi j v`. -/
 @[simp]
 theorem coindIdEquiv_symm_apply_val_apply (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2) (v : V) (j : J) :
     ((coindIdEquiv π hπ).symm v).val j = π j v :=
   (rfl)
 
-/-- The intertwining map underlying `coindIdEquiv` is `coindEvalOne`. -/
+/-- The intertwining map underlying {name}`coindIdEquiv` is {name}`coindEvalOne`. -/
 @[simp]
 theorem coindIdEquiv_toContIntertwiningMap (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2) :
@@ -289,8 +310,8 @@ theorem coindIdEquiv_toContIntertwiningMap (π : ContRepresentation R J V)
   ext f
   rfl
 
-/-- If the action map of `π` is jointly continuous, evaluation at `1` on the coinduction of `π`
-along the identity is bijective. -/
+/-- If the action map of {lean}`π` is jointly continuous, evaluation at $`1` on the coinduction of
+{lean}`π` along the identity is bijective. -/
 theorem coindEvalOne_id_bijective (π : ContRepresentation R J V)
     (hπ : Continuous fun p : J × V ↦ π p.1 p.2) :
     Function.Bijective (coindEvalOne (ContinuousMonoidHom.id J) π) :=
@@ -302,10 +323,10 @@ variable {R G V : Type*} [Ring R] [TopologicalSpace R] [Group G] [TopologicalSpa
   [IsTopologicalGroup G] [AddCommGroup V] [Module R V] [TopologicalSpace V]
   [IsTopologicalAddGroup V] [ContinuousSMul R V]
 
-/-- **Coset sums of coinduced invariants are invariant.** Let `f : C(G, V)` be invariant for the
-coinduced representation `π.coind₁` and invariant under right translation by a finite-index
-subgroup `U`. Then the sum of `f` over the transversal of `U` given by `Quotient.out` is invariant
-for `π`. -/
+/-- *Coset sums of coinduced invariants are invariant.* Let $`f : C(G, V)` be invariant for the
+coinduced representation {lean}`π.coind₁` and invariant under right translation by a finite-index
+subgroup {lean}`U`. Then the sum of {lean}`f` over the transversal of {lean}`U` given by
+{name}`Quotient.out` is invariant for {lean}`π`. -/
 theorem sum_apply_out_mem_invariants {π : ContRepresentation R G V} {f : C(G, V)}
     (hf : f ∈ π.coind₁.invariants) {U : Subgroup G} [Fintype (G ⧸ U)]
     (hU : U ≤ TauCeti.rightTranslationStabilizer f) :
@@ -322,10 +343,10 @@ theorem sum_apply_out_mem_invariants {π : ContRepresentation R G V} {f : C(G, V
   exact (QuotientGroup.apply_out_smul (f := fun y ↦ f y)
     (fun y _ hu ↦ TauCeti.mem_rightTranslationStabilizer.mp (hU hu) y) g q).symm
 
-/-- **Untwisting the coinduction.** If the action map `G × V → V` of `π` is jointly continuous,
-twisting by `π` itself, `F ↦ (x ↦ π x⁻¹ (F x))`, is an equivalence of `π.coind₁`, on which `g`
-acts by `F ↦ (x ↦ π g (F (g⁻¹ x)))`, with the coinduction of the trivial representation, on which
-`g` acts by left translation. -/
+/-- *Untwisting the coinduction.* If the action map $`G \times V \to V` of {lean}`π` is jointly
+continuous, twisting by {lean}`π` itself, $`F \mapsto (x \mapsto \pi(x^{-1}, F(x)))`, is an
+equivalence of {lean}`π.coind₁`, on which $`g` acts by $`F \mapsto (x \mapsto \pi(g, F(g^{-1} x)))`,
+with the coinduction of the trivial representation, on which $`g` acts by left translation. -/
 def coind₁EquivTrivial (π : ContRepresentation R G V)
     (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2) :
     π.coind₁.Equiv (trivial R G V).coind₁ :=
@@ -334,14 +355,14 @@ def coind₁EquivTrivial (π : ContRepresentation R G V)
 
 variable {π : ContRepresentation R G V} {hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2}
 
-/-- The untwisting evaluates to `π x⁻¹ (F x)` at `x`. -/
+/-- The untwisting evaluates to {lean}`π x⁻¹ (F x)` at {lean}`x`. -/
 @[simp]
 theorem coind₁EquivTrivial_apply_apply (F : C(G, V)) (x : G) :
     π.coind₁EquivTrivial hπ F x = π x⁻¹ (F x) := by
   rw [coind₁EquivTrivial, Equiv.trans_apply]
   simp [coindLEquivCoind₁, coindEquivCoind₁, ← ContinuousLinearEquiv.coe_symm_toLinearEquiv]
 
-/-- The inverse of the untwisting evaluates to `π x (F x)` at `x`. -/
+/-- The inverse of the untwisting evaluates to {lean}`π x (F x)` at {lean}`x`. -/
 @[simp]
 theorem coind₁EquivTrivial_symm_apply_apply (F : C(G, V)) (x : G) :
     (π.coind₁EquivTrivial hπ).symm F x = π x (F x) := by
@@ -353,15 +374,15 @@ section Quotient
 
 variable {Z : Subgroup G} [Z.Normal]
 
-/-- A function pulled back from `G ⧸ Z` is invariant under left translation by `Z`. -/
+/-- A function pulled back from $`G / Z` is invariant under left translation by {lean}`Z`. -/
 theorem comp_mk_mem_invariants_restrict_coind₁_trivial (f : C(G ⧸ Z, V)) :
     f.comp ⟨QuotientGroup.mk, QuotientGroup.continuous_mk⟩ ∈
       ((trivial R G V).coind₁.restrict Z.subtype).invariants := by
   refine mem_invariants_restrict.mpr fun z hz ↦ ContinuousMap.ext fun x ↦ ?_
   simp [(QuotientGroup.eq_one_iff z).mpr hz]
 
-/-- A function is invariant under left translation by `Z` exactly when it factors through
-`G ⧸ Z`. -/
+/-- A function is invariant under left translation by {lean}`Z` exactly when it factors through
+$`G / Z`. -/
 theorem mem_invariants_restrict_coind₁_trivial_iff {F : C(G, V)} :
     F ∈ ((trivial R G V).coind₁.restrict Z.subtype).invariants ↔
       Function.FactorsThrough F (QuotientGroup.mk : G → G ⧸ Z) := by
@@ -373,17 +394,17 @@ theorem mem_invariants_restrict_coind₁_trivial_iff {F : C(G, V)} :
     simpa using congr($(mem_invariants_restrict.mp hF _ hz) a).symm
   · simpa using hF (by simp [(QuotientGroup.eq_one_iff z).mpr hz])
 
-/-- A function invariant under left translation by `Z` factors through `G ⧸ Z`. -/
+/-- A function invariant under left translation by {lean}`Z` factors through $`G / Z`. -/
 theorem factorsThrough_mk_of_mem_invariants_restrict_coind₁_trivial {F : C(G, V)}
     (hF : F ∈ ((trivial R G V).coind₁.restrict Z.subtype).invariants) :
     Function.FactorsThrough F (QuotientGroup.mk : G → G ⧸ Z) :=
   mem_invariants_restrict_coind₁_trivial_iff.mp hF
 
 variable (R) in
-/-- The functions invariant under left translation by a normal subgroup `Z` are the continuous
-functions on `G ⧸ Z`, when the quotient map is proper, for instance when `G` is compact and `Z`
-is closed. The equivalence is precomposition with the quotient map; it intertwines left
-translation on `G ⧸ Z` with the action of `G ⧸ Z` on the `Z`-invariants of the trivial
+/-- The functions invariant under left translation by a normal subgroup {lean}`Z` are the continuous
+functions on $`G / Z`, when the quotient map is proper, for instance when {lean}`G` is compact and
+{lean}`Z` is closed. The equivalence is precomposition with the quotient map; it intertwines left
+translation on $`G / Z` with the action of $`G / Z` on the {lean}`Z`-invariants of the trivial
 coinduction, which is left translation. -/
 noncomputable def continuousMapQuotientEquiv (hq : IsProperMap (QuotientGroup.mk : G → G ⧸ Z)) :
     (trivial R (G ⧸ Z) V).coind₁.Equiv (quotientToInvariants (trivial R G V).coind₁ Z) :=
@@ -412,14 +433,15 @@ noncomputable def continuousMapQuotientEquiv (hq : IsProperMap (QuotientGroup.mk
 
 variable {hq : IsProperMap (QuotientGroup.mk : G → G ⧸ Z)}
 
-/-- The function on `G` attached to a function on `G ⧸ Z` is its composite with the quotient
+/-- The function on {lean}`G` attached to a function on $`G / Z` is its composite with the quotient
 map. -/
 @[simp]
 theorem coe_continuousMapQuotientEquiv_apply (f : C(G ⧸ Z, V)) (x : G) :
     ((continuousMapQuotientEquiv R hq f : C(G, V)) : G → V) x = f x :=
   (rfl)
 
-/-- The function on `G ⧸ Z` attached to a `Z`-invariant function on `G` takes its values. -/
+/-- The function on $`G / Z` attached to a {lean}`Z`-invariant function on {lean}`G` takes its
+values. -/
 @[simp]
 theorem continuousMapQuotientEquiv_symm_apply_mk
     (F : ((trivial R G V).coind₁.restrict Z.subtype).invariants) (x : G) :
@@ -430,12 +452,14 @@ theorem continuousMapQuotientEquiv_symm_apply_mk
   rwa [coe_continuousMapQuotientEquiv_apply] at h
 
 variable (π) in
-/-- **The projection formula.** Let `Z` be a normal subgroup of `G` with proper quotient map,
-and let the action map of `π` be jointly continuous. Untwisting by `π` identifies the `Z`-invariant
-functions of `π.coind₁`, with the diagonal action of `G ⧸ Z`, with `C(G ⧸ Z, V)` with left
-translation: `F` goes to the function `x ↦ π x⁻¹ (F x)` on `G ⧸ Z`. When `Z` acts on `V` by
-scalars, these `Z`-invariants are the space `C_δ(G, V)` with the diagonal action of `π.coind₁`
-(`ContRepresentation.weightSpaceCoind₁EquivQuotient`). -/
+/-- *The projection formula.* Let {lean}`Z` be a normal subgroup of {lean}`G` with proper quotient
+map, and let the action map of {lean}`π` be jointly continuous. Untwisting by {lean}`π` identifies
+the {lean}`Z`-invariant functions of {lean}`π.coind₁`, with the diagonal action of $`G / Z`, with
+$`C(G / Z, V)` with left translation: $`F` goes to the function $`x \mapsto \pi(x^{-1}, F(x))` on
+$`G / Z`. When {lean}`Z` acts on {lean}`V` by scalars, these {lean}`Z`-invariants are the space
+$`C_{\delta}(G, V)` with the diagonal action of {lean}`π.coind₁`
+({name (scope := "TauCeti.RepresentationTheory.Continuous.CentralCharacter")}`ContRepresentation.weightSpaceCoind₁EquivQuotient`).
+-/
 noncomputable def invariantsCoind₁EquivQuotient (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2)
     (hq : IsProperMap (QuotientGroup.mk : G → G ⧸ Z)) :
     (quotientToInvariants π.coind₁ Z).Equiv (trivial R (G ⧸ Z) V).coind₁ :=
@@ -447,7 +471,8 @@ noncomputable def invariantsCoind₁EquivQuotient (hπ : Continuous fun gv : G �
     obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective y
     simp [Equiv.toContinuousLinearEquiv_apply, ← QuotientGroup.mk_inv, ← QuotientGroup.mk_mul]
 
-/-- The projection formula sends `F` to the function `x ↦ π x⁻¹ (F x)` on `G ⧸ Z`. -/
+/-- The projection formula sends {lean}`F` to the function $`x \mapsto \pi(x^{-1}, F(x))` on
+$`G / Z`. -/
 @[simp]
 theorem invariantsCoind₁EquivQuotient_apply_mk (F : (π.coind₁.restrict Z.subtype).invariants)
     (x : G) :
@@ -455,8 +480,8 @@ theorem invariantsCoind₁EquivQuotient_apply_mk (F : (π.coind₁.restrict Z.su
   simp [invariantsCoind₁EquivQuotient, ContinuousLinearEquiv.trans_apply,
     Equiv.toContinuousLinearEquiv_apply]
 
-/-- The inverse of the projection formula sends a function `f` on `G ⧸ Z` to the `Z`-invariant
-function `x ↦ π x (f x)` of `π.coind₁`. -/
+/-- The inverse of the projection formula sends a function {lean}`f` on $`G / Z` to the
+{lean}`Z`-invariant function {lean}`fun x : G ↦ π x (f x)` of {lean}`π.coind₁`. -/
 @[simp]
 theorem coe_invariantsCoind₁EquivQuotient_symm_apply (f : C(G ⧸ Z, V)) (x : G) :
     ((π.invariantsCoind₁EquivQuotient hπ hq).symm f : C(G, V)) x = π x (f x) := by
@@ -478,12 +503,13 @@ variable {R G V W : Type*} [Ring R] [TopologicalSpace R] [Group G] [TopologicalS
 
 namespace ContRepresentation
 
-/-- **Frobenius reciprocity for `coind₁`, the lift.** A linear map `φ : V → W`, not assumed to be
-equivariant, spreads to the intertwining map `v ↦ (x ↦ σ x (φ (π x⁻¹ v)))` from `π` into the
-coinduced representation `σ.coind₁`. The hypothesis is that this formula is jointly continuous in
-`v` and `x`. The lift evaluates at `1` to `φ` (`ContRepresentation.coind₁Lift_apply_one`), and an
-intertwining map into `σ.coind₁` is determined by its values at `1`
-(`ContIntertwiningMap.coind₁_ext`). -/
+/-- *Frobenius reciprocity for {name}`coind₁`, the lift.* A linear map $`\varphi : V \to W`, not
+assumed to be equivariant, spreads to the intertwining map
+$`v \mapsto (x \mapsto \sigma(x, \varphi(\pi(x^{-1}, v))))` from {lean}`π` into the coinduced
+representation {lean}`σ.coind₁`. The hypothesis is that this formula is jointly continuous in $`v`
+and $`x`. The lift evaluates at $`1` to {lean}`φ`
+({forward}`ContRepresentation.coind₁Lift_apply_one`), and an intertwining map into {lean}`σ.coind₁`
+is determined by its values at $`1` ({forward}`ContIntertwiningMap.coind₁_ext`). -/
 def coind₁Lift (φ : V →ₗ[R] W) (hφ : Continuous fun p : V × G ↦ σ p.2 (φ (π p.2⁻¹ p.1))) :
     π →ⁱL σ.coind₁ where
   toFun := (ContinuousMap.mk _ hφ).curry
@@ -494,14 +520,14 @@ def coind₁Lift (φ : V →ₗ[R] W) (hφ : Continuous fun p : V × G ↦ σ p.
     ext v x
     simp [← mul_apply_eq_comp, ← map_mul]
 
-/-- The lift of `φ` to the coinduced representation, at a point. -/
+/-- The lift of {lean}`φ` to the coinduced representation, at a point. -/
 @[simp]
 theorem coind₁Lift_apply_apply (φ : V →ₗ[R] W)
     (hφ : Continuous fun p : V × G ↦ σ p.2 (φ (π p.2⁻¹ p.1))) (v : V) (x : G) :
     coind₁Lift φ hφ v x = σ x (φ (π x⁻¹ v)) :=
   (rfl)
 
-/-- The lift of `φ` to the coinduced representation evaluates at `1` to `φ`. -/
+/-- The lift of {lean}`φ` to the coinduced representation evaluates at $`1` to {lean}`φ`. -/
 theorem coind₁Lift_apply_one (φ : V →ₗ[R] W)
     (hφ : Continuous fun p : V × G ↦ σ p.2 (φ (π p.2⁻¹ p.1))) (v : V) :
     coind₁Lift φ hφ v 1 = φ v := by
@@ -513,15 +539,15 @@ namespace ContIntertwiningMap
 
 open ContRepresentation
 
-/-- An intertwining map into a coinduced representation is recovered from its values at `1`:
-`f v x = σ x (f (π x⁻¹ v) 1)`. -/
+/-- An intertwining map into a coinduced representation is recovered from its values at $`1`:
+{lean}`f v x = σ x (f (π x⁻¹ v) 1)`. -/
 theorem coind₁_apply_apply (f : π →ⁱL σ.coind₁) (v : V) (x : G) :
     f v x = σ x (f (π x⁻¹ v) 1) := by
   rw [f.isIntertwining, ContRepresentation.coind₁_apply_apply, inv_inv, mul_one,
     ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
-/-- **Frobenius reciprocity for `coind₁`, uniqueness.** Two intertwining maps into a coinduced
-representation that agree after evaluation at `1` are equal. -/
+/-- *Frobenius reciprocity for {name}`coind₁`, uniqueness.* Two intertwining maps into a coinduced
+representation that agree after evaluation at $`1` are equal. -/
 theorem coind₁_ext {f g : π →ⁱL σ.coind₁} (h : ∀ v, f v 1 = g v 1) : f = g := by
   ext v x
   rw [toContinuousLinearMap_apply, toContinuousLinearMap_apply, coind₁_apply_apply,

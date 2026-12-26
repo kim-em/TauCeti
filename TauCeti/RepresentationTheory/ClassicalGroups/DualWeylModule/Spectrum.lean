@@ -11,15 +11,20 @@ import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Weight
 
+set_option doc.verso true
+
 /-!
 # Eigenvalues of Schur matrices
 
-The Schur matrix of a Hermitian matrix is similar to a diagonal matrix of weight monomials.
-For a positive semidefinite matrix its largest eigenvalue is the highest-weight monomial in the
-ordered eigenvalues. One application is to take the positive semidefinite matrix to be the
-source Gram matrix `Fᴴ * F` of a rectangular map. The Schur norm application is discussed in
-`New.weylNormSq_schur_le` in `Lib/GLn/SchurModule/SchurNorm.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+The Schur matrix of a Hermitian matrix is similar to a diagonal matrix of weight monomials. For a
+positive semidefinite matrix its largest eigenvalue is the highest-weight monomial in the ordered
+eigenvalues. One application is to take the positive semidefinite matrix to be the source Gram
+matrix $`F^{\mathsf{H}} F` of a rectangular map. The Schur norm application is discussed in the
+source's Schur norm comparison lemma in [Lib/GLn/SchurModule/SchurNorm.lean][SchurNorm] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[SchurNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/SchurNorm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,8 +52,8 @@ theorem spectrum_schurMatrix_eq_range (μ : YoungDiagram) [DecidableEq (BoundedS
   rw [h, spectrum.units_conjugate, schurMatrix_diagonal, spectrum_diagonal]
 
 /-- The largest real eigenvalue of the Schur matrix of a positive semidefinite matrix is
-`∏ i, λᵢ ^ μ.rowLen i`, where `λᵢ` are the eigenvalues in decreasing order. The shape must fit
-in the alphabet for the Schur space to have an eigenvalue. -/
+$`\prod_{i} \lambda_i^{\operatorname{rowLen}(\mu, i)}`, where $`\lambda_i` are the eigenvalues in
+decreasing order. The shape must fit in the alphabet for the Schur space to have an eigenvalue. -/
 theorem isGreatest_spectrum_schurMatrix (μ : YoungDiagram) [DecidableEq (BoundedSSYT N μ)]
     (hμ : μ.colLen 0 ≤ N) (hA : A.PosSemidef) :
     IsGreatest (spectrum ℝ (schurMatrix μ A))

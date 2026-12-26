@@ -7,35 +7,39 @@ module
 
 public import Mathlib.RepresentationTheory.Continuous.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous and algebraic intertwiners
 
 For finite-dimensional Hausdorff topological vector spaces over a complete nontrivially normed
-field, automatic continuity identifies continuous intertwiners and equivalences with their
-algebraic counterparts. The object and character side is already supplied by the
-universe-polymorphic `FDRep.ofShrink`,
-`FDRep.ofShrinkEquiv`, and `FDRep.character_ofShrink`; this file adds the missing intertwiner
-side, together with the passage from an algebraic representation on such a space to a continuous
-one.
+field, automatic continuity identifies continuous intertwiners and equivalences with their algebraic
+counterparts. The object and character side is already supplied by the universe-polymorphic
+{name (scope := "TauCeti.RepresentationTheory.FDRep.Basic")}`FDRep.ofShrink`,
+{name (scope := "TauCeti.RepresentationTheory.FDRep.Basic")}`FDRep.ofShrinkEquiv`, and
+{name (scope := "TauCeti.RepresentationTheory.FDRep.Basic")}`FDRep.character_ofShrink`; this file
+adds the missing intertwiner side, together with the passage from an algebraic representation on
+such a space to a continuous one.
 
 ## Main declarations
 
-* `ContIntertwiningMap.toIntertwiningMap_apply`: the algebraic intertwiner underlying a
+* {forward}`ContIntertwiningMap.toIntertwiningMap_apply`: the algebraic intertwiner underlying a
   continuous one has the same values.
-* `ContIntertwiningMap.comp_apply`: a composite of continuous intertwiners is evaluated
+* {forward}`ContIntertwiningMap.comp_apply`: a composite of continuous intertwiners is evaluated
   pointwise.
-* `ContRepresentation.intertwiningMapEquiv`: continuous intertwiners are linearly equivalent to
-  algebraic intertwiners.
-* `ContRepresentation.equivOfEquiv`: an equivalence of the underlying algebraic representations of
-  finite-dimensional continuous representations is a continuous equivalence.
-* `ContRepresentation.nonempty_equiv_iff`: continuous and algebraic representation equivalence
-  agree.
-* `Representation.toContRepresentation`: a representation on a finite-dimensional space as a
-  continuous representation, with `Representation.toContRepresentation_toRepresentation` recovering
-  the original representation and `ContRepresentation.toRepresentation_toContRepresentation`
-  recovering a continuous one.
-* `Representation.toContinuousLinearEquiv`: a group element acts by a continuous linear
+* {forward}`ContRepresentation.intertwiningMapEquiv`: continuous intertwiners are linearly
+  equivalent to algebraic intertwiners.
+* {forward}`ContRepresentation.equivOfEquiv`: an equivalence of the underlying algebraic
+  representations of finite-dimensional continuous representations is a continuous equivalence.
+* {forward}`ContRepresentation.nonempty_equiv_iff`: continuous and algebraic representation
+  equivalence agree.
+* {forward}`Representation.toContRepresentation`: a representation on a finite-dimensional space as
+  a continuous representation, with {forward}`Representation.toContRepresentation_toRepresentation`
+  recovering the original representation and
+  {forward}`ContRepresentation.toRepresentation_toContRepresentation` recovering a continuous one.
+* {forward}`Representation.toContinuousLinearEquiv`: a group element acts by a continuous linear
   equivalence, with the same underlying linear map as the original representation.
 
 The file also records that continuous intertwiners from a finitely generated representation to a
@@ -82,7 +86,7 @@ finitely generated module. In particular, over a field, continuous intertwiners 
 finite-dimensional representations form a finite-dimensional space.
 
 This is the continuous counterpart of Mathlib's instance
-`Representation.IntertwiningMap.instFiniteOfIsNoetherian` for algebraic intertwiners. -/
+{name}`Representation.IntertwiningMap.instFiniteOfIsNoetherian` for algebraic intertwiners. -/
 instance instModuleFinite [Module.Finite R V] [IsNoetherian R W] :
     Module.Finite R (ContIntertwiningMap π ρ) :=
   -- As in Mathlib's algebraic instance: embed into the linear maps `V →ₗ[R] W`, which form a
@@ -217,7 +221,7 @@ variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] 
   [ContinuousSMul 𝕜 V] [T2Space V] [FiniteDimensional 𝕜 V]
 
 /-- A representation on a finite-dimensional Hausdorff topological vector space over a complete
-field, as a continuous representation: each operator `ρ g` is equipped with its automatic
+field, as a continuous representation: each operator $`\rho g` is equipped with its automatic
 continuity. -/
 noncomputable def toContRepresentation (ρ : Representation 𝕜 G V) : ContRepresentation 𝕜 G V :=
   .ofMonoidHom
@@ -225,19 +229,20 @@ noncomputable def toContRepresentation (ρ : Representation 𝕜 G V) : ContRepr
       map_one' := by ext; simp
       map_mul' g h := by ext; simp }
 
-/-- The continuous representation built from `ρ` acts on vectors as `ρ` does. -/
+/-- The continuous representation built from {lean}`ρ` acts on vectors as {lean}`ρ` does. -/
 @[simp]
 theorem toContRepresentation_apply (ρ : Representation 𝕜 G V) (g : G) (v : V) :
     ρ.toContRepresentation g v = ρ g v :=
   (rfl)
 
-/-- Forgetting continuity of `ρ.toContRepresentation` recovers `ρ`. -/
+/-- Forgetting continuity of {lean}`ρ.toContRepresentation` recovers {lean}`ρ`. -/
 @[simp]
 theorem toContRepresentation_toRepresentation (ρ : Representation 𝕜 G V) :
     ρ.toContRepresentation.toRepresentation = ρ :=
   (rfl)
 
-/-- Equipping the underlying representation of `π` with its automatic continuity recovers `π`. -/
+/-- Equipping the underlying representation of {lean}`π` with its automatic continuity recovers
+{lean}`π`. -/
 @[simp]
 theorem _root_.ContRepresentation.toRepresentation_toContRepresentation
     (π : ContRepresentation 𝕜 G V) : π.toRepresentation.toContRepresentation = π :=
@@ -252,8 +257,8 @@ variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] 
   [ContinuousSMul 𝕜 V] [T2Space V] [FiniteDimensional 𝕜 V]
 
 /-- A group element in a finite-dimensional Hausdorff representation acts by a continuous linear
-equivalence. This equips the linear equivalence from `Representation.asGroupHom` with automatic
-continuity. -/
+equivalence. This equips the linear equivalence from {name}`Representation.asGroupHom` with
+automatic continuity. -/
 noncomputable def toContinuousLinearEquiv (ρ : Representation 𝕜 G V) (g : G) : V ≃L[𝕜] V :=
   (LinearMap.GeneralLinearGroup.toLinearEquiv (ρ.asGroupHom g)).toContinuousLinearEquiv
 

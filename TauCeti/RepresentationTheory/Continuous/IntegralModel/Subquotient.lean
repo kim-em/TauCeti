@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral models of subrepresentations and quotients
@@ -24,31 +27,34 @@ by this intersection is isomorphic to its image. The intersection is saturated. 
 Dedekind domain the intersection admits a module complement inside the lattice
 even when the subspace has no invariant complement in the representation.
 
-The restriction requires a Noetherian coefficient ring with the given total ring of fractions.
-The quotient construction requires the scalar field to be the fraction field of the coefficient
-ring, but no Noetherian hypothesis, and only `ContinuousAdd V` for the ambient topology: the
-quotient map is then open, so the quotient action is jointly continuous.
-These constructions apply in particular to discrete valuation rings and do not require
-compactness of the acting group.
+The restriction requires a Noetherian coefficient ring with the given total ring of fractions. The
+quotient construction requires the scalar field to be the fraction field of the coefficient ring,
+but no Noetherian hypothesis, and only {name}`ContinuousAdd` on $`V` for the ambient topology: the
+quotient map is then open, so the quotient action is jointly continuous. These constructions apply
+in particular to discrete valuation rings and do not require compactness of the acting group.
 
 ## Main declarations
 
-* `TauCeti.GaloisLattice.IntegralModel.submodel`: the model on an invariant subspace.
-* `TauCeti.GaloisLattice.IntegralModel.submodelInclusion`: inclusion into the original lattice.
-* `TauCeti.GaloisLattice.IntegralModel.quotientModel`: the model on the quotient representation.
-* `TauCeti.GaloisLattice.IntegralModel.quotientProjection`: projection onto the quotient lattice.
-* `TauCeti.GaloisLattice.IntegralModel.quotientLatticeEquiv`: the lattice quotient isomorphism.
-* `TauCeti.GaloisLattice.IntegralModel.range_submodelInclusion_eq_ker_quotientProjection`:
+* {forward}`TauCeti.GaloisLattice.IntegralModel.submodel`: the model on an invariant subspace.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.submodelInclusion`: inclusion into the original
+  lattice.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.quotientModel`: the model on the quotient
+  representation.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.quotientProjection`: projection onto the quotient
+  lattice.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.quotientLatticeEquiv`: the lattice quotient
+  isomorphism.
+* {forward}`TauCeti.GaloisLattice.IntegralModel.range_submodelInclusion_eq_ker_quotientProjection`:
   exactness of the lattice inclusion and projection.
-* `TauCeti.GaloisLattice.IntegralModel.isTorsionFree_quotient_range_submodelInclusion`:
+* {forward}`TauCeti.GaloisLattice.IntegralModel.isTorsionFree_quotient_range_submodelInclusion`:
   the quotient by the image of the submodel is torsion-free.
-* `TauCeti.GaloisLattice.IntegralModel.exists_linearEquiv_submodel_prod_quotientModel`:
+* {forward}`TauCeti.GaloisLattice.IntegralModel.exists_linearEquiv_submodel_prod_quotientModel`:
   a splitting over a Dedekind domain compatible with both maps.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1.
-* J.-P. Serre, *Abelian ℓ-adic Representations and Elliptic Curves*, Chapter I, §1.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1.
+* J.-P. Serre, _Abelian ℓ-adic Representations and Elliptic Curves_, Chapter I, §1.
 -/
 
 public section
@@ -64,7 +70,7 @@ variable {E : Type*} [CommRing E] [Algebra O E]
   [TopologicalSpace V] {ρ : ContinuousRep Γ E V}
   (Λ : IntegralModel O ρ) (W : Submodule E V) (hW : ∀ g, ∀ x ∈ W, ρ g x ∈ W)
 
-/-- The integral model on an invariant subspace obtained by intersecting it with `Λ`. -/
+/-- The integral model on an invariant subspace obtained by intersecting it with {lean}`Λ`. -/
 def submodel [IsFractionRing O E] [IsNoetherianRing O] :
     IntegralModel O (ρ.subrepresentation W hW) where
   lattice := Λ.lattice.comap (W.subtype.restrictScalars O)
@@ -90,7 +96,7 @@ theorem coe_submodelInclusion_apply [IsFractionRing O E] [IsNoetherianRing O]
     (Λ.submodelInclusion W hW x : V) = (x : W) :=
   (rfl)
 
-/-- The inclusion has range equal to the intersection with `W`, viewed inside `Λ`. -/
+/-- The inclusion has range equal to the intersection with {lean}`W`, viewed inside {lean}`Λ`. -/
 @[simp]
 theorem range_submodelInclusion [IsFractionRing O E] [IsNoetherianRing O] :
     LinearMap.range (Λ.submodelInclusion W hW) =
@@ -130,7 +136,7 @@ variable {E : Type*} [Field E] [Algebra O E] [IsFractionRing O E]
   [TopologicalSpace V] [ContinuousAdd V] {ρ : ContinuousRep Γ E V}
   (Λ : IntegralModel O ρ) (W : Submodule E V) (hW : ∀ g, ∀ x ∈ W, ρ g x ∈ W)
 
-/-- The image of `Λ` in the quotient by an invariant vector subspace. -/
+/-- The image of {lean}`Λ` in the quotient by an invariant vector subspace. -/
 def quotientModel : IntegralModel O (ρ.quotient W hW) where
   lattice := Λ.lattice.map (W.mkQ.restrictScalars O)
   isFullLattice := Λ.lattice.isFullLattice_map W.mkQ W.mkQ_surjective
@@ -157,7 +163,7 @@ theorem quotientProjection_surjective : Function.Surjective (Λ.quotientProjecti
   (W.mkQ.restrictScalars O).submoduleMap_surjective Λ.lattice
 
 /-- The projection's kernel is exactly the intersection with the invariant subspace,
-viewed inside `Λ`. -/
+viewed inside {lean}`Λ`. -/
 @[simp]
 theorem ker_quotientProjection :
     LinearMap.ker (Λ.quotientProjection W hW) =
@@ -172,7 +178,8 @@ theorem quotientProjection_equivariant (g : Γ) (x : Λ.lattice) :
   apply Subtype.ext
   simp
 
-/-- The quotient of the lattice by its intersection with `W` is the induced quotient lattice. -/
+/-- The quotient of the lattice by its intersection with {lean}`W` is the induced quotient lattice.
+-/
 noncomputable def quotientLatticeEquiv :
     (Λ.lattice ⧸ (W.restrictScalars O).comap Λ.lattice.subtype) ≃ₗ[O]
       (Λ.quotientModel W hW).lattice :=

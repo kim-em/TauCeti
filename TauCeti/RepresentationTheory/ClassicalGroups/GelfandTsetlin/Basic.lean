@@ -9,93 +9,104 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight
 public import TauCeti.Order.Fin.Interlacing
 public import Mathlib.Data.Int.Interval
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gelfand-Tsetlin patterns
 
-A **Gelfand-Tsetlin pattern** for `GL n` is a triangular array of integers
+A *Gelfand-Tsetlin pattern* for $`\operatorname{GL} n` is a triangular array of integers
 
-```text
+```
                     λ₀,ₙ  λ₁,ₙ  …  λₙ₋₁,ₙ
                        λ₀,ₙ₋₁  …  λₙ₋₂,ₙ₋₁
                               ⋱
                             λ₀,₁
 ```
 
-whose row `j` has `j` entries `λ₀,ⱼ ≥ ⋯ ≥ λⱼ₋₁,ⱼ`, and in which consecutive rows **interlace**:
-`λᵢ,ⱼ₊₁ ≥ λᵢ,ⱼ ≥ λᵢ₊₁,ⱼ₊₁`.  Iterating the multiplicity-free branching `GL n ↓ GL (n-1)` down the
-chain `GL 1 ⊂ ⋯ ⊂ GL n` refines an irreducible representation into lines indexed by exactly these
-patterns, so they are the combinatorial index of the Gelfand-Tsetlin basis, and their count is the
-dimension of the representation.  Nothing of the kind is in Mathlib (whose `Gelfand*` files are
-about C\*-algebras), so this file builds the combinatorial object and its recursion.
+whose row $`j` has $`j` entries $`\lambda_{0,j} \ge \cdots \ge \lambda_{j-1,j}`, and in which
+consecutive rows *interlace*: $`\lambda_{i,j+1} \ge \lambda_{i,j} \ge \lambda_{i+1,j+1}`. Iterating
+the multiplicity-free branching $`\operatorname{GL} n \downarrow \operatorname{GL} (n-1)` down the
+chain $`\operatorname{GL} 1 \subset \cdots \subset \operatorname{GL} n` refines an irreducible
+representation into lines indexed by exactly these patterns, so they are the combinatorial index of
+the Gelfand-Tsetlin basis, and their count is the dimension of the representation. Nothing of the
+kind is in Mathlib (whose Gelfand-prefixed files are about C\*-algebras), so this file builds the
+combinatorial object and its recursion.
 
-Entries are **integers** and no positivity is imposed, so the determinant-twisted (rational)
+Entries are *integers* and no positivity is imposed, so the determinant-twisted (rational)
 patterns are included alongside the polynomial ones.  The polynomial patterns are those all of
 whose entries are nonnegative; since every entry is at least the last entry of the top row, that
 is decided by the last entry of the top row alone, and not by the signs of the other entries,
 which a dominant top row is free to mix.  The interlacing inequalities are imposed only on the
-interior cells `i < j < n`, where all three entries involved are informative; weak decrease along
-each row is then a consequence (`TauCeti.GTPattern.entry_anti`), not an extra hypothesis.
+interior cells $`i < j < n`, where all three entries involved are informative; weak decrease along
+each row is then a consequence ({forward}`TauCeti.GTPattern.entry_anti`), not an extra hypothesis.
 
-The engine of the file is `TauCeti.GTPattern.truncateEquiv`: deleting the top row identifies the
-patterns with `n + 1` rows and top row `l` with the patterns with `n` rows whose own top row
-interlaces `l`, in the sense of `TauCeti.Interlaces` (whose argument order puts the shorter row
-first).  This is the combinatorial shadow of the `GL (n+1) ↓ GL n` branching rule, and it
-is what makes the patterns with a prescribed top row finite and countable.  Read off at `n = 1` it
-gives a unique pattern for each top row, and at `n = 2` the count `(λ₀ - λ₁ + 1).toNat`, which for
-a dominant top row `λ₁ ≤ λ₀` is `λ₀ - λ₁ + 1`, the dimension of the irreducible representation of
-`GL 2` of highest weight `(λ₀, λ₁)`.
+The engine of the file is {forward}`TauCeti.GTPattern.truncateEquiv`: deleting the top row
+identifies the patterns with $`n + 1` rows and top row $`l` with the patterns with $`n` rows whose
+own top row interlaces $`l`, in the sense of {name}`TauCeti.Interlaces` (whose argument order puts
+the shorter row first). This is the combinatorial shadow of the
+$`\operatorname{GL} (n+1) \downarrow \operatorname{GL} n` branching rule, and it is what makes the
+patterns with a prescribed top row finite and countable. Read off at $`n = 1` it gives a unique
+pattern for each top row, and at $`n = 2` the count
+$`\operatorname{toNat}(\lambda_0 - \lambda_1 + 1)`, which for a dominant top row
+$`\lambda_1 \le \lambda_0` is $`\lambda_0 - \lambda_1 + 1`, the dimension of the irreducible
+representation of $`\operatorname{GL} 2` of highest weight $`(\lambda_0, \lambda_1)`.
 
 ## Main definitions
 
-* `TauCeti.GTPattern n`: Gelfand-Tsetlin patterns with `n` rows.
-* `TauCeti.GTPattern.topRow` and `TauCeti.GTPattern.topWeight`: the longest row, the highest weight
-  the pattern refines, the second packaged as a `TauCeti.DominantWeight`.
-* `TauCeti.GTPattern.rowWeight`: the weight whose coordinates are consecutive row-sum differences.
-* `TauCeti.GTPattern.truncate` and `TauCeti.GTPattern.extend`: deleting and prepending a top row.
+* {forward_lean}`TauCeti.GTPattern n`: Gelfand-Tsetlin patterns with $`n` rows.
+* {forward}`TauCeti.GTPattern.topRow` and {forward}`TauCeti.GTPattern.topWeight`: the longest row,
+  the highest weight the pattern refines, the second packaged as a {name}`TauCeti.DominantWeight`.
+* {forward}`TauCeti.GTPattern.rowWeight`: the weight whose coordinates are consecutive row-sum
+  differences.
+* {forward}`TauCeti.GTPattern.truncate` and {forward}`TauCeti.GTPattern.extend`: deleting and
+  prepending a top row.
 
 ## Main results
 
-* `TauCeti.GTPattern.entry_anti` and `TauCeti.GTPattern.topRow_antitone`: rows are weakly
-  decreasing, so the top row is a dominant weight.
-* `TauCeti.GTPattern.sum_rowWeight`: the weight coordinates sum to the top-row sum.
-* `TauCeti.GTPattern.entry_nonneg`: a pattern with a nonnegative top row has nonnegative entries,
-  so the polynomial patterns are cut out by the top row alone.
-* `TauCeti.GTPattern.abs_le_sum_abs`: every entry is bounded in absolute value by the sum of the
-  absolute values of the finitely many informative entries.
-* `TauCeti.GTPattern.truncateEquiv`: patterns with `n + 1` rows and top row `l` correspond to
-  patterns with `n` rows whose top row interlaces `l`.
-* `TauCeti.GTPattern.finite_topRow_eq`: only finitely many patterns share a top row.
-* `TauCeti.GTPattern.card_topRow_one_eq_one` and
-  `TauCeti.GTPattern.card_topRow_two_eq_toNat_sub_add_one`: the counts for `n = 1` and `n = 2`,
-  the latter being `(λ₀ - λ₁ + 1).toNat`.
+* {forward}`TauCeti.GTPattern.entry_anti` and {forward}`TauCeti.GTPattern.topRow_antitone`: rows are
+  weakly decreasing, so the top row is a dominant weight.
+* {forward}`TauCeti.GTPattern.sum_rowWeight`: the weight coordinates sum to the top-row sum.
+* {forward}`TauCeti.GTPattern.entry_nonneg`: a pattern with a nonnegative top row has nonnegative
+  entries, so the polynomial patterns are cut out by the top row alone.
+* {forward}`TauCeti.GTPattern.abs_le_sum_abs`: every entry is bounded in absolute value by the sum
+  of the absolute values of the finitely many informative entries.
+* {forward}`TauCeti.GTPattern.truncateEquiv`: patterns with $`n + 1` rows and top row $`l`
+  correspond to patterns with $`n` rows whose top row interlaces $`l`.
+* {forward}`TauCeti.GTPattern.finite_topRow_eq`: only finitely many patterns share a top row.
+* {forward}`TauCeti.GTPattern.card_topRow_one_eq_one` and
+  {forward}`TauCeti.GTPattern.card_topRow_two_eq_toNat_sub_add_one`: the counts for $`n = 1` and
+  $`n = 2`, the latter being $`\operatorname{toNat}(\lambda_0 - \lambda_1 + 1)`.
 
 ## References
 
 * I. M. Gelfand and M. L. Tsetlin, *Finite-dimensional representations of the group of unimodular
-  matrices*, Dokl. Akad. Nauk SSSR **71** (1950), 825-828.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3.
+  matrices*, Dokl. Akad. Nauk SSSR *71* (1950), 825-828.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A **Gelfand-Tsetlin pattern** for `GL n`: a triangular array of integers whose row `j` has the
-`j` entries `λ₀,ⱼ ≥ ⋯ ≥ λⱼ₋₁,ⱼ`, subject to the interlacing inequalities
-`λᵢ,ⱼ₊₁ ≥ λᵢ,ⱼ ≥ λᵢ₊₁,ⱼ₊₁`.
+/-- A *Gelfand-Tsetlin pattern* for $`\operatorname{GL} n`: a triangular array of integers whose row
+$`j` has the $`j` entries $`\lambda_{0,j} \ge \cdots \ge \lambda_{j-1,j}`, subject to the
+interlacing inequalities $`\lambda_{i,j+1} \ge \lambda_{i,j} \ge \lambda_{i+1,j+1}`.
 
-As with Mathlib's `SemistandardYoungTableau`, the array is carried by an unrestricted function
-`ℕ → ℕ → ℤ` required to vanish off the triangle `i < j ≤ n`, so that two patterns agreeing on the
-informative cells are equal.  Entries may be negative: the determinant-twisted patterns are
-included. -/
+As with Mathlib's
+{name (scope := "Mathlib.Combinatorics.Young.SemistandardTableau")}`SemistandardYoungTableau`, the
+array is carried by an unrestricted function $`\mathbb{N} \to \mathbb{N} \to \mathbb{Z}` required
+to vanish off the triangle $`i < j \le n`, so that two patterns agreeing on the informative cells
+are equal. Entries may be negative: the determinant-twisted patterns are included. -/
 structure GTPattern (n : ℕ) where
-  /-- `entry i j` is the `i`-th entry of row `j`; the informative cells are `i < j ≤ n`. -/
+  /-- {forward_lean (ns := TauCeti.GTPattern)}`entry i j` is the $`i`-th entry of row $`j`; the
+  informative cells are $`i < j \le n`. -/
   entry : ℕ → ℕ → ℤ
-  /-- Cells outside the triangle `i < j ≤ n` carry no data. -/
+  /-- Cells outside the triangle $`i < j \le n` carry no data. -/
   zeros' : ∀ {i j : ℕ}, n < j ∨ j ≤ i → entry i j = 0
-  /-- The interlacing inequalities `λᵢ,ⱼ₊₁ ≥ λᵢ,ⱼ ≥ λᵢ₊₁,ⱼ₊₁`, imposed on the interior cells
-  `i < j < n` where all three entries are informative. -/
+  /-- The interlacing inequalities $`\lambda_{i,j+1} \ge \lambda_{i,j} \ge \lambda_{i+1,j+1}`,
+  imposed on the interior cells $`i < j < n` where all three entries are informative. -/
   interlacing' : ∀ {i j : ℕ}, i < j → j < n →
     entry i j ≤ entry i (j + 1) ∧ entry (i + 1) (j + 1) ≤ entry i j
 
@@ -116,23 +127,24 @@ theorem ext {P P' : GTPattern n} (h : ∀ i j, P i j = P' i j) : P = P' :=
 
 theorem entry_eq_zero (P : GTPattern n) {i j : ℕ} (h : n < j ∨ j ≤ i) : P i j = 0 := P.zeros' h
 
-/-- The `i`-th entry of row `j` vanishes once `j` outruns the number of rows. -/
+/-- The {lean}`i`-th entry of row {lean}`j` vanishes once {lean}`j` outruns the number of rows. -/
 @[simp]
 theorem entry_eq_zero_of_lt (P : GTPattern n) {i j : ℕ} (h : n < j) : P i j = 0 :=
   P.entry_eq_zero (Or.inl h)
 
-/-- The `i`-th entry of row `j` vanishes once `i` outruns the length of the row. -/
+/-- The {lean}`i`-th entry of row {lean}`j` vanishes once {lean}`i` outruns the length of the row.
+-/
 @[simp]
 theorem entry_eq_zero_of_le (P : GTPattern n) {i j : ℕ} (h : j ≤ i) : P i j = 0 :=
   P.entry_eq_zero (Or.inr h)
 
-/-- The first interlacing inequality `λᵢ,ⱼ ≤ λᵢ,ⱼ₊₁`. -/
+/-- The first interlacing inequality $`\lambda_{i,j} \le \lambda_{i,j+1}`. -/
 theorem entry_le_entry_succ_row (P : GTPattern n) {i j : ℕ} (hij : i < j) (hj : j < n) :
     P i j ≤ P i (j + 1) := (P.interlacing' hij hj).1
 
-/-- The second interlacing inequality `λᵢ₊₁,ⱼ₊₁ ≤ λᵢ,ⱼ`.  The interlacing constraint is imposed
-only on the informative cells `i < j`, but the inequality needs no such restriction: off them both
-sides vanish. -/
+/-- The second interlacing inequality $`\lambda_{i+1,j+1} \le \lambda_{i,j}`. The interlacing
+constraint is imposed only on the informative cells $`i < j`, but the inequality needs no such
+restriction: off them both sides vanish. -/
 theorem entry_succ_succ_le_entry (P : GTPattern n) {i j : ℕ} (hj : j < n) :
     P (i + 1) (j + 1) ≤ P i j := by
   rcases Nat.lt_or_ge i j with hij | hij
@@ -148,8 +160,8 @@ theorem entry_succ_le_entry (P : GTPattern n) {i j : ℕ} (hij : i + 1 < j) :
   exact (P.entry_succ_succ_le_entry (by omega)).trans
     (P.entry_le_entry_succ_row (by omega) (by omega))
 
-/-- Rows decrease weakly: `λᵢ,ⱼ ≥ λᵢ',ⱼ` for `i ≤ i' < j`.  This is a consequence of the
-interlacing inequalities, not a separate hypothesis on a pattern. -/
+/-- Rows decrease weakly: $`\lambda_{i,j} \ge \lambda_{i',j}` for $`i \le i' < j`. This is a
+consequence of the interlacing inequalities, not a separate hypothesis on a pattern. -/
 theorem entry_anti (P : GTPattern n) {i j : ℕ} :
     ∀ {i' : ℕ}, i ≤ i' → i' < j → P i' j ≤ P i j := by
   intro i' h
@@ -157,7 +169,8 @@ theorem entry_anti (P : GTPattern n) {i j : ℕ} :
   | base => exact fun _ => le_rfl
   | succ k _ ih => exact fun hkj => (P.entry_succ_le_entry hkj).trans (ih (by omega))
 
-/-- Entries increase weakly with the row index: `λᵢ,ⱼ ≤ λᵢ,ⱼ'` for `i < j ≤ j' ≤ n`. -/
+/-- Entries increase weakly with the row index: $`\lambda_{i,j} \le \lambda_{i,j'}` for
+$`i < j \le j' \le n`. -/
 theorem entry_le_entry_of_le (P : GTPattern n) {i j : ℕ} (hij : i < j) :
     ∀ {j' : ℕ}, j ≤ j' → j' ≤ n → P i j ≤ P i j' := by
   intro j' hjj'
@@ -170,8 +183,9 @@ theorem entry_le_entry_of_le (P : GTPattern n) {i j : ℕ} (hij : i < j) :
     · obtain rfl : j = k + 1 := by omega
       exact le_rfl
 
-/-- Entries increase weakly with the row index across the uninformative cells `j ≤ i` as well,
-provided the larger entry is nonnegative: `λᵢ,ⱼ ≤ λᵢ,ⱼ'` for `j ≤ j' ≤ n` and `0 ≤ λᵢ,ⱼ'`. -/
+/-- Entries increase weakly with the row index across the uninformative cells $`j \le i` as well,
+provided the larger entry is nonnegative: $`\lambda_{i,j} \le \lambda_{i,j'}` for $`j \le j' \le n`
+and $`0 \le \lambda_{i,j'}`. -/
 theorem entry_le_entry_of_nonneg_of_le (P : GTPattern n) {i j j' : ℕ} (hnn : 0 ≤ P i j')
     (hj : j ≤ j') (hj' : j' ≤ n) : P i j ≤ P i j' := by
   rcases Nat.lt_or_ge i j with hij | hij
@@ -193,27 +207,27 @@ theorem entry_add_le (P : GTPattern n) {i j : ℕ} :
 
 /-! ### The top row -/
 
-/-- The **top row** `(λ₀,ₙ, …, λₙ₋₁,ₙ)` of a Gelfand-Tsetlin pattern: the highest weight it
-refines. -/
+/-- The *top row* $`(\lambda_{0,n}, \ldots, \lambda_{n-1,n})` of a Gelfand-Tsetlin pattern: the
+highest weight it refines. -/
 def topRow (P : GTPattern n) : Fin n → ℤ := fun i => P i n
 
 @[simp]
 theorem topRow_apply (P : GTPattern n) (i : Fin n) : P.topRow i = P i n := (rfl)
 
-/-- **The top row is weakly decreasing.**  Rows of a pattern decrease weakly (`entry_anti`), and
-the top row is one of them, so it is a dominant weight of `GL n`; `TauCeti.GTPattern.topWeight`
-packages it as one. -/
+/-- *The top row is weakly decreasing.* Rows of a pattern decrease weakly ({name}`entry_anti`), and
+the top row is one of them, so it is a dominant weight of $`\operatorname{GL} n`;
+{forward}`TauCeti.GTPattern.topWeight` packages it as one. -/
 theorem topRow_antitone (P : GTPattern n) : Antitone P.topRow :=
   fun _ i' h => P.entry_anti h i'.isLt
 
-/-- The top row of a Gelfand-Tsetlin pattern, as a dominant weight of `GL n`. -/
+/-- The top row of a Gelfand-Tsetlin pattern, as a dominant weight of $`\operatorname{GL} n`. -/
 def topWeight (P : GTPattern n) : DominantWeight n := ⟨P.topRow, P.topRow_antitone⟩
 
 @[simp]
 theorem topWeight_coe (P : GTPattern n) : (P.topWeight : Fin n → ℤ) = P.topRow := (rfl)
 
-/-- The weight of a pattern: coordinate `r` is the sum of row `r + 1` minus the sum of row `r`.
-Unlike the top row, this weight need not be dominant. -/
+/-- The weight of a pattern: coordinate {lean}`r` is the sum of row $`r + 1` minus the sum of row
+{lean}`r`. Unlike the top row, this weight need not be dominant. -/
 def rowWeight (P : GTPattern n) (r : Fin n) : ℤ :=
   (∑ k ∈ Finset.range (r.val + 1), P k (r.val + 1)) -
     ∑ k ∈ Finset.range r.val, P k r.val
@@ -245,7 +259,7 @@ theorem topRow_le_entry (P : GTPattern n) {i j : ℕ} (hij : i < j) (hj : j ≤ 
   rw [hjn] at h
   simpa using h
 
-/-- **A pattern with a nonnegative top row has nonnegative entries**: every informative entry
+/-- *A pattern with a nonnegative top row has nonnegative entries*: every informative entry
 dominates a top-row entry, and the remaining ones vanish.  This is what confines a pattern whose
 top row is a shape to the polynomial regime, where it names a semistandard Young tableau. -/
 theorem entry_nonneg (P : GTPattern n) (h : ∀ i : Fin n, 0 ≤ P.topRow i) (i j : ℕ) :
@@ -267,7 +281,7 @@ theorem entry_mem_Icc (P : GTPattern n) {i j : ℕ} (hij : i < j) (hj : j ≤ n)
     (P.entry_le_topRow hij hj).trans (P.topRow_antitone hfirst)⟩
 
 /-- Every entry of a pattern is bounded in absolute value by the sum of the absolute values of
-the entries `λ_{i,j}` with `i, j ≤ n`, which contain all the informative ones. -/
+the entries $`\lambda_{i,j}` with $`i, j \le n`, which contain all the informative ones. -/
 theorem abs_le_sum_abs (P : GTPattern n) (i j : ℕ) :
     |P i j| ≤ ∑ i' ∈ Finset.range (n + 1), ∑ j' ∈ Finset.range (n + 1), |P i' j'| := by
   have hnn : ∀ i', 0 ≤ ∑ j' ∈ Finset.range (n + 1), |P i' j'| := fun _ =>
@@ -286,8 +300,8 @@ instance : Unique (GTPattern 0) where
   default := ⟨fun _ _ => 0, fun _ => rfl, fun _ hj => absurd hj (Nat.not_lt_zero _)⟩
   uniq P := by ext i j; exact P.entry_eq_zero (by omega)
 
-/-- There is exactly one pattern for `GL 0`, and it has every dominant weight of `GL 0` as top
-weight. -/
+/-- There is exactly one pattern for $`\operatorname{GL} 0`, and it has every dominant weight of
+$`\operatorname{GL} 0` as top weight. -/
 instance uniqueTopWeightZero (l : DominantWeight 0) :
     Unique {P : GTPattern 0 // P.topWeight = l} where
   default := ⟨default, Subsingleton.elim _ _⟩
@@ -301,7 +315,7 @@ variable {n : ℕ}
 
 /-! ### Deleting and prepending a top row -/
 
-/-- Delete the top row of a pattern with `n + 1` rows. -/
+/-- Delete the top row of a pattern with $`n + 1` rows. -/
 def truncate (P : GTPattern (n + 1)) : GTPattern n where
   entry i j := if j ≤ n then P i j else 0
   zeros' := by
@@ -333,14 +347,15 @@ theorem rowWeight_truncate (P : GTPattern (n + 1)) (r : Fin n) :
   simp [rowWeight_apply, truncate_apply, hsucc, hle]
 
 /-- The row below the top of a pattern interlaces its top row: the pattern's own witness that
-`TauCeti.GTPattern.truncate` lands where `TauCeti.GTPattern.extend` expects it. -/
+{name}`TauCeti.GTPattern.truncate` lands where {forward}`TauCeti.GTPattern.extend` expects it. -/
 theorem interlaces_topRow_truncate (P : GTPattern (n + 1)) :
     Interlaces (truncate P).topRow P.topRow :=
   interlaces_succ_iff.mpr fun i =>
     ⟨by simpa using P.entry_le_entry_succ_row i.isLt (by omega),
       by simpa using P.entry_succ_succ_le_entry (i := (i : ℕ)) (j := n) (by omega)⟩
 
-/-- Prepend the row `l` on top of a pattern with `n` rows whose own top row it interlaces. -/
+/-- Prepend the row {lean}`l` on top of a pattern with {lean}`n` rows whose own top row it
+interlaces. -/
 def extend (Q : GTPattern n) (l : Fin (n + 1) → ℤ) (h : Interlaces Q.topRow l) :
     GTPattern (n + 1) where
   entry i j := if j = n + 1 then (if hi : i < n + 1 then l ⟨i, hi⟩ else 0) else Q i j
@@ -381,8 +396,9 @@ theorem extend_apply_top (Q : GTPattern n) (l : Fin (n + 1) → ℤ) (h : Interl
     {i : ℕ} (hi : i < n + 1) : extend Q l h i (n + 1) = l ⟨i, hi⟩ := by
   rw [extend_apply, ite_eq_left rfl, dite_eq_left hi]
 
-/-- Prepending a row leaves the cells past the end of the new row empty.  This is not `@[simp]`:
-`entry_eq_zero_of_le` already rewrites it, being the general normal form for an out-of-row cell. -/
+/-- Prepending a row leaves the cells past the end of the new row empty. This is not
+{attr}`@[simp]`: {name}`entry_eq_zero_of_le` already rewrites it, being the general normal form for
+an out-of-row cell. -/
 theorem extend_apply_top_of_le (Q : GTPattern n) (l : Fin (n + 1) → ℤ) (h : Interlaces Q.topRow l)
     {i : ℕ} (hi : n + 1 ≤ i) : extend Q l h i (n + 1) = 0 := by
   rw [extend_apply, ite_eq_left rfl, dite_eq_right (by omega)]
@@ -441,15 +457,16 @@ theorem extend_truncate (P : GTPattern (n + 1)) :
     · rw [ite_eq_right hjn]
       exact (P.entry_eq_zero_of_lt (by omega)).symm
 
-/-- **Deleting the top row is a bijection.**  The Gelfand-Tsetlin patterns with `n + 1` rows and
-top row `l` are exactly the patterns with `n` rows whose own top row interlaces `l`.
+/-- *Deleting the top row is a bijection.* The Gelfand-Tsetlin patterns with $`n + 1` rows and top
+row {lean}`l` are exactly the patterns with {lean}`n` rows whose own top row interlaces {lean}`l`.
 
-The statement holds for an arbitrary integer sequence `l`, where it is a bijection between two
-combinatorial sets and nothing more (for a non-dominant `l` both sides are empty as soon as
-`n ≥ 1`).  For a *dominant* `l` it is the combinatorial form of the multiplicity-free branching
-`GL (n+1) ↓ GL n`: the constituents of the restriction of `V_l` are indexed by the interlacing
-weights, which are again dominant, and a basis vector of `V_l` is a choice of interlacing weight
-together with a basis vector of the corresponding constituent. -/
+The statement holds for an arbitrary integer sequence {lean}`l`, where it is a bijection between two
+combinatorial sets and nothing more (for a non-dominant {lean}`l` both sides are empty as soon as
+$`n \ge 1`). For a _dominant_ {lean}`l` it is the combinatorial form of the multiplicity-free
+branching $`\operatorname{GL} (n+1) \downarrow \operatorname{GL} n`: the constituents of the
+restriction of $`V_l` are indexed by the interlacing weights, which are again dominant, and a basis
+vector of $`V_l` is a choice of interlacing weight together with a basis vector of the corresponding
+constituent. -/
 def truncateEquiv (l : Fin (n + 1) → ℤ) :
     {P : GTPattern (n + 1) // P.topRow = l} ≃ {Q : GTPattern n // Interlaces Q.topRow l} where
   toFun := fun ⟨P, hP⟩ => ⟨truncate P, hP ▸ interlaces_topRow_truncate P⟩
@@ -471,8 +488,8 @@ theorem truncateEquiv_symm_apply_coe (l : Fin (n + 1) → ℤ)
 
 /-! ### Finitely many patterns share a top row -/
 
-/-- **Only finitely many patterns share a top row.**  Every entry of a pattern is squeezed between
-the last and the first entry of its top row (`TauCeti.GTPattern.entry_mem_Icc`), so the patterns
+/-- *Only finitely many patterns share a top row.* Every entry of a pattern is squeezed between the
+last and the first entry of its top row ({name}`TauCeti.GTPattern.entry_mem_Icc`), so the patterns
 with a prescribed top row form a finite type. -/
 instance finite_topRow_eq (l : Fin n → ℤ) : Finite {P : GTPattern n // P.topRow = l} := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -505,8 +522,8 @@ instance finite_topRow_eq_and (l : Fin n → ℤ) (p : GTPattern n → Prop) :
 
 /-! ### The counts in low rank -/
 
-/-- A one-row pattern is nothing but its top row: for each `l` there is exactly one pattern with
-top row `l`. -/
+/-- A one-row pattern is nothing but its top row: for each {lean}`l` there is exactly one pattern
+with top row {lean}`l`. -/
 instance uniqueTopRowOne (l : Fin 1 → ℤ) : Unique {P : GTPattern 1 // P.topRow = l} := by
   haveI : Unique {Q : GTPattern 0 // Interlaces Q.topRow l} :=
     ⟨⟨⟨default, interlaces_succ_iff.mpr fun i => i.elim0⟩⟩,
@@ -514,8 +531,8 @@ instance uniqueTopRowOne (l : Fin 1 → ℤ) : Unique {P : GTPattern 1 // P.topR
   exact (truncateEquiv l).unique
 
 /-- A Gelfand-Tsetlin pattern with a single row is its top row: there is exactly one pattern with
-each prescribed top row.  This is the statement that the irreducible representations of `GL 1` are
-one-dimensional. -/
+each prescribed top row. This is the statement that the irreducible representations of
+$`\operatorname{GL} 1` are one-dimensional. -/
 theorem card_topRow_one_eq_one (l : Fin 1 → ℤ) : Nat.card {P : GTPattern 1 // P.topRow = l} = 1 :=
   Nat.card_unique
 
@@ -531,12 +548,14 @@ def equivOne : GTPattern 1 ≃ (Fin 1 → ℤ) where
 @[simp]
 theorem equivOne_apply (P : GTPattern 1) : equivOne P = P.topRow := (rfl)
 
-/-- **The count for `GL 2`.**  A Gelfand-Tsetlin pattern with two rows is its top row together with
-a single integer `λ₀,₁` between `λ₁` and `λ₀`, so the patterns with top row `(λ₀, λ₁)` are counted
-by `(λ₀ - λ₁ + 1).toNat`.  The truncation is not decoration: `l` is an arbitrary integer sequence,
-and for `λ₀ < λ₁` there is no such pattern at all.  On a dominant top row, `λ₁ ≤ λ₀`, the count is
-`λ₀ - λ₁ + 1`, the dimension of the irreducible representation of `GL 2` of highest weight
-`(λ₀, λ₁)`. -/
+/-- *The count for $`\operatorname{GL} 2`.* A Gelfand-Tsetlin pattern with two rows is its top row
+together with a single integer $`\lambda_{0,1}` between $`\lambda_1` and $`\lambda_0`, so the
+patterns with top row $`(\lambda_0, \lambda_1)` are counted by
+$`\operatorname{toNat}(\lambda_0 - \lambda_1 + 1)`. The truncation is not decoration: {lean}`l` is
+an arbitrary integer sequence, and for $`\lambda_0 < \lambda_1` there is no such pattern at all. On
+a dominant top row, $`\lambda_1 \le \lambda_0`, the count is $`\lambda_0 - \lambda_1 + 1`, the
+dimension of the irreducible representation of $`\operatorname{GL} 2` of highest weight
+$`(\lambda_0, \lambda_1)`. -/
 theorem card_topRow_two_eq_toNat_sub_add_one (l : Fin 2 → ℤ) :
     Nat.card {P : GTPattern 2 // P.topRow = l} = (l 0 - l 1 + 1).toNat := by
   have e₂ : {Q : GTPattern 1 // Interlaces Q.topRow l} ≃ {m : Fin 1 → ℤ // Interlaces m l} :=

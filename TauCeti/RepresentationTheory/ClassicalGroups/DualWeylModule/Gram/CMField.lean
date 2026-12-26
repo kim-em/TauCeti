@@ -8,34 +8,40 @@ module
 public import Mathlib.NumberTheory.NumberField.CMField
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.Adjoint
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CM-field unitary invariance of the Weyl Gram pairing
 
-Over a CM field `E` with complex conjugation `NumberField.IsCMField.complexConj E`, every ring
-homomorphism `E →+* ℂ` sends unitary matrices (`γᴴ * γ = 1`) into
-`Matrix.unitaryGroup (Fin N) ℂ` (`NumberField.IsCMField.map_mem_unitaryGroup`). Combining this
-with multi-place unitary invariance
-(`TauCeti.DualWeylModule.star_dotProduct_prodGramMatrix_mulVec_schurRep`) shows that
-rational unitary matrices over `E` preserve the Hermitian Weyl Gram pairing at any family of
-complex embeddings, and remain isometric even after applying an arbitrary ring endomorphism of `ℂ`
-to the coordinates.
+Over a CM field $`E` with complex conjugation {name}`NumberField.IsCMField.complexConj` of $`E`,
+every ring homomorphism from $`E` to $`\mathbb{C}` sends unitary matrices ($`\gamma^{H} \gamma = 1`)
+into {forward_lean}`Matrix.unitaryGroup (Fin N) ℂ`
+({name}`NumberField.IsCMField.map_mem_unitaryGroup`). Combining this with multi-place unitary
+invariance ({name}`TauCeti.DualWeylModule.star_dotProduct_prodGramMatrix_mulVec_schurRep`) shows
+that rational unitary matrices over $`E` preserve the Hermitian Weyl Gram pairing at any family of
+complex embeddings, and remain isometric even after applying an arbitrary ring endomorphism of
+$`\mathbb{C}` to the coordinates.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.star_dotProduct_prodGramMatrix_mulVec_schurRep_of_isCMField`:
-  embeddings of rational unitary matrices over a CM field into `ℂ` preserve the Hermitian Gram
-  pairing.
-* `TauCeti.DualWeylModule.star_dotProduct_prodGramMatrix_mulVec_comp_schurRep_of_isCMField`:
-  applying an arbitrary ring endomorphism `σ : ℂ →+* ℂ` to coordinates after a CM-field unitary
-  action preserves the Hermitian Gram pairing.
+* {forward}`TauCeti.DualWeylModule.star_dotProduct_prodGramMatrix_mulVec_schurRep_of_isCMField`:
+  embeddings of rational unitary matrices over a CM field into $`\mathbb{C}` preserve the Hermitian
+  Gram pairing.
+* {forward}`TauCeti.DualWeylModule.star_dotProduct_prodGramMatrix_mulVec_comp_schurRep_of_isCMField`:
+  applying an arbitrary ring endomorphism $`\sigma` of $`\mathbb{C}` to coordinates after a CM-field
+  unitary action preserves the Hermitian Gram pairing.
 
 ## Provenance
 
-These statements follow `New.map_weightRep` and `New.gramForm_map_weightRep` in
-`src/Lib/GLn/SchurModule/SchurNorm.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(Apache 2.0, Copyright 2026 Anthropic PBC) at revision `72fead1`, formulated here in the
-semistandard-tableau basis.
+These statements follow the source's lemma on mapping the weight representation and its lemma on the
+Gram form of the mapped weight representation in [src/Lib/GLn/SchurModule/SchurNorm.lean][SchurNorm]
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic PBC) at
+revision [72fead1][grhlean-72fead1], formulated here in the semistandard-tableau basis.
+
+[SchurNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/SchurNorm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -47,10 +53,10 @@ namespace TauCeti.DualWeylModule
 variable {E : Type*} [Field E] [CharZero E] [IsCMField E] [Algebra.IsIntegral ℚ E]
 variable {Φ : Type*} [Fintype Φ] [DecidableEq Φ]
 
-/-- **CM-field unitary invariance:** for `γ : GL (Fin N) E` with `γᴴ * γ = 1` over a CM field
-`E` and any family of embeddings `σ : Φ → (E →+* ℂ)`, the representation
-`kroneckerPi (fun τ ↦ schurRep (μ τ) (e τ) (γ.map (σ τ)))` preserves the Hermitian Gram
-pairing. -/
+/-- *CM-field unitary invariance:* for {lean}`γ : GL (Fin N) E` with $`\gamma^{H} \gamma = 1` over a
+CM field {lean}`E` and any family of embeddings {lean}`σ : Φ → (E →+* ℂ)`, the representation
+$`\bigotimes_{\tau} \operatorname{schurRep}(\mu(\tau), e(\tau), \sigma(\tau)(\gamma))` preserves the
+Hermitian Gram pairing. -/
 theorem star_dotProduct_prodGramMatrix_mulVec_schurRep_of_isCMField {N : ℕ}
     {μ : Φ → YoungDiagram} [∀ τ, DecidableEq (BoundedSSYT N (μ τ))] (e : Φ → ℤ)
     (σ : Φ → (E →+* ℂ)) {γ : GL (Fin N) E} (hγ : γ.valᴴ * γ.val = 1)
@@ -69,9 +75,11 @@ theorem star_dotProduct_prodGramMatrix_mulVec_schurRep_of_isCMField {N : ℕ}
   simpa only [hunit] using
     star_dotProduct_prodGramMatrix_mulVec_schurRep (R := ℂ) (N := fun _ ↦ N) e uCm u v
 
-/-- **Coordinate-endomorphism invariance:** for a CM field `E`, embeddings `ι : Φ → (E →+* ℂ)`,
-`γ : GL (Fin N) E` with `γᴴ * γ = 1`, and any ring endomorphism `σ : ℂ →+* ℂ` applied to
-coordinates, `⟨σ ∘ (γ · u), σ ∘ (γ · v)⟩_G = ⟨σ ∘ u, σ ∘ v⟩_G`. -/
+/-- *Coordinate-endomorphism invariance:* for a CM field {lean}`E`, embeddings
+{lean}`ι : Φ → (E →+* ℂ)`, {lean}`γ : GL (Fin N) E` with $`\gamma^{H} \gamma = 1`, and any ring
+endomorphism {lean}`σ : ℂ →+* ℂ` applied to coordinates,
+$`\langle\sigma \circ (\gamma \cdot u), \sigma \circ (\gamma \cdot v)\rangle_G = \langle\sigma \circ u, \sigma \circ v\rangle_G`.
+-/
 theorem star_dotProduct_prodGramMatrix_mulVec_comp_schurRep_of_isCMField {N : ℕ}
     {μ : Φ → YoungDiagram} [∀ τ, DecidableEq (BoundedSSYT N (μ τ))] (e : Φ → ℤ)
     (ι : Φ → (E →+* ℂ)) {γ : GL (Fin N) E} (hγ : γ.valᴴ * γ.val = 1)

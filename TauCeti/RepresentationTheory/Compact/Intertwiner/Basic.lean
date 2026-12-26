@@ -14,73 +14,83 @@ import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging an operator into an intertwiner
 
-Given strongly continuous representations `π` on `V` and `ρ` on a Banach space `W` of a compact
-group `G`, any continuous linear map `T : V →L[𝕜] W` can be averaged against normalized Haar
-measure into
+Given strongly continuous representations $`\pi` on $`V` and $`\rho` on a Banach space $`W` of a
+compact group $`G`, any continuous linear map $`T` from $`V` to $`W` (over $`\Bbbk`) can be averaged
+against normalized Haar measure into
 
-`averageOperator π hπ ρ hρ T v = ∫ g, ρ g⁻¹ (T (π g v)) ∂(haarProb G)`,
+$`\operatorname{averageOperator}(\pi, h_\pi, \rho, h_\rho, T)(v) = \int \rho(g^{-1})(T(\pi(g)(v)))\, d\operatorname{haarProb}(G)(g)`,
 
-which *is* an intertwiner: `averageOperator … ∘ π g = ρ g ∘ averageOperator …`. This is the tool the
-Schur orthogonality relations run on, and it is the exact analogue for compact groups of the finite
-average `|G|⁻¹ ∑ g, ρ g⁻¹ ∘ T ∘ π g` behind Mathlib's Maschke theorem
-(`LinearMap.sumOfConjugates`), with the Haar integral in place of the finite sum.
+which _is_ an intertwiner:
+$`\operatorname{averageOperator}(\ldots) \circ \pi(g) = \rho(g) \circ \operatorname{averageOperator}(\ldots)`.
+This is the tool the Schur orthogonality relations run on, and it is the exact analogue for compact
+groups of the finite average $`|G|^{-1} \sum_g \rho(g^{-1}) \circ T \circ \pi(g)` behind Mathlib's
+Maschke theorem
+({name (scope := "Mathlib.RepresentationTheory.Maschke")}`LinearMap.sumOfConjugates`), with the Haar
+integral in place of the finite sum.
 
-Only strong continuity is assumed: each orbit `g ↦ π g v` is continuous, as for the translation
-actions on `L²` and Sobolev spaces of sections, which are not continuous in the operator norm. The
-average is therefore taken vector by vector, as the Haar integral of the continuous orbit
-`g ↦ ρ g⁻¹ (T (π g v))` in `W`. Its continuity in `v` comes from the uniform boundedness of the
-action operators over the compact group
-(`ContRepresentation.exists_norm_apply_le_of_isCompact_of_baire`), which also bounds the average
-in operator norm (`ContRepresentation.norm_averageOperator_le`). For unitary representations
-averaging does not increase the operator norm, and so it moves an operator no further from an
-intertwiner than it already was (`ContRepresentation.norm_averageOperator_sub_le_of_isUnitary`).
+Only strong continuity is assumed: each orbit $`g \mapsto \pi g v` is continuous, as for the
+translation actions on $`L^2` and Sobolev spaces of sections, which are not continuous in the
+operator norm. The average is therefore taken vector by vector, as the Haar integral of the
+continuous orbit $`g \mapsto \rho(g^{-1})(T(\pi(g)(v)))` in $`W`. Its continuity in $`v` comes from
+the uniform boundedness of the action operators over the compact group
+({name}`ContRepresentation.exists_norm_apply_le_of_isCompact_of_baire`), which also bounds the
+average in operator norm ({forward}`ContRepresentation.norm_averageOperator_le`). For unitary
+representations averaging does not increase the operator norm, and so it moves an operator no
+further from an intertwiner than it already was
+({forward}`ContRepresentation.norm_averageOperator_sub_le_of_isUnitary`).
 
-The construction is a projection onto the intertwiners: it is linear in `T`, it fixes every
-intertwiner, and — when `V = W` and `π = ρ` and `V` is finite-dimensional — it preserves the trace.
-That last fact is what pins the constant `d⁻¹` in the first Schur orthogonality relation.
+The construction is a projection onto the intertwiners: it is linear in $`T`, it fixes every
+intertwiner, and — when $`V = W` and $`\pi = \rho` and $`V` is finite-dimensional — it preserves the
+trace. That last fact is what pins the constant $`d^{-1}` in the first Schur orthogonality relation.
 
 ## Main definitions
 
-* `ContRepresentation.averageOperator`: the Haar average `v ↦ ∫ g, ρ g⁻¹ (T (π g v))`.
-* `ContRepresentation.averageOperatorₗ`: the same, bundled as a linear map in `T`.
-* `ContRepresentation.averageIntertwiner`: the average packaged as a term of Mathlib's
-  `ContIntertwiningMap π ρ`.
+* {forward}`ContRepresentation.averageOperator`: the Haar average
+  $`v \mapsto \int \rho(g^{-1})(T(\pi(g)(v)))\, dg`.
+* {forward}`ContRepresentation.averageOperatorₗ`: the same, bundled as a linear map in $`T`.
+* {forward}`ContRepresentation.averageIntertwiner`: the average packaged as a term of Mathlib's
+  $`\operatorname{ContIntertwiningMap}(\pi, \rho)`.
 
 ## Main statements
 
-* `ContRepresentation.apply_averageOperator_apply`: applying a continuous linear map `φ` to
-  `averageOperator π hπ ρ hρ T v` is the Haar integral of `φ (ρ g⁻¹ (T (π g v)))`; that is, `φ`
-  passes through the integral defining the average.
-* `ContRepresentation.averageOperator_comp`: the average intertwines `π` with `ρ`.
-* `ContRepresentation.averageOperator_eq_self`: the average fixes an operator that already
-  intertwines, so `averageOperator` is idempotent
-  (`ContRepresentation.averageOperator_averageOperator`).
-* `ContRepresentation.norm_averageOperator_le`: the operator norm of the average is at most
-  `‖T‖` times the bounds of the two actions; for unitary representations it is at most `‖T‖`
-  (`ContRepresentation.norm_averageOperator_le_of_isUnitary`).
-* `ContRepresentation.trace_averageOperator`: averaging a self-map of a finite-dimensional
+* {forward}`ContRepresentation.apply_averageOperator_apply`: applying a continuous linear map
+  $`\varphi` to $`\operatorname{averageOperator}(\pi, h_\pi, \rho, h_\rho, T)(v)` is the Haar
+  integral of $`\varphi(\rho(g^{-1})(T(\pi(g)(v))))`; that is, $`\varphi` passes through the
+  integral defining the average.
+* {forward}`ContRepresentation.averageOperator_comp`: the average intertwines $`\pi` with $`\rho`.
+* {forward}`ContRepresentation.averageOperator_eq_self`: the average fixes an operator that already
+  intertwines, so {forward (full := ContRepresentation.averageOperator)}`averageOperator` is
+  idempotent ({forward}`ContRepresentation.averageOperator_averageOperator`).
+* {forward}`ContRepresentation.norm_averageOperator_le`: the operator norm of the average is at most
+  $`\|T\|` times the bounds of the two actions; for unitary representations it is at most $`\|T\|`
+  ({forward}`ContRepresentation.norm_averageOperator_le_of_isUnitary`).
+* {forward}`ContRepresentation.trace_averageOperator`: averaging a self-map of a finite-dimensional
   representation preserves the trace.
-* `ContRepresentation.inner_matrixCoeffLp_eq_inner_averageOperator`: the `L²` inner product
-  of two matrix coefficients is a matrix entry of the average of a **rank-one** operator. This is
-  the identity that turns Schur orthogonality into a statement about intertwiners.
-* `ContRepresentation.schur_orthogonality_distinct`: **the second Schur orthogonality
-  relation.** If there is no nonzero continuous intertwiner `π → ρ`, every matrix coefficient of `π`
-  is `L²`-orthogonal to every matrix coefficient of `ρ`.
-* `ContRepresentation.integral_mul_eq_zero_of_forall_intertwiner_eq_zero`: the dual form of the
-  second Schur orthogonality relation for arbitrary continuous linear forms, with no inner product,
-  unitarity, or finite-dimensionality assumption.
+* {forward}`ContRepresentation.inner_matrixCoeffLp_eq_inner_averageOperator`: the $`L^2` inner
+  product of two matrix coefficients is a matrix entry of the average of a *rank-one* operator. This
+  is the identity that turns Schur orthogonality into a statement about intertwiners.
+* {forward}`ContRepresentation.schur_orthogonality_distinct`: *the second Schur orthogonality
+  relation.* If there is no nonzero continuous intertwiner $`\pi \to \rho`, every matrix coefficient
+  of $`\pi` is $`L^2`-orthogonal to every matrix coefficient of $`\rho`.
+* {forward}`ContRepresentation.integral_mul_eq_zero_of_forall_intertwiner_eq_zero`: the dual form of
+  the second Schur orthogonality relation for arbitrary continuous linear forms, with no inner
+  product, unitarity, or finite-dimensionality assumption.
 
-Schur's lemma itself is not used here: `schur_orthogonality_distinct` takes the vanishing of the
-intertwiner space as a hypothesis, which is precisely what Schur's lemma supplies for inequivalent
-irreducibles.
+Schur's lemma itself is not used here:
+{forward (full := ContRepresentation.schur_orthogonality_distinct)}`schur_orthogonality_distinct`
+takes the vanishing of the intertwiner space as a hypothesis, which is precisely what Schur's lemma
+supplies for inequivalent irreducibles.
 
-The mathematical development follows Daniel Bump, *Lie Groups*, second edition, Chapter 2. The
+The mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2. The
 averaging of operators between strongly continuous representations, with its operator-norm bound,
-is the averaging step of M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*,
+is the averaging step of M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_,
 Ann. of Math. 87 (1968), §5.
 -/
 
@@ -98,8 +108,8 @@ section CompactGroup
 variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- The pointwise bound `‖ρ g⁻¹ (T (π g v))‖ ≤ Cρ * ‖T‖ * Cπ * ‖v‖` on the integrand of the
-averaging construction, from bounds `Cπ` and `Cρ` on the two actions. -/
+/-- The pointwise bound {lean}`‖ρ g⁻¹ (T (π g v))‖ ≤ Cρ * ‖T‖ * Cπ * ‖v‖` on the integrand of the
+averaging construction, from bounds {lean}`Cπ` and {lean}`Cρ` on the two actions. -/
 private theorem norm_apply_le (π : ContRepresentation 𝕜 G V) (ρ : ContRepresentation 𝕜 G W)
     {Cπ Cρ : ℝ} (hCρ0 : 0 ≤ Cρ)
     (hCπ : ∀ g v, ‖π g v‖ ≤ Cπ * ‖v‖) (hCρ : ∀ g w, ‖ρ g w‖ ≤ Cρ * ‖w‖)
@@ -116,24 +126,25 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
 variable (π : ContRepresentation 𝕜 G V) (hπ : ∀ v, Continuous fun g ↦ π g v)
   (ρ : ContRepresentation 𝕜 G W) (hρ : ∀ w, Continuous fun g ↦ ρ g w)
 
-/-- The orbit `g ↦ ρ g⁻¹ (T (π g v))` that the averaging construction integrates, as a continuous
-map on the group. Its continuity uses the joint continuity of the strongly continuous action `ρ` on
-the Banach space `W` (`ContRepresentation.continuous_apply_prod`). -/
+/-- The orbit $`g \mapsto \rho(g^{-1})(T(\pi(g)(v)))` that the averaging construction integrates, as
+a continuous map on the group. Its continuity uses the joint continuity of the strongly continuous
+action {lean}`ρ` on the Banach space {lean}`W` ({name}`ContRepresentation.continuous_apply_prod`).
+-/
 private noncomputable def conjOrbit (T : V →L[𝕜] W) (v : V) : C(G, W) where
   toFun g := ρ g⁻¹ (T (π g v))
   continuous_toFun :=
     (continuous_apply_prod hρ).comp (continuous_inv.prodMk (T.continuous.comp (hπ v)))
 
 /-- The orbit integrated by the averaging construction, evaluated at a group element. This is the
-unfolding lemma that keeps the proofs below from reaching through `conjOrbit`'s definition. -/
+unfolding lemma that keeps the proofs below from reaching through {name}`conjOrbit`'s definition. -/
 @[simp]
 private theorem conjOrbit_apply (T : V →L[𝕜] W) (v : V) (g : G) :
     conjOrbit π hπ ρ hρ T v g = ρ g⁻¹ (T (π g v)) :=
   rfl
 
 include hπ hρ in
-/-- The integrand is bounded by a constant times `‖T‖ * ‖v‖`: the action operators of a strongly
-continuous representation of a compact group are uniformly bounded. -/
+/-- The integrand is bounded by a constant times $`\|T\| \cdot \|v\|`: the action operators of a
+strongly continuous representation of a compact group are uniformly bounded. -/
 private theorem exists_norm_conjOrbit_le :
     ∃ C, 0 ≤ C ∧ ∀ (T : V →L[𝕜] W) (v : V), ‖conjOrbit π hπ ρ hρ T v‖ ≤ C * ‖T‖ * ‖v‖ := by
   let : NormedSpace ℝ V := NormedSpace.restrictScalars ℝ 𝕜 V
@@ -148,13 +159,13 @@ private theorem exists_norm_conjOrbit_le :
 
 variable [MeasurableSpace G] [BorelSpace G] [SMulCommClass ℝ 𝕜 W]
 
-/-- The **Haar average of an operator over a pair of representations**, the operator
-`v ↦ ∫ g, ρ g⁻¹ (T (π g v)) ∂(haarProb G)`. It always intertwines `π` with `ρ`
-(`ContRepresentation.averageOperator_comp`).
+/-- The *Haar average of an operator over a pair of representations*, the operator
+{lean}`fun v ↦ ∫ g, ρ g⁻¹ (T (π g v)) ∂(haarProb G)`. It always intertwines {lean}`π` with {lean}`ρ`
+({forward}`ContRepresentation.averageOperator_comp`).
 
 The representations need only be strongly continuous. The integral is taken in the Banach space
-`W` one vector at a time, and the average is continuous by the uniform boundedness of the action
-operators over the compact group. -/
+{lean}`W` one vector at a time, and the average is continuous by the uniform boundedness of the
+action operators over the compact group. -/
 noncomputable def averageOperator (T : V →L[𝕜] W) : V →L[𝕜] W :=
   LinearMap.mkContinuousOfExistsBound
     { toFun v := haarAverage G (𝕜 := 𝕜) (conjOrbit π hπ ρ hρ T v)
@@ -172,7 +183,7 @@ noncomputable def averageOperator (T : V →L[𝕜] W) : V →L[𝕜] W :=
       obtain ⟨C, -, hC⟩ := exists_norm_conjOrbit_le π hπ ρ hρ
       exact ⟨C * ‖T‖, fun v ↦ (norm_haarAverage_apply_le G _).trans (hC T v)⟩)
 
-/-- The average as the Haar average of the orbit `conjOrbit`. -/
+/-- The average as the Haar average of the orbit {name}`conjOrbit`. -/
 private theorem averageOperator_apply_eq_haarAverage (T : V →L[𝕜] W) (v : V) :
     averageOperator π hπ ρ hρ T v = haarAverage G (𝕜 := 𝕜) (conjOrbit π hπ ρ hρ T v) :=
   rfl
@@ -183,8 +194,9 @@ theorem averageOperator_apply (T : V →L[𝕜] W) (v : V) :
   rw [averageOperator_apply_eq_haarAverage, haarAverage_apply]
   simp only [conjOrbit_apply]
 
-/-- Applying a continuous linear map `φ` to `averageOperator π hπ ρ hρ T v` is the Haar integral
-of `φ (ρ g⁻¹ (T (π g v)))`; that is, `φ` passes through the integral defining the average. -/
+/-- Applying a continuous linear map {lean}`φ` to {lean}`averageOperator π hπ ρ hρ T v` is the Haar
+integral of $`\varphi(\rho(g^{-1})(T(\pi(g)(v))))`; that is, {lean}`φ` passes through the integral
+defining the average. -/
 theorem apply_averageOperator_apply {U : Type*} [NormedAddCommGroup U] [NormedSpace 𝕜 U]
     [NormedSpace ℝ U] [SMulCommClass ℝ 𝕜 U] [CompleteSpace U] (φ : W →L[𝕜] U)
     (T : V →L[𝕜] W) (v : V) :
@@ -232,8 +244,8 @@ theorem averageOperator_smul (c : 𝕜) (T : V →L[𝕜] W) :
   simp
 
 /-- Haar averaging over a pair of representations, bundled as a linear map in the averaged
-operator. Bundling supplies the remaining additive identities (`map_neg`,
-`map_sum`) through the `LinearMap` API. -/
+operator. Bundling supplies the remaining additive identities ({name}`map_neg`,
+{name}`map_sum`) through the {name}`LinearMap` API. -/
 noncomputable def averageOperatorₗ : (V →L[𝕜] W) →ₗ[𝕜] V →L[𝕜] W where
   toFun := averageOperator π hπ ρ hρ
   map_add' := averageOperator_add π hπ ρ hρ
@@ -252,13 +264,14 @@ theorem averageOperator_sub (T₁ T₂ : V →L[𝕜] W) :
 
 /-! ### The average is an intertwiner
 
-The proof is the same shape as the invariance half of Weyl's unitarian trick: the orbit of `π h v`
-is the orbit of `v` translated on the right by `h` and then moved by `ρ h`, and the Haar average
-commutes with `ρ h` and does not see the translation. -/
+The proof is the same shape as the invariance half of Weyl's unitarian trick: the orbit of
+$`\pi h v` is the orbit of $`v` translated on the right by $`h` and then moved by $`\rho h`, and the
+Haar average commutes with $`\rho h` and does not see the translation. -/
 
 omit [MeasurableSpace G] [BorelSpace G] [SMulCommClass ℝ 𝕜 W] in
-/-- The orbit of `π h v` is the orbit of `v`, translated on the right by `h` and moved by `ρ h`:
-`ρ g⁻¹ (T (π g (π h v))) = ρ h (ρ (g * h)⁻¹ (T (π (g * h) v)))`. -/
+/-- The orbit of {lean}`π h v` is the orbit of {lean}`v`, translated on the right by {lean}`h` and
+moved by {lean}`ρ h`:
+{lean}`∀ g : G, ρ g⁻¹ (T (π g (π h v))) = ρ h (ρ (g * h)⁻¹ (T (π (g * h) v)))`. -/
 private theorem conjOrbit_apply_apply (T : V →L[𝕜] W) (h : G) (v : V) :
     conjOrbit π hπ ρ hρ T (π h v)
       = (ContinuousMap.ofClass (ρ h)).comp
@@ -269,18 +282,18 @@ private theorem conjOrbit_apply_apply (T : V →L[𝕜] W) (h : G) (v : V) :
   rw [← ContinuousLinearMap.comp_apply (ρ h) (ρ h⁻¹), comp_inv_self, ContinuousLinearMap.id_apply]
 
 /-- The intertwining identity, applied to a vector, in the shape of Mathlib's
-`ContIntertwiningMap.isIntertwining`. -/
+{name}`ContIntertwiningMap.isIntertwining`. -/
 theorem averageOperator_isIntertwining (T : V →L[𝕜] W) (g : G) (v : V) :
     averageOperator π hπ ρ hρ T (π g v) = ρ g (averageOperator π hπ ρ hρ T v) := by
   rw [averageOperator_apply_eq_haarAverage, averageOperator_apply_eq_haarAverage,
     conjOrbit_apply_apply, ContinuousLinearMap.haarAverage_comp_comm, haarAverage_comp_mulRight]
 
-/-- **The Haar average of an operator intertwines the two representations.** -/
+/-- *The Haar average of an operator intertwines the two representations.* -/
 theorem averageOperator_comp (T : V →L[𝕜] W) (g : G) : (averageOperator π hπ ρ hρ T).comp (π g)
       = (ρ g).comp (averageOperator π hπ ρ hρ T) :=
   ContinuousLinearMap.ext (averageOperator_isIntertwining π hπ ρ hρ T g)
 
-/-- The Haar average of an operator, packaged as a term of Mathlib's `ContIntertwiningMap`. -/
+/-- The Haar average of an operator, packaged as a term of Mathlib's {name}`ContIntertwiningMap`. -/
 noncomputable def averageIntertwiner (T : V →L[𝕜] W) : ContIntertwiningMap π ρ where
   __ := averageOperator π hπ ρ hρ T
   isIntertwining' g := averageOperator_comp π hπ ρ hρ T g
@@ -298,7 +311,7 @@ theorem averageIntertwiner_apply (T : V →L[𝕜] W) (v : V) :
 
 /-! ### Averaging is a projection onto the intertwiners -/
 
-/-- **Averaging fixes an operator that already intertwines.** Each orbit is then constant, and
+/-- *Averaging fixes an operator that already intertwines.* Each orbit is then constant, and
 normalized Haar measure has total mass one. -/
 theorem averageOperator_eq_self (T : V →L[𝕜] W) (hT : ∀ g : G, T.comp (π g) = (ρ g).comp T) :
     averageOperator π hπ ρ hρ T = T := by
@@ -324,8 +337,8 @@ theorem averageOperator_averageOperator (T : V →L[𝕜] W) :
 
 /-! ### The operator norm of the average -/
 
-/-- **The operator norm of the average.** If the action operators are bounded in norm by `Cπ`
-and `Cρ`, then averaging multiplies the operator norm by at most `Cρ * Cπ`. -/
+/-- *The operator norm of the average.* If the action operators are bounded in norm by {lean}`Cπ`
+and {lean}`Cρ`, then averaging multiplies the operator norm by at most {lean}`Cρ * Cπ`. -/
 theorem norm_averageOperator_le {Cπ Cρ : ℝ} (hCπ : ∀ g, ‖(π g : V →L[𝕜] V)‖ ≤ Cπ)
     (hCρ : ∀ g, ‖(ρ g : W →L[𝕜] W)‖ ≤ Cρ) (T : V →L[𝕜] W) :
     ‖averageOperator π hπ ρ hρ T‖ ≤ Cρ * ‖T‖ * Cπ := by
@@ -350,14 +363,14 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTo
 variable (π : ContRepresentation 𝕜 G V) (hπ : ∀ v, Continuous fun g ↦ π g v)
   (ρ : ContRepresentation 𝕜 G W) (hρ : ∀ w, Continuous fun g ↦ ρ g w)
 
-/-- **Averaging over unitary representations does not increase the operator norm.** -/
+/-- *Averaging over unitary representations does not increase the operator norm.* -/
 theorem norm_averageOperator_le_of_isUnitary (hπu : IsUnitary π) (hρu : IsUnitary ρ)
     (T : V →L[𝕜] W) : ‖averageOperator π hπ ρ hρ T‖ ≤ ‖T‖ := by
   simpa using norm_averageOperator_le π hπ ρ hρ hπu.norm_le_one hρu.norm_le_one T
 
-/-- **Averaging moves an operator no further from an intertwiner.** For unitary representations,
-the average of `T` is at least as close to every intertwiner `S` as `T` is, since the average of
-`T - S` is the average of `T` minus `S`. -/
+/-- *Averaging moves an operator no further from an intertwiner.* For unitary representations, the
+average of {lean}`T` is at least as close to every intertwiner {lean}`S` as {lean}`T` is, since the
+average of $`T - S` is the average of {lean}`T` minus {lean}`S`. -/
 theorem norm_averageOperator_sub_le_of_isUnitary (hπu : IsUnitary π) (hρu : IsUnitary ρ)
     (T : V →L[𝕜] W) (S : ContIntertwiningMap π ρ) :
     ‖averageOperator π hπ ρ hρ T - S.toContinuousLinearMap‖ ≤ ‖T - S.toContinuousLinearMap‖ := by
@@ -395,15 +408,16 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopo
 
 variable (π : ContRepresentation 𝕜 G V) (hπ : ∀ v, Continuous fun g ↦ π g v)
 
-/-- Completeness of `V` is not an extra hypothesis on the trace results below: a finite-dimensional
-normed space over an `RCLike` field is already complete. Mathlib keeps
-`FiniteDimensional.completeSpace`
-out of the global instance set, so it is installed here as a local instance instead. -/
+/-- Completeness of {lean}`V` is not an extra hypothesis on the trace results below: a
+finite-dimensional normed space over an {name}`RCLike` field is already complete. Mathlib keeps
+{name}`FiniteDimensional.completeSpace` out of the global instance set, so it is installed here as a
+local instance instead. -/
 local instance completeSpace_of_finiteDimensional : CompleteSpace V :=
   FiniteDimensional.completeSpace 𝕜 V
 
-/-- In finite dimensions the conjugates `π g⁻¹ ∘ T ∘ π g` form a family continuous in the operator
-norm, since strong and operator-norm continuity agree there (`continuous_clm_apply`). -/
+/-- In finite dimensions the conjugates $`\pi g^{-1} \circ T \circ \pi g` form a family continuous
+in the operator norm, since strong and operator-norm continuity agree there
+({name}`continuous_clm_apply`). -/
 private noncomputable def conjFamily (T : V →L[𝕜] V) : C(G, V →L[𝕜] V) where
   toFun g := (π g⁻¹).comp (T.comp (π g))
   continuous_toFun := continuous_clm_apply.2 fun v ↦ (conjOrbit π hπ π hπ T v).continuous
@@ -419,8 +433,9 @@ private theorem averageOperator_eq_haarAverage_conjFamily (T : V →L[𝕜] V) :
   simp [conjFamily]
 
 omit [MeasurableSpace G] [BorelSpace G] [SMulCommClass ℝ 𝕜 V] in
-/-- Conjugation does not change the trace, so each value of the family has the trace of `T`.
-The conjugating unit is the action of `g⁻¹`, viewed through `Representation.asGroupHom`. -/
+/-- Conjugation does not change the trace, so each value of the family has the trace of {lean}`T`.
+The conjugating unit is the action of $`g^{-1}`, viewed through {name}`Representation.asGroupHom`.
+-/
 private theorem trace_conjFamily (T : V →L[𝕜] V) (g : G) :
     LinearMap.trace 𝕜 V (conjFamily π hπ T g : V →ₗ[𝕜] V)
       = LinearMap.trace 𝕜 V (T : V →ₗ[𝕜] V) := by
@@ -432,9 +447,10 @@ private theorem trace_conjFamily (T : V →L[𝕜] V) (g : G) :
       ContRepresentation.toMonoidHom_apply]
   rw [hconj, LinearMap.trace_conj]
 
-/-- **Averaging preserves the trace.** In finite dimensions each conjugate `π g⁻¹ ∘ T ∘ π g` has the
-trace of `T`, and averaging a constant returns that constant. This is what fixes the normalizing
-factor `(dim V)⁻¹` in the first Schur orthogonality relation. -/
+/-- *Averaging preserves the trace.* In finite dimensions each conjugate
+$`\pi g^{-1} \circ T \circ \pi g` has the trace of {lean}`T`, and averaging a constant returns that
+constant. This is what fixes the normalizing factor $`(\dim V)^{-1}` in the first Schur
+orthogonality relation. -/
 theorem trace_averageOperator (T : V →L[𝕜] V) :
     LinearMap.trace 𝕜 V (averageOperator π hπ π hπ T : V →ₗ[𝕜] V)
       = LinearMap.trace 𝕜 V (T : V →ₗ[𝕜] V) := by
@@ -468,8 +484,8 @@ theorem inner_averageOperator (T : V →L[𝕜] W) (v : V) (w : W) :
   simpa only [innerSL_apply_apply] using
     apply_averageOperator_apply π hπ ρ hρ (innerSL 𝕜 w) T v
 
-/-- For a **unitary** `ρ` the inverse action can be moved to the other side of the inner product,
-which is the form the matrix-coefficient computation needs. -/
+/-- For a *unitary* {lean}`ρ` the inverse action can be moved to the other side of the inner
+product, which is the form the matrix-coefficient computation needs. -/
 theorem inner_averageOperator_of_isUnitary (hunitary : IsUnitary ρ) (T : V →L[𝕜] W)
     (v : V) (w : W) :
     ⟪w, averageOperator π hπ ρ hρ T v⟫_𝕜 = ∫ g, ⟪ρ g w, T (π g v)⟫_𝕜 ∂haarProb G := by
@@ -494,15 +510,16 @@ variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
 include hπ hρ
 
-/-- **The `L²` inner product of two matrix coefficients is a matrix entry of an averaged rank-one
-operator.** For the rank-one operator `InnerProductSpace.rankOne 𝕜 w' w = ⟪w, ·⟫ • w'` the
-integrand `⟪ρ g v', T (π g v)⟫` is exactly the pointwise product
-`⟪ρ g v', w'⟫ · conj ⟪π g v, w⟫` computed by
-`ContRepresentation.inner_matrixCoeffLp`.
+/-- *The $`L^2` inner product of two matrix coefficients is a matrix entry of an averaged rank-one
+operator.* For the rank-one operator {lean}`InnerProductSpace.rankOne 𝕜 w' w`
+$`= \langle w, \cdot \rangle \cdot w'` the integrand $`\langle \rho(g)(v'), T(\pi(g)(v)) \rangle` is
+exactly the pointwise product
+$`\langle \rho(g)(v'), w' \rangle \cdot \overline{\langle \pi(g)(v), w \rangle}` computed by
+{name}`ContRepresentation.inner_matrixCoeffLp`.
 
 This is the identity that reduces Schur orthogonality to a statement about the intertwiner space:
-the operator on the right is an intertwiner `π → ρ` by
-`ContRepresentation.averageOperator_comp`. -/
+the operator on the right is an intertwiner $`\pi \to \rho` by
+{name}`ContRepresentation.averageOperator_comp`. -/
 theorem inner_matrixCoeffLp_eq_inner_averageOperator (hunitary : IsUnitary ρ)
     (v w : V) (v' w' : W) :
     ⟪matrixCoeffLp π hπ v w, matrixCoeffLp ρ hρ v' w'⟫_𝕜
@@ -516,13 +533,14 @@ theorem inner_matrixCoeffLp_eq_inner_averageOperator (hunitary : IsUnitary ρ)
   beta_reduce
   rw [InnerProductSpace.inner_right_rankOne_apply, inner_conj_symm w (π g v)]
 
-/-- **Schur orthogonality for inequivalent representations.** If the only continuous intertwiner
-`π → ρ` is zero, then every matrix coefficient of `π` is `L²`-orthogonal to every matrix
-coefficient of `ρ`.
+/-- *Schur orthogonality for inequivalent representations.* If the only continuous intertwiner
+$`\pi \to \rho` is zero, then every matrix coefficient of {lean}`π` is $`L^2`-orthogonal to every
+matrix coefficient of {lean}`ρ`.
 
 Schur's lemma is not invoked here; it is what supplies the hypothesis for a pair of inequivalent
-irreducibles. Only `ρ` is required to be unitary: unitarity of `ρ` is what lets the inverse action
-be moved across the inner product, and nothing in the argument constrains `π`. -/
+irreducibles. Only {lean}`ρ` is required to be unitary: unitarity of {lean}`ρ` is what lets the
+inverse action be moved across the inner product, and nothing in the argument constrains {lean}`π`.
+-/
 theorem schur_orthogonality_distinct (hunitary : IsUnitary ρ)
     (hdistinct : ∀ f : ContIntertwiningMap π ρ, f.toContinuousLinearMap = 0) (v w : V) (v' w' : W) :
     ⟪matrixCoeffLp π hπ v w, matrixCoeffLp ρ hρ v' w'⟫_𝕜 = 0 := by
@@ -542,14 +560,15 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTo
   [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup W] [NormedSpace 𝕜 W] [CompleteSpace W]
 
-/-- **Dual Schur orthogonality for representations with no nonzero intertwiners.** If every
-continuous intertwiner `π → ρ` is zero, then for any continuous linear forms `ℓ : V →L[𝕜] 𝕜`
-and `φ : W →L[𝕜] 𝕜` and any `b : W`, `c : V`,
-`∫ g, ℓ (π g c) * φ (ρ g⁻¹ b) ∂haarProb G = 0`.
+/-- *Dual Schur orthogonality for representations with no nonzero intertwiners.* If every continuous
+intertwiner $`\pi \to \rho` is zero, then for any continuous linear forms {lean}`ℓ : V →L[𝕜] 𝕜` and
+{lean}`φ : W →L[𝕜] 𝕜` and any $`b : W`, $`c : V`,
+{lean}`∫ g, ℓ (π g c) * φ (ρ g⁻¹ b) ∂haarProb G = 0`.
 
 Neither inner products, unitarity, irreducibility, nor finite-dimensionality is assumed; Schur's
-lemma discharges `hdistinct` for inequivalent irreducibles in
-`ContRepresentation.integral_mul_eq_zero`. -/
+lemma discharges {lean}`hdistinct` for inequivalent irreducibles in
+{name (scope := "TauCeti.RepresentationTheory.Compact.SchurOrthogonality")}`ContRepresentation.integral_mul_eq_zero`.
+-/
 theorem integral_mul_eq_zero_of_forall_intertwiner_eq_zero (π : ContRepresentation 𝕜 G V)
     (hπ : ∀ v, Continuous fun g ↦ π g v) (ρ : ContRepresentation 𝕜 G W)
     (hρ : ∀ w, Continuous fun g ↦ ρ g w)

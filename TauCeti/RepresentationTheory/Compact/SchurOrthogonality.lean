@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Compact.Intertwiner.Basic
 public import TauCeti.RepresentationTheory.Continuous.Schur
 public import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur orthogonality for irreducible compact-group representations
@@ -25,31 +28,31 @@ both the order of the Kronecker deltas and the placement of complex conjugation 
 convention that the inner product is conjugate-linear in its first argument.
 
 The second relation, for a pair of representations, is proved in
-`TauCeti/RepresentationTheory/Compact/Intertwiner/Basic.lean` from the vanishing of the intertwiners
-between them (both in unitary `L²` form and in dual arbitrary-linear-form versions); the
-`Inequivalent` and `DualInequivalent` sections here package those two versions with the hypothesis
-Schur's lemma actually discharges, namely that the two irreducibles are inequivalent (with no
-algebraic closedness assumption, and in the dual form no inner product or unitarity).
+{module}`TauCeti.RepresentationTheory.Compact.Intertwiner.Basic` from the vanishing of the
+intertwiners between them (both in unitary $`L^2` form and in dual arbitrary-linear-form versions);
+the Inequivalent and DualInequivalent sections here package those two versions with the
+hypothesis Schur's lemma actually discharges, namely that the two irreducibles are inequivalent
+(with no algebraic closedness assumption, and in the dual form no inner product or unitarity).
 
 ## Main statements
 
-* `ContRepresentation.averageOperator_eq_finrank_inv_mul_trace_smul_id`: the average of a
+* {forward}`ContRepresentation.averageOperator_eq_finrank_inv_mul_trace_smul_id`: the average of a
   self-map is its normalized trace times the identity.
-* `ContRepresentation.integral_mul_eq_finrank_inv_mul`: dual Schur orthogonality for one
+* {forward}`ContRepresentation.integral_mul_eq_finrank_inv_mul`: dual Schur orthogonality for one
   irreducible representation, for arbitrary linear forms with no inner-product or unitarity
   assumption.
-* `ContRepresentation.schur_orthogonality_self`: the coordinate-free first Schur
+* {forward}`ContRepresentation.schur_orthogonality_self`: the coordinate-free first Schur
   orthogonality relation.
-* `ContRepresentation.schur_orthogonality_basis`: the corresponding Kronecker-delta
+* {forward}`ContRepresentation.schur_orthogonality_basis`: the corresponding Kronecker-delta
   formula in an orthonormal basis.
-* `ContRepresentation.integral_mul_eq_zero`: dual Schur orthogonality for two inequivalent
+* {forward}`ContRepresentation.integral_mul_eq_zero`: dual Schur orthogonality for two inequivalent
   irreducible representations, with no inner-product, unitarity, or algebraic closedness
   assumption.
-* `ContRepresentation.schur_orthogonality`: the second Schur orthogonality relation, for
+* {forward}`ContRepresentation.schur_orthogonality`: the second Schur orthogonality relation, for
   a pair of inequivalent irreducible unitary representations.
 
 The basis identity follows from the coordinate-free statement, in the same inner-product
-convention. The mathematical argument follows Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+convention. The mathematical argument follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -100,11 +103,11 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Group G] [Topologi
 local instance instCompleteSpaceDualSelf : CompleteSpace V :=
   FiniteDimensional.completeSpace 𝕜 V
 
-/-- **Dual Schur orthogonality for one irreducible representation.** For a finite-dimensional
-irreducible continuous representation `π` of a compact group `G` over an algebraically closed
-`RCLike` field `𝕜` (with no inner product or unitarity assumption), any linear forms
-`ℓ φ : V →ₗ[𝕜] 𝕜`, and any `b c : V`,
-`∫ g, ℓ (π g c) * φ (π g⁻¹ b) ∂haarProb G = (finrank 𝕜 V)⁻¹ * φ c * ℓ b`. -/
+/-- *Dual Schur orthogonality for one irreducible representation.* For a finite-dimensional
+irreducible continuous representation {lean}`π` of a compact group {lean}`G` over an algebraically
+closed {name}`RCLike` field {lean}`𝕜` (with no inner product or unitarity assumption), any linear
+forms $`\ell, \varphi` from $`V` to $`\Bbbk`, and any {lean}`b` and {lean}`c` in {lean}`V`,
+{lean}`∫ g, ℓ (π g c) * φ (π g⁻¹ b) ∂haarProb G = (Module.finrank 𝕜 V : 𝕜)⁻¹ * φ c * ℓ b`. -/
 theorem integral_mul_eq_finrank_inv_mul (π : ContRepresentation 𝕜 G V)
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hirr : Representation.IsIrreducible π.toRepresentation)
     (ℓ φ : V →ₗ[𝕜] 𝕜) (b c : V) :
@@ -138,12 +141,12 @@ variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
 /-! ### The first Schur orthogonality relation -/
 
-/-- **Schur orthogonality for one irreducible representation, in coordinate-free form.**
+/-- *Schur orthogonality for one irreducible representation, in coordinate-free form.*
 
-For a unitary irreducible representation of dimension `d`, the `L²` inner product of the matrix
-coefficients determined by `(v₁, w₁)` and `(v₂, w₂)` is
-`d⁻¹ * conj ⟪v₁, v₂⟫ * ⟪w₁, w₂⟫`. The conjugation on the first vector factor is forced by Mathlib's
-inner-product convention. -/
+For a unitary irreducible representation of dimension $`d`, the $`L^2` inner product of the matrix
+coefficients determined by $`(v_1, w_1)` and $`(v_2, w_2)` is
+$`d^{-1} \cdot \overline{\langle v_1, v_2 \rangle} \cdot \langle w_1, w_2 \rangle`. The conjugation
+on the first vector factor is forced by Mathlib's inner-product convention. -/
 theorem schur_orthogonality_self (hunitary : IsUnitary π)
     (hirr : Representation.IsIrreducible π.toRepresentation) (v₁ w₁ v₂ w₂ : V) :
     ⟪matrixCoeffLp π hπ v₁ w₁, matrixCoeffLp π hπ v₂ w₂⟫_𝕜 =
@@ -156,11 +159,11 @@ theorem schur_orthogonality_self (hunitary : IsUnitary π)
   rw [← inner_conj_symm v₂ v₁]
   ring
 
-/-- **Schur orthogonality in an orthonormal basis.** If
-`πᵢⱼ(g) = ⟪π(g)eⱼ, eᵢ⟫`, then
-`⟪πᵢⱼ, πₖₗ⟫_{L²} = d⁻¹ δⱼₗ δᵢₖ`.
+/-- *Schur orthogonality in an orthonormal basis.* If
+$`\pi_{ij}(g) = \langle \pi(g)e_j, e_i \rangle`, then
+$`\langle \pi_{ij}, \pi_{kl} \rangle_{L^2} = d^{-1} \delta_{jl} \delta_{ik}`.
 
-This is the convention check for `schur_orthogonality_self`: Kronecker deltas are real, so the
+This is the convention check for {name}`schur_orthogonality_self`: Kronecker deltas are real, so the
 coordinate-free conjugation becomes invisible here, while the order of all four indices remains
 explicit. -/
 theorem schur_orthogonality_basis (hunitary : IsUnitary π)
@@ -184,14 +187,14 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [NormedSpace ℝ W] [SMulCommClass ℝ 𝕜 W]
   [CompleteSpace W]
 
-/-- **The second Schur orthogonality relation.** Matrix coefficients of inequivalent
-finite-dimensional irreducible representations of a compact group are `L²`-orthogonal, provided the
-second one is unitary.
+/-- *The second Schur orthogonality relation.* Matrix coefficients of inequivalent
+finite-dimensional irreducible representations of a compact group are $`L^2`-orthogonal, provided
+the second one is unitary.
 
-This is `ContRepresentation.schur_orthogonality_distinct` with its hypothesis discharged:
-the vanishing half of Schur's lemma turns inequivalence into the vanishing of every continuous
-intertwiner `π → ρ`. Algebraic closedness is not needed, since only the vanishing half of Schur's
-lemma is used. -/
+This is {name}`ContRepresentation.schur_orthogonality_distinct` with its hypothesis discharged: the
+vanishing half of Schur's lemma turns inequivalence into the vanishing of every continuous
+intertwiner $`\pi \to \rho`. Algebraic closedness is not needed, since only the vanishing half of
+Schur's lemma is used. -/
 theorem schur_orthogonality (π : ContRepresentation 𝕜 G V)
     (hπ : Continuous π) (ρ : ContRepresentation 𝕜 G W) (hρ : Continuous ρ) (hunitary : IsUnitary ρ)
     (hirrπ : Representation.IsIrreducible π.toRepresentation)
@@ -213,11 +216,11 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G]
 local instance instCompleteSpaceDualInequivalentW : CompleteSpace W :=
   FiniteDimensional.completeSpace 𝕜 W
 
-/-- **Dual Schur orthogonality for two inequivalent irreducible representations.** For
-finite-dimensional inequivalent irreducible continuous representations `π` and `ρ` of a compact
-group `G` over an `RCLike` field `𝕜` (with no inner product, unitarity, or algebraic closedness
-assumption), any linear forms `ℓ : V →ₗ[𝕜] 𝕜` and `φ : W →ₗ[𝕜] 𝕜`, and any `b : W`, `c : V`,
-`∫ g, ℓ (π g c) * φ (ρ g⁻¹ b) ∂haarProb G = 0`. -/
+/-- *Dual Schur orthogonality for two inequivalent irreducible representations.* For
+finite-dimensional inequivalent irreducible continuous representations {lean}`π` and {lean}`ρ` of a
+compact group {lean}`G` over an {name}`RCLike` field {lean}`𝕜` (with no inner product, unitarity, or
+algebraic closedness assumption), any linear forms {lean}`ℓ : V →ₗ[𝕜] 𝕜` and {lean}`φ : W →ₗ[𝕜] 𝕜`,
+and any $`b : W`, $`c : V`, {lean}`∫ g, ℓ (π g c) * φ (ρ g⁻¹ b) ∂haarProb G = 0`. -/
 theorem integral_mul_eq_zero (π : ContRepresentation 𝕜 G V)
     (hπ : ∀ v, Continuous fun g ↦ π g v) (ρ : ContRepresentation 𝕜 G W)
     (hρ : ∀ w, Continuous fun g ↦ ρ g w)

@@ -11,84 +11,105 @@ public import TauCeti.LinearAlgebra.TensorProduct.Along
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
 public import TauCeti.RepresentationTheory.Continuous.Reduction
 public import TauCeti.Topology.Algebra.Ring.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient twists of continuous representations
 
-For a continuous ring homomorphism `f : A →+* B`, the *extension of scalars along `f`* of a
-continuous representation `ρ` of `Γ` on a finite `A`-module `M` is the continuous representation
-`ρ.baseChangeAlong f` on `B ⊗[A, f] M`: Tau Ceti's `ContinuousRep.baseChange` for the `A`-algebra
-structure `f.toAlgebra` on `B`. For a continuous ring automorphism `σ` of `A` this is the
-*coefficient twist* `ρ.coeffTwist σ = ρ^σ`: the representation whose matrices, in the base-changed
-basis, are those of `ρ` with `σ` applied entrywise. For a perfect ring `A` of characteristic `p`,
-such as a finite field or `AlgebraicClosure (ZMod p)`, the *Frobenius twist*
-`ρ.frobTwist p = ρ^{(p)}` is the coefficient twist by `frobeniusEquiv A p`. Twisting coefficients
-is not conjugation in `Γ`: a character `χ` twists to `χ ^ p`.
+For a continuous ring homomorphism $`f` from $`A` to $`B`, the _extension of scalars along $`f`_ of
+a continuous representation $`\rho` of $`\Gamma` on a finite $`A`-module $`M` is the continuous
+representation $`\operatorname{baseChangeAlong}(\rho, f)` on $`B \otimes_{A, f} M`: Tau Ceti's
+{name (full := TauCeti.ContinuousRep.baseChange)}`ContinuousRep.baseChange` for the $`A`-algebra
+structure {name}`RingHom.toAlgebra` of $`f` on $`B`. For a continuous ring automorphism $`\sigma` of
+$`A` this is the _coefficient twist_ $`\operatorname{coeffTwist}(\rho, \sigma) = \rho^{\sigma}`: the
+representation whose matrices, in the base-changed basis, are those of $`\rho` with $`\sigma`
+applied entrywise. For a perfect ring $`A` of characteristic $`p`, such as a finite field or
+{name}`AlgebraicClosure` of {forward_lean}`ZMod p`, the _Frobenius twist_
+$`\operatorname{frobTwist}(\rho, p) = \rho^{(p)}` is the coefficient twist by
+$`\operatorname{frobeniusEquiv}(A, p)`. Twisting coefficients is not conjugation in $`\Gamma`: a
+character $`\chi` twists to $`\chi^p`.
 
-The characteristic polynomial, determinant and trace of `ρ^σ(g)` are those of `ρ(g)` with `σ`
-applied to the coefficients. Twisting by the identity gives back `ρ`, and twisting by `σ` and
-then by `τ` is twisting by `σ.trans τ = τ ∘ σ`, up to isomorphism. Over `ZMod p` the Frobenius
-twist is the identity.
+The characteristic polynomial, determinant and trace of $`\rho^{\sigma}(g)` are those of $`\rho(g)`
+with $`\sigma` applied to the coefficients. Twisting by the identity gives back $`\rho`, and
+twisting by $`\sigma` and then by $`\tau` is twisting by $`\tau \circ \sigma`, the composite of
+$`\sigma` and then $`\tau`, up to isomorphism. Over {forward_lean}`ZMod p` the Frobenius twist is
+the identity.
 
-Base change to an `A`-algebra `B` commutes with coefficient twists: if `σ` induces `τ` on `B`,
-the base change of `ρ^σ` is the twist by `τ` of the base change of `ρ`. In particular, over a
-topological local ring `A`, reduction commutes with coefficient twists: if `σ` induces `τ` on the
-residue field, the raw reduction of `ρ^σ` is the twist `(red ρ)^τ` of the raw reduction
-`red ρ`. So an automorphism acting trivially on the residue field, such as an element of an
-inertia group, fixes the raw reduction up to isomorphism, and a lift of the `p`-power Frobenius
-of a perfect residue field sends it to its Frobenius twist `(red ρ)^{(p)}`.
+Base change to an $`A`-algebra $`B` commutes with coefficient twists: if $`\sigma` induces $`\tau`
+on $`B`, the base change of $`\rho^{\sigma}` is the twist by $`\tau` of the base change of $`\rho`.
+In particular, over a topological local ring $`A`, reduction commutes with coefficient twists: if
+$`\sigma` induces $`\tau` on the residue field, the raw reduction of $`\rho^{\sigma}` is the twist
+$`(\operatorname{red}(\rho))^{\tau}` of the raw reduction $`\operatorname{red}(\rho)`. So an
+automorphism acting trivially on the residue field, such as an element of an inertia group, fixes
+the raw reduction up to isomorphism, and a lift of the $`p`-power Frobenius of a perfect residue
+field sends it to its Frobenius twist $`(\operatorname{red}(\rho))^{(p)}`.
 
 ## Implementation notes
 
-`ContinuousRep.baseChange` takes the coefficient ring map as an `[Algebra A B]` instance. Base
-change along an automorphism `σ` of `A` cannot use an instance: an instance `Algebra A A` through
-`σ` would compete with `Algebra.id`, and on `A ⊗[A] M` the `A`-module structure acting on the left
+{name (full := TauCeti.ContinuousRep.baseChange)}`ContinuousRep.baseChange` takes the coefficient
+ring map as an {name}`Algebra` $`A` $`B` instance. Base change along an automorphism $`\sigma` of
+$`A` cannot use an instance: an instance {name}`Algebra` $`A` $`A` through $`\sigma` would compete
+with {name}`Algebra.id`, and on $`A \otimes_{A} M` the $`A`-module structure acting on the left
 factor would compete with the one acting through the base ring. The carrier is therefore the type
-synonym `TauCeti.TensorAlong f M` of `B ⊗[A] M` for `f.toAlgebra`, which carries only its
-`B`-module structure on the left factor and its `B`-module topology. The extensions of scalars
-and their isomorphisms are `ContinuousRep.baseChange` and its isomorphisms `Iso.baseChange`,
-`baseChangeSelfIso`, `baseChangeTransIso` and `baseChangeOfCharacterIso` with `f.toAlgebra`
-installed locally, so the twist is literally the base change along `σ`. The one exception is the
-comparison of extension of scalars along `algebraMap A B` with `ContinuousRep.baseChange` for a
-given `[Algebra A B]`: the two `A`-module structures on `B` agree only propositionally, so this
-isomorphism is the explicit `B`-linear equivalence `TensorAlong.algebraMapEquiv`.
+synonym {name}`TauCeti.TensorAlong` $`f` $`M` of $`B \otimes_{A} M` for {name}`RingHom.toAlgebra` of
+$`f`, which carries only its $`B`-module structure on the left factor and its $`B`-module topology.
+The extensions of scalars and their isomorphisms are
+{name (full := TauCeti.ContinuousRep.baseChange)}`ContinuousRep.baseChange` and its isomorphisms
+{name (full := TauCeti.ContinuousRep.Iso.baseChange)}`Iso.baseChange`,
+{name (full := TauCeti.ContinuousRep.baseChangeSelfIso)}`baseChangeSelfIso`,
+{name (full := TauCeti.ContinuousRep.baseChangeTransIso)}`baseChangeTransIso` and
+{name (full := TauCeti.ContinuousRep.baseChangeOfCharacterIso)}`baseChangeOfCharacterIso` with
+{name}`RingHom.toAlgebra` of $`f` installed locally, so the twist is literally the base change along
+$`\sigma`. The one exception is the comparison of extension of scalars along {name}`algebraMap` $`A`
+$`B` with {name (full := TauCeti.ContinuousRep.baseChange)}`ContinuousRep.baseChange` for a given
+{name}`Algebra` $`A` $`B`: the two $`A`-module structures on $`B` agree only propositionally, so
+this isomorphism is the explicit $`B`-linear equivalence
+{name (full := TauCeti.TensorAlong.algebraMapEquiv)}`TensorAlong.algebraMapEquiv`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousRep.baseChangeAlong`: extension of scalars of a continuous representation
-  along a continuous ring homomorphism.
-* `TauCeti.ContinuousRep.coeffTwist`: the coefficient twist `ρ^σ` by a continuous ring
-  automorphism.
-* `TauCeti.ContinuousRep.frobTwist`: the Frobenius twist `ρ^{(p)}`.
-* `TauCeti.ContinuousRep.coeffTwistReflIso` and `TauCeti.ContinuousRep.coeffTwistTransIso`: the
-  twist by the identity, and composition of twists.
-* `TauCeti.ContinuousRep.coeffTwistOfCharacterIso`: the twist of a character line is the line of
-  the twisted character.
-* `TauCeti.ContinuousRep.baseChangeAlongCoeffTwistIso`: if `f ∘ σ = τ ∘ f`, extension of
-  scalars along `f` takes the twist by `σ` to the twist by `τ`.
-* `TauCeti.ContinuousRep.baseChangeIsoBaseChangeAlongAlgebraMap`: extension of scalars along
-  `algebraMap A B` is `ContinuousRep.baseChange`.
-* `TauCeti.ContinuousRep.baseChangeCoeffTwistIso`: if `σ` induces `τ` on an `A`-algebra `B`, the
-  base change to `B` of the twist by `σ` is the twist by `τ` of the base change.
-* `TauCeti.ContinuousRep.reductionCoeffTwistIso`: the raw reduction of `ρ^σ` is the twist of the
-  raw reduction by the automorphism `τ` that `σ` induces on the residue field;
-  `TauCeti.ContinuousRep.reductionCoeffTwistIsoReduction` and
-  `TauCeti.ContinuousRep.reductionCoeffTwistIsoFrobTwist` treat `τ = id` and `τ` the Frobenius.
+* {forward}`TauCeti.ContinuousRep.baseChangeAlong`: extension of scalars of a continuous
+  representation along a continuous ring homomorphism.
+* {forward}`TauCeti.ContinuousRep.coeffTwist`: the coefficient twist $`\rho^{\sigma}` by a
+  continuous ring automorphism.
+* {forward}`TauCeti.ContinuousRep.frobTwist`: the Frobenius twist $`\rho^{(p)}`.
+* {forward}`TauCeti.ContinuousRep.coeffTwistReflIso` and
+  {forward}`TauCeti.ContinuousRep.coeffTwistTransIso`: the twist by the identity, and composition of
+  twists.
+* {forward}`TauCeti.ContinuousRep.coeffTwistOfCharacterIso`: the twist of a character line is the
+  line of the twisted character.
+* {forward}`TauCeti.ContinuousRep.baseChangeAlongCoeffTwistIso`: if
+  $`f \circ \sigma = \tau \circ f`, extension of scalars along $`f` takes the twist by $`\sigma` to
+  the twist by $`\tau`.
+* {forward}`TauCeti.ContinuousRep.baseChangeIsoBaseChangeAlongAlgebraMap`: extension of scalars
+  along {name}`algebraMap` $`A` $`B` is
+  {name (full := TauCeti.ContinuousRep.baseChange)}`ContinuousRep.baseChange`.
+* {forward}`TauCeti.ContinuousRep.baseChangeCoeffTwistIso`: if $`\sigma` induces $`\tau` on an
+  $`A`-algebra $`B`, the base change to $`B` of the twist by $`\sigma` is the twist by $`\tau` of
+  the base change.
+* {forward}`TauCeti.ContinuousRep.reductionCoeffTwistIso`: the raw reduction of $`\rho^{\sigma}` is
+  the twist of the raw reduction by the automorphism $`\tau` that $`\sigma` induces on the residue
+  field; {forward}`TauCeti.ContinuousRep.reductionCoeffTwistIsoReduction` and
+  {forward}`TauCeti.ContinuousRep.reductionCoeffTwistIsoFrobTwist` treat $`\tau = id` and $`\tau`
+  the Frobenius.
 
 ## Main statements
 
-* `TauCeti.ContinuousRep.toMatrix_coeffTwist_apply`: the entrywise formula.
-* `TauCeti.ContinuousRep.charpoly_coeffTwist_apply`, `TauCeti.ContinuousRep.det_coeffTwist_apply`
-  and `TauCeti.ContinuousRep.trace_coeffTwist_apply`: characteristic polynomials, determinants and
-  traces are transformed by `σ`.
-* `TauCeti.ContinuousRep.not_nonempty_iso_frobTwist_ofCharacter`: a character `χ` whose values
-  are not all fixed by Frobenius, for instance one valued in `F_{p²}ˣ` with an element of order
-  `p² - 1` in its image, is not isomorphic to its Frobenius twist `χ ^ p`.
+* {forward}`TauCeti.ContinuousRep.toMatrix_coeffTwist_apply`: the entrywise formula.
+* {forward}`TauCeti.ContinuousRep.charpoly_coeffTwist_apply`,
+  {forward}`TauCeti.ContinuousRep.det_coeffTwist_apply` and
+  {forward}`TauCeti.ContinuousRep.trace_coeffTwist_apply`: characteristic polynomials, determinants
+  and traces are transformed by $`\sigma`.
+* {forward}`TauCeti.ContinuousRep.not_nonempty_iso_frobTwist_ofCharacter`: a character $`\chi` whose
+  values are not all fixed by Frobenius, for instance one valued in $`F_{p^2}^x` with an element of
+  order $`p^2 - 1` in its image, is not isomorphic to its Frobenius twist $`\chi^p`.
 
 ## References
 
 * Newton–Thorne 2026, display (1.1), p. 3, and proof of Lemma 5.8, p. 43.
-* Deligne–Serre 1974, *Formes modulaires de poids 1*, proof of Lemme 6.13, p. 523.
+* Deligne–Serre 1974, _Formes modulaires de poids 1_, proof of Lemme 6.13, p. 523.
 -/
 
 public section
@@ -129,9 +150,10 @@ variable {Γ A B M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [
   [CommRing B] [TopologicalSpace B] [IsTopologicalSemiring B] [AddCommMonoid M] [Module A M]
   [TopologicalSpace M] [IsModuleTopology A M] [Module.Finite A M]
 
-/-- **Extension of scalars of a continuous representation along a continuous ring
-homomorphism** `f : A →+* B`: `ContinuousRep.baseChange` for the `A`-algebra structure
-`f.toAlgebra` on `B`, acting on `B ⊗[A, f] M` by `b ⊗ m ↦ b ⊗ ρ(g) m`. -/
+/-- *Extension of scalars of a continuous representation along a continuous ring homomorphism*
+{lean}`f : A →+* B`: {name}`ContinuousRep.baseChange` for the {lean}`A`-algebra structure
+{lean}`f.toAlgebra` on {lean}`B`, acting on $`B \otimes_{A, f} M` by
+$`b \otimes m \mapsto b \otimes \rho(g) m`. -/
 def baseChangeAlong (f : A →+* B) (hf : Continuous f) (ρ : ContinuousRep Γ A M) :
     ContinuousRep Γ B (TensorAlong f M) := by
   along_instances f hf A B M
@@ -139,8 +161,8 @@ def baseChangeAlong (f : A →+* B) (hf : Continuous f) (ρ : ContinuousRep Γ A
 
 variable (f : A →+* B) (hf : Continuous f) (ρ : ContinuousRep Γ A M)
 
-/-- The operators of the extension of scalars along `f` are the base changes of the operators
-of `ρ`. -/
+/-- The operators of the extension of scalars along {lean}`f` are the base changes of the operators
+of {lean}`ρ`. -/
 theorem baseChangeAlong_apply (g : Γ) :
     ρ.baseChangeAlong f hf g =
       letI := f.toAlgebra
@@ -148,7 +170,8 @@ theorem baseChangeAlong_apply (g : Γ) :
   along_instances f hf A B M
   exact ρ.baseChange_apply B g
 
-/-- The extension of scalars along `f` acts on pure tensors by `b ⊗ m ↦ b ⊗ ρ(g) m`. -/
+/-- The extension of scalars along {lean}`f` acts on pure tensors by
+$`b \otimes m \mapsto b \otimes \rho(g) m`. -/
 @[simp]
 theorem baseChangeAlong_apply_tmul (g : Γ) (b : B) (m : M) :
     ρ.baseChangeAlong f hf g (TensorAlong.tmul b m) = TensorAlong.tmul b (ρ g m) := by
@@ -156,8 +179,9 @@ theorem baseChangeAlong_apply_tmul (g : Γ) (b : B) (m : M) :
   rw [baseChangeAlong_apply, TensorAlong.tmul_def, TensorAlong.tmul_def]
   exact LinearMap.baseChange_tmul (ρ g) b m
 
-/-- **Entrywise formula.** In the base-changed basis, the matrix of the extension of scalars of
-`ρ` along `f` at `g` is the matrix of `ρ g` with `f` applied to its entries. -/
+/-- *Entrywise formula.* In the base-changed basis, the matrix of the extension of scalars of
+{lean}`ρ` along {lean}`f` at {lean}`g` is the matrix of {lean}`ρ g` with {lean}`f` applied to its
+entries. -/
 @[simp]
 theorem toMatrix_baseChangeAlong_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι A M) (g : Γ) :
@@ -177,8 +201,8 @@ variable {Γ A B M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topo
   [TopologicalSpace M] [IsModuleTopology A M] [Module.Finite A M] [Module.Free A M]
   (f : A →+* B) (hf : Continuous f) (ρ : ContinuousRep Γ A M)
 
-/-- The characteristic polynomials of the extension of scalars along `f` are those of `ρ` with
-`f` applied to the coefficients. -/
+/-- The characteristic polynomials of the extension of scalars along {lean}`f` are those of
+{lean}`ρ` with {lean}`f` applied to the coefficients. -/
 @[simp]
 theorem charpoly_baseChangeAlong_apply (g : Γ) :
     (ρ.baseChangeAlong f hf g).charpoly = (ρ g).charpoly.map f := by
@@ -186,7 +210,8 @@ theorem charpoly_baseChangeAlong_apply (g : Γ) :
   rw [baseChangeAlong_apply]
   exact LinearMap.charpoly_baseChange (ρ g) B
 
-/-- The determinants of the extension of scalars along `f` are the images of those of `ρ`. -/
+/-- The determinants of the extension of scalars along {lean}`f` are the images of those of
+{lean}`ρ`. -/
 @[simp]
 theorem det_baseChangeAlong_apply (g : Γ) :
     LinearMap.det (ρ.baseChangeAlong f hf g) = f (LinearMap.det (ρ g)) := by
@@ -194,7 +219,7 @@ theorem det_baseChangeAlong_apply (g : Γ) :
   rw [baseChangeAlong_apply]
   exact LinearMap.det_baseChange (ρ g)
 
-/-- The traces of the extension of scalars along `f` are the images of those of `ρ`. -/
+/-- The traces of the extension of scalars along {lean}`f` are the images of those of {lean}`ρ`. -/
 @[simp]
 theorem trace_baseChangeAlong_apply (g : Γ) :
     LinearMap.trace B (TensorAlong f M) (ρ.baseChangeAlong f hf g) =
@@ -209,8 +234,8 @@ section BaseChangeAlongIso
 
 variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [TopologicalSpace A]
 
-/-- **Extension of scalars in stages**: extending along `f : A →+* B` and then along
-`g : B →+* C` is extending along `g ∘ f`, by `baseChangeTransIso`. -/
+/-- *Extension of scalars in stages*: extending along {lean}`f : A →+* B` and then along
+{lean}`g : B →+* C` is extending along $`g \circ f`, by {name}`baseChangeTransIso`. -/
 def baseChangeAlongCompIso [AddCommMonoid M] [Module A M] [TopologicalSpace M]
     [IsModuleTopology A M] [Module.Finite A M] (ρ : ContinuousRep Γ A M) {B C : Type*}
     [CommRing B] [TopologicalSpace B] [IsTopologicalSemiring B] [CommRing C] [TopologicalSpace C]
@@ -251,8 +276,8 @@ section OfCharacter
 variable [IsTopologicalSemiring A] {B : Type*} [CommRing B] [TopologicalSpace B]
   [IsTopologicalSemiring B] (f : A →+* B) (hf : Continuous f) (χ : Γ →ₜ* Aˣ)
 
-/-- **Extension of scalars of a character line along `f` is the line of the extended
-character** `f ∘ χ`, by `baseChangeOfCharacterIso`. -/
+/-- *Extension of scalars of a character line along {lean}`f` is the line of the extended
+character* $`f \circ \chi`, by {name}`baseChangeOfCharacterIso`. -/
 def baseChangeAlongOfCharacterIso :
     Iso ((ofCharacter χ).baseChangeAlong f hf)
       (ofCharacter ((ContinuousMonoidHom.unitsMap ⟨(f : A →* B), hf⟩).comp χ)) := by
@@ -278,8 +303,8 @@ variable {Γ A B M N : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A]
   [TopologicalSpace N] [IsModuleTopology A N] [Module.Finite A N]
   (f : A →+* B) (hf : Continuous f)
 
-/-- **Extension of scalars along `f` of an isomorphism** of continuous representations, by
-`Iso.baseChange`. -/
+/-- *Extension of scalars along {lean}`f` of an isomorphism* of continuous representations, by
+{name}`Iso.baseChange`. -/
 def Iso.baseChangeAlong {ρ : ContinuousRep Γ A M} {ρ' : ContinuousRep Γ A N} (e : Iso ρ ρ') :
     Iso (ρ.baseChangeAlong f hf) (ρ'.baseChangeAlong f hf) := by
   along_instances f hf A B M
@@ -297,7 +322,7 @@ theorem Iso.baseChangeAlong_tmul {ρ : ContinuousRep Γ A M} {ρ' : ContinuousRe
   rw [TensorAlong.tmul_def, TensorAlong.tmul_def]
   exact Iso.baseChange_tmul B e b m
 
-/-- **Extension of scalars along equal ring homomorphisms** gives isomorphic representations,
+/-- *Extension of scalars along equal ring homomorphisms* gives isomorphic representations,
 through the identity on pure tensors. -/
 def baseChangeAlongCongrIso (ρ : ContinuousRep Γ A M) {f' : A →+* B} (hf' : Continuous f')
     (h : f = f') : Iso (ρ.baseChangeAlong f hf) (ρ.baseChangeAlong f' hf') := by
@@ -320,9 +345,9 @@ variable {Γ A B M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [
   [CommRing B] [TopologicalSpace B] [IsTopologicalSemiring B] [Algebra A B] [ContinuousSMul A B]
   [TopologicalSpace (B ⊗[A] M)] [IsModuleTopology B (B ⊗[A] M)] (ρ : ContinuousRep Γ A M)
 
-/-- **Extension of scalars along `algebraMap A B` is `ContinuousRep.baseChange`**: an
-isomorphism `B ⊗[A] M ≅ B ⊗[A, algebraMap A B] M` that is the identity on pure tensors, by
-`TensorAlong.algebraMapEquiv`. -/
+/-- *Extension of scalars along {lean}`algebraMap A B` is {name}`ContinuousRep.baseChange`*: an
+isomorphism $`B \otimes_{A} M \cong B \otimes_{A, \operatorname{algebraMap}(A, B)} M` that is the
+identity on pure tensors, by {name}`TensorAlong.algebraMapEquiv`. -/
 def baseChangeIsoBaseChangeAlongAlgebraMap :
     Iso (ρ.baseChange B) (ρ.baseChangeAlong (algebraMap A B) (continuous_algebraMap A B)) :=
   .ofEquiv (.mk (TensorAlong.algebraMapEquiv A B M) fun g => LinearMap.ext fun x => by
@@ -359,8 +384,8 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsTopologicalSemiring A] [AddCommMonoid M] [Module A M] [TopologicalSpace M]
   [IsModuleTopology A M] [Module.Finite A M] (ρ : ContinuousRep Γ A M)
 
-/-- **Extension of scalars along the identity is trivial**: `A ⊗[A, id] M ≅ M`, by
-`baseChangeSelfIso`. -/
+/-- *Extension of scalars along the identity is trivial*: $`A \otimes_{A, id} M \cong M`, by
+{name}`baseChangeSelfIso`. -/
 def baseChangeAlongIdIso : Iso (ρ.baseChangeAlong (RingHom.id A) continuous_id) ρ :=
   letI : TopologicalSpace (A ⊗[A] M) := moduleTopology A _
   haveI : IsModuleTopology A (A ⊗[A] M) := ⟨rfl⟩
@@ -391,14 +416,14 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsModuleTopology A M] [Module.Finite A M]
   (σ : A ≃+* A) (hσ : Continuous σ) (ρ : ContinuousRep Γ A M)
 
-/-- **The coefficient twist** `ρ^σ` of a continuous representation by a continuous ring
-automorphism `σ` of the coefficients: the extension of scalars of `ρ` along `σ`, on
-`A ⊗[A, σ] M`. In a base-changed basis its matrices are those of `ρ` with `σ` applied entrywise
-(`toMatrix_coeffTwist_apply`). -/
+/-- *The coefficient twist* $`\rho^{\sigma}` of a continuous representation by a continuous ring
+automorphism {lean}`σ` of the coefficients: the extension of scalars of {lean}`ρ` along {lean}`σ`,
+on $`A \otimes_{A, \sigma} M`. In a base-changed basis its matrices are those of {lean}`ρ` with
+{lean}`σ` applied entrywise ({forward}`toMatrix_coeffTwist_apply`). -/
 def coeffTwist : ContinuousRep Γ A (TensorAlong (σ : A →+* A) M) :=
   ρ.baseChangeAlong (σ : A →+* A) hσ
 
-/-- The coefficient twist by `σ` is the extension of scalars along `σ`. -/
+/-- The coefficient twist by {lean}`σ` is the extension of scalars along {lean}`σ`. -/
 theorem coeffTwist_eq_baseChangeAlong :
     ρ.coeffTwist σ hσ = ρ.baseChangeAlong (σ : A →+* A) hσ :=
   (rfl)
@@ -408,8 +433,8 @@ theorem coeffTwist_apply_tmul (g : Γ) (a : A) (m : M) :
     ρ.coeffTwist σ hσ g (TensorAlong.tmul a m) = TensorAlong.tmul a (ρ g m) :=
   ρ.baseChangeAlong_apply_tmul (σ : A →+* A) hσ g a m
 
-/-- **Entrywise formula** for the coefficient twist: in the base-changed basis, the matrix of
-`ρ^σ(g)` is the matrix of `ρ(g)` with `σ` applied to each entry. -/
+/-- *Entrywise formula* for the coefficient twist: in the base-changed basis, the matrix of
+$`\rho^{\sigma}(g)` is the matrix of $`\rho(g)` with {lean}`σ` applied to each entry. -/
 @[simp]
 theorem toMatrix_coeffTwist_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι A M) (g : Γ) :
@@ -418,58 +443,59 @@ theorem toMatrix_coeffTwist_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
       (LinearMap.toMatrix b b (ρ g)).map σ :=
   ρ.toMatrix_baseChangeAlong_apply (σ : A →+* A) hσ b g
 
-/-- **The twist by the identity** is `ρ` itself, up to isomorphism. -/
+/-- *The twist by the identity* is {lean}`ρ` itself, up to isomorphism. -/
 def coeffTwistReflIso : Iso (ρ.coeffTwist (RingEquiv.refl A) continuous_id) ρ :=
   ρ.baseChangeAlongIdIso
 
-/-- `coeffTwistReflIso` sends `a ⊗ m` to `a • m`. Not `@[simp]`: simp rewrites the coercion of
-`RingEquiv.refl A` inside the type of the argument, so the left-hand side is not in simp normal
-form. -/
+/-- {name}`coeffTwistReflIso` sends $`a \otimes m` to $`a \cdot m`. Not {attr}`@[simp]`: simp
+rewrites the coercion of {lean}`RingEquiv.refl A` inside the type of the argument, so the left-hand
+side is not in simp normal form. -/
 theorem coeffTwistReflIso_tmul (a : A) (m : M) :
     ρ.coeffTwistReflIso (TensorAlong.tmul a m) = a • m :=
   ρ.baseChangeAlongIdIso_tmul a m
 
-/-- The inverse of `coeffTwistReflIso` sends `m` to `1 ⊗ m`. Not `@[simp]`, as for
-`coeffTwistReflIso_tmul`. -/
+/-- The inverse of {name}`coeffTwistReflIso` sends {lean}`m` to $`1 \otimes m`. Not {attr}`@[simp]`,
+as for {name}`coeffTwistReflIso_tmul`. -/
 theorem coeffTwistReflIso_symm_apply (m : M) :
     ρ.coeffTwistReflIso.symm m = TensorAlong.tmul 1 m :=
   ρ.baseChangeAlongIdIso_symm_apply m
 
-/-- A twist by an automorphism equal to the identity is isomorphic to `ρ`. -/
+/-- A twist by an automorphism equal to the identity is isomorphic to {lean}`ρ`. -/
 def coeffTwistIsoOfEqRefl (h : σ = RingEquiv.refl A) : Iso (ρ.coeffTwist σ hσ) ρ := by
   subst h
   exact ρ.coeffTwistReflIso
 
-/-- `coeffTwistIsoOfEqRefl` sends `a ⊗ m` to `a • m`. -/
+/-- {name}`coeffTwistIsoOfEqRefl` sends $`a \otimes m` to $`a \cdot m`. -/
 @[simp]
 theorem coeffTwistIsoOfEqRefl_tmul (h : σ = RingEquiv.refl A) (a : A) (m : M) :
     ρ.coeffTwistIsoOfEqRefl σ hσ h (TensorAlong.tmul a m) = a • m := by
   subst h
   exact ρ.coeffTwistReflIso_tmul a m
 
-/-- **Composition of twists**: twisting by `σ` and then by `τ` is twisting by
-`σ.trans τ = τ ∘ σ`. -/
+/-- *Composition of twists*: twisting by {lean}`σ` and then by {lean}`τ` is twisting by
+{lean}`σ.trans τ = τ ∘ σ`. -/
 def coeffTwistTransIso (τ : A ≃+* A) (hτ : Continuous τ) :
     Iso ((ρ.coeffTwist σ hσ).coeffTwist τ hτ) (ρ.coeffTwist (σ.trans τ) (hτ.comp hσ)) :=
   ρ.baseChangeAlongCompIso (σ : A →+* A) (τ : A →+* A) hσ hτ
 
-/-- `coeffTwistTransIso` sends `c ⊗ (b ⊗ m)` to `τ b * c ⊗ m`. Not `@[simp]`: simp rewrites the
-coercion of `σ.trans τ` inside the type of the image, so the left-hand side is not in simp normal
-form. -/
+/-- {name}`coeffTwistTransIso` sends $`c \otimes (b \otimes m)` to $`\tau(b) \cdot c \otimes m`. Not
+{attr}`@[simp]`: simp rewrites the coercion of {lean}`σ.trans τ` inside the type of the image, so
+the left-hand side is not in simp normal form. -/
 theorem coeffTwistTransIso_tmul (τ : A ≃+* A) (hτ : Continuous τ) (c b : A) (m : M) :
     ρ.coeffTwistTransIso σ hσ τ hτ (TensorAlong.tmul c (TensorAlong.tmul b m)) =
       TensorAlong.tmul (τ b * c) m :=
   ρ.baseChangeAlongCompIso_tmul (σ : A →+* A) (τ : A →+* A) hσ hτ c b m
 
-/-- The inverse of `coeffTwistTransIso` sends `c ⊗ m` to `c ⊗ (1 ⊗ m)`. Not `@[simp]`, as for
-`coeffTwistTransIso_tmul`. -/
+/-- The inverse of {name}`coeffTwistTransIso` sends $`c \otimes m` to $`c \otimes (1 \otimes m)`.
+Not {attr}`@[simp]`, as for {name}`coeffTwistTransIso_tmul`. -/
 theorem coeffTwistTransIso_symm_tmul (τ : A ≃+* A) (hτ : Continuous τ) (c : A) (m : M) :
     (ρ.coeffTwistTransIso σ hσ τ hτ).symm (TensorAlong.tmul c m) =
       TensorAlong.tmul c (TensorAlong.tmul 1 m) :=
   ρ.baseChangeAlongCompIso_symm_tmul (σ : A →+* A) (τ : A →+* A) hσ hτ c m
 
-/-- **The twist of a character line is the line of the twisted character**:
-`(ofCharacter χ)^σ ≅ ofCharacter (σ ∘ χ)`. -/
+/-- *The twist of a character line is the line of the twisted character*:
+$`(\operatorname{ofCharacter}(\chi))^{\sigma} \cong \operatorname{ofCharacter}(\sigma \circ \chi)`.
+-/
 def coeffTwistOfCharacterIso (χ : Γ →ₜ* Aˣ) :
     Iso ((ofCharacter χ).coeffTwist σ hσ)
       (ofCharacter ((ContinuousMonoidHom.unitsMap ⟨(σ : A →* A), hσ⟩).comp χ)) :=
@@ -489,20 +515,20 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsModuleTopology A M] [Module.Finite A M] [Module.Free A M]
   (σ : A ≃+* A) (hσ : Continuous σ) (ρ : ContinuousRep Γ A M)
 
-/-- The characteristic polynomial of `ρ^σ(g)` is that of `ρ(g)` with `σ` applied to its
-coefficients. -/
+/-- The characteristic polynomial of $`\rho^{\sigma}(g)` is that of $`\rho(g)` with {lean}`σ`
+applied to its coefficients. -/
 @[simp]
 theorem charpoly_coeffTwist_apply (g : Γ) :
     (ρ.coeffTwist σ hσ g).charpoly = (ρ g).charpoly.map (σ : A →+* A) :=
   ρ.charpoly_baseChangeAlong_apply (σ : A →+* A) hσ g
 
-/-- The determinant of `ρ^σ(g)` is `σ` of that of `ρ(g)`. -/
+/-- The determinant of $`\rho^{\sigma}(g)` is {lean}`σ` of that of $`\rho(g)`. -/
 @[simp]
 theorem det_coeffTwist_apply (g : Γ) :
     LinearMap.det (ρ.coeffTwist σ hσ g) = σ (LinearMap.det (ρ g)) :=
   ρ.det_baseChangeAlong_apply (σ : A →+* A) hσ g
 
-/-- The trace of `ρ^σ(g)` is `σ` of that of `ρ(g)`. -/
+/-- The trace of $`\rho^{\sigma}(g)` is {lean}`σ` of that of $`\rho(g)`. -/
 @[simp]
 theorem trace_coeffTwist_apply (g : Γ) :
     LinearMap.trace A (TensorAlong (σ : A →+* A) M) (ρ.coeffTwist σ hσ g) =
@@ -518,13 +544,13 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsModuleTopology A M] [Module.Finite A M]
   (p : ℕ) [ExpChar A p] [PerfectRing A p] (ρ : ContinuousRep Γ A M)
 
-/-- **The Frobenius twist** `ρ^{(p)}` of a continuous representation over a perfect ring of
-characteristic `p`, such as a finite field or `AlgebraicClosure (ZMod p)`: the coefficient twist by
-`frobeniusEquiv A p`. -/
+/-- *The Frobenius twist* $`\rho^{(p)}` of a continuous representation over a perfect ring of
+characteristic {lean}`p`, such as a finite field or {name}`AlgebraicClosure` of
+{forward_lean}`ZMod p`: the coefficient twist by {lean}`frobeniusEquiv A p`. -/
 def frobTwist : ContinuousRep Γ A (TensorAlong (frobeniusEquiv A p : A →+* A) M) :=
   ρ.coeffTwist (frobeniusEquiv A p) (continuous_frobeniusEquiv A p)
 
-/-- The Frobenius twist is the coefficient twist by `frobeniusEquiv A p`. -/
+/-- The Frobenius twist is the coefficient twist by {lean}`frobeniusEquiv A p`. -/
 theorem frobTwist_eq_coeffTwist :
     ρ.frobTwist p = ρ.coeffTwist (frobeniusEquiv A p) (continuous_frobeniusEquiv A p) :=
   (rfl)
@@ -534,8 +560,8 @@ theorem frobTwist_apply_tmul (g : Γ) (a : A) (m : M) :
     ρ.frobTwist p g (TensorAlong.tmul a m) = TensorAlong.tmul a (ρ g m) :=
   ρ.coeffTwist_apply_tmul _ _ g a m
 
-/-- **Entrywise formula** for the Frobenius twist: in the base-changed basis, the matrix of
-`ρ^{(p)}(g)` is the matrix of `ρ(g)` with its entries raised to the `p`-th power. -/
+/-- *Entrywise formula* for the Frobenius twist: in the base-changed basis, the matrix of
+$`\rho^{(p)}(g)` is the matrix of $`\rho(g)` with its entries raised to the {lean}`p`-th power. -/
 @[simp]
 theorem toMatrix_frobTwist_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι A M) (g : Γ) :
@@ -545,8 +571,8 @@ theorem toMatrix_frobTwist_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [frobTwist_eq_coeffTwist, toMatrix_coeffTwist_apply]
   exact Matrix.ext fun i j => frobeniusEquiv_def A p _
 
-/-- **Over `ZMod p` the Frobenius twist is trivial**: `ρ^{(p)} ≅ ρ`, since Frobenius is the
-identity of `ZMod p`. -/
+/-- *Over {lean}`ZMod p` the Frobenius twist is trivial*: $`\rho^{(p)} \cong \rho`, since Frobenius
+is the identity of {lean}`ZMod p`. -/
 def frobTwistZModIso {p : ℕ} [Fact p.Prime] [TopologicalSpace (ZMod p)]
     [IsTopologicalSemiring (ZMod p)] {M : Type*} [AddCommMonoid M] [Module (ZMod p) M]
     [TopologicalSpace M] [IsModuleTopology (ZMod p) M] [Module.Finite (ZMod p) M]
@@ -554,7 +580,7 @@ def frobTwistZModIso {p : ℕ} [Fact p.Prime] [TopologicalSpace (ZMod p)]
   ρ.coeffTwistIsoOfEqRefl _ _ (RingEquiv.ext fun x => by
     simp [ZMod.frobenius_zmod])
 
-/-- `frobTwistZModIso` sends `a ⊗ m` to `a • m`. -/
+/-- {name}`frobTwistZModIso` sends $`a \otimes m` to $`a \cdot m`. -/
 @[simp]
 theorem frobTwistZModIso_tmul {p : ℕ} [Fact p.Prime] [TopologicalSpace (ZMod p)]
     [IsTopologicalSemiring (ZMod p)] {M : Type*} [AddCommMonoid M] [Module (ZMod p) M]
@@ -563,9 +589,9 @@ theorem frobTwistZModIso_tmul {p : ℕ} [Fact p.Prime] [TopologicalSpace (ZMod p
     ρ.frobTwistZModIso (TensorAlong.tmul a m) = a • m :=
   ρ.coeffTwistIsoOfEqRefl_tmul _ _ _ a m
 
-/-- **Twisting coefficients is not conjugation**: if some value of a character `χ` is not fixed
+/-- *Twisting coefficients is not conjugation*: if some value of a character {lean}`χ` is not fixed
 by Frobenius, the character line is not isomorphic to its Frobenius twist, which is the line of
-`χ ^ p`. -/
+$`\chi^p`. -/
 theorem not_nonempty_iso_frobTwist_ofCharacter (χ : Γ →ₜ* Aˣ) {g : Γ}
     (hg : (χ g : A) ^ p ≠ χ g) :
     ¬ Nonempty (Iso ((ofCharacter χ).frobTwist p) (ofCharacter χ)) := by
@@ -578,9 +604,9 @@ theorem not_nonempty_iso_frobTwist_ofCharacter (χ : Γ →ₜ* Aˣ) {g : Γ}
     (ContinuousMonoidHom.coe_unitsMap_apply _ _).trans (frobeniusEquiv_def A p _)
   exact hg (hχ.symm.trans congr(($h g : A)))
 
-/-- **A character with an element of order `p² - 1` in its image is not isomorphic to its
-Frobenius twist**, for instance a character `χ : Γ → F_{p²}ˣ` whose image contains a generator:
-the twist is `χ ^ p ≠ χ`. -/
+/-- *A character with an element of order $`p^2 - 1` in its image is not isomorphic to its Frobenius
+twist*, for instance a character $`\chi : \Gamma \to F_{p^2}^x` whose image contains a generator:
+the twist is $`\chi^p \ne \chi`. -/
 theorem not_nonempty_iso_frobTwist_ofCharacter_of_orderOf_eq [Fact p.Prime] (χ : Γ →ₜ* Aˣ)
     {g : Γ} (hg : orderOf (χ g) = p ^ 2 - 1) :
     ¬ Nonempty (Iso ((ofCharacter χ).frobTwist p) (ofCharacter χ)) := by
@@ -603,8 +629,8 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsModuleTopology A M] [Module.Finite A M] [Module.Free A M]
   (p : ℕ) [ExpChar A p] [PerfectRing A p] (ρ : ContinuousRep Γ A M)
 
-/-- The characteristic polynomial of `ρ^{(p)}(g)` is that of `ρ(g)` with Frobenius applied to
-its coefficients. -/
+/-- The characteristic polynomial of $`\rho^{(p)}(g)` is that of $`\rho(g)` with Frobenius applied
+to its coefficients. -/
 @[simp]
 theorem charpoly_frobTwist_apply (g : Γ) :
     (ρ.frobTwist p g).charpoly = (ρ g).charpoly.map (frobenius A p) := by
@@ -613,13 +639,13 @@ theorem charpoly_frobTwist_apply (g : Γ) :
     RingHom.ext (congrFun (coe_frobeniusEquiv A p))
   rw [frobTwist_eq_coeffTwist, charpoly_coeffTwist_apply, hfrob]
 
-/-- The determinant of `ρ^{(p)}(g)` is the `p`-th power of that of `ρ(g)`. -/
+/-- The determinant of $`\rho^{(p)}(g)` is the {lean}`p`-th power of that of $`\rho(g)`. -/
 @[simp]
 theorem det_frobTwist_apply (g : Γ) :
     LinearMap.det (ρ.frobTwist p g) = LinearMap.det (ρ g) ^ p := by
   rw [frobTwist_eq_coeffTwist, det_coeffTwist_apply, frobeniusEquiv_def]
 
-/-- The trace of `ρ^{(p)}(g)` is the `p`-th power of that of `ρ(g)`. -/
+/-- The trace of $`\rho^{(p)}(g)` is the {lean}`p`-th power of that of $`\rho(g)`. -/
 @[simp]
 theorem trace_frobTwist_apply (g : Γ) :
     LinearMap.trace A _ (ρ.frobTwist p g) = LinearMap.trace A M (ρ g) ^ p := by
@@ -635,8 +661,9 @@ variable {Γ A B M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topo
   (σ : A ≃+* A) (hσ : Continuous σ) (f : A →+* B) (hf : Continuous f) (τ : B ≃+* B)
   (hτ : Continuous τ) (ρ : ContinuousRep Γ A M)
 
-/-- **Extension of scalars commutes with coefficient twists**: if `f ∘ σ = τ ∘ f`, extending
-`ρ^σ` along `f` is the twist by `τ` of extending `ρ` along `f`. -/
+/-- *Extension of scalars commutes with coefficient twists*: if $`f \circ \sigma = \tau \circ f`,
+extending $`\rho^{\sigma}` along {lean}`f` is the twist by {lean}`τ` of extending {lean}`ρ` along
+{lean}`f`. -/
 def baseChangeAlongCoeffTwistIso (h : ∀ a, f (σ a) = τ (f a)) :
     Iso ((ρ.coeffTwist σ hσ).baseChangeAlong f hf) ((ρ.baseChangeAlong f hf).coeffTwist τ hτ) :=
   (ρ.baseChangeAlongCompIso (σ : A →+* A) f hσ hf).trans <|
@@ -644,7 +671,8 @@ def baseChangeAlongCoeffTwistIso (h : ∀ a, f (σ a) = τ (f a)) :
       (RingHom.ext h : f.comp (σ : A →+* A) = (τ : B →+* B).comp f)).trans
       (ρ.baseChangeAlongCompIso f (τ : B →+* B) hf hτ).symm
 
-/-- `baseChangeAlongCoeffTwistIso` sends `b ⊗ (a ⊗ m)` to `(f a * b) ⊗ (1 ⊗ m)`. -/
+/-- {name}`baseChangeAlongCoeffTwistIso` sends $`b \otimes (a \otimes m)` to
+$`(f(a) \cdot b) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem baseChangeAlongCoeffTwistIso_tmul (h : ∀ a, f (σ a) = τ (f a)) (b : B) (a : A) (m : M) :
     ρ.baseChangeAlongCoeffTwistIso σ hσ f hf τ hτ h (TensorAlong.tmul b (TensorAlong.tmul a m)) =
@@ -658,7 +686,8 @@ theorem baseChangeAlongCoeffTwistIso_tmul (h : ∀ a, f (σ a) = τ (f a)) (b : 
   erw [Iso.trans_apply, Iso.trans_apply, baseChangeAlongCompIso_tmul,
     baseChangeAlongCongrIso_tmul, baseChangeAlongCompIso_symm_tmul]
 
-/-- The inverse of `baseChangeAlongCoeffTwistIso` sends `c ⊗ (b ⊗ m)` to `(τ b * c) ⊗ (1 ⊗ m)`. -/
+/-- The inverse of {name}`baseChangeAlongCoeffTwistIso` sends $`c \otimes (b \otimes m)` to
+$`(\tau(b) \cdot c) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem baseChangeAlongCoeffTwistIso_symm_tmul (h : ∀ a, f (σ a) = τ (f a)) (c b : B) (m : M) :
     (ρ.baseChangeAlongCoeffTwistIso σ hσ f hf τ hτ h).symm
@@ -686,17 +715,19 @@ variable {Γ A B M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topo
   [IsModuleTopology B (B ⊗[A] TensorAlong (σ : A →+* A) M)] (τ : B ≃+* B) (hτ : Continuous τ)
   (ρ : ContinuousRep Γ A M)
 
-/-- **Base change commutes with coefficient twists**: if the continuous automorphism `σ` of `A`
-induces `τ` on the `A`-algebra `B`, `algebraMap (σ a) = τ (algebraMap a)`, then the base change
-to `B` of `ρ^σ` is isomorphic to the twist by `τ` of the base change of `ρ`. This is
-`baseChangeAlongCoeffTwistIso` for `algebraMap A B`. -/
+/-- *Base change commutes with coefficient twists*: if the continuous automorphism {lean}`σ` of
+{lean}`A` induces {lean}`τ` on the {lean}`A`-algebra {lean}`B`,
+$`\operatorname{algebraMap}(\sigma(a)) = \tau(\operatorname{algebraMap}(a))`, then the base change
+to {lean}`B` of $`\rho^{\sigma}` is isomorphic to the twist by {lean}`τ` of the base change of
+{lean}`ρ`. This is {name}`baseChangeAlongCoeffTwistIso` for {lean}`algebraMap A B`. -/
 def baseChangeCoeffTwistIso (h : ∀ a, algebraMap A B (σ a) = τ (algebraMap A B a)) :
     Iso ((ρ.coeffTwist σ hσ).baseChange B) ((ρ.baseChange B).coeffTwist τ hτ) :=
   (ρ.coeffTwist σ hσ).baseChangeIsoBaseChangeAlongAlgebraMap.trans <|
     (ρ.baseChangeAlongCoeffTwistIso σ hσ _ (continuous_algebraMap A B) τ hτ h).trans <|
       ρ.baseChangeIsoBaseChangeAlongAlgebraMap.symm.baseChangeAlong (τ : B →+* B) hτ
 
-/-- `baseChangeCoeffTwistIso` sends `c ⊗ (a ⊗ m)` to `(algebraMap a * c) ⊗ (1 ⊗ m)`. -/
+/-- {name}`baseChangeCoeffTwistIso` sends $`c \otimes (a \otimes m)` to
+$`(\operatorname{algebraMap}(a) \cdot c) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem baseChangeCoeffTwistIso_tmul (h : ∀ a, algebraMap A B (σ a) = τ (algebraMap A B a))
     (c : B) (a : A) (m : M) :
@@ -708,7 +739,8 @@ theorem baseChangeCoeffTwistIso_tmul (h : ∀ a, algebraMap A B (σ a) = τ (alg
     baseChangeAlongCoeffTwistIso_tmul, Iso.baseChangeAlong_tmul,
     baseChangeIsoBaseChangeAlongAlgebraMap_symm_tmul]
 
-/-- The inverse of `baseChangeCoeffTwistIso` sends `c ⊗ (d ⊗ m)` to `(τ d * c) ⊗ (1 ⊗ m)`. -/
+/-- The inverse of {name}`baseChangeCoeffTwistIso` sends $`c \otimes (d \otimes m)` to
+$`(\tau(d) \cdot c) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem baseChangeCoeffTwistIso_symm_tmul
     (h : ∀ a, algebraMap A B (σ a) = τ (algebraMap A B a)) (c d : B) (m : M) :
@@ -738,18 +770,20 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [IsLoca
   [IsModuleTopology (ResidueField A) (ResidueField A ⊗[A] TensorAlong (σ : A →+* A) M)]
   (ρ : ContinuousRep Γ A M)
 
-/-- **The reduction of a coefficient twist is the twist of the reduction**: if the continuous
-automorphism `σ` of `A` induces `τ` on the residue field, `residue (σ a) = τ (residue a)`, then
-the raw reduction of `ρ^σ` is isomorphic to the twist `(red ρ)^τ` of the raw reduction `red ρ`
-of `ρ`. This is `baseChangeCoeffTwistIso` for the residue field. -/
+/-- *The reduction of a coefficient twist is the twist of the reduction*: if the continuous
+automorphism {lean}`σ` of {lean}`A` induces {lean}`τ` on the residue field,
+$`\operatorname{residue}(\sigma(a)) = \tau(\operatorname{residue}(a))`, then the raw reduction of
+$`\rho^{\sigma}` is isomorphic to the twist $`(\operatorname{red}(\rho))^{\tau}` of the raw
+reduction $`\operatorname{red}(\rho)` of {lean}`ρ`. This is {name}`baseChangeCoeffTwistIso` for the
+residue field. -/
 def reductionCoeffTwistIso (τ : ResidueField A ≃+* ResidueField A) (hτ : Continuous τ)
     (h : ∀ a, residue A (σ a) = τ (residue A a)) :
     Iso (ρ.coeffTwist σ hσ).reduction (ρ.reduction.coeffTwist τ hτ) :=
   ρ.baseChangeCoeffTwistIso σ hσ τ hτ fun a => by
     simpa only [ResidueField.algebraMap_eq] using h a
 
-/-- `reductionCoeffTwistIso` sends `c ⊗ (a ⊗ m)` to `(ā c) ⊗ (1 ⊗ m)`, where `ā` is the residue
-of `a`. -/
+/-- {name}`reductionCoeffTwistIso` sends $`c \otimes (a \otimes m)` to
+$`(\bar{a} c) \otimes (1 \otimes m)`, where {forward_lean}`ā` is the residue of {lean}`a`. -/
 @[simp]
 theorem reductionCoeffTwistIso_tmul (τ : ResidueField A ≃+* ResidueField A) (hτ : Continuous τ)
     (h : ∀ a, residue A (σ a) = τ (residue A a)) (c : ResidueField A) (a : A) (m : M) :
@@ -757,7 +791,8 @@ theorem reductionCoeffTwistIso_tmul (τ : ResidueField A ≃+* ResidueField A) (
       TensorAlong.tmul (residue A a * c) ((1 : ResidueField A) ⊗ₜ[A] m) := by
   rw [reductionCoeffTwistIso, baseChangeCoeffTwistIso_tmul, ResidueField.algebraMap_eq]
 
-/-- The inverse of `reductionCoeffTwistIso` sends `c ⊗ (d ⊗ m)` to `(τ d * c) ⊗ (1 ⊗ m)`. -/
+/-- The inverse of {name}`reductionCoeffTwistIso` sends $`c \otimes (d \otimes m)` to
+$`(\tau(d) \cdot c) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem reductionCoeffTwistIso_symm_tmul (τ : ResidueField A ≃+* ResidueField A)
     (hτ : Continuous τ) (h : ∀ a, residue A (σ a) = τ (residue A a)) (c d : ResidueField A)
@@ -766,15 +801,17 @@ theorem reductionCoeffTwistIso_symm_tmul (τ : ResidueField A ≃+* ResidueField
       (τ d * c) ⊗ₜ TensorAlong.tmul 1 m := by
   rw [reductionCoeffTwistIso, baseChangeCoeffTwistIso_symm_tmul]
 
-/-- **The reduction of `ρ^σ` is the twist by the residue automorphism of `σ`**: the automorphism
-of the residue field induced by `σ` is `ResidueField.mapEquiv σ`, so the raw reduction of `ρ^σ`
-is the twist of `red ρ` by it. -/
+/-- *The reduction of $`\rho^{\sigma}` is the twist by the residue automorphism of {lean}`σ`*: the
+automorphism of the residue field induced by {lean}`σ` is
+{lean}`IsLocalRing.ResidueField.mapEquiv σ`, so the raw reduction of $`\rho^{\sigma}` is the twist
+of $`\operatorname{red}(\rho)` by it. -/
 def reductionCoeffTwistMapEquivIso (hσ' : Continuous (ResidueField.mapEquiv σ)) :
     Iso (ρ.coeffTwist σ hσ).reduction (ρ.reduction.coeffTwist (ResidueField.mapEquiv σ) hσ') :=
   ρ.reductionCoeffTwistIso σ hσ _ hσ' fun a => by
     rw [ResidueField.mapEquiv_apply, ResidueField.map_residue, RingHom.coe_coe]
 
-/-- `reductionCoeffTwistMapEquivIso` sends `c ⊗ (a ⊗ m)` to `(ā c) ⊗ (1 ⊗ m)`. -/
+/-- {name}`reductionCoeffTwistMapEquivIso` sends $`c \otimes (a \otimes m)` to
+$`(\bar{a} c) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem reductionCoeffTwistMapEquivIso_tmul (hσ' : Continuous (ResidueField.mapEquiv σ))
     (c : ResidueField A) (a : A) (m : M) :
@@ -782,8 +819,9 @@ theorem reductionCoeffTwistMapEquivIso_tmul (hσ' : Continuous (ResidueField.map
       TensorAlong.tmul (residue A a * c) ((1 : ResidueField A) ⊗ₜ[A] m) :=
   ρ.reductionCoeffTwistIso_tmul σ hσ _ hσ' _ c a m
 
-/-- The inverse of `reductionCoeffTwistMapEquivIso` sends `c ⊗ (d ⊗ m)` to
-`(ResidueField.mapEquiv σ d * c) ⊗ (1 ⊗ m)`. -/
+/-- The inverse of {name}`reductionCoeffTwistMapEquivIso` sends $`c \otimes (d \otimes m)` to
+$`(\bar{\sigma}(d) \cdot c) \otimes (1 \otimes m)`, where $`\bar{\sigma}` is
+{lean}`IsLocalRing.ResidueField.mapEquiv σ`. -/
 @[simp]
 theorem reductionCoeffTwistMapEquivIso_symm_tmul (hσ' : Continuous (ResidueField.mapEquiv σ))
     (c d : ResidueField A) (m : M) :
@@ -791,15 +829,17 @@ theorem reductionCoeffTwistMapEquivIso_symm_tmul (hσ' : Continuous (ResidueFiel
       (ResidueField.mapEquiv σ d * c) ⊗ₜ TensorAlong.tmul 1 m :=
   ρ.reductionCoeffTwistIso_symm_tmul σ hσ _ hσ' _ c d m
 
-/-- **Automorphisms acting trivially on the residue field fix the reduction**: if
-`residue (σ a) = residue a` for all `a`, for instance for `σ` in an inertia group, the raw
-reduction of `ρ^σ` is isomorphic to that of `ρ`. -/
+/-- *Automorphisms acting trivially on the residue field fix the reduction*: if
+$`\operatorname{residue}(\sigma(a)) = \operatorname{residue}(a)` for all $`a`, for instance for
+{lean}`σ` in an inertia group, the raw reduction of $`\rho^{\sigma}` is isomorphic to that of
+{lean}`ρ`. -/
 def reductionCoeffTwistIsoReduction (h : ∀ a, residue A (σ a) = residue A a) :
     Iso (ρ.coeffTwist σ hσ).reduction ρ.reduction :=
   (ρ.reductionCoeffTwistIso σ hσ (RingEquiv.refl _) continuous_id h).trans
     ρ.reduction.coeffTwistReflIso
 
-/-- `reductionCoeffTwistIsoReduction` sends `c ⊗ (a ⊗ m)` to `(ā c) ⊗ m`. -/
+/-- {name}`reductionCoeffTwistIsoReduction` sends $`c \otimes (a \otimes m)` to
+$`(\bar{a} c) \otimes m`. -/
 @[simp]
 theorem reductionCoeffTwistIsoReduction_tmul (h : ∀ a, residue A (σ a) = residue A a)
     (c : ResidueField A) (a : A) (m : M) :
@@ -811,7 +851,8 @@ theorem reductionCoeffTwistIsoReduction_tmul (h : ∀ a, residue A (σ a) = resi
   erw [Iso.trans_apply, reductionCoeffTwistIso_tmul, coeffTwistReflIso_tmul]
   rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
-/-- The inverse of `reductionCoeffTwistIsoReduction` sends `c ⊗ m` to `c ⊗ (1 ⊗ m)`. -/
+/-- The inverse of {name}`reductionCoeffTwistIsoReduction` sends $`c \otimes m` to
+$`c \otimes (1 \otimes m)`. -/
 @[simp]
 theorem reductionCoeffTwistIsoReduction_symm_tmul (h : ∀ a, residue A (σ a) = residue A a)
     (c : ResidueField A) (m : M) :
@@ -820,15 +861,19 @@ theorem reductionCoeffTwistIsoReduction_symm_tmul (h : ∀ a, residue A (σ a) =
   rw [map_one, one_mul] at key
   rw [← key, Iso.symm_apply_apply]
 
-/-- **Frobenius lifts reduce to the Frobenius twist**: if `σ` lifts the `p`-power Frobenius of
-the perfect residue field, `residue (σ a) = (residue a) ^ p`, then the raw reduction of `ρ^σ` is
-isomorphic to the Frobenius twist `(red ρ)^{(p)}` of the raw reduction. -/
+/-- *Frobenius lifts reduce to the Frobenius twist*: if {lean}`σ` lifts the {lean}`p`-power
+Frobenius of the perfect residue field,
+$`\operatorname{residue}(\sigma(a)) = (\operatorname{residue}(a))^p`, then the raw reduction of
+$`\rho^{\sigma}` is isomorphic to the Frobenius twist $`(\operatorname{red}(\rho))^{(p)}` of the raw
+reduction. -/
 def reductionCoeffTwistIsoFrobTwist (p : ℕ) [ExpChar (ResidueField A) p]
     [PerfectRing (ResidueField A) p] (h : ∀ a, residue A (σ a) = residue A a ^ p) :
     Iso (ρ.coeffTwist σ hσ).reduction (ρ.reduction.frobTwist p) :=
   ρ.reductionCoeffTwistIso σ hσ _ _ fun a => (h a).trans (frobeniusEquiv_def _ p _).symm
 
-/-- `reductionCoeffTwistIsoFrobTwist` sends `c ⊗ (a ⊗ m)` to `(ā c) ⊗ (1 ⊗ m)`. -/
+/-- {name}`reductionCoeffTwistIsoFrobTwist` sends $`c \otimes (a \otimes m)` to
+$`(\bar{a} c) \otimes (1 \otimes m)`.
+-/
 @[simp]
 theorem reductionCoeffTwistIsoFrobTwist_tmul (p : ℕ) [ExpChar (ResidueField A) p]
     [PerfectRing (ResidueField A) p] (h : ∀ a, residue A (σ a) = residue A a ^ p)
@@ -837,8 +882,8 @@ theorem reductionCoeffTwistIsoFrobTwist_tmul (p : ℕ) [ExpChar (ResidueField A)
       TensorAlong.tmul (residue A a * c) ((1 : ResidueField A) ⊗ₜ[A] m) :=
   ρ.reductionCoeffTwistIso_tmul σ hσ _ _ _ c a m
 
-/-- The inverse of `reductionCoeffTwistIsoFrobTwist` sends `c ⊗ (d ⊗ m)` to
-`(d ^ p * c) ⊗ (1 ⊗ m)`. -/
+/-- The inverse of {name}`reductionCoeffTwistIsoFrobTwist` sends $`c \otimes (d \otimes m)` to
+$`(d^p \cdot c) \otimes (1 \otimes m)`. -/
 @[simp]
 theorem reductionCoeffTwistIsoFrobTwist_symm_tmul (p : ℕ) [ExpChar (ResidueField A) p]
     [PerfectRing (ResidueField A) p] (h : ∀ a, residue A (σ a) = residue A a ^ p)

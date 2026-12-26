@@ -20,25 +20,29 @@ set_option doc.verso true
 # Gram operator norm bound for equivariant branching matrices
 
 For branching from $`\operatorname{GL}_{N+1}` to $`\operatorname{GL}_N \times \operatorname{GL}_1`,
-an equivariant complex matrix `T : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) ν) ℂ` intertwining
-$`\operatorname{schurMatrix}(\nu, \operatorname{blockSucc}(u))` with `(det u)^d • schurMatrix μ₀ u`
-on $`U(N)` (for any $`d : \mathbb{Z}`) has a Hermitian Gram-adjoint $`C` satisfying
-`G_ν * C = Tᴴ * G_{μ₀}` and $`T \cdot C = m \cdot 1` (by Schur's lemma). Consequently,
+an equivariant complex matrix
+{forward_lean (ns := TauCeti.DualWeylModule)}`(T : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) ν) ℂ)`
+intertwining $`\operatorname{schurMatrix}(\nu, \operatorname{blockSucc}(u))` with
+$`(\det u)^d \cdot \operatorname{schurMatrix}(\mu_0, u)` on $`U(N)` (for any $`d : \mathbb{Z}`) has
+a Hermitian Gram-adjoint $`C` satisfying $`G_\nu \cdot C = T^{\mathsf{H}} \cdot G_{\mu_0}` and
+$`T \cdot C = m \cdot 1` (by Schur's lemma). Consequently,
 {name}`Matrix.PosSemidef.re_star_dotProduct_mulVec_le_mul_of_mul_eq_smul_one` bounds the operator
-norm squared of $`T` by `max 0 m.re`, which equals `‖C *ᵥ v‖²_{G_ν}` for any $`G_{\mu_0}`-unit
-vector $`v`. Applied to a complex matrix $`T` whose action on the highest-weight covector gives
-`c • branchVector ℂ hγ hκ`, conjugating the polynomial identity and applying norm
-submultiplicativity for the multiplication matrix yields `‖T *ᵥ ξ‖²_{G_{μ₀}} ≤ ‖c‖² · ‖ξ‖²_{G_ν}`.
+norm squared of $`T` by $`\max(0, \operatorname{Re}(m))`, which equals
+$`\lVert C v \rVert^2_{G_\nu}` for any $`G_{\mu_0}`-unit vector $`v`. Applied to a complex matrix
+$`T` whose action on the highest-weight covector gives
+$`c \cdot \operatorname{branchVector}(\mathbb{C}, h_\gamma, h_\kappa)`, conjugating the polynomial
+identity and applying norm submultiplicativity for the multiplication matrix yields
+$`\lVert T \xi \rVert^2_{G_{\mu_0}} \le \lVert c \rVert^2 \cdot \lVert \xi \rVert^2_{G_\nu}`.
 
 ## Main results
 
 * {forward}`TauCeti.DualWeylModule.exists_gramMatrix_mul_eq_conjTranspose_mul_and_mul_eq_smul_one`:
-  existence of the Hermitian Gram-adjoint $`C` and scalar $`m` with `G_ν * C = Tᴴ * G_{μ₀}` and
-  $`T \cdot C = m \cdot 1`.
+  existence of the Hermitian Gram-adjoint $`C` and scalar $`m` with
+  $`G_\nu \cdot C = T^{\mathsf{H}} \cdot G_{\mu_0}` and $`T \cdot C = m \cdot 1`.
 * {forward}`TauCeti.DualWeylModule.re_star_dotProduct_gramMatrix_mulVec_le_mul_of_branchVector`: for
-  a $`U(N)`-equivariant complex matrix $`T` whose top row on `G_{μ₀} *ᵥ ev_1` expands to
-  `c • branchVector ℂ hγ hκ`,
-  `(star (T *ᵥ ξ) ⬝ᵥ G_{μ₀} *ᵥ (T *ᵥ ξ)).re ≤ ‖c‖² * (star ξ ⬝ᵥ G_ν *ᵥ ξ).re`.
+  a $`U(N)`-equivariant complex matrix $`T` whose top row on $`G_{\mu_0} \operatorname{ev}_1`
+  expands to $`c \cdot \operatorname{branchVector}(\mathbb{C}, h_\gamma, h_\kappa)`,
+  $`\operatorname{Re}\big((T \xi)^{\ast} \cdot G_{\mu_0} (T \xi)\big) \le \lVert c \rVert^2 \cdot \operatorname{Re}\big(\xi^{\ast} \cdot G_\nu \xi\big)`.
 
 ## References
 
@@ -47,12 +51,13 @@ submultiplicativity for the multiplication matrix yields `‖T *ᵥ ξ‖²_{G_{
 
 ## Provenance
 
-Adapted from `New.GL.exists_adjoint_mul_eq_smul_one` and
-`New.GL.weylNormSq_mulVec_le_of_equivariant` in [src/Lib/GLn/Branching/NormBound.lean][NormBound] of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) at
-revision [72fead1][grhlean-72fead1], formulated in the single-place semistandard-tableau model
-`TauCeti.DualWeylModule`, requiring equivariance only on `unitaryGroup (Fin N) ℂ`, and generalized
-to arbitrary complex intertwiners and signed determinant twists $`d : \mathbb{Z}`.
+Adapted from the source's adjoint-existence lemma (New.GL.exists\_adjoint\_mul\_eq\_smul\_one) and
+the source's equivariant Weyl norm-bound lemma (New.GL.weylNormSq\_mulVec\_le\_of\_equivariant) in
+[src/Lib/GLn/Branching/NormBound.lean][NormBound] of grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic PBC) at revision [72fead1][grhlean-72fead1], formulated in the
+single-place semistandard-tableau model TauCeti.DualWeylModule, requiring equivariance only on
+$`\operatorname{unitaryGroup}(\operatorname{Fin}(N), \mathbb{C})`, and generalized to arbitrary
+complex intertwiners and signed determinant twists $`d : \mathbb{Z}`.
 
 [NormBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/NormBound.lean
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
@@ -69,9 +74,9 @@ variable {N n : ℕ}
 
 /-- *Hermitian Gram-adjoint and Schur scalar for a $`U(N)`-equivariant branching matrix.* If
 {lean}`T : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) ν) ℂ` satisfies
-`T * schurMatrix ν (blockSucc u) = (det u)^d • (schurMatrix μ₀ u * T)` for all $`u \in U(N)` and
-some $`d : \mathbb{Z}`, then there exist $`C` and $`m : \mathbb{C}` with `G_ν * C = Tᴴ * G_{μ₀}` and
-$`T \cdot C = m \cdot 1`. -/
+$`T \cdot \operatorname{schurMatrix}(\nu, \operatorname{blockSucc}(u)) = (\det u)^d \cdot (\operatorname{schurMatrix}(\mu_0, u) \cdot T)`
+for all $`u \in U(N)` and some $`d : \mathbb{Z}`, then there exist $`C` and $`m : \mathbb{C}` with
+$`G_\nu \cdot C = T^{\mathsf{H}} \cdot G_{\mu_0}` and $`T \cdot C = m \cdot 1`. -/
 theorem exists_gramMatrix_mul_eq_conjTranspose_mul_and_mul_eq_smul_one {μ₀ ν : YoungDiagram}
     [DecidableEq (BoundedSSYT N μ₀)] {d : ℤ}
     {T : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) ν) ℂ}
@@ -115,9 +120,10 @@ theorem exists_gramMatrix_mul_eq_conjTranspose_mul_and_mul_eq_smul_one {μ₀ ν
 sums of row lengths) with {lean}`γ.colLen 0 ≤ N + 1`, {lean}`κ.colLen 0 ≤ N`,
 {lean}`μ₀.colLen 0 ≤ N`, and {lean}`ν.colLen 0 ≤ n`. If a complex matrix
 {lean}`T : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) ν) ℂ` is $`U(N)`-equivariant with
-determinant exponent $`d : \mathbb{Z}` and sends `G_{μ₀} *ᵥ ev_1` on the left to the coordinates of
-`c • branchVector ℂ hγ hκ`, then `‖T *ᵥ ξ‖²_{G_{μ₀}} ≤ ‖c‖² * ‖ξ‖²_{G_ν}` for every complex vector
-{lean}`ξ`. -/
+determinant exponent $`d : \mathbb{Z}` and sends $`G_{\mu_0} \operatorname{ev}_1` on the left to the
+coordinates of $`c \cdot \operatorname{branchVector}(\mathbb{C}, h_\gamma, h_\kappa)`, then
+$`\lVert T \xi \rVert^2_{G_{\mu_0}} \le \lVert c \rVert^2 \cdot \lVert \xi \rVert^2_{G_\nu}` for
+every complex vector {lean}`ξ`. -/
 theorem re_star_dotProduct_gramMatrix_mulVec_le_mul_of_branchVector {γ κ ν μ₀ : YoungDiagram}
     (hγκ : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i) (hγ : γ.colLen 0 ≤ N + 1)
     (hκ : κ.colLen 0 ≤ N) (hμ₀ : μ₀.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) {d : ℤ} {c : ℂ}

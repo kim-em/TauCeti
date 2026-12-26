@@ -8,41 +8,54 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import TauCeti.RepresentationTheory.Coinduced
 import TauCeti.GroupTheory.GroupAction.Orbit.StabilizerWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higman operators on coinduced representations
 
-Given a group homomorphism `φ : H →* G`, a representation `ρ` of `H` over a semiring `R`, a
-subgroup `K ≤ G`, homomorphisms `π : K →* Q` and `ψ : Δ →* Q` from a finite group `Δ`, and a
-natural number `c` divisible by `Nat.card (((MulAction.stabilizer K q).map π).comap ψ)` for every
-`q : G ⧸ φ.range` (in particular, via `MonoidHom.natCard_comap_map_stabilizer_dvd`
-in `TauCeti.RepresentationTheory.Induction.Mackey.Subgroup`, whenever `ψ` is injective and `c` is
-divisible by every Mackey stabilizer order), pointwise scaling by the equivariant
-`ℕ`-valued weight from `MonoidHom.exists_sum_eq_of_natCard_comap_map_stabilizer_dvd` produces a
-weight `w : G → ℕ` and an `R`-linear endomorphism `Ψ` of `coindV φ ρ` acting pointwise by
-`(Ψ f).val g = w g • f.val g`, commuting with `coind φ ρ` on `ker π`, and satisfying the Higman
-norm identity `∑ d : Δ, coind φ ρ (lift d)⁻¹ * Ψ * coind φ ρ (lift d) = c` for every section
-`lift : Δ → K` of `ψ` along `π` (`MonoidHom.exists_higman_operator_coind`).
+Given a group homomorphism $`\varphi` from $`H` to $`G`, a representation $`\rho` of $`H` over a
+semiring $`R`, a subgroup $`K \le G`, homomorphisms $`\pi` from $`K` to $`Q` and $`\psi` from a
+finite group $`\Delta` to $`Q`, and a natural number $`c` divisible by
+$`\lvert \psi^{-1}(\pi(\operatorname{Stab}_K(q))) \rvert` for every
+$`q \in G / \operatorname{range}(\varphi)` (in particular, via
+{name (scope := "TauCeti.RepresentationTheory.Induction.Mackey.Subgroup")}`MonoidHom.natCard_comap_map_stabilizer_dvd`
+in {module -checked}`TauCeti.RepresentationTheory.Induction.Mackey.Subgroup`, whenever $`\psi` is
+injective and $`c` is divisible by every Mackey stabilizer order), pointwise scaling by the
+equivariant $`\mathbb{N}`-valued weight from
+{name}`MonoidHom.exists_sum_eq_of_natCard_comap_map_stabilizer_dvd` produces a weight
+$`w : G \to \mathbb{N}` and an $`R`-linear endomorphism $`\Psi` of
+$`\operatorname{coindV}(\varphi, \rho)` acting pointwise by $`(\Psi f)(g) = w(g) \cdot f(g)`,
+commuting with $`\operatorname{coind}(\varphi, \rho)` on $`\ker \pi`, and satisfying the Higman norm
+identity
+$`\sum_{d \in \Delta} \operatorname{coind}(\varphi, \rho)(\operatorname{lift}(d))^{-1} \, \Psi \, \operatorname{coind}(\varphi, \rho)(\operatorname{lift}(d)) = c`
+for every section $`\operatorname{lift} : \Delta \to K` of $`\psi` along $`\pi`
+({forward}`MonoidHom.exists_higman_operator_coind`).
 
 ## Main results
 
-* `MonoidHom.exists_higman_operator_coind`: existence of a pointwise `ℕ`-scaling Higman
-  endomorphism `Ψ` on `coindV φ ρ` commuting with `ker π` whose `Δ`-conjugates sum to `c`.
+* {forward}`MonoidHom.exists_higman_operator_coind`: existence of a pointwise $`\mathbb{N}`-scaling
+  Higman endomorphism $`\Psi` on $`\operatorname{coindV}(\varphi, \rho)` commuting with $`\ker \pi`
+  whose $`\Delta`-conjugates sum to $`c`.
 
 ## References
 
-* R. Taylor and A. Wiles, *Ring-theoretic properties of certain Hecke algebras*, Ann. of Math.
+* R. Taylor and A. Wiles, _Ring-theoretic properties of certain Hecke algebras_, Ann. of Math.
   141 (1995), 553–572.
-* L. Clozel, M. Harris, and R. Taylor, *Automorphy for some `l`-adic lifts of automorphic mod `l`
+* L. Clozel, M. Harris, and R. Taylor, *Automorphy for some $`l`-adic lifts of automorphic mod $`l`
   Galois representations*, Publ. Math. IHÉS 108 (2008), 1–181, §3.
 
 ## Provenance
 
-Adapted and generalized from `New.Patching.BaseLevel.exists_higman_operator` in
-`grh/src/Lib/GaloisRep/TaylorWiles.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), there stated for complex algebraic modular forms on
-definite unitary groups.
+Adapted and generalized from the source's Higman operator theorem in
+[grh/src/Lib/GaloisRep/TaylorWiles.lean][TaylorWiles] of [grh-lean](https://github.com/lsernau/grh-lean)
+(at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), there stated for complex algebraic modular forms on definite unitary groups.
+
+[TaylorWiles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/TaylorWiles.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,14 +64,16 @@ open TauCeti Representation
 
 namespace MonoidHom
 
-/-- **Higman operator on a coinduced representation.** Let `φ : H →* G`, `ρ` a representation of
-`H` on `V` over a semiring `R`, `π : K →* Q` a homomorphism on a subgroup `K ≤ G`, and
-`ψ : Δ →* Q` a homomorphism from a finite group `Δ`. If `c : ℕ` is divisible by
-`Nat.card (((MulAction.stabilizer K q).map π).comap ψ)` for every `q : G ⧸ φ.range`, then there
-exist a weight `w : G → ℕ` and an `R`-linear endomorphism `Ψ` of `coindV φ ρ` acting pointwise by
-`w g • f g`, commuting with `coind φ ρ` on `ker π`, and satisfying
-`∑ d : Δ, coind φ ρ (lift d)⁻¹ * Ψ * coind φ ρ (lift d) = c` for every section `lift : Δ → K` of
-`ψ` along `π`. -/
+/-- *Higman operator on a coinduced representation.* Let {lean}`φ : H →* G`, {lean}`ρ` a
+representation of {lean}`H` on {lean}`V` over a semiring {lean}`R`, {lean}`π : K →* Q` a
+homomorphism on a subgroup $`K \le G`, and {lean}`ψ : Δ →* Q` a homomorphism from a finite group
+{lean}`Δ`. If $`c : \mathbb{N}` is divisible by
+$`\lvert \psi^{-1}(\pi(\operatorname{Stab}_K(q))) \rvert` for every
+$`q \in G / \operatorname{range}(\varphi)`, then there exist a weight $`w : G \to \mathbb{N}` and an
+{lean}`R`-linear endomorphism $`\Psi` of {lean}`coindV φ ρ` acting pointwise by $`w g \cdot f g`,
+commuting with {lean}`coind φ ρ` on {lean}`ker π`, and satisfying
+$`\sum_{d \in \Delta} \operatorname{coind}(\varphi, \rho)(\operatorname{lift}(d))^{-1} \, \Psi \, \operatorname{coind}(\varphi, \rho)(\operatorname{lift}(d)) = c`
+for every section $`\operatorname{lift} : \Delta \to K` of {lean}`ψ` along {lean}`π`. -/
 theorem exists_higman_operator_coind {R H G Q Δ V : Type*} [Semiring R] [Group H] [Group G]
     [Group Q] [Group Δ] [Fintype Δ] [AddCommMonoid V] [Module R V]
     (φ : H →* G) (ρ : Representation R H V) {K : Subgroup G} (π : K →* Q)

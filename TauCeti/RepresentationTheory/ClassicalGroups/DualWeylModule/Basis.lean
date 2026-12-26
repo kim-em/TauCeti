@@ -27,7 +27,8 @@ of the semistandard tableaux of shape $`\mu` with entries smaller than $`N`
 $`N \times n` matrix of variables with column degrees the row lengths of $`\mu`
 ({forward}`TauCeti.DualWeylModule.standardBasis`). The bideterminant of a filling $`T` is the
 product over the columns $`j` of $`\mu` of the minor of $`x` on the rows
-`T (0, j), …, T (μ.colLen j - 1, j)` and the first `μ.colLen j` columns.
+$`T(0, j), \ldots, T(\operatorname{colLen}(\mu, j) - 1, j)` and the first
+$`\operatorname{colLen}(\mu, j)` columns.
 
 The proof is an induction on $`N`, through the branching of tableaux
 ({name}`TauCeti.BoundedSSYT.fiberEquiv`): a tableau of shape $`\mu` in $`N + 1` letters is a tableau
@@ -65,8 +66,8 @@ span. Every subtraction keeps the coefficients in $`R`, which is the saturation 
   Weyl vector in the standard basis, and the uniqueness of its coordinates.
 * {forward}`TauCeti.DualWeylModule.finrank_dualWeylModule`: its rank is the number of semistandard
   tableaux.
-* {forward}`TauCeti.DualWeylModule.span_map_dualWeylModule`: base change, `∇_S` is the $`S`-span of
-  the image of `∇_R`.
+* {forward}`TauCeti.DualWeylModule.span_map_dualWeylModule`: base change, $`\nabla_S` is the
+  $`S`-span of the image of $`\nabla_R`.
 * {forward}`TauCeti.DualWeylModule.mem_span_bideterminant_ssytFilling_of_map`: saturation, for an
   injective change of coefficients (for instance a domain in its field of fractions).
 * {forward}`TauCeti.DualWeylModule.isWeightedHomogeneous_bideterminant` and
@@ -76,8 +77,8 @@ span. Every subtraction keeps the coefficients in $`R`, which is the saturation 
 * {forward}`TauCeti.DualWeylModule.eval_columnMinor_highestWeight` and
   {forward}`TauCeti.DualWeylModule.eval_bideterminant_highestWeight_eq_one`: evaluating a column
   minor of the highest-weight tableau at a matrix $`M` gives the leading minor of $`M` of size
-  `μ.colLen j`, and the highest-weight bideterminant evaluates to $`1` when those leading
-  submatrices are either all upper unitriangular or all lower unitriangular.
+  $`\operatorname{colLen}(\mu, j)`, and the highest-weight bideterminant evaluates to $`1` when
+  those leading submatrices are either all upper unitriangular or all lower unitriangular.
 
 ## References
 
@@ -86,12 +87,13 @@ span. Every subtraction keeps the coefficients in $`R`, which is the saturation 
 * K. Akin, D. A. Buchsbaum, J. Weyman, _Schur functors and Schur complexes_, Adv. Math. *44*
   (1982), 207-278, II.2.16.
 
-The induction by bordering is adapted from grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic PBC), `src/Lib/GLn/SchurModule/MinorBasis.lean`
-(`New.GL.exists_bordering`, `New.GL.nabla_le_span_of_hasLeadingTerm` and
-`New.GL.exists_isStdMinorFamily`). grh-lean only shows that some family of fillings is a basis;
-here the bordering is chosen to be the branching of semistandard tableaux, so the basis is indexed
-by them.
+The induction by bordering is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic PBC),
+[src/Lib/GLn/SchurModule/MinorBasis.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/GLn/SchurModule/MinorBasis.lean)
+(the source's lemma on the existence of a bordering, the source's lemma bounding $`\nabla` by the
+span of a family with leading terms and the source's lemma on the existence of a standard minor
+family). grh-lean only shows that some family of fillings is a basis; here the bordering is chosen
+to be the branching of semistandard tableaux, so the basis is indexed by them.
 -/
 
 public section
@@ -198,7 +200,8 @@ theorem val_ssytFilling_highestWeight (μ : YoungDiagram) (hN : μ.colLen 0 ≤ 
   simp [SemistandardYoungTableau.highestWeight_apply, h]
 
 /-- Evaluating the {lean}`j`-th column minor of the highest-weight tableau at a matrix {lean}`M`
-gives the leading `μ.colLen j × μ.colLen j` minor of {lean}`M`. -/
+gives the leading $`\operatorname{colLen}(\mu, j) \times \operatorname{colLen}(\mu, j)` minor of
+{lean}`M`. -/
 @[simp]
 theorem eval_columnMinor_highestWeight {S : Type*} [CommRing S] {m n : ℕ} {μ : YoungDiagram}
     (hm : μ.colLen 0 ≤ m) (hn : μ.colLen 0 ≤ n) (M : Matrix (Fin m) (Fin n) S) (j : ℕ) :
@@ -215,9 +218,9 @@ theorem eval_columnMinor_highestWeight {S : Type*} [CommRing S] {m n : ℕ} {μ 
     ext; exact val_ssytFilling_highestWeight μ hm _
   simp only [Matrix.submatrix_apply, ha]
 
-/-- If the leading `μ.colLen j × μ.colLen j` submatrices of {lean}`M` are either all upper
-unitriangular or all lower unitriangular, then the highest-weight bideterminant of {lean}`μ`
-evaluates to $`1` at {lean}`M`. -/
+/-- If the leading $`\operatorname{colLen}(\mu, j) \times \operatorname{colLen}(\mu, j)` submatrices
+of {lean}`M` are either all upper unitriangular or all lower unitriangular, then the highest-weight
+bideterminant of {lean}`μ` evaluates to $`1` at {lean}`M`. -/
 theorem eval_bideterminant_highestWeight_eq_one {M : Matrix (Fin N) (Fin n) R}
     {μ : YoungDiagram} (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (hdiag : ∀ {j : ℕ} (a : Fin (μ.colLen j)),
@@ -262,8 +265,8 @@ theorem bideterminant_highestWeight_ne_zero [Nontrivial R] (μ : YoungDiagram)
   exact zero_ne_one hev
 
 /-- The exponent of the last row contributed by the column {lean}`j` of a tableau of shape {lean}`μ`
-whose top letter fills $`\mu / \nu`: the variable $`y_k`, `k = ν.colLen j`, if the column {lean}`j`
-of $`\mu / \nu` holds a cell, and nothing otherwise. -/
+whose top letter fills $`\mu / \nu`: the variable $`y_k`, $`k = \operatorname{colLen}(\nu, j)`, if
+the column {lean}`j` of $`\mu / \nu` holds a cell, and nothing otherwise. -/
 noncomputable def borderExponent (μ ν : YoungDiagram) (hμ : μ.colLen 0 ≤ n) (j : ℕ) :
     Fin n →₀ ℕ :=
   if hlt : ν.colLen j < μ.colLen j then
@@ -283,7 +286,8 @@ theorem borderExponent_of_not_lt (hμ : μ.colLen 0 ≤ n) {j : ℕ} (hlt : ¬ν
 {lean}`ν` interlacing {lean}`μ`, and $`\operatorname{extend}(h, T)` the tableau of shape {lean}`μ`
 in $`N + 1` letters obtained by writing the top letter {lean}`N` in the cells of $`\mu / \nu`. The
 expansion in the last row of the minor of $`\operatorname{extend}(h, T)` at the column {lean}`j` has
-leading term `y ^ borderExponent j` times the minor of {lean}`T` at the column {lean}`j`. -/
+leading term $`y^{\operatorname{borderExponent}(j)}` times the minor of {lean}`T` at the column
+{lean}`j`. -/
 theorem hasLeadingTerm_columnMinor_extend (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n)
     (T : BoundedSSYT N ν) (j : ℕ) :
     colex.HasLeadingTerm
@@ -334,7 +338,8 @@ theorem hasLeadingTerm_columnMinor_extend (h : μ.InterlacedBy ν) (hμ : μ.col
     exact colex.hasLeadingTerm_monomial _ _
 
 /-- The cells of the horizontal strip $`\mu / \nu` in the row $`s` are counted by
-`μ.rowLen s - ν.rowLen s`, and each lies at the bottom of its column. -/
+$`\operatorname{rowLen}(\mu, s) - \operatorname{rowLen}(\nu, s)`, and each lies at the bottom of its
+column. -/
 theorem sum_borderExponent (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n) :
     ∑ j ∈ range (μ.rowLen 0), borderExponent μ ν hμ j = YoungDiagram.rowLenDiff μ ν := by
   classical
@@ -371,7 +376,8 @@ theorem sum_borderExponent (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n) :
 {lean}`ν` interlacing {lean}`μ`, and $`\operatorname{extend}(h, T)` the tableau of shape {lean}`μ`
 in $`N + 1` letters obtained by writing the top letter {lean}`N` in the cells of $`\mu / \nu`. The
 expansion in the last row of the bideterminant of $`\operatorname{extend}(h, T)` has leading term
-$`y^{\mu - \nu}` times the bideterminant of {lean}`T`, where `(μ - ν) s = μ.rowLen s - ν.rowLen s`.
+$`y^{\mu - \nu}` times the bideterminant of {lean}`T`, where
+$`(\mu - \nu)(s) = \operatorname{rowLen}(\mu, s) - \operatorname{rowLen}(\nu, s)`.
 -/
 theorem hasLeadingTerm_bideterminant_extend (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n)
     (T : BoundedSSYT N ν) :
@@ -419,7 +425,7 @@ theorem isWeightedHomogeneous_bideterminant (hμ : μ.colLen 0 ≤ n) (T : Bound
 
 /-- *The torus acts on standard bideterminants by their content.* Replacing the $`N \times n` matrix
 of variables $`x` by $`\operatorname{diagonal}(t) \cdot x`, that is, rescaling the row $`a` of $`x`
-by `t a`, multiplies the bideterminant of a tableau {lean}`T` by `∏ a, t a ^ c_a`,
+by $`t(a)`, multiplies the bideterminant of a tableau {lean}`T` by $`\prod_a t(a)^{c_a}`,
 $`c_a = \operatorname{content}(T, a)` the number of entries of {lean}`T` equal to $`a`. -/
 theorem mvPolynomialMulLeft_diagonal_bideterminant (hμ : μ.colLen 0 ≤ n) (T : BoundedSSYT N μ)
     (t : Fin N → R) :

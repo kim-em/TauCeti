@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Coinduced.Level
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Coinduced character levels with trivial stabilizers
 
@@ -15,7 +17,7 @@ When the inducing homomorphism is injective and the class stabilizers are trivia
 representative can be assigned an arbitrary coefficient vector. The stabilizer criterion for
 evaluation extends these assignments equivariantly, even when the set of classes is infinite.
 This is the evaluation description used for free levels of algebraic modular forms
-(Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–6).
+(Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–6).
 -/
 
 public section

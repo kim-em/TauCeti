@@ -14,6 +14,9 @@ import Mathlib.Analysis.Normed.Operator.Completeness
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.RepresentationTheory.Continuous.LinHom
 import TauCeti.RepresentationTheory.Compact.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar averaging of real bilinear forms
@@ -26,23 +29,25 @@ normed spaces, without requiring the representation space to be complete or fini
 
 ## Main definitions
 
-* `ContRepresentation.averageBilinearForm`: Haar averaging as an operator on continuous forms.
+* {forward}`ContRepresentation.averageBilinearForm`: Haar averaging as an operator on continuous
+  forms.
 
 ## Main results
 
-* `ContRepresentation.averageBilinearForm_apply`: the inverse-action integral formula.
-* `ContRepresentation.isInvariantForm_averageBilinearForm`: the averaged form is invariant.
-* `ContRepresentation.isSymm_averageBilinearForm` and
-  `ContRepresentation.posDef_averageBilinearForm`: symmetry and positivity are preserved.
-* `ContRepresentation.averageBilinearForm_eq_self` and `averageBilinearForm_eq_self_iff`:
+* {forward}`ContRepresentation.averageBilinearForm_apply`: the inverse-action integral formula.
+* {forward}`ContRepresentation.isInvariantForm_averageBilinearForm`: the averaged form is invariant.
+* {forward}`ContRepresentation.isSymm_averageBilinearForm` and
+  {forward}`ContRepresentation.posDef_averageBilinearForm`: symmetry and positivity are preserved.
+* {forward}`ContRepresentation.averageBilinearForm_eq_self` and
+  {forward (full := ContRepresentation.averageBilinearForm_eq_self_iff)}`averageBilinearForm_eq_self_iff`:
   averaging fixes exactly invariant forms.
-* `ContRepresentation.averageBilinearForm_idempotent`: averaging is a projection.
-* `ContRepresentation.averageBilinearForm_bilinearComp`: pulling back the input by an action
-  operator does not change its average.
+* {forward}`ContRepresentation.averageBilinearForm_idempotent`: averaging is a projection.
+* {forward}`ContRepresentation.averageBilinearForm_bilinearComp`: pulling back the input by an
+  action operator does not change its average.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), Lemma 10.4.14, for the invariant-inner-product construction.
 -/
 

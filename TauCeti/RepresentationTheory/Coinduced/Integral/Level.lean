@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Coinduced.Integral.At
 public import TauCeti.GroupTheory.DoubleCoset.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrality tests on double coset representatives
 
@@ -18,11 +20,17 @@ inverse action of the conjugate level. When that action preserves the lattice, i
 double coset representatives is equivalent to integrality everywhere, even at a shifted base
 point. This permits finite coordinate tests whenever the double coset space is finite.
 
-In the target-lattice application, this tests the pointwise Weyl-gauge condition for an
-individual lift. See `New.LevelPlaces.LevelForm.integralForms` in
-`Lib/Adelic/AutomorphicForms/PAdicGauge.lean` and its use in
-`New.Data.mem_integralVectors_targetLattice` in `New/Reduction/IntegralTargetForms.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`).
+In the target-lattice application, this tests the pointwise Weyl-gauge condition for an individual
+lift. See the external project's integral-forms definition for level forms in
+[Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] and its use in
+[New.Data.mem_integralVectors_targetLattice][IntegralTargetForms-90] in
+[New/Reduction/IntegralTargetForms.lean][IntegralTargetForms] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[IntegralTargetForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean
+[IntegralTargetForms-90]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean#L90
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,10 +40,10 @@ namespace Representation
 variable {k G H W : Type*} [CommSemiring k] [Group H] [AddCommMonoid W] [Module k W]
   {K : Subgroup H} {χ : K →* k}
 
-/-- If `σ` restricts along `j` to the inducing action, integrality of a form of character level
-can be checked at one representative per double coset, provided the character times the inverse
-conjugated level action preserves the coefficient lattice. The two factors need not preserve
-it separately. -/
+/-- If {lean}`σ` restricts along {lean}`j` to the inducing action, integrality of a form of
+character level can be checked at one representative per double coset, provided the character times
+the inverse conjugated level action preserves the coefficient lattice. The two factors need not
+preserve it separately. -/
 theorem mem_coindIntegralAt_iff_forall_representative [Group G] {O : Type*} [Semiring O]
     [SMul O k] [Module O W] [IsScalarTower O k W] (σ : Representation k H W)
     {j : G →* H} {τ : Representation k G W} (hσ : σ.comp j = τ) (S : Submodule O W) (a : H)

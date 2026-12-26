@@ -9,38 +9,50 @@ public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.RepresentationTheory.BaseChange.Intertwiner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars commutes with the operations on continuous representations
 
-For a continuous coefficient map `A → B` and continuous representations on finite `A`-modules,
-extension of scalars `M ↦ B ⊗[A] M` (`TauCeti.ContinuousRep.baseChange`) commutes with
+For a continuous coefficient map $`A \to B` and continuous representations on finite $`A`-modules,
+extension of scalars $`M \mapsto B \otimes_{A} M` ({name}`TauCeti.ContinuousRep.baseChange`)
+commutes with
 
 * restriction along a continuous monoid homomorphism, as an equality;
-* products, through `TensorProduct.prodRight : B ⊗ (M × N) ≃ (B ⊗ M) × (B ⊗ N)`;
-* twists by a continuous character `χ`, as an equality, the base-changed twist being by the image
-  of `χ` in `Bˣ`;
+* products, through {name}`TensorProduct.prodRight` :
+  $`B \otimes (M \times N) \simeq (B \otimes M) \times (B \otimes N)`;
+* twists by a continuous character $`\chi`, as an equality, the base-changed twist being by the
+  image of $`\chi` in $`B^x`;
 * tensor products, through
-  `TensorProduct.AlgebraTensorModule.distribBaseChange : B ⊗ (M ⊗ N) ≃ (B ⊗ M) ⊗_B (B ⊗ N)`;
+  $`B \otimes (M \otimes N) \simeq (B \otimes M) \otimes_B (B \otimes N)`;
 * contragredients of finite projective modules, through
-  `TauCeti.Module.Dual.baseChangeEvaluationEquiv : B ⊗ M^∨ ≃ (B ⊗ M)^∨`;
-* continuous intertwiners, when `B` is free over `A`, via
+  {name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv` :
+  $`B \otimes M^\vee \simeq (B \otimes M)^\vee`;
+* continuous intertwiners, when $`B` is free over $`A`, via
   the algebraic comparison in
-  `TauCeti.RepresentationTheory.BaseChange.Intertwiner`.
+  {module}`TauCeti.RepresentationTheory.BaseChange.Intertwiner`.
 
-The raw reduction `TauCeti.ContinuousRep.reduction` to the residue field is a base change, so it
-commutes with the product, tensor product, and contragredient operations through the same
-identifications.
+The raw reduction
+{name (scope := "TauCeti.RepresentationTheory.Continuous.Reduction")}`TauCeti.ContinuousRep.reduction`
+to the residue field is a base change, so it commutes with the product, tensor product, and
+contragredient operations through the same identifications.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.baseChange_res`: `B ⊗ Res_φ M = Res_φ (B ⊗ M)`.
-* `TauCeti.ContinuousRep.baseChangeProdIso`: `B ⊗ (M × N) ≅ (B ⊗ M) × (B ⊗ N)`.
-* `TauCeti.ContinuousRep.baseChange_twist`: `B ⊗ M(χ) = (B ⊗ M)(χ_B)`.
-* `TauCeti.ContinuousRep.baseChangeTprodIso`: `B ⊗ (M ⊗ N) ≅ (B ⊗ M) ⊗_B (B ⊗ N)`.
-* `TauCeti.ContinuousRep.baseChangeDualIso`: `B ⊗ M^∨ ≅ (B ⊗ M)^∨` for finite projective `M`.
-* `TauCeti.ContinuousRep.baseChangeHomEquiv`: `B ⊗ Hom(ρ, σ) ≃ Hom(B ⊗ ρ, B ⊗ σ)`
-  for `B` free over `A`.
+* {forward}`TauCeti.ContinuousRep.baseChange_res`:
+  $`B \otimes \operatorname{Res}_{\varphi} M = \operatorname{Res}_{\varphi} (B \otimes M)`.
+* {forward}`TauCeti.ContinuousRep.baseChangeProdIso`:
+  $`B \otimes (M \times N) \cong (B \otimes M) \times (B \otimes N)`.
+* {forward}`TauCeti.ContinuousRep.baseChange_twist`: $`B \otimes M(\chi) = (B \otimes M)(\chi_B)`.
+* {forward}`TauCeti.ContinuousRep.baseChangeTprodIso`:
+  $`B \otimes (M \otimes N) \cong (B \otimes M) \otimes_B (B \otimes N)`.
+* {forward}`TauCeti.ContinuousRep.baseChangeDualIso`: $`B \otimes M^\vee \cong (B \otimes M)^\vee`
+  for finite projective $`M`.
+* {forward}`TauCeti.ContinuousRep.baseChangeHomEquiv`:
+  $`B \otimes \operatorname{Hom}(\rho, \sigma) \simeq \operatorname{Hom}(B \otimes \rho, B \otimes \sigma)`
+  for $`B` free over $`A`.
 -/
 
 public section
@@ -61,15 +73,17 @@ variable (B : Type*) [Ring B] [TopologicalSpace B] [IsTopologicalSemiring B] [Al
   [ContinuousSMul A B] [TopologicalSpace (B ⊗[A] M)] [IsModuleTopology B (B ⊗[A] M)]
   [TopologicalSpace (B ⊗[A] N)] [IsModuleTopology B (B ⊗[A] N)]
 
-/-- **Extension of scalars commutes with restriction**: `B ⊗ Res_φ M = Res_φ (B ⊗ M)`. -/
+/-- *Extension of scalars commutes with restriction*:
+$`B \otimes \operatorname{Res}_{\varphi} M = \operatorname{Res}_{\varphi} (B \otimes M)`. -/
 theorem baseChange_res {Γ' : Type*} [Monoid Γ'] [TopologicalSpace Γ'] (ρ : ContinuousRep Γ A M)
     (φ : Γ' →ₜ* Γ) : (ρ.res φ).baseChange B = (ρ.baseChange B).res φ :=
   ext fun g x ↦ by simp [baseChange_apply]
 
 variable [TopologicalSpace (B ⊗[A] (M × N))] [IsModuleTopology B (B ⊗[A] (M × N))]
 
-/-- **Extension of scalars commutes with products**: `B ⊗ (M × N) ≅ (B ⊗ M) × (B ⊗ N)`, through
-`TensorProduct.prodRight`. -/
+/-- *Extension of scalars commutes with products*:
+$`B \otimes (M \times N) \cong (B \otimes M) \times (B \otimes N)`, through
+{name}`TensorProduct.prodRight`. -/
 def baseChangeProdIso (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     Iso ((ρ.prod σ).baseChange B) ((ρ.baseChange B).prod (σ.baseChange B)) :=
   .ofEquiv (.mk (TensorProduct.prodRight A B B M N) fun g ↦ by
@@ -96,8 +110,8 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommSemiring A] [To
 variable (B : Type*) [CommRing B] [TopologicalSpace B] [IsTopologicalSemiring B] [Algebra A B]
   [ContinuousSMul A B] [TopologicalSpace (B ⊗[A] M)] [IsModuleTopology B (B ⊗[A] M)]
 
-/-- **Extension of scalars commutes with twisting**: `B ⊗ M(χ) = (B ⊗ M)(χ_B)`, where `χ_B` is
-the image of `χ` in `Bˣ`. -/
+/-- *Extension of scalars commutes with twisting*: $`B \otimes M(\chi) = (B \otimes M)(\chi_B)`,
+where $`\chi_B` is the image of {lean}`χ` in $`B^x`. -/
 theorem baseChange_twist (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) :
     haveI := IsModuleTopology.toContinuousSMul A M
     haveI := IsModuleTopology.toContinuousSMul B (B ⊗[A] M)
@@ -127,9 +141,9 @@ variable (B : Type*) [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Al
   [TopologicalSpace ((B ⊗[A] M) ⊗[B] (B ⊗[A] N))]
   [IsModuleTopology B ((B ⊗[A] M) ⊗[B] (B ⊗[A] N))]
 
-/-- **Extension of scalars commutes with tensor products**:
-`B ⊗ (M ⊗ N) ≅ (B ⊗ M) ⊗_B (B ⊗ N)`, through
-`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
+/-- *Extension of scalars commutes with tensor products*:
+$`B \otimes (M \otimes N) \cong (B \otimes M) \otimes_B (B \otimes N)`, through
+{name}`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
 def baseChangeTprodIso (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     Iso ((ρ.tprod σ).baseChange B) ((ρ.baseChange B).tprod (σ.baseChange B)) :=
   .ofEquiv (.mk (TensorProduct.AlgebraTensorModule.distribBaseChange A B M N) fun g ↦ by
@@ -165,10 +179,11 @@ variable (B : Type*) [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Al
   [TopologicalSpace (B ⊗[A] Module.Dual A M)] [IsModuleTopology B (B ⊗[A] Module.Dual A M)]
   [TopologicalSpace (Module.Dual B (B ⊗[A] M))] [IsModuleTopology B (Module.Dual B (B ⊗[A] M))]
 
-/-- **Extension of scalars commutes with contragredients** of finite projective modules:
-`B ⊗ M^∨ ≅ (B ⊗ M)^∨`, through `TauCeti.Module.Dual.baseChangeEvaluationEquiv`, which pairs
-`b ⊗ ψ` with `c ⊗ x` to `b c ψ(x)`. For `B` the residue field this says that the raw reduction of
-the contragredient is the contragredient of the raw reduction. -/
+/-- *Extension of scalars commutes with contragredients* of finite projective modules:
+$`B \otimes M^\vee \cong (B \otimes M)^\vee`, through
+{name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`, which pairs $`b \otimes \psi` with
+$`c \otimes x` to $`b c \psi(x)`. For {lean}`B` the residue field this says that the raw reduction
+of the contragredient is the contragredient of the raw reduction. -/
 def baseChangeDualIso (ρ : ContinuousRep Γ A M) :
     Iso (ρ.dual.baseChange B) ((ρ.baseChange B).dual) :=
   .ofEquiv (.mk (TauCeti.Module.Dual.baseChangeEvaluationEquiv (R := A) (A := B) (M := M))
@@ -178,7 +193,7 @@ def baseChangeDualIso (ρ : ContinuousRep Γ A M) :
       simp [Module.Dual.transpose_apply])
 
 /-- The dual base-change isomorphism is the scalar-extended evaluation
-`TauCeti.Module.Dual.baseChangeEvaluation`. -/
+{name}`TauCeti.Module.Dual.baseChangeEvaluation`. -/
 theorem baseChangeDualIso_apply (ρ : ContinuousRep Γ A M) (z : B ⊗[A] Module.Dual A M) :
     baseChangeDualIso B ρ z = TauCeti.Module.Dual.baseChangeEvaluation (R := A) (A := B) z := by
   simp [baseChangeDualIso]
@@ -229,7 +244,7 @@ private def baseChangeIntertwiningMapEquiv (ρ : ContinuousRep Γ A M)
 
 variable [Module.Free A B]
 
-/-- For a finite source and an algebra `B` free over `A`, scalar extension of the
+/-- For a finite source and an algebra {lean}`B` free over {lean}`A`, scalar extension of the
 continuous intertwiners agrees with the space of intertwiners after base change. -/
 def baseChangeHomEquiv (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
     haveI := IsModuleTopology.toContinuousAdd A N
@@ -246,7 +261,8 @@ def baseChangeHomEquiv (ρ : ContinuousRep Γ A M) (σ : ContinuousRep Γ A N) :
       (ρ.toRepresentation.intertwiningMapBaseChangeEquivOfFree σ.toRepresentation).trans <|
         (baseChangeIntertwiningMapEquiv B ρ σ).trans Hom.intertwiningMapEquiv.symm
 
-/-- The underlying linear map of `baseChangeHomEquiv` is computed by the algebraic comparison. -/
+/-- The underlying linear map of {name}`baseChangeHomEquiv` is computed by the algebraic comparison.
+-/
 private theorem toLinearMap_baseChangeHomEquiv (ρ : ContinuousRep Γ A M)
     (σ : ContinuousRep Γ A N) :
     haveI := IsModuleTopology.toContinuousAdd A N
@@ -293,7 +309,7 @@ theorem baseChangeHomEquiv_tmul (ρ : ContinuousRep Γ A M)
   exact congrArg (b • ·) (Hom.toLinearMap_baseChange B f).symm
 
 /-- The inverse of scalar extension sends a base-changed continuous intertwiner to the
-pure tensor with scalar `1`. -/
+pure tensor with scalar $`1`. -/
 @[simp]
 theorem baseChangeHomEquiv_symm_baseChange (ρ : ContinuousRep Γ A M)
     (σ : ContinuousRep Γ A N) (f : Hom ρ σ) :

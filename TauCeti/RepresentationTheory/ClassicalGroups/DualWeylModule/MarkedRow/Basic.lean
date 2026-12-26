@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurMatrix
 
+set_option doc.verso true
+
 /-!
 # Integrality under marked-row scalings of Weyl tensors
 
@@ -17,8 +19,9 @@ same dilation is applied in every factor. For complementary direct and mirror sh
 of an integral lattice, integrality at the direct shift is therefore a coordinatewise
 power-divisibility condition in the mirror coordinates.
 
-This is the coordinate calculation underlying `New.Data.colengthDvd_integralFormsAt_diagPointN`
-in [lsernau/grh-lean, `New/UpperBound/Divisibility/ColengthAtLevel.lean`][short-proof].
+This is the coordinate calculation underlying
+[New.Data.colengthDvd\_integralFormsAt\_diagPointN][short-proof]
+in [lsernau/grh-lean, New/UpperBound/Divisibility/ColengthAtLevel.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean
 -/
@@ -53,7 +56,7 @@ section Coordinates
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] {n : ℕ} (μ : ι → YoungDiagram) (j : ι → Fin n)
 
-/-- The `T` coordinate of a scaled tensor is multiplied by the product of the marked-row
+/-- The {lean}`T` coordinate of a scaled tensor is multiplied by the product of the marked-row
 powers of the scaling factors. -/
 @[simp] theorem repr_markedRowScale (u : ι → R) (x : ⨂[R] w, (BoundedSSYT n (μ w) → R))
     (T : ∀ w, BoundedSSYT n (μ w)) :
@@ -78,7 +81,7 @@ powers of the scaling factors. -/
     (congrFun ((markedRowScale μ j u).toMatrix_mulVec_repr b b x) T).symm
 
 omit [Fintype ι] in
-/-- Scaling each marked row by `1` is the identity. -/
+/-- Scaling each marked row by $`1` is the identity. -/
 @[simp] theorem markedRowScale_one : markedRowScale μ j (1 : ι → R) = LinearMap.id := by
   apply PiTensorProduct.ext
   ext x
@@ -93,7 +96,7 @@ theorem markedRowScale_mul (u v : ι → R) :
   ext x
   simp [mul_pow, mul_assoc]
 
-/-- A common additional dilation by `p` contributes a power of `p` whose exponent is the
+/-- A common additional dilation by {lean}`p` contributes a power of {lean}`p` whose exponent is the
 sum of the marked-row degrees of the corresponding tableaux. -/
 theorem repr_markedRowScale_const_mul (p : R) (u : ι → R)
     (x : ⨂[R] w, (BoundedSSYT n (μ w) → R)) (T : ∀ w, BoundedSSYT n (μ w)) :
@@ -105,8 +108,8 @@ theorem repr_markedRowScale_const_mul (p : R) (u : ι → R)
   simp only [repr_markedRowScale, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum,
     mul_assoc]
 
-/-- The coordinates after scaling by `u` are integral exactly when each coordinate after
-scaling by `p * u` is a power of `p` times an integral scalar. The exponent is the total
+/-- The coordinates after scaling by {lean}`u` are integral exactly when each coordinate after
+scaling by $`p \cdot u` is a power of {lean}`p` times an integral scalar. The exponent is the total
 marked-row degree of that coordinate. -/
 theorem forall_repr_markedRowScale_mem_iff (O : Subsemiring R) (p : Rˣ) (u : ι → R)
     (x : ⨂[R] w, (BoundedSSYT n (μ w) → R)) :
@@ -130,7 +133,7 @@ theorem forall_repr_markedRowScale_mem_iff (O : Subsemiring R) (p : Rˣ) (u : ι
 end Coordinates
 
 /-- Integral marked-row scalars preserve integral coordinates. In particular this applies to the
-inverse mirror shift, whose factors are `1` or an integral `p`. -/
+inverse mirror shift, whose factors are $`1` or an integral $`p`. -/
 theorem repr_markedRowScale_mem {R ι : Type*} [CommRing R] [Finite ι] {n : ℕ}
     (μ : ι → YoungDiagram) (j : ι → Fin n) (O : Subsemiring R) {u : ι → R} (hu : ∀ w, u w ∈ O)
     (x : ⨂[R] w, (BoundedSSYT n (μ w) → R)) (T : ∀ w, BoundedSSYT n (μ w))

@@ -8,48 +8,56 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Count
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Basic
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand-Tsetlin dimension formula
 
-The Gelfand-Tsetlin patterns with a given weakly decreasing top row `λ` are counted by the Weyl
-dimension formula for `GL n`:
+The Gelfand-Tsetlin patterns with a given weakly decreasing top row $`\lambda` are counted by the
+Weyl dimension formula for $`\operatorname{GL} n`:
 
-`#{P : GTPattern n | topRow P = λ} = ∏_{i < j} (λᵢ - λⱼ + j - i) / (j - i)`.
+$`\#\{P : \operatorname{GTPattern}(n) \mid \operatorname{topRow}(P) = \lambda\} = \prod_{i < j} (\lambda_i - \lambda_j + j - i) / (j - i)`.
 
-This is `TauCeti.GTPattern.card_topRow_eq_weylDimension`, and its `DominantWeight`-indexed form
-`TauCeti.GTPattern.card_topWeight_eq_weylDimension`.  Both sides are already built: the left by
-`TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Count`, the right by
-`TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Basic`.  What is proved here is that
-they agree, so that the two candidate dimensions for the irreducible rational representation of
-`GL n` of highest weight `λ` — the number of Gelfand-Tsetlin patterns, and the Weyl product
-formula — are the same natural number.  That either of them *is* the dimension of a
-representation is not proved here and cannot yet be stated: no representation and no
-Gelfand-Tsetlin basis is constructed, and none is used.  This is an identity between a
-lattice-point count and a product formula.
+This is {forward}`TauCeti.GTPattern.card_topRow_eq_weylDimension`, and its
+{forward_lean (ns := TauCeti.GTPattern)}`DominantWeight`-indexed form
+{forward}`TauCeti.GTPattern.card_topWeight_eq_weylDimension`. Both sides are already built: the left
+by {module}`TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Count`, the right by
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Basic`. What is proved here is
+that they agree, so that the two candidate dimensions for the irreducible rational representation of
+$`\operatorname{GL} n` of highest weight $`\lambda` — the number of Gelfand-Tsetlin patterns, and
+the Weyl product formula — are the same natural number. That either of them _is_ the dimension of a
+representation is not proved here and cannot yet be stated: no representation and no Gelfand-Tsetlin
+basis is constructed, and none is used. This is an identity between a lattice-point count and a
+product formula.
 
 ## The proof
 
 The proof is the branching recursion: deleting the top row of a pattern gives
-`TauCeti.GTPattern.card_topRow_succ`, which counts the patterns over `λ` by the patterns over each
-sequence interlacing `λ`. So it suffices to know that the Weyl dimension satisfies the same
-recursion, `∑_{μ ≺ λ} dim V_μ = dim V_λ`.
+{name}`TauCeti.GTPattern.card_topRow_succ`, which counts the patterns over $`\lambda` by the
+patterns over each sequence interlacing $`\lambda`. So it suffices to know that the Weyl dimension
+satisfies the same recursion, $`\sum_{\mu \prec \lambda} \dim V_\mu = \dim V_\lambda`.
 
-In the shifted coordinates `xₖ = k - λₖ`, which turn a weakly decreasing sequence into a weakly
-increasing one, the Weyl numerator `∏_{i<j} (λᵢ - λⱼ + j - i)` is the Vandermonde determinant of
-`x`, and the interlacing condition becomes the box `xᵢ ≤ yᵢ ≤ xᵢ₊₁ - 1`.  The recursion is then
-exactly the box-sum identity `TauCeti.factorial_mul_sum_det_vandermonde`, the factor `n !` being
-the ratio of the two superfactorial denominators.
+In the shifted coordinates $`x_k = k - \lambda_k`, which turn a weakly decreasing sequence into a
+weakly increasing one, the Weyl numerator $`\prod_{i<j} (\lambda_i - \lambda_j + j - i)` is the
+Vandermonde determinant of $`x`, and the interlacing condition becomes the box
+$`x_i \le y_i \le x_{i+1} - 1`. The recursion is then exactly the box-sum identity
+{name}`TauCeti.factorial_mul_sum_det_vandermonde`, the factor $`n!` being the ratio of the two
+superfactorial denominators.
 
 ## Main results
 
-* `TauCeti.GTPattern.card_topRow_eq_weylDimension`: **the Gelfand-Tsetlin dimension formula.**
-* `TauCeti.GTPattern.card_topWeight_eq_weylDimension`: the same, indexed by a dominant weight.
-* `TauCeti.weylDimension_two_one_zero`: a worked `GL 3` example, `dim V_{(2,1,0)} = 8`.
+* {forward}`TauCeti.GTPattern.card_topRow_eq_weylDimension`: *the Gelfand-Tsetlin dimension
+  formula.*
+* {forward}`TauCeti.GTPattern.card_topWeight_eq_weylDimension`: the same, indexed by a dominant
+  weight.
+* {forward}`TauCeti.weylDimension_two_one_zero`: a worked $`\operatorname{GL} 3` example,
+  $`\dim V_{(2,1,0)} = 8`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §15.3 and Exercise 15.4.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §15.3 and Exercise 15.4.
 -/
 
 public section
@@ -60,19 +68,20 @@ open Finset
 
 /-! ### Two reformulations -/
 
-/-- The superfactorial denominators of consecutive Weyl dimension formulas differ by `n !`. -/
+/-- The superfactorial denominators of consecutive Weyl dimension formulas differ by $`n!`. -/
 private theorem superFactorial_eq_factorial_mul (n : ℕ) :
     (n.superFactorial : ℤ) = (Nat.factorial n : ℤ) * ((n - 1).superFactorial : ℤ) := by
   cases n with
   | zero => simp
   | succ m => simp [Nat.superFactorial_succ]
 
-/-- **The Weyl numerator is a Vandermonde determinant.**  Subtracting a weight from the staircase,
-`k ↦ k - λₖ`, turns a weakly decreasing sequence into a weakly increasing one and rewrites
-`∏_{i < j} (λᵢ - λⱼ + j - i)` as the Vandermonde determinant of the result.  This is the
-reformulation in which the branching recursion is a statement about Vandermonde determinants.
+/-- *The Weyl numerator is a Vandermonde determinant.* Subtracting a weight from the staircase,
+$`k \mapsto k - \lambda_k`, turns a weakly decreasing sequence into a weakly increasing one and
+rewrites $`\prod_{i < j} (\lambda_i - \lambda_j + j - i)` as the Vandermonde determinant of the
+result. This is the reformulation in which the branching recursion is a statement about Vandermonde
+determinants.
 
-The existing `TauCeti.weylDimensionNumerator_eq_det_vandermonde` reverses the index instead of
+The existing {name}`TauCeti.weylDimensionNumerator_eq_det_vandermonde` reverses the index instead of
 negating it; that reindexing does not carry the interlacing condition to a box of nested
 intervals, which is what the recursion below needs. -/
 private theorem prod_Ioi_eq_det_vandermonde {n : ℕ} (l : Fin n → ℤ) :
@@ -83,10 +92,11 @@ private theorem prod_Ioi_eq_det_vandermonde {n : ℕ} (l : Fin n → ℤ) :
 
 /-! ### The branching recursion for the Weyl numerator -/
 
-/-- **The Weyl numerators satisfy the branching recursion.**  Summing the Weyl numerator over the
-sequences interlacing `l` gives the Weyl numerator of `l`, up to the factor `n !` by which the two
-superfactorial denominators differ.  Equivalently: `∑_{μ ≺ λ} dim V_μ = dim V_λ`, the numerical
-shadow of the multiplicity-free branching `GL (n + 1) ↓ GL n`. -/
+/-- *The Weyl numerators satisfy the branching recursion.* Summing the Weyl numerator over the
+sequences interlacing {lean}`l` gives the Weyl numerator of {lean}`l`, up to the factor $`n!` by
+which the two superfactorial denominators differ. Equivalently:
+$`\sum_{\mu \prec \lambda} \dim V_\mu = \dim V_\lambda`, the numerical shadow of the
+multiplicity-free branching $`\operatorname{GL}(n + 1) \downarrow \operatorname{GL}(n)`. -/
 private theorem factorial_mul_sum_interlacing_prod {n : ℕ} (l : Fin (n + 1) → ℤ)
     (hl : Antitone l) :
     (Nat.factorial n : ℤ) * ∑ m ∈ interlacingFinset l,
@@ -131,12 +141,12 @@ private theorem factorial_mul_sum_interlacing_prod {n : ℕ} (l : Fin (n + 1) �
 
 namespace GTPattern
 
-/-- **The Gelfand-Tsetlin count times the Weyl denominator is the Weyl numerator.**  The
-division-free form of the dimension formula, proved by induction on `n` from the branching
-recursion `TauCeti.GTPattern.card_topRow_succ`.
+/-- *The Gelfand-Tsetlin count times the Weyl denominator is the Weyl numerator.*  The
+division-free form of the dimension formula, proved by induction on {lean}`n` from the branching
+recursion {name}`TauCeti.GTPattern.card_topRow_succ`.
 
-The hypothesis that `l` is weakly decreasing is needed: a sequence that is not carries no pattern
-at all, while the product on the right is generally nonzero. -/
+The hypothesis that {lean}`l` is weakly decreasing is needed: a sequence that is not carries no
+pattern at all, while the product on the right is generally nonzero. -/
 private theorem card_topRow_mul_superFactorial :
     ∀ (n : ℕ) (l : Fin n → ℤ), Antitone l →
       (Nat.card {P : GTPattern n // P.topRow = l} : ℤ) * ((n - 1).superFactorial : ℤ)
@@ -168,20 +178,21 @@ private theorem card_topRow_mul_superFactorial :
       ih m (mem_interlacingFinset.mp hm).antitone]
     exact factorial_mul_sum_interlacing_prod l hl
 
-/-- **The Gelfand-Tsetlin dimension formula.**  The Gelfand-Tsetlin patterns with top row a
-weakly decreasing sequence `λ` are counted by the Weyl dimension formula
-`∏_{i < j} (λᵢ - λⱼ + j - i) / (j - i)`.
+/-- *The Gelfand-Tsetlin dimension formula.*  The Gelfand-Tsetlin patterns with top row a
+weakly decreasing sequence $`\lambda` are counted by the Weyl dimension formula
+$`\prod_{i < j} (\lambda_i - \lambda_j + j - i) / (j - i)`.
 
-Both sides are candidates for the dimension of the irreducible rational representation of `GL n`
-with highest weight `λ`, but that representation and the Gelfand-Tsetlin basis are not built here
-and do not enter the proof: what is proved is the identity of a lattice-point count with a product
-formula, obtained by checking that both satisfy the branching recursion of `GL (n + 1) ↓ GL n`.
+Both sides are candidates for the dimension of the irreducible rational representation of
+$`\operatorname{GL} n` with highest weight $`\lambda`, but that representation and the
+Gelfand-Tsetlin basis are not built here and do not enter the proof: what is proved is the identity
+of a lattice-point count with a product formula, obtained by checking that both satisfy the
+branching recursion of $`\operatorname{GL}(n + 1) \downarrow \operatorname{GL}(n)`.
 
-This is deliberately not a `simp` lemma: `{P : GTPattern n // P.topRow = l}` carries a `Fintype`
-instance, so `Nat.card_eq_fintype_card` rewrites the left-hand side first and the `simpNF` linter
-rejects the tag.  The `DominantWeight`-indexed
-`TauCeti.GTPattern.card_topWeight_eq_weylDimension` below, whose subtype has no such instance, is
-the `simp` form. -/
+This is deliberately not a {tactic}`simp` lemma: {lean}`{P : GTPattern n // P.topRow = l}` carries a
+{name}`Fintype` instance, so {name}`Nat.card_eq_fintype_card` rewrites the left-hand side first and
+the {name}`Batteries.Linter.simpNF` linter rejects the tag. The {name}`DominantWeight`-indexed
+{forward}`TauCeti.GTPattern.card_topWeight_eq_weylDimension` below, whose subtype has no such
+instance, is the {tactic}`simp` form. -/
 theorem card_topRow_eq_weylDimension {n : ℕ} (l : DominantWeight n) :
     Nat.card {P : GTPattern n // P.topRow = (l : Fin n → ℤ)} = weylDimension l := by
   have hsf : ((n - 1).superFactorial : ℤ) ≠ 0 := by
@@ -194,7 +205,7 @@ theorem card_topRow_eq_weylDimension {n : ℕ} (l : DominantWeight n) :
   have h' := h.trans (weylDimension_mul_superFactorial l).symm
   exact_mod_cast mul_right_cancel₀ hsf h'
 
-/-- **The Gelfand-Tsetlin dimension formula, indexed by a dominant weight.**  The form the
+/-- *The Gelfand-Tsetlin dimension formula, indexed by a dominant weight.*  The form the
 downstream representation theory consumes: fixing the top weight rather than the top row. -/
 @[simp]
 theorem card_topWeight_eq_weylDimension {n : ℕ} (l : DominantWeight n) :
@@ -203,10 +214,11 @@ theorem card_topWeight_eq_weylDimension {n : ℕ} (l : DominantWeight n) :
 
 end GTPattern
 
-/-- **A worked `GL 3` example**: the weight `(2, 1, 0)` has Weyl dimension `8`, the dimension of the
-adjoint representation of `SL 3`. Read off the eight Gelfand-Tsetlin patterns over that top row
-(`TauCeti.GTPattern.card_topRow_three_two_one_zero`) through the dimension formula, rather than by
-evaluating the product. -/
+/-- *A worked $`\operatorname{GL} 3` example*: the weight $`(2, 1, 0)` has Weyl dimension $`8`, the
+dimension of the adjoint representation of $`\operatorname{SL} 3`. Read off the eight
+Gelfand-Tsetlin patterns over that top row
+({name}`TauCeti.GTPattern.card_topRow_three_two_one_zero`) through the dimension formula, rather
+than by evaluating the product. -/
 theorem weylDimension_two_one_zero :
     weylDimension (⟨![2, 1, 0], by decide⟩ : DominantWeight 3) = 8 :=
   (GTPattern.card_topRow_eq_weylDimension ⟨![2, 1, 0], by decide⟩).symm.trans

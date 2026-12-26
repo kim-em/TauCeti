@@ -12,34 +12,43 @@ import TauCeti.Analysis.Normed.Algebra.ScaleRoots
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.CompactMonoid
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials and approximation under character twists
 
-Twisting a continuous representation `ρ : ContinuousRep Γ A M` on a finite free module `M` by a
-continuous character `χ : Γ →ₜ* Aˣ` scales the roots of `(ρ g).charpoly` by `χ g`
-(`TauCeti.ContinuousRep.charpoly_twist_apply`). Combined with the general root-scaling difference
-bounds (`Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_le` and
-`Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_eq`), this transfers fiberwise
-characteristic-polynomial approximation along any filter `l : Filter D` over any seminormed
-commutative ring whenever `‖(χ g : A)‖ ≤ 1`, and unconditionally when `Γ` is a compact monoid and
-the norm is multiplicative.
+Twisting a continuous representation $`\rho`
+(a {name}`TauCeti.ContinuousRep`) on a finite free module $`M` by a
+continuous character $`\chi`, a continuous monoid homomorphism from $`\Gamma` to $`A^\times`, scales
+the roots of $`\operatorname{charpoly}(\rho(g))` by $`\chi g`
+({forward}`TauCeti.ContinuousRep.charpoly_twist_apply`). Combined with the general root-scaling
+difference bounds ({name}`Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_le` and
+{name}`Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_eq`), this transfers fiberwise
+characteristic-polynomial approximation along any filter $`l` on $`D` over any seminormed
+commutative ring whenever $`\|(\chi g : A)\| \le 1`, and unconditionally when $`\Gamma` is a compact
+monoid and the norm is multiplicative.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.charpoly_twist_apply`: `(ρ.twist χ g).charpoly` equals
-  `(ρ g).charpoly.scaleRoots (χ g : A)`.
-* `TauCeti.ContinuousRep.eventually_norm_coeff_charpoly_twist_sub_le` and
-  `TauCeti.ContinuousRep.eventually_norm_coeff_charpoly_twist_sub_le_of_compactSpace`: transfer of
-  fiberwise characteristic-polynomial approximation along any filter under character twists.
+* {forward}`TauCeti.ContinuousRep.charpoly_twist_apply`:
+  $`\operatorname{charpoly}(\operatorname{twist}(\rho, \chi)(g))` equals
+  $`\operatorname{scaleRoots}(\operatorname{charpoly}(\rho(g)), \chi(g))`.
+* {forward}`TauCeti.ContinuousRep.eventually_norm_coeff_charpoly_twist_sub_le` and
+  {forward}`TauCeti.ContinuousRep.eventually_norm_coeff_charpoly_twist_sub_le_of_compactSpace`:
+  transfer of fiberwise characteristic-polynomial approximation along any filter under character
+  twists.
 
 ## Provenance
 
-Adapted and generalized (from `GL`-valued `p`-adic Galois representations along `mostFrobenii` to
-basis-independent `ContinuousRep` over arbitrary seminormed commutative rings and filters) from
-`New.GaloisRep.Attached.twistByChar_of_scaleRoots_eq` in `src/Lib/GaloisRep/Main/AllRanks.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean at commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized (from $`\operatorname{GL}`-valued $`p`-adic Galois representations along the
+source's filter of Frobenius elements to basis-independent
+{forward_lean (ns := TauCeti.ContinuousRep)}`ContinuousRep` over arbitrary seminormed commutative
+rings and filters) from the source's theorem on twisting by a character via root scaling in
+[src/Lib/GaloisRep/Main/AllRanks.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/GaloisRep/Main/AllRanks.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+cf8d57980d503952316f62ee86a46790e7d60e8c, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -54,8 +63,9 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [AddCommGroup M] [Module A M] [TopologicalSpace M] [ContinuousSMul A M]
   [Module.Free A M] [Module.Finite A M]
 
-/-- **Characteristic polynomial of a twisted continuous representation.** Twisting `ρ` by a
-continuous character `χ : Γ →ₜ* Aˣ` scales the roots of `(ρ g).charpoly` by `χ g`. -/
+/-- *Characteristic polynomial of a twisted continuous representation.* Twisting {lean}`ρ` by a
+continuous character {lean}`χ : Γ →ₜ* Aˣ` scales the roots of {lean}`(ρ g).charpoly` by {lean}`χ g`.
+-/
 @[simp]
 theorem charpoly_twist_apply (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) (g : Γ) :
     (ρ.twist χ g).charpoly = (ρ g).charpoly.scaleRoots (χ g : A) := by
@@ -69,11 +79,14 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [SeminormedCommRing 
   [AddCommGroup M] [Module A M] [TopologicalSpace M] [ContinuousSMul A M]
   [Module.Free A M] [Module.Finite A M]
 
-/-- **Transfer of characteristic-polynomial approximation under character twists.** Along any
-filter `l : Filter D` and fiber relation `R : D → Γ → Prop`, if `(ρ x).charpoly` is approximated
-within `η` by `Q y` whenever `R y x`, and eventually whenever `R y x` we have `‖(χ x : A)‖ ≤ 1`,
-`(χ x : A) = z y`, `(Q y).natDegree = Module.finrank A M`, and `(Q y).scaleRoots (z y) = P y`, then
-`(ρ.twist χ x).charpoly` is approximated within `η` by `P y`. -/
+/-- *Transfer of characteristic-polynomial approximation under character twists.* Along any filter
+{lean}`l : Filter D` and fiber relation {lean}`R : D → Γ → Prop`, if
+$`\operatorname{charpoly}(\rho(x))` is approximated within {lean}`η` by $`Q(y)` whenever $`R(y, x)`,
+and eventually whenever $`R(y, x)` we have $`\|(\chi x : A)\| \le 1`, $`(\chi x : A) = z y`,
+$`Q(y)` has {name}`Polynomial.natDegree` equal to {lean}`Module.finrank A M`, and
+$`\operatorname{scaleRoots}(Q(y), z(y)) = P(y)`, then
+$`\operatorname{charpoly}(\operatorname{twist}(\rho, \chi)(x))` is approximated within {lean}`η` by
+$`P(y)`. -/
 theorem eventually_norm_coeff_charpoly_twist_sub_le {D : Type*} {l : Filter D}
     (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) {R : D → Γ → Prop} {Q P : D → A[X]} {z : D → A}
     {η : ℝ}
@@ -93,10 +106,11 @@ theorem eventually_norm_coeff_charpoly_twist_sub_le {D : Type*} {l : Filter D}
       (((ρ x).charpoly - Q y).coeff i)]
     exact hy x hRx i
 
-/-- **Compact-monoid transfer of characteristic-polynomial approximation under character twists.**
-When `Γ` is compact and the norm on `A` is multiplicative, every continuous character
-`χ : Γ →ₜ* Aˣ` automatically preserves coefficient norms, so fiberwise characteristic-polynomial
-approximation transfers to `ρ.twist χ` with no separate norm hypothesis on `χ`. -/
+/-- *Compact-monoid transfer of characteristic-polynomial approximation under character twists.*
+When {lean}`Γ` is compact and the norm on {lean}`A` is multiplicative, every continuous character
+{lean}`χ : Γ →ₜ* Aˣ` automatically preserves coefficient norms, so fiberwise
+characteristic-polynomial approximation transfers to {lean}`ρ.twist χ` with no separate norm
+hypothesis on {lean}`χ`. -/
 theorem eventually_norm_coeff_charpoly_twist_sub_le_of_compactSpace {D : Type*} {l : Filter D}
     [CompactSpace Γ] [NormMulClass A]
     (ρ : ContinuousRep Γ A M) (χ : Γ →ₜ* Aˣ) {R : D → Γ → Prop} {Q P : D → A[X]} {z : D → A}

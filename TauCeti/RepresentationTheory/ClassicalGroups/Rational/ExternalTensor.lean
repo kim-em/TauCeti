@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Rational
 public import TauCeti.RepresentationTheory.Tensor.External
 
+set_option doc.verso true
+
 /-!
 # Polynomiality of the factors of an external tensor product
 

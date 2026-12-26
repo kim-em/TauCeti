@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Continuous.EquivariantIndex
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Prod
 public import TauCeti.Analysis.Fredholm.Prod
 
+set_option doc.verso true
+
 /-!
 # Additivity of the equivariant Fredholm index
 
@@ -17,18 +19,18 @@ indices in the continuous representation ring. The proof compares the actual ker
 quotient cokernel representations and uses their product classes. Strong continuity of the
 input actions suffices; no compactness, unitarity or completeness of the ambient spaces is needed.
 
-Adapted from `equivariantFredholmIndex_prod` in
+Adapted from the source's lemma equivariantFredholmIndex\_prod in
 [AtiyahSinger/Analysis/EquivariantIndexOperations.lean][source], Lean-Atiyah-Singer. The native
 Fredholm product theorem replaces the source's quasi-inverse argument, and categorical
 biproducts replace its finite-coordinate comparison of representation classes.
 
 ## References
 
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Princeton Mathematical Series 38,
-  Princeton University Press, 1989, Chapter III, §9, Definition 9.3, p. 212,
-  [DOI 10.1515/9781400883912](https://doi.org/10.1515/9781400883912), for the virtual index
-  `[ker T] - [coker T]`. The binary product proof is a supplementary argument in the
-  formalization linked above.
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Princeton Mathematical Series 38,
+  Princeton University Press, 1989, Chapter III, §9, Definition 9.3, p. 212, [DOI
+  10.1515/9781400883912](https://doi.org/10.1515/9781400883912), for the virtual index
+  $`[\ker T] - [\operatorname{coker}(T)]`. The binary product proof is a supplementary argument in
+  the formalization linked above.
 
 [source]: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/blob/09fc7bab3f9ff606901bde4b5a5580470da63a70/AtiyahSinger/Analysis/EquivariantIndexOperations.lean
 -/
@@ -47,7 +49,7 @@ variable {𝕜 G E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [Co
   {ρ₁ : ContRepresentation 𝕜 G F₁} {ρ₂ : ContRepresentation 𝕜 G F₂}
 
 /-- The equivariant Fredholm index is additive under binary products of intertwining maps,
-as an equality of actual virtual representations in `contRepRing`. Fredholmness and strong
+as an equality of actual virtual representations in {name}`contRepRing`. Fredholmness and strong
 continuity of the factors are derived from the corresponding product certificates. -/
 @[simp]
 theorem equivariantIndex_prodMap (T : π₁ →ⁱL ρ₁) (S : π₂ →ⁱL ρ₂)

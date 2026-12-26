@@ -8,30 +8,34 @@ module
 public import TauCeti.Geometry.Lie.TestFunction.Topology
 public import TauCeti.RepresentationTheory.Continuous.Integrated.Lie.Basic
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the integrated operator on fixed-support spaces
 
-Let `π` be a strongly continuous representation of a Lie group `G` on a complex Banach space `V`
-and `μ` a measure on `G` that is finite on compact sets. For a compact set `C`, the integrated
-operator `a ↦ π(a)` is bounded on the test functions supported in `C` by the sup norm, the
-fixed-support seminorm of the empty word: `‖π(a)‖ ≤ c · sup |a|`, with `c` the product of a bound
-of `‖π y‖` on `C` (Banach–Steinhaus) and `μ(C)`. Hence `a ↦ π(a)` is a continuous linear map from
-the fixed-support space of `C` to the bounded operators on `V`.
+Let $`\pi` be a strongly continuous representation of a Lie group $`G` on a complex Banach space
+$`V` and $`\mu` a measure on $`G` that is finite on compact sets. For a compact set $`C`, the
+integrated operator $`a \mapsto \pi(a)` is bounded on the test functions supported in $`C` by the
+sup norm, the fixed-support seminorm of the empty word: $`\|\pi(a)\| \le c \cdot \sup |a|`, with
+$`c` the product of a bound of $`\|\pi y\|` on $`C` (Banach–Steinhaus) and $`\mu(C)`. Hence
+$`a \mapsto \pi(a)` is a continuous linear map from the fixed-support space of $`C` to the bounded
+operators on $`V`.
 
 ## Main definitions
 
-* `ContRepresentation.lieIntegratedOperatorCLM`: `a ↦ π(a)` as a continuous linear map on the
-  fixed-support space of a compact set.
+* {forward}`ContRepresentation.lieIntegratedOperatorCLM`: $`a \mapsto \pi(a)` as a continuous linear
+  map on the fixed-support space of a compact set.
 
 ## Main results
 
-* `ContRepresentation.exists_norm_lieIntegratedOperator_le`: `‖π(a)‖ ≤ c · sup |a|` for test
-  functions supported in a compact set.
+* {forward}`ContRepresentation.exists_norm_lieIntegratedOperator_le`:
+  $`\|\pi(a)\| \le c \cdot \sup |a|` for test functions supported in a compact set.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.
 -/
 
 public section
@@ -51,8 +55,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (π : ContRepresentation ℂ G V) (hπ : ∀ v, Continuous fun g ↦ π g v) (μ : Measure G)
   [IsFiniteMeasureOnCompacts μ]
 
-/-- **The integrated operator is bounded by the sup norm on a compact support**: for a compact set
-`C` there is `c` with `‖π(a)‖ ≤ c · sup |a|` for every test function `a` supported in `C`. -/
+/-- *The integrated operator is bounded by the sup norm on a compact support*: for a compact set
+{lean}`C` there is $`c` with $`\|\pi(a)\| \le c \cdot \sup |a|` for every test function $`a`
+supported in {lean}`C`. -/
 theorem exists_norm_lieIntegratedOperator_le {C : Set G} (hC : IsCompact C) :
     ∃ c : ℝ≥0, ∀ a : LieTestFunction I G, tsupport a ⊆ C →
       ‖lieIntegratedOperator π hπ μ a‖ ≤ c * fixedSupportSeminorm [] a := by
@@ -78,8 +83,8 @@ theorem exists_norm_lieIntegratedOperator_le {C : Set G} (hC : IsCompact C) :
     _ = _ := by
       rw [Real.coe_toNNReal _ (mul_nonneg (le_max_right _ _) measureReal_nonneg), mul_assoc]
 
-/-- The integrated operator `a ↦ π(a)` as a **continuous linear map on the fixed-support space**
-of a compact set `C`. -/
+/-- The integrated operator $`a \mapsto \pi(a)` as a *continuous linear map on the fixed-support
+space* of a compact set {lean}`C`. -/
 def lieIntegratedOperatorCLM {C : Set G} (hC : IsCompact C) :
     FixedSupport I G C →L[ℂ] V →L[ℂ] V :=
   ⟨(lieIntegratedOperator π hπ μ).comp (FixedSupport.inclusion I G C),
@@ -89,7 +94,8 @@ def lieIntegratedOperatorCLM {C : Set G} (hC : IsCompact C) :
       simpa [FixedSupport.seminormFamily_apply, NNReal.smul_def] using
         hc _ (FixedSupport.tsupport_inclusion_subset a)⟩
 
-/-- The continuous linear map `lieIntegratedOperatorCLM` evaluates to the integrated operator. -/
+/-- The continuous linear map {name}`lieIntegratedOperatorCLM` evaluates to the integrated operator.
+-/
 @[simp]
 theorem lieIntegratedOperatorCLM_apply {C : Set G} (hC : IsCompact C) (a : FixedSupport I G C) :
     lieIntegratedOperatorCLM π hπ μ hC a =

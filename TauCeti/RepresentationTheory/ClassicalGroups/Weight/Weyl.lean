@@ -8,52 +8,58 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl group of `GL n` acting on weights
+# The Weyl group of $`\operatorname{GL} n` acting on weights
 
-The permutation matrices normalize the diagonal torus and conjugation by them relabels its
-entries, so they permute the joint eigenspaces of the torus: a permutation `σ` carries the weight
-space of `l : Fin n → ℤ` isomorphically onto the weight space of `l ∘ σ⁻¹`
-(`TauCeti.weightSpace_map_permutationGL`).  This is the `GL n` shadow of the Weyl group acting on
-the weight lattice, and its first consequence is that weight multiplicities are constant on
-`Sₙ`-orbits (`TauCeti.finrank_weightSpace_comp_perm`).
+The permutation matrices normalize the diagonal torus and conjugation by them relabels its entries,
+so they permute the joint eigenspaces of the torus: a permutation $`\sigma` carries the weight space
+of $`l : \operatorname{Fin}(n) \to \mathbb{Z}` isomorphically onto the weight space of
+$`l \circ \sigma^{-1}` ({forward}`TauCeti.weightSpace_map_permutationGL`). This is the
+$`\operatorname{GL} n` shadow of the Weyl group acting on the weight lattice, and its first
+consequence is that weight multiplicities are constant on $`S_n`-orbits
+({forward}`TauCeti.finrank_weightSpace_comp_perm`).
 
-Every `Sₙ`-orbit on `Fin n → ℤ` contains exactly one weakly decreasing sequence, that is, exactly
-one `TauCeti.DominantWeight` (`TauCeti.existsUnique_dominantWeight`).  So the dominant weights are
-a set of orbit representatives, and whether a weight occurs, and with what multiplicity, can be
-read off its dominant representative (`TauCeti.finrank_weightSpace_dominantWeightOf`,
-`TauCeti.weightSpace_eq_bot_dominantWeightOf_iff`).  The highest-weight classification that
-indexes the irreducibles of `GL n` by dominant weights is not proved here.
+Every $`S_n`-orbit on {forward_lean}`Fin n → ℤ` contains exactly one weakly decreasing sequence,
+that is, exactly one {name}`TauCeti.DominantWeight` ({name}`TauCeti.existsUnique_dominantWeight`).
+So the dominant weights are a set of orbit representatives, and whether a weight occurs, and with
+what multiplicity, can be read off its dominant representative
+({forward}`TauCeti.finrank_weightSpace_dominantWeightOf`,
+{forward}`TauCeti.weightSpace_eq_bot_dominantWeightOf_iff`). The highest-weight classification that
+indexes the irreducibles of $`\operatorname{GL} n` by dominant weights is not proved here.
 
 ## Implementation notes
 
-The `σ⁻¹` in `TauCeti.weightSpace_map_permutationGL` is the relabelling convention of
-`TauCeti.permutationGL_mul_diagGL_mul_inv`, by which conjugating `GeneralLinearGroup.diagonal t` by
-`permutationGL σ`
-gives `GeneralLinearGroup.diagonal (t ∘ σ⁻¹)`.  The orbit statements below are stated with a bare
-`σ` where no image is
-involved, since `σ ↦ σ⁻¹` is a bijection of `Sₙ`.
+The $`\sigma^{-1}` in {forward}`TauCeti.weightSpace_map_permutationGL` is the relabelling convention
+of {name}`TauCeti.permutationGL_mul_diagGL_mul_inv`, by which conjugating
+{name}`Matrix.GeneralLinearGroup.diagonal` applied to $`t` by
+$`\operatorname{permutationGL}(\sigma)` gives {name}`Matrix.GeneralLinearGroup.diagonal` applied
+to $`t \circ \sigma^{-1}`. The orbit statements below are stated with a bare $`\sigma` where no
+image is involved, since $`\sigma \mapsto \sigma^{-1}` is a bijection of $`S_n`.
 
 ## Main definitions
 
-* `TauCeti.weightSpaceEquivCompPerm`: the linear equivalence between the weight spaces of `l` and
-  of `l ∘ σ` cut out by a permutation matrix.
+* {forward}`TauCeti.weightSpaceEquivCompPerm`: the linear equivalence between the weight spaces of
+  $`l` and of $`l \circ \sigma` cut out by a permutation matrix.
 
 ## Main results
 
-* `TauCeti.weightSpace_map_permutationGL`: **a permutation matrix carries the weight space of `l`
-  onto the weight space of `l ∘ σ⁻¹`.**
-* `TauCeti.finrank_weightSpace_comp_perm`: weight multiplicities are constant on `Sₙ`-orbits.
-* `TauCeti.weightSpace_eq_bot_comp_perm_iff`: so is being a weight at all.
-* `TauCeti.finrank_weightSpace_dominantWeightOf` and
-  `TauCeti.weightSpace_eq_bot_dominantWeightOf_iff`: the dominant representative carries the same
-  multiplicity, so the weights of a representation are determined by the dominant ones.
+* {forward}`TauCeti.weightSpace_map_permutationGL`: *a permutation matrix carries the weight space
+  of $`l` onto the weight space of $`l \circ \sigma^{-1}`.*
+* {forward}`TauCeti.finrank_weightSpace_comp_perm`: weight multiplicities are constant on
+  $`S_n`-orbits.
+* {forward}`TauCeti.weightSpace_eq_bot_comp_perm_iff`: so is being a weight at all.
+* {forward}`TauCeti.finrank_weightSpace_dominantWeightOf` and
+  {forward}`TauCeti.weightSpace_eq_bot_dominantWeightOf_iff`: the dominant representative carries
+  the same multiplicity, so the weights of a representation are determined by the dominant ones.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15: the weights
-  of `GL n` and the Weyl group `Sₙ` permuting them.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15: the weights
+  of $`\operatorname{GL} n` and the Weyl group $`S_n` permuting them.
 -/
 
 public section
@@ -112,7 +118,8 @@ private theorem comp_perm_inv_comp_perm (l : Fin n → ℤ) (σ : Equiv.Perm (Fi
   funext i
   simp
 
-/-- A permutation matrix carries weight vectors of `l` to weight vectors of `l ∘ σ⁻¹`. -/
+/-- A permutation matrix carries weight vectors of {lean}`l` to weight vectors of
+$`l \circ \sigma^{-1}`. -/
 private theorem permutationGL_apply_mem_weightSpace {σ : Equiv.Perm (Fin n)} {l : Fin n → ℤ}
     {w : W} (hw : w ∈ weightSpace ρ l) :
     ρ (permutationGL (k := k) σ) w ∈ weightSpace ρ (l ∘ ⇑σ⁻¹) := by
@@ -121,15 +128,16 @@ private theorem permutationGL_apply_mem_weightSpace {σ : Equiv.Perm (Fin n)} {l
   rw [← mul_apply_eq_comp, ← map_mul, diagGL_mul_permutationGL, map_mul, mul_apply_eq_comp,
     apply_of_mem_weightSpace hw, map_smul, weightChar_comp_perm]
 
-/-- **A permutation matrix carries the weight vectors of `l` exactly onto those of `l ∘ σ⁻¹`.** -/
+/-- *A permutation matrix carries the weight vectors of {lean}`l` exactly onto those of
+$`l \circ \sigma^{-1}`.* -/
 theorem mem_weightSpace_comp_perm_iff (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ) (w : W) :
     ρ (permutationGL (k := k) σ) w ∈ weightSpace ρ (l ∘ ⇑σ⁻¹) ↔ w ∈ weightSpace ρ l := by
   refine ⟨fun h => ?_, permutationGL_apply_mem_weightSpace ρ⟩
   have h' := permutationGL_apply_mem_weightSpace (σ := σ⁻¹) ρ h
   rwa [permutationGL_inv_apply_permutationGL_apply, inv_inv, comp_perm_inv_comp_perm] at h'
 
-/-- **The permutation matrix of `σ` carries the weight space of `l` onto the weight space of
-`l ∘ σ⁻¹`.** -/
+/-- *The permutation matrix of {lean}`σ` carries the weight space of {lean}`l` onto the weight space
+of $`l \circ \sigma^{-1}`.* -/
 theorem weightSpace_map_permutationGL (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ) :
     (weightSpace ρ l).map (ρ (permutationGL (k := k) σ)) = weightSpace ρ (l ∘ ⇑σ⁻¹) := by
   refine le_antisymm ?_ fun v hv => ?_
@@ -141,15 +149,15 @@ theorem weightSpace_map_permutationGL (σ : Equiv.Perm (Fin n)) (l : Fin n → �
     · rw [permutationGL_apply_permutationGL_apply, mul_inv_cancel, map_one, map_one]
       exact (rfl)
 
-/-- **The linear equivalence between the weight spaces of `l` and of `l ∘ σ`** cut out by the
-permutation matrix of `σ⁻¹`. -/
+/-- *The linear equivalence between the weight spaces of {lean}`l` and of $`l \circ \sigma`* cut out
+by the permutation matrix of $`\sigma^{-1}`. -/
 noncomputable def weightSpaceEquivCompPerm (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ) :
     weightSpace ρ l ≃ₗ[k] weightSpace ρ (l ∘ ⇑σ) :=
   (Submodule.equivMapOfInjective _ (injective_permutationGL_apply ρ σ⁻¹) (weightSpace ρ l)).trans
     (LinearEquiv.ofEq _ _ (by rw [weightSpace_map_permutationGL, inv_inv]))
 
-/-- The equivalence between the weight spaces of `l` and of `l ∘ σ` is the action of the
-permutation matrix of `σ⁻¹`. -/
+/-- The equivalence between the weight spaces of {lean}`l` and of $`l \circ \sigma` is the action of
+the permutation matrix of $`\sigma^{-1}`. -/
 @[simp]
 theorem coe_weightSpaceEquivCompPerm_apply (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ)
     (w : weightSpace ρ l) :
@@ -157,7 +165,7 @@ theorem coe_weightSpaceEquivCompPerm_apply (σ : Equiv.Perm (Fin n)) (l : Fin n 
   rw [weightSpaceEquivCompPerm, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply,
     Submodule.coe_equivMapOfInjective_apply]
 
-/-- Its inverse is the action of the permutation matrix of `σ`. -/
+/-- Its inverse is the action of the permutation matrix of {lean}`σ`. -/
 @[simp]
 theorem coe_weightSpaceEquivCompPerm_symm_apply (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ)
     (w : weightSpace ρ (l ∘ ⇑σ)) :
@@ -167,13 +175,13 @@ theorem coe_weightSpaceEquivCompPerm_symm_apply (σ : Equiv.Perm (Fin n)) (l : F
   rw [← coe_weightSpaceEquivCompPerm_apply, LinearEquiv.apply_symm_apply,
     permutationGL_inv_apply_permutationGL_apply]
 
-/-- **Weight multiplicities are constant on `Sₙ`-orbits.** -/
+/-- *Weight multiplicities are constant on $`S_n`-orbits.* -/
 @[simp]
 theorem finrank_weightSpace_comp_perm (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ) :
     finrank k (weightSpace ρ (l ∘ ⇑σ)) = finrank k (weightSpace ρ l) :=
   (weightSpaceEquivCompPerm ρ σ l).symm.finrank_eq
 
-/-- **Being a weight at all is constant on `Sₙ`-orbits.** -/
+/-- *Being a weight at all is constant on $`S_n`-orbits.* -/
 @[simp]
 theorem weightSpace_eq_bot_comp_perm_iff (σ : Equiv.Perm (Fin n)) (l : Fin n → ℤ) :
     weightSpace ρ (l ∘ ⇑σ) = ⊥ ↔ weightSpace ρ l = ⊥ := by

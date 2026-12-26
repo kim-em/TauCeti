@@ -11,68 +11,81 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.ExteriorPower
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic
 public import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl modules of the two extreme shapes: symmetric and exterior powers
 
-The Weyl construction `TauCeti.YoungTableau.weylModule` cuts a subrepresentation of
-`(kⁿ)^{⊗d}` out of a Young symmetrizer `c_t`. This file evaluates it at the two extreme shapes,
-where the symmetrizer degenerates and the answer is a power of the standard representation:
+The Weyl construction {name}`TauCeti.YoungTableau.weylModule` cuts a subrepresentation of
+$`(k^n)^{\otimes d}` out of a Young symmetrizer $`c_t`. This file evaluates it at the two extreme
+shapes, where the symmetrizer degenerates and the answer is a power of the standard representation:
 
-* a shape with **at most one row** has the whole symmetric group as its row group and a trivial
-  column group, so `c_t` is the symmetrization `∑_σ σ` and the Weyl module is `Symᵈ(kⁿ)`;
-* a shape with **at most one column** has the whole symmetric group as its column group and a
-  trivial row group, so `c_t` is the antisymmetrization `∑_σ sgn(σ) σ` and the Weyl module is
-  `⋀ᵈ(kⁿ)`.
+* a shape with *at most one row* has the whole symmetric group as its row group and a trivial column
+  group, so $`c_t` is the symmetrization $`\sum_{\sigma} \sigma` and the Weyl module is
+  $`\operatorname{Sym}^d(k^n)`;
+* a shape with *at most one column* has the whole symmetric group as its column group and a trivial
+  row group, so $`c_t` is the antisymmetrization $`\sum_{\sigma} \operatorname{sgn}(\sigma) \sigma`
+  and the Weyl module is $`\bigwedge^d(k^n)`.
 
 Both are proved the same way, and the two halves of the argument are already in place. On the
-linear-algebra side, `SymmetricPower.toTensorPower` and Mathlib's `exteriorPower.toTensorPower`
-map the symmetric and the exterior power **into** the tensor power, with image exactly the image
-of the symmetrization, respectively antisymmetrization, operator, and are injective because
-composing back is multiplication by `d!`, invertible over a `ℚ`-algebra. On the symmetric-group
-side, the extreme-shape lemmas of `TauCeti/RepresentationTheory/Symmetric/Symmetrizer.lean`
-collapse `c_t` to a single factor and evaluate it in the group algebra, which is read here as an
-operator on the tensor power. Both maps are equivariant for `GL n k`, because
-`GL n k` acts diagonally and the two operators only permute tensor factors; so the identification
-of subspaces is an isomorphism of representations, by
-`Representation.IntertwiningMap.equivOfRange`.
+linear-algebra side, {name}`SymmetricPower.toTensorPower` and Mathlib's
+{name}`exteriorPower.toTensorPower` map the symmetric and the exterior power *into* the tensor
+power, with image exactly the image of the symmetrization, respectively antisymmetrization,
+operator, and are injective because composing back is multiplication by $`d!`, invertible over a
+$`\mathbb{Q}`-algebra. On the symmetric-group side, the extreme-shape lemmas of
+{module}`TauCeti.RepresentationTheory.Symmetric.Symmetrizer` collapse $`c_t` to a single factor and
+evaluate it in the group algebra, which is read here as an operator on the tensor power. Both maps
+are equivariant for $`\operatorname{GL}(n, k)`, because $`\operatorname{GL}(n, k)` acts diagonally
+and the two operators only permute tensor factors; so the identification of subspaces is an
+isomorphism of representations, by {name}`Representation.IntertwiningMap.equivOfRange`.
 
-The hypotheses are stated on the shape, as `μ.colLen 0 ≤ 1` and `μ.rowLen 0 ≤ 1`, which is how
-`TauCeti.YoungTableau.rowSubgroup_eq_top_iff` and
-`TauCeti.YoungTableau.colSubgroup_eq_top_iff` read the two degeneracies off the diagram. No
-condition relating `μ.card` to `n` is needed: for a one-column shape with `μ.card > n` both sides
-are zero, the exterior power because it is above the rank and the Weyl module by
-`TauCeti.YoungTableau.weylModule_eq_bot`, and the isomorphism holds vacuously.
+The hypotheses are stated on the shape, as
+{forward_lean (ns := TauCeti)}`(μ : YoungDiagram).colLen 0 ≤ 1` and
+{forward_lean (ns := TauCeti)}`(μ : YoungDiagram).rowLen 0 ≤ 1`, which is how
+{name}`TauCeti.YoungTableau.rowSubgroup_eq_top_iff` and
+{name}`TauCeti.YoungTableau.colSubgroup_eq_top_iff` read the two degeneracies off the diagram. No
+condition relating {forward_lean (ns := TauCeti)}`(μ : YoungDiagram).card` to $`n` is needed: for a
+one-column shape with {forward_lean (ns := TauCeti)}`(μ : YoungDiagram).card > n` both sides are
+zero, the exterior power because it is above the rank and the Weyl module by
+{name}`TauCeti.YoungTableau.weylModule_eq_bot`, and the isomorphism holds vacuously.
 
 ## Main results
 
-* `TauCeti.YoungTableau.weylRepEquivSymPowerRep`: **`𝕊^{(d)}(kⁿ) ≅ Symᵈ(kⁿ)`**, the Weyl module of
-  a shape with at most one row is the symmetric power, with
-  `TauCeti.weylRepOfShapeEquivSymPowerRep` its shape-indexed form.
-* `TauCeti.YoungTableau.weylRepEquivExtPowerRep`: **`𝕊^{(1ᵈ)}(kⁿ) ≅ ⋀ᵈ(kⁿ)`**, the Weyl module of
-  a shape with at most one column is the exterior power, with
-  `TauCeti.weylRepOfShapeEquivExtPowerRep` its shape-indexed form.
-* `TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_of_rowSubgroup_eq_top` and
-  `TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_of_colSubgroup_eq_top`: the
-  operators on the tensor power that `c_t` becomes at the two extreme shapes.
+* {forward}`TauCeti.YoungTableau.weylRepEquivSymPowerRep`:
+  *$`\mathbb{S}^{(d)}(k^n) \cong \operatorname{Sym}^d(k^n)`*, the Weyl module of a shape with at
+  most one row is the symmetric power, with {forward}`TauCeti.weylRepOfShapeEquivSymPowerRep` its
+  shape-indexed form.
+* {forward}`TauCeti.YoungTableau.weylRepEquivExtPowerRep`:
+  *$`\mathbb{S}^{(1^d)}(k^n) \cong \bigwedge^d(k^n)`*, the Weyl module of a shape with at most one
+  column is the exterior power, with {forward}`TauCeti.weylRepOfShapeEquivExtPowerRep` its
+  shape-indexed form.
+* {forward}`TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_of_rowSubgroup_eq_top`
+  and
+  {forward}`TauCeti.YoungTableau.permTensorActionAlgHom_youngSymmetrizerOver_of_colSubgroup_eq_top`:
+  the operators on the tensor power that $`c_t` becomes at the two extreme shapes.
 
 ## Implementation notes
 
-The symmetric statements are over a base ring in `Type`, not in `Type u`: Mathlib's
-`SymmetricPower R ι M` requires `R` and the index type `ι` to lie in the same universe, and the
-index type here is `Fin μ.card`. The exterior statements carry no such restriction. This matches
-`TauCeti.symPowerRep`, which is already monomorphic for the same reason.
+The symmetric statements are over a base ring in {lean}`Type`, not in {forward_lean}`Type u`:
+Mathlib's
+{lean}`fun (R ι M : Type) [CommSemiring R] [AddCommMonoid M] [Module R M] => SymmetricPower R ι M`
+requires $`R` and the index type $`\iota` to lie in the same universe, and the index type here is
+{forward_lean (ns := TauCeti)}`Fin (μ : YoungDiagram).card`. The exterior statements carry no such
+restriction. This matches {name}`TauCeti.symPowerRep`, which is already monomorphic for the same
+reason.
 
 The results are stated for an arbitrary tableau of the shape, not only for the row-superstandard
 one, since the Weyl module of any tableau of a given shape is the image of an operator that the
 extreme-shape hypothesis pins down completely. The shape-indexed forms are then the special case
-of the row-superstandard tableau, which is what `TauCeti.weylModuleOfShape` is defined from.
+of the row-superstandard tableau, which is what {name}`TauCeti.weylModuleOfShape` is defined from.
 
 ## References
 
-* [W. Fulton and J. Harris, *Representation Theory: A First Course*][fulton-harris1991],
-  Lecture 6, "Weyl's construction", where `𝕊^{(d)}V = Sym^d V` and `𝕊^{(1^d)}V = ⋀^d V` are the
-  two extreme cases of the construction.
+* {cite "fulton-harris1991"}[W. Fulton and J. Harris, _Representation Theory: A First Course_],
+  Lecture 6, "Weyl's construction", where $`\mathbb{S}^{(d)}V = \operatorname{Sym}^d V` and
+  $`\mathbb{S}^{(1^d)}V = \bigwedge^d V` are the two extreme cases of the construction.
 -/
 
 public section
@@ -93,7 +106,7 @@ section Semiring
 variable (k : Type u) [CommSemiring k] [Algebra ℚ k] {μ : YoungDiagram} (n : ℕ)
 
 /-- On a shape with at most one row the Young symmetrizer acts on the tensor power by the
-symmetrization operator `∑_σ σ`. -/
+symmetrization operator $`\sum_{\sigma} \sigma`. -/
 theorem permTensorActionAlgHom_youngSymmetrizerOver_of_rowSubgroup_eq_top (t : YoungTableau μ)
     (h : rowSubgroup t = ⊤) :
     permTensorActionAlgHom k n μ.card (youngSymmetrizerOver k t) =
@@ -104,7 +117,7 @@ theorem permTensorActionAlgHom_youngSymmetrizerOver_of_rowSubgroup_eq_top (t : Y
     rw [permTensorActionAlgHom_of, permTensorAction_apply]
 
 /-- On a shape with at most one row the Young symmetrizer multiplies a symmetric tensor by
-`d!`: each of the `d!` permutations in the symmetrization fixes it. -/
+$`d!`: each of the $`d!` permutations in the symmetrization fixes it. -/
 theorem permTensorActionAlgHom_youngSymmetrizerOver_of_colLen_le_one (t : YoungTableau μ)
     (h : μ.colLen 0 ≤ 1) {x : ⨂[k]^μ.card (Fin n → k)}
     (hx : ∀ σ : Equiv.Perm (Fin μ.card), permTensorAction k n μ.card σ x = x) :
@@ -127,7 +140,7 @@ section Ring
 variable (k : Type u) [CommRing k] [Algebra ℚ k] {μ : YoungDiagram} (n : ℕ)
 
 /-- On a shape with at most one column the Young symmetrizer acts on the tensor power by the
-antisymmetrization operator `∑_σ sgn(σ) σ`. -/
+antisymmetrization operator $`\sum_{\sigma} \operatorname{sgn}(\sigma) \sigma`. -/
 theorem permTensorActionAlgHom_youngSymmetrizerOver_of_colSubgroup_eq_top (t : YoungTableau μ)
     (h : colSubgroup t = ⊤) :
     permTensorActionAlgHom k n μ.card (youngSymmetrizerOver k t) =
@@ -179,11 +192,11 @@ theorem symPowerToTensorPower_toLinearMap (d : ℕ) :
       SymmetricPower.toTensorPower k (Fin d) (Fin n → k) :=
   (rfl)
 
-/-- **The symmetric power is the Weyl module of a shape with at most one row**, by the
-symmetrization `SymmetricPower.toTensorPower`.
+/-- *The symmetric power is the Weyl module of a shape with at most one row*, by the
+symmetrization {name}`SymmetricPower.toTensorPower`.
 
 This runs the direction the construction produces; the public form of the statement is its inverse
-`TauCeti.YoungTableau.weylRepEquivSymPowerRep`. -/
+{forward}`TauCeti.YoungTableau.weylRepEquivSymPowerRep`. -/
 private noncomputable def symPowerRepEquivWeylRep (t : YoungTableau μ) (h : μ.colLen 0 ≤ 1) :
     (symPowerRep k n μ.card).Equiv (YoungTableau.weylRep k n t) :=
   (symPowerToTensorPower k n μ.card).equivOfRange
@@ -195,7 +208,7 @@ private noncomputable def symPowerRepEquivWeylRep (t : YoungTableau μ) (h : μ.
           ((YoungTableau.rowSubgroup_eq_top_iff t).2 h)]
       exact SymmetricPower.range_toTensorPower)
 
-/-- The isomorphism `TauCeti.symPowerRepEquivWeylRep` is the symmetrization, read inside the
+/-- The isomorphism {name}`TauCeti.symPowerRepEquivWeylRep` is the symmetrization, read inside the
 tensor power. -/
 private theorem symPowerRepEquivWeylRep_apply_coe (t : YoungTableau μ) (h : μ.colLen 0 ≤ 1)
     (x : SymmetricPower k (Fin μ.card) (Fin n → k)) :
@@ -204,13 +217,13 @@ private theorem symPowerRepEquivWeylRep_apply_coe (t : YoungTableau μ) (h : μ.
       SymmetricPower.toTensorPower k (Fin μ.card) (Fin n → k) x :=
   Representation.IntertwiningMap.equivOfRange_apply_coe _ _ _ x
 
-/-- **`𝕊^{(d)}(kⁿ) ≅ Symᵈ(kⁿ)`**: the Weyl module of a shape with at most one row is the
-symmetric power of the standard representation. -/
+/-- *$`\mathbb{S}^{(d)}(k^n) \cong \operatorname{Sym}^d(k^n)`*: the Weyl module of a shape with at
+most one row is the symmetric power of the standard representation. -/
 noncomputable def YoungTableau.weylRepEquivSymPowerRep (t : YoungTableau μ) (h : μ.colLen 0 ≤ 1) :
     (YoungTableau.weylRep k n t).Equiv (symPowerRep k n μ.card) :=
   (symPowerRepEquivWeylRep k n t h).symm
 
-/-- The isomorphism `TauCeti.YoungTableau.weylRepEquivSymPowerRep` is inverse to the
+/-- The isomorphism {name}`TauCeti.YoungTableau.weylRepEquivSymPowerRep` is inverse to the
 symmetrization: symmetrizing its value returns the element of the tensor power it was applied
 to. -/
 @[simp]
@@ -222,7 +235,7 @@ theorem YoungTableau.toTensorPower_weylRepEquivSymPowerRep (t : YoungTableau μ)
   rw [YoungTableau.weylRepEquivSymPowerRep, ← symPowerRepEquivWeylRep_apply_coe k n t h,
     Representation.Equiv.apply_symm_apply]
 
-/-- The shape-indexed form of `TauCeti.YoungTableau.weylRepEquivSymPowerRep`. -/
+/-- The shape-indexed form of {name}`TauCeti.YoungTableau.weylRepEquivSymPowerRep`. -/
 noncomputable def weylRepOfShapeEquivSymPowerRep (μ : YoungDiagram) (h : μ.colLen 0 ≤ 1) :
     (weylRepOfShape k n μ).Equiv (symPowerRep k n μ.card) :=
   (YoungTableau.weylRepEquivOfShape k n
@@ -230,7 +243,7 @@ noncomputable def weylRepOfShapeEquivSymPowerRep (μ : YoungDiagram) (h : μ.col
     (YoungTableau.weylRepEquivSymPowerRep k n _ h)
 
 /-- The shape-indexed isomorphism is the tableau-indexed one at the row-superstandard tableau,
-after moving the argument along `TauCeti.YoungTableau.weylRepEquivOfShape`. -/
+after moving the argument along {name}`TauCeti.YoungTableau.weylRepEquivOfShape`. -/
 @[simp]
 theorem weylRepOfShapeEquivSymPowerRep_apply (μ : YoungDiagram) (h : μ.colLen 0 ≤ 1)
     (x : (weylModuleOfShape k n μ).toSubmodule) :
@@ -264,11 +277,11 @@ theorem extPowerToTensorPower_toLinearMap (d : ℕ) :
     (extPowerToTensorPower k n d).toLinearMap = exteriorPower.toTensorPower k (Fin n → k) d :=
   (rfl)
 
-/-- **The exterior power is the Weyl module of a shape with at most one column**, by the
-antisymmetrization `exteriorPower.toTensorPower`.
+/-- *The exterior power is the Weyl module of a shape with at most one column*, by the
+antisymmetrization {name}`exteriorPower.toTensorPower`.
 
 This runs the direction the construction produces; the public form of the statement is its inverse
-`TauCeti.YoungTableau.weylRepEquivExtPowerRep`. -/
+{forward}`TauCeti.YoungTableau.weylRepEquivExtPowerRep`. -/
 private noncomputable def extPowerRepEquivWeylRep (t : YoungTableau μ) (h : μ.rowLen 0 ≤ 1) :
     (extPowerRep k n μ.card).Equiv (YoungTableau.weylRep k n t) :=
   (extPowerToTensorPower k n μ.card).equivOfRange
@@ -280,21 +293,21 @@ private noncomputable def extPowerRepEquivWeylRep (t : YoungTableau μ) (h : μ.
           ((YoungTableau.colSubgroup_eq_top_iff t).2 h)]
       exact exteriorPower.range_toTensorPower μ.card)
 
-/-- The isomorphism `TauCeti.extPowerRepEquivWeylRep` is the antisymmetrization, read inside the
-tensor power. -/
+/-- The isomorphism {name}`TauCeti.extPowerRepEquivWeylRep` is the antisymmetrization, read inside
+the tensor power. -/
 private theorem extPowerRepEquivWeylRep_apply_coe (t : YoungTableau μ) (h : μ.rowLen 0 ≤ 1)
     (x : ⋀[k]^μ.card (Fin n → k)) :
     ((extPowerRepEquivWeylRep k n t h x : (YoungTableau.weylModule k n t).toSubmodule) :
         ⨂[k]^μ.card (Fin n → k)) = exteriorPower.toTensorPower k (Fin n → k) μ.card x :=
   Representation.IntertwiningMap.equivOfRange_apply_coe _ _ _ x
 
-/-- **`𝕊^{(1ᵈ)}(kⁿ) ≅ ⋀ᵈ(kⁿ)`**: the Weyl module of a shape with at most one column is the
-exterior power of the standard representation. -/
+/-- *$`\mathbb{S}^{(1^d)}(k^n) \cong \bigwedge^d(k^n)`*: the Weyl module of a shape with at most one
+column is the exterior power of the standard representation. -/
 noncomputable def YoungTableau.weylRepEquivExtPowerRep (t : YoungTableau μ) (h : μ.rowLen 0 ≤ 1) :
     (YoungTableau.weylRep k n t).Equiv (extPowerRep k n μ.card) :=
   (extPowerRepEquivWeylRep k n t h).symm
 
-/-- The isomorphism `TauCeti.YoungTableau.weylRepEquivExtPowerRep` is inverse to the
+/-- The isomorphism {name}`TauCeti.YoungTableau.weylRepEquivExtPowerRep` is inverse to the
 antisymmetrization: antisymmetrizing its value returns the element of the tensor power it was
 applied to. -/
 @[simp]
@@ -306,7 +319,7 @@ theorem YoungTableau.toTensorPower_weylRepEquivExtPowerRep (t : YoungTableau μ)
   rw [YoungTableau.weylRepEquivExtPowerRep, ← extPowerRepEquivWeylRep_apply_coe k n t h,
     Representation.Equiv.apply_symm_apply]
 
-/-- The shape-indexed form of `TauCeti.YoungTableau.weylRepEquivExtPowerRep`. -/
+/-- The shape-indexed form of {name}`TauCeti.YoungTableau.weylRepEquivExtPowerRep`. -/
 noncomputable def weylRepOfShapeEquivExtPowerRep (μ : YoungDiagram) (h : μ.rowLen 0 ≤ 1) :
     (weylRepOfShape k n μ).Equiv (extPowerRep k n μ.card) :=
   (YoungTableau.weylRepEquivOfShape k n
@@ -314,7 +327,7 @@ noncomputable def weylRepOfShapeEquivExtPowerRep (μ : YoungDiagram) (h : μ.row
     (YoungTableau.weylRepEquivExtPowerRep k n _ h)
 
 /-- The shape-indexed isomorphism is the tableau-indexed one at the row-superstandard tableau,
-after moving the argument along `TauCeti.YoungTableau.weylRepEquivOfShape`. -/
+after moving the argument along {name}`TauCeti.YoungTableau.weylRepEquivOfShape`. -/
 @[simp]
 theorem weylRepOfShapeEquivExtPowerRep_apply (μ : YoungDiagram) (h : μ.rowLen 0 ≤ 1)
     (x : (weylModuleOfShape k n μ).toSubmodule) :

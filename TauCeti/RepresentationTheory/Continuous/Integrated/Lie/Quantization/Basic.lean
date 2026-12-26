@@ -17,50 +17,61 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Geometry.Lie.Basic
 import TauCeti.Geometry.Lie.Exponential.Smoothness
 import TauCeti.MeasureTheory.Function.L1Space.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantization of symbols on the Lie algebra of a Lie group
 
-Let `G` be a Lie group modeled on its Lie algebra `E`, a finite-dimensional real inner-product
-space, and let `π` be a representation of `G` on a complex normed space. A symbol `a` on the
-imaginary dual of `E` acts on the representation by
+Let $`G` be a Lie group modeled on its Lie algebra $`E`, a finite-dimensional real inner-product
+space, and let $`\pi` be a representation of $`G` on a complex normed space. A symbol $`a` on the
+imaginary dual of $`E` acts on the representation by
 
-`Op(a, χ) v = ∫ x, χ x a^∨(x) π (exp x) v dx`,
+$`\operatorname{Op}(a, \chi) v = \int_x \chi(x) \, a^\vee(x) \, \pi(\exp(x)) v \, dx`,
 
-where `a^∨` is the inverse Fourier transform of `a` and `χ` is a cutoff near `0` (see
-`TauCeti.IsQuantizationCutoff`). Writing a functional on `E` with values in `iℝ` as
-`2πi⟪η, ·⟫` with `η ∈ E`, the symbol becomes a function `b : E → ℂ` and `a^∨` becomes Mathlib's
-Fourier transform `𝓕 b`; in this coordinate the operator is `ContRepresentation.quantize π χ b`.
-For a parameter `h > 0` the rescaled operator `Op_h(a, χ)` is the quantization of the dilated
-symbol `fun η ↦ b (h • η)`.
+where $`a^\vee` is the inverse Fourier transform of $`a` and $`\chi` is a cutoff near $`0` (see
+{name (scope := "TauCeti.RepresentationTheory.Continuous.Integrated.Lie.Quantization.Cutoff")}`TauCeti.IsQuantizationCutoff`).
+Writing a functional on $`E` with values in $`i\mathbb{R}` as $`2\pi i \langle \eta, \cdot \rangle`
+with $`\eta \in E`, the symbol becomes a function $`b : E \to \mathbb{C}` and $`a^\vee` becomes
+Mathlib's Fourier transform $`\mathcal{F} b`; in this coordinate the operator is
+{forward}`ContRepresentation.quantize` $`\pi\ \chi\ b`. For a parameter $`h > 0` the rescaled
+operator $`\operatorname{Op}_h(a, \chi)` is the quantization of the dilated symbol
+$`\eta \mapsto b(h \eta)`.
 
 This file records the basic properties of the quantization map: it is linear in the vector and in
 the symbol, it vanishes on non-integrable symbols, it is bounded on a unitary representation by the
-`L¹` norm of `χ 𝓕 b`, the rescaled operator is
-`Op_h(a, χ) v = ∫ x, χ (h • x) 𝓕 b x π (exp (h • x)) v dx`, and for an even real cutoff the adjoint
-of the quantization of `b` is the quantization of its complex conjugate `star b`.
+$`L^1` norm of $`\chi \mathcal{F} b`, the rescaled operator is
+$`\operatorname{Op}_h(a, \chi) v = \int_x \chi(h x) \, \mathcal{F} b(x) \, \pi(\exp(h x)) v \, dx`,
+and for an even real cutoff the adjoint of the quantization of $`b` is the quantization of its
+complex conjugate $`\operatorname{star}(b)`.
 
 ## Main definitions
 
-* `ContRepresentation.quantize π χ b v`: the quantization `∫ x, (χ x * 𝓕 b x) • π (exp x) v`.
+* {forward}`ContRepresentation.quantize` $`\pi\ \chi\ b\ v`: the quantization
+  $`\int_x (\chi(x) \, \mathcal{F} b(x)) \cdot \pi(\exp(x)) v`.
 
 ## Main statements
 
-* `ContRepresentation.integrable_quantize_integrand`: for an integrable symbol, a strongly
+* {forward}`ContRepresentation.integrable_quantize_integrand`: for an integrable symbol, a strongly
   continuous representation and a continuous compactly supported cutoff, the defining integrand is
   integrable.
-* `ContRepresentation.quantize_add_left`, `ContRepresentation.quantize_smul_left`: linearity in the
-  symbol; `ContRepresentation.quantize_add_right`, `ContRepresentation.quantize_smul_right`:
-  linearity in the vector.
-* `ContRepresentation.norm_quantize_le`: `‖Op(b, χ) v‖ ≤ (∫ x, |χ x| ‖𝓕 b x‖) ‖v‖` for a unitary
-  representation.
-* `ContRepresentation.quantize_comp_smul`: the change of variables for the rescaled operator.
-* `ContRepresentation.inner_quantize_left`: `⟪Op(b, χ) v, w⟫ = ⟪v, Op(star b, χ) w⟫` for a
-  strongly continuous unitary representation and an even continuous compactly supported cutoff.
+* {forward}`ContRepresentation.quantize_add_left`, {forward}`ContRepresentation.quantize_smul_left`:
+  linearity in the symbol; {forward}`ContRepresentation.quantize_add_right`,
+  {forward}`ContRepresentation.quantize_smul_right`: linearity in the vector.
+* {forward}`ContRepresentation.norm_quantize_le`:
+  $`\|\operatorname{Op}(b, \chi) v\| \le \left(\int_x |\chi(x)| \, \|\mathcal{F} b(x)\|\right) \|v\|`
+  for a unitary representation.
+* {forward}`ContRepresentation.quantize_comp_smul`: the change of variables for the rescaled
+  operator.
+* {forward}`ContRepresentation.inner_quantize_left`:
+  $`\langle \operatorname{Op}(b, \chi) v, w \rangle = \langle v, \operatorname{Op}(\operatorname{star}(b), \chi) w \rangle`
+  for a strongly continuous unitary representation and an even continuous compactly supported
+  cutoff.
 
 ## References
 
-* P. D. Nelson, A. Venkatesh, *The orbit method and analysis of automorphic forms*, Acta Math.
+* P. D. Nelson, A. Venkatesh, _The orbit method and analysis of automorphic forms_, Acta Math.
   226 (2021), §§2.1–2.5 and Lemma 8.8.
 -/
 
@@ -83,12 +94,14 @@ section NormedSpace
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   (π : ContRepresentation ℂ G V) (χ : E → ℝ)
 
-/-- The **quantization** of a symbol `b : E → ℂ` against the cutoff `χ` (Nelson–Venkatesh (2.1)):
-`π.quantize χ b v = ∫ x, (χ x * 𝓕 b x) • π (exp x) v`, the integral over the Lie algebra `E` with
-its inner-product Lebesgue measure and `exp` the exponential map `mulInvariantExp` of `G`. The
-symbol is written in the coordinate `ξ = 2πi⟪η, ·⟫` of the imaginary dual, in which the inverse
-Fourier transform of the symbol is Mathlib's Fourier transform `𝓕 b`. The rescaled operator
-`Op_h(b, χ)` is `π.quantize χ (fun η ↦ b (h • η))`. -/
+/-- The *quantization* of a symbol $`b : E \to \mathbb{C}` against the cutoff {lean}`χ`
+(Nelson–Venkatesh (2.1)):
+$`\operatorname{quantize}_\pi(\chi, b) v = \int_x (\chi(x) \, \mathcal{F} b(x)) \cdot \pi(\exp(x)) v`,
+the integral over the Lie algebra {lean}`E` with its inner-product Lebesgue measure and $`\exp` the
+exponential map {name}`mulInvariantExp` of {lean}`G`. The symbol is written in the coordinate
+$`\xi = 2\pi i \langle \eta, \cdot \rangle` of the imaginary dual, in which the inverse Fourier
+transform of the symbol is Mathlib's Fourier transform {lean}`𝓕 b`. The rescaled operator
+$`\operatorname{Op}_h(b, \chi)` is $`\operatorname{quantize}_\pi(\chi, \eta \mapsto b(h \eta))`. -/
 noncomputable def quantize (b : E → ℂ) (v : V) : V :=
   ∫ x : E, ((χ x : ℂ) * 𝓕 b x) • π (mulInvariantExp (I := 𝓘(ℝ, E)) (G := G) x) v
 
@@ -159,9 +172,10 @@ theorem quantize_add_right (hπ : ∀ v, Continuous fun g ↦ π g v) (hχ : Con
       (π.integrable_quantize_integrand χ hπ hχ hχc hb w)
   · simp [π.quantize_of_not_integrable χ hb]
 
-/-- **The rescaled quantization**: for `h ≠ 0`, the quantization of the dilated symbol
-`fun η ↦ b (h • η)` is `∫ x, (χ (h • x) * 𝓕 b x) • π (exp (h • x)) v`. This is the formula
-`Op_h(a, χ) = ∫ χ(hx) a^∨(x) π(exp(hx)) dx` of Nelson–Venkatesh (2.2). -/
+/-- *The rescaled quantization*: for $`h \ne 0`, the quantization of the dilated symbol
+{lean}`fun η ↦ b (h • η)` is $`\int_x (\chi(h x) \, \mathcal{F} b(x)) \cdot \pi(\exp(h x)) v`. This
+is the formula $`\operatorname{Op}_h(a, \chi) = \int \chi(hx) \, a^\vee(x) \, \pi(\exp(hx)) \, dx`
+of Nelson–Venkatesh (2.2). -/
 theorem quantize_comp_smul (b : E → ℂ) {h : ℝ} (hh : h ≠ 0) (v : V) :
     π.quantize χ (fun η ↦ b (h • η)) v =
       ∫ x : E, ((χ (h • x) : ℂ) * 𝓕 b x) •
@@ -181,19 +195,20 @@ section InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
   (π : ContRepresentation ℂ G V) (χ : E → ℝ)
 
-/-- **The `L¹` bound** (Nelson–Venkatesh, Lemma 8.8): on a unitary representation,
-`‖Op(b, χ) v‖ ≤ (∫ x, |χ x| ‖𝓕 b x‖) ‖v‖`. -/
+/-- *The $`L^1` bound* (Nelson–Venkatesh, Lemma 8.8): on a unitary representation,
+$`\|\operatorname{Op}(b, \chi) v\| \le \left(\int_x |\chi(x)| \, \|\mathcal{F} b(x)\|\right) \|v\|`.
+-/
 theorem norm_quantize_le (hπ : π.IsUnitary) (b : E → ℂ) (v : V) :
     ‖π.quantize χ b v‖ ≤ (∫ x : E, |χ x| * ‖𝓕 b x‖) * ‖v‖ := by
   rw [← integral_mul_const, quantize_def]
   refine (norm_integral_le_integral_norm _).trans_eq (integral_congr_ae (.of_forall fun x ↦ ?_))
   simp [norm_smul, hπ.norm_map]
 
-/-- **The adjoint of a quantization** (Nelson–Venkatesh, §2.3): for a strongly continuous unitary
-representation and an even continuous compactly supported cutoff, the adjoint of the quantization
-of `b` is the quantization of its complex conjugate,
-`⟪π.quantize χ b v, w⟫ = ⟪v, π.quantize χ (star b) w⟫`. In particular a real symbol quantizes to a
-symmetric operator. -/
+/-- *The adjoint of a quantization* (Nelson–Venkatesh, §2.3): for a strongly continuous unitary
+representation and an even continuous compactly supported cutoff, the adjoint of the quantization of
+{lean}`b` is the quantization of its complex conjugate,
+{lean}`⟪π.quantize χ b v, w⟫_ℂ = ⟪v, π.quantize χ (star b) w⟫_ℂ`. In particular a real symbol
+quantizes to a symmetric operator. -/
 theorem inner_quantize_left [CompleteSpace V] (hπ : π.IsUnitary)
     (hπc : ∀ v, Continuous fun g ↦ π g v) (hχ : Continuous χ) (hχc : HasCompactSupport χ)
     (hχe : χ.Even) (b : E → ℂ) (v w : V) :

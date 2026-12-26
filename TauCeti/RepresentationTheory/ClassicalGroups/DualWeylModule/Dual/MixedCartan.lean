@@ -10,67 +10,88 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Dual.B
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.MixedCartan
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Multiplication.Gram
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed Cartan embedding and the Cartan product of mixed weights
 
-Let `μ` and `μ''` be Young diagrams, let `μ'` be the diagram complementary to `μ''` in `N` rows
-(the same number of columns, of heights `N - μ''.colLen j` in reversed order), and let `ν` be the
-diagram whose rows are those of `μ` and `μ'` added up. Then `ν` is the mixed weight with
-positive part `μ` and negative part `μ''`: its Weyl module, twisted by `det ^ (-D)` with
-`D = μ''.rowLen 0`, is the Cartan component of the tensor product of the Weyl module of `μ` and
-the dual of that of `μ''`.
+Let $`\mu` and $`\mu''` be Young diagrams, let $`\mu'` be the diagram complementary to $`\mu''` in
+$`N` rows (the same number of columns, of heights $`N - \operatorname{colLen}(\mu'', j)` in reversed
+order), and let $`\nu` be the diagram whose rows are those of $`\mu` and $`\mu'` added up. Then
+$`\nu` is the mixed weight with positive part $`\mu` and negative part $`\mu''`: its Weyl module,
+twisted by $`\det^{-D}` with $`D = \operatorname{rowLen}(\mu'', 0)`, is the Cartan component of the
+tensor product of the Weyl module of $`\mu` and the dual of that of $`\mu''`.
 
-The *mixed Cartan matrix* `mixedCartanMatrix hrow hcol h` is the integer matrix
-`(1 ⊗ₖ J) * C`, where `C = mulMatrix ℤ N h` is the multiplication matrix splitting `ν` into `μ`
-and `μ'`, and `J = dualIsometryMatrix hrow hcol` identifies `μ'` with the dual of `μ''`.
+The _mixed Cartan matrix_ {forward}`TauCeti.DualWeylModule.mixedCartanMatrix` of the hypotheses
+hrow, hcol and h is the integer matrix $`(1 \otimes_k J) \cdot C`, where
+$`C = \operatorname{mulMatrix}(\mathbb{Z}, N, h)` is the multiplication matrix splitting $`\nu` into
+$`\mu` and $`\mu'`, and $`J = \operatorname{dualIsometryMatrix}(\mathrm{hrow}, \mathrm{hcol})`
+identifies $`\mu'` with the dual of $`\mu''`.
 
-For a splitting `ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` of the letters, with inclusion matrices
-`ι₁ = 1.submatrix ε.symm Sum.inl` and `ι₂ = 1.submatrix ε.symm Sum.inr`, the Cartan product
-`cartanProduct L ι₁ ι₂ y η` of a vector `y` of `μ` in `N₁` letters and a vector `η` of `μ''` in
-`N₂` letters is sent by the mixed Cartan matrix to the tensor of their images.
+For a splitting {forward_lean (ns := TauCeti.DualWeylModule)}`(ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N)` of the
+letters, with inclusion matrices
+$`\iota_1 = 1.\operatorname{submatrix}(\varepsilon^{-1}, \mathrm{inl})` and
+$`\iota_2 = 1.\operatorname{submatrix}(\varepsilon^{-1}, \mathrm{inr})` (see
+{name}`Matrix.submatrix`), the Cartan product
+$`\operatorname{cartanProduct}(L, \iota_1, \iota_2, y, \eta)` of a vector $`y` of $`\mu` in $`N_1`
+letters and a vector $`\eta` of $`\mu''` in $`N_2` letters is sent by the mixed Cartan matrix to the
+tensor of their images.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.mixedCartanMatrix`: the integer matrix `(1 ⊗ₖ J) * C`, with defining
-  equation `TauCeti.DualWeylModule.mixedCartanMatrix_def`.
+* {forward}`TauCeti.DualWeylModule.mixedCartanMatrix`: the integer matrix
+  $`(1 \otimes_k J) \cdot C`, with defining equation
+  {forward}`TauCeti.DualWeylModule.mixedCartanMatrix_def`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.exists_mul_mixedCartanMatrix_eq_one`: it has an integer left inverse.
-* `transpose_mixedCartanMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mixedCartanMatrix`: it is
-  an isometry for the Gram matrices, `Mᵀ * (G_μ ⊗ₖ G_μ'') * M = G_ν`.
-* `TauCeti.DualWeylModule.mixedCartanMatrix_mulVec_evalVector` and
-  `TauCeti.DualWeylModule.mixedCartanMatrix_mulVec_evalVector_one`: it sends the evaluation vector
-  of an invertible `y` to the tensor of the evaluation vectors of `y` and of
-  `y⁻¹ᵀ * Fin.revPerm.toPEquiv.toMatrix` (up to `y.det ^ D`); at `y = 1`, to the tensor of the
-  evaluation vectors of `1` and of the reversal.
-* `TauCeti.DualWeylModule.mixedCartanMatrix_mul_schurRep`: it intertwines
-  `schurRep ν (-D) g` with `schurMatrix μ g ⊗ₖ schurMatrix μ'' g⁻¹ᵀ`.
-* `TauCeti.DualWeylModule.mixedCartanMatrix_mul_mul_schurMatrix_kronecker_schurMatrix`: for an
-  integer left inverse `L₀`, `M * L₀` fixes `schurMatrix μ ι₁ ⊗ₖ schurMatrix μ'' ι₂`.
-* `TauCeti.DualWeylModule.mixedCartanMatrix_mulVec_cartanProduct`: over every commutative ring, it
-  sends the Cartan product `cartanProduct L ι₁ ι₂ y η` to the tensor of `schurMatrix μ ι₁ *ᵥ y`
-  and `schurMatrix μ'' ι₂ *ᵥ η`.
-* `TauCeti.DualWeylModule.exists_mixedCartanMatrix_mulVec_eq`: hence the tensor of
-  `schurMatrix μ ι₁ *ᵥ y` and `schurMatrix μ'' ι₂ *ᵥ η` lies in its range.
-* `TauCeti.DualWeylModule.schurRep_mulVec_cartanProduct_mixedCartan`: `schurRep ν (-D) g` moves
-  the Cartan product to `cartanProduct L (g * ι₁) (g⁻¹ᵀ * ι₂) y η`.
-* `TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_cartanProduct_mixedCartan`: the
-  squared Gram norm of the Cartan product is the product of those of `y` and `η`.
+* {forward}`TauCeti.DualWeylModule.exists_mul_mixedCartanMatrix_eq_one`: it has an integer left
+  inverse.
+* {forward (full := TauCeti.DualWeylModule.transpose_mixedCartanMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mixedCartanMatrix)}`transpose_mixedCartanMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mixedCartanMatrix`:
+  it is an isometry for the Gram matrices, $`M^T (G_\mu \otimes_k G_{\mu''}) M = G_\nu`.
+* {forward}`TauCeti.DualWeylModule.mixedCartanMatrix_mulVec_evalVector` and
+  {forward}`TauCeti.DualWeylModule.mixedCartanMatrix_mulVec_evalVector_one`: it sends the evaluation
+  vector of an invertible $`y` to the tensor of the evaluation vectors of $`y` and of
+  $`y^{-1T} \cdot P_{\operatorname{rev}}` (up to $`\det(y)^D`); at $`y = 1`, to the tensor of the
+  evaluation vectors of $`1` and of the reversal.
+* {forward}`TauCeti.DualWeylModule.mixedCartanMatrix_mul_schurRep`: it intertwines
+  $`\operatorname{schurRep}(\nu, -D, g)` with
+  $`\operatorname{schurMatrix}(\mu, g) \otimes_k \operatorname{schurMatrix}(\mu'', g^{-1T})`.
+* {forward}`TauCeti.DualWeylModule.mixedCartanMatrix_mul_mul_schurMatrix_kronecker_schurMatrix`: for
+  an integer left inverse $`L_0`, $`M \cdot L_0` fixes
+  $`\operatorname{schurMatrix}(\mu, \iota_1) \otimes_k \operatorname{schurMatrix}(\mu'', \iota_2)`.
+* {forward}`TauCeti.DualWeylModule.mixedCartanMatrix_mulVec_cartanProduct`: over every commutative
+  ring, it sends the Cartan product $`\operatorname{cartanProduct}(L, \iota_1, \iota_2, y, \eta)` to
+  the tensor of $`\operatorname{schurMatrix}(\mu, \iota_1) \cdot y` and
+  $`\operatorname{schurMatrix}(\mu'', \iota_2) \cdot \eta`.
+* {forward}`TauCeti.DualWeylModule.exists_mixedCartanMatrix_mulVec_eq`: hence the tensor of
+  $`\operatorname{schurMatrix}(\mu, \iota_1) \cdot y` and
+  $`\operatorname{schurMatrix}(\mu'', \iota_2) \cdot \eta` lies in its range.
+* {forward}`TauCeti.DualWeylModule.schurRep_mulVec_cartanProduct_mixedCartan`:
+  $`\operatorname{schurRep}(\nu, -D, g)` moves the Cartan product to
+  $`\operatorname{cartanProduct}(L, g \cdot \iota_1, g^{-1T} \cdot \iota_2, y, \eta)`.
+* {forward}`TauCeti.DualWeylModule.star_dotProduct_gramMatrix_mulVec_cartanProduct_mixedCartan`: the
+  squared Gram norm of the Cartan product is the product of those of $`y` and $`\eta`.
 
 ## Attribution
 
-Adapted from `New.mixedWeight`, `New.GL.MixedCartanEmbedding`, `New.nonempty_mixedCartanEmbedding`,
-`New.Rows.exists_mixedCartan_mulVec_eq_tensor_weylEval`,
-`New.Rows.mixedCartan_mulVec_cartanProduct`, `New.Rows.weylRep_mulVec_cartanProduct`, and
-`New.Rows.weylNormSq_cartanProduct` in `src/Lib/GLn/Dual.lean` of
+Adapted from the source's definition of the mixed weight, its structure of mixed Cartan embeddings
+for the general linear group, its lemma that a mixed Cartan embedding exists, its lemma that the
+tensor of Weyl evaluations lies in the range of the mixed Cartan map, its lemma computing the mixed
+Cartan map on the Cartan product, its lemma moving the Cartan product by the Weyl representation,
+and its lemma computing the Weyl norm of the Cartan product in [src/Lib/GLn/Dual.lean][Dual] of
 leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0), revision `bc0e48a9c6`, which descends from grh-lean
+Apache 2.0), revision [bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from grh-lean
 (https://github.com/lsernau/grh-lean). Here the statements are for one general linear group, the
-mixed weight is given by the diagrams `μ'` and `ν` with the defining hypotheses, the Cartan product
-is that of `TauCeti.DualWeylModule.cartanProduct` for an arbitrary left inverse, and the image of
-the Cartan product is computed over every commutative ring, through an integer matrix identity.
+mixed weight is given by the diagrams $`\mu'` and $`\nu` with the defining hypotheses, the Cartan
+product is that of {name}`TauCeti.DualWeylModule.cartanProduct` for an arbitrary left inverse, and
+the image of the Cartan product is computed over every commutative ring, through an integer matrix
+identity.
+
+[Dual]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Dual.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -88,22 +109,24 @@ variable [DecidableEq (BoundedSSYT N μ)] (hrow : μ'.rowLen 0 = μ''.rowLen 0)
   (hcol : ∀ j : Fin (μ''.rowLen 0), μ'.colLen (j.rev.cast hrow.symm) + μ''.colLen j = N)
   (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
 
-/-- The *mixed Cartan matrix* `(1 ⊗ₖ J) * C`: the multiplication matrix `C = mulMatrix ℤ N h`
-splitting `ν` into `μ` and `μ'`, followed on the second factor by the duality matrix
-`J = dualIsometryMatrix hrow hcol` from `μ'` to the complementary diagram `μ''`. -/
+/-- The _mixed Cartan matrix_ $`(1 \otimes_k J) \cdot C`: the multiplication matrix
+$`C = \operatorname{mulMatrix}(\mathbb{Z}, N, h)` splitting {lean}`ν` into {lean}`μ` and {lean}`μ'`,
+followed on the second factor by the duality matrix $`J` =
+{name}`TauCeti.DualWeylModule.dualIsometryMatrix` of hrow and hcol from {lean}`μ'` to the
+complementary diagram {lean}`μ''`. -/
 noncomputable def mixedCartanMatrix :
     Matrix (BoundedSSYT N μ × BoundedSSYT N μ'') (BoundedSSYT N ν) ℤ :=
   ((1 : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) ℤ) ⊗ₖ dualIsometryMatrix hrow hcol) *
     mulMatrix ℤ N h
 
-/-- Defining equation of `mixedCartanMatrix`. -/
+/-- Defining equation of {name}`mixedCartanMatrix`. -/
 theorem mixedCartanMatrix_def :
     mixedCartanMatrix hrow hcol h =
       ((1 : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) ℤ) ⊗ₖ dualIsometryMatrix hrow hcol) *
         mulMatrix ℤ N h :=
   (rfl)
 
-/-- Base change of the mixed Cartan matrix to any commutative ring `R`. -/
+/-- Base change of the mixed Cartan matrix to any commutative ring {lean}`R`. -/
 theorem mixedCartanMatrix_map :
     (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) =
       ((1 : Matrix (BoundedSSYT N μ) (BoundedSSYT N μ) R) ⊗ₖ
@@ -119,7 +142,7 @@ theorem exists_mul_mixedCartanMatrix_eq_one [DecidableEq (BoundedSSYT N ν)] :
   exact exists_mul_one_kronecker_mul_mulMatrix_eq_one hKJ
 
 /-- The mixed Cartan matrix is an isometry for the Gram matrices:
-`Mᵀ * ((G_μ ⊗ₖ G_μ'') * M) = G_ν`. -/
+$`M^T ((G_\mu \otimes_k G_{\mu''}) M) = G_\nu`. -/
 theorem transpose_mixedCartanMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mixedCartanMatrix :
     (mixedCartanMatrix hrow hcol h)ᵀ *
         ((gramMatrix ℤ N μ ⊗ₖ gramMatrix ℤ N μ'') * mixedCartanMatrix hrow hcol h) =
@@ -140,9 +163,10 @@ theorem transpose_mixedCartanMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mixe
     _ = gramMatrix ℤ N ν := by
         rw [hJ, transpose_mulMatrix_mul_gramMatrix_kronecker_gramMatrix_mul_mulMatrix]
 
-/-- The mixed Cartan matrix on the evaluation vector of an invertible `N × N` matrix `y`: the
-first factor is the evaluation vector of `y` for `μ`, the second is `y.det ^ D` times the
-evaluation vector of `y⁻¹ᵀ * Fin.revPerm.toPEquiv.toMatrix` for `μ''`, with `D = μ''.rowLen 0`. -/
+/-- The mixed Cartan matrix on the evaluation vector of an invertible $`N \times N` matrix
+{lean}`y`: the first factor is the evaluation vector of {lean}`y` for {lean}`μ`, the second is
+$`\det(y)^D` times the evaluation vector of {lean}`y⁻¹ᵀ * Fin.revPerm.toPEquiv.toMatrix` for
+{lean}`μ''`, with $`D = \operatorname{rowLen}(\mu'', 0)`. -/
 theorem mixedCartanMatrix_mulVec_evalVector (hν : ν.colLen 0 ≤ N)
     {y : Matrix (Fin N) (Fin N) R} (hy : IsUnit y.det) :
     (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) *ᵥ evalVector ν hν y =
@@ -153,9 +177,9 @@ theorem mixedCartanMatrix_mulVec_evalVector (hν : ν.colLen 0 ≤ N)
     dualIsometryMatrix_mulVec_evalVector hrow hcol hy]
   simp only [Pi.smul_apply, smul_eq_mul]
 
-/-- At `y = 1`, the mixed Cartan matrix sends the evaluation vector of the identity for `ν` to the
-tensor of the evaluation vectors of the identity for `μ` and of the reversal permutation matrix
-for `μ''`. -/
+/-- At $`y = 1`, the mixed Cartan matrix sends the evaluation vector of the identity for {lean}`ν`
+to the tensor of the evaluation vectors of the identity for {lean}`μ` and of the reversal
+permutation matrix for {lean}`μ''`. -/
 theorem mixedCartanMatrix_mulVec_evalVector_one (hν : ν.colLen 0 ≤ N) :
     (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) *ᵥ evalVector ν hν 1 =
       fun p ↦ evalVector μ ((YoungDiagram.colLen_le_of_rowLen_eq_add_left h 0).trans hν) 1 p.1 *
@@ -164,8 +188,9 @@ theorem mixedCartanMatrix_mulVec_evalVector_one (hν : ν.colLen 0 ≤ N) :
   rw [mixedCartanMatrix_mulVec_evalVector hrow hcol h hν (by simp)]
   simp
 
-/-- The mixed Cartan matrix intertwines the representation `schurRep ν (-D) g` of weight `ν`
-twisted by `det ^ (-D)`, `D = μ''.rowLen 0`, with `schurMatrix μ g ⊗ₖ schurMatrix μ'' g⁻¹ᵀ`. -/
+/-- The mixed Cartan matrix intertwines the representation $`\operatorname{schurRep}(\nu, -D, g)` of
+weight {lean}`ν` twisted by $`\det^{-D}`, $`D = \operatorname{rowLen}(\mu'', 0)`, with
+$`\operatorname{schurMatrix}(\mu, g) \otimes_k \operatorname{schurMatrix}(\mu'', g^{-1T})`. -/
 theorem mixedCartanMatrix_mul_schurRep [DecidableEq (BoundedSSYT N ν)] (g : GL (Fin N) R) :
     (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) *
         (schurRep ν (-(μ''.rowLen 0 : ℤ)) g : Matrix _ _ R) =
@@ -181,11 +206,14 @@ theorem mixedCartanMatrix_mul_schurRep [DecidableEq (BoundedSSYT N ν)] (g : GL 
 
 variable {N₁ N₂ : ℕ} (ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N)
 
-/-- Let `ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` split the letters, with inclusion matrices
-`ι₁ = 1.submatrix ε.symm Sum.inl` and `ι₂ = 1.submatrix ε.symm Sum.inr`. For invertible `A` and
-`C` of sizes `N₁` and `N₂`, the tensor of `schurMatrix μ ι₁ *ᵥ evalVector μ hμ A` and
-`schurMatrix μ'' ι₂ *ᵥ evalVector μ'' hμ'' C` is the image under the mixed Cartan matrix of
-`det Y ^ (-D)` times the evaluation vector of the block matrix `Y` with blocks `A` and `C⁻¹ᵀ`. -/
+/-- Let {lean}`ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` split the letters, with inclusion matrices
+$`\iota_1` = {lean}`(1 : Matrix _ (Fin N₁ ⊕ Fin N₂) R).submatrix ε.symm Sum.inl` and
+$`\iota_2` = {lean}`(1 : Matrix _ (Fin N₁ ⊕ Fin N₂) R).submatrix ε.symm Sum.inr`. For invertible
+{lean}`A` and {lean}`C` of sizes {lean}`N₁` and {lean}`N₂`, the tensor of
+$`\operatorname{schurMatrix}(\mu, \iota_1) \cdot \operatorname{evalVector}(\mu, h_\mu, A)` and
+$`\operatorname{schurMatrix}(\mu'', \iota_2) \cdot \operatorname{evalVector}(\mu'', h_{\mu''}, C)`
+is the image under the mixed Cartan matrix of $`\det Y^{-D}` times the evaluation vector of the
+block matrix $`Y` with blocks {lean}`A` and $`C^{-1T}`. -/
 private theorem exists_mixedCartanMatrix_mulVec_eq_evalVector (hμ : μ.colLen 0 ≤ N₁)
     (hμ'' : μ''.colLen 0 ≤ N₂)
     {A : Matrix (Fin N₁) (Fin N₁) R} {C : Matrix (Fin N₂) (Fin N₂) R} (hA : IsUnit A.det)
@@ -242,8 +270,9 @@ private theorem exists_mixedCartanMatrix_mulVec_eq_evalVector (hμ : μ.colLen 0
   linear_combination (evalVector μ (hμ.trans hN₁) Y p.1 *
     evalVector μ'' (hμ''.trans hN₂) (Y⁻¹ᵀ * Fin.revPerm.toPEquiv.toMatrix) p.2) * hdet
 
-/-- Over `ℚ`, the tensor of `schurMatrix μ ι₁ *ᵥ y` and `schurMatrix μ'' ι₂ *ᵥ η` lies in the
-range of the mixed Cartan matrix, for all `y` and `η`. -/
+/-- Over $`\mathbb{Q}`, the tensor of $`\operatorname{schurMatrix}(\mu, \iota_1) \cdot y` and
+$`\operatorname{schurMatrix}(\mu'', \iota_2) \cdot \eta` lies in the range of the mixed Cartan
+matrix, for all {lean}`y` and {lean}`η`. -/
 private theorem exists_mixedCartanMatrix_mulVec_eq_rat (hμ : μ.colLen 0 ≤ N₁)
     (hμ'' : μ''.colLen 0 ≤ N₂) (y : BoundedSSYT N₁ μ → ℚ) (η : BoundedSSYT N₂ μ'' → ℚ) :
     ∃ v : BoundedSSYT N ν → ℚ, (mixedCartanMatrix hrow hcol h).map (Int.castRingHom ℚ) *ᵥ v =
@@ -271,10 +300,13 @@ private theorem exists_mixedCartanMatrix_mulVec_eq_rat (hμ : μ.colLen 0 ≤ N�
         simpa [B, W, Submodule.Quotient.mk_eq_zero] using ⟨v, hv⟩
   simpa [B, W, Submodule.Quotient.mk_eq_zero] using LinearMap.congr_fun₂ hB y η
 
-/-- Let `ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` split the letters, with integer inclusion matrices
-`ι₁ = 1.submatrix ε.symm Sum.inl` and `ι₂ = 1.submatrix ε.symm Sum.inr`, and let `L₀` be an
-integer left inverse of the mixed Cartan matrix `M`. Then `M * L₀` fixes the columns of
-`schurMatrix μ ι₁ ⊗ₖ schurMatrix μ'' ι₂`, which therefore lie in the range of `M`. -/
+/-- Let {lean}`ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` split the letters, with integer inclusion matrices
+$`\iota_1` = {lean}`(1 : Matrix _ (Fin N₁ ⊕ Fin N₂) ℤ).submatrix ε.symm Sum.inl` and
+$`\iota_2` = {lean}`(1 : Matrix _ (Fin N₁ ⊕ Fin N₂) ℤ).submatrix ε.symm Sum.inr`, and let
+{lean}`L₀` be an integer left inverse of the mixed Cartan matrix $`M`. Then $`M \cdot L_0` fixes
+the columns of
+$`\operatorname{schurMatrix}(\mu, \iota_1) \otimes_k \operatorname{schurMatrix}(\mu'', \iota_2)`,
+which therefore lie in the range of $`M`. -/
 theorem mixedCartanMatrix_mul_mul_schurMatrix_kronecker_schurMatrix [DecidableEq (BoundedSSYT N ν)]
     {L₀ : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ × BoundedSSYT N μ'') ℤ}
     (hL₀ : L₀ * mixedCartanMatrix hrow hcol h = 1) :
@@ -325,11 +357,14 @@ theorem mixedCartanMatrix_mul_mul_schurMatrix_kronecker_schurMatrix [DecidableEq
   rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, ← hv', Matrix.mulVec_mulVec v L, hL,
     Matrix.one_mulVec]
 
-/-- Let `ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` split the letters, with inclusion matrices
-`ι₁ = 1.submatrix ε.symm Sum.inl` and `ι₂ = 1.submatrix ε.symm Sum.inr`, and let `L` be a left
-inverse of the mixed Cartan matrix `M` over a commutative ring `R`. Then `M` sends the Cartan
-product `cartanProduct L ι₁ ι₂ y η` to the tensor of `schurMatrix μ ι₁ *ᵥ y` and
-`schurMatrix μ'' ι₂ *ᵥ η`. -/
+/-- Let {lean}`ε : Fin N₁ ⊕ Fin N₂ ≃ Fin N` split the letters, with inclusion matrices
+$`\iota_1` = {lean}`(1 : Matrix _ (Fin N₁ ⊕ Fin N₂) R).submatrix ε.symm Sum.inl` and
+$`\iota_2` = {lean}`(1 : Matrix _ (Fin N₁ ⊕ Fin N₂) R).submatrix ε.symm Sum.inr`, and let
+{lean}`L` be a left inverse of the mixed Cartan matrix $`M` over a commutative ring {lean}`R`. Then
+$`M` sends the Cartan product $`\operatorname{cartanProduct}(L, \iota_1, \iota_2, y, \eta)` to the
+tensor of
+$`\operatorname{schurMatrix}(\mu, \iota_1) \cdot y` and
+$`\operatorname{schurMatrix}(\mu'', \iota_2) \cdot \eta`. -/
 theorem mixedCartanMatrix_mulVec_cartanProduct [DecidableEq (BoundedSSYT N ν)]
     {L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ × BoundedSSYT N μ'') R}
     (hL : L * (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) = 1)
@@ -352,9 +387,10 @@ theorem mixedCartanMatrix_mulVec_cartanProduct [DecidableEq (BoundedSSYT N ν)]
   simp only [← Matrix.mulVec_mulVec]
   rw [Matrix.mulVec_mulVec _ L, hL, Matrix.one_mulVec]
 
-/-- With `ε`, `ι₁`, `ι₂` as in `mixedCartanMatrix_mulVec_cartanProduct`, the tensor of
-`schurMatrix μ ι₁ *ᵥ y` and `schurMatrix μ'' ι₂ *ᵥ η` lies in the range of the mixed Cartan
-matrix, for all `y` and `η` over a commutative ring `R`. -/
+/-- With {lean}`ε`, $`\iota_1`, $`\iota_2` as in {name}`mixedCartanMatrix_mulVec_cartanProduct`, the
+tensor of $`\operatorname{schurMatrix}(\mu, \iota_1) \cdot y` and
+$`\operatorname{schurMatrix}(\mu'', \iota_2) \cdot \eta` lies in the range of the mixed Cartan
+matrix, for all {lean}`y` and {lean}`η` over a commutative ring {lean}`R`. -/
 theorem exists_mixedCartanMatrix_mulVec_eq (y : BoundedSSYT N₁ μ → R)
     (η : BoundedSSYT N₂ μ'' → R) :
     ∃ v : BoundedSSYT N ν → R, (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) *ᵥ v =
@@ -369,10 +405,12 @@ theorem exists_mixedCartanMatrix_mulVec_eq (y : BoundedSSYT N₁ μ → R)
     rw [← Matrix.map_mul, hL₀, Matrix.map_one _ (map_zero _) (map_one _)]
   exact ⟨_, mixedCartanMatrix_mulVec_cartanProduct hrow hcol h ε hL y η⟩
 
-/-- With `ε`, `ι₁`, `ι₂`, `L` as in `mixedCartanMatrix_mulVec_cartanProduct`, the representation
-`schurRep ν (-D) g`, `D = μ''.rowLen 0`, moves the Cartan product at `1` to the Cartan product at
-`g`:
-`schurRep ν (-D) g *ᵥ cartanProduct L ι₁ ι₂ y η = cartanProduct L (g * ι₁) (g⁻¹ᵀ * ι₂) y η`. -/
+/-- With {lean}`ε`, $`\iota_1`, $`\iota_2`, {lean}`L` as in
+{name}`mixedCartanMatrix_mulVec_cartanProduct`, the representation
+$`\operatorname{schurRep}(\nu, -D, g)`, $`D = \operatorname{rowLen}(\mu'', 0)`, moves the Cartan
+product at $`1` to the Cartan product at {lean}`g`:
+$`\operatorname{schurRep}(\nu, -D, g) \cdot \operatorname{cartanProduct}(L, \iota_1, \iota_2, y, \eta) = \operatorname{cartanProduct}(L, g \cdot \iota_1, g^{-1T} \cdot \iota_2, y, \eta)`.
+-/
 theorem schurRep_mulVec_cartanProduct_mixedCartan [DecidableEq (BoundedSSYT N ν)]
     {L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ × BoundedSSYT N μ'') R}
     (hL : L * (mixedCartanMatrix hrow hcol h).map (Int.castRingHom R) = 1)
@@ -391,9 +429,10 @@ theorem schurRep_mulVec_cartanProduct_mixedCartan [DecidableEq (BoundedSSYT N ν
   exact smul_schurMatrix_mulVec_cartanProduct hL hM.symm
     (mixedCartanMatrix_mulVec_cartanProduct hrow hcol h ε hL y η)
 
-/-- Over a commutative star ring `R`, with `ε`, `ι₁`, `ι₂`, `L` as in
-`mixedCartanMatrix_mulVec_cartanProduct`, the Cartan product `cartanProduct L ι₁ ι₂ y η` has
-squared Gram norm `star w ⬝ᵥ G_ν *ᵥ w` the product of those of `y` and `η`. -/
+/-- Over a commutative star ring {lean}`R`, with {lean}`ε`, $`\iota_1`, $`\iota_2`, {lean}`L` as in
+{name}`mixedCartanMatrix_mulVec_cartanProduct`, the Cartan product
+$`\operatorname{cartanProduct}(L, \iota_1, \iota_2, y, \eta)` has squared Gram norm
+$`\operatorname{star}(w) \cdot G_\nu w` the product of those of {lean}`y` and {lean}`η`. -/
 theorem star_dotProduct_gramMatrix_mulVec_cartanProduct_mixedCartan [StarRing R]
     [DecidableEq (BoundedSSYT N ν)]
     {L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ × BoundedSSYT N μ'') R}

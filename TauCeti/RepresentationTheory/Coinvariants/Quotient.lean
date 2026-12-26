@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Coinvariants
 public import TauCeti.RepresentationTheory.Subrepresentation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel on coinvariants of a quotient
 
-For a subrepresentation `U` of `V`, the kernel of `V_G → (V/U)_G` is the image of `U` in
-`V_G`. The surjection `Subrepresentation.toCoinvariantsKer` allows one to push multiplicities
-on `U` directly to this kernel. Its own kernel measures the relations from the ambient
-representation, which can be larger than the relations within `U`.
+For a subrepresentation $`U` of $`V`, the kernel of $`V_G \to (V/U)_G` is the image of $`U` in
+$`V_G`. The surjection {forward}`Subrepresentation.toCoinvariantsKer` allows one to push
+multiplicities on $`U` directly to this kernel. Its own kernel measures the relations from the
+ambient representation, which can be larger than the relations within $`U`.
 -/
 
 public section

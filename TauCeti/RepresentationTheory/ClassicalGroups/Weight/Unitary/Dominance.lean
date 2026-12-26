@@ -9,10 +9,12 @@ public import Mathlib.Data.List.Sort
 public import TauCeti.RepresentationTheory.ClassicalGroups.Weight.Unitary
 import Mathlib.Data.List.Pairwise
 
+set_option doc.verso true
+
 /-!
 # Dominance of unitary Levi weights
 
-For the block order of Allen et al., *Potential automorphy over CM fields*, equation (2.2.2),
+For the block order of Allen et al., _Potential automorphy over CM fields_, equation (2.2.2),
 the unitary weight is dominant exactly when both Levi rows are descending and the largest
 chosen entry is at most the negative of the largest conjugate entry. The inequality is imposed
 only when both rows have a first entry, so the criterion also covers rank zero.

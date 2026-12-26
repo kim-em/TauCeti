@@ -19,68 +19,97 @@ import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeylEquiv
 import TauCeti.RepresentationTheory.ClassicalGroups.Unitary.Trick
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Rep.DirectSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branching rule and intertwiner lines for Schur-matrix Weyl representations
 
-This file connects the Schur-matrix model `TauCeti.DualWeylModule.schurRep` (and its multi-place
-Kronecker product `TauCeti.DualWeylModule.prodSchurRep`) to the multiplicity-free branching rule
-from `GL (N + 1) ℂ` to `GL N ℂ` (`TauCeti.nonempty_equiv_rationalWeylRep_comp_glBlockSucc`).
+This file connects the Schur-matrix model {name}`TauCeti.DualWeylModule.schurRep` (and its
+multi-place Kronecker product {name}`TauCeti.DualWeylModule.prodSchurRep`) to the multiplicity-free
+branching rule from $`\operatorname{GL} (N + 1) \mathbb{C}` to $`\operatorname{GL} N \mathbb{C}`
+({name}`TauCeti.nonempty_equiv_rationalWeylRep_comp_glBlockSucc`).
 
 ## Main results
 
-* `TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_comp_glBlockSucc`: the restriction to
-  `GL (Fin N) ℂ` is a direct sum of Schur-matrix representations, one per interlacing weight.
-* `TauCeti.DualWeylModule.schurRep_glBlockSucc_equivariant_iff_unitary`: a complex matrix
-  intertwines `schurRep μ e ∘ glBlockSucc` with `schurRep μ₀ e₀` on `GL (Fin N) ℂ` if and only
-  if it intertwines them on `unitaryGroup (Fin N) ℂ`.
-* `TauCeti.DualWeylModule.finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc`: when
-  `μ.colLen 0 ≤ N + 1` and `μ₀.colLen 0 ≤ N`, the space of `GL (Fin N) ℂ`-intertwiners from
-  `(ofGL (schurRep μ e)).comp (glBlockSucc ℂ N)` to `ofGL (schurRep μ₀ e₀)` has dimension `1`
-  when `(weightOfShape N μ₀).shift e₀` interlaces `(weightOfShape (N + 1) μ).shift e`, and `0`
+* {forward}`TauCeti.DualWeylModule.nonempty_equiv_ofGL_schurRep_comp_glBlockSucc`: the restriction
+  to {forward_lean}`GL (Fin N) ℂ` is a direct sum of Schur-matrix representations, one per
+  interlacing weight.
+* {forward}`TauCeti.DualWeylModule.schurRep_glBlockSucc_equivariant_iff_unitary`: a complex matrix
+  intertwines $`\operatorname{schurRep}(\mu, e) \circ \operatorname{glBlockSucc}` with
+  $`\operatorname{schurRep}(\mu_0, e_0)` on {forward_lean}`GL (Fin N) ℂ` if and only if it
+  intertwines them on {forward_lean (ns := Matrix)}`unitaryGroup (Fin N) ℂ`.
+* {forward}`TauCeti.DualWeylModule.finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc`: when
+  {forward_lean}`(μ : YoungDiagram).colLen 0 ≤ N + 1` and
+  {forward_lean}`(μ₀ : YoungDiagram).colLen 0 ≤ N`, the space of
+  {forward_lean}`GL (Fin N) ℂ`-intertwiners from
+  $`\operatorname{ofGL}(\operatorname{schurRep}(\mu, e)) \circ \operatorname{glBlockSucc}(\mathbb{C}, N)`
+  to $`\operatorname{ofGL}(\operatorname{schurRep}(\mu_0, e_0))` has dimension $`1` when
+  {forward_lean (ns := TauCeti.DualWeylModule)}`(weightOfShape N μ₀).shift e₀` interlaces
+  {forward_lean (ns := TauCeti.DualWeylModule)}`(weightOfShape (N + 1) μ).shift e`, and $`0`
   otherwise.
-* `TauCeti.DualWeylModule.finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc_comp_toUnits`
+* {forward}`TauCeti.DualWeylModule.finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc_comp_toUnits`
   gives the same dimension for the unitary block action.
-* `TauCeti.DualWeylModule.exists_ne_zero_schurRep_glBlockSucc_equivariant`: when
-  `μ.colLen 0 ≤ N + 1`, `μ₀.colLen 0 ≤ N`, and `(weightOfShape N μ₀).shift e₀` interlaces
-  `(weightOfShape (N + 1) μ).shift e`, there is a nonzero `GL (Fin N) ℂ`-equivariant matrix
-  spanning all `unitaryGroup (Fin N) ℂ`-equivariant matrices.
-* `TauCeti.DualWeylModule.colLen_le_and_mem_interlacingWeights_of_ne_zero_equivariant`: conversely,
-  a nonzero `unitaryGroup (Fin N) ℂ`-equivariant matrix forces both shape bounds and interlacing.
-* `TauCeti.DualWeylModule.exists_ne_zero_prodSchurRep_glBlockSucc_equivariant`: for a finite
-  family satisfying `(μ τ).colLen 0 ≤ N τ + 1`, `(μ₀ τ).colLen 0 ≤ N τ`, and interlacing at every
-  place `τ`, the Kronecker product of single-place intertwiners gives a nonzero
-  `∏ τ, GL (Fin (N τ)) ℂ`-equivariant matrix.
-* `TauCeti.DualWeylModule.prodSchurRep_glBlockSucc_equivariant_iff_unitary`: a complex matrix
-  intertwines `prodSchurRep μ e` (along `glBlockSucc`) with `prodSchurRep μ₀ e₀` on
-  `∏ τ, GL (Fin (N τ)) ℂ` if and only if it intertwines them on
-  `∏ τ, unitaryGroup (Fin (N τ)) ℂ`.
-* `TauCeti.DualWeylModule.exists_eq_smul_kroneckerPi_of_prodSchurRep_glBlockSucc_equivariant`:
-  any Kronecker product of nonzero single-place `unitaryGroup (Fin (N τ)) ℂ`-equivariant matrices
-  spans all `∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant complex matrices (the shape bounds and
-  interlacing are derived from the existence of nonzero intertwiners).
-* `TauCeti.DualWeylModule.ne_zero_of_spans_unitary_branching` and
-  `TauCeti.DualWeylModule.prodSchurRep_glBlockSucc_equivariant_iff_exists_smul`: under the shape
-  bounds `∀ τ, (μ τ).colLen 0 ≤ N τ + 1`, `∀ τ, (μ₀ τ).colLen 0 ≤ N τ` and interlacing at every
-  place, any matrix whose complex multiples exhaust the
-  `∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant matrices is nonzero; if in addition it is
-  unitary-equivariant, its complex multiples coincide with the
-  `∏ τ, GL (Fin (N τ)) ℂ`-equivariant matrices.
+* {forward}`TauCeti.DualWeylModule.exists_ne_zero_schurRep_glBlockSucc_equivariant`: when
+  {forward_lean}`(μ : YoungDiagram).colLen 0 ≤ N + 1`,
+  {forward_lean}`(μ₀ : YoungDiagram).colLen 0 ≤ N`, and
+  {forward_lean (ns := TauCeti.DualWeylModule)}`(weightOfShape N μ₀).shift e₀` interlaces
+  {forward_lean (ns := TauCeti.DualWeylModule)}`(weightOfShape (N + 1) μ).shift e`, there is a
+  nonzero {forward_lean}`GL (Fin N) ℂ`-equivariant matrix spanning all
+  {forward_lean (ns := Matrix)}`unitaryGroup (Fin N) ℂ`-equivariant matrices.
+* {forward}`TauCeti.DualWeylModule.colLen_le_and_mem_interlacingWeights_of_ne_zero_equivariant`:
+  conversely, a nonzero {forward_lean (ns := Matrix)}`unitaryGroup (Fin N) ℂ`-equivariant matrix
+  forces both shape bounds and interlacing.
+* {forward}`TauCeti.DualWeylModule.exists_ne_zero_prodSchurRep_glBlockSucc_equivariant`: for a
+  finite family satisfying $`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau) + 1`,
+  $`\operatorname{colLen}(\mu_0(\tau), 0) \le N(\tau)`, and interlacing at every place $`\tau`, the
+  Kronecker product of single-place intertwiners gives a nonzero
+  $`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant matrix.
+* {forward}`TauCeti.DualWeylModule.prodSchurRep_glBlockSucc_equivariant_iff_unitary`: a complex
+  matrix intertwines $`\operatorname{prodSchurRep}(\mu, e)` (along
+  {forward_lean (ns := TauCeti.DualWeylModule)}`glBlockSucc`) with
+  $`\operatorname{prodSchurRep}(\mu_0, e_0)` on
+  $`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), \mathbb{C})` if and only if it
+  intertwines them on
+  $`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`.
+* {forward}`TauCeti.DualWeylModule.exists_eq_smul_kroneckerPi_of_prodSchurRep_glBlockSucc_equivariant`:
+  any Kronecker product of nonzero single-place
+  $`\operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant matrices spans
+  all
+  $`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant
+  complex matrices (the shape bounds and interlacing are derived from the existence of nonzero
+  intertwiners).
+* {forward}`TauCeti.DualWeylModule.ne_zero_of_spans_unitary_branching` and
+  {forward}`TauCeti.DualWeylModule.prodSchurRep_glBlockSucc_equivariant_iff_exists_smul`: under the
+  shape bounds $`\forall \tau, \operatorname{colLen}(\mu(\tau), 0) \le N(\tau) + 1`,
+  $`\forall \tau, \operatorname{colLen}(\mu_0(\tau), 0) \le N(\tau)` and interlacing at every place,
+  any matrix whose complex multiples exhaust the
+  $`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant
+  matrices is nonzero; if in addition it is unitary-equivariant, its complex multiples coincide with
+  the $`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant
+  matrices.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), Theorem 8.1.1 (multiplicity-free branching from `GL_N` to `GL_{N-1}`).
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Grad. Texts in Math. **129**,
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), Theorem 8.1.1 (multiplicity-free branching from $`\operatorname{GL}_N` to
+  $`\operatorname{GL}_{N-1}`).
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Grad. Texts in Math. *129*,
   Springer (1991), Lecture 15.
 
 ## Provenance
 
-`TauCeti.DualWeylModule.exists_eq_smul_kroneckerPi_of_prodSchurRep_glBlockSucc_equivariant`
-supplies the Kronecker-product spanning step for the multi-place branching uniqueness in
-`New.GL.exists_branching_matrix` in `grh/src/Lib/GLn/Branching/IntegralMap.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), in Tau Ceti's semistandard-tableau model `prodSchurRep`.
+{forward}`TauCeti.DualWeylModule.exists_eq_smul_kroneckerPi_of_prodSchurRep_glBlockSucc_equivariant`
+supplies the Kronecker-product spanning step for the multi-place branching uniqueness in the
+source's branching-matrix existence lemma in
+[grh/src/Lib/GLn/Branching/IntegralMap.lean][IntegralMap] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), in Tau Ceti's semistandard-tableau model
+{name (full := TauCeti.DualWeylModule.prodSchurRep)}`prodSchurRep`.
+
+[IntegralMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/IntegralMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -129,9 +158,10 @@ private theorem isIntertwiningMap_schurRep_glBlockSucc_iff
   exact isIntertwiningMap_ofGL_comp_mulVecLin_iff (schurRep (R := ℂ) (N := N + 1) μ e)
     (schurRep (R := ℂ) (N := N) μ₀ e₀) (glBlockSucc ℂ N) (MonoidHom.id _) T
 
-/-- **Unitary trick for branching intertwiners.** A complex matrix intertwines
-`schurRep μ e ∘ glBlockSucc` with `schurRep μ₀ e₀` for all `g : GL (Fin N) ℂ` if and only if it
-does so for all unitary matrices `u : unitaryGroup (Fin N) ℂ`. -/
+/-- *Unitary trick for branching intertwiners.* A complex matrix intertwines
+$`\operatorname{schurRep}(\mu, e) \circ \operatorname{glBlockSucc}` with
+$`\operatorname{schurRep}(\mu_0, e_0)` for all $`g` in {lean}`GL (Fin N) ℂ` if and only if it does
+so for all unitary matrices $`u` in {lean}`unitaryGroup (Fin N) ℂ`. -/
 theorem schurRep_glBlockSucc_equivariant_iff_unitary
     (T : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) μ) ℂ) :
     (∀ g : GL (Fin N) ℂ,
@@ -159,10 +189,11 @@ theorem schurRep_glBlockSucc_equivariant_iff_unitary
         ((isRationalRep_ofGL_schurRep (N + 1) μ e).comp_glBlockSucc)
         (isRationalRep_ofGL_schurRep N μ₀ e₀) hu')
 
-/-- **Multiplicity-free branching dimension for Schur-matrix representations.** When
-`μ.colLen 0 ≤ N + 1` and `μ₀.colLen 0 ≤ N`, the space of `GL (Fin N) ℂ`-intertwiners from
-`(ofGL (schurRep μ e)).comp (glBlockSucc ℂ N)` to `ofGL (schurRep μ₀ e₀)` has dimension `1` if
-`(weightOfShape N μ₀).shift e₀` interlaces `(weightOfShape (N + 1) μ).shift e`, and `0`
+/-- *Multiplicity-free branching dimension for Schur-matrix representations.* When
+{lean}`μ.colLen 0 ≤ N + 1` and {lean}`μ₀.colLen 0 ≤ N`, the space of
+{lean}`GL (Fin N) ℂ`-intertwiners from {lean}`(ofGL (schurRep μ e)).comp (glBlockSucc ℂ N)` to
+$`\operatorname{ofGL}(\operatorname{schurRep}(\mu_0, e_0))` has dimension $`1` if
+{lean}`(weightOfShape N μ₀).shift e₀` interlaces {lean}`(weightOfShape (N + 1) μ).shift e`, and $`0`
 otherwise. -/
 theorem finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc
     (hμ : μ.colLen 0 ≤ N + 1) (hμ₀ : μ₀.colLen 0 ≤ N) :
@@ -190,10 +221,11 @@ theorem finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc_comp_toUnits
   exact (hρ.intertwiningMapEquiv hσ).finrank_eq.trans
     (finrank_intertwiningMap_ofGL_schurRep_comp_glBlockSucc hμ hμ₀)
 
-/-- **Existence and uniqueness of a single-place branching intertwiner.** When `μ.colLen 0 ≤ N + 1`,
-`μ₀.colLen 0 ≤ N`, and `(weightOfShape N μ₀).shift e₀` interlaces
-`(weightOfShape (N + 1) μ).shift e`, there is a nonzero `GL (Fin N) ℂ`-equivariant matrix `T₀`
-whose complex multiples are all `unitaryGroup (Fin N) ℂ`-equivariant matrices. -/
+/-- *Existence and uniqueness of a single-place branching intertwiner.* When
+{lean}`μ.colLen 0 ≤ N + 1`, {lean}`μ₀.colLen 0 ≤ N`, and {lean}`(weightOfShape N μ₀).shift e₀`
+interlaces {lean}`(weightOfShape (N + 1) μ).shift e`, there is a nonzero
+{lean}`GL (Fin N) ℂ`-equivariant matrix $`T_0` whose complex multiples are all
+{lean}`unitaryGroup (Fin N) ℂ`-equivariant matrices. -/
 theorem exists_ne_zero_schurRep_glBlockSucc_equivariant
     (hμ : μ.colLen 0 ≤ N + 1) (hμ₀ : μ₀.colLen 0 ≤ N)
     (hint : (weightOfShape N μ₀).shift e₀ ∈
@@ -233,10 +265,11 @@ theorem exists_ne_zero_schurRep_glBlockSucc_equivariant
     rw [IntertwiningMap.toLinearMap_smul, map_smul] at hmat
     exact (Matrix.toMatrix'_mulVecLin T).symm.trans hmat
 
-/-- **Converse to single-place branching existence.** If there is a nonzero
-`unitaryGroup (Fin N) ℂ`-equivariant matrix between `schurRep μ e ∘ glBlockSucc` and
-`schurRep μ₀ e₀`, then `μ.colLen 0 ≤ N + 1`, `μ₀.colLen 0 ≤ N`, and
-`(weightOfShape N μ₀).shift e₀` interlaces `(weightOfShape (N + 1) μ).shift e`. -/
+/-- *Converse to single-place branching existence.* If there is a nonzero
+{lean}`unitaryGroup (Fin N) ℂ`-equivariant matrix between
+$`\operatorname{schurRep}(\mu, e) \circ \operatorname{glBlockSucc}` and
+$`\operatorname{schurRep}(\mu_0, e_0)`, then {lean}`μ.colLen 0 ≤ N + 1`, {lean}`μ₀.colLen 0 ≤ N`,
+and {lean}`(weightOfShape N μ₀).shift e₀` interlaces {lean}`(weightOfShape (N + 1) μ).shift e`. -/
 theorem colLen_le_and_mem_interlacingWeights_of_ne_zero_equivariant
     {B : Matrix (BoundedSSYT N μ₀) (BoundedSSYT (N + 1) μ) ℂ} (hB_ne : B ≠ 0)
     (hB_eq : ∀ u : unitaryGroup (Fin N) ℂ,
@@ -283,10 +316,13 @@ variable {N : Φ → ℕ} {μ μ₀ : Φ → YoungDiagram} {e e₀ : Φ → ℤ}
 variable [∀ τ, DecidableEq (BoundedSSYT (N τ + 1) (μ τ))]
 variable [∀ τ, DecidableEq (BoundedSSYT (N τ) (μ₀ τ))]
 
-/-- **Existence of a nonzero multi-place branching intertwiner.** When `(μ τ).colLen 0 ≤ N τ + 1`,
-`(μ₀ τ).colLen 0 ≤ N τ`, and the shifted highest weight `(weightOfShape (N τ) (μ₀ τ)).shift (e₀ τ)`
-interlaces `(weightOfShape (N τ + 1) (μ τ)).shift (e τ)` at every place `τ`, the Kronecker product
-of single-place intertwiners yields a nonzero `∏ τ, GL (Fin (N τ)) ℂ`-equivariant matrix. -/
+/-- *Existence of a nonzero multi-place branching intertwiner.* When
+$`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau) + 1`,
+$`\operatorname{colLen}(\mu_0(\tau), 0) \le N(\tau)`, and the shifted highest weight
+$`\operatorname{shift}(\operatorname{weightOfShape}(N(\tau), \mu_0(\tau)), e_0(\tau))` interlaces
+$`\operatorname{shift}(\operatorname{weightOfShape}(N(\tau) + 1, \mu(\tau)), e(\tau))` at every
+place $`\tau`, the Kronecker product of single-place intertwiners yields a nonzero
+$`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant matrix. -/
 theorem exists_ne_zero_prodSchurRep_glBlockSucc_equivariant
     (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ + 1) (hμ₀ : ∀ τ, (μ₀ τ).colLen 0 ≤ N τ)
     (hint : ∀ τ, (weightOfShape (N τ) (μ₀ τ)).shift (e₀ τ) ∈
@@ -310,10 +346,12 @@ theorem exists_ne_zero_prodSchurRep_glBlockSucc_equivariant
     funext τ
     exact hT_eq τ (g τ)
 
-/-- **Single-coordinate slice equivalence for multi-place branching intertwiners.** Intertwining
-`prodSchurRep μ e` (along `glBlockSucc`) with `prodSchurRep μ₀ e₀` at `Pi.mulSingle τ₀ h` is
-equivalent to every `τ₀`-slice intertwining `schurRep (μ τ₀) (e τ₀) (glBlockSucc _ _ h)` with
-`schurRep (μ₀ τ₀) (e₀ τ₀) h`. -/
+/-- *Single-coordinate slice equivalence for multi-place branching intertwiners.* Intertwining
+$`\operatorname{prodSchurRep}(\mu, e)` (along {name}`glBlockSucc`) with
+$`\operatorname{prodSchurRep}(\mu_0, e_0)` at
+{lean}`(Pi.mulSingle τ₀ h : ∀ τ, GL (Fin (N τ)) ℂ)` is equivalent to every {lean}`τ₀`-slice
+intertwining {lean}`schurRep (μ τ₀) (e τ₀) (glBlockSucc _ _ h)` with
+{lean}`schurRep (μ₀ τ₀) (e₀ τ₀) h`. -/
 private theorem prodSchurRep_glBlockSucc_mulSingle_equivariant_iff_slice
     (T : Matrix (∀ τ, BoundedSSYT (N τ) (μ₀ τ)) (∀ τ, BoundedSSYT (N τ + 1) (μ τ)) ℂ)
     (τ₀ : Φ) (h : GL (Fin (N τ₀)) ℂ) :
@@ -334,10 +372,11 @@ private theorem prodSchurRep_glBlockSucc_mulSingle_equivariant_iff_slice
   rw [hgl, coe_prodSchurRep_mulSingle (N := fun τ ↦ N τ + 1) μ e,
     coe_prodSchurRep_mulSingle (N := N) μ₀ e₀, mul_kroneckerPi_update_one_eq_iff_slice]
 
-/-- **Unitary slice equivariance for multi-place branching intertwiners.** If `T` intertwines
-`prodSchurRep μ e` (along `glBlockSucc`) with `prodSchurRep μ₀ e₀` on
-`∏ τ, unitaryGroup (Fin (N τ)) ℂ`, then every `τ₀`-slice of `T` is
-`unitaryGroup (Fin (N τ₀)) ℂ`-equivariant. -/
+/-- *Unitary slice equivariance for multi-place branching intertwiners.* If {lean}`T` intertwines
+$`\operatorname{prodSchurRep}(\mu, e)` (along {name}`glBlockSucc`) with
+$`\operatorname{prodSchurRep}(\mu_0, e_0)` on
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`, then every
+{lean}`τ₀`-slice of {lean}`T` is {lean}`unitaryGroup (Fin (N τ₀)) ℂ`-equivariant. -/
 private theorem prodSchurRep_glBlockSucc_slice_equivariant
     (T : Matrix (∀ τ, BoundedSSYT (N τ) (μ₀ τ)) (∀ τ, BoundedSSYT (N τ + 1) (μ τ)) ℂ)
     (hu : ∀ u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ,
@@ -363,10 +402,12 @@ private theorem prodSchurRep_glBlockSucc_slice_equivariant
   exact (prodSchurRep_glBlockSucc_mulSingle_equivariant_iff_slice T τ₀
     (Unitary.toUnits u₀)).mp hu0 i j
 
-/-- **Single-coordinate unitary trick for multi-place branching intertwiners.** If a complex matrix
-`T` intertwines `prodSchurRep μ e` (along `glBlockSucc`) with `prodSchurRep μ₀ e₀` on
-`∏ τ, unitaryGroup (Fin (N τ)) ℂ`, then it intertwines them on every single-coordinate element
-`Pi.mulSingle τ₀ h` (`h : GL (Fin (N τ₀)) ℂ`). -/
+/-- *Single-coordinate unitary trick for multi-place branching intertwiners.* If a complex matrix
+{lean}`T` intertwines $`\operatorname{prodSchurRep}(\mu, e)` (along {name}`glBlockSucc`) with
+$`\operatorname{prodSchurRep}(\mu_0, e_0)` on
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`, then it
+intertwines them on every single-coordinate element
+{lean}`(Pi.mulSingle τ₀ h : ∀ τ, GL (Fin (N τ)) ℂ)` ({lean}`h : GL (Fin (N τ₀)) ℂ`). -/
 private theorem prodSchurRep_glBlockSucc_mulSingle_equivariant
     (T : Matrix (∀ τ, BoundedSSYT (N τ) (μ₀ τ)) (∀ τ, BoundedSSYT (N τ + 1) (μ τ)) ℂ)
     (hu : ∀ u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ,
@@ -386,10 +427,10 @@ private theorem prodSchurRep_glBlockSucc_mulSingle_equivariant
       (Matrix.of fun r c ↦ T (Function.update i τ₀ r) (Function.update j τ₀ c))).mpr
       (prodSchurRep_glBlockSucc_slice_equivariant T hu τ₀ i j) h
 
-/-- **Multi-place unitary trick for branching intertwiners.** A complex matrix intertwines
-`prodSchurRep μ e` (along `glBlockSucc`) with `prodSchurRep μ₀ e₀` for all
-`g : ∀ τ, GL (Fin (N τ)) ℂ` if and only if it does so for all
-`u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ`. -/
+/-- *Multi-place unitary trick for branching intertwiners.* A complex matrix intertwines
+$`\operatorname{prodSchurRep}(\mu, e)` (along {name}`glBlockSucc`) with
+$`\operatorname{prodSchurRep}(\mu_0, e_0)` for all $`g` in {lean}`∀ τ, GL (Fin (N τ)) ℂ` if and only
+if it does so for all $`u` in {lean}`∀ τ, unitaryGroup (Fin (N τ)) ℂ`. -/
 theorem prodSchurRep_glBlockSucc_equivariant_iff_unitary
     (T : Matrix (∀ τ, BoundedSSYT (N τ) (μ₀ τ)) (∀ τ, BoundedSSYT (N τ + 1) (μ τ)) ℂ) :
     (∀ g : ∀ τ, GL (Fin (N τ)) ℂ,
@@ -419,10 +460,12 @@ theorem prodSchurRep_glBlockSucc_equivariant_iff_unitary
   exact Submonoid.pi_mem_of_mulSingle_mem (H := H) g fun τ ↦
     prodSchurRep_glBlockSucc_mulSingle_equivariant T hu τ (g τ)
 
-/-- **Any Kronecker product of nonzero single-place branching intertwiners spans the multi-place
-intertwiner line.** If each `B τ` is a nonzero `unitaryGroup (Fin (N τ)) ℂ`-equivariant matrix,
-then every `∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant matrix `T` is a complex multiple of
-`kroneckerPi B`. -/
+/-- *Any Kronecker product of nonzero single-place branching intertwiners spans the multi-place
+intertwiner line.* If each $`B \tau` is a nonzero
+$`\operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant matrix, then
+every
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant
+matrix {lean}`T` is a complex multiple of {lean}`kroneckerPi B`. -/
 theorem exists_eq_smul_kroneckerPi_of_prodSchurRep_glBlockSucc_equivariant
     (B : ∀ τ, Matrix (BoundedSSYT (N τ) (μ₀ τ)) (BoundedSSYT (N τ + 1) (μ τ)) ℂ)
     (hB_ne : ∀ τ, B τ ≠ 0)
@@ -447,10 +490,12 @@ theorem exists_eq_smul_kroneckerPi_of_prodSchurRep_glBlockSucc_equivariant
   obtain ⟨cT, hcT⟩ := hspan₀ _ (prodSchurRep_glBlockSucc_slice_equivariant T hT τ₀ i j)
   exact ⟨cT * cB⁻¹, by rw [hcT, hcB, smul_smul, inv_mul_cancel_right₀ hcB_ne]⟩
 
-/-- **Nonvanishing of a spanning branching matrix.** When `(μ τ).colLen 0 ≤ N τ + 1`,
-`(μ₀ τ).colLen 0 ≤ N τ`, and the shifted highest weights interlace at every place `τ`, if every
-`∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant matrix is a complex multiple of `br`, then
-`br ≠ 0`. -/
+/-- *Nonvanishing of a spanning branching matrix.* When
+$`\operatorname{colLen}(\mu(\tau), 0) \le N(\tau) + 1`,
+$`\operatorname{colLen}(\mu_0(\tau), 0) \le N(\tau)`, and the shifted highest weights interlace at
+every place $`\tau`, if every
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant
+matrix is a complex multiple of {lean}`br`, then $`br \ne 0`. -/
 theorem ne_zero_of_spans_unitary_branching
     (hμ : ∀ τ, (μ τ).colLen 0 ≤ N τ + 1) (hμ₀ : ∀ τ, (μ₀ τ).colLen 0 ≤ N τ)
     (hint : ∀ τ, (weightOfShape (N τ) (μ₀ τ)).shift (e₀ τ) ∈
@@ -470,10 +515,13 @@ theorem ne_zero_of_spans_unitary_branching
   rintro rfl
   simp [hc] at hT₀_ne
 
-/-- **Characterization of the branching intertwiner line.** If `br` is
-`∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant and its complex multiples exhaust the
-`∏ τ, unitaryGroup (Fin (N τ)) ℂ`-equivariant matrices, then a complex matrix `T` is
-`∏ τ, GL (Fin (N τ)) ℂ`-equivariant if and only if `T = c • br` for some `c : ℂ`. -/
+/-- *Characterization of the branching intertwiner line.* If {lean}`br` is
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant and
+its complex multiples exhaust the
+$`\prod_{\tau} \operatorname{unitaryGroup}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant
+matrices, then a complex matrix {lean}`T` is
+$`\prod_{\tau} \operatorname{GL}(\operatorname{Fin}(N(\tau)), \mathbb{C})`-equivariant if and only
+if $`T = c \cdot br` for some $`c : \mathbb{C}`. -/
 theorem prodSchurRep_glBlockSucc_equivariant_iff_exists_smul
     (br : Matrix (∀ τ, BoundedSSYT (N τ) (μ₀ τ)) (∀ τ, BoundedSSYT (N τ + 1) (μ τ)) ℂ)
     (hbr : ∀ u : ∀ τ, unitaryGroup (Fin (N τ)) ℂ,

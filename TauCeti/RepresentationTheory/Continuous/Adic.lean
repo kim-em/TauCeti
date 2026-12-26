@@ -9,23 +9,25 @@ public import TauCeti.RepresentationTheory.QuotSMulTop
 public import TauCeti.RepresentationTheory.Smooth.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Module
 
+set_option doc.verso true
+
 /-!
 # Continuous actions on adic modules
 
-A linear action on an `I`-adic module is jointly continuous precisely when the induced
-representations on all reductions `V / I^n V` are smooth. This is the continuity condition
+A linear action on an $`I`-adic module is jointly continuous precisely when the induced
+representations on all reductions $`V / I^n V` are smooth. This is the continuity condition
 in the definition of an adically admissible representation. The module need not be finite,
 complete or separated, and the coefficient ring need not be local or noetherian.
 
-The reductions are `Representation.quotientSMulTop ρ (I ^ n)`, Mathlib's
-`Representation.quotient` by `I ^ n • ⊤`; the topology on each reduction is
+The reductions are {name}`Representation.quotientSMulTop` of $`\rho` and $`I^n`, Mathlib's
+{name}`Representation.quotient` by $`I^n \cdot \top`; the topology on each reduction is
 discrete. The proof uses the initial topology of these reductions and the open quotient
 property of the reduction maps, so it establishes joint continuity, rather than only
 continuity of individual orbit maps.
 
 ## References
 
-* M. Emerton, *Local-global compatibility in the p-adic Langlands programme for GL₂/ℚ*,
+* M. Emerton, _Local-global compatibility in the p-adic Langlands programme for GL₂/ℚ_,
   draft of 23 March 2011, Definition 3.1.13(2).
 -/
 
@@ -38,8 +40,8 @@ namespace Representation
 variable {A G V : Type*} [CommRing A] [Group G] [TopologicalSpace G]
   [ContinuousConstSMul Gᵐᵒᵖ G] [AddCommGroup V] [Module A V]
 
-/-- A linear action on the `I`-adic module `V` is jointly continuous if and only if its
-reductions modulo every `I^n V` are smooth. Neither completeness nor separatedness is needed. -/
+/-- A linear action on the {lean}`I`-adic module {lean}`V` is jointly continuous if and only if its
+reductions modulo every $`I^n V` are smooth. Neither completeness nor separatedness is needed. -/
 theorem continuous_adicModuleTopology_iff (ρ : Representation A G V) (I : Ideal A) :
     (letI := I.adicModuleTopology V;
       Continuous (fun p : G × V ↦ ρ p.1 p.2)) ↔

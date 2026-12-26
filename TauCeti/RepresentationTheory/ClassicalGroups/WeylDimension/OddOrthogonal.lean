@@ -8,68 +8,78 @@ module
 public import TauCeti.LinearAlgebra.Vandermonde
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Orthogonal
 public import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl dimension formula for `SO (2n + 1)`
+# The Weyl dimension formula for $`\operatorname{SO} (2n + 1)`
 
-The irreducible representations of the odd special orthogonal group `SO (2n + 1)` are indexed by
-the partitions `λ₁ ≥ ⋯ ≥ λₙ ≥ 0` with at most `n` parts.  The positive roots of type `Bₙ` are
-`eᵢ ± eⱼ` for `i < j` and `eᵢ`, and the half-sum of the positive roots is
-`ρ = (n - 1/2, n - 3/2, …, 1/2)`, so with `lᵢ = λᵢ + n - i - 1/2` the entries of `λ + ρ` and
-`rᵢ = n - i - 1/2` those of `ρ` (indexing from `0`), the Weyl dimension formula reads
+The irreducible representations of the odd special orthogonal group $`\operatorname{SO} (2n + 1)`
+are indexed by the partitions $`\lambda_1 \ge \cdots \ge \lambda_n \ge 0` with at most $`n` parts.
+The positive roots of type $`B_n` are $`e_i \pm e_j` for $`i < j` and $`e_i`, and the half-sum of
+the positive roots is $`\rho = (n - 1/2, n - 3/2, \ldots, 1/2)`, so with
+$`l_i = \lambda_i + n - i - 1/2` the entries of $`\lambda + \rho` and $`r_i = n - i - 1/2` those of
+$`\rho` (indexing from $`0`), the Weyl dimension formula reads
 
-`dim V_λ = ∏_{i < n} lᵢ / rᵢ · ∏_{i < j < n} (lᵢ² - lⱼ²) / (rᵢ² - rⱼ²)`.
+$`\dim V_\lambda = \prod_{i < n} \frac{l_i}{r_i} \cdot \prod_{i < j < n} \frac{l_i^2 - l_j^2}{r_i^2 - r_j^2}`.
 
-This file builds the right-hand side as a natural number.  As for `Sp 2n`
-(`TauCeti.symplecticWeylDimension`), that is a step in its own right: the factors are rational,
-and neither the integrality nor the positivity of the product is visible from the formula.
+This file builds the right-hand side as a natural number. As for $`\operatorname{Sp}(2n)`
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Symplectic")}`TauCeti.symplecticWeylDimension`),
+that is a step in its own right: the factors are rational, and neither the integrality nor the
+positivity of the product is visible from the formula.
 
-The entries of `λ + ρ` are half-integers, so the file works with the integers
-`xᵢ = λᵢ + n - 1 - i = lᵢ - 1/2`, the sequence `TauCeti.orthogonalRhoShift` it shares with
-`SO (2n)`.  In these, `2lᵢ = 2xᵢ + 1` and
-`lᵢ² - lⱼ² = (xᵢ - xⱼ)(xᵢ + xⱼ + 1)`, so the numerator
-`TauCeti.oddOrthogonalWeylDimensionNumerator` is
-`∏ᵢ (2xᵢ + 1) · ∏_{i < j} (xᵢ - xⱼ)(xᵢ + xⱼ + 1)`, the product of the pairings of `λ + ρ` with the
-positive roots, each pairing with a short root `eᵢ` doubled.  The denominator is its value at
-`λ = 0`, which is `1! · 3! ⋯ (2n - 1)!` (`TauCeti.oddOrthogonalWeylDimensionNumerator_bot`), the
-same as for `Sp 2n`.  Integrality is
-`TauCeti.prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one`: the factors
-`(xᵢ - xⱼ)(xᵢ + xⱼ + 1)` are the differences of the values `xᵢ (xᵢ + 1)`, and in their Vandermonde
-determinant, weighted by the `2xᵢ + 1`, the column of `(x (x + 1))^k` may be replaced by the column
-of `(2x + 1) ∏_{c < k} (x - c)(x + c + 1)`, a sum of two products of `2k + 1` consecutive integers.
-The same polynomial evaluates each row of the numerator once the rows below it are those of
-`ρ - 1/2`, which computes the denominator and the one-row weights.
+The entries of $`\lambda + \rho` are half-integers, so the file works with the integers
+$`x_i = \lambda_i + n - 1 - i = l_i - 1/2`, the sequence {name}`TauCeti.orthogonalRhoShift` it
+shares with $`\operatorname{SO} (2n)`. In these, $`2l_i = 2x_i + 1` and
+$`l_i^2 - l_j^2 = (x_i - x_j)(x_i + x_j + 1)`, so the numerator
+{forward}`TauCeti.oddOrthogonalWeylDimensionNumerator` is
+$`\prod_i (2x_i + 1) \cdot \prod_{i < j} (x_i - x_j)(x_i + x_j + 1)`, the product of the pairings of
+$`\lambda + \rho` with the positive roots, each pairing with a short root $`e_i` doubled. The
+denominator is its value at $`\lambda = 0`, which is $`1! \cdot 3! \cdots (2n - 1)!`
+({forward}`TauCeti.oddOrthogonalWeylDimensionNumerator_bot`), the same as for
+$`\operatorname{Sp}(2n)`. Integrality is
+{name}`TauCeti.prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one`: the factors
+$`(x_i - x_j)(x_i + x_j + 1)` are the differences of the values $`x_i (x_i + 1)`, and in their
+Vandermonde determinant, weighted by the $`2x_i + 1`, the column of $`(x (x + 1))^k` may be replaced
+by the column of $`(2x + 1) \prod_{c < k} (x - c)(x + c + 1)`, a sum of two products of $`2k + 1`
+consecutive integers. The same polynomial evaluates each row of the numerator once the rows below it
+are those of $`\rho - 1/2`, which computes the denominator and the one-row weights.
 
-A Young diagram `μ` is read through its first `n` rows
-(`TauCeti.oddOrthogonalWeylDimension_congr`).  When `μ` has at most `n` rows it is a dominant
-weight of `SO (2n + 1)`, and the value is the dimension of the corresponding irreducible
-representation; the identification with that dimension is downstream of the highest-weight
-classification.  The spin representations of `Spin (2n + 1)`, whose highest weights have
-half-integral entries, are not indexed by Young diagrams and are not covered here.
+A Young diagram $`\mu` is read through its first $`n` rows
+({forward}`TauCeti.oddOrthogonalWeylDimension_congr`). When $`\mu` has at most $`n` rows it is a
+dominant weight of $`\operatorname{SO} (2n + 1)`, and the value is the dimension of the
+corresponding irreducible representation; the identification with that dimension is downstream of
+the highest-weight classification. The spin representations of $`\operatorname{Spin}(2n + 1)`, whose
+highest weights have half-integral entries, are not indexed by Young diagrams and are not covered
+here.
 
 ## Main definitions
 
-* `TauCeti.oddOrthogonalWeylDimensionNumerator`: the product
-  `∏ᵢ (2xᵢ + 1) · ∏_{i < j} (xᵢ - xⱼ)(xᵢ + xⱼ + 1)`.
-* `TauCeti.oddOrthogonalWeylDimension`: the dimension predicted by the Weyl dimension formula.
+* {forward}`TauCeti.oddOrthogonalWeylDimensionNumerator`: the product
+  $`\prod_i (2x_i + 1) \cdot \prod_{i < j} (x_i - x_j)(x_i + x_j + 1)`.
+* {forward}`TauCeti.oddOrthogonalWeylDimension`: the dimension predicted by the Weyl dimension
+  formula.
 
 ## Main results
 
-* `TauCeti.oddOrthogonalWeylDimension_mul_prod_factorial`: the defining identity, division-free.
-* `TauCeti.oddOrthogonalWeylDimension_eq_prod_prod_div`: the product form of the formula, over `ℚ`.
-* `TauCeti.oddOrthogonalWeylDimension_pos`: the dimension is positive.
-* `TauCeti.oddOrthogonalWeylDimension_congr`: the dimension reads only the first `n` rows.
-* `TauCeti.oddOrthogonalWeylDimension_eq_choose_add_choose_of_colLen_le_one`: for `SO (2n + 3)`, a
-  one-row weight `(d, 0, …, 0)` has dimension
-  `(d + 2n + 1).choose (2n + 1) + (d + 2n).choose (2n + 1)`, that of the space of harmonic
-  polynomials of degree `d` in `2n + 3` variables; in particular
-  `TauCeti.oddOrthogonalWeylDimension_bot`, the trivial representation has dimension `1`.
-* `TauCeti.oddOrthogonalWeylDimension_one_eq_two_mul_rowLen_add_one`: for `SO 3` the formula reads
-  `2d + 1`.
+* {forward}`TauCeti.oddOrthogonalWeylDimension_mul_prod_factorial`: the defining identity,
+  division-free.
+* {forward}`TauCeti.oddOrthogonalWeylDimension_eq_prod_prod_div`: the product form of the formula,
+  over $`\mathbb{Q}`.
+* {forward}`TauCeti.oddOrthogonalWeylDimension_pos`: the dimension is positive.
+* {forward}`TauCeti.oddOrthogonalWeylDimension_congr`: the dimension reads only the first $`n` rows.
+* {forward}`TauCeti.oddOrthogonalWeylDimension_eq_choose_add_choose_of_colLen_le_one`: for
+  $`\operatorname{SO} (2n + 3)`, a one-row weight $`(d, 0, \ldots, 0)` has dimension
+  $`\binom{d + 2n + 1}{2n + 1} + \binom{d + 2n}{2n + 1}`, that of the space of harmonic
+  polynomials of degree $`d` in $`2n + 3` variables; in particular
+  {forward}`TauCeti.oddOrthogonalWeylDimension_bot`, the trivial representation has dimension $`1`.
+* {forward}`TauCeti.oddOrthogonalWeylDimension_one_eq_two_mul_rowLen_add_one`: for
+  $`\operatorname{SO} 3` the formula reads $`2d + 1`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §24.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §24.2.
 -/
 
 public section
@@ -80,17 +90,18 @@ open Finset
 
 variable (n : ℕ) (μ : YoungDiagram)
 
-/-- The **numerator of the odd orthogonal Weyl dimension formula**: with `xᵢ = μᵢ + n - 1 - i`,
-the product `∏_{i < n} (2xᵢ + 1) · ∏_{i < j < n} (xᵢ - xⱼ)(xᵢ + xⱼ + 1)` of the pairings of `μ + ρ`
-with the positive roots `eᵢ ± eⱼ` and `eᵢ` of type `Bₙ`, each pairing with a short root `eᵢ`
-doubled to clear the half. -/
+/-- The *numerator of the odd orthogonal Weyl dimension formula*: with $`x_i = \mu_i + n - 1 - i`,
+the product $`\prod_{i < n} (2x_i + 1) \cdot \prod_{i < j < n} (x_i - x_j)(x_i + x_j + 1)` of the
+pairings of $`\mu + \rho` with the positive roots $`e_i \pm e_j` and $`e_i` of type $`B_n`, each
+pairing with a short root $`e_i` doubled to clear the half. -/
 def oddOrthogonalWeylDimensionNumerator : ℤ :=
   ∏ i ∈ range n, (2 * orthogonalRhoShift n μ i + 1) *
     ∏ j ∈ Ico (i + 1) n, (orthogonalRhoShift n μ i - orthogonalRhoShift n μ j) *
       (orthogonalRhoShift n μ i + orthogonalRhoShift n μ j + 1)
 
-/-- **The numerator as a double product**: the defining equation of
-`TauCeti.oddOrthogonalWeylDimensionNumerator`, the form every computation with it starts from. -/
+/-- *The numerator as a double product*: the defining equation of
+{name}`TauCeti.oddOrthogonalWeylDimensionNumerator`, the form every computation with it starts from.
+-/
 theorem oddOrthogonalWeylDimensionNumerator_eq_prod_prod :
     oddOrthogonalWeylDimensionNumerator n μ =
       ∏ i ∈ range n, (2 * orthogonalRhoShift n μ i + 1) *
@@ -108,16 +119,16 @@ theorem oddOrthogonalWeylDimensionNumerator_pos : 0 < oddOrthogonalWeylDimension
   have hj0 := orthogonalRhoShift_nonneg (μ := μ) (mem_Ico.1 hj).2
   exact mul_pos (sub_pos.2 hij) (by omega)
 
-/-- **Integrality of the odd orthogonal Weyl dimension formula**: `1! · 3! ⋯ (2n - 1)!` divides the
-numerator. -/
+/-- *Integrality of the odd orthogonal Weyl dimension formula*: $`1! \cdot 3! \cdots (2n - 1)!`
+divides the numerator. -/
 theorem prod_factorial_dvd_oddOrthogonalWeylDimensionNumerator :
     (∏ k ∈ range n, ((2 * k + 1).factorial : ℤ)) ∣ oddOrthogonalWeylDimensionNumerator n μ :=
   prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one n _
 
-/-- A row of the numerator, all of whose lower rows are empty.  Below row `i` the shifted entries
-are then those of `ρ - 1/2`, namely `0, 1, …, k - 1` with `k = n - 1 - i`, so the row is
-`(2xᵢ + 1) ∏_{c < k} (xᵢ - c)(xᵢ + c + 1)`, the sum of the falling factorials of degree `2k + 1`
-at `xᵢ + k + 1` and at `xᵢ + k`.  For `i ≥ n` both sides are `2xᵢ + 1`. -/
+/-- A row of the numerator, all of whose lower rows are empty. Below row {lean}`i` the shifted
+entries are then those of $`\rho - 1/2`, namely $`0, 1, \ldots, k - 1` with $`k = n - 1 - i`, so the
+row is $`(2x_i + 1) \prod_{c < k} (x_i - c)(x_i + c + 1)`, the sum of the falling factorials of
+degree $`2k + 1` at $`x_i + k + 1` and at $`x_i + k`. For $`i \ge n` both sides are $`2x_i + 1`. -/
 private theorem oddOrthogonalWeylDimensionNumerator_row {i : ℕ}
     (h : ∀ j, i < j → μ.rowLen j = 0) :
     (2 * orthogonalRhoShift n μ i + 1) *
@@ -141,10 +152,10 @@ private theorem oddOrthogonalWeylDimensionNumerator_row {i : ℕ}
     prod_range_reflect (fun c : ℕ => (x - c) * (x + c + 1)) (n - 1 - i),
     two_mul_add_one_mul_prod_sub_mul_add_add_one_eq]
 
-/-- The numerator of a weight with at most one row, of length `d`: below the first row the shifted
-entries are those of `ρ - 1/2`, so the rows `1, …, n` contribute `1! · 3! ⋯ (2n - 1)!`, and the
-first row is the sum of the falling factorials of degree `2n + 1` at `d + 2n + 1` and at
-`d + 2n`. -/
+/-- The numerator of a weight with at most one row, of length $`d`: below the first row the shifted
+entries are those of $`\rho - 1/2`, so the rows $`1, \ldots, n` contribute
+$`1! \cdot 3! \cdots (2n - 1)!`, and the first row is the sum of the falling factorials of degree
+$`2n + 1` at $`d + 2n + 1` and at $`d + 2n`. -/
 private theorem oddOrthogonalWeylDimensionNumerator_succ_of_colLen_le_one
     (h : μ.colLen 0 ≤ 1) :
     oddOrthogonalWeylDimensionNumerator (n + 1) μ
@@ -176,9 +187,9 @@ private theorem oddOrthogonalWeylDimensionNumerator_succ_of_colLen_le_one
       ← Nat.cast_succ, descPochhammer_eval_eq_descFactorial, descPochhammer_eval_eq_descFactorial,
       Nat.cast_add]
 
-/-- The value of the numerator at `μ = 0`, the denominator of the Weyl dimension formula: at
-`ρ - 1/2 = (n - 1, …, 0)` the row `i` is `(2k + 1)!` with `k = n - 1 - i`, so the numerator is
-`1! · 3! ⋯ (2n - 1)!`. -/
+/-- The value of the numerator at $`\mu = 0`, the denominator of the Weyl dimension formula: at
+$`\rho - 1/2 = (n - 1, \ldots, 0)` the row $`i` is $`(2k + 1)!` with $`k = n - 1 - i`, so the
+numerator is $`1! \cdot 3! \cdots (2n - 1)!`. -/
 @[simp]
 theorem oddOrthogonalWeylDimensionNumerator_bot :
     oddOrthogonalWeylDimensionNumerator n ⊥ = ∏ k ∈ range n, ((2 * k + 1).factorial : ℤ) := by
@@ -190,21 +201,23 @@ theorem oddOrthogonalWeylDimensionNumerator_bot :
       YoungDiagram.rowLen_bot, zero_add, Nat.descFactorial_self,
       Nat.descFactorial_of_lt (by omega), add_zero, prod_range_succ]
 
-/-- **The odd orthogonal Weyl dimension** of a Young diagram `μ`, read through its first `n` rows:
-the value
+/-- *The odd orthogonal Weyl dimension* of a Young diagram {lean}`μ`, read through its first
+{lean}`n` rows: the value
 
-`∏_{i < n} lᵢ / rᵢ · ∏_{i < j < n} (lᵢ² - lⱼ²) / (rᵢ² - rⱼ²)`,
-`lᵢ = μᵢ + n - i - 1/2`, `rᵢ = n - i - 1/2`,
+$`\prod_{i < n} l_i / r_i \cdot \prod_{i < j < n} (l_i^2 - l_j^2) / (r_i^2 - r_j^2)`,
+$`l_i = \mu_i + n - i - 1/2`, $`r_i = n - i - 1/2`,
 
-of the Weyl dimension formula for `SO (2n + 1)`.  For `μ` with at most `n` rows it is the dimension
-of the irreducible representation of `SO (2n + 1)` with highest weight `μ`.  The quotient is taken
-once, of `TauCeti.oddOrthogonalWeylDimensionNumerator` by `1! · 3! ⋯ (2n - 1)!`;
-`TauCeti.oddOrthogonalWeylDimension_eq_prod_prod_div` recovers the term-by-term form over `ℚ`. -/
+of the Weyl dimension formula for $`\operatorname{SO} (2n + 1)`. For {lean}`μ` with at most
+{lean}`n` rows it is the dimension of the irreducible representation of
+$`\operatorname{SO} (2n + 1)` with highest weight {lean}`μ`. The quotient is taken once, of
+{name}`TauCeti.oddOrthogonalWeylDimensionNumerator` by $`1! \cdot 3! \cdots (2n - 1)!`;
+{forward}`TauCeti.oddOrthogonalWeylDimension_eq_prod_prod_div` recovers the term-by-term form over
+$`\mathbb{Q}`. -/
 def oddOrthogonalWeylDimension : ℕ :=
   (oddOrthogonalWeylDimensionNumerator n μ / ∏ k ∈ range n, ((2 * k + 1).factorial : ℤ)).toNat
 
-/-- **The defining identity of `TauCeti.oddOrthogonalWeylDimension`**, in division-free form: the
-dimension times `1! · 3! ⋯ (2n - 1)!` is the numerator. -/
+/-- *The defining identity of {name}`TauCeti.oddOrthogonalWeylDimension`*, in division-free form:
+the dimension times $`1! \cdot 3! \cdots (2n - 1)!` is the numerator. -/
 theorem oddOrthogonalWeylDimension_mul_prod_factorial :
     (oddOrthogonalWeylDimension n μ : ℤ) * ∏ k ∈ range n, ((2 * k + 1).factorial : ℤ)
       = oddOrthogonalWeylDimensionNumerator n μ := by
@@ -212,15 +225,15 @@ theorem oddOrthogonalWeylDimension_mul_prod_factorial :
       (oddOrthogonalWeylDimensionNumerator_pos n μ).le (prod_factorial_two_mul_add_one_pos n).le),
     Int.ediv_mul_cancel (prod_factorial_dvd_oddOrthogonalWeylDimensionNumerator n μ)]
 
-/-- **The odd orthogonal Weyl dimension is positive**. -/
+/-- *The odd orthogonal Weyl dimension is positive*. -/
 theorem oddOrthogonalWeylDimension_pos : 0 < oddOrthogonalWeylDimension n μ := by
   have h := oddOrthogonalWeylDimension_mul_prod_factorial n μ
   have h0 := oddOrthogonalWeylDimensionNumerator_pos n μ
   rw [← h] at h0
   exact_mod_cast pos_of_mul_pos_left h0 (prod_factorial_two_mul_add_one_pos n).le
 
-/-- The numerator over `ℚ`, in the half-integers `lᵢ = xᵢ + 1/2`: twice each pairing with a short
-root, times the differences of the squares. -/
+/-- The numerator over $`\mathbb{Q}`, in the half-integers $`l_i = x_i + 1/2`: twice each pairing
+with a short root, times the differences of the squares. -/
 private theorem oddOrthogonalWeylDimensionNumerator_cast (ν : YoungDiagram) :
     ((oddOrthogonalWeylDimensionNumerator n ν : ℤ) : ℚ) =
       ∏ i ∈ range n, (2 * ((orthogonalRhoShift n ν i : ℚ) + 1 / 2) *
@@ -236,10 +249,11 @@ private theorem oddOrthogonalWeylDimensionNumerator_cast (ν : YoungDiagram) :
         - ((orthogonalRhoShift n ν j : ℚ) + 1 / 2) ^ 2)]
   ring
 
-/-- **The Weyl dimension formula for `SO (2n + 1)` in its product form**: over `ℚ`, with
-`lᵢ = μᵢ + n - i - 1/2` and `rᵢ = n - i - 1/2` the entries of `μ + ρ` and of `ρ`, the dimension is
+/-- *The Weyl dimension formula for $`\operatorname{SO} (2n + 1)` in its product form*: over
+$`\mathbb{Q}`, with $`l_i = \mu_i + n - i - 1/2` and $`r_i = n - i - 1/2` the entries of
+$`\mu + \rho` and of $`\rho`, the dimension is
 
-`∏_{i < n} lᵢ / rᵢ · ∏_{i < j < n} (lᵢ² - lⱼ²) / (rᵢ² - rⱼ²)`. -/
+$`\prod_{i < n} l_i / r_i \cdot \prod_{i < j < n} (l_i^2 - l_j^2) / (r_i^2 - r_j^2)`. -/
 theorem oddOrthogonalWeylDimension_eq_prod_prod_div :
     (oddOrthogonalWeylDimension n μ : ℚ) =
       ∏ i ∈ range n, (((μ.rowLen i : ℚ) + n - i - 1 / 2) / ((n : ℚ) - i - 1 / 2) *
@@ -265,8 +279,8 @@ theorem oddOrthogonalWeylDimension_eq_prod_prod_div :
   exact_mod_cast oddOrthogonalWeylDimension_mul_prod_factorial n μ
 
 variable {n μ} in
-/-- **The numerator reads only the first `n` rows**: two diagrams whose rows `0, …, n - 1` have
-the same lengths have the same numerator. -/
+/-- *The numerator reads only the first {lean}`n` rows*: two diagrams whose rows $`0, \ldots, n - 1`
+have the same lengths have the same numerator. -/
 theorem oddOrthogonalWeylDimensionNumerator_congr {ν : YoungDiagram}
     (h : ∀ i < n, μ.rowLen i = ν.rowLen i) :
     oddOrthogonalWeylDimensionNumerator n μ = oddOrthogonalWeylDimensionNumerator n ν := by
@@ -279,8 +293,8 @@ theorem oddOrthogonalWeylDimensionNumerator_congr {ν : YoungDiagram}
   exact congrArg _ <| prod_congr rfl fun j hj => by rw [hx j (mem_Ico.1 hj).2]
 
 variable {n μ} in
-/-- **The odd orthogonal Weyl dimension reads only the first `n` rows**: two diagrams whose rows
-`0, …, n - 1` have the same lengths have the same dimension. -/
+/-- *The odd orthogonal Weyl dimension reads only the first {lean}`n` rows*: two diagrams whose rows
+$`0, \ldots, n - 1` have the same lengths have the same dimension. -/
 theorem oddOrthogonalWeylDimension_congr {ν : YoungDiagram}
     (h : ∀ i < n, μ.rowLen i = ν.rowLen i) :
     oddOrthogonalWeylDimension n μ = oddOrthogonalWeylDimension n ν := by
@@ -292,10 +306,11 @@ theorem oddOrthogonalWeylDimension_congr {ν : YoungDiagram}
         (oddOrthogonalWeylDimension_mul_prod_factorial n ν).symm)
   exact_mod_cast mul_right_cancel₀ (prod_factorial_two_mul_add_one_pos n).ne' h1
 
-/-- **One-row weights**: if `μ` has at most one row, of length `d`, then the odd orthogonal Weyl
-dimension for `SO (2n + 3)` is `(d + 2n + 1).choose (2n + 1) + (d + 2n).choose (2n + 1)`, the
-dimension of the space of harmonic polynomials of degree `d` in `2n + 3` variables, on which
-`SO (2n + 3)` acts irreducibly. -/
+/-- *One-row weights*: if {lean}`μ` has at most one row, of length $`d`, then the odd orthogonal
+Weyl dimension for $`\operatorname{SO} (2n + 3)` is
+$`\binom{d + 2n + 1}{2n + 1} + \binom{d + 2n}{2n + 1}`, the dimension of the space of harmonic
+polynomials of degree $`d` in $`2n + 3` variables, on which $`\operatorname{SO} (2n + 3)` acts
+irreducibly. -/
 theorem oddOrthogonalWeylDimension_eq_choose_add_choose_of_colLen_le_one (h : μ.colLen 0 ≤ 1) :
     oddOrthogonalWeylDimension (n + 1) μ
       = (μ.rowLen 0 + 2 * n + 1).choose (2 * n + 1) + (μ.rowLen 0 + 2 * n).choose (2 * n + 1) := by
@@ -313,14 +328,14 @@ theorem oddOrthogonalWeylDimension_eq_choose_add_choose_of_colLen_le_one (h : μ
     ring
   exact_mod_cast hchoose
 
-/-- The group `SO 1` is trivial, and so is the formula: an empty product. -/
+/-- The group $`\operatorname{SO} 1` is trivial, and so is the formula: an empty product. -/
 @[simp]
 theorem oddOrthogonalWeylDimension_zero : oddOrthogonalWeylDimension 0 μ = 1 := by
   have h := oddOrthogonalWeylDimension_mul_prod_factorial 0 μ
   simp only [range_zero, prod_empty, mul_one, oddOrthogonalWeylDimensionNumerator_eq_prod_prod] at h
   exact_mod_cast h
 
-/-- **The trivial representation**: the empty diagram has odd orthogonal Weyl dimension `1`. -/
+/-- *The trivial representation*: the empty diagram has odd orthogonal Weyl dimension $`1`. -/
 @[simp]
 theorem oddOrthogonalWeylDimension_bot : oddOrthogonalWeylDimension n ⊥ = 1 := by
   cases n with
@@ -330,8 +345,8 @@ theorem oddOrthogonalWeylDimension_bot : oddOrthogonalWeylDimension n ⊥ = 1 :=
         (by simp only [YoungDiagram.colLen_bot, zero_le]),
       YoungDiagram.rowLen_bot, zero_add, Nat.choose_self, Nat.choose_eq_zero_of_lt (by omega)]
 
-/-- **The `SO 3` case**: the irreducible representation with highest weight `(d)` has dimension
-`2d + 1`.  The formula reads only the first row. -/
+/-- *The $`\operatorname{SO} 3` case*: the irreducible representation with highest weight $`(d)` has
+dimension $`2d + 1`. The formula reads only the first row. -/
 @[simp]
 theorem oddOrthogonalWeylDimension_one_eq_two_mul_rowLen_add_one :
     oddOrthogonalWeylDimension 1 μ = 2 * μ.rowLen 0 + 1 := by

@@ -9,64 +9,71 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.LinearAlgebra.Matrix.Module
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.SchurMatrix
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of dual Weyl vectors
 
-Let `μ`, `μ'` and `ν` be Young diagrams whose rows add up, `ν.rowLen i = μ.rowLen i + μ'.rowLen i`
-for every `i`, and let `R` be a commutative ring. The dual Weyl modules form a graded monoid, so
-the product of a standard bideterminant `b_p` of shape `μ` and a standard bideterminant `b_{p'}`
-of shape `μ'` lies in the dual Weyl module of shape `ν`. Its coordinates in the standard basis
-form the **multiplication matrix** `TauCeti.DualWeylModule.mulMatrix R N h`, with rows indexed by
-the pairs of semistandard tableaux of shapes `μ` and `μ'` and columns by those of shape `ν`, all
-in `N` letters:
+Let $`\mu`, $`\mu'` and $`\nu` be Young diagrams whose rows add up,
+$`\operatorname{rowLen}_{\nu}(i) = \operatorname{rowLen}_{\mu}(i) + \operatorname{rowLen}_{\mu'}(i)`
+for every $`i`, and let $`R` be a commutative ring. The dual Weyl modules form a graded monoid, so
+the product of a standard bideterminant $`b_p` of shape $`\mu` and a standard bideterminant
+$`b_{p'}` of shape $`\mu'` lies in the dual Weyl module of shape $`\nu`. Its coordinates in the
+standard basis form the *multiplication matrix* {forward}`TauCeti.DualWeylModule.mulMatrix` of $`R`,
+$`N` and $`h`, with rows indexed by the pairs of semistandard tableaux of shapes $`\mu` and $`\mu'`
+and columns by those of shape $`\nu`, all in $`N` letters:
 
-`b_p * b_{p'} = ∑ U, mulMatrix R N h (p, p') U • b_U`.
+$`b_p \cdot b_{p'} = \sum_U \operatorname{mulMatrix}(R, N, h)((p, p'), U) \cdot b_U`.
 
-Read on the Weyl modules `W(μ) = R^{BoundedSSYT N μ}`, the duals of the dual Weyl modules, it is
-the integral embedding of `W(ν)` into `W(μ) ⊗ W(μ')`, the Cartan component of the tensor product,
-dual to the multiplication of semi-invariants. This file proves:
+Read on the Weyl modules $`W(\mu) = R^{\operatorname{BoundedSSYT}(N, \mu)}`, the duals of the dual
+Weyl modules, it is the integral embedding of $`W(\nu)` into $`W(\mu) \otimes W(\mu')`, the Cartan
+component of the tensor product, dual to the multiplication of semi-invariants. This file proves:
 
 * it multiplies linear combinations of standard bideterminants: the product of the combinations
-  with coefficients `a` and `b` has coordinates `(a ⊗ b) ᵥ* C`
-  (`TauCeti.DualWeylModule.sum_vecMul_mulMatrix_smul_bideterminant`);
+  with coefficients $`a` and $`b` has coordinates $`(a \otimes b) \cdot C`
+  ({forward}`TauCeti.DualWeylModule.sum_vecMul_mulMatrix_smul_bideterminant`);
 * its entries are integers: it commutes with every change of coefficients
-  (`TauCeti.DualWeylModule.mulMatrix_map`);
-* it sends the evaluation vector of a matrix `y` for `ν` to the tensor product of the evaluation
-  vectors of `y` for `μ` and `μ'` (`TauCeti.DualWeylModule.mulMatrix_mulVec_evalVector`);
-* it intertwines the Schur matrices, `(S_μ(z) ⊗ S_{μ'}(z)) * C_N = C_{N'} * S_ν(z)` for every
-  `N' × N` matrix `z`, `C_N` and `C_{N'}` the multiplication matrices in `N` and in `N'` letters
-  (`TauCeti.DualWeylModule.schurMatrix_kronecker_schurMatrix_mul_mulMatrix`);
-* it has a left inverse over every commutative ring, in particular over `ℤ`
-  (`TauCeti.DualWeylModule.exists_mul_mulMatrix_eq_one`).
+  ({forward}`TauCeti.DualWeylModule.mulMatrix_map`);
+* it sends the evaluation vector of a matrix $`y` for $`\nu` to the tensor product of the evaluation
+  vectors of $`y` for $`\mu` and $`\mu'`
+  ({forward}`TauCeti.DualWeylModule.mulMatrix_mulVec_evalVector`);
+* it intertwines the Schur matrices,
+  $`(S_{\mu}(z) \otimes S_{\mu'}(z)) \cdot C_N = C_{N'} \cdot S_{\nu}(z)` for every $`N' \times N`
+  matrix $`z`, $`C_N` and $`C_{N'}` the multiplication matrices in $`N` and in $`N'` letters
+  ({forward}`TauCeti.DualWeylModule.schurMatrix_kronecker_schurMatrix_mul_mulMatrix`);
+* it has a left inverse over every commutative ring, in particular over $`\mathbb{Z}`
+  ({forward}`TauCeti.DualWeylModule.exists_mul_mulMatrix_eq_one`).
 
-All of these come from the uniqueness of coordinates in the standard basis. The left inverse
-rests on the factorisation of bideterminants
-(`TauCeti.DualWeylModule.exists_bideterminant_eq_mul`): the columns of `ν` are the columns of `μ`
-and of `μ'` together (`YoungDiagram.exists_equiv_colLen_of_rowLen_eq_add`), so the bideterminant
-of a filling of `ν`, the product of its column minors, is the product of a bideterminant of
-shape `μ` and one of shape `μ'`. Expanding the two factors in the standard bases gives, for each
-standard bideterminant of shape `ν`, a row of a matrix `L` with `L * mulMatrix R N h = 1`.
+All of these come from the uniqueness of coordinates in the standard basis. The left inverse rests
+on the factorisation of bideterminants ({name}`TauCeti.DualWeylModule.exists_bideterminant_eq_mul`):
+the columns of $`\nu` are the columns of $`\mu` and of $`\mu'` together
+({name}`YoungDiagram.exists_equiv_colLen_of_rowLen_eq_add`), so the bideterminant of a filling of
+$`\nu`, the product of its column minors, is the product of a bideterminant of shape $`\mu` and one
+of shape $`\mu'`. Expanding the two factors in the standard bases gives, for each standard
+bideterminant of shape $`\nu`, a row of a matrix $`L` with
+$`L \cdot \operatorname{mulMatrix}(R, N, h) = 1`.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.mulMatrix`: the multiplication matrix of standard bideterminants.
+* {forward}`TauCeti.DualWeylModule.mulMatrix`: the multiplication matrix of standard bideterminants.
 
 ## References
 
-* W. Fulton, J. Harris, *Representation theory*, Grad. Texts in Math. **129**, Springer (1991),
+* W. Fulton, J. Harris, _Representation theory_, Grad. Texts in Math. *129*, Springer (1991),
   §15.5 (the Cartan component of a tensor product).
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129-165.
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129-165.
 
 The statements follow grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic PBC), file `grh/src/Lib/GLn/SchurModule/GramMatrix.lean`: `New.GL.comulMatrix`,
-`New.GL.comulMatrix_mulVec_weylEval`, `New.GL.comulMatrix_equivariant` and
-`New.GL.hasLeftInv_comulMatrix`, there for products of general linear groups in a multi-coloured
-model; here in the one-coloured model of the standard bideterminant basis. The proof of the left
-inverse (`TauCeti.DualWeylModule.exists_mul_mulMatrix_eq_one`), factoring each bideterminant of
-shape `ν` and expanding the two factors in the standard bases, is adapted from the proof of
-`New.GL.hasLeftInv_comulMatrix` in the same file.
+Anthropic PBC), file grh/src/Lib/GLn/SchurModule/GramMatrix.lean: the source's comultiplication
+matrix, the source's lemma on evaluation vectors, the source's equivariance lemma and the source's
+left-inverse lemma, there for products of general linear groups in a multi-coloured model; here in
+the one-coloured model of the standard bideterminant basis. The proof of the left inverse
+({forward}`TauCeti.DualWeylModule.exists_mul_mulMatrix_eq_one`), factoring each bideterminant of
+shape $`\nu` and expanding the two factors in the standard bases, is adapted from the proof of the
+source's left-inverse lemma in the same file.
 -/
 
 public section
@@ -84,14 +91,15 @@ variable {R : Type*} [CommRing R] {N N' n : ℕ} {μ μ' ν : YoungDiagram}
 /-! ### The multiplication matrix -/
 
 variable (R N) in
-/-- The **multiplication matrix** of the standard bideterminants. If the rows of `ν` are those of
-`μ` and `μ'` added up, its row at a pair `(p, p')` of semistandard tableaux of shapes `μ` and `μ'`
-in `N` letters holds the coordinates of the product `b_p * b_{p'}` of their standard
-bideterminants in the standard basis of shape `ν`:
-`b_p * b_{p'} = ∑ U, mulMatrix R N h (p, p') U • b_U`
-(`TauCeti.DualWeylModule.bideterminant_mul_bideterminant_eq_sum`). It is read off in the matrix
-of variables with `ν.colLen 0` columns; by `TauCeti.DualWeylModule.mulMatrix_eq_iff` any number
-`n ≥ ν.colLen 0` of columns gives the same matrix. -/
+/-- The *multiplication matrix* of the standard bideterminants. If the rows of {lean}`ν` are those
+of {lean}`μ` and {lean}`μ'` added up, its row at a pair $`(p, p')` of semistandard tableaux of
+shapes {lean}`μ` and {lean}`μ'` in {lean}`N` letters holds the coordinates of the product
+$`b_p \cdot b_{p'}` of their standard bideterminants in the standard basis of shape {lean}`ν`:
+$`b_p \cdot b_{p'} = \sum_U \operatorname{mulMatrix}(R, N, h)((p, p'), U) \cdot b_U`
+({forward}`TauCeti.DualWeylModule.bideterminant_mul_bideterminant_eq_sum`). It is read off in the
+matrix of variables with {lean}`ν.colLen 0` columns; by
+{forward}`TauCeti.DualWeylModule.mulMatrix_eq_iff` any number
+$`n \ge \operatorname{colLen}_{\nu}(0)` of columns gives the same matrix. -/
 noncomputable def mulMatrix (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i) :
     Matrix (BoundedSSYT N μ × BoundedSSYT N μ') (BoundedSSYT N ν) R :=
   ((standardBasis R N (n := ν.colLen 0) le_rfl).toMatrix fun p =>
@@ -102,10 +110,11 @@ noncomputable def mulMatrix (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i
 
 variable (h : ∀ i, ν.rowLen i = μ.rowLen i + μ'.rowLen i)
 
-/-- **The entries of the multiplication matrix are coordinates in the standard basis.** The entry
-of the multiplication matrix at a pair `(p, p')` of tableaux of shapes `μ` and `μ'` and at a
-tableau `U` of shape `ν` is the coordinate at `b_U` of the product `b_p * b_{p'}` in the standard
-basis of the dual Weyl module of shape `ν` of the matrix of variables with `ν.colLen 0` columns. -/
+/-- *The entries of the multiplication matrix are coordinates in the standard basis.* The entry of
+the multiplication matrix at a pair $`(p, p')` of tableaux of shapes {lean}`μ` and {lean}`μ'` and at
+a tableau {lean}`U` of shape {lean}`ν` is the coordinate at $`b_U` of the product
+$`b_p \cdot b_{p'}` in the standard basis of the dual Weyl module of shape {lean}`ν` of the matrix
+of variables with {lean}`ν.colLen 0` columns. -/
 theorem mulMatrix_apply (p : BoundedSSYT N μ × BoundedSSYT N μ') (U : BoundedSSYT N ν) :
     mulMatrix R N h p U = (standardBasis R N (n := ν.colLen 0) le_rfl).repr
       ⟨_, bideterminant_mul_bideterminant_mem_dualWeylModule R (fun i => h i)
@@ -115,7 +124,7 @@ theorem mulMatrix_apply (p : BoundedSSYT N μ × BoundedSSYT N μ') (U : Bounded
   rw [mulMatrix, transpose_apply, Module.Basis.toMatrix_apply]
 
 /-- The expansion that defines the multiplication matrix, in the matrix of variables with
-`ν.colLen 0` columns. -/
+{lean}`ν.colLen 0` columns. -/
 private theorem bideterminant_mul_bideterminant_eq_sum_colLen
     (p : BoundedSSYT N μ × BoundedSSYT N μ') :
     bideterminant R μ (YoungDiagram.colLen_le_of_rowLen_eq_add_left h 0) (ssytFilling p.1) *
@@ -124,10 +133,11 @@ private theorem bideterminant_mul_bideterminant_eq_sum_colLen
   simp only [mulMatrix_apply]
   exact (sum_standardBasis_repr_smul le_rfl _).symm
 
-/-- **The multiplication matrix expands products of standard bideterminants.** For semistandard
-tableaux `p` and `p'` of shapes `μ` and `μ'` in `N` letters and the `N × n` matrix of variables,
-`n ≥ ν.colLen 0`: `b_p * b_{p'} = ∑ U, mulMatrix R N h (p, p') U • b_U`, the sum running over the
-tableaux of shape `ν` in `N` letters. -/
+/-- *The multiplication matrix expands products of standard bideterminants.* For semistandard
+tableaux {lean}`p` and $`p'` of shapes {lean}`μ` and {lean}`μ'` in {lean}`N` letters and the
+$`N \times n` matrix of variables, {lean}`n ≥ ν.colLen 0`:
+$`b_p \cdot b_{p'} = \sum_U \operatorname{mulMatrix}(R, N, h)((p, p'), U) \cdot b_U`, the sum
+running over the tableaux of shape {lean}`ν` in {lean}`N` letters. -/
 theorem bideterminant_mul_bideterminant_eq_sum (hν : ν.colLen 0 ≤ n)
     (p : BoundedSSYT N μ × BoundedSSYT N μ') :
     bideterminant R μ ((YoungDiagram.colLen_le_of_rowLen_eq_add_left h 0).trans hν)
@@ -139,9 +149,10 @@ theorem bideterminant_mul_bideterminant_eq_sum (hν : ν.colLen 0 ≤ n)
     (bideterminant_mul_bideterminant_eq_sum_colLen (R := R) h p)
   simpa only [map_mul, map_sum, map_smul, rename_bideterminant] using hren
 
-/-- **Multiplication of linear combinations of standard bideterminants.** Over every commutative
-ring `R`, multiplying the bideterminant combinations with coefficients `a` (shape `μ`) and `b`
-(shape `μ'`) produces the combination of shape `ν` with coordinates `(a ⊗ b) ᵥ* mulMatrix R N h`. -/
+/-- *Multiplication of linear combinations of standard bideterminants.* Over every commutative ring
+{lean}`R`, multiplying the bideterminant combinations with coefficients {lean}`a` (shape {lean}`μ`)
+and {lean}`b` (shape {lean}`μ'`) produces the combination of shape {lean}`ν` with coordinates
+the row vector $`a \otimes b` times {lean}`mulMatrix R N h`. -/
 theorem sum_vecMul_mulMatrix_smul_bideterminant (hν : ν.colLen 0 ≤ n)
     (a : BoundedSSYT N μ → R) (b : BoundedSSYT N μ' → R) :
     ∑ U, ((fun p : BoundedSSYT N μ × BoundedSSYT N μ' ↦ a p.fst * b p.snd) ᵥ*
@@ -162,9 +173,9 @@ theorem sum_vecMul_mulMatrix_smul_bideterminant (hν : ν.colLen 0 ≤ n)
         simp_rw [← bideterminant_mul_bideterminant_eq_sum (R := R) h hν, ← smul_mul_smul_comm]
         exact Fintype.sum_prod_type _
 
-/-- **Uniqueness of the multiplication matrix.** For any number `n ≥ ν.colLen 0` of columns of the
-matrix of variables, the multiplication matrix is the only matrix `A` with
-`b_p * b_{p'} = ∑ U, A (p, p') U • b_U` for all tableaux `p` and `p'`. -/
+/-- *Uniqueness of the multiplication matrix.* For any number {lean}`n ≥ ν.colLen 0` of columns of
+the matrix of variables, the multiplication matrix is the only matrix {lean}`A` with
+$`b_p \cdot b_{p'} = \sum_U A((p, p'), U) \cdot b_U` for all tableaux $`p` and $`p'`. -/
 theorem mulMatrix_eq_iff (hν : ν.colLen 0 ≤ n)
     {A : Matrix (BoundedSSYT N μ × BoundedSSYT N μ') (BoundedSSYT N ν) R} :
     mulMatrix R N h = A ↔ ∀ p,
@@ -177,9 +188,10 @@ theorem mulMatrix_eq_iff (hν : ν.colLen 0 ≤ n)
   exact matrix_eq_of_sum_smul_bideterminant_eq hν fun p =>
     (bideterminant_mul_bideterminant_eq_sum h hν p).symm.trans (hA p)
 
-/-- **The entries of the multiplication matrix are integers.** The multiplication matrix commutes
-with every homomorphism of commutative rings `φ : R → S`, applied entrywise; for `R = ℤ` the
-multiplication matrix over `S` is the image of the one over `ℤ`. -/
+/-- *The entries of the multiplication matrix are integers.* The multiplication matrix commutes with
+every homomorphism of commutative rings $`\varphi : R \to S`, applied entrywise; for
+$`R = \mathbb{Z}` the multiplication matrix over {lean}`S` is the image of the one over
+$`\mathbb{Z}`. -/
 @[simp]
 theorem mulMatrix_map {S : Type*} [CommRing S] (φ : R →+* S) :
     (mulMatrix R N h).map φ = mulMatrix S N h := by
@@ -197,10 +209,11 @@ theorem conjTranspose_mulMatrix [StarRing R] :
   rw [← mulMatrix_map h (Int.castRingHom R)]
   exact Matrix.conjTranspose_map_intCast _
 
-/-- **The multiplication matrix on evaluation vectors.** For a matrix `y` with `n ≥ ν.colLen 0`
-columns, the multiplication matrix sends the evaluation vector of `y` for `ν` to the tensor
-product of the evaluation vectors of `y` for `μ` and `μ'`:
-`(C *ᵥ ev_y) (p, p') = ev_y p * ev_y p'`. -/
+/-- *The multiplication matrix on evaluation vectors.* For a matrix {lean}`y` with
+{lean}`n ≥ ν.colLen 0` columns, the multiplication matrix sends the evaluation vector of {lean}`y`
+for {lean}`ν` to the tensor product of the evaluation vectors of {lean}`y` for {lean}`μ` and
+{lean}`μ'`:
+$`(C \cdot \operatorname{ev}_y)(p, p') = \operatorname{ev}_y(p) \cdot \operatorname{ev}_y(p')`. -/
 theorem mulMatrix_mulVec_evalVector (hν : ν.colLen 0 ≤ n) (y : Matrix (Fin N) (Fin n) R) :
     mulMatrix R N h *ᵥ evalVector ν hν y = fun p =>
       evalVector μ ((YoungDiagram.colLen_le_of_rowLen_eq_add_left h 0).trans hν) y p.1 *
@@ -209,9 +222,9 @@ theorem mulMatrix_mulVec_evalVector (hν : ν.colLen 0 ≤ n) (y : Matrix (Fin N
   simp only [evalVector_apply, ← map_mul, bideterminant_mul_bideterminant_eq_sum h hν p, map_sum,
     smul_eval, mulVec, dotProduct]
 
-/-- **The multiplication matrix intertwines the Schur matrices.** For every `N' × N` matrix `z`,
-`(S_μ(z) ⊗ S_{μ'}(z)) * C_N = C_{N'} * S_ν(z)`, `C_N` and `C_{N'}` the multiplication matrices in
-`N` and in `N'` letters. -/
+/-- *The multiplication matrix intertwines the Schur matrices.* For every $`N' \times N` matrix
+{lean}`z`, $`(S_{\mu}(z) \otimes S_{\mu'}(z)) \cdot C_N = C_{N'} \cdot S_{\nu}(z)`, $`C_N` and
+$`C_{N'}` the multiplication matrices in {lean}`N` and in {lean}`N'` letters. -/
 theorem schurMatrix_kronecker_schurMatrix_mul_mulMatrix (z : Matrix (Fin N') (Fin N) R) :
     (schurMatrix μ z ⊗ₖ schurMatrix μ' z) * mulMatrix R N h =
       mulMatrix R N' h * schurMatrix ν z := by
@@ -235,9 +248,9 @@ theorem schurMatrix_kronecker_schurMatrix_mul_mulMatrix (z : Matrix (Fin N') (Fi
         rw [Matrix.sum_mul_apply_smul]
         simp only [map_sum, map_smul, mvPolynomialMulLeft_bideterminant ν le_rfl]
 
-/-- **The multiplication matrix has a left inverse** over every commutative ring. Over `ℤ` the
-left inverse has integer entries, so the multiplication matrix embeds the Weyl lattice of shape
-`ν` as a direct summand of the tensor product of those of shapes `μ` and `μ'`. -/
+/-- *The multiplication matrix has a left inverse* over every commutative ring. Over $`\mathbb{Z}`
+the left inverse has integer entries, so the multiplication matrix embeds the Weyl lattice of shape
+{lean}`ν` as a direct summand of the tensor product of those of shapes {lean}`μ` and {lean}`μ'`. -/
 theorem exists_mul_mulMatrix_eq_one [DecidableEq (BoundedSSYT N ν)] :
     ∃ L : Matrix (BoundedSSYT N ν) (BoundedSSYT N μ × BoundedSSYT N μ') R,
       L * mulMatrix R N h = 1 := by

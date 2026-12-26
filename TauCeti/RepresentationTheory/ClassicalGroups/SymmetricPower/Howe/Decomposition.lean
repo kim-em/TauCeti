@@ -15,42 +15,52 @@ import TauCeti.RepresentationTheory.Semisimple
 import TauCeti.Topology.Algebra.MvPolynomial.MatrixAction
 import TauCeti.Topology.Algebra.UnitaryGroup
 import Mathlib.LinearAlgebra.DirectSum.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial Howe duality on the compact pair
 
-The action `P(Z) ↦ P(uᵀ * Z * v)` of `U(m) × U(n)` on homogeneous rectangular forms of degree
-`d` is the direct sum of the external tensor products of the two Schur modules of shape `μ`,
-once for each partition `μ` of `d` with at most `min m n` parts. These summands are irreducible
-and pairwise inequivalent. This is the multiplicity-free decomposition for the compact dual pair.
+The action $`P(Z) \mapsto P(u^T \cdot Z \cdot v)` of $`U(m) \times U(n)` on homogeneous rectangular
+forms of degree $`d` is the direct sum of the external tensor products of the two Schur modules of
+shape $`\mu`, once for each partition $`\mu` of $`d` with at most $`\min(m, n)` parts. These
+summands are irreducible and pairwise inequivalent. This is the multiplicity-free decomposition for
+the compact dual pair.
 
 ## Main definitions
 
-* `TauCeti.unitaryHoweSummand`: the external tensor product of the restrictions to `U(m)` and
-  `U(n)` of the two Schur modules of a shape.
+* {forward}`TauCeti.unitaryHoweSummand`: the external tensor product of the restrictions to $`U(m)`
+  and $`U(n)` of the two Schur modules of a shape.
 
 ## Main results
 
-* `TauCeti.nonempty_equiv_rectangularHomogeneousMatrixRep_unitary`: **polynomial Howe duality
-  for `U(m) × U(n)`**, the equivariant direct sum decomposition of the forms of degree `d`.
-* `TauCeti.isIrreducible_unitaryHoweSummand_iff`: a compact Howe summand is irreducible exactly
-  when its shape has at most `min m n` rows.
-* `TauCeti.nonempty_equiv_unitaryHoweSummand_iff`: an irreducible compact Howe summand
+* {forward}`TauCeti.nonempty_equiv_rectangularHomogeneousMatrixRep_unitary`: *polynomial Howe
+  duality for $`U(m) \times U(n)`*, the equivariant direct sum decomposition of the forms of degree
+  $`d`.
+* {forward}`TauCeti.isIrreducible_unitaryHoweSummand_iff`: a compact Howe summand is irreducible
+  exactly when its shape has at most $`\min(m, n)` rows.
+* {forward}`TauCeti.nonempty_equiv_unitaryHoweSummand_iff`: an irreducible compact Howe summand
   determines its shape.
-* `TauCeti.char_unitaryHoweSummand`: the character of a compact Howe summand is the product of
-  the two Schur characters.
+* {forward}`TauCeti.char_unitaryHoweSummand`: the character of a compact Howe summand is the product
+  of the two Schur characters.
 
 ## References
 
-* R. Howe, *Perspectives on invariant theory*, Israel Math. Conf. Proc. 8 (1995), §2.1.
-* The decomposition with irreducible, pairwise inequivalent summands is the unitary half of
-  `GlobalTheory.Published.GLHoweDuality`, stated through `GlobalTheory.GLDuality.DualAlong`, in
-  Levent Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>, commit `9c9f665`, in
-  `src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/`
-  `IrreducibleDistinctUnitary.lean`. Here it is obtained from the character identity
-  `TauCeti.char_rectangularHomogeneousMatrixRep_unitary_eq_sum` by
-  `Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`.
+* R. Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
+* The decomposition with irreducible, pairwise inequivalent summands is the unitary half of the
+  source's published $`\mathrm{GL}` Howe duality theorem, GlobalTheory.Published.GLHoweDuality,,
+  stated through the source's duality notion GlobalTheory.GLDuality.DualAlong, in Levent Alpöge's
+  Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`, commit
+  [9c9f665][riemannhypothesis-9c9f665], in
+  [src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/](https://github.com/leanprover-community/riemann-hypothesis/tree/9c9f665/src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula)
+  [IrreducibleDistinctUnitary.lean][IrreducibleDistinctUnitary]. Here it is obtained from the
+  character identity {name}`TauCeti.char_rectangularHomogeneousMatrixRep_unitary_eq_sum` by
+  {name}`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`.
+
+[riemannhypothesis-9c9f665]: https://github.com/leanprover-community/riemann-hypothesis/tree/9c9f665ed79ce0fa8da61bd803b7a4bf1ad62ed0
+[IrreducibleDistinctUnitary]: https://github.com/leanprover-community/riemann-hypothesis/blob/9c9f665ed79ce0fa8da61bd803b7a4bf1ad62ed0/src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/IrreducibleDistinctUnitary.lean
 -/
 
 public section
@@ -68,8 +78,8 @@ noncomputable local instance weylTensorAddCommGroup (m n : ℕ) (μ ν : YoungDi
   TensorProduct.addCommGroup (R := ℂ) (M := (weylModuleOfShape ℂ m μ).toSubmodule)
     (N := (weylModuleOfShape ℂ n ν).toSubmodule)
 
-/-- The compact Howe summand of shape `μ`: the external product of the restrictions of the two
-Schur modules to `U(m)` and `U(n)`. -/
+/-- The compact Howe summand of shape {lean}`μ`: the external product of the restrictions of the two
+Schur modules to $`U(m)` and $`U(n)`. -/
 noncomputable def unitaryHoweSummand (m n : ℕ) (μ : YoungDiagram) :
     Representation ℂ (unitaryGroup (Fin m) ℂ × unitaryGroup (Fin n) ℂ)
       ((weylModuleOfShape ℂ m μ).toSubmodule ⊗[ℂ] (weylModuleOfShape ℂ n μ).toSubmodule) :=
@@ -93,8 +103,8 @@ theorem unitaryHoweSummand_def (m n : ℕ) (μ : YoungDiagram) :
   rw [unitaryHoweSummand_def, externalTensor_apply_tmul, MonoidHom.comp_apply,
     MonoidHom.comp_apply]
 
-/-- **A compact Howe summand is irreducible exactly when its shape has at most `min m n`
-rows.** Otherwise one of the two Schur modules vanishes, and so does the summand. -/
+/-- *A compact Howe summand is irreducible exactly when its shape has at most {lean}`min m n`
+rows.* Otherwise one of the two Schur modules vanishes, and so does the summand. -/
 @[simp] theorem isIrreducible_unitaryHoweSummand_iff {m n : ℕ} {μ : YoungDiagram} :
     Representation.IsIrreducible
       (V := (weylModuleOfShape ℂ m μ).toSubmodule ⊗[ℂ] (weylModuleOfShape ℂ n μ).toSubmodule)
@@ -117,7 +127,7 @@ rows.** Otherwise one of the two Schur modules vanishes, and so does the summand
 
 /-- An admissible compact Howe summand determines its shape up to equivalence, even when the
 other shape is not assumed admissible: an equivalence makes the other summand irreducible too
-(`TauCeti.isIrreducible_unitaryHoweSummand_iff`). -/
+({name}`TauCeti.isIrreducible_unitaryHoweSummand_iff`). -/
 @[simp] theorem nonempty_equiv_unitaryHoweSummand_iff {m n : ℕ} {μ ν : YoungDiagram}
     (hμ : μ.colLen 0 ≤ min m n) :
     Nonempty ((unitaryHoweSummand m n μ).Equiv (unitaryHoweSummand m n ν)) ↔ μ = ν := by
@@ -147,9 +157,10 @@ other shape is not assumed admissible: an equivalence makes the other summand ir
     (W := (weylModuleOfShape ℂ n μ).toSubmodule), character_comp, character_comp,
     Function.comp_apply, Function.comp_apply, FDRep.character_of, FDRep.character_of]
 
-/-- **Polynomial Howe duality for `U(m) × U(n)`.** Degree-`d` rectangular matrix forms with the
-two-sided transpose action decompose as the direct sum of `unitaryHoweSummand`s indexed by the
-partitions of `d` with at most `min m n` rows. No positive-rank hypothesis is necessary. -/
+/-- *Polynomial Howe duality for $`U(m) \times U(n)`.* Degree-{lean}`d` rectangular matrix forms
+with the two-sided transpose action decompose as the direct sum of {name}`unitaryHoweSummand`s
+indexed by the partitions of {lean}`d` with at most {lean}`min m n` rows. No positive-rank
+hypothesis is necessary. -/
 theorem nonempty_equiv_rectangularHomogeneousMatrixRep_unitary (m n d : ℕ) :
     Nonempty (Representation.Equiv ((rectangularHomogeneousMatrixRep d).comp
       ((Unitary.toUnits : unitaryGroup (Fin m) ℂ →* GL (Fin m) ℂ).prodMap

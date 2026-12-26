@@ -9,23 +9,27 @@ public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.RepresentationTheory.Continuous.BanachRep.Exact
 public import TauCeti.RepresentationTheory.FDRep.Continuous
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional Banach representations
 
 The finite-dimensional representations form an extension-closed full subcategory of
-`TauCeti.BanachRep`. The construction `TauCeti.ExactStructure.fullSubcategory` restricts the
-strict exact structure to this subcategory using `isExtensionClosed_isFiniteDimensional`.
+{name}`TauCeti.BanachRep`. The construction {name}`TauCeti.ExactStructure.fullSubcategory` restricts
+the strict exact structure to this subcategory using
+{forward (full := TauCeti.BanachRep.isExtensionClosed_isFiniteDimensional)}`isExtensionClosed_isFiniteDimensional`.
 
 Over a complete nontrivially normed field, forgetting the norm on carriers in the same universe
-as the field gives an equivalence with `TauCeti.ContFDRep`, the category defined by continuity
+as the field gives an equivalence with {name}`TauCeti.ContFDRep`, the category defined by continuity
 of matrix coefficients. Thus a continuous finite-dimensional representation can be used in Banach
 extensions independently of a choice of norm, with all its equivariant linear maps as morphisms.
 Under the inverse equivalence, algebraically short exact sequences give Banach conflations.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), §1.2.
 -/
 
@@ -81,10 +85,11 @@ instance : (isFiniteDimensional.{w} 𝕜 G).IsClosedUnderBinaryProducts :=
 
 variable (𝕜 G) [CompleteSpace 𝕜]
 
-/-- Forget the norm of a finite-dimensional Banach representation, retaining the representation
-on its original vector space so that mapped morphisms act on the same vectors. The related
-constructor `ContFDRep.ofContRepresentation` uses `FDRep.ofShrink` to change carrier universes.
-The object map is transparent to `simp` when it identifies the carriers in morphism evaluations. -/
+/-- Forget the norm of a finite-dimensional Banach representation, retaining the representation on
+its original vector space so that mapped morphisms act on the same vectors. The related constructor
+{name}`ContFDRep.ofContRepresentation` uses {name}`FDRep.ofShrink` to change carrier universes. The
+object map is transparent to {tactic}`simp` when it identifies the carriers in morphism evaluations.
+-/
 @[expose, implicit_reducible] noncomputable def toContFDRep :
     (isFiniteDimensional.{u} 𝕜 G).FullSubcategory ⥤ ContFDRep 𝕜 G where
   obj X := ⟨FDRep.of X.obj.ρ.toRepresentation, by
@@ -96,7 +101,7 @@ The object map is transparent to `simp` when it identifies the carriers in morph
 
 variable {𝕜 G}
 
-/-- The underlying `FDRep` bundles the original linear action on the same carrier. -/
+/-- The underlying {name}`FDRep` bundles the original linear action on the same carrier. -/
 @[simp]
 theorem toContFDRep_obj_obj (X : (isFiniteDimensional.{u} 𝕜 G).FullSubcategory) :
     ((toContFDRep 𝕜 G).obj X).obj = FDRep.of X.obj.ρ.toRepresentation :=

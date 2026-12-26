@@ -8,36 +8,43 @@ module
 public import TauCeti.RepresentationTheory.Compact.RegularRepresentation
 public import TauCeti.RepresentationTheory.Continuous.RightRegular
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The biregular representation of a compact group on `L²(G)`
+# The biregular representation of a compact group on $`L^2(G)`
 
-A compact group `G` acts on `L²(G)` from both sides, by `TauCeti.leftRegularLp` and
-`(haarProb G).rightRegular 𝕜 𝕜 2` (`MeasureTheory.Measure.rightRegular`). The two actions commute,
-and this file bundles them into the **biregular representation** of `G × G`,
+A compact group $`G` acts on $`L^2(G)` from both sides, by {name}`TauCeti.leftRegularLp` and
+$`\operatorname{rightRegular}(\operatorname{haarProb}(G), \Bbbk, \Bbbk, 2)`
+({name}`MeasureTheory.Measure.rightRegular`). The two actions commute, and this file bundles them
+into the *biregular representation* of $`G \times G`,
 
-`((g, h) · f) x = f (g⁻¹ * x * h)`.
+$`((g, h) \cdot f)(x) = f(g^{-1} \cdot x \cdot h)`.
 
 Bi-translation preserves normalized Haar measure, so the action is unitary. It is also strongly
-continuous: the orbit map is continuous at every `L²` function, although for an infinite compact
-group the representation need not be continuous in the operator norm. This is the `G × G`-action
-used by the equivariant form of the Peter-Weyl decomposition.
+continuous: the orbit map is continuous at every $`L^2` function, although for an infinite compact
+group the representation need not be continuous in the operator norm. This is the
+$`G \times G`-action used by the equivariant form of the Peter-Weyl decomposition.
 
 ## Main definitions
 
-* `TauCeti.biRegularLp`: the biregular representation of `G × G` on `L²(G)`.
+* {forward}`TauCeti.biRegularLp`: the biregular representation of $`G \times G` on $`L^2(G)`.
 
 ## Main statements
 
-* `TauCeti.biRegularLp_apply`: unfolds the action to `Lp.compMeasurePreserving`; the body of
-  `biRegularLp` is not exposed, so this is the interface to its raw form.
-* `TauCeti.biRegularLp_toLp`: computes the action on continuous representatives.
-* `TauCeti.biRegularLp_apply_mk_one` and `TauCeti.biRegularLp_apply_one_mk`: the two factors are
-  the left and the right regular representation.
-* `TauCeti.biRegularLp_apply_eq_left_right` and `TauCeti.biRegularLp_apply_eq_right_left`: the
-  action is the composite of the two translations, in either order.
-* `TauCeti.isUnitary_biRegularLp`: the representation is unitary.
-* `TauCeti.continuous_biRegularLp_apply`: the action is strongly continuous.
+* {forward}`TauCeti.biRegularLp_apply`: unfolds the action to
+  {name (full := MeasureTheory.Lp.compMeasurePreserving)}`Lp.compMeasurePreserving`; the body of
+  {forward (full := TauCeti.biRegularLp)}`biRegularLp` is not exposed, so this is the interface to
+  its raw form.
+* {forward}`TauCeti.biRegularLp_toLp`: computes the action on continuous representatives.
+* {forward}`TauCeti.biRegularLp_apply_mk_one` and {forward}`TauCeti.biRegularLp_apply_one_mk`: the
+  two factors are the left and the right regular representation.
+* {forward}`TauCeti.biRegularLp_apply_eq_left_right` and
+  {forward}`TauCeti.biRegularLp_apply_eq_right_left`: the action is the composite of the two
+  translations, in either order.
+* {forward}`TauCeti.isUnitary_biRegularLp`: the representation is unitary.
+* {forward}`TauCeti.continuous_biRegularLp_apply`: the action is strongly continuous.
 -/
 
 public section
@@ -51,19 +58,19 @@ section CompactGroup
 variable {𝕜 G : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
 
-/-- Bi-translation `x ↦ g⁻¹ * x * h` preserves normalized Haar measure. -/
+/-- Bi-translation $`x \mapsto g^{-1} \cdot x \cdot h` preserves normalized Haar measure. -/
 theorem measurePreserving_biTranslate (g h : G) :
     MeasurePreserving (fun x : G => g⁻¹ * x * h) (haarProb G) (haarProb G) :=
   (measurePreserving_mul_right (haarProb G) h).comp
     (measurePreserving_mul_left (haarProb G) g⁻¹)
 
 variable (𝕜 G) in
-/-- **The biregular representation** of `G × G` on `L²(G)`: `(g, h)` acts by
-`f ↦ (x ↦ f (g⁻¹ * x * h))`.
+/-- *The biregular representation* of $`G \times G` on $`L^2(G)`: $`(g, h)` acts by
+$`f \mapsto (x \mapsto f(g^{-1} x h))`.
 
-The two factors are ordered so that restricting along `g ↦ (g, 1)` gives
-`TauCeti.leftRegularLp`, while restricting along `h ↦ (1, h)` gives
-`(haarProb G).rightRegular 𝕜 𝕜 2`. -/
+The two factors are ordered so that restricting along $`g \mapsto (g, 1)` gives
+{name}`TauCeti.leftRegularLp`, while restricting along $`h \mapsto (1, h)` gives
+{lean}`(haarProb G).rightRegular 𝕜 𝕜 2`. -/
 noncomputable def biRegularLp : ContRepresentation 𝕜 (G × G) (Lp 𝕜 2 (haarProb G)) :=
   .ofMonoidHom
     { toFun p := (Lp.compMeasurePreservingₗᵢ 𝕜 (fun x => p.1⁻¹ * x * p.2)
@@ -84,22 +91,22 @@ noncomputable def biRegularLp : ContRepresentation 𝕜 (G × G) (Lp 𝕜 2 (haa
           (measurePreserving_biTranslate q.1 q.2)
           (measurePreserving_biTranslate p.1 p.2) }
 
-/-- **Bi-translation on `L²(G)`, unfolded to the underlying `Lp.compMeasurePreserving`.** The body
-of `biRegularLp` is not exposed, so this is the lemma that moves a statement between the
-representation and its raw `Lp.compMeasurePreserving` form. -/
+/-- *Bi-translation on $`L^2(G)`, unfolded to the underlying {name}`Lp.compMeasurePreserving`.* The
+body of {name}`biRegularLp` is not exposed, so this is the lemma that moves a statement between the
+representation and its raw {name}`Lp.compMeasurePreserving` form. -/
 theorem biRegularLp_apply (p : G × G) (f : Lp 𝕜 2 (haarProb G)) :
     biRegularLp 𝕜 G p f =
       Lp.compMeasurePreserving (fun x => p.1⁻¹ * x * p.2)
         (measurePreserving_biTranslate p.1 p.2) f :=
   (rfl)
 
-/-- Bi-translation on `L²(G)` is represented by bi-translation of functions. -/
+/-- Bi-translation on $`L^2(G)` is represented by bi-translation of functions. -/
 theorem coeFn_biRegularLp (p : G × G) (f : Lp 𝕜 2 (haarProb G)) :
     biRegularLp 𝕜 G p f =ᵐ[haarProb G] fun x => f (p.1⁻¹ * x * p.2) := by
   rw [biRegularLp_apply]
   exact Lp.coeFn_compMeasurePreserving f _
 
-/-- **On a continuous function, the biregular representation is bi-translation.** -/
+/-- *On a continuous function, the biregular representation is bi-translation.* -/
 @[simp]
 theorem biRegularLp_toLp (F : C(G, 𝕜)) (p : G × G) :
     biRegularLp 𝕜 G p (ContinuousMap.toLp 2 (haarProb G) 𝕜 F) =
@@ -153,7 +160,7 @@ theorem biRegularLp_apply_eq_right_left (p : G × G) (f : Lp 𝕜 2 (haarProb G)
     _ = (haarProb G).rightRegular 𝕜 𝕜 2 p.2 (leftRegularLp 𝕜 G p.1 f) := by simp
 
 variable (𝕜 G) in
-/-- **The biregular representation is unitary**, because every bi-translation preserves normalized
+/-- *The biregular representation is unitary*, because every bi-translation preserves normalized
 Haar measure. -/
 theorem isUnitary_biRegularLp : ContRepresentation.IsUnitary (biRegularLp 𝕜 G) := by
   rw [ContRepresentation.isUnitary_iff_norm_map]
@@ -161,8 +168,8 @@ theorem isUnitary_biRegularLp : ContRepresentation.IsUnitary (biRegularLp 𝕜 G
   rw [biRegularLp_apply]
   exact Lp.norm_compMeasurePreserving f _
 
-/-- **The biregular representation is strongly continuous:** every orbit map
-`(g, h) ↦ (g, h) · f` is continuous. -/
+/-- *The biregular representation is strongly continuous:* every orbit map
+$`(g, h) \mapsto (g, h) \cdot f` is continuous. -/
 theorem continuous_biRegularLp_apply (f : Lp 𝕜 2 (haarProb G)) :
     Continuous fun p : G × G => biRegularLp 𝕜 G p f := by
   have hp : Continuous fun p : G × G =>
